@@ -1,0 +1,47 @@
+# Phase 06: Core budgeting and onboarding
+
+Status: Planned. Requires phases 02-05.
+
+Decisions: L8, L15, L34, L36-L37, L40-L42, L46. Evidence: R5-R6, R16-R18, R20, R23, R28, R32.
+
+## Outcome
+
+Deliver complete everyday budgeting through both adapters while preserving calculation and interaction behavior. Each slice includes its own schemas, RPC invariants, UI, events, backup coverage, translations, documentation, and tests.
+
+## Incremental slices
+
+### 06.1 Onboarding and application shell
+
+Implement local/online mode entry points over the adapter capabilities, shared settings, language selection, theme defaults, dashboard shell, and centralized bootstrap. Local mode completes mandatory passphrase/recovery setup before creating a sample or accepting financial data. Skipping the sample creates no budgets.
+
+Use bundled theme/icon defaults rather than a public gallery. Verify signed-out, recovering, loading, empty, required-setup, and error states, with bounded retries and no indefinite spinner.
+
+### 06.2 Budgets, accounts, and categories
+
+Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
+
+Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.
+
+### 06.3 Flows, schedules, and occurrence changes
+
+Implement creation/editing, recurring schedules, start/end bounds, local/date-only arithmetic, transfers, per-occurrence overrides, pause/resume where applicable, and calculation previews. Reuse existing pure calculators and retain regression fixtures for short months, leap years, DST, and recurrence boundaries.
+
+Treat schedule changes with existing resolutions/history as explicit domain operations. Preserve stable transaction identities and prevent rescheduling from duplicating resolved transactions or erasing unrelated matching guards.
+
+### 06.4 History, planner, and reports
+
+Implement resolve/unresolve, manual history, bulk operations, history search, planner projections, account balances, and all retained budgeting reports. Confirm SQL invariants independently of client-calculated payloads. Verify aggregate amounts, sorting, filters, range boundaries, large datasets, and exported values.
+
+Port D3 interactions with actual lifecycle/measurement coordination. Test initial mount, hidden/visible transitions, resize, keyboard/pointer behavior, empty data, and changes arriving during animation.
+
+### 06.5 Home and shared settings
+
+Complete dashboard aggregates without serializing independent requests. Keep the balance-change notification behavior and personal settings. Add placeholders only for explicitly later feature slices, with honest disabled/empty states rather than simulated working controls.
+
+Preserve spreadsheet/PDF generation internally and apply the L44 encryption boundary to downloaded content. Document how users decrypt the reporting file with the passphrase-protected identity. A report is not a complete recovery set; label that distinction explicitly. Do not introduce an unencrypted download bypass.
+
+## Gate
+
+Each inventory item has meaningful preserved or replacement tests. Run both adapters, mutation smoke, two-session conflicts, currency/locale cases, pseudo-locale/RTL checks, backup coverage, and responsive accessibility checks. Review existing behavioral defects explicitly; do not preserve known data-loss behavior for parity.
+
+Next: sharing/groups, providers, and banking; advanced features wait for their contracts.

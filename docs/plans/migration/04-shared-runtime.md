@@ -1,0 +1,49 @@
+# Phase 04: Mutations, realtime, bootstrap, and durable jobs
+
+Status: Planned. Requires phases 02-03.
+
+Decisions: L2-L4, L37, L39-L42. Evidence: R4, R6-R9, R22, R26; G2, G7; X3-X4.
+
+## Outcome
+
+All features use one reliable mutation/state contract and one durable job mechanism before their individual implementations start.
+
+## Incremental slices
+
+### 04.1 Session and state lifecycle
+
+Hydrate shared prerequisites once, deduplicate concurrent callers, and reset on sign-out, account changes, and group changes. Namespace caches, mutation queues, optimistic operations, and subscriptions by instance/user/resource. Invalidate responses from earlier generations.
+
+Test hydrated state with no fallback request; concurrent fallback callers; sign-out/group-switch races; explicit unknown/checking/ready/required/error states; bounded timeout/retry; public signed-out behavior; and owner/non-owner paths. Inspect a request trace to verify independent reads are concurrent.
+
+### 04.2 Mutations and reconciliation
+
+Preserve the developer-facing request API, optimistic creates/deletes and updates, conflict resolution, modal error propagation, and guaranteed settled cleanup. Use operation IDs and committed RPC responses; define uncertain outcomes after a dropped response and retries without duplicate financial writes.
+
+Reuse pure state/reconciliation responsibilities while removing transport-specific dependencies. Ensure stale reads cannot resurrect deletes or overwrite newer revisions. Test two writers, duplicate submissions, responses/events in every order, cancellation, and rollback after genuine rejection.
+
+### 04.3 Realtime and convergence
+
+Implement private budget and personal channels with database-triggered minimal payloads. Use safe text comparison for topics and no client broadcast privilege. Authorize user-owned events separately from budget events. Batch changed IDs by type and fetch through the same mapped read path as initial load.
+
+Define collection revisions or an equivalent durable change/tombstone mechanism so loaded collections discover new rows and deletions. Reconnect refetch alone is insufficient: add a bounded reconciliation path for an event silently dropped while the socket stays connected. Specify normal three-second delivery and a separate measured recovery bound.
+
+Handle revocation events promptly in cooperative clients, invalidate state, and enforce server-side access on every read. Test an uncooperative subscriber through token expiry. Configure the hosted private-only setting and verify public/forged joins fail.
+
+### 04.4 Durable claim and execution protocol
+
+Implement jobs with explicit states, requesting identity/resource, attempts, next-run time, priority, claim expiry, claim token, heartbeat where needed, and terminal errors. Claim atomically using row locks; fence every completion/progress write so an expired worker cannot overwrite a newer attempt.
+
+Define per-operation idempotency or reconciliation. External requests can succeed before a worker crashes: do not blindly repeat paid generation or duplicate financial changes. Record uncertain outcomes and provider support limits. Bound retries with backoff/jitter and visible recovery; interactive work takes priority over backfill.
+
+Recheck current permissions at execution/commit, handle revoked/deleted users and resources, and support cancellation. Use the same state machine with hosted cron/dispatcher and local launch/interval runners. SQL-only long jobs run under narrow privileges and still validate the recorded actor/resource.
+
+### 04.5 Fault injection and runtime budgets
+
+Kill workers after claim, after an external response, and before completion persistence. Test duplicate cron deliveries, overlapping local runners, lease expiry, stale completions, cancellation, and permission revocation. Clean stale staging, cron history, and orphaned job artifacts through bounded maintenance.
+
+Measure hosted CPU/time/memory and direct RPC duration on a ten-year synthetic dataset. Long operations become jobs; do not use unbounded service privileges to hide slow ordinary requests.
+
+## Gate
+
+The real create/rename/delete smoke passes on both adapters. All state-transition and event-type contracts have tests, including lost events and uncertain mutation results. Security and concurrency tests pass without live provider credentials. Job-dependent features may now begin.

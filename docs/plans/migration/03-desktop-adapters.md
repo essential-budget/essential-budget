@@ -1,0 +1,49 @@
+# Phase 03: Native desktop runtime and platform adapters
+
+Status: Planned. Requires phases 00-01 and phase 02's minimum schema/identity contract.
+
+Decisions: L1, L3, L7, L19, L26-L28, L35, L37, L40, L45. Evidence: R2, R12, R22, R26; X1, X8.
+
+## Outcome
+
+A packaged offline desktop application owns durable native database storage and exposes the same typed feature-facing API as online mode. Prove a minimal write/read/relaunch flow before porting large UI areas.
+
+## Incremental slices
+
+### 03.1 Adapter contracts and native boundary
+
+Define typed capabilities for data, subscriptions, jobs, files, secrets, scheduling, backup, dialogs, platform information, and notifications. Online desktop uses the same Supabase adapter as web. Native commands expose bounded operations, not arbitrary SQL, shell execution, or unrestricted paths.
+
+Preserve consistent errors, cancellation, date/number mapping, and identity context. Feature code imports the interface only. Include instance/user identity in every operation context.
+
+### 03.2 Reproducible database resources
+
+Build macOS/Linux PostgreSQL from verified official sources with minimal required libraries and bundled timezone data. Validate macOS deployment targets and Linux glibc/library floors. Validate the Windows binary supply chain and legally distributable runtime DLLs.
+
+Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and timezone assets. Exclude development tools and unrelated executables. Bundle resources atomically with the app rather than extracting unverified executables during ordinary startup.
+
+Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
+
+### 03.3 Supervisor and durable initialization
+
+Use OS app-data storage, checksums, safe write durability settings, bundled locale/timezone data, and authenticated local connections. Use private Unix sockets where supported and verified loopback/password configuration on Windows.
+
+Take a cross-process lock before accessing the data directory. Handle second launches, stale PID files, crash recovery, and a surviving database safely. Show recovery progress without an unsafe short timeout. Stop through the supported database control path; updater/uninstaller hooks must not replace live Windows binaries. AppImage mount changes require special shutdown/adoption rules.
+
+Test non-ASCII/space/long paths, port conflicts, insufficient permissions, disk-full errors, initialization failure, and recovery. Implement a verified owner-only ASCII fallback on Windows if the measured build requires it. Never initialize over existing data.
+
+### 03.4 Secrets and native UX
+
+Implement OS keychain storage through maintained native APIs, plus the disclosed owner-only Linux fallback outside data/backup directories. Migrate fallback secrets when a keychain becomes available. Test permission/ACL restrictions and cleanup.
+
+Implement update handover only where required by measured macOS behavior, with a short-lived protected file, crash cleanup, and no inclusion in backups. Treat backup identity keys separately from provider credentials. Document OS disk encryption, install location, and local data locations portably.
+
+### 03.5 Durability and packaged smoke
+
+Create a synthetic budget using the shared adapter, quit, relaunch offline, and compare contents. Kill the app and database at random transaction boundaries for 100 cycles each; every acknowledged transaction survives and no transaction is partially applied. Test slow recovery, orphaned processes, repeated launches, and clean shutdown.
+
+## Gate
+
+Supported OS/CPU combinations have real packaged-app evidence or an explicit unresolved blocker. Native authorization/path tests, offline startup, secret isolation, and crash durability pass. A browser-only rendering test does not satisfy this phase.
+
+Next: phase 04, then full recovery lifecycle in phase 05.

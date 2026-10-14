@@ -1,0 +1,67 @@
+# Phase 05: Backups, encryption, portable restore, and safe upgrades
+
+Status: Planned. Requires phases 02-04 and phase 00 encryption/download measurements.
+
+Decisions: L16, L28, L31-L32, L44-L45. Evidence: R23-R25, R27, R31; X9-X11.
+
+## Outcome
+
+Prove recovery after losing the original computer before adding broad financial features. A complete recovery set and an independently remembered/retrieved passphrase must suffice.
+
+## Incremental slices
+
+### 05.1 Key bootstrap and recovery UX
+
+Local onboarding requires a strong user-chosen passphrase, entered twice, before manual or sample financial data is created. Encourage memorable multiword choices and permit password-manager paste. Offer an intentional show/print recovery sheet and require confirmation of an independent retrieval method. Never require an online password manager; an offline printed record is valid.
+
+Generate an explicit age X25519 identity, store its public key for encryption, and save the private identity only passphrase-encrypted. Include `key.age` and its format/key identifier in every complete recovery set. Do not silently generate a machine-bound password that a replacement installation cannot recover.
+
+A fresh installation offers restore before creating unrelated backup keys. Missing/corrupt key material puts backup and schema-changing update operations into a visible recoverable blocked state; it must not overwrite existing data or encrypted backups. Hosted owners configure a budget backup passphrase before its first backup.
+
+Use streaming binary age files. Run passphrase derivation in a Worker with the agreed work factor, measured memory behavior, cancellation, and a clear low-memory error rather than silently weakening encryption. Test compatibility with the standalone age CLI using a passphrase-encrypted identity.
+
+### 05.2 Portable format and ownership
+
+Specify versioned manifests, schema compatibility, entity coverage, safe sizes, checksums, immutable image IDs, and required files. Explicitly map source identities to destination ownership without importing passwords, sessions, tokens, or automatic grants to unrelated users. Decide which attribution survives as data and which access relationships require fresh invitations.
+
+Include personal themes, icon sets, settings, and other retained user-owned assets through a documented export scope; a budget-only export must not imply it protects every personal setting. Define selection for multi-budget imports, same-ID conflicts in populated destinations, and logical-equality assertions after authorized remapping.
+
+Validate untrusted archives before staging: entry counts/sizes, compression expansion, duplicate names, path traversal, unsupported versions, invalid schemas, cross-budget references, missing images, and unsafe numeric values. No file may escape its staging location.
+
+### 05.3 Desktop physical backups
+
+Enable WAL summarization. Take an initial verified full backup, then daily incrementals and weekly full backups. A missing/unusable incremental base or manifest triggers a new full backup, never a broken chain. Preserve safe database durability settings.
+
+Retain 7 daily, 4 weekly, and 12 monthly restore points without deleting any required base. Catch up missed runs on launch. Verify before encryption; scratch-restore new full backups before publishing them. Retain only the latest needed plaintext incremental manifest in protected app data, never as a required fresh-machine recovery input.
+
+Store encrypted images once under opaque IDs, with the recoverable mapping in encrypted manifests. Coordinate immutable image capture and garbage collection with the database backup's references. Clean plaintext temporary output on success, cancellation, failure, and next-launch recovery; report disk-full and inaccessible destinations visibly.
+
+The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
+
+### 05.4 Consistent hosted generations
+
+Before implementing chunking, choose and prove an immutable snapshot/staging or coordinated-write strategy within hosted transaction/runtime limits. Independent paginated RPCs must not silently mix database states. Run concurrent edits/deletes during backup and assert one coherent recoverable result.
+
+Use owner-only resumable jobs, adaptive bounded parts initially targeting about 4 MB plaintext, independent public-key encryption per part, and an encrypted manifest. Atomically switch `backup_current` only after every part is verified. Retain the previous good generation on any earlier failure; recover cleanup after a crash following the pointer switch.
+
+Reference immutable live image objects without duplicating them in the hosted backup. Pin objects needed by backups and active downloads; deletion and replacement cannot invalidate a complete recovery set. Verify storage headroom before starting. Show meaningful failures instead of erasing the last good backup to make space.
+
+### 05.5 Streamed download and atomic restore
+
+Download encrypted parts and encrypt referenced images into a streamed zip with opaque entry names and `key.age`. The zip is a container: its sensitive entries are age streams, not necessarily the outer zip itself. Use native save dialogs on desktop and measured browser save-picker/OPFS paths; never allocate the full archive in memory.
+
+Browser restore decrypts locally, validates entries one at a time, and sends adaptive chunks into isolated staging. A durable authorized SQL job performs the final atomic commit. Closing before commit request changes no live data; closing afterward does not stop the commit. Cleanup stale staging and failed image uploads without touching existing objects.
+
+Desktop restore verifies and combines physical chains in a temporary location, or imports the logical portable format. Prepare portable export before any database major-version change. Existing-data schema upgrades require a fresh verified backup; an unusable incremental chain falls back to full. Initial empty-schema creation is not an upgrade of existing data.
+
+### 05.6 Rotation and replacement-machine proof
+
+Changing the passphrase rewraps the identity. Current recovery sets using the updated identity accept the new passphrase; earlier downloaded copies with the old identity still require the old passphrase unless deliberately refreshed. Explain preserving password-manager history or the appropriate recovery sheet.
+
+Optional same-machine keychain unlock is convenience only. Background encryption uses the public key and never retrieves an unlocked private key. Tests permit the explicit keychain convenience option and user-requested recovery sheet while rejecting plaintext secrets in ordinary files, logs, rows, browser storage, and backups.
+
+Destroy only isolated test installation state, including keychain entries and browser data. Restore on a fresh installation using a separately copied complete backup set and passphrase. Test correct/wrong passphrases, missing identity/base/image files, four portable target combinations, every retained physical point, old format versions, corrupt chunks, and original-machine unavailability. Physical restores require compatible platform/database builds; portable restore handles platform changes.
+
+## Gate
+
+All data/image coverage, concurrent backup consistency, retention, interruption, CLI recovery, and replacement-machine tests pass. One shared backup UI is tested through both supported native and browser transports. A small-change incremental is materially smaller than a full backup, with the specified under-5% fixture check. No backup claim depends only on checksums or a successful upload.
