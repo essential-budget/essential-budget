@@ -73,7 +73,9 @@ The [engineering standards](../../architecture/STANDARDS.md) define the approved
 
 ## Intended desktop support
 
-Target macOS 13 or later on arm64/x64, Windows 10/11 x64, and Linux x64/arm64 with glibc 2.34 or later and the required webview libraries. Verify these floors against the actual pinned toolchain and finished artifacts. Windows on Arm uses x64 emulation on Windows 11 and is best-effort until the specified device test passes; no native Windows arm64 database build is promised. A failed minimum-platform proof requires a decision before changing advertised support.
+Target macOS 13 or later on arm64/x64, Windows 10 version 1903 or later and Windows 11 x64, and Linux x64/arm64 with glibc 2.34 or later and the required webview libraries. Verify these floors against the actual pinned toolchain and finished artifacts. Windows on Arm uses x64 emulation on Windows 11 and is best-effort until the specified device test passes; no native Windows arm64 database build is promised. A failed minimum-platform proof requires a decision before changing advertised support.
+
+On 2026-10-14 the developer approved Windows 10 version 1903 as the minimum. The pinned native PostgreSQL tools require per-process UTF-8 manifests to support non-ASCII installation paths without changing the system locale or database encoding. Microsoft guarantees that process-code-page behavior from version 1903; the [Windows feasibility evidence](evidence/00.2-windows-progress.md) records the isolated proof and remaining packaged-runtime checks. Approval sets the target; it does not establish that the minimum-version runtime or installer gate has passed.
 
 ## Required feature inventory
 
