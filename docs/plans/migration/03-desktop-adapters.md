@@ -2,7 +2,7 @@
 
 Status: Planned. Requires phases 00-01 and phase 02's minimum schema/identity contract.
 
-Decisions: L1, L3, L7, L19, L26-L28, L35, L37, L40, L45. Evidence: R2, R12, R22, R26; X1, X8.
+Decisions: L1, L3, L7, L19, L26-L28, L35, L37, L40, L45. Evidence: G8; R2, R12, R22, R26, R37-R38; X1, X8.
 
 ## Outcome
 
@@ -40,10 +40,12 @@ Implement update handover only where required by measured macOS behavior, with a
 
 ### 03.5 Durability and packaged smoke
 
+Extend G8 with native source ownership, pure/effectful classification, actual utility exports, and Cargo unit/coverage commands. Apply the [engineering standards](../../architecture/STANDARDS.md) and R37-R38 to handwritten native logic; resolve the phase 00 measurement gaps before this phase passes. Shared adapter contracts must verify substitutability, error behavior, and cleanup on both implementations.
+
 Create a synthetic budget using the shared adapter, quit, relaunch offline, and compare contents. Kill the app and database at random transaction boundaries for 100 cycles each; every acknowledged transaction survives and no transaction is partially applied. Test slow recovery, orphaned processes, repeated launches, and clean shutdown.
 
 ## Gate
 
-Supported OS/CPU combinations have real packaged-app evidence or an explicit unresolved blocker. Native authorization/path tests, offline startup, secret isolation, and crash durability pass. A browser-only rendering test does not satisfy this phase.
+Supported OS/CPU combinations have real packaged-app evidence or an explicit unresolved blocker. Native authorization/path tests, pure-function unit coverage, offline startup, secret isolation, and crash durability pass. A browser-only rendering test does not satisfy this phase.
 
 Next: phase 04, then full recovery lifecycle in phase 05.

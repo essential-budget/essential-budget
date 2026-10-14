@@ -2,7 +2,7 @@
 
 ## Start here
 
-Read `docs/plans/migration/README.md`, `product-contract.md`, `acceptance-matrix.md`, and the active phase plan before editing implementation. The repository starts as planning only. Never describe planned checks as passing tests.
+Read [the engineering standards](docs/architecture/STANDARDS.md), `docs/plans/migration/README.md`, `product-contract.md`, `acceptance-matrix.md`, and the active phase plan before implementing or reviewing changes. The standards are the shared engineering and testing contract for every phase, including migrated code. The repository starts as planning only. Never describe planned checks as passing tests.
 
 Work through the phase dependencies and their numbered slices. A slice ends with its tests, review, documentation, and evidence, not merely its code. Update the phase status and acceptance matrix truthfully. Leave a precise resumption checkpoint when stopping. Do not silently drop requirements, weaken tests, or change locked product choices to make a gate pass.
 
@@ -16,6 +16,8 @@ Never record development-tool or model provenance in code, documents, configurat
 
 Use synthetic data by default. Review screenshots, logs, archives, fixtures, history, and release artifacts for secrets and private information before publication.
 
+Before opt-in hosted validation, check for a local-only handoff at the path returned by `git rev-parse --git-path hosted-validation.md`. If present, follow its OS credential-store retrieval instructions without printing credentials or copying project identifiers into tracked artifacts. This metadata is absent from fresh clones by design. Default local tests must not load it or use hosted credentials.
+
 ## Authorization and git
 
 Always use a conventional branch such as `feature/budget-import` or `fix/backup-recovery`. The initial planning branch is `release/1-0-0`. Never commit directly to `main`, force-push, or rewrite history.
@@ -25,6 +27,8 @@ The planning bootstrap authorizes creating this local repository and committing 
 Do not deploy manually to production or run destructive production migrations. Release and production migration procedures must go through the approved automated workflows. Destructive local test commands must positively identify a disposable test database.
 
 ## Architecture and security
+
+Use Turborepo over Bun workspaces, Vite for the shared frontend, and Vitest for TypeScript unit/component tests. Preserve the approved technology baseline and shared utilities in the standards. The agreed native and hosted runtimes supplement this tooling. Changes to locked choices require a concrete reason and developer direction.
 
 Use `packages/core` for portable schemas, calculations, prompts, and provider contracts. Use `packages/platform` as the only feature-facing boundary for data, realtime, files, secrets, jobs, and backups. The clients share UI; platform differences belong behind explicit capabilities.
 
@@ -56,7 +60,7 @@ Backups require consistency, integrity, verified recovery, and images as well as
 
 ## Verification and handoff
 
-Run checks appropriate to the slice: formatting, lint, type checking, relevant unit/integration/e2e tests, and builds for runtime changes. Add tests for meaningful failure and security boundaries. Browser mocks do not replace packaged desktop or hosted-service evidence.
+Apply the standards' SOLID and pure-function design requirements. Run checks appropriate to the slice: formatting, lint, type checking, relevant unit/integration/e2e tests, and builds for runtime changes. Enforce the standards' per-file 100% pure-function unit-coverage gate, including unimported source and all four coverage metrics. Add tests for meaningful failure and security boundaries. Browser mocks do not replace packaged desktop or hosted-service evidence. Record coverage scope and actual results; unavailable enforcement remains pending.
 
 The frontend version must advance for shipped UI changes; never revert an automatic cache-busting bump as cleanup. Preserve mutation round-trip smoke tests in the local gate and release workflow.
 

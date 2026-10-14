@@ -2,7 +2,7 @@
 
 Status: Planned. Requires all preceding phases and their evidence.
 
-Decisions: L21-L24, L29-L30, L35, L43-L48. Evidence: R1-R35 complete; G1-G7 and X1-X15 reviewed.
+Decisions: L7, L21-L24, L29-L30, L35, L43-L48. Evidence: R1-R38 complete; G1-G8 and X1-X15 reviewed.
 
 ## Outcome
 
@@ -36,7 +36,9 @@ Review redistribution rights/notices for fonts, icons, database binaries, native
 
 ### 14.4 Independent clean-environment rehearsal
 
-Clone into a clean environment and follow docs using only published prerequisites. Run the full default gate with hosted credentials absent and outbound calls restricted after dependency acquisition. Verify required toolchains/download sources are documented; Docker images, compiler/system packages, browser test binaries, and source archives must be provisioned explicitly rather than silently assumed.
+Clone into a clean environment and follow docs using only published prerequisites. Run the full default gate uncached with hosted credentials absent and outbound calls restricted after dependency acquisition. Verify required toolchains/download sources are documented; Docker images, compiler/system packages, browser test binaries, and source archives must be provisioned explicitly rather than silently assumed.
+
+Audit the [engineering standards](../../architecture/STANDARDS.md) against every shipped workspace and runtime. Verify the Turborepo/Bun/Vite/Vitest baseline, dependency/utility inventory, SOLID/pure-function review evidence, complete source classification, and unit-only per-file 100% pure coverage. Re-run coverage negative controls and inspect exclusions, ignored branches, test assertions, and native measurement gaps. Confirm CI and local gates use the same implementations. R36-R38 cannot pass through documentation alone or cached stateful checks.
 
 Run local policy/invariant tests, mutation smoke, security e2e, two-adapter feature coverage, crash stress, backup round trips, replacement-machine recovery, large-data performance, and supported browser/native scenarios. Compare contract inventories against actual schema/routes/features/tests so missing coverage cannot disappear unnoticed.
 
@@ -54,4 +56,4 @@ Separate implementation complete, source safe to publish, and production release
 
 ## Gate
 
-Every mandatory acceptance row has reviewed evidence. No required test is skipped or stub-only, no unresolved release-blocking defect remains, and no unsupported platform/security/data-recovery claim appears in the docs. Hand over the concrete reviewable repository and release artifacts for the final developer action.
+Every mandatory acceptance row, including R36-R38, has reviewed evidence. The shared engineering standards are satisfied across all shipped code. No required test is skipped or stub-only, no unresolved release-blocking defect remains, and no unsupported platform/security/data-recovery claim appears in the docs. Hand over the concrete reviewable repository and release artifacts for the final developer action.

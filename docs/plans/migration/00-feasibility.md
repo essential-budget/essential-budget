@@ -2,7 +2,7 @@
 
 Status: Planned. Start here. Dependencies: none.
 
-Decisions: L1-L7, L19, L23, L26-L28, L31-L32, L35, L44-L48. Evidence: R1, R2, R26, R27; X1-X6, X8, X10-X15.
+Decisions: L1-L7, L19, L23, L26-L28, L31-L32, L35, L44-L48. Evidence: R1, R2, R26, R27, R37-R38; X1-X6, X8, X10-X15.
 
 ## Outcome
 
@@ -12,7 +12,7 @@ Replace important untested assumptions with small reproducible proofs before com
 
 ### 00.1 Inventory the environment and inputs
 
-- Read the execution guide and product contract. Verify available operating systems, Docker, Bun, Rust, C build tools, native webview prerequisites, disk space, and test-device access.
+- Read the [engineering standards](../../architecture/STANDARDS.md), execution guide, and product contract. Verify available operating systems, Docker, Bun, compatible Node.js tooling, Rust, C build tools, native webview prerequisites, disk space, and test-device access. Preserve the Turborepo/Bun/Vite/Vitest baseline in prototypes that become implementation.
 - Confirm the approved read-only implementation reference is available outside this repository. If absent, request its location; do not invent parity contracts. Never commit its identifying paths or private material.
 - Establish isolated disposable local test databases and a positive target-identification guard for reset commands. Do not touch existing application data.
 - Record which checks can run here and which require a separate machine. Do not downgrade supported-platform requirements because this machine cannot run them.
@@ -23,6 +23,7 @@ Replace important untested assumptions with small reproducible proofs before com
 - Use browser tests for browser behavior and a native harness for native behavior. Reuse scenario logic where practical; do not promise one Playwright driver for every platform.
 - Pin tested Tauri 2.x and database builds. Verify official source checksums, minimal dependencies, target OS floors, resource packaging, non-ASCII/space paths, and offline startup.
 - Prove test-driver features are absent from production builds. Identify the separate real installer/OS-prompt checks that automation cannot substitute.
+- Prove native unit/coverage tooling for handwritten pure logic, including branch measurement, and record how it joins the shared quality gate. Shared domain logic remains TypeScript. Any unsupported required metric stays an explicit gap; do not claim native coverage from browser tests.
 
 ### 00.3 Exercise real provisioning early
 

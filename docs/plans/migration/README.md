@@ -2,10 +2,13 @@
 
 Status: planned. No implementation phase has started.
 
-This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R35, evidence G1-G7, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
+This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R38, evidence G1-G8, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
+
+The [engineering standards](../../architecture/STANDARDS.md) apply to every slice and phase. Read them before implementation or review. Phase 01 establishes the engineering inventory and proves the local/CI quality gates; every later phase maintains their evidence. Writing the standards does not satisfy R36-R38.
 
 ## Confirmed planning decisions
 
+- Use Turborepo over Bun workspaces, Vite for the shared frontend, and Vitest for TypeScript unit/component tests. Preserve the established technology and utility baseline except for explicit migration replacements. Apply SOLID design, prefer pure domain functions, and enforce 100% unit coverage of handwritten pure functions as defined in the standards.
 - Real hosted validation may run whenever it reduces risk, including before implementation is far advanced or source is published. The developer can create the Supabase account before phase 00. Use disposable projects and synthetic data. Account creation is not a prerequisite for writing code or running the default local test suite.
 - Local onboarding requires a backup passphrase before financial data entry. Users choose a strong memorable passphrase and confirm an independent recovery method, such as a password manager available from another device or a printed recovery sheet kept separately. Recovery must not depend on the original computer, keychain, browser profile, or sign-in session.
 - The backup files must also survive the failed machine. Explain the limits of a same-drive backup folder and offer an external or cloud-synced destination without requiring a cloud account.
@@ -37,7 +40,7 @@ Do not treat phases 06, 08, 09, 10, and 11 as independent: receipt parsing and i
 
 ## Required slice record
 
-Every slice records its scope, changed public contracts, test files and commands, actual results, security/recovery checks, documentation/localization changes, outstanding issues, and the next precise action. Record the tested commit or tree and environment without machine-local paths or personal identifiers. Use a small evidence file under `docs/plans/migration/evidence/` only when there is actual evidence to record.
+Every slice records its scope, changed public contracts, applicable standards, dependency/utility decisions, test files and commands, actual results, pure-code coverage scope and metrics, design/security/recovery checks, documentation/localization changes, outstanding issues, and the next precise action. Record the tested commit or tree and environment without machine-local paths or personal identifiers. Use a small evidence file under `docs/plans/migration/evidence/` only when there is actual evidence to record.
 
 A slice is complete only when its relevant gates pass and its diff is reviewed. A skipped or unavailable required check remains pending. A failed proof that changes product behavior, privacy, platform coverage, cost, or a locked choice returns to the developer; it is not quietly replaced with a weaker requirement.
 
@@ -53,6 +56,6 @@ The initial repository intentionally has no remote. Source publication can be a 
 
 ## Starting a new implementation session
 
-Read `AGENTS.md`, this guide, the product contract, and the acceptance matrix. Start phase 00, slice 00.1. Inspect available tooling and approved inputs before choosing a concrete test approach. Do not run a monorepo build yet: application workspaces and build scripts have not been created.
+Read `AGENTS.md`, the engineering standards, this guide, the product contract, and the acceptance matrix. Start phase 00, slice 00.1. Inspect available tooling and approved inputs before choosing a concrete test approach. Do not run a monorepo build yet: application workspaces and build scripts have not been created.
 
 Current checkpoint: planning bootstrap only; phase 00.1 is the next action. Hosted account availability and target-device access are not yet verified.

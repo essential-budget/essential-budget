@@ -2,23 +2,25 @@
 
 Status: Planned. Requires phase 00's initial harness and platform decisions.
 
-Decisions: L6-L7, L9, L16, L21-L22, L24, L29-L30, L33, L36, L40, L43, L46. Evidence: G1-G7; R5, R16-R20, R26, R28, R32; X7.
+Decisions: L6-L7, L9, L16, L21-L22, L24, L29-L30, L33, L36, L40, L43, L46. Evidence: G1-G8; R5, R16-R20, R26, R28, R32, R36-R38; X7.
 
 ## Outcome
 
-Create a buildable monorepo and precise public contracts before feature porting. Documentation is newly written and uses portable new-product names. No private history or identifying reference material enters a commit.
+Create a buildable Turborepo monorepo and precise public contracts before feature porting. Implement the [engineering standards](../../architecture/STANDARDS.md) as executable checks and reviewed design practices. Documentation is newly written and uses portable new-product names. No private history or identifying reference material enters a commit.
 
 ## Incremental slices
 
 ### 01.1 Workspace and gates
 
-Create `apps/web`, `apps/desktop`, `packages/core`, and `packages/platform` with explicit dependency direction. Configure Bun workspaces, TypeScript, build orchestration, formatting, lint, style lint, dead-code detection, and lockfiles. Define distinct default-local and opt-in-hosted commands; default tests must never read hosted credentials or addresses.
+Create `apps/web`, `apps/desktop`, `packages/core`, and `packages/platform` with explicit dependency direction. Configure Turborepo over Bun workspaces, one root Bun lockfile, a pinned package manager, Vite/React frontend builds, Vitest unit/component suites, strict TypeScript, ESLint, Prettier, Stylelint, and Knip. Pin compatible versions and document any required Node.js runtime for tooling. Retain the standards' approved libraries and utilities; inventory additions and explicit migration replacements. Define distinct default-local and opt-in-hosted commands; default tests must never read hosted credentials or addresses.
 
-Set up the local validation entry point and workflow skeleton with shared commands. Build the changed packages before dependent tests. Preserve frontend cache-busting version increments. A mutation smoke gate must exercise actual create/rename/delete requests once the backend contract exists.
+Set up the standards' local validation commands and matching CI tasks. Configure task dependencies, inputs, environment, outputs, and coverage artifacts. Prove cold/warm execution and invalidation after a shared source/configuration change. Keep stateful integration/e2e/hosted tasks uncached. Build changed packages before dependent tests. Preserve frontend cache-busting version increments with one pre-build owner outside cacheable build tasks. A mutation smoke gate must exercise actual create/rename/delete requests once the database/platform contract exists.
+
+Establish G8 and the per-file 100% pure-function unit-coverage gate for statements, branches, functions, and lines. Include unimported sources and classify pure code throughout the repository. Prove that an unimported pure module, an uncovered branch, and an unclassified new source file each fail the gate. Separate unit coverage from component/integration/e2e evidence. Publish actual reports and inventory checks through the same local/CI commands; do not mark the gate complete from empty globs or a placeholder test suite.
 
 ### 01.2 Inventory retained behavior and schema
 
-Establish G1-G3, G6, and G7 before consumers are implemented. Enumerate each retained feature, table, function, trigger, API shape, event type, storage object, screen, and relevant existing test. Classify keep, adapt, replace, or exclude with reasons. Record behavioral defects separately so preservation does not include known incorrect behavior.
+Establish G1-G3 and G6-G8 before consumers are implemented. Enumerate each retained feature, table, function, trigger, API shape, event type, storage object, screen, and relevant existing test. G8 records technology dispositions, actual shared utility exports/paths, source ownership and pure/effectful classification, coverage scope, and test-layer ownership. Classify keep, adapt, replace, or exclude with reasons. Record behavioral defects separately so preservation does not include known incorrect behavior.
 
 Inspect the effective schema in an isolated database built from approved inputs, then produce a normalized new-product schema contract. Do not rely on generated types as schema authority. Capture unique/check constraints, cascading behavior, ownership rules, schedule arithmetic, date conventions, and financial invariants.
 
@@ -29,6 +31,8 @@ List every platform-wrapper call and its browser/native replacement. List all re
 Port and verify shared money, date, schedule, validation, and pure calculation utilities. Use Zod-inferred types and typed fixtures. Preserve integer minor units; explicitly enforce safe-number bounds for JSON numbers and aggregate arithmetic. Reject overflow rather than accepting imprecise `bigint` serialization.
 
 Property-test every runtime-supported currency code and targeted zero/two/three-decimal currencies. Verify locale-specific input, date-only noon conventions, daylight-saving transitions, leap days, and end-of-month schedules. Separate portable logic from database/network side effects.
+
+Review SOLID boundaries and adapter substitutability. Make time, randomness, identifiers, locale, and configuration explicit inputs to pure decisions; inject effect capabilities at orchestration boundaries. Apply the coverage gate to these actual utilities and meaningful edge-case assertions. Record their public exports in G8, and migrate all retained consumers to the shared implementation.
 
 ### 01.4 Localization and UI foundation
 
@@ -42,6 +46,6 @@ Create a precise retired-feature/branding scanner, a privacy/secret check, and t
 
 ## Gate
 
-A clean clone builds the skeleton and runs local checks without hosted accounts. All retained inventory items have an implementation owner and test disposition. G1-G3/G6/G7 contain substantive contracts, not headings. Currency/date suites and localization checks pass. Dependency direction is enforced.
+A clean clone builds the Turborepo/Bun/Vite skeleton and runs Vitest and local checks without hosted accounts. All retained inventory items have an implementation owner and test disposition. G1-G3/G6-G8 contain substantive contracts, not headings. Currency/date suites, per-file pure-function coverage, negative gate controls, and localization checks pass. Dependency direction and task-cache invalidation are enforced. Local and CI command definitions agree. Record design review and actual foundation evidence for R36-R38; later adapter/native/hosted evidence remains pending until its owning phases run.
 
 Next: phases 02 and 03 in their dependency order.
