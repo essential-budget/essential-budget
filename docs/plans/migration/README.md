@@ -1,6 +1,6 @@
 # Migration execution guide
 
-Status: planned. No implementation phase has started.
+Status: phase 00 in progress. Slice 00.1 is complete; slice 00.2 is next. No product acceptance gate has passed.
 
 This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R38, evidence G1-G8, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
 
@@ -16,23 +16,23 @@ The [engineering standards](../../architecture/STANDARDS.md) apply to every slic
 
 ## Plans and dependency order
 
-| Phase | Plan                                                                 | Requires                                                   | Status  |
-| ----- | -------------------------------------------------------------------- | ---------------------------------------------------------- | ------- |
-| 00    | [Feasibility and test harness](00-feasibility.md)                    | None                                                       | Planned |
-| 01    | [Foundation and contracts](01-foundation.md)                         | 00 initial proof                                           | Planned |
-| 02    | [Database, identity, and security](02-database-security.md)          | 01                                                         | Planned |
-| 03    | [Desktop runtime and adapters](03-desktop-adapters.md)               | 00, 01, 02 minimal schema                                  | Planned |
-| 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02, 03                                                     | Planned |
-| 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | Planned |
-| 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | Planned |
-| 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | Planned |
-| 08    | [Provider integrations](08-ai-integrations.md)                       | 01-04; settings shell in 06                                | Planned |
-| 09    | [Bank imports and matching](09-banking.md)                           | 04, 06                                                     | Planned |
-| 10    | [Receipts, shopping, and recipes](10-receipts-shopping.md)           | 05, 06, 08, 09 matching contract                           | Planned |
-| 11    | [Themes, icons, and fonts](11-themes-icons.md)                       | 05, 06, 08                                                 | Planned |
-| 12    | [Notifications and account lifecycle](12-notifications-lifecycle.md) | 04, 06, 07, 10                                             | Planned |
-| 13    | [Updates, packaging, and web hosting](13-distribution.md)            | 00 proofs, 03, 05, 07; all shipped features for final gate | Planned |
-| 14    | [Documentation and release readiness](14-public-release.md)          | All earlier phases                                         | Planned |
+| Phase | Plan                                                                 | Requires                                                   | Status      |
+| ----- | -------------------------------------------------------------------- | ---------------------------------------------------------- | ----------- |
+| 00    | [Feasibility and test harness](00-feasibility.md)                    | None                                                       | In progress |
+| 01    | [Foundation and contracts](01-foundation.md)                         | 00 initial proof                                           | Planned     |
+| 02    | [Database, identity, and security](02-database-security.md)          | 01                                                         | Planned     |
+| 03    | [Desktop runtime and adapters](03-desktop-adapters.md)               | 00, 01, 02 minimal schema                                  | Planned     |
+| 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02, 03                                                     | Planned     |
+| 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | Planned     |
+| 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | Planned     |
+| 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | Planned     |
+| 08    | [Provider integrations](08-ai-integrations.md)                       | 01-04; settings shell in 06                                | Planned     |
+| 09    | [Bank imports and matching](09-banking.md)                           | 04, 06                                                     | Planned     |
+| 10    | [Receipts, shopping, and recipes](10-receipts-shopping.md)           | 05, 06, 08, 09 matching contract                           | Planned     |
+| 11    | [Themes, icons, and fonts](11-themes-icons.md)                       | 05, 06, 08                                                 | Planned     |
+| 12    | [Notifications and account lifecycle](12-notifications-lifecycle.md) | 04, 06, 07, 10                                             | Planned     |
+| 13    | [Updates, packaging, and web hosting](13-distribution.md)            | 00 proofs, 03, 05, 07; all shipped features for final gate | Planned     |
+| 14    | [Documentation and release readiness](14-public-release.md)          | All earlier phases                                         | Planned     |
 
 Work in the numbered slices inside each plan. Phase 00 is a set of small proofs, not an attempt to implement the whole application. Hosted probes continue when the relevant feature exists; they do not replace local contract tests. Long observations such as the 10-day keep-alive experiment begin as early as useful.
 
@@ -56,6 +56,6 @@ The initial repository intentionally has no remote. Source publication can be a 
 
 ## Starting a new implementation session
 
-Read `AGENTS.md`, the engineering standards, this guide, the product contract, and the acceptance matrix. Start phase 00, slice 00.1. Inspect available tooling and approved inputs before choosing a concrete test approach. Do not run a monorepo build yet: application workspaces and build scripts have not been created.
+Read `AGENTS.md`, the engineering standards, this guide, the product contract, and the acceptance matrix. Resume at the checkpoint below. Do not run a monorepo application build yet: application workspaces and build scripts have not been created.
 
-Current checkpoint: planning bootstrap only; phase 00.1 is the next action. Hosted account availability and target-device access are not yet verified.
+Current checkpoint: [slice 00.1 environment and disposable database evidence](evidence/00.1-environment.md). Continue with slice 00.2's packaged native harness, database resources, and native coverage proof. Other desktop/mobile test systems and a scoped Management API token remain outstanding. The hosted profile is retrievable; service connectivity and permissions are not yet verified. Run `bun run verify` for the implemented feasibility scope; application builds and the full foundation gates do not exist yet.

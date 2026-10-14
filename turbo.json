@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": ["eslint.config.mjs", "tsconfig.json"],
+  "tasks": {
+    "lint": { "outputs": [] },
+    "type-check": { "outputs": [] },
+    "test:unit": { "outputs": [] },
+    "test:coverage": { "outputs": ["coverage/**"] },
+    "test:integration": { "cache": false }
+  }
+}

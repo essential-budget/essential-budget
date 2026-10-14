@@ -1,6 +1,6 @@
 # Engineering standards
 
-Status: required implementation contract. The repository is planning only; the automated gates below must be built and proven during foundation work. Their presence in this document is not evidence that they pass.
+Status: required implementation contract. Feasibility work has started; the complete automated gates below must be built and proven during foundation work. Their presence in this document is not evidence that they pass.
 
 Read this document before implementing or reviewing a change. It applies to new, migrated, and adapted code across every application, package, native component, and hosted function. The [product contract](../plans/migration/product-contract.md) defines product scope and the [execution guide](../plans/migration/README.md) defines phase order. Every phase inherits these standards.
 
