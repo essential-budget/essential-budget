@@ -60,7 +60,7 @@ Backups require consistency, integrity, verified recovery, and images as well as
 
 ## Verification and handoff
 
-Apply the standards' SOLID and pure-function design requirements. Run checks appropriate to the slice: formatting, lint, type checking, relevant unit/integration/e2e tests, and builds for runtime changes. Enforce the standards' per-file 100% pure-function unit-coverage gate, including unimported source and all four coverage metrics. Add tests for meaningful failure and security boundaries. Browser mocks do not replace packaged desktop or hosted-service evidence. Record coverage scope and actual results; unavailable enforcement remains pending.
+Apply the standards' SOLID and pure-function design requirements. Run checks appropriate to the slice: formatting, lint, type checking, relevant unit/integration/e2e tests, and builds for runtime changes. Enforce the standards' per-file 100% pure-function unit-coverage gate, including unimported source and all four language-appropriate metrics: statements/branches/functions/lines for TypeScript and LLVM regions/branches/functions/lines for Rust. Add tests for meaningful failure and security boundaries. Browser mocks do not replace packaged desktop or hosted-service evidence. Record coverage scope and actual results; unavailable enforcement remains pending.
 
 The frontend version must advance for shipped UI changes; never revert an automatic cache-busting bump as cleanup. Preserve mutation round-trip smoke tests in the local gate and release workflow.
 
