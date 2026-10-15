@@ -1,6 +1,6 @@
 # Migration execution guide
 
-Status: phase 00 in progress. Slice 00.1 is complete; slice 00.2 is next. No product acceptance gate has passed.
+Status: phase 00 in progress. Slices 00.1 and 00.2 are complete. Slice 00.3 provisioning is next. No product acceptance gate has passed.
 
 This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R38, evidence G1-G8, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
 
@@ -56,6 +56,8 @@ The initial repository intentionally has no remote. Source publication can be a 
 
 ## Starting a new implementation session
 
-Read `AGENTS.md`, the engineering standards, this guide, the product contract, and the acceptance matrix. Resume at the checkpoint below. Do not run a monorepo application build yet: application workspaces and build scripts have not been created.
+Read `AGENTS.md`, the engineering standards, this guide, the product contract, and the acceptance matrix. Resume at the checkpoint below. Application workspaces and production build scripts have not been created; the native build commands exercise a disposable test fixture.
 
-Current checkpoint: [slice 00.1 environment and disposable database evidence](evidence/00.1-environment.md). Continue with slice 00.2's packaged native harness, database resources, and native coverage proof. Other desktop/mobile test systems and a scoped Management API token remain outstanding. The hosted profile is retrievable; service connectivity and permissions are not yet verified. Run `bun run verify` for the implemented feasibility scope; application builds and the full foundation gates do not exist yet.
+Current checkpoint: [00.2 native completion](evidence/00.2-native-progress.md#resumption-checkpoint), following completed [00.1](evidence/00.1-environment.md). Mac arm64, Linux arm64/x64, and Windows x64 family scenarios pass in their recorded scopes. The final public Windows workflow and fresh Linux arm64 minimum-runtime replay passed with independently verified VM/disk/network cleanup; no controller or cloud proof remains active. The developer's fully disconnected Mac run passed on 2026-10-15; its receipt, native log, and current executable/scenario hashes were verified. Slice 00.2 is complete within its feasibility scope.
+
+Continue 00.3 on the conventional branch. The Management API token was absent at the latest check; secure local entry and scoped-token instructions have been supplied. Re-read the local handoff and check the credential store before hosted access. The supplied direct database route was unreachable, so database authentication/version remain unverified. The earlier Auth settings preflight returned signup enabled. No provisioning or 10-day experiment has started. Supported desktop devices, real installers/OS prompts, ordinary window-manager close, production ACLs, dependency/redistribution issues, and complete production source/CI gates retain their later owning-phase requirements. No product acceptance row is passed, and no remote or publication exists.

@@ -2,10 +2,45 @@
   "$schema": "https://turborepo.dev/schema.json",
   "globalDependencies": ["eslint.config.mjs", "tsconfig.json"],
   "tasks": {
-    "lint": { "outputs": [] },
-    "type-check": { "outputs": [] },
-    "test:unit": { "outputs": [] },
-    "test:coverage": { "outputs": ["coverage/**"] },
-    "test:integration": { "cache": false }
+    "lint": {
+      "outputs": []
+    },
+    "type-check": {
+      "outputs": []
+    },
+    "test:unit": {
+      "outputs": []
+    },
+    "test:coverage": {
+      "outputs": ["coverage/**"]
+    },
+    "test:integration": {
+      "cache": false
+    },
+    "build:probe": {
+      "cache": false,
+      "passThroughEnv": ["CARGO_HOME", "CARGO_BUILD_JOBS"]
+    },
+    "probe:native": {
+      "cache": false,
+      "passThroughEnv": [
+        "DISPLAY",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "XDG_RUNTIME_DIR",
+        "WAYLAND_DISPLAY"
+      ]
+    },
+    "probe:restricted-network": {
+      "cache": false
+    },
+    "probe:coverage": {
+      "cache": false
+    },
+    "probe:linux": {
+      "cache": false
+    },
+    "probe:offline-host": {
+      "cache": false
+    }
   }
 }

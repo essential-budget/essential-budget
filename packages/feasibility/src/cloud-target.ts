@@ -1,0 +1,59 @@
+import { z } from "zod";
+import { runTokenSchema } from "./disposable-target.js";
+
+export const cloudRunLabel = "essential-budget-native-run";
+export const cloudTargetSchema = z.strictObject({
+  id: z.string().regex(/^[1-9][0-9]{0,19}$/),
+  token: runTokenSchema,
+  project: z.string().regex(/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/),
+  zone: z.string().regex(/^[a-z]+-[a-z]+[0-9]-[a-z]$/),
+});
+export type CloudTarget = z.infer<typeof cloudTargetSchema>;
+
+const instanceSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  selfLink: z.string(),
+  labels: z.record(z.string(), z.string()),
+  deletionProtection: z.literal(false),
+  serviceAccounts: z.array(z.unknown()).length(0).optional(),
+  disks: z.tuple([
+    z.object({
+      boot: z.literal(true),
+      autoDelete: z.literal(true),
+      mode: z.literal("READ_WRITE"),
+      source: z.string(),
+    }),
+  ]),
+  networkInterfaces: z.tuple([z.object({ network: z.string() })]),
+  scheduling: z.object({
+    automaticRestart: z.literal(false),
+    instanceTerminationAction: z.literal("DELETE"),
+    maxRunDuration: z.object({ seconds: z.literal("7200") }),
+  }),
+});
+
+/** Refuse cleanup of anything except this run's isolated, bounded test VM. */
+export function assertDisposableCloudTarget(
+  observation: unknown,
+  expected: CloudTarget,
+): void {
+  const target = cloudTargetSchema.parse(expected);
+  const instance = instanceSchema.parse(observation);
+  const name = `eb-native-${target.token}`;
+  const project = `https://www.googleapis.com/compute/v1/projects/${target.project}`;
+  const zone = `${project}/zones/${target.zone}`;
+  if (
+    instance.id !== target.id ||
+    instance.name !== name ||
+    instance.selfLink !== `${zone}/instances/${name}` ||
+    instance.labels[cloudRunLabel] !== target.token ||
+    instance.disks[0].source !== `${zone}/disks/${name}` ||
+    instance.networkInterfaces[0].network !==
+      `${project}/global/networks/${name}`
+  ) {
+    throw new Error(
+      "Disposable cloud target identity mismatch; operation refused",
+    );
+  }
+}

@@ -8,7 +8,9 @@
     "type-check": "tsc --project tsconfig.json",
     "test:unit": "vitest run --config vitest.config.ts",
     "test:coverage": "vitest run --config vitest.config.ts --coverage",
-    "test:integration": "vitest run --config vitest.integration.config.ts"
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "verify:cloud-target": "bun cloud-guard.ts",
+    "verify:desktop-proof": "bun desktop-proof-guard.ts"
   },
   "dependencies": {
     "zod": "4.6.7"

@@ -16,8 +16,14 @@
     "type-check": "turbo run type-check",
     "test:unit": "turbo run test:unit",
     "test:coverage": "turbo run test:coverage",
-    "test:integration": "turbo run test:integration",
-    "verify": "bun run format:check && turbo run lint type-check test:coverage test:integration"
+    "test:integration": "turbo run test:integration --continue=always",
+    "verify": "bun run format:check && turbo run lint type-check test:coverage probe:coverage && bun run test:integration",
+    "build:probe": "turbo run build:probe",
+    "probe:native": "turbo run probe:native",
+    "probe:restricted-network": "turbo run probe:restricted-network",
+    "probe:coverage": "turbo run probe:coverage",
+    "probe:linux": "turbo run probe:linux",
+    "probe:offline-host": "turbo run probe:offline-host"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

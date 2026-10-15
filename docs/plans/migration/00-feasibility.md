@@ -1,6 +1,6 @@
 # Phase 00: Feasibility and executable test harness
 
-Status: In progress. Slice 00.1 complete; slice 00.2 next. Dependencies: none. See [environment and isolation evidence](evidence/00.1-environment.md). No phase gate has passed.
+Status: In progress. Slices 00.1 and 00.2 complete. Native family proofs pass on macOS arm64, Linux arm64/x64, and Windows x64, including fully disconnected Mac startup. Next: slice 00.3 provisioning proof. Dependencies: none. See [environment evidence](evidence/00.1-environment.md), [current native checkpoint](evidence/00.2-native-progress.md#resumption-checkpoint), [Linux evidence](evidence/00.2-linux-progress.md), and [Windows evidence](evidence/00.2-windows-progress.md#passing-complete-public-workflow). No phase gate has passed.
 
 Decisions: L1-L7, L19, L23, L26-L28, L31-L32, L35, L44-L48. Evidence: R1, R2, R26, R27, R37-R38; X1-X6, X8, X10-X15.
 

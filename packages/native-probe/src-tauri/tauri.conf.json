@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Essential Budget Native Probe",
+  "version": "0.0.0",
+  "identifier": "org.essentialbudget.nativeprobe",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "windows": [
+      { "title": "Native feasibility probe", "width": 640, "height": 400 }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "resources": { "resources/postgres/": "postgres/" },
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": false
+    }
+  }
+}
