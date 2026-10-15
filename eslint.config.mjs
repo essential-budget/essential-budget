@@ -6,6 +6,17 @@ export default tseslint.config(
   js.configs.recommended,
   tseslint.configs.recommended,
   {
+    files: ["packages/feasibility/probes/authenticated-function.js"],
+    languageOptions: {
+      globals: {
+        Deno: "readonly",
+        Response: "readonly",
+        fetch: "readonly",
+        AbortSignal: "readonly",
+      },
+    },
+  },
+  {
     files: ["**/*.ts"],
     rules: {
       "@typescript-eslint/no-explicit-any": "error",

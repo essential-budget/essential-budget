@@ -1,6 +1,6 @@
 # Migration execution guide
 
-Status: phase 00 in progress. Slices 00.1 and 00.2 are complete. Slice 00.3 provisioning is next. No product acceptance gate has passed.
+Status: phase 00 in progress. Slices 00.1, 00.2, and 00.3 are complete. Slice 00.4 backup/browser feasibility is next. No product acceptance gate has passed.
 
 This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R38, evidence G1-G8, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
 
@@ -58,6 +58,8 @@ The initial repository intentionally has no remote. Source publication can be a 
 
 Read `AGENTS.md`, the engineering standards, this guide, the product contract, and the acceptance matrix. Resume at the checkpoint below. Application workspaces and production build scripts have not been created; the native build commands exercise a disposable test fixture.
 
-Current checkpoint: [00.2 native completion](evidence/00.2-native-progress.md#resumption-checkpoint), following completed [00.1](evidence/00.1-environment.md). Mac arm64, Linux arm64/x64, and Windows x64 family scenarios pass in their recorded scopes. The final public Windows workflow and fresh Linux arm64 minimum-runtime replay passed with independently verified VM/disk/network cleanup; no controller or cloud proof remains active. The developer's fully disconnected Mac run passed on 2026-10-15; its receipt, native log, and current executable/scenario hashes were verified. Slice 00.2 is complete within its feasibility scope.
+Current checkpoint: [00.3 hosted provisioning](evidence/00.3-hosted-preflight.md#current-checkpoint) on `feature/provisioning-feasibility`, following completed [00.1](evidence/00.1-environment.md) and [00.2](evidence/00.2-native-progress.md#resumption-checkpoint). Native slice 00.2 is committed as `b8f0d7a`; all native test cloud resources were verified removed. No native controller remains active.
 
-Continue 00.3 on the conventional branch. The Management API token was absent at the latest check; secure local entry and scoped-token instructions have been supplied. Re-read the local handoff and check the credential store before hosted access. The supplied direct database route was unreachable, so database authentication/version remain unverified. The earlier Auth settings preflight returned signup enabled. No provisioning or 10-day experiment has started. Supported desktop devices, real installers/OS prompts, ordinary window-manager close, production ACLs, dependency/redistribution issues, and complete production source/CI gates retain their later owning-phase requirements. No product acceptance row is passed, and no remote or publication exists.
+Slice 00.3 passed its complete hosted scenario, including valid restricted-token denial, with exit zero. All eleven temporary projects were independently confirmed absent and the controller exited. Local verification passes 135 unit cases, all five pure TypeScript files at 100% across four metrics, native coverage and rejection controls, and 11 integration cases. D051 and D054 retain the earlier operational uncertainty for phase 07. The developer prohibits upgrading from the free Supabase account.
+
+Next: start slice 00.4 with streamed age/CLI recovery and native full/incremental verification. Hosted resource measurements and real iPhone/iPad/Android download tests remain required. Android hardware is available; Apple device access needs resolution. No 10-day observation or phase 01 implementation has started.

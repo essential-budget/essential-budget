@@ -279,3 +279,45 @@ Found 2026-10-15 UTC while observing the fresh interactive build. A bounded read
 The public collector now reads raw bytes with explicit read/write sharing and transports base64 in ASCII JSON, independently of proof-result validation. The exact public collector script passed a guarded real Windows control with bytes 0, 128, 255, 195, 161, and 10; an empty file; and an open writer. Both decoded results matched exactly. A bounded read-only final collector is watching the active test with this corrected public script. The already-running original cloud process predates this collection correction; its result and the corrected collector result must remain distinct. Full native/final-collection results remain pending.
 
 Resolution verified 2026-10-15 UTC: The original controller subsequently reproduced the UTF-8 decoding failure after its native task passed; that original command remains failed. The corrected collector separately preserved the same native result. The final fresh public run from indexed tree a9169a27769812a98d4776f970863cb3e6da22e1 completed byte-preserving collection, strict VM/source-bound result validation, and cleanup with outer exit zero. Real Windows controls also preserve invalid UTF-8 bytes and an empty file while a writer remains open. Raw logs are private; no lossy decoding determines success. See [final Windows replay](../plans/migration/evidence/00.2-windows-progress.md#passing-complete-public-workflow).
+
+## D048: migration idempotency key does not suppress repeated SQL execution
+
+Found 2026-10-15 during the first live 00.3 provisioning run. A deliberately failing migration returned HTTP 400 and its table creation rolled back. A corrected migration with the same Idempotency-Key returned HTTP 200. Repeating that non-idempotent SQL with the same key returned HTTP 400, contrary to the probe's expectation of replay suppression. The documented header guarantees migration tracking only once, not exactly-once SQL execution. The initial proof failed; safe retry/reconciliation and live regression evidence remain pending.
+
+Resolved 2026-10-15: the proof now treats the key as a migration-history deduplication key, checks the actual duplicate-object response on repeated SQL, and reconciles exactly one row and history entry. Fresh hosted attempts 2, 4, and 6 passed these assertions. The same rollback/retry scenario passed against real disposable PostgreSQL in the local Management API fixture. Production provisioning must still implement the documented safe-retry contract.
+
+## D049: deleted project read returns forbidden instead of not found
+
+Found 2026-10-15 during the same live run. The positively identified disposable project deletion returned HTTP 200, but the following project read returned HTTP 403 instead of the probe's expected 404. The cleanup receipt therefore remained unverified. A forbidden response alone cannot establish absence. Verify against a complete authorized organization project list and retain identity checks before deletion; authoritative absence and regression evidence remain pending.
+
+Resolved 2026-10-15: deletion now requires a fresh disposable-identity observation, followed by an authorized complete organization listing. The covered absence guard rejects partial pagination, inconsistent counts, duplicate references, malformed responses, and a still-present target. Fresh hosted cleanup and independent listing audits passed for all six completed projects. The shared local contract also passed this cleanup path; HTTP 403 alone is never accepted as absence.
+
+## D053: full local contract test exceeded its timeout during host sleep
+
+Found 2026-10-15 in the root verification run. The Management API contract test timed out despite its earlier targeted pass; total integration duration was 905.77 seconds. OS power events independently record host sleep at 17:57 UTC and wake at 18:12 UTC, overlapping the stalled test. The original failed root result remains recorded. Re-run the complete affected suite while awake, without increasing or disabling deadlines; confirm fixture cleanup and retain the sleep diagnosis with the regression result.
+
+Resolved 2026-10-15: OS sleep/wake evidence explains the elapsed timeout. With the host awake, the complete affected integration suite passed all 11 tests in 8.19 seconds with unchanged deadlines. The disposable test container was removed; the failed earlier root run remains in verification history.
+
+## D052: service health request returns HTTP 400
+
+Found 2026-10-15 during the fifth live 00.3 run. The new per-service health request used the documented comma-separated services and timeout_ms query parameters but repeatedly returned HTTP 400. The run was interrupted and guarded deletion plus complete-list absence verification succeeded. The runner now fails immediately on nonretryable 400/401/403 responses and records only recognized validation-field labels. The exact rejected field and a valid live request remain to be established; no service readiness result is claimed.
+
+Resolved 2026-10-15: hosted attempt 8 isolated the optional timeout_ms field. The comma-separated services request without it returned 200; both comma-separated and repeated-service requests with timeout_ms=10000 returned 400 with a timeout_ms validation field. The probe omits that optional field, retains its own 30-second HTTP timeout and finite poll count, and validates all four service states. The observed rejection differs from the fetched OpenAPI range and remains documented as API contract drift. The local substitute preserves this observed behavior.
+
+## D050: hosted Realtime channel proof fails after owner bootstrap
+
+Found 2026-10-15 during the second live 00.3 run. Private-only configuration readback, owner creation/sign-in, owner RLS readback, and the Realtime authorization policy migration succeeded. The WebSocket fixture exited nonzero before reporting a passed channel, so private-owner admission, public-channel rejection, and anonymous rejection remain unverified. The project was deleted and absence independently confirmed. The original runner emitted only a generic failure; safe connection/join-stage diagnostics are being added without logging credentials or raw service messages. The overall proof must still fail until the actual channel scenarios pass.
+
+Resolved 2026-10-15: attempt 8 observed zero service-owned message partitions and an actual MissingPartition join error. Without modifying internal tables, a five-second bounded retry passed private-owner admission, public-owner rejection with PrivateOnly, and anonymous rejection with Unauthorized. The pure reply classifier now validates the exact reply reference/topic and leading code; outages and unfamiliar errors cannot satisfy denial assertions. All five pure files pass all four coverage metrics. Fresh all-scenario completion still depends on the separate restricted credential and lifecycle evidence.
+
+## D055: immediate post-deletion absence verification failed
+
+Found 2026-10-15 during cleanup of hosted attempt 7. Deletion returned HTTP 200, but the subsequent authorized organization listing failed the strict absence guard. The runner correctly did not report cleanup complete. The original diagnostic recorded exit status and output hashes without a safe classification of the listing rejection. Independent absence verification is required before another project is created. Record a bounded reconciliation policy and safe structural diagnostics without treating forbidden or partial responses as absence.
+
+Resolved 2026-10-15: attempt 8 reproduced the actual eventual-consistency boundary. After DELETE 200, two listings still contained the disposable reference with two rows but count=1. A third omitted the target but had one row and count=2; neither was accepted. The fourth listing was consistent and passed the unchanged absence guard. Bounded read-only reconciliation now handles this transition, and the local contract test proves delayed absence without reissuing deletion. Scenario and cleanup errors are recorded separately. Independent provider-list auditing remains an additional check.
+
+## D056: signup rejection proof checked status without its semantic error code
+
+Found 2026-10-15 during the 00.3 source review. Signup-disabled configuration readback and HTTP 422 passed, but the HTTP assertion alone could also accept unrelated validation failures. The probe now additionally requires error_code=signup_disabled as defined by the official Auth implementation. A fresh hosted replay of this stronger assertion remains pending; earlier status-only evidence is retained with its limitation.
+
+Resolved 2026-10-15: fresh hosted attempt 10 returned HTTP 422 with error_code=signup_disabled and passed the stronger semantic assertion. Other HTTP 422 validation failures no longer satisfy this scenario.
