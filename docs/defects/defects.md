@@ -1,5 +1,13 @@
 # Open defects
 
+## D105: reference schema assumes UUID generation unavailable on the target major
+
+Found 2026-10-16 during slice 01.2 effective-schema inspection. Two fresh PostgreSQL 17 replays stop after migration ordinal 27: the next migration calls `uuidv7()` and then tries an unavailable `pg_uuidv7` extension. Both disposable targets were removed with ownership checks. This is an observed reference/target compatibility gap, not a passing schema replay or authorization to add an extension. The shared product major remains PostgreSQL 17 with `pg_trgm` only. Phase 02.1 must provide and test the approved SQL UUIDv7 behavior, or explicitly justify a different supported core UUID policy under the contract. Reference introspection on its expected major is separate evidence.
+
+## D106: reference money boundaries do not enforce the new currency contract
+
+Found 2026-10-16 during slice 01.2 read-only schema/utility review. Budget creation/update schemas accept only USD despite the retained currency utilities supporting other precision counts. Several transaction/history shapes accept arbitrary numbers. A synthetic invocation accepts a transaction amount of 0.25 minor units, rejects a JPY budget, and converts a decimal amount to the unsafe integer 9,007,199,254,740,992. The account integer schema correctly rejects that unsafe integer, so no account-schema bypass is claimed. Currency conversion lacks a final safe-integer check; these are boundary results, not proof of persistence through every database path. Preserve the useful conversion responsibilities while implementing currency selection, strict integer bounds, aggregate overflow refusal and exact-decimal input tests in 01.3, 02 and 09. Do not preserve USD-only validation or unsafe acceptance as feature parity.
+
 ## D098: Stylelint dependency includes an unpatched denial-of-service advisory
 
 Found 2026-10-16 during slice 01.1 dependency review. `bun audit` reports high-severity [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm), affecting `braces` through 3.0.3 via Stylelint, globby, fast-glob and micromatch. The official advisory and registry currently offer no patched release. The suggested override to 3.0.3 would still be affected and was removed. No advisory suppression or passing audit is claimed. Current use is development tooling with reviewed repository globs; financial data and runtime user input do not reach this tool. Recheck before dependency updates and phase 14 publication, and retain the required Stylelint baseline pending a compatible fix.
@@ -46,7 +54,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D105.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D107.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

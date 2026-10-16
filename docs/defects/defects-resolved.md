@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D109: new CSV inventories fail the staged whitespace check
+
+Found 2026-10-16 during slice 01.2 final staging. The five new CSV manifests used the standard CSV writer's CRLF terminators. Prettier does not format CSV, and the earlier unstaged diff check did not include untracked files. The staged check correctly rejected the carriage returns as trailing whitespace; this was not a passing final whitespace gate.
+
+Resolved 2026-10-16: normalize the five manifests to LF, make the private writers request LF, and make inventory verification reject carriage returns. Restage all documentation and rerun the cached whitespace check, manifest/hash/privacy/link reconciliation and formatting gate. Row contents, classifications and input digests are unchanged.
+
+## D107: reference-schema inspection omits the migration runner's ledger
+
+Found 2026-10-16 during slice 01.2. The first PostgreSQL 18 inspection applied 142 migration inputs before a later input referenced the missing `migrations` relation. The private harness had created roles and a disposable identity guard but had omitted the ledger that the reference migration runner creates before replay. This is an inspection setup defect, not a product-schema migration failure. The target was removed with ownership verification.
+
+Resolved 2026-10-16: the inspection creates the same ledger shape and inserts each applied migration name inside its transaction using a bound psql variable. Two subsequent fresh replays apply all 154 inputs, collect effective catalog metadata, verify zero users/budgets and exit successfully after guarded removal. Independent inspection-label absence is verified. This resolves discovery setup only; D105 still prevents treating the reference as a PostgreSQL 17 baseline.
+
+## D108: execution guide describes the completed workspace as absent
+
+Found 2026-10-16 during slice 01.2 handoff review. The execution guide's resumption paragraph still said application workspaces and production build scripts had not been created, contradicting the completed 01.1 shell/gate evidence and current repository.
+
+Resolved 2026-10-16: the current resumption guidance acknowledges the implemented shell/workspaces and distinguishes them from pending product adapters/features. Historical feasibility results retain their original scope. The phase/checkpoint now points to 01.3 after the verified inventory slice.
+
 ## D104: workspace import analysis omits private type and indirect imports
 
 Found 2026-10-16 during slice 01.1 final review. The initial AST visitor checked static value imports/re-exports and literal calls but did not inspect TypeScript import types or reject nonliteral dynamic module paths. These forms could bypass the declared public-package boundary.

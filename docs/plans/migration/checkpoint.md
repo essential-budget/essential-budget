@@ -6,17 +6,30 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 01, slice 01.1 is complete on `feature/workspace-foundation`.
-The next implementation task is slice 01.2, retained behavior and schema
-inventory.** Slices 00.1–00.4 are complete at `2925df3`; the reviewed 00.5
-capability work and observation deferral are committed at `6c1904c`. Phase 00
-retains its explicit deferred scopes, and phase 01 remains In progress.
-No product acceptance row is Passed.
+**Phase 01, slice 01.2 is complete on `feature/behavior-schema-contracts`.
+The next implementation task is slice 01.3, core utilities and type contracts.**
+The completed workspace/gates are committed at `d43a0a1`; slices 00.1–00.4
+are complete at `2925df3`, and 00.5 capability work/observation deferral at
+`6c1904c`. Phase 00 retains its explicitly deferred scopes. Phase 01 remains
+In progress; no product acceptance row is Passed.
 
-The approved reference and migration context were supplied and inspected
-read-only. Provider, font and external-capability behavior is reconciled in
-new contracts. Full feature/schema inventory remains next; never copy private
-reference documentation, identifiers or history into this repository.
+[01.2 evidence](evidence/01.2-behavior-schema.md) records the inspected input,
+failed attempts, scoped results and private receipt locations. G1–G3/G6–G8 now
+contain substantive contracts and implementation/test dispositions. The
+[behavior inventory](../../contracts/behavior-inventory.md) maps 49 feature
+areas, 355 schema objects, 347 route declarations, 1,152 test files, 89 wrapper
+calls and 172 utility exports/public methods. Reference source was read-only;
+private paths, documentation/history, customer data and credentials are absent
+from tracked artifacts.
+
+Two PostgreSQL 17 replays failed at the UUIDv7 dependency (D105). Two corrected
+PostgreSQL 18 reference inspections applied all 154 migrations and verified
+zero users/budgets; guarded cleanup and final absence passed. PostgreSQL 18
+was only an inspection environment. The product remains on PostgreSQL 17 with
+the approved shared extension/UUID policy. D106 records USD-only budget and
+unsafe money boundaries to correct in 01.3/02/09. D107–D109 preserve corrected
+inspection-ledger, stale-handoff and CSV line-ending findings. No hosted resource or credential
+was used and no long observation was restarted.
 
 [01.1 evidence](evidence/01.1-workspace-gates.md) records the reviewed source
 receipt, failed attempts, actual commands and limitations. Current results:
@@ -73,23 +86,27 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-Continue with [phase 01, slice 01.2](01-foundation.md#012-inventory-retained-behavior-and-schema):
+Continue with [phase 01, slice 01.3](01-foundation.md#013-core-utilities-and-type-contracts):
 
-1. Read the standards and existing G1–G8 contracts. Inspect the approved
-   reference read-only to enumerate retained features, screens, schema
-   objects, API/event/storage shapes, platform-wrapper calls and relevant
-   regression tests. Its location was supplied outside this repository.
-2. Record keep/adapt/replace/exclude dispositions and implementation/test
-   owners, including every retired-feature dependency edge. Extend G8 with
-   actual utility/public-export paths as they become implemented; no shared
-   money/date/modal/mutation API has been ported yet.
-3. Inspect the effective schema in a positively identified isolated database
-   built from approved inputs. Normalize constraints, ownership, cascades,
-   schedules, date conventions and financial invariants into new-product
-   contracts. Generated types alone are not schema authority.
-4. Keep documented failures and unavailable checks explicit. Run applicable
-   gates, review privacy and the complete diff, update evidence and checkpoint,
-   and commit the verified slice using the project-neutral identity.
+1. Read the standards, G1/G2/G6 and the G8 utility manifest. Inspect only the
+   relevant approved reference code read-only as needed; its location was
+   supplied outside the repository. Do not copy its documents or history.
+2. Implement shared NumberUtils/DateUtils responsibilities and inferred Zod
+   primitives in `packages/core`, with explicit locale/timezone/time inputs.
+   Enforce safe integer minor units, supported currencies, exact decimal
+   conversion and aggregate overflow refusal. Use D106 as a regression seed.
+3. Port schedule/occurrence calculations and meaningful characterization
+   cases, including end-of-month, leap/DST, stable positions, transfers,
+   partial/resolved amounts and immutable inputs. Preserve the approved
+   libraries and update public exports/source classification as code arrives.
+4. Run property cases for every runtime-supported currency plus targeted
+   zero/two/three-decimal examples. Enforce unit-only per-file 100% coverage
+   across all four metrics, including unimported source. Run relevant lint,
+   types, integration and build checks; preserve any frontend version bump.
+5. Review correctness/security/coverage/privacy, update scenario mappings,
+   evidence, defects and this checkpoint, and commit the verified slice using
+   the project-neutral identity. D105 belongs to phase 02.1, not a reason to
+   change the major or introduce an unapproved extension now.
 
 No ten-day observation is needed to proceed. D093 restricts later production
 bank integration, not workspace/schema inventory. Use the restored spare

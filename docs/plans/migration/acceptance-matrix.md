@@ -10,7 +10,7 @@ Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by 
 | R2  | Every supported packaged desktop target starts offline, reaches onboarding, configures recovery, saves a budget, and retains it after relaunch.                                                                                             | 03, 13                      | Planned     |
 | R3  | All application tables have the correct policies/grants; unauthenticated and nonmember callers cannot access protected data; each resource's full role matrix passes.                                                                       | 02                          | Planned     |
 | R4  | Every mutation enforces authorization atomically, including revocation races and direct-call attempts to bypass RPC invariants.                                                                                                             | 02, 04                      | Planned     |
-| R5  | Money columns and schemas use safe integer minor units; shared conversion boundaries and currency-specific fixtures pass.                                                                                                                   | 01, 02, 09                  | Planned     |
+| R5  | Money columns and schemas use safe integer minor units; shared conversion boundaries and currency-specific fixtures pass.                                                                                                                   | 01, 02, 09                  | In progress |
 | R6  | Two-session stale edits produce typed conflicts with current data, never silent overwrites.                                                                                                                                                 | 04                          | Planned     |
 | R7  | Every retained event type updates another authorized session within the normal three-second delivery target; missed events converge within a documented recovery bound.                                                                     | 04                          | Planned     |
 | R8  | Forged/private/public topic access, removed membership, token expiry, and payload-field checks enforce the realtime policy on local and hosted systems.                                                                                     | 02, 04, 07                  | Planned     |
@@ -21,11 +21,11 @@ Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by 
 | R13 | Shared-budget actions use only the acting person's provider key; an owner key never supplies missing member credentials.                                                                                                                    | 08                          | Planned     |
 | R14 | CSV/OFX/QFX import handles at least three formats per type, mapping, duplicate re-imports, legitimate identical transactions, and currency rejection.                                                                                       | 09                          | Planned     |
 | R15 | SimpleFIN claim/link/sync, schedules, limits, error handling, secret isolation, matching, and Resolve pass fixtures and available live verification.                                                                                        | 09                          | Planned     |
-| R16 | Every retained feature has behavioral coverage on each applicable adapter, documented test disposition, and no silent loss of capabilities.                                                                                                 | 01, 06-12                   | Planned     |
+| R16 | Every retained feature has behavioral coverage on each applicable adapter, documented test disposition, and no silent loss of capabilities.                                                                                                 | 01, 06-12                   | In progress |
 | R17 | All retained features are available without commercial gates or usage-credit state.                                                                                                                                                         | 01, 06-12, 14               | Planned     |
 | R18 | Skipping the optional sample leaves zero budgets; selecting it creates one localized sample after local recovery setup.                                                                                                                     | 06                          | Planned     |
 | R19 | Reviewed repository-wide checks find no retired branding, obsolete product machinery, private identifiers, or development provenance; necessary third-party identifiers have narrow documented exceptions.                                  | 01, 14                      | Planned     |
-| R20 | Architecture, platform/security/realtime contracts, provider/bank setup, platform setup, and every retained feature are documented and exercised.                                                                                           | All, 14                     | Planned     |
+| R20 | Architecture, platform/security/realtime contracts, provider/bank setup, platform setup, and every retained feature are documented and exercised.                                                                                           | All, 14                     | In progress |
 | R21 | Every AI entry point uses the shared disabled-state UI, shows the actual reason, opens settings, and re-enables without reload.                                                                                                             | 08, 10, 11                  | Planned     |
 | R22 | Random database/app termination cannot lose acknowledged writes or leave partial transactions; run the specified 100-cycle stress tests.                                                                                                    | 03, 04                      | Planned     |
 | R23 | Physical restore points and portable round trips reproduce logical data and image bytes, with explicit identity mapping, immutable images, and table coverage.                                                                              | 05                          | Planned     |
@@ -92,6 +92,17 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+[Completed slice 01.2](evidence/01.2-behavior-schema.md) establishes substantive
+G1–G3/G6–G8 inventories/contracts: retained features/screens/storage, 355 schema
+objects, 347 route operations, 1,152 test-file dispositions, 89 wrapper calls
+and 172 utility exports/public methods. Two corrected PostgreSQL 18 reference
+replays apply all 154 migrations, with empty financial data and guarded cleanup.
+PostgreSQL 17 fails at the reference UUID dependency (D105); unsafe/currency
+boundaries remain D106. R5/R16/R20 are In progress from contracts and identified
+implementation obligations, not passing feature tests. Actual target schema,
+utilities, adapters, localization and feature verification remain pending.
+No product row is Passed and no hosted capacity was used.
+
 [Completed slice 01.1](evidence/01.1-workspace-gates.md) establishes the shared
 web/desktop workspace, core/platform boundaries, source classification,
 per-file coverage and matching local/CI command definitions. The full local
@@ -104,7 +115,7 @@ and executes all four builds without cache hits or hosted credentials. G8 and
 R26/R36–R38 remain In progress: retained behavior/utilities, localization,
 actual mutation smoke, hosted CI and the new application's full native matrix
 are not yet verified. D098 retains the unpatched tooling advisory; D100 retains
-the bundle warning. The next implementation slice is 01.2. No observation was
+the bundle warning. The next implementation slice is 01.3, following the inventory above. No observation was
 restarted and no product acceptance row is newly passed.
 
 [Slice 00.5](evidence/00.5-external-capabilities.md) establishes initial

@@ -1,6 +1,6 @@
 # Phase 01: Foundation and behavioral contracts
 
-Status: In progress. Slice 01.1 is complete with local workspace/gate evidence; 01.2 is next. Phase 00's initial harness/platform prerequisites are established. Deferred keep-alive observations do not block this phase.
+Status: In progress. Slices 01.1 and 01.2 are complete with local workspace/gate and effective-schema/inventory evidence; 01.3 is next. Phase 00's initial harness/platform prerequisites are established. Deferred keep-alive observations do not block this phase.
 
 Decisions: L6-L7, L9, L16, L21-L22, L24, L29-L30, L33, L36, L40, L43, L46. Evidence: G1-G8; R5, R16-R20, R26, R28, R32, R36-R38; X7.
 
@@ -21,6 +21,8 @@ Set up the standards' local validation commands and matching CI tasks. Configure
 Establish G8 and the per-file 100% pure-function unit-coverage gate for statements, branches, functions, and lines. Include unimported sources and classify pure code throughout the repository. Prove that an unimported pure module, an uncovered branch, and an unclassified new source file each fail the gate. Separate unit coverage from component/integration/e2e evidence. Publish actual reports and inventory checks through the same local/CI commands; do not mark the gate complete from empty globs or a placeholder test suite.
 
 ### 01.2 Inventory retained behavior and schema
+
+Completed 2026-10-16 for the inspected input and inventory scope. See [executed evidence, failed attempts and limits](evidence/01.2-behavior-schema.md), [behavior/test dispositions](../../contracts/behavior-inventory.md) and [effective schema](../../contracts/schema-inventory.md). PostgreSQL 18 was used only to inspect the reference; D105 remains a target PostgreSQL 17 implementation requirement. D106 prevents preserving unsafe or USD-only money boundaries. G1–G3/G6–G8 have substantive contracts; their executable feature/adapter acceptance remains pending.
 
 Establish G1-G3 and G6-G8 before consumers are implemented. Enumerate each retained feature, table, function, trigger, API shape, event type, storage object, screen, and relevant existing test. G8 records technology dispositions, actual shared utility exports/paths, source ownership and pure/effectful classification, coverage scope, and test-layer ownership. Classify keep, adapt, replace, or exclude with reasons. Record behavioral defects separately so preservation does not include known incorrect behavior.
 
