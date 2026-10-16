@@ -1,6 +1,6 @@
 # Migration execution guide
 
-Status: phase 00 in progress. Slices 00.1, 00.2, and 00.3 are complete. Slice 00.4 backup/browser feasibility is next. No product acceptance gate has passed.
+Status: phase 00 in progress. Slices 00.1–00.4 are complete. Slice 00.4 has passing current-source local and physical-device recovery proofs, independent archive integrity and audited cleanup. Slice 00.5 is next; the 10-day observations and phase 01 have not started. No phase or product acceptance gate has passed. See the [session checkpoint](checkpoint.md).
 
 This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R38, evidence G1-G8, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
 
@@ -56,10 +56,17 @@ The initial repository intentionally has no remote. Source publication can be a 
 
 ## Starting a new implementation session
 
+Start with the concise [session checkpoint](checkpoint.md), then consult the
+linked evidence for detailed measurements and prior failures.
+
 Read `AGENTS.md`, the engineering standards, this guide, the product contract, and the acceptance matrix. Resume at the checkpoint below. Application workspaces and production build scripts have not been created; the native build commands exercise a disposable test fixture.
 
-Current checkpoint: [00.3 hosted provisioning](evidence/00.3-hosted-preflight.md#current-checkpoint) on `feature/provisioning-feasibility`, following completed [00.1](evidence/00.1-environment.md) and [00.2](evidence/00.2-native-progress.md#resumption-checkpoint). Native slice 00.2 is committed as `b8f0d7a`; all native test cloud resources were verified removed. No native controller remains active.
+Completed slice checkpoint: [00.4 recovery feasibility](evidence/00.4-recovery-progress.md#required-remaining-work-and-resumption-checkpoint) on `feature/recovery-feasibility`, based on completed [00.3](evidence/00.3-hosted-preflight.md#current-checkpoint) at `a11532a`. Earlier [00.1](evidence/00.1-environment.md) and [00.2](evidence/00.2-native-progress.md#resumption-checkpoint) remain completed. Native slice 00.2 is committed as `b8f0d7a`; all native test cloud resources were verified removed. At the completion of 00.2, no native controller remained active. The completed 00.4 proof and next 00.5 action are recorded below; no cloud controller remains active.
 
 Slice 00.3 passed its complete hosted scenario, including valid restricted-token denial, with exit zero. All eleven temporary projects were independently confirmed absent and the controller exited. Local verification passes 135 unit cases, all five pure TypeScript files at 100% across four metrics, native coverage and rejection controls, and 11 integration cases. D051 and D054 retain the earlier operational uncertainty for phase 07. The developer prohibits upgrading from the free Supabase account.
 
-Next: start slice 00.4 with streamed age/CLI recovery and native full/incremental verification. Hosted resource measurements and real iPhone/iPad/Android download tests remain required. Android hardware is available; Apple device access needs resolution. No 10-day observation or phase 01 implementation has started.
+Completed slice 00.4 has passing age/CLI interoperability, desktop Worker/archive tests, native physical recovery on macOS and both Linux architectures, and complete Windows package/native/repeated-recovery evidence. Fresh Linux and Windows repetitions pass the approved non-WAL under-5% metric while retaining and verifying all required WAL files and reporting both ratios. D057 and D066-D068 are resolved for their recorded scopes. Nine hosted runtime measurements support an initial 4 MiB processing-part bound; peak/concurrent resource use and production upload/export work remain later-phase measurements.
+
+The final current-source physical Android regression passes all six cases. The same signed readback package passes archive download, generation/save-prompt cancellation, physical storage refusal, staging cleanup, release and retry on both iPhone and iPad. Both saved 1,000,244,893-byte Apple archives independently pass cloud SHA-256, ZIP CRC and age-header verification. All device reservations are terminal, all verifier/Android host resources and Apple buckets are independently absent. D092 is resolved; D090 retains the unexplained earlier pressure variation without converting failed attempts into passes. No mid-copy Apple cancellation, current-iPadOS release coverage or physical low-memory termination is claimed.
+
+The physical Safari fixture is public source; signing context, raw logs, cloud identifiers and synthetic archives remain private. Free Personal Team signing works without paid enrollment. Product delivery stays PWA-only on phones/tablets, and users need no mobile store account. Large archive verification and build workloads use cloud hosts. No 10-day observation or phase 01 implementation has started. Preserve all failed attempts and the precise next action in the linked slice checkpoint.

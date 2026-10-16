@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $project = Join-Path $PSScriptRoot 'src-tauri'
 $expected = @(Get-Content (Join-Path $PSScriptRoot 'postgres.windows.files'))
-if ($expected.Count -ne 50) { throw 'Unexpected Windows native resource inventory.' }
+if ($expected.Count -ne 51) { throw 'Unexpected Windows native resource inventory.' }
 $manifestTool = Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/mt.exe' | Sort-Object FullName -Descending | Select-Object -First 1
 if (-not $manifestTool) { throw 'The SDK manifest tool is unavailable.' }
 $systemLibraries = @('ADVAPI32.dll', 'CRYPT32.dll', 'KERNEL32.dll', 'MSVCP140.dll', 'SHELL32.dll',
@@ -32,7 +32,7 @@ foreach ($mode in @('debug', 'release')) {
         if ($LASTEXITCODE -ne 0) { throw 'Packaged database resources differ from pinned prepared bytes.' }
         $files = @(Get-ChildItem "$resources/bin", "$resources/lib" -Recurse -File)
         $names = @($files | ForEach-Object { $_.FullName.Substring($resources.Length + 1).Replace('\', '/') })
-        if ($files.Count -ne 50 -or (Compare-Object $expected $names)) { throw 'Windows resource inventory mismatch.' }
+        if ($files.Count -ne 51 -or (Compare-Object $expected $names)) { throw 'Windows resource inventory mismatch.' }
         $bundled = @($files | Where-Object DirectoryName -eq "$resources\bin" | ForEach-Object Name)
         foreach ($file in $files) {
             if ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Native resources must not be symlinks.' }

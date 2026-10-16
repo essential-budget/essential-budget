@@ -1,5 +1,31 @@
 # Open defects
 
+## D091: existing local commit metadata requires publication privacy review
+
+Found 2026-10-16 during final slice 00.4 privacy review. Earlier local commits use author/committer metadata containing a developer-identifying account label and retired-product email domain. No values are reproduced here. The same configured identity would affect new commits unless explicitly overridden. New commits must use a project-neutral identity under the repository privacy contract. Existing history remains untouched because history rewriting is prohibited. Resolve historical publication treatment with the developer before the phase 14 source-publication gate; no remote or publication exists, and this does not require interrupting authorized local implementation.
+
+## D090: Apple pressure setup can permit a complete near-1 GB archive
+
+Found 2026-10-16 during the readiness-enabled physical iPhone pressure replay. The 631.449-second case reaches the strict refusal assertion with Safari reporting `ready`, a Save link and 1,000,244,893 archive bytes. Native release then passes, measuring 2,308,968,448 free bytes before release and 41,406,156,800 afterward, with owned-directory absence. The original reservation receipt is outside the retained final system-log segment, so its exact capacity/allocation values cannot be reconstructed from that segment. Earlier mandatory native allocation assertions completed; their bounds are not exact measurements. The bucket is independently absent. The cause of the later available space is unproved.
+
+The next disposable iPhone setup uses the 192 MiB target already demonstrated on iPad. The same real-block measurements, browser refusal/no Save, empty staging, native release and 128 MiB retry remain required. Refusal failures now include the complete reservation and Safari hierarchy directly in JUnit, and successful final output repeats reservation/release receipts. This changes the test precondition and diagnostic retention, not product limits or browser quota behavior.
+
+The tighter iPhone replay subsequently passes the complete scenario in 504.260 seconds, resolving D087's native delivery/recovery scope. Its initial capacity is 43,915,546,624 bytes, allocation 43,839,897,600 bytes, remaining capacity 200,757,248 bytes and released capacity 44,057,210,880 bytes. The exact final iPad regression still fails refusal in 623.569 seconds: allocation 45,563,236,352 bytes, initial capacity 45,721,821,184, remaining capacity 204,521,472; Safari reports a complete archive. Release observes 26,300,416 bytes before removal and 45,599,662,080 afterward, with owned-directory absence. Both cloud buckets are independently absent. The iPad system log records cache-reclamation activity, but archive integrity under that pressure remains unproved. D090 stays open; the next probe verifies stored archive CRCs before readiness rather than replaying an unchanged assumption.
+
+The final current-source readback package passes the complete pressure scenario on iPhone in 510.110 seconds and iPad in 528.428 seconds, including actual allocation, strict refusal/no Save, zero staging/marker, guarded release and a 128 MiB retry. Both complete archive scenarios also pass independent cloud integrity and cleanup. These are passing current-source feasibility proofs; they do not establish the original failure cause. Retain D090 as historical uncertainty and carry variable storage/reclamation behavior into phase 05 device regression coverage. Do not infer that an initial free-space snapshot guarantees a later refusal or claim that the earlier archive was corrupted.
+
+## D079: a physical iPad replay cannot observe the initial archive controls
+
+Found 2026-10-16 UTC on the first iPad export replay with both effective document-sharing flags verified. Asset enumeration reports four loaded assets and the server starts, but the initial Prepare control does not appear within 30 seconds. The test fails before archive generation. The native log includes accessibility snapshot errors, but the original assertion omits the final Safari hierarchy, so the cause is unresolved. The matrix is terminal and its bucket independently absent.
+
+The next diagnostic records the initial and failure-time Safari hierarchy. Its complete replay passes in 47.015 seconds, including the initial controls, archive import, and cleanup. This verifies the current flow without establishing the original failure cause; retain this historical uncertainty.
+
+## D071: Safari staging-removal assertion fails after a near-1 GB Files import
+
+Found 2026-10-16 UTC on the physical iPhone SE/iOS 26.3. Safari prepares and saves a 1,000,244,893-byte synthetic archive. The native system document picker selects it, and the fixture copies and streams a successful size/signature/SHA-256 readback. The test then returns to Safari and activates Remove saved fixture, but the expected removed status is not observed within ten seconds. The full test fails. Its original diagnostics do not capture the final page state, so the cause is unresolved. Independent ZIP/CRC verification was not completed before the failed run's bucket was removed; the size/hash receipt alone does not prove ZIP integrity. Cleanup of that exact bucket is independently confirmed.
+
+The private replay now records browser cleanup state and safe error metadata and preserves exported synthetic artifacts for independent cloud verification even if the final UI assertion fails. This preserves partial evidence without converting a failed full run into a pass. A later 128 MiB download/import/cleanup diagnostic passes after wrapping long diagnostics and checking that native taps actually reach the DOM. The corrected exact-run near-1 GB iPhone scenario also passes staging removal and observes zero remaining entries with an absent marker; its saved archive independently passes SHA-256, ZIP CRC, and age-header checks. No fallback tap is needed in that passing run. This verifies current cleanup behavior but does not establish the original failure cause, so the historical finding remains open. Apple generation/save-prompt cancellation now passes on both devices, and iPhone low-storage passes. The original cleanup failure cause remains unproven.
+
 ## D009: Linux webview dependency includes an unsound iterator
 
 Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux dependency graph includes `glib` 0.18.5 through GTK/WebKitGTK. [RUSTSEC-2024-0429](https://rustsec.org/advisories/RUSTSEC-2024-0429.html) identifies unsound `VariantStrIter` operations in this version; the advisory lists 0.20.0 or later as patched. Application reachability and a compatible dependency resolution remain unverified. No warning suppression or platform change was applied.
@@ -8,7 +34,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D057.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D093.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

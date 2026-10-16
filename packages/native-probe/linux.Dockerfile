@@ -2,6 +2,8 @@ ARG PROBE_BASE_IMAGE=ubuntu@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035b
 FROM ${PROBE_BASE_IMAGE}
 ARG PROBE_MINIMUM_RUNTIME=false
 ENV PROBE_MINIMUM_RUNTIME=${PROBE_MINIMUM_RUNTIME}
+ARG PROBE_PHYSICAL_RECOVERY_ONLY=false
+ENV PROBE_PHYSICAL_RECOVERY_ONLY=${PROBE_PHYSICAL_RECOVERY_ONLY}
 
 # Disposable arm64/x64 feasibility environment; this is not a product container.
 RUN case "$(uname -m)" in aarch64|x86_64) ;; *) exit 2 ;; esac \
@@ -81,6 +83,6 @@ COPY --chown=probe:probe packages/native-probe/prepare-postgres-linux.sh package
 RUN bash packages/native-probe/prepare-postgres-linux.sh
 COPY --chown=probe:probe . .
 RUN bun install --frozen-lockfile
-RUN bun run build:probe
-RUN bun run --cwd packages/native-probe build:probe:release
-CMD ["dbus-run-session", "--", "xvfb-run", "-a", "bash", "-c", "python3 packages/native-probe/verify-linux-runtime.py && bash packages/native-probe/verify-linux-packages.sh && bun run probe:native"]
+RUN if [ "$PROBE_PHYSICAL_RECOVERY_ONLY" != true ]; then bun run build:probe; fi
+RUN if [ "$PROBE_PHYSICAL_RECOVERY_ONLY" != true ]; then bun run --cwd packages/native-probe build:probe:release; fi
+CMD ["dbus-run-session", "--", "xvfb-run", "-a", "bash", "-c", "if [ \"$PROBE_PHYSICAL_RECOVERY_ONLY\" = true ]; then bash packages/native-probe/verify-postgres-linux.sh && for iteration in 1 2 3; do bun run probe:physical-recovery || exit 1; done; else python3 packages/native-probe/verify-linux-runtime.py && bash packages/native-probe/verify-linux-packages.sh && bun run probe:native && bun run probe:physical-recovery; fi"]

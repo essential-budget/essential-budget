@@ -14,7 +14,10 @@ root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--minimum-runtime", action="store_true",
     help="Use the pinned older ABI environment for the minimum-library proof")
+parser.add_argument("--physical-recovery-only", action="store_true")
 args = parser.parse_args()
+if args.minimum_runtime and args.physical_recovery_only:
+    parser.error("The recovery-only workload uses the standard environment.")
 if sys.platform == "darwin":
     socket = Path.home() / ".docker/run/docker.sock"
 elif sys.platform == "linux":
@@ -60,6 +63,7 @@ try:
         [*docker, "build", "--pull=false", "--progress=plain", "--iidfile", str(image_file),
          *(["--build-arg", "PROBE_BASE_IMAGE=registry.opensuse.org/opensuse/leap@sha256:6314283eea5f0d34e644673aa18f01f602de60947775de0e1c5ce4ed2b3b5b47",
             "--build-arg", "PROBE_MINIMUM_RUNTIME=true"] if args.minimum_runtime else []),
+         *(["--build-arg", "PROBE_PHYSICAL_RECOVERY_ONLY=true"] if args.physical_recovery_only else []),
          "-f", str(context / "packages/native-probe/linux.Dockerfile"),
          "-t", "essential-budget-native-linux-probe:local", str(context)],
         check=True, timeout=1800,
@@ -72,7 +76,7 @@ try:
          "--cap-drop=ALL", "--security-opt=no-new-privileges", "--memory=4g", "--cpus=2",
          "--shm-size=256m", "--pids-limit=512", "--name", name,
          "--label", "org.essential-budget.native-run=" + name, image],
-        check=True, timeout=120,
+        check=True, timeout=480 if args.physical_recovery_only else 120,
     )
 finally:
     observation = subprocess.run([*docker, "inspect", name], capture_output=True, text=True)

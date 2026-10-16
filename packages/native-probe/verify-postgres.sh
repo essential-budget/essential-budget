@@ -22,5 +22,5 @@ for path in files:
     if rpaths!=[expected_rpath]:
         raise SystemExit('Unexpected native resource search path: '+path.name)
     subprocess.run(['codesign','--verify','--strict',str(path)],check=True,capture_output=True)
-print('All 38 native database files passed inventory, dependency, search-path, macOS target, and signature checks.')
+print('All 39 native database files passed inventory, dependency, search-path, macOS target, and signature checks.')
 PY

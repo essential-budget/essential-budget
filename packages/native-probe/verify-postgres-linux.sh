@@ -11,7 +11,7 @@ import sys
 root = Path(sys.argv[1])
 expected = set(Path('packages/native-probe/postgres.linux.files').read_text().splitlines())
 files = [p for directory in ('bin', 'lib') for p in root.joinpath(directory).rglob('*') if p.is_file()]
-if len(expected) != 38 or {p.relative_to(root).as_posix() for p in files} != expected or any(p.is_symlink() for p in files):
+if len(expected) != 39 or {p.relative_to(root).as_posix() for p in files} != expected or any(p.is_symlink() for p in files):
     raise SystemExit('Unexpected Linux database resource inventory.')
 architectures = {
     'aarch64': (r'AArch64', 'ld-linux-aarch64.so.1'),
@@ -39,5 +39,5 @@ for path in files:
     versions = [tuple(map(int, v.split('.'))) for v in re.findall(r'Name: GLIBC_([0-9.]+)', info)]
     if (versions and max(versions) > (2, 34)) or 'GLIBC_PRIVATE' in info:
         raise SystemExit('Linux database exceeds the declared direct glibc floor.')
-print('All 38 Linux database resources passed inventory, architecture, dependency, search-path, and direct glibc-floor checks.')
+print('All 39 Linux database resources passed inventory, architecture, dependency, search-path, and direct glibc-floor checks.')
 PY

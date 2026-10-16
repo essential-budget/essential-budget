@@ -34,7 +34,7 @@ if args.output.exists() and not args.verify_existing:
     raise SystemExit("Resource destination already exists; refusing to overwrite it.")
 
 expected = set((root / "packages/native-probe/postgres.windows.files").read_text().splitlines())
-if len(expected) != 50:
+if len(expected) != 51:
     raise SystemExit("Unexpected Windows native resource inventory.")
 for name in expected:
     path = PurePosixPath(name)
@@ -79,7 +79,7 @@ with tempfile.TemporaryDirectory(prefix="eb-native-acquire-") as temporary:
                 shutil.copyfileobj(content, output)
         if args.manifest_tool is not None:
             executables = sorted(name for name in expected if name.endswith(".exe"))
-            if len(executables) != 10:
+            if len(executables) != 11:
                 raise SystemExit("Unexpected database executable inventory.")
             utf8 = root / "packages/native-probe/postgres.windows.utf8.manifest"
             for name in executables:
@@ -127,4 +127,4 @@ with tempfile.TemporaryDirectory(prefix="eb-native-acquire-") as temporary:
             destination.parent.mkdir(parents=True, exist_ok=True)
             with (prepared / name).open("rb") as content, destination.open("xb") as output:
                 shutil.copyfileobj(content, output)
-print("Pinned Windows resources staged: 50 native files, shared data, and license notices.")
+print("Pinned Windows resources staged: 51 native files, shared data, and license notices.")

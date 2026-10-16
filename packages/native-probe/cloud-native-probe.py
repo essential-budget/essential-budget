@@ -1,4 +1,4 @@
-"""Opt-in native VM proof. Requires explicit authorization for billed test resources."""
+"""Opt-in native/browser VM proof. Requires authorization for billed test resources."""
 
 import argparse
 import base64
@@ -20,11 +20,19 @@ parser.add_argument("--architecture", choices=("x64", "arm64"), default="x64")
 parser.add_argument("--exercise-missing-instance-cleanup", action="store_true",
     help="Create and guard a disposable VM, remove it, then exercise remaining cleanup")
 parser.add_argument("--linux-minimum-runtime", action="store_true")
+parser.add_argument("--android-recovery", action="store_true",
+    help="Run physical Android recovery with all host-side artifacts on this Linux x64 VM")
+parser.add_argument("--physical-recovery-only", action="store_true",
+    help="Repeat physical recovery without rebuilding the unchanged desktop application")
 args = parser.parse_args()
 if args.architecture == "arm64" and args.platform != "linux":
     parser.error("Native arm64 VM proofs apply only to Linux.")
 if args.linux_minimum_runtime and args.platform != "linux":
     parser.error("The minimum-runtime environment applies only to Linux.")
+if args.android_recovery and (args.platform != "linux" or args.architecture != "x64" or args.linux_minimum_runtime):
+    parser.error("Android recovery requires the standard Linux x64 cloud host.")
+if args.physical_recovery_only and (args.android_recovery or args.linux_minimum_runtime):
+    parser.error("Physical recovery uses a standard native host and cannot be combined with Android or minimum-runtime proofs.")
 if not re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", args.project):
     parser.error("Invalid project ID.")
 if not re.fullmatch(r"[a-z]+-[a-z]+[0-9]-[a-z]", args.zone):
@@ -42,6 +50,7 @@ private = Path(subprocess.check_output(
 private.mkdir(parents=True)
 ledger = {"project": args.project, "zone": args.zone, "token": token,
           "platform": args.platform, "architecture": args.architecture, "resources": [],
+          "workload": "android-recovery" if args.android_recovery else "physical-recovery" if args.physical_recovery_only else "native",
           "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 sequence = 0
 
@@ -85,7 +94,8 @@ def guard(instance):
 
 persist()
 try:
-    family = ("windows-2022" if args.platform == "windows" else
+    family = ("ubuntu-2404-lts-amd64" if args.android_recovery else
+        "windows-2022" if args.platform == "windows" else
         "ubuntu-2204-lts-arm64" if args.architecture == "arm64" else "ubuntu-2204-lts")
     image = gcloud("resolve-image", ["compute", "images", "describe-from-family", family],
         project="windows-cloud" if args.platform == "windows" else "ubuntu-os-cloud")
@@ -112,7 +122,8 @@ try:
         metadata += ",enable-windows-ssh=TRUE,sysprep-specialize-script-cmd=googet -noconfirm=true install google-compute-engine-ssh"
     [instance] = gcloud("create-instance", ["compute", "instances", "create", name,
         "--zone=" + args.zone,
-        "--machine-type=" + ("t2a-standard-4" if args.architecture == "arm64" else "e2-standard-4"),
+        "--machine-type=" + ("t2a-standard-4" if args.architecture == "arm64" else
+                            "e2-standard-8" if args.platform == "windows" and not args.physical_recovery_only else "e2-standard-4"),
         "--image=" + image["selfLink"],
         "--boot-disk-size=100GB", "--boot-disk-type=pd-balanced", "--boot-disk-auto-delete",
         "--network=" + name, "--subnet=" + name, "--tags=" + name,
@@ -159,17 +170,21 @@ try:
         "disposable-native-probe", "-f", str(key)], check=True)
     connection = ["--zone=" + args.zone, "--tunnel-through-iap", "--ssh-key-file=" + str(key)]
     if args.platform == "linux":
+        host_packages = "git python3 python3-venv adb curl unzip xz-utils" if args.android_recovery else "docker.io docker-buildx git python3"
         preparation = (
             "sudo timeout 300 cloud-init status --wait && "
             "sudo apt-get update --error-on=any && "
-            "sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=120 install -y docker.io docker-buildx git python3 && "
+            "sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=120 install -y " + host_packages + " && "
             "sudo mkdir /work && sudo chown probe:probe /work"
         )
         transfer = "cat > /work/source.tar.gz && sha256sum /work/source.tar.gz"
         source = archive.open("rb")
         build = ("cd /work && tar -xzf source.tar.gz && rm source.tar.gz && "
-            "git init --quiet && git add . && sudo python3 packages/native-probe/linux-probe.py" +
-            (" --minimum-runtime" if args.linux_minimum_runtime else ""))
+            "git init --quiet && git add . && " +
+            ("bash packages/feasibility/probes/prepare-android-host.sh" if args.android_recovery else
+             "sudo python3 packages/native-probe/linux-probe.py" +
+             (" --minimum-runtime" if args.linux_minimum_runtime else "") +
+             (" --physical-recovery-only" if args.physical_recovery_only else "")))
     else:
         preparation = "powershell.exe -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; if (-not (Test-Path C:/work)) { New-Item C:/work -ItemType Directory | Out-Null }\""
         encoded_archive = private / "source.base64"
@@ -198,7 +213,8 @@ try:
             "\"Set-Location C:/work; tar -xzf source.tar.gz; if ($LASTEXITCODE -ne 0) { exit 1 }; "
             "Remove-Item source.tar.gz; & ./packages/native-probe/windows-probe.ps1 "
             "-RunToken " + token + " -SourceSha256 " + ledger["source_sha256"] +
-            " -InstanceId " + ledger["instance_id"] + "\"")
+            " -InstanceId " + ledger["instance_id"] +
+            (" -PhysicalRecoveryOnly" if args.physical_recovery_only else "") + "\"")
     for attempt in range(6 if args.platform == "windows" else 1):
         try:
             gcloud("prepare-host", ["compute", "ssh", "probe@" + name, *connection,
@@ -217,10 +233,50 @@ try:
             input_text=source.read().decode("ascii") if args.platform == "windows" else None)
     if receipt.split()[0].lower() != ledger["source_sha256"]:
         raise RuntimeError("Remote source archive checksum mismatch; build refused.")
-    gcloud("build-and-test", ["compute", "ssh", "probe@" + name, *connection,
-        "--ssh-key-expire-after=2h", "--command=" + build],
-        timeout=1800 if args.platform == "windows" else 4800, parse=False)
-    if args.platform == "windows":
+    try:
+        workload_output = gcloud("build-and-test", ["compute", "ssh", "probe@" + name, *connection,
+            "--ssh-key-expire-after=2h", "--command=" + build],
+            timeout=1800 if args.platform == "windows" else 4800, parse=False)
+    finally:
+        if args.physical_recovery_only and args.platform == "windows":
+            diagnostic_script = (
+                "$ErrorActionPreference='Stop'; $path='C:/work/.local/recovery-postgres-failure.log'; "
+                "if (Test-Path $path) { if ((Get-Item $path).Length -gt 1048576) { throw 'Oversized diagnostic' }; "
+                "[Convert]::ToBase64String([IO.File]::ReadAllBytes($path)) }"
+            )
+            diagnostic_command = "powershell.exe -NoProfile -NonInteractive -EncodedCommand " + base64.b64encode(diagnostic_script.encode("utf-16le")).decode()
+            gcloud("collect-recovery-diagnostics", ["compute", "ssh", "probe@" + name,
+                *connection, "--command=" + diagnostic_command], timeout=120, parse=False)
+    if args.physical_recovery_only:
+        measurements = [json.loads(line[line.index("{"):]) for line in workload_output.splitlines()
+            if '"proof": "native-physical-recovery"' in line]
+        required = ("baselineVacuum", "fullRestore", "incrementalRestore", "nonWalEfficiencyPassed",
+                    "corruptionRejected", "missingBaseRejected", "missingManifestFullFallbackRestore")
+        if args.platform == "windows": required += ("wrongPasswordRejected",)
+        if len(measurements) != 3 or any(item.get("efficiencyMetric") != "non-wal-bytes" or
+                any(item.get(field) is not True for field in required) for item in measurements):
+            raise RuntimeError("Three complete physical recovery receipts are required.")
+        ledger["physical_recovery"] = measurements
+        persist()
+    if args.android_recovery:
+        project = gcloud("android-project-identity", ["projects", "describe", args.project])
+        # Only a short-lived access token crosses the encrypted SSH stdin pipe.
+        # It is never written to the private cloud receipts or the VM's disk.
+        access_token = subprocess.check_output(["gcloud", "auth", "print-access-token"], text=True, timeout=30).strip()
+        profile = {"project": args.project, "project_number": str(project["projectNumber"]), "access_token": access_token}
+        command = ("cd /work && export PATH=/work/.local/android-tools/node-v22.22.3-linux-x64/bin:/work/.local/android-tools/bun-linux-x64:$PATH && "
+                   "GRPC_POLL_STRATEGY=poll .local/device-venv/bin/python packages/feasibility/probes/device-streaming.py --cloud-hosted --exercise-receipt-recovery")
+        try:
+            gcloud("physical-android-recovery", ["compute", "ssh", "probe@" + name, *connection,
+                "--ssh-flag=-T", "--command=" + command], timeout=900, parse=False, input_text=json.dumps(profile))
+        finally:
+            profile.clear()
+            access_token = None
+            # Preserve only small receipts, never the synthetic archive/builds.
+            collection = "import base64,json,pathlib; root=pathlib.Path('/work/.local/device-runs'); files=[p for p in root.rglob('*') if p.is_file()]; assert sum(p.stat().st_size for p in files)<5*1024*1024; print(json.dumps({p.relative_to(root).as_posix():base64.b64encode(p.read_bytes()).decode() for p in files}))"
+            gcloud("collect-android-receipts", ["compute", "ssh", "probe@" + name, *connection,
+                "--command=python3 -c " + "'" + collection.replace("'", "'\"'\"'") + "'"], timeout=120, parse=False)
+    if args.platform == "windows" and not args.physical_recovery_only:
         # The setup command schedules a reboot. Only the interactive task's
         # completed result can establish success; SSH setup success cannot.
         poll_script = (
@@ -246,6 +302,10 @@ try:
             if proof["status"] in ("passed", "failed"):
                 break
             time.sleep(15)
+        # Preserve the observed result even if its separate log transfer fails.
+        # Only the unchanged identity/status guard below can accept this result.
+        ledger["desktop_observation"] = proof
+        persist()
         # Keep raw build/native output private even when verification fails.
         logs_script = (
             "$ErrorActionPreference='Stop'; "
@@ -258,8 +318,19 @@ try:
             "stderrBase64=(Read-ProbeLog 'C:/work/.local/windows-interactive.stderr')} | ConvertTo-Json"
         )
         logs_command = "powershell.exe -NoProfile -NonInteractive -EncodedCommand " + base64.b64encode(logs_script.encode("utf-16le")).decode()
-        gcloud("collect-desktop-output", ["compute", "ssh", "probe@" + name,
-            *connection, "--command=" + logs_command], timeout=120, parse=False)
+        for attempt in range(3):
+            try:
+                gcloud("collect-desktop-output", ["compute", "ssh", "probe@" + name,
+                    *connection, "--command=" + logs_command], timeout=120, parse=False)
+                ledger["desktop_output_collected"] = True
+                persist()
+                break
+            except RuntimeError:
+                # IAP can disconnect immediately after a successful result read.
+                # Bound retries; a missing transfer still fails the workflow.
+                if attempt == 2:
+                    raise
+                time.sleep(15)
         expected = {"schemaVersion": 1, "runToken": token,
             "sourceSha256": ledger["source_sha256"], "instanceId": ledger["instance_id"]}
         subprocess.run(["bun", "run", "--cwd", "packages/feasibility", "verify:desktop-proof"],
@@ -268,7 +339,7 @@ try:
         ledger["desktop_proof"] = proof
     ledger["proof"] = "passed"
     persist()
-    print("VM build and native proof passed.", flush=True)
+    print("VM workload passed.", flush=True)
 finally:
     # Re-observe immediately before deletion. A failed guard retains resources.
     if "instance_id" in ledger:

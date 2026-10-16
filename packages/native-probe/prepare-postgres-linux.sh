@@ -25,7 +25,7 @@ make -j2 > "$build_root/build.log" 2>&1
 make install DESTDIR="$build_root/install" > "$build_root/install.log" 2>&1
 make -C contrib/pg_trgm install DESTDIR="$build_root/install" >> "$build_root/install.log" 2>&1
 mkdir -p "$resource_root/bin" "$resource_root/lib/postgresql"
-for program in postgres initdb pg_ctl pg_controldata pg_basebackup pg_combinebackup pg_verifybackup pg_dump pg_restore psql; do
+for program in postgres initdb pg_ctl pg_controldata pg_basebackup pg_combinebackup pg_verifybackup pg_waldump pg_dump pg_restore psql; do
   cp "$install_root/bin/$program" "$resource_root/bin/"
 done
 cp -R "$install_root/share" "$resource_root/"

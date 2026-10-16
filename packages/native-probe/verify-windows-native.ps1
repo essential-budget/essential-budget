@@ -1,5 +1,6 @@
+param([switch]$PhysicalRecoveryOnly)
 $ErrorActionPreference = 'Stop'
-if ([Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0 -or -not [Environment]::UserInteractive) {
+if (-not $PhysicalRecoveryOnly -and ([Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0 -or -not [Environment]::UserInteractive)) {
     throw 'Packaged desktop verification requires an interactive Windows session.'
 }
 & "$PSScriptRoot/windows-environment.ps1"
@@ -24,10 +25,22 @@ try {
         try { [void]$connection.Wait(5000) } catch { }
         if ($negative.Connected) { throw 'Outbound isolation control unexpectedly connected.' }
     } finally { $negative.Dispose() }
-    & "$PSScriptRoot/verify-windows-packages.ps1"
-    & bun run --cwd packages/native-probe probe:native
-    if ($LASTEXITCODE -ne 0) { throw 'Packaged Windows native scenario failed.' }
+    if (-not $PhysicalRecoveryOnly) {
+        & "$PSScriptRoot/verify-windows-packages.ps1"
+        & bun run --cwd packages/native-probe probe:native
+        if ($LASTEXITCODE -ne 0) { throw 'Packaged Windows native scenario failed.' }
+    }
+    $repetitions = 3
+    for ($iteration = 1; $iteration -le $repetitions; $iteration++) {
+        Write-Host "Physical recovery iteration $iteration of $repetitions."
+        & bun run probe:physical-recovery
+        if ($LASTEXITCODE -ne 0) { throw 'Windows physical backup and recovery proof failed.' }
+    }
 } finally {
     Get-NetFirewallRule -Name $rule -ErrorAction SilentlyContinue | Remove-NetFirewallRule
 }
-Write-Host 'Windows package and native checks passed with external network access blocked.'
+if ($PhysicalRecoveryOnly) {
+    Write-Host 'Three Windows physical recovery scenarios passed with external network access blocked.'
+} else {
+    Write-Host 'Windows package, native, and physical recovery checks passed with external network access blocked.'
+}

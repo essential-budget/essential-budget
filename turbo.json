@@ -41,6 +41,34 @@
     },
     "probe:offline-host": {
       "cache": false
+    },
+    "probe:recovery": {
+      "cache": false
+    },
+    "probe:browser-recovery": {
+      "cache": false
+    },
+    "probe:physical-recovery": {
+      "cache": false
+    },
+    "build:recovery": {
+      "outputs": ["probes/browser/dist/**"]
+    },
+    "probe:android-recovery": {
+      "cache": false,
+      "dependsOn": ["build:recovery"],
+      "passThroughEnv": [
+        "EB_ANDROID_DISPOSABLE",
+        "EB_ANDROID_SERIAL",
+        "EB_ANDROID_MODEL",
+        "EB_ANDROID_API"
+      ]
+    },
+    "build:hosted-resource": {
+      "outputs": ["probes/resource/dist/**"]
+    },
+    "probe:ios-controls": {
+      "cache": false
     }
   }
 }

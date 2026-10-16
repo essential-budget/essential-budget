@@ -23,7 +23,14 @@
     "probe:restricted-network": "turbo run probe:restricted-network",
     "probe:coverage": "turbo run probe:coverage",
     "probe:linux": "turbo run probe:linux",
-    "probe:offline-host": "turbo run probe:offline-host"
+    "probe:offline-host": "turbo run probe:offline-host",
+    "probe:recovery": "turbo run probe:recovery",
+    "probe:browser-recovery": "turbo run probe:browser-recovery",
+    "probe:physical-recovery": "turbo run probe:physical-recovery",
+    "build:recovery": "turbo run build:recovery",
+    "probe:android-recovery": "turbo run probe:android-recovery",
+    "build:hosted-resource": "turbo run build:hosted-resource",
+    "probe:ios-controls": "turbo run probe:ios-controls"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

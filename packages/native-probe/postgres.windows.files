@@ -18,6 +18,7 @@ bin/pg_ctl.exe
 bin/pg_dump.exe
 bin/pg_restore.exe
 bin/pg_verifybackup.exe
+bin/pg_waldump.exe
 bin/postgres.exe
 bin/psql.exe
 bin/zlib1.dll

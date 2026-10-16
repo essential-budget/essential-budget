@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recovery feasibility fixture</title>
+    <style>
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Recovery feasibility fixture</h1>
+    <p>
+      Synthetic data only. This is a local test fixture, not application
+      onboarding.
+    </p>
+    <button id="start">Run recovery derivation</button>
+    <button id="cancel" disabled>Cancel derivation</button>
+    <button id="allocation">Test allocation refusal</button>
+    <button id="crash">Test worker failure</button>
+    <button id="timeout">Test worker timeout</button>
+    <p>Status: <output id="status">idle</output></p>
+    <p>UI heartbeat: <output id="heartbeat">0</output></p>
+    <pre id="measurement"></pre>
+    <h2>Streamed archive</h2>
+    <fieldset id="archive-controls" disabled>
+      <legend>Synthetic OPFS download</legend>
+      <button id="archive-small">Prepare 128 MiB archive</button>
+      <button id="archive-large">Prepare near-1 GB archive</button>
+      <button id="archive-corrupt">Test stored archive corruption</button>
+    </fieldset>
+    <button id="archive-cancel" disabled>Cancel archive</button>
+    <button id="archive-remove">Remove saved fixture</button>
+    <p>Archive: <output id="archive-status">idle</output></p>
+    <a id="archive-save" hidden>Save synthetic archive</a>
+    <p id="fixture-prepare-count"></p>
+    <p id="fixture-remove-count"></p>
+    <p id="fixture-save-count"></p>
+    <pre id="fixture-capabilities"></pre>
+    <button id="fixture-inspect">Inspect fixture storage</button>
+    <pre id="fixture-storage" aria-live="polite">Storage not inspected</pre>
+    <pre id="fixture-diagnostic" aria-live="polite"></pre>
+    <script type="module" src="./main.ts"></script>
+    <script type="module" src="./archive.ts"></script>
+    <script type="module" src="./diagnostics.ts"></script>
+  </body>
+</html>

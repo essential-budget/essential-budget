@@ -6,6 +6,7 @@ bin/pg_ctl
 bin/pg_dump
 bin/pg_restore
 bin/pg_verifybackup
+bin/pg_waldump
 bin/postgres
 bin/psql
 lib/libpq.5.dylib

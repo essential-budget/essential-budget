@@ -1,3 +1,4 @@
+param([switch]$PhysicalRecoveryOnly)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 Set-Location (Join-Path $PSScriptRoot '../..')
@@ -6,7 +7,7 @@ if ([Environment]::OSVersion.Version.Build -lt 18362) { throw 'Windows 10 versio
 & "$PSScriptRoot/windows-environment.ps1"
 & node --version
 & bun --version
-& rustc --version
+if (-not $PhysicalRecoveryOnly) { & rustc --version }
 & python --version
 & bun install --frozen-lockfile
 if ($LASTEXITCODE -ne 0) { throw 'Frozen dependency installation failed.' }
@@ -31,6 +32,10 @@ if (Test-Path "$PSScriptRoot/src-tauri/resources/postgres") {
 if ($LASTEXITCODE -ne 0) { throw 'Database acquisition or existing-resource verification failed.' }
 & python packages/native-probe/verify-windows-resource-controls.py --archive $archive --manifest-tool $manifestTool.FullName
 if ($LASTEXITCODE -ne 0) { throw 'Windows prepared-resource controls failed.' }
+if ($PhysicalRecoveryOnly) {
+    & "$PSScriptRoot/verify-windows-native.ps1" -PhysicalRecoveryOnly
+    exit 0
+}
 & "$PSScriptRoot/build-probe-windows.ps1" debug
 & "$PSScriptRoot/build-probe-windows.ps1" release
 & cargo fmt --manifest-path packages/native-probe/src-tauri/Cargo.toml --check

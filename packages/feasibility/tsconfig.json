@@ -1,5 +1,6 @@
 {
   "extends": "../../tsconfig.json",
+  "exclude": ["probes/browser", "tests/browser", "tests/android"],
   "include": [
     "src/**/*.ts",
     "tests/**/*.ts",
