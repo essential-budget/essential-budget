@@ -1,6 +1,58 @@
 # Engineering inventory
 
-Status: initial feasibility scope, including completed native/provisioning and recovery feasibility proofs. G8 remains incomplete until phase 01 inventories retained behavior, shared utilities, source ownership, and all test layers.
+Status: phase 01.1 workspace and gate inventory established. The machine-readable source inventory covers current handwritten code. G8 remains In progress until slices 01.2–01.5 inventory retained behavior, implement shared utilities/localization, and complete hygiene contracts. Earlier feasibility entries below remain historical evidence.
+
+## Workspace foundation in 01.1
+
+The root `source-inventory.json` is the reviewed per-file classification authority. `scripts/check-source.ts` reconciles it with actual TypeScript/JavaScript, Rust, Python, Swift, shell, PowerShell, SQL and hook source, including unimported files. Missing and stale entries fail. Generated dependency/build/report directories and the three named Tauri resource/schema directories are excluded; arbitrary folders named `resources` or `gen` are not exclusions. Classification changes require review; naming a module effectful does not exempt embedded pure domain rules.
+
+| Owner                            | Current responsibility and contract                                                                                                                           | Verification                                                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `packages/core/src/runtime.ts`   | Portable `runtimeSchema` and inferred `Runtime`; public package root exports only                                                                             | Unit validation; 100% per-file four-metric coverage                                                             |
+| `packages/platform/src/index.ts` | Feature-facing boundary currently forwarding runtime contracts; no transport or data adapter yet                                                              | Declared workspace graph, public exports, strict types and dependent builds                                     |
+| `apps/web`                       | Shared Ionic/React root, mount lifecycle, SASS, Vite configuration, version and PWA build artifacts                                                           | Two component cases; real Chromium built web/desktop cases; lint/styles/types/build                             |
+| `apps/desktop`                   | Tauri entrypoint and shared frontend configuration; no native business logic or privileged commands                                                           | Shared browser shell; Cargo formatting, warning-denying Clippy and offline executable build                     |
+| `scripts/policy`                 | Pure version advancement, local-destination decisions and dependency-graph policy                                                                             | Unit-only 100% statements/branches/functions/lines per file                                                     |
+| `scripts` effect boundaries      | Source/import scanning, atomic version write, network preload, process dispatch, clean library emission, portable reports and temporary-source/cache controls | Actual gate invocation, network refusal/loopback tests, eight rejection controls, cold/warm/invalidation checks |
+| `packages/feasibility/src`       | Existing eight pure guard/policy modules and disposable database effects                                                                                      | Existing unit and real PostgreSQL/process tests retained                                                        |
+| `packages/native-probe`          | Existing classified native feasibility guard and OS proof fixtures                                                                                            | Separate Rust unit-only LLVM gate with four rejection controls; prior packaged evidence remains scoped          |
+
+The graph is core → platform → web → desktop when read as dependency supply; imports go in the reverse direction. `workspace-policy.json` explicitly permits only those consumer dependencies. The two feasibility packages remain independent. Static imports, re-exports, type imports, public subpaths and literal dynamic imports are checked against manifests and export maps; nonliteral module imports are refused. Core production imports are restricted to portable Zod and its own sources. Cycles and cross-workspace private paths fail. Compiled core/platform outputs are emitted before consumers and removed before each rebuild to avoid stale modules.
+
+The root unit gate measures twelve pure TypeScript files from the exact inventory, including unimported source, with no coverage exclusion override. Core production files other than the re-export barrel must be pure. Component, test, fixture, configuration and effect classifications remain separate from unit coverage. New pure Rust owners require an explicit native measurement mapping; the existing Rust guard retains 100% LLVM regions/branches/functions/lines. Shell/SQL/Python/Swift currently contain nonproduction fixture or effect orchestration, not product business rules.
+
+`vitest.unit.config.ts` owns TypeScript `coverage/`; the native runner owns private measurement directories. `scripts/report-coverage.ts` and the native runner emit only portable source names and metric counts under `.reports/` after their gates pass. CI uploads only those reports, never raw coverage paths, fixture logs or native binaries. Stateful unit-coverage, native, integration, browser and negative-control tasks execute uncached. Build output caches are local, with declared dependency edges and shared configuration inputs. Integration PostgreSQL has no container network; Node requests are loopback-only under default commands. Native compilation is offline after explicit dependency preparation. This is not a general OS sandbox for arbitrary native processes.
+
+Knip runs full-project analysis with configuration hints treated as errors. TypeScript `outDir`/`rootDir` map public compiled exports back to their source, as documented in [Knip source mapping](https://knip.dev/features/source-mapping). The only narrow fixture exceptions are `@tauri-apps/cli`, called through a shell case arm, and the system `dpkg-deb` executable. Four unused internal feasibility schema exports were removed; their schema validation and regression coverage remain intact.
+
+### Dependency decisions
+
+Exact versions are pinned in manifests and the single Bun lockfile. Registry metadata, supported engines/peer ranges, licenses and current advisory results were reviewed on 2026-10-16. Node 22.22.3 satisfies the installed Vite/Vitest/jsdom toolchain. Ionic stays on approved major 8; available major 9 was not adopted. Tooling is not forced onto Bun's test runner.
+
+| Dependencies                           | Tested versions                              | Disposition and license                                                    |
+| -------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------- |
+| Bun / Turborepo                        | 1.3.13 / 2.11.8                              | Retained package/script orchestration; existing baseline                   |
+| TypeScript / Zod                       | 5.9.3 / 4.6.7                                | Retained strict types and inferred schemas; Apache-2.0 / MIT               |
+| Vite / React plugin                    | 8.3.4 / 6.1.2                                | Shared frontend build; MIT                                                 |
+| React / React DOM / Ionic React        | 19.3.1 / 19.3.1 / 8.8.19                     | Retained approved UI; MIT                                                  |
+| React / DOM type definitions           | 19.3.0 / 19.3.0                              | Matching development types; MIT                                            |
+| Sass                                   | 1.105.2                                      | Retained SASS implementation; MIT                                          |
+| Vite PWA plugin                        | 2.0.0                                        | Retained Workbox build approach; MIT; registration/update behavior pending |
+| Vitest / V8 coverage                   | 5.0.4 / 5.0.4                                | Retained matching unit/coverage pair; MIT                                  |
+| Testing Library React / DOM / jest-dom | 16.3.3 / 10.4.2 / 7.0.1                      | Approved component test boundary; MIT                                      |
+| jsdom                                  | 30.1.3                                       | Newly required DOM environment for component tests; MIT                    |
+| Playwright                             | 1.64.1                                       | Existing browser test baseline reused; Apache-2.0                          |
+| ESLint / Prettier                      | 10.12.0 / 3.9.10                             | Retained static/formatting baseline; MIT                                   |
+| Stylelint / standard SCSS config       | 17.16.0 / 17.0.0                             | Required style gate; MIT; open transitive advisory D098                    |
+| Knip                                   | 6.41.0                                       | Required unused-file/export/dependency gate; ISC                           |
+| Tauri CLI / Rust runtime / build crate | 2.12.2 / 2.12.3 / 2.7.2                      | Approved native shell, lockfile pinned; MIT or Apache-2.0                  |
+| Rust                                   | 1.91.1; nightly-2026-10-14 for LLVM coverage | Existing supported native toolchains pinned; separate language measurement |
+
+Date-fns, date-fns-tz, decimal.js, D3, RxJS, i18next/react-i18next, routing and user-event retain their approved responsibilities. They are installed when their retained consumers arrive in slices 01.2–01.4 or feature phases, rather than copied unused into the skeleton. `DateUtils`, `NumberUtils`, `StandardModalLayout`, mutation APIs and all adapter exports are still pending and are not replaced by the runtime schema. No new application server, state framework or commercial quota system is introduced.
+
+All 406 registry package name/version/checksum tuples in the desktop Cargo lockfile are a subset of the previously reviewed native-proof lockfile. Existing Linux GLib/proc-macro findings D009/D010 therefore remain applicable; this is not a new clean native advisory audit. A fresh standalone Cargo advisory tool was unavailable locally.
+
+`bun audit` currently fails on the Stylelint `braces` advisory recorded in D098; no patched registry release or passing audit is claimed. The initial Ionic entry also retains Vite's size warning under D100. The [01.1 evidence](../plans/migration/evidence/01.1-workspace-gates.md) records actual checks, earlier failures, cache receipts, scope and CI limitations. Local hooks and CI use the same implementation commands; hosted CI execution and the full supported desktop matrix remain pending.
 
 ## Dependency dispositions
 

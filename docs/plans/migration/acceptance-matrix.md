@@ -41,9 +41,9 @@ Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by 
 | R33 | Single-use invites work on web and installed desktop, with pasted/deep links, expired-link errors, correct group display, and tested member removal.                                                                                        | 07                          | Planned     |
 | R34 | Default uninstall preserves local data/backups and never deletes a hosted project; explicit group deletion requires the documented confirmation.                                                                                            | 07, 12, 13                  | Planned     |
 | R35 | N/N, N/N-1, and N-1/N client/schema/function combinations work within the declared support window; waiting/fallback screens and owner upgrades are tested.                                                                                  | 07, 13                      | Planned     |
-| R36 | Every shipped workspace follows the approved Turborepo/Bun/Vite/Vitest baseline and engineering inventory; dependency boundaries, task invalidation, and equivalent local/CI gates are verified.                                            | 01, 14                      | Planned     |
-| R37 | All handwritten pure functions have unit-only per-file 100% language-appropriate metrics under STANDARDS.md; the complete source inventory includes unimported files, negative controls fail, and native measurement has no unresolved gap. | 01, 03, all code phases, 14 | Planned     |
-| R38 | Every implementation slice has SOLID/pure-function design review, utility/dependency dispositions, and meaningful applicable unit/component/integration/browser/native/hosted evidence under the engineering standards.                     | All, 14                     | Planned     |
+| R36 | Every shipped workspace follows the approved Turborepo/Bun/Vite/Vitest baseline and engineering inventory; dependency boundaries, task invalidation, and equivalent local/CI gates are verified.                                            | 01, 14                      | In progress |
+| R37 | All handwritten pure functions have unit-only per-file 100% language-appropriate metrics under STANDARDS.md; the complete source inventory includes unimported files, negative controls fail, and native measurement has no unresolved gap. | 01, 03, all code phases, 14 | In progress |
+| R38 | Every implementation slice has SOLID/pure-function design review, utility/dependency dispositions, and meaningful applicable unit/component/integration/browser/native/hosted evidence under the engineering standards.                     | All, 14                     | In progress |
 
 ## Contracts required before dependent implementation
 
@@ -82,7 +82,7 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
-The [engineering standards](../../architecture/STANDARDS.md) are mandatory for every phase. R36-R38 stay Planned until executable enforcement and applicable evidence exist; phase 01 supplies the initial gates, and each later code phase extends them.
+The [engineering standards](../../architecture/STANDARDS.md) are mandatory for every phase. R36-R38 are In progress from the executable 01.1 workspace gates and scoped evidence; subsequent foundation/feature phases extend enforcement and verification before final acceptance.
 
 Each completed row links actual test/measurement evidence, identifies the applicable platform and versions, and states any unsupported cases. Device gaps and paid-service checks remain pending until run or explicitly excluded by a developer decision. Do not claim current service limits from old research without rechecking them.
 
@@ -91,6 +91,21 @@ For each L1-L48 decision, the phase that owns its implementation must record whe
 Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Android regression passes all six cases. The same signed readback package passes archive download, generation/save-prompt cancellation, physical storage refusal, staging cleanup, release and retry on both iPhone and iPad. Both saved 1,000,244,893-byte Apple archives independently pass cloud SHA-256, ZIP CRC and age-header verification. All device reservations are terminal, all verifier/Android host resources and Apple buckets are independently absent. D092 is resolved; D090 retains the unexplained earlier pressure variation without converting failed attempts into passes. No mid-copy Apple cancellation, current-iPadOS release coverage or physical low-memory termination is claimed. See the [00.4 evidence](evidence/00.4-recovery-progress.md).
 
 ## Current evidence
+
+[Completed slice 01.1](evidence/01.1-workspace-gates.md) establishes the shared
+web/desktop workspace, core/platform boundaries, source classification,
+per-file coverage and matching local/CI command definitions. The full local
+aggregate passes 190 unit cases, 19 integration cases, two component cases,
+two built Chromium shells, macOS native formatting/Clippy/build, twelve
+TypeScript files at per-file 100% across all four metrics, separate Rust LLVM
+coverage, eight foundation/four native rejection controls and cold/warm/source/
+configuration cache checks. A fresh source copy installs frozen dependencies
+and executes all four builds without cache hits or hosted credentials. G8 and
+R26/R36–R38 remain In progress: retained behavior/utilities, localization,
+actual mutation smoke, hosted CI and the new application's full native matrix
+are not yet verified. D098 retains the unpatched tooling advisory; D100 retains
+the bundle warning. The next implementation slice is 01.2. No observation was
+restarted and no product acceptance row is newly passed.
 
 [Slice 00.5](evidence/00.5-external-capabilities.md) establishes initial
 [G4](../../contracts/provider-wire-formats.md) and

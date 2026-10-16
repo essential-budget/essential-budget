@@ -1,0 +1,74 @@
+"""Exercise real rejection gates; restore only this fixture's temporary changes."""
+import json
+from pathlib import Path
+import subprocess
+
+root = Path(__file__).resolve().parents[1]
+logs = root / '.local' / 'foundation' / 'controls'
+logs.mkdir(parents=True, exist_ok=True)
+inventory_path = root / 'source-inventory.json'
+original_inventory = inventory_path.read_bytes()
+created = []
+
+
+def reject(label, command, marker):
+    result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=120)
+    output = result.stdout + result.stderr
+    (logs / (label + '.log')).write_text(output)
+    assert result.returncode != 0 and marker in output, 'Expected gate rejection not established: ' + label
+    print('Negative control rejected:', label, flush=True)
+
+
+def fixture(name, content, pure=False):
+    path = root / name
+    assert not path.exists(), 'Control refuses to replace existing source'
+    path.write_text(content)
+    created.append(path)
+    if pure:
+        data = json.loads(inventory_path.read_text())
+        data[name] = {'kind': 'pure', 'reason': 'Temporary negative coverage control'}
+        inventory_path.write_text(json.dumps(data, indent=2) + '\n')
+
+
+def restore():
+    for path in created:
+        path.unlink(missing_ok=True)
+    created.clear()
+    inventory_path.write_bytes(original_inventory)
+
+
+try:
+    fixture('packages/core/src/unimported-control.ts', 'export function unimportedControl() { return 41; }\n', True)
+    reject('unimported-pure', ['bun', 'x', '--no-install', 'vitest', 'run', '--config', 'vitest.unit.config.ts', '--coverage', '--coverage.reportsDirectory=' + str(logs / 'unimported-coverage')], 'unimported-control.ts')
+    restore()
+    fixture('scripts/policy/branch-control.ts', 'export function branchControl(flag: boolean) { return flag ? 3 : 8; }\n', True)
+    fixture('scripts/tests/branch-control.unit.test.ts', 'import {it,expect} from "vitest"; import {branchControl} from "../policy/branch-control.js"; it("one branch",()=>{expect(branchControl(true)).toBe(3)});\n')
+    reject('uncovered-branch', ['bun', 'x', '--no-install', 'vitest', 'run', '--config', 'vitest.unit.config.ts', '--coverage', '--coverage.reportsDirectory=' + str(logs / 'branch-coverage')], 'branches')
+    restore()
+    fixture('packages/core/src/unclassified-control.ts', 'export const unchecked = 1;\n')
+    reject('unclassified-source', ['bun', 'scripts/check-source.ts'], 'unclassified-control.ts')
+    restore()
+    fixture('apps/web/src/private-control.ts', 'export {runtimeSchema} from "../../../packages/core/src/runtime.js";\n')
+    reject('private-package-import', ['bun', 'scripts/check-boundaries.ts'], 'Private cross-workspace import')
+    restore()
+    fixture('apps/web/src/private-control.ts', 'export type Runtime = import("../../../packages/core/src/runtime.js").Runtime;\n')
+    reject('private-type-import', ['bun', 'scripts/check-boundaries.ts'], 'Private cross-workspace import')
+    restore()
+    fixture('apps/web/src/private-control.ts', 'export {runtimeSchema} from "@essential-budget/platform/dist/index.js";\n')
+    reject('private-export-subpath', ['bun', 'scripts/check-boundaries.ts'], 'Undeclared/private package import')
+    restore()
+    fixture('apps/web/src/private-control.ts', 'const hidden = "../../../packages/core/src/runtime.js"; void import(hidden);\n')
+    reject('nonliteral-module-import', ['bun', 'scripts/check-boundaries.ts'], 'Nonliteral module import')
+    restore()
+    package = root / 'packages/core/package.json'
+    original = package.read_bytes()
+    try:
+        data = json.loads(original)
+        data['dependencies']['@essential-budget/platform'] = 'workspace:*'
+        package.write_text(json.dumps(data, indent=2) + '\n')
+        reject('dependency-cycle-direction', ['bun', 'scripts/check-boundaries.ts'], 'Dependency cycle')
+    finally:
+        package.write_bytes(original)
+finally:
+    restore()
+print('All eight foundation rejection controls passed')

@@ -17,3 +17,5 @@ test-results/
 .turbo/
 __pycache__/
 *.pyc
+.reports/
+apps/desktop/src-tauri/gen/

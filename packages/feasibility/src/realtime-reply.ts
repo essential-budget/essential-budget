@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const realtimeScenarioSchema = z.enum([
+const realtimeScenarioSchema = z.enum([
   "private-owner",
   "public-owner",
   "private-anonymous",

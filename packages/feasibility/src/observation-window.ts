@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const observationSchema = z.object({
+const observationSchema = z.object({
   startedMs: z.number().int().nonnegative().safe(),
   observedMs: z.number().int().nonnegative().safe(),
   contaminated: z.boolean(),

@@ -1,0 +1,20 @@
+{
+  "name": "@essential-budget/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:native": "tauri build --no-bundle -- --locked",
+    "lint": "eslint .",
+    "type-check": "tsc --project tsconfig.json",
+    "check:native": "cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --locked --offline -- -D warnings && cargo build --manifest-path src-tauri/Cargo.toml --locked --offline"
+  },
+  "dependencies": {
+    "@essential-budget/web": "workspace:*"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.2",
+    "vite": "8.3.4"
+  }
+}

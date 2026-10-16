@@ -8,7 +8,7 @@ export const runLabel = "org.essential-budget.feasibility-run";
 export const imageReference =
   "postgres@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826";
 
-export const targetSchema = z.strictObject({
+const targetSchema = z.strictObject({
   id: containerIdSchema,
   token: runTokenSchema,
 });

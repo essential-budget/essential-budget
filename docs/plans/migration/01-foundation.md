@@ -1,6 +1,6 @@
 # Phase 01: Foundation and behavioral contracts
 
-Status: Planned. Requires phase 00's initial harness and platform decisions.
+Status: In progress. Slice 01.1 is complete with local workspace/gate evidence; 01.2 is next. Phase 00's initial harness/platform prerequisites are established. Deferred keep-alive observations do not block this phase.
 
 Decisions: L6-L7, L9, L16, L21-L22, L24, L29-L30, L33, L36, L40, L43, L46. Evidence: G1-G8; R5, R16-R20, R26, R28, R32, R36-R38; X7.
 
@@ -11,6 +11,8 @@ Create a buildable Turborepo monorepo and precise public contracts before featur
 ## Incremental slices
 
 ### 01.1 Workspace and gates
+
+Completed 2026-10-16 for the current shell and local gates. See [executed evidence and limits](evidence/01.1-workspace-gates.md). Matching CI definitions exist; remote execution and the new application's full platform matrix remain unverified.
 
 Create `apps/web`, `apps/desktop`, `packages/core`, and `packages/platform` with explicit dependency direction. Configure Turborepo over Bun workspaces, one root Bun lockfile, a pinned package manager, Vite/React frontend builds, Vitest unit/component suites, strict TypeScript, ESLint, Prettier, Stylelint, and Knip. Pin compatible versions and document any required Node.js runtime for tooling. Retain the standards' approved libraries and utilities; inventory additions and explicit migration replacements. Define distinct default-local and opt-in-hosted commands; default tests must never read hosted credentials or addresses.
 

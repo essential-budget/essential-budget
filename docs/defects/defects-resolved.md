@@ -1,5 +1,35 @@
 # Resolved defects
 
+## D104: workspace import analysis omits private type and indirect imports
+
+Found 2026-10-16 during slice 01.1 final review. The initial AST visitor checked static value imports/re-exports and literal calls but did not inspect TypeScript import types or reject nonliteral dynamic module paths. These forms could bypass the declared public-package boundary.
+
+Resolved 2026-10-16: the visitor includes import types, rejects absolute and nonliteral module paths, and preserves public export-map validation. Actual private-type, private-export-subpath and indirect-import rejection controls pass alongside the original relative-import/cycle cases. The final complete aggregate passes with all eight foundation controls.
+
+## D099: initial unused-code configuration misidentifies workspace entry points
+
+Found 2026-10-16 during slice 01.1. Initial Knip runs used production-only strict analysis while declaring test dependencies, treated configuration exports as product exports, and could not map compiled package exports back to source because `outDir` existed only in the build-specific configuration. Several aggregate attempts failed; their unfinished tasks are not passes.
+
+Resolved 2026-10-16: normal full-project analysis now uses explicit test entries and each library's standard TypeScript output/source mapping. Four unused internal feasibility schema exports were removed without changing validation behavior. Full Knip analysis passes with configuration hints treated as errors. Only the native fixture's shell-dispatched Tauri CLI and external Debian `dpkg-deb` binary have narrow documented exceptions.
+
+## D101: desktop skeleton lacks the native icon required by context generation
+
+Found 2026-10-16 during slice 01.1. The first native check ran before frontend output existed; the next check reached context generation but failed because `icons/icon.png` was missing. Neither attempt establishes a native build pass.
+
+Resolved 2026-10-16: native validation depends on the frontend build, and PNG/ICO assets derived from the shared SVG are explicitly configured. A fresh macOS Cargo build and warning-denying Clippy check pass. This does not establish installer, OS interaction, or other-platform execution evidence.
+
+## D102: local network guard omits a socket overload control
+
+Found 2026-10-16 in slice 01.1 review. The initial guard checked numeric ports but omitted the string-port overload and did not exercise redirect follow-up sockets. This left a possible external destination unverified.
+
+Resolved 2026-10-16: normalized socket arguments validate both port forms, and actual process controls reject external fetch, HTTP, numeric/string socket calls and a loopback HTTP redirect to an external destination. A real loopback request still succeeds. This is a process-level Node guard, not an OS network sandbox for arbitrary native child processes.
+
+## D103: temporary-source controls could overlap cache builds
+
+Found 2026-10-16 in slice 01.1 review. The initial foundation aggregate scheduled negative-source controls and cache controls together; library compilation also retained stale emitted files. Concurrent temporary mutations could invalidate cache evidence or leave obsolete outputs. Earlier passing isolated controls did not prove this scheduling safe.
+
+Resolved 2026-10-16: the aggregate runs validation, rejection controls and cache controls sequentially; library builds clear only their approved workspace output before compilation. Negative coverage uses separate private report directories, and cache controls restore both source and valid build output. The complete sequential aggregate passes, including cold/warm/restoration and shared source/configuration invalidation controls.
+
 ## D097: keep-alive observation consumed migration test capacity
 
 Found 2026-10-16 during the developer-requested capacity review. Although the original validation project remained healthy, the isolated self-ping experiment occupied the only spare free project slot. That prevented creation of separate disposable projects required for provisioning tests. Describing the observation as independent background work understated this hosted-resource conflict.

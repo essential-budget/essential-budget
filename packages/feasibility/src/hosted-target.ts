@@ -2,7 +2,7 @@ import { z } from "zod";
 import { runTokenSchema } from "./disposable-target.js";
 
 export const projectRefSchema = z.string().regex(/^[a-z]{20}$/);
-export const organizationSlugSchema = z.string().regex(/^[\w-]{1,100}$/);
+const organizationSlugSchema = z.string().regex(/^[\w-]{1,100}$/);
 
 export const hostedTargetSchema = z.strictObject({
   runToken: runTokenSchema,

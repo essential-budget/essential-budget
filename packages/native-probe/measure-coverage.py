@@ -85,6 +85,13 @@ def measure(source, inventory, output, test_filter=None):
                 failures.append(f"{path.relative_to(source)}: {metric}")
     if failures:
         raise CoverageFailure("Native unit coverage is incomplete: " + ", ".join(failures))
+    return {
+        path.relative_to(workspace).as_posix(): {
+            metric: {key: observed[path][metric][key] for key in ("count", "covered", "percent")}
+            for metric in metrics
+        }
+        for path in pure
+    }
 
 
 def verify():
@@ -92,7 +99,7 @@ def verify():
     local = workspace / ".local"
     local.mkdir(exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="native-coverage-", dir=local))
-    measure(package / "src-tauri", inventory, work / "baseline")
+    report = measure(package / "src-tauri", inventory, work / "baseline")
     controls = (
         ("uncovered-branch", "Native unit coverage is incomplete"),
         ("unimported-pure", "Native unit coverage is incomplete"),
@@ -123,6 +130,9 @@ def verify():
             print(f"Negative control rejected: {name}")
         else:
             raise CoverageFailure("Negative control incorrectly passed: " + name)
+    public_reports = workspace / ".reports"
+    public_reports.mkdir(exist_ok=True)
+    (public_reports / "native-coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     print("Native per-file unit coverage and all four negative controls passed.")
 
 

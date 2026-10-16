@@ -1,0 +1,7 @@
+.app-shell {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: max(2rem, env(safe-area-inset-top)) 1.5rem;
+  color: #17352b;
+  font-family: system-ui, sans-serif;
+}

@@ -6,38 +6,45 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Slices 00.1–00.4 are complete at `2925df3`. Slice 00.5 is in progress on
-`feature/external-capabilities`.** Its additions remain uncommitted. Preserve
-this working tree and its deferred observation evidence. Phase 00 has not passed
-and phase 01 has not started, but its initial-harness/platform prerequisites
-are established. **The next implementation task is phase 01, slice 01.1;
-do not wait for the ten-day observations.**
+**Phase 01, slice 01.1 is complete on `feature/workspace-foundation`.
+The next implementation task is slice 01.2, retained behavior and schema
+inventory.** Slices 00.1–00.4 are complete at `2925df3`; the reviewed 00.5
+capability work and observation deferral are committed at `6c1904c`. Phase 00
+retains its explicit deferred scopes, and phase 01 remains In progress.
+No product acceptance row is Passed.
 
 The approved reference and migration context were supplied and inspected
-read-only. Provider, font and external-capability behavior is reconciled in the
-new contracts without copying private documentation or identifiers. Full
-feature/schema inventory remains phase 01 work.
+read-only. Provider, font and external-capability behavior is reconciled in
+new contracts. Full feature/schema inventory remains next; never copy private
+reference documentation, identifiers or history into this repository.
 
-Current results:
+[01.1 evidence](evidence/01.1-workspace-gates.md) records the reviewed source
+receipt, failed attempts, actual commands and limitations. Current results:
 
-- Dated [provider wire contracts](../../contracts/provider-wire-formats.md),
-  [SimpleFIN contract](../../contracts/simplefin.md), and [external capability
-  boundaries](../../contracts/external-capabilities.md).
-- `bun run verify` passes: 182 unit cases; all eight pure TypeScript files at
-  100% statements, branches, functions and lines; Rust per-file LLVM coverage
-  and four rejection controls; formatting, lint, five TypeScript configurations
-  and 19 integration cases, including ten offline Python boundary controls.
-- `bun run probe:loopback` passes four real Chrome permission/CORS cases.
-  Native macOS synthetic keychain lifecycle, public font delivery and the
-  explicit synthetic SimpleFIN beta demo pass within their documented limits.
-- D093 remains open: production SimpleFIN endpoints redirect/refuse access and
-  the beta demo advertises version 1 despite the version 2 draft. No production
-  or version 2 integration passes. D094 fixes the browser-context fixture;
-  D095 corrects a historical Ollama image-capability claim.
+- Shared Ionic/React/Vite web and Tauri desktop shell; core/platform public
+  boundaries; pinned Bun/Node/Cargo tooling; strict types, lint/style/unused
+  checks; repository-wide classification of 140 handwritten source files.
+- `bun run verify:foundation` passes: 190 unit cases; twelve pure TypeScript
+  files individually at 100% statements/branches/functions/lines; native
+  LLVM coverage with four rejection controls; 19 integration cases; two
+  component cases and two real built Chromium shell cases; macOS native
+  formatting, warning-denying Clippy and offline executable build.
+- Eight foundation rejection controls and cold/warm/restored-output/shared
+  source/shared-configuration cache controls pass sequentially. A fresh
+  source copy installs frozen dependencies and executes all four builds.
+- Frontend version is `0.0.2`. Keep automatic version changes. Local hook
+  installed; matching CI definitions exist but have not run remotely.
+- D098 is an unpatched development-tool dependency advisory; `bun audit`
+  is not passing. D100 retains the Ionic bundle warning. D099/D101–D104
+  preserve corrected configuration, build and verification findings.
 
-[00.5 evidence](evidence/00.5-external-capabilities.md) preserves exact commands,
-failed attempts, coverage, source receipt, limitations and experiment design.
-No provider inference, paid usage, shipped UI or product acceptance is claimed.
+`bun run test:e2e:smoke` deliberately fails until the actual database/platform
+create/rename/delete contract exists. Phases 02/04 must implement and attach
+it to the local/release gates. Rendering the shell does not satisfy mutation
+verification. Browser/native lifecycle, localization and full adapter evidence
+remain in their owning phases. No hosted credentials or resources were used
+for 01.1. Private logs/receipts are in `.local/foundation/`; portable coverage
+summaries are in `.reports/`.
 
 ## Keep-alive observations deferred by developer direction
 
@@ -66,18 +73,29 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-Continue with [phase 01, slice 01.1](01-foundation.md#011-workspace-and-gates):
-establish the application/core/platform workspace and executable local/CI gates,
-using the existing verified tooling and initial platform decisions. Read the
-standards and inventory before implementation. The dependency table requires
-phase 00's initial proof, not completed keep-alive observations. The phase 00
-plan explicitly allows hosted observations to continue as their dependencies
-become available. D096 records the corrected checkpoint scheduling error.
+Continue with [phase 01, slice 01.2](01-foundation.md#012-inventory-retained-behavior-and-schema):
 
-Keep X15 observation outcomes explicitly deferred, not passed. D093 restricts
-the later bank integration, not the workspace or core/platform boundaries.
-Use the restored spare slot for authorized isolated migration tests when needed;
-verify target identity and cleanup. Do not replay completed native/device proofs.
+1. Read the standards and existing G1–G8 contracts. Inspect the approved
+   reference read-only to enumerate retained features, screens, schema
+   objects, API/event/storage shapes, platform-wrapper calls and relevant
+   regression tests. Its location was supplied outside this repository.
+2. Record keep/adapt/replace/exclude dispositions and implementation/test
+   owners, including every retired-feature dependency edge. Extend G8 with
+   actual utility/public-export paths as they become implemented; no shared
+   money/date/modal/mutation API has been ported yet.
+3. Inspect the effective schema in a positively identified isolated database
+   built from approved inputs. Normalize constraints, ownership, cascades,
+   schedules, date conventions and financial invariants into new-product
+   contracts. Generated types alone are not schema authority.
+4. Keep documented failures and unavailable checks explicit. Run applicable
+   gates, review privacy and the complete diff, update evidence and checkpoint,
+   and commit the verified slice using the project-neutral identity.
+
+No ten-day observation is needed to proceed. D093 restricts later production
+bank integration, not workspace/schema inventory. Use the restored spare
+slot only for authorized isolated tests when needed, with target identity and
+cleanup checks. Do not replay completed native/device proofs or restart
+keep-alive observations during migration implementation.
 
 ## Observation follow-up after migration implementation
 
@@ -114,8 +132,8 @@ Publication treatment still needs a later developer decision. Other defects
 retain their assigned implementation scopes.
 
 Packaged secret handover, full browser/OS support, provider live calls, complete
-font catalog/offline glyph coverage, production bank adapters and complete
-local/CI enforcement remain later-phase work.
+font catalog/offline glyph coverage, production bank adapters and remote CI execution and complete
+product enforcement remain later-phase work.
 
 ## Continuing authorization
 

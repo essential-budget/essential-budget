@@ -1,15 +1,28 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
-  "globalDependencies": ["eslint.config.mjs", "tsconfig.json"],
+  "globalDependencies": [
+    "eslint.config.mjs",
+    "stylelint.config.mjs",
+    "tsconfig.json",
+    "tsconfig.scripts.json",
+    "source-inventory.json",
+    "workspace-policy.json",
+    "knip.json",
+    "scripts/**",
+    "vitest.unit.config.ts"
+  ],
   "tasks": {
     "lint": {
-      "outputs": []
+      "outputs": [],
+      "dependsOn": ["^build"]
     },
     "type-check": {
-      "outputs": []
+      "outputs": [],
+      "dependsOn": ["^build"]
     },
     "test:unit": {
-      "outputs": []
+      "outputs": [],
+      "dependsOn": ["^build"]
     },
     "test:coverage": {
       "outputs": ["coverage/**"]
@@ -72,6 +85,79 @@
     },
     "probe:loopback": {
       "cache": false
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "lint:styles": {
+      "outputs": []
+    },
+    "test:component": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "test:e2e": {
+      "dependsOn": ["build", "@essential-budget/desktop#build"],
+      "cache": false
+    },
+    "build:native": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_BUILD_JOBS",
+        "CARGO_NET_OFFLINE"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "dependsOn": ["^build"]
+    },
+    "//#check:source": {
+      "cache": false
+    },
+    "//#check:unused": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:types": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:unit": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:coverage": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:controls": {
+      "cache": false
+    },
+    "//#check:cache": {
+      "cache": false
+    },
+    "//#check:network": {
+      "cache": false
+    },
+    "//#check:smoke-readiness": {
+      "cache": false
+    },
+    "//#check:lint": {
+      "cache": false
+    },
+    "check:native": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": ["CARGO_TARGET_DIR", "CARGO_NET_OFFLINE"]
     }
-  }
+  },
+  "globalPassThroughEnv": [
+    "NODE_OPTIONS",
+    "TURBO_TELEMETRY_DISABLED",
+    "DO_NOT_TRACK"
+  ]
 }

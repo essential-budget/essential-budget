@@ -7,3 +7,5 @@ dist/
 packages/native-probe/src-tauri/gen/
 packages/native-probe/src-tauri/resources/
 
+.reports/
+apps/desktop/src-tauri/gen/

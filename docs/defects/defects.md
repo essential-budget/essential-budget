@@ -1,5 +1,13 @@
 # Open defects
 
+## D098: Stylelint dependency includes an unpatched denial-of-service advisory
+
+Found 2026-10-16 during slice 01.1 dependency review. `bun audit` reports high-severity [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm), affecting `braces` through 3.0.3 via Stylelint, globby, fast-glob and micromatch. The official advisory and registry currently offer no patched release. The suggested override to 3.0.3 would still be affected and was removed. No advisory suppression or passing audit is claimed. Current use is development tooling with reviewed repository globs; financial data and runtime user input do not reach this tool. Recheck before dependency updates and phase 14 publication, and retain the required Stylelint baseline pending a compatible fix.
+
+## D100: minimal shared shell exceeds Vite's default chunk warning
+
+Found 2026-10-16 during slice 01.1 builds. The shared Ionic/React entry produces about 1,328 kB of JavaScript before compression (about 296 kB gzip), exceeding Vite's default 500 kB warning. Both runtime builds and actual browser cases pass, but those results establish no acceptable startup budget. The warning is retained unchanged. Review import/loading boundaries with the actual UI foundation in slice 01.4, then measure supported-device startup in phase 14; do not conceal it by raising the warning threshold.
+
 ## D093: SimpleFIN production endpoints and version documentation disagree with public probes
 
 Found 2026-10-16 during slice 00.5. The production protocol-info and developer-guide endpoints return HTTP 302 to the beta site's root with the public probe's user agent; an independent default-user-agent request returns 403. The redirect is refused before any credential-bearing request. An explicitly selected official beta demo returns HTTP 200 for info, claim and accounts, but advertises only `1.0` and returns legacy errors/organization data without version 2 connections or structured errors, despite the official version 2 draft and beta-guide examples. The first probe tried to decode the redirect HTML as JSON and failed; corrected diagnostics record status before parsing. No production or version 2 success is established. Keep version negotiation, separate wire schemas, strict destination/redirect handling and an honest unavailable state. Recheck service behavior before real phase 09 bank integration; do not silently route users to the beta service. See [00.5 evidence](../plans/migration/evidence/00.5-external-capabilities.md).
@@ -32,13 +40,13 @@ The private replay now records browser cleanup state and safe error metadata and
 
 ## D009: Linux webview dependency includes an unsound iterator
 
-Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux dependency graph includes `glib` 0.18.5 through GTK/WebKitGTK. [RUSTSEC-2024-0429](https://rustsec.org/advisories/RUSTSEC-2024-0429.html) identifies unsound `VariantStrIter` operations in this version; the advisory lists 0.20.0 or later as patched. Application reachability and a compatible dependency resolution remain unverified. No warning suppression or platform change was applied.
+Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux dependency graph includes `glib` 0.18.5 through GTK/WebKitGTK. [RUSTSEC-2024-0429](https://rustsec.org/advisories/RUSTSEC-2024-0429.html) identifies unsound `VariantStrIter` operations in this version; the advisory lists 0.20.0 or later as patched. Application reachability and a compatible dependency resolution remain unverified. No warning suppression or platform change was applied. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile; the finding also applies to that Linux dependency graph.
 
 ## D010: Linux macro dependency is unmaintained
 
-Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added.
+Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D098.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D105.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

@@ -1,0 +1,59 @@
+import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
+import { defineConfig, type UserConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { VitePWA } from "vite-plugin-pwa";
+import { runtimeSchema, type Runtime } from "@essential-budget/platform";
+
+export function frontendConfig(runtime: Runtime, outDir: string): UserConfig {
+  const version: unknown = JSON.parse(
+    readFileSync(new URL("./version.json", import.meta.url), "utf8"),
+  );
+  if (
+    typeof version !== "object" ||
+    version === null ||
+    !("version" in version) ||
+    typeof version.version !== "string"
+  )
+    throw new Error("Missing frontend version");
+  return {
+    root: fileURLToPath(new URL(".", import.meta.url)),
+    plugins: [
+      react(),
+      ...(runtime === "web"
+        ? [
+            VitePWA({
+              registerType: "prompt",
+              injectRegister: false,
+              manifest: {
+                name: "Essential Budget",
+                short_name: "Essential Budget",
+                start_url: ".",
+                display: "standalone",
+                theme_color: "#17352b",
+                background_color: "#ffffff",
+                icons: [
+                  {
+                    src: "icon.svg",
+                    sizes: "any",
+                    type: "image/svg+xml",
+                    purpose: "any",
+                  },
+                ],
+              },
+            }),
+          ]
+        : []),
+    ],
+    define: {
+      "import.meta.env.VITE_APP_RUNTIME": JSON.stringify(
+        runtimeSchema.parse(runtime),
+      ),
+      "import.meta.env.VITE_APP_VERSION": JSON.stringify(version.version),
+    },
+    build: { outDir, emptyOutDir: true, sourcemap: false },
+  };
+}
+export default defineConfig(
+  frontendConfig("web", fileURLToPath(new URL("./dist", import.meta.url))),
+);

@@ -1,0 +1,562 @@
+{
+  ".githooks/pre-push": {
+    "kind": "effect",
+    "reason": "Filesystem, process or report orchestration; no portable domain policy"
+  },
+  "apps/desktop/src-tauri/build.rs": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "apps/desktop/src-tauri/src/main.rs": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "apps/desktop/vite.config.ts": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "apps/web/playwright.config.ts": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "apps/web/src/App.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React render lifecycle; separate component and browser tests"
+  },
+  "apps/web/src/main.tsx": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "apps/web/tests/App.component.test.tsx": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "apps/web/tests/e2e/shell.spec.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "apps/web/tests/setup.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "apps/web/vite.config.ts": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "apps/web/vitest.component.config.ts": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "eslint.config.mjs": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "packages/core/src/index.ts": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "packages/core/src/runtime.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/core/tests/runtime.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/cloud-guard.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/desktop-proof-guard.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/device-guard.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/hosted-guard.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/observation-guard.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/playwright.android.config.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/playwright.recovery.config.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/authenticated-function.js": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/browser/archive.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/browser/archive.worker.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/browser/diagnostics.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/browser/main.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/browser/recovery.worker.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/device-streaming.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/hosted-provisioning.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/hosted-resource-function.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/hosted-resources.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/ios/build.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/ios/cleanup-verified-bucket.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/ios/cloud-controls.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/ios/cloud.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/ios/controls.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/ios/verify-cloud-archive.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/ios/verify-download-on-vm.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/keep-alive-self.sql": {
+    "kind": "fixture",
+    "reason": "Disposable database fixture and real integration assertions"
+  },
+  "packages/feasibility/probes/keep-alive.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/keep-alive.sql": {
+    "kind": "fixture",
+    "reason": "Disposable database fixture and real integration assertions"
+  },
+  "packages/feasibility/probes/keychain-macos.swift": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/native-backup.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/prepare-age.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/prepare-android-host.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/public-capabilities.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/realtime.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/probes/run-native-backup.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/src/archive-capacity.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/feasibility/src/cloud-target.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/feasibility/src/desktop-proof.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/feasibility/src/device-target.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/feasibility/src/disposable-database.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/src/disposable-target.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/feasibility/src/hosted-target.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/feasibility/src/observation-window.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/feasibility/src/realtime-reply.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/feasibility/tests/age-cli-pty.py": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/age-streams.recovery.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/android/fixture.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/android/recovery.spec.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/archive-capacity.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/browser/archive.spec.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/browser/fixture.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/browser/memory.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/browser/recovery.spec.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/cloud-target.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/desktop-proof.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/device-boundary.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/device-target.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/disposable-database.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/disposable-target.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/external-boundary-controls.py": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/hosted-boundary.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/hosted-target.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/keep-alive.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/management-substitute.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/management-substitute.py": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/network.loopback.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/observation-window.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/realtime-reply.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/vitest.config.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/vitest.integration.config.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/vitest.loopback.config.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/feasibility/vitest.recovery.config.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/build-probe-windows.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/build-probe.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/cloud-native-probe.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/extract-windows-package.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/linux-probe.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/measure-coverage.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/measure-coverage.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/prepare-postgres-linux.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/prepare-postgres-windows.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/prepare-postgres.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/src-tauri/build.rs": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/src-tauri/src/lib.rs": {
+    "kind": "native-pure",
+    "reason": "Disposable target guard; per-file LLVM gate and controls"
+  },
+  "packages/native-probe/src-tauri/src/main.rs": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/src-tauri/src/marker.tests.rs": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/native-probe/src-tauri/src/probe.rs": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/src/main.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/tests/packaged.native.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/native-probe/verify-artifact-privacy.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-driver-absent.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-linux-packages.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-linux-runtime.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-macos-offline.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-network-isolation.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-postgres-linux.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-postgres.sh": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-windows-native.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-windows-packages.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/verify-windows-resource-controls.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/vitest.config.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/windows-build-and-test.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/windows-environment.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/windows-interactive-controller.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/windows-interactive-setup.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/native-probe/windows-probe.ps1": {
+    "kind": "fixture",
+    "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
+  },
+  "packages/platform/src/index.ts": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "scripts/advance-version.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/build-library.mjs": {
+    "kind": "effect",
+    "reason": "Filesystem, process or report orchestration; no portable domain policy"
+  },
+  "scripts/cache-controls.py": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/check-boundaries.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/check-source.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/gate-controls.py": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/network-control.mjs": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/no-network.mjs": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/policy/dependencies.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "scripts/policy/network.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "scripts/policy/version.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "scripts/report-coverage.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, process or report orchestration; no portable domain policy"
+  },
+  "scripts/run-local.mjs": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/smoke-readiness.mjs": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/source-files.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/tests/policies.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "stylelint.config.mjs": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "vitest.unit.config.ts": {
+    "kind": "wiring",
+    "reason": "Configuration, package re-export or native framework entrypoint"
+  }
+}
