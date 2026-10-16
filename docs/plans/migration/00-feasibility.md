@@ -1,6 +1,6 @@
 # Phase 00: Feasibility and executable test harness
 
-Status: In progress. Slices 00.1–00.4 are complete. Native harness, real provisioning, backup/encryption, browser/device recovery, hosted resource measurements, independent integrity and cleanup have their scoped proofs. Slice 00.5 is next. The separate 10-day observations have not started; no phase gate has passed. Dependencies: none. See the [session checkpoint](checkpoint.md) and [completed recovery evidence](evidence/00.4-recovery-progress.md).
+Status: In progress. Slices 00.1–00.4 are complete. Slice 00.5 has dated external contracts and scoped capability proofs. The developer deferred both keep-alive observations until migration implementation is complete; the disposable self-ping project was deleted and the spare slot restored. Read-only reference reconciliation is complete for this slice. No phase gate has passed. Dependencies: none. See the [session checkpoint](checkpoint.md), [00.5 evidence](evidence/00.5-external-capabilities.md) and [completed recovery evidence](evidence/00.4-recovery-progress.md).
 
 Decisions: L1-L7, L19, L23, L26-L28, L31-L32, L35, L44-L48. Evidence: R1, R2, R26, R27, R37-R38; X1-X6, X8, X10-X15.
 
@@ -44,10 +44,24 @@ Replace important untested assumptions with small reproducible proofs before com
 
 ### 00.5 Close external capability uncertainties
 
-Recheck provider structured-output/image capabilities, browser loopback permissions, secret storage, font delivery, and the supported SimpleFIN protocol against official sources. Begin the separate 10-day keep-alive experiments when the minimal hosted pieces exist: self-ping only and desktop-origin activity only. Preserve the elapsed observation; a short successful probe is not equivalent.
+Recheck provider structured-output/image capabilities, browser loopback permissions, secret storage, font delivery, and the supported SimpleFIN protocol against official sources. Prepare separate 10-day keep-alive experiments: self-ping only and desktop-origin activity only. Developer direction on 2026-10-16 defers their execution until migration implementation is complete; this supersedes the earlier early-start schedule. Preserve actual elapsed evidence when they run; a short successful probe is not equivalent.
+
+Current result: provider wire, SimpleFIN and external capability contracts are
+recorded under `docs/contracts`. Native macOS keychain, Chrome permission/CORS,
+font delivery and the explicit SimpleFIN beta demo have scoped passing proofs.
+D093 preserves production endpoint/version uncertainty. The self-ping project
+was deleted at the developer's direction after the resource audit confirmed
+that it occupied the spare project slot needed for disposable migration tests.
+Deletion, complete-list absence and an independent account audit pass; the
+existing validation project remains healthy and unchanged. The short run did
+not complete an observation, and the desktop arm never started.
+The approved reference was inspected read-only and the external contracts were
+reconciled. Keep X15 elapsed outcomes deferred to post-migration validation in
+14.5. Continue with 01.1 using the established initial harness/platform proofs;
+no keep-alive project should occupy migration test capacity in the meantime.
 
 ## Gate
 
 Commit public-safe scripts, minimal fixtures, dated official-source notes, measurements, and the chosen harness. Every hard architectural dependency is either proven or explicitly recorded as a blocker with a required decision. Never mark all research passed because one operating system worked.
 
-Next: phase 01; continue device and hosted observations as their dependencies become available.
+Next: phase 01. Continue applicable device/hosted feature checks as dependencies become available; the ten-day keep-alive observations specifically remain deferred until migration implementation is complete.

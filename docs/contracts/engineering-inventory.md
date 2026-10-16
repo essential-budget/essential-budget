@@ -4,6 +4,40 @@ Status: initial feasibility scope, including completed native/provisioning and r
 
 ## Dependency dispositions
 
+Slice 00.5 adds no dependencies. Existing Zod/Vitest enforce the observation
+decision; Playwright drives installed Chrome through an explicit uncached
+`probe:loopback` task. Python standard-library effects reuse the hosted guard;
+Swift calls the native Security framework in a disposable synthetic fixture.
+No product secret-store, font, banking or inference library is selected by
+these proofs. The complete G8 inventory still belongs to phase 01.
+
+## External capability additions in 00.5
+
+Paths below are relative to `packages/feasibility`. The eighth pure TypeScript
+file is included by the existing `src/**/*.ts` coverage glob, including when
+unimported; no threshold, exclusion or ignore directive was added.
+
+| Source                                                                        | Classification and verification                                                                                                                                        |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/observation-window.ts`                                                   | Pure elapsed-window/receipt validation and decision; unit-only 100% statements, branches, functions and lines                                                          |
+| `observation-guard.ts`                                                        | Stdin/stdout effect boundary used by hosted collection; rejects malformed evidence without echoing it                                                                  |
+| `probes/keep-alive.py`                                                        | Opt-in test-only hosted/native process orchestration, parameterized SQL, profile via stdin, private receipts, guarded cleanup, deadline and duplicate-attempt handling |
+| `probes/keep-alive.sql`, `probes/keep-alive-self.sql`                         | Disposable hosted fixture schema/RPC and self dispatcher; real local permission/expiry tests, actual hosted self-HTTP preflight; ten-day outcome pending               |
+| `probes/public-capabilities.py`                                               | Explicit public-network test effects; fixed origins, redirects refused, bounded responses, public synthetic demo only                                                  |
+| `probes/keychain-macos.swift`                                                 | Native test-only keychain lifecycle effects and assertions; synthetic item removed and absence checked; not product/native pure logic                                  |
+| `tests/observation-window.unit.test.ts`                                       | Independent elapsed, gap, clock, contamination, state and immutability cases                                                                                           |
+| `tests/keep-alive.integration.test.ts`, `tests/external-boundary-controls.py` | Real disposable SQL authorization tests, stdin opt-in refusal and ten offline effect-boundary controls                                                                 |
+| `tests/network.loopback.test.ts`, `vitest.loopback.config.ts`                 | Test-only browser/socket/CDP effects and configuration; four actual Chrome cases, explicitly separate from unit coverage                                               |
+
+The [00.5 evidence](../plans/migration/evidence/00.5-external-capabilities.md)
+records failures, live start, pending scopes and the exact resumption action.
+The TypeScript gate expands only for the pure observation module. Swift and
+Python here are nonproduction fixture/effect code, not unmeasured product
+business logic. There is no UI change or shipped frontend version in this
+slice. Existing native Rust coverage remains separately enforced.
+
+## Recovery dependencies
+
 Slice 00.4 adds private feasibility dependencies `age-encryption` 0.3.1 (BSD-3-Clause) and `@playwright/test` 1.64.1 (Apache-2.0). The former provides the required streaming binary age/X25519 behavior; the latter implements the already approved browser test baseline. Node/browser support, source APIs, licensing, current maintenance, and available advisories were reviewed. `bun audit` passed after both additions. Their exact transitive versions are in the root lockfile. No product dependency or completed redistribution review is implied.
 
 ## Recovery proof additions in 00.4

@@ -20,7 +20,8 @@
     "preview:recovery": "vite preview probes/browser --host 127.0.0.1 --port 4175 --strictPort",
     "probe:android-recovery": "playwright test --config playwright.android.config.ts",
     "build:hosted-resource": "bun build probes/hosted-resource-function.ts --target browser --external node:buffer --outfile probes/resource/dist/index.js",
-    "probe:ios-controls": "python3 probes/ios/controls.py && python3 probes/ios/cloud-controls.py"
+    "probe:ios-controls": "python3 probes/ios/controls.py && python3 probes/ios/cloud-controls.py",
+    "probe:loopback": "vitest run --config vitest.loopback.config.ts"
   },
   "dependencies": {
     "@zip.js/zip.js": "2.23.0",

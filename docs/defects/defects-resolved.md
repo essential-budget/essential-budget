@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D097: keep-alive observation consumed migration test capacity
+
+Found 2026-10-16 during the developer-requested capacity review. Although the original validation project remained healthy, the isolated self-ping experiment occupied the only spare free project slot. That prevented creation of separate disposable projects required for provisioning tests. Describing the observation as independent background work understated this hosted-resource conflict.
+
+Resolved by developer-directed deferral until migration implementation is complete. Guarded deletion of the exact experiment returned HTTP 200, the complete organization listing passed the absence guard, and an independent account audit verified the experiment absent, the original project ACTIVE_HEALTHY, and only one active project. Cleanup completed at 2026-10-16 13:30:04.306210 UTC. The short self arm is not a completed observation; the desktop arm never started. Both tests remain required post-migration evidence under 14.5, with no automatic restart.
+
+## D096: checkpoint made elapsed observation a foundation blocker
+
+Found 2026-10-16 during migration scheduling review. The initial 00.5 checkpoint directed waiting until the self-ping deadline before further work, even though phase 01 explicitly depends on the initial harness/platform decisions and phase 00 allows hosted observations to continue into subsequent work. The free-project slot limits simultaneous hosted experiments; it does not prevent local workspace, contracts or quality-gate implementation.
+
+Resolved the same day: the checkpoint and execution status identify 01.1 as the next implementation task, retaining 00.5/X15 as pending. Both experiments still require real elapsed evidence, and no phase/product gate was changed to Passed. No project, schedule, credential, source code or observation data was changed.
+
+## D095: historical image announcement overstated current Ollama capability
+
+Found 2026-10-16 during slice 00.5 contract review. The initial uncommitted provider contract described experimental macOS image generation using the January announcement, but omitted its later removal. Read-only reference reconciliation prompted a fresh primary-source check. The official August 4 release 0.32.6 explicitly removed the experiment; the current 0.40.5 release does not establish restored support.
+
+Resolved the same day: the contract keeps Ollama image generation unavailable, cites the removal notice, and refuses to infer usable output from a model flag. No inference request or product adapter had been implemented, and no paid usage occurred. This corrects the feasibility claim without asserting that the current runtime was tested.
+
+## D094: loopback permission fixture targeted the wrong browser context
+
+Found 2026-10-16 during slice 00.5. The first Chrome 155.0.8059.84 loopback run failed three of four scenarios: granted requests and permission-change recovery were blocked before reaching the socket, and the CORS denial case could not establish that CORS was the boundary. A diagnostic replay reproduced permission-denied messages. CDP `Browser.setPermission` had omitted the isolated browser context identifier and affected the default context. The corrected fixture obtains the current target's context ID, refuses an absent ID and uses the current `loopback-network` permission. All four unchanged semantic scenarios pass, including zero requests under denial and real socket delivery followed by CORS rejection. The final retry reuses the page and verifies its time origin is unchanged. The first aggregate gate then caught the optional context-ID TypeScript boundary; the explicit presence guard resolves it. No browser security check or assertion was disabled. This resolves fixture setup only, not public HTTPS or other-browser compatibility. See [00.5 evidence](../plans/migration/evidence/00.5-external-capabilities.md).
+
 ## D092: archive readiness did not include readback of stored ciphertext
 
 Found 2026-10-16 while investigating D090. The browser fixture checks write return counts and file size, then offers the archive without validating the bytes read back from OPFS. The iPad's unexpectedly ready archive under real pressure therefore cannot distinguish valid completion after system space reclamation from an incomplete write that retained the expected file length. This is a verification gap; no corruption in that device run is established.

@@ -44,6 +44,12 @@ Run local policy/invariant tests, mutation smoke, security e2e, two-adapter feat
 
 ### 14.5 Hosted and release-candidate acceptance
 
+The developer deferred both ten-day keep-alive observations on 2026-10-16 to
+preserve hosted capacity during migration. Run them here only after migration
+implementation is complete, using fresh isolated projects and the implemented
+cadence. The interrupted 00.5 run supplies no elapsed outcome; do not reuse its
+deleted project or count its preflight as completed observation evidence.
+
 Re-run actual owner setup, web/desktop invitations, personal secret isolation, private channels, optional integrations, pause/resume, and the keep-alive observations. Run authorized live provider checks and record the models/capabilities tested. A successful fixture replay does not replace these checks.
 
 Verify the real release workflow and final artifacts after publication is directed. Review update paths from a prior test version, compatibility fallbacks, signed updater verification, platform installation, and required Spanish/device evidence. Treat unavailable checks as blockers, not implicit waivers.

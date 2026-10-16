@@ -40,6 +40,12 @@ Implement owner/co-owner reconnection on another computer, disconnecting managem
 
 Implement opt-in/configured keep-alive layers: owner's desktop daily external activity with disclosed tray/autostart behavior, measured self-ping, and documented optional external scheduler. Keep the local-only app free of login autostart. Show last success and a four-day warning; do not claim scheduled database work alone prevents pauses.
 
+Developer direction on 2026-10-16 defers the separate ten-day keep-alive
+observations until migration implementation is complete, with 14.5 owning the
+results. Implement and test scheduling/authorization locally here, preserving
+hosted capacity for migration acceptance. Do not restart those long observations
+during this phase or claim their outcomes from shorter feature checks.
+
 ### 07.5 Hosted acceptance
 
 Run real zero-to-working setup, member web/desktop join, private-channel rejection, wrong-token permissions, resume, and interrupted deployment. Capture redacted contract evidence. Do not count local substitutes as hosted acceptance. Repeat on the release candidate with final routing/redirect settings.

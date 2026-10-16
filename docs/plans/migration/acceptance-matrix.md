@@ -76,7 +76,7 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 | X10 | Ten-year backup/restore time and streamed large downloads on actual iPhone, iPad, and Android.                                                 | 00, 05         | In progress |
 | X11 | Streaming encryption, independent CLI recovery, passphrase memory cost, key/identity lifecycle, and fresh-machine recovery.                    | 00, 05         | In progress |
 | X12 | Language search configurations, trigram fallback, reindex jobs, and upgrade-safe stored types.                                                 | 02, 06         | Planned     |
-| X13 | Browser-specific loopback permission/CORS behavior and honest disabled states; native Ollama transport.                                        | 00, 08         | Planned     |
+| X13 | Browser-specific loopback permission/CORS behavior and honest disabled states; native Ollama transport.                                        | 00, 08         | In progress |
 | X14 | Current key formats, JWT/function authentication, signup disabled, admin invitation and reset contracts.                                       | 00, 02, 07     | In progress |
 | X15 | Scoped Management API endpoints/permissions, idempotent deployment, token usability, deep links, version routing, and keep-alive observations. | 00, 07, 13     | In progress |
 
@@ -91,6 +91,21 @@ For each L1-L48 decision, the phase that owns its implementation must record whe
 Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Android regression passes all six cases. The same signed readback package passes archive download, generation/save-prompt cancellation, physical storage refusal, staging cleanup, release and retry on both iPhone and iPad. Both saved 1,000,244,893-byte Apple archives independently pass cloud SHA-256, ZIP CRC and age-header verification. All device reservations are terminal, all verifier/Android host resources and Apple buckets are independently absent. D092 is resolved; D090 retains the unexplained earlier pressure variation without converting failed attempts into passes. No mid-copy Apple cancellation, current-iPadOS release coverage or physical low-memory termination is claimed. See the [00.4 evidence](evidence/00.4-recovery-progress.md).
 
 ## Current evidence
+
+[Slice 00.5](evidence/00.5-external-capabilities.md) establishes initial
+[G4](../../contracts/provider-wire-formats.md) and
+[G5](../../contracts/simplefin.md) contracts, plus scoped Chrome, macOS
+keychain, font-delivery and synthetic bank-demo proofs. D093 retains the
+production SimpleFIN/version discrepancy. X8/X13/X15 remain In progress:
+the short self-ping run was stopped by developer direction and its disposable
+project deleted, with absence independently verified. The desktop arm never
+started. Both ten-day observations are deferred until migration implementation
+is complete, with 14.5 owning their eventual evidence. The existing validation
+project remains healthy and the spare slot is available for migration tests.
+Phase 01 proceeds from the completed initial harness/platform proofs.
+No production adapter, full device matrix, provider inference or product
+acceptance is passed by these fixtures. Read-only reference reconciliation is
+complete for this slice; the full feature inventory remains phase 01 work.
 
 [Completed slice 00.4](evidence/00.4-recovery-progress.md) records passing age/CLI interoperability, eleven desktop Worker/archive cases, native physical recovery on all three OS families, six current-source physical Android cases, all three current-source Apple scenarios on both devices, independent saved-archive integrity and nine hosted resource measurements. Fresh Linux and Windows repetitions pass the approved non-WAL under-5% metric while retaining all WAL and reporting both ratios. All twelve Android reservations are independently FINISHED; all host resources and Apple test buckets are independently absent. Hosted measurements support a provisional 4 MiB part bound; peak/concurrent memory and direct-RPC latency remain pending in their owning phases. D092 is resolved by stored-byte readback and its negative/regression controls. D090 preserves earlier unexplained pressure variation; current strict refusal/cleanup/retry proofs pass on both Apple devices. Free Personal Team signing is established for the disposable harness; mobile PWA users require no store developer account. Large archives stay on device/cloud hosts. X4, X10 and X11 remain In progress for complete product implementation and release coverage. No product acceptance row passes from these fixture results.
 

@@ -30,7 +30,8 @@
     "build:recovery": "turbo run build:recovery",
     "probe:android-recovery": "turbo run probe:android-recovery",
     "build:hosted-resource": "turbo run build:hosted-resource",
-    "probe:ios-controls": "turbo run probe:ios-controls"
+    "probe:ios-controls": "turbo run probe:ios-controls",
+    "probe:loopback": "turbo run probe:loopback"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

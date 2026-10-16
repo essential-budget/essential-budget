@@ -1,5 +1,9 @@
 # Open defects
 
+## D093: SimpleFIN production endpoints and version documentation disagree with public probes
+
+Found 2026-10-16 during slice 00.5. The production protocol-info and developer-guide endpoints return HTTP 302 to the beta site's root with the public probe's user agent; an independent default-user-agent request returns 403. The redirect is refused before any credential-bearing request. An explicitly selected official beta demo returns HTTP 200 for info, claim and accounts, but advertises only `1.0` and returns legacy errors/organization data without version 2 connections or structured errors, despite the official version 2 draft and beta-guide examples. The first probe tried to decode the redirect HTML as JSON and failed; corrected diagnostics record status before parsing. No production or version 2 success is established. Keep version negotiation, separate wire schemas, strict destination/redirect handling and an honest unavailable state. Recheck service behavior before real phase 09 bank integration; do not silently route users to the beta service. See [00.5 evidence](../plans/migration/evidence/00.5-external-capabilities.md).
+
 ## D091: existing local commit metadata requires publication privacy review
 
 Found 2026-10-16 during final slice 00.4 privacy review. Earlier local commits use author/committer metadata containing a developer-identifying account label and retired-product email domain. No values are reproduced here. The same configured identity would affect new commits unless explicitly overridden. New commits must use a project-neutral identity under the repository privacy contract. Existing history remains untouched because history rewriting is prohibited. Resolve historical publication treatment with the developer before the phase 14 source-publication gate; no remote or publication exists, and this does not require interrupting authorized local implementation.
@@ -34,7 +38,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D093.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D098.
 
 ## D051: one hosted ownership observation failed without a classified reason
 
