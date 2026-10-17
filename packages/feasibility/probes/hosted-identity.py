@@ -540,6 +540,73 @@ class IdentityProbe(module.Probe):
         self.ledger["transaction_mutations"] = "passed"
         self.save()
 
+    def validate_occurrence_result(self, response):
+        result = subprocess.run(["bun", "--eval", "import {occurrenceMutationResultSchema} from './packages/core/src/occurrence-changes.ts'; occurrenceMutationResultSchema.parse(await Bun.stdin.json());"],
+            cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
+        assert result.returncode == 0, "Live occurrence mutation result contract failed"
+
+    def occurrence_mutations(self, token, context):
+        budget_id = context["budgetId"]
+        endpoint = "/rest/v1/rpc/fn_occurrence_mutate"
+        status, created_flow = self.runtime("occurrence-create-flow", "POST", "/rest/v1/rpc/fn_flow_mutate", {"request": {
+            "command": "flow.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id,
+            "input": {"name": "Synthetic occurrence flow", "accountId": context["accountId"], "categoryId": context["categoryId"],
+                "schedules": [{"amount": 50, "timing": {"kind": "one-time", "oneTimeDate": "2011-12-30", "startingPosition": 1, "endDate": None}}]}}}, token)
+        assert status == 200, "Occurrence flow prerequisite failed"
+        self.validate_flow_result(created_flow)
+        flow = created_flow["entities"][0]["entity"]
+        target = {"budgetId": budget_id, "flowId": flow["id"], "scheduleId": flow["schedules"][0]["id"], "position": 1}
+        status, posted = self.runtime("occurrence-post-manual", "POST", "/rest/v1/rpc/fn_transaction_mutate", {"request": {
+            **target, "command": "transaction.create", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 1, "input": {"date": "2011-12-30", "amount": 23}}}, token)
+        assert status == 200, "Occurrence payment prerequisite failed"
+        self.validate_transaction_result(posted)
+        transaction = next(entry["entity"] for entry in posted["entities"] if entry["kind"] == "transaction")
+        change_request = {**target, "command": "occurrence.update", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 2, "expectedVersion": None,
+            "patch": {"accountId": {"operation": "set", "value": context["destinationAccountId"]}, "description": {"operation": "set", "value": None}, "name": {"operation": "set", "value": " Synthetic override "}, "payOnDate": {"operation": "set", "value": "2011-12-30"}}}
+        status, changed = self.runtime("occurrence-reassign-payment", "POST", endpoint, {"request": change_request}, token)
+        assert status == 200, "Occurrence reassignment failed"
+        self.validate_occurrence_result(changed)
+        change = next(entry["entity"] for entry in changed["entities"] if entry["kind"] == "occurrence-change")
+        assert change["description"] is None and change["name"] == "Synthetic override" and change["payOnDate"] == "2011-12-30" and change["version"] == 1, "Occurrence override mapping differs"
+        assert {entry["entity"]["id"]: entry["entity"]["balance"] for entry in changed["entities"] if entry["kind"] == "account"} == {context["accountId"]: 0, context["destinationAccountId"]: -23}, "Occurrence reassignment did not reverse and repost"
+        status, replay = self.runtime("occurrence-normalized-replay", "POST", endpoint, {"request": {**change_request, "patch": {**change_request["patch"], "name": {"operation": "set", "value": "Synthetic override"}}}}, token)
+        assert status == 200 and replay == changed, "Occurrence replay repeated balances or versions"
+        started = time.monotonic()
+        status, denial = self.runtime("occurrence-stale-version", "POST", endpoint, {"request": {**change_request, "requestId": str(uuid.uuid4())}}, token)
+        assert status == 400 and denial.get("code") == "P0001" and denial.get("message") == "EB_VERSION_CONFLICT", "Occurrence conflict was not permanent"
+        self.record("occurrence-conflict-response-ms", round((time.monotonic() - started) * 1000))
+        inherit_request = {**change_request, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 3, "expectedVersion": 1, "patch": {"description": {"operation": "inherit"}, "paidDate": {"operation": "set", "value": None}}}
+        status, inherited = self.runtime("occurrence-inherit-description", "POST", endpoint, {"request": inherit_request}, token)
+        assert status == 200, "Occurrence inheritance failed"
+        self.validate_occurrence_result(inherited)
+        inherited_change = next(entry["entity"] for entry in inherited["entities"] if entry["kind"] == "occurrence-change")
+        assert "description" not in inherited_change and inherited_change["paidDate"] is None and inherited_change["version"] == 2 and not any(entry["kind"] == "account" for entry in inherited["entities"]), "Inheritance erased other overrides or changed balances"
+        for label, patch, message in [("occurrence-forged-derived-state", {"status": {"operation": "set", "value": "resolved"}}, "EB_INVALID_INPUT"), ("occurrence-fractional-amount", {"amount": {"operation": "set", "value": 0.5}}, "EB_FRACTIONAL_MINOR_UNITS")]:
+            status, denial = self.runtime(label, "POST", endpoint, {"request": {**change_request, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 4, "expectedVersion": 2, "patch": patch}}, token)
+            assert status == 400 and denial.get("message") == message, "Occurrence input boundary differs"
+        status, _ = self.runtime("occurrence-direct-write-denied", "PATCH", "/rest/v1/occurrence_changes?id=eq." + change["id"], {"patch": {}}, token)
+        assert status == 403, "Direct occurrence write was allowed"
+        status, _ = self.runtime("occurrence-service-write-denied", "POST", endpoint, {"request": change_request}, privileged=True)
+        assert status == 403, "Service credential executed an occurrence command"
+        reset_request = {**target, "command": "occurrence.reset", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 4, "expectedVersion": 2}
+        status, reset = self.runtime("occurrence-reset-reposts", "POST", endpoint, {"request": reset_request}, token)
+        assert status == 200, "Occurrence reset failed"
+        self.validate_occurrence_result(reset)
+        assert reset["deleted"] == [{"kind": "occurrence-change", "id": change["id"], "version": 3}] and {entry["entity"]["id"]: entry["entity"]["balance"] for entry in reset["entities"] if entry["kind"] == "account"} == {context["accountId"]: -23, context["destinationAccountId"]: 0}, "Occurrence reset lost its tombstone or reversal"
+        status, replay = self.runtime("occurrence-reset-replay", "POST", endpoint, {"request": reset_request}, token)
+        assert status == 200 and replay == reset, "Occurrence reset replay repeated a reversal"
+        status, removed = self.runtime("occurrence-delete-payment", "POST", "/rest/v1/rpc/fn_transaction_mutate", {"request": {
+            **target, "command": "transaction.delete", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 5, "expectedVersion": 1, "transactionId": transaction["id"]}}, token)
+        assert status == 200, "Occurrence reset changed payment identity or version"
+        self.validate_transaction_result(removed)
+        rows = self.query("occurrence-final-commit", "SELECT (SELECT count(*)::integer FROM public.accounts WHERE budget_id=$1::uuid AND balance<>0) AS nonzero_accounts, (SELECT count(*)::integer FROM public.occurrence_changes WHERE budget_id=$1::uuid AND schedule_id=$2::uuid) AS changes, (SELECT count(*)::integer FROM public.transactions WHERE budget_id=$1::uuid AND schedule_id=$2::uuid) AS transactions, (SELECT count(*)::integer FROM public.mutation_receipts WHERE scope_id=$1::uuid AND command LIKE 'occurrence.%') AS receipts, (SELECT count(*)::integer FROM public.scope_changes WHERE scope_id=$1::uuid AND request_id IN ($3::uuid,$4::uuid,$5::uuid)) AS events, (SELECT version FROM public.flows WHERE id=$6::uuid) AS flow_version", [budget_id, target["scheduleId"], change_request["requestId"], inherit_request["requestId"], reset_request["requestId"], flow["id"]], True)
+        assert rows == [{"nonzero_accounts": 0, "changes": 0, "transactions": 0, "receipts": 3, "events": 10, "flow_version": 6}], "Occurrence atomic readback differs"
+        self.query("occurrence-seed-attached-receipt", "INSERT INTO public.receipts(budget_id,currency,schedule_id,live_schedule_id,position) VALUES ($1::uuid,'BHD',$2::uuid,$2::uuid,1)", [budget_id, target["scheduleId"]])
+        status, denial = self.runtime("occurrence-receipt-context-protected", "POST", endpoint, {"request": {**change_request, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 6}}, token)
+        assert status == 409 and denial.get("message") == "EB_DEPENDENCY_CONFLICT", "Attached receipt accepted financial reassignment"
+        self.ledger["occurrence_mutations"] = "passed"
+        self.save()
+
     def scenarios(self):
         status, keys = self.request("identity-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
         assert status == 200 and isinstance(keys, list), "Key retrieval failed"
@@ -627,6 +694,7 @@ class IdentityProbe(module.Probe):
         flow_context = self.flow_mutations(token, editor_id, editor_token)
         self.calendar_validation(token, flow_context)
         self.transaction_mutations(token, flow_context)
+        self.occurrence_mutations(token, flow_context)
         status, _ = self.runtime("identity-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "Sign-out failed"
         status, denial = self.runtime("identity-signed-out-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)

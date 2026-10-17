@@ -1,6 +1,6 @@
 # Database and platform data boundary
 
-Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
+Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
 
 ## One mapping
 
@@ -239,11 +239,33 @@ One positive scope revision and request ID identify the whole committed result.
 The [manual financial invariant contract](database-invariants.md#authorized-manual-transactions)
 defines current permission, authoritative context, exact deltas and totals,
 protected rows, replay and rollback. This scoped API handles open occurrences;
-resolved history, receipt/import editing, occurrence override writes, atomic
+resolved history, receipt/import editing, atomic
 collection editing, bulk operations, adapters and feature reads remain pending.
 
 ## Mapper and consumer verification
 
 01.3 implements pure primitive/money/date/schedule/projection fixtures; 02 owns real SQL-to-JSON mappings and permission checks; 04 owns shared mutation semantics and both adapters. Each aggregate above still needs equivalent local/hosted reads and writes, null/omitted patch tests, invalid enum/ID/date tests, safe-limit and aggregate-overflow cases, timezone/DST cases, committed version/timestamp checks and cross-scope denial. Native/hosted execution is separate from pure schema coverage.
 
-The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas, the private history mapper and budget/account/category/flow command/result schemas are listed there; authorized feature reads and adapter mappings remain pending.
+The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas, the private history mapper and budget/account/category/flow/transaction/occurrence command/result schemas are listed there; authorized feature reads and adapter mappings remain pending.
+
+## Implemented occurrence override commands
+
+`occurrenceCommandSchema` accepts `occurrence.update` and `occurrence.reset`.
+Both require request/budget/flow/schedule IDs, one-based position and expected
+flow version. Update requires `expectedVersion: null` when creating an override,
+or the existing positive version when changing one. Reset requires its positive
+version. Each update field explicitly chooses `{ operation: "set", value }`
+or `{ operation: "inherit" }`; omission preserves the existing override.
+Explicit null clears only nullable description, destination and paid date.
+Allowed fields are name, description, account/category/destination, planned
+amount, exact rank, scheduled/pending status and pay/paid dates. Resolution and
+derived financial values are not ordinary override input.
+
+`occurrenceChangeEntitySchema` returns the complete flat entity with optional
+override fields and server identity, timestamps and version. Missing and null
+fields remain distinct. `occurrenceMutationResultSchema` requires one complete
+flow, one occurrence change or versioned tombstone, and zero to four changed
+accounts. Its refinements enforce unique same-budget entities and flow/schedule
+membership. The flow version advances once per new command; transaction IDs
+and versions remain unchanged by reassignment. One scope revision covers all
+committed changes. Both adapters still need their feature-facing consumers.

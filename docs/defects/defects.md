@@ -1,5 +1,16 @@
 # Open defects
 
+## D152: money utility documentation retains the pre-D142 aggregate rule
+
+Found 2026-10-17 during occurrence balance review. The Money and validation
+section of `docs/contracts/core-utilities.md` still says `sumMinorUnits` rejects
+every unsafe intermediate sum even when later entries cancel it. The current
+`packages/core/src/primitives.ts` implementation and resolved D142 instead use
+exact BigInt accumulation and check the final total. Running balances still
+validate each actual step. This is a documentation discrepancy, not an observed
+arithmetic regression. It is outside this occurrence-command increment; no
+unrelated correction is included.
+
 ## D146: reference history archival predicate omits schedule identity
 
 Found 2026-10-17 while preparing the phase 02.3 occurrence protocol. Read-only

@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 272 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 276 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -521,3 +521,23 @@ its dependency-guard regression. The full foundation gate passes 320 database
 cases and all remaining checks. Expanded hosted transaction proof and independent
 cleanup pass. No
 dependency or product UI is introduced.
+
+## Occurrence overrides and aggregate account deltas
+
+`packages/core/src/occurrence-changes.ts` owns pure strict command, stored entity
+and committed result schemas. SQL owns current authorization, explicit field
+set/inherit, stable occurrence targeting, versions, receipts and financial
+reposting. It shares the stored context, grouped event and account mapping
+helpers with transaction commands. `0031_occurrence_changes.sql` adds three
+private helpers and one narrowly granted public routine; no dependency or
+application server is added. Platform exports inferred contracts only.
+
+All 354 unit cases pass; all 39 pure files are individually at 100% statements,
+branches, functions and lines (1037/603/291/941 covered units respectively).
+The corrected five-file database run passes 146 cases, including 45 occurrence
+cases and eight synchronized occurrence scenarios. D151 retains the incorrect
+initial rank assertion and exact correction. Catalog types, lint and type checks
+pass. The complete foundation aggregate passes 365 database cases and every
+remaining required check. Expanded real hosted occurrence proof and independent
+cleanup pass. SQL is tested against PostgreSQL and has no asserted coverage
+percentage.

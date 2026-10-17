@@ -181,6 +181,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0030_transaction_commands.sql",
       "sha256": "662507587195a66f378ecd2ccf9de60fb9c074d30f03fb7ab223cb9c7946eb71"
+    },
+    {
+      "id": "0031_occurrence_changes",
+      "scope": "shared",
+      "file": "supabase/migrations/0031_occurrence_changes.sql",
+      "sha256": "459f6452b94c962c0c8d5936b80be92c4952d229a620d60a264bc7b71a5b39f4"
     }
   ]
 }

@@ -1086,5 +1086,21 @@
   "scripts/tests/transaction-commands.database.test.ts": {
     "kind": "test",
     "reason": "Real transaction authorization, financial effects, rollback, identity and concurrency contracts"
+  },
+  "packages/core/src/occurrence-changes.ts": {
+    "kind": "pure",
+    "reason": "Discriminated set/inherit occurrence commands and scoped committed results"
+  },
+  "packages/core/tests/occurrence-changes.unit.test.ts": {
+    "kind": "test",
+    "reason": "Override inheritance, nullable input and coherent result trust boundaries"
+  },
+  "supabase/migrations/0031_occurrence_changes.sql": {
+    "kind": "effect",
+    "reason": "Atomic occurrence overrides and exact final-state manual-payment reposting"
+  },
+  "scripts/tests/occurrence-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Real occurrence authorization, inheritance, financial reposting, rollback and concurrency"
   }
 }

@@ -55,6 +55,15 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_apply_account_deltas: {
+        Args: {
+          target_budget: string | null;
+          changes: DatabaseJson | null;
+          actor: string | null;
+          written_at: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_apply_occurrence_balance: {
         Args: {
           target_budget: string | null;
@@ -215,6 +224,19 @@ export type Database = {
       fn_lock_identity: {
         Args: Record<string, never>;
         Returns: string | null;
+      };
+      fn_occurrence_change_json: {
+        Args: {
+          target_budget: string | null;
+          target_change: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_command_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_occurrence_overrides: {
         Args: {
@@ -1274,6 +1296,12 @@ export type Database = {
       fn_initialize_local_identity: {
         Args: Record<string, never>;
         Returns: string | null;
+      };
+      fn_occurrence_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_provision_first_owner: {
         Args: {

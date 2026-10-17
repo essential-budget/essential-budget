@@ -463,3 +463,38 @@ protected links and complete rollback. Ten synchronized scenarios cover retries,
 competing writes, revocation, cross-flow account overflow and absolute balance
 adjustment under Read Committed and Repeatable Read. Deadlocks do not count as
 success. No SQL coverage percentage or adapter/product acceptance is claimed.
+
+## Authorized occurrence overrides
+
+`0031_occurrence_changes` exposes `fn_occurrence_mutate(jsonb)` for current budget
+owners/editors. Anonymous/service calls, direct DML and private effect-helper
+execution remain denied; local financial writes remain recovery-gated. The
+identity lock precedes the budget/flow/account locks, and current authority is
+checked before request replay. Canonical request receipts share the existing
+actor namespace. Update/reset compare both root and override versions, validate
+the complete occurrence identity, and refuse closed history or resolution rows.
+
+Set/inherit actions preserve explicit null clearing. Financial context comes
+from stored definitions plus the resulting overrides. Changing account,
+category or transfer destination reverses and reposts the exact sum of applied
+manual payments; planned-amount/metadata edits do not repost payments. The
+transaction identities and versions remain unchanged. Protected receipt/import
+rows, reverse posting links, attached receipts and detached/incoherent rows
+refuse financial reassignment until their dedicated protocols are implemented.
+
+The private account-delta helper validates every account and integer delta,
+combines deltas per account, locks in stable order and updates only nonzero net
+deltas. Internal deltas may exceed the safe wire bound: swapping transfer sides
+can change a valid balance from negative maximum to positive maximum. Every
+final individual balance, checking/savings subtotal and grand total must remain
+safe. Validation occurs after the complete combined effect; no unsafe stored
+value is committed. Versions, timestamps, events, delivery and receipts roll
+back with every failed boundary. Reset returns a versioned override tombstone.
+
+The 45 occurrence database cases include null/inheritance, full field mapping,
+transfer swaps at the integer limit, four-account reassignment, exact replays,
+foreign references, closed history, receipt/import protection, exhaustion and
+overflow rollback. Eight synchronized scenarios cover duplicate/competing
+changes, writer revocation and concurrent manual posting under both supported
+isolation levels. The broader corrected run passes 146 cases in five files.
+Full-gate and hosted evidence remain separately recorded in the phase evidence.

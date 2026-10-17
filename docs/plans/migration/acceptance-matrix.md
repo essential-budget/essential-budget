@@ -267,3 +267,13 @@ hosted transaction validation and independent cleanup pass. D148–D150
 preserve the reproduced sign error and both initial SQL failures. Occurrence
 resolution, D146 archival coverage, feature reads/adapters and all remaining
 product obligations retain their owners. No product row becomes Passed.
+
+The [occurrence override continuation](evidence/02.3-database-invariants.md#authorized-occurrence-overrides-and-combined-account-effects)
+adds explicit set/inherit and versioned update/reset, preserving transaction
+identities while atomically reposting manual payments. All 354 unit cases and
+39 pure files at per-file 100% pass; the expanded focused database run passes
+146 cases. The complete foundation gate passes all 365 database cases and
+every remaining check; expanded hosted verification and independent cleanup
+pass. Resolution, receipt/
+import integration, UI and adapter acceptance remain pending; no row advances
+to passing from this intermediate evidence.

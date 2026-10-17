@@ -6,6 +6,29 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified occurrence-override continuation after `e039256`:** shared schemas and
+migration `0031` implement explicit set/inherit, versioned update/reset and
+atomic reposting of applied manual payments. Combined account deltas preserve
+safe final totals even when their net change exceeds the wire integer bound.
+Protected receipt/import contexts refuse financial reassignment. Types/static
+checks and all 354 unit cases pass; 39 pure files have per-file 100% across all
+four metrics (1037/603/291/941). The first SQL run passed 113 and failed one due
+to D151's incorrect rank-error assertion. Corrected expanded SQL passes 146
+cases in five files, including 45 occurrence cases/eight synchronized scenarios.
+D151 is resolved; D152 is an unrelated documentation finding. Inventory/types
+are current (31 migrations, 71 tables, 69 routines, 56 callable signatures,
+276 sources). The complete foundation gate passes all 365 database cases and
+every remaining check. Frontend `0.0.30` is retained. The frozen 361-input digest
+is `dff660d6ee69581d65210f082a147031b558943eca631a0ccb69c453a0a96339`.
+Expanded real hosted validation and independent cleanup pass. A stale override
+returns 400/`P0001` in 447 ms; reassignment/reset/payment deletion restores both
+accounts to zero and preserves transaction identity/version. The 23:44:35 UTC
+audit confirms all thirty-one historical targets absent and the original
+project healthy. Final formatting, artifact/source hygiene, license, privacy,
+relative-link and unchanged-fingerprint checks pass. Continue resolution/
+archival with D146 after this verified increment. No owned fixture remains.
+See [occurrence evidence](evidence/02.3-database-invariants.md#authorized-occurrence-overrides-and-combined-account-effects).
+
 **Verified manual-transaction continuation after `2ed4227`:** migration `0030`
 and shared command/entity/result schemas implement scoped create/update/delete,
 authoritative stored occurrence context, exact balance deltas, versions and

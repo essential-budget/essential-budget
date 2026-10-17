@@ -499,6 +499,26 @@
       "name": "public.fn_transaction_mutate",
       "test": "scripts/tests/transaction-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_apply_account_deltas",
+      "test": "scripts/tests/occurrence-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_command_input",
+      "test": "scripts/tests/occurrence-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_change_json",
+      "test": "scripts/tests/occurrence-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_occurrence_mutate",
+      "test": "scripts/tests/occurrence-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -1,5 +1,17 @@
 # Resolved defects
 
+## D151: occurrence rank test expects a generic error instead of the precision contract
+
+Found 2026-10-17 in the first occurrence-command database run: 113 cases pass
+and one fails across three files. An owned input diagnostic confirms that a
+61-place rank returns the established `22023` / `EB_SORT_PRECISION`, while the
+new test expected `EB_INVALID_INPUT`. The implementation correctly refuses the
+value. The assertion now requires the exact precision error. The corrected 146-case
+five-file database run, expanded static checks and full 365-case foundation
+database gate pass. Private evidence is retained in
+`.local/database-baseline/occurrence-command-database-first.log` and
+`occurrence-input-diagnostic-first.log`. The diagnostic itself establishes the error contract, not a passing full gate.
+
 ## D150: transaction command qualifies a local variable as a table reference
 
 Found 2026-10-17 while isolating the first manual-transaction failure. After
