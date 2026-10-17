@@ -1,5 +1,11 @@
 # Resolved defects
 
+## D122: initial settings baseline narrows retained preferences
+
+Found 2026-10-17 during effective-catalog comparison after the first 02.1 checkpoint. The initial settings DDL reduced six planner header modes to two strings, imposed an unretained 100-event display cap, disallowed the nullable display limit, omitted minimal reasoning, and changed enabled/reasoning defaults. No settings write API had been exposed.
+
+The additive initialization migration restores header values 0–5, nullable positive display limits without that cap, enabled-by-default generation and minimal/low/medium/high reasoning with low as the default. Typed display preferences replace the provisional font-size enum; their feature schemas remain later work. Real PostgreSQL checks verify defaults, mode 5, null and 501 display limits, minimal reasoning and malformed-input rejection. The complete foundation aggregate passes. Committed migration checksums were preserved; existing-data upgrades remain blocked by the verified-backup requirement.
+
 ## D120: raw routine types permit invalid empty arguments and omit SQL nullability
 
 Found 2026-10-17 when the first 02.1 lint run rejected a generated no-argument routine's empty-object type. That type permits arbitrary non-nullish values. Review also found that raw routine returns and array elements should conservatively retain SQL nullability instead of claiming stronger guarantees than catalog metadata provides.

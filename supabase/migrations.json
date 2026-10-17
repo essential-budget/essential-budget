@@ -25,6 +25,24 @@
       "scope": "shared",
       "file": "supabase/migrations/0004_financial_records.sql",
       "sha256": "1931fc8990ef30cec9c629802a5e1725e6e40fc71b0d86ef903fef96ea385bf0"
+    },
+    {
+      "id": "0005_preferences",
+      "scope": "shared",
+      "file": "supabase/migrations/0005_preferences.sql",
+      "sha256": "709531addd32e3f3ae371616c0f7c840bf04f091bbb5c7e0a9db7f66ff1c200e"
+    },
+    {
+      "id": "0006_files_assets",
+      "scope": "shared",
+      "file": "supabase/migrations/0006_files_assets.sql",
+      "sha256": "0da0413eae2a8cd69821127d303aff63f9fd31f4e83f9b3d6a4e6e7214276bcd"
+    },
+    {
+      "id": "0007_banking",
+      "scope": "shared",
+      "file": "supabase/migrations/0007_banking.sql",
+      "sha256": "bb096cf946ac6b99cce2fde90d34a9afcf372af53e8a0858c38be477019ad1fd"
     }
   ]
 }

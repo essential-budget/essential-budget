@@ -806,5 +806,25 @@
   "vitest.database.config.ts": {
     "kind": "wiring",
     "reason": "Sequential uncached database integration suite configuration."
+  },
+  "supabase/migrations/0005_preferences.sql": {
+    "kind": "effect",
+    "reason": "Initialization-only retained preference compatibility migration with real database constraints."
+  },
+  "supabase/migrations/0006_files_assets.sql": {
+    "kind": "effect",
+    "reason": "File, recovery generation and personal asset DDL with scoped references and deny-by-default permissions."
+  },
+  "scripts/tests/files-assets.database.test.ts": {
+    "kind": "test",
+    "reason": "Real database image metadata, personal ownership and pinned recovery dependency assertions."
+  },
+  "supabase/migrations/0007_banking.sql": {
+    "kind": "effect",
+    "reason": "Budget-scoped banking and import DDL, currency references and durable source namespace guards."
+  },
+  "scripts/tests/banking.database.test.ts": {
+    "kind": "test",
+    "reason": "Real database banking currency, ownership, account binding and durable import-identity assertions."
   }
 }

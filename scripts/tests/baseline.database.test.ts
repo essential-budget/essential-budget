@@ -75,6 +75,22 @@ describe("consolidated baseline constraints and catalog", () => {
       ROLLBACK;`);
   });
 
+  it("retains all planner header modes, uncapped display preferences and reasoning choices", async () => {
+    await database.sql(`BEGIN; ${fixture}
+      INSERT INTO public.user_settings (user_id) VALUES ('00000000-0000-4000-8000-000000000001');
+      DO $assert$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM public.user_settings WHERE planner_header_type = 0 AND max_events_per_day = 5 AND ai_enabled AND ai_reasoning_level = 'low' AND display_preferences = '{}'::jsonb) THEN
+          RAISE EXCEPTION 'Retained settings defaults changed';
+        END IF;
+      END $assert$;
+      UPDATE public.user_settings SET planner_header_type = 5, max_events_per_day = NULL, ai_reasoning_level = 'minimal';
+      UPDATE public.user_settings SET max_events_per_day = 501;
+      ${reject("UPDATE public.user_settings SET planner_header_type = 6", "check_violation")}
+      ${reject("UPDATE public.user_settings SET max_events_per_day = 0", "check_violation")}
+      ${reject("UPDATE public.user_settings SET display_preferences = '[]'", "check_violation")}
+      ROLLBACK;`);
+  });
+
   it("enforces safe money bounds and same-budget account references", async () => {
     await database.sql(`BEGIN; ${fixture}
       UPDATE public.accounts SET balance = 9007199254740991 WHERE id = '00000000-0000-4000-8000-000000000020';

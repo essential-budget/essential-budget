@@ -1,7 +1,7 @@
 # Database foundation and migration boundary
 
-Status: phase 02.1 in progress. The first verified checkpoint contains four
-shared migrations, 18 application tables, two private migration tables and three
+Status: phase 02.1 in progress. The extended verified checkpoint contains seven
+shared migrations, 34 application tables, two private migration tables and three
 SQL routines. It is not the complete retained baseline or an authorized
 application mutation API.
 
@@ -32,12 +32,15 @@ before operations and remove it afterward.
 
 ## Current SQL scope
 
-| Migration                | Implemented responsibility                                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `0001_foundation`        | Shared extension, bounded scalar domains, UUIDv7, users, instance membership, settings and currency relation  |
-| `0002_currencies`        | All 162 supported currency codes and precision counts from the pinned formatting runtime                      |
-| `0003_budgets`           | Budgets, access, ordering, invitations, minimal access audit, accounts, categories, flows and schedules       |
-| `0004_financial_records` | Occurrence patches, history snapshots, resolved/deleted positions, transactions and durable source identities |
+| Migration                | Implemented responsibility                                                                                        |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `0001_foundation`        | Shared extension, bounded scalar domains, UUIDv7, users, instance membership, settings and currency relation      |
+| `0002_currencies`        | All 162 supported currency codes and precision counts from the pinned formatting runtime                          |
+| `0003_budgets`           | Budgets, access, ordering, invitations, minimal access audit, accounts, categories, flows and schedules           |
+| `0004_financial_records` | Occurrence patches, history snapshots, resolved/deleted positions, transactions and durable source identities     |
+| `0005_preferences`       | Retained planner/display/reasoning preference corrections; initialization only                                    |
+| `0006_files_assets`      | Object/staging/deletion metadata, recovery generations/current pointers/pins, personal themes/icons and revisions |
+| `0007_banking`           | Connections, external accounts, import batches, normalized bank transactions and sync checkpoints                 |
 
 The only installed shared extension beyond built-in PL/pgSQL is `pg_trgm`, in
 the explicit extensions schema. The UUID routine uses PostgreSQL 17's core
@@ -66,6 +69,22 @@ explain. Tests simulate explicit hosted table/function grants before migration
 and verify their removal, plus RLS denial even after a temporary read grant.
 No broad service-role bypass is introduced as an application API.
 
+File metadata requires one owner namespace, declared image dimensions, permitted
+MIME types, hashes and the 2 MB image limit. Same-owner foreign keys protect
+personal images/selections. Recovery references prevent deleting pinned objects
+or required bases. Historical file/recovery ownership deliberately survives live
+owner deletion; confirmation and deletion protocols must still validate live
+authority, actual bytes and retention. No immutable-metadata trigger, verified
+archive generation or recovery pass is claimed by these tables.
+
+Bank account IDs are connection-scoped, internal bindings are unique and
+same-budget, and currency matches the budget. Source identities retain their
+source-account namespace after live account deletion; legitimate identical
+transactions remain distinct. A credential owner cannot disappear until the
+connection is disabled and its opaque secret reference is cleared. No credential
+value is stored in these relations. Import parsing, collision comparison,
+pending/posted reconciliation, secret access and bank transport remain later work.
+
 ## Raw types and validation
 
 `bun run database:types` initializes the disposable shared schema, reads
@@ -83,8 +102,8 @@ utilities and G2 schemas before returning data to features.
 
 ## Remaining work in 02.1 and later slices
 
-Complete retained banking, receipt/product evidence, shopping/recipes, visual
-assets, notifications, file/recovery and durable job/revision families. Reconcile
+Complete retained receipt/product evidence, shopping/recipes, notifications
+and durable job/revision families. Reconcile
 every source-object disposition against actual target relations and implemented
 replacement routines. Add relevant constraints, generated types and meaningful
 database tests as each family enters the baseline.

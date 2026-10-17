@@ -6,22 +6,25 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 02.1 is in progress on `feature/database-baseline`. The first database
+**Phase 02.1 is in progress on `feature/database-baseline`. The extended database
 checkpoint is verified; continue the remaining retained baseline families.**
-Four shared migrations establish 18 application tables, two private ledger tables
+Seven shared migrations establish 34 application tables, two private ledger tables
 and three SQL routines, with checksummed atomic replay, PostgreSQL 17 UUIDv7 and
 catalog-derived raw types. [02.1 evidence](evidence/02.1-database-baseline.md) and
 the [database foundation contract](../../contracts/database-foundation.md) state
 exact implementation and security limits. No financial client API is exposed.
 
 The full foundation aggregate passes 327 unit cases, all 30 pure TypeScript files
-at per-file 100%, ten new PostgreSQL cases, existing 20 integration/13 component/
+at per-file 100%, 17 PostgreSQL cases, existing 20 integration/13 component/
 12 browser cases, native checks, all rejection controls and cache controls.
-Source classification covers 202 files; frontend version is `0.0.13`. Preserve
+Source classification covers 207 files; frontend version is `0.0.14`. Preserve
 automatic increments.
 D105 is resolved for UUID generation; D106 retains RPC/adapter/import obligations.
 D118–D120 preserve review/type corrections. D121 records interrupted test cleanup;
 its one leftover target was positively identified, removed and absence verified.
+D122 preserves the corrected retained settings defaults and choices. File,
+personal asset, recovery-reference and banking metadata are now verified;
+byte validation, recovery and import execution remain later work.
 The completed full gate leaves no disposable database container.
 
 Phase 01 is complete at `dc4fc66`, with 01.5 implementation `bce757a` and its
@@ -127,8 +130,7 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 ## Exact next action
 
 1. Continue [phase 02.1](02-database-security.md#021-baseline-and-migration-selection):
-   add file/asset/recovery, banking, receipt/product, shopping/recipe,
-   notification and job/revision families with their constraints and real tests.
+   add receipt/product, shopping/recipe, notification and job/revision families with their constraints and real tests.
 2. Reconcile each retained source disposition to actual target relations and
    replacement routines. Keep shared and hosted-only manifest entries explicit.
    Update checksums and regenerate raw types from the disposable live catalog.
