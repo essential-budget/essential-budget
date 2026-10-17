@@ -9,11 +9,11 @@ Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by 
 | R1  | A new online owner completes the guided five-step setup; real hosted runs validate permissions, deployment, and security headers against stub contracts.                                                                                    | 00, 07, 14                  | Planned     |
 | R2  | Every supported packaged desktop target starts offline, reaches onboarding, configures recovery, saves a budget, and retains it after relaunch.                                                                                             | 03, 13                      | Planned     |
 | R3  | All application tables have the correct policies/grants; unauthenticated and nonmember callers cannot access protected data; each resource's full role matrix passes.                                                                       | 02                          | In progress |
-| R4  | Every mutation enforces authorization atomically, including revocation races and direct-call attempts to bypass RPC invariants.                                                                                                             | 02, 04                      | Planned     |
+| R4  | Every mutation enforces authorization atomically, including revocation races and direct-call attempts to bypass RPC invariants.                                                                                                             | 02, 04                      | In progress |
 | R5  | Money columns and schemas use safe integer minor units; shared conversion boundaries and currency-specific fixtures pass.                                                                                                                   | 01, 02, 09                  | In progress |
 | R6  | Two-session stale edits produce typed conflicts with current data, never silent overwrites.                                                                                                                                                 | 04                          | Planned     |
 | R7  | Every retained event type updates another authorized session within the normal three-second delivery target; missed events converge within a documented recovery bound.                                                                     | 04                          | Planned     |
-| R8  | Forged/private/public topic access, removed membership, token expiry, and payload-field checks enforce the realtime policy on local and hosted systems.                                                                                     | 02, 04, 07                  | Planned     |
+| R8  | Forged/private/public topic access, removed membership, token expiry, and payload-field checks enforce the realtime policy on local and hosted systems.                                                                                     | 02, 04, 07                  | In progress |
 | R9  | Own writes apply once despite early, late, duplicate, or reordered events and responses.                                                                                                                                                    | 04                          | Planned     |
 | R10 | Provider-by-feature contract fixtures and authorized live checks cover all supported structured-data and image capabilities.                                                                                                                | 08                          | Planned     |
 | R11 | Invalid, refused, truncated, or schema-incompatible provider output yields a typed error and no persisted result.                                                                                                                           | 08                          | Planned     |
@@ -186,3 +186,9 @@ same-budget constraints, deny-by-default grants/RLS and catalog-derived types.
 R3 is In progress for this narrow baseline denial scope; authorized-role matrices,
 remaining tables, financial RPCs and hosted execution are still required.
 R5/R36–R38 gain scoped evidence without passing any product or phase 02 gate.
+
+Identity/bootstrap evidence is recorded in [slice 02.2](evidence/02.2-identity-bootstrap.md).
+R3/R4/R8/X2/X14 have partial database and hosted evidence: narrow grants, atomic
+owner selection, active-owner guards and session revocation. Invitation/reset,
+full resource matrices, financial commands and client/group invalidation remain
+pending. No row becomes Passed from this slice alone.

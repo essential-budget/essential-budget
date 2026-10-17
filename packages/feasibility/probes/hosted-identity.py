@@ -1,0 +1,209 @@
+"""Opt-in identity validation on one newly created, guarded free-plan project."""
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+import time
+import uuid
+
+spec = importlib.util.spec_from_file_location("hosted_provisioning", Path(__file__).with_name("hosted-provisioning.py"))
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+class IdentityProbe(module.Probe):
+    def setup(self):
+        status, seed = self.request("identity-read-seed", "GET", "/v1/projects/" + self.seed)
+        assert status == 200 and seed["ref"] == self.seed, "Seed identity failed"
+        self.organization = seed["organization_slug"]
+        assert re.fullmatch(r"[\w-]{1,100}", self.organization), "Invalid organization"
+        status, organization = self.request("identity-free-organization", "GET", "/v1/organizations/" + self.organization)
+        assert status == 200, "Organization read failed"
+        self.guard({"kind": "free", "observation": organization})
+        status, listing = self.request("identity-capacity", "GET", "/v1/organizations/" + self.organization + "/projects?limit=100&offset=0")
+        assert status == 200 and listing["pagination"]["count"] == len(listing["projects"]) < 2, "No verified free disposable capacity"
+        self.creation_attempted = True
+        self.ledger["organization"] = self.organization
+        self.save()
+        status, project = self.request("identity-create-project", "POST", "/v1/projects", {
+            "name": self.name, "organization_slug": self.organization, "db_pass": secrets.token_urlsafe(36),
+            "region_selection": {"type": "specific", "code": "us-east-1"},
+        })
+        assert status == 201, "Project creation failed"
+        self.adopt(project)
+        self.wait_healthy("identity-creation-health")
+        self.wait_services()
+        status, _ = self.change("identity-disable-signup", "PATCH", "/config/auth", {"disable_signup": True})
+        assert status == 200, "Signup configuration failed"
+        status, config = self.request("identity-signup-readback", "GET", "/v1/projects/" + self.target["projectRef"] + "/config/auth")
+        assert status == 200 and config["disable_signup"] is True, "Signup is not disabled"
+
+    def migrate(self):
+        compilation = subprocess.run(["bun", "--eval", "import { readMigrations } from './scripts/database-inputs.ts'; import { migrationTransaction } from './scripts/policy/migrations.ts'; const {manifest,sources} = readMigrations(process.cwd()); process.stdout.write(migrationTransaction(manifest, 'hosted', sources));"],
+            cwd=self.repo_root, capture_output=True, text=True, timeout=30)
+        assert compilation.returncode == 0, "Build-owned migration selection failed"
+        self.ledger["migration_transaction_sha256"] = hashlib.sha256(compilation.stdout.encode()).hexdigest()
+        self.save()
+        status, response = self.change("identity-apply-baseline", "POST", "/database/migrations",
+            {"name": "eb_identity_baseline", "query": compilation.stdout}, {"Idempotency-Key": str(uuid.uuid4())})
+        if status != 200:
+            # Record only known stable failure codes; never echo hosted response text.
+            known = [code for code in ("EB_UNSUPPORTED_DATABASE_MAJOR", "EB_AUTH_RECONCILIATION_REQUIRED", "EB_MIGRATION_BACKUP_REQUIRED", "EB_HOSTED_AUTH_REQUIRED") if code in json.dumps(response)]
+            self.record("identity-migration-known-errors", known)
+        assert status == 200, "Hosted baseline migration failed"
+        rows = self.query("identity-ledger", "SELECT count(*)::integer AS total, count(*) FILTER (WHERE scope = 'hosted')::integer AS hosted FROM eb_private.schema_migrations", read_only=True)
+        assert rows == [{"total": 14, "hosted": 1}], "Hosted ledger differs from selected baseline"
+        self.query("identity-reload-schema", "NOTIFY pgrst, 'reload schema'")
+
+    def query(self, label, sql, parameters=None, read_only=False):
+        status, rows = self.change(label, "POST", "/database/query", {"query": sql, "parameters": parameters or [], "read_only": read_only})
+        assert status == 201, "Guarded identity database query failed"
+        return rows
+
+    def runtime(self, label, method, path, body=None, token=None, privileged=False):
+        if method != "GET":
+            self.owned()
+        headers = {"apikey": self.secret if privileged else self.publishable}
+        if token is not None:
+            headers["Authorization"] = "Bearer " + token
+        elif privileged:
+            headers["Authorization"] = "Bearer " + self.secret
+        return self.request(label, method, path, body, headers, "https://" + self.target["projectRef"] + ".supabase.co")
+
+    def validate_bootstrap(self, response, expected):
+        result = subprocess.run(["bun", "--eval", "import {bootstrapSchema} from './packages/core/src/bootstrap.ts'; const input=await Bun.stdin.json(); bootstrapSchema.parse(input);"],
+            cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
+        assert result.returncode == 0 and response["state"] == expected, "Live bootstrap contract failed"
+
+    def scenarios(self):
+        status, keys = self.request("identity-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
+        assert status == 200 and isinstance(keys, list), "Key retrieval failed"
+        self.publishable = next(k["api_key"] for k in keys if k.get("type") == "publishable")
+        self.secret = next(k["api_key"] for k in keys if k.get("type") == "secret")
+        status, denial = self.runtime("identity-signup-denied", "POST", "/auth/v1/signup", {"email": "signup@example.invalid", "password": secrets.token_urlsafe(32)})
+        assert status == 422 and denial.get("error_code") == "signup_disabled", "Public signup was not denied"
+        password = secrets.token_urlsafe(32)
+        status, owner = self.runtime("identity-create-auth-user", "POST", "/auth/v1/admin/users",
+            {"email": "owner@example.invalid", "password": password, "email_confirm": True,
+             "user_metadata": {"role": "administrator", "is_admin": True, "first_owner": True}}, privileged=True)
+        assert status == 200 and re.fullmatch(r"[a-f0-9-]{36}", owner["id"]), "Auth user creation failed"
+        owner_id = owner["id"]
+        rows = self.query("identity-hook-readback", "SELECT (SELECT count(*)::integer FROM public.users WHERE id = $1::uuid) AS users, (SELECT count(*)::integer FROM public.user_settings WHERE user_id = $1::uuid) AS settings, (SELECT count(*)::integer FROM public.instance_members) AS members", [owner_id], True)
+        assert rows == [{"users": 1, "settings": 1, "members": 0}], "Auth hook granted unintended authority"
+        status, session = self.runtime("identity-password-signin", "POST", "/auth/v1/token?grant_type=password", {"email": "owner@example.invalid", "password": password})
+        assert status == 200 and isinstance(session.get("access_token"), str), "Password sign-in failed"
+        token = session["access_token"]
+        for attempt in range(20):
+            status, response = self.runtime("identity-preowner-bootstrap", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)
+            if status == 200: break
+            if not (status == 404 and response.get("code") == "PGRST202"): break
+            time.sleep(1)
+        assert status == 200, "Authenticated bootstrap failed"
+        self.validate_bootstrap(response, "membership-required")
+        status, _ = self.runtime("identity-self-promotion-denied", "POST", "/rest/v1/rpc/fn_provision_first_owner", {"target_user_id": owner_id}, token)
+        assert status == 403, "An ordinary user could provision the owner"
+        for label in ("identity-provision-owner", "identity-replay-owner"):
+            status, result = self.runtime(label, "POST", "/rest/v1/rpc/fn_provision_first_owner", {"target_user_id": owner_id}, privileged=True)
+            assert status == 200 and result == owner_id, "Deliberate owner provisioning failed"
+        status, response = self.runtime("identity-ready-bootstrap", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)
+        assert status == 200, "Provisioned bootstrap failed"
+        self.validate_bootstrap(response, "ready")
+        assert response["user"]["id"] == owner_id and response["instanceRole"] == "administrator" and response["budgets"] == [], "Provisioned identity differs"
+        status, _ = self.runtime("identity-anonymous-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {})
+        assert status in (401, 403), "Anonymous bootstrap was allowed"
+        sections = token.split(".")
+        sections[2] = ("a" if sections[2][0] != "a" else "b") + sections[2][1:]
+        status, _ = self.runtime("identity-forged-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, ".".join(sections))
+        assert status == 401, "Invalid JWT signature was accepted"
+        status, _ = self.runtime("identity-direct-table-denied", "GET", "/rest/v1/users?select=id", token=token)
+        assert status == 403, "Direct identity table access was allowed"
+        status, _ = self.runtime("identity-final-owner-ban-denied", "PUT", "/auth/v1/admin/users/" + owner_id, {"ban_duration": "1h"}, privileged=True)
+        assert 400 <= status < 600, "Final administrator ban was allowed"
+        status, _ = self.runtime("identity-final-owner-soft-delete-denied", "DELETE", "/auth/v1/admin/users/" + owner_id, {"should_soft_delete": True}, privileged=True)
+        assert 400 <= status < 600, "Final administrator soft deletion was allowed"
+        status, _ = self.runtime("identity-final-owner-delete-denied", "DELETE", "/auth/v1/admin/users/" + owner_id, privileged=True)
+        assert 400 <= status < 600, "Final administrator deletion was allowed"
+        rows = self.query("identity-owner-retained", "SELECT count(*)::integer AS active FROM public.instance_members m JOIN auth.users a ON a.id = m.user_id WHERE m.user_id = $1::uuid AND m.role = 'administrator' AND a.banned_until IS NULL AND a.deleted_at IS NULL", [owner_id], True)
+        assert rows == [{"active": 1}], "Refused lifecycle change mutated the owner"
+        status, member = self.runtime("identity-create-coowner", "POST", "/auth/v1/admin/users",
+            {"email": "coowner@example.invalid", "password": secrets.token_urlsafe(32), "email_confirm": True}, privileged=True)
+        assert status == 200 and re.fullmatch(r"[a-f0-9-]{36}", member["id"]), "Co-owner creation failed"
+        member_id = member["id"]
+        self.query("identity-share-budget", "WITH membership AS (INSERT INTO public.instance_members(user_id, role) VALUES ($1::uuid, 'administrator')), budget AS (INSERT INTO public.budgets(id, name, currency) VALUES ('00000000-0000-4000-8000-000000000010', 'Synthetic shared budget', 'JPY') RETURNING id) INSERT INTO public.budget_access(budget_id, user_id, role) SELECT budget.id, member.id, 'owner' FROM budget CROSS JOIN (VALUES ($1::uuid), ($2::uuid)) AS member(id)", [member_id, owner_id])
+        status, _ = self.runtime("identity-coowner-ban-allowed", "PUT", "/auth/v1/admin/users/" + member_id, {"ban_duration": "1h"}, privileged=True)
+        assert status == 200, "Co-owner ban positive control failed"
+        status, _ = self.runtime("identity-coowner-unban-allowed", "PUT", "/auth/v1/admin/users/" + member_id, {"ban_duration": "none"}, privileged=True)
+        assert status == 200, "Co-owner unban positive control failed"
+        status, _ = self.runtime("identity-coowner-delete-allowed", "DELETE", "/auth/v1/admin/users/" + member_id, privileged=True)
+        assert status == 200, "Co-owner deletion positive control failed"
+        rows = self.query("identity-coowned-budget-retained", "SELECT (SELECT count(*)::integer FROM public.budgets) AS budgets, (SELECT count(*)::integer FROM public.budget_access WHERE user_id = $1::uuid AND role = 'owner') AS owners, (SELECT count(*)::integer FROM public.users WHERE id = $2::uuid) AS deleted_users", [owner_id, member_id], True)
+        assert rows == [{"budgets": 1, "owners": 1, "deleted_users": 0}], "Co-owner deletion damaged shared data"
+        soft_password = secrets.token_urlsafe(32)
+        status, member = self.runtime("identity-create-soft-delete-control", "POST", "/auth/v1/admin/users",
+            {"email": "soft-delete@example.invalid", "password": soft_password, "email_confirm": True}, privileged=True)
+        assert status == 200 and re.fullmatch(r"[a-f0-9-]{36}", member["id"]), "Soft-delete control creation failed"
+        status, soft_session = self.runtime("identity-soft-delete-signin", "POST", "/auth/v1/token?grant_type=password", {"email": "soft-delete@example.invalid", "password": soft_password})
+        assert status == 200 and isinstance(soft_session.get("access_token"), str), "Soft-delete control sign-in failed"
+        status, _ = self.runtime("identity-member-soft-delete-allowed", "DELETE", "/auth/v1/admin/users/" + member["id"], {"should_soft_delete": True}, privileged=True)
+        assert status == 200, "Soft deletion positive control failed"
+        status, denial = self.change("identity-readonly-helper-denied", "POST", "/database/query", {"query": "SELECT eb_private.fn_identity_active($1::uuid)", "parameters": [member["id"]], "read_only": True})
+        assert status == 400 and "permission denied for function fn_identity_active" in json.dumps(denial), "Read-only helper failure was not explained by execute privileges"
+        self.record("identity-readonly-helper-reason", "private-function-execute-denied")
+        rows = self.query("identity-soft-delete-readback", "SELECT a.deleted_at IS NOT NULL AS deleted, u.email IS NULL AS email_cleared FROM auth.users a JOIN public.users u ON u.id = a.id WHERE a.id = $1::uuid", [member["id"]], True)
+        assert rows == [{"deleted": True, "email_cleared": True}], "Soft deletion projection failed"
+        status, denial = self.runtime("identity-soft-deleted-session-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, soft_session["access_token"])
+        assert status == 403 and denial.get("message") == "EB_UNAUTHENTICATED", "Soft-deleted account retained session access"
+        status, _ = self.runtime("identity-signout", "POST", "/auth/v1/logout?scope=global", token=token)
+        assert status == 204, "Sign-out failed"
+        status, denial = self.runtime("identity-signed-out-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)
+        assert status == 403 and denial.get("message") == "EB_UNAUTHENTICATED", "Signed-out token retained application access"
+        self.ledger["scenarios"] = "passed"
+        self.save()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-hosted-validation", action="store_true", required=True)
+    parser.parse_args()
+    os.umask(0o077)
+    probe = IdentityProbe(json.load(sys.stdin))
+    manifest = json.loads((probe.repo_root / "supabase/migrations.json").read_text())
+    inputs = ["packages/feasibility/probes/hosted-identity.py", "supabase/migrations.json", "scripts/database-inputs.ts", "scripts/policy/migrations.ts", "packages/core/src/bootstrap.ts", *[entry["file"] for entry in manifest["migrations"]]]
+    for relative in inputs:
+        source = (probe.repo_root / relative).read_bytes()
+        target = probe.directory / "source" / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source)
+        probe.ledger["source_inputs"][relative] = hashlib.sha256(source).hexdigest()
+    probe.ledger["identity_started_utc"] = datetime.now(timezone.utc).isoformat()
+    probe.save()
+    failed = False
+    try:
+        probe.setup()
+        probe.migrate()
+        probe.scenarios()
+    except (Exception, KeyboardInterrupt) as error:
+        failed = True
+        failure = {"stage": "identity", "type": type(error).__name__}
+        if type(error) is AssertionError:
+            failure["reason"] = str(error)
+        probe.ledger.setdefault("failures", []).append(failure)
+        probe.save()
+        print("Hosted identity check failed:", json.dumps(failure), flush=True)
+    try:
+        probe.cleanup()
+    except (Exception, KeyboardInterrupt) as error:
+        failed = True
+        probe.ledger.setdefault("failures", []).append({"stage": "cleanup", "type": type(error).__name__})
+        probe.save()
+        print("Hosted cleanup incomplete; private ownership receipt retained.", flush=True)
+    print("Hosted identity proof and cleanup " + ("incomplete." if failed else "passed."), flush=True)
+    sys.exit(1 if failed else 0)

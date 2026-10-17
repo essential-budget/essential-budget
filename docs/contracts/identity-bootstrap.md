@@ -1,0 +1,107 @@
+# Identity, ownership and bootstrap
+
+Status: phase 02.2 database and hosted identity boundary complete. The shared identity
+migration and hosted Auth migration are separate manifest entries. The
+[executed evidence](../plans/migration/evidence/02.2-identity-bootstrap.md)
+separates database, hosted-service and pending runtime acceptance.
+
+## Identity and deliberate provisioning
+
+Local initialization creates exactly one fixed user, administrator membership,
+settings, notification preferences and scope revisions in one transaction.
+Concurrent initialization returns the same ID. Local identity ignores request
+claims and needs no sign-in. A fresh installation refuses to adopt an existing
+`eb_local_app` cluster role, whose ownership or grants could be unsafe. The new
+role has no login, role-management, database-creation or RLS-bypass powers. It
+receives only public-schema usage and the initialize/bootstrap routines. Native
+login-role wiring and supervised database access remain phase 03 work.
+
+Hosted application user IDs reference the managed Auth primary key. A hardened
+Auth trigger creates only the user, default settings and personal revision.
+Editable account metadata never grants instance membership, budget access or
+administrator status. Email changes update the projection only when its value
+changes. Soft deletion clears its projected email and makes the account inactive;
+complete content disposal remains an explicit phase 12 operation. This follows
+[the supported Auth user relationship](https://supabase.com/docs/guides/auth/managing-user-data).
+
+A trusted setup coordinator must disable public signup and read that setting
+back before creating the intended Auth account. It creates an email-confirmed
+password account through the privileged Auth API, then calls
+`fn_provision_first_owner` with that exact ID. Confirmation does not require SMTP.
+The target ID identifies the account being provisioned; function execution rights
+establish the caller's authority. Only the hosted `service_role` receives this
+routine. Neither an early signup nor role metadata can claim the instance.
+[Administrative account creation](https://supabase.com/docs/reference/javascript/auth-admin-createuser)
+is a privileged operation; its key never belongs in a browser.
+
+First-owner selection locks and updates a private serialization row, records one
+owner and rejects competing targets atomically. Repeating the recorded target
+returns its identity without promoting it again after a later demotion. The
+historical provisioning receipt is not current membership authority. A fresh
+hosted baseline refuses pre-existing Auth users until a separate reconciliation
+and recovery protocol exists. Replaying an already installed manifest remains
+safe after accounts are created.
+
+## Separate ownership and lifecycle rules
+
+Personal ownership, budget membership and instance administration are distinct.
+An instance administrator sees only budgets with explicit membership. A budget
+owner has no authority over unrelated instance users. Removing a co-owner or
+deleting their Auth account preserves the budget and its other memberships.
+Removing, demoting, disabling, banning or deleting the final active budget owner
+or instance administrator fails. Auth soft deletion observes the same protection.
+Explicit parent-budget deletion may cascade access; removing membership never
+implicitly deletes a budget.
+
+Membership and lifecycle guards serialize through a real row update. It also
+causes stale Repeatable Read attempts to fail rather than relying on a lock with
+an old snapshot. The
+[PostgreSQL isolation contract](https://www.postgresql.org/docs/17/transaction-iso.html)
+explains the difference. Active hosted identities exclude application-disabled,
+Auth-banned and Auth-soft-deleted users. An expired temporary ban ceases to
+exclude its user. Local identity deletion requires the later complete erase and
+recovery flow.
+
+These are database protections, not a complete account-deletion API. Personal
+files, retained recovery pins, bank credentials, job ownership, audit receipts and
+provider cleanup must satisfy their additional protocols before phase 12 exposes
+such an action. Future membership commands must combine authorization, the
+mutation, versions and emitted changes in one transaction.
+
+Email delivery remains optional. Phase 07 implements expiring single-use copied
+invitations and owner-assisted member password resets with protected temporary
+credentials. Reset authority must cover that instance member, not merely an
+unrelated budget. The instance owner's recovery uses proven management authority;
+it does not depend on a browser session, email service or original computer.
+Local recovery uses the complete backup set and its passphrase under phase 05.
+These recovery workflows are defined requirements, not implemented UI here.
+
+## One session response
+
+`fn_session_bootstrap()` returns the strict `bootstrapSchema` exported through
+core and platform. It distinguishes local `setup-required`, hosted
+`membership-required` and `ready` without treating database errors as access
+states. A ready response contains instance/user identity, instance role,
+language/format-locale/appearance, timezone, selected budget, personal revision,
+local recovery requirement and a small list of authorized budget summaries.
+Selection is membership-bound and clears when that membership disappears.
+No credential, provider key or feature payload enters this response.
+
+Hosted calls use the gateway-authenticated subject plus the live session ID,
+active user and session expiration boundary. Missing or malformed claims fail
+closed. Sign-out removes its session, so an old signed token loses application
+access immediately; this additional check follows the
+[documented session contract](https://supabase.com/docs/guides/auth/sessions).
+Signature and token-expiry validation remain the gateway's responsibility.
+Paid Auth inactivity/timebox settings are neither enabled nor reimplemented.
+
+Only `authenticated` receives hosted bootstrap execution. Every application
+table still denies direct client DML and reads; private helpers have no client
+execute grants. The catalog gate compares the exact routine grant allowlist,
+including inherited global and schema defaults. SQL trigger functions remain
+in the inventory but are excluded from generated callable routine types.
+
+Local bootstrap currently always requires recovery setup. Phase 05 supplies the
+verified state transition before financial entry. Session generation, sign-out
+and group-switch invalidation, adapter mapping, retries and UI hydration remain
+phases 03/04; a database bootstrap response does not prove those client lifecycles.

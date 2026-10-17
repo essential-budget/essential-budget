@@ -16,6 +16,8 @@ export {
   DomainError,
   UiError,
   formatSchedulePattern,
+  bootstrapSchema,
+  type Bootstrap,
   plannerGroupingSchema,
   type ScheduleTiming,
   type PlannerGrouping,

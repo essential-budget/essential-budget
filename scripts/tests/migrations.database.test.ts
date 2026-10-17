@@ -160,7 +160,12 @@ describe("shared migration transaction on real PostgreSQL 17", () => {
     ).toBe("t");
     expect(
       await database.sql("SELECT count(*) FROM eb_private.schema_migrations"),
-    ).toBe(String(manifest.migrations.length));
+    ).toBe(
+      String(
+        manifest.migrations.filter((migration) => migration.scope === "shared")
+          .length,
+      ),
+    );
     await database.sql(
       "INSERT INTO public.users (id) VALUES ('00000000-0000-4000-8000-000000000001')",
     );

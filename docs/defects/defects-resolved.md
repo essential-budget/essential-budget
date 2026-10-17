@@ -1,5 +1,41 @@
 # Resolved defects
 
+## D129: schema PUBLIC defaults expose first-owner provisioning
+
+Found 2026-10-17 during final identity review while the first aggregate was running; that aggregate subsequently passed. A separate disposable audit installed explicit PUBLIC function defaults in the public/private schemas. Global default revocation did not remove those grants: an authenticated role could execute first-owner provisioning and create one unauthorized administrator row.
+
+The correction explicitly revokes PUBLIC execution on the identity entry points/private helpers and clears both schema defaults. The same hostile defaults are now permanent privilege fixtures. The repeated isolated audit denies authenticated execution. The final full foundation aggregate and real hosted identity scenario pass on the hardened source; all hosted and local test resources were verified removed.
+
+## D128: hosted readback assumes private helper execution for the read-only role
+
+Found 2026-10-17 after successful live co-owner lifecycle and non-owner soft-deletion controls. The readback used the Management API's read-only mode to execute a private helper and returned HTTP 400, leaving that run incomplete. Guarded cleanup passed.
+
+A separate live run reproduced the exact permission-denied response for that helper. The readback now checks stored deletion/email state directly and proves session denial through the actual authenticated bootstrap RPC. Private execute grants remain denied. The corrected complete hosted scenario and cleanup passed; the failed run remains recorded.
+
+## D127: local role attributes do not establish safe existing grants
+
+Found 2026-10-17 during identity privilege review. The initial local-role check rejected elevated role attributes and parent memberships but could still adopt a role with existing object ownership or explicit/default grants.
+
+Fresh initialization now rejects any pre-existing application role instead of adopting it. A disposable case pre-creates a role with schema creation rights and proves that the whole baseline rolls back. Normal initialization and ledger replay remain covered. Native login wiring remains phase 03 work.
+
+## D126: Auth lifecycle changes bypass application-only active-owner checks
+
+Found 2026-10-17 during identity review. The initial active-owner predicate considered only application disablement, so an Auth ban or soft deletion could leave the last usable owner unavailable or let a banned co-owner satisfy another owner's removal check.
+
+The hosted active predicate now includes managed ban/deletion state. An Auth lifecycle trigger uses the same serialization row and last-owner assertions. Exact database rejection cases, successful expired-ban recovery and synchronized Auth-ban races pass; a live hosted run rejects final-owner ban, soft deletion and deletion while retaining the owner. Complete content disposal remains phase 12 work.
+
+## D125: local migration receipt assertion counts hosted-only entries
+
+Found 2026-10-17 in the first database run after adding the first hosted-only migration. The rollback test expected the full manifest length, although the local ledger correctly excluded that entry. The run reported 13 actual shared receipts against 14 expected entries.
+
+The assertion now counts shared entries and still verifies DDL rollback and refusal of populated-data upgrades. The complete corrected database suite passes. No migration-selection rule or production invariant changed to satisfy the test.
+
+## D124: inherited private grants survive PUBLIC-only revocation
+
+Found 2026-10-17 during review of the initial identity draft before its first database test. Revoking only PUBLIC rights would not remove explicit role defaults on the new private table or helpers.
+
+The identity migration explicitly revokes known hosted-role access and global/private defaults before narrowly granting the two public hosted entry points. Tests install hostile global function and private table defaults, then verify zero private client access and the exact public execute allowlist. This is a reviewed draft correction, not a claim that a pre-fix exploit test ran.
+
 ## D123: optional receipt occurrence identity can pass a NULL CHECK
 
 Found 2026-10-17 during receipt baseline review before the first receipt test run. A nullable stable schedule ID combined with a non-null live schedule ID could make the equality expression unknown, which PostgreSQL accepts in a CHECK. Both receipt and posting drafts had the same gap.

@@ -10,3 +10,4 @@ export * from "./planner.js";
 export * from "./identity.js";
 export * from "./localization.js";
 export * from "./catalogs.js";
+export { bootstrapSchema, type Bootstrap } from "./bootstrap.js";

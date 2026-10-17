@@ -39,6 +39,7 @@ WITH columns AS (
   LEFT JOIN pg_catalog.pg_type re ON re.oid = NULLIF(COALESCE(rb.typelem, rt.typelem), 0)
   LEFT JOIN pg_catalog.pg_type reb ON reb.oid = NULLIF(re.typbasetype, 0)
   WHERE n.nspname IN ('public', 'eb_private') AND p.prokind = 'f'
+    AND p.prorettype NOT IN ('trigger'::regtype, 'event_trigger'::regtype)
     AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_depend dep WHERE dep.objid = p.oid AND dep.classid = 'pg_proc'::regclass AND dep.deptype = 'e')
 )
 SELECT jsonb_build_object('tables', COALESCE((SELECT jsonb_agg(data ORDER BY data->>'schema', data->>'name') FROM tables), '[]'::jsonb),

@@ -866,5 +866,37 @@
   "scripts/tests/notifications.database.test.ts": {
     "kind": "test",
     "reason": "Real PostgreSQL opt-in/calendar defaults, typed kind, recipient isolation and durable delivery evidence assertions."
+  },
+  "supabase/migrations/0013_identity.sql": {
+    "kind": "effect",
+    "reason": "Transactional identity provisioning, last-owner guards and scoped bootstrap SQL."
+  },
+  "packages/core/src/bootstrap.ts": {
+    "kind": "pure",
+    "reason": "Strict session bootstrap output schemas and preference/scope validation."
+  },
+  "packages/core/tests/bootstrap.unit.test.ts": {
+    "kind": "test",
+    "reason": "Session state, locale/timezone, safe revision and foreign selection boundary assertions."
+  },
+  "scripts/tests/identity.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL local bootstrap, first-owner provisioning, privileges, lifecycle and deterministic ownership race assertions."
+  },
+  "supabase/migrations/0014_hosted_identity.sql": {
+    "kind": "effect",
+    "reason": "Hosted Auth lifecycle and session boundary; exercised on disposable PostgreSQL and separately by opt-in hosted validation"
+  },
+  "scripts/tests/hosted-auth-fixture.sql": {
+    "kind": "fixture",
+    "reason": "Synthetic Auth schema for isolated database contract tests without hosted credentials"
+  },
+  "scripts/tests/hosted-identity.database.test.ts": {
+    "kind": "test",
+    "reason": "Hosted identity/session database boundary scenarios on isolated synthetic Auth fixtures"
+  },
+  "packages/feasibility/probes/hosted-identity.py": {
+    "kind": "fixture",
+    "reason": "Explicit opt-in hosted identity validation with ownership/free-plan guards and private evidence; no default credential access"
   }
 }

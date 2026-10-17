@@ -6,27 +6,37 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 02.1 is complete for the structural baseline on
-`feature/database-baseline`. Continue 02.2 identity/bootstrap.** Twelve shared
-migrations establish 67 application tables, two private ledger tables and four
-routines, with checksummed atomic replay, PostgreSQL 17 UUIDv7 and catalog-derived
-raw types. [02.1 evidence](evidence/02.1-database-baseline.md) and the
-[database foundation contract](../../contracts/database-foundation.md) state the
-implementation limits. All 355 source-object dispositions are reconciled to
-actual storage or explicit remaining responsibilities. No financial API or full
-phase 02 security gate has passed.
+**Phase 02.2 identity/bootstrap is complete for its database/hosted boundary on
+`feature/identity-bootstrap`, based on completed baseline `cb8c9a1`. Continue
+02.3 policies and invariants.** The [identity contract](../../contracts/identity-bootstrap.md)
+and [02.2 evidence](evidence/02.2-identity-bootstrap.md) record exact boundaries.
+Thirteen shared migrations plus one hosted migration establish 67 public and
+three private tables, sixteen routines and eleven generated callable signatures.
+Local implicit identity, deliberate hosted owner provisioning, hardened Auth
+projection, live-session checks and serialized active-owner protections exist.
+Financial APIs and the complete phase 02 security gate remain pending.
 
-The full foundation aggregate passes 327 unit cases, all 30 pure TypeScript files
-at per-file 100%, 33 PostgreSQL cases, existing 20 integration/13 component/
-12 browser cases, native checks, all rejection controls and cache controls.
-Source classification covers 217 files; frontend version is `0.0.15`. Preserve
-automatic increments. Final quantity-precision review and all 33 database cases
-pass again; no disposable database container remains.
-D105 is resolved for UUID generation; D106 retains RPC/adapter/import obligations.
-D118–D120 preserve review/type corrections. D121 records interrupted test cleanup.
-D122/D123 preserve retained preference and nullable receipt identity corrections.
-File/backup metadata does not prove recovery; job storage does not prove fencing;
-notification metadata does not prove authorized delivery.
+The final full foundation aggregate passes: 69 real PostgreSQL cases, 329 unit
+cases, all 31 pure TypeScript files at per-file 100%, 20 existing integration,
+13 component and 12 browser cases, native checks and all rejection/cache controls.
+Source classification covers 225 files. Frontend version is `0.0.17`; preserve
+automatic increments. The tested receipt covers 309 inputs outside `docs/` with
+digest `7205d49806db4f44f7bded78def45f685a4b96b989820a3897b35ef53b8e3a20`.
+
+The final real hosted identity run passes signup denial, actual sign-in/bootstrap,
+role and token rejection, owner provisioning, successful and rejected lifecycle
+operations, shared-budget retention, soft deletion and signed-out session denial.
+One earlier run failed a private-helper readback under the Management API's
+read-only role; D128 preserves the exact explained permission denial. Grants were
+not weakened. D129 preserves a reproduced schema-PUBLIC-default escalation and
+its corrected regression. D124–D127 preserve earlier review/test corrections.
+The final independent audit at 19:19:42 UTC confirms all eighteen historical
+disposable projects absent, the original project healthy and the free slot
+available. No database fixture remains; no long observation was restarted.
+
+D121 still records interrupted database task cleanup. D106 retains financial
+RPC/adapter/import obligations. Product acceptance rows remain incomplete.
+Private receipts/logs remain in `.local/database-baseline/` and Git metadata.
 
 Phase 01 is complete at `dc4fc66`, with 01.5 implementation `bce757a` and its
 clean-clone gate. Earlier slice commits and evidence remain linked below.
@@ -130,23 +140,21 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Continue [phase 02.2](02-database-security.md#022-identity-and-bootstrap):
-   implement deliberate atomic first-owner provisioning, Auth-matching hosted
-   users, local implicit identity, last-owner/user-deletion rules and one small
-   bootstrap response. Preserve no-email recovery and separate instance/budget
-   permissions.
-2. Keep shared and hosted-only migrations explicit; reconcile the resource
-   inventory, source-target dispositions, raw types and real security tests with
-   every added capability. No default test may load hosted credentials.
-3. Continue 02.3's role matrix and transactional authorization, then 02.4/02.5
-   file/secret and search/error boundaries. Keep each capability denied until
-   its complete authorized protocol and hostile-client cases exist.
+1. Continue [02.3](02-database-security.md#023-policies-privileges-and-invariant-matrix):
+   enumerate every table/routine and role, harden remaining schema privileges,
+   and implement/test authoritative resource and financial invariants.
+2. Preserve the explicit shared/hosted manifest, exact routine grants, source
+   inventory and catalog conformance with every added capability. Keep each
+   feature denied until its complete authorized protocol exists.
+3. Continue 02.4 file/secret boundaries and 02.5 search/translated errors, then
+   phase 03. Client session generations and full mutation lifecycle remain phase
+   04; invitations/resets and complete data disposal retain phases 07/12 owners.
 4. Preserve D106's fractional/aggregate/mapper/import work and actual mutation
    smoke requirements. Existing-data upgrades remain blocked without the later
    fresh verified backup protocol. No manual production migration is authorized.
-5. Run database scenarios after static checks. After an interrupted run inspect
-   owned disposable resources and verify cleanup under D121; do not delete an
-   arbitrary listed container. D091's publication decision remains deferred.
+5. Run database scenarios after static checks. After interruption inspect owned
+   disposable resources under D121; never delete an arbitrary listed container.
+   D091's publication decision and long keep-alive observations remain deferred.
 
 The prior foundation clean clone retains its own automatic `0.0.12` bump.
 Current implementation receipts/logs are in `.local/database-baseline/`;

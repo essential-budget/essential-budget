@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline. The machine-readable source inventory covers 217 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 225 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Identity and bootstrap in 02.2
+
+The [identity contract](identity-bootstrap.md) defines local implicit identity,
+Auth projection, deliberate first-owner selection, session validation and active
+owner protection. `packages/core/src/bootstrap.ts` is pure and covered per file at
+100% across four metrics. Shared/hosted SQL, disposable test fixtures and the
+explicit hosted proof controller are effects or nonproduction fixtures. Raw
+callable types exclude trigger routines while the security inventory retains them.
+No new dependency, UI flow or feature-facing transport is introduced.
+
+The current database gate has 69 cases. Its synthetic Auth fixture never claims
+JWT-signature or service evidence; the opt-in controller separately exercises a
+new owned free-plan project and verifies cleanup. Passing full aggregate and extended
+hosted control results are tracked in [02.2 evidence](../plans/migration/evidence/02.2-identity-bootstrap.md).
+The table/routine inventory now has 70 tables and sixteen routines with an exact
+hosted execute allowlist. Client lifecycle and invitation/reset consumers remain
+phases 03/04/07; complete data disposal remains phase 12.
 
 ## Structural database baseline in 02.1
 

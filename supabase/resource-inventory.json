@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "stage": "structural-baseline-client-access-denied",
+  "stage": "identity-bootstrap-in-progress",
   "families": [
     {
       "family": "migration-ledger",
@@ -158,24 +158,95 @@
         "push_subscriptions",
         "notification_deliveries"
       ]
+    },
+    {
+      "family": "identity-control",
+      "schema": "eb_private",
+      "scopeRule": "privileged-provisioning-and-serialized-owner-guards",
+      "test": "scripts/tests/identity.database.test.ts",
+      "tables": ["identity_state"]
     }
   ],
   "functions": [
     {
       "name": "public.fn_uuid_v7",
-      "test": "scripts/tests/migrations.database.test.ts"
+      "test": "scripts/tests/migrations.database.test.ts",
+      "hostedExecute": []
     },
     {
       "name": "eb_private.fn_uuid_v7_parts",
-      "test": "scripts/tests/migrations.database.test.ts"
+      "test": "scripts/tests/migrations.database.test.ts",
+      "hostedExecute": []
     },
     {
       "name": "eb_private.fn_schedule_days",
-      "test": "scripts/tests/baseline.database.test.ts"
+      "test": "scripts/tests/baseline.database.test.ts",
+      "hostedExecute": []
     },
     {
       "name": "eb_private.fn_valid_gtin14",
-      "test": "scripts/tests/products.database.test.ts"
+      "test": "scripts/tests/products.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_lock_identity",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_instance_members",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_budget_members",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_user_lifecycle",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_current_actor",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_initialize_local_identity",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_provision_first_owner",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_session_bootstrap",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_sync_auth_user",
+      "test": "scripts/tests/hosted-identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_identity_active",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_assert_identity_removal",
+      "test": "scripts/tests/identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_auth_lifecycle",
+      "test": "scripts/tests/hosted-identity.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

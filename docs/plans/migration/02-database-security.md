@@ -1,6 +1,6 @@
 # Phase 02: Database, identity, and security
 
-Status: In progress. Phase 01 is complete for its local foundation gate. Slice 02.1 is complete for the structural baseline; continue 02.2 identity/bootstrap and the remaining security slices.
+Status: In progress. Phase 01 is complete for its local foundation gate. Slice 02.1 is complete for the structural baseline; 02.2 identity/bootstrap is complete for its database/hosted scope; continue 02.3 and the remaining security slices.
 
 Decisions: L2, L5-L6, L8, L26, L28, L36-L41, L46. Evidence: R3-R6, R8, R12, R28, R32; G1-G2; X2, X5, X9, X12, X14.
 
@@ -19,6 +19,13 @@ Build a consolidated baseline for retained objects. Use ordinary history/event t
 Test initialization and repeat application safely on disposable instances. Generate database types and compare them with committed output. Record schema/version checksums in the app's own migration ledger without storing secrets in migration SQL.
 
 ### 02.2 Identity and bootstrap
+
+Complete for the database/hosted boundary on 2026-10-17. The [contract](../../contracts/identity-bootstrap.md)
+and [executed evidence](evidence/02.2-identity-bootstrap.md) cover shared local
+identity, hosted Auth/session boundaries, deliberate owner selection and active
+owner guards. The local database gate passes 69 cases; extended hosted controls, guarded cleanup
+and the complete foundation aggregate pass. No full phase or
+product acceptance pass is claimed.
 
 Set online application IDs to Auth IDs and implement hardened user creation. Initialize one local identity without sign-in. Disable public signup before owner provisioning. Make first-owner creation atomic and deliberate, not dependent on an unguarded race between inserts.
 

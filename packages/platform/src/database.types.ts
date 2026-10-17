@@ -10,6 +10,14 @@ type DatabaseJson =
 export type Database = {
   eb_private: {
     Tables: {
+      identity_state: {
+        singleton: boolean;
+        instance_id: string;
+        local_user_id: string | null;
+        first_owner_id: string | null;
+        provisioned_at: string | null;
+        lock_revision: string;
+      };
       installation: {
         singleton: boolean;
         mode: string;
@@ -23,6 +31,26 @@ export type Database = {
       };
     };
     Functions: {
+      fn_assert_identity_removal: {
+        Args: {
+          target_user_id: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_current_actor: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
+      fn_identity_active: {
+        Args: {
+          target_user_id: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_lock_identity: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
       fn_schedule_days: {
         Args: {
           days: (number | null)[] | null;
@@ -965,6 +993,20 @@ export type Database = {
       };
     };
     Functions: {
+      fn_initialize_local_identity: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
+      fn_provision_first_owner: {
+        Args: {
+          target_user_id: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_session_bootstrap: {
+        Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
       fn_uuid_v7: {
         Args: Record<string, never>;
         Returns: string | null;

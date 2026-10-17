@@ -9,7 +9,7 @@ import { renderDatabaseTypes } from "../policy/database-types.js";
 
 // Named test variables are SQL literals inside disposable transactions, never live inputs.
 const fixture = `
-  INSERT INTO public.users (id) VALUES ('00000000-0000-4000-8000-000000000001');
+  INSERT INTO auth.users (id) VALUES ('00000000-0000-4000-8000-000000000001');
   INSERT INTO public.budgets (id, name, currency) VALUES
     ('00000000-0000-4000-8000-000000000010', 'Synthetic yen budget', 'JPY'),
     ('00000000-0000-4000-8000-000000000011', 'Synthetic dinar budget', 'BHD');
@@ -33,7 +33,11 @@ describe("consolidated baseline constraints and catalog", () => {
   beforeAll(async () => {
     database = await DisposableDatabase.create();
     // Simulate explicit hosted defaults as well as PUBLIC grants.
-    await database.sql(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
+    await database.sql(
+      readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
+    );
+    await database.sql(`
+      ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO PUBLIC;
       ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO authenticated, service_role;
       ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;`);
     const { manifest, sources } = readMigrations(process.cwd());
@@ -61,7 +65,7 @@ describe("consolidated baseline constraints and catalog", () => {
     const inventory = z
       .strictObject({
         format: z.literal(1),
-        stage: z.literal("structural-baseline-client-access-denied"),
+        stage: z.literal("identity-bootstrap-in-progress"),
         families: z.array(
           z.strictObject({
             family: z.string().min(1),
@@ -72,7 +76,13 @@ describe("consolidated baseline constraints and catalog", () => {
           }),
         ),
         functions: z.array(
-          z.strictObject({ name: z.string(), test: z.string() }),
+          z.strictObject({
+            name: z.string(),
+            test: z.string(),
+            hostedExecute: z.array(
+              z.enum(["anon", "authenticated", "service_role"]),
+            ),
+          }),
         ),
       })
       .parse(
@@ -127,7 +137,6 @@ describe("consolidated baseline constraints and catalog", () => {
 
   it("retains all planner header modes, uncapped display preferences and reasoning choices", async () => {
     await database.sql(`BEGIN; ${fixture}
-      INSERT INTO public.user_settings (user_id) VALUES ('00000000-0000-4000-8000-000000000001');
       DO $assert$ BEGIN
         IF NOT EXISTS (SELECT 1 FROM public.user_settings WHERE planner_header_type = 0 AND max_events_per_day = 5 AND ai_enabled AND ai_reasoning_level = 'low' AND display_preferences = '{}'::jsonb) THEN
           RAISE EXCEPTION 'Retained settings defaults changed';
@@ -181,11 +190,34 @@ describe("consolidated baseline constraints and catalog", () => {
       WHERE n.nspname IN ('public', 'eb_private') AND c.relkind = 'r'
       AND has_table_privilege(roles.name, c.oid, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')`),
     ).toBe("0");
-    expect(
-      await database.sql(`SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+    const grants = z.array(
+      z.strictObject({ name: z.string(), role: z.string() }),
+    );
+    const inventory = z
+      .object({
+        functions: z.array(
+          z.object({ name: z.string(), hostedExecute: z.array(z.string()) }),
+        ),
+      })
+      .parse(
+        JSON.parse(readFileSync("supabase/resource-inventory.json", "utf8")),
+      );
+    const expected = inventory.functions.flatMap((entry) =>
+      entry.hostedExecute.map((role) => ({ name: entry.name, role })),
+    );
+    const actual = grants.parse(
+      JSON.parse(
+        await database.sql(`SELECT COALESCE(jsonb_agg(jsonb_build_object('name', n.nspname || '.' || p.proname, 'role', roles.name) ORDER BY n.nspname, p.proname, roles.name), '[]'::jsonb)
+      FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
       CROSS JOIN (VALUES ('anon'), ('authenticated'), ('service_role')) roles(name)
       WHERE n.nspname IN ('public', 'eb_private') AND has_function_privilege(roles.name, p.oid, 'EXECUTE')`),
-    ).toBe("0");
+      ),
+    );
+    expect(actual).toEqual(
+      expected.sort(
+        (a, b) => a.name.localeCompare(b.name) || a.role.localeCompare(b.role),
+      ),
+    );
     await database.sql(`BEGIN; ${fixture}
       GRANT USAGE ON SCHEMA public TO authenticated;
       GRANT SELECT ON public.budgets TO authenticated;

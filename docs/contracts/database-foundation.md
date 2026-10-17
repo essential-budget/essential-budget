@@ -1,18 +1,18 @@
 # Database foundation and migration boundary
 
-Status: phase 02.1 structural baseline complete. Twelve shared migrations contain
-67 application tables, two private migration tables and four SQL routines.
-Identity, authorized mutation APIs and the complete phase 02 security gate remain
-pending. Table structure does not prove feature or adapter acceptance.
+Status: phase 02.1 structural baseline and 02.2 identity/bootstrap are complete
+for their recorded database/hosted scopes. Thirteen shared migrations and one hosted migration contain
+67 application tables, three private tables and sixteen routines. Authorized
+financial mutation APIs and the complete phase 02 security gate remain pending. Table structure does not prove feature or adapter acceptance.
 
 ## Selection and application
 
 `supabase/migrations.json` pins PostgreSQL 17 and every migration's ID, scope,
 relative file and SHA-256. `scripts/database-inputs.ts` rejects unlisted/missing
 files and checksum drift. The pure migration policy validates order and identity,
-selects shared files locally and shared plus hosted files online. There are no
-hosted-only files yet; Auth, Vault, cron, network, Storage and Realtime additions
-must enter this manifest explicitly in their owning slices.
+selects shared files locally and shared plus hosted files online. The Auth integration has an explicit hosted-only entry. Vault, cron, network,
+Storage and Realtime additions must enter this manifest explicitly in their owning
+slices.
 
 The transaction takes one advisory lock before initializing `eb_private` and its
 installation/migration ledger. It rejects an unsupported database major, wrong
@@ -51,6 +51,12 @@ The remaining migration responsibilities are:
 | `0010_shopping_recipes` | Lists/items, membership references, closeout facts, recipes/ingredients and primary-image uniqueness                   |
 | `0011_jobs_revisions`   | Scope revisions, committed receipts, identifier-only changes/tombstones, delivery intents, jobs/attempts/schedules     |
 | `0012_notifications`    | Recipient preferences/kinds, inbox, durable deduplication, opaque push-secret references and delivery outcomes         |
+
+Migrations `0013_identity` and `0014_hosted_identity` add the private identity
+control row, local initialization, deliberate hosted owner provisioning, Auth
+projection/session checks, last-active-owner guards and bootstrap. The
+[identity contract](identity-bootstrap.md) records exact grants and lifecycle
+limits. Auth hooks are installed only by the hosted manifest selection.
 
 `supabase/resource-inventory.json` lists every installed table/routine with its
 scope responsibility and real test owner. The live catalog must match it exactly.
@@ -112,7 +118,8 @@ types, malformed names and duplicate object/field identities.
 
 Raw bigint/numeric values are exact text; SQL dates/instants are strings.
 Routine results and array elements conservatively retain SQL nullability.
-No-argument routines use `Record<string, never>`. These are internal raw SQL
+No-argument routines use `Record<string, never>`. Trigger functions stay in the
+security inventory but are excluded from callable raw types. These are internal raw SQL
 types, not a promise that a driver automatically returns the application JSON
 shape. Both adapters still require validated mapping through shared money/date
 utilities and G2 schemas before returning data to features.
@@ -129,9 +136,9 @@ Notification rows do not prove authorized delivery. Quantity storage uses exact
 `numeric(24,8)`; command boundaries must reject unsupported input precision
 before assignment rather than relying on PostgreSQL rounding.
 
-02.2/02.3 still own identity provisioning/bootstrap, atomic owner rules, explicit
-resource policies, controlled RPCs, version/idempotency protocols and hostile
-authorized-client invariants. Category cycles/depth, transfer semantics, immutable
+02.2 implements identity provisioning/bootstrap and atomic active-owner rules.
+02.3 still owns the full resource policy matrix, controlled financial RPCs,
+version/idempotency protocols and hostile authorized-client invariants. Category cycles/depth, transfer semantics, immutable
 currency after financial entry, exact fractional-input rejection, history/balance
 coherence and complete snapshot validation are not proved by these structural
 tables. 02.4/02.5 own file/secret boundaries and complete translated search/error
