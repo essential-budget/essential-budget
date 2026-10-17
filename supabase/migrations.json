@@ -85,6 +85,30 @@
       "scope": "hosted",
       "file": "supabase/migrations/0014_hosted_identity.sql",
       "sha256": "91e176365942d0a56a5fcaf41575ce4327d53894bba8f651a20c6f0baf8ce885"
+    },
+    {
+      "id": "0015_privilege_boundary",
+      "scope": "shared",
+      "file": "supabase/migrations/0015_privilege_boundary.sql",
+      "sha256": "0cd580d8691b9bc10d2e0cd2e78d429f7e497799a50a03d9cb5baa7a47837662"
+    },
+    {
+      "id": "0016_category_invariants",
+      "scope": "shared",
+      "file": "supabase/migrations/0016_category_invariants.sql",
+      "sha256": "d07fcad7745d607d6506168142cdc7099e48263130148100419228caf72e7241"
+    },
+    {
+      "id": "0017_financial_input_currency",
+      "scope": "shared",
+      "file": "supabase/migrations/0017_financial_input_currency.sql",
+      "sha256": "4e400ec8d3f48c28de209ff97196107d854fd542f624938dc5fde4c479b8c92a"
+    },
+    {
+      "id": "0018_transfer_invariants",
+      "scope": "shared",
+      "file": "supabase/migrations/0018_transfer_invariants.sql",
+      "sha256": "0a655ecc21672ed04a91e36dcbd8dd9db69a72975aaa588e2ec159584bc7baaa"
     }
   ]
 }

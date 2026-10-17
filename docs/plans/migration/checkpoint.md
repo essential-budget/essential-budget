@@ -6,6 +6,35 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Active work: 02.3 policies and invariants on `feature/database-policies`, based
+on completed identity commit `2ba993c`.** The first verified 02.3 checkpoint adds
+migrations `0015`–`0018`: a complete nine-principal privilege matrix, category-tree
+guards, exact numeric input helpers, permanent currency locking and transfer
+coherence. See the [contract](../../contracts/database-invariants.md) and
+[executed evidence](evidence/02.3-database-invariants.md).
+
+The full foundation aggregate passes 103 database cases, 329 unit cases, all 31
+pure TypeScript files at per-file 100%, native coverage/checks, 20 integration,
+13 component and 12 browser cases, plus every rejection/cache control. The
+manifest has seventeen shared entries and one hosted entry, 71 tables, twenty-four
+routines and fourteen raw callable signatures. Source classification covers 234
+files; frontend version is `0.0.18`. The 319-input source digest is
+`1fb67303622fcb47f77084cae979eccb13cf2a98e70fdd3eb3b4f3dc9d03d7dc`.
+
+D130 preserves the generated-category-key deadlock regression, diagnostic and
+passing correction with strict race expectations. D131 preserves a corrected
+independent audit field error. Two isolated hosted runs pass privilege/identity
+checks and guarded cleanup; the final one uses corrected source. The independent
+19:51:54 UTC audit confirms all twenty historical targets absent, the original
+project healthy and the spare slot available. No test container/controller
+remains; no deferred observation was restarted.
+
+Next: receipt-link cycles and history/occurrence coherence, then authorized
+financial commands with versions, aggregates, deduplication and snapshots.
+Keep 02.3 in progress; all direct client DML remains denied. Preserve D106 and
+all pending feature/recovery obligations. Private current receipts and logs are
+under `.local/database-baseline/` and Git metadata.
+
 **Phase 02.2 identity/bootstrap is complete for its database/hosted boundary on
 `feature/identity-bootstrap`, based on completed baseline `cb8c9a1`. Continue
 02.3 policies and invariants.** The [identity contract](../../contracts/identity-bootstrap.md)

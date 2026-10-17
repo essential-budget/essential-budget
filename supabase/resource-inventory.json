@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "stage": "identity-bootstrap-in-progress",
+  "stage": "policy-invariants-in-progress",
   "families": [
     {
       "family": "migration-ledger",
@@ -165,6 +165,13 @@
       "scopeRule": "privileged-provisioning-and-serialized-owner-guards",
       "test": "scripts/tests/identity.database.test.ts",
       "tables": ["identity_state"]
+    },
+    {
+      "family": "budget-structure-guards",
+      "schema": "eb_private",
+      "scopeRule": "budget-internal-serialization",
+      "test": "scripts/tests/category-invariants.database.test.ts",
+      "tables": ["budget_guards"]
     }
   ],
   "functions": [
@@ -246,6 +253,46 @@
     {
       "name": "eb_private.fn_guard_auth_lifecycle",
       "test": "scripts/tests/hosted-identity.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_initialize_budget_guard",
+      "test": "scripts/tests/category-invariants.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_lock_budget",
+      "test": "scripts/tests/category-invariants.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_category_tree",
+      "test": "scripts/tests/category-invariants.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_minor_units",
+      "test": "scripts/tests/financial-input.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_quantity",
+      "test": "scripts/tests/financial-input.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_mark_financial_currency",
+      "test": "scripts/tests/financial-input.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_budget_currency",
+      "test": "scripts/tests/financial-input.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_flow_structure",
+      "test": "scripts/tests/transfer-invariants.database.test.ts",
       "hostedExecute": []
     }
   ]

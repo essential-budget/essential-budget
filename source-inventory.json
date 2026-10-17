@@ -898,5 +898,41 @@
   "packages/feasibility/probes/hosted-identity.py": {
     "kind": "fixture",
     "reason": "Explicit opt-in hosted identity validation with ownership/free-plan guards and private evidence; no default credential access"
+  },
+  "supabase/migrations/0015_privilege_boundary.sql": {
+    "kind": "effect",
+    "reason": "Narrow application role grants and schema-creation denial for shared and hosted databases"
+  },
+  "scripts/tests/policies.database.test.ts": {
+    "kind": "test",
+    "reason": "Complete catalog/role grant reconciliation, direct-call denials and role-scoped bootstrap scenarios"
+  },
+  "supabase/migrations/0016_category_invariants.sql": {
+    "kind": "effect",
+    "reason": "Per-budget serialization and authoritative two-level category tree constraints"
+  },
+  "scripts/tests/database-race.ts": {
+    "kind": "fixture",
+    "reason": "Deterministic multi-session database barrier with owned control cancellation and bounded cleanup"
+  },
+  "scripts/tests/category-invariants.database.test.ts": {
+    "kind": "test",
+    "reason": "Category depth, identity, scope, lifecycle and deterministic cycle-race assertions"
+  },
+  "supabase/migrations/0017_financial_input_currency.sql": {
+    "kind": "effect",
+    "reason": "Exact JSON financial number parsing and serialized immutable budget currency after financial entry"
+  },
+  "scripts/tests/financial-input.database.test.ts": {
+    "kind": "test",
+    "reason": "Exact financial JSON, quantity precision, rollback and synchronized first-entry currency invariants"
+  },
+  "supabase/migrations/0018_transfer_invariants.sql": {
+    "kind": "effect",
+    "reason": "Authoritative database constraints, triggers and privilege boundary"
+  },
+  "scripts/tests/transfer-invariants.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
   }
 }

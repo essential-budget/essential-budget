@@ -13,8 +13,8 @@ relation,budget_access_audit_log,public.access_audit,structural-baseline,02;07,"
 relation,budget_creation_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,budget_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,budget_update_notifications,public.notification_dedup,structural-baseline,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
-relation,budgets,public.budgets,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
-relation,categories,public.categories,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,budgets,public.budgets,structural-baseline,02;06,"Durable currency lock implemented/tested in 02.3; authorized creation with owner, versions and lifecycle remain pending"
+relation,categories,public.categories,structural-baseline,02;06,Two-level same-budget/type tree and concurrent cycle protection implemented/tested in 02.3; authorized replacement/version commands remain pending
 relation,community_area_density,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,community_price_rollups,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,consultants,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
@@ -23,7 +23,7 @@ relation,fcm_tokens,public.push_subscriptions;public.notification_deliveries,str
 relation,financial_audit_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,flagged_budgets,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,flow_event_changes,public.occurrence_changes,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
-relation,flows,public.flows,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,flows,public.flows,structural-baseline,02;06,"Same-budget transfer coherence and immutable identity implemented/tested in 02.3; financial commands, versions and snapshots remain pending"
 relation,frontend_errors,,platform-replacement-pending,04;12,Redacted local diagnostics in phase 12
 relation,google_fonts,,platform-replacement-pending,11,Catalog capability and licensed bundled font assets in phase 11
 relation,history,public.history,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"

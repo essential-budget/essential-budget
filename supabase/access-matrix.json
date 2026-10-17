@@ -1,0 +1,609 @@
+{
+  "format": 1,
+  "stage": "policies-in-progress",
+  "principals": [
+    {
+      "name": "unauthenticated",
+      "databaseRole": "anon",
+      "mode": "hosted"
+    },
+    {
+      "name": "unapproved",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "unrelated",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "view",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "edit",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "owner",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "instance-administrator",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "service-provisioning",
+      "databaseRole": "service_role",
+      "mode": "hosted"
+    },
+    {
+      "name": "local-app",
+      "databaseRole": "eb_local_app",
+      "mode": "local"
+    }
+  ],
+  "tables": [
+    {
+      "name": "eb_private.installation",
+      "resourcePolicy": "instance-administration",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.schema_migrations",
+      "resourcePolicy": "instance-administration",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.users",
+      "resourcePolicy": "personal-identity",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.instance_members",
+      "resourcePolicy": "instance-administration",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.user_settings",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.currencies",
+      "resourcePolicy": "reference-catalog",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.budgets",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.budget_access",
+      "resourcePolicy": "budget-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.user_budget_sort",
+      "resourcePolicy": "personal-budget-membership",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.invitations",
+      "resourcePolicy": "invitation-authority",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.access_audit",
+      "resourcePolicy": "budget-owner-or-instance-administration-by-action",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.accounts",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.categories",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.flows",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.schedules",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.occurrence_changes",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.history",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.schedule_positions",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.transactions",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.source_identities",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.file_objects",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.upload_staging",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.pending_object_deletions",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.backup_generations",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.backup_current",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.object_pins",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.user_themes",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.icon_sets",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.icon_set_items",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.user_icon_overrides",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.asset_revisions",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.bank_connections",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.bank_accounts",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.import_batches",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.bank_transactions",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.bank_sync_checkpoints",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.product_records",
+      "resourcePolicy": "personal-or-budget-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.product_pairings",
+      "resourcePolicy": "personal-or-budget-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.product_names",
+      "resourcePolicy": "personal-or-budget-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.package_reads",
+      "resourcePolicy": "personal-or-budget-owner",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipt_batches",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipts",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipt_images",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipt_lines",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipt_postings",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipt_posting_lines",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipt_match_dismissals",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.merchant_aliases",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.product_mappings",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipt_sync_rules",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.receipt_sync_proposals",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.shopping_lists",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.shopping_items",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.recipes",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.recipe_ingredients",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.recipe_images",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.scope_revisions",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.mutation_receipts",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.scope_changes",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.change_delivery",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.jobs",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.job_attempts",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.job_schedules",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.notification_preferences",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.notification_kind_preferences",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.notifications",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.notification_dedup",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.push_subscriptions",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.notification_deliveries",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.identity_state",
+      "resourcePolicy": "privileged-provisioning-and-serialized-owner-guards",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.budget_guards",
+      "resourcePolicy": "budget-internal-serialization",
+      "directRead": [],
+      "directWrite": []
+    }
+  ],
+  "functions": [
+    {
+      "name": "public.fn_uuid_v7",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_uuid_v7_parts",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_days",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_valid_gtin14",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_lock_identity",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_instance_members",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_budget_members",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_user_lifecycle",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_current_actor",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_initialize_local_identity",
+      "presentIn": ["local", "hosted"],
+      "execute": ["local-app"]
+    },
+    {
+      "name": "public.fn_provision_first_owner",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_session_bootstrap",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_sync_auth_user",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_identity_active",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_assert_identity_removal",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_auth_lifecycle",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_initialize_budget_guard",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_lock_budget",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_category_tree",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_minor_units",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_quantity",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_mark_financial_currency",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_budget_currency",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_flow_structure",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    }
+  ]
+}

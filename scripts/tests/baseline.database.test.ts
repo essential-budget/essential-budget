@@ -65,7 +65,7 @@ describe("consolidated baseline constraints and catalog", () => {
     const inventory = z
       .strictObject({
         format: z.literal(1),
-        stage: z.literal("identity-bootstrap-in-progress"),
+        stage: z.literal("policy-invariants-in-progress"),
         families: z.array(
           z.strictObject({
             family: z.string().min(1),

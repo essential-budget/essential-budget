@@ -59,9 +59,45 @@ class IdentityProbe(module.Probe):
             known = [code for code in ("EB_UNSUPPORTED_DATABASE_MAJOR", "EB_AUTH_RECONCILIATION_REQUIRED", "EB_MIGRATION_BACKUP_REQUIRED", "EB_HOSTED_AUTH_REQUIRED") if code in json.dumps(response)]
             self.record("identity-migration-known-errors", known)
         assert status == 200, "Hosted baseline migration failed"
-        rows = self.query("identity-ledger", "SELECT count(*)::integer AS total, count(*) FILTER (WHERE scope = 'hosted')::integer AS hosted FROM eb_private.schema_migrations", read_only=True)
-        assert rows == [{"total": 14, "hosted": 1}], "Hosted ledger differs from selected baseline"
+        rows = self.query("identity-ledger", "SELECT id, scope, checksum FROM eb_private.schema_migrations ORDER BY ordinal", read_only=True)
+        manifest = json.loads((self.repo_root / "supabase/migrations.json").read_text())
+        expected = [{"id": entry["id"], "scope": entry["scope"], "checksum": entry["sha256"]} for entry in manifest["migrations"]]
+        assert rows == expected, "Hosted ledger differs from selected baseline"
+        self.privileges()
         self.query("identity-reload-schema", "NOTIFY pgrst, 'reload schema'")
+
+    def privileges(self):
+        rows = self.query("identity-schema-privileges", """
+          SELECT role_name,
+            has_database_privilege(role_name, current_database(), 'CREATE') AS database_create,
+            has_schema_privilege(role_name, 'public', 'CREATE') AS public_create,
+            has_schema_privilege(role_name, 'extensions', 'CREATE') AS extensions_create,
+            has_schema_privilege(role_name, 'eb_private', 'USAGE,CREATE') AS private_access
+          FROM unnest(ARRAY['anon', 'authenticated', 'service_role']) AS role_name ORDER BY role_name
+        """, read_only=True)
+        assert rows == [{"role_name": role, "database_create": False, "public_create": False, "extensions_create": False, "private_access": False}
+                        for role in ("anon", "authenticated", "service_role")], "Hosted schema privileges differ"
+        rows = self.query("identity-table-privileges", """
+          SELECT count(*)::integer AS exposed FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+          CROSS JOIN unnest(ARRAY['anon', 'authenticated', 'service_role']) AS role_name
+          WHERE n.nspname IN ('public', 'eb_private') AND c.relkind = 'r'
+            AND (has_table_privilege(role_name, c.oid, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+              OR has_any_column_privilege(role_name, c.oid, 'SELECT,INSERT,UPDATE,REFERENCES'))
+        """, read_only=True)
+        assert rows == [{"exposed": 0}], "Hosted application table grants differ"
+        rows = self.query("identity-routine-privileges", """
+          SELECT n.nspname || '.' || p.proname AS name, role_name AS role
+          FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+          CROSS JOIN unnest(ARRAY['anon', 'authenticated', 'service_role']) AS role_name
+          WHERE n.nspname IN ('public', 'eb_private') AND has_function_privilege(role_name, p.oid, 'EXECUTE')
+          ORDER BY name, role
+        """, read_only=True)
+        inventory = json.loads((self.repo_root / "supabase/resource-inventory.json").read_text())
+        expected = sorted([{"name": entry["name"], "role": role} for entry in inventory["functions"] for role in entry["hostedExecute"]], key=lambda entry: (entry["name"], entry["role"]))
+        assert rows == expected, "Hosted routine grants differ"
+        rows = self.query("identity-rls-coverage", "SELECT count(*)::integer AS unprotected FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT c.relrowsecurity", read_only=True)
+        assert rows == [{"unprotected": 0}], "Hosted application table lacks RLS"
+        self.record("identity-privilege-matrix", "passed")
 
     def query(self, label, sql, parameters=None, read_only=False):
         status, rows = self.change(label, "POST", "/database/query", {"query": sql, "parameters": parameters or [], "read_only": read_only})
@@ -176,7 +212,7 @@ if __name__ == "__main__":
     os.umask(0o077)
     probe = IdentityProbe(json.load(sys.stdin))
     manifest = json.loads((probe.repo_root / "supabase/migrations.json").read_text())
-    inputs = ["packages/feasibility/probes/hosted-identity.py", "supabase/migrations.json", "scripts/database-inputs.ts", "scripts/policy/migrations.ts", "packages/core/src/bootstrap.ts", *[entry["file"] for entry in manifest["migrations"]]]
+    inputs = ["packages/feasibility/probes/hosted-identity.py", "supabase/migrations.json", "supabase/resource-inventory.json", "scripts/database-inputs.ts", "scripts/policy/migrations.ts", "packages/core/src/bootstrap.ts", *[entry["file"] for entry in manifest["migrations"]]]
     for relative in inputs:
         source = (probe.repo_root / relative).read_bytes()
         target = probe.directory / "source" / relative

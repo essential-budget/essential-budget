@@ -192,3 +192,10 @@ R3/R4/R8/X2/X14 have partial database and hosted evidence: narrow grants, atomic
 owner selection, active-owner guards and session revocation. Invitation/reset,
 full resource matrices, financial commands and client/group invalidation remain
 pending. No row becomes Passed from this slice alone.
+
+The first [02.3 checkpoint](evidence/02.3-database-invariants.md) adds exact
+principal/resource privileges, category and transfer coherence, numeric input
+helpers and durable currency locking. The full local aggregate and corrected
+hosted privilege/identity validation pass. R3/R5/X2 gain scoped evidence while
+financial commands, history, adapters and recovery retain their pending owners.
+D130/D131 preserve corrected failures. No product row becomes Passed.

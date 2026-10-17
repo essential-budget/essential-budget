@@ -413,3 +413,16 @@ The physical recovery fixture adds Windows-specific current-user ACL enforcement
 The current 00.4 cloud controller also preserves the observed interactive result before log collection and bounds IAP transfer retries to three attempts with 15-second delays. Four interruption/success controls and Python syntax pass. D068 preserves the historical failed transfer; the new complete cloud regression, all three recovery receipts, and independent cleanup pass. This is test orchestration, not additional pure product source.
 
 The physical iPadOS 16.6 diagnostic exposes OPFS and Web Locks but no `StorageManager.estimate()`, then reports a TypeError before any archive bytes are written (D072). `src/archive-capacity.ts` now owns the pure estimate policy and expands the classified feasibility scope to seven files. Unit cases distinguish an unavailable advisory API from malformed or insufficient estimates, preserve the 16 MiB margin where estimates exist, and reject invalid request sizes. The Worker uses its unchanged bounded streaming, write-return/file-size checks, and quota-error handling when the estimation API is absent. No quota value is invented. The root gate passes 174 freshly executed unit cases, all seven pure files at per-file 100% across four metrics, fresh native coverage/rejection controls, and 14 fresh integration cases. Unchanged native lint/type-check tasks reuse cache. The browser build and physical iPadOS 16.6 128 MiB preparation/removal/empty-staging replay pass. The updated physical Android regression passes all six cases with independent resource cleanup. The exact-run near-1 GB iPhone download/import/cleanup and independent cloud archive integrity checks also pass. The final current-source iPad download and both Apple cancellation/storage-pressure scenarios also pass, with independently verified archive integrity and resource cleanup. This adds no product domain implementation or dependency.
+
+### Phase 02.3 privilege and structural guards
+
+Migrations `0015`–`0018` are effectful database boundaries with real PostgreSQL
+assertions, not TypeScript coverage exclusions for portable policy. The complete
+`supabase/access-matrix.json` is checked against both live catalogs. The five
+policy/category/financial/transfer test and race-fixture files are nonproduction
+verification code. No new pure TypeScript module or dependency is introduced;
+all 31 existing pure files retain per-file 100% across all four metrics. Source
+classification now covers 234 files. The hosted identity probe adds effective
+grant, column-access, RLS and manifest readback on an isolated real project.
+The [checkpoint evidence](../plans/migration/evidence/02.3-database-invariants.md)
+records the full aggregate, failed race diagnostic, corrected proof and cleanup.

@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
-import { setTimeout } from "node:timers/promises";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { bootstrapSchema } from "../../packages/core/src/bootstrap.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
+import { synchronizedSql } from "./database-race.js";
 
 const first = "00000000-0000-4000-8000-000000000001";
 const second = "00000000-0000-4000-8000-000000000002";
@@ -262,8 +262,6 @@ describe("local bootstrap and shared identity guards", () => {
     "preserves an owner under %s concurrent changes to %s",
     async (isolation, table, refusal) => {
       const isolated = await DisposableDatabase.create();
-      let control: Promise<string> | undefined;
-      let removals: Promise<PromiseSettledResult<string>[]> | undefined;
       try {
         const { manifest, sources } = readMigrations(process.cwd());
         await isolated.sql(
@@ -271,70 +269,32 @@ describe("local bootstrap and shared identity guards", () => {
         );
         await isolated.sql(migrationTransaction(manifest, "hosted", sources));
         await isolated.sql(owners);
-        control = isolated
-          .sql(
-            "SET application_name = 'synthetic-identity-control'; SELECT pg_advisory_lock(90213); SELECT pg_sleep(20)",
-          )
-          .then(
-            () => "expired",
-            () => "cancelled",
-          );
-        const waitFor = async (query: string, expected: string) => {
-          for (let attempt = 0; attempt < 100; attempt++) {
-            if ((await isolated.sql(query)) === expected) return;
-            await setTimeout(25);
-          }
-          throw new Error("Identity race barrier timed out");
-        };
-        await waitFor(
-          "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND objid = 90213 AND granted",
-          "1",
+        if (isolation !== "READ COMMITTED" && isolation !== "REPEATABLE READ")
+          throw new Error("Invalid test isolation");
+        const outcomes = await synchronizedSql(
+          isolated,
+          isolation,
+          [first, second].map((id) => ({
+            prepare: `CREATE FUNCTION pg_temp.remove_owner() RETURNS text LANGUAGE plpgsql AS $remove$
+            BEGIN ${table === "auth.users" ? "UPDATE auth.users SET banned_until = statement_timestamp() + interval '1 hour' WHERE id" : `DELETE FROM public.${table} WHERE ${table === "users" ? "id" : "user_id"}`} = '${id}'; RETURN 'removed';
+            EXCEPTION WHEN serialization_failure THEN RETURN 'stale-snapshot';
+              WHEN check_violation THEN IF SQLERRM = '${refusal}' THEN RETURN 'last-owner'; END IF; RAISE;
+            END $remove$;`,
+            run: "SELECT pg_temp.remove_owner()",
+          })),
         );
-        const remove = (id: string) =>
-          isolated
-            .sql(
-              `
-        CREATE FUNCTION pg_temp.remove_owner() RETURNS text LANGUAGE plpgsql AS $remove$
-        BEGIN ${table === "auth.users" ? "UPDATE auth.users SET banned_until = statement_timestamp() + interval '1 hour' WHERE id" : `DELETE FROM public.${table} WHERE ${table === "users" ? "id" : "user_id"}`} = '${id}'; RETURN 'removed';
-        EXCEPTION WHEN serialization_failure THEN RETURN 'stale-snapshot';
-          WHEN check_violation THEN IF SQLERRM = '${refusal}' THEN RETURN 'last-owner'; END IF; RAISE;
-        END $remove$;
-        BEGIN ISOLATION LEVEL ${isolation};
-        SELECT count(*) FROM public.budget_access;
-        SELECT pg_advisory_xact_lock_shared(90213);
-        SELECT pg_temp.remove_owner();
-        COMMIT;`,
-            )
-            .then((output) => output.split("\n").at(-2) ?? "");
-        removals = Promise.allSettled([remove(first), remove(second)]);
-        await waitFor(
-          "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND objid = 90213 AND NOT granted",
-          "2",
-        );
-        expect(
-          await isolated.sql(
-            "SELECT pg_cancel_backend(pid) FROM pg_stat_activity WHERE datname = current_database() AND usename = current_user AND application_name = 'synthetic-identity-control' AND query LIKE 'SELECT pg_sleep(20)%' AND pid <> pg_backend_pid()",
-          ),
-        ).toBe("t");
-        const outcomes = (await removals).map((result) => {
-          if (result.status === "rejected") throw result.reason;
-          return result.value;
-        });
         expect(outcomes.sort()).toEqual(
           [
             "removed",
             isolation === "REPEATABLE READ" ? "stale-snapshot" : "last-owner",
           ].sort(),
         );
-        expect(await control).toBe("cancelled");
         expect(
           await isolated.sql(
             `SELECT count(*) FROM ${table === "auth.users" ? "auth.users WHERE banned_until IS NULL" : `public.${table}${table === "budget_access" ? " WHERE role = 'owner'" : table === "instance_members" ? " WHERE role = 'administrator'" : ""}`}`,
           ),
         ).toBe("1");
       } finally {
-        if (control) await control;
-        if (removals) await removals;
         await isolated.dispose();
       }
     },

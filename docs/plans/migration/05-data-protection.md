@@ -22,7 +22,7 @@ Use streaming binary age files. Run passphrase derivation in a Worker with the a
 
 ### 05.2 Portable format and ownership
 
-Specify versioned manifests, schema compatibility, entity coverage, safe sizes, checksums, immutable image IDs, and required files. Explicitly map source identities to destination ownership without importing passwords, sessions, tokens, or automatic grants to unrelated users. Decide which attribution survives as data and which access relationships require fresh invitations.
+Specify versioned manifests, schema compatibility, entity coverage, safe sizes, checksums, immutable image IDs, and required files. Include the recovery-critical `eb_private.budget_guards.currency_locked` value introduced in 02.3; remaining financial rows cannot reconstruct this permanent decision after those rows are deleted. Explicitly map source identities to destination ownership without importing passwords, sessions, tokens, or automatic grants to unrelated users. Decide which attribution survives as data and which access relationships require fresh invitations.
 
 Include personal themes, icon sets, settings, and other retained user-owned assets through a documented export scope; a budget-only export must not imply it protects every personal setting. Define selection for multi-budget imports, same-ID conflicts in populated destinations, and logical-equality assertions after authorized remapping.
 

@@ -10,6 +10,11 @@ type DatabaseJson =
 export type Database = {
   eb_private: {
     Tables: {
+      budget_guards: {
+        budget_id: string;
+        lock_revision: string;
+        currency_locked: boolean;
+      };
       identity_state: {
         singleton: boolean;
         instance_id: string;
@@ -46,6 +51,24 @@ export type Database = {
           target_user_id: string | null;
         };
         Returns: boolean | null;
+      };
+      fn_json_minor_units: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: string | null;
+      };
+      fn_json_quantity: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: string | null;
+      };
+      fn_lock_budget: {
+        Args: {
+          target_budget_id: string | null;
+        };
+        Returns: string | null;
       };
       fn_lock_identity: {
         Args: Record<string, never>;
@@ -274,6 +297,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        category_type: string;
       };
       history: {
         id: string;

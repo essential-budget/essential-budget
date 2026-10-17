@@ -1,8 +1,9 @@
 # Database foundation and migration boundary
 
 Status: phase 02.1 structural baseline and 02.2 identity/bootstrap are complete
-for their recorded database/hosted scopes. Thirteen shared migrations and one hosted migration contain
-67 application tables, three private tables and sixteen routines. Authorized
+for their recorded database/hosted scopes. The 02.3 draft now has seventeen shared
+migrations and one hosted migration containing 67 application tables, four
+private tables and twenty-four routines. Authorized
 financial mutation APIs and the complete phase 02 security gate remain pending. Table structure does not prove feature or adapter acceptance.
 
 ## Selection and application
@@ -57,6 +58,11 @@ control row, local initialization, deliberate hosted owner provisioning, Auth
 projection/session checks, last-active-owner guards and bootstrap. The
 [identity contract](identity-bootstrap.md) records exact grants and lifecycle
 limits. Auth hooks are installed only by the hosted manifest selection.
+
+Migrations `0015` through `0018` add explicit schema/object privileges, two-level
+category guards, exact numeric input helpers, permanent currency locking and
+transfer coherence. The [invariant contract](database-invariants.md) records
+their scope, concurrency boundary and remaining command obligations.
 
 `supabase/resource-inventory.json` lists every installed table/routine with its
 scope responsibility and real test owner. The live catalog must match it exactly.
@@ -138,9 +144,9 @@ before assignment rather than relying on PostgreSQL rounding.
 
 02.2 implements identity provisioning/bootstrap and atomic active-owner rules.
 02.3 still owns the full resource policy matrix, controlled financial RPCs,
-version/idempotency protocols and hostile authorized-client invariants. Category cycles/depth, transfer semantics, immutable
-currency after financial entry, exact fractional-input rejection, history/balance
-coherence and complete snapshot validation are not proved by these structural
-tables. 02.4/02.5 own file/secret boundaries and complete translated search/error
+version/idempotency protocols and hostile authorized-client invariants. Category depth/cycles, transfer coherence, the durable currency lock and private
+exact-input parsers now have scoped database implementations and tests. Financial
+RPC wiring, history/balance coherence and complete snapshot validation remain
+pending; private parsers do not establish an application input boundary alone. 02.4/02.5 own file/secret boundaries and complete translated search/error
 behavior. The financial mutation smoke remains pending until real commands and
 adapters exist. No schema or security phase gate is passed yet.
