@@ -1,4 +1,4 @@
-"""Opt-in identity validation on one newly created, guarded free-plan project."""
+"""Opt-in identity and command validation on one guarded free-plan project."""
 
 import argparse
 from datetime import datetime, timezone
@@ -244,6 +244,77 @@ class IdentityProbe(module.Probe):
         assert rows == [{"accounts": 1, "total": "9007199254740991", "version": 4, "receipts": 5, "revision": 5}], "Account rollback, deduplication or aggregate state differs"
         self.ledger["account_mutations"] = "passed"
         self.save()
+        return editor_id, session["access_token"]
+
+    def validate_category_result(self, response):
+        result = subprocess.run(["bun", "--eval", "import {categoryMutationResultSchema} from './packages/core/src/categories.ts'; categoryMutationResultSchema.parse(await Bun.stdin.json());"],
+            cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
+        assert result.returncode == 0, "Live category mutation result contract failed"
+
+    def category_mutations(self, token, editor_id, editor_token):
+        status, created_budget = self.runtime("category-create-budget", "POST", "/rest/v1/rpc/fn_budget_mutate", {"request": {
+            "command": "budget.create", "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic category budget", "currency": "JPY"}}}, token)
+        assert status == 200, "Category scenario budget failed"
+        self.validate_budget_result(created_budget)
+        budget_id = created_budget["entities"][0]["entity"]["id"]
+        endpoint = "/rest/v1/rpc/fn_category_mutate"
+        create = {"command": "category.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "input": {"name": " Synthetic ÁRBOL ", "type": "expense"}}
+        status, created = self.runtime("category-create-parent", "POST", endpoint, {"request": create}, token)
+        assert status == 200, "Category parent creation failed"
+        self.validate_category_result(created)
+        parent_id = created["entities"][0]["entity"]["id"]
+        assert created["entities"][0]["entity"]["parentId"] is None and created["entities"][0]["entity"]["sortOrder"] == "1", "Root category defaults differ"
+        status, replay = self.runtime("category-create-replay", "POST", endpoint, {"request": create}, token)
+        assert status == 200 and replay == created, "Category replay changed its receipt"
+        child_request = {**create, "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic child", "type": "expense", "parentId": parent_id}}
+        status, child = self.runtime("category-create-child", "POST", endpoint, {"request": child_request}, token)
+        assert status == 200, "Category child creation failed"
+        self.validate_category_result(child)
+        child_id = child["entities"][0]["entity"]["id"]
+        assert child["entities"][0]["entity"]["parentId"] == parent_id and child["entities"][0]["entity"]["sortOrder"] == "1", "Child category placement differs"
+        status, other = self.runtime("category-create-other-root", "POST", endpoint, {"request": {**create, "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic other root", "type": "expense"}}}, token)
+        assert status == 200, "Second category root failed"
+        self.validate_category_result(other)
+        other_id = other["entities"][0]["entity"]["id"]
+        update = {"command": "category.update", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "categoryId": child_id, "expectedVersion": 1, "patch": {"parentId": other_id, "description": None, "iconName": "custom:synthetic"}}
+        status, moved = self.runtime("category-reparent-child", "POST", endpoint, {"request": update}, token)
+        assert status == 200, "Child category reparent failed"
+        self.validate_category_result(moved)
+        assert moved["entities"][0]["entity"]["parentId"] == other_id and moved["entities"][0]["entity"]["version"] == 2, "Reparent commit differs"
+        conflict_started = time.monotonic()
+        status, denial = self.runtime("category-stale-version", "POST", endpoint, {"request": {**update, "requestId": str(uuid.uuid4())}}, token)
+        assert status == 400 and denial.get("code") == "P0001" and denial.get("message") == "EB_VERSION_CONFLICT", "Category conflict did not return a permanent exception"
+        self.record("category-conflict-response-ms", round((time.monotonic() - conflict_started) * 1000))
+        for label, request, expected_status, expected_code in [
+            ("category-duplicate-unicode-name", {**create, "requestId": str(uuid.uuid4()), "input": {"name": "synthetic árbol", "type": "income"}}, 409, "EB_DUPLICATE_NAME"),
+            ("category-third-level-denied", {**create, "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic grandchild", "type": "expense", "parentId": child_id}}, 400, "EB_CATEGORY_DEPTH"),
+            ("category-type-mismatch-denied", {**create, "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic mismatch", "type": "income", "parentId": parent_id}}, 400, "EB_CATEGORY_TYPE_MISMATCH"),
+            ("category-self-cycle-denied", {**update, "requestId": str(uuid.uuid4()), "categoryId": other_id, "patch": {"parentId": other_id}}, 400, "EB_CATEGORY_CYCLE"),
+            ("category-forged-children-denied", {**create, "input": {**create["input"], "children": []}}, 400, "EB_INVALID_INPUT"),
+        ]:
+            status, denial = self.runtime(label, "POST", endpoint, {"request": request}, token)
+            assert status == expected_status and denial.get("message") == expected_code, "Category structure/input boundary failed"
+        self.query("category-grant-editor", "INSERT INTO public.budget_access(budget_id,user_id,role) VALUES ($1::uuid,$2::uuid,'edit')", [budget_id, editor_id])
+        edit = {**update, "requestId": str(uuid.uuid4()), "categoryId": other_id, "patch": {"name": "Synthetic editor category"}}
+        status, edited = self.runtime("category-editor-update", "POST", endpoint, {"request": edit}, editor_token)
+        assert status == 200, "Category editor update failed"
+        self.validate_category_result(edited)
+        assert edited["entities"][0]["entity"]["version"] == 2, "Category editor version differs"
+        self.query("category-revoke-editor", "UPDATE public.budget_access SET role='view' WHERE budget_id=$1::uuid AND user_id=$2::uuid", [budget_id, editor_id])
+        status, denial = self.runtime("category-revoked-replay-denied", "POST", endpoint, {"request": edit}, editor_token)
+        assert status == 403 and denial.get("message") == "EB_DENIED", "Revoked category writer replayed a receipt"
+        status, changed_currency = self.runtime("category-only-currency-change", "POST", "/rest/v1/rpc/fn_budget_mutate", {"request": {"command": "budget.update", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "expectedVersion": 1, "patch": {"currency": "BHD"}}}, token)
+        assert status == 200, "Nonfinancial categories locked budget currency"
+        self.validate_budget_result(changed_currency)
+        assert changed_currency["entities"][0]["entity"]["currency"] == "BHD", "Nonfinancial currency change differs"
+        status, _ = self.runtime("category-direct-write-denied", "PATCH", "/rest/v1/categories?id=eq." + child_id, {"parent_id": child_id}, token)
+        assert status == 403, "Direct category structure write was allowed"
+        status, _ = self.runtime("category-service-write-denied", "POST", endpoint, {"request": create}, privileged=True)
+        assert status == 403, "Service credential executed a category command"
+        rows = self.query("category-final-commit", "SELECT (SELECT count(*)::integer FROM public.categories WHERE budget_id=$1::uuid) AS categories, (SELECT parent_id=$3::uuid AND version=2 FROM public.categories WHERE budget_id=$1::uuid AND id=$2::uuid) AS child_moved, (SELECT count(*)::integer FROM public.mutation_receipts WHERE scope_kind='budget' AND scope_id=$1::uuid) AS receipts, (SELECT revision FROM public.scope_revisions WHERE kind='budget' AND id=$1::uuid) AS revision", [budget_id, child_id, other_id], True)
+        assert rows == [{"categories": 3, "child_moved": True, "receipts": 7, "revision": 7}], "Category commit, replay or structural rollback differs"
+        self.ledger["category_mutations"] = "passed"
+        self.save()
 
     def scenarios(self):
         status, keys = self.request("identity-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
@@ -327,7 +398,8 @@ class IdentityProbe(module.Probe):
         assert rows == [{"deleted": True, "email_cleared": True}], "Soft deletion projection failed"
         status, denial = self.runtime("identity-soft-deleted-session-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, soft_session["access_token"])
         assert status == 403 and denial.get("message") == "EB_UNAUTHENTICATED", "Soft-deleted account retained session access"
-        self.account_mutations(token, owner_id)
+        editor_id, editor_token = self.account_mutations(token, owner_id)
+        self.category_mutations(token, editor_id, editor_token)
         status, _ = self.runtime("identity-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "Sign-out failed"
         status, denial = self.runtime("identity-signed-out-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)

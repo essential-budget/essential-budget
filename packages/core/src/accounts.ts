@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   databaseTextSchema,
+  entityDescriptionSchema,
   entityNameSchema,
   sortRankSchema,
   storedEntityNameSchema,
@@ -16,12 +17,9 @@ import {
 import { accountSnapshotSchema } from "./history.js";
 
 const accountType = accountSnapshotSchema.shape.type;
-const description = databaseTextSchema
-  .refine((value) => [...value].length <= 1000)
-  .nullable();
 const writable = {
   name: entityNameSchema,
-  description,
+  description: entityDescriptionSchema,
   iconName: databaseTextSchema.nullable(),
   type: accountType,
   sortOrder: sortRankSchema,
@@ -52,7 +50,7 @@ export const accountCommandSchema = z.discriminatedUnion("command", [
     input: z.strictObject({
       ...writable,
       balance: minorUnitsSchema,
-      description: description.default(null),
+      description: entityDescriptionSchema.default(null),
       iconName: writable.iconName.default(null),
       type: accountType.default("checking"),
       sortOrder: sortRankSchema.optional(),

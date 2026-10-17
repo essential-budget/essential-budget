@@ -404,6 +404,21 @@
       "name": "public.fn_account_mutate",
       "test": "scripts/tests/account-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_category_command_input",
+      "test": "scripts/tests/category-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_category_json",
+      "test": "scripts/tests/category-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_category_mutate",
+      "test": "scripts/tests/category-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

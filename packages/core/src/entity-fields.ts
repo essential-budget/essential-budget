@@ -13,3 +13,6 @@ export const entityNameSchema = z.string().trim().pipe(storedEntityNameSchema);
 export const sortRankSchema = decimalStringSchema.refine(
   (value) => (value.split(".")[1]?.length ?? 0) <= 60,
 );
+export const entityDescriptionSchema = databaseTextSchema
+  .refine((value) => [...value].length <= 1000)
+  .nullable();

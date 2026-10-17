@@ -20,7 +20,8 @@ creation, private-schema access, direct table rights and broad/default function
 execution. It explicitly handles PUBLIC and known role grants at both global and
 schema default levels. Local initialize/bootstrap, authenticated hosted bootstrap and service-role
 first-owner provisioning are regranted. Migration `0025` adds the narrow budget
-metadata command described below. Financial posting, jobs and file operations
+metadata command described below; `0026` and `0027` add account and category
+commands. Financial posting, jobs and file operations
 still have no client entry point. The service
 role is not a general financial-data API.
 
@@ -298,3 +299,39 @@ order. Running balance calculations retain per-step validation. D142 preserves
 the earlier order-dependent cancellation failure. Private mapping/total helpers
 remain ungranted; authorized list reads and adapters remain pending. Future
 financial/batch commands must preserve the same aggregate invariants.
+
+## Authorized category metadata and tree commands
+
+Migration `0027_category_commands` exposes `public.fn_category_mutate(request)`
+for create/update by current approved budget editors and owners. It shares the
+identity/budget lock order, durable actor/request namespace and minimal budget
+change protocol with account commands. Direct DML, service-role writes, forged
+actors and recursive child input remain denied. Local execution stays
+recovery-required. Deletion/replacement is not yet exposed.
+
+Creation requires explicit name and income/expense/transfer type. Description,
+icon and parent default to null. Omitted order appends within the exact budget,
+parent and type group; explicit canonical ranks retain their precision.
+Metadata patches distinguish omission, empty text and explicit nullable clearing.
+Names/descriptions use the same Unicode text bounds as accounts; name uniqueness
+uses explicit `pg_catalog.pg_c_utf8` across the entire budget, including different
+parents/types. The result is one complete flat category entity, not a recursive
+child aggregate; children remain derived from authorized entities.
+
+Parent selection requires the same budget and effective type. Existing database
+guards reject self cycles, third levels and nesting a category that already has
+children. Moving or detaching a valid child remains supported. A standalone
+category can change type, including a coherent type/parent patch. Retyping a
+category with children or live flows returns `EB_DEPENDENCY_CONFLICT`: dependent
+retyping needs its later coherent financial protocol and must not change stored
+flow meaning silently. Metadata-only edits and unchanged-type writes remain
+valid for used categories.
+
+Updates require an expected version and return server timestamps/version after
+commit. Permanent conflicts use `P0001`/`EB_VERSION_CONFLICT`. Overflow and every
+structural rejection roll back the entity, receipt and revision together.
+Replay requires current writing permission. Category-only writes do not lock
+budget currency or change the budget metadata version. Tree races under both
+isolation levels require one valid outcome without accepting deadlocks.
+Authorized list reads, dependent deletion, financial retyping and adapters remain
+with their existing feature/protocol owners.

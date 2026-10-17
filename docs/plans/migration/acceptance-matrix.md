@@ -231,3 +231,11 @@ The corrected 199-case database/full foundation gate and expanded real hosted
 account validation pass, with independent cleanup confirmed. D142/D143 preserve the original aggregate and collation
 findings. Account deletion, category/flow/occurrence and receipt commands,
 adapters, imports and recovery remain required. No product row becomes Passed.
+
+The [category continuation](evidence/02.3-database-invariants.md#authorized-category-metadata-and-tree-continuation)
+adds scoped R3/R5/G2/G7/G8 evidence for category metadata/tree commands,
+Unicode uniqueness, canonical replay, current editor authorization and complete
+committed results. The 224-case database/full foundation gate passes. Expanded
+real hosted category validation and independent cleanup pass. Flow/occurrence
+commands, dependent retyping/deletion, feature reads, adapters, imports and
+recovery remain required. No product row becomes Passed.

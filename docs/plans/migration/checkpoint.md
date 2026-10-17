@@ -6,7 +6,23 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Latest verified continuation after `c585cb0`:** migration `0026` implements account
+**Verified category continuation after `86f46a8`:** migration `0027` and shared category
+schemas add authorized create/update, parent/type/depth checks, Unicode name
+uniqueness, versions and receipts. The full foundation gate passes 224 database
+cases in 22 files, 344 unit cases, all 36 pure files at per-file 100% across four
+metrics, all integration/component/browser/native checks and every rejection/
+cache control. Classification covers 262 files. Frontend `0.0.26` is retained.
+Inventory: twenty-five shared migrations plus two hosted, 71 tables, forty-nine
+routines and thirty-six callable signatures. The frozen 347-input source digest
+is `a4c77ce75ab65bff37709ddc093e3c437542e8c353925c3aa06da123896c3e8b`.
+Real hosted category/budget/account/identity validation and independent cleanup
+pass. Category conflicts return 400/`P0001` in 485 ms. The independent 22:03:48 UTC
+audit confirms all twenty-seven historical targets absent and the original
+project healthy. No owned fixture/controller remains. Retyping used
+categories and dependent deletion remain blocked until their coherent financial
+protocol exists. Continue flow/schedule and occurrence financial commands. See [category evidence](evidence/02.3-database-invariants.md#authorized-category-metadata-and-tree-continuation).
+
+**Previous verified continuation after `c585cb0` (committed as `86f46a8`):** migration `0026` implements account
 creation, metadata and dedicated absolute balance adjustment, exact final
 checking/savings/grand totals, Unicode name uniqueness, full result schemas,
 current writer authorization, versions, receipts and minimal change records.

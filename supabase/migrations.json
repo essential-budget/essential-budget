@@ -157,6 +157,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0026_account_commands.sql",
       "sha256": "68e48ad5ce0d4f370632372f00ee9a4810c5aa4b413d9abd7301de01bc564996"
+    },
+    {
+      "id": "0027_category_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0027_category_commands.sql",
+      "sha256": "a9f8df73613067a0ebd14b43a45eadc891dac0564cf74feb1d4cf2f64842b544"
     }
   ]
 }

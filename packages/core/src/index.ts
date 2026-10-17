@@ -14,3 +14,4 @@ export { bootstrapSchema, type Bootstrap } from "./bootstrap.js";
 export * from "./history.js";
 export * from "./budgets.js";
 export * from "./accounts.js";
+export * from "./categories.js";

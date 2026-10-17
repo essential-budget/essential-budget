@@ -1,0 +1,82 @@
+import { z } from "zod";
+import {
+  databaseTextSchema,
+  entityDescriptionSchema,
+  entityNameSchema,
+  sortRankSchema,
+  storedEntityNameSchema,
+} from "./entity-fields.js";
+import {
+  instantSchema,
+  positionSchema,
+  uuidSchema,
+  versionSchema,
+} from "./primitives.js";
+import { categorySnapshotSchema } from "./history.js";
+
+const writable = {
+  name: entityNameSchema,
+  description: entityDescriptionSchema,
+  iconName: databaseTextSchema.nullable(),
+  sortOrder: sortRankSchema,
+  type: categorySnapshotSchema.shape.type,
+  parentId: uuidSchema.nullable(),
+};
+export const categoryEntitySchema = z
+  .strictObject({
+    id: uuidSchema,
+    budgetId: uuidSchema,
+    ...writable,
+    name: storedEntityNameSchema,
+    createdAt: instantSchema,
+    updatedAt: instantSchema,
+    version: versionSchema,
+  })
+  .refine((value) => value.parentId !== value.id);
+export const categoryCommandSchema = z.discriminatedUnion("command", [
+  z.strictObject({
+    command: z.literal("category.create"),
+    requestId: uuidSchema,
+    budgetId: uuidSchema,
+    input: z.strictObject({
+      ...writable,
+      description: writable.description.default(null),
+      iconName: writable.iconName.default(null),
+      parentId: writable.parentId.default(null),
+      sortOrder: sortRankSchema.optional(),
+    }),
+  }),
+  z
+    .strictObject({
+      command: z.literal("category.update"),
+      requestId: uuidSchema,
+      budgetId: uuidSchema,
+      categoryId: uuidSchema,
+      expectedVersion: versionSchema,
+      patch: z
+        .strictObject(writable)
+        .partial()
+        .refine((value) =>
+          Object.values(value).some((field) => field !== undefined),
+        ),
+    })
+    .refine((value) => value.patch.parentId !== value.categoryId),
+]);
+export const categoryMutationResultSchema = z.strictObject({
+  requestId: uuidSchema,
+  entities: z
+    .array(
+      z.strictObject({
+        kind: z.literal("category"),
+        entity: categoryEntitySchema,
+      }),
+    )
+    .length(1),
+  deleted: z.array(z.never()).length(0),
+  scopeRevision: positionSchema,
+});
+export type CategoryEntity = z.infer<typeof categoryEntitySchema>;
+export type CategoryCommand = z.infer<typeof categoryCommandSchema>;
+export type CategoryMutationResult = z.infer<
+  typeof categoryMutationResultSchema
+>;

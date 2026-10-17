@@ -74,6 +74,19 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_category_command_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_category_json: {
+        Args: {
+          target_budget_id: string | null;
+          target_category_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_current_actor: {
         Args: Record<string, never>;
         Returns: string | null;
@@ -1140,6 +1153,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_budget_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_category_mutate: {
         Args: {
           request: DatabaseJson | null;
         };

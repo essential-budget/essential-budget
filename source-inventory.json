@@ -1030,5 +1030,21 @@
   "supabase/migrations/0026_account_commands.sql": {
     "kind": "effect",
     "reason": "Authoritative account commands, exact totals and durable mutation records"
+  },
+  "packages/core/src/categories.ts": {
+    "kind": "pure",
+    "reason": "Strict inferred category command, tree input and committed entity contracts"
+  },
+  "packages/core/tests/categories.unit.test.ts": {
+    "kind": "test",
+    "reason": "Category metadata, structural validation and result boundary tests"
+  },
+  "scripts/tests/category-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Real category command authorization, tree, version, replay and concurrency contracts"
+  },
+  "supabase/migrations/0027_category_commands.sql": {
+    "kind": "effect",
+    "reason": "Authorized category metadata and tree writes with durable command receipts"
   }
 }

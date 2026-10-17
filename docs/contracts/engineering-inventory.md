@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 258 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 262 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -473,3 +473,14 @@ account/budget/catalog/policy run passes 79 cases; all 35 corrected account case
 and explicit platform-independent Unicode uniqueness. The complete foundation
 gate passes 199 database cases. Real hosted account/budget/identity continuation and independent cleanup pass. No dependency or
 product UI is added.
+
+The category-command increment adds pure `categories.ts`, reuses shared
+name/text/rank/description fields, and exposes complete flat category results.
+The focused run passes 344 unit cases and all 36 pure TypeScript files at
+per-file 100% statements/branches/functions/lines (958/958, 569/569, 256/256,
+868/868). Twenty-five category command cases join existing tree/catalog/policy
+checks in a passing 53-case run. Six synchronized command scenarios cover
+creation/reparenting/revocation under both isolation levels. Migration `0027`
+remains effectful SQL; no SQL percentage is claimed. Classification covers 262
+files. The complete foundation gate passes 224 database cases and all other
+checks. Expanded real hosted category proof and independent cleanup pass.
