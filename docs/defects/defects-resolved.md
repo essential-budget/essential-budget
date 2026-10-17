@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D120: raw routine types permit invalid empty arguments and omit SQL nullability
+
+Found 2026-10-17 when the first 02.1 lint run rejected a generated no-argument routine's empty-object type. That type permits arbitrary non-nullish values. Review also found that raw routine returns and array elements should conservatively retain SQL nullability instead of claiming stronger guarantees than catalog metadata provides.
+
+The catalog renderer now emits `Record<string, never>` for empty shapes, preserves nullable routine results/arguments and array elements, and keeps wide integers/numerics as exact text. Type assertions, pure policy tests, lint/type checks and live catalog reproduction cover the correction. No lint suppression or broad untyped escape was added.
+
+## D119: nullable recurring interval can pass a schedule CHECK
+
+Found 2026-10-17 during 02.1 schema review. The first recurring-schedule expression used `interval_every BETWEEN ...` without requiring non-null input, allowing SQL's unknown CHECK result to admit a null recurring interval. Selection arrays also needed explicit canonical uniqueness and null-element checks.
+
+Recurring variants now require non-null positive bounded intervals. A private immutable validator requires sorted, distinct, non-null selections within their allowed range. Real PostgreSQL cases reject null/zero intervals, duplicate/reordered/null weekdays, invalid month days and invalid date ranges; valid leap-day and last-day schedules pass.
+
+## D118: nested dollar delimiter can break the migration wrapper
+
+Found 2026-10-17 during review before the first migration execution. A fixed dollar-quoted outer procedural block could terminate if a valid migration body contained that same delimiter, even when embedded inside an SQL string in the block.
+
+The outer block now uses standard-conforming SQL literal quoting, with migration text separately quoted inside it. Pure cases and a real disposable PostgreSQL case preserve nested dollar delimiters and apostrophes exactly. Atomic replay, DDL rollback and ledger controls also pass; build-owned migration SQL remains checksum-validated.
+
+## D105: reference schema assumes UUID generation unavailable on the target major
+
+Found 2026-10-16 during slice 01.2 effective-schema inspection. Two fresh PostgreSQL 17 replays stop after migration ordinal 27: the next migration calls `uuidv7()` and then tries an unavailable `pg_uuidv7` extension. Both disposable targets were removed with ownership checks. This is an observed reference/target compatibility gap, not a passing schema replay or authorization to add an extension. The shared product major remains PostgreSQL 17 with `pg_trgm` only. Phase 02.1 must provide and test the approved SQL UUIDv7 behavior, or explicitly justify a different supported core UUID policy under the contract. Reference introspection on its expected major is separate evidence.
+
+Resolved for the target UUID policy on 2026-10-17: the shared PostgreSQL 17 baseline supplies tested RFC 9562 UUIDv7 assembly using core random UUID entropy, with no additional extension. The RFC vector, timestamp extremes, invalid variant, null behavior and 10,000 distinct generated values pass in real PostgreSQL. Initialization, concurrent replay and extension inventory checks pass. The original reference replay failures remain failures; complete retained schema and feature/security acceptance remain in progress.
+
 ## D117: legitimate upstream diagnostic URL rejected by artifact policy
 
 Found 2026-10-17 during 01.5's first frontend artifact scan. Both builds contain the date library's upstream Unicode-token diagnostic URL, which the initial account-URL policy rejected. Inspection identified a required upstream diagnostic rather than a developer identifier.

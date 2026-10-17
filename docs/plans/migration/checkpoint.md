@@ -6,13 +6,27 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 01 is complete for its local foundation gate. Slice 01.5 is committed
-at `bce757a` on `feature/repository-hygiene`, with a passing clean-clone full
-aggregate. The next implementation action is phase 02.1.**
-Localization/UI is committed at `5ae9935`, core utilities at `21c816b`, 01.2
-contracts at `732026e`, workspace/gates at `d43a0a1`, 00.1–00.4 at `2925df3` and
-00.5 capability/deferral work at `6c1904c`. Phase 00 retains its deferrals.
-No product acceptance row is Passed; later feature/platform gates remain.
+**Phase 02.1 is in progress on `feature/database-baseline`. The first database
+checkpoint is verified; continue the remaining retained baseline families.**
+Four shared migrations establish 18 application tables, two private ledger tables
+and three SQL routines, with checksummed atomic replay, PostgreSQL 17 UUIDv7 and
+catalog-derived raw types. [02.1 evidence](evidence/02.1-database-baseline.md) and
+the [database foundation contract](../../contracts/database-foundation.md) state
+exact implementation and security limits. No financial client API is exposed.
+
+The full foundation aggregate passes 327 unit cases, all 30 pure TypeScript files
+at per-file 100%, ten new PostgreSQL cases, existing 20 integration/13 component/
+12 browser cases, native checks, all rejection controls and cache controls.
+Source classification covers 202 files; frontend version is `0.0.13`. Preserve
+automatic increments.
+D105 is resolved for UUID generation; D106 retains RPC/adapter/import obligations.
+D118–D120 preserve review/type corrections. D121 records interrupted test cleanup;
+its one leftover target was positively identified, removed and absence verified.
+The completed full gate leaves no disposable database container.
+
+Phase 01 is complete at `dc4fc66`, with 01.5 implementation `bce757a` and its
+clean-clone gate. Earlier slice commits and evidence remain linked below.
+Phase 00 retains its explicit deferrals. No product acceptance row is Passed.
 
 [01.5 evidence](evidence/01.5-repository-hygiene.md) and the
 [hygiene/license contract](../../contracts/repository-hygiene.md) describe source
@@ -112,23 +126,26 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Continue [phase 02.1](02-database-security.md#021-baseline-and-migration-selection)
-   on a conventional implementation branch. Build the consolidated retained
-   baseline, explicit shared/hosted manifests, safe repeat application,
-   catalog-derived types and checksummed migration ledger.
-2. D105 requires PostgreSQL 17-compatible UUID generation with only `pg_trgm`
-   shared. Do not change the target major or add an unapproved extension.
-3. Continue identity/bootstrap, privileges/invariants, files/secrets and search
-   slices before claiming phase 02 acceptance. Actual create/rename/delete
-   mutation smoke must join the local/release gates once its contract exists.
-4. D091's historical metadata decision stays deferred; never rewrite history.
-   Final native notices and release artifact reviews remain phases 13/14 work.
+1. Continue [phase 02.1](02-database-security.md#021-baseline-and-migration-selection):
+   add file/asset/recovery, banking, receipt/product, shopping/recipe,
+   notification and job/revision families with their constraints and real tests.
+2. Reconcile each retained source disposition to actual target relations and
+   replacement routines. Keep shared and hosted-only manifest entries explicit.
+   Update checksums and regenerate raw types from the disposable live catalog.
+3. Finish 02.1 review/evidence, then continue 02.2 identity/bootstrap and 02.3
+   privileges/invariants. Keep all client access denied until the complete
+   transactional authorization protocol and hostile-client cases exist.
+4. Preserve D106's fractional/aggregate/mapper/import work and actual mutation
+   smoke requirements. Existing-data upgrades remain blocked without the later
+   fresh verified backup protocol. No manual production migration is authorized.
+5. Run database scenarios after static checks. After an interrupted run inspect
+   owned disposable resources and verify cleanup under D121; do not delete an
+   arbitrary listed container. D091's publication decision remains deferred.
 
-The clean clone starts at `bce757a`, installs frozen dependencies and passes
-all 27 initial tasks uncached plus the full sequential controls. It retains its
-automatic `0.0.12` frontend bump; the primary checkout retains `0.0.11`.
-The clone has no hosted handoff or external remote. Private receipts are in
-`.local/hygiene/`; the exact proof and tool-cache limits are in 01.5 evidence.
+The prior foundation clean clone retains its own automatic `0.0.12` bump.
+Current implementation receipts/logs are in `.local/database-baseline/`;
+foundation receipts remain in `.local/hygiene/`. No hosted handoff or long
+observation is used by the default checks.
 
 No ten-day observation is needed to proceed. D093 restricts later production
 bank integration, not workspace/schema inventory. Use the restored spare

@@ -11,7 +11,9 @@
     "scripts/**",
     "vitest.unit.config.ts",
     "hygiene-policy.json",
-    "third-party-licenses.json"
+    "third-party-licenses.json",
+    "supabase/**",
+    "vitest.database.config.ts"
   ],
   "tasks": {
     "lint": {
@@ -168,6 +170,9 @@
       ]
     },
     "//#check:hygiene-controls": {
+      "cache": false
+    },
+    "//#check:database": {
       "cache": false
     }
   },

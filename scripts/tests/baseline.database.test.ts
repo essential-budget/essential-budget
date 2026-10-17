@@ -1,0 +1,131 @@
+import { readFileSync } from "node:fs";
+import { format } from "prettier";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
+import { readMigrations } from "../database-inputs.js";
+import { migrationTransaction } from "../policy/migrations.js";
+import { renderDatabaseTypes } from "../policy/database-types.js";
+
+// Named test variables are SQL literals inside disposable transactions, never live inputs.
+const fixture = `
+  INSERT INTO public.users (id) VALUES ('00000000-0000-4000-8000-000000000001');
+  INSERT INTO public.budgets (id, name, currency) VALUES
+    ('00000000-0000-4000-8000-000000000010', 'Synthetic yen budget', 'JPY'),
+    ('00000000-0000-4000-8000-000000000011', 'Synthetic dinar budget', 'BHD');
+  INSERT INTO public.accounts (id, budget_id, name, type) VALUES
+    ('00000000-0000-4000-8000-000000000020', '00000000-0000-4000-8000-000000000010', 'Synthetic checking', 'checking'),
+    ('00000000-0000-4000-8000-000000000021', '00000000-0000-4000-8000-000000000011', 'Synthetic savings', 'savings');
+  INSERT INTO public.categories (id, budget_id, name, type) VALUES
+    ('00000000-0000-4000-8000-000000000030', '00000000-0000-4000-8000-000000000010', 'Synthetic expense', 'expense');
+  INSERT INTO public.flows (id, budget_id, account_id, category_id, name) VALUES
+    ('00000000-0000-4000-8000-000000000040', '00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000020', '00000000-0000-4000-8000-000000000030', 'Synthetic flow');
+`;
+const reject = (statement: string, condition: string) => `
+  DO $assert$ BEGIN
+    BEGIN ${statement}; EXCEPTION WHEN ${condition} THEN RETURN; END;
+    RAISE EXCEPTION 'Expected constraint rejection';
+  END $assert$;
+`;
+
+describe("consolidated baseline constraints and catalog", () => {
+  let database: DisposableDatabase;
+  beforeAll(async () => {
+    database = await DisposableDatabase.create();
+    // Simulate explicit hosted defaults as well as PUBLIC grants.
+    await database.sql(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
+      ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO authenticated, service_role;
+      ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;`);
+    const { manifest, sources } = readMigrations(process.cwd());
+    await database.sql(migrationTransaction(manifest, "local", sources));
+  });
+  afterAll(async () => {
+    if (database) await database.dispose();
+  });
+
+  it("reproduces committed raw types from the live catalog", async () => {
+    const catalog: unknown = JSON.parse(
+      await database.sql(readFileSync("supabase/catalog.sql", "utf8")),
+    );
+    const output = await format(renderDatabaseTypes(catalog), {
+      parser: "typescript",
+    });
+    expect(output).toBe(
+      readFileSync("packages/platform/src/database.types.ts", "utf8"),
+    );
+  });
+
+  it("matches every runtime currency and precision without a USD-only default", async () => {
+    const expected = Intl.supportedValuesOf("currency").map((code) => ({
+      code,
+      minor_digits: new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: code,
+      }).resolvedOptions().maximumFractionDigits,
+    }));
+    expect(
+      JSON.parse(
+        await database.sql(
+          "SELECT jsonb_agg(to_jsonb(c) ORDER BY code) FROM public.currencies c",
+        ),
+      ),
+    ).toEqual(expected);
+    await database.sql(`BEGIN; ${fixture}
+      ${reject("INSERT INTO public.budgets (name, currency) VALUES ('Synthetic unsupported', 'ZZZ')", "foreign_key_violation")}
+      ${reject("INSERT INTO public.budgets (name) VALUES ('Synthetic missing currency')", "not_null_violation")}
+      ROLLBACK;`);
+  });
+
+  it("enforces safe money bounds and same-budget account references", async () => {
+    await database.sql(`BEGIN; ${fixture}
+      UPDATE public.accounts SET balance = 9007199254740991 WHERE id = '00000000-0000-4000-8000-000000000020';
+      UPDATE public.accounts SET balance = -9007199254740991 WHERE id = '00000000-0000-4000-8000-000000000020';
+      ${reject("UPDATE public.accounts SET balance = 9007199254740992", "check_violation")}
+      ${reject("UPDATE public.accounts SET balance = -9007199254740992", "check_violation")}
+      ${reject("UPDATE public.flows SET account_id = '00000000-0000-4000-8000-000000000021'", "foreign_key_violation")}
+      ${reject("UPDATE public.flows SET transfer_to_account_id = account_id", "check_violation")}
+      ${reject("UPDATE public.flows SET version = 0", "check_violation")}
+      ROLLBACK;`);
+  });
+
+  it("rejects malformed weekly/monthly selections and date bounds", async () => {
+    const base =
+      "INSERT INTO public.schedules (budget_id, flow_id, amount, kind, start_date, interval_every, weekdays, month_days) VALUES ('00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000040', 100, ";
+    await database.sql(`BEGIN; ${fixture}
+      ${base}'weekly', '2024-02-29', 1, '{1,7}', '{}');
+      ${base}'monthly', '2024-01-31', 1, '{}', '{1,31,32}');
+      ${reject(base + "'weekly', '2024-02-29', NULL, '{1}', '{}')", "check_violation")}
+      ${reject(base + "'weekly', '2024-02-29', 1, '{1,1}', '{}')", "check_violation")}
+      ${reject(base + "'weekly', '2024-02-29', 1, '{7,1}', '{}')", "check_violation")}
+      ${reject(base + "'weekly', '2024-02-29', 1, '{NULL}', '{}')", "check_violation")}
+      ${reject(base + "'monthly', '2024-01-31', 1, '{}', '{33}')", "check_violation")}
+      ${reject(base + "'monthly', '2024-01-31', 0, '{}', '{1}')", "check_violation")}
+      ${reject("UPDATE public.schedules SET end_date = '2023-12-31'", "check_violation")}
+      ${reject("UPDATE public.schedules SET start_date = 'infinity'", "check_violation")}
+      ROLLBACK;`);
+  });
+
+  it("denies all ungranted application table/routine access even under hosted defaults", async () => {
+    expect(
+      await database.sql(`SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT c.relrowsecurity`),
+    ).toBe("0");
+    expect(
+      await database.sql(`SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+      CROSS JOIN (VALUES ('anon'), ('authenticated'), ('service_role')) roles(name)
+      WHERE n.nspname IN ('public', 'eb_private') AND c.relkind = 'r'
+      AND has_table_privilege(roles.name, c.oid, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')`),
+    ).toBe("0");
+    expect(
+      await database.sql(`SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+      CROSS JOIN (VALUES ('anon'), ('authenticated'), ('service_role')) roles(name)
+      WHERE n.nspname IN ('public', 'eb_private') AND has_function_privilege(roles.name, p.oid, 'EXECUTE')`),
+    ).toBe("0");
+    await database.sql(`BEGIN; ${fixture}
+      GRANT USAGE ON SCHEMA public TO authenticated;
+      GRANT SELECT ON public.budgets TO authenticated;
+      SET LOCAL ROLE authenticated;
+      DO $assert$ BEGIN IF EXISTS (SELECT 1 FROM public.budgets) THEN RAISE EXCEPTION 'RLS exposed a row'; END IF; END $assert$;
+      ${reject("INSERT INTO public.budgets (name, currency) VALUES ('Denied synthetic budget', 'USD')", "insufficient_privilege")}
+      ROLLBACK;`);
+  });
+});

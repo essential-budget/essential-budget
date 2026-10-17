@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. The machine-readable source inventory covers 187 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 adds the first guarded database baseline checkpoint. The machine-readable source inventory covers 202 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Database foundation progress in 02.1
+
+The [implemented database contract](database-foundation.md) records four shared
+migrations, 18 application tables, two private ledger tables and three routines.
+The complete retained baseline is still in progress. `scripts/policy/migrations.ts`
+and `database-types.ts` are pure, input-driven tooling policy with unit-only
+per-file 100% across four metrics. SQL acquisition, catalog inspection and type
+output remain filesystem/database effects; the generated platform contract is
+type-only. SQL invariants are exercised against real PostgreSQL, separately from
+TypeScript coverage. No new dependency or feature-facing transport is added.
+
+`check:database` is an uncached root task invoked after static/integration checks
+by the same local/CI aggregate. It reuses the proven disposable database owner
+guard and now covers ten meaningful scenarios. `database:types` writes the raw
+type contract only after a fresh schema/catalog read; the gate independently
+compares that result. Supabase inputs participate in task invalidation. The
+shared target remains PostgreSQL 17 with pg_trgm only; hosted additions retain
+explicit manifest scopes and later owners.
 
 ## Repository hygiene in 01.5
 

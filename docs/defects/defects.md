@@ -1,14 +1,18 @@
 # Open defects
 
-## D105: reference schema assumes UUID generation unavailable on the target major
+## D121: interrupted database test task bypasses fixture cleanup
 
-Found 2026-10-16 during slice 01.2 effective-schema inspection. Two fresh PostgreSQL 17 replays stop after migration ordinal 27: the next migration calls `uuidv7()` and then tries an unavailable `pg_uuidv7` extension. Both disposable targets were removed with ownership checks. This is an observed reference/target compatibility gap, not a passing schema replay or authorization to add an extension. The shared product major remains PostgreSQL 17 with `pg_trgm` only. Phase 02.1 must provide and test the approved SQL UUIDv7 behavior, or explicitly justify a different supported core UUID policy under the contract. Reference introspection on its expected major is separate evidence.
+Found 2026-10-17 during phase 02.1's exploratory combined static/database task. Unused-code analysis failed and task cancellation terminated the database runner before its final cleanup. One network-isolated disposable PostgreSQL container remained. The normal full aggregate already runs database tests after static checks; this finding concerns interruption handling, not persisted product data.
+
+Recovery verified the exact container image, no-network/no-mount/tmpfs configuration, creation time, database run marker and current migration checksums. Guarded removal and independent absence passed. The subsequent complete foundation aggregate ended with no fixture container. General process-interruption cleanup remains unimplemented; keep database scenarios sequential after static gates and inspect disposable-resource absence after interrupted runs. No arbitrary listed container or hosted project was removed.
 
 ## D106: reference money boundaries do not enforce the new currency contract
 
 Found 2026-10-16 during slice 01.2 read-only schema/utility review. Budget creation/update schemas accept only USD despite the retained currency utilities supporting other precision counts. Several transaction/history shapes accept arbitrary numbers. A synthetic invocation accepts a transaction amount of 0.25 minor units, rejects a JPY budget, and converts a decimal amount to the unsafe integer 9,007,199,254,740,992. The account integer schema correctly rejects that unsafe integer, so no account-schema bypass is claimed. Currency conversion lacks a final safe-integer check; these are boundary results, not proof of persistence through every database path. Preserve the useful conversion responsibilities while implementing currency selection, strict integer bounds, aggregate overflow refusal and exact-decimal input tests in 01.3, 02 and 09. Do not preserve USD-only validation or unsafe acceptance as feature parity.
 
 01.3 progress, 2026-10-17: shared currency/money/transaction schemas, exact text conversion, safe aggregate arithmetic and full-range formatting now reject the recorded unsafe/fractional cases and accept supported non-USD currencies. Seeded tests exercise all 162 runtime-supported currencies with zero/two/three-decimal examples. This resolves the core-boundary portion only. Budget create/update RPCs, database constraints, adapter mappings and import enforcement remain phase 02/09 obligations, so D106 remains open.
+
+02.1 first-checkpoint progress, 2026-10-17: current SQL money domains enforce both safe limits, explicit budget currency accepts JPY/BHD, and the complete 162-code/precision catalog matches the pinned runtime. No financial RPC is exposed. Fractional command-input checks, derived aggregate enforcement, adapter JSON mapping and imports remain required; PostgreSQL assignment casts are not an authorization or input-validation boundary.
 
 ## D098: Stylelint dependency includes an unpatched denial-of-service advisory
 
@@ -56,7 +60,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D118.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D122.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

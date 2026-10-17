@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "postgresMajor": 17,
+  "migrations": [
+    {
+      "id": "0001_foundation",
+      "scope": "shared",
+      "file": "supabase/migrations/0001_foundation.sql",
+      "sha256": "a14a248b6c44aab1ab313c24806d7a8225cb1803a93a86e08dafc43452dda6d5"
+    },
+    {
+      "id": "0002_currencies",
+      "scope": "shared",
+      "file": "supabase/migrations/0002_currencies.sql",
+      "sha256": "4c92929275ea302ada7aee6a57f361eab73a1eb2a3bfab845f7203f34a3cc80a"
+    },
+    {
+      "id": "0003_budgets",
+      "scope": "shared",
+      "file": "supabase/migrations/0003_budgets.sql",
+      "sha256": "3172bef66baa0243c7357cde1b4d7edc2551cc6104eb0f6e983d221513b3259a"
+    },
+    {
+      "id": "0004_financial_records",
+      "scope": "shared",
+      "file": "supabase/migrations/0004_financial_records.sql",
+      "sha256": "1931fc8990ef30cec9c629802a5e1725e6e40fc71b0d86ef903fef96ea385bf0"
+    }
+  ]
+}

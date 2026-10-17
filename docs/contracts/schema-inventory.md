@@ -1,6 +1,6 @@
 # Effective schema and target invariants
 
-Status: G1 inventory established in slice 01.2 on 2026-10-16. This is an implementation contract, not an implemented PostgreSQL 17 baseline or a security pass. Phase 02 owns executable migrations, permissions and hostile-client tests.
+Status: G1 inventory established in slice 01.2 on 2026-10-16. This is an implementation contract, not an implemented PostgreSQL 17 baseline or a security pass. Phase 02 owns executable migrations, permissions and hostile-client tests. Its [first database checkpoint](database-foundation.md) now implements four shared migrations and initial structural tests; the complete retained baseline and authorization protocols remain in progress.
 
 ## Authority and scope
 

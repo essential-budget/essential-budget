@@ -1,6 +1,6 @@
 # Migration execution guide
 
-Status: phase 00 in progress. Slices 00.1–00.4 are complete. Slice 00.5 has dated external contracts and verified capability fixtures. By developer direction, both ten-day keep-alive observations are deferred until migration implementation is complete. The disposable self-ping project was deleted with absence verified; the original validation project remains healthy and the spare slot is available for migration tests. Phase 01 is complete for its local foundation gate: slices 01.1–01.5 and the clean-clone full aggregate pass. Phase 02.1 is next; no product acceptance gate has passed. See the [session checkpoint](checkpoint.md) and [00.5 evidence](evidence/00.5-external-capabilities.md).
+Status: phase 00 in progress. Slices 00.1–00.4 are complete. Slice 00.5 has dated external contracts and verified capability fixtures. By developer direction, both ten-day keep-alive observations are deferred until migration implementation is complete. The disposable self-ping project was deleted with absence verified; the original validation project remains healthy and the spare slot is available for migration tests. Phase 01 is complete for its local foundation gate: slices 01.1–01.5 and the clean-clone full aggregate pass. Phase 02.1 is in progress with a verified database-foundation checkpoint; remaining baseline families are next. No product acceptance gate has passed. See the [session checkpoint](checkpoint.md) and [00.5 evidence](evidence/00.5-external-capabilities.md).
 
 This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R38, evidence G1-G8, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
 
@@ -20,7 +20,7 @@ The [engineering standards](../../architecture/STANDARDS.md) apply to every slic
 | ----- | -------------------------------------------------------------------- | ---------------------------------------------------------- | ----------- |
 | 00    | [Feasibility and test harness](00-feasibility.md)                    | None                                                       | In progress |
 | 01    | [Foundation and contracts](01-foundation.md)                         | 00 initial proof                                           | Complete    |
-| 02    | [Database, identity, and security](02-database-security.md)          | 01                                                         | Planned     |
+| 02    | [Database, identity, and security](02-database-security.md)          | 01                                                         | In progress |
 | 03    | [Desktop runtime and adapters](03-desktop-adapters.md)               | 00, 01, 02 minimal schema                                  | Planned     |
 | 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02, 03                                                     | Planned     |
 | 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | Planned     |

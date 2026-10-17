@@ -1,6 +1,6 @@
 # Phase 02: Database, identity, and security
 
-Status: Planned. Requires phase 01 contracts and phase 00 database compatibility proof.
+Status: In progress. Phase 01 is complete for its local foundation gate. Slice 02.1 has a verified first checkpoint; the complete retained baseline and later identity/security slices remain pending.
 
 Decisions: L2, L5-L6, L8, L26, L28, L36-L41, L46. Evidence: R3-R6, R8, R12, R28, R32; G1-G2; X2, X5, X9, X12, X14.
 
@@ -11,6 +11,8 @@ One shared database model enforces financial correctness and resource authorizat
 ## Incremental slices
 
 ### 02.1 Baseline and migration selection
+
+First checkpoint verified 2026-10-17; slice remains In progress. See [executed evidence and exact continuation](evidence/02.1-database-baseline.md) and [implemented database foundation](../../contracts/database-foundation.md). Four shared migrations establish 18 application tables, the guarded checksum ledger, PostgreSQL 17 UUIDv7 and live catalog types. The full foundation aggregate and ten real database cases pass. Remaining banking/receipt/product, shopping/recipe, asset/file/recovery, notification and job/revision families must be completed and reconciled before this slice ends. No financial client access is exposed.
 
 Build a consolidated baseline for retained objects. Use ordinary history/event tables with necessary indexes; avoid unnecessary partitioning. Shared extensions are limited to `pg_trgm`; verify UUID generation on the selected major. Hosted-only Auth, Vault, cron, networking, storage, and realtime hooks have a separate explicit migration manifest.
 

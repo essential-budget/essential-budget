@@ -746,5 +746,65 @@
   "scripts/tests/licenses.unit.test.ts": {
     "kind": "test",
     "reason": "Synthetic privacy, dependency and inventory boundary assertions."
+  },
+  "packages/platform/src/database.types.ts": {
+    "kind": "wiring",
+    "reason": "Catalog-derived type-only raw database contract, checked against disposable PostgreSQL."
+  },
+  "scripts/database-inputs.ts": {
+    "kind": "effect",
+    "reason": "Filesystem migration manifest and SQL acquisition with exact checksum reconciliation."
+  },
+  "scripts/generate-database-types.ts": {
+    "kind": "effect",
+    "reason": "Guarded disposable database initialization, live catalog read and type output write."
+  },
+  "scripts/policy/database-types.ts": {
+    "kind": "pure",
+    "reason": "Validated catalog interpretation and deterministic raw SQL type contract rendering."
+  },
+  "scripts/policy/migrations.ts": {
+    "kind": "pure",
+    "reason": "Build-owned migration selection, checksums and atomic SQL construction from explicit inputs."
+  },
+  "scripts/tests/baseline.database.test.ts": {
+    "kind": "test",
+    "reason": "Real PostgreSQL catalog, currency, finance, schedule, grant and RLS boundary assertions."
+  },
+  "scripts/tests/database-types.unit.test.ts": {
+    "kind": "test",
+    "reason": "Raw numeric/date/JSON type contract and invalid catalog unit cases."
+  },
+  "scripts/tests/migrations.database.test.ts": {
+    "kind": "test",
+    "reason": "Real PostgreSQL initialization, concurrency, replay, UUID and ledger failure boundaries."
+  },
+  "scripts/tests/migrations.unit.test.ts": {
+    "kind": "test",
+    "reason": "Migration selection, text safety and manifest integrity unit cases."
+  },
+  "supabase/catalog.sql": {
+    "kind": "effect",
+    "reason": "Read-only PostgreSQL catalog acquisition for raw type contract comparison."
+  },
+  "supabase/migrations/0001_foundation.sql": {
+    "kind": "effect",
+    "reason": "Shared PostgreSQL DDL and authoritative constraints verified through the real database suite."
+  },
+  "supabase/migrations/0002_currencies.sql": {
+    "kind": "effect",
+    "reason": "Shared PostgreSQL DDL and authoritative constraints verified through the real database suite."
+  },
+  "supabase/migrations/0003_budgets.sql": {
+    "kind": "effect",
+    "reason": "Shared PostgreSQL DDL and authoritative constraints verified through the real database suite."
+  },
+  "supabase/migrations/0004_financial_records.sql": {
+    "kind": "effect",
+    "reason": "Shared PostgreSQL DDL and authoritative constraints verified through the real database suite."
+  },
+  "vitest.database.config.ts": {
+    "kind": "wiring",
+    "reason": "Sequential uncached database integration suite configuration."
   }
 }
