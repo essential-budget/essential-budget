@@ -75,6 +75,28 @@ defines the exact exports, sign convention, override semantics and fixtures.
 
 Use explicit signed income/expense/transfer semantics from the category and account context. For an unresolved tracked occurrence, `transactionTotal` is the sum of transaction magnitudes, `effectiveAmount` is the greater magnitude of planned amount and transaction total with the occurrence sign, and `remainingAmount` is the nonnegative difference with that sign. `balanceAmount` uses the remaining amount for unresolved projection. For resolved history, effective/balance amounts use authoritative actuals and remaining amount is zero. Deleted/skipped positions do not create a financial effect. The retained pure calculator fixtures decide all untracked, transfer, zero and partial-payment cases; this description does not license deriving a write from a client projection.
 
+## Implemented history read contract
+
+`packages/core/src/history.ts` exports `historyEntitySchema`,
+`accountSnapshotSchema`, `categorySnapshotSchema`, `scheduleSnapshotSchema` and
+their inferred types. The full entity includes root identity, budget, version and
+UTC millisecond timestamps; stable non-null original `scheduleId`; nullable live
+`flowId`, account/category/destination/change IDs; occurrence position/status and
+dates; signed actual and nullable budgeted money; name/description; all four
+snapshots; `trackActuals`; and unique `transactionIds`. Nullable fields are explicit.
+This fresh contract supersedes the historical optional schedule alias in the
+inventory table. No legacy alias is accepted.
+
+The private SQL mapper and snapshot constraints are implemented in migration
+`0022_history_snapshots`, with actual SQL-to-schema checks in
+`scripts/tests/history-snapshots.database.test.ts`. Snapshots preserve original
+labels, icons, category direction/ancestry/palette and the complete schedule timing.
+Transfer snapshots must identify a distinct original account. The
+[invariant contract](database-invariants.md#complete-retained-history-snapshots)
+describes retention and canonical selection storage. This is a read entity, not
+a client command accepting authoritative snapshots or computed balance effects.
+Authorized feature reads and both adapters remain pending.
+
 ## Commands, results and errors
 
 Platform reads receive scope plus validated filters. Mutations receive a stable `requestId`, explicit target IDs, `expectedVersion` for update/delete, and a schema-specific input. Actor, instance authorization, current balances, history snapshots, version increments and commit timestamp come from the trusted boundary. Authorization and mutation occur in one transaction. Batch commands identify each item and define all-or-nothing or durable resumable semantics explicitly.
@@ -87,4 +109,4 @@ Errors have `{ code, parameters, retryable, requestId? }`, with sanitized typed 
 
 01.3 implements pure primitive/money/date/schedule/projection fixtures; 02 owns real SQL-to-JSON mappings and permission checks; 04 owns shared mutation semantics and both adapters. Each aggregate above still needs equivalent local/hosted reads and writes, null/omitted patch tests, invalid enum/ID/date tests, safe-limit and aggregate-overflow cases, timezone/DST cases, committed version/timestamp checks and cross-scope denial. Native/hosted execution is separate from pure schema coverage.
 
-The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas are now listed there; SQL/adapter mappers remain pending.
+The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas and the private history SQL mapper are listed there; authorized feature reads and adapter mappings remain pending.

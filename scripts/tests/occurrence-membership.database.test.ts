@@ -4,38 +4,22 @@ import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { synchronizedSql } from "./database-race.js";
 
-const id = (n: number) =>
-  `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
-const budget = id(1),
-  account = id(10),
-  category = id(20),
-  flow = id(30),
-  otherFlow = id(31);
-const schedule = id(40),
-  otherSchedule = id(41),
-  history = id(50),
-  change = id(60),
-  source = id(70),
-  transaction = id(80),
-  receipt = id(90);
-const fixture = `
-  INSERT INTO public.budgets (id, name, currency) VALUES ('${budget}', 'Synthetic occurrence budget', 'JPY');
-  INSERT INTO public.accounts (id, budget_id, name, type) VALUES ('${account}', '${budget}', 'Synthetic account', 'checking');
-  INSERT INTO public.categories (id, budget_id, name, type) VALUES ('${category}', '${budget}', 'Synthetic category', 'expense');
-  INSERT INTO public.flows (id, budget_id, account_id, category_id, name) VALUES
-    ('${flow}', '${budget}', '${account}', '${category}', 'Synthetic flow'),
-    ('${otherFlow}', '${budget}', '${account}', '${category}', 'Synthetic other flow');
-  INSERT INTO public.schedules (id, budget_id, flow_id, amount, kind, one_time_date) VALUES
-    ('${schedule}', '${budget}', '${flow}', 100, 'one-time', '2026-10-01'),
-    ('${otherSchedule}', '${budget}', '${otherFlow}', 100, 'one-time', '2026-10-01');
-  INSERT INTO public.occurrence_changes (id, budget_id, flow_id, schedule_id, position) VALUES ('${change}', '${budget}', '${flow}', '${schedule}', 1);
-  INSERT INTO public.history (id, budget_id, flow_id, schedule_id, live_schedule_id, position, status, due_date, pay_on_date, paid_date,
-    name, amount, account_id, category_id, change_id, account_snapshot, category_snapshot, schedule_snapshot)
-    VALUES ('${history}', '${budget}', '${flow}', '${schedule}', '${schedule}', 1, 'resolved', '2026-10-01', '2026-10-01', '2026-10-01',
-      'Synthetic history', -100, '${account}', '${category}', '${change}',
-      '{"id":"${account}","name":"Synthetic original account"}', '{"id":"${category}","name":"Synthetic original category","type":"expense"}',
-      '{"id":"${schedule}","kind":"one-time","date":"2026-10-01"}');
-  INSERT INTO public.receipts (id, budget_id, currency) VALUES ('${receipt}', '${budget}', 'JPY');`;
+import {
+  id,
+  budget,
+  account,
+  category,
+  flow,
+  otherFlow,
+  schedule,
+  otherSchedule,
+  history,
+  source,
+  transaction,
+  receipt,
+  fixture,
+} from "./history-fixture.js";
+
 const insertTransaction = (
   transactionId: string,
   sourceId: string | null = null,
@@ -98,7 +82,7 @@ describe("stable occurrence membership and durable source pairs", () => {
       ${reject(`UPDATE public.transactions SET position = 2 WHERE id = '${transaction}'`, "foreign_key_violation", "fk_transactions_history")}
       ${reject(`UPDATE public.transactions SET schedule_id = '${otherSchedule}', live_schedule_id = '${otherSchedule}', flow_id = '${otherFlow}' WHERE id = '${transaction}'`, "foreign_key_violation", "fk_transactions_history")}
       ${reject(`UPDATE public.transactions SET flow_id = '${otherFlow}' WHERE id = '${transaction}'`, "foreign_key_violation", "fk_transactions_schedule_flow")}
-      ${reject(`UPDATE public.history SET flow_id = '${otherFlow}' WHERE id = '${history}'`, "foreign_key_violation", "fk_history_schedule_flow")}
+      ${reject(`UPDATE public.history SET flow_id = '${otherFlow}', schedule_snapshot = jsonb_set(schedule_snapshot, '{flowId}', to_jsonb('${otherFlow}'::text)) WHERE id = '${history}'`, "foreign_key_violation", "fk_history_schedule_flow")}
       INSERT INTO public.occurrence_changes (id, budget_id, flow_id, schedule_id, position) VALUES ('${id(61)}', '${budget}', '${flow}', '${schedule}', 2);
       ${reject(`UPDATE public.history SET change_id = '${id(61)}' WHERE id = '${history}'`, "foreign_key_violation", "fk_history_change")}
       ROLLBACK;`);

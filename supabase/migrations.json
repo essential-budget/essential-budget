@@ -127,6 +127,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0021_exact_decimal_contract.sql",
       "sha256": "9ed457cabbf9378e9b14e91dcbb69da91fdb33ec2afa763b017f85f297c7adcb"
+    },
+    {
+      "id": "0022_history_snapshots",
+      "scope": "shared",
+      "file": "supabase/migrations/0022_history_snapshots.sql",
+      "sha256": "980d7c776ef38eb09d70dc947ce2943810b63de5f9124e7c1fd406d97f651dec"
     }
   ]
 }

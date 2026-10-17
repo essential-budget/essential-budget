@@ -18,6 +18,8 @@ export {
   formatSchedulePattern,
   bootstrapSchema,
   type Bootstrap,
+  historyEntitySchema,
+  type HistoryEntity,
   plannerGroupingSchema,
   type ScheduleTiming,
   type PlannerGrouping,

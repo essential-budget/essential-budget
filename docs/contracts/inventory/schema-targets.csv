@@ -26,7 +26,7 @@ relation,flow_event_changes,public.occurrence_changes,structural-baseline,02;06,
 relation,flows,public.flows,structural-baseline,02;06,"Same-budget transfer coherence and immutable identity implemented/tested in 02.3; financial commands, versions and snapshots remain pending"
 relation,frontend_errors,,platform-replacement-pending,04;12,Redacted local diagnostics in phase 12
 relation,google_fonts,,platform-replacement-pending,11,Catalog capability and licensed bundled font assets in phase 11
-relation,history,public.history,structural-baseline,02;06,"Occurrence membership and stable identity/snapshot retention tested in 02.3; complete snapshot validation, authorized edits and financial reversal remain pending"
+relation,history,public.history,structural-baseline,02;06,"Complete snapshots, occurrence membership and private typed mapper tested in 02.3; authorized reads/edits and financial reversal remain pending"
 relation,icon_item_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,icon_set_bookmarks,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,icon_set_items,public.icon_set_items,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
@@ -104,7 +104,7 @@ relation,v_budget_access,public.budget_access,projection-pending,02;07,Authorize
 relation,v_budgets,public.budgets,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_categories,public.categories,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_flows,public.flows;public.schedules,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
-relation,v_history,public.history,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,v_history,public.history,projection-pending,02;06,Private typed history mapper implemented and tested in 02.3; authorized feature read/search remains pending; no legacy view is installed
 relation,v_job_execution_summary,public.jobs;public.job_attempts,projection-pending,02;04;12,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_settings,public.user_settings,projection-pending,02;06;12,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_user_accessible_budgets,public.budgets;public.budget_access,projection-pending,02;07,Authorized typed read projection replaces the compact view; no legacy view is installed

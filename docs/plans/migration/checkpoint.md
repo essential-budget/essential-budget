@@ -6,7 +6,31 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Latest verified continuation after `983933c`:** migrations `0019`–`0021` add
+**Latest verified continuation after `89d283b`:** complete retained history
+snapshots, strict shared entity schemas and the private SQL mapper pass the full
+foundation aggregate: 129 database cases, 333 unit cases, all 32 pure TypeScript
+files at per-file 100% across all four metrics, 20 integration, 13 component and
+12 browser cases, native coverage/checks and every rejection/cache control.
+D137/D138 preserve the failed constraint expectation and integral JSON cast
+regressions plus corrected proof.
+
+Current inventory: twenty-one shared migrations and one hosted entry, 71 tables,
+thirty-four routines and twenty-two callable signatures; 245 classified source
+files. Frontend version `0.0.21` is retained. The latest 330-input source digest is
+`1675ae259154d3b0d623f9feacd6503733b6d867f2d6874c6e2c66cc2203c543`.
+Real hosted installation/privilege/identity validation through `0022` passes.
+The independent 20:37:49 UTC audit confirms all twenty-three historical targets
+absent, the original project healthy and the free slot available. No owned
+fixture/controller remains. No deferred observation was restarted.
+
+Continue 02.3 with the authorized budget command protocol: atomic owner creation,
+expected versions, durable request receipts and committed results, then financial
+aggregates/invariants. History reads/edits still need an authorized entry point.
+No full phase/product acceptance row passes. Direct client DML remains denied;
+D106 and all adapter/import/recovery obligations remain. See the
+[history continuation evidence](evidence/02.3-database-invariants.md#complete-history-snapshot-continuation).
+
+**Previous verified continuation after `983933c`:** migrations `0019`–`0021` add
 receipt duplicate/adjustment cycle guards, occurrence/source-pair coherence and
 correct canonical decimal quantity/rank boundaries. The complete foundation
 aggregate passes 121 database cases, 329 unit cases, all 31 pure TypeScript files
@@ -26,7 +50,7 @@ historical targets absent, the original project healthy and the free slot
 available. No owned fixture/controller remains; no long observation was restarted.
 See the [continuation evidence](evidence/02.3-database-invariants.md#receipt-occurrence-and-exact-decimal-continuation).
 
-**Continue 02.3 with complete history snapshot/input schemas and authorized
+**At that checkpoint, 02.3 still required complete history snapshot/input schemas and authorized
 transactional commands**, including versions, aggregates, request receipts and
 atomic budget ownership. All direct client DML remains denied. No financial API,
 full phase 02 gate, adapter or product acceptance row is passed. D106 retains its

@@ -46,9 +46,29 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string | null;
       };
+      fn_history_json: {
+        Args: {
+          target_budget_id: string | null;
+          target_history_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_history_snapshot_valid: {
+        Args: {
+          input: DatabaseJson | null;
+          kind: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_identity_active: {
         Args: {
           target_user_id: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_json_date_valid: {
+        Args: {
+          input: DatabaseJson | null;
         };
         Returns: boolean | null;
       };
@@ -58,11 +78,26 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_json_integer_valid: {
+        Args: {
+          input: DatabaseJson | null;
+          minimum: string | null;
+          maximum: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_json_minor_units: {
         Args: {
           input: DatabaseJson | null;
         };
         Returns: string | null;
+      };
+      fn_json_object_shape: {
+        Args: {
+          input: DatabaseJson | null;
+          keys: (string | null)[] | null;
+        };
+        Returns: boolean | null;
       };
       fn_json_quantity: {
         Args: {
@@ -75,6 +110,12 @@ export type Database = {
           input: DatabaseJson | null;
         };
         Returns: string | null;
+      };
+      fn_json_uuid_valid: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: boolean | null;
       };
       fn_lock_budget: {
         Args: {

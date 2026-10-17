@@ -958,5 +958,25 @@
   "supabase/migrations/0021_exact_decimal_contract.sql": {
     "kind": "effect",
     "reason": "Exact canonical numeric input and authoritative storage bounds"
+  },
+  "packages/core/src/history.ts": {
+    "kind": "pure",
+    "reason": "Strict inferred historical entity and snapshot contracts; unit-only per-file coverage"
+  },
+  "packages/core/tests/history.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral contract tests"
+  },
+  "scripts/tests/history-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic history and occurrence rows shared by real database tests"
+  },
+  "scripts/tests/history-snapshots.database.test.ts": {
+    "kind": "test",
+    "reason": "Real database snapshot validation, retention and shared mapper contract"
+  },
+  "supabase/migrations/0022_history_snapshots.sql": {
+    "kind": "effect",
+    "reason": "Authoritative PostgreSQL constraints and private history mapping; real database tests"
   }
 }

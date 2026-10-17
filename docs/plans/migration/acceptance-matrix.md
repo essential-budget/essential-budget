@@ -207,3 +207,10 @@ privilege/identity proof pass, with all disposable resources independently absen
 R3/R5/X2 remain In progress; complete snapshots, authorized financial commands,
 adapters, imports and recovery remain required. D132–D136 preserve the failed
 attempts and corrections. No product row becomes Passed.
+
+The [complete history continuation](evidence/02.3-database-invariants.md#complete-history-snapshot-continuation)
+adds strict retained snapshots and an actual private SQL-to-schema mapper, with
+129 database cases and the full foundation gate passing. Real hosted installation/privilege/identity continuation and independent cleanup
+pass. R3/R5/G2/G8/X2 remain In progress: authorized commands, feature reads,
+adapters, aggregates and recovery remain required. D137/D138 preserve the failed
+expectation/cast regressions and corrections. No product row becomes Passed.

@@ -791,3 +791,28 @@ D133/D134 corrections are implemented by `0021_exact_decimal_contract`. A dispos
 D135 is resolved by shared browser-fixture server constants on dedicated loopback ports. Inspection establishes that the original listener belongs to a different workspace; it remains untouched. Strict port ownership and `reuseExistingServer: false` remain enabled. All twelve corrected browser cases pass, their three test listeners exit, and the unrelated original listener is still present. These results do not convert the earlier failed full aggregate into a pass; the final aggregate must rerun.
 
 The first static continuation stops at four unnecessary escaped quotes in the quantity fixture (`no-useless-escape`). Those escapes are removed without changing the tested JSON values; later static commands were not run in that failed attempt. The final gate records their corrected results.
+
+## D137: history constraint rejection fixture needed precise diagnostics
+
+Found 2026-10-17 while implementing complete history snapshots. The first focused
+run passed fourteen cases and failed the exact-constraint rejection case through
+the sanitized database wrapper. A diagnostic repeat returned each actual
+constraint: JSON null in a non-transfer history was rejected first by
+`ck_history_snapshot_references`, before `ck_history_transfer_snapshot`. All
+seventeen other expectations matched. The fixture now checks that earlier
+rejection and adds a transfer-category case that isolates the transfer shape
+constraint. No protection was relaxed. All thirty-eight focused history,
+occurrence, catalog and privilege cases passed after correction. Both failures
+and the passing result remain preserved privately.
+
+## D138: integral JSON schedule selections used an inconsistent cast
+
+Found 2026-10-17 during review of the uncommitted history validator. The safe
+integer predicate accepted exact numeric JSON such as `1.0`, but conversion of
+its text directly to integer rejected that same value. The focused reproduction
+passed seven cases and failed the new decimal/exponent regression. Conversion
+now passes through exact numeric after the integer/range predicate succeeds,
+then casts to integer. Decimal and exponent representations pass, while
+fractional days remain rejected. All eight history database cases pass after
+correction; both logs remain preserved privately. No committed migration was
+rewritten.

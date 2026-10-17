@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 225 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 245 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -436,3 +436,15 @@ loopback ports with strict startup and no existing-server reuse. No dependency o
 product UI flow is added. The latest full aggregate has 121 database cases;
 [continuation evidence](../plans/migration/evidence/02.3-database-invariants.md#receipt-occurrence-and-exact-decimal-continuation)
 records failed attempts, corrections and final hosted cleanup.
+
+The complete history increment adds pure `packages/core/src/history.ts` with
+strict account/category/schedule snapshot schemas, `historyEntitySchema` and
+inferred types, exposed to features through `packages/platform`. Four focused
+unit cases cover its refinements; the full gate has 333 unit cases and all 32
+pure TypeScript files at per-file 100% statements/branches/functions/lines.
+Migration `0022_history_snapshots` is the authoritative database boundary, with
+eight real database cases and a shared synthetic history fixture. These effect
+and fixture classifications do not claim SQL unit-coverage percentages. The
+complete aggregate passes 129 database cases, and source classification covers
+245 files. No dependency or UI feature is added. See the
+[history evidence](../plans/migration/evidence/02.3-database-invariants.md#complete-history-snapshot-continuation).

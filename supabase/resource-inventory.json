@@ -314,6 +314,36 @@
       "name": "eb_private.fn_json_sort_rank",
       "test": "scripts/tests/financial-input.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_object_shape",
+      "test": "scripts/tests/history-snapshots.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_uuid_valid",
+      "test": "scripts/tests/history-snapshots.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_date_valid",
+      "test": "scripts/tests/history-snapshots.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_integer_valid",
+      "test": "scripts/tests/history-snapshots.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_history_snapshot_valid",
+      "test": "scripts/tests/history-snapshots.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_history_json",
+      "test": "scripts/tests/history-snapshots.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

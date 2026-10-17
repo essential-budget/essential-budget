@@ -1,9 +1,9 @@
 # Database foundation and migration boundary
 
 Status: phase 02.1 structural baseline and 02.2 identity/bootstrap are complete
-for their recorded database/hosted scopes. The 02.3 continuation now has twenty shared
+for their recorded database/hosted scopes. The 02.3 continuation now has twenty-one shared
 migrations and one hosted migration containing 67 application tables, four
-private tables and twenty-eight routines. Authorized
+private tables and thirty-four routines. Authorized
 financial mutation APIs and the complete phase 02 security gate remain pending. Table structure does not prove feature or adapter acceptance.
 
 ## Selection and application
@@ -59,9 +59,10 @@ projection/session checks, last-active-owner guards and bootstrap. The
 [identity contract](identity-bootstrap.md) records exact grants and lifecycle
 limits. Auth hooks are installed only by the hosted manifest selection.
 
-Migrations `0015` through `0021` add explicit schema/object privileges, two-level
+Migrations `0015` through `0022` add explicit schema/object privileges, two-level
 category guards, exact canonical numeric input/storage, permanent currency locking,
-transfer coherence, acyclic receipt links and occurrence/source-pair membership. The [invariant contract](database-invariants.md) records
+transfer coherence, acyclic receipt links, occurrence/source-pair membership,
+complete retained history snapshots and a private typed history mapper. The [invariant contract](database-invariants.md) records
 their scope, concurrency boundary and remaining command obligations.
 
 `supabase/resource-inventory.json` lists every installed table/routine with its
@@ -145,8 +146,8 @@ before assignment rather than relying on PostgreSQL rounding.
 02.2 implements identity provisioning/bootstrap and atomic active-owner rules.
 02.3 still owns the full resource policy matrix, controlled financial RPCs,
 version/idempotency protocols and hostile authorized-client invariants. Category depth/cycles, transfer coherence, the durable currency lock and private
-exact-input parsers now have scoped database implementations and tests. Financial
-RPC wiring, history/balance coherence and complete snapshot validation remain
-pending; private parsers do not establish an application input boundary alone. 02.4/02.5 own file/secret boundaries and complete translated search/error
+exact-input parsers now have scoped database implementations and tests. Complete history snapshots and the private typed history mapper are now enforced
+by `0022_history_snapshots`. Financial RPC wiring and history/balance coherence
+remain pending; private parsers do not establish an application input boundary alone. 02.4/02.5 own file/secret boundaries and complete translated search/error
 behavior. The financial mutation smoke remains pending until real commands and
 adapters exist. No schema or security phase gate is passed yet.

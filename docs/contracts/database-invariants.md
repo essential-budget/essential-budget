@@ -109,7 +109,7 @@ additional indexed generated column and preserving the strict race expectations.
 ## Remaining work
 
 This checkpoint does not yet expose authorized financial writes or establish
-complete snapshot validation, aggregate arithmetic, receipt reversal,
+aggregate arithmetic, receipt reversal,
 transactional version predicates or mutation receipts.
 Initial creation of a budget and its owner must become one authorized command;
 trusted fixtures can currently create a budget without an owner. Existing
@@ -137,8 +137,8 @@ the matching history occurrence, rather than merely share its budget. Live flow
 and schedule references must agree when present. History identity, budget and
 original schedule/position cannot change. Deleting live flows, schedules,
 accounts or categories preserves stored labels, amounts and historical occurrence
-IDs. This retention test does not yet validate every snapshot field or authorize
-history editing and balance reversal.
+IDs. Migration `0022` extends that retention proof with complete snapshot checks
+and a typed mapper below. Authorized history editing and balance reversal remain pending.
 
 A source identity can outlive its transaction. While linked, deferred composite
 foreign keys require both directions to identify the same pair at commit, and
@@ -148,3 +148,31 @@ the live link while preserving its source namespace/key. Distinct legitimate
 transactions with identical dates and amounts remain allowed. Import collision,
 re-import, request replay and financial effect decisions still belong to the
 authorized command/import protocols.
+
+## Complete retained history snapshots
+
+Migration `0022_history_snapshots` enforces the strict shared history read
+contract in `packages/core/src/history.ts`. Account snapshots retain identity,
+name, type and nullable icon name. Category snapshots also retain direction,
+nullable palette index and one original parent label. Schedule snapshots retain
+original schedule/flow identities, nonnegative safe-integer planned amount and
+the complete one-time, weekly or monthly timing union. Unknown/missing keys,
+invalid UUIDs/dates, fractional or unsafe numbers and invalid ancestry fail.
+Selections are stored sorted and unique; the shared timing parser performs that
+normalization before persistence. Exact integral JSON decimal/exponent spellings
+remain valid after range checking.
+
+Live account/category/flow/destination references must agree with their stored
+identities while present. Transfers require a distinct destination snapshot.
+Snapshots remain complete after live references become null. History names are
+nonempty, timestamps have UTC-representable years and exact millisecond precision,
+and stored monetary signs are retained rather than inferred from current labels.
+
+The private `eb_private.fn_history_json` mapper returns the complete camel-case
+entity, explicit nulls, exact safe money, ISO dates, UTC millisecond timestamps
+and ordered transaction IDs. It returns no row for a foreign budget or unknown
+history ID. Database fixtures parse its actual result with `historyEntitySchema`,
+including a non-UTC session and non-ISO database date display. The mapper has no
+client execution grant and does not authorize access by itself. Future callers
+must authenticate and authorize within the same transaction. Authorized reads,
+history edits, balance reversal, versions and request receipts remain pending.
