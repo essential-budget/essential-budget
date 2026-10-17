@@ -706,5 +706,45 @@
   "apps/web/tests/domain-labels.unit.test.ts": {
     "kind": "test",
     "reason": "English and Spanish assertions for date-only schedule and planner translation bindings."
+  },
+  "scripts/check-hygiene.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, local metadata, registry refresh and gate-control orchestration."
+  },
+  "scripts/check-licenses.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, local metadata, registry refresh and gate-control orchestration."
+  },
+  "scripts/hygiene-controls.py": {
+    "kind": "effect",
+    "reason": "Filesystem, local metadata, registry refresh and gate-control orchestration."
+  },
+  "scripts/license-inputs.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, local metadata, registry refresh and gate-control orchestration."
+  },
+  "scripts/policy/hygiene.ts": {
+    "kind": "pure",
+    "reason": "Explicit-input hygiene and license decisions; unit-only per-file coverage."
+  },
+  "scripts/policy/licenses.ts": {
+    "kind": "pure",
+    "reason": "Explicit-input hygiene and license decisions; unit-only per-file coverage."
+  },
+  "scripts/read-cargo-licenses.py": {
+    "kind": "effect",
+    "reason": "Filesystem, local metadata, registry refresh and gate-control orchestration."
+  },
+  "scripts/refresh-licenses.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, local metadata, registry refresh and gate-control orchestration."
+  },
+  "scripts/tests/hygiene.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic privacy, dependency and inventory boundary assertions."
+  },
+  "scripts/tests/licenses.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic privacy, dependency and inventory boundary assertions."
   }
 }

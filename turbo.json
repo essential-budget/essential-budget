@@ -9,7 +9,9 @@
     "workspace-policy.json",
     "knip.json",
     "scripts/**",
-    "vitest.unit.config.ts"
+    "vitest.unit.config.ts",
+    "hygiene-policy.json",
+    "third-party-licenses.json"
   ],
   "tasks": {
     "lint": {
@@ -157,6 +159,16 @@
       "dependsOn": ["build"],
       "cache": false,
       "passThroughEnv": ["CARGO_TARGET_DIR", "CARGO_NET_OFFLINE"]
+    },
+    "//#check:hygiene-artifacts": {
+      "cache": false,
+      "dependsOn": [
+        "@essential-budget/web#build",
+        "@essential-budget/desktop#build"
+      ]
+    },
+    "//#check:hygiene-controls": {
+      "cache": false
     }
   },
   "globalPassThroughEnv": [

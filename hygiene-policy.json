@@ -1,0 +1,108 @@
+{
+  "rules": [
+    {
+      "id": "local-machine-path",
+      "pattern": "(?:/(?:Users|home)/[A-Za-z0-9_.-]+/|[A-Za-z]:\\\\Users\\\\[A-Za-z0-9_.-]+\\\\)",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Machine-specific home paths must not enter portable artifacts."
+    },
+    {
+      "id": "private-key",
+      "pattern": "-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Private key material is never publishable project content."
+    },
+    {
+      "id": "credential-token",
+      "pattern": "\\b(?:sb_secret_|sbp_|gh[pousr]_|github_pat_|sk-proj-)[A-Za-z0-9_-]{20,}\\b",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Credential-shaped provider and account tokens require removal."
+    },
+    {
+      "id": "signed-token",
+      "pattern": "\\beyJ[A-Za-z0-9_-]{12,}\\.[A-Za-z0-9_-]{12,}\\.[A-Za-z0-9_-]{12,}\\b",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Inline signed session tokens are prohibited in public source."
+    },
+    {
+      "id": "database-password-url",
+      "pattern": "postgres(?:ql)?://[^\\s:@/]+:[^\\s@{}<>]+@",
+      "flags": "i",
+      "paths": [".*"],
+      "reason": "Connection passwords must remain outside tracked files."
+    },
+    {
+      "id": "cloud-access-key",
+      "pattern": "\\b(?:AKIA|ASIA)[A-Z0-9]{16}\\b",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Cloud access identifiers are private configuration."
+    },
+    {
+      "id": "development-provenance",
+      "pattern": "(?:generated[-_ ]by|authored[-_ ]by|tools[-_ ]used|co-authored-by)\\s*:|^\\s*(?://|#|<!--|\\*)?\\s*(?:generated|authored|reviewed|verified|created) by (?:an? )?\\S+",
+      "flags": "i",
+      "paths": [".*"],
+      "reason": "Development attribution markers are prohibited by project privacy policy."
+    },
+    {
+      "id": "github-account-url",
+      "pattern": "https?://(?:www\\.)?github\\.com/(?!(?:advisories|oven-sh|ollama|supabase|gtk-rs|tauri-apps|NixOS|rust-lang)(?:/|\\b))(?!(?:date-fns/date-fns/blob/master/docs/unicodeTokens\\.md)(?=[\\s\"\\x27\\x60<>)]|$))[A-Za-z0-9-]+(?:/|\\b)",
+      "flags": "i",
+      "paths": [".*"],
+      "reason": "Only reviewed upstream organization/protocol URLs may appear; developer account links remain private."
+    },
+    {
+      "id": "retired-dependency",
+      "pattern": "\"(?:@(?:clerk|capacitor|paddle)/[^\"\\s]+|plaid|paddle|stripe|socket\\.io(?:-client)?|express|fastify|@nestjs/core)\"\\s*:",
+      "flags": "i",
+      "paths": ["(?:^|/)package\\.json$", "^bun\\.lock$"],
+      "reason": "Retired authentication, mobile wrapper, billing, bank and application-server dependencies are excluded."
+    },
+    {
+      "id": "retired-feature",
+      "pattern": "\\b(?:usage_credits|usageCredits|subscription_tier|subscriptionTier|public_gallery|publicGallery|pooled_receipts|pooledReceipts|business_admin|BusinessAdmin)\\b",
+      "flags": "",
+      "paths": ["^(?:apps/|packages/(?:core|platform)/|supabase/|functions/)"],
+      "reason": "Precise retired product identifiers are forbidden in implementation; ordinary planning, credit-account and subscription terminology remains valid."
+    }
+  ],
+  "brandingFingerprints": [
+    "3381832e7adb78c9658b3801c7162e81e5711f59a8d7656ea9cf5254b83f1953",
+    "5c2b5afd246d253fda185e4c0ca1055a8da0408945b2de4e1dd427d4a0033e73"
+  ],
+  "exceptions": [
+    {
+      "rule": "github-account-url",
+      "path": "packages/feasibility/probes/prepare-age.py",
+      "lineSha256": "c34a015ca530c7d187f9117885dc4a46314528919b1e8221d783e89e2cdf04ab",
+      "reason": "Canonical upstream age release-download URL is an external protocol identifier; no developer account is named."
+    }
+  ],
+  "reviewedBinaries": [
+    {
+      "path": "apps/desktop/src-tauri/icons/icon.ico",
+      "sha256": "b615ba77b87aee9feaa312b2782b2dcc1e344260f0481d66aabd48c3f4c06d91",
+      "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    },
+    {
+      "path": "apps/desktop/src-tauri/icons/icon.png",
+      "sha256": "3961656ba27c64738b70e545bb51967e2f2a2273290801c55a476571c50ec725",
+      "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    },
+    {
+      "path": "packages/native-probe/src-tauri/icons/icon.ico",
+      "sha256": "e7fb81405042dd63007e9f6daa57cea87353bfce9b82fcf8624549d6e727a69c",
+      "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    },
+    {
+      "path": "packages/native-probe/src-tauri/icons/icon.png",
+      "sha256": "69b13f700d628394ac7a7e50edef66c4fa742384e1e59dd3fdb66c90b55c4481",
+      "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    }
+  ]
+}

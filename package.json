@@ -17,7 +17,7 @@
     "test:unit": "node scripts/run-local.mjs check:unit",
     "test:coverage": "node scripts/run-local.mjs check:source check:coverage probe:coverage && bun run report:coverage",
     "test:integration": "node scripts/run-local.mjs test:integration",
-    "verify": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build lint lint:styles check:lint type-check check:types check:source check:unused check:coverage probe:coverage test:component check:network check:native && bun run test:integration && bun run test:e2e && bun run report:coverage",
+    "verify": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build lint lint:styles check:lint type-check check:types check:source check:unused check:coverage probe:coverage test:component check:hygiene-artifacts check:network check:native && bun run test:integration && bun run test:e2e && bun run report:coverage",
     "build:probe": "turbo run build:probe",
     "probe:native": "turbo run probe:native",
     "probe:restricted-network": "turbo run probe:restricted-network",
@@ -34,7 +34,7 @@
     "probe:loopback": "turbo run probe:loopback",
     "build": "bun run version:advance && node scripts/run-local.mjs build",
     "version:advance": "bun scripts/advance-version.ts",
-    "check:source": "bun scripts/check-source.ts && bun scripts/check-boundaries.ts && bun scripts/check-localization.ts",
+    "check:source": "bun scripts/check-source.ts && bun scripts/check-boundaries.ts && bun scripts/check-localization.ts && bun run check:hygiene",
     "check:unused": "knip --treat-config-hints-as-errors",
     "check:types": "tsc --project tsconfig.scripts.json",
     "check:unit": "vitest run --config vitest.unit.config.ts",
@@ -46,14 +46,18 @@
     "test:component": "node scripts/run-local.mjs test:component",
     "test:e2e": "node scripts/run-local.mjs test:e2e",
     "test:e2e:smoke": "node scripts/run-local.mjs check:smoke-readiness",
-    "verify:foundation": "bun run verify && node scripts/run-local.mjs check:controls && node scripts/run-local.mjs check:cache",
+    "verify:foundation": "bun run verify && node scripts/run-local.mjs check:controls && node scripts/run-local.mjs check:hygiene-controls && node scripts/run-local.mjs check:cache",
     "hooks:install": "git config core.hooksPath .githooks",
     "build:native": "bun run build && turbo run build:native --filter=@essential-budget/desktop",
     "dev": "turbo run dev --filter=@essential-budget/web",
     "check:lint": "eslint scripts *.mjs *.ts",
     "setup:browser": "bun run --cwd apps/web prepare:browser",
     "report:coverage": "bun scripts/report-coverage.ts",
-    "verify:native": "node scripts/run-local.mjs check:native --filter=@essential-budget/desktop"
+    "verify:native": "node scripts/run-local.mjs check:native --filter=@essential-budget/desktop",
+    "check:hygiene": "bun scripts/check-hygiene.ts && bun scripts/check-licenses.ts",
+    "check:hygiene-artifacts": "bun scripts/check-hygiene.ts apps/web/dist apps/desktop/dist",
+    "check:hygiene-controls": "python3 scripts/hygiene-controls.py",
+    "licenses:refresh": "bun scripts/refresh-licenses.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -70,5 +74,6 @@
     "stylelint-config-standard-scss": "17.0.0",
     "knip": "6.41.0"
   },
-  "type": "module"
+  "type": "module",
+  "license": "MIT"
 }

@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.4 establish workspace/gates, retained-behavior inventories, core utilities and localization/UI foundations. The machine-readable source inventory covers 177 handwritten files. G8 remains In progress for 01.5 hygiene, then feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. The machine-readable source inventory covers 187 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Repository hygiene in 01.5
+
+The [hygiene/license contract](repository-hygiene.md) records scanner scope,
+exceptions, binary receipts, license declarations and distribution limits.
+Two new pure policy modules, `scripts/policy/hygiene.ts` and `licenses.ts`, have
+unit-only per-file 100% coverage across all four metrics. Filesystem/Git scanning,
+lockfile parsing, inventory checking/refresh and cached Cargo archive inspection
+remain effect boundaries. Two test files and the sequential rejection controller
+complete ten newly classified source files. No dependency is added.
+
+The committed license inventory reconciles 786 JavaScript and 433 Rust versions
+against all locks, including optional platform packages. Seven manifests retain
+private project identities and declare the existing MIT project license.
+`check:source` includes offline hygiene/license checks; the full gate scans both
+frontend builds. Sixteen real rejection controls run after the aggregate and
+before cache controls. Policy/inventory changes invalidate relevant task inputs.
+Final native payload notices and historical metadata review remain release work.
 
 ## Localization and UI foundation in 01.4
 

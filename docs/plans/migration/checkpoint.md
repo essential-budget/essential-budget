@@ -6,41 +6,31 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 01, slice 01.4 is complete on `feature/localization-ui-foundation`.
-The next implementation task is slice 01.5, repository hygiene.**
-Core utilities are committed at `21c816b`, 01.2 contracts at `732026e`,
-workspace/gates at `d43a0a1`, 00.1–00.4 at `2925df3` and 00.5 capability work/
-observation deferral at `6c1904c`. Phase 00 retains its explicit deferrals.
+**Phase 01, slice 01.5 implementation is verified on `feature/repository-hygiene`.
+The next action is the clean-clone phase gate, then phase 02.1.**
+Localization/UI is committed at `5ae9935`, core utilities at `21c816b`, 01.2
+contracts at `732026e`, workspace/gates at `d43a0a1`, 00.1–00.4 at `2925df3` and
+00.5 capability/deferral work at `6c1904c`. Phase 00 retains its deferrals.
 Phase 01 remains In progress; no product acceptance row is Passed.
 
-[01.4 evidence](evidence/01.4-localization-ui.md) records the tested source digest,
-commands, failed attempts, review, actual results and limits. The
-[localization/UI contract](../../contracts/localization-ui.md),
-[terminology](../../contracts/terminology.md) and
-[preferences guide](../../user-documentation/preferences.md) describe current behavior.
+[01.5 evidence](evidence/01.5-repository-hygiene.md) and the
+[hygiene/license contract](../../contracts/repository-hygiene.md) describe source
+and built-output checks, exact exceptions/binary receipts and the complete
+1,219-entry lockfile license inventory. The local aggregate passes 320 unit
+cases, all 28 pure TypeScript files at per-file 100%, native coverage/four
+controls, 13 component, 20 integration and 12 browser cases, eleven foundation
+controls, sixteen hygiene controls and cache controls. Classified source count: 187. Frontend version: `0.0.11`; preserve automatic bumps. D116/D117 preserve
+corrected license collection and reviewed upstream-URL findings.
 
-- Typed English/Spanish common/error catalogs and lazy feature resources;
-  interpolation/plural parity, development-only missing-key diagnostics,
-  expanded/RTL previews, and AST/typed-key rejection controls.
-- Preferences scoped to instance/user; one localization instance per session;
-  language separate from formatting; explicit device timezone context;
-  rollback, stale-response disposal, bounded namespace retry and appearance.
-- Shared StandardModalLayout and Ionic navigation; real named-dialog/focus,
-  discard, timeout/unmount, navigation, safe-area, enlarged-text, reduced-motion
-  and device-theme regressions. D113–D115 preserve corrected accessibility and
-  control-overflow findings. Presentation-synchronized screenshots reviewed.
-- Final `bun run verify:foundation`: 312 unit cases, all 26 pure TypeScript
-  files at per-file 100% statements/branches/functions/lines, separate Rust LLVM
-  gate/four controls, 20 integration, 13 component and 12 browser cases;
-  macOS native formatting/Clippy/offline build; eleven foundation rejection
-  controls and cold/warm/restored/source/configuration cache checks.
-- Classified source count: 177. Frontend version: `0.0.10`; preserve automatic
-  bumps. Frozen installation passes. D098 audit failure and D100 bundle warning
-  remain. Mutation smoke still awaits real database/platform contracts in 02/04.
-- R32 is In progress. Actual financial date-picker/list/multi-header, scoped
-  navigation/workflow dismissal and feature localization scenarios retain
-  explicit owners in the regression ledger and 04/06/10/12 plans. The shell is
-  not full feature, packaged desktop, physical-device or remote-CI acceptance.
+[01.4 evidence](evidence/01.4-localization-ui.md) preserves the scoped
+English/Spanish preferences, lazy localization, formatting/appearance boundary,
+shared accessible modal and navigation proof. Financial date-picker/list/
+multi-header, scoped navigation/workflow dismissal and feature localization
+consumers retain owners in the regression ledger and phase plans. D113–D115
+preserve corrected dialog naming, landmarks and enlarged-text controls.
+D098/D100 and the actual mutation smoke remain pending in their assigned phases.
+The shell is not full feature, packaged desktop, physical-device or remote-CI
+acceptance. No hosted credential or resource was used for foundation work.
 
 [01.3 evidence](evidence/01.3-core-utilities.md) preserves nine pure core modules,
 262 unit cases, all 21 then-current pure TypeScript files at per-file 100%,
@@ -121,24 +111,19 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-Continue with [phase 01, slice 01.5](01-foundation.md#015-repository-hygiene-from-the-first-commit):
-
-1. Add a precise retired-feature/branding scanner and privacy/secret checks.
-   Keep ordinary supported-technology words valid; scope exceptions to exact
-   legal/protocol/documentation evidence with reasons, not whole directories.
-2. Produce the third-party license inventory for pinned runtime and development
-   dependencies. Verify package identities and synthetic fixtures without
-   importing private names or reference history.
-3. Prove scanner rejection controls; integrate checks into the same local/CI
-   gates. Audit current source and publication artifacts. Keep D091's existing
-   commit-metadata publication decision deferred; never rewrite history.
-4. Run the phase 01 clean-environment gate and record actual evidence, coverage,
-   privacy review and remaining native/hosted/feature limits. Update phase status,
-   acceptance and the checkpoint, then commit the verified slice.
-5. Continue into phase 02.1 and its dependencies. D105 requires the approved
-   PostgreSQL 17-compatible UUID policy, not changing the target major or adding
-   an unapproved extension. Existing feature/date-picker regressions remain
-   explicitly assigned in the phase plans.
+1. Commit the reviewed 01.5 implementation and evidence. Run the complete
+   foundation aggregate in a clean local clone of that commit, without copied
+   outputs/task caches or hosted accounts. Preserve its frontend version bump.
+2. Record clean-clone results, update phase 01 status and acceptance truthfully,
+   and commit the final phase evidence.
+3. Continue [phase 02.1](02-database-security.md#021-baseline-and-migration-selection).
+   Build the consolidated retained baseline, explicit shared/hosted manifests,
+   safe repeat application, generated types and checksummed migration ledger.
+   D105 requires PostgreSQL 17-compatible UUID generation with only `pg_trgm`
+   shared; do not change the target major or add an unapproved extension.
+4. Continue subsequent slices in dependency order. D091's existing commit
+   metadata decision stays deferred; never rewrite history. Final native license
+   notices and release artifact reviews remain phases 13/14 obligations.
 
 No ten-day observation is needed to proceed. D093 restricts later production
 bank integration, not workspace/schema inventory. Use the restored spare

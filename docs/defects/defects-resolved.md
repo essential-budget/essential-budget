@@ -1,5 +1,17 @@
 # Resolved defects
 
+## D117: legitimate upstream diagnostic URL rejected by artifact policy
+
+Found 2026-10-17 during 01.5's first frontend artifact scan. Both builds contain the date library's upstream Unicode-token diagnostic URL, which the initial account-URL policy rejected. Inspection identified a required upstream diagnostic rather than a developer identifier.
+
+Dismissed for that exact URL only: the policy permits its complete path with a delimiter boundary. A same-organization unreviewed path still fails the unit assertion. Both actual frontend scans pass; no directory or general account exception was added.
+
+## D116: license collection omitted inactive locked crates
+
+Found 2026-10-17 during 01.5's first license refresh. Active-target Cargo metadata returned 407 crate entries, while the complete union of locks required 433. Refresh failed on an optional crate; the incomplete result was not accepted as an inventory.
+
+Resolved by deriving required entries from both complete locks and reading checksum-verified cached crate archives, with explicit bounded registry acquisition for missing metadata. The resulting inventory contains all 433 Rust crates and 786 JavaScript packages. Offline reconciliation and the missing/integrity/unresolved-declaration rejection controls pass in the full foundation gate.
+
 ## D115: preference controls overflow at enlarged text size
 
 Found 2026-10-17 during slice 01.4's real-browser 360-pixel viewport check with 1.5× text and injected device safe areas. The fieldset's scroll width exceeded its available width because native select controls retained intrinsic minimum sizing. The implementation now gives selects explicit border-box width and a zero minimum inline size, and permits heading wrapping. The regression retains the large-font/inset precondition and requires no horizontal fieldset overflow.

@@ -12,9 +12,9 @@ bun run build
 bun run dev
 ```
 
-The web development server binds to loopback. `apps/web` owns the shared UI; `apps/desktop` builds it for Tauri. Applications consume `packages/platform`; portable schemas and domain utilities belong in `packages/core`. The current shell displays only the product name. It does not yet accept financial data. Web manifest/service-worker artifacts are built, but registration and update UX remain later work.
+The web development server binds to loopback. `apps/web` owns the shared UI; `apps/desktop` builds it for Tauri. Applications consume `packages/platform`; portable schemas and domain utilities belong in `packages/core`. The current shell has English/Spanish preferences, regional formatting and appearance settings. It does not yet accept financial data. Web manifest/service-worker artifacts are built, but registration and update UX remain later work.
 
-The full local gate also requires Python 3, Docker, the [Tauri system prerequisites](https://v2.tauri.app/start/prerequisites/), Rust 1.91.1 with Clippy/rustfmt, and the pinned LLVM coverage toolchain. Prepare test dependencies explicitly:
+The full local gate also requires Python 3.11 or newer, Docker, the [Tauri system prerequisites](https://v2.tauri.app/start/prerequisites/), Rust 1.91.1 with Clippy/rustfmt, and the pinned LLVM coverage toolchain. Prepare test dependencies explicitly:
 
 ```sh
 bun run setup:browser
@@ -31,5 +31,7 @@ Linux browser preparation may additionally require `bun run --cwd apps/web prepa
 `bun run verify` runs formatting, build, lint/styles, strict types, dependency/source inventories, unused-code analysis, per-file TypeScript and Rust coverage, native formatting/Clippy/build, component, database/process integration, network and browser checks. `bun run verify:foundation` additionally exercises rejection and cache-invalidation controls, sequentially. The installed pre-push hook invokes `verify`; CI runs the same gate implementations. Do not run temporary-source controls concurrently with edits or other builds. Portable coverage reports are written under `.reports/`; raw local logs and coverage stay ignored.
 
 `bun run build` and `bun run verify` each advance `apps/web/version.json` once before task hashing. Preserve that change. Direct cache-control builds never advance it. `bun run verify:native` checks and builds the desktop executable; `bun run build:native` requests a release executable without installers. Packaged application lifecycle and release signing remain later gates.
+
+`bun run check:hygiene` checks source privacy, retired identifiers, package identities and the complete lockfile license inventory offline. `verify` also scans built frontend text. After dependency changes, run `bun run licenses:refresh`; add `--online` only when explicitly acquiring missing public registry metadata. Review the resulting declarations and [hygiene/license contract](docs/contracts/repository-hygiene.md). Inventory completeness does not replace final redistribution notices or release artifact review.
 
 `bun run test:e2e:smoke` deliberately fails until the actual database/platform create/rename/delete contract exists. It must join the local and release gates in phases 02/04; the current shell browser cases do not satisfy that requirement. See [workspace evidence](docs/plans/migration/evidence/01.1-workspace-gates.md) for actual results, limitations and open dependency/bundle findings.
