@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D147: date-only mappers select a time-zone-sensitive formatter overload
+
+Found 2026-10-17 during authoritative occurrence-date verification. The first
+combined run passes 64 cases and fails the Pacific/Apia boundary: a stored
+`2011-12-30` is rendered as `2011-12-31`. An owned PostgreSQL diagnostic preserves
+the raw date and shows that implicit `to_char(date, ...)` chooses a
+`timestamp with time zone` conversion; explicit timestamp-without-time-zone
+formatting preserves December 30. The query plan confirms the selected cast.
+Existing flow schedule/definition and history date mappers use the same pattern.
+
+Migration `0029` adds one explicit date-only formatter and replaces the history,
+flow schedule and canonical schedule mapper bodies without rewriting committed
+migrations. Eleven calendar regressions cover native/stored dates, complete
+mappers and authenticated unchanged-used-schedule updates under Pacific/Apia,
+including all three timing kinds and retained history. The corrected focused
+run passes 74 cases; the full 267-case database suite and every foundation check
+pass. Expanded real hosted validation confirms the mappers under transaction-local
+Pacific/Apia separately from actual authenticated HTTP create/update results.
+All child dates and versions remain unchanged. Independent hosted cleanup passes.
+
+Private evidence under `.local/database-baseline/` preserves
+`occurrence-date-database-first.log`, `date-only-zone-diagnostic.log`,
+`occurrence-date-database-corrected.log`, `occurrence-date-full-gate.log`,
+`occurrence-date-hosted-final.log` and
+`occurrence-date-hosted-final-audit.json`. The diagnostic database and final
+hosted test project were removed. This closes the implemented date mappers;
+future date-only mappers must use the same explicit calendar boundary.
+
 ## D129: schema PUBLIC defaults expose first-owner provisioning
 
 Found 2026-10-17 during final identity review while the first aggregate was running; that aggregate subsequently passed. A separate disposable audit installed explicit PUBLIC function defaults in the public/private schemas. Global default revocation did not remove those grants: an authenticated role could execute first-owner provisioning and create one unauthorized administrator row.

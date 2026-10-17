@@ -91,6 +91,12 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string | null;
       };
+      fn_date_only_text: {
+        Args: {
+          input: string | null;
+        };
+        Returns: string | null;
+      };
       fn_flow_command_input: {
         Args: {
           request: DatabaseJson | null;
@@ -243,6 +249,19 @@ export type Database = {
           target_schedule_id: string | null;
         };
         Returns: boolean | null;
+      };
+      fn_schedule_occurrence_date: {
+        Args: {
+          input: DatabaseJson | null;
+          occurrence_position: DatabaseJson | null;
+        };
+        Returns: string | null;
+      };
+      fn_schedule_timing_input: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_uuid_v7_parts: {
         Args: {

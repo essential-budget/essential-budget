@@ -6,6 +6,25 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified occurrence-date continuation after `469773d`:** migration
+`0029` extracts shared SQL timing normalization and adds private authoritative
+position-to-date lookup. The resolver preserves first-active-period anchoring,
+clamped duplicate dates and safe positions without enumerating every earlier
+occurrence. Eleven new calendar/boundary/projection cases pass in a 74-case focused run.
+D147 records the corrected skipped-zone date formatting in history, flow and
+canonical schedule mappers. The complete local gate passes all 267 database cases, 348 unit cases,
+37 pure files at 100% across four metrics and every remaining foundation check.
+The 353-input digest is
+`ffab118c4d7d85a0ef004f63ca6779be542c35a3633b90efd07ff9037f3e340e`.
+Inventory: 27 shared plus two hosted migrations, 71 tables, 58 routines and
+45 callable signatures; 268 classified sources. Frontend `0.0.28` is retained.
+Expanded hosted calendar proof passes against the frozen inputs. The independent
+22:49:07 UTC audit confirms all twenty-nine historical targets absent and the
+original project healthy. D147 is resolved; no owned fixture/controller remains.
+Continue full-identity financial commands and D146 regression coverage. The
+ignored transaction contract draft has not been installed or verified. No
+product acceptance row passes. See [occurrence-date evidence](evidence/02.3-database-invariants.md#authoritative-occurrence-dates-and-skipped-zone-correction).
+
 **Verified flow continuation after `d034725`:** migration `0028` adds authorized
 flow create/update and atomic schedule children, complete flat entity mapping,
 shared timing validation, versions/receipts and dependency refusal. The full

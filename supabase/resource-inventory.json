@@ -449,6 +449,21 @@
       "name": "public.fn_flow_mutate",
       "test": "scripts/tests/flow-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_schedule_timing_input",
+      "test": "scripts/tests/occurrence-dates.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_occurrence_date",
+      "test": "scripts/tests/occurrence-dates.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_date_only_text",
+      "test": "scripts/tests/occurrence-dates.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

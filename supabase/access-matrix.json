@@ -791,6 +791,21 @@
         "instance-administrator",
         "local-app"
       ]
+    },
+    {
+      "name": "eb_private.fn_schedule_timing_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_occurrence_date",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_date_only_text",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

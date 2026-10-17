@@ -207,6 +207,13 @@ whole aggregate. [Flow invariants](database-invariants.md#authorized-flow-aggreg
 define transactional authorization, financial dependency refusal and pending
 explicit reversal/reposting, deletion, feature reads and adapters.
 
+Migration `0029` uses one private date-only formatter for complete flow schedules,
+canonical schedule definitions and history fields. It avoids an implicit
+instant conversion, preserving valid ISO dates even when the session zone
+skipped that calendar date. Native date equality, nullable fields and unchanged
+used-schedule updates are verified under Pacific/Apia; UTC timestamps remain
+separate from these calendar values.
+
 ## Mapper and consumer verification
 
 01.3 implements pure primitive/money/date/schedule/projection fixtures; 02 owns real SQL-to-JSON mappings and permission checks; 04 owns shared mutation semantics and both adapters. Each aggregate above still needs equivalent local/hosted reads and writes, null/omitted patch tests, invalid enum/ID/date tests, safe-limit and aggregate-overflow cases, timezone/DST cases, committed version/timestamp checks and cross-scope denial. Native/hosted execution is separate from pure schema coverage.

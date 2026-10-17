@@ -394,6 +394,69 @@ class IdentityProbe(module.Probe):
         assert rows == [{"flows": 1, "schedules": 1, "balance": "0", "retained_transactions": 1, "receipts": 8, "revision": 8}], "Flow rollback, child identity or balance preservation differs"
         self.ledger["flow_mutations"] = "passed"
         self.save()
+        return {"budgetId": budget_id, "accountId": accounts[0], "categoryId": categories["expense"]}
+
+    def calendar_validation(self, token, context):
+        date_only = "2011-12-30"
+        base = {"endDate": date_only, "startingPosition": 1}
+        definitions = [
+            {"amount": 123, "timing": {**base, "kind": "one-time", "oneTimeDate": date_only}},
+            {"amount": 321, "timing": {**base, "kind": "weekly", "startDate": date_only, "intervalEvery": 1, "weekdays": [6]}},
+            {"amount": 456, "timing": {**base, "kind": "monthly", "startDate": date_only, "intervalEvery": 1, "monthDays": [30]}},
+        ]
+        endpoint = "/rest/v1/rpc/fn_flow_mutate"
+        status, created = self.runtime("calendar-create-flow", "POST", endpoint, {"request": {
+            "command": "flow.create", "requestId": str(uuid.uuid4()), "budgetId": context["budgetId"],
+            "input": {"name": "Synthetic calendar flow", "accountId": context["accountId"], "categoryId": context["categoryId"], "schedules": definitions}}}, token)
+        assert status == 200, "Calendar flow creation failed"
+        self.validate_flow_result(created)
+        flow = created["entities"][0]["entity"]
+        children = {child["kind"]: child for child in flow["schedules"]}
+        schedule_id = children["one-time"]["id"]
+        history_id = str(uuid.uuid4())
+        self.query("calendar-seed-history", """
+          INSERT INTO public.history(id,budget_id,flow_id,schedule_id,live_schedule_id,position,status,due_date,pay_on_date,paid_date,name,amount,account_snapshot,category_snapshot,schedule_snapshot)
+          VALUES ($1::uuid,$2::uuid,$3::uuid,$4::uuid,$4::uuid,1,'resolved',DATE '2011-12-30',DATE '2011-12-30',DATE '2011-12-30','Synthetic calendar history',-123,$5::jsonb,$6::jsonb,$7::jsonb)
+        """, [history_id, context["budgetId"], flow["id"], schedule_id,
+            json.dumps({"id": context["accountId"], "name": "Synthetic checking", "type": "checking", "iconName": None}),
+            json.dumps({"id": context["categoryId"], "name": "Synthetic expense", "type": "expense", "iconName": None, "parent": None, "paletteIndex": None}),
+            json.dumps({"id": schedule_id, "flowId": flow["id"], **definitions[0]})])
+        # Transaction-local settings prove the SQL calendar boundary separately
+        # from the authenticated HTTP calls, without changing hosted configuration.
+        rows = self.query("calendar-skipped-zone-mappers", """
+          WITH configured AS MATERIALIZED (
+            SELECT set_config('TimeZone','Pacific/Apia',true),set_config('DateStyle','SQL, DMY',true)
+          )
+          SELECT current_setting('TimeZone') AS zone,
+            eb_private.fn_flow_json($1::uuid,$2::uuid) AS flow,
+            eb_private.fn_history_json($1::uuid,$3::uuid) AS history,
+            (SELECT jsonb_agg(eb_private.fn_schedule_definition($1::uuid,id) ORDER BY kind) FROM public.schedules WHERE budget_id=$1::uuid AND flow_id=$2::uuid) AS definitions,
+            eb_private.fn_schedule_occurrence_date($4::jsonb,'1'::jsonb)=DATE '2011-12-30' AS native_matches,
+            eb_private.fn_date_only_text(DATE '2011-12-30') AS date_text,
+            eb_private.fn_date_only_text(NULL::date) AS null_date
+          FROM configured
+        """, [context["budgetId"], flow["id"], history_id, json.dumps(definitions[0]["timing"])])
+        assert len(rows) == 1, "Calendar mapper query returned an unexpected count"
+        result = rows[0]
+        parsed = subprocess.run(["bun", "--eval", "import {flowEntitySchema} from './packages/core/src/flows.ts'; import {historyEntitySchema} from './packages/core/src/history.ts'; const input=await Bun.stdin.json(); flowEntitySchema.parse(input.flow); historyEntitySchema.parse(input.history);"],
+            cwd=self.repo_root, input=json.dumps(result), capture_output=True, text=True, timeout=15)
+        assert parsed.returncode == 0, "Calendar complete entity contract failed"
+        assert result["zone"] == "Pacific/Apia" and result["native_matches"] and result["date_text"] == date_only and result["null_date"] is None, "Calendar native date or zone differs"
+        assert all(result["history"][key] == date_only for key in ["dueDate", "payOnDate", "paidDate"]), "Calendar history shifted its date"
+        for child in result["flow"]["schedules"]:
+            assert (child["oneTimeDate"] or child["startDate"]) == date_only and child["endDate"] == date_only, "Calendar flow shifted its date"
+        for definition in result["definitions"]:
+            timing = definition["timing"]
+            assert timing.get("oneTimeDate", timing.get("startDate")) == date_only and timing["endDate"] == date_only, "Calendar canonical definition shifted its date"
+        status, edited = self.runtime("calendar-update-used-flow", "POST", endpoint, {"request": {
+            "command": "flow.update", "requestId": str(uuid.uuid4()), "budgetId": context["budgetId"], "flowId": flow["id"], "expectedVersion": 1,
+            "patch": {"name": "Synthetic calendar rename", "schedules": [{"id": children[entry["timing"]["kind"]]["id"], **entry} for entry in definitions]}}}, token)
+        assert status == 200, "Calendar unchanged used schedule update failed"
+        self.validate_flow_result(edited)
+        updated = edited["entities"][0]["entity"]
+        assert updated["version"] == 2 and len(updated["schedules"]) == 3 and all(child["version"] == 1 and (child["oneTimeDate"] or child["startDate"]) == date_only for child in updated["schedules"]), "Calendar update changed child versions or dates"
+        self.ledger["calendar_validation"] = "passed"
+        self.save()
 
     def scenarios(self):
         status, keys = self.request("identity-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
@@ -479,7 +542,8 @@ class IdentityProbe(module.Probe):
         assert status == 403 and denial.get("message") == "EB_UNAUTHENTICATED", "Soft-deleted account retained session access"
         editor_id, editor_token = self.account_mutations(token, owner_id)
         self.category_mutations(token, editor_id, editor_token)
-        self.flow_mutations(token, editor_id, editor_token)
+        flow_context = self.flow_mutations(token, editor_id, editor_token)
+        self.calendar_validation(token, flow_context)
         status, _ = self.runtime("identity-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "Sign-out failed"
         status, denial = self.runtime("identity-signed-out-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)

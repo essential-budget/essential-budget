@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 266 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 268 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -496,3 +496,14 @@ The first focused database set passes 53 cases including 30 flow cases; all 32
 expanded flow cases pass after correcting the D145 synthetic namespace omission. The complete foundation aggregate passes 256 database cases and every required
 local check. Expanded real hosted flow proof and independent cleanup pass. No dependency or product UI is
 added.
+
+The occurrence-date increment adds private SQL timing normalization and bounded
+stable-position lookup, verified against the existing iterative projection in
+more than 1,000 comparisons across 24 seeded patterns. A shared explicit
+calendar formatter corrects D147 in flow, schedule-definition and history
+mappers. Eleven new real database cases join the full passing 267-case suite.
+The pure TypeScript scope remains 37 files/348 unit cases at per-file 100% across
+all four metrics (989/989, 579/579, 270/270, 897/897). No SQL percentage is claimed.
+Classification covers 268 files; all local foundation gates pass. Expanded
+hosted date verification and independent cleanup pass. Financial commands and
+adapters remain incomplete.

@@ -249,3 +249,11 @@ D144/D145 retain the corrected build/import overlap and incomplete synthetic
 fixture. Occurrence commands, explicit reversal/reposting, dependent deletion,
 feature reads, adapters, imports and recovery remain required. No product row
 becomes Passed.
+
+The [occurrence-date continuation](evidence/02.3-database-invariants.md#authoritative-occurrence-dates-and-skipped-zone-correction)
+adds scoped G2/G8 evidence for stable authoritative dates and D147's corrected
+skipped-zone formatting. All 267 database cases and the full local foundation
+gate pass. Expanded hosted calendar verification and independent cleanup pass.
+Financial commands, D146's full-identity archival regression and all
+remaining adapter/product requirements retain their owners. No product row
+becomes Passed.

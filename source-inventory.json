@@ -1062,5 +1062,13 @@
   "supabase/migrations/0028_flow_commands.sql": {
     "kind": "effect",
     "reason": "Authorized flow aggregates and safe schedule writes with durable receipts"
+  },
+  "supabase/migrations/0029_occurrence_dates.sql": {
+    "kind": "effect",
+    "reason": "Authoritative normalized schedule timing and bounded stable occurrence date lookup"
+  },
+  "scripts/tests/occurrence-dates.database.test.ts": {
+    "kind": "test",
+    "reason": "Real occurrence position/date validation, calendar boundaries and shared projection equivalence"
   }
 }

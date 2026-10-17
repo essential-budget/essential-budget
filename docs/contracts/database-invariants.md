@@ -383,3 +383,25 @@ nulls and sorted resolution summaries. The public result validates against the
 shared flow contract; the calculation converter reuses the existing recurrence
 schemas and functions. Feature reads, root/dependent deletion, reversal/reposting,
 automatic-payment jobs, adapters and UI mutation acceptance remain pending.
+
+## Authoritative occurrence dates
+
+Migration `0029_occurrence_dates` adds private timing normalization and direct
+stable-position lookup for one-time, weekly and monthly definitions. The
+position is a positive safe integer. Positions before the schedule start, beyond
+the inclusive end date or beyond supported year 9999 return
+`EB_OCCURRENCE_NOT_FOUND`; malformed timing/positions return `EB_INVALID_INPUT`.
+Selections normalize to sorted unique integers. Month days 31 and 32 can clamp
+to the same date while retaining distinct positions. An empty initial period
+advances to the first active period before applying the interval, matching the
+shared projection contract. Lookup uses bounded arithmetic rather than walking
+all previous occurrences. Timing remains authoritative in stored definitions;
+this helper is not a client-write entry point.
+
+The private date formatter explicitly uses timestamp without time zone. History,
+flow schedule entities and canonical schedule definitions share it, preserving
+ISO dates even when a session's zone skipped that entire calendar day. Nulls
+remain null; instant fields still format UTC milliseconds. D147 records the
+implicit time-zone conversion and its regression. Application principals cannot
+execute any of the three new helpers. Financial commands must derive dates using
+this lookup and retain the full budget/schedule/position identity required by D146.
