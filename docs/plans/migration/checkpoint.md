@@ -1,17 +1,40 @@
 # Migration session checkpoint
 
-Updated 2026-10-16 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-17 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 01, slice 01.2 is complete on `feature/behavior-schema-contracts`.
-The next implementation task is slice 01.3, core utilities and type contracts.**
-The completed workspace/gates are committed at `d43a0a1`; slices 00.1–00.4
-are complete at `2925df3`, and 00.5 capability work/observation deferral at
-`6c1904c`. Phase 00 retains its explicitly deferred scopes. Phase 01 remains
-In progress; no product acceptance row is Passed.
+**Phase 01, slice 01.3 is complete on `feature/core-utilities`.
+The next implementation task is slice 01.4, localization and UI foundation.**
+The completed 01.2 contracts are committed at `732026e`, workspace/gates at
+`d43a0a1`, slices 00.1–00.4 at `2925df3` and 00.5 capability work/observation
+deferral at `6c1904c`. Phase 00 retains its explicitly deferred scopes.
+Phase 01 remains In progress; no product acceptance row is Passed.
+
+[01.3 evidence](evidence/01.3-core-utilities.md) records the tested implementation
+input digest, commands, failed lint attempt, actual results and limitations.
+The [core contract](../../contracts/core-utilities.md) defines the implemented
+exports and adaptations. Current evidence:
+
+- Nine new pure core modules: inferred primitives, exact money/ranks, explicit
+  calendar/instant conversions, schedules, occurrence amounts/projections,
+  running balances/planner headers and canonical versioned hashing.
+- All 162 runtime currencies pass seeded exact/formatted round trips; safe
+  bounds and fractional/aggregate overflow are enforced. D106 remains open
+  for SQL/adapter/import enforcement. D110–D112 record corrected schedule,
+  identity-exclusion and duplicate-export findings.
+- `bun run verify:foundation` passes: 262 unit cases; all 21 pure TypeScript
+  files at per-file 100% statements/branches/functions/lines; native LLVM gate
+  and four rejection controls; 19 integration cases; two component and two
+  built Chromium shell cases; macOS native formatting/Clippy/offline build.
+- Nine foundation rejection controls and cold/warm/restored/source/configuration
+  cache checks pass. Four process zones each pass 44 calendar/schedule/occurrence
+  cases. Frozen dependency installation passes. Classified source count: 155.
+- Frontend version is `0.0.3`; preserve the automatic bump. D098 audit and D100
+  bundle warnings remain. Real mutation smoke intentionally fails pending
+  phases 02/04; remote CI, full adapters and feature/device evidence remain pending.
 
 [01.2 evidence](evidence/01.2-behavior-schema.md) records the inspected input,
 failed attempts, scoped results and private receipt locations. G1–G3/G6–G8 now
@@ -27,12 +50,12 @@ PostgreSQL 18 reference inspections applied all 154 migrations and verified
 zero users/budgets; guarded cleanup and final absence passed. PostgreSQL 18
 was only an inspection environment. The product remains on PostgreSQL 17 with
 the approved shared extension/UUID policy. D106 records USD-only budget and
-unsafe money boundaries to correct in 01.3/02/09. D107–D109 preserve corrected
+unsafe money boundaries: core guards are now corrected in 01.3; 02/09 enforcement remains. D107–D109 preserve corrected
 inspection-ledger, stale-handoff and CSV line-ending findings. No hosted resource or credential
 was used and no long observation was restarted.
 
 [01.1 evidence](evidence/01.1-workspace-gates.md) records the reviewed source
-receipt, failed attempts, actual commands and limitations. Current results:
+receipt, failed attempts, actual commands and limitations. Historical 01.1 results:
 
 - Shared Ionic/React/Vite web and Tauri desktop shell; core/platform public
   boundaries; pinned Bun/Node/Cargo tooling; strict types, lint/style/unused
@@ -86,27 +109,30 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-Continue with [phase 01, slice 01.3](01-foundation.md#013-core-utilities-and-type-contracts):
+Continue with [phase 01, slice 01.4](01-foundation.md#014-localization-and-ui-foundation):
 
-1. Read the standards, G1/G2/G6 and the G8 utility manifest. Inspect only the
-   relevant approved reference code read-only as needed; its location was
-   supplied outside the repository. Do not copy its documents or history.
-2. Implement shared NumberUtils/DateUtils responsibilities and inferred Zod
-   primitives in `packages/core`, with explicit locale/timezone/time inputs.
-   Enforce safe integer minor units, supported currencies, exact decimal
-   conversion and aggregate overflow refusal. Use D106 as a regression seed.
-3. Port schedule/occurrence calculations and meaningful characterization
-   cases, including end-of-month, leap/DST, stable positions, transfers,
-   partial/resolved amounts and immutable inputs. Preserve the approved
-   libraries and update public exports/source classification as code arrives.
-4. Run property cases for every runtime-supported currency plus targeted
-   zero/two/three-decimal examples. Enforce unit-only per-file 100% coverage
-   across all four metrics, including unimported source. Run relevant lint,
-   types, integration and build checks; preserve any frontend version bump.
-5. Review correctness/security/coverage/privacy, update scenario mappings,
-   evidence, defects and this checkpoint, and commit the verified slice using
-   the project-neutral identity. D105 belongs to phase 02.1, not a reason to
-   change the major or introduce an unapproved extension now.
+1. Read the standards, core utility contract and G8. Inspect only relevant
+   approved reference implementation/test code read-only as needed. Do not
+   copy reference documentation, history or private identifiers.
+2. Add the approved i18next/react-i18next stack with typed English keys,
+   complete Spanish common/error catalogs, interpolation/plural parity, lazy
+   feature namespaces and a fixed terminology glossary. Bind core error,
+   schedule and planner-label facts to translations.
+3. Establish literal-string checks for JSX/user-facing props, pseudo-locales,
+   RTL screenshot support and development-only missing-key logging. Keep
+   interface language separate from explicit number/date locale and timezone;
+   initialize language once per user session.
+4. Preserve Ionic/React/SASS, implement StandardModalLayout and shared
+   navigation/accessibility conventions, and test keyboard/focus/lifecycle
+   behavior with the actual shared shell. Keep observer mounting and animation
+   lifecycle requirements intact.
+5. Run relevant unit/component/browser, type/lint/style/build and coverage
+   gates. Maintain per-file 100% pure coverage, source/utility inventories,
+   frontend version advancement, truthful acceptance evidence and defects.
+6. Review correctness, accessibility, localization, privacy and tests, update
+   the checkpoint and commit the verified slice using the project-neutral
+   identity. 01.5 hygiene follows. D105 belongs to phase 02.1; do not change
+   the PostgreSQL major or extensions to bypass it.
 
 No ten-day observation is needed to proceed. D093 restricts later production
 bank integration, not workspace/schema inventory. Use the restored spare

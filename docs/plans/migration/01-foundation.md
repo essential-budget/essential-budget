@@ -1,6 +1,6 @@
 # Phase 01: Foundation and behavioral contracts
 
-Status: In progress. Slices 01.1 and 01.2 are complete with local workspace/gate and effective-schema/inventory evidence; 01.3 is next. Phase 00's initial harness/platform prerequisites are established. Deferred keep-alive observations do not block this phase.
+Status: In progress. Slices 01.1–01.3 are complete with local workspace/gates, effective-schema/inventories and verified core utilities; 01.4 is next. Phase 00's initial harness/platform prerequisites are established. Deferred keep-alive observations do not block this phase.
 
 Decisions: L6-L7, L9, L16, L21-L22, L24, L29-L30, L33, L36, L40, L43, L46. Evidence: G1-G8; R5, R16-R20, R26, R28, R32, R36-R38; X7.
 
@@ -31,6 +31,8 @@ Inspect the effective schema in an isolated database built from approved inputs,
 List every platform-wrapper call and its browser/native replacement. List all removed-feature dependency edges, including shared schemas, bundled defaults, settings, jobs, and test helpers. Delete newly unused imports and dependencies rather than leaving commented code.
 
 ### 01.3 Core utilities and type contracts
+
+Completed 2026-10-17. See [executed evidence and limits](evidence/01.3-core-utilities.md) and the [implemented core contract](../../contracts/core-utilities.md). The full local foundation aggregate passes with 262 unit cases and all 21 pure TypeScript files at per-file 100% across four metrics. All 162 runtime currencies, four process zones, stable schedule positions, safe projections and explicit identity contracts have scoped evidence. Database/adapter/import enforcement, feature consumers and localization remain pending; no phase or product acceptance gate is passed.
 
 Port and verify shared money, date, schedule, validation, and pure calculation utilities. Use Zod-inferred types and typed fixtures. Preserve integer minor units; explicitly enforce safe-number bounds for JSON numbers and aggregate arithmetic. Reject overflow rather than accepting imprecise `bigint` serialization.
 

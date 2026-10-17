@@ -2,6 +2,12 @@
 
 Status: G6 established in slice 01.2; implementation and executable format fixtures belong to phase 09. CSV parsing/matching behavior was inspected. OFX/QFX support is a new requirement, not an observed passing reference capability. [G5](simplefin.md) owns SimpleFIN's protocol and the unresolved production endpoint evidence in D093.
 
+Slice 01.3 supplies the shared exact-decimal conversion, supported-currency,
+safe-integer and aggregate guards in [core utilities](core-utilities.md).
+The money suite exercises the numeric examples below and all 162 currencies
+reported by the verified runtime. This does not implement file parsing,
+preview, source identity, persistence or the format fixtures required below.
+
 ## Normalized records
 
 An import context contains instance, budget, target account, budget currency, source format, explicit locale/date interpretation and a fresh import request ID. A normalized transaction contains `sourceKind` (manual/file/SimpleFIN), `sourceAccountId`, `sourceTransactionId?`, `sourceRevision?`, `postedDate`, `occurredAt?`, `description`, `amount`, `currency`, `pending`, and optional payee/merchant/reference/balance evidence. Raw lines remain local review input and are omitted from logs and ordinary events. Provider fields that were never supplied remain unknown; do not invent merchant identity from a payment reference string.

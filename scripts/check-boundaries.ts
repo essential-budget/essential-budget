@@ -97,7 +97,13 @@ for (const workspace of workspaces) {
             issues.push(`Undeclared/private package import: ${file}`);
         } else if (
           workspace.name === "@essential-budget/core" &&
-          value !== "zod" &&
+          ![
+            "zod",
+            "decimal.js",
+            "date-fns",
+            "date-fns-tz",
+            "@date-fns/utc",
+          ].includes(value) &&
           !file.includes("/tests/")
         ) {
           issues.push(`Nonportable core import: ${file}`);

@@ -33,7 +33,7 @@ Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by 
 | R25 | Upgrades of existing data require a fresh verified backup; failure leaves data intact; test every released schema and seeded pre-release compatibility fixtures.                                                                            | 05, 13                      | Planned     |
 | R26 | Default build/unit/integration/e2e gates require no hosted account or provider credentials and cannot quietly call live services.                                                                                                           | 00, 01, 14                  | In progress |
 | R27 | Both targets use the same backup UI and shared behavior scenarios, exercised through supported browser and native test transports.                                                                                                          | 05, 13                      | Planned     |
-| R28 | All supported currency codes round-trip safely; JPY, USD/EUR, KWD/BHD, comma decimals, locale display, and money-related prompts are verified.                                                                                              | 01, 06, 08, 09              | Planned     |
+| R28 | All supported currency codes round-trip safely; JPY, USD/EUR, KWD/BHD, comma decimals, locale display, and money-related prompts are verified.                                                                                              | 01, 06, 08, 09              | In progress |
 | R29 | Icons normalize to validated PNGs with explicit size/transparency behavior; no vector tracing; byte equality applies only when no transform is required.                                                                                    | 08, 11                      | Planned     |
 | R30 | Web catalog fonts work and every bundled desktop/fallback font renders offline; unavailable theme fonts have a clear notice.                                                                                                                | 11                          | Planned     |
 | R31 | Complete recovery sets remain encrypted, interoperate with age, and restore on a replacement machine with only the set and independently retrieved passphrase.                                                                              | 05                          | Planned     |
@@ -92,6 +92,21 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+[Completed slice 01.3](evidence/01.3-core-utilities.md) implements inferred
+primitive schemas, exact money/rank conversion, explicit calendar/instant
+utilities, stable schedules, immutable occurrence/balance/planner projections
+and canonical versioned hashing. All 162 runtime currencies pass seeded
+round trips; four process zones each pass 44 calendar/calculation cases.
+The full local foundation gate passes 262 unit cases, all 21 pure TypeScript
+files at per-file 100% across four metrics, the separate Rust LLVM gate,
+19 integration cases, two component/two browser cases, macOS native checks,
+nine foundation rejection controls and sequential cache controls. R5/R28/
+R36–R38 gain scoped core evidence, not product acceptance. SQL, adapters,
+imports, prompts, localization and feature consumers remain pending. D106's
+remaining enforcement work, D098 audit and D100 bundle warnings remain open.
+Mutation smoke still refuses to pass before the real database/platform contract.
+No hosted resource was used or deferred observation restarted. 01.4 is next.
+
 [Completed slice 01.2](evidence/01.2-behavior-schema.md) establishes substantive
 G1–G3/G6–G8 inventories/contracts: retained features/screens/storage, 355 schema
 objects, 347 route operations, 1,152 test-file dispositions, 89 wrapper calls
@@ -100,7 +115,8 @@ replays apply all 154 migrations, with empty financial data and guarded cleanup.
 PostgreSQL 17 fails at the reference UUID dependency (D105); unsafe/currency
 boundaries remain D106. R5/R16/R20 are In progress from contracts and identified
 implementation obligations, not passing feature tests. Actual target schema,
-utilities, adapters, localization and feature verification remain pending.
+adapters, localization and feature verification remain pending; 01.3 now supplies
+the core utilities described above.
 No product row is Passed and no hosted capacity was used.
 
 [Completed slice 01.1](evidence/01.1-workspace-gates.md) establishes the shared
@@ -115,7 +131,7 @@ and executes all four builds without cache hits or hosted credentials. G8 and
 R26/R36–R38 remain In progress: retained behavior/utilities, localization,
 actual mutation smoke, hosted CI and the new application's full native matrix
 are not yet verified. D098 retains the unpatched tooling advisory; D100 retains
-the bundle warning. The next implementation slice is 01.3, following the inventory above. No observation was
+the bundle warning. The next implementation slice is 01.4, following the completed core utilities. No observation was
 restarted and no product acceptance row is newly passed.
 
 [Slice 00.5](evidence/00.5-external-capabilities.md) establishes initial

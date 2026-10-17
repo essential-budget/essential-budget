@@ -1,10 +1,65 @@
 # Engineering inventory
 
-Status: phase 01.1 workspace/gates and 01.2 retained-behavior inventory established. The machine-readable source inventory covers current handwritten code. G8 remains In progress until slices 01.3–01.5 implement shared utilities/localization and complete hygiene contracts. Earlier feasibility entries below remain historical evidence.
+Status: slices 01.1–01.3 establish workspace/gates, retained-behavior inventories and implemented core utilities. The machine-readable source inventory covers 155 handwritten files. G8 remains In progress for 01.4 localization and 01.5 hygiene, then feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Implemented core utilities in 01.3
+
+The [core contract](core-utilities.md) defines exact signatures, wire shapes,
+operational bounds, intentional adaptations and remaining consumer obligations.
+All exports below are available through `@essential-budget/core`. The utility
+manifest now maps every 01.3 responsibility to implemented exports and tests;
+T1103–T1106, T1110–T1111 and T1121 map to actual adapted scenario suites.
+
+| Pure source under `packages/core/src` | Public responsibilities                                                                                                                                        | Unit suite under `packages/core/tests`                              |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `primitives.ts`                       | Money/count/position/version/currency/date/instant/decimal/UUID schemas and inferred types; stable domain errors; exact database integer parsing and safe sums | `money.unit.test.ts`, `dates.unit.test.ts`, `identity.unit.test.ts` |
+| `money.ts`                            | `NumberUtils`, exact major/minor conversion, precision, currency validation and locale parsing/formatting                                                      | `money.unit.test.ts`                                                |
+| `order.ts`                            | `generateSortValues`, `compareSortRanks` with canonical decimal strings                                                                                        | `money.unit.test.ts`                                                |
+| `dates.ts`                            | `DateUtils`, calendar/range schemas, explicit-zone noon and instant conversion, calendar arithmetic, parsing and locale display/search                         | `dates.unit.test.ts`                                                |
+| `schedules.ts`                        | Timing/schedule/record/change schemas; generation, cutoff, date ranges, edit impact and explicit label callbacks                                               | `schedules.unit.test.ts`                                            |
+| `occurrence-amounts.ts`               | Transaction/status/input schemas; `calculateOccurrenceAmounts`, `getEffectiveAmount`, `projectedRunningAmount`                                                 | `occurrences.unit.test.ts`                                          |
+| `occurrences.ts`                      | Calculation account/category/flow/change/result schemas; `calculateFlowEvents` and inferred snapshot types                                                     | `occurrences.unit.test.ts`                                          |
+| `planner.ts`                          | `calculateFlowRunningTotals`, `addFlowPlannerHeaders`, grouping schema/type                                                                                    | `occurrences.unit.test.ts`                                          |
+| `identity.ts`                         | `canonicalizeEntity`, `hashEntity`, `EntityHasher.hash` with explicit nested exclusions and versioned canonical bytes                                          | `identity.unit.test.ts`                                             |
+
+The new nine files and existing `runtime.ts` are pure production source. The
+public re-export barrel remains non-executable wiring. Synthetic typed fixture
+builders and unit/property suites are test source. All 21 pure TypeScript files
+repository-wide pass unit-only per-file 100% statements/branches/functions/lines:
+610 statements, 374 branches, 159 functions and 550 lines. The existing native
+pure file separately passes the Rust LLVM gate. No exclusion or threshold was
+weakened. Nine foundation rejection controls now include a forbidden core
+filesystem import, preserving the boundary while admitting approved libraries.
+
+Dependencies added for actual consumers, pinned in the core manifest/root lock:
+
+| Dependency    | Version | Decision                                                                                                       |
+| ------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
+| date-fns      | 4.4.0   | Retained calendar operations; MIT                                                                              |
+| date-fns-tz   | 3.2.0   | Retained explicit-zone conversions; compatible date-fns 3/4 peer range; MIT                                    |
+| decimal.js    | 10.6.0  | Retained exact-decimal conversion/ranking, with per-call isolated precision; MIT                               |
+| @date-fns/utc | 2.1.1   | New small date-fns companion for host-independent calendar operations; MIT; supplements the approved libraries |
+| fast-check    | 4.10.2  | New test-only seeded property generator; supported Node engine; MIT                                            |
+
+Registry metadata, licenses, peers, installed source/types and upstream
+[UTC calendar guidance](https://www.npmjs.com/package/@date-fns/utc),
+[timezone guidance](https://www.npmjs.com/package/date-fns-tz) and
+[decimal API](https://www.npmjs.com/package/decimal.js) were reviewed on
+2026-10-17. No new application transport, state framework or native domain
+implementation was added. The full audit still fails only on existing D098;
+there is no clean dependency-audit claim. Builds pass with the retained D100
+bundle warning; unused core exports are removable by the frontend bundler.
+
+The full local foundation aggregate passes, including native validation,
+existing integration/component/browser checks and sequential cache controls.
+See [01.3 evidence](../plans/migration/evidence/01.3-core-utilities.md).
+Production SQL/adapter enforcement, localization bindings and UI consumers
+remain in their owning phases. The shell is the only current application;
+there are no old product consumers left to redirect within this repository.
 
 ## Retained utilities and boundaries in 01.2
 
-The [behavior inventory](behavior-inventory.md) maps retained screens, storage, removed dependency chains and test owners. The [utility manifest](inventory/utility-dispositions.csv) enumerates 172 exported values/functions/classes/enums and public methods across 26 inspected utility/prompt modules. The [wrapper manifest](inventory/wrapper-dispositions.csv) maps 89 actual calls across 17 methods. These are observed responsibilities with planned owners; they are not claims that the new exports exist. Only the current-source table below and `source-inventory.json` describe implemented files.
+The [behavior inventory](behavior-inventory.md) maps retained screens, storage, removed dependency chains and test owners. The [utility manifest](inventory/utility-dispositions.csv) enumerates 172 exported values/functions/classes/enums and public methods across 26 inspected utility/prompt modules. The [wrapper manifest](inventory/wrapper-dispositions.csv) maps 89 actual calls across 17 methods. These are observed responsibilities with assigned owners. Rows owned by 01.3 now name their implementation/tests above; other entries remain planned. The current-source tables and `source-inventory.json` distinguish implemented files from future owners.
 
 | Responsibility / retained exports                                                                                                                  | Planned new owner and classification                                                                                                                            | Verification owner                                                                                                                           |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -40,7 +95,7 @@ The root `source-inventory.json` is the reviewed per-file classification authori
 | `packages/feasibility/src`       | Existing eight pure guard/policy modules and disposable database effects                                                                                      | Existing unit and real PostgreSQL/process tests retained                                                        |
 | `packages/native-probe`          | Existing classified native feasibility guard and OS proof fixtures                                                                                            | Separate Rust unit-only LLVM gate with four rejection controls; prior packaged evidence remains scoped          |
 
-The graph is core → platform → web → desktop when read as dependency supply; imports go in the reverse direction. `workspace-policy.json` explicitly permits only those consumer dependencies. The two feasibility packages remain independent. Static imports, re-exports, type imports, public subpaths and literal dynamic imports are checked against manifests and export maps; nonliteral module imports are refused. Core production imports are restricted to portable Zod and its own sources. Cycles and cross-workspace private paths fail. Compiled core/platform outputs are emitted before consumers and removed before each rebuild to avoid stale modules.
+The graph is core → platform → web → desktop when read as dependency supply; imports go in the reverse direction. `workspace-policy.json` explicitly permits only those consumer dependencies. The two feasibility packages remain independent. Static imports, re-exports, type imports, public subpaths and literal dynamic imports are checked against manifests and export maps; nonliteral module imports are refused. Core production imports are restricted to Zod, the four portable runtime libraries listed for 01.3, and its own sources. Cycles and cross-workspace private paths fail. Compiled core/platform outputs are emitted before consumers and removed before each rebuild to avoid stale modules.
 
 The root unit gate measures twelve pure TypeScript files from the exact inventory, including unimported source, with no coverage exclusion override. Core production files other than the re-export barrel must be pure. Component, test, fixture, configuration and effect classifications remain separate from unit coverage. New pure Rust owners require an explicit native measurement mapping; the existing Rust guard retains 100% LLVM regions/branches/functions/lines. Shell/SQL/Python/Swift currently contain nonproduction fixture or effect orchestration, not product business rules.
 
@@ -71,7 +126,7 @@ Exact versions are pinned in manifests and the single Bun lockfile. Registry met
 | Tauri CLI / Rust runtime / build crate | 2.12.2 / 2.12.3 / 2.7.2                      | Approved native shell, lockfile pinned; MIT or Apache-2.0                  |
 | Rust                                   | 1.91.1; nightly-2026-10-14 for LLVM coverage | Existing supported native toolchains pinned; separate language measurement |
 
-Date-fns, date-fns-tz, decimal.js, D3, RxJS, i18next/react-i18next, routing and user-event retain their approved responsibilities. They are installed when their retained consumers arrive in slices 01.2–01.4 or feature phases, rather than copied unused into the skeleton. `DateUtils`, `NumberUtils`, `StandardModalLayout`, mutation APIs and all adapter exports are still pending and are not replaced by the runtime schema. No new application server, state framework or commercial quota system is introduced.
+Date-fns, date-fns-tz and decimal.js are now installed for 01.3's `DateUtils`, `NumberUtils` and exact-rank responsibilities. D3, RxJS, i18next/react-i18next, routing and user-event retain their approved responsibilities and are installed when consumers arrive. `StandardModalLayout`, mutation APIs and adapters remain pending. No new application server, state framework or commercial quota system is introduced.
 
 All 406 registry package name/version/checksum tuples in the desktop Cargo lockfile are a subset of the previously reviewed native-proof lockfile. Existing Linux GLib/proc-macro findings D009/D010 therefore remain applicable; this is not a new clean native advisory audit. A fresh standalone Cargo advisory tool was unavailable locally.
 

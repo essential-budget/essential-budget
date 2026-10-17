@@ -60,6 +60,9 @@ try:
     fixture('apps/web/src/private-control.ts', 'const hidden = "../../../packages/core/src/runtime.js"; void import(hidden);\n')
     reject('nonliteral-module-import', ['bun', 'scripts/check-boundaries.ts'], 'Nonliteral module import')
     restore()
+    fixture('packages/core/src/nonportable-control.ts', 'import {readFileSync} from "node:fs"; export const read = readFileSync;\n')
+    reject('nonportable-core-import', ['bun', 'scripts/check-boundaries.ts'], 'Nonportable core import')
+    restore()
     package = root / 'packages/core/package.json'
     original = package.read_bytes()
     try:
@@ -71,4 +74,4 @@ try:
         package.write_bytes(original)
 finally:
     restore()
-print('All eight foundation rejection controls passed')
+print('All nine foundation rejection controls passed')

@@ -558,5 +558,65 @@
   "vitest.unit.config.ts": {
     "kind": "wiring",
     "reason": "Configuration, package re-export or native framework entrypoint"
+  },
+  "packages/core/src/occurrences.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/src/schedules.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/src/identity.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/src/dates.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/src/money.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/src/occurrence-amounts.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/src/order.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/src/primitives.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/src/planner.ts": {
+    "kind": "pure",
+    "reason": "Portable validated domain decisions with explicit inputs; unit-only per-file coverage."
+  },
+  "packages/core/tests/money.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic unit and seeded property assertions for shared domain contracts."
+  },
+  "packages/core/tests/dates.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic unit and seeded property assertions for shared domain contracts."
+  },
+  "packages/core/tests/fixtures.ts": {
+    "kind": "test",
+    "reason": "Synthetic unit and seeded property assertions for shared domain contracts."
+  },
+  "packages/core/tests/occurrences.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic unit and seeded property assertions for shared domain contracts."
+  },
+  "packages/core/tests/schedules.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic unit and seeded property assertions for shared domain contracts."
+  },
+  "packages/core/tests/identity.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic unit and seeded property assertions for shared domain contracts."
   }
 }

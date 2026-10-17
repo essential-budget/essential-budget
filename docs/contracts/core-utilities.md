@@ -1,0 +1,173 @@
+# Core utility contracts
+
+Implemented in slice 01.3. Import these exports from `@essential-budget/core`.
+The unit suites in `packages/core/tests/` exercise the pure boundary. These
+schemas describe calculation inputs and primitives, not complete entity RPCs
+or evidence that database permissions and persistence work.
+
+## Money and validation
+
+`minorUnitsSchema` accepts only safe integer JSON numbers, inclusive of
+±9,007,199,254,740,991. `nonnegativeMinorUnitsSchema` narrows magnitudes;
+`countSchema`, `positionSchema` and `versionSchema` distinguish zero-based
+counts from positive positions and versions. `parseDatabaseInteger` checks
+decimal integer text before conversion. `sumMinorUnits` checks every partial
+sum with exact integer arithmetic and refuses overflow even if later values
+would cancel it. No public result contains a bigint.
+
+`currencySchema` and `NumberUtils.validateCurrencyCode` require a code in the
+runtime's `Intl.supportedValuesOf("currency")` list, with exact uppercase
+spelling. There is no USD default. `getDecimalPlaces` uses the runtime's
+currency precision. The verified runtime reports 162 currencies; other
+supported runtimes must execute the same property suite against their lists.
+
+`currencyToMajorUnits(1234, "USD")` returns **decimal text** `"12.34"`.
+`decimalToMinorUnits("12.34", "USD")` returns `1234`. The string return
+deliberately prevents a floating-point round trip from losing the last minor
+unit near the safe-integer ceiling. Both conversion and `formatCurrency`
+preserve that ceiling exactly. Input with excess fractional digits, including
+trailing fractional zeroes, is rejected rather than rounded.
+
+`currencyToMinorUnits(value, currency, locale)` accepts plain local numbers or
+one local currency affix. It validates the locale's digits, decimal separator
+and complete grouping pattern. Examples: `"$1,234.56"` / USD / en-US and
+`"1.234,56 €"` / EUR / de-DE both return `123456`. Empty input, malformed
+grouping, another currency symbol, exponent notation, parentheses, trailing
+minus and ambiguous separators fail. Source-specific bank notation belongs
+to the explicit import convention in phase 09. `extractNumericValue` returns
+validated decimal syntax; conversion additionally checks precision and bounds.
+`validateCurrency` returns a stable error code or null, never localized prose.
+
+`DomainError` carries stable codes for invalid input/date/schedule, unsupported
+currency, excess precision, overflow and missing/duplicate references. Zod
+errors remain structured validation failures. UI and platform boundaries must
+translate/map these failures rather than display raw exceptions. Typed
+English/Spanish catalog bindings belong to 01.4.
+
+`generateSortValues` and `compareSortRanks` use canonical decimal strings.
+Integer slots are preferred; fractional ranks must remain strictly inside
+their bounds and distinct. Exhausted precision requires rebalancing, never
+duplicate ranks. Rank generation is bounded to 10,000 entries per operation,
+80-character wire ranks and 60 fractional places. This bounds one operation,
+not the number of records a budget may contain.
+
+## Dates
+
+`dateOnlySchema` accepts real Gregorian `YYYY-MM-DD` dates in years 0001–9999.
+`instantSchema` accepts canonical UTC instants with three fractional digits
+and `Z`. Date-only values are never interpreted as implicit UTC instants.
+`DateUtils` exposes the named functions in `packages/core/src/dates.ts`.
+
+- `toDateAtNoon(dateOnly, timezone)` produces actual noon in the explicit zone.
+  A skipped civil date is rejected. `toDateOnlyString(Date, timezone)` and
+  `instantToDateOnly(instant, timezone)` extract the corresponding calendar day.
+- `dateOnlyToNoonUtc` is the distinct UTC compatibility/calendar boundary.
+  `toISO`/`fromISO` deal only in canonical instants. They no longer accept a
+  date-only string through an ambiguous instant parser.
+- `addTime` handles calendar days/weeks/months/years through date-fns with a
+  UTC calendar context. `addInstantHours` separately advances elapsed hours.
+  Month/year operations clamp to the destination month, including leap days.
+- `getDateRange(value, period)` replaces the five day/week/month/quarter/year
+  range methods. Results are inclusive date-only endpoints; weeks begin Sunday.
+  No implicit current date, device zone or locale is read.
+- `parseUserInput` requires ISO, month-first or day-first format explicitly
+  and verifies exact round-trip spelling. Two-digit years are not inferred.
+  `formatDate`, range/search formatting and `formatDateTime` require locale;
+  instant display also requires timezone. Compact ranges use Intl's locale
+  ordering. `formatDateSafe` requires a caller-supplied translated fallback.
+- `getStartOfDaySeconds` is an explicitly named instant boundary for queries,
+  not schedule normalization. Month-end/day-setting, comparison and inclusive
+  or exclusive range helpers validate inputs without mutating them.
+
+Calendar results outside the supported wire range fail. Schedule generation
+handles partial weeks at both wire limits before converting selected dates.
+No test changes the process timezone in production code.
+
+## Schedules and occurrence projections
+
+`scheduleTimingSchema` is a strict discriminated union: one-time with
+`oneTimeDate`, weekly with `startDate`/`intervalEvery`/`weekdays`, or monthly
+with `startDate`/`intervalEvery`/`monthDays`. Every variant includes
+`startingPosition` and nullable `endDate`. Required dates replace hidden
+"today" defaults. Selected days are unique and normalized to ascending order.
+Weekdays are 1=Sunday through 7=Saturday; month day 32 means the last day.
+`scheduleSchema` adds ID, nonnegative amount and disjoint resolved/deleted
+position lists. This nested `timing` shape replaces the flat draft in G2.
+
+`generateScheduleDueDates` returns inclusive date-only selections through the
+earlier of the schedule end and explicit horizon. The first active week/month
+contains the first eligible selection; subsequent active periods advance by
+the interval. Selected month days that clamp to the same day retain separate
+positions, preserving attached records. `lastPositionOnOrBefore` uses the same
+generator and starting offset. At most 100,000 occurrences are returned by one
+call, and intervals are positive bounded integers; callers must bound their
+projection windows. A guard failure is an error, not a truncated success.
+
+`calculateEventDateRange` ends the day before the next **distinct** selected
+day, including interval gaps; one-time ranges use their explicit end or their
+own date. Recurring ranges describe the cadence even when the schedule itself
+ends earlier. Missing day selections are rejected rather than fabricated.
+
+`classifyScheduleTimingChange`, `isPositionAffected` and
+`analyzeScheduleChange` preserve cadence-reset versus end-date-truncation
+behavior. Extending/removing an end preserves existing positions. Shortening
+it preserves positions through the inclusive cutoff. Changing the starting
+position alone retains the reference's renumber-only classification; combining
+it with truncation requires a reset. `getChangesForSchedule` and
+`canDeleteScheduleWithoutWarning` concern attached customizations; phase 06
+must also account for persisted history in its deletion UX. Analysis returns
+facts and safe transaction totals. `formatSchedulePattern` accepts explicit
+localized label functions; no mutable global translator remains.
+
+`calculateFlowEvents` validates calculation snapshots with `flowSchema`,
+`accountSchema`, `categorySchema` and `occurrenceChangeSchema`. It requires
+explicit horizon, nullable lower bound and locale. Positions advance before
+window/deletion filtering, independently per schedule. IDs, changes and
+transaction IDs must be unique; references must exist in the supplied
+authorized snapshot. Null clears nullable overrides; absence preserves them.
+Resolved markers take priority over stale status overrides and require
+authoritative actual amounts supplied by the history/read adapter.
+
+`calculateOccurrenceAmounts` owns five distinct financial meanings:
+
+| Field              | Meaning                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `plannedAmount`    | Schedule/override magnitude signed by income, expense or outgoing transfer                                      |
+| `transactionTotal` | Sum of transaction magnitudes, checked for overflow                                                             |
+| `effectiveAmount`  | Unresolved: greater of planned and transaction magnitudes with direction; resolved: authoritative signed actual |
+| `remainingAmount`  | Unresolved: unspent planned magnitude with direction; resolved/deleted: zero                                    |
+| `balanceAmount`    | Unresolved: remaining projection; resolved: authoritative signed actual; deleted: zero                          |
+
+`projectedAmount` additionally includes deferred transactions not already in
+account balances. `getEffectiveAmount` and `projectedRunningAmount` delegate
+to this calculation. Zero planned expenses retain expense direction. Deleted
+occurrences have no effect. Resolved actuals may be below or above plan.
+
+`calculateFlowRunningTotals` returns new snapshots. Transfers debit source
+and credit destination equally; resolved transactions are not applied again.
+`addFlowPlannerHeaders` groups already-filtered/sorted events by calendar or
+pay periods, excludes transfers from income/expense totals and returns facts
+for translated labels. Occurrence ordering is pay date, income/transfer/expense,
+exact flow rank, category rank, locale-aware name, stable flow/schedule IDs and
+position. Sorting never changes caller-owned arrays.
+
+These are read projections. They do not authorize writes, validate budget
+membership or replace transactional PostgreSQL enforcement in phases 02/04.
+The input schemas intentionally omit complete persisted entity metadata.
+
+## Canonical identity
+
+`uuidSchema`, `isValidUuid` and `areValidUuids` validate canonical lowercase
+UUIDs, including v7. `canonicalizeEntity` sorts object keys while preserving
+nulls, empty fields, array order and multiplicity. Only explicitly selected
+key-path arrays are omitted. Excluding `account.balance` preserves its sibling
+fields. Undefined, Date objects, unsafe/fractional numbers, sparse arrays and
+non-JSON values fail; adapters must use the defined wire primitives first.
+
+`hashEntity`/`EntityHasher.hash` returns a versioned SHA-256 value over the
+canonical UTF-8 payload with a product/version domain prefix. The known-answer
+test independently fixes the bytes and digest. Depth and per-array bounds
+prevent unbounded recursive input. This replaces permissive empty-field
+removal and nested-parent exclusion; no old hash compatibility is promised
+under the fresh-data contract. Bank identity still needs source scope,
+multiplicity and canonical-content collision checks in phase 09.

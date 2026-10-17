@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D112: duplicate primitive schema alias fails the unused-code gate
+
+Found 2026-10-17 during 01.3's first lint aggregate. Exporting the same schema object as both `positionSchema` and `versionSchema` failed Knip's duplicate-export check. Unit coverage and types had passed, but the lint aggregate had not.
+
+Resolved 2026-10-17: define the two semantic primitives independently from the shared safe count schema. No unused-code suppression was added. The subsequent unused-code check and full foundation aggregate pass.
+
+## D111: nested hash exclusion removes sibling identity fields
+
+Found 2026-10-17 in read-only reference review. The exclusion algorithm drops a parent object whenever an excluded path starts with that parent's path. A synthetic call changing `account.name` while excluding only `account.balance` produces equal hashes. The permissive empty-field removal also cannot represent the new wire contract's null/empty distinctions.
+
+Resolved for the fresh-data core contract on 2026-10-17: canonical wire JSON retains null/empty values and array multiplicity, and explicit key-path exclusions remove only the selected field. Versioned SHA-256 uses known-answer bytes; sibling-change, nested-key, literal-dot and immutable-input tests pass. Unsupported/non-wire values fail. Historical hash compatibility is not required. Phase 09 still owns scoped bank identity and collision/content checks.
+
+## D110: schedule generation depends on the host zone and can ignore its horizon
+
+Found 2026-10-17 during 01.3 read-only source review. The reference generator normalizes to device-local noon, uses local date getters/setters, supplies the current date when the start is absent, and substitutes a schedule end for the requested horizon even when that end is later. These decisions can shift positions between runtime zones or generate beyond the caller's window. They conflict with the explicit date-only and time-input contract.
+
+Resolved for the core generator on 2026-10-17: require explicit date-only starts and horizons, use date-fns with a UTC calendar context and bound output by the earlier end/horizon. The first draft's interval stepping at the wire calendar ceiling was also hardened before completion: bound Date candidates before wire conversion, including partial weeks in years 0001/9999. Unit/property cases preserve cadence, clamped duplicate positions, lower-window offsets, truncation and immutability. Process-zone replays and the full local gate are recorded in 01.3 evidence. Production SQL/adapter behavior remains later-phase work.
+
 ## D109: new CSV inventories fail the staged whitespace check
 
 Found 2026-10-16 during slice 01.2 final staging. The five new CSV manifests used the standard CSV writer's CRLF terminators. Prettier does not format CSV, and the earlier unstaged diff check did not include untracked files. The staged check correctly rejected the carriage returns as trailing whitespace; this was not a passing final whitespace gate.
