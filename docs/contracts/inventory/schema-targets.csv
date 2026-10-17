@@ -1,5 +1,5 @@
 source_kind,source_object,target_objects,implementation_state,remaining_owner_phases,remaining_work
-relation,accounts,public.accounts,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,accounts,public.accounts,structural-baseline,02;06,"Authorized creation, metadata and absolute balance commands with exact aggregates tested in 02.3; dependent replacement/deletion and adapters remain 06/09"
 relation,ai_cost_monthly,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,ai_credit_ledger,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,ai_usage,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
@@ -99,7 +99,7 @@ relation,user_settings,public.user_settings,structural-baseline,02;06;12,"Author
 relation,user_theme_list_state,public.asset_revisions,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,user_themes,public.user_themes,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,users,public.users;eb_private.identity_state;public.fn_session_bootstrap,structural-baseline,02;04;07;12,"02.2 implements local implicit identity and Auth-aligned hosted projection/session checks; client lifecycle, invitations/resets and complete content disposal remain pending"
-relation,v_accounts,public.accounts,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,v_accounts,public.accounts,projection-pending,02;06,Private complete mapper feeds authorized account mutation results in 02.3; general feature read remains pending; no legacy view is installed
 relation,v_budget_access,public.budget_access,projection-pending,02;07,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_budgets,public.budgets,projection-pending,02;06,Private complete mapper feeds authorized budget mutation results in 02.3; general feature read remains pending; no legacy view is installed
 relation,v_categories,public.categories,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed

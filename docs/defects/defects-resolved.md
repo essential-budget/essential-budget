@@ -858,3 +858,40 @@ hosted proof remain pending; the timeout is preserved rather than relabeled as
 a passing conflict response.
 
 Correction verified 2026-10-17: all twenty-seven focused budget cases and the complete foundation aggregate pass. The fresh hosted stale-version request returns HTTP 400, SQLSTATE `P0001` and `EB_VERSION_CONFLICT` in 506 ms, within the unchanged thirty-second transport deadline. The entire budget create/update/delete/replay and identity/lifecycle proof passes. Guarded deletion and the independent 21:17:46 UTC audit confirm all twenty-five historical targets absent and the original project healthy. The initial timeout remains recorded; the correction does not establish its unmeasured backend retry count.
+
+## D142: unordered money totals reject a safe cancellation in one row order
+
+Found 2026-10-17 while implementing account aggregate commands. The existing
+`sumMinorUnits` rejects `[9007199254740991, 1, -1]` with `amount_overflow`, but
+accepts `[9007199254740991, -1, 1]`. Both exact final totals are the same safe
+integer. The helper checked each intermediate sum after converting it to Number.
+Use exact BigInt accumulation and check the final aggregate; actual running
+balance operations still require their own per-step bounds. The private
+reproduction preserves both outcomes. Corrected regression and full gates remain
+pending.
+
+Correction verified 2026-10-17: the shared sum accumulates BigInt and checks the exact final total. The final gate passes 341 unit cases and all 35 pure TypeScript files at per-file 100%, plus 199 database cases and every foundation check. Actual SQL aggregates match the shared calculator, including safe cancellation and individual group overflow. The hosted safe-limit balance and aggregate-overflow rollback pass. Running-balance calls still validate each actual step.
+
+## D143: account uniqueness inherits platform-dependent case conversion
+
+Found 2026-10-17 during account command review. A positively owned PostgreSQL 17
+diagnostic changes the account name column to the supported `C` collation. Two
+real commands create `Synthetic ÁRBOL` and `synthetic árbol`; both commit, leaving
+two accounts. The initial unique index used unqualified `lower(name)`, whose
+case conversion follows the column/instance locale. The same diagnostic observes
+`Árbol` under `C` and `árbol` under `pg_c_utf8`.
+
+The uncommitted index now explicitly selects `pg_catalog.pg_c_utf8`, documented
+as portable Unicode simple case mapping, stable within a PostgreSQL major:
+[PostgreSQL 17 collation support](https://www.postgresql.org/docs/17/collation.html).
+A new regression varies the underlying column collation and requires the second
+command to fail without another row. Corrected focused/full/hosted results remain
+pending. No committed migration is rewritten.
+
+The first three private diagnostic readbacks failed. Staged diagnostics proved
+both commands had committed; a diagnostic wrapper then captured SQLSTATE
+`42P21` from combining differently collated text values in one result expression.
+Converting each folded value to JSON separately produced the final two-row
+readback. All failed diagnostic logs and owned-resource cleanup are retained.
+
+Correction verified 2026-10-17: all 35 account cases pass, including the explicit `C` column-collation regression, and the final 199-case database/full foundation gate passes. Real hosted installation accepts the PostgreSQL 17 collation and duplicate accented account names return HTTP 409/`EB_DUPLICATE_NAME`. The complete account/budget/identity proof passes, guarded deletion succeeds and the independent 21:43:28 UTC audit confirms all twenty-six historical targets absent with the original project healthy.

@@ -6,7 +6,31 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Latest verified continuation after `54944ea`:** migrations `0023`–`0025`
+**Latest verified continuation after `c585cb0`:** migration `0026` implements account
+creation, metadata and dedicated absolute balance adjustment, exact final
+checking/savings/grand totals, Unicode name uniqueness, full result schemas,
+current writer authorization, versions, receipts and minimal change records.
+The corrected full foundation aggregate passes 199 database cases in 21 files,
+341 unit cases, all 35 pure files at per-file 100% across four metrics, all
+integration/component/browser/native checks and every rejection/cache control.
+D142/D143 preserve the order-dependent aggregate and locale-dependent name
+findings with their corrections and failed diagnostic attempts.
+
+Inventory: twenty-four shared migrations plus two hosted, 71 tables, forty-six
+routines and thirty-three callable signatures; 258 classified sources. Frontend
+`0.0.25` is retained. The 343-input source digest is
+`196fc3440826f2efe87c7f3e0cf1cb53a4e747069f231ec4fcad59d95791ac81`.
+Expanded real hosted account/budget/identity validation passes against that
+frozen source. Stale versions return 400/`P0001` in 459 ms. The independent
+21:43:28 UTC audit confirms all twenty-six historical targets absent, the original
+project healthy and the free slot available. No owned fixture/controller remains
+and no deferred observation was restarted. Continue category/flow/occurrence
+financial protocols;
+account replacement/dependent deletion, feature reads, adapters, receipt posting,
+imports and recovery remain pending. No product acceptance row passes. See
+[account evidence](evidence/02.3-database-invariants.md#authorized-account-and-exact-aggregate-continuation).
+
+**Previous verified continuation after `54944ea` (committed as `c585cb0`):** migrations `0023`–`0025`
 add statement-level lifecycle serialization and authorized budget create/update/
 empty-delete commands with atomic ownership, versions, receipts and minimal
 change records. The full foundation aggregate passes 164 database cases,

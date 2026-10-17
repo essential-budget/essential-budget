@@ -34,13 +34,14 @@ Separate personal ownership, budget roles, and instance administration. Define l
 ### 02.3 Policies, privileges, and invariant matrix
 
 In progress on `feature/database-policies`. The [verified evidence](evidence/02.3-database-invariants.md)
-covers migrations `0015`–`0025`: privilege and structural invariants, complete
-history snapshots, consistent lifecycle lock ordering and authorized budget
-metadata commands with versions, receipts and change records. The latest full
-aggregate passes 164 database cases, 337 unit cases and every foundation gate.
-D139–D141 preserve the lock-order, fixture and hosted conflict findings.
-Corrected real hosted budget RPC/identity validation and independent cleanup pass. Accounting commands, aggregates, populated
-disposal and adapters remain pending. Continue from the [session checkpoint](checkpoint.md).
+covers migrations `0015`–`0026`: privileges and structural invariants, complete
+history snapshots, lifecycle lock ordering and authorized budget/account
+commands with versions, receipts and change records. The corrected full aggregate
+passes 199 database cases, 341 unit cases and all foundation gates. D139–D143
+preserve the reproduced lock, fixture, conflict, aggregate and Unicode findings.
+The expanded real hosted account/budget/identity proof and independent cleanup
+pass. Category/flow/occurrence commands, populated disposal and adapters remain
+pending. Continue from the [session checkpoint](checkpoint.md).
 
 For each table and function, enumerate allowed actions for unauthenticated, unrelated user, view, edit, budget owner, instance administrator, and service/job roles as applicable. Give non-budget entities their own ownership policy.
 

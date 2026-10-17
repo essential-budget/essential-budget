@@ -170,6 +170,81 @@ class IdentityProbe(module.Probe):
         self.ledger["budget_mutations"] = "passed"
         self.save()
 
+    def validate_account_result(self, response):
+        result = subprocess.run(["bun", "--eval", "import {accountMutationResultSchema} from './packages/core/src/accounts.ts'; accountMutationResultSchema.parse(await Bun.stdin.json());"],
+            cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
+        assert result.returncode == 0, "Live account mutation result contract failed"
+
+    def account_mutations(self, token, owner_id):
+        status, created_budget = self.runtime("account-create-budget", "POST", "/rest/v1/rpc/fn_budget_mutate", {"request": {
+            "command": "budget.create", "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic account budget", "currency": "BHD"}}}, token)
+        assert status == 200, "Account scenario budget failed"
+        self.validate_budget_result(created_budget)
+        budget_id = created_budget["entities"][0]["entity"]["id"]
+        endpoint = "/rest/v1/rpc/fn_account_mutate"
+        rank = "0." + "0" * 59 + "1"
+        create = {"command": "account.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id,
+                  "input": {"name": " Synthetic ÁRBOL ", "balance": 100, "sortOrder": rank}}
+        status, created = self.runtime("account-create", "POST", endpoint, {"request": create}, token)
+        assert status == 200, "Account creation failed"
+        self.validate_account_result(created)
+        entity = created["entities"][0]["entity"]
+        account_id = entity["id"]
+        assert entity["balance"] == 100 and entity["sortOrder"] == rank and entity["lastModifiedBy"] == owner_id and entity["version"] == 1, "Committed account fields differ"
+        rows = self.query("account-create-commit", "SELECT count(*)::integer AS accounts FROM public.accounts WHERE id=$1::uuid AND budget_id=$2::uuid AND balance=100 AND last_modified_by=$3::uuid", [account_id, budget_id, owner_id], True)
+        assert rows == [{"accounts": 1}], "Account response preceded an actual committed row"
+        status, replay = self.runtime("account-create-replay", "POST", endpoint, {"request": create}, token)
+        assert status == 200 and replay == created, "Account replay changed the committed result"
+        status, denial = self.runtime("account-duplicate-name", "POST", endpoint, {"request": {**create, "requestId": str(uuid.uuid4()), "input": {"name": "synthetic árbol", "balance": 0}}}, token)
+        assert status == 409 and denial.get("message") == "EB_DUPLICATE_NAME", "Account name uniqueness failed"
+        update = {"command": "account.update", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "accountId": account_id, "expectedVersion": 1, "patch": {"description": None, "iconName": "custom:synthetic"}}
+        status, updated = self.runtime("account-update", "POST", endpoint, {"request": update}, token)
+        assert status == 200, "Account metadata update failed"
+        self.validate_account_result(updated)
+        assert updated["entities"][0]["entity"]["description"] is None and updated["entities"][0]["entity"]["version"] == 2, "Nullable account metadata differs"
+        adjust = {"command": "account.adjustBalance", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "accountId": account_id, "expectedVersion": 2, "input": {"balance": 9007199254740991}}
+        status, adjusted = self.runtime("account-adjust-balance", "POST", endpoint, {"request": adjust}, token)
+        assert status == 200, "Account balance adjustment failed"
+        self.validate_account_result(adjusted)
+        assert adjusted["entities"][0]["entity"]["balance"] == 9007199254740991 and adjusted["entities"][0]["entity"]["version"] == 3, "Safe-limit balance did not round-trip exactly"
+        conflict_started = time.monotonic()
+        status, denial = self.runtime("account-stale-version", "POST", endpoint, {"request": {**update, "requestId": str(uuid.uuid4())}}, token)
+        assert status == 400 and denial.get("code") == "P0001" and denial.get("message") == "EB_VERSION_CONFLICT", "Account conflict did not return a permanent exception"
+        self.record("account-conflict-response-ms", round((time.monotonic() - conflict_started) * 1000))
+        for label, request, expected in [
+            ("account-aggregate-overflow", {**create, "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic overflow", "balance": 1}}, "EB_AMOUNT_OVERFLOW"),
+            ("account-fractional-money", {**create, "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic fraction", "balance": 0.5}}, "EB_FRACTIONAL_MINOR_UNITS"),
+            ("account-forged-actor", {**create, "actorId": owner_id}, "EB_INVALID_INPUT"),
+            ("account-metadata-balance-denied", {**update, "requestId": str(uuid.uuid4()), "patch": {"balance": 5}}, "EB_INVALID_INPUT"),
+        ]:
+            status, denial = self.runtime(label, "POST", endpoint, {"request": request}, token)
+            assert status == 400 and denial.get("message") == expected, "Account invalid-input or aggregate boundary failed"
+        status, denial = self.runtime("account-currency-lock", "POST", "/rest/v1/rpc/fn_budget_mutate", {"request": {"command": "budget.update", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "expectedVersion": 1, "patch": {"currency": "JPY"}}}, token)
+        assert status == 400 and denial.get("message") == "EB_CURRENCY_LOCKED", "Financial account did not lock budget currency"
+        password = secrets.token_urlsafe(32)
+        status, editor = self.runtime("account-create-editor", "POST", "/auth/v1/admin/users", {"email": "account-editor@example.invalid", "password": password, "email_confirm": True}, privileged=True)
+        assert status == 200 and re.fullmatch(r"[a-f0-9-]{36}", editor["id"]), "Account editor fixture failed"
+        editor_id = editor["id"]
+        self.query("account-grant-editor", "WITH member AS (INSERT INTO public.instance_members(user_id,role) VALUES ($1::uuid,'member')) INSERT INTO public.budget_access(budget_id,user_id,role) VALUES ($2::uuid,$1::uuid,'edit')", [editor_id, budget_id])
+        status, session = self.runtime("account-editor-signin", "POST", "/auth/v1/token?grant_type=password", {"email": "account-editor@example.invalid", "password": password})
+        assert status == 200 and isinstance(session.get("access_token"), str), "Account editor sign-in failed"
+        edit = {**update, "requestId": str(uuid.uuid4()), "expectedVersion": 3, "patch": {"name": "Synthetic editor name"}}
+        status, edited = self.runtime("account-editor-update", "POST", endpoint, {"request": edit}, session["access_token"])
+        assert status == 200, "Authorized editor mutation failed"
+        self.validate_account_result(edited)
+        assert edited["entities"][0]["entity"]["lastModifiedBy"] == editor_id and edited["entities"][0]["entity"]["version"] == 4, "Editor attribution/version differs"
+        self.query("account-revoke-editor", "UPDATE public.budget_access SET role='view' WHERE budget_id=$1::uuid AND user_id=$2::uuid", [budget_id, editor_id])
+        status, denial = self.runtime("account-revoked-replay-denied", "POST", endpoint, {"request": edit}, session["access_token"])
+        assert status == 403 and denial.get("message") == "EB_DENIED", "Revoked editor replay exposed an account receipt"
+        status, _ = self.runtime("account-direct-write-denied", "PATCH", "/rest/v1/accounts?id=eq." + account_id, {"balance": 0}, token)
+        assert status == 403, "Direct account balance write was allowed"
+        status, _ = self.runtime("account-service-write-denied", "POST", endpoint, {"request": create}, privileged=True)
+        assert status == 403, "Service credential executed an account command"
+        rows = self.query("account-final-commit", "SELECT (SELECT count(*)::integer FROM public.accounts WHERE budget_id=$1::uuid) AS accounts, (SELECT sum(balance)::text FROM public.accounts WHERE budget_id=$1::uuid) AS total, (SELECT max(version) FROM public.accounts WHERE budget_id=$1::uuid) AS version, (SELECT count(*)::integer FROM public.mutation_receipts WHERE scope_kind='budget' AND scope_id=$1::uuid) AS receipts, (SELECT revision FROM public.scope_revisions WHERE kind='budget' AND id=$1::uuid) AS revision", [budget_id], True)
+        assert rows == [{"accounts": 1, "total": "9007199254740991", "version": 4, "receipts": 5, "revision": 5}], "Account rollback, deduplication or aggregate state differs"
+        self.ledger["account_mutations"] = "passed"
+        self.save()
+
     def scenarios(self):
         status, keys = self.request("identity-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
         assert status == 200 and isinstance(keys, list), "Key retrieval failed"
@@ -252,6 +327,7 @@ class IdentityProbe(module.Probe):
         assert rows == [{"deleted": True, "email_cleared": True}], "Soft deletion projection failed"
         status, denial = self.runtime("identity-soft-deleted-session-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, soft_session["access_token"])
         assert status == 403 and denial.get("message") == "EB_UNAUTHENTICATED", "Soft-deleted account retained session access"
+        self.account_mutations(token, owner_id)
         status, _ = self.runtime("identity-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "Sign-out failed"
         status, denial = self.runtime("identity-signed-out-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)
@@ -267,7 +343,7 @@ if __name__ == "__main__":
     os.umask(0o077)
     probe = IdentityProbe(json.load(sys.stdin))
     manifest = json.loads((probe.repo_root / "supabase/migrations.json").read_text())
-    inputs = ["packages/feasibility/probes/hosted-identity.py", "supabase/migrations.json", "supabase/resource-inventory.json", "scripts/database-inputs.ts", "scripts/policy/migrations.ts", "packages/core/src/bootstrap.ts", "packages/core/src/budgets.ts", "packages/core/src/primitives.ts", *[entry["file"] for entry in manifest["migrations"]]]
+    inputs = ["packages/feasibility/probes/hosted-identity.py", "supabase/migrations.json", "supabase/resource-inventory.json", "scripts/database-inputs.ts", "scripts/policy/migrations.ts", *[str(path.relative_to(probe.repo_root)) for path in sorted((probe.repo_root / "packages/core/src").glob("*.ts"))], *[entry["file"] for entry in manifest["migrations"]]]
     for relative in inputs:
         source = (probe.repo_root / relative).read_bytes()
         target = probe.directory / "source" / relative

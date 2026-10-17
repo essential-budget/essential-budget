@@ -379,6 +379,31 @@
       "name": "public.fn_budget_mutate",
       "test": "scripts/tests/budget-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_account_command_input",
+      "test": "scripts/tests/account-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_account_json",
+      "test": "scripts/tests/account-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_account_totals",
+      "test": "scripts/tests/account-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_record_budget_entity_change",
+      "test": "scripts/tests/account-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_account_mutate",
+      "test": "scripts/tests/account-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

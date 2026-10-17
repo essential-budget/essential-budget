@@ -16,8 +16,10 @@ Found 2026-10-16 during slice 01.2 read-only schema/utility review. Budget creat
 
 02.3 budget-command progress, 2026-10-17: authorized creation/update now accepts
 the supported currency catalog, enforces permanent financial currency locking,
-and passes real hosted command validation. Account/occurrence aggregate writes,
-adapter mappings and import enforcement remain pending; D106 stays open.
+and passes real hosted command validation. Account creation and absolute balance adjustment now enforce safe integer
+input and exact final checking/savings/grand totals, with local and real hosted
+proof. Occurrence/receipt writes, adapter mappings and import enforcement remain
+pending; D106 stays open.
 
 ## D098: Stylelint dependency includes an unpatched denial-of-service advisory
 
@@ -65,7 +67,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D142.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D144.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

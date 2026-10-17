@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 252 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 258 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -460,3 +460,16 @@ real database tests; the complete aggregate has 164 cases. Classification covers
 the shared result schema and verifies commit/replay/deletion through actual Auth.
 No dependency or feature UI is added. Local financial readiness, adapters and
 populated-budget disposal remain pending.
+
+The account-command increment adds pure `accounts.ts` and shared
+`entity-fields.ts`; budget name validation reuses that common boundary.
+`sumMinorUnits` now validates exact final sums rather than row-order-dependent
+partials. The focused unit run passes 341 cases with all 35 pure TypeScript files
+at per-file 100% statements/branches/functions/lines (950/950, 569/569, 252/252,
+861/861). Shared authenticated fixtures replace duplicated budget/account setup.
+Migration `0026` remains effectful SQL verified by real database tests, with no
+SQL percentage claim. Source classification covers 258 files. The first focused
+account/budget/catalog/policy run passes 79 cases; all 35 corrected account cases pass, including ten synchronized race scenarios
+and explicit platform-independent Unicode uniqueness. The complete foundation
+gate passes 199 database cases. Real hosted account/budget/identity continuation and independent cleanup pass. No dependency or
+product UI is added.

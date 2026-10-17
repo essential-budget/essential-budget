@@ -1,6 +1,6 @@
 # Database and platform data boundary
 
-Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Financial RPCs and full SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
+Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
 
 ## One mapping
 
@@ -129,8 +129,31 @@ Current local execution returns recovery-required until phase 05 enrollment.
 The [invariant contract](database-invariants.md#authorized-budget-metadata-commands)
 defines replay authorization, lock order, content refusal and pending adapters.
 
+## Implemented account command contract
+
+`packages/core/src/accounts.ts` exports the strict `accountCommandSchema`,
+`accountEntitySchema`, `accountMutationResultSchema`, `accountTotalsSchema`,
+inferred types and pure `calculateAccountTotals`. Platform consumers use its
+schema/type re-exports. The SQL entry point is `public.fn_account_mutate(request)`.
+The existing minimal account calculation projection remains a separate shape.
+
+| Command                 | Required envelope and input                                                                | Boundary                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `account.create`        | `requestId`, `budgetId`, `input` with name/balance and optional type/description/icon/rank | Current editor/owner; checking and nullable defaults; omitted rank appends under lock           |
+| `account.update`        | `requestId`, `budgetId`, `accountId`, `expectedVersion`, nonempty metadata `patch`         | Name, type, description, icon and exact rank only; omission preserves, explicit nullable clears |
+| `account.adjustBalance` | Same target/version plus `input: { balance }`                                              | Explicit absolute safe integer balance; no client-computed delta                                |
+
+Each result contains exactly one committed `{ kind: "account", entity }`, empty
+`deleted`, the request ID and positive budget scope revision. The full account
+entity includes every G2 account field, root/budget IDs, actor, version, UTC
+millisecond timestamps, exact rank text and explicit nullable fields. Integer
+money never passes through numeric-string coercion. All three final account
+totals must be safe; actual SQL mappings and rollback are tested against these
+schemas. [Database invariants](database-invariants.md#authorized-account-commands-and-aggregate-safety)
+record authorization, replay, bank-link preservation and pending deletion/reads.
+
 ## Mapper and consumer verification
 
 01.3 implements pure primitive/money/date/schedule/projection fixtures; 02 owns real SQL-to-JSON mappings and permission checks; 04 owns shared mutation semantics and both adapters. Each aggregate above still needs equivalent local/hosted reads and writes, null/omitted patch tests, invalid enum/ID/date tests, safe-limit and aggregate-overflow cases, timezone/DST cases, committed version/timestamp checks and cross-scope denial. Native/hosted execution is separate from pure schema coverage.
 
-The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas, the private history mapper and budget command/result schemas are listed there; authorized feature reads and adapter mappings remain pending.
+The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas, the private history mapper and budget/account command/result schemas are listed there; authorized feature reads and adapter mappings remain pending.

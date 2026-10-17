@@ -109,8 +109,9 @@ additional indexed generated column and preserving the strict race expectations.
 
 ## Remaining work
 
-This checkpoint does not yet expose authorized account/occurrence financial
-writes, aggregate arithmetic or receipt reversal. Budget metadata commands now
+Authorized account creation, metadata and absolute balance adjustment with exact
+account totals are implemented below. Occurrence writes and receipt reversal
+remain pending. Budget metadata commands now
 implement atomic owner creation, versions and durable receipts as described
 below. Trusted fixtures can still construct internal rows directly; application
 roles cannot bypass the command. Remaining financial obligations stay in 02.3
@@ -246,3 +247,54 @@ follows an already authorized commit or prevents the later mutation; stale
 Repeatable Read snapshots abort. Deadlocks are rejected outcomes. The shared
 identity lock intentionally serializes these short database transactions; no
 network operation occurs while it is held.
+
+## Authorized account commands and aggregate safety
+
+Migration `0026_account_commands` exposes `public.fn_account_mutate(request)`
+for account creation, metadata updates and dedicated absolute balance adjustment.
+It requires a live approved identity and current budget edit/owner permission
+in the same transaction. Unrelated instance administration, view access, service
+credentials and direct table writes cannot bypass that boundary. Local execution
+still requires phase 05 recovery enrollment. Bank-link changes and account
+replacement/dependent deletion are not exposed by these commands; they remain
+06/09 obligations.
+
+Creation requires a name and explicit signed integer minor-unit balance. The
+default type is checking, nullable description/icon fields default to null, and
+an omitted rank is assigned after the highest existing rank under the budget
+lock. Names share the budget's Unicode normalization and 200-character bound;
+a unique index preserves case-insensitive account names within each budget
+using explicit `pg_catalog.pg_c_utf8` Unicode simple case mapping. This avoids
+platform-dependent case conversion under the column/default locale. D143
+preserves the reproduced accented-name duplication and correction.
+Descriptions support 1,000 Unicode characters. Nullable text retains explicit
+null versus empty string. Exact canonical rank strings preserve up to sixty
+fractional places. Server metadata and bank-link identity are never writable
+through command input.
+
+Metadata patches cannot change balance. `account.adjustBalance` accepts the
+new absolute balance, not a client-computed delta. Updates/adjustments require
+an exact positive safe expected version, derive the actor, and return complete
+committed entities with explicit nullable fields and UTC millisecond times.
+Permanent conflicts use `P0001`/`EB_VERSION_CONFLICT`. Current writing permission
+is checked on every replay. Normalized requests share the existing actor/request
+receipt namespace with budget commands, including defaults and integral money/
+version normalization.
+
+Commands take the common identity lock, then the parent/budget guard and target
+account lock before any write. Each accepted command advances the account
+version and budget scope revision, writes one identifier-only change and one
+delivery intent, and stores its result receipt atomically. Budget metadata
+version stays unchanged. Overflow, conflicting versions and duplicate names
+roll back the entire operation. Creating even a zero-balance account retains
+the existing permanent currency lock.
+
+Checking, savings and grand totals are calculated from authoritative balances
+with exact PostgreSQL numeric sums. Every final total must remain within the
+safe integer bounds. A metadata type change is checked too. No client-authored
+total or balance effect is accepted. The shared `calculateAccountTotals` uses
+BigInt-backed `sumMinorUnits`; final aggregate validation is independent of input
+order. Running balance calculations retain per-step validation. D142 preserves
+the earlier order-dependent cancellation failure. Private mapping/total helpers
+remain ungranted; authorized list reads and adapters remain pending. Future
+financial/batch commands must preserve the same aggregate invariants.

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { entityNameSchema, storedEntityNameSchema } from "./entity-fields.js";
 import {
   currencySchema,
   instantSchema,
@@ -7,22 +8,12 @@ import {
   versionSchema,
 } from "./primitives.js";
 
-const normalizedName = z
-  .string()
-  .min(1)
-  .refine(
-    (value) =>
-      [...value].length <= 200 &&
-      value === value.trim() &&
-      !value.includes("\0") &&
-      !/\p{Surrogate}/u.test(value),
-  );
 /** Names count Unicode characters, matching PostgreSQL character length. */
-export const budgetNameSchema = z.string().trim().pipe(normalizedName);
+export const budgetNameSchema = entityNameSchema;
 export const budgetPermissionSchema = z.enum(["view", "edit", "owner"]);
 export const budgetEntitySchema = z.strictObject({
   id: uuidSchema,
-  name: normalizedName,
+  name: storedEntityNameSchema,
   currency: currencySchema,
   receiptsFirst: z.boolean(),
   shareDetailsVisibleToAll: z.boolean(),

@@ -223,3 +223,11 @@ identity validation, guarded deletion and independent cleanup pass. R3/R4 and ev
 Planned: local recovery readiness, accounting commands, populated disposal,
 adapters, typed UI conflicts and actual delivery remain pending. D139–D141
 preserve the deadlock, fixture and hosted conflict failures plus corrections.
+
+The [account continuation](evidence/02.3-database-invariants.md#authorized-account-and-exact-aggregate-continuation)
+adds scoped R3/R5/G2/G7/G8 evidence for account commands, exact final aggregates,
+Unicode uniqueness, current editor authorization and durable committed results.
+The corrected 199-case database/full foundation gate and expanded real hosted
+account validation pass, with independent cleanup confirmed. D142/D143 preserve the original aggregate and collation
+findings. Account deletion, category/flow/occurrence and receipt commands,
+adapters, imports and recovery remain required. No product row becomes Passed.

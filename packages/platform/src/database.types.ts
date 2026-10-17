@@ -36,6 +36,25 @@ export type Database = {
       };
     };
     Functions: {
+      fn_account_command_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_account_json: {
+        Args: {
+          target_budget_id: string | null;
+          target_account_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_account_totals: {
+        Args: {
+          target_budget_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_assert_identity_removal: {
         Args: {
           target_user_id: string | null;
@@ -153,6 +172,17 @@ export type Database = {
           operation: string | null;
           request_id: string | null;
           audience: (string | null)[] | null;
+        };
+        Returns: string | null;
+      };
+      fn_record_budget_entity_change: {
+        Args: {
+          target_budget_id: string | null;
+          entity_kind: string | null;
+          entity_id: string | null;
+          entity_version: string | null;
+          operation: string | null;
+          request_id: string | null;
         };
         Returns: string | null;
       };
@@ -1103,6 +1133,12 @@ export type Database = {
       };
     };
     Functions: {
+      fn_account_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budget_mutate: {
         Args: {
           request: DatabaseJson | null;

@@ -78,8 +78,7 @@ export function safeInteger(value: bigint): number {
   return Number(value);
 }
 export function sumMinorUnits(values: readonly number[]): number {
-  let total = 0;
-  for (const value of values)
-    total = safeInteger(BigInt(total) + BigInt(minorUnitsSchema.parse(value)));
-  return total;
+  let total = 0n;
+  for (const value of values) total += BigInt(minorUnitsSchema.parse(value));
+  return safeInteger(total);
 }

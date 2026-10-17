@@ -1006,5 +1006,29 @@
   "scripts/tests/budget-commands.database.test.ts": {
     "kind": "test",
     "reason": "Real budget command authorization, version, idempotency and rollback contracts"
+  },
+  "packages/core/src/accounts.ts": {
+    "kind": "pure",
+    "reason": "Strict account commands, committed entities and exact aggregate calculations"
+  },
+  "packages/core/src/entity-fields.ts": {
+    "kind": "pure",
+    "reason": "Shared database-safe Unicode names, text and exact sort ranks"
+  },
+  "packages/core/tests/accounts.unit.test.ts": {
+    "kind": "test",
+    "reason": "Account input/result, Unicode and unordered aggregate regression tests"
+  },
+  "scripts/tests/mutation-fixture.ts": {
+    "kind": "test",
+    "reason": "Shared synthetic identities and scopes for real command tests"
+  },
+  "scripts/tests/account-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Real account authorization, balance, aggregate, version and receipt tests"
+  },
+  "supabase/migrations/0026_account_commands.sql": {
+    "kind": "effect",
+    "reason": "Authoritative account commands, exact totals and durable mutation records"
   }
 }
