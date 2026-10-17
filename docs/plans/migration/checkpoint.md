@@ -6,6 +6,33 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Latest verified continuation after `983933c`:** migrations `0019`–`0021` add
+receipt duplicate/adjustment cycle guards, occurrence/source-pair coherence and
+correct canonical decimal quantity/rank boundaries. The complete foundation
+aggregate passes 121 database cases, 329 unit cases, all 31 pure TypeScript files
+at per-file 100%, native checks/coverage, 20 integration, 13 component and 12
+browser cases, plus every rejection/cache control. D132–D136 preserve all initial
+failures and corrections. The unrelated listener behind the browser-port failure
+was left untouched; dedicated strict loopback test servers now pass.
+
+Current inventory: twenty shared migrations plus one hosted entry, 71 tables,
+twenty-eight routines and sixteen callable signatures. Source classification
+covers 240 files. Frontend is `0.0.20`; preserve its automatic advances. The latest
+325-input tested source digest is
+`6d7476b7d2d613da17fabd692aac89eaa25dbbe9c4f629d2c3df36342167fca0`.
+The final real hosted installation/privilege/identity run through `0021` passes
+and cleans up. The independent 20:16:48 UTC audit confirms all twenty-two
+historical targets absent, the original project healthy and the free slot
+available. No owned fixture/controller remains; no long observation was restarted.
+See the [continuation evidence](evidence/02.3-database-invariants.md#receipt-occurrence-and-exact-decimal-continuation).
+
+**Continue 02.3 with complete history snapshot/input schemas and authorized
+transactional commands**, including versions, aggregates, request receipts and
+atomic budget ownership. All direct client DML remains denied. No financial API,
+full phase 02 gate, adapter or product acceptance row is passed. D106 retains its
+RPC/adapter/import obligations. Private current logs and source receipt are in
+`.local/database-baseline/`; hosted receipts remain in Git metadata.
+
 **Active work: 02.3 policies and invariants on `feature/database-policies`, based
 on completed identity commit `2ba993c`.** The first verified 02.3 checkpoint adds
 migrations `0015`–`0018`: a complete nine-principal privilege matrix, category-tree
@@ -29,8 +56,9 @@ checks and guarded cleanup; the final one uses corrected source. The independent
 project healthy and the spare slot available. No test container/controller
 remains; no deferred observation was restarted.
 
-Next: receipt-link cycles and history/occurrence coherence, then authorized
-financial commands with versions, aggregates, deduplication and snapshots.
+The later continuation above adds receipt links and occurrence membership.
+Authorized financial commands, versions, aggregates, deduplication and complete
+snapshots remain pending.
 Keep 02.3 in progress; all direct client DML remains denied. Preserve D106 and
 all pending feature/recovery obligations. Private current receipts and logs are
 under `.local/database-baseline/` and Git metadata.

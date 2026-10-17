@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Locator } from "@playwright/test";
+import { browserTestOrigins } from "./servers.js";
 
 async function openModal(page: Page, trigger: Locator) {
   const presented = page.evaluate(
@@ -13,11 +14,11 @@ async function openModal(page: Page, trigger: Locator) {
   await presented;
 }
 
-for (const port of [4173, 4174]) {
-  test(`preferences persist separate language and formats in built shell ${port}`, async ({
+for (const origin of [browserTestOrigins.web, browserTestOrigins.desktop]) {
+  test(`preferences persist separate language and formats in built shell ${origin}`, async ({
     page,
   }) => {
-    await page.goto(`http://127.0.0.1:${port}`);
+    await page.goto(origin);
     const chunks: string[] = [];
     page.on("request", (request) => {
       if (request.url().includes("settings-catalog"))
@@ -71,7 +72,7 @@ for (const port of [4173, 4174]) {
 test("keyboard focus, Escape and discard confirmation use one dismissal boundary", async ({
   page,
 }) => {
-  await page.goto("http://127.0.0.1:4173/preferences");
+  await page.goto(`${browserTestOrigins.web}/preferences`);
   const trigger = page.getByRole("button", { name: "Edit preferences" });
   await openModal(page, trigger);
   const modal = page.locator("ion-modal");
@@ -106,7 +107,7 @@ test("keyboard focus, Escape and discard confirmation use one dismissal boundary
 test("a lazy namespace failure is recoverable without reloading the session", async ({
   page,
 }) => {
-  await page.goto("http://127.0.0.1:4173");
+  await page.goto(`${browserTestOrigins.web}`);
   let fail = true;
   await page.route("**/*settings-catalog*", async (route) => {
     if (fail) await route.abort();
@@ -124,7 +125,7 @@ test("a lazy namespace failure is recoverable without reloading the session", as
 });
 
 test("production ignores pseudo-locale query parameters", async ({ page }) => {
-  await page.goto("http://127.0.0.1:4173/?localePreview=en-XB");
+  await page.goto(`${browserTestOrigins.web}/?localePreview=en-XB`);
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   await expect(
     page.getByRole("heading", { name: "Essential Budget" }),
@@ -134,12 +135,12 @@ test("production ignores pseudo-locale query parameters", async ({ page }) => {
 test("direct page entry uses the home fallback when there is no app history", async ({
   page,
 }) => {
-  await page.goto("http://127.0.0.1:4173/preferences");
+  await page.goto(`${browserTestOrigins.web}/preferences`);
   await expect(
     page.getByRole("heading", { name: "Your preferences" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Back", exact: true }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:4173/");
+  await expect(page).toHaveURL(`${browserTestOrigins.web}/`);
   await expect(
     page.getByRole("heading", { name: "Essential Budget" }),
   ).toBeVisible();
@@ -150,7 +151,7 @@ test("safe-area padding, enlarged text and reduced motion keep controls reachabl
 }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
-  await page.goto("http://127.0.0.1:4173/preferences");
+  await page.goto(`${browserTestOrigins.web}/preferences`);
   await page.evaluate(() => {
     const root = document.documentElement;
     root.style.fontSize = "24px";
@@ -211,7 +212,7 @@ for (const locale of ["en-XA", "en-XB"]) {
   }, testInfo) => {
     await page.setViewportSize({ width: 360, height: 780 });
     await page.goto(
-      `http://127.0.0.1:4175/preferences?localePreview=${locale}`,
+      `${browserTestOrigins.development}/preferences?localePreview=${locale}`,
     );
     await openModal(page, page.getByRole("button", { name: /Edit|Eediit/i }));
     const modal = page.locator("ion-modal");
@@ -237,7 +238,7 @@ for (const locale of ["en-XA", "en-XB"]) {
 test("modal failures, timeout cancellation and unmount cleanup retain a retry path", async ({
   page,
 }) => {
-  await page.goto("http://127.0.0.1:4175/tests/modal-harness.html");
+  await page.goto(`${browserTestOrigins.development}/tests/modal-harness.html`);
   const modal = page.locator("ion-modal");
   await openModal(page, page.getByRole("button", { name: "Open fixture" }));
   await modal.getByRole("button", { name: "Save", exact: true }).click();

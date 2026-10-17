@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { decimalStringSchema } from "../../packages/core/src/primitives.js";
+import { generateSortValues } from "../../packages/core/src/order.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
@@ -67,47 +69,169 @@ describe("exact financial input and immutable currency", () => {
       );
   });
 
-  it("rejects quantity rounding before assignment to eight-decimal storage", async () => {
-    expect(
-      await database.sql(`SELECT ARRAY[
-      eb_private.fn_json_quantity('0.00000001')::public.positive_quantity,
-      eb_private.fn_json_quantity('1.12345678')::public.positive_quantity,
-      eb_private.fn_json_quantity('1.0000000000')::public.positive_quantity,
-      eb_private.fn_json_quantity('9007199254740991')::public.positive_quantity]::text`),
-    ).toBe("{0.00000001,1.12345678,1.00000000,9007199254740991.00000000}");
-    for (const value of [
-      "null",
-      "true",
-      "[]",
-      "{}",
-      '"1"',
-      '"Infinity"',
+  it("matches the shared canonical decimal-string contract before conversion", async () => {
+    const values = [
       "0",
+      "1",
       "-1",
-      "9007199254740992",
-    ])
+      "0.125",
+      "-0.125",
+      "9".repeat(80),
+      "-0",
+      "01",
+      "1.0",
+      "1e3",
+      "+1",
+      "1.",
+      ".5",
+      " 1",
+      "1\n",
+      "NaN",
+      "Infinity",
+      "9".repeat(81),
+      "",
+      "1'",
+      1,
+      null,
+      true,
+      [],
+      {},
+    ];
+    for (const value of values) {
+      const input = JSON.stringify(value).replaceAll("'", "''");
+      if (decimalStringSchema.safeParse(value).success) {
+        expect(
+          await database.sql(
+            `SELECT eb_private.fn_json_decimal('${input}'::jsonb)::text`,
+          ),
+        ).toBe(value);
+      } else {
+        await database.sql(
+          reject(
+            `PERFORM eb_private.fn_json_decimal('${input}'::jsonb)`,
+            "invalid_parameter_value",
+            "EB_INVALID_DECIMAL",
+          ),
+        );
+      }
+    }
+    await database.sql(
+      reject(
+        "PERFORM eb_private.fn_json_decimal(NULL)",
+        "invalid_parameter_value",
+        "EB_INVALID_DECIMAL",
+      ),
+    );
+  });
+
+  it("retains exact string quantities and rejects unsupported scale before assignment", async () => {
+    const values = [
+      "0.00000001",
+      "1.12345678",
+      "9007199254740990.00000001",
+      "9007199254740991",
+    ];
+    expect(
+      await database.sql(
+        `SELECT ARRAY[${values.map((value) => `eb_private.fn_json_quantity('"${value}"')::public.positive_quantity`).join(",")}]::text`,
+      ),
+    ).toBe(
+      "{0.00000001,1.12345678,9007199254740990.00000001,9007199254740991.00000000}",
+    );
+    for (const value of ["0", "-1", "9007199254740992"]) {
       await database.sql(
         reject(
-          `PERFORM eb_private.fn_json_quantity('${value}'::jsonb)`,
+          `PERFORM eb_private.fn_json_quantity('"${value}"')`,
           "invalid_parameter_value",
           "EB_INVALID_QUANTITY",
         ),
       );
-    await database.sql(
-      reject(
-        "PERFORM eb_private.fn_json_quantity(NULL)",
-        "invalid_parameter_value",
-        "EB_INVALID_QUANTITY",
-      ),
-    );
-    for (const value of ["0.000000001", "1.123456789"])
+    }
+    for (const value of ["0.000000001", "1.123456789"]) {
       await database.sql(
         reject(
-          `PERFORM eb_private.fn_json_quantity('${value}')`,
+          `PERFORM eb_private.fn_json_quantity('"${value}"')`,
           "invalid_parameter_value",
           "EB_QUANTITY_PRECISION",
         ),
       );
+    }
+    for (const input of [
+      "1",
+      "null",
+      "true",
+      "[]",
+      "{}",
+      '"1.00000000"',
+      '"1e0"',
+    ]) {
+      await database.sql(
+        reject(
+          `PERFORM eb_private.fn_json_quantity('${input}')`,
+          "invalid_parameter_value",
+          "EB_INVALID_DECIMAL",
+        ),
+      );
+    }
+    await database.sql(
+      reject(
+        "PERFORM eb_private.fn_json_quantity(NULL)",
+        "invalid_parameter_value",
+        "EB_INVALID_DECIMAL",
+      ),
+    );
+  });
+
+  it("persists generated ranks exactly and rejects storage overflow without rounding", async () => {
+    for (const [lower, upper] of [
+      ["0", "0.00000001"],
+      ["0", "0.000000001"],
+      ["-1", "-0.99999999"],
+      ["10", "20"],
+    ]) {
+      const ranks = generateSortValues(2, lower!, upper!);
+      const output = await database.sql(`BEGIN; ${fixture}
+        INSERT INTO public.categories (budget_id, name, type, sort_order) VALUES
+          ${ranks.map((rank, index) => `('${budget}', 'Synthetic rank ${index}', 'expense', eb_private.fn_json_sort_rank('"${rank}"'))`).join(",")};
+        SELECT jsonb_agg(sort_order::text ORDER BY sort_order) FROM public.categories;
+        ROLLBACK;`);
+      expect(JSON.parse(output.split("\n").at(-2) ?? "")).toEqual(ranks);
+    }
+    for (const value of [
+      "0." + "0".repeat(60) + "1",
+      "9".repeat(81),
+      "NaN",
+      "Infinity",
+      "-Infinity",
+    ]) {
+      const constraint = ["NaN", "Infinity", "-Infinity"].includes(value)
+        ? "ck_sort_rank_finite"
+        : "ck_sort_rank_precision";
+      await database.sql(`DO $assert$ DECLARE rejected_constraint text; BEGIN
+        BEGIN PERFORM '${value}'::public.sort_rank;
+          EXCEPTION WHEN check_violation THEN GET STACKED DIAGNOSTICS rejected_constraint = CONSTRAINT_NAME;
+            IF rejected_constraint = '${constraint}' THEN RETURN; END IF; RAISE;
+        END; RAISE EXCEPTION 'Expected exact rank storage rejection'; END $assert$;`);
+    }
+    await database.sql(
+      reject(
+        `PERFORM eb_private.fn_json_sort_rank('"0.${"0".repeat(60)}1"')`,
+        "invalid_parameter_value",
+        "EB_SORT_PRECISION",
+      ),
+    );
+    await database.sql(
+      reject(
+        "PERFORM eb_private.fn_json_sort_rank('1')",
+        "invalid_parameter_value",
+        "EB_INVALID_DECIMAL",
+      ),
+    );
+    expect(
+      await database.sql(
+        "SELECT count(*) FROM pg_attribute a JOIN pg_class c ON c.oid = a.attrelid JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND a.attname = 'sort_order' AND a.atttypid = 'public.sort_rank'::regtype AND a.atttypmod = -1",
+      ),
+    ).toBe("9");
   });
 
   it("allows initial currency choice and keeps it locked after financial rows are removed", async () => {

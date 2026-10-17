@@ -26,7 +26,7 @@ relation,flow_event_changes,public.occurrence_changes,structural-baseline,02;06,
 relation,flows,public.flows,structural-baseline,02;06,"Same-budget transfer coherence and immutable identity implemented/tested in 02.3; financial commands, versions and snapshots remain pending"
 relation,frontend_errors,,platform-replacement-pending,04;12,Redacted local diagnostics in phase 12
 relation,google_fonts,,platform-replacement-pending,11,Catalog capability and licensed bundled font assets in phase 11
-relation,history,public.history,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,history,public.history,structural-baseline,02;06,"Occurrence membership and stable identity/snapshot retention tested in 02.3; complete snapshot validation, authorized edits and financial reversal remain pending"
 relation,icon_item_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,icon_set_bookmarks,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,icon_set_items,public.icon_set_items,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
@@ -61,7 +61,7 @@ relation,receipt_sync_build_cache,public.receipt_sync_proposals,structural-basel
 relation,receipt_sync_jobs,public.jobs;public.job_attempts,structural-baseline,02;04;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,receipt_sync_rules,public.receipt_sync_rules,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,receipt_transaction_lines,public.receipt_postings;public.receipt_posting_lines,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
-relation,receipts,public.receipts;public.receipt_batches;public.receipt_images;public.receipt_match_dismissals,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipts,public.receipts;public.receipt_batches;public.receipt_images;public.receipt_match_dismissals,structural-baseline,02;10,"Acyclic duplicate/adjustment links and matching history occurrence tested in 02.3; complete parsing/posting/reversal, versions and commands remain pending"
 relation,recipe_images,public.recipe_images;public.file_objects,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,recipe_ingredients,public.recipe_ingredients,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,recipes,public.recipes,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
@@ -86,8 +86,8 @@ relation,support_ticket_events,,excluded,01.5;14,Absent from the exact target ca
 relation,support_tickets,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,theme_bookmarks,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,theme_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
-relation,transaction_hashes,public.source_identities,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
-relation,transactions,public.transactions,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,transaction_hashes,public.source_identities,structural-baseline,02;06,"Durable source-pair links and retained keys after transaction removal tested in 02.3; re-import, collision and financial idempotency decisions remain 02/09"
+relation,transactions,public.transactions,structural-baseline,02;06,"History occurrence and unique durable source-pair constraints tested in 02.3; authorized financial effects, versions and import reconciliation remain pending"
 relation,ugc_consent_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,us_zip_codes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,user_app_update_dismissals,,platform-replacement-pending,04;13,Platform update state in phase 13

@@ -604,6 +604,26 @@
       "name": "eb_private.fn_guard_flow_structure",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_receipt_links",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_history_identity",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_decimal",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_sort_rank",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

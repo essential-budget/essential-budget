@@ -109,6 +109,24 @@
       "scope": "shared",
       "file": "supabase/migrations/0018_transfer_invariants.sql",
       "sha256": "0a655ecc21672ed04a91e36dcbd8dd9db69a72975aaa588e2ec159584bc7baaa"
+    },
+    {
+      "id": "0019_receipt_link_invariants",
+      "scope": "shared",
+      "file": "supabase/migrations/0019_receipt_link_invariants.sql",
+      "sha256": "aa247c5e623f8dd873efb8c76e0873d5c3cfd61f6806eccc927ba8c1ddd67e2b"
+    },
+    {
+      "id": "0020_occurrence_membership",
+      "scope": "shared",
+      "file": "supabase/migrations/0020_occurrence_membership.sql",
+      "sha256": "299ee913cd48c58d936b8f83457a5e393ee1a01fbf75a5a776cea5053aada0ec"
+    },
+    {
+      "id": "0021_exact_decimal_contract",
+      "scope": "shared",
+      "file": "supabase/migrations/0021_exact_decimal_contract.sql",
+      "sha256": "9ed457cabbf9378e9b14e91dcbb69da91fdb33ec2afa763b017f85f297c7adcb"
     }
   ]
 }

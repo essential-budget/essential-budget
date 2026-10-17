@@ -934,5 +934,29 @@
   "scripts/tests/transfer-invariants.database.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test boundary"
+  },
+  "supabase/migrations/0019_receipt_link_invariants.sql": {
+    "kind": "effect",
+    "reason": "Authoritative database constraints, triggers and privilege boundary"
+  },
+  "scripts/tests/receipt-links.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "supabase/migrations/0020_occurrence_membership.sql": {
+    "kind": "effect",
+    "reason": "Authoritative database constraints, triggers and privilege boundary"
+  },
+  "scripts/tests/occurrence-membership.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "apps/web/tests/e2e/servers.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction browser test server constants shared by configuration and tests"
+  },
+  "supabase/migrations/0021_exact_decimal_contract.sql": {
+    "kind": "effect",
+    "reason": "Exact canonical numeric input and authoritative storage bounds"
   }
 }

@@ -73,5 +73,5 @@ The physical Safari fixture is public source; signing context, raw logs, cloud i
 
 The active [02.3 verified checkpoint](evidence/02.3-database-invariants.md) adds
 privilege and structural protections with a passing full aggregate and corrected
-hosted proof. Continue receipt/history invariants and authorized financial
-commands from the [session checkpoint](checkpoint.md); 02.3 remains in progress.
+hosted proof. The later continuation verifies receipt/occurrence and exact-decimal protections.
+Continue complete snapshot schemas and authorized financial commands from the [session checkpoint](checkpoint.md); 02.3 remains in progress.

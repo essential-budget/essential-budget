@@ -1,9 +1,9 @@
 # Database foundation and migration boundary
 
 Status: phase 02.1 structural baseline and 02.2 identity/bootstrap are complete
-for their recorded database/hosted scopes. The 02.3 draft now has seventeen shared
+for their recorded database/hosted scopes. The 02.3 continuation now has twenty shared
 migrations and one hosted migration containing 67 application tables, four
-private tables and twenty-four routines. Authorized
+private tables and twenty-eight routines. Authorized
 financial mutation APIs and the complete phase 02 security gate remain pending. Table structure does not prove feature or adapter acceptance.
 
 ## Selection and application
@@ -59,9 +59,9 @@ projection/session checks, last-active-owner guards and bootstrap. The
 [identity contract](identity-bootstrap.md) records exact grants and lifecycle
 limits. Auth hooks are installed only by the hosted manifest selection.
 
-Migrations `0015` through `0018` add explicit schema/object privileges, two-level
-category guards, exact numeric input helpers, permanent currency locking and
-transfer coherence. The [invariant contract](database-invariants.md) records
+Migrations `0015` through `0021` add explicit schema/object privileges, two-level
+category guards, exact canonical numeric input/storage, permanent currency locking,
+transfer coherence, acyclic receipt links and occurrence/source-pair membership. The [invariant contract](database-invariants.md) records
 their scope, concurrency boundary and remaining command obligations.
 
 `supabase/resource-inventory.json` lists every installed table/routine with its
@@ -134,7 +134,7 @@ utilities and G2 schemas before returning data to features.
 
 All structural families have targets and tests. The source-target reconciliation
 retains every incomplete behavior and its owning phase. Exact payload schemas,
-refund-cycle prevention, financial posting sums, actor/scope verification and
+financial posting sums, actor/scope verification and
 transactional versions still need commands. Historical actor/scope identifiers
 in receipts, jobs and notices are intentional; their presence grants no access.
 Job lease metadata does not implement claim fencing or provider reconciliation.

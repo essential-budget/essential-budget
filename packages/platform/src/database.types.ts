@@ -52,6 +52,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_json_decimal: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: string | null;
+      };
       fn_json_minor_units: {
         Args: {
           input: DatabaseJson | null;
@@ -59,6 +65,12 @@ export type Database = {
         Returns: string | null;
       };
       fn_json_quantity: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: string | null;
+      };
+      fn_json_sort_rank: {
         Args: {
           input: DatabaseJson | null;
         };

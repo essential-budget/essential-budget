@@ -199,3 +199,11 @@ helpers and durable currency locking. The full local aggregate and corrected
 hosted privilege/identity validation pass. R3/R5/X2 gain scoped evidence while
 financial commands, history, adapters and recovery retain their pending owners.
 D130/D131 preserve corrected failures. No product row becomes Passed.
+
+The [02.3 continuation](evidence/02.3-database-invariants.md#receipt-occurrence-and-exact-decimal-continuation)
+adds receipt-cycle, occurrence/source-pair and exact decimal storage/input evidence.
+The corrected 121-case database/full foundation gate and final hosted installation/
+privilege/identity proof pass, with all disposable resources independently absent.
+R3/R5/X2 remain In progress; complete snapshots, authorized financial commands,
+adapters, imports and recovery remain required. D132–D136 preserve the failed
+attempts and corrections. No product row becomes Passed.

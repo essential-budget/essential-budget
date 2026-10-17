@@ -426,3 +426,13 @@ classification now covers 234 files. The hosted identity probe adds effective
 grant, column-access, RLS and manifest readback on an isolated real project.
 The [checkpoint evidence](../plans/migration/evidence/02.3-database-invariants.md)
 records the full aggregate, failed race diagnostic, corrected proof and cleanup.
+
+The next 02.3 increment adds effectful migrations `0019`–`0021`, two database test
+files and shared nonproduction browser-server constants. Classification covers
+240 files; pure TypeScript scope remains 31 files at per-file 100% across all four
+metrics. Quantity/rank SQL helpers reuse the canonical decimal contract, with
+real persistence tests using `generateSortValues`. Browser fixtures use dedicated
+loopback ports with strict startup and no existing-server reuse. No dependency or
+product UI flow is added. The latest full aggregate has 121 database cases;
+[continuation evidence](../plans/migration/evidence/02.3-database-invariants.md#receipt-occurrence-and-exact-decimal-continuation)
+records failed attempts, corrections and final hosted cleanup.

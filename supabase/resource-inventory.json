@@ -294,6 +294,26 @@
       "name": "eb_private.fn_guard_flow_structure",
       "test": "scripts/tests/transfer-invariants.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_receipt_links",
+      "test": "scripts/tests/receipt-links.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_history_identity",
+      "test": "scripts/tests/occurrence-membership.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_decimal",
+      "test": "scripts/tests/financial-input.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_sort_rank",
+      "test": "scripts/tests/financial-input.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

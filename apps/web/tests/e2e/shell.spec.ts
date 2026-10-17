@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
-for (const [runtime, port] of [
-  ["web", 4173],
-  ["desktop", 4174],
+import { browserTestOrigins } from "./servers.js";
+for (const [runtime, origin] of [
+  ["web", browserTestOrigins.web],
+  ["desktop", browserTestOrigins.desktop],
 ] as const) {
   test(`built ${runtime} shell uses the shared UI without external requests`, async ({
     page,
@@ -16,7 +17,7 @@ for (const [runtime, port] of [
     });
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.name));
-    await page.goto(`http://127.0.0.1:${port}`);
+    await page.goto(origin);
     await expect(
       page.getByRole("heading", { name: "Essential Budget", level: 1 }),
     ).toBeVisible();
