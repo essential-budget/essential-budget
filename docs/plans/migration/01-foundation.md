@@ -1,6 +1,6 @@
 # Phase 01: Foundation and behavioral contracts
 
-Status: In progress. Slices 01.1–01.4 are complete. Slice 01.5 has passing implementation checks; the final clean-clone phase gate is next. Phase 00's initial harness/platform prerequisites are established. Deferred keep-alive observations do not block this phase.
+Status: Complete for the local foundation gate on 2026-10-17. Slices 01.1–01.5 and a clean-clone full aggregate pass. Product acceptance, remote CI and later feature/platform gates remain pending. Phase 00's deferred keep-alive observations retain their later owner.
 
 Decisions: L6-L7, L9, L16, L21-L22, L24, L29-L30, L33, L36, L40, L43, L46. Evidence: G1-G8; R5, R16-R20, R26, R28, R32, R36-R38; X7.
 
@@ -50,7 +50,7 @@ Preserve Ionic/SASS and `StandardModalLayout`, keyboard/accessibility convention
 
 ### 01.5 Repository hygiene from the first commit
 
-Implementation verified 2026-10-17; final clean-clone phase gate pending. See [executed evidence](evidence/01.5-repository-hygiene.md) and the [hygiene/license contract](../../contracts/repository-hygiene.md). The full local aggregate passes 320 unit cases, all 28 pure TypeScript files at per-file 100%, existing component/integration/browser/native scopes, sixteen hygiene/license rejection controls and cache controls. The inventory covers all 1,219 locked package versions. Final native notices and historical metadata remain publication work.
+Completed 2026-10-17; the clean-clone full phase gate passes at `bce757a`. See [executed evidence](evidence/01.5-repository-hygiene.md) and the [hygiene/license contract](../../contracts/repository-hygiene.md). The full local aggregate passes 320 unit cases, all 28 pure TypeScript files at per-file 100%, existing component/integration/browser/native scopes, sixteen hygiene/license rejection controls and cache controls. The inventory covers all 1,219 locked package versions. Final native notices and historical metadata remain publication work.
 
 Create a precise retired-feature/branding scanner, a privacy/secret check, and third-party license inventory. Scope exceptions to necessary legal notices or external protocol identifiers; do not blanket-ban ordinary words used by supported technologies. Verify clean package identities and public-safe synthetic fixtures.
 

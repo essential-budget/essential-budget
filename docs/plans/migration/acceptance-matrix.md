@@ -176,4 +176,6 @@ binary receipts, all 1,219 locked license declarations and sixteen rejection
 controls. R19 is In progress; final native payloads, notices and D091 historical
 metadata remain publication obligations. The local aggregate passes 320 unit
 cases, 28 pure TypeScript files at per-file 100% and unchanged native/component/
-integration/browser scopes. The clean-clone phase gate is pending.
+integration/browser scopes. The clean-clone phase gate passes at `bce757a`, with all 27 initial tasks
+uncached and all sequential controls passing. Phase 01 is complete for that
+local foundation scope; product acceptance rows retain their later obligations.

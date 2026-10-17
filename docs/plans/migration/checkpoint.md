@@ -6,12 +6,13 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 01, slice 01.5 implementation is verified on `feature/repository-hygiene`.
-The next action is the clean-clone phase gate, then phase 02.1.**
+**Phase 01 is complete for its local foundation gate. Slice 01.5 is committed
+at `bce757a` on `feature/repository-hygiene`, with a passing clean-clone full
+aggregate. The next implementation action is phase 02.1.**
 Localization/UI is committed at `5ae9935`, core utilities at `21c816b`, 01.2
 contracts at `732026e`, workspace/gates at `d43a0a1`, 00.1–00.4 at `2925df3` and
 00.5 capability/deferral work at `6c1904c`. Phase 00 retains its deferrals.
-Phase 01 remains In progress; no product acceptance row is Passed.
+No product acceptance row is Passed; later feature/platform gates remain.
 
 [01.5 evidence](evidence/01.5-repository-hygiene.md) and the
 [hygiene/license contract](../../contracts/repository-hygiene.md) describe source
@@ -111,19 +112,23 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Commit the reviewed 01.5 implementation and evidence. Run the complete
-   foundation aggregate in a clean local clone of that commit, without copied
-   outputs/task caches or hosted accounts. Preserve its frontend version bump.
-2. Record clean-clone results, update phase 01 status and acceptance truthfully,
-   and commit the final phase evidence.
-3. Continue [phase 02.1](02-database-security.md#021-baseline-and-migration-selection).
-   Build the consolidated retained baseline, explicit shared/hosted manifests,
-   safe repeat application, generated types and checksummed migration ledger.
-   D105 requires PostgreSQL 17-compatible UUID generation with only `pg_trgm`
-   shared; do not change the target major or add an unapproved extension.
-4. Continue subsequent slices in dependency order. D091's existing commit
-   metadata decision stays deferred; never rewrite history. Final native license
-   notices and release artifact reviews remain phases 13/14 obligations.
+1. Continue [phase 02.1](02-database-security.md#021-baseline-and-migration-selection)
+   on a conventional implementation branch. Build the consolidated retained
+   baseline, explicit shared/hosted manifests, safe repeat application,
+   catalog-derived types and checksummed migration ledger.
+2. D105 requires PostgreSQL 17-compatible UUID generation with only `pg_trgm`
+   shared. Do not change the target major or add an unapproved extension.
+3. Continue identity/bootstrap, privileges/invariants, files/secrets and search
+   slices before claiming phase 02 acceptance. Actual create/rename/delete
+   mutation smoke must join the local/release gates once its contract exists.
+4. D091's historical metadata decision stays deferred; never rewrite history.
+   Final native notices and release artifact reviews remain phases 13/14 work.
+
+The clean clone starts at `bce757a`, installs frozen dependencies and passes
+all 27 initial tasks uncached plus the full sequential controls. It retains its
+automatic `0.0.12` frontend bump; the primary checkout retains `0.0.11`.
+The clone has no hosted handoff or external remote. Private receipts are in
+`.local/hygiene/`; the exact proof and tool-cache limits are in 01.5 evidence.
 
 No ten-day observation is needed to proceed. D093 restricts later production
 bank integration, not workspace/schema inventory. Use the restored spare
