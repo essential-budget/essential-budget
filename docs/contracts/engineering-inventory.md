@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 268 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 272 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -507,3 +507,17 @@ all four metrics (989/989, 579/579, 270/270, 897/897). No SQL percentage is clai
 Classification covers 268 files; all local foundation gates pass. Expanded
 hosted date verification and independent cleanup pass. Financial commands and
 adapters remain incomplete.
+
+The manual-transaction increment adds pure `transactions.ts`, complete flat
+entities and coherent grouped mutation-result validation. The first unit gate
+passes 351 cases, all 38 pure files individually at 100% statements/branches/
+functions/lines (1,012/1,012, 591/591, 280/280, 918/918). Classification covers
+272 files. Catalog types are regenerated; static type/lint/source checks pass.
+The first 128-case SQL run fails with two distinct naming defects, retained in
+D149/D150. The corrected broader run passes 130 cases; all 53 expanded manual
+transaction cases then pass. Ten synchronized financial scenarios cover both
+isolation levels. D148 preserves a real category-direction/reversal failure and
+its dependency-guard regression. The full foundation gate passes 320 database
+cases and all remaining checks. Expanded hosted transaction proof and independent
+cleanup pass. No
+dependency or product UI is introduced.

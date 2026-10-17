@@ -1,5 +1,68 @@
 # Resolved defects
 
+## D150: transaction command qualifies a local variable as a table reference
+
+Found 2026-10-17 while isolating the first manual-transaction failure. After
+D149's grouped-helper diagnostic passes, the financial reproduction still
+fails before creation. Its first retry retains only the sanitized database
+error. A second owned diagnostic captures the create stage and SQLSTATE
+`42P01`: missing FROM-clause entry for `fn_transaction_mutate`. The receipt
+lookup incorrectly qualifies a declared local variable through the function
+name. Renaming it to `mutation_request_id`, consistent with the established
+commands, removes the need for that invalid qualification. The corrected 130-case focused run, expanded 53-case transaction run,
+320-case full foundation gate and actual hosted transaction proof pass. This is separate from D149's query-column
+ambiguity; the initial failed run must preserve both causes.
+
+Private evidence under `.local/database-baseline/` includes
+`transaction-category-diagnostic-second.log` and
+`transaction-category-diagnostic-third.log`. The diagnostic databases were
+removed. No category-retyping financial outcome is established by these failed
+attempts.
+
+## D149: grouped change-record SQL has an ambiguous item reference
+
+Found 2026-10-17 in the first manual-transaction database run: 53 cases pass and
+75 fail across transaction, account and category commands. Those commands share
+the new grouped change-record helper. An owned diagnostic calls that helper
+with one valid event and captures SQLSTATE `42702`: `item` could refer to either
+the PL/pgSQL loop variable or a query column. Qualifying the duplicate-check and
+insert source columns removes that ambiguity. The corrected focused/full gates and expanded real hosted proof pass. The original failed run is retained.
+The initial D148 financial diagnostic also fails with only a sanitized error
+and is not a reproduction of its proposed category-direction defect; D150
+records the separately isolated transaction-command cause. Private evidence
+is retained under `.local/database-baseline/` in
+`transaction-database-first.log`, `transaction-batch-diagnostic-first.log` and
+`transaction-category-diagnostic-first.log`. Both diagnostic databases were
+removed.
+
+## D148: category retyping does not inspect occurrence-only category references
+
+Found 2026-10-17 during review of the uncommitted manual-transaction commands.
+The category command refuses retyping categories with children or direct flow
+references, but does not inspect a category used only by an occurrence override.
+The new financial command derives direction from that stored override. Retyping
+such a category between posting and reversal could therefore change the sign
+used for reversal. No authorized occurrence-override writer exists yet; the
+first diagnostics were blocked by the separate D149/D150 failures. After those
+corrections, the complete owned command reproduction starts at balance zero,
+posts 23 as income, retypes the occurrence-only category to expense and deletes
+the transaction. It leaves balance 46 with zero transactions and three committed
+receipts, confirming the incorrect reversal sign. Migration `0030` extends the
+existing serialized category dependency refusal to occurrence override
+references. A create/refused-retype/delete regression must restore the original
+balance. The corrected focused/full gates pass, including that regression.
+Actual hosted posting through the override, refused category retype and reversal
+restore zero; guarded cleanup and the independent absence audit pass. Private
+reproduction: `.local/database-baseline/transaction-category-diagnostic-fourth.log`;
+the database was removed.
+
+Final correction evidence for D148–D150: `transaction-database-corrected.log`,
+`transaction-database-expanded.log`, `transaction-full-gate.log`,
+`transaction-hosted-final.log` and `transaction-hosted-final-audit.json` under
+`.local/database-baseline/`. The independent 23:16:43 UTC audit confirms the
+hosted test target and all twenty-nine previous targets absent. No original
+failed attempt is counted as passing.
+
 ## D147: date-only mappers select a time-zone-sensitive formatter overload
 
 Found 2026-10-17 during authoritative occurrence-date verification. The first

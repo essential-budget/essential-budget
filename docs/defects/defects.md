@@ -12,7 +12,7 @@ was not executed. Private predicate evidence is retained in
 `.local/database-baseline/occurrence-archive-scope-diagnostic.log`; its disposable
 database was removed.
 
-The new implementation has no public occurrence posting command yet. Its
+The new implementation has no occurrence archival command yet. Its
 02.3/06 protocol must scope transaction/history changes by the complete budget,
 schedule and position identity and retain a regression with two same-flow
 schedules at the same position. Preserve this finding rather than migrating
@@ -40,6 +40,13 @@ proof. Flow schedule commands now enforce exact nonnegative safe money before
 storage and pass the complete local gate plus real hosted flow proof.
 Occurrence/receipt writes, adapter mappings and import enforcement remain
 pending; D106 stays open.
+
+Manual-transaction continuation: strict amount/date/origin schemas and SQL
+create/update/delete now validate exact money, final account/group/occurrence
+totals and protected receipt/import links. The 320-case full database gate and
+expanded actual hosted posting/update/reversal/transfer proof pass. Occurrence
+resolution, receipt/import mutation paths and both adapters still require their
+remaining boundary enforcement, so D106 stays open.
 
 ## D098: Stylelint dependency includes an unpatched denial-of-service advisory
 
@@ -87,7 +94,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D148.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D151.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

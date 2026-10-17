@@ -1070,5 +1070,21 @@
   "scripts/tests/occurrence-dates.database.test.ts": {
     "kind": "test",
     "reason": "Real occurrence position/date validation, calendar boundaries and shared projection equivalence"
+  },
+  "packages/core/src/transactions.ts": {
+    "kind": "pure",
+    "reason": "Strict manual transaction commands and complete coherent committed entity results"
+  },
+  "packages/core/tests/transactions.unit.test.ts": {
+    "kind": "test",
+    "reason": "Transaction input, stored entity and cross-entity result trust boundaries"
+  },
+  "supabase/migrations/0030_transaction_commands.sql": {
+    "kind": "effect",
+    "reason": "Authoritative manual transaction writes, exact balance effects and atomic grouped changes"
+  },
+  "scripts/tests/transaction-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Real transaction authorization, financial effects, rollback, identity and concurrency contracts"
   }
 }

@@ -175,6 +175,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0029_occurrence_dates.sql",
       "sha256": "72a94b6fbba4360105c626544cfb32d0d6983e2e7e3c517ec9c614c11af8604f"
+    },
+    {
+      "id": "0030_transaction_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0030_transaction_commands.sql",
+      "sha256": "662507587195a66f378ecd2ccf9de60fb9c074d30f03fb7ab223cb9c7946eb71"
     }
   ]
 }

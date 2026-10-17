@@ -464,6 +464,41 @@
       "name": "eb_private.fn_date_only_text",
       "test": "scripts/tests/occurrence-dates.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_overrides",
+      "test": "scripts/tests/transaction-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_open_occurrence_context",
+      "test": "scripts/tests/transaction-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_transaction_command_input",
+      "test": "scripts/tests/transaction-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_transaction_json",
+      "test": "scripts/tests/transaction-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_apply_occurrence_balance",
+      "test": "scripts/tests/transaction-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_record_budget_entity_changes",
+      "test": "scripts/tests/transaction-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_transaction_mutate",
+      "test": "scripts/tests/transaction-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

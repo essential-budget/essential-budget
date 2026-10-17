@@ -394,7 +394,7 @@ class IdentityProbe(module.Probe):
         assert rows == [{"flows": 1, "schedules": 1, "balance": "0", "retained_transactions": 1, "receipts": 8, "revision": 8}], "Flow rollback, child identity or balance preservation differs"
         self.ledger["flow_mutations"] = "passed"
         self.save()
-        return {"budgetId": budget_id, "accountId": accounts[0], "categoryId": categories["expense"]}
+        return {"budgetId": budget_id, "accountId": accounts[0], "categoryId": categories["expense"], "destinationAccountId": accounts[1], "transferCategoryId": categories["transfer"]}
 
     def calendar_validation(self, token, context):
         date_only = "2011-12-30"
@@ -456,6 +456,88 @@ class IdentityProbe(module.Probe):
         updated = edited["entities"][0]["entity"]
         assert updated["version"] == 2 and len(updated["schedules"]) == 3 and all(child["version"] == 1 and (child["oneTimeDate"] or child["startDate"]) == date_only for child in updated["schedules"]), "Calendar update changed child versions or dates"
         self.ledger["calendar_validation"] = "passed"
+        self.save()
+
+    def validate_transaction_result(self, response):
+        result = subprocess.run(["bun", "--eval", "import {transactionMutationResultSchema} from './packages/core/src/transactions.ts'; transactionMutationResultSchema.parse(await Bun.stdin.json());"],
+            cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
+        assert result.returncode == 0, "Live transaction mutation result contract failed"
+
+    def transaction_mutations(self, token, context):
+        budget_id = context["budgetId"]
+        endpoint = "/rest/v1/rpc/fn_transaction_mutate"
+        status, category = self.runtime("transaction-create-override-category", "POST", "/rest/v1/rpc/fn_category_mutate", {"request": {
+            "command": "category.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "input": {"name": "Synthetic override income", "type": "income"}}}, token)
+        assert status == 200, "Transaction override category failed"
+        self.validate_category_result(category)
+        category_id = category["entities"][0]["entity"]["id"]
+        status, created_flow = self.runtime("transaction-create-flow", "POST", "/rest/v1/rpc/fn_flow_mutate", {"request": {
+            "command": "flow.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id,
+            "input": {"name": "Synthetic transaction flow", "accountId": context["accountId"], "categoryId": context["categoryId"],
+                "schedules": [{"amount": 50, "timing": {"kind": "one-time", "oneTimeDate": "2011-12-30", "startingPosition": 1, "endDate": None}}]}}}, token)
+        assert status == 200, "Transaction flow failed"
+        self.validate_flow_result(created_flow)
+        flow = created_flow["entities"][0]["entity"]
+        schedule_id = flow["schedules"][0]["id"]
+        self.query("transaction-seed-override", "INSERT INTO public.occurrence_changes(budget_id,flow_id,schedule_id,position,patch) VALUES ($1::uuid,$2::uuid,$3::uuid,1,jsonb_build_object('categoryId',$4::text))", [budget_id, flow["id"], schedule_id, category_id])
+        target = {"budgetId": budget_id, "flowId": flow["id"], "scheduleId": schedule_id, "position": 1}
+        create = {**target, "command": "transaction.create", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 1, "input": {"date": "2011-12-30", "amount": 23}}
+        status, created = self.runtime("transaction-post-override-income", "POST", endpoint, {"request": create}, token)
+        assert status == 200, "Manual transaction posting failed"
+        self.validate_transaction_result(created)
+        transaction = next(entry["entity"] for entry in created["entities"] if entry["kind"] == "transaction")
+        account = next(entry["entity"] for entry in created["entities"] if entry["kind"] == "account")
+        assert account["balance"] == 23 and transaction["amount"] == 23 and transaction["date"] == "2011-12-30" and transaction["balanceState"] == "applied", "Stored override financial effect differs"
+        status, replay = self.runtime("transaction-canonical-replay", "POST", endpoint, {"request": {**create, "input": {**create["input"], "amount": 23.0, "description": None}}}, token)
+        assert status == 200 and replay == created, "Manual transaction replay repeated posting"
+        update = {**target, "command": "transaction.update", "requestId": str(uuid.uuid4()), "transactionId": transaction["id"], "expectedVersion": 1, "expectedFlowVersion": 2, "patch": {"amount": 31, "description": None}}
+        status, edited = self.runtime("transaction-update-difference", "POST", endpoint, {"request": update}, token)
+        assert status == 200, "Manual transaction amount update failed"
+        self.validate_transaction_result(edited)
+        assert next(entry["entity"]["balance"] for entry in edited["entities"] if entry["kind"] == "account") == 31 and next(entry["entity"]["version"] for entry in edited["entities"] if entry["kind"] == "transaction") == 2, "Manual transaction update reapplied its full amount"
+        started = time.monotonic()
+        status, denial = self.runtime("transaction-stale-version", "POST", endpoint, {"request": {**update, "requestId": str(uuid.uuid4())}}, token)
+        assert status == 400 and denial.get("code") == "P0001" and denial.get("message") == "EB_VERSION_CONFLICT", "Transaction conflict was not permanent"
+        self.record("transaction-conflict-response-ms", round((time.monotonic() - started) * 1000))
+        status, denial = self.runtime("transaction-override-retype-denied", "POST", "/rest/v1/rpc/fn_category_mutate", {"request": {
+            "command": "category.update", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "categoryId": category_id, "expectedVersion": 1, "patch": {"type": "expense"}}}, token)
+        assert status == 409 and denial.get("message") == "EB_DEPENDENCY_CONFLICT", "Occurrence-only category changed reversal direction"
+        for label, patch, message in [("transaction-fractional-money", {"amount": 0.5}, "EB_FRACTIONAL_MINOR_UNITS"), ("transaction-forged-origin", {"source": "receipt"}, "EB_INVALID_INPUT")]:
+            status, denial = self.runtime(label, "POST", endpoint, {"request": {**create, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 3, "input": {**create["input"], **patch}}}, token)
+            assert status == 400 and denial.get("message") == message, "Transaction untrusted input denial differs"
+        receipt_id, protected_id = str(uuid.uuid4()), str(uuid.uuid4())
+        self.query("transaction-seed-protected-receipt", "WITH receipt AS (INSERT INTO public.receipts(id,budget_id,currency) VALUES ($1::uuid,$2::uuid,'BHD') RETURNING id) INSERT INTO public.transactions(id,budget_id,flow_id,schedule_id,live_schedule_id,position,date,amount,source,receipt_id,balance_state) SELECT $3::uuid,$2::uuid,$4::uuid,$5::uuid,$5::uuid,1,DATE '2011-12-30',2,'receipt',receipt.id,'deferred' FROM receipt", [receipt_id, budget_id, protected_id, flow["id"], schedule_id])
+        status, denial = self.runtime("transaction-receipt-edit-denied", "POST", endpoint, {"request": {**update, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 3, "transactionId": protected_id}}, token)
+        assert status == 403 and denial.get("message") == "EB_TRANSACTION_PROTECTED", "Receipt row accepted an ordinary manual edit"
+        status, _ = self.runtime("transaction-direct-write-denied", "PATCH", "/rest/v1/transactions?id=eq." + transaction["id"], {"amount": 0}, token)
+        assert status == 403, "Direct transaction write was allowed"
+        status, _ = self.runtime("transaction-service-write-denied", "POST", endpoint, {"request": create}, privileged=True)
+        assert status == 403, "Service credential executed a transaction command"
+        remove = {**target, "command": "transaction.delete", "requestId": str(uuid.uuid4()), "transactionId": transaction["id"], "expectedVersion": 2, "expectedFlowVersion": 3}
+        status, removed = self.runtime("transaction-reverse-manual", "POST", endpoint, {"request": remove}, token)
+        assert status == 200, "Manual transaction reversal failed"
+        self.validate_transaction_result(removed)
+        assert removed["deleted"] == [{"kind": "transaction", "id": transaction["id"], "version": 3}] and next(entry["entity"]["balance"] for entry in removed["entities"] if entry["kind"] == "account") == 0, "Manual reversal did not restore balance and tombstone"
+        status, replay = self.runtime("transaction-delete-replay", "POST", endpoint, {"request": remove}, token)
+        assert status == 200 and replay == removed, "Manual reversal replay changed its receipt"
+        rows = self.query("transaction-final-commit", "SELECT (SELECT balance::text FROM public.accounts WHERE budget_id=$1::uuid AND id=$2::uuid) AS balance, (SELECT count(*)::integer FROM public.transactions WHERE budget_id=$1::uuid AND schedule_id=$3::uuid AND id=$4::uuid AND source='receipt' AND balance_state='deferred' AND amount=2) AS protected_rows, (SELECT count(*)::integer FROM public.mutation_receipts WHERE scope_kind='budget' AND scope_id=$1::uuid AND command LIKE 'transaction.%') AS receipts, (SELECT count(*)::integer FROM public.scope_changes WHERE scope_kind='budget' AND scope_id=$1::uuid AND request_id IN ($5::uuid,$6::uuid,$7::uuid)) AS changes, (SELECT version FROM public.flows WHERE budget_id=$1::uuid AND id=$8::uuid) AS flow_version", [budget_id, context["accountId"], schedule_id, protected_id, create["requestId"], update["requestId"], remove["requestId"], flow["id"]], True)
+        assert rows == [{"balance": "0", "protected_rows": 1, "receipts": 3, "changes": 9, "flow_version": 4}], "Transaction atomic readback differs"
+        status, transfer_flow = self.runtime("transaction-create-transfer-flow", "POST", "/rest/v1/rpc/fn_flow_mutate", {"request": {
+            "command": "flow.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "input": {"name": "Synthetic transaction transfer", "accountId": context["accountId"], "categoryId": context["transferCategoryId"], "transferToAccountId": context["destinationAccountId"], "schedules": [{"amount": 7, "timing": {"kind": "one-time", "oneTimeDate": "2024-02-29", "startingPosition": 1, "endDate": None}}]}}}, token)
+        assert status == 200, "Transaction transfer flow failed"
+        self.validate_flow_result(transfer_flow)
+        transfer_flow = transfer_flow["entities"][0]["entity"]
+        transfer_target = {"budgetId": budget_id, "flowId": transfer_flow["id"], "scheduleId": transfer_flow["schedules"][0]["id"], "position": 1}
+        status, posted = self.runtime("transaction-post-transfer", "POST", endpoint, {"request": {**transfer_target, "command": "transaction.create", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 1, "input": {"date": "2024-02-29", "amount": 7}}}, token)
+        assert status == 200, "Transfer transaction failed"
+        self.validate_transaction_result(posted)
+        assert {entry["entity"]["id"]: entry["entity"]["balance"] for entry in posted["entities"] if entry["kind"] == "account"} == {context["accountId"]: -7, context["destinationAccountId"]: 7}, "Transfer did not post both exact sides"
+        transfer_transaction = next(entry["entity"] for entry in posted["entities"] if entry["kind"] == "transaction")
+        status, reversed_result = self.runtime("transaction-reverse-transfer", "POST", endpoint, {"request": {**transfer_target, "command": "transaction.delete", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 2, "transactionId": transfer_transaction["id"], "expectedVersion": 1}}, token)
+        assert status == 200, "Transfer reversal failed"
+        self.validate_transaction_result(reversed_result)
+        assert len([entry for entry in reversed_result["entities"] if entry["kind"] == "account"]) == 2 and all(entry["entity"]["balance"] == 0 for entry in reversed_result["entities"] if entry["kind"] == "account"), "Transfer reversal did not restore both accounts"
+        self.ledger["transaction_mutations"] = "passed"
         self.save()
 
     def scenarios(self):
@@ -544,6 +626,7 @@ class IdentityProbe(module.Probe):
         self.category_mutations(token, editor_id, editor_token)
         flow_context = self.flow_mutations(token, editor_id, editor_token)
         self.calendar_validation(token, flow_context)
+        self.transaction_mutations(token, flow_context)
         status, _ = self.runtime("identity-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "Sign-out failed"
         status, denial = self.runtime("identity-signed-out-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)

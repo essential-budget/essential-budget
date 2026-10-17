@@ -21,7 +21,8 @@ execution. It explicitly handles PUBLIC and known role grants at both global and
 schema default levels. Local initialize/bootstrap, authenticated hosted bootstrap and service-role
 first-owner provisioning are regranted. Migration `0025` adds the narrow budget
 metadata command described below; `0026` through `0028` add account, category and flow
-commands. Financial posting, jobs and file operations
+commands. Migration `0030` adds the scoped manual financial commands below.
+Jobs and file operations
 still have no client entry point. The service
 role is not a general financial-data API.
 
@@ -405,3 +406,60 @@ remain null; instant fields still format UTC milliseconds. D147 records the
 implicit time-zone conversion and its regression. Application principals cannot
 execute any of the three new helpers. Financial commands must derive dates using
 this lookup and retain the full budget/schedule/position identity required by D146.
+
+## Authorized manual transactions
+
+Migration `0030_transaction_commands` adds current-owner/editor manual
+create/update/delete. The current identity/membership and recovery checks,
+budget guard, root flow lock and expected flow version protect the whole
+financial operation. Update/delete additionally check transaction version and
+full budget/flow/schedule/position ownership. Service, anonymous, view,
+unapproved and unrelated callers cannot post; instance administration does not
+bypass budget permission. Local writes still require the pending recovery
+prerequisite. All direct table and private-helper access remains denied.
+
+The occurrence context comes from its stored schedule and explicit overrides.
+Authoritative lookup proves the stable position exists. Stored account,
+category and nullable transfer overrides determine direction, with same-budget
+references and distinct transfer accounts required. History or a resolved/
+deleted position closes ordinary manual editing. Category retyping now also
+refuses occurrence-only category references: D148 demonstrates why changing the
+direction before reversal corrupts the balance. A coherent retyping/override
+reposting protocol remains pending.
+
+Manual creation posts its magnitude immediately: income credits, expense
+debits, transfer debits the source and credits the destination. Updates apply
+only the difference; deletion reverses that row's exact magnitude. Amounts and
+all resulting account, checking, savings, grand and active-occurrence totals
+must remain safe integers. Exact numeric intermediates avoid row-order overflow;
+transfer totals are checked after both account changes. A zero difference does
+not change account versions or attribution. Changed accounts record the live
+actor, timestamp and version. Payment date and metadata never supply a balance
+delta. Posting does not automatically resolve an occurrence.
+
+Only applied manual rows without receipt/history/import links and with their
+live schedule intact accept ordinary edit/delete. Reverse posting/source links
+are checked too, so changing a source label alone cannot bypass protection.
+Receipt, deferred/inert, imported, detached and archived operations retain their
+explicit later protocols. Source identities and unrelated transactions are not
+deleted as incidental cleanup. Matching content is not a deduplication key;
+separate legitimate identical payments remain separate.
+
+The existing one-entity change helper delegates to a private grouped helper.
+One successful command advances one budget revision and creates ordered,
+identifier-only flow/transaction/changed-account records plus one durable
+delivery intent. Deletion includes a versioned transaction tombstone. The
+complete committed response and canonical input hash are retained in the shared
+actor/request namespace. Replay checks current writer permission, returns the
+same receipt and does not repeat effects; changed input rejects. Permanent
+expected-version conflicts use `P0001`/`EB_VERSION_CONFLICT`. Any authorization,
+input, dependency, aggregate, version/revision or outer-transaction failure rolls
+back balances, rows, receipts and change records together.
+
+The focused SQL suite covers full principal and reference boundaries, income/
+expense/transfer direction, overrides, nullable fields, dates, exact limits,
+partial updates, zero changes, stable identities, grouped events, replay,
+protected links and complete rollback. Ten synchronized scenarios cover retries,
+competing writes, revocation, cross-flow account overflow and absolute balance
+adjustment under Read Committed and Repeatable Read. Deadlocks do not count as
+success. No SQL coverage percentage or adapter/product acceptance is claimed.

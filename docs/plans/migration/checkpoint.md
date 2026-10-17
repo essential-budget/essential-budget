@@ -6,6 +6,29 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified manual-transaction continuation after `2ed4227`:** migration `0030`
+and shared command/entity/result schemas implement scoped create/update/delete,
+authoritative stored occurrence context, exact balance deltas, versions and
+one-revision grouped changes. Static/catalog checks pass. All 351 unit cases
+and 38 pure files at 100% across four metrics pass. The corrected broader SQL
+run passes 130 cases; all 53 expanded transaction cases pass, including ten
+synchronized scenarios. D148 preserves the reproduced category-retyping sign
+corruption and correction; D149/D150 preserve both initial SQL naming failures.
+The full foundation gate passes all 320 database cases and every remaining
+required check. The frozen 357-input digest is
+`9718438cb7e990ecde3265ac9ce3034cab01be560493b8e01c9172a8540d6460`.
+Expanded real hosted transaction proof and independent cleanup pass. Conflicts
+return 400/`P0001` in 502 ms; manual and transfer reversals restore the exact
+balances, and protected receipt edits/retyping refuse. The 23:16:43 UTC audit
+confirms all thirty historical targets absent and the original project healthy.
+D148–D150 are resolved; no owned fixture/controller remains. Continue occurrence
+overrides/resolution with D146 archival regression coverage. See [transaction
+evidence](evidence/02.3-database-invariants.md#authorized-manual-transactions-and-grouped-financial-commits).
+Inventory: 28 shared plus two hosted migrations, 71 tables, 65 routines and
+52 callable signatures; 272 classified sources. Automatic frontend `0.0.29`
+is retained. Occurrence override writes, archival,
+reposting, bulk/collection operations and adapters remain pending.
+
 **Verified occurrence-date continuation after `469773d`:** migration
 `0029` extracts shared SQL timing normalization and adds private authoritative
 position-to-date lookup. The resolver preserves first-active-period anchoring,
@@ -21,8 +44,7 @@ Inventory: 27 shared plus two hosted migrations, 71 tables, 58 routines and
 Expanded hosted calendar proof passes against the frozen inputs. The independent
 22:49:07 UTC audit confirms all twenty-nine historical targets absent and the
 original project healthy. D147 is resolved; no owned fixture/controller remains.
-Continue full-identity financial commands and D146 regression coverage. The
-ignored transaction contract draft has not been installed or verified. No
+Continue full-identity financial commands and D146 regression coverage. That historical checkpoint predates the active transaction work above. No
 product acceptance row passes. See [occurrence-date evidence](evidence/02.3-database-invariants.md#authoritative-occurrence-dates-and-skipped-zone-correction).
 
 **Verified flow continuation after `d034725`:** migration `0028` adds authorized

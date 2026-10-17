@@ -55,6 +55,18 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_apply_occurrence_balance: {
+        Args: {
+          target_budget: string | null;
+          source_account: string | null;
+          destination: string | null;
+          direction: string | null;
+          magnitude_delta: string | null;
+          actor: string | null;
+          written_at: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_assert_identity_removal: {
         Args: {
           target_user_id: string | null;
@@ -204,6 +216,21 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string | null;
       };
+      fn_occurrence_overrides: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_open_occurrence_context: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          target_schedule: string | null;
+          target_position: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_record_budget_change: {
         Args: {
           target_budget_id: string | null;
@@ -221,6 +248,14 @@ export type Database = {
           entity_id: string | null;
           entity_version: string | null;
           operation: string | null;
+          request_id: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_record_budget_entity_changes: {
+        Args: {
+          target_budget: string | null;
+          changes: DatabaseJson | null;
           request_id: string | null;
         };
         Returns: string | null;
@@ -260,6 +295,19 @@ export type Database = {
       fn_schedule_timing_input: {
         Args: {
           input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_transaction_command_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_transaction_json: {
+        Args: {
+          target_budget: string | null;
+          target_transaction: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -1235,6 +1283,12 @@ export type Database = {
       };
       fn_session_bootstrap: {
         Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
+      fn_transaction_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
         Returns: DatabaseJson | null;
       };
       fn_uuid_v7: {

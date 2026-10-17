@@ -257,3 +257,13 @@ gate pass. Expanded hosted calendar verification and independent cleanup pass.
 Financial commands, D146's full-identity archival regression and all
 remaining adapter/product requirements retain their owners. No product row
 becomes Passed.
+
+The [manual-transaction continuation](evidence/02.3-database-invariants.md#authorized-manual-transactions-and-grouped-financial-commits)
+adds scoped R3/R4/R5/G2/G7/G8 evidence for authoritative manual posting,
+exact deltas and aggregates, protected source/receipt links, grouped changes,
+current access and reversal. All 320 database cases and the full foundation
+gate pass, including ten new synchronized financial scenarios. Expanded real
+hosted transaction validation and independent cleanup pass. D148–D150
+preserve the reproduced sign error and both initial SQL failures. Occurrence
+resolution, D146 archival coverage, feature reads/adapters and all remaining
+product obligations retain their owners. No product row becomes Passed.

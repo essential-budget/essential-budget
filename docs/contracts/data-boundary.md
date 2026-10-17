@@ -1,6 +1,6 @@
 # Database and platform data boundary
 
-Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
+Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
 
 ## One mapping
 
@@ -213,6 +213,34 @@ instant conversion, preserving valid ISO dates even when the session zone
 skipped that calendar date. Native date equality, nullable fields and unchanged
 used-schedule updates are verified under Pacific/Apia; UTC timestamps remain
 separate from these calendar values.
+
+## Implemented manual transaction command contract
+
+`packages/core/src/transactions.ts` exports strict inferred manual command,
+complete stored entity and committed-result schemas through the platform
+boundary. `public.fn_transaction_mutate(request)` accepts create/update/delete.
+Every command requires request ID, budget, flow, schedule, stable position and
+`expectedFlowVersion`. Create takes an explicit date, nonnegative safe amount
+and optional nullable description. Update/delete also require transaction ID
+and `expectedVersion`; update accepts a nonempty amount/date/description patch.
+Origins, posting state, receipt/import/history links, actor, derived amounts and
+balance deltas are server-owned. Omission preserves metadata; null clears a
+nullable description. Empty text remains distinct from null.
+
+The full transaction has IDs, nullable live flow ID, stable schedule/position,
+date, nonnegative amount, description, source, nullable source identity/receipt/
+history IDs, posting state, UTC millisecond times and version. Its date uses the
+explicit calendar formatter. A result includes one complete flow, one complete
+transaction or one versioned transaction tombstone, and up to two changed
+accounts. Unchanged accounts are omitted. Returned identities are unique and
+share the flow budget; an upserted transaction belongs to a returned schedule.
+One positive scope revision and request ID identify the whole committed result.
+
+The [manual financial invariant contract](database-invariants.md#authorized-manual-transactions)
+defines current permission, authoritative context, exact deltas and totals,
+protected rows, replay and rollback. This scoped API handles open occurrences;
+resolved history, receipt/import editing, occurrence override writes, atomic
+collection editing, bulk operations, adapters and feature reads remain pending.
 
 ## Mapper and consumer verification
 
