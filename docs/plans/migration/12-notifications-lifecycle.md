@@ -38,6 +38,8 @@ Group-project deletion is a separate authorized owner action requiring typed gro
 
 Implement bounded receipt maintenance, staging cleanup, orphan-file reconciliation, storage-deletion work, notification cleanup, and retained annual tasks using the already-proven runner. Pause/resume and missed-local-schedule behavior must be explicit. Avoid unbounded table scans or jobs that repeatedly exceed runtime limits.
 
+Retained UI follow-up from 01.4: T0545 requires scoped notification navigation and unsubscribe behavior after session disposal; T0634 retains entity-list surface and separator checks. Use shared navigation, localization and theme boundaries rather than reintroducing global request emitters.
+
 ## Gate
 
 Translated notification tests, current-access checks, email-disabled flows, secret redaction, owner/account deletion races, storage lifecycle, and local erase/uninstall distinctions pass. Run end-to-end user-facing scenarios with synthetic data and verify docs match exact labels.

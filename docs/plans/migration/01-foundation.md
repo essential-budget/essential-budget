@@ -1,6 +1,6 @@
 # Phase 01: Foundation and behavioral contracts
 
-Status: In progress. Slices 01.1–01.3 are complete with local workspace/gates, effective-schema/inventories and verified core utilities; 01.4 is next. Phase 00's initial harness/platform prerequisites are established. Deferred keep-alive observations do not block this phase.
+Status: In progress. Slices 01.1–01.4 are complete with workspace/gates, effective-schema/inventories, core utilities and verified localization/UI foundations; 01.5 is next. Phase 00's initial harness/platform prerequisites are established. Deferred keep-alive observations do not block this phase.
 
 Decisions: L6-L7, L9, L16, L21-L22, L24, L29-L30, L33, L36, L40, L43, L46. Evidence: G1-G8; R5, R16-R20, R26, R28, R32, R36-R38; X7.
 
@@ -41,6 +41,8 @@ Property-test every runtime-supported currency code and targeted zero/two/three-
 Review SOLID boundaries and adapter substitutability. Make time, randomness, identifiers, locale, and configuration explicit inputs to pure decisions; inject effect capabilities at orchestration boundaries. Apply the coverage gate to these actual utilities and meaningful edge-case assertions. Record their public exports in G8, and migrate all retained consumers to the shared implementation.
 
 ### 01.4 Localization and UI foundation
+
+Completed 2026-10-17. See [executed evidence and limits](evidence/01.4-localization-ui.md), [implemented contract](../../contracts/localization-ui.md) and [terminology](../../contracts/terminology.md). The final local aggregate passes 312 unit cases, per-file 100% coverage for all 26 pure TypeScript files, 13 component, 20 integration and 12 browser cases, native checks, eleven rejection controls and cache controls. D113–D115 are resolved. Financial date-picker/list/multi-header and scoped navigation consumers retain explicit future owners; the current shell is not full feature/device evidence.
 
 Set up i18next/react-i18next with typed English keys, complete Spanish common/error catalogs, interpolation/plural parity, lazy feature namespaces, and a fixed terminology glossary. Add literal-string checks covering JSX and user-facing props, pseudo-locales, RTL screenshot support, and development-only missing-key logging.
 

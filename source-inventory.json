@@ -618,5 +618,93 @@
   "packages/core/tests/identity.unit.test.ts": {
     "kind": "test",
     "reason": "Synthetic unit and seeded property assertions for shared domain contracts."
+  },
+  "apps/web/src/LocaleProvider.tsx": {
+    "kind": "component",
+    "reason": "React and Ionic lifecycle orchestration; component and real browser assertions."
+  },
+  "apps/web/src/PreferencesPage.tsx": {
+    "kind": "component",
+    "reason": "React and Ionic lifecycle orchestration; component and real browser assertions."
+  },
+  "apps/web/src/StandardModalLayout.tsx": {
+    "kind": "component",
+    "reason": "React and Ionic lifecycle orchestration; component and real browser assertions."
+  },
+  "apps/web/src/i18next.d.ts": {
+    "kind": "wiring",
+    "reason": "Type-only augmentation or package public re-export with no runtime policy."
+  },
+  "apps/web/src/localization.ts": {
+    "kind": "effect",
+    "reason": "Session, storage or navigation effect boundary with injected capabilities."
+  },
+  "apps/web/src/useNavigation.ts": {
+    "kind": "effect",
+    "reason": "Session, storage or navigation effect boundary with injected capabilities."
+  },
+  "packages/core/src/catalogs.ts": {
+    "kind": "pure",
+    "reason": "Portable explicit-input localization policy and catalogs; unit-only per-file coverage."
+  },
+  "packages/core/src/localization.ts": {
+    "kind": "pure",
+    "reason": "Portable explicit-input localization policy and catalogs; unit-only per-file coverage."
+  },
+  "packages/core/src/settings-catalog.ts": {
+    "kind": "pure",
+    "reason": "Portable explicit-input localization policy and catalogs; unit-only per-file coverage."
+  },
+  "packages/core/tests/localization.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic behavioral assertions for localization, persistence and UI lifecycle."
+  },
+  "packages/platform/src/preferences.ts": {
+    "kind": "effect",
+    "reason": "Session, storage or navigation effect boundary with injected capabilities."
+  },
+  "packages/platform/src/settings-catalog.ts": {
+    "kind": "wiring",
+    "reason": "Type-only augmentation or package public re-export with no runtime policy."
+  },
+  "packages/platform/tests/preferences.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic behavioral assertions for localization, persistence and UI lifecycle."
+  },
+  "apps/web/tests/e2e/preferences.spec.ts": {
+    "kind": "test",
+    "reason": "Synthetic behavioral assertions for localization, persistence and UI lifecycle."
+  },
+  "apps/web/tests/localization.component.test.tsx": {
+    "kind": "test",
+    "reason": "Synthetic behavioral assertions for localization, persistence and UI lifecycle."
+  },
+  "apps/web/tests/modal-harness.tsx": {
+    "kind": "test",
+    "reason": "Synthetic behavioral assertions for localization, persistence and UI lifecycle."
+  },
+  "packages/platform/vitest.integration.config.ts": {
+    "kind": "wiring",
+    "reason": "Type declarations or test-runner configuration; no domain policy."
+  },
+  "scripts/check-localization.ts": {
+    "kind": "effect",
+    "reason": "Filesystem and UI syntax enforcement with separately tested pure policy."
+  },
+  "scripts/policy/ui-strings.ts": {
+    "kind": "pure",
+    "reason": "Portable explicit-input localization policy; unit-only per-file coverage."
+  },
+  "scripts/tests/ui-strings.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic behavioral assertions for localization, persistence and UI lifecycle."
+  },
+  "apps/web/src/domain-labels.ts": {
+    "kind": "pure",
+    "reason": "Explicit translator/language/locale bindings for schedule and planner facts; unit-only per-file coverage."
+  },
+  "apps/web/tests/domain-labels.unit.test.ts": {
+    "kind": "test",
+    "reason": "English and Spanish assertions for date-only schedule and planner translation bindings."
   }
 }

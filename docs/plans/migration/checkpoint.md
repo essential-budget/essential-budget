@@ -6,35 +6,47 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 01, slice 01.3 is complete on `feature/core-utilities`.
-The next implementation task is slice 01.4, localization and UI foundation.**
-The completed 01.2 contracts are committed at `732026e`, workspace/gates at
-`d43a0a1`, slices 00.1–00.4 at `2925df3` and 00.5 capability work/observation
-deferral at `6c1904c`. Phase 00 retains its explicitly deferred scopes.
+**Phase 01, slice 01.4 is complete on `feature/localization-ui-foundation`.
+The next implementation task is slice 01.5, repository hygiene.**
+Core utilities are committed at `21c816b`, 01.2 contracts at `732026e`,
+workspace/gates at `d43a0a1`, 00.1–00.4 at `2925df3` and 00.5 capability work/
+observation deferral at `6c1904c`. Phase 00 retains its explicit deferrals.
 Phase 01 remains In progress; no product acceptance row is Passed.
 
-[01.3 evidence](evidence/01.3-core-utilities.md) records the tested implementation
-input digest, commands, failed lint attempt, actual results and limitations.
-The [core contract](../../contracts/core-utilities.md) defines the implemented
-exports and adaptations. Current evidence:
+[01.4 evidence](evidence/01.4-localization-ui.md) records the tested source digest,
+commands, failed attempts, review, actual results and limits. The
+[localization/UI contract](../../contracts/localization-ui.md),
+[terminology](../../contracts/terminology.md) and
+[preferences guide](../../user-documentation/preferences.md) describe current behavior.
 
-- Nine new pure core modules: inferred primitives, exact money/ranks, explicit
-  calendar/instant conversions, schedules, occurrence amounts/projections,
-  running balances/planner headers and canonical versioned hashing.
-- All 162 runtime currencies pass seeded exact/formatted round trips; safe
-  bounds and fractional/aggregate overflow are enforced. D106 remains open
-  for SQL/adapter/import enforcement. D110–D112 record corrected schedule,
-  identity-exclusion and duplicate-export findings.
-- `bun run verify:foundation` passes: 262 unit cases; all 21 pure TypeScript
-  files at per-file 100% statements/branches/functions/lines; native LLVM gate
-  and four rejection controls; 19 integration cases; two component and two
-  built Chromium shell cases; macOS native formatting/Clippy/offline build.
-- Nine foundation rejection controls and cold/warm/restored/source/configuration
-  cache checks pass. Four process zones each pass 44 calendar/schedule/occurrence
-  cases. Frozen dependency installation passes. Classified source count: 155.
-- Frontend version is `0.0.3`; preserve the automatic bump. D098 audit and D100
-  bundle warnings remain. Real mutation smoke intentionally fails pending
-  phases 02/04; remote CI, full adapters and feature/device evidence remain pending.
+- Typed English/Spanish common/error catalogs and lazy feature resources;
+  interpolation/plural parity, development-only missing-key diagnostics,
+  expanded/RTL previews, and AST/typed-key rejection controls.
+- Preferences scoped to instance/user; one localization instance per session;
+  language separate from formatting; explicit device timezone context;
+  rollback, stale-response disposal, bounded namespace retry and appearance.
+- Shared StandardModalLayout and Ionic navigation; real named-dialog/focus,
+  discard, timeout/unmount, navigation, safe-area, enlarged-text, reduced-motion
+  and device-theme regressions. D113–D115 preserve corrected accessibility and
+  control-overflow findings. Presentation-synchronized screenshots reviewed.
+- Final `bun run verify:foundation`: 312 unit cases, all 26 pure TypeScript
+  files at per-file 100% statements/branches/functions/lines, separate Rust LLVM
+  gate/four controls, 20 integration, 13 component and 12 browser cases;
+  macOS native formatting/Clippy/offline build; eleven foundation rejection
+  controls and cold/warm/restored/source/configuration cache checks.
+- Classified source count: 177. Frontend version: `0.0.10`; preserve automatic
+  bumps. Frozen installation passes. D098 audit failure and D100 bundle warning
+  remain. Mutation smoke still awaits real database/platform contracts in 02/04.
+- R32 is In progress. Actual financial date-picker/list/multi-header, scoped
+  navigation/workflow dismissal and feature localization scenarios retain
+  explicit owners in the regression ledger and 04/06/10/12 plans. The shell is
+  not full feature, packaged desktop, physical-device or remote-CI acceptance.
+
+[01.3 evidence](evidence/01.3-core-utilities.md) preserves nine pure core modules,
+262 unit cases, all 21 then-current pure TypeScript files at per-file 100%,
+all 162 runtime currencies and four process zones. D106 remains open for
+SQL/adapter/import enforcement; D110–D112 preserve corrected schedule, identity
+and duplicate-export findings. The new foundation gate retains those cases.
 
 [01.2 evidence](evidence/01.2-behavior-schema.md) records the inspected input,
 failed attempts, scoped results and private receipt locations. G1–G3/G6–G8 now
@@ -109,30 +121,24 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-Continue with [phase 01, slice 01.4](01-foundation.md#014-localization-and-ui-foundation):
+Continue with [phase 01, slice 01.5](01-foundation.md#015-repository-hygiene-from-the-first-commit):
 
-1. Read the standards, core utility contract and G8. Inspect only relevant
-   approved reference implementation/test code read-only as needed. Do not
-   copy reference documentation, history or private identifiers.
-2. Add the approved i18next/react-i18next stack with typed English keys,
-   complete Spanish common/error catalogs, interpolation/plural parity, lazy
-   feature namespaces and a fixed terminology glossary. Bind core error,
-   schedule and planner-label facts to translations.
-3. Establish literal-string checks for JSX/user-facing props, pseudo-locales,
-   RTL screenshot support and development-only missing-key logging. Keep
-   interface language separate from explicit number/date locale and timezone;
-   initialize language once per user session.
-4. Preserve Ionic/React/SASS, implement StandardModalLayout and shared
-   navigation/accessibility conventions, and test keyboard/focus/lifecycle
-   behavior with the actual shared shell. Keep observer mounting and animation
-   lifecycle requirements intact.
-5. Run relevant unit/component/browser, type/lint/style/build and coverage
-   gates. Maintain per-file 100% pure coverage, source/utility inventories,
-   frontend version advancement, truthful acceptance evidence and defects.
-6. Review correctness, accessibility, localization, privacy and tests, update
-   the checkpoint and commit the verified slice using the project-neutral
-   identity. 01.5 hygiene follows. D105 belongs to phase 02.1; do not change
-   the PostgreSQL major or extensions to bypass it.
+1. Add a precise retired-feature/branding scanner and privacy/secret checks.
+   Keep ordinary supported-technology words valid; scope exceptions to exact
+   legal/protocol/documentation evidence with reasons, not whole directories.
+2. Produce the third-party license inventory for pinned runtime and development
+   dependencies. Verify package identities and synthetic fixtures without
+   importing private names or reference history.
+3. Prove scanner rejection controls; integrate checks into the same local/CI
+   gates. Audit current source and publication artifacts. Keep D091's existing
+   commit-metadata publication decision deferred; never rewrite history.
+4. Run the phase 01 clean-environment gate and record actual evidence, coverage,
+   privacy review and remaining native/hosted/feature limits. Update phase status,
+   acceptance and the checkpoint, then commit the verified slice.
+5. Continue into phase 02.1 and its dependencies. D105 requires the approved
+   PostgreSQL 17-compatible UUID policy, not changing the target major or adding
+   an unapproved extension. Existing feature/date-picker regressions remain
+   explicitly assigned in the phase plans.
 
 No ten-day observation is needed to proceed. D093 restricts later production
 bank integration, not workspace/schema inventory. Use the restored spare
@@ -180,6 +186,7 @@ product enforcement remain later-phase work.
 
 ## Continuing authorization
 
+Continue across milestones without stopping unless a concrete answer is needed.
 Use conventional branches and commit completed, verified slices. Do not commit
 to `main`, rewrite history, add a remote, push or publish. Prefer cloud builds
 and storage. Use authorized test resources with synthetic data and keep

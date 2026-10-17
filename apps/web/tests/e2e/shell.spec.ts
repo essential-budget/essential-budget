@@ -24,6 +24,7 @@ for (const [runtime, port] of [
       "data-runtime",
       runtime,
     );
+    await expect(page.getByRole("main")).toHaveCount(1);
     await expect(page.locator("html")).toHaveAttribute(
       "data-version",
       /^\d+\.\d+\.\d+$/,

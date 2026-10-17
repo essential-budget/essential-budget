@@ -44,6 +44,8 @@ Kill workers after claim, after an external response, and before completion pers
 
 Measure hosted CPU/time/memory and direct RPC duration on a ten-year synthetic dataset. Long operations become jobs; do not use unbounded service privileges to hide slow ordinary requests.
 
+Retained UI follow-up from 01.4: T0545 requires scoped navigation requests and unsubscribe behavior at bootstrap; T0546 requires permission/workflow-specific dismissal with actual mutation/setup consumers. Use the implemented navigation/modal boundaries and retain their lifecycle tests. The foundation shell does not prove these consumer scenarios.
+
 ## Gate
 
 The real create/rename/delete smoke passes on both adapters. All state-transition and event-type contracts have tests, including lost events and uncertain mutation results. Security and concurrency tests pass without live provider credentials. Job-dependent features may now begin.

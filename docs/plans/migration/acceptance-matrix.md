@@ -37,7 +37,7 @@ Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by 
 | R29 | Icons normalize to validated PNGs with explicit size/transparency behavior; no vector tracing; byte equality applies only when no transform is required.                                                                                    | 08, 11                      | Planned     |
 | R30 | Web catalog fonts work and every bundled desktop/fallback font renders offline; unavailable theme fonts have a clear notice.                                                                                                                | 11                          | Planned     |
 | R31 | Complete recovery sets remain encrypted, interoperate with age, and restore on a replacement machine with only the set and independently retrieved passphrase.                                                                              | 05                          | Planned     |
-| R32 | Complete en/es keys, variables/plurals, live language switch, pseudo-locales, RTL, translated server text, offline glyphs, search, and prompts pass.                                                                                        | 01, 06-12, 14               | Planned     |
+| R32 | Complete en/es keys, variables/plurals, live language switch, pseudo-locales, RTL, translated server text, offline glyphs, search, and prompts pass.                                                                                        | 01, 06-12, 14               | In progress |
 | R33 | Single-use invites work on web and installed desktop, with pasted/deep links, expired-link errors, correct group display, and tested member removal.                                                                                        | 07                          | Planned     |
 | R34 | Default uninstall preserves local data/backups and never deletes a hosted project; explicit group deletion requires the documented confirmation.                                                                                            | 07, 12, 13                  | Planned     |
 | R35 | N/N, N/N-1, and N-1/N client/schema/function combinations work within the declared support window; waiting/fallback screens and owner upgrades are tested.                                                                                  | 07, 13                      | Planned     |
@@ -92,6 +92,17 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+[Completed slice 01.4](evidence/01.4-localization-ui.md) establishes typed complete
+English/Spanish common/error catalogs, lazy feature namespaces, scoped session
+preferences, separate language/format locales, development pseudo-locales/RTL,
+shared modal/navigation and visible-literal/key rejection controls. The final
+foundation aggregate passes 312 unit cases, all 26 pure TypeScript files at
+per-file 100% across four metrics, 13 component, 20 integration and 12 browser
+cases, native checks, eleven foundation rejection controls and cache controls.
+R32 is now In progress; complete feature/server/search/prompt/glyph evidence
+remains with its phase owners. D113–D115 are resolved. D098/D100 and actual
+mutation-smoke availability remain unchanged. 01.5 hygiene is next.
+
 [Completed slice 01.3](evidence/01.3-core-utilities.md) implements inferred
 primitive schemas, exact money/rank conversion, explicit calendar/instant
 utilities, stable schedules, immutable occurrence/balance/planner projections
@@ -105,7 +116,7 @@ R36–R38 gain scoped core evidence, not product acceptance. SQL, adapters,
 imports, prompts, localization and feature consumers remain pending. D106's
 remaining enforcement work, D098 audit and D100 bundle warnings remain open.
 Mutation smoke still refuses to pass before the real database/platform contract.
-No hosted resource was used or deferred observation restarted. 01.4 is next.
+No hosted resource was used or deferred observation restarted. 01.4 has since added the scoped evidence above.
 
 [Completed slice 01.2](evidence/01.2-behavior-schema.md) establishes substantive
 G1–G3/G6–G8 inventories/contracts: retained features/screens/storage, 355 schema
@@ -131,7 +142,7 @@ and executes all four builds without cache hits or hosted credentials. G8 and
 R26/R36–R38 remain In progress: retained behavior/utilities, localization,
 actual mutation smoke, hosted CI and the new application's full native matrix
 are not yet verified. D098 retains the unpatched tooling advisory; D100 retains
-the bundle warning. The next implementation slice is 01.4, following the completed core utilities. No observation was
+the bundle warning. The next implementation slice is 01.5, following the completed localization/UI foundation. No observation was
 restarted and no product acceptance row is newly passed.
 
 [Slice 00.5](evidence/00.5-external-capabilities.md) establishes initial

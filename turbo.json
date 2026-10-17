@@ -30,6 +30,10 @@
     "test:integration": {
       "cache": false
     },
+    "@essential-budget/platform#test:integration": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
     "build:probe": {
       "cache": false,
       "passThroughEnv": ["CARGO_HOME", "CARGO_BUILD_JOBS"]

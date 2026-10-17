@@ -63,6 +63,12 @@ try:
     fixture('packages/core/src/nonportable-control.ts', 'import {readFileSync} from "node:fs"; export const read = readFileSync;\n')
     reject('nonportable-core-import', ['bun', 'scripts/check-boundaries.ts'], 'Nonportable core import')
     restore()
+    fixture('apps/web/src/untranslated-control.tsx', 'export const Control = () => <input placeholder={"Untranslated"} />;\n')
+    reject('untranslated-prop', ['bun', 'scripts/check-localization.ts'], 'untranslated UI literal')
+    restore()
+    fixture('apps/web/src/translation-key-control.ts', 'import {useTranslation} from "react-i18next"; export function useControl() { return useTranslation().t("missing_typed_key"); }\n')
+    reject('invalid-translation-key', ['bun', 'run', '--cwd', 'apps/web', 'type-check'], 'missing_typed_key')
+    restore()
     package = root / 'packages/core/package.json'
     original = package.read_bytes()
     try:
@@ -74,4 +80,4 @@ try:
         package.write_bytes(original)
 finally:
     restore()
-print('All nine foundation rejection controls passed')
+print('All eleven foundation rejection controls passed')

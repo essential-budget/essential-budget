@@ -6,11 +6,11 @@ W004,AboutPage,Browser.open,replace,03;12,Validated browser link or Tauri extern
 W005,AboutPage,Browser.open,replace,03;12,Validated browser link or Tauri external opener; no credentials or unchecked schemes
 W006,App,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
 W007,App,Capacitor.isPluginAvailable,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
-W008,App,StatusBar.setStyle,replace,01.4;03,Browser theme-color and safe-area CSS; desktop window capabilities where applicable
-W009,App,StatusBar.setStyle,replace,01.4;03,Browser theme-color and safe-area CSS; desktop window capabilities where applicable
+W008,App,StatusBar.setStyle,replace,01.4;03,01.4 implements shared browser theme-color updates and physical safe-area CSS with real-browser regressions; native window capabilities and installed-device evidence remain 03/14.
+W009,App,StatusBar.setStyle,replace,01.4;03,01.4 implements shared browser theme-color updates and physical safe-area CSS with real-browser regressions; native window capabilities and installed-device evidence remain 03/14.
 W010,App,Capacitor.isPluginAvailable,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
-W011,App,StatusBar.setStyle,replace,01.4;03,Browser theme-color and safe-area CSS; desktop window capabilities where applicable
-W012,App,StatusBar.setStyle,replace,01.4;03,Browser theme-color and safe-area CSS; desktop window capabilities where applicable
+W011,App,StatusBar.setStyle,replace,01.4;03,01.4 implements shared browser theme-color updates and physical safe-area CSS with real-browser regressions; native window capabilities and installed-device evidence remain 03/14.
+W012,App,StatusBar.setStyle,replace,01.4;03,01.4 implements shared browser theme-color updates and physical safe-area CSS with real-browser regressions; native window capabilities and installed-device evidence remain 03/14.
 W013,App,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
 W014,AppContext,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
 W015,AppContext,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage

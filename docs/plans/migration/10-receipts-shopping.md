@@ -44,6 +44,8 @@ Implement list/item CRUD, quantities/units, product mappings, completion, sortin
 
 Implement recipe CRUD, ingredients/units, photos, links to lists, and personal mappings. Remove public-photo moderation dependencies. Recipe-image deletion, budget deletion, backup retention, and orphan cleanup share the same file lifecycle contract.
 
+Retained UI follow-up from 01.4: T0634/T0931/T0932/T1022 require transparent list surfaces, page-background rows/separators, static heading contrast and no-double-inset geometry on actual receipt, shopping and recipe pages, including enlarged text and installed-device acceptance. Foundation shell checks do not replace these feature regressions.
+
 ## Gate
 
 Every named report and subfeature has a test disposition and applicable two-adapter coverage. Run real mutation smoke, provider invalid-output cases, end-to-end scan/edit/sync/resolve, shopping/recipe flows, image recovery, and pseudo-locale/responsive/accessibility checks. Complete feature docs and screenshots incrementally, using only synthetic personal data.

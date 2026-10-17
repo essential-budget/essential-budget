@@ -1,6 +1,60 @@
 # Engineering inventory
 
-Status: slices 01.1–01.3 establish workspace/gates, retained-behavior inventories and implemented core utilities. The machine-readable source inventory covers 155 handwritten files. G8 remains In progress for 01.4 localization and 01.5 hygiene, then feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.4 establish workspace/gates, retained-behavior inventories, core utilities and localization/UI foundations. The machine-readable source inventory covers 177 handwritten files. G8 remains In progress for 01.5 hygiene, then feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Localization and UI foundation in 01.4
+
+The [implemented contract](localization-ui.md), [terminology](terminology.md)
+and [user preferences guide](../user-documentation/preferences.md) define the
+current behavior. The dependency graph remains core → platform → web → desktop.
+Public `./settings-catalog` exports retain a separate lazy feature chunk.
+
+| Owner                                                      | Implemented responsibility                                                                                                           | Classification and verification                                                                |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `packages/core/src/localization.ts`                        | Inferred preferences/scope/error schemas; scoped keys, language defaults, catalog parity, pseudo-locales, internal navigation policy | Pure; `localization.unit.test.ts`                                                              |
+| `packages/core/src/catalogs.ts`, `settings-catalog.ts`     | Complete English/Spanish common/error and feature resources                                                                          | Pure; catalog keys/plurals/interpolation and domain error checks                               |
+| `packages/platform/src/preferences.ts`                     | Injected storage adapter with scoped keys and validated writes                                                                       | Effect; storage boundary integration plus actual browser persistence                           |
+| `apps/web/src/localization.ts`, `LocaleProvider.tsx`       | Per-session i18next lifecycle, lazy load bounds/retry, disposal, committed preferences, language/direction/theme                     | Effect/component; 13 React cases including session/storage failures                            |
+| `apps/web/src/domain-labels.ts`                            | Fixed translator and explicit locale bindings for schedules and planner headers                                                      | Pure; English/Spanish unit assertions                                                          |
+| `apps/web/src/StandardModalLayout.tsx`, `useNavigation.ts` | Shared modal and Ionic navigation boundary                                                                                           | Component/effect; real keyboard, focus, dirty dismissal, timeout, unmount and navigation cases |
+| `scripts/policy/ui-strings.ts`, `check-localization.ts`    | AST literal-text policy and repository enforcement                                                                                   | Pure policy plus filesystem orchestration; unit and actual rejection controls                  |
+
+The 26 pure TypeScript files pass per-file 100% statements/branches/functions/
+lines: 698 statements, 451 branches, 183 functions and 633 lines. This includes
+the new pure UI module outside core and the script policy, with unimported
+source still covered. No thresholds or classifications were relaxed. The
+platform integration task builds its dependency first and remains uncached.
+Eleven foundation rejection controls now include untranslated UI props and
+invalid typed translation keys. The existing root source gate owns the new
+literal check in both local and CI validation.
+
+| New actual consumer dependency  | Pinned version   | Decision                                                                      |
+| ------------------------------- | ---------------- | ----------------------------------------------------------------------------- |
+| i18next / react-i18next         | 26.4.7 / 17.0.21 | Approved localization stack; MIT; strict typed string keys enabled explicitly |
+| Ionic React Router              | 8.8.19           | Matches Ionic UI; MIT; retained routing integration                           |
+| React Router / React Router DOM | 5.3.4 / 5.3.4    | Required supported major for the Ionic integration; MIT                       |
+| Router / router DOM types       | 5.1.20 / 5.3.3   | Matching development declarations; MIT                                        |
+| Testing Library user-event      | 14.6.8           | Approved keyboard/interaction testing; MIT                                    |
+| Vitest in platform              | 5.0.4            | Existing pinned runner, now also owns the storage boundary suite              |
+
+Registry metadata, installed declarations/source, licensing and the current
+audit were reviewed on 2026-10-17. See upstream [i18next typing](https://www.i18next.com/overview/typescript),
+[React bindings](https://react.i18next.com/latest/usetranslation-hook),
+[Ionic routing](https://ionicframework.com/docs/react/navigation) and
+[modal behavior](https://ionicframework.com/docs/api/modal).
+The audit still reports existing D098 only. D100's bundle warning remains;
+the initial application chunk is about 1.53 MB uncompressed, with the settings
+catalog independently loaded. No startup-performance acceptance is claimed.
+
+Retained test dispositions explicitly distinguish current foundation evidence
+from actual feature consumers. T1018's schedule/planner calendar journeys belong
+to 06.3/06.4; list/section/multi-header geometry follows real consumers in 06/10/12.
+Scoped navigation requests and permission/workflow dismissal follow bootstrap
+and mutation consumers in 04/12. Those requirements are carried into the phase
+plans, not declared passing from the shell. The stylesheet parser itself was a
+reference-only test helper and is replaced by compiled-SASS browser assertions.
+
+See [executed evidence and limits](../plans/migration/evidence/01.4-localization-ui.md).
 
 ## Implemented core utilities in 01.3
 

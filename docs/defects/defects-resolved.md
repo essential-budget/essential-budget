@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D115: preference controls overflow at enlarged text size
+
+Found 2026-10-17 during slice 01.4's real-browser 360-pixel viewport check with 1.5× text and injected device safe areas. The fieldset's scroll width exceeded its available width because native select controls retained intrinsic minimum sizing. The implementation now gives selects explicit border-box width and a zero minimum inline size, and permits heading wrapping. The regression retains the large-font/inset precondition and requires no horizontal fieldset overflow.
+
+Verified 2026-10-17: the enlarged-text/safe-area case and all twelve browser cases pass, followed by the complete foundation gate. Native selects fit the fieldset; labels retain accessible text.
+
+## D114: hydrated Ionic content creates a duplicate main landmark
+
+Found 2026-10-17 during slice 01.4's enlarged-text and safe-area browser check. Ionic adds the main landmark to hydrated page content; the nested HTML main element created a second landmark. The jsdom shell test did not reproduce hydration and therefore missed the duplication. The real-browser role query failed with two matches. The shared pages now put the explicit main role on Ionic content and use an inner layout container; shell/browser regressions require exactly one exposed main landmark.
+
+Verified 2026-10-17: both built shells expose exactly one main landmark. The geometry case and final twelve-browser/full-foundation gates pass.
+
+## D113: modal title is not exposed as its accessible dialog name
+
+Found 2026-10-17 during slice 01.4's first built-browser run. The visible modal title rendered, but the actual shadow dialog had no accessible name when supplied with `aria-labelledby`. The pinned Ionic modal inherits only `aria-label` at creation, and later language changes also require synchronizing the shadow dialog label. Name-based browser assertions failed for both builds and keyboard dismissal coverage could not proceed. The implementation now uses a translated direct label and synchronizes it when presented or translated.
+
+Verified 2026-10-17: named-dialog assertions pass in both built shells, including the translated name after a language change. Keyboard focus, Escape, discard and restoration cases and the final full foundation gate pass.
+
 ## D112: duplicate primitive schema alias fails the unused-code gate
 
 Found 2026-10-17 during 01.3's first lint aggregate. Exporting the same schema object as both `positionSchema` and `versionSchema` failed Knip's duplicate-export check. Unit coverage and types had passed, but the lint aggregate had not.

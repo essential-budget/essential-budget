@@ -7,14 +7,22 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./settings-catalog": {
+      "types": "./dist/settings-catalog.d.ts",
+      "default": "./dist/settings-catalog.js"
     }
   },
   "scripts": {
     "build": "node ../../scripts/build-library.mjs",
     "lint": "eslint .",
-    "type-check": "tsc --project tsconfig.json"
+    "type-check": "tsc --project tsconfig.json && tsc --project tsconfig.tests.json",
+    "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
     "@essential-budget/core": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "5.0.4"
   }
 }

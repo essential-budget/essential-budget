@@ -40,6 +40,8 @@ Complete dashboard aggregates without serializing independent requests. Keep the
 
 Preserve spreadsheet/PDF generation internally and apply the L44 encryption boundary to downloaded content. Document how users decrypt the reporting file with the passphrase-protected identity. A report is not a complete recovery set; label that distinction explicitly. Do not introduce an unencrypted download bypass.
 
+Retained UI follow-up from 01.4: T1018 must run against the real schedule/planner date pickers in 06.3/06.4. Browsing month/year wheels must neither commit nor close; day selection commits and closes only the calendar; cancellation restores the original date and reopened month. T0634/T0931/T0932/T1022 retain entity-list surfaces, static-heading contrast and no-double-inset geometry at enlarged text sizes. The foundation shell is not evidence for these financial feature journeys.
+
 ## Gate
 
 Each inventory item has meaningful preserved or replacement tests. Run both adapters, mutation smoke, two-session conflicts, currency/locale cases, pseudo-locale/RTL checks, backup coverage, and responsive accessibility checks. Review existing behavioral defects explicitly; do not preserve known data-loss behavior for parity.
