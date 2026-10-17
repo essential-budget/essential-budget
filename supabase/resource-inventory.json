@@ -344,6 +344,41 @@
       "name": "eb_private.fn_history_json",
       "test": "scripts/tests/history-snapshots.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_lock_identity_statement",
+      "test": "scripts/tests/identity-lock-order.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_json_budget_name",
+      "test": "scripts/tests/budget-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_budget_command_input",
+      "test": "scripts/tests/budget-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_require_mutation_actor",
+      "test": "scripts/tests/budget-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_budget_json",
+      "test": "scripts/tests/budget-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_record_budget_change",
+      "test": "scripts/tests/budget-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_budget_mutate",
+      "test": "scripts/tests/budget-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

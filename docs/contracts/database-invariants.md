@@ -18,9 +18,10 @@ to another budget's data.
 Migration `0015_privilege_boundary` removes application-role database/schema
 creation, private-schema access, direct table rights and broad/default function
 execution. It explicitly handles PUBLIC and known role grants at both global and
-schema default levels. Only local initialize/bootstrap, authenticated hosted
-bootstrap and service-role first-owner provisioning are regranted. Financial
-commands, jobs and file operations have no client entry point yet. The service
+schema default levels. Local initialize/bootstrap, authenticated hosted bootstrap and service-role
+first-owner provisioning are regranted. Migration `0025` adds the narrow budget
+metadata command described below. Financial posting, jobs and file operations
+still have no client entry point. The service
 role is not a general financial-data API.
 
 Tests compare effective table/function privileges, attempt direct table reads
@@ -108,13 +109,12 @@ additional indexed generated column and preserving the strict race expectations.
 
 ## Remaining work
 
-This checkpoint does not yet expose authorized financial writes or establish
-aggregate arithmetic, receipt reversal,
-transactional version predicates or mutation receipts.
-Initial creation of a budget and its owner must become one authorized command;
-trusted fixtures can currently create a budget without an owner. Existing
-last-active-owner guards cover subsequent ownership loss, not that initial
-command. These obligations remain in 02.3 and their feature/protocol owners.
+This checkpoint does not yet expose authorized account/occurrence financial
+writes, aggregate arithmetic or receipt reversal. Budget metadata commands now
+implement atomic owner creation, versions and durable receipts as described
+below. Trusted fixtures can still construct internal rows directly; application
+roles cannot bypass the command. Remaining financial obligations stay in 02.3
+and their feature/protocol owners.
 
 Default direct access stays denied while the controlled APIs are built. No
 browser, adapter, packaged desktop, full hosted financial operation or backup
@@ -176,3 +176,73 @@ including a non-UTC session and non-ISO database date display. The mapper has no
 client execution grant and does not authorize access by itself. Future callers
 must authenticate and authorize within the same transaction. Authorized reads,
 history edits, balance reversal, versions and request receipts remain pending.
+
+## Authorized budget metadata commands
+
+Migration `0025_budget_commands` exposes `public.fn_budget_mutate(request)` to
+authenticated hosted callers and the local application role. It derives the
+actor from the existing live-session/implicit-identity boundary and requires
+instance membership. An ordinary approved member can create a budget and become
+its owner atomically. Update and delete require current budget ownership; view,
+edit and unrelated instance administration confer no such right. Anonymous and
+service-role execution remain denied. All direct table DML remains denied.
+
+The strict shared command schema permits only `budget.create`, `budget.update`
+and `budget.delete`. Creation requires explicit name/currency and defaults the
+two supported flags to false. Updates preserve omitted fields and reject null
+for nonnullable values. Names are trimmed and limited to 200 Unicode characters,
+matching database character length; NUL and unpaired surrogates are rejected.
+Entity IDs, actor, ownership, generated status, timestamps and version increments
+come from the trusted boundary. Asset selection and full budget content
+operations retain their feature owners.
+
+Update/delete compare the positive safe `expectedVersion` after authorization
+and locking. An accepted write advances the entity version, budget revision,
+authorized personal budget-list revisions, identifier-only changes and delivery
+intents in one transaction. Deletion also versions any cleared selected-budget
+setting and records its invalidation. Exhausted versions or revisions roll back
+the entire operation. The server timestamp is recorded with the write; the RPC
+response is usable only after the transaction commits. Delivery execution is
+still a phase 04 responsibility.
+
+A permanent version mismatch uses SQLSTATE `P0001` and stable message
+`EB_VERSION_CONFLICT`. Adapters must map that message to the typed conflict
+state; they must not retry the unchanged expected version. Genuine database
+serialization failures retain `40001`. This avoids the custom-`40001` retry
+behavior described in [Supabase troubleshooting](https://supabase.com/docs/guides/troubleshooting/high-cpu-and-infinite-transaction-retries-when-using-custom-error-codes-in-rpc-functions-77326b).
+
+A receipt is keyed by authenticated actor and `requestId`. Its internal SHA-256
+covers the normalized command, including creation defaults and integral expected
+version normalization. This is separate from the shared entity-hash protocol.
+An identical retry returns the original result without new entities, revisions
+or events. Different input with the same actor/request ID fails. Entity receipts
+require current ownership on replay; a caller's own deletion tombstone remains
+replayable after removal. A deleted budget cannot be recreated by retrying its
+old creation request. Historical scope/receipt rows intentionally survive
+resource deletion.
+
+Deletion currently permits empty budgets only. Any feature content, retained
+file/backup reference, invitation, notification or job requires its later
+disposal protocol. This is an explicit dependency conflict, not a silent cascade
+through unsupported content. Local mutations fail closed with
+`EB_RECOVERY_REQUIRED` until phase 05 supplies verified recovery enrollment;
+there is no bypass switch. Hosted RPC success does not establish local readiness.
+
+## Authorization and lifecycle lock order
+
+Migrations `0023_identity_lock_order` and hosted-only `0024` acquire the identity
+serialization row in statement-level triggers before affected tuple locks. Shared
+membership, user lifecycle and budget deletion use this order; hosted Auth ban,
+soft deletion and deletion join it. Commands take the same identity lock before
+authorization and then lock the budget parent before dependency reads/writes.
+The existing row guards retain their ownership checks. PostgreSQL documents
+[statement trigger ordering](https://www.postgresql.org/docs/17/trigger-definition.html)
+and the need for a consistent [lock acquisition order](https://www.postgresql.org/docs/17/explicit-locking.html#LOCKING-DEADLOCKS).
+
+D139 preserves the reproduced row-lock/identity-lock deadlock. Eight ordered
+local/hosted-shaped lifecycle races and eight actual command race scenarios
+cover both Read Committed and Repeatable Read. Concurrent revocation either
+follows an already authorized commit or prevents the later mutation; stale
+Repeatable Read snapshots abort. Deadlocks are rejected outcomes. The shared
+identity lock intentionally serializes these short database transactions; no
+network operation occurs while it is held.

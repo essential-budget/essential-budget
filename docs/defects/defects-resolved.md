@@ -816,3 +816,45 @@ then casts to integer. Decimal and exponent representations pass, while
 fractional days remain rejected. All eight history database cases pass after
 correction; both logs remain preserved privately. No committed migration was
 rewritten.
+
+## D140: budget rejection fixture parsed a SQL boolean as JSON
+
+Found 2026-10-17 in the first focused budget command run: fourteen cases passed
+and seven failed while parsing successful SQL boolean assertions as JSON. The
+fixture now converts all readbacks with `to_jsonb`, including scalar assertions.
+All twenty-one original cases pass after correction. The expanded command,
+catalog and privilege run passes fifty cases, including twenty-seven budget
+cases. No command, permission, rejection or coverage expectation was relaxed.
+Both the failed and corrected logs remain preserved privately.
+
+## D139: row-level identity guards invert the command lock order
+
+Found 2026-10-17 while designing the authorized budget mutation boundary. A
+positively owned database diagnostic held the identity lock for a budget delete,
+then observed a concurrent view revocation blocked on that lock after obtaining
+its membership row lock. Releasing the delete produced `budget-deleted` and
+`deadlock`. The ordered barrier was explicitly cancelled and the disposable
+database removed. Statement-level locks before affected rows are being added to
+shared membership/user/budget lifecycle and hosted Auth lifecycle operations.
+Corrected concurrency, complete local and real hosted verification remain pending.
+
+Correction verified 2026-10-17: statement-level guards acquire the identity lock before lifecycle tuple locks. All eight ordered lifecycle cases, twenty-seven budget cases and the complete 164-case database/foundation gate pass. The real hosted installation, exact grants, budget RPC and identity/lifecycle continuation passes. Deadlocks are never accepted as a successful race outcome.
+
+## D141: permanent version conflict uses a retryable SQLSTATE
+
+Found 2026-10-17 during real hosted budget validation. Creation, owner commit,
+replay, duplicate-request rejection and update passed. The stale-version request
+then exceeded the unchanged thirty-second transport timeout. Guarded cleanup
+passed; the independent 21:08:06 UTC audit confirmed all twenty-four historical
+targets absent and the original project healthy.
+
+The command used SQLSTATE `40001` for a permanent expected-version mismatch.
+[Supabase's current troubleshooting guidance](https://supabase.com/docs/guides/troubleshooting/high-cpu-and-infinite-transaction-retries-when-using-custom-error-codes-in-rpc-functions-77326b)
+describes retry loops from this exact misuse. The failed request is consistent
+with that cause; no backend retry count was captured before deletion. The
+permanent conflict now uses `P0001` with the stable `EB_VERSION_CONFLICT` message.
+Actual database serialization failures retain `40001`. Corrected local and real
+hosted proof remain pending; the timeout is preserved rather than relabeled as
+a passing conflict response.
+
+Correction verified 2026-10-17: all twenty-seven focused budget cases and the complete foundation aggregate pass. The fresh hosted stale-version request returns HTTP 400, SQLSTATE `P0001` and `EB_VERSION_CONFLICT` in 506 ms, within the unchanged thirty-second transport deadline. The entire budget create/update/delete/replay and identity/lifecycle proof passes. Guarded deletion and the independent 21:17:46 UTC audit confirm all twenty-five historical targets absent and the original project healthy. The initial timeout remains recorded; the correction does not establish its unmeasured backend retry count.

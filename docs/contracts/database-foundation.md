@@ -1,10 +1,9 @@
 # Database foundation and migration boundary
 
 Status: phase 02.1 structural baseline and 02.2 identity/bootstrap are complete
-for their recorded database/hosted scopes. The 02.3 continuation now has twenty-one shared
-migrations and one hosted migration containing 67 application tables, four
-private tables and thirty-four routines. Authorized
-financial mutation APIs and the complete phase 02 security gate remain pending. Table structure does not prove feature or adapter acceptance.
+for their recorded database/hosted scopes. The 02.3 continuation now has twenty-three shared
+migrations and two hosted migrations containing 67 application tables, four
+private tables and forty-one routines. Authorized budget metadata commands exist; account/occurrence financial APIs and the complete phase 02 security gate remain pending. Table structure does not prove feature or adapter acceptance.
 
 ## Selection and application
 
@@ -59,10 +58,11 @@ projection/session checks, last-active-owner guards and bootstrap. The
 [identity contract](identity-bootstrap.md) records exact grants and lifecycle
 limits. Auth hooks are installed only by the hosted manifest selection.
 
-Migrations `0015` through `0022` add explicit schema/object privileges, two-level
+Migrations `0015` through `0025` add explicit schema/object privileges, two-level
 category guards, exact canonical numeric input/storage, permanent currency locking,
 transfer coherence, acyclic receipt links, occurrence/source-pair membership,
-complete retained history snapshots and a private typed history mapper. The [invariant contract](database-invariants.md) records
+complete retained history snapshots, a private typed history mapper, consistent
+authorization/lifecycle lock ordering and transactional budget metadata commands. The [invariant contract](database-invariants.md) records
 their scope, concurrency boundary and remaining command obligations.
 
 `supabase/resource-inventory.json` lists every installed table/routine with its
@@ -135,8 +135,8 @@ utilities and G2 schemas before returning data to features.
 
 All structural families have targets and tests. The source-target reconciliation
 retains every incomplete behavior and its owning phase. Exact payload schemas,
-financial posting sums, actor/scope verification and
-transactional versions still need commands. Historical actor/scope identifiers
+financial posting sums and their actor/scope/version protocols still need
+commands. Budget metadata now has atomic authorization, versions and receipts. Historical actor/scope identifiers
 in receipts, jobs and notices are intentional; their presence grants no access.
 Job lease metadata does not implement claim fencing or provider reconciliation.
 Notification rows do not prove authorized delivery. Quantity storage uses exact

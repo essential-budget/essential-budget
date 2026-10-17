@@ -214,3 +214,12 @@ adds strict retained snapshots and an actual private SQL-to-schema mapper, with
 pass. R3/R5/G2/G8/X2 remain In progress: authorized commands, feature reads,
 adapters, aggregates and recovery remain required. D137/D138 preserve the failed
 expectation/cast regressions and corrections. No product row becomes Passed.
+
+The [budget command continuation](evidence/02.3-database-invariants.md#authorized-budget-command-continuation)
+adds scoped R3/R4/G2/G7/G8 evidence for atomic budget ownership, versions, durable
+request receipts, minimal change records and revocation races. All 164 database
+cases and the corrected full foundation aggregate pass. Real hosted RPC and
+identity validation, guarded deletion and independent cleanup pass. R3/R4 and every other incomplete product row remain In progress or
+Planned: local recovery readiness, accounting commands, populated disposal,
+adapters, typed UI conflicts and actual delivery remain pending. D139–D141
+preserve the deadlock, fixture and hosted conflict failures plus corrections.

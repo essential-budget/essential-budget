@@ -42,6 +42,19 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_budget_command_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_budget_json: {
+        Args: {
+          target_budget_id: string | null;
+          actor_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_current_actor: {
         Args: Record<string, never>;
         Returns: string | null;
@@ -65,6 +78,12 @@ export type Database = {
           target_user_id: string | null;
         };
         Returns: boolean | null;
+      };
+      fn_json_budget_name: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: string | null;
       };
       fn_json_date_valid: {
         Args: {
@@ -124,6 +143,20 @@ export type Database = {
         Returns: string | null;
       };
       fn_lock_identity: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
+      fn_record_budget_change: {
+        Args: {
+          target_budget_id: string | null;
+          target_version: string | null;
+          operation: string | null;
+          request_id: string | null;
+          audience: (string | null)[] | null;
+        };
+        Returns: string | null;
+      };
+      fn_require_mutation_actor: {
         Args: Record<string, never>;
         Returns: string | null;
       };
@@ -1070,6 +1103,12 @@ export type Database = {
       };
     };
     Functions: {
+      fn_budget_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_initialize_local_identity: {
         Args: Record<string, never>;
         Returns: string | null;

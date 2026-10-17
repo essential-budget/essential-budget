@@ -6,7 +6,33 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Latest verified continuation after `89d283b`:** complete retained history
+**Latest verified continuation after `54944ea`:** migrations `0023`–`0025`
+add statement-level lifecycle serialization and authorized budget create/update/
+empty-delete commands with atomic ownership, versions, receipts and minimal
+change records. The full foundation aggregate passes 164 database cases,
+337 unit cases, all 33 pure TypeScript files at per-file 100% across four metrics,
+20 integration, 13 component, 12 browser cases, native checks/coverage and every
+rejection/cache control. D139–D141 preserve the deadlock, fixture and hosted conflict failures.
+
+Current inventory: twenty-three shared migrations and two hosted entries,
+71 tables, forty-one routines and twenty-eight callable signatures; 252
+classified source files. Frontend `0.0.23` is retained. The 337-input source digest
+is `8aeb48def9ca65ee09ae9f5ce93453c7e27f3ccf265ee3c0da72a1db73745bd3`.
+Corrected real hosted budget RPC and identity/lifecycle validation passes. The
+stale-version response is HTTP 400/`P0001` in 506 ms. The independent 21:17:46
+UTC audit confirms all twenty-five historical targets absent, the original
+project healthy and the free slot available. No owned database fixture or
+hosted controller remains; no deferred observation was restarted.
+
+Continue 02.3 with authorized account/financial commands and exact aggregate
+arithmetic. Local writes deliberately remain `EB_RECOVERY_REQUIRED` until
+phase 05 verifies passphrase/independent recovery enrollment. Populated-budget
+disposal remains pending; direct client DML is still denied. Adapters, event
+delivery and the actual UI/native mutation smoke remain phase 04 responsibilities.
+D106 stays open. No full phase or product acceptance row passes. See the
+[budget continuation evidence](evidence/02.3-database-invariants.md#authorized-budget-command-continuation).
+
+**Previous verified continuation after `89d283b` (committed as `54944ea`):** complete retained history
 snapshots, strict shared entity schemas and the private SQL mapper pass the full
 foundation aggregate: 129 database cases, 333 unit cases, all 32 pure TypeScript
 files at per-file 100% across all four metrics, 20 integration, 13 component and

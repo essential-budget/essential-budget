@@ -133,6 +133,24 @@
       "scope": "shared",
       "file": "supabase/migrations/0022_history_snapshots.sql",
       "sha256": "980d7c776ef38eb09d70dc947ce2943810b63de5f9124e7c1fd406d97f651dec"
+    },
+    {
+      "id": "0023_identity_lock_order",
+      "scope": "shared",
+      "file": "supabase/migrations/0023_identity_lock_order.sql",
+      "sha256": "1a11df0c7080a8176565fd4efc8ef37c64364d5f0ba2c35bc2b91a311f549edd"
+    },
+    {
+      "id": "0024_hosted_identity_lock_order",
+      "scope": "hosted",
+      "file": "supabase/migrations/0024_hosted_identity_lock_order.sql",
+      "sha256": "946d33d420d88e000160df849b467ae3262288a6cbbf415174cf2cebe6d5c981"
+    },
+    {
+      "id": "0025_budget_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0025_budget_commands.sql",
+      "sha256": "d9d8e9869acf807f575fd6a1e06c17d4df11669e8c3f98319cf5f6a9d48c5e22"
     }
   ]
 }

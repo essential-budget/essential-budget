@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 245 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 252 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -448,3 +448,15 @@ and fixture classifications do not claim SQL unit-coverage percentages. The
 complete aggregate passes 129 database cases, and source classification covers
 245 files. No dependency or UI feature is added. See the
 [history evidence](../plans/migration/evidence/02.3-database-invariants.md#complete-history-snapshot-continuation).
+
+The budget-command increment adds pure `packages/core/src/budgets.ts` with
+strict normalized inputs, full budget entities and committed results. Four unit
+cases cover refinements; the full gate has 337 unit cases and all 33 pure
+TypeScript files at per-file 100% across all four metrics. Effectful migrations
+`0023`–`0025` add statement-level lifecycle serialization and the authorized
+budget boundary. Eight ordered lock cases and twenty-seven budget cases are
+real database tests; the complete aggregate has 164 cases. Classification covers
+252 files. The opt-in hosted probe now validates real budget RPC responses against
+the shared result schema and verifies commit/replay/deletion through actual Auth.
+No dependency or feature UI is added. Local financial readiness, adapters and
+populated-budget disposal remain pending.

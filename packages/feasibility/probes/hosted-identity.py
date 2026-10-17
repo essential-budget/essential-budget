@@ -119,6 +119,57 @@ class IdentityProbe(module.Probe):
             cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
         assert result.returncode == 0 and response["state"] == expected, "Live bootstrap contract failed"
 
+    def validate_budget_result(self, response):
+        result = subprocess.run(["bun", "--eval", "import {budgetMutationResultSchema} from './packages/core/src/budgets.ts'; budgetMutationResultSchema.parse(await Bun.stdin.json());"],
+            cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
+        assert result.returncode == 0, "Live budget mutation result contract failed"
+
+    def budget_mutations(self, token, owner_id):
+        endpoint = "/rest/v1/rpc/fn_budget_mutate"
+        create = {"command": "budget.create", "requestId": str(uuid.uuid4()), "input": {"name": " Synthetic command budget ", "currency": "JPY"}}
+        status, created = self.runtime("budget-create", "POST", endpoint, {"request": create}, token)
+        assert status == 200, "Live budget creation failed"
+        self.validate_budget_result(created)
+        entity = created["entities"][0]["entity"]
+        budget_id = entity["id"]
+        assert entity["name"] == "Synthetic command budget" and entity["currency"] == "JPY" and entity["permission"] == "owner" and entity["version"] == 1 and created["scopeRevision"] == 1, "Created budget differs"
+        rows = self.query("budget-owner-commit", "SELECT (SELECT count(*)::integer FROM public.budgets WHERE id = $1::uuid) AS budgets, (SELECT count(*)::integer FROM public.budget_access WHERE budget_id = $1::uuid AND user_id = $2::uuid AND role = 'owner') AS owners", [budget_id, owner_id], True)
+        assert rows == [{"budgets": 1, "owners": 1}], "Budget and owner did not commit together"
+        status, replay = self.runtime("budget-create-replay", "POST", endpoint, {"request": create}, token)
+        assert status == 200 and replay == created, "Create replay changed its receipt"
+        status, denial = self.runtime("budget-request-mismatch", "POST", endpoint, {"request": {**create, "input": {"name": "Synthetic changed request", "currency": "JPY"}}}, token)
+        assert status == 400 and denial.get("message") == "EB_DUPLICATE_REQUEST_MISMATCH", "Different input reused a request ID"
+        update = {"command": "budget.update", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "expectedVersion": 1, "patch": {"name": "Synthetic renamed command budget", "receiptsFirst": True}}
+        status, updated = self.runtime("budget-update", "POST", endpoint, {"request": update}, token)
+        assert status == 200, "Live budget update failed"
+        self.validate_budget_result(updated)
+        assert updated["scopeRevision"] == 2 and updated["entities"][0]["entity"]["version"] == 2 and updated["entities"][0]["entity"]["receiptsFirst"] is True, "Update version or flags differ"
+        conflict_started = time.monotonic()
+        status, denial = self.runtime("budget-stale-version", "POST", endpoint, {"request": {**update, "requestId": str(uuid.uuid4())}}, token)
+        assert status == 400 and denial.get("code") == "P0001" and denial.get("message") == "EB_VERSION_CONFLICT", "Stale budget version did not return a permanent application conflict"
+        self.record("budget-conflict-response-ms", round((time.monotonic() - conflict_started) * 1000))
+        status, denial = self.runtime("budget-forged-actor", "POST", endpoint, {"request": {**create, "actorId": owner_id}}, token)
+        assert status == 400 and denial.get("message") == "EB_INVALID_INPUT", "Claimed mutation actor was accepted"
+        status, _ = self.runtime("budget-direct-write-denied", "PATCH", "/rest/v1/budgets?id=eq." + budget_id, {"name": "Synthetic bypass"}, token)
+        assert status == 403, "Direct financial table write was allowed"
+        status, _ = self.runtime("budget-service-write-denied", "POST", endpoint, {"request": create}, privileged=True)
+        assert status == 403, "Service credential executed a user mutation"
+        status, _ = self.runtime("budget-anonymous-write-denied", "POST", endpoint, {"request": create})
+        assert status in (401, 403), "Anonymous mutation was allowed"
+        delete = {"command": "budget.delete", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "expectedVersion": 2}
+        status, deleted = self.runtime("budget-delete", "POST", endpoint, {"request": delete}, token)
+        assert status == 200, "Live empty-budget deletion failed"
+        self.validate_budget_result(deleted)
+        assert deleted == {"requestId": delete["requestId"], "entities": [], "deleted": [{"kind": "budget", "id": budget_id, "version": 3}], "scopeRevision": 3}, "Deletion tombstone differs"
+        status, replay = self.runtime("budget-delete-replay", "POST", endpoint, {"request": delete}, token)
+        assert status == 200 and replay == deleted, "Deletion receipt could not be replayed"
+        status, denial = self.runtime("budget-old-entity-replay-denied", "POST", endpoint, {"request": update}, token)
+        assert status == 403 and denial.get("message") == "EB_DENIED", "Deleted budget exposed an old entity receipt"
+        rows = self.query("budget-final-commit", "SELECT (SELECT count(*)::integer FROM public.budgets WHERE id = $1::uuid) AS budgets, (SELECT count(*)::integer FROM public.budget_access WHERE budget_id = $1::uuid) AS owners, (SELECT count(*)::integer FROM public.mutation_receipts WHERE scope_kind = 'budget' AND scope_id = $1::uuid) AS receipts, (SELECT count(*)::integer FROM public.scope_changes WHERE scope_kind = 'budget' AND scope_id = $1::uuid) AS changes, (SELECT revision FROM public.scope_revisions WHERE kind = 'budget' AND id = $1::uuid) AS revision", [budget_id], True)
+        assert rows == [{"budgets": 0, "owners": 0, "receipts": 3, "changes": 3, "revision": 3}], "Mutation commit, deduplication or deletion persistence differs"
+        self.ledger["budget_mutations"] = "passed"
+        self.save()
+
     def scenarios(self):
         status, keys = self.request("identity-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
         assert status == 200 and isinstance(keys, list), "Key retrieval failed"
@@ -144,6 +195,9 @@ class IdentityProbe(module.Probe):
             time.sleep(1)
         assert status == 200, "Authenticated bootstrap failed"
         self.validate_bootstrap(response, "membership-required")
+        status, denial = self.runtime("budget-unapproved-write-denied", "POST", "/rest/v1/rpc/fn_budget_mutate",
+            {"request": {"command": "budget.create", "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic unapproved", "currency": "JPY"}}}, token)
+        assert status == 403 and denial.get("message") == "EB_MEMBERSHIP_REQUIRED", "Unapproved identity created a budget"
         status, _ = self.runtime("identity-self-promotion-denied", "POST", "/rest/v1/rpc/fn_provision_first_owner", {"target_user_id": owner_id}, token)
         assert status == 403, "An ordinary user could provision the owner"
         for label in ("identity-provision-owner", "identity-replay-owner"):
@@ -153,6 +207,7 @@ class IdentityProbe(module.Probe):
         assert status == 200, "Provisioned bootstrap failed"
         self.validate_bootstrap(response, "ready")
         assert response["user"]["id"] == owner_id and response["instanceRole"] == "administrator" and response["budgets"] == [], "Provisioned identity differs"
+        self.budget_mutations(token, owner_id)
         status, _ = self.runtime("identity-anonymous-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {})
         assert status in (401, 403), "Anonymous bootstrap was allowed"
         sections = token.split(".")
@@ -212,7 +267,7 @@ if __name__ == "__main__":
     os.umask(0o077)
     probe = IdentityProbe(json.load(sys.stdin))
     manifest = json.loads((probe.repo_root / "supabase/migrations.json").read_text())
-    inputs = ["packages/feasibility/probes/hosted-identity.py", "supabase/migrations.json", "supabase/resource-inventory.json", "scripts/database-inputs.ts", "scripts/policy/migrations.ts", "packages/core/src/bootstrap.ts", *[entry["file"] for entry in manifest["migrations"]]]
+    inputs = ["packages/feasibility/probes/hosted-identity.py", "supabase/migrations.json", "supabase/resource-inventory.json", "scripts/database-inputs.ts", "scripts/policy/migrations.ts", "packages/core/src/bootstrap.ts", "packages/core/src/budgets.ts", "packages/core/src/primitives.ts", *[entry["file"] for entry in manifest["migrations"]]]
     for relative in inputs:
         source = (probe.repo_root / relative).read_bytes()
         target = probe.directory / "source" / relative

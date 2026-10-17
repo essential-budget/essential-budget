@@ -13,7 +13,7 @@ relation,budget_access_audit_log,public.access_audit,structural-baseline,02;07,"
 relation,budget_creation_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,budget_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,budget_update_notifications,public.notification_dedup,structural-baseline,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
-relation,budgets,public.budgets,structural-baseline,02;06,"Durable currency lock implemented/tested in 02.3; authorized creation with owner, versions and lifecycle remain pending"
+relation,budgets,public.budgets,structural-baseline,02;06,"Atomic authorized create/owner, metadata update, empty delete, versions and receipts tested in 02.3; populated disposal, feature reads and adapters remain pending"
 relation,categories,public.categories,structural-baseline,02;06,Two-level same-budget/type tree and concurrent cycle protection implemented/tested in 02.3; authorized replacement/version commands remain pending
 relation,community_area_density,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,community_price_rollups,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
@@ -101,7 +101,7 @@ relation,user_themes,public.user_themes,structural-baseline,02;11,"Authorized co
 relation,users,public.users;eb_private.identity_state;public.fn_session_bootstrap,structural-baseline,02;04;07;12,"02.2 implements local implicit identity and Auth-aligned hosted projection/session checks; client lifecycle, invitations/resets and complete content disposal remain pending"
 relation,v_accounts,public.accounts,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_budget_access,public.budget_access,projection-pending,02;07,Authorized typed read projection replaces the compact view; no legacy view is installed
-relation,v_budgets,public.budgets,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,v_budgets,public.budgets,projection-pending,02;06,Private complete mapper feeds authorized budget mutation results in 02.3; general feature read remains pending; no legacy view is installed
 relation,v_categories,public.categories,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_flows,public.flows;public.schedules,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_history,public.history,projection-pending,02;06,Private typed history mapper implemented and tested in 02.3; authorized feature read/search remains pending; no legacy view is installed
@@ -159,7 +159,7 @@ routine,fn_create_plaid_partition,public.bank_transactions,ordinary-table-replac
 routine,fn_create_user,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 routine,fn_create_user_budget_sort_on_owner_access,public.users;public.user_settings;public.user_budget_sort,protocol-pending,02;06;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 routine,fn_create_user_budget_sort_on_public_subscribe,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
-routine,fn_delete_budget,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_delete_budget,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized empty-budget deletion, selection versions and durable tombstones tested in 02.3; populated disposal remains 05/06/12"
 routine,fn_delete_budget_when_last_owner_removed,eb_private.fn_guard_budget_members;eb_private.fn_assert_identity_removal;public.budget_access,protocol-pending,02;07,"02.2 implements serialized active-owner protection without automatic budget deletion; authorized membership/deletion commands, versions and change delivery remain in 02.3/04/07"
 routine,fn_delete_user,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 routine,fn_dismiss_app_update,,platform-replacement-pending,04;13,No SQL replacement; retain portable/platform responsibility in the recorded phases

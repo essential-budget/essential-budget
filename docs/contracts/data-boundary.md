@@ -105,8 +105,32 @@ Successful mutations return `{ requestId, entities, deleted, scopeRevision }` af
 
 Errors have `{ code, parameters, retryable, requestId? }`, with sanitized typed parameters. Required categories: invalid input, unsupported currency, amount overflow, unauthenticated, denied, not found, version conflict, duplicate request mismatch, dependency conflict, cancelled, capability unavailable, retry later and transport outcome unknown. A conflict may include the current authorized version/entity; it must not disclose a foreign resource. UI distinguishes required setup, denied permission and actual failure, and always releases loading/optimistic bookkeeping.
 
+## Implemented budget command contract
+
+`packages/core/src/budgets.ts` exports `budgetCommandSchema`,
+`budgetEntitySchema`, `budgetMutationResultSchema`, `budgetNameSchema`,
+`budgetPermissionSchema` and inferred command/entity/result types. Platform
+consumers use its public re-exports. The SQL entry point is
+`public.fn_budget_mutate(request jsonb)`.
+
+| Command         | Required envelope and input                                                                           | Current boundary                                                                     |
+| --------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `budget.create` | `requestId`, `input` with name/currency and optional `receiptsFirst`/`shareDetailsVisibleToAll` flags | Approved member creates an empty budget and owner together; flags default false      |
+| `budget.update` | `requestId`, `budgetId`, `expectedVersion`, nonempty `patch` of those four fields                     | Current owner; omission preserves, null rejects; currency lock remains authoritative |
+| `budget.delete` | `requestId`, `budgetId`, `expectedVersion`                                                            | Current owner; only empty budgets until the full disposal protocol exists            |
+
+The complete read entity includes all G2 budget fields, permission, root version
+and UTC millisecond timestamps. Exactly one `{ kind: "budget", entity }` entry
+or one `{ kind: "budget", id, version }` tombstone accompanies `requestId` and
+the committed budget `scopeRevision`. Tests parse actual SQL responses, reject
+forged/read-only fields, compare normalized request replay, exercise both
+isolation levels and verify rollback of coupled ownership/receipt/event writes.
+Current local execution returns recovery-required until phase 05 enrollment.
+The [invariant contract](database-invariants.md#authorized-budget-metadata-commands)
+defines replay authorization, lock order, content refusal and pending adapters.
+
 ## Mapper and consumer verification
 
 01.3 implements pure primitive/money/date/schedule/projection fixtures; 02 owns real SQL-to-JSON mappings and permission checks; 04 owns shared mutation semantics and both adapters. Each aggregate above still needs equivalent local/hosted reads and writes, null/omitted patch tests, invalid enum/ID/date tests, safe-limit and aggregate-overflow cases, timezone/DST cases, committed version/timestamp checks and cross-scope denial. Native/hosted execution is separate from pure schema coverage.
 
-The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas and the private history SQL mapper are listed there; authorized feature reads and adapter mappings remain pending.
+The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas, the private history mapper and budget command/result schemas are listed there; authorized feature reads and adapter mappings remain pending.

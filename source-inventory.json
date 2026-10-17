@@ -978,5 +978,33 @@
   "supabase/migrations/0022_history_snapshots.sql": {
     "kind": "effect",
     "reason": "Authoritative PostgreSQL constraints and private history mapping; real database tests"
+  },
+  "packages/core/src/budgets.ts": {
+    "kind": "pure",
+    "reason": "Strict inferred budget commands and committed entity/result contracts"
+  },
+  "packages/core/tests/budgets.unit.test.ts": {
+    "kind": "test",
+    "reason": "Budget command validation and committed result boundary tests"
+  },
+  "scripts/tests/identity-lock-order.database.test.ts": {
+    "kind": "test",
+    "reason": "Synchronized real identity and mutation lock-order regression tests"
+  },
+  "supabase/migrations/0023_identity_lock_order.sql": {
+    "kind": "effect",
+    "reason": "Statement-level identity authorization serialization before tuple locks"
+  },
+  "supabase/migrations/0024_hosted_identity_lock_order.sql": {
+    "kind": "effect",
+    "reason": "Hosted lifecycle serialization before Auth tuple locks and cascades"
+  },
+  "supabase/migrations/0025_budget_commands.sql": {
+    "kind": "effect",
+    "reason": "Authorized transactional budget mutation, request receipt and revision boundary"
+  },
+  "scripts/tests/budget-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Real budget command authorization, version, idempotency and rollback contracts"
   }
 }
