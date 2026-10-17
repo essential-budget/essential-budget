@@ -1,6 +1,6 @@
 # Database and platform data boundary
 
-Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
+Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
 
 ## One mapping
 
@@ -170,8 +170,45 @@ checks enforce the remaining same-budget/type/depth/cycle requirements.
 [Category invariants](database-invariants.md#authorized-category-metadata-and-tree-commands)
 record dependent-retyping/deletion restrictions and current authorization.
 
+## Implemented flow aggregate command contract
+
+`packages/core/src/flows.ts` exports strict flow command/entity/result schemas,
+`scheduleEntitySchema`, inferred types and `scheduleEntityToProjection` through
+the platform boundary. The SQL entry point is `public.fn_flow_mutate(request)`.
+Creation requires name, account and category plus optional descriptions, transfer
+destination, flags, rank and schedules. Nullable values default to null, flags to
+false and schedules to an empty array. Update requires `flowId`, `expectedVersion`
+and a nonempty patch. Both commands require `requestId` and `budgetId`.
+
+Writable schedules use `{ amount, timing }`, composing the existing strict
+one-time/weekly/monthly timing union, including explicit positive starting
+position and nullable end date. An existing update child also supplies its `id`;
+new children omit it. Repeated child IDs, root/child server metadata, resolution
+arrays, bank matching identities and client-derived category direction are
+rejected. Omitting schedules preserves the collection; supplying schedules
+replaces it atomically, subject to the dependency rules below. Selections are
+unique and sorted; duplicate selections remain errors.
+
+Results contain exactly one `{ kind: "flow", entity }`, empty `deleted`, request
+ID and positive scope revision. The complete flow contains full flat schedule
+entities ordered by ID, each with root/budget/flow IDs, UTC millisecond times,
+version, amount, relevant timing fields, explicit nulls/empty irrelevant fields,
+and server-derived resolution summaries. `scheduleEntityToProjection` validates
+and maps these entities into the existing nested calculation input without a
+second recurrence implementation. Child scope/flow IDs and uniqueness are
+validated against the aggregate.
+
+The root expected version protects the complete schedule collection. Every
+successful command advances the root once; changed children advance their own
+versions, new children start at one, and unchanged children preserve metadata.
+Removed unused children disappear from the complete returned collection rather
+than becoming independent root tombstones. One flow change record identifies the
+whole aggregate. [Flow invariants](database-invariants.md#authorized-flow-aggregates-and-stable-schedules)
+define transactional authorization, financial dependency refusal and pending
+explicit reversal/reposting, deletion, feature reads and adapters.
+
 ## Mapper and consumer verification
 
 01.3 implements pure primitive/money/date/schedule/projection fixtures; 02 owns real SQL-to-JSON mappings and permission checks; 04 owns shared mutation semantics and both adapters. Each aggregate above still needs equivalent local/hosted reads and writes, null/omitted patch tests, invalid enum/ID/date tests, safe-limit and aggregate-overflow cases, timezone/DST cases, committed version/timestamp checks and cross-scope denial. Native/hosted execution is separate from pure schema coverage.
 
-The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas, the private history mapper and budget/account/category command/result schemas are listed there; authorized feature reads and adapter mappings remain pending.
+The [operation manifest](inventory/api-dispositions.csv) enumerates the inspected route surface and assigns every operation a feature/phase disposition. It preserves user operations, not the old HTTP transport. [AI](ai-features.md), [bank imports](bank-imports.md), [events](change-events.md), [schema invariants](schema-inventory.md) and [behavior/test dispositions](behavior-inventory.md) refine these shapes. Every implemented mapper must add its exact exported Zod schema and fixtures to G8. Core schemas, the private history mapper and budget/account/category/flow command/result schemas are listed there; authorized feature reads and adapter mappings remain pending.

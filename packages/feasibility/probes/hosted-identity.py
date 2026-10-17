@@ -316,6 +316,85 @@ class IdentityProbe(module.Probe):
         self.ledger["category_mutations"] = "passed"
         self.save()
 
+    def validate_flow_result(self, response):
+        result = subprocess.run(["bun", "--eval", "import {flowMutationResultSchema} from './packages/core/src/flows.ts'; flowMutationResultSchema.parse(await Bun.stdin.json());"],
+            cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
+        assert result.returncode == 0, "Live flow mutation result contract failed"
+
+    def flow_mutations(self, token, editor_id, editor_token):
+        status, budget = self.runtime("flow-create-budget", "POST", "/rest/v1/rpc/fn_budget_mutate", {"request": {
+            "command": "budget.create", "requestId": str(uuid.uuid4()), "input": {"name": "Synthetic flow budget", "currency": "BHD"}}}, token)
+        assert status == 200, "Flow scenario budget failed"
+        self.validate_budget_result(budget)
+        budget_id = budget["entities"][0]["entity"]["id"]
+        accounts = []
+        for name in ["Synthetic checking", "Synthetic destination"]:
+            status, account = self.runtime("flow-create-account", "POST", "/rest/v1/rpc/fn_account_mutate", {"request": {
+                "command": "account.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "input": {"name": name, "balance": 0}}}, token)
+            assert status == 200, "Flow account prerequisite failed"
+            self.validate_account_result(account)
+            accounts.append(account["entities"][0]["entity"]["id"])
+        categories = {}
+        for kind in ["expense", "transfer"]:
+            status, category = self.runtime("flow-create-category", "POST", "/rest/v1/rpc/fn_category_mutate", {"request": {
+                "command": "category.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "input": {"name": "Synthetic " + kind, "type": kind}}}, token)
+            assert status == 200, "Flow category prerequisite failed"
+            self.validate_category_result(category)
+            categories[kind] = category["entities"][0]["entity"]["id"]
+        timing = {"kind": "weekly", "startDate": "2024-03-10", "endDate": None, "startingPosition": 1, "intervalEvery": 2, "weekdays": [7, 1]}
+        create = {"command": "flow.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id,
+            "input": {"name": " Synthetic ÁRBOL ", "accountId": accounts[0], "categoryId": categories["transfer"], "transferToAccountId": accounts[1], "schedules": [{"amount": 1234, "timing": timing}]}}
+        endpoint = "/rest/v1/rpc/fn_flow_mutate"
+        status, created = self.runtime("flow-create-transfer", "POST", endpoint, {"request": create}, token)
+        assert status == 200, "Live transfer definition failed"
+        self.validate_flow_result(created)
+        flow = created["entities"][0]["entity"]
+        flow_id = flow["id"]
+        schedule_id = flow["schedules"][0]["id"]
+        assert flow["schedules"][0]["weekdays"] == [1, 7] and flow["schedules"][0]["resolvedPositions"] == [] and created["scopeRevision"] == 6, "Flow child normalization differs"
+        status, replay = self.runtime("flow-create-replay", "POST", endpoint, {"request": {**create, "input": {**create["input"], "schedules": [{"amount": 1234, "timing": {**timing, "weekdays": [1, 7]}}]}}}, token)
+        assert status == 200 and replay == created, "Flow normalized replay changed its receipt"
+        revised = {"id": schedule_id, "amount": 2345, "timing": {**timing, "weekdays": [2, 6]}}
+        update = {"command": "flow.update", "requestId": str(uuid.uuid4()), "budgetId": budget_id, "flowId": flow_id, "expectedVersion": 1,
+            "patch": {"schedules": [revised], "description": None, "showProgress": True}}
+        status, edited = self.runtime("flow-update-schedule", "POST", endpoint, {"request": update}, token)
+        assert status == 200, "Unused schedule edit failed"
+        self.validate_flow_result(edited)
+        assert edited["entities"][0]["entity"]["schedules"][0]["version"] == 2 and edited["entities"][0]["entity"]["schedules"][0]["amount"] == 2345 and edited["scopeRevision"] == 7, "Committed schedule version or amount differs"
+        conflict_started = time.monotonic()
+        status, denial = self.runtime("flow-stale-version", "POST", endpoint, {"request": {**update, "requestId": str(uuid.uuid4())}}, token)
+        assert status == 400 and denial.get("code") == "P0001" and denial.get("message") == "EB_VERSION_CONFLICT", "Flow conflict was not permanent"
+        self.record("flow-conflict-response-ms", round((time.monotonic() - conflict_started) * 1000))
+        for label, request, expected_status, expected_code in [
+            ("flow-duplicate-unicode-name", {**create, "requestId": str(uuid.uuid4()), "input": {**create["input"], "name": "synthetic árbol"}}, 409, "EB_DUPLICATE_NAME"),
+            ("flow-fractional-money", {**create, "requestId": str(uuid.uuid4()), "input": {**create["input"], "name": "Synthetic fraction", "schedules": [{"amount": 0.5, "timing": timing}]}}, 400, "EB_FRACTIONAL_MINOR_UNITS"),
+            ("flow-forged-resolution", {**create, "input": {**create["input"], "schedules": [{"amount": 1234, "timing": timing, "resolvedPositions": [1]}]}}, 400, "EB_INVALID_INPUT"),
+            ("flow-transfer-context-denied", {**update, "requestId": str(uuid.uuid4()), "expectedVersion": 2, "patch": {"categoryId": categories["expense"]}}, 400, "EB_TRANSFER_CATEGORY"),
+        ]:
+            status, denial = self.runtime(label, "POST", endpoint, {"request": request}, token)
+            assert status == expected_status and denial.get("message") == expected_code, "Flow input/structure denial failed"
+        self.query("flow-seed-dependent-transaction", "INSERT INTO public.transactions(budget_id,flow_id,schedule_id,live_schedule_id,position,date,amount,source,balance_state) VALUES ($1::uuid,$2::uuid,$3::uuid,$3::uuid,1,'2024-03-11',123,'manual','inert')", [budget_id, flow_id, schedule_id])
+        for label, patch in [("flow-dependent-remove-denied", {"schedules": []}), ("flow-dependent-retime-denied", {"schedules": [{**revised, "amount": 999}]}), ("flow-dependent-context-denied", {"accountId": accounts[1], "transferToAccountId": accounts[0]})]:
+            status, denial = self.runtime(label, "POST", endpoint, {"request": {**update, "requestId": str(uuid.uuid4()), "expectedVersion": 2, "patch": patch}}, token)
+            assert status == 409 and denial.get("message") == "EB_DEPENDENCY_CONFLICT", "Dependent flow edit did not roll back"
+        self.query("flow-grant-editor", "INSERT INTO public.budget_access(budget_id,user_id,role) VALUES ($1::uuid,$2::uuid,'edit')", [budget_id, editor_id])
+        editor_update = {**update, "requestId": str(uuid.uuid4()), "expectedVersion": 2, "patch": {"name": "Synthetic editor flow", "schedules": [revised]}}
+        status, renamed = self.runtime("flow-editor-safe-update", "POST", endpoint, {"request": editor_update}, editor_token)
+        assert status == 200, "Safe editor metadata update failed"
+        self.validate_flow_result(renamed)
+        assert renamed["entities"][0]["entity"]["version"] == 3 and renamed["entities"][0]["entity"]["schedules"][0]["version"] == 2, "Unchanged child metadata advanced"
+        self.query("flow-revoke-editor", "UPDATE public.budget_access SET role='view' WHERE budget_id=$1::uuid AND user_id=$2::uuid", [budget_id, editor_id])
+        status, denial = self.runtime("flow-revoked-replay-denied", "POST", endpoint, {"request": editor_update}, editor_token)
+        assert status == 403 and denial.get("message") == "EB_DENIED", "Revoked flow writer replayed a receipt"
+        status, _ = self.runtime("flow-direct-child-write-denied", "PATCH", "/rest/v1/schedules?id=eq." + schedule_id, {"amount": 0}, token)
+        assert status == 403, "Direct schedule write was allowed"
+        status, _ = self.runtime("flow-service-write-denied", "POST", endpoint, {"request": create}, privileged=True)
+        assert status == 403, "Service credential executed a flow command"
+        rows = self.query("flow-final-commit", "SELECT (SELECT count(*)::integer FROM public.flows WHERE budget_id=$1::uuid) AS flows, (SELECT count(*)::integer FROM public.schedules WHERE budget_id=$1::uuid) AS schedules, (SELECT sum(balance)::text FROM public.accounts WHERE budget_id=$1::uuid) AS balance, (SELECT count(*)::integer FROM public.transactions WHERE budget_id=$1::uuid AND schedule_id=$2::uuid AND amount=123 AND balance_state='inert') AS retained_transactions, (SELECT count(*)::integer FROM public.mutation_receipts WHERE scope_kind='budget' AND scope_id=$1::uuid) AS receipts, (SELECT revision FROM public.scope_revisions WHERE kind='budget' AND id=$1::uuid) AS revision", [budget_id, schedule_id], True)
+        assert rows == [{"flows": 1, "schedules": 1, "balance": "0", "retained_transactions": 1, "receipts": 8, "revision": 8}], "Flow rollback, child identity or balance preservation differs"
+        self.ledger["flow_mutations"] = "passed"
+        self.save()
+
     def scenarios(self):
         status, keys = self.request("identity-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
         assert status == 200 and isinstance(keys, list), "Key retrieval failed"
@@ -400,6 +479,7 @@ class IdentityProbe(module.Probe):
         assert status == 403 and denial.get("message") == "EB_UNAUTHENTICATED", "Soft-deleted account retained session access"
         editor_id, editor_token = self.account_mutations(token, owner_id)
         self.category_mutations(token, editor_id, editor_token)
+        self.flow_mutations(token, editor_id, editor_token)
         status, _ = self.runtime("identity-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "Sign-out failed"
         status, denial = self.runtime("identity-signed-out-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)

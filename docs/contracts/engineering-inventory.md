@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 262 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 266 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -484,3 +484,15 @@ creation/reparenting/revocation under both isolation levels. Migration `0027`
 remains effectful SQL; no SQL percentage is claimed. Classification covers 262
 files. The complete foundation gate passes 224 database cases and all other
 checks. Expanded real hosted category proof and independent cleanup pass.
+
+The flow-command increment adds pure `flows.ts` and composes the existing timing
+variants for flat persisted schedule entities and nested calculator projections.
+The sequential unit run passes 348 cases, all 37 pure TypeScript files at per-file
+100% statements/branches/functions/lines (989/989, 579/579, 270/270, 897/897).
+D144 preserves an earlier exploratory package-import/build overlap; the normal
+dependency-aware gate already orders these tasks. Migration `0028` remains
+effectful SQL, without a SQL percentage claim. Classification covers 266 files.
+The first focused database set passes 53 cases including 30 flow cases; all 32
+expanded flow cases pass after correcting the D145 synthetic namespace omission. The complete foundation aggregate passes 256 database cases and every required
+local check. Expanded real hosted flow proof and independent cleanup pass. No dependency or product UI is
+added.

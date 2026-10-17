@@ -6,6 +6,28 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified flow continuation after `d034725`:** migration `0028` adds authorized
+flow create/update and atomic schedule children, complete flat entity mapping,
+shared timing validation, versions/receipts and dependency refusal. The full
+foundation aggregate passes 256 database cases in 23 files, 348 unit cases, all
+37 pure files at per-file 100% across four metrics, all integration/component/
+browser/native checks and every rejection/cache control. D144/D145 preserve the
+exploratory build/import overlap and fixture namespace failure with corrections.
+
+Inventory: twenty-six shared migrations plus two hosted, 71 tables, fifty-five
+routines and forty-two callable signatures; 266 classified sources. Frontend
+`0.0.27` is retained. The frozen 351-input source digest is
+`27d158107e849ea077414087e723687637ec94b6a09076ade63a6d510435f3f4`.
+Expanded real hosted flow/budget/account/category/identity validation and
+independent cleanup pass. Flow conflicts return 400/`P0001` in 400 ms. The
+22:25:41 UTC audit confirms all twenty-eight historical targets absent and the
+original project healthy. No owned fixture/controller remains. Continue 02.3
+authoritative occurrence dates and financial posting.
+D146 records the inspected archival predicate and minimal cross-schedule
+reproduction; retain full schedule/position identity in the upcoming commands.
+Dependent reversal/reposting, deletion, reads, adapters, imports and recovery
+remain pending. No product acceptance row passes. See [flow evidence](evidence/02.3-database-invariants.md#authorized-flow-and-stable-schedule-continuation).
+
 **Verified category continuation after `86f46a8`:** migration `0027` and shared category
 schemas add authorized create/update, parent/type/depth checks, Unicode name
 uniqueness, versions and receipts. The full foundation gate passes 224 database

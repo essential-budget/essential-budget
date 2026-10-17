@@ -419,6 +419,36 @@
       "name": "public.fn_category_mutate",
       "test": "scripts/tests/category-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_input",
+      "test": "scripts/tests/flow-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_command_input",
+      "test": "scripts/tests/flow-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_definition",
+      "test": "scripts/tests/flow-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_has_dependencies",
+      "test": "scripts/tests/flow-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_json",
+      "test": "scripts/tests/flow-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_flow_mutate",
+      "test": "scripts/tests/flow-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

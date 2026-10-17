@@ -1046,5 +1046,21 @@
   "supabase/migrations/0027_category_commands.sql": {
     "kind": "effect",
     "reason": "Authorized category metadata and tree writes with durable command receipts"
+  },
+  "packages/core/src/flows.ts": {
+    "kind": "pure",
+    "reason": "Strict flow aggregate commands, complete schedule entities and shared projection mapping"
+  },
+  "packages/core/tests/flows.unit.test.ts": {
+    "kind": "test",
+    "reason": "Flow and schedule trust boundaries, calendars and coherent aggregate results"
+  },
+  "scripts/tests/flow-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Real flow authorization, stable schedules, rollback, replay and concurrency contracts"
+  },
+  "supabase/migrations/0028_flow_commands.sql": {
+    "kind": "effect",
+    "reason": "Authorized flow aggregates and safe schedule writes with durable receipts"
   }
 }

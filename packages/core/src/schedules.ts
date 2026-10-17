@@ -50,15 +50,26 @@ const recurring = {
   startDate: dateOnlySchema,
   intervalEvery: z.number().int().min(1).max(10000),
 };
+export const oneTimeScheduleTimingSchema = z.strictObject({
+  ...common,
+  kind: z.literal("one-time"),
+  oneTimeDate: dateOnlySchema,
+});
+export const weeklyScheduleTimingSchema = z.strictObject({
+  ...recurring,
+  kind: z.literal("weekly"),
+  weekdays,
+});
+export const monthlyScheduleTimingSchema = z.strictObject({
+  ...recurring,
+  kind: z.literal("monthly"),
+  monthDays,
+});
 export const scheduleTimingSchema = z
   .discriminatedUnion("kind", [
-    z.strictObject({
-      ...common,
-      kind: z.literal("one-time"),
-      oneTimeDate: dateOnlySchema,
-    }),
-    z.strictObject({ ...recurring, kind: z.literal("weekly"), weekdays }),
-    z.strictObject({ ...recurring, kind: z.literal("monthly"), monthDays }),
+    oneTimeScheduleTimingSchema,
+    weeklyScheduleTimingSchema,
+    monthlyScheduleTimingSchema,
   ])
   .refine(
     (value) =>

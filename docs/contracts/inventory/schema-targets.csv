@@ -23,7 +23,7 @@ relation,fcm_tokens,public.push_subscriptions;public.notification_deliveries,str
 relation,financial_audit_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,flagged_budgets,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,flow_event_changes,public.occurrence_changes,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
-relation,flows,public.flows,structural-baseline,02;06,"Same-budget transfer coherence and immutable identity implemented/tested in 02.3; financial commands, versions and snapshots remain pending"
+relation,flows,public.flows,structural-baseline,02;06,Authorized create/update aggregate commands with versions and receipts implemented in 02.3; dependent reversal/reposting and deletion remain pending
 relation,frontend_errors,,platform-replacement-pending,04;12,Redacted local diagnostics in phase 12
 relation,google_fonts,,platform-replacement-pending,11,Catalog capability and licensed bundled font assets in phase 11
 relation,history,public.history,structural-baseline,02;06,"Complete snapshots, occurrence membership and private typed mapper tested in 02.3; authorized reads/edits and financial reversal remain pending"
@@ -69,7 +69,7 @@ relation,schedule_deleted_positions,public.schedule_positions,structural-baselin
 relation,schedule_monthly_dates,public.schedules,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,schedule_resolved_positions,public.schedule_positions,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,schedule_weekdays,public.schedules,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
-relation,schedules,public.schedules,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,schedules,public.schedules,structural-baseline,02;06,Atomic flow-owned create/update and unused removal implemented in 02.3; dependent schedule edits require the later explicit reversal protocol
 relation,shared_contributor_quarantine,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,shared_price_contribution_queue,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,shared_price_facts,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
@@ -103,7 +103,7 @@ relation,v_accounts,public.accounts,projection-pending,02;06,Private complete ma
 relation,v_budget_access,public.budget_access,projection-pending,02;07,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_budgets,public.budgets,projection-pending,02;06,Private complete mapper feeds authorized budget mutation results in 02.3; general feature read remains pending; no legacy view is installed
 relation,v_categories,public.categories,projection-pending,02;06,Private complete mapper feeds authorized category mutation results in 02.3; general feature reads remain pending; no legacy view is installed
-relation,v_flows,public.flows;public.schedules,projection-pending,02;06,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,v_flows,public.flows;public.schedules,projection-pending,02;06,Private complete flow/schedule mapper feeds authorized command results in 02.3; general feature reads remain pending; no legacy view is installed
 relation,v_history,public.history,projection-pending,02;06,Private typed history mapper implemented and tested in 02.3; authorized feature read/search remains pending; no legacy view is installed
 relation,v_job_execution_summary,public.jobs;public.job_attempts,projection-pending,02;04;12,Authorized typed read projection replaces the compact view; no legacy view is installed
 relation,v_settings,public.user_settings,projection-pending,02;06;12,Authorized typed read projection replaces the compact view; no legacy view is installed

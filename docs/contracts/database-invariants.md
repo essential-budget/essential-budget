@@ -20,7 +20,7 @@ creation, private-schema access, direct table rights and broad/default function
 execution. It explicitly handles PUBLIC and known role grants at both global and
 schema default levels. Local initialize/bootstrap, authenticated hosted bootstrap and service-role
 first-owner provisioning are regranted. Migration `0025` adds the narrow budget
-metadata command described below; `0026` and `0027` add account and category
+metadata command described below; `0026` through `0028` add account, category and flow
 commands. Financial posting, jobs and file operations
 still have no client entry point. The service
 role is not a general financial-data API.
@@ -335,3 +335,51 @@ budget currency or change the budget metadata version. Tree races under both
 isolation levels require one valid outcome without accepting deadlocks.
 Authorized list reads, dependent deletion, financial retyping and adapters remain
 with their existing feature/protocol owners.
+
+## Authorized flow aggregates and stable schedules
+
+Migration `0028_flow_commands` exposes `public.fn_flow_mutate(request)` for
+`flow.create` and `flow.update`. Current approved budget editors/owners can write;
+an unrelated instance administrator has no implicit budget permission. Service
+and anonymous execution and direct table/child DML remain denied. Local writes
+remain `EB_RECOVERY_REQUIRED` until the independent recovery enrollment exists.
+Authorization and mutation share one transaction and the established identity,
+budget parent/guard, flow and child lock order. Root expected versions reject
+stale commands with permanent `P0001`/`EB_VERSION_CONFLICT`.
+
+Strict normalized commands reuse Unicode name/description/rank, exact money and
+retained schedule timing validation. Flow names are case-insensitively unique
+within the budget using explicit `pg_c_utf8`. Root flags default false and a flow
+may start without schedules. Arbitrary server fields, derived category direction,
+resolution arrays and matching identities are not accepted. Account/category/
+transfer references must belong to the same budget; a transfer category requires
+a distinct destination, and other category types prohibit one. No balance is
+changed by definition editing. Automatic-payment execution is a later job, not
+an effect of setting its metadata flag.
+
+Schedule replacement is one aggregate mutation. Existing IDs must belong to the
+same flow/budget; new IDs are server generated. Unchanged definitions preserve
+child versions and timestamps. Changed children increment safely, and unused
+removed children are deleted. Any change/removal of a schedule with occurrence
+changes, history, transactions, resolution rows, receipts or receipt postings
+returns `EB_DEPENDENCY_CONFLICT`. Checks include stable historical schedule IDs
+when live references have been detached. Changing the flow's account, category
+or destination similarly refuses existing financial dependencies, including
+records whose live schedule has disappeared. Safe metadata updates, unchanged
+used children and edits to independent unused children remain available.
+Explicit affected-occurrence analysis, reversals, history handling and reposting
+retain their 02.3/06 owners; this initial boundary does not silently erase them.
+
+All child changes, root metadata/version, one budget revision/change/delivery and
+the actor/request receipt commit together. Any invalid child, dependency,
+version/revision overflow or enclosing rollback restores the entire aggregate.
+Canonical amounts, integral timing fields and sorted day selections give stable
+replay. The same request namespace is shared with other budget commands, and
+current write permission is checked before receipt replay. Neither definitions
+nor their updates delete durable import identities or historical snapshots.
+
+Complete flat child mappers preserve exact money, date-only values, explicit
+nulls and sorted resolution summaries. The public result validates against the
+shared flow contract; the calculation converter reuses the existing recurrence
+schemas and functions. Feature reads, root/dependent deletion, reversal/reposting,
+automatic-payment jobs, adapters and UI mutation acceptance remain pending.

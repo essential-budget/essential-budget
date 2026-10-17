@@ -895,3 +895,38 @@ Converting each folded value to JSON separately produced the final two-row
 readback. All failed diagnostic logs and owned-resource cleanup are retained.
 
 Correction verified 2026-10-17: all 35 account cases pass, including the explicit `C` column-collation regression, and the final 199-case database/full foundation gate passes. Real hosted installation accepts the PostgreSQL 17 collation and duplicate accented account names return HTTP 409/`EB_DUPLICATE_NAME`. The complete account/budget/identity proof passes, guarded deletion succeeds and the independent 21:43:28 UTC audit confirms all twenty-six historical targets absent with the original project healthy.
+
+## D144: concurrent exploratory build invalidates direct unit package imports
+
+Found 2026-10-17 during the flow-command continuation. A direct
+`bun run check:coverage` overlapped a `bun run type-check` invocation whose
+workspace dependencies rebuilt the core library. The builder removes its owned
+`dist` before compilation. Twenty-seven unit files pass (347 cases), while the
+frontend domain-label file fails to resolve the core package entry. No coverage
+pass is claimed. The normal foundation task graph already orders coverage after
+the platform build. Run exploratory coverage only after static/build completion,
+or through that dependency-aware graph; do not overlap readers with rebuilds.
+The first log is retained as `flow-coverage-first.log` in
+`.local/database-baseline/`. A sequential corrected run is in progress.
+
+Correction verified 2026-10-17: after the static/build invocation completed,
+the sequential direct coverage run passes all 348 cases and all 37 pure files
+at per-file 100% statements/branches/functions/lines (989/989, 579/579, 270/270,
+897/897). The dependency-aware full aggregate remains the final gate. No build
+or coverage policy was weakened; the failed exploratory log remains preserved.
+
+## D145: detached-transaction fixture omits the durable source account key
+
+Found 2026-10-17 during the expanded flow-command database run: 31 cases pass
+and the new detached-transaction/import-guard case fails before the command.
+The owned diagnostic captures `23502` for `source_account_key`, required by the
+existing banking baseline. The synthetic fixture omitted that mandatory durable
+namespace. Add its synthetic account key without weakening the constraint or
+changing flow behavior. Corrected verification is pending. Failed evidence is
+retained in `.local/database-baseline/flow-database-expanded.log` and
+`flow-guard-diagnostic.log`; the diagnostic fixture was disposed.
+
+Correction verified 2026-10-17: all 32 expanded flow cases pass with the required
+synthetic namespace. The full 256-case database/foundation aggregate also passes.
+The original constraint and command behavior are unchanged; owned resources were
+removed. No failed run is counted as passing.

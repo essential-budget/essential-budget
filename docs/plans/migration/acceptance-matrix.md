@@ -239,3 +239,13 @@ committed results. The 224-case database/full foundation gate passes. Expanded
 real hosted category validation and independent cleanup pass. Flow/occurrence
 commands, dependent retyping/deletion, feature reads, adapters, imports and
 recovery remain required. No product row becomes Passed.
+
+The [flow continuation](evidence/02.3-database-invariants.md#authorized-flow-and-stable-schedule-continuation)
+adds scoped R3/R5/G2/G7/G8 evidence for flow aggregates, atomic schedule edits,
+complete flat schedule results, strict timing/money, current editor permission
+and preserved financial dependencies. All 256 database cases and the full local
+foundation aggregate pass. Expanded real hosted flow proof and independent cleanup pass.
+D144/D145 retain the corrected build/import overlap and incomplete synthetic
+fixture. Occurrence commands, explicit reversal/reposting, dependent deletion,
+feature reads, adapters, imports and recovery remain required. No product row
+becomes Passed.

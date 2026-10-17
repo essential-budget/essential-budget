@@ -1,5 +1,23 @@
 # Open defects
 
+## D146: reference history archival predicate omits schedule identity
+
+Found 2026-10-17 while preparing the phase 02.3 occurrence protocol. Read-only
+inspection of the approved reference finds an archival update scoped to flow ID
+and occurrence position, without schedule ID. Multiple schedules in a flow have
+independent positions. A minimal owned PostgreSQL predicate reproduction seeds
+two schedules at position one in the same flow: the update changes both rows;
+other positions and flows remain unchanged. The full reference command journey
+was not executed. Private predicate evidence is retained in
+`.local/database-baseline/occurrence-archive-scope-diagnostic.log`; its disposable
+database was removed.
+
+The new implementation has no public occurrence posting command yet. Its
+02.3/06 protocol must scope transaction/history changes by the complete budget,
+schedule and position identity and retain a regression with two same-flow
+schedules at the same position. Preserve this finding rather than migrating
+the broad predicate. Resolution remains pending authoritative commands.
+
 ## D121: interrupted database test task bypasses fixture cleanup
 
 Found 2026-10-17 during phase 02.1's exploratory combined static/database task. Unused-code analysis failed and task cancellation terminated the database runner before its final cleanup. One network-isolated disposable PostgreSQL container remained. The normal full aggregate already runs database tests after static checks; this finding concerns interruption handling, not persisted product data.
@@ -18,7 +36,9 @@ Found 2026-10-16 during slice 01.2 read-only schema/utility review. Budget creat
 the supported currency catalog, enforces permanent financial currency locking,
 and passes real hosted command validation. Account creation and absolute balance adjustment now enforce safe integer
 input and exact final checking/savings/grand totals, with local and real hosted
-proof. Occurrence/receipt writes, adapter mappings and import enforcement remain
+proof. Flow schedule commands now enforce exact nonnegative safe money before
+storage and pass the complete local gate plus real hosted flow proof.
+Occurrence/receipt writes, adapter mappings and import enforcement remain
 pending; D106 stays open.
 
 ## D098: Stylelint dependency includes an unpatched denial-of-service advisory

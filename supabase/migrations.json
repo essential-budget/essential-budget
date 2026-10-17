@@ -163,6 +163,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0027_category_commands.sql",
       "sha256": "a9f8df73613067a0ebd14b43a45eadc891dac0564cf74feb1d4cf2f64842b544"
+    },
+    {
+      "id": "0028_flow_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0028_flow_commands.sql",
+      "sha256": "211d245446b85a2f876ac34d4db68f2f1bf475add2df4986635d95d25c2c93f9"
     }
   ]
 }

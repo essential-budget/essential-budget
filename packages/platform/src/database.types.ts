@@ -91,6 +91,26 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string | null;
       };
+      fn_flow_command_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_json: {
+        Args: {
+          target_budget_id: string | null;
+          target_flow_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_schedule_input: {
+        Args: {
+          input: DatabaseJson | null;
+          allow_identity: boolean | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_history_json: {
         Args: {
           target_budget_id: string | null;
@@ -207,6 +227,20 @@ export type Database = {
         Args: {
           days: (number | null)[] | null;
           maximum: number | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_schedule_definition: {
+        Args: {
+          target_budget_id: string | null;
+          target_schedule_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_schedule_has_dependencies: {
+        Args: {
+          target_budget_id: string | null;
+          target_schedule_id: string | null;
         };
         Returns: boolean | null;
       };
@@ -1159,6 +1193,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_category_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_mutate: {
         Args: {
           request: DatabaseJson | null;
         };
