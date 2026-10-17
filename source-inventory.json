@@ -826,5 +826,45 @@
   "scripts/tests/banking.database.test.ts": {
     "kind": "test",
     "reason": "Real database banking currency, ownership, account binding and durable import-identity assertions."
+  },
+  "supabase/migrations/0008_product_evidence.sql": {
+    "kind": "effect",
+    "reason": "Authoritative GTIN, provenance, exact quantity and owned product evidence constraints verified in PostgreSQL."
+  },
+  "scripts/tests/products.database.test.ts": {
+    "kind": "test",
+    "reason": "Real database checksum, evidence pairing, foreign owner and owner deletion assertions."
+  },
+  "supabase/migrations/0009_receipts.sql": {
+    "kind": "effect",
+    "reason": "Receipt, image, posting composition, mapping and proposal metadata with authoritative same-scope constraints."
+  },
+  "scripts/tests/receipts.database.test.ts": {
+    "kind": "test",
+    "reason": "Real PostgreSQL receipt states, signed evidence, scope, occurrence identity and composition dependency assertions."
+  },
+  "supabase/migrations/0010_shopping_recipes.sql": {
+    "kind": "effect",
+    "reason": "Scoped shopping, recipe and image DDL with membership, closeout and primary-image constraints."
+  },
+  "scripts/tests/shopping.database.test.ts": {
+    "kind": "test",
+    "reason": "Real database membership, revocation, closeout, quantity and recipe-image scope assertions."
+  },
+  "supabase/migrations/0011_jobs_revisions.sql": {
+    "kind": "effect",
+    "reason": "Historical revision/receipt storage and durable job, attempt, lease and schedule metadata; execution protocol remains separate."
+  },
+  "scripts/tests/jobs.database.test.ts": {
+    "kind": "test",
+    "reason": "Real PostgreSQL lease shape, attempt bounds, terminal states, schedule and replay/tombstone retention assertions."
+  },
+  "supabase/migrations/0012_notifications.sql": {
+    "kind": "effect",
+    "reason": "Recipient-owned notification preferences, delivery, deduplication and opaque push-secret reference DDL."
+  },
+  "scripts/tests/notifications.database.test.ts": {
+    "kind": "test",
+    "reason": "Real PostgreSQL opt-in/calendar defaults, typed kind, recipient isolation and durable delivery evidence assertions."
   }
 }

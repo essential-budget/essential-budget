@@ -1,5 +1,11 @@
 # Resolved defects
 
+## D123: optional receipt occurrence identity can pass a NULL CHECK
+
+Found 2026-10-17 during receipt baseline review before the first receipt test run. A nullable stable schedule ID combined with a non-null live schedule ID could make the equality expression unknown, which PostgreSQL accepts in a CHECK. Both receipt and posting drafts had the same gap.
+
+The constraints now explicitly require a non-null stable identity whenever the live reference is present, alongside the paired position. Real PostgreSQL cases reject incomplete identities in both relations and verify that deleting a live schedule preserves the original receipt schedule/position. This proves the structural correction; full association authorization and financial coherence remain later command requirements.
+
 ## D122: initial settings baseline narrows retained preferences
 
 Found 2026-10-17 during effective-catalog comparison after the first 02.1 checkpoint. The initial settings DDL reduced six planner header modes to two strings, imposed an unretained 100-event display cap, disallowed the nullable display limit, omitted minimal reasoning, and changed enabled/reasoning defaults. No settings write API had been exposed.

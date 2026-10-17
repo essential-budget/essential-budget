@@ -1,6 +1,7 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { format } from "prettier";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { z } from "zod";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
@@ -36,7 +37,9 @@ describe("consolidated baseline constraints and catalog", () => {
       ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO authenticated, service_role;
       ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;`);
     const { manifest, sources } = readMigrations(process.cwd());
-    await database.sql(migrationTransaction(manifest, "local", sources));
+    // Exercise hosted manifest selection on a disposable PostgreSQL fixture.
+    // This does not substitute for actual hosted identity/storage service tests.
+    await database.sql(migrationTransaction(manifest, "hosted", sources));
   });
   afterAll(async () => {
     if (database) await database.dispose();
@@ -52,6 +55,53 @@ describe("consolidated baseline constraints and catalog", () => {
     expect(output).toBe(
       readFileSync("packages/platform/src/database.types.ts", "utf8"),
     );
+  });
+
+  it("reconciles every table and routine with a reviewed scope and test owner", async () => {
+    const inventory = z
+      .strictObject({
+        format: z.literal(1),
+        stage: z.literal("structural-baseline-client-access-denied"),
+        families: z.array(
+          z.strictObject({
+            family: z.string().min(1),
+            schema: z.enum(["public", "eb_private"]),
+            scopeRule: z.string().min(1),
+            test: z.string(),
+            tables: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).min(1),
+          }),
+        ),
+        functions: z.array(
+          z.strictObject({ name: z.string(), test: z.string() }),
+        ),
+      })
+      .parse(
+        JSON.parse(readFileSync("supabase/resource-inventory.json", "utf8")),
+      );
+    const tables = inventory.families.flatMap((family) =>
+      family.tables.map((name) => `${family.schema}.${name}`),
+    );
+    expect(new Set(tables).size).toBe(tables.length);
+    for (const entry of [...inventory.families, ...inventory.functions]) {
+      expect(entry.test).toMatch(
+        /^scripts\/tests\/[a-z-]+\.database\.test\.ts$/,
+      );
+      expect(existsSync(entry.test)).toBe(true);
+    }
+    expect(
+      JSON.parse(
+        await database.sql(`SELECT jsonb_agg(n.nspname || '.' || c.relname ORDER BY n.nspname, c.relname)
+          FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+          WHERE n.nspname IN ('public', 'eb_private') AND c.relkind IN ('r', 'p', 'v', 'm')`),
+      ),
+    ).toEqual(tables.sort());
+    expect(
+      JSON.parse(
+        await database.sql(`SELECT jsonb_agg(n.nspname || '.' || p.proname ORDER BY n.nspname, p.proname)
+          FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname IN ('public', 'eb_private')`),
+      ),
+    ).toEqual(inventory.functions.map((entry) => entry.name).sort());
   });
 
   it("matches every runtime currency and precision without a USD-only default", async () => {

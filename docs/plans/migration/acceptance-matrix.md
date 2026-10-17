@@ -65,7 +65,7 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 | ID  | Required proof                                                                                                                                 | Owner          | Status      |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------- |
 | X1  | Native database builds, dependencies, locales/paths, installs, supervisor, updates, keychain handover, and supported OS/CPU measurements.      | 00, 03, 13     | In progress |
-| X2  | Common hosted/local PostgreSQL major, extensions, UUID behavior, generated types, and upgrade constraints.                                     | 00, 02         | Planned     |
+| X2  | Common hosted/local PostgreSQL major, extensions, UUID behavior, generated types, and upgrade constraints.                                     | 00, 02         | In progress |
 | X3  | Private Broadcast authorization, replay, revocation, loss recovery, limits, and hosted public-channel rejection.                               | 00, 04         | Planned     |
 | X4  | Actual Edge CPU/memory/time budgets with image encoding and backup chunk encryption; direct RPC latency on large data.                         | 00, 04, 05, 08 | In progress |
 | X5  | Vault ownership and execute grants locally and hosted; no personal key cross-use.                                                              | 02, 08         | Planned     |

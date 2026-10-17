@@ -1,6 +1,6 @@
 # Effective schema and target invariants
 
-Status: G1 inventory established in slice 01.2 on 2026-10-16. This is an implementation contract, not an implemented PostgreSQL 17 baseline or a security pass. Phase 02 owns executable migrations, permissions and hostile-client tests. Its [extended database checkpoint](database-foundation.md) now implements seven shared migrations and structural tests; the complete retained baseline and authorization protocols remain in progress.
+Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 structural baseline](database-foundation.md) is complete with twelve shared migrations, 67 application tables and four routines on PostgreSQL 17. The [source-target reconciliation](inventory/schema-targets.csv) accounts for all 355 observed objects and preserves every pending protocol/projection/platform replacement. The complete phase 02 authorization and hostile-client gate remains in progress; no security pass is claimed.
 
 ## Authority and scope
 
@@ -8,7 +8,7 @@ The approved read-only SQL input was replayed into disposable, network-isolated 
 
 The [object manifest](inventory/schema-objects.csv) enumerates all 112 top-level relations, 159 non-extension routines and 84 non-internal triggers on those relations, with a disposition, reason, implementation phase and verification obligation. Relation names in that manifest are observed schema identifiers, not promised new API names. Partition children and their index/trigger clones belong to their parent family's replacement; no partition emulation is retained. Two custom enums describe transaction source and receipt evidence provenance. Extension-owned objects and the disposable identity guard are outside the product inventory.
 
-The reference has four partitioned roots: occurrence changes, history, transactions and legacy bank transactions. It installs `btree_gist`, `pg_stat_statements`, `pg_trgm`, `pgcrypto` and `uuid-ossp`, in addition to PL/pgSQL. The new shared baseline uses ordinary tables and only the approved `pg_trgm` extension. PostgreSQL 18 inspection does not change the common PostgreSQL 17 target. UUID generation must resolve D105 under L26 before the baseline passes.
+The reference has four partitioned roots: occurrence changes, history, transactions and legacy bank transactions. It installs `btree_gist`, `pg_stat_statements`, `pg_trgm`, `pgcrypto` and `uuid-ossp`, in addition to PL/pgSQL. The new shared baseline uses ordinary tables and only the approved `pg_trgm` extension. PostgreSQL 18 inspection does not change the common PostgreSQL 17 target. The tested target UUID policy resolves D105 under L26 without adding an extension.
 
 Only one top-level relation in the inspected catalog enables RLS. Existing server repositories supply substantial authorization and financial behavior. Consequently, replay success says nothing about suitability for direct authenticated clients. Port the behavior into authorized transactional RPCs, restrictive grants, RLS and constraints; never expose these original tables with their original privileges.
 
@@ -67,4 +67,4 @@ Retain indexed budget/date/status/history search, receipt date/merchant/product 
 
 Account/category deletion with a valid same-budget replacement reassigns permitted live references atomically; without one, the UI must show the affected live-flow consequences before the authorized deletion. History keeps snapshots. Removing a schedule cannot silently undo prior financial effects. Receipt deletion reverses only its own posted effects, preserves unrelated imported identities, detaches associations and queues eligible files. User deletion preserves shared resources where another owner remains and resolves last-owner obligations explicitly. Account deletion, local erase, group disconnection and project deletion are separate commands.
 
-Schema/backup/event inventories must change together with every implemented field. The executable baseline, exact function signatures, grant matrix, mapper fixtures and all S01–S17 checks remain pending in phase 02 and their feature owners. No reference test result is counted as a new-product pass.
+Schema/backup/event inventories must change together with every implemented field. The executable structural baseline and its four exact routine signatures are implemented. The authorized grant matrix, mapper fixtures and complete S01–S17 checks remain pending in phase 02 and their feature owners. No reference test result is counted as a new-product pass.

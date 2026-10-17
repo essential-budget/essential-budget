@@ -1,6 +1,6 @@
 # Database and platform data boundary
 
-Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Generated database types, RPCs and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
+Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; authorized RPCs and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
 
 ## One mapping
 

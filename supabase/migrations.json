@@ -43,6 +43,36 @@
       "scope": "shared",
       "file": "supabase/migrations/0007_banking.sql",
       "sha256": "bb096cf946ac6b99cce2fde90d34a9afcf372af53e8a0858c38be477019ad1fd"
+    },
+    {
+      "id": "0008_product_evidence",
+      "scope": "shared",
+      "file": "supabase/migrations/0008_product_evidence.sql",
+      "sha256": "058f398e8987838c342e845e2beb34e6afe6c5d1cf1f55e878e69aa381fa9735"
+    },
+    {
+      "id": "0009_receipts",
+      "scope": "shared",
+      "file": "supabase/migrations/0009_receipts.sql",
+      "sha256": "6322d9fe7d75b99fe17d8a7e2f24740c29f83eb89e0d9f8df19a266efcc51124"
+    },
+    {
+      "id": "0010_shopping_recipes",
+      "scope": "shared",
+      "file": "supabase/migrations/0010_shopping_recipes.sql",
+      "sha256": "0b4b7959beb3cbd79275804bd0aa0c82d0918e796acca03d4c16b9676e0ade1f"
+    },
+    {
+      "id": "0011_jobs_revisions",
+      "scope": "shared",
+      "file": "supabase/migrations/0011_jobs_revisions.sql",
+      "sha256": "4b9f24e9ab32ae3c2a42eb814f7c87881731a7f806f09985dff38b9d213bdb84"
+    },
+    {
+      "id": "0012_notifications",
+      "scope": "shared",
+      "file": "supabase/migrations/0012_notifications.sql",
+      "sha256": "b10356ddf1adb4fc997bf76812e19ac3c18bf457c1f1cf22a8d2e932ae0d0b0c"
     }
   ]
 }

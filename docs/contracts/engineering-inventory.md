@@ -1,12 +1,12 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 adds the first guarded database baseline checkpoint. The machine-readable source inventory covers 202 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline. The machine-readable source inventory covers 217 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
-## Database foundation progress in 02.1
+## Structural database baseline in 02.1
 
-The [implemented database contract](database-foundation.md) records four shared
-migrations, 18 application tables, two private ledger tables and three routines.
-The complete retained baseline is still in progress. `scripts/policy/migrations.ts`
+The [implemented database contract](database-foundation.md) records twelve shared
+migrations, 67 application tables, two private ledger tables and four routines.
+The structural baseline is complete; authorized protocols remain pending. `scripts/policy/migrations.ts`
 and `database-types.ts` are pure, input-driven tooling policy with unit-only
 per-file 100% across four metrics. SQL acquisition, catalog inspection and type
 output remain filesystem/database effects; the generated platform contract is
@@ -15,7 +15,8 @@ TypeScript coverage. No new dependency or feature-facing transport is added.
 
 `check:database` is an uncached root task invoked after static/integration checks
 by the same local/CI aggregate. It reuses the proven disposable database owner
-guard and now covers ten meaningful scenarios. `database:types` writes the raw
+guard and now covers 33 meaningful scenarios. Every installed table/routine has
+a reviewed scope and test owner in `supabase/resource-inventory.json`. `database:types` writes the raw
 type contract only after a fresh schema/catalog read; the gate independently
 compares that result. Supabase inputs participate in task invalidation. The
 shared target remains PostgreSQL 17 with pg_trgm only; hosted additions retain

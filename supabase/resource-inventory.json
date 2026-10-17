@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "stage": "structural-baseline-client-access-denied",
+  "families": [
+    {
+      "family": "migration-ledger",
+      "schema": "eb_private",
+      "scopeRule": "instance-administration",
+      "test": "scripts/tests/migrations.database.test.ts",
+      "tables": ["installation", "schema_migrations"]
+    },
+    {
+      "family": "identity",
+      "schema": "public",
+      "scopeRule": "personal-or-instance-administration",
+      "test": "scripts/tests/baseline.database.test.ts",
+      "tables": ["users", "instance_members", "user_settings", "currencies"]
+    },
+    {
+      "family": "budget",
+      "schema": "public",
+      "scopeRule": "budget-or-invitation-authority",
+      "test": "scripts/tests/baseline.database.test.ts",
+      "tables": [
+        "budgets",
+        "budget_access",
+        "user_budget_sort",
+        "invitations",
+        "access_audit",
+        "accounts",
+        "categories",
+        "flows",
+        "schedules"
+      ]
+    },
+    {
+      "family": "financial-records",
+      "schema": "public",
+      "scopeRule": "budget",
+      "test": "scripts/tests/baseline.database.test.ts",
+      "tables": [
+        "occurrence_changes",
+        "history",
+        "schedule_positions",
+        "transactions",
+        "source_identities"
+      ]
+    },
+    {
+      "family": "files-recovery",
+      "schema": "public",
+      "scopeRule": "historical-file-or-recovery-owner",
+      "test": "scripts/tests/files-assets.database.test.ts",
+      "tables": [
+        "file_objects",
+        "upload_staging",
+        "pending_object_deletions",
+        "backup_generations",
+        "backup_current",
+        "object_pins"
+      ]
+    },
+    {
+      "family": "personal-assets",
+      "schema": "public",
+      "scopeRule": "personal-owner",
+      "test": "scripts/tests/files-assets.database.test.ts",
+      "tables": [
+        "user_themes",
+        "icon_sets",
+        "icon_set_items",
+        "user_icon_overrides",
+        "asset_revisions"
+      ]
+    },
+    {
+      "family": "banking",
+      "schema": "public",
+      "scopeRule": "budget-and-acting-secret-owner",
+      "test": "scripts/tests/banking.database.test.ts",
+      "tables": [
+        "bank_connections",
+        "bank_accounts",
+        "import_batches",
+        "bank_transactions",
+        "bank_sync_checkpoints"
+      ]
+    },
+    {
+      "family": "product-evidence",
+      "schema": "public",
+      "scopeRule": "personal-or-budget-owner",
+      "test": "scripts/tests/products.database.test.ts",
+      "tables": [
+        "product_records",
+        "product_pairings",
+        "product_names",
+        "package_reads"
+      ]
+    },
+    {
+      "family": "receipts",
+      "schema": "public",
+      "scopeRule": "budget",
+      "test": "scripts/tests/receipts.database.test.ts",
+      "tables": [
+        "receipt_batches",
+        "receipts",
+        "receipt_images",
+        "receipt_lines",
+        "receipt_postings",
+        "receipt_posting_lines",
+        "receipt_match_dismissals",
+        "merchant_aliases",
+        "product_mappings",
+        "receipt_sync_rules",
+        "receipt_sync_proposals"
+      ]
+    },
+    {
+      "family": "shopping-recipes",
+      "schema": "public",
+      "scopeRule": "budget",
+      "test": "scripts/tests/shopping.database.test.ts",
+      "tables": [
+        "shopping_lists",
+        "shopping_items",
+        "recipes",
+        "recipe_ingredients",
+        "recipe_images"
+      ]
+    },
+    {
+      "family": "jobs-revisions",
+      "schema": "public",
+      "scopeRule": "historical-scope-and-acting-identity",
+      "test": "scripts/tests/jobs.database.test.ts",
+      "tables": [
+        "scope_revisions",
+        "mutation_receipts",
+        "scope_changes",
+        "change_delivery",
+        "jobs",
+        "job_attempts",
+        "job_schedules"
+      ]
+    },
+    {
+      "family": "notifications",
+      "schema": "public",
+      "scopeRule": "personal-recipient",
+      "test": "scripts/tests/notifications.database.test.ts",
+      "tables": [
+        "notification_preferences",
+        "notification_kind_preferences",
+        "notifications",
+        "notification_dedup",
+        "push_subscriptions",
+        "notification_deliveries"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "public.fn_uuid_v7",
+      "test": "scripts/tests/migrations.database.test.ts"
+    },
+    {
+      "name": "eb_private.fn_uuid_v7_parts",
+      "test": "scripts/tests/migrations.database.test.ts"
+    },
+    {
+      "name": "eb_private.fn_schedule_days",
+      "test": "scripts/tests/baseline.database.test.ts"
+    },
+    {
+      "name": "eb_private.fn_valid_gtin14",
+      "test": "scripts/tests/products.database.test.ts"
+    }
+  ]
+}

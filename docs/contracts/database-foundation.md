@@ -1,9 +1,9 @@
 # Database foundation and migration boundary
 
-Status: phase 02.1 in progress. The extended verified checkpoint contains seven
-shared migrations, 34 application tables, two private migration tables and three
-SQL routines. It is not the complete retained baseline or an authorized
-application mutation API.
+Status: phase 02.1 structural baseline complete. Twelve shared migrations contain
+67 application tables, two private migration tables and four SQL routines.
+Identity, authorized mutation APIs and the complete phase 02 security gate remain
+pending. Table structure does not prove feature or adapter acceptance.
 
 ## Selection and application
 
@@ -41,6 +41,23 @@ before operations and remove it afterward.
 | `0005_preferences`       | Retained planner/display/reasoning preference corrections; initialization only                                    |
 | `0006_files_assets`      | Object/staging/deletion metadata, recovery generations/current pointers/pins, personal themes/icons and revisions |
 | `0007_banking`           | Connections, external accounts, import batches, normalized bank transactions and sync checkpoints                 |
+
+The remaining migration responsibilities are:
+
+| Migration               | Implemented responsibility                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `0008_product_evidence` | GTIN checksum domain, bounded exact quantities, scoped product facts/pairings/names and untrusted package observations |
+| `0009_receipts`         | Receipts, batches, images, lines, posting composition, match dismissals, mappings/rules and revision-bound proposals   |
+| `0010_shopping_recipes` | Lists/items, membership references, closeout facts, recipes/ingredients and primary-image uniqueness                   |
+| `0011_jobs_revisions`   | Scope revisions, committed receipts, identifier-only changes/tombstones, delivery intents, jobs/attempts/schedules     |
+| `0012_notifications`    | Recipient preferences/kinds, inbox, durable deduplication, opaque push-secret references and delivery outcomes         |
+
+`supabase/resource-inventory.json` lists every installed table/routine with its
+scope responsibility and real test owner. The live catalog must match it exactly.
+The [source-target reconciliation](inventory/schema-targets.csv) separately maps
+all 355 observed objects to actual targets or explicitly pending protocols,
+projections and platform replacements. It does not treat pending behavior as
+implemented merely because supporting storage exists.
 
 The only installed shared extension beyond built-in PL/pgSQL is `pg_trgm`, in
 the explicit extensions schema. The UUID routine uses PostgreSQL 17's core
@@ -100,13 +117,17 @@ types, not a promise that a driver automatically returns the application JSON
 shape. Both adapters still require validated mapping through shared money/date
 utilities and G2 schemas before returning data to features.
 
-## Remaining work in 02.1 and later slices
+## Remaining security and feature work
 
-Complete retained receipt/product evidence, shopping/recipes, notifications
-and durable job/revision families. Reconcile
-every source-object disposition against actual target relations and implemented
-replacement routines. Add relevant constraints, generated types and meaningful
-database tests as each family enters the baseline.
+All structural families have targets and tests. The source-target reconciliation
+retains every incomplete behavior and its owning phase. Exact payload schemas,
+refund-cycle prevention, financial posting sums, actor/scope verification and
+transactional versions still need commands. Historical actor/scope identifiers
+in receipts, jobs and notices are intentional; their presence grants no access.
+Job lease metadata does not implement claim fencing or provider reconciliation.
+Notification rows do not prove authorized delivery. Quantity storage uses exact
+`numeric(24,8)`; command boundaries must reject unsupported input precision
+before assignment rather than relying on PostgreSQL rounding.
 
 02.2/02.3 still own identity provisioning/bootstrap, atomic owner rules, explicit
 resource policies, controlled RPCs, version/idempotency protocols and hostile

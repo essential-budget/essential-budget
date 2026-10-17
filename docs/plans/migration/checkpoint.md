@@ -6,26 +6,27 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Phase 02.1 is in progress on `feature/database-baseline`. The extended database
-checkpoint is verified; continue the remaining retained baseline families.**
-Seven shared migrations establish 34 application tables, two private ledger tables
-and three SQL routines, with checksummed atomic replay, PostgreSQL 17 UUIDv7 and
-catalog-derived raw types. [02.1 evidence](evidence/02.1-database-baseline.md) and
-the [database foundation contract](../../contracts/database-foundation.md) state
-exact implementation and security limits. No financial client API is exposed.
+**Phase 02.1 is complete for the structural baseline on
+`feature/database-baseline`. Continue 02.2 identity/bootstrap.** Twelve shared
+migrations establish 67 application tables, two private ledger tables and four
+routines, with checksummed atomic replay, PostgreSQL 17 UUIDv7 and catalog-derived
+raw types. [02.1 evidence](evidence/02.1-database-baseline.md) and the
+[database foundation contract](../../contracts/database-foundation.md) state the
+implementation limits. All 355 source-object dispositions are reconciled to
+actual storage or explicit remaining responsibilities. No financial API or full
+phase 02 security gate has passed.
 
 The full foundation aggregate passes 327 unit cases, all 30 pure TypeScript files
-at per-file 100%, 17 PostgreSQL cases, existing 20 integration/13 component/
+at per-file 100%, 33 PostgreSQL cases, existing 20 integration/13 component/
 12 browser cases, native checks, all rejection controls and cache controls.
-Source classification covers 207 files; frontend version is `0.0.14`. Preserve
-automatic increments.
+Source classification covers 217 files; frontend version is `0.0.15`. Preserve
+automatic increments. Final quantity-precision review and all 33 database cases
+pass again; no disposable database container remains.
 D105 is resolved for UUID generation; D106 retains RPC/adapter/import obligations.
-D118–D120 preserve review/type corrections. D121 records interrupted test cleanup;
-its one leftover target was positively identified, removed and absence verified.
-D122 preserves the corrected retained settings defaults and choices. File,
-personal asset, recovery-reference and banking metadata are now verified;
-byte validation, recovery and import execution remain later work.
-The completed full gate leaves no disposable database container.
+D118–D120 preserve review/type corrections. D121 records interrupted test cleanup.
+D122/D123 preserve retained preference and nullable receipt identity corrections.
+File/backup metadata does not prove recovery; job storage does not prove fencing;
+notification metadata does not prove authorized delivery.
 
 Phase 01 is complete at `dc4fc66`, with 01.5 implementation `bce757a` and its
 clean-clone gate. Earlier slice commits and evidence remain linked below.
@@ -129,14 +130,17 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Continue [phase 02.1](02-database-security.md#021-baseline-and-migration-selection):
-   add receipt/product, shopping/recipe, notification and job/revision families with their constraints and real tests.
-2. Reconcile each retained source disposition to actual target relations and
-   replacement routines. Keep shared and hosted-only manifest entries explicit.
-   Update checksums and regenerate raw types from the disposable live catalog.
-3. Finish 02.1 review/evidence, then continue 02.2 identity/bootstrap and 02.3
-   privileges/invariants. Keep all client access denied until the complete
-   transactional authorization protocol and hostile-client cases exist.
+1. Continue [phase 02.2](02-database-security.md#022-identity-and-bootstrap):
+   implement deliberate atomic first-owner provisioning, Auth-matching hosted
+   users, local implicit identity, last-owner/user-deletion rules and one small
+   bootstrap response. Preserve no-email recovery and separate instance/budget
+   permissions.
+2. Keep shared and hosted-only migrations explicit; reconcile the resource
+   inventory, source-target dispositions, raw types and real security tests with
+   every added capability. No default test may load hosted credentials.
+3. Continue 02.3's role matrix and transactional authorization, then 02.4/02.5
+   file/secret and search/error boundaries. Keep each capability denied until
+   its complete authorized protocol and hostile-client cases exist.
 4. Preserve D106's fractional/aggregate/mapper/import work and actual mutation
    smoke requirements. Existing-data upgrades remain blocked without the later
    fresh verified backup protocol. No manual production migration is authorized.
