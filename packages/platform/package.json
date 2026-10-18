@@ -15,6 +15,10 @@
     "./server/image-validation": {
       "types": "./dist/server/image-validation.d.ts",
       "default": "./dist/server/image-validation.js"
+    },
+    "./server/image-operations": {
+      "types": "./dist/server/image-operations.d.ts",
+      "default": "./dist/server/image-operations.js"
     }
   },
   "scripts": {

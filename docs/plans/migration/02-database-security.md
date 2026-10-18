@@ -67,7 +67,10 @@ database, 370 unit and 28 integration cases; all 42 pure files meet per-file
 reader denial, protected retirement, API deletion and controlled late completion
 pass with independent cleanup. D165–D169 preserve corrected fixture, probe,
 catalog and test assumptions. D157 remains open before production image exposure.
-Production transport and service-owned secrets remain required. See the
+Shared service confirmation/signing/cleanup orchestration and import controls
+now pass a further complete local gate: 377 unit, 507 database and 39 integration
+cases, with all 44 pure files at per-file 100%. Concrete HTTP/Edge transport and
+its hosted proof, service-owned secrets and D157 remain required. See the
 [file contract](../../contracts/files-and-secrets.md) and
 [02.4 evidence](evidence/02.4-files-secrets.md).
 

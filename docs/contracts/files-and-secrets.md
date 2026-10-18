@@ -2,8 +2,9 @@
 
 Status: image intents, trusted byte verification, immutable hosted uploads,
 confirmed reads, download pins and coordinated cleanup are implemented and
-verified locally and against isolated hosted services. Production transport
-orchestration and secret storage remain in progress under phase 02.4. Native
+verified locally and against isolated hosted services. Shared service
+orchestration is implemented with narrow effect interfaces. Concrete HTTP/Edge
+transport and secret storage remain in progress under phase 02.4. Native
 storage/keychain adaptation belongs to phase 03. No complete product acceptance
 is claimed.
 
@@ -47,7 +48,10 @@ fixed private bucket/object identity, validates them using the shared decoder,
 and submits the complete actual metadata for attestation. Current-user
 confirmation then rechecks authorization in its own transaction. Attestation
 alone never makes an object readable. The opt-in hosted controller verifies
-this composition; a production Edge transport remains required.
+the database/Storage protocol. `packages/platform/src/server/image-operations.ts`
+now shares the actual decoder and confirmation orchestration. It can recover an
+uncertain attestation only through a currently authorized committed confirmation.
+A concrete production Edge transport and its actual hosted proof remain required.
 
 ## Private hosted Storage
 
@@ -79,8 +83,10 @@ the actual trusted-response expiry against the pin and recheck current read
 permission before returning it. No client-supplied path, origin or actor grants
 access. A signed capability already issued remains valid until its expiry even
 if the user loses access; new pins are denied immediately. The real hosted proof
-verifies that bounded window and actual expiration. Production signing transport
-and its final authorization recheck remain required.
+verifies that bounded window and actual expiration. The shared signing operation
+rechecks current read permission after signing and remaining validity after that
+read. Concrete HTTP transport and actual hosted execution of that shared
+operation remain required.
 
 `fn_image_retire` requires current personal ownership or budget write authority.
 Only the original staging actor may retire an unconfirmed intent. Retirement
@@ -107,9 +113,26 @@ DML. Storage API deletion and readback verify actual byte absence. A controlled
 late service upload after acknowledgement verifies that reconciliation finds
 and removes those bytes while the application continues to deny reads. This
 models late completion without claiming to suspend a provider worker mid-upload.
-Local and hosted raw database catalogs are generated and checked separately;
-reconciliation is intentionally hosted-only. Native byte cleanup, production
-service orchestration and authenticated scheduling retain their later owners.
+The shared cleanup operation counts only acknowledged Storage successes or
+retries, ignores stale acknowledgements in its counts and propagates an uncertain
+acknowledgement without pretending it completed. Local and hosted raw database
+catalogs are generated and checked separately;
+reconciliation is intentionally hosted-only. Native byte cleanup, concrete HTTP
+transport and authenticated scheduling retain their later owners.
+
+## Service implementation boundary
+
+The public platform entry does not re-export service code. An explicit source
+policy rejects imports of service exports from browser workspaces and rejects
+service re-exports from the public platform tree. Actual negative controls enforce
+both paths alongside the existing private-import and dependency rules.
+
+Core capability helpers validate exact image identity, fixed hosted destination,
+strict signing paths and bounded actual expiry. Inspecting the payload of a
+trusted Storage signing response does not validate a user's JWT. Concrete
+transport must validate current user authentication, bind every current-user
+call to that session, refuse secret-bearing redirects and bound response bytes
+and waits. No secret appears in a public module or client result.
 
 ## Remaining secret work
 

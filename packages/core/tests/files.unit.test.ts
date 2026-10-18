@@ -3,6 +3,8 @@ import {
   confirmedImageSchema,
   fileScopeSchema,
   imageObjectRequestSchema,
+  imageUploadAllowedSchema,
+  imageCleanupReconciliationSchema,
   imageUploadRequestSchema,
   imageUploadTicketSchema,
   imageVerificationSchema,
@@ -149,5 +151,17 @@ describe("image intents and confirmed immutable file contracts", () => {
     expect(imageCleanupAcknowledgementSchema.safeParse(null).success).toBe(
       false,
     );
+  });
+  it("requires exact authorization booleans and bounded reconciliation counts", () => {
+    for (const value of [true, false])
+      expect(imageUploadAllowedSchema.parse(value)).toBe(value);
+    for (const value of [null, 1, "true"])
+      expect(imageUploadAllowedSchema.safeParse(value).success).toBe(false);
+    for (const value of [0, 20])
+      expect(imageCleanupReconciliationSchema.parse(value)).toBe(value);
+    for (const value of [-1, 21, 0.5, null, "1"])
+      expect(imageCleanupReconciliationSchema.safeParse(value).success).toBe(
+        false,
+      );
   });
 });

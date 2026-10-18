@@ -54,3 +54,9 @@ export const imageCleanupFinishSchema = imageCleanupClaimSchema.extend({
 export const imageCleanupAcknowledgementSchema = z.boolean();
 export type ImageDownloadPin = z.infer<typeof imageDownloadPinSchema>;
 export type ImageCleanupClaim = z.infer<typeof imageCleanupClaimSchema>;
+
+export const imageUploadAllowedSchema = z.boolean();
+export const imageCleanupReconciliationSchema = z.number().int().min(0).max(20);
+export type ImageObjectRequest = z.infer<typeof imageObjectRequestSchema>;
+export type ImageVerification = z.infer<typeof imageVerificationSchema>;
+export type ImageCleanupFinish = z.infer<typeof imageCleanupFinishSchema>;

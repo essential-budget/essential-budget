@@ -311,3 +311,12 @@ reconciliation pass; all 38 historical disposable targets are independently
 absent. Separate local/hosted catalogs and unchanged lock-order races pass.
 Production transport, secret protocols, native adaptation and D157 remain
 pending. No product acceptance row changes to Passed.
+
+The shared file-service continuation passes 377 unit, 507 database and
+39 integration cases in the complete aggregate, plus component/browser/native
+checks and thirteen foundation rejection controls. All 44 pure files meet
+per-file 100% across all four metrics. Service confirmation, signed delivery and
+cleanup now share the implemented orchestration; concrete HTTP/Edge transport
+and actual hosted execution of that code remain pending. Previous hosted proof
+continues to cover only the recorded database/Storage protocol. No product row
+changes to Passed.

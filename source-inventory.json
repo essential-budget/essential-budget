@@ -1190,5 +1190,29 @@
   "packages/platform/src/hosted-database.types.ts": {
     "kind": "wiring",
     "reason": "Catalog-derived type-only hosted database contract including hosted-only routines, checked against disposable PostgreSQL"
+  },
+  "packages/core/src/file-access.ts": {
+    "kind": "pure",
+    "reason": "Portable capability validation or explicit service-import policy; per-file unit coverage required"
+  },
+  "packages/core/tests/file-access.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/src/server/image-operations.ts": {
+    "kind": "effect",
+    "reason": "Current-user and trusted Storage/database orchestration; pure capability validation lives in core"
+  },
+  "packages/platform/tests/image-operations.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "scripts/policy/server-imports.ts": {
+    "kind": "pure",
+    "reason": "Portable capability validation or explicit service-import policy; per-file unit coverage required"
+  },
+  "scripts/tests/server-imports.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
   }
 }

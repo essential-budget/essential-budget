@@ -3,6 +3,7 @@ import { dirname, isAbsolute, relative, resolve } from "node:path";
 import ts from "typescript";
 import { z } from "zod";
 import { dependencyIssues } from "./policy/dependencies.js";
+import { serverImportAllowed } from "./policy/server-imports.js";
 import { sourceFiles } from "./source-files.js";
 
 const record = z.record(z.string(), z.string());
@@ -66,6 +67,14 @@ for (const workspace of workspaces) {
         issues.push(`Nonliteral module import: ${file}`);
       if (specifier && ts.isStringLiteral(specifier)) {
         const value = specifier.text;
+        const moduleTarget = value.startsWith(".")
+          ? relative(process.cwd(), resolve(dirname(file), value)).replaceAll(
+              "\\",
+              "/",
+            )
+          : null;
+        if (!serverImportAllowed(file, value, moduleTarget))
+          issues.push(`Service implementation import forbidden: ${file}`);
         if (isAbsolute(value) || value.startsWith("file:"))
           issues.push(`Absolute module import: ${file}`);
         if (value.startsWith(".")) {

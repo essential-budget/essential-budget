@@ -6,6 +6,32 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified shared service orchestration after `d2494e1`:** core helpers validate
+requested object identity, fixed hosted origin and actual signed capability
+expiry within a download pin. Service-only confirmation uses actual decoding
+before attestation and current-user confirmation. Signed delivery rechecks access
+after signing and expiry after that read. Cleanup uses existing claims, Storage
+deletion and token acknowledgement. Explicit import policy rejects browser
+service imports and public platform re-exports.
+
+The full foundation gate passes 377 unit, 507 database (413.47 seconds),
+39 integration, 13 component and 12 browser cases, all 44 pure files at per-file
+100% (1161/707/319/1057), and every native/rejection/cache control. There are now
+thirteen foundation rejection controls. Frontend `0.0.39` is retained. Final
+397-input digest:
+`cf2ca26bdc464cfa2824a47f91cdd2007255ca62e99f00bb4eeb35be7d38d595`.
+No runtime input changed beyond the automatic bump during verification.
+
+Continue into fixed-origin bounded HTTP/Edge transport, then service-owned
+secrets and 02.5. Private HTTP/policy/test drafts are unimplemented and unverified.
+Review their explicit outstanding issues before activation: unknown write
+outcomes, user denial versus service configuration failure, exact Storage
+missing-object evidence, modern key configuration, bounded deadlines/cancellation
+and G2-compatible errors. Use the same shared operations in actual isolated
+hosted validation. Previous hosted proof covers the database/Storage protocol,
+not these new operations. D157 remains open before production image exposure.
+Continue without milestone stops; long observations remain deferred.
+
 **Verified lifecycle continuation after `4f0e149`:** migrations `0035`/`0036`
 implement current-reader two-minute pins, reference/retirement locking, bounded
 leased cleanup and read-only managed-object reconciliation. The corrected full

@@ -60,6 +60,12 @@ try:
     fixture('apps/web/src/private-control.ts', 'const hidden = "../../../packages/core/src/runtime.js"; void import(hidden);\n')
     reject('nonliteral-module-import', ['bun', 'scripts/check-boundaries.ts'], 'Nonliteral module import')
     restore()
+    fixture('apps/web/src/private-control.ts', 'export {validateImageBytes} from "@essential-budget/platform/server/image-validation";\n')
+    reject('browser-service-import', ['bun', 'scripts/check-boundaries.ts'], 'Service implementation import forbidden')
+    restore()
+    fixture('packages/platform/src/service-boundary-control.ts', 'export {validateImageBytes} from "./server/image-validation.js";\n')
+    reject('public-service-reexport', ['bun', 'scripts/check-boundaries.ts'], 'Service implementation import forbidden')
+    restore()
     fixture('packages/core/src/nonportable-control.ts', 'import {readFileSync} from "node:fs"; export const read = readFileSync;\n')
     reject('nonportable-core-import', ['bun', 'scripts/check-boundaries.ts'], 'Nonportable core import')
     restore()
@@ -80,4 +86,4 @@ try:
         package.write_bytes(original)
 finally:
     restore()
-print('All eleven foundation rejection controls passed')
+print('All thirteen foundation rejection controls passed')
