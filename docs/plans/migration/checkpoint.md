@@ -6,6 +6,26 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Active 02.4 after `ec109ed`, branch `feature/file-secret-boundaries`:**
+Shared image policy and trusted WASM decoding are implemented with eight
+reviewed synthetic fixtures and English/Spanish errors. D155/D156/D158 preserve
+corrected resource limits, animated PNG refusal and bounded native snapshotting
+before every check. The final complete foundation gate passes 416 database cases
+(361.87 seconds), 366 unit, 28 integration, 13 component and 12 browser cases,
+all 41 pure files at per-file 100% (1103/674/313/1003), and every native/rejection/
+cache control. No local database fixture remains. Inventory has 287 sources and
+1220 dependency entries; frontend `0.0.34` is retained. Frozen 380-input digest:
+`76acf7545eec7358cde870e1e4a7d65a74abc9d0c5a91e319d50b91f71320785`.
+Real hosted decoder verification passes with exact metadata, malformed/animated/
+oversized refusal and recovery. Independent cleanup at 00:56:32 UTC confirms all
+33 historical targets absent and the original project healthy. D155/D156/D158
+are resolved; D157 remains open before production image exposure. Formatting,
+privacy/hygiene, relative documentation targets and unchanged inputs pass.
+Continue from this verified image increment into immutable private storage,
+authoritative confirmation and service-only secrets without stopping. The
+private next-protocol design notes and SQL draft are unimplemented, not evidence.
+See [active evidence](evidence/02.4-files-secrets.md).
+
 **Verified resolution/archival continuation after `2c64550`:** migration `0032`
 and strict schemas implement server-derived resolve/skip/unresolve with complete
 occurrence identity. Preserve existing manual payment effects; apply the stored
@@ -409,9 +429,9 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Continue [02.3](02-database-security.md#023-policies-privileges-and-invariant-matrix):
-   enumerate every table/routine and role, harden remaining schema privileges,
-   and implement/test authoritative resource and financial invariants.
+1. Continue [02.4](02-database-security.md#024-files-and-secret-boundaries):
+   implement immutable private storage, authoritative upload confirmation,
+   scoped reads, coordinated cleanup and service-only secret ownership.
 2. Preserve the explicit shared/hosted manifest, exact routine grants, source
    inventory and catalog conformance with every added capability. Keep each
    feature denied until its complete authorized protocol exists.

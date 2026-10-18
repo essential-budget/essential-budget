@@ -4475,6 +4475,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@imagemagick/magick-wasm",
+      "version": "0.0.44",
+      "integrity": "sha512-J6oieSjlJzamANwtrNAlO+DKnRm49ILtSIWDhtkGn35f/5zS99AXta2gPsZuG9m2JvQbsu3h3CHe14ViXrFD/Q==",
+      "declaredLicense": "Apache-2.0",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@ionic/core",
       "version": "8.8.19",
       "integrity": "sha512-eAAKZi/qR0U44OxH3MXAyoyLxTl1AeQCoOWvGdzywKbpl/JTVlGnfZJCiJGTmXszQlRsNXsl7fMDOvpsOtf6sQ==",

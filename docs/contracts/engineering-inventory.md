@@ -559,3 +559,62 @@ scenarios. D153/D154 retain the original result-validation gap and invalid
 metadata fixture. D146's actual new archival regression passes locally and against the hosted service. The
 complete foundation gate passes all 416 database cases and every required
 check; expanded real hosted verification and independent cleanup pass. SQL has no measured coverage percentage.
+
+## Trusted image validation continuation
+
+Slice 02.4 adds `packages/core/src/images.ts` for strict PNG/JPEG/WebP envelope,
+metadata, digest representation and dimensions. The trusted platform server
+entry performs actual pixel decoding and Web Crypto SHA-256, releasing decoder
+allocations before asynchronous hashing. It returns a private byte copy with
+its metadata; persistence must use that copy. The UI entry does not import the
+decoder. English and Spanish validation messages ship with the boundary.
+
+New exact dependency `@imagemagick/magick-wasm` 0.0.44 is Apache-2.0, with no
+transitive npm dependencies. The installed decoder reports ImageMagick 7.1.2-32
+Q8. The package includes both architectures; only its wasm32 export is used by
+this proof. The [supported hosted image runtime](https://supabase.com/docs/guides/functions/examples/image-manipulation)
+requires WASM rather than native Sharp. This is a concrete runtime replacement,
+not another application server or a second domain implementation. The
+[decoder security policy](https://imagemagick.org/security-policy/) disables
+external delegates, filters, filesystem paths and all coders except PNG/JPEG/
+WebP reads. Input is capped at 2 MiB; dimensions at 16,384 on each axis and
+16,777,216 total pixels; pixel-cache memory at 128 MiB; disk/map caching disabled.
+The single-frame and pixel-area resource comparisons are exclusive in this
+version, so their native values are two and 16,777,217 respectively. Shared
+policy retains the inclusive product/security bounds. No account/resource quota
+is introduced. Hosted CPU/memory behavior and native delivery need actual
+runtime evidence rather than inferred compatibility.
+
+The exact registry/license check adds one locked inventory entry, bringing the
+count to 1220. `bun audit --json` reports only the existing D098 advisory; no
+passing overall audit is claimed. D157 separately records current security fixes
+missing from the embedded engine, which npm audit does not cover. The strict
+input/coder boundary is not a claim that every upstream issue is unreachable. Eight synthetic color-image fixtures have
+reviewed hashes, dimensions, frame counts and container metadata, with no EXIF,
+ICC profiles or personal content. These are test-only assets. Full distribution
+notices and native decoder integration retain phases 03/13/14 ownership.
+
+Initial coverage passes 365 cases and all 41 pure files at per-file 100% across
+four metrics (1093/666/312/994). The first actual decoder run has six failures
+and two passes; D155 preserves its strict-resource-limit cause. Corrected
+integration passes eight cases in two files. Static checks, 287-source
+classification, bundling and the Deno dependency graph check pass. The full
+foundation gate and real hosted decoder proof were pending at that checkpoint. No storage
+confirmation, service secret boundary or complete 02.4 pass is claimed yet.
+
+The first complete foundation run passes 416 database cases in 353.08 seconds,
+365 unit cases, 41 pure files at 100%, 27 integration cases, 13 component cases,
+12 browser cases and all native/rejection/cache controls. It predates the D156
+animated-PNG correction. Its 379-input digest is
+`ea9bda04c81703ad4c08d97266217190d26f350c11b6ea1552b726d25776e089`.
+The corrected chunk guard passes 366 unit cases and all 41 pure files at 100%
+(1103/674/313/1003), plus eight actual platform integration cases and renewed
+static checks. Subsequent D158 review requires a bounded native snapshot before
+every check, avoiding caller-controlled iteration. The final full aggregate
+passes 416 database, 366 unit, 28 integration, 13 component and 12 browser cases,
+all 41 pure files at 100% (1103/674/313/1003), and every native/rejection/cache
+control. The frozen 380-input receipt is in the [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md).
+Real hosted decoder proof and independent cleanup pass for these exact inputs.
+The full pixel ceiling decodes/hashes in an observed 335.72 ms; runtime memory
+fields are post-operation observations, not peak/RSS claims. D155/D156/D158
+are resolved, while D157 remains open. File/secret protocols remain unimplemented.

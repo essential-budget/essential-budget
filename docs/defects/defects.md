@@ -1,5 +1,26 @@
 # Open defects
 
+## D157: WASM package embeds an engine behind current security fixes
+
+Found 2026-10-18 during the new decoder dependency review. The registry's latest
+`@imagemagick/magick-wasm` 0.0.44 embeds ImageMagick 7.1.2-32 Q8 wasm32. Upstream
+7.1.2-33/34 fixes additional issues, including the high-severity
+[compressed-image advisory GHSA-pwpf-8799-94cj](https://imagemagick.org/changelog/),
+plus UHDR, MNG/TIFF and other decoder/operation issues. The npm audit does not
+report these embedded C/C++ advisories; its D098-only result is not a clean
+runtime-security assessment. Dated upstream advisory metadata is retained in
+`.local/database-baseline/files-decoder-advisories.json`.
+
+The current validator accepts only raw PNG/JPEG/WebP envelopes and forces the
+matching coder. Its policy disables other coders, external delegates, paths,
+filters and writes; it exposes only copied input bytes and validated metadata,
+not transformed pixels. No unreachability proof for every upstream issue or
+patched-engine claim is made. Current hosted work uses owned synthetic data.
+Keep this dependency finding open, verify the supported decoder update or a
+concrete reachability assessment before exposing production image workflows,
+and retain it at phases 08/10/11/14 release review. Do not suppress the audit or
+relax the restricted input policy.
+
 ## D152: money utility documentation retains the pre-D142 aggregate rule
 
 Found 2026-10-17 during occurrence balance review. The Money and validation

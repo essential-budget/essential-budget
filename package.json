@@ -59,7 +59,8 @@
     "check:hygiene-controls": "python3 scripts/hygiene-controls.py",
     "licenses:refresh": "bun scripts/refresh-licenses.ts",
     "check:database": "vitest run --config vitest.database.config.ts",
-    "database:types": "bun scripts/generate-database-types.ts"
+    "database:types": "bun scripts/generate-database-types.ts",
+    "build:image-probe": "node scripts/build-image-probe.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

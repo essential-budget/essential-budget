@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export const domainErrorCodeSchema = z.enum([
   "invalid_input",
+  "invalid_image",
+  "image_size",
   "unsupported_currency",
   "amount_overflow",
   "excess_precision",

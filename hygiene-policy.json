@@ -103,6 +103,46 @@
       "path": "packages/native-probe/src-tauri/icons/icon.png",
       "sha256": "69b13f700d628394ac7a7e50edef66c4fa742384e1e59dd3fdb66c90b55c4481",
       "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/animated.webp",
+      "sha256": "cdce806913d6357c868012eb0fbd3fde860bb120d79b75138321e4e5bec1bcea",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/boundary.png",
+      "sha256": "e416f9db8faa1adc5d7317e5c898bd51969d9316d82cfad055c409efe41449fe",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/over-area.png",
+      "sha256": "ccd61c5b0917ff6d044cdb68a9edc6124437b06321ab042fa567cf1cea4dcd1d",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/over-width.png",
+      "sha256": "04095a8e750d57264de2b2e73aa6689a117c2408b7875c0a9b4ed9d7c3acfd16",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/rgb.jpeg",
+      "sha256": "807195059c0573a3adda728dd185aeed708118006c1ac2d14705521f1069424f",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/rgb.png",
+      "sha256": "c3d0dfce5462e113b7caef52a39edfd53de96910ceb76c8a02c43081fbb06036",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/rgb.webp",
+      "sha256": "ea11731b125715541530f3b8974810480cbc458b0a7dc6f0e55108887bc27754",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/animated.png",
+      "sha256": "f2424f837e95640444f07ed485847b6da93beaaebda487354df42e97e7da4248",
+      "reason": "Synthetic two-frame color PNG regression; exact bytes, frame count and metadata inspected; no private content or EXIF/ICC profile."
     }
   ]
 }

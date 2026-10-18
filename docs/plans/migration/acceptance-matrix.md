@@ -287,3 +287,10 @@ The complete foundation gate passes all 416 database cases and every remaining
 check; expanded real hosted verification and independent cleanup pass. Receipt/import lifecycle,
 manual history editing, bulk operations, adapters and UI remain future owners;
 no acceptance row changes to passing from this partial evidence.
+
+The [02.4 image boundary](evidence/02.4-files-secrets.md) is in progress. The full
+local gate passes 416 database, 366 unit and 28 integration cases; 41 pure files
+meet per-file 100%. Real hosted decoder verification and independent cleanup
+pass. Private storage confirmation,
+secret protocols and D157 embedded-engine review remain pending. This partial
+evidence does not pass an acceptance row.

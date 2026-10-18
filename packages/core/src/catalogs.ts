@@ -75,6 +75,9 @@ export const commonEs = {
 } satisfies TranslationOf<typeof commonEn>;
 export const errorsEn = {
   invalid_input: "Check the entered values.",
+  invalid_image:
+    "Choose a valid PNG, JPEG, or WebP image with supported dimensions.",
+  image_size: "Choose an image no larger than 2 MB.",
   unsupported_currency: "Choose a supported currency.",
   amount_overflow: "This amount is too large.",
   excess_precision: "This amount has too many decimal places.",
@@ -92,6 +95,9 @@ export const errorsEn = {
 } satisfies Record<DomainErrorCode, string> & Record<string, string>;
 export const errorsEs = {
   invalid_input: "Revisa los valores ingresados.",
+  invalid_image:
+    "Elige una imagen PNG, JPEG o WebP válida con dimensiones compatibles.",
+  image_size: "Elige una imagen de hasta 2 MB.",
   unsupported_currency: "Elige una moneda compatible.",
   amount_overflow: "Este importe es demasiado grande.",
   excess_precision: "Este importe tiene demasiados decimales.",

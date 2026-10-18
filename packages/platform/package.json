@@ -11,6 +11,10 @@
     "./settings-catalog": {
       "types": "./dist/settings-catalog.d.ts",
       "default": "./dist/settings-catalog.js"
+    },
+    "./server/image-validation": {
+      "types": "./dist/server/image-validation.d.ts",
+      "default": "./dist/server/image-validation.js"
     }
   },
   "scripts": {
@@ -20,7 +24,8 @@
     "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
-    "@essential-budget/core": "workspace:*"
+    "@essential-budget/core": "workspace:*",
+    "@imagemagick/magick-wasm": "0.0.44"
   },
   "devDependencies": {
     "vitest": "5.0.4"

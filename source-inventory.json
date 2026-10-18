@@ -1118,5 +1118,33 @@
   "supabase/migrations/0032_occurrence_resolution.sql": {
     "kind": "effect",
     "reason": "Transactional database authorization, archival and balance effects"
+  },
+  "packages/core/src/images.ts": {
+    "kind": "pure",
+    "reason": "Portable image envelope, dimensions and metadata validation"
+  },
+  "packages/core/tests/images.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic image boundary and actual WASM decoder regression coverage"
+  },
+  "packages/platform/src/server/image-validation.ts": {
+    "kind": "effect",
+    "reason": "Trusted WASM initialization, bounded decoder lifecycle and Web Crypto hashing; portable validation in core"
+  },
+  "packages/platform/tests/image-validation.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic image boundary and actual WASM decoder regression coverage"
+  },
+  "packages/platform/probes/image-validation.ts": {
+    "kind": "effect",
+    "reason": "Nonproduction hosted runtime proof delegates byte validation to the shared trusted decoder"
+  },
+  "scripts/build-image-probe.mjs": {
+    "kind": "effect",
+    "reason": "Build-owned bundle and exact pinned runtime import wiring"
+  },
+  "packages/feasibility/probes/hosted-images.py": {
+    "kind": "effect",
+    "reason": "Explicit opt-in hosted decoder proof with guarded disposable resources and private credentials"
   }
 }

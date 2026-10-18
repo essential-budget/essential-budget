@@ -1,5 +1,96 @@
 # Resolved defects
 
+## D158: byte-buffer iteration changes the content after image preflight
+
+Found 2026-10-18 by an owned runtime diagnostic after the corrected animation
+aggregate passed. A typed-array subclass has a valid 77-byte PNG indexed buffer
+but yields a 209-byte animated PNG from its iterator. The validator checks the
+indexed original, then copies via `Uint8Array.from`, which invokes that iterator.
+The static decoder accepts the substituted animation. The private
+`files-snapshot-diagnostic.log` preserves the reproduction. This establishes a
+trusted typed-buffer entry gap, not a remotely demonstrated HTTP exploit.
+
+Snapshot a bounded native view before any container check, then use those same
+bytes for validation, pixel decoding, hashing and persistence. The regression
+uses a nonzero-offset view with an adversarial iterator and verifies the exact
+original bytes and digest. Oversized input copies at most the limit plus one
+byte before refusal. Corrected focused and aggregate checks remain pending.
+The first regression fixture fails type checking because its generator returns
+`void` instead of the native iterator's `undefined`. Return the animated array's
+native values iterator; retain the failed static log and rerun unchanged gates.
+
+Resolved for the recorded image-validator scope on 2026-10-18. The final full
+foundation gate passes 416 database cases, 366 unit cases, all 41 pure files at
+per-file 100% across four metrics, 28 integration, 13 component and 12 browser
+cases, plus every native/rejection/cache control. The actual hosted decoder
+accepts PNG/JPEG/WebP and the full pixel boundary, rejects corrupt, oversized,
+over-dimension and animated PNG/WebP input, and remains usable after failures.
+D158's adversarial iterator/offset regression passes in the actual local decoder
+suite. Independent hosted cleanup confirms all 33 historical targets absent.
+The [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) retains all
+failed attempts, logs and exact tested inputs. Storage and secret protocols are
+separate remaining work; D157's engine-security finding stays open.
+
+## D156: static PNG decoding accepts a multi-frame PNG container
+
+Found 2026-10-18 while reviewing the new trusted image validator. An owned
+synthetic two-frame PNG passes the actual validator as a 3-by-2 image. The
+forced static PNG decoder ignores animation frames, bypassing the intended
+single-frame resource policy despite the animated WebP regression passing.
+Evidence is `files-animation-diagnostic-corrected.log` under the private database
+evidence directory. The first diagnostic used the wrong working directory and
+never created its fixture; it is not refusal evidence. The first complete
+foundation gate passes 416 database cases, 365 unit cases and every remaining
+check, but does not detect this gap.
+
+The correction walks bounded PNG chunks, rejects `acTL`/`fcTL`/`fdAT` identities,
+and refuses invalid chunk lengths without treating compressed pixel contents as
+markers. Add actual animated PNG integration/hosted refusal alongside WebP and
+preserve ordinary PNG acceptance. Corrected verification remains pending.
+
+Resolved for the recorded image-validator scope on 2026-10-18. The final full
+foundation gate passes 416 database cases, 366 unit cases, all 41 pure files at
+per-file 100% across four metrics, 28 integration, 13 component and 12 browser
+cases, plus every native/rejection/cache control. The actual hosted decoder
+accepts PNG/JPEG/WebP and the full pixel boundary, rejects corrupt, oversized,
+over-dimension and animated PNG/WebP input, and remains usable after failures.
+D158's adversarial iterator/offset regression passes in the actual local decoder
+suite. Independent hosted cleanup confirms all 33 historical targets absent.
+The [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) retains all
+failed attempts, logs and exact tested inputs. Storage and secret protocols are
+separate remaining work; D157's engine-security finding stays open.
+
+## D155: decoder list-length setting rejects every valid image
+
+Found 2026-10-18 in the first actual WASM image integration run: six cases fail
+and two pass. The pure policy run passes all 365 cases with 41 files at per-file
+100%, which does not establish decoder compatibility. A synthetic diagnostic
+finds valid PNG/JPEG/WebP metadata through ping, followed by
+`ListLengthExceedsLimit` on pixel decode. A separate direct-read diagnostic also
+fails without ping. The initial resource policy sets list length to one; the
+runtime interpretation must be corrected while retaining an explicit bounded
+frame policy and actual corrupt/animated-image refusal tests. The original
+logs remain under `.local/database-baseline/` as `files-decoder-first.log`,
+`files-decoder-diagnostic-first.log` and `files-decoder-list-diagnostic.log`.
+The matching upstream resource implementation compares frame count strictly
+below the configured limit. Set the limit to two to permit one frame while
+retaining multi-frame refusal. Pixel area uses the same exclusive comparison,
+so its native ceiling is one above the inclusive shared pixel bound. Corrected
+integration and hosted evidence remain
+pending; no passing decoder or hosted image boundary is claimed yet.
+
+Resolved for the recorded image-validator scope on 2026-10-18. The final full
+foundation gate passes 416 database cases, 366 unit cases, all 41 pure files at
+per-file 100% across four metrics, 28 integration, 13 component and 12 browser
+cases, plus every native/rejection/cache control. The actual hosted decoder
+accepts PNG/JPEG/WebP and the full pixel boundary, rejects corrupt, oversized,
+over-dimension and animated PNG/WebP input, and remains usable after failures.
+D158's adversarial iterator/offset regression passes in the actual local decoder
+suite. Independent hosted cleanup confirms all 33 historical targets absent.
+The [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) retains all
+failed attempts, logs and exact tested inputs. Storage and secret protocols are
+separate remaining work; D157's engine-security finding stays open.
+
 ## D146: reference history archival predicate omits schedule identity
 
 Found 2026-10-17 while preparing the phase 02.3 occurrence protocol. Read-only
