@@ -796,8 +796,10 @@ name = "essential-budget-desktop"
 version = "0.0.0"
 dependencies = [
  "essential-budget-native",
+ "libc",
  "reqwest",
  "serde_json",
+ "sha2",
  "tauri",
  "tauri-build",
 ]

@@ -1566,5 +1566,49 @@
   "scripts/check-native-tls.py": {
     "kind": "test",
     "reason": "Owned ephemeral loopback TLS fixture proves certificate rejection before HTTP and removes its private key after verification"
+  },
+  "apps/desktop/src-tauri/native/src/resources.rs": {
+    "kind": "native-pure",
+    "reason": "Target-bound PostgreSQL resource plans, complete sorted manifest validation, portable paths, byte limits and observed file integrity"
+  },
+  "apps/desktop/src-tauri/native/src/resources.tests.rs": {
+    "kind": "test",
+    "reason": "Pinned resource selection, hostile manifests and paths, byte bounds and file observation checks"
+  },
+  "apps/desktop/src-tauri/src/lib.rs": {
+    "kind": "wiring",
+    "reason": "Reusable native filesystem boundary for production resource verification"
+  },
+  "apps/desktop/src-tauri/src/database_resources.rs": {
+    "kind": "effect",
+    "reason": "Bounded filesystem enumeration and streaming hashes enforce measured resource policy and package-supplied manifest trust"
+  },
+  "apps/desktop/src-tauri/src/database_resources.tests.rs": {
+    "kind": "test",
+    "reason": "Actual resource trees prove complete inventory, tamper detection, manifest bounds and link or special-file refusal"
+  },
+  "apps/desktop/src-tauri/probes/resources.rs": {
+    "kind": "wiring",
+    "reason": "Build-time resource policy and verification command; excluded from normal application build"
+  },
+  "scripts/database-resources.py": {
+    "kind": "effect",
+    "reason": "Pinned source acquisition, native build and binary audits, streaming privacy verification and atomic no-replace resource publication"
+  },
+  "scripts/check-database-resources.py": {
+    "kind": "test",
+    "reason": "Actual filesystem publication refuses occupied destinations and preserves both trees; streamed privacy scans detect split identifiers"
+  },
+  "scripts/build-desktop-resources.py": {
+    "kind": "effect",
+    "reason": "Desktop resource packaging with explicit manifest trust, private-path remapping, post-package integrity, binary imports, signatures and privacy audits"
+  },
+  "scripts/check-database-runtime.py": {
+    "kind": "test",
+    "reason": "Verified packaged PostgreSQL initializes an owned disposable SCRAM socket fixture, exercises language and timezone assets, logical restore and physical backup verification with guarded cleanup"
+  },
+  "scripts/check-packaged-resource-controls.py": {
+    "kind": "test",
+    "reason": "Compiled package trust rejects altered binaries and a self-consistent forged manifest even when generic file integrity accepts its declared digest"
   }
 }

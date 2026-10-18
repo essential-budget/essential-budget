@@ -1,0 +1,12 @@
+pub mod database_resources;
+
+#[cfg(feature = "bundled-database")]
+pub fn verify_packaged_database(
+    root: &std::path::Path,
+) -> Result<database_resources::VerifiedResources, &'static str> {
+    let plan = essential_budget_native::resource_plan(
+        essential_budget_native::POSTGRES_RESOURCE_POLICY,
+        env!("EB_DATABASE_TARGET"),
+    )?;
+    database_resources::verify_bundle(root, &plan, env!("EB_DATABASE_MANIFEST_SHA256"))
+}

@@ -17,6 +17,7 @@ const generated = new Set([
   "packages/native-probe/src-tauri/gen",
   "packages/native-probe/src-tauri/resources",
   "apps/desktop/src-tauri/gen",
+  "apps/desktop/src-tauri/resources",
 ]);
 export function sourceFiles(directory = "."): string[] {
   return readdirSync(directory, { withFileTypes: true })

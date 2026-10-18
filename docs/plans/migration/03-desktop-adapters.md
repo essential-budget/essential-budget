@@ -1,8 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/platform-adapters`, following verified reindex
-commit `a21d475`. The implemented minimum schema/identity contract supports
-03.1 work; D157 remains a separate preproduction image blocker. No complete
+Status: In progress on `feature/native-database-resources`, following verified
+native HTTP commit `f3d072d`. Slice 03.2 resource integrity and macOS packaging are implemented;
+D157 remains a separate preproduction image blocker. No complete
 native runtime or adapter conformance pass is claimed.
 
 Decisions: L1, L3, L7, L19, L26-L28, L35, L37, L40, L45. Evidence: G8; R2, R12, R22, R26, R37-R38; X1, X8.
@@ -38,6 +38,15 @@ Define typed capabilities for data, subscriptions, jobs, files, secrets, schedul
 Preserve consistent errors, cancellation, date/number mapping, and identity context. Feature code imports the interface only. Include instance/user identity in every operation context.
 
 ### 03.2 Reproducible database resources
+
+In progress: [resource integrity evidence](evidence/03.2-resource-integrity.md)
+records complete target-bound policy, bounded filesystem verification, atomic
+source-build staging and compiled package manifest trust. The macOS ARM source
+build, corrected debug package, tamper controls and packaged database-tool fixture
+pass. Windows archive path conformance passes; production Windows preparation,
+Linux/macOS x64 production builds remain pending. The full aggregate and final
+scoped permission correction pass; a second clean build reproduces the original
+manifest under umask 0002. Existing feasibility results retain their historical scope.
 
 Build macOS/Linux PostgreSQL from verified official sources with minimal required libraries and bundled timezone data. Validate macOS deployment targets and Linux glibc/library floors. Validate the Windows binary supply chain and legally distributable runtime DLLs.
 

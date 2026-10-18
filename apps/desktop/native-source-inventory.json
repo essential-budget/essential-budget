@@ -5,6 +5,8 @@
     "src/protocol.rs": "pure",
     "src/protocol.tests.rs": "unit-test",
     "src/hosted_http.rs": "pure",
-    "src/hosted_http.tests.rs": "unit-test"
+    "src/hosted_http.tests.rs": "unit-test",
+    "src/resources.rs": "pure",
+    "src/resources.tests.rs": "unit-test"
   }
 }

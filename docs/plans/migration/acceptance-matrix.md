@@ -92,6 +92,18 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+[Database resource continuation](evidence/03.2-resource-integrity.md) adds strict
+complete resource policy, bounded native filesystem checks and compiled manifest
+trust. The macOS ARM source build, corrected 703-file debug package, actual
+compiled-anchor tamper controls and authenticated packaged database-tool fixture
+pass. Twenty-four policy tests reach per-file 100% LLVM coverage; five filesystem
+and three publication/privacy/permission cases pass. D212–D215 preserve corrected
+failures. The complete aggregate passes 473 unit, 677 database, 121 integration,
+13 component and 14 browser cases, all native and rejection/cache controls.
+The final scoped permission correction and a byte-identical second source build
+also pass. Other production targets and durable native supervision remain pending.
+No requirement row changes to Passed.
+
 [Native HTTP continuation](evidence/03.1-native-http.md) passes focused shared
 platform tests, native command/network tests, actual untrusted-certificate
 refusal and per-file TypeScript/Rust coverage. The first isolated managed proof

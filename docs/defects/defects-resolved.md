@@ -1,5 +1,62 @@
 # Resolved defects
 
+## D215: preparation inherits group-writable resource creation permissions
+
+Found 2026-10-18 in final review after the full resource foundation gate passes.
+The source builder explicitly sets resource file modes, but directories and the
+generated manifest inherit the shell umask. With umask 0002 they are group
+writable and correctly fail the new Unix verifier. Make preparation permissions
+explicit, preserve the caller's umask, and cover that environment without
+weakening permission checks. Synthetic native filesystem fixtures must likewise
+set their intended modes rather than depend on the developer's shell defaults.
+
+Resolved on 2026-10-18 with scoped creation permissions that restore the caller umask on success and exceptions, and explicit synthetic fixture modes. Three publication/privacy/permission controls, warning-denying native analysis, all eighteen native filesystem/command cases under umask 0002 and the final 21-task static prerequisite pass. Bypassing the permission scope fails the real directory-mode assertion as expected. A second clean source build under umask 0002 passes complete validation and reproduces the original 698-file manifest digest byte-for-byte. The earlier full foundation pass precedes this narrowly scoped preparation/fixture correction; its original input receipt is retained.
+
+## D214: native TLS C assertions retain private registry paths in the package
+
+Found 2026-10-18 in `resource-package-first.log`. The first database-bearing
+macOS package passes resource hashes, native imports and signatures, then fails
+the package privacy scan. Its application executable contains 81 home-path
+occurrences in the existing TLS dependency's C source assertions. Rust source
+remapping does not cover native C compilation. Apply the compiler's file-prefix
+mapping to the native dependency build, preserve assertions and cryptographic
+behavior, then rebuild and rescan the actual package. Do not weaken the privacy
+check or attribute this failed package to a passing result. The sanitized
+diagnostic is retained in `resource-package-privacy-diagnostic.json`.
+
+Resolved for the macOS ARM debug package on 2026-10-18. The package builder passes shell-escaped file-prefix mappings to C and C++ compilers as well as Rust mappings, without disabling assertions. The corrected 703-file app package passes privacy, complete database hashes, native imports/search paths/deployment floors and deep strict signatures. Its compiled resource trust anchor accepts the unchanged prepared manifest. Packaged database tools pass SCRAM refusal, shared assets, logical restore and physical backup verification with guarded fixture removal. Release and other supported platforms remain pending; the failed first package is retained by hash and diagnostic receipt.
+
+## D213: generated desktop database assets enter handwritten source checks
+
+Found 2026-10-18 in `resource-static-first.log`. The first production resource
+build adds verified PostgreSQL SQL assets under the desktop resource directory.
+The source enumerator excludes the old feasibility resource tree but does not
+yet recognize the production artifact owner, so the static prerequisite rejects
+thirteen upstream SQL files as unclassified. No dependent tests start. Add the
+specific generated resource directory alongside the existing artifact exclusions;
+retain complete native manifest, binary, privacy and package checks for its
+contents. Do not exclude handwritten native policies or preparation scripts.
+
+Resolved on 2026-10-18 by adding only the production generated-resource directory to source and formatting exclusions. The corrected static/build invocation passes all 21 tasks. Handwritten policy, filesystem effects, build scripts and tests remain individually classified. Artifact inventory, hash, binary and privacy checks remain required; no source coverage threshold is weakened.
+
+## D212: native resource hashes do not check Unix write and execution permissions
+
+Found 2026-10-18 while reviewing the first successful production resource build.
+The filesystem verifier checks inventory, regular files, links, lengths and
+hashes, but accepts unchanged bytes after executable permissions are removed or
+group/other write access is added. Writable resource directories can also permit
+replacement by another local account. Add measured Unix permission policy and
+actual filesystem regressions before packaged resource acceptance. Windows ACL
+enforcement remains a separate native ownership requirement. Preserve the first
+build and its narrower verification scope in `resource-build-first.log`.
+
+The new actual-file regression fails on the missing execute bit, confirming the
+gap (`resource-permissions-control.log`). The first correction also omits a
+closing brace; formatting rejects it before any dependent checks run. Correct
+that syntax error and retain both failed attempts before measuring the policy.
+
+Resolved for Unix resource validation on 2026-10-18. The corrected policy rejects special permission bits, missing owner read/execute access and group/other writes. Five actual filesystem cases and thirteen existing command/network cases pass. All 24 native policy cases pass; resource policy reaches 261/261 regions, 112/112 branches, 16/16 functions and 227/227 lines. Both native coverage owners retain all four rejection controls. Windows ACL enforcement remains pending.
+
 ## D210: redirect test accepts an unrelated connection failure
 
 Found 2026-10-18 while reviewing the uncommitted native HTTP tests. The redirect

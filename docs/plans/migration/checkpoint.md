@@ -6,6 +6,39 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.2 resource integrity is verified for the current macOS ARM increment:**
+branch `feature/native-database-resources` follows verified commit `f3d072d`.
+Complete native policies and Unix file-permission rules pass 24 policy tests and
+per-file 100% LLVM coverage. Five actual filesystem cases, thirteen existing
+native command/network cases, three publication/privacy/permission controls, bundled-feature
+Clippy and the corrected 21-task static prerequisite pass.
+
+The macOS ARM source build contains 698 files and 17,928,021 bytes. Its manifest
+digest is `5a4cc268fa5d4178cd91cbacf8986d0465c90829241a513bfed6ad8b9f5350cc`.
+The corrected 703-file debug app package passes resource hashes, compiled trust,
+privacy, binary imports/floors and strict signatures. Actual compiled-anchor
+controls reject changed bytes and a self-consistent forged manifest. Packaged
+PostgreSQL passes SCRAM refusal, language/timezone assets, logical restore and
+physical backup verification; guarded cleanup and independent absence checks pass.
+D212–D215 retain permission, generated-source and native C path findings with
+scoped corrections. The second clean source build under umask 0002 reproduces
+the exact original manifest. Next permanent ID D216.
+
+See [resource evidence](evidence/03.2-resource-integrity.md) and private
+`resource-package-controls.log`, `resource-runtime-first.log` and
+`resource-trust-controls.log`. The complete foundation gate passes 473 unit, 677 database (489.97 seconds),
+121 integration, 13 component and 14 browser cases, all native and rejection/cache
+checks. The final scoped umask/fixture correction passes its focused checks and
+clean source replay. Frontend `0.0.50` is retained. Final 505-input digest:
+`66c9c477a6ba3ab7bcf802f1a83ca599e5595dce03e09f706e04d7f006ba8a3a`.
+Final documentation/privacy review passes. Record the local verified commit,
+then continue supported-target resources and durable authenticated supervision.
+Windows archive path conformance passes; production Windows preparation, Linux
+and macOS x64 builds, release packages and complete native lifecycle remain
+pending. Private `resource-and-supervisor-continuation.json` records read-only
+target/toolchain findings and unimplemented supervisor notes. Recovery-required
+financial refusal remains mandatory. Do not stop unless a concrete answer is needed.
+
 **Verified native HTTP continuation after `fa7a33d`:** shared hosted
 composition and the bounded native TLS command are implemented on
 `feature/platform-adapters`. Focused static/build, 473 unit, 102 platform
@@ -40,18 +73,10 @@ No owned local database fixture or hosted controller remains. Record the verifie
 local commit after final documentation/privacy checks and continue directly.
 See [native HTTP evidence](evidence/03.1-native-http.md). Next permanent ID D212.
 
-Continue directly into production database resources and authenticated durable
-supervision. Existing feasibility recipes are inspected read-only for reuse;
-they are not production runtime proof. Recovery-required remains enforced and
-all packaged/native capability and phase 05 recovery obligations remain pending.
-Private `database-resource-next-design.json` records unimplemented resource work.
-The official 17.11 source archive is acquired and checksum verified; its 7,718
-entries contain no traversal paths or links. The observed feasibility tree has
-698 files, including 658 shared assets; production preparation/manifests remain
-unimplemented. Reuse approved recipes while adding complete asset integrity,
-atomic staging and packaging ownership rather than replaying old feasibility
-acceptance without a relevant change.
-Do not stop at a verified increment unless a concrete answer is needed.
+Continue directly with the resource checkpoint above. Existing feasibility
+recipes and results remain historical evidence. No complete phase or product
+acceptance is inferred. The ten-day observations remain deferred until migration
+implementation is complete; no hosted controller or owned database fixture is held.
 
 **Verified capability-contract continuation after `2116547`:** strict core
 models and granular platform interfaces now cover all ten capability families.

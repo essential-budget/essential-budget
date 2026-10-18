@@ -67,6 +67,22 @@ fn create_app<R: tauri::Runtime>(
     builder
         .manage(request_slots::RequestSlots::default())
         .manage(hosted_http::client().ok())
+        .setup(|_app| {
+            #[cfg(feature = "bundled-database")]
+            {
+                let checked = _app
+                    .path()
+                    .resource_dir()
+                    .map_err(|_| "Database resource directory is unavailable")
+                    .and_then(|directory| {
+                        essential_budget_desktop::verify_packaged_database(
+                            &directory.join("postgres"),
+                        )
+                    });
+                _app.manage(checked);
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![data_execute, hosted_data_execute])
         .build(tauri::generate_context!())
 }

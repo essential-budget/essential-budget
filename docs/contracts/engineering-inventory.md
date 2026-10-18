@@ -803,3 +803,27 @@ browser cases, all native checks and all rejection/cache controls. The automatic
 frontend version is `0.0.49`; current classified source count is 392.
 See [native HTTP evidence](../plans/migration/evidence/03.1-native-http.md)
 for actual revision limits, dependency review and failures.
+
+## Phase 03.2 database resource integrity
+
+The native `resources.rs` policy owns pinned targets/origins, complete inventories,
+bounded manifests, Unix permission rules and integrity observations. Its seven
+unit cases contribute to 24 native policy tests, with per-file 100% LLVM coverage
+(261 regions, 112 branches, 16 functions, 227 lines). The desktop filesystem
+module owns actual enumeration, no-follow file opens and streamed hashes;
+five filesystem regressions complement the thirteen command/network cases.
+
+Build scripts own source acquisition, native binary audits, atomic publication,
+package trust and private-path remapping. Test scripts cover publication, privacy,
+compiled-anchor tampering and authenticated disposable database execution.
+Generated desktop PostgreSQL assets have a separate artifact owner, with complete
+manifest and binary checks; handwritten scripts/policies remain classified.
+Existing locked sha2/libc entries are reused without changing any of the 453
+desktop registry tuples or license declarations. The macOS ARM debug package and
+packaged database tools pass scoped checks; other supported production targets
+and durable supervision remain pending. The complete resource aggregate passes
+473 unit, 677 database, 121 integration, 13 component and 14 browser cases, native
+and rejection/cache checks. Final permission/fixture corrections pass targeted
+verification and a second clean, byte-identical resource build. Frontend `0.0.50`
+is retained; 403 source files are classified. See
+[resource evidence](../plans/migration/evidence/03.2-resource-integrity.md).

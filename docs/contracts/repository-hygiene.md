@@ -36,6 +36,15 @@ logs, history and release payloads require their own artifact review. Pattern
 checks supplement that review; they cannot prove the absence of every possible
 secret or identify an unknown private name.
 
+The desktop database package builder separately scans all native package files
+with streaming private-path checks. It remaps Rust and C/C++ source paths before
+compilation, verifies complete database manifests, and audits native signatures
+and imports before and after bundling. Its macOS ARM debug package passes these
+checks after D214's retained initial failure. Other production platforms and
+final release artifacts remain pending. Generated PostgreSQL resources are
+excluded from handwritten source/formatting enumeration, with integrity enforced
+by their native resource policy and compiled package manifest digest.
+
 ## License inventory
 
 The project retains its existing MIT license. All seven workspace/root package
