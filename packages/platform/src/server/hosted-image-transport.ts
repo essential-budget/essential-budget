@@ -1,4 +1,5 @@
-import { boundedBody, interruptible } from "./bounded-response.js";
+import { boundedBody } from "../response-body.js";
+import { interruptible } from "../async-request.js";
 import { DomainError } from "@essential-budget/core/primitives";
 import { IMAGE_MAX_BYTES } from "@essential-budget/core/images";
 import {

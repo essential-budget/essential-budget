@@ -1,0 +1,220 @@
+import type { z } from "zod";
+import {
+  bootstrapSchema,
+  budgetCommandSchema,
+  budgetMutationResultSchema,
+  accountCommandSchema,
+  accountMutationResultSchema,
+  categoryCommandSchema,
+  categoryMutationResultSchema,
+  flowCommandSchema,
+  flowMutationResultSchema,
+  transactionCommandSchema,
+  transactionMutationResultSchema,
+  occurrenceCommandSchema,
+  occurrenceMutationResultSchema,
+  resolutionCommandSchema,
+  resolutionMutationResultSchema,
+  connectionContextSchema,
+  sessionContextSchema,
+  sameConnection,
+  type ConnectionContext,
+  type SessionContext,
+  type DataOperation,
+} from "@essential-budget/core";
+import {
+  platformError,
+  platformErrorSchema,
+} from "@essential-budget/core/errors";
+import { interruptible } from "./async-request.js";
+import { transportFailure } from "./database-errors.js";
+import { dataTimeout, matchesDataReceipt } from "./data-policy.js";
+import type { AdapterScope } from "./adapter-scope.js";
+
+export interface DataTransport {
+  execute(call: {
+    operation: DataOperation;
+    context: Readonly<ConnectionContext> | Readonly<SessionContext>;
+    request: unknown;
+    signal: AbortSignal;
+    // Called immediately before the first effect that could commit a write.
+    dispatched(): void;
+  }): Promise<unknown>;
+}
+interface OperationOptions {
+  signal?: AbortSignal;
+}
+
+/** Shared validation, session isolation and cleanup for both concrete transports. */
+export function createDataAdapter(input: {
+  connection: ConnectionContext;
+  scope: AdapterScope;
+  transport: DataTransport;
+  timeoutMs?: number;
+}) {
+  const selected = connectionContextSchema.safeParse(input.connection);
+  if (!selected.success) throw platformError("invalid_input");
+  const bound = Object.freeze(selected.data);
+  const timeoutMs = dataTimeout(input.timeoutMs);
+  const { scope, transport } = input;
+  scope.captureConnection(bound);
+
+  async function run<Output>(
+    expected: ConnectionContext | SessionContext,
+    operation: DataOperation,
+    request: unknown,
+    schema: z.ZodType<Output>,
+    options: OperationOptions,
+    requestId?: string,
+  ): Promise<Output> {
+    const mutation = operation !== "bootstrap";
+    let dispatched = false;
+    let timedOut = false;
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    const signals: AbortSignal[] = [];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const parsedContext = mutation
+        ? sessionContextSchema.safeParse(expected)
+        : connectionContextSchema.safeParse(expected);
+      if (!parsedContext.success) throw platformError("invalid_input");
+      const context = Object.freeze(parsedContext.data);
+      if (!sameConnection(bound, context)) throw platformError("cancelled");
+      const lease = mutation
+        ? scope.captureSession(sessionContextSchema.parse(context))
+        : scope.captureConnection(context);
+      signals.push(lease.signal);
+      if (options.signal) signals.push(options.signal);
+      for (const signal of signals) {
+        signal.addEventListener("abort", abort, { once: true });
+        if (signal.aborted) controller.abort();
+      }
+      if (controller.signal.aborted) throw platformError("cancelled");
+      timer = setTimeout(() => {
+        if (!controller.signal.aborted) {
+          timedOut = true;
+          controller.abort();
+        }
+      }, timeoutMs);
+      const raw = await interruptible(
+        transport.execute({
+          operation,
+          context,
+          request,
+          signal: controller.signal,
+          dispatched: () => {
+            if (controller.signal.aborted) throw platformError("cancelled");
+            dispatched = true;
+          },
+        }),
+        controller.signal,
+      );
+      if (controller.signal.aborted) throw platformError("cancelled");
+      if (mutation) scope.captureSession(sessionContextSchema.parse(context));
+      else scope.captureConnection(context);
+      const result = schema.safeParse(raw);
+      if (!result.success)
+        throw platformError(
+          mutation ? "transport_outcome_unknown" : "retry_later",
+        );
+      if (!mutation && bootstrapSchema.parse(result.data).mode !== bound.mode)
+        throw platformError("capability_unavailable");
+      if (requestId !== undefined) {
+        if (!matchesDataReceipt(result.data, requestId))
+          throw platformError("transport_outcome_unknown");
+      }
+      return result.data;
+    } catch (error) {
+      const failure = platformErrorSchema.safeParse(error);
+      if (
+        controller.signal.aborted ||
+        (failure.success && failure.data.code === "cancelled")
+      )
+        throw transportFailure({
+          operation: mutation ? "mutation" : "read",
+          dispatched,
+          cancelled: !timedOut,
+          ...(requestId === undefined ? {} : { requestId }),
+        });
+      if (failure.success) throw platformError(failure.data.code, requestId);
+      throw transportFailure({
+        operation: mutation ? "mutation" : "read",
+        dispatched,
+        cancelled: false,
+        ...(requestId === undefined ? {} : { requestId }),
+      });
+    } finally {
+      clearTimeout(timer);
+      for (const signal of signals) signal.removeEventListener("abort", abort);
+      controller.abort();
+    }
+  }
+
+  function mutation<
+    Input extends { requestId: string },
+    Output extends { requestId: string },
+  >(
+    operation: Exclude<DataOperation, "bootstrap">,
+    requestSchema: z.ZodType<Input>,
+    resultSchema: z.ZodType<Output>,
+  ) {
+    return (
+      context: SessionContext,
+      request: Input,
+      options: OperationOptions = {},
+    ): Promise<Output> => {
+      const parsed = requestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        operation,
+        parsed.data,
+        resultSchema,
+        options,
+        parsed.data.requestId,
+      );
+    };
+  }
+  return {
+    bootstrap: (context: ConnectionContext, options: OperationOptions = {}) =>
+      run(context, "bootstrap", undefined, bootstrapSchema, options),
+    mutateBudget: mutation(
+      "budget.mutate",
+      budgetCommandSchema,
+      budgetMutationResultSchema,
+    ),
+    mutateAccount: mutation(
+      "account.mutate",
+      accountCommandSchema,
+      accountMutationResultSchema,
+    ),
+    mutateCategory: mutation(
+      "category.mutate",
+      categoryCommandSchema,
+      categoryMutationResultSchema,
+    ),
+    mutateFlow: mutation(
+      "flow.mutate",
+      flowCommandSchema,
+      flowMutationResultSchema,
+    ),
+    mutateTransaction: mutation(
+      "transaction.mutate",
+      transactionCommandSchema,
+      transactionMutationResultSchema,
+    ),
+    mutateOccurrence: mutation(
+      "occurrence.mutate",
+      occurrenceCommandSchema,
+      occurrenceMutationResultSchema,
+    ),
+    mutateResolution: mutation(
+      "resolution.mutate",
+      resolutionCommandSchema,
+      resolutionMutationResultSchema,
+    ),
+  };
+}
+export type DataAdapter = ReturnType<typeof createDataAdapter>;

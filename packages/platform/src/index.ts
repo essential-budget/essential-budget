@@ -72,6 +72,19 @@ export {
   type PreviewLocale,
 } from "@essential-budget/core";
 export { createPreferenceStore, type PreferenceStore } from "./preferences.js";
+export { createAdapterScope, type AdapterScope } from "./adapter-scope.js";
+export { createHostedDataTransport } from "./hosted-data-transport.js";
+export {
+  createDataAdapter,
+  type DataAdapter,
+  type DataTransport,
+} from "./data-adapter.js";
+export {
+  connectionContextSchema,
+  sessionContextSchema,
+  type ConnectionContext,
+  type SessionContext,
+} from "@essential-budget/core";
 
 export type {
   ResolutionCommand,

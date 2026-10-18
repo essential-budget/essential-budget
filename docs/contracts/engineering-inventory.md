@@ -705,3 +705,21 @@ Real hosted decoder proof and independent cleanup pass for these exact inputs.
 The full pixel ceiling decodes/hashes in an observed 335.72 ms; runtime memory
 fields are post-operation observations, not peak/RSS claims. D155/D156/D158
 are resolved, while D157 remains open. File/secret protocols remain unimplemented.
+
+## Phase 03.1 shared data and hosted transport increment
+
+No dependency is added. Existing core command/result/bootstrap schemas remain
+the only financial data contract. Core adds strict isolation contexts and a
+portable operation allowlist; the platform owns scope lifetimes, common data
+orchestration and the injected hosted HTTP effect. Pure deadline, correlation,
+credential, destination and response-length policies receive unit-only per-file
+coverage. The existing interruptible promise and bounded response reader are
+shared with image services, preserving one cleanup implementation.
+
+A synthetic conformance scenario exercises all seven mutation families through
+the public data methods and checks independent committed financial state. The
+disposable SQL test uses an explicitly test-only transport; the opt-in hosted
+runner invokes the concrete transport with actual user credentials supplied only
+through stdin. Default tests do not load the hosted handoff. Actual execution and
+remaining native/capability work are tracked in the
+[03.1 evidence](../plans/migration/evidence/03.1-adapter-boundary.md).

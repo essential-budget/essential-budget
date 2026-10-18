@@ -6,7 +6,39 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Verified reindex continuation after `ccf2f8f`:** branch `feature/search-reindex`
+**Verified shared/hosted adapter increment after `a21d475`:** branch
+`feature/platform-adapters` implements strict contexts, scoped cancellation,
+shared data orchestration and the concrete current-user hosted transport. The
+complete foundation gate passes 446 unit, 677 database (484.25 seconds), 109
+integration, 13 component and 14 browser cases. All 57 pure files reach per-file
+100% across four metrics (1351/881/359/1232); native coverage and every rejection/
+cache control pass. Frontend `0.0.47` is preserved. D198–D202 retain original
+findings and verified scoped resolutions; the next permanent ID is D203.
+
+The actual isolated hosted proof passes on its first attempt in
+`adapter-hosted-first.log`: all eight operations, seven mutation families,
+three replay controls, two exact errors, independent financial readback and
+revoked-session refusal, plus deployed image-service regression. Guarded cleanup
+passes; independent audit at 2026-10-18T17:09:07 UTC confirms all 66 historical
+targets absent and the original healthy. No owned local database fixture or hosted
+controller remains.
+
+Final 452-input digest:
+`2abdb78c2db9b7ca91789aff8af477f765c0d54ddbfce89495760903f353ae03`.
+Only the automatic frontend version and a final streaming-race test differ from
+the managed snapshot; runtime and deployed service sources remain identical.
+See [03.1 evidence](evidence/03.1-adapter-boundary.md) for exact commands, initial
+failures, review and remaining acceptance scope.
+
+Record the verified local commit and continue directly with bounded native
+commands, explicit main-window permissions, native pure coverage and remaining
+typed capabilities. Include operational concurrency bounds at composition.
+Private `adapter-native-design.json` contains unimplemented notes, not evidence.
+Local financial writes retain recovery-required until phase 05 enrollment.
+D157 and existing native/release findings remain assigned. No complete adapter,
+phase or product acceptance is claimed. No answer is needed; do not stop here.
+
+**Verified reindex continuation `a21d475`:** branch `feature/search-reindex`
 adds migration `0039`, strict private contracts and bounded database pages.
 The actual hosted replay passes all seven resources, claim/generation checks and
 lease-expiry rollback, plus maintained search and personal-secret regression.

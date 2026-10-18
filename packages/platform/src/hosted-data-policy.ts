@@ -1,0 +1,67 @@
+import { z } from "zod";
+import {
+  dataOperationSchema,
+  type DataOperation,
+} from "@essential-budget/core";
+import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
+import { hostedFileOrigin } from "@essential-budget/core/file-access";
+import {
+  platformError,
+  type PlatformError,
+} from "@essential-budget/core/errors";
+import { databaseFailure } from "./database-errors.js";
+
+const configurationSchema = z.strictObject({
+  projectReference: z.string().regex(/^[a-z]{20}$/),
+  publishableKey: z
+    .string()
+    .max(512)
+    .regex(/^sb_publishable_[A-Za-z0-9_-]{20,}$/),
+  userId: uuidSchema,
+});
+export function hostedDataConfiguration(
+  input: unknown,
+): z.infer<typeof configurationSchema> {
+  const parsed = configurationSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  return parsed.data;
+}
+const rpcNames = {
+  bootstrap: "fn_session_bootstrap",
+  "budget.mutate": "fn_budget_mutate",
+  "account.mutate": "fn_account_mutate",
+  "category.mutate": "fn_category_mutate",
+  "flow.mutate": "fn_flow_mutate",
+  "transaction.mutate": "fn_transaction_mutate",
+  "occurrence.mutate": "fn_occurrence_mutate",
+  "resolution.mutate": "fn_resolution_mutate",
+} satisfies Record<DataOperation, string>;
+export function hostedDataDestination(
+  reference: string,
+  operation: unknown,
+): string {
+  const parsed = dataOperationSchema.safeParse(operation);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  return hostedFileOrigin(reference) + "/rest/v1/rpc/" + rpcNames[parsed.data];
+}
+const sqlFailureSchema = z.object({
+  code: z.string().regex(/^[0-9A-Z]{5}$/),
+  message: z.string(),
+});
+export function dataHttpFailure(
+  status: number,
+  body: unknown,
+  operation: DataOperation,
+): PlatformError {
+  if (status === 401) return platformError("unauthenticated");
+  if (status === 429) return platformError("retry_later");
+  if (sqlFailureSchema.safeParse(body).success)
+    return databaseFailure(body, {
+      authority: "user",
+      operation: operation === "bootstrap" ? "read" : "mutation",
+    });
+  if (status === 403) return platformError("denied");
+  return platformError(
+    operation === "bootstrap" ? "retry_later" : "transport_outcome_unknown",
+  );
+}

@@ -2,6 +2,8 @@ import { z } from "zod";
 import { databaseFailure } from "../database-errors.js";
 import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
+import { responseLengthAllowed } from "../response-policy.js";
+export { hostedUserToken } from "../hosted-user.js";
 
 const configurationSchema = z.strictObject({
   projectReference: z.string().regex(/^[a-z]{20}$/),
@@ -21,15 +23,6 @@ export function hostedFileConfiguration(
 ): HostedFileConfiguration {
   const parsed = configurationSchema.safeParse(input);
   if (!parsed.success) throw new DomainError("invalid_input");
-  return parsed.data;
-}
-export function hostedUserToken(input: unknown): string {
-  const parsed = z
-    .string()
-    .max(16384)
-    .regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/)
-    .safeParse(input);
-  if (!parsed.success) throw new DomainError("unauthenticated");
   return parsed.data;
 }
 const authUserSchema = z.object({
@@ -58,12 +51,7 @@ export function fileResponseLength(
   value: string | null,
   maximum: number,
 ): void {
-  if (value === null) return;
-  if (
-    !/^(?:0|[1-9][0-9]*)$/.test(value) ||
-    value.length > 10 ||
-    Number(value) > maximum
-  )
+  if (!responseLengthAllowed(value, maximum))
     throw new DomainError("file_unavailable");
 }
 const rpcFailureSchema = z.object({ code: z.string(), message: z.string() });

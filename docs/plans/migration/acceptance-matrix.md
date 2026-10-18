@@ -92,6 +92,19 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+[Phase 03.1 in progress](evidence/03.1-adapter-boundary.md) adds connection/session
+isolation, shared typed data orchestration and the bounded current-user hosted
+transport. The complete foundation gate passes 446 unit, 677 database, 109
+integration, 13 component and 14 browser cases, native coverage and all rejection/
+cache controls. All 57 pure files reach per-file 100% across four metrics
+(1351/881/359/1232); frontend `0.0.47` is preserved. Actual hosted execution passes
+all eight operations, replay/conflict controls, independent financial readback,
+revoked-session refusal and image-service regression. Independent deletion audit
+at 2026-10-18T17:09:07 UTC confirms all 66 historical targets absent and the
+original healthy. R4/R5/R37/R38 gain scoped evidence; native execution, other
+capabilities and packaged conformance remain pending. No complete phase or
+product row becomes Passed from these checks.
+
 [Completed slice 01.4](evidence/01.4-localization-ui.md) establishes typed complete
 English/Spanish common/error catalogs, lazy feature namespaces, scoped session
 preferences, separate language/format locales, development pseudo-locales/RTL,

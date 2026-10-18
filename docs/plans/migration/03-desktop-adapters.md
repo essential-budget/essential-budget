@@ -1,6 +1,9 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: Planned. Requires phases 00-01 and phase 02's minimum schema/identity contract.
+Status: In progress on `feature/platform-adapters`, following verified reindex
+commit `a21d475`. The implemented minimum schema/identity contract supports
+03.1 work; D157 remains a separate preproduction image blocker. No complete
+native runtime or adapter conformance pass is claimed.
 
 Decisions: L1, L3, L7, L19, L26-L28, L35, L37, L40, L45. Evidence: G8; R2, R12, R22, R26, R37-R38; X1, X8.
 
@@ -11,6 +14,12 @@ A packaged offline desktop application owns durable native database storage and 
 ## Incremental slices
 
 ### 03.1 Adapter contracts and native boundary
+
+The shared context/data orchestration and concrete hosted transport pass focused
+checks, a committed SQL scenario, actual hosted conformance and the complete local
+foundation gate. See [actual evidence and continuation](evidence/03.1-adapter-boundary.md).
+The local native command boundary, other capability contracts and packaged
+conformance are still required.
 
 Define typed capabilities for data, subscriptions, jobs, files, secrets, scheduling, backup, dialogs, platform information, and notifications. Online desktop uses the same Supabase adapter as web. Native commands expose bounded operations, not arbitrary SQL, shell execution, or unrestricted paths.
 

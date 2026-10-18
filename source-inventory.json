@@ -1247,10 +1247,6 @@
     "kind": "test",
     "reason": "Nonproduction environment, credential comparison and request policy tests"
   },
-  "packages/platform/src/server/bounded-response.ts": {
-    "kind": "effect",
-    "reason": "Bounded stream reads and asynchronous abort/cancellation ownership"
-  },
   "packages/platform/src/server/image-service-handlers.ts": {
     "kind": "effect",
     "reason": "Separate user and service HTTP handlers compose bounded input with existing image operations"
@@ -1350,5 +1346,89 @@
   "scripts/tests/search-reindex-hosted-fixture.sql": {
     "kind": "fixture",
     "reason": "Synthetic managed reindex transaction shared with disposable database tests"
+  },
+  "packages/core/src/platform-context.ts": {
+    "kind": "pure",
+    "reason": "Strict selected-connection and authenticated-session isolation contracts and comparison policy"
+  },
+  "packages/core/tests/platform-context.unit.test.ts": {
+    "kind": "test",
+    "reason": "Connection and session context trust boundaries and generation isolation"
+  },
+  "packages/platform/src/adapter-scope.ts": {
+    "kind": "effect",
+    "reason": "Owns connection/session generations and abort-controller lifetimes; comparisons and context schemas are shared pure core contracts"
+  },
+  "packages/platform/tests/adapter-scope.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual abort-controller cleanup and connection/session isolation; injected bootstrap data does not claim native or hosted service evidence"
+  },
+  "packages/core/src/data-operations.ts": {
+    "kind": "pure",
+    "reason": "Portable allowlist for the existing bootstrap and financial data operations"
+  },
+  "packages/platform/src/async-request.ts": {
+    "kind": "effect",
+    "reason": "Shared abort-aware promise orchestration and listener cleanup reused by data and image transports"
+  },
+  "packages/platform/src/data-adapter.ts": {
+    "kind": "effect",
+    "reason": "Shared typed operation orchestration with validated requests/results, scoped cancellation, correlation and guaranteed cleanup"
+  },
+  "packages/platform/tests/data-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Shared data boundary validation, actual abort lifetimes, deadlines, late replies and committed-receipt correlation with injected transports"
+  },
+  "packages/platform/src/hosted-user.ts": {
+    "kind": "pure",
+    "reason": "Shared hosted token shape and subject/project mismatch checks; gateway and database remain the authentication authority"
+  },
+  "packages/platform/src/response-policy.ts": {
+    "kind": "pure",
+    "reason": "Shared response length validation within the streamed byte bound"
+  },
+  "packages/platform/src/hosted-data-policy.ts": {
+    "kind": "pure",
+    "reason": "Publishable-only data configuration, exact operation destinations and sanitized HTTP/database failure mapping"
+  },
+  "packages/platform/src/hosted-data-transport.ts": {
+    "kind": "effect",
+    "reason": "Bounded user-scoped hosted RPC transport with credential isolation, redirect refusal and response cleanup"
+  },
+  "packages/platform/src/response-body.ts": {
+    "kind": "effect",
+    "reason": "Shared bounded response streaming and reader cleanup for data and image boundaries"
+  },
+  "packages/platform/tests/hosted-data-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Publishable-only configuration, exact destinations, token subject/project mismatch checks, response bounds and sanitized failures"
+  },
+  "packages/platform/tests/hosted-data-transport.integration.test.ts": {
+    "kind": "test",
+    "reason": "Concrete hosted transport orchestration with actual Response streams and injected HTTP; bounded payloads, credential scoping, bootstrap fencing, cancellation and cleanup"
+  },
+  "packages/platform/probes/data-conformance.ts": {
+    "kind": "test",
+    "reason": "Synthetic shared behavior scenario for real data adapters; seven mutation families, financial readback expectations, replay and conflict assertions"
+  },
+  "packages/platform/probes/hosted-data.ts": {
+    "kind": "test",
+    "reason": "Explicit opt-in actual hosted adapter conformance with stdin-only synthetic user credentials and sanitized output"
+  },
+  "packages/feasibility/probes/hosted-data-adapter.py": {
+    "kind": "test",
+    "reason": "Guarded disposable hosted controller; actual data adapter, independent financial readback, session revocation and image-service regression"
+  },
+  "scripts/tests/data-adapter.database.test.ts": {
+    "kind": "test",
+    "reason": "Shared data orchestration against committed disposable SQL; explicit test transport does not claim native or hosted runtime evidence"
+  },
+  "packages/platform/src/data-policy.ts": {
+    "kind": "pure",
+    "reason": "Explicit bounded deadline and committed-receipt correlation policies extracted from effect orchestration"
+  },
+  "packages/platform/tests/data-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Deadline defaults and refusal boundaries plus valid, malformed and mismatched receipt correlation"
   }
 }

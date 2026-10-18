@@ -1,0 +1,278 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { budgetCommandSchema } from "@essential-budget/core";
+import { platformError } from "@essential-budget/core/errors";
+import { createAdapterScope } from "../src/adapter-scope.js";
+import { createDataAdapter, type DataTransport } from "../src/data-adapter.js";
+
+const id = "00000000-0000-4000-8000-000000000001";
+const other = "00000000-0000-4000-8000-000000000002";
+const ready = {
+  state: "ready",
+  mode: "hosted",
+  instanceId: id,
+  user: { id, email: null },
+  instanceRole: "member",
+  preferences: { language: "en", formatLocale: "en-US", appearance: "device" },
+  timezone: "UTC",
+  selectedBudgetId: null,
+  localRecoveryRequired: false,
+  scopeRevision: 0,
+  budgets: [],
+};
+const command = budgetCommandSchema.parse({
+  command: "budget.create",
+  requestId: id,
+  input: { name: "Synthetic", currency: "USD" },
+});
+const result = {
+  requestId: id,
+  scopeRevision: 1,
+  entities: [
+    {
+      kind: "budget",
+      entity: {
+        id,
+        name: "Synthetic",
+        currency: "USD",
+        receiptsFirst: false,
+        shareDetailsVisibleToAll: false,
+        isAiGenerated: false,
+        themeId: null,
+        iconSetId: null,
+        permission: "owner",
+        createdAt: "2026-10-18T00:00:00.000Z",
+        updatedAt: "2026-10-18T00:00:00.000Z",
+        version: 1,
+      },
+    },
+  ],
+  deleted: [],
+};
+function deferred() {
+  let resolve: (value: unknown) => void = () => {};
+  let reject: (reason: unknown) => void = () => {};
+  const promise = new Promise<unknown>((yes, no) => {
+    resolve = yes;
+    reject = no;
+  });
+  return { promise, resolve, reject };
+}
+function setup(
+  execute: DataTransport["execute"] = async (call) => {
+    call.dispatched();
+    return call.operation === "bootstrap" ? ready : result;
+  },
+) {
+  const scope = createAdapterScope();
+  const connection = scope.select({ connectionId: id, mode: "hosted" });
+  const session = scope.bind(connection, ready);
+  const transport = { execute: vi.fn(execute) };
+  const adapter = createDataAdapter({
+    connection,
+    scope,
+    transport,
+    timeoutMs: 1000,
+  });
+  return { scope, connection, session, transport, adapter };
+}
+afterEach(() => vi.useRealTimers());
+
+describe("shared data adapter orchestration", () => {
+  it("returns strictly validated committed receipts and bootstrap state with cleanup", async () => {
+    vi.useFakeTimers();
+    const { adapter, session, connection, transport } = setup();
+    await expect(adapter.bootstrap(connection)).resolves.toEqual(ready);
+    await expect(adapter.mutateBudget(session, command)).resolves.toEqual(
+      result,
+    );
+    expect(
+      transport.execute.mock.calls.map(([call]) => call.operation),
+    ).toEqual(["bootstrap", "budget.mutate"]);
+    for (const [call] of transport.execute.mock.calls)
+      expect(call.signal.aborted).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("preserves required bootstrap states and rejects a different mode", async () => {
+    const required = {
+      state: "membership-required",
+      mode: "hosted",
+      instanceId: id,
+      userId: id,
+    };
+    const first = setup(async (call) => {
+      call.dispatched();
+      return required;
+    });
+    await expect(first.adapter.bootstrap(first.connection)).resolves.toEqual(
+      required,
+    );
+    const second = setup(async (call) => {
+      call.dispatched();
+      return { ...ready, mode: "local" };
+    });
+    await expect(
+      second.adapter.bootstrap(second.connection),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+  });
+
+  it("refuses malformed requests, contexts and factory settings before effects", async () => {
+    const { adapter, session, connection, scope, transport } = setup();
+    await expect(
+      adapter.mutateBudget(session, { ...command, requestId: "invalid" }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    const forged = { ...command, actorId: other };
+    await expect(adapter.mutateBudget(session, forged)).rejects.toMatchObject({
+      code: "invalid_input",
+    });
+    await expect(
+      adapter.mutateBudget({ ...session, userId: "invalid" }, command),
+    ).rejects.toMatchObject({ code: "invalid_input", requestId: id });
+    await expect(
+      adapter.bootstrap({ ...connection, generation: 0 }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(() =>
+      createDataAdapter({ connection, scope, transport, timeoutMs: 0 }),
+    ).toThrow(expect.objectContaining({ code: "invalid_input" }));
+    expect(() =>
+      createDataAdapter({
+        connection: { ...connection, generation: 0 },
+        scope,
+        transport,
+      }),
+    ).toThrow(expect.objectContaining({ code: "invalid_input" }));
+    expect(transport.execute).not.toHaveBeenCalled();
+  });
+
+  it("isolates an old adapter even when new context values are passed to it", async () => {
+    const { adapter, scope, transport } = setup();
+    const next = scope.select({ connectionId: other, mode: "hosted" });
+    const session = scope.bind(next, ready);
+    await expect(adapter.mutateBudget(session, command)).rejects.toMatchObject({
+      code: "cancelled",
+      requestId: id,
+    });
+    expect(transport.execute).not.toHaveBeenCalled();
+  });
+
+  it("does not dispatch an already-cancelled operation", async () => {
+    const { adapter, session, transport } = setup();
+    const caller = new AbortController();
+    caller.abort();
+    await expect(
+      adapter.mutateBudget(session, command, { signal: caller.signal }),
+    ).rejects.toMatchObject({
+      code: "cancelled",
+      retryable: false,
+      requestId: id,
+    });
+    expect(transport.execute).not.toHaveBeenCalled();
+  });
+
+  it("cancels before dispatch even if asynchronous credentials settle later", async () => {
+    const pending = deferred();
+    let writes = 0;
+    const { adapter, session } = setup(async (call) => {
+      await pending.promise;
+      call.dispatched();
+      writes++;
+      return result;
+    });
+    const caller = new AbortController();
+    const outcome = expect(
+      adapter.mutateBudget(session, command, { signal: caller.signal }),
+    ).rejects.toMatchObject({ code: "cancelled", requestId: id });
+    caller.abort();
+    await outcome;
+    pending.resolve(null);
+    await Promise.resolve();
+    expect(writes).toBe(0);
+  });
+
+  it("does not report a dispatched mutation as rolled back on cancellation or instance switch", async () => {
+    for (const switchScope of [false, true]) {
+      const pending = deferred();
+      const { adapter, session, scope } = setup(async (call) => {
+        call.dispatched();
+        return pending.promise;
+      });
+      const caller = new AbortController();
+      const outcome = expect(
+        adapter.mutateBudget(session, command, { signal: caller.signal }),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        retryable: false,
+        requestId: id,
+      });
+      if (switchScope) scope.select({ connectionId: id, mode: "hosted" });
+      else caller.abort();
+      await outcome;
+      pending.resolve(result);
+      await Promise.resolve();
+    }
+  });
+
+  it("distinguishes deadlines from caller cancellation and releases stalled work", async () => {
+    vi.useFakeTimers();
+    for (const mutation of [false, true])
+      for (const dispatched of [false, true]) {
+        const pending = deferred();
+        const { adapter, connection, session, transport } = setup(
+          async (call) => {
+            if (dispatched) call.dispatched();
+            return pending.promise;
+          },
+        );
+        const operation = mutation
+          ? adapter.mutateBudget(session, command)
+          : adapter.bootstrap(connection);
+        const outcome = expect(operation).rejects.toMatchObject({
+          code:
+            mutation && dispatched
+              ? "transport_outcome_unknown"
+              : "retry_later",
+        });
+        await vi.advanceTimersByTimeAsync(1000);
+        await outcome;
+        expect(transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(true);
+        expect(vi.getTimerCount()).toBe(0);
+        pending.reject(new Error("Synthetic late transport failure"));
+        await Promise.resolve();
+      }
+  });
+
+  it("sanitizes declared errors and owns request correlation", async () => {
+    const first = setup(async (call) => {
+      call.dispatched();
+      throw platformError("version_conflict", other);
+    });
+    await expect(
+      first.adapter.mutateBudget(first.session, command),
+    ).rejects.toEqual(platformError("version_conflict", id));
+    const second = setup(async (call) => {
+      call.dispatched();
+      throw { message: "private", code: "unrecognized", details: "private" };
+    });
+    await expect(
+      second.adapter.mutateBudget(second.session, command),
+    ).rejects.toEqual(platformError("transport_outcome_unknown", id));
+  });
+
+  it("rejects malformed or unrelated committed results and never retries them automatically", async () => {
+    for (const reply of [
+      null,
+      { ...result, requestId: other },
+      { ...result, private: "secret" },
+      { ...result, scopeRevision: Number.MAX_SAFE_INTEGER + 1 },
+    ]) {
+      const { adapter, session, transport } = setup(async (call) => {
+        call.dispatched();
+        return reply;
+      });
+      await expect(adapter.mutateBudget(session, command)).rejects.toEqual(
+        platformError("transport_outcome_unknown", id),
+      );
+      expect(transport.execute).toHaveBeenCalledTimes(1);
+    }
+  });
+});

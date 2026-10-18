@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { platformError } from "@essential-budget/core/errors";
+import { dataTimeout, matchesDataReceipt } from "../src/data-policy.js";
+
+const id = "00000000-0000-4000-8000-000000000001";
+const other = "00000000-0000-4000-8000-000000000002";
+describe("shared data request policies", () => {
+  it("defaults only an omitted deadline and rejects invalid or unbounded values", () => {
+    expect(dataTimeout(undefined)).toBe(10000);
+    for (const value of [1, 1000, 30000])
+      expect(dataTimeout(value)).toBe(value);
+    for (const value of [null, 0, -1, 1.5, 30001, NaN, Infinity, "1000"])
+      expect(() => dataTimeout(value)).toThrow(
+        expect.objectContaining(platformError("invalid_input")),
+      );
+  });
+  it("requires a valid exact request correlation after full result validation", () => {
+    expect(matchesDataReceipt({ requestId: id, entities: [] }, id)).toBe(true);
+    for (const value of [
+      null,
+      {},
+      { requestId: "invalid" },
+      { requestId: other },
+    ])
+      expect(matchesDataReceipt(value, id)).toBe(false);
+  });
+});

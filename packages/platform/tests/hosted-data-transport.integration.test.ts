@@ -1,0 +1,478 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { budgetCommandSchema } from "@essential-budget/core";
+import { platformError } from "@essential-budget/core/errors";
+import { createAdapterScope } from "../src/adapter-scope.js";
+import { createDataAdapter } from "../src/data-adapter.js";
+import { createHostedDataTransport } from "../src/hosted-data-transport.js";
+
+const id = "00000000-0000-4000-8000-000000000001";
+const other = "00000000-0000-4000-8000-000000000002";
+const reference = "a".repeat(20);
+const origin = `https://${reference}.supabase.co`;
+const config = {
+  projectReference: reference,
+  publishableKey: "sb_publishable_" + "p".repeat(32),
+  userId: id,
+};
+const accessToken =
+  "e30." +
+  Buffer.from(
+    JSON.stringify({
+      sub: id,
+      session_id: other,
+      role: "authenticated",
+      iss: origin + "/auth/v1",
+      aud: "authenticated",
+    }),
+  ).toString("base64url") +
+  ".synthetic";
+const ready = {
+  state: "ready",
+  mode: "hosted",
+  instanceId: id,
+  user: { id, email: null },
+  instanceRole: "member",
+  preferences: { language: "en", formatLocale: "en-US", appearance: "device" },
+  timezone: "UTC",
+  selectedBudgetId: null,
+  localRecoveryRequired: false,
+  scopeRevision: 0,
+  budgets: [],
+};
+const required = {
+  state: "membership-required",
+  mode: "hosted",
+  instanceId: id,
+  userId: id,
+};
+const command = budgetCommandSchema.parse({
+  command: "budget.delete",
+  requestId: id,
+  budgetId: id,
+  expectedVersion: 1,
+});
+const receipt = {
+  requestId: id,
+  scopeRevision: 1,
+  entities: [],
+  deleted: [{ kind: "budget", id, version: 2 }],
+};
+type Responder = (
+  url: string,
+  init: RequestInit,
+) => Response | Promise<Response>;
+function responseAt(
+  url: string,
+  body: ConstructorParameters<typeof Response>[0],
+  init: ResponseInit = {},
+) {
+  const response = new Response(body, init);
+  Object.defineProperty(response, "url", { value: url });
+  return response;
+}
+function json(value: unknown, status = 200): Responder {
+  return (url) =>
+    responseAt(url, JSON.stringify(value), {
+      status,
+      headers: { "content-type": "application/json; charset=utf-8" },
+    });
+}
+function deferred<T>() {
+  let resolve: (value: T) => void = () => {};
+  const promise = new Promise<T>((yes) => {
+    resolve = yes;
+  });
+  return { promise, resolve };
+}
+function harness(...replies: Responder[]) {
+  const fetch = vi.fn(async (url: string, init: RequestInit) => {
+    const reply = replies.shift();
+    if (!reply) throw new Error("Unexpected synthetic request");
+    return reply(url, init);
+  });
+  const credentials = vi.fn(async (): Promise<unknown> => ({
+    userId: id,
+    accessToken,
+  }));
+  const scope = createAdapterScope();
+  const connection = scope.select({ connectionId: id, mode: "hosted" });
+  const transport = createHostedDataTransport(config, { fetch, credentials });
+  const adapter = createDataAdapter({
+    connection,
+    scope,
+    transport,
+    timeoutMs: 1000,
+  });
+  const initialize = async () =>
+    scope.bind(connection, await adapter.bootstrap(connection));
+  return {
+    fetch,
+    credentials,
+    scope,
+    connection,
+    transport,
+    adapter,
+    initialize,
+  };
+}
+afterEach(() => vi.useRealTimers());
+
+describe("hosted data transport boundary", () => {
+  it("uses selected-user credentials and exact RPC envelopes, returning a committed receipt", async () => {
+    const state = harness(json(ready), json(receipt));
+    const session = await state.initialize();
+    await expect(state.adapter.mutateBudget(session, command)).resolves.toEqual(
+      receipt,
+    );
+    expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+      origin + "/rest/v1/rpc/fn_session_bootstrap",
+      origin + "/rest/v1/rpc/fn_budget_mutate",
+    ]);
+    expect(state.fetch.mock.calls[0]?.[1].body).toBe("{}");
+    expect(state.fetch.mock.calls[1]?.[1].body).toBe(
+      JSON.stringify({ request: command }),
+    );
+    for (const [, init] of state.fetch.mock.calls) {
+      expect(init).toMatchObject({
+        method: "POST",
+        redirect: "error",
+        credentials: "omit",
+        cache: "no-store",
+        headers: {
+          apikey: config.publishableKey,
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      expect(init.signal?.aborted).toBe(true);
+    }
+    expect(state.credentials).toHaveBeenCalledTimes(2);
+    expect(JSON.stringify(state.adapter)).not.toContain(accessToken);
+  });
+
+  it("requires real bootstrap on the transport before any mutation", async () => {
+    const state = harness();
+    const synthetic = state.scope.bind(state.connection, ready);
+    await expect(
+      state.adapter.mutateBudget(synthetic, command),
+    ).rejects.toEqual(platformError("cancelled", id));
+    expect(state.fetch).not.toHaveBeenCalled();
+    expect(state.credentials).not.toHaveBeenCalled();
+  });
+
+  it("validates mode, context, bound identity and credential identity before HTTP", async () => {
+    const state = harness(json(ready));
+    const session = await state.initialize();
+    const controller = new AbortController();
+    const dispatched = vi.fn();
+    for (const [context, code] of [
+      [{ ...session, instanceId: "invalid" }, "invalid_input"],
+      [{ ...session, mode: "local" }, "capability_unavailable"],
+      [{ ...session, userId: other }, "unauthenticated"],
+      [{ ...session, instanceId: other }, "cancelled"],
+    ] as const)
+      await expect(
+        state.transport.execute({
+          operation: "budget.mutate",
+          context,
+          request: command,
+          signal: controller.signal,
+          dispatched,
+        }),
+      ).rejects.toMatchObject({ code });
+    state.credentials.mockResolvedValueOnce({ userId: other, accessToken });
+    await expect(state.adapter.mutateBudget(session, command)).rejects.toEqual(
+      platformError("unauthenticated", id),
+    );
+    expect(state.fetch).toHaveBeenCalledTimes(1);
+    expect(dispatched).not.toHaveBeenCalled();
+  });
+
+  it("preserves required state and refuses a mismatched bootstrap subject or mode", async () => {
+    const state = harness(json(required));
+    await expect(state.adapter.bootstrap(state.connection)).resolves.toEqual(
+      required,
+    );
+    for (const [value, code] of [
+      [{ ...ready, user: { id: other, email: null } }, "unauthenticated"],
+      [{ ...required, userId: other }, "unauthenticated"],
+      [{ ...ready, mode: "local" }, "capability_unavailable"],
+      [{ ...ready, instanceId: "invalid" }, "retry_later"],
+    ] as const) {
+      const invalid = harness(json(value));
+      await expect(
+        invalid.adapter.bootstrap(invalid.connection),
+      ).rejects.toMatchObject({ code });
+    }
+  });
+
+  it("maps exact SQL refusals and HTTP authentication without leaking diagnostics", async () => {
+    for (const [reply, code] of [
+      [
+        json(
+          { code: "P0001", message: "EB_VERSION_CONFLICT", details: "private" },
+          400,
+        ),
+        "version_conflict",
+      ],
+      [json({ message: "private" }, 403), "denied"],
+      [json({ message: "private" }, 500), "transport_outcome_unknown"],
+      [json({ message: "private" }, 401), "unauthenticated"],
+      [json({ message: "private" }, 429), "retry_later"],
+    ] as const) {
+      const state = harness(json(ready), reply);
+      const session = await state.initialize();
+      await expect(
+        state.adapter.mutateBudget(session, command),
+      ).rejects.toEqual(platformError(code, id));
+      expect(state.fetch).toHaveBeenCalledTimes(2);
+    }
+  });
+
+  it("rejects redirects and changed final destinations without following them", async () => {
+    for (const reply of [
+      (url: string) => responseAt(url, "private", { status: 302 }),
+      () => responseAt("https://example.invalid/", "private"),
+      (url: string) => {
+        const response = responseAt(url, "private");
+        Object.defineProperty(response, "redirected", { value: true });
+        return response;
+      },
+    ]) {
+      const state = harness(json(ready), reply);
+      const session = await state.initialize();
+      await expect(
+        state.adapter.mutateBudget(session, command),
+      ).rejects.toEqual(platformError("transport_outcome_unknown", id));
+      expect(state.fetch).toHaveBeenCalledTimes(2);
+    }
+  });
+
+  it("rejects malformed JSON, UTF-8, content types and unrelated receipts", async () => {
+    for (const reply of [
+      (url: string) =>
+        responseAt(url, "{", {
+          headers: { "content-type": "application/json" },
+        }),
+      (url: string) =>
+        responseAt(url, new Uint8Array([255]), {
+          headers: { "content-type": "application/json" },
+        }),
+      (url: string) =>
+        responseAt(url, JSON.stringify(receipt), {
+          headers: { "content-type": "text/html" },
+        }),
+      (url: string) => responseAt(url, null),
+      json({ ...receipt, requestId: other }),
+      json({ ...receipt, privateField: "private" }),
+    ]) {
+      const state = harness(json(ready), reply);
+      const session = await state.initialize();
+      await expect(
+        state.adapter.mutateBudget(session, command),
+      ).rejects.toEqual(platformError("transport_outcome_unknown", id));
+    }
+  });
+
+  it("bounds declared and streamed bodies and cancels their producers", async () => {
+    for (const declared of [true, false]) {
+      const cancelled = vi.fn();
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(new Uint8Array(8 * 1024 * 1024 + 1));
+        },
+        cancel: cancelled,
+      });
+      const state = harness(json(ready), (url) =>
+        responseAt(url, stream, {
+          headers: {
+            "content-type": "application/json",
+            ...(declared ? { "content-length": "8388609" } : {}),
+          },
+        }),
+      );
+      const session = await state.initialize();
+      await expect(
+        state.adapter.mutateBudget(session, command),
+      ).rejects.toEqual(platformError("transport_outcome_unknown", id));
+      expect(cancelled).toHaveBeenCalledTimes(1);
+      expect(stream.locked).toBe(false);
+    }
+  });
+
+  it("rejects an oversized outbound envelope before retrieving credentials", async () => {
+    const state = harness(json(ready));
+    const session = await state.initialize();
+    const dispatched = vi.fn();
+    await expect(
+      state.transport.execute({
+        operation: "budget.mutate",
+        context: session,
+        request: { value: "x".repeat(8 * 1024 * 1024) },
+        signal: new AbortController().signal,
+        dispatched,
+      }),
+    ).rejects.toEqual(platformError("invalid_input"));
+    expect(dispatched).not.toHaveBeenCalled();
+    expect(state.credentials).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not dispatch credentials that arrive after cancellation", async () => {
+    const state = harness(json(ready));
+    const session = await state.initialize();
+    const pending = deferred<unknown>();
+    state.credentials.mockReturnValueOnce(pending.promise);
+    const controller = new AbortController();
+    const outcome = expect(
+      state.adapter.mutateBudget(session, command, {
+        signal: controller.signal,
+      }),
+    ).rejects.toEqual(platformError("cancelled", id));
+    controller.abort();
+    await outcome;
+    pending.resolve({ userId: id, accessToken });
+    await Promise.resolve();
+    expect(state.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("cancels late HTTP bodies and reports dispatched writes as uncertain", async () => {
+    const pending = deferred<Response>();
+    const entered = deferred<string>();
+    const state = harness(json(ready), (url) => {
+      entered.resolve(url);
+      return pending.promise;
+    });
+    const session = await state.initialize();
+    const outcome = expect(
+      state.adapter.mutateBudget(session, command),
+    ).rejects.toEqual(platformError("transport_outcome_unknown", id));
+    const url = await entered.promise;
+    state.scope.clear();
+    await outcome;
+    const cancelled = vi.fn();
+    pending.resolve(responseAt(url, new ReadableStream({ cancel: cancelled })));
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(cancelled).toHaveBeenCalledTimes(1);
+  });
+
+  it("interrupts a stalled response reader at the deadline and releases its lock", async () => {
+    vi.useFakeTimers();
+    const cancelled = vi.fn();
+    const stream = new ReadableStream({ cancel: cancelled });
+    const state = harness((url) =>
+      responseAt(url, stream, {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    const outcome = expect(
+      state.adapter.bootstrap(state.connection),
+    ).rejects.toEqual(platformError("retry_later"));
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(cancelled).toHaveBeenCalledTimes(1);
+    expect(stream.locked).toBe(false);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("rejects older bootstrap completion after a newer binding", async () => {
+    const pending = deferred<Response>();
+    const entered = deferred<string>();
+    const state = harness(
+      (url) => {
+        entered.resolve(url);
+        return pending.promise;
+      },
+      json(ready),
+      json(receipt),
+    );
+    const old = expect(
+      state.adapter.bootstrap(state.connection),
+    ).rejects.toEqual(platformError("cancelled"));
+    const url = await entered.promise;
+    const session = await state.initialize();
+    pending.resolve(await json(required)(url, {}));
+    await old;
+    await expect(state.adapter.mutateBudget(session, command)).resolves.toEqual(
+      receipt,
+    );
+  });
+
+  it("does not dispatch a mutation whose bootstrap binding changed while credentials were pending", async () => {
+    const state = harness(json(ready), json(required));
+    const session = await state.initialize();
+    const pending = deferred<unknown>();
+    state.credentials.mockReturnValueOnce(pending.promise);
+    const old = expect(
+      state.adapter.mutateBudget(session, command),
+    ).rejects.toEqual(platformError("cancelled", id));
+    await expect(state.adapter.bootstrap(state.connection)).resolves.toEqual(
+      required,
+    );
+    pending.resolve({ userId: id, accessToken });
+    await old;
+    expect(state.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps a superseded dispatched write uncertain after a new bootstrap", async () => {
+    const pending = deferred<Response>();
+    const entered = deferred<string>();
+    const state = harness(
+      json(ready),
+      (url) => {
+        entered.resolve(url);
+        return pending.promise;
+      },
+      json(required),
+    );
+    const session = await state.initialize();
+    const old = expect(
+      state.adapter.mutateBudget(session, command),
+    ).rejects.toEqual(platformError("transport_outcome_unknown", id));
+    const url = await entered.promise;
+    await expect(state.adapter.bootstrap(state.connection)).resolves.toEqual(
+      required,
+    );
+    pending.resolve(await json(receipt)(url, {}));
+    await old;
+  });
+
+  it("rejects superseded responses whose headers arrived before the new bootstrap", async () => {
+    for (const mutation of [false, true]) {
+      let finish = () => {};
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          finish = () => {
+            controller.enqueue(
+              new TextEncoder().encode(
+                JSON.stringify(mutation ? receipt : required),
+              ),
+            );
+            controller.close();
+          };
+        },
+      });
+      const reply: Responder = (url) =>
+        responseAt(url, stream, {
+          headers: { "content-type": "application/json" },
+        });
+      const state = mutation
+        ? harness(json(ready), reply, json(ready))
+        : harness(reply, json(ready));
+      const session = mutation ? await state.initialize() : null;
+      const old = expect(
+        session
+          ? state.adapter.mutateBudget(session, command)
+          : state.adapter.bootstrap(state.connection),
+      ).rejects.toEqual(
+        mutation
+          ? platformError("transport_outcome_unknown", id)
+          : platformError("cancelled"),
+      );
+      await vi.waitFor(() => expect(stream.locked).toBe(true));
+      await state.initialize();
+      finish();
+      await old;
+      expect(stream.locked).toBe(false);
+    }
+  });
+});

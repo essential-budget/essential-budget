@@ -4,7 +4,7 @@ import {
   imageCleanupResultSchema,
   fileServiceFailure,
 } from "@essential-budget/core/file-service";
-import { boundedBody } from "./bounded-response.js";
+import { boundedBody } from "../response-body.js";
 import { createHostedImageTransport } from "./hosted-image-transport.js";
 import { hostedFileConfiguration } from "./hosted-file-policy.js";
 import {

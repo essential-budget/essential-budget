@@ -1,5 +1,35 @@
 # Resolved defects
 
+## D202: adapter runtime schemas remain inside effect-only coverage classification
+
+Found 2026-10-18 during final shared/hosted adapter review. Connection selection, deadline validation and receipt correlation schemas are declared inside effect modules, leaving handwritten validation outside the pure-file unit coverage inventory. Move selection into the existing core context module and deadline/correlation policy into a dedicated pure platform module, then verify their unit cases and unchanged integration behavior. Correction is implemented; coverage and regression verification are pending.
+
+Resolved for pure-function classification on 2026-10-18. Selection lives in the core context module; deadline and receipt correlation have a separately classified pure module. All 446 unit cases and all 57 pure files pass per-file 100% across four metrics (1351 statements, 881 branches, 359 functions, 1232 lines). All 89 platform integration cases and the committed seven-family SQL scenario pass again. No coverage exclusion or threshold was weakened.
+
+## D201: the first hosted adapter receipt fixture omits deletion version
+
+Found 2026-10-18 in the initial hosted data integration fixture. Its synthetic budget deletion receipt omits the required committed version, so shared schema validation correctly rejects the supposed success case. Add the version to the fixture without weakening the production schema. Verification is pending.
+
+Resolved on 2026-10-18 by including the committed deletion version in the synthetic receipt. The shared strict production schema is unchanged. All 15 hosted transport cases and all 89 platform integration cases pass; the original three-failure result is retained.
+
+## D200: overlapping hosted bootstraps do not fence older work
+
+Found 2026-10-18 in the uncommitted hosted data transport. An older bootstrap response can complete after a newer binding, and a mutation waiting for credentials can dispatch after another bootstrap invalidates that binding. The first focused execution reproduces both races. Fence asynchronous credential, response and body completion against the latest bootstrap attempt; preserve uncertainty for writes already dispatched. Correction and regression verification are in progress.
+
+Resolved for the concrete transport orchestration on 2026-10-18. Each bootstrap invalidates the preceding attempt, and credential, response and body completion check that attempt before continuing. All 15 hosted transport cases pass, including both originally failing races and a superseded dispatched write. The complete 89-case platform suite passes. This injected-HTTP evidence does not claim a real hosted or native pass.
+
+## D199: malformed adapter contexts fall through to transport-error classification
+
+Found 2026-10-18 during review of the uncommitted phase 03.1 adapter. Direct schema parsing in the operation try block lets invalid context errors fall through the transport-error path; invalid factory settings also expose raw schema exceptions. Use explicit safe parsing and sanitized invalid-input envelopes before dispatch. Focused verification is pending.
+
+Resolved for the shared input boundary on 2026-10-18. Context and factory inputs use explicit safe parsing and sanitized invalid-input envelopes. The 74-case shared/platform run and expanded 89-case run pass malformed contexts, invalid settings and correlation checks before any dispatch.
+
+## D198: the initial shared adapter conflates timeout with caller cancellation
+
+Found 2026-10-18 during review of the uncommitted phase 03.1 adapter. The deadline abort uses the same cancellation flag as a caller abort, so a timed-out read or a write that never dispatched would report cancelled instead of a bounded retryable failure. Track the first abort cause, preserve uncertainty for dispatched writes, and recheck cancellation immediately after a raced response. Focused verification is pending.
+
+Resolved for the shared orchestration boundary on 2026-10-18. Deadline and caller cancellation now have distinct causes; all 74 first shared/platform integration cases pass, including all four read/write and pre/post-dispatch timeout combinations and late replies. The expanded 89-case platform suite also passes. Dispatched writes remain uncertain and never retry automatically.
+
 ## D197: the exact identity-lock inventory omits new search triggers
 
 Found 2026-10-18 in the first reindex foundation aggregate. Static/build/coverage/component/integration checks pass, then the database suite reports 668 passing and eight failing cases in 484.35 seconds. Every failure occurs before the lifecycle race because its exact statement-trigger list omits the six new search triggers that reuse the shared identity-lock function. Expand the reviewed expected list by those six names, preserve exact equality and every race assertion, and rerun. No database behavior or hosted source changes are required. Verification is pending.

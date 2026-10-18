@@ -1,6 +1,6 @@
 # Database and platform data boundary
 
-Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override/resolution command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
+Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override/resolution command RPCs exist for their scoped contracts below; the new phase 03.1 shared adapter scenario exercises all seven mutation families against committed SQL with independent financial readback. Complete feature, native and packaged adapter conformance remains pending.
 
 ## One mapping
 
@@ -335,3 +335,21 @@ These schemas do not add a feature-facing client RPC. Migration `0039` supplies
 the database operation that future settings commands and the phase 04 worker
 must call atomically. Both adapters must preserve those validated results and
 the [search contract](search.md), including generation and committed progress.
+
+## Shared data adapter increment
+
+The [03.1 evidence](../plans/migration/evidence/03.1-adapter-boundary.md) records
+strict connection/session contexts, scope-owned cancellation, validated commands
+and committed receipts, and exact request correlation. Context identifiers isolate
+work and never authorize a database actor. Bootstrap establishes instance/user
+identity before mutation dispatch. Timeout and caller cancellation differ;
+a dispatched write with an uncertain outcome never retries automatically.
+
+The hosted transport uses fixed canonical RPC destinations, a publishable key
+and the selected user's access token. It refuses redirects and bounds JSON to
+8 MiB in both directions. Decoded routing claims detect mismatches while the
+hosted gateway and SQL remain the authentication authority. New bootstrap attempts
+fence older asynchronous work. HTTP effects are supplied at composition; desktop
+composition must use the required native network path. Features consume the
+shared interface without choosing their own transport. The native implementation
+and other capability families remain required by phase 03.
