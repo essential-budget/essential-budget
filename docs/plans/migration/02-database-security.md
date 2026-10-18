@@ -58,14 +58,16 @@ Enforce same-budget foreign references, ownership changes, amount bounds, histor
 
 ### 02.4 Files and secret boundaries
 
-In progress on `feature/file-secret-boundaries`. Shared image validation and
-migrations `0033`/`0034` now implement scoped intents, immutable private Storage,
-trusted attestation, current-user confirmation and metadata reads. The complete
-local gate passes 462 database, 369 unit and 28 integration cases; all 42 pure
-files meet per-file 100% across four metrics. Corrected real hosted byte/storage
-and authorization proof passes with independent cleanup. The distinct-payload concurrent-upload control also passes. D157 remains open before production image
-exposure. Download pins/signed URLs, cleanup coordination, production transport
-and service-owned secrets remain required. See the
+In progress on `feature/file-secret-boundaries`. Migrations `0033`–`0036`
+implement scoped image intents, immutable private Storage, trusted attestation,
+current-user confirmation, download pins, reference-safe retirement and bounded
+leased cleanup with hosted reconciliation. The complete local gate passes 507
+database, 370 unit and 28 integration cases; all 42 pure files meet per-file
+100% across four metrics. Actual isolated hosted signed-link expiry, revoked
+reader denial, protected retirement, API deletion and controlled late completion
+pass with independent cleanup. D165–D169 preserve corrected fixture, probe,
+catalog and test assumptions. D157 remains open before production image exposure.
+Production transport and service-owned secrets remain required. See the
 [file contract](../../contracts/files-and-secrets.md) and
 [02.4 evidence](evidence/02.4-files-secrets.md).
 

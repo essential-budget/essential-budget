@@ -49,7 +49,7 @@ describe("consolidated baseline constraints and catalog", () => {
     if (database) await database.dispose();
   });
 
-  it("reproduces committed raw types from the live catalog", async () => {
+  it("reproduces committed hosted raw types including hosted-only routines", async () => {
     const catalog: unknown = JSON.parse(
       await database.sql(readFileSync("supabase/catalog.sql", "utf8")),
     );
@@ -57,8 +57,32 @@ describe("consolidated baseline constraints and catalog", () => {
       parser: "typescript",
     });
     expect(output).toBe(
-      readFileSync("packages/platform/src/database.types.ts", "utf8"),
+      readFileSync("packages/platform/src/hosted-database.types.ts", "utf8"),
     );
+  });
+
+  it("reproduces the separate local raw catalog without hosted-only routines", async () => {
+    const local = await DisposableDatabase.create();
+    try {
+      const { manifest, sources } = readMigrations(process.cwd());
+      await local.sql(migrationTransaction(manifest, "local", sources));
+      const catalog: unknown = JSON.parse(
+        await local.sql(readFileSync("supabase/catalog.sql", "utf8")),
+      );
+      const output = await format(renderDatabaseTypes(catalog), {
+        parser: "typescript",
+      });
+      expect(output).toBe(
+        readFileSync("packages/platform/src/database.types.ts", "utf8"),
+      );
+      expect(
+        await local.sql(
+          "SELECT to_regprocedure('public.fn_image_cleanup_reconcile()') IS NULL",
+        ),
+      ).toBe("t");
+    } finally {
+      await local.dispose();
+    }
   });
 
   it("reconciles every table and routine with a reviewed scope and test owner", async () => {

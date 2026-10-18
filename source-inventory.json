@@ -1174,5 +1174,21 @@
   "packages/feasibility/probes/hosted-files.py": {
     "kind": "effect",
     "reason": "Opt-in real private Storage, stored-byte decoder and scoped confirmation proof with guarded disposable resources"
+  },
+  "supabase/migrations/0035_file_lifecycle.sql": {
+    "kind": "effect",
+    "reason": "Current-reader download pins, serialized file references and leased image cleanup in PostgreSQL"
+  },
+  "supabase/migrations/0036_hosted_file_reconciliation.sql": {
+    "kind": "effect",
+    "reason": "Read-only managed-object reconciliation requeues late uploads against retained deleting tombstones"
+  },
+  "scripts/tests/image-lifecycle.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual database pin, reference, cleanup lease and synchronized retirement boundaries"
+  },
+  "packages/platform/src/hosted-database.types.ts": {
+    "kind": "wiring",
+    "reason": "Catalog-derived type-only hosted database contract including hosted-only routines, checked against disposable PostgreSQL"
   }
 }

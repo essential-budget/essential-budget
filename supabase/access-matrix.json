@@ -976,6 +976,67 @@
       "name": "public.fn_image_verify",
       "presentIn": ["local", "hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_guard_file_reference",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_file_referenced",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_file_retirement",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_image_pin",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_image_retire",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_image_cleanup_claim",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_image_cleanup_finish",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_image_cleanup_retry",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_image_cleanup_reconcile",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
     }
   ]
 }

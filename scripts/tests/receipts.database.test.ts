@@ -52,6 +52,7 @@ describe("receipt baseline boundaries", () => {
     await database.sql(`BEGIN; ${fixture}
       INSERT INTO public.file_objects (id, budget_id, kind, mime_type, sha256, byte_size, width, height) VALUES
         ('00000000-0000-4000-8000-000000000040', '00000000-0000-4000-8000-000000000011', 'image', 'image/png', repeat('b',64), 512, 32, 32);
+      UPDATE public.file_objects SET state='confirmed',confirmed_at=CURRENT_TIMESTAMP WHERE state='pending';
       ${reject("INSERT INTO public.receipt_images (receipt_id, budget_id, object_id, position) VALUES ('00000000-0000-4000-8000-000000000020', '00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000040', 1)", "foreign_key_violation")}
       ${reject("UPDATE public.receipts SET thumbnail_id = '00000000-0000-4000-8000-000000000040' WHERE currency = 'JPY'", "foreign_key_violation")}
       ${reject("INSERT INTO public.receipt_lines (budget_id, receipt_id, line_number, raw_text, total_price) SELECT budget_id, receipt_id, line_number, raw_text, total_price FROM public.receipt_lines", "unique_violation")}

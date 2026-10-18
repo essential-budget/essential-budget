@@ -1,4 +1,5 @@
 import type { Database } from "../../packages/platform/src/database.types.js";
+import type { Database as HostedDatabase } from "../../packages/platform/src/hosted-database.types.js";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { renderDatabaseTypes } from "../policy/database-types.js";
 
@@ -10,6 +11,21 @@ describe("raw database type contract", () => {
     expectTypeOf<
       Database["public"]["Functions"]["fn_uuid_v7"]["Args"]
     >().toEqualTypeOf<Record<string, never>>();
+    expectTypeOf<
+      HostedDatabase["public"]["Tables"]["accounts"]["balance"]
+    >().toEqualTypeOf<string>();
+    expectTypeOf<
+      HostedDatabase["public"]["Functions"]["fn_image_cleanup_reconcile"]["Args"]
+    >().toEqualTypeOf<Record<string, never>>();
+    expectTypeOf<
+      HostedDatabase["public"]["Functions"]["fn_image_cleanup_reconcile"]["Returns"]
+    >().toEqualTypeOf<number | null>();
+    expectTypeOf<
+      Extract<
+        "fn_image_cleanup_reconcile",
+        keyof Database["public"]["Functions"]
+      >
+    >().toEqualTypeOf<never>();
   });
   const column = {
     name: "amount",

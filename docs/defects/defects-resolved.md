@@ -1,5 +1,126 @@
 # Resolved defects
 
+## D169: new hosted raw types lack their compile-time contract checks
+
+Found 2026-10-18 after separate local/hosted catalog generation succeeds. Type
+checking passes, but the unused-source gate rejects the new hosted type module:
+the existing compile-time raw-contract assertions import only the local module.
+The database run does not start after this static failure.
+
+Extend the existing type assertions to import both contracts, preserve exact
+money types, verify the hosted reconciliation signature and prove its absence
+from the local function keys. Keep unused-source enforcement unchanged; do not
+add an ignore. Preserve `file-lifecycle-catalog-static.log`. Corrected checks
+remain pending.
+
+Resolved for this finding's recorded scope on 2026-10-18. The corrected complete
+foundation aggregate passes 507 database cases, 370 unit cases, all 42 pure files
+at per-file 100% across four metrics, 28 integration, 13 component and 12 browser
+cases, plus every native/rejection/cache control. The corrected actual hosted
+lifecycle proof passes with all 38 historical targets independently absent.
+Focused regressions retain the exact missing-job foreign key, both full raw
+catalogs, compile-time hosted signatures and all original lock-order races.
+[02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) preserves the
+failed attempts, exact correction scopes and receipts. No gate was weakened.
+
+## D168: lock-order tests assume the original global trigger count
+
+Found 2026-10-18 in the first complete lifecycle aggregate. Eight lock-order
+cases stop at an old count assertion before their race barriers: local expects
+four statement locks but now has thirteen; hosted expects five but has fourteen.
+The nine new locks intentionally serialize file/reference lifecycle writes.
+
+Enumerate the exact enabled BEFORE STATEMENT trigger identities for both modes,
+including all new reference tables, then retain the original synchronized race
+scenarios. Do not merely loosen the count or omit the old identity cases.
+Correction and complete verification remain pending.
+
+Resolved for this finding's recorded scope on 2026-10-18. The corrected complete
+foundation aggregate passes 507 database cases, 370 unit cases, all 42 pure files
+at per-file 100% across four metrics, 28 integration, 13 component and 12 browser
+cases, plus every native/rejection/cache control. The corrected actual hosted
+lifecycle proof passes with all 38 historical targets independently absent.
+Focused regressions retain the exact missing-job foreign key, both full raw
+catalogs, compile-time hosted signatures and all original lock-order races.
+[02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) preserves the
+failed attempts, exact correction scopes and receipts. No gate was weakened.
+
+## D167: shared-only type generation omits a hosted-only RPC
+
+Found 2026-10-18 in the first complete lifecycle aggregate. The hosted catalog
+contains `fn_image_cleanup_reconcile`, while the type generator reads only the
+local/shared migration target. Earlier local and hosted callable signatures
+matched; the new hosted-only routine invalidates that implicit assumption.
+The catalog comparison correctly rejects the missing raw type.
+
+Generate separate complete local and hosted raw contracts from their respective
+disposable catalogs and compare each against its matching mode. Do not hide the
+hosted function, add a fake local implementation or accept an incomplete catalog.
+Preserve `file-lifecycle-full-gate.log`: 497 database cases pass and nine fail
+(including D168), after 399.70 seconds. The native/unit/component/integration
+checks ran earlier; browser and remaining aggregate controls did not run. No
+owned fixture remains. Corrected generation and verification are pending.
+
+Resolved for this finding's recorded scope on 2026-10-18. The corrected complete
+foundation aggregate passes 507 database cases, 370 unit cases, all 42 pure files
+at per-file 100% across four metrics, 28 integration, 13 component and 12 browser
+cases, plus every native/rejection/cache control. The corrected actual hosted
+lifecycle proof passes with all 38 historical targets independently absent.
+Focused regressions retain the exact missing-job foreign key, both full raw
+catalogs, compile-time hosted signatures and all original lock-order races.
+[02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) preserves the
+failed attempts, exact correction scopes and receipts. No gate was weakened.
+
+## D166: hosted cleanup probe uses the wrong privileged-call keyword
+
+Found 2026-10-18 during the first lifecycle hosted proof. Actual signed-byte
+reads, new-pin refusal after reader revocation and retirement refusal with a live
+pin pass. The controller then reports `TypeError` before any cleanup-claim HTTP
+request. Its new no-argument calls use `service=True`, but the inherited runtime
+method names that argument `privileged`. The existing RPC wrapper passes this
+positionally and is unaffected. The initial log preserves exception type only.
+
+Correct the two direct calls, bind every runtime/RPC/Storage call against its
+actual Python signature before retrying, and retain only repository-relative
+source locations in failure diagnostics. No raw exception text, response body,
+URL capability or credential is logged. Guarded deletion and independent audit
+at 01:57:43 UTC confirm all 37 historical targets absent and the original project
+healthy. The complete hosted lifecycle proof remains pending; no expiry or
+cleanup pass is inferred from this failed run.
+
+Resolved for this finding's recorded scope on 2026-10-18. The corrected complete
+foundation aggregate passes 507 database cases, 370 unit cases, all 42 pure files
+at per-file 100% across four metrics, 28 integration, 13 component and 12 browser
+cases, plus every native/rejection/cache control. The corrected actual hosted
+lifecycle proof passes with all 38 historical targets independently absent.
+Focused regressions retain the exact missing-job foreign key, both full raw
+catalogs, compile-time hosted signatures and all original lock-order races.
+[02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) preserves the
+failed attempts, exact correction scopes and receipts. No gate was weakened.
+
+## D165: lifecycle job-pin fixture omits its required durable job
+
+Found 2026-10-18 in the first expanded lifecycle database run: 98 cases pass and
+one job-pin reference case fails. The fixture inserts a `job_id` without its
+parent job. The existing `fk_object_pins_job` constraint requires that durable
+row; the general runner intentionally redacts the underlying database error.
+
+Add the synthetic personal scope/job before exercising valid job-pin protection,
+and independently assert the exact foreign-key name for an absent job. Preserve
+`file-lifecycle-database-first.log`; do not weaken the foreign key or the new
+retirement assertion. Corrected verification is pending. This is a fixture
+finding, not an observed runtime cleanup defect.
+
+Resolved for this finding's recorded scope on 2026-10-18. The corrected complete
+foundation aggregate passes 507 database cases, 370 unit cases, all 42 pure files
+at per-file 100% across four metrics, 28 integration, 13 component and 12 browser
+cases, plus every native/rejection/cache control. The corrected actual hosted
+lifecycle proof passes with all 38 historical targets independently absent.
+Focused regressions retain the exact missing-job foreign key, both full raw
+catalogs, compile-time hosted signatures and all original lock-order races.
+[02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) preserves the
+failed attempts, exact correction scopes and receipts. No gate was weakened.
+
 ## D164: concurrent upload proof cannot distinguish identical payloads
 
 Found 2026-10-18 during final review of the hosted file proof. Both concurrent

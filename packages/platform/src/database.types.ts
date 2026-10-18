@@ -125,6 +125,12 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_file_referenced: {
+        Args: {
+          target: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_file_scope_allowed: {
         Args: {
           actor_id: string | null;
@@ -858,6 +864,8 @@ export type Database = {
         last_error_code: string | null;
         next_attempt_at: string;
         created_at: string;
+        claim_id: string | null;
+        lease_expires_at: string | null;
       };
       product_mappings: {
         id: string;
@@ -1329,7 +1337,29 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_image_cleanup_claim: {
+        Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
+      fn_image_cleanup_finish: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_image_cleanup_retry: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_image_confirm: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_image_pin: {
         Args: {
           request: DatabaseJson | null;
         };
@@ -1346,6 +1376,12 @@ export type Database = {
           request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_image_retire: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: boolean | null;
       };
       fn_image_upload_allowed: {
         Args: {

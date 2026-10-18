@@ -7,6 +7,11 @@ import {
   imageUploadTicketSchema,
   imageVerificationSchema,
   imageVerificationResultSchema,
+  imageDownloadPinSchema,
+  imageRetirementResultSchema,
+  imageCleanupClaimsSchema,
+  imageCleanupFinishSchema,
+  imageCleanupAcknowledgementSchema,
 } from "../src/files.js";
 
 const id = "00000000-0000-4000-8000-000000000001";
@@ -94,5 +99,55 @@ describe("image intents and confirmed immutable file contracts", () => {
       expect(
         confirmedImageSchema.safeParse({ ...confirmed, ...patch }).success,
       ).toBe(false);
+  });
+
+  it("bounds download protection and cleanup capabilities without caller-owned authority", () => {
+    const image = { objectId: id, scope, metadata, confirmedAt: instant };
+    const pin = { image, pinId: id, pinExpiresAt: instant };
+    expect(imageDownloadPinSchema.parse(pin)).toEqual(pin);
+    for (const patch of [
+      { image: { ...image, confirmedAt: null } },
+      { pinExpiresAt: "2026-10-18" },
+      { url: "https://example.invalid/image" },
+      { actorId: id },
+    ])
+      expect(
+        imageDownloadPinSchema.safeParse({ ...pin, ...patch }).success,
+      ).toBe(false);
+    expect(imageRetirementResultSchema.parse(true)).toBe(true);
+    expect(imageRetirementResultSchema.safeParse(false).success).toBe(false);
+    const claim = { objectId: id, claimId: id };
+    expect(imageCleanupClaimsSchema.parse([claim])).toEqual([claim]);
+    expect(
+      imageCleanupClaimsSchema.parse(Array.from({ length: 20 }, () => claim)),
+    ).toHaveLength(20);
+    expect(
+      imageCleanupClaimsSchema.safeParse(
+        Array.from({ length: 21 }, () => claim),
+      ).success,
+    ).toBe(false);
+    for (const result of ["deleted", "retry"])
+      expect(imageCleanupFinishSchema.parse({ ...claim, result })).toEqual({
+        ...claim,
+        result,
+      });
+    for (const patch of [
+      { claimId: null },
+      { result: null },
+      { result: "error details" },
+      { actorId: id },
+    ])
+      expect(
+        imageCleanupFinishSchema.safeParse({
+          ...claim,
+          result: "deleted",
+          ...patch,
+        }).success,
+      ).toBe(false);
+    for (const value of [true, false])
+      expect(imageCleanupAcknowledgementSchema.parse(value)).toBe(value);
+    expect(imageCleanupAcknowledgementSchema.safeParse(null).success).toBe(
+      false,
+    );
   });
 });

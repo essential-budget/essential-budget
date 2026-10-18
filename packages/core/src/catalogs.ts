@@ -83,6 +83,8 @@ export const errorsEn = {
   image_mismatch:
     "The uploaded image does not match the selected file. Upload it again.",
   file_unavailable: "This file is no longer available.",
+  file_in_use:
+    "This file is still in use. Try again after its references or downloads finish.",
   immutable_file: "Upload a new file to replace this image.",
   unsupported_currency: "Choose a supported currency.",
   amount_overflow: "This amount is too large.",
@@ -110,6 +112,8 @@ export const errorsEs = {
   image_mismatch:
     "La imagen cargada no coincide con el archivo seleccionado. Vuelve a cargarla.",
   file_unavailable: "Este archivo ya no está disponible.",
+  file_in_use:
+    "Este archivo aún está en uso. Inténtalo cuando terminen sus referencias o descargas.",
   immutable_file: "Carga un archivo nuevo para reemplazar esta imagen.",
   unsupported_currency: "Elige una moneda compatible.",
   amount_overflow: "Este importe es demasiado grande.",

@@ -8,6 +8,7 @@ export const domainErrorCodeSchema = z.enum([
   "image_unverified",
   "image_mismatch",
   "file_unavailable",
+  "file_in_use",
   "immutable_file",
   "unsupported_currency",
   "amount_overflow",

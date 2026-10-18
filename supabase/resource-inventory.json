@@ -579,6 +579,51 @@
       "name": "public.fn_image_verify",
       "test": "scripts/tests/image-intents.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_guard_file_reference",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_file_referenced",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_file_retirement",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_image_pin",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_image_retire",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_image_cleanup_claim",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_image_cleanup_finish",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_image_cleanup_retry",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_image_cleanup_reconcile",
+      "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

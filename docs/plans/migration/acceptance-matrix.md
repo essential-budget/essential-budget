@@ -302,3 +302,12 @@ Storage behavior, exact stored-byte validation, current-user confirmation and
 personal/budget isolation, with independent cleanup. The strengthened distinct-payload race control also passes. Signed reads/pins, reference-safe cleanup,
 production transport, secret protocols and D157 remain pending. This is partial
 phase 02.4 evidence; no product acceptance row changes to Passed.
+
+The file-lifecycle continuation passes the full aggregate with 507 database,
+370 unit, 28 integration, 13 component and 12 browser cases. All 42 pure files
+meet per-file 100% across four metrics. Actual hosted signing/expiry, revoked
+reader denial, protected retirement, API deletion and controlled late-completion
+reconciliation pass; all 38 historical disposable targets are independently
+absent. Separate local/hosted catalogs and unchanged lock-order races pass.
+Production transport, secret protocols, native adaptation and D157 remain
+pending. No product acceptance row changes to Passed.

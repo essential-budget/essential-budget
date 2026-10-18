@@ -42,11 +42,32 @@ describe.each(["local", "hosted"] as const)(
           await database.sql(`INSERT INTO ${mode === "hosted" ? "auth" : "public"}.users(id) VALUES ('${owner}'), ('${member}');
         INSERT INTO public.budgets(id, name, currency) VALUES ('${budget}', 'Synthetic authorization scope', 'JPY');
         INSERT INTO public.budget_access(budget_id, user_id, role) VALUES ('${budget}', '${owner}', 'owner'), ('${budget}', '${member}', 'view');`);
+          const expectedLocks = [
+            "public.budget_access.tr_budget_access_00_lock",
+            "public.instance_members.tr_instance_members_00_lock",
+            "public.users.tr_users_00_lock",
+            "public.budgets.tr_budgets_00_lock",
+            "public.file_objects.tr_file_objects_00_lock",
+            ...[
+              "receipt_images",
+              "receipts",
+              "recipe_images",
+              "product_records",
+              "icon_set_items",
+              "user_icon_overrides",
+              "backup_generations",
+              "object_pins",
+            ].map((table) => `public.${table}.tr_file_reference_00_lock`),
+            ...(mode === "hosted" ? ["auth.users.tr_auth_users_00_lock"] : []),
+          ];
           expect(
-            await database.sql(`SELECT count(*) FROM pg_trigger
-        WHERE tgfoid = 'eb_private.fn_lock_identity_statement()'::regprocedure
-          AND pg_get_triggerdef(oid) LIKE '%BEFORE%FOR EACH STATEMENT%'`),
-          ).toBe(mode === "hosted" ? "5" : "4");
+            JSON.parse(
+              await database.sql(`SELECT jsonb_agg(n.nspname||'.'||r.relname||'.'||t.tgname ORDER BY n.nspname,r.relname,t.tgname)
+            FROM pg_trigger t JOIN pg_class r ON r.oid=t.tgrelid JOIN pg_namespace n ON n.oid=r.relnamespace
+            WHERE t.tgfoid='eb_private.fn_lock_identity_statement()'::regprocedure AND t.tgenabled='O'
+              AND pg_get_triggerdef(t.oid) LIKE '%BEFORE%FOR EACH STATEMENT%'`),
+            ),
+          ).toEqual(expectedLocks.sort());
           control = database
             .sql(
               "SET application_name = 'synthetic-authorization-order-control'; SELECT pg_advisory_lock(90214); SELECT pg_sleep(20)",

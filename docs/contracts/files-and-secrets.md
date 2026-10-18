@@ -1,9 +1,11 @@
 # File and secret boundaries
 
-Status: image intents, trusted byte verification, immutable hosted uploads and
-confirmed metadata reads are implemented. Download capabilities, coordinated
-cleanup, production transport orchestration and secret storage remain in
-progress under phase 02.4. Native storage/keychain adaptation belongs to phase 03. No complete product acceptance is claimed.
+Status: image intents, trusted byte verification, immutable hosted uploads,
+confirmed reads, download pins and coordinated cleanup are implemented and
+verified locally and against isolated hosted services. Production transport
+orchestration and secret storage remain in progress under phase 02.4. Native
+storage/keychain adaptation belongs to phase 03. No complete product acceptance
+is claimed.
 
 ## Image ownership and bytes
 
@@ -68,21 +70,51 @@ messages with SQLSTATE `P0001`, which the hosted gateway returns as HTTP 400.
 Authorization uses `42501`; malformed input or mismatched metadata uses `22023`.
 The English and Spanish catalogs include the corresponding file messages.
 
-## Remaining lifecycle and secret work
+## Download pins and retirement
 
-Short-lived signed reads must authorize the current reader and protect bytes
-with a download pin through the capability's expiry. Document and test the
-remaining validity window after revocation. Metadata reads currently issue
-neither a URL nor a pin.
+`fn_image_pin` rechecks the current personal owner or budget reader and returns
+confirmed metadata with a two-minute opaque download pin. The signing service
+must request a 60-second capability from the fixed private bucket/object, check
+the actual trusted-response expiry against the pin and recheck current read
+permission before returning it. No client-supplied path, origin or actor grants
+access. A signed capability already issued remains valid until its expiry even
+if the user loses access; new pins are denied immediately. The real hosted proof
+verifies that bounded window and actual expiration. Production signing transport
+and its final authorization recheck remain required.
 
-Cleanup must serialize reference/pin creation with retirement, retain deleting
-tombstones, protect every live reference and backup/download/job pin, and use
-bounded leased retries. Hosted reconciliation must catch a late upload that
-finishes after an earlier deletion. Current intent/Storage evidence does not
-establish those lifecycle guarantees.
+`fn_image_retire` requires current personal ownership or budget write authority.
+Only the original staging actor may retire an unconfirmed intent. Retirement
+refuses every live receipt/image, recipe, product, icon, backup-manifest or
+unexpired backup/download/job pin reference. All reference writers acquire the
+identity lock before a shared file row lock; retirement takes a conflicting row
+lock. Exact synchronized races cover both READ COMMITTED and REPEATABLE READ.
+References to pending/deleting files are refused. Existing foreign keys retain
+resource ownership and parent-job/generation checks.
+
+## Bounded cleanup and late completion
+
+Retirement atomically marks the object deleting and queues byte deletion.
+Cleanup claims at most twenty due images with opaque claim tokens and five-minute
+leases, prunes bounded expired pins and retires expired pending intents. Only the
+current unexpired claim may acknowledge success or request exponential retry.
+Eight attempts require an explicit service retry reset; duplicate or stale
+acknowledgements cannot remove another worker's claim. Successful byte deletion
+removes the queue entry and retains the unreadable object tombstone.
+
+Hosted reconciliation reads managed Storage metadata for deleting images whose
+queue entry is absent, then enqueues at most twenty. It performs no managed-table
+DML. Storage API deletion and readback verify actual byte absence. A controlled
+late service upload after acknowledgement verifies that reconciliation finds
+and removes those bytes while the application continues to deny reads. This
+models late completion without claiming to suspend a provider worker mid-upload.
+Local and hosted raw database catalogs are generated and checked separately;
+reconciliation is intentionally hosted-only. Native byte cleanup, production
+service orchestration and authenticated scheduling retain their later owners.
+
+## Remaining secret work
 
 Secret use must remain service-owned, bound to the acting user's current
 personal authority, and unavailable through raw Vault functions or browser
 responses. Native secrets use the OS keychain. Setup and dispatcher secrets do
 not enter migrations, tracked fixtures, logs or backups. No secret protocol is
-implemented by the image-intent routines.
+implemented by the image routines.

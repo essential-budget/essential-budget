@@ -205,6 +205,18 @@
       "scope": "hosted",
       "file": "supabase/migrations/0034_hosted_image_storage.sql",
       "sha256": "6ae978656f287fa1001dc1a21decc4be318c3a8ba20cbbff65605e24ee54d308"
+    },
+    {
+      "id": "0035_file_lifecycle",
+      "scope": "shared",
+      "file": "supabase/migrations/0035_file_lifecycle.sql",
+      "sha256": "1de5f444e54e61276cd0cc154ef76fed51c33536434ace8ded0a39c41690ab22"
+    },
+    {
+      "id": "0036_hosted_file_reconciliation",
+      "scope": "hosted",
+      "file": "supabase/migrations/0036_hosted_file_reconciliation.sql",
+      "sha256": "82a56e13a3319d39f3da09d93e1a0335136e51256614c4b0cfdd8db5a693e5e6"
     }
   ]
 }

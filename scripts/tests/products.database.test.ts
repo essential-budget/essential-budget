@@ -93,6 +93,7 @@ describe("product evidence constraints", () => {
       ${reject("UPDATE public.product_names SET abbreviation = NULL", "check_violation")}
       INSERT INTO public.file_objects (id, owner_user_id, kind, mime_type, sha256, byte_size, width, height) VALUES
         ('00000000-0000-4000-8000-000000000030', '00000000-0000-4000-8000-000000000002', 'image', 'image/png', repeat('a',64), 512, 32, 32);
+      UPDATE public.file_objects SET state='confirmed',confirmed_at=CURRENT_TIMESTAMP WHERE state='pending';
       ${reject("UPDATE public.product_records SET photo_id = '00000000-0000-4000-8000-000000000030', photo_provenance = 'camera_read' WHERE owner_user_id IS NOT NULL", "foreign_key_violation")}
       DELETE FROM public.users WHERE id = '00000000-0000-4000-8000-000000000001';
       DO $assert$ BEGIN

@@ -1,6 +1,7 @@
 """Opt-in private Storage and database image protocol proof on a disposable free project."""
 
 import argparse
+import base64
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
@@ -13,6 +14,8 @@ import secrets
 import subprocess
 import sys
 from threading import Barrier
+import time
+import traceback
 import urllib.error
 import urllib.request
 import uuid
@@ -35,7 +38,7 @@ class FileProbe(module.ImageProbe):
         return result
 
     def wire(self, schema, result):
-        assert schema in ("imageUploadTicketSchema", "confirmedImageSchema", "imageVerificationResultSchema"), "Unknown file wire schema"
+        assert schema in ("imageUploadTicketSchema", "confirmedImageSchema", "imageVerificationResultSchema", "imageDownloadPinSchema", "imageCleanupClaimsSchema"), "Unknown file wire schema"
         program = "import {" + schema + "} from './packages/core/src/files.ts'; " + schema + ".parse(await Bun.stdin.json());"
         checked = subprocess.run(["bun", "--eval", program], cwd=self.repo_root, input=json.dumps(result), text=True, capture_output=True, timeout=15)
         assert checked.returncode == 0, "Hosted file result violates shared schema"
@@ -106,6 +109,103 @@ class FileProbe(module.ImageProbe):
         confirmed = self.rpc("file-user-confirmation", "fn_image_confirm", {"objectId": object_id}, token)
         self.wire("confirmedImageSchema", confirmed)
         return confirmed
+
+    def signed_bytes(self, label, path):
+        # The exact relative capability was validated at issuance. No credential
+        # header or redirect is allowed on this capability-bearing download.
+        origin = "https://" + self.target["projectRef"] + ".supabase.co"
+        self.owned()
+        request = urllib.request.Request(origin + "/storage/v1" + path)
+        try:
+            response = urllib.request.build_opener(NoRedirect()).open(request, timeout=15)
+        except urllib.error.HTTPError as error:
+            response = error
+        with response:
+            status = response.status
+            data = response.read(2097153)
+        assert len(data) <= 2097152, "Signed read exceeded image bound"
+        self.record(label, {"status": status, "bytes": len(data)})
+        return status, data
+
+    def cleanup_claims(self):
+        status, result = self.runtime("file-cleanup-claim", "POST", "/rest/v1/rpc/fn_image_cleanup_claim", {}, privileged=True)
+        assert status == 200, "Cleanup claim failed"
+        self.wire("imageCleanupClaimsSchema", result)
+        return result
+
+    def delete_claim(self, claim):
+        object_id = claim["objectId"]
+        status, _ = self.storage("file-worker-delete", "DELETE", "/object/eb-images", {"prefixes": [object_id]}, service=True)
+        assert status == 200, "Storage worker deletion failed"
+        status, _ = self.storage("file-worker-deleted-absence", "GET", "/object/authenticated/eb-images/" + object_id, service=True)
+        assert status in (400, 404), "Deleted object still readable"
+        assert self.rpc("file-cleanup-acknowledge", "fn_image_cleanup_finish", {**claim, "result": "deleted"}, service=True) is True, "Cleanup acknowledgement failed"
+
+    def validate_lifecycle(self, token, users, budget_id, budget_image, prepare, data):
+        object_id = budget_image["objectId"]
+        pin = self.rpc("file-current-reader-pin", "fn_image_pin", {"objectId": object_id}, users["viewer"]["token"])
+        self.wire("imageDownloadPinSchema", pin)
+        assert pin["image"] == budget_image, "Download pin metadata differs"
+        pin_expiry = datetime.fromisoformat(pin["pinExpiresAt"].replace("Z", "+00:00")).timestamp()
+        assert 100 <= pin_expiry - time.time() <= 125, "Download protection interval differs"
+        status, signed = self.storage("file-service-signed-read", "POST", "/object/sign/eb-images/" + object_id, {"expiresIn": 60}, service=True)
+        assert status == 200 and isinstance(signed, dict), "Signed download issuance failed"
+        path = signed.get("signedURL")
+        assert isinstance(path, str) and len(path) < 4096 and re.fullmatch(r"/object/sign/eb-images/" + re.escape(object_id) + r"\?token=[A-Za-z0-9_.-]+", path), "Signed capability destination differs"
+        encoded = path.split("?token=", 1)[1].split(".")
+        assert len(encoded) == 3, "Signed capability format differs"
+        # Read an expiry bound from this fixed-origin trusted service response;
+        # this is not a user-token authentication decision or signature verifier.
+        payload = json.loads(base64.urlsafe_b64decode(encoded[1] + "=" * (-len(encoded[1]) % 4)))
+        expiry = payload.get("exp")
+        assert type(expiry) is int and time.time() < expiry <= min(pin_expiry, time.time() + 65), "Signed URL outlives its download pin"
+        self.record("file-signed-read-bounds", {"urlLifetimeSeconds": 60, "pinCoversUrl": True})
+        status, downloaded = self.signed_bytes("file-signed-read", path)
+        assert status == 200 and downloaded == data, "Signed download bytes differ"
+        self.query("file-revoke-reader", "DELETE FROM public.budget_access WHERE budget_id=$1::uuid AND user_id=$2::uuid", [budget_id, users["viewer"]["id"]])
+        self.rpc("file-revoked-reader-new-pin", "fn_image_pin", {"objectId": object_id}, users["viewer"]["token"], expected=403)
+        status, downloaded = self.signed_bytes("file-issued-link-revocation-window", path)
+        assert status == 200 and downloaded == data, "Expected bounded issued-link window differs"
+        refused = self.rpc("file-live-download-blocks-retirement", "fn_image_retire", {"objectId": object_id}, token, expected=400)
+        assert refused["message"] == "EB_FILE_IN_USE", "Live download pin did not protect bytes"
+
+        # Controlled service upload after deletion models late completion. This
+        # verifies real metadata reconciliation, not a paused provider worker.
+        late = prepare({"kind": "personal"})
+        late_id = late["objectId"]
+        assert self.rpc("file-abandon-pending", "fn_image_retire", {"objectId": late_id}, token) is True
+        work = self.cleanup_claims()
+        assert len(work) == 1 and work[0]["objectId"] == late_id, "Unexpected cleanup claim scope"
+        self.delete_claim(work[0])
+        status, _ = self.storage("file-controlled-late-completion", "POST", "/object/eb-images/" + late_id, data, mime="image/png", service=True)
+        assert status == 200, "Late-completion control failed"
+        self.rpc("file-late-completion-unreadable", "fn_image_read", {"objectId": late_id}, token, expected=403)
+        status, queued = self.runtime("file-late-completion-reconcile", "POST", "/rest/v1/rpc/fn_image_cleanup_reconcile", {}, privileged=True)
+        assert status == 200 and queued == 1, "Late completion was not queued"
+        work = self.cleanup_claims()
+        assert len(work) == 1 and work[0]["objectId"] == late_id, "Reconciliation claim differs"
+        self.delete_claim(work[0])
+        assert self.rpc("file-old-cleanup-ack-refused", "fn_image_cleanup_finish", {**work[0], "result": "deleted"}, service=True) is False
+
+        remaining = max(0, expiry - time.time() + 2)
+        assert remaining <= 65, "Signed expiry wait exceeded bound"
+        deadline = time.monotonic() + remaining
+        while time.monotonic() < deadline:
+            time.sleep(max(0, min(1, deadline - time.monotonic())))
+        status, _ = self.signed_bytes("file-signed-read-expired", path)
+        assert status in (400, 403), "Expired signed URL still downloads bytes"
+        remaining = max(0, pin_expiry - time.time() + 1)
+        assert remaining <= 125, "Pin expiry wait exceeded bound"
+        self.record("file-waiting-pin-expiry", {"remainingSeconds": round(remaining, 2)})
+        deadline = time.monotonic() + remaining
+        while time.monotonic() < deadline:
+            time.sleep(max(0, min(1, deadline - time.monotonic())))
+        assert self.rpc("file-retire-after-pin-expiry", "fn_image_retire", {"objectId": object_id}, token) is True
+        work = self.cleanup_claims()
+        assert len(work) == 1 and work[0]["objectId"] == object_id, "Post-expiry deletion claim differs"
+        self.delete_claim(work[0])
+        self.rpc("file-retired-image-read", "fn_image_read", {"objectId": object_id}, token, expected=403)
+        self.record("file-lifecycle", "passed; actual signed expiry and Storage deletion, controlled late completion")
 
     def validate_files(self):
         # Reuse the actual deployed decoder proof. No second image implementation.
@@ -218,11 +318,12 @@ class FileProbe(module.ImageProbe):
         status, _ = self.storage("file-revoked-upload", "POST", "/object/eb-images/" + revoked["objectId"], data, token=users["editor"]["token"], mime="image/png")
         assert status in (400, 403), "Revoked writer uploaded bytes"
         self.rpc("file-revoked-confirm-replay", "fn_image_confirm", {"objectId": budget_ticket["objectId"]}, users["editor"]["token"], expected=403)
+        self.validate_lifecycle(token, users, budget_id, budget_confirmed, prepare, data)
         status, _ = self.runtime("file-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "File owner sign-out failed"
         denied = self.rpc("file-signed-out-read", "fn_image_read", {"objectId": object_id}, token, expected=403)
         assert denied["message"] == "EB_UNAUTHENTICATED", "Signed-out session remained authorized"
-        self.record("file-protocol", "passed; metadata/byte boundary only, no UI or cleanup acceptance")
+        self.record("file-protocol", "passed; stored bytes, pin expiry and cleanup, no UI or production transport acceptance")
 
 
 if __name__ == "__main__":
@@ -231,7 +332,7 @@ if __name__ == "__main__":
     parser.parse_args()
     os.umask(0o077)
     probe = FileProbe(json.load(sys.stdin))
-    probe.ledger["purpose"] = "02.4 image intents and immutable private Storage"
+    probe.ledger["purpose"] = "02.4 image intents, private Storage, download pins and coordinated cleanup"
     manifest = json.loads((probe.repo_root / "supabase/migrations.json").read_text())
     inputs = [entry["file"] for entry in manifest["migrations"]]
     inputs += ["supabase/migrations.json", "supabase/access-matrix.json", "supabase/resource-inventory.json", "packages/feasibility/probes/hosted-files.py", "packages/feasibility/probes/hosted-images.py", "packages/feasibility/probes/hosted-identity.py", "packages/platform/src/server/image-validation.ts", "packages/platform/probes/image-validation.ts", "packages/platform/package.json", "packages/core/src/files.ts", "packages/core/src/images.ts", "scripts/build-image-probe.mjs"]
@@ -252,6 +353,8 @@ if __name__ == "__main__":
     except (Exception, KeyboardInterrupt) as error:
         failed = True
         failure = {"stage": "files", "type": type(error).__name__}
+        failure["locations"] = [{"file": str(Path(frame.filename).relative_to(probe.repo_root)), "line": frame.lineno, "function": frame.name}
+                                for frame in traceback.extract_tb(error.__traceback__) if Path(frame.filename).is_relative_to(probe.repo_root)]
         if type(error) is AssertionError:
             failure["reason"] = str(error)
         probe.ledger.setdefault("failures", []).append(failure)

@@ -9,6 +9,7 @@ const fixture = `
   INSERT INTO public.file_objects (id, owner_user_id, kind, mime_type, sha256, byte_size, width, height) VALUES
     ('00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000001', 'image', 'image/png', repeat('a',64), 2097152, 4096, 4096),
     ('00000000-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000002', 'image', 'image/png', repeat('b',64), 512, 32, 32);
+      UPDATE public.file_objects SET state='confirmed',confirmed_at=CURRENT_TIMESTAMP WHERE state='pending';
 `;
 const reject = (statement: string, condition: string) => `
   DO $assert$ BEGIN
@@ -91,6 +92,7 @@ describe("file, personal asset and recovery metadata", () => {
     await database.sql(`BEGIN; ${fixture}
       INSERT INTO public.file_objects (id, owner_user_id, kind, mime_type, sha256, byte_size) VALUES
         ('00000000-0000-4000-8000-000000000050', '00000000-0000-4000-8000-000000000001', 'archive-part', 'application/octet-stream', repeat('c',64), 1024);
+      UPDATE public.file_objects SET state='confirmed',confirmed_at=CURRENT_TIMESTAMP WHERE state='pending';
       INSERT INTO public.backup_generations (id, owner_user_id, scope, kind, format_version, schema_checksum, key_fingerprint, manifest_object_id, manifest_sha256, state, verified_at) VALUES
         ('00000000-0000-4000-8000-000000000060', '00000000-0000-4000-8000-000000000001', 'local-instance', 'full', 1, repeat('d',64), repeat('e',64), '00000000-0000-4000-8000-000000000050', repeat('c',64), 'verified', CURRENT_TIMESTAMP);
       INSERT INTO public.backup_generations (id, owner_user_id, scope, kind, format_version, schema_checksum, key_fingerprint, parent_id) VALUES

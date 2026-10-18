@@ -6,6 +6,31 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified lifecycle continuation after `4f0e149`:** migrations `0035`/`0036`
+implement current-reader two-minute pins, reference/retirement locking, bounded
+leased cleanup and read-only managed-object reconciliation. The corrected full
+foundation gate passes 507 database cases (401.74 seconds), 370 unit,
+28 integration, 13 component and 12 browser cases, all 42 pure files at per-file
+100% (1117/674/313/1017), and every native/rejection/cache control. Frontend
+`0.0.38` is retained. D165–D169 preserve original failures and their verified
+corrections, including separate complete local/hosted raw catalogs and all
+original synchronized identity-lock races.
+
+Actual hosted signed expiry, protected retirement, Storage API deletion and
+controlled late-completion reconciliation pass. Independent audit at
+2026-10-18 02:03:11 UTC confirms all 38 historical targets absent and the original
+project healthy. Runtime SQL/decoder/file contracts remain unchanged from that
+proof; subsequent changes are catalog/test wiring. The 391 final input digest is
+`7d7f6a59af5a88e72447840c2900c61220f6e0d46a1fd705a7a137b6d67f9106`.
+No owned fixture or hosted controller remains.
+
+Continue directly into production image confirmation, pinned signing and cleanup
+orchestration with narrowly scoped effect capabilities, strict fixed-origin
+transport and a frontend/service import boundary. Private service/capability
+and test drafts remain unimplemented and unverified. Then finish service-owned
+secret protocols and 02.5. D157 remains open before production image exposure.
+Continue without stopping at milestones; ten-day observations remain deferred.
+
 **Verified image-intent continuation after `0695ca4`:** migrations `0033`/`0034`
 and strict shared contracts implement scoped intents, service-only verification,
 current-user confirmation, immutable metadata and operation-restricted private
