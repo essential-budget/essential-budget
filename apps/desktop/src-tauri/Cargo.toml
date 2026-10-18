@@ -32,6 +32,12 @@ required-features = ["runtime-probe"]
 test = false
 
 [[bin]]
+name = "essential-budget-secret-probe"
+path = "probes/local-secrets.rs"
+required-features = ["runtime-probe"]
+test = false
+
+[[bin]]
 name = "essential-budget-storage-probe"
 path = "probes/storage.rs"
 required-features = ["runtime-probe"]
@@ -52,11 +58,16 @@ sha2 = "=0.10.9"
 libc = "=0.2.190"
 
 [dependencies]
+zeroize = { version = "=1.9.1", features = ["std"] }
 tauri = { version = "=2.12.3", features = [], optional = true }
 essential-budget-native = { path = "native" }
 reqwest = { version = "=0.13.5", default-features = false, features = ["rustls"], optional = true }
 serde_json = { version = "=1.0.154", optional = true }
 sha2 = "=0.10.9"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "=0.10.1"
+security-framework = { version = "=3.7.0", default-features = false }
 
 [target.'cfg(unix)'.dependencies]
 libc = "=0.2.190"

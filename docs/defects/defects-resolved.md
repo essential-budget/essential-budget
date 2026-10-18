@@ -1,5 +1,46 @@
 # Resolved defects
 
+## D232: broad evidence replacements change historical test and dependency counts
+
+Found 2026-10-18 during the credential documentation review. Updating current
+33/28 measurements globally also changes earlier checkpoint and inventory counts,
+including previously verified storage/connection evidence. No underlying test log
+or result changes. Preserve `local-secrets-historical-counts-first.diff`.
+
+Resolution: historical sections are restored byte-for-byte from the verified
+parent revision; current credential measurements are limited to their new section.
+The final review compares those historical sections directly and retains their
+original scope. No historical test count is promoted to the new result.
+
+## D231: credential import edit also changes method parameter syntax
+
+Found 2026-10-18 while moving credential representation into its measured owner.
+An overly broad import replacement also inserts the new type into six purpose
+parameters, so desktop formatting refuses to parse the module. The separate
+native policy owner still passes its 34 cases; that result does not establish a
+passing desktop gate. Preserve `local-secrets-representation-first-format.log`.
+Restore the typed purpose parameters and rerun formatting and native verification. The first subsequent Clippy command
+also refuses the stale parent dependency edge under `--locked`, before compilation;
+preserve `local-secrets-representation-clippy.log`. Refreshing that edge offline
+preserves all 453 desktop registry tuples; the native owner adds only the already
+pinned zeroize tuple. The corrected standalone Clippy passes, with full corrected
+native/coverage verification still pending.
+
+Resolution: Corrected purpose signatures and explicit imports pass formatting, locked standalone Clippy, the full native gate, both macOS keychain replays and all four macOS package builds. Only the intended dependency edges change; all 453 registry version/checksum tuples remain unchanged.
+
+## D230: pure credential representation remains inside an entropy effect module
+
+Found 2026-10-18 during review after the first native, keychain, Linux and package
+checks pass. Credential conversion and access live beside the OS entropy call
+in an effect-classified file, so their pure behavior is outside the native
+per-file unit measurement. The existing 33-case and seven-file results measure
+the explicit policies, not this representation. Move the owned credential type
+and its pure conversion/access into the measured native owner, retain randomness
+in the effect boundary, and add meaningful malformed-value and C-string tests.
+Do not broaden coverage exclusions or count actual keychain tests as unit coverage.
+
+Resolution: The credential type, stored-value conversion and C-string access now belong to the measured native policy file; OS entropy remains in its effect module. All 34 native cases and seven pure files pass the per-file four-metric gate, including representation failure paths. Credential policy measures 54 regions, 10 branches, 7 functions and 45 lines, all 100%. Both owners rejection controls, actual macOS and both Linux replays pass without new exclusions.
+
 ## D229: final runtime invocation truncates its trusted manifest argument
 
 Found 2026-10-18 in the final ARM replay invocation. The supplied SHA-256 argument

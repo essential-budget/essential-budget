@@ -1,5 +1,6 @@
 mod hosted_http;
 mod local_connection;
+mod local_secrets;
 mod protocol;
 mod resources;
 mod storage;
@@ -8,6 +9,10 @@ pub use hosted_http::{
     http_response_needs_body, HostedRequest, MAX_HTTP_BODY_BYTES,
 };
 pub use local_connection::{local_socket_path, postgres_environment_name};
+pub use local_secrets::{
+    database_secret_account, database_secret_bytes, macos_secret_failure, validate_database_secret,
+    DatabaseSecret, DatabaseSecretPurpose, LocalSecretFailure,
+};
 pub use protocol::{
     decode_request, denied_reply, invalid_request_reply, next_native_slot_count, retryable_failure,
     runtime_unavailable_response, unavailable_reply, DataRequest, NativeCaller,

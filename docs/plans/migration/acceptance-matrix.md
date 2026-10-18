@@ -92,6 +92,12 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [local database credential prerequisite](evidence/03.3-local-credentials.md)
+adds atomic macOS keychain storage and portable secret representation/entropy.
+Actual macOS and Linux scoped checks and final review pass; complete integration,
+OS prompt/update behavior and other-platform credentials remain pending. No row
+changes to Passed and the independent recovery requirement is unchanged.
+
 The [authenticated Unix connection prerequisite](evidence/03.3-authenticated-connection.md)
 adds native environment isolation, required SCRAM/peer authentication and fixed
 readiness with cleanup. All four native target replays and both macOS

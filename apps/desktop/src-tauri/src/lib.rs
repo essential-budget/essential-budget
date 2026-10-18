@@ -1,8 +1,11 @@
 pub mod database_resources;
 #[cfg(unix)]
 pub mod local_environment;
+#[cfg(target_os = "macos")]
+pub mod local_keychain;
 #[cfg(unix)]
 pub mod local_libpq;
+pub mod local_secrets;
 #[cfg(unix)]
 pub mod local_storage;
 

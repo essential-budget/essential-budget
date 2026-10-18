@@ -795,13 +795,16 @@ dependencies = [
 name = "essential-budget-desktop"
 version = "0.0.0"
 dependencies = [
+ "core-foundation",
  "essential-budget-native",
  "libc",
  "reqwest",
+ "security-framework",
  "serde_json",
  "sha2",
  "tauri",
  "tauri-build",
+ "zeroize",
 ]
 
 [[package]]
@@ -811,6 +814,7 @@ dependencies = [
  "base64 0.23.1",
  "serde_json",
  "uuid",
+ "zeroize",
 ]
 
 [[package]]

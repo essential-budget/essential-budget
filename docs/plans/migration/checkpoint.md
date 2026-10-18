@@ -6,6 +6,50 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 credential prerequisite verified after `5e11ce9`:** branch
+`feature/native-local-secrets` adds canonical installation/purpose accounts,
+OS randomness, zeroizing owned credential memory and atomic macOS file-keychain
+creation/read/removal. No application database initialization is enabled.
+
+The 34-case native policy suite and all seven pure Rust files pass per-file 100%
+LLVM coverage and both owners' rejection controls; new credential policy measures
+54/10/7/45. Complete native checks and actual entropy reconstruction pass. Both
+macOS architectures pass five keychain process cases, with six exact owned scopes
+removed and independently reread per final run. The isolated upsert control fails
+all three intended assertions; its updated-source repetition also passes. An independent audit confirms all 54
+recorded owned scopes absent across nine retained ledgers.
+
+Both Linux targets pass portable entropy, 34 policy, seven filesystem, four storage
+process, four environment process and eleven database cases plus standalone Clippy.
+Their 55-file snapshots preserve the isolated owner's 29 registry tuples. This is
+not Linux keychain proof. Three existing packages become direct consumers; all 453
+registry versions/checksums are unchanged. The 21-task static prerequisite passes.
+All four corrected macOS packages pass integrity/trust/privacy/signature checks,
+and original ARM resources are restored. Final static replay passes uncached;
+classification covers 422 sources, privacy covers 601 sources and 59 artifacts
+with one unchanged exception, and licenses cover 1,267 entries. Formatting,
+links and final review pass. D230–D232 retain the representation, import-edit
+and historical documentation findings. No full
+foundation aggregate rerun is claimed. Frontend `0.0.51` remains unchanged.
+
+See [credential evidence](evidence/03.3-local-credentials.md) and private
+`local-secrets-progress.json`, `local-secrets-final-*.log`,
+`local-secrets-upsert-negative.json` and `secrets-linux-*-pointer.json`.
+The prior connection prerequisite is committed as `5e11ce9`; its detailed evidence
+below retains its original measured scope. Next permanent defect ID is D233.
+
+The 525 non-documentation inputs have digest
+`4ed8db31806aca711beabb639ebca410b6805f6ec4bc0a59a06e45c332363476`.
+
+**Next: record the local verified increment, then continue
+short socket allocation and durable initialization without a milestone stop.**
+Use the existing measured migration generator, keep missing existing credentials
+as a failure, require a fresh verified backup for upgrades, and retain financial
+recovery-required until phase 05 independent enrollment. Actual keychain prompts,
+update handover, Linux keychain/fallback, Windows and D216 GUI work remain pending.
+
+## Prior verified checkpoints
+
 **03.3 authenticated connection prerequisite after `e073953`:** branch
 `feature/native-local-connection` adds early Unix environment isolation, verified
 bundled libpq ownership, required SCRAM/OS peer authentication and bounded fixed
@@ -51,8 +95,6 @@ baseline generator, authenticated ownership/adoption and supported shutdown.
 Existing-data upgrades require a fresh verified backup. Financial entry remains
 recovery-required until phase 05 independent enrollment. Windows redistribution/
 ACLs and D216 full Linux GUI work remain pending.
-
-## Prior verified checkpoints
 
 **03.3 Unix storage prerequisite after `93d860b`:** branch
 `feature/native-durable-storage` adds measured private-entry/ancestor/ACL policy,
@@ -940,21 +982,23 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Record the verified authenticated-connection local increment. Continue immediately; do not stop at the commit.
-2. Consume the storage and connection boundaries in fresh durable initialization:
-   OS credential storage, a short private socket location, the existing measured
-   migration generator and fixed SQL RPCs. No arbitrary SQL, path or actor IPC.
-3. Implement authenticated adoption and supported shutdown, with recovery progress
-   and existing-data upgrades blocked without a fresh verified backup. Preserve
-   financial recovery-required until phase 05 independent enrollment.
-4. Retain Windows redistribution/ACL and D216 full Linux GUI blockers. Resource
-   and standalone proofs do not establish packaged UI lifecycle or minimum-OS
-   hardware acceptance.
-5. Finish each increment's tests, coverage, review and evidence, then continue.
+1. Record the completed local credential package/source/privacy review in a
+   verified increment. Continue directly; do not stop at the commit.
+2. Build short private socket allocation and durable fresh initialization around
+   the verified storage, connection and credential boundaries. Reuse the measured
+   shared migration generator and fixed native SQL; no arbitrary SQL/path/actor IPC.
+3. Preserve separate fresh-initialization and existing-data states. A missing
+   existing credential never permits regeneration. Existing-data upgrades require
+   a fresh verified backup; financial entry remains recovery-required until phase 05.
+4. Continue authenticated adoption, recovery progress and supported shutdown.
+   Retain actual keychain prompt/handover, Linux keychain/fallback, Windows and
+   D216 full GUI obligations; standalone fixtures do not establish packaged UX.
+5. Finish tests, coverage, review and evidence for each increment, then continue.
    Do not restart ten-day observations, use production data, push or publish.
 
-Private receipts/logs remain in `.local/database-baseline/`; no hosted resource
-or controller is held. Default tests must not load the hosted handoff.
+Private receipts and exact synthetic keychain ownership ledgers remain in
+`.local/database-baseline/`; default tests do not access the real keychain or
+load the hosted handoff. No hosted resource or paid service is used.
 
 ## Observation follow-up after migration implementation
 

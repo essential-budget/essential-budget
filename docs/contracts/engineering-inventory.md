@@ -883,3 +883,19 @@ before opening an existing entry. No dependency version or lockfile changes.
 Opt-in native fixtures cover actual PostgreSQL and controlled authentication
 peers; the [connection evidence](../plans/migration/evidence/03.3-authenticated-connection.md)
 preserves failed attempts and outstanding integration work.
+
+## Phase 03.3 local database credential boundary
+
+`native/src/local_secrets.rs` owns canonical installation/purpose accounts, exact
+credential representation and native error classification. All 34 native policy
+cases pass; new policy is measured at 54/10/7/45 LLVM regions/branches/functions/
+lines, all 100%. The measured owner also contains stored-value conversion and C-string access.
+`local_secrets.rs` owns OS randomness and zeroizing scratch memory;
+`local_keychain.rs` owns captured macOS file-keychain effects with atomic creation,
+exact scope and non-synchronized lookup. No feature-facing secret IPC is added.
+
+Existing security-framework 3.7.0 and core-foundation 0.10.1 become direct macOS
+dependencies; zeroize 1.9.1 gains a direct standard-library consumer. All 453
+registry version/checksum tuples are preserved. The maintenance/advisory review,
+actual keychain and portable Linux proofs, negative control and pending OS UX
+are recorded in [credential evidence](../plans/migration/evidence/03.3-local-credentials.md).

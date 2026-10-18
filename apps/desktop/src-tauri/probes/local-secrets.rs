@@ -1,0 +1,96 @@
+//! Explicit synthetic keychain test driver. No production IPC is registered.
+#[cfg(unix)]
+fn entropy_fixture() -> Result<serde_json::Value, essential_budget_native::LocalSecretFailure> {
+    use essential_budget_desktop::local_secrets::generate_database_secret;
+    use essential_budget_native::DatabaseSecret;
+    use essential_budget_native::LocalSecretFailure;
+    let first = generate_database_secret()?;
+    let second = generate_database_secret()?;
+    let recovered = DatabaseSecret::from_stored(first.as_c_str().to_bytes().to_vec())?;
+    if first.as_c_str() == second.as_c_str() || first.as_c_str() != recovered.as_c_str() {
+        return Err(LocalSecretFailure::InvalidValue);
+    }
+    Ok(serde_json::json!({"generated": true, "distinct": true, "recovered": true}))
+}
+
+#[cfg(target_os = "macos")]
+fn run() -> Result<serde_json::Value, essential_budget_native::LocalSecretFailure> {
+    use essential_budget_desktop::{
+        local_keychain::MacDatabaseSecrets, local_secrets::generate_database_secret,
+    };
+    use essential_budget_native::{
+        database_secret_account, DatabaseSecret, DatabaseSecretPurpose, LocalSecretFailure,
+    };
+    use sha2::{Digest, Sha256};
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.len() != 3 {
+        return Err(LocalSecretFailure::InvalidScope);
+    }
+    let purpose = match args[2].as_str() {
+        "supervisor" => DatabaseSecretPurpose::Supervisor,
+        "application" => DatabaseSecretPurpose::Application,
+        _ => return Err(LocalSecretFailure::InvalidScope),
+    };
+    database_secret_account(&args[1], purpose)?;
+    let store = MacDatabaseSecrets::open_default()?;
+    let fingerprint =
+        |secret: &DatabaseSecret| format!("{:x}", Sha256::digest(secret.as_c_str().to_bytes()));
+    match args[0].as_str() {
+        "create" => {
+            let secret = generate_database_secret()?;
+            store.create(&args[1], purpose, &secret)?;
+            Ok(serde_json::json!({"created": true, "fingerprint": fingerprint(&secret)}))
+        }
+        "read" => Ok(match store.read(&args[1], purpose)? {
+            Some(secret) => serde_json::json!({"fingerprint": fingerprint(&secret)}),
+            None => serde_json::json!({"missing": true}),
+        }),
+        "delete" => {
+            store.remove(&args[1], purpose)?;
+            Ok(serde_json::json!({"removed": true}))
+        }
+        "malformed" => {
+            store.fixture_malformed(&args[1], purpose)?;
+            Ok(serde_json::json!({"created": true}))
+        }
+        _ => Err(LocalSecretFailure::InvalidScope),
+    }
+}
+
+fn main() {
+    #[cfg(unix)]
+    if std::env::args().skip(1).eq(["entropy"]) {
+        match entropy_fixture() {
+            Ok(result) => println!("{result}"),
+            Err(error) => {
+                eprintln!("{error:?}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    #[cfg(target_os = "macos")]
+    {
+        use std::io::Write;
+        match run() {
+            Ok(result) => {
+                if std::io::stdout()
+                    .write_all(result.to_string().as_bytes())
+                    .is_err()
+                {
+                    std::process::exit(1);
+                }
+            }
+            Err(error) => {
+                // This enum contains no secret, user identity, path or OS diagnostic.
+                eprintln!("{error:?}");
+                std::process::exit(1);
+            }
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        eprintln!("Native keychain fixture unavailable");
+        std::process::exit(1);
+    }
+}

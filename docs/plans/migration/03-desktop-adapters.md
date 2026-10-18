@@ -1,7 +1,7 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/native-durable-storage`, following verified
-supported-target resource commit `93d860b`. Slice 03.2 resource integrity and macOS packaging are implemented;
+Status: In progress on `feature/native-local-secrets`, following verified
+authenticated connection commit `5e11ce9`. Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
 native runtime or adapter conformance pass is claimed.
 
@@ -60,6 +60,12 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [credential prerequisite](evidence/03.3-local-credentials.md) adds scoped
+macOS file-keychain operations, Unix randomness and validated owned credential
+memory. Both macOS keychain replays and both Linux portable/regression checks
+pass, with final native/static/package/privacy review complete. Application initialization and Linux/Windows
+credential integration remain pending.
 
 The [authenticated connection prerequisite](evidence/03.3-authenticated-connection.md)
 adds early Unix environment isolation, verified bundled libpq ownership, required

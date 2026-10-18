@@ -1662,5 +1662,29 @@
   "scripts/check-local-database.py": {
     "kind": "test",
     "reason": "Opt-in verified bundled PostgreSQL and synthetic peer authentication, parameterization, timeout, diagnostic privacy and owned-process cleanup checks."
+  },
+  "apps/desktop/src-tauri/native/src/local_secrets.rs": {
+    "kind": "native-pure",
+    "reason": "Installation scope, owned zeroizing credential representation, strict conversion and native secret error policy measured by native unit coverage."
+  },
+  "apps/desktop/src-tauri/native/src/local_secrets.tests.rs": {
+    "kind": "test",
+    "reason": "Canonical namespace, distinct credential purpose, entropy encoding, malformed-value and OS-error policy cases."
+  },
+  "apps/desktop/src-tauri/src/local_secrets.rs": {
+    "kind": "effect",
+    "reason": "Unix OS entropy with zeroizing scratch buffers and conversion through the measured native credential representation."
+  },
+  "apps/desktop/src-tauri/src/local_keychain.rs": {
+    "kind": "effect",
+    "reason": "Scoped macOS file-keychain creation, retrieval and removal through pinned native APIs, with duplicate refusal and explicit non-synchronized lookup."
+  },
+  "apps/desktop/src-tauri/probes/local-secrets.rs": {
+    "kind": "fixture",
+    "reason": "Explicit synthetic native credential lifecycle driver with only fingerprint output and fixed namespace operations."
+  },
+  "scripts/check-local-secrets.py": {
+    "kind": "test",
+    "reason": "Opt-in actual keychain process persistence, duplicate/concurrent creation, scope isolation, malformed-value refusal and exact owned-item cleanup checks."
   }
 }
