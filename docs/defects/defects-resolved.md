@@ -1,5 +1,57 @@
 # Resolved defects
 
+## D223: immediate lock reacquisition reports busy after the owner is dropped
+
+Found 2026-10-18 in the first complete native replay of the ancestor checks.
+Twelve filesystem cases pass, but the clean-release case reports busy at the
+immediate reacquisition after dropping its original lease. Dependent command,
+TLS and process tests do not run. Pure coverage passes separately. Preserve
+`storage-native-ancestors.log`. Investigate descriptor inheritance during parallel
+process creation and reproduce the cleanup boundary deterministically before
+changing it; do not add a timing retry or weaken the single-owner assertion.
+
+Resolution: an actual forked-child regression fails deterministically before the correction. Explicit unlock on normal release and the drop fallback then passes that regression, the complete macOS native gate and both Linux replays. The lock inode and financial sentinel remain unchanged; no timing retry was added. The original failing run lacks an inheritance trace, which is preserved as a historical diagnostic limit.
+
+## D222: storage lease checks the direct parent but not replaceable ancestors
+
+Found 2026-10-18 during review after the first macOS and both Linux storage tests
+pass. Descriptor-relative creation protects each leaf, but the returned directory
+path can become unsafe if another user can replace an unchecked ancestor. The
+native OS-path caller is trusted; directory metadata still needs independent
+verification before later database subprocesses use that path. Validate the whole
+canonical ancestor chain from an open root descriptor, permit shared sticky
+ancestors only with trusted ownership, and account for macOS ACL grants while
+allowing harmless deny-only ancestor entries. Add actual writable-ancestor and
+ACL regression cases. Preserve earlier results for their narrower leaf/lock scope.
+
+Resolution: descriptor-relative traversal validates every canonical ancestor, trusted ownership, sticky-directory protection and macOS ACL grants. Actual writable-ancestor, sticky-parent and deny-only/allow-ACL regressions pass. Removing the ancestor checks in an isolated copy fails the intended filesystem assertion. Both Linux architectures and the complete macOS native gate pass after the correction.
+
+## D221: Linux storage fixture omits its nested writable mount point
+
+Found 2026-10-18 in both initial storage replays. The read-only source snapshot
+lacks its `.local` mount-point directory, so the container runtime cannot attach
+the separate writable output mount. Both attempts exit before any native code or
+test starts. Exact-label cleanup confirms no container remains. Preserve
+`storage-linux-arm-first-run.log`, `storage-linux-x64-first-run.log` and their
+first-run pointers. Create the empty mount point in the owned source snapshot
+before mounting it read-only, retain both read-only mounts and all isolation
+bounds, then replay the tests without counting these startup failures as passes.
+
+Resolution: the owned source snapshot now contains its empty writable-output mount point before mounting. Both corrected architectures pass all native storage scenarios at glibc 2.34, retaining read-only source/root, non-root execution and isolation bounds. All original and later exact run labels are independently absent; the startup failures remain recorded.
+
+## D220: storage ACL inspection treats absence as an unavailable filesystem
+
+Found 2026-10-18 in the first six-case actual macOS storage test. All six cases
+fail because the ACL getter returns null with `ENOENT` for an open directory
+without an extended ACL; initialization reports unavailable before locking.
+The 26 pure policy cases pass separately. Preserve `storage-filesystem-first.log`
+and `storage-policy-first.log`. A disposable native diagnostic distinguishes the
+absent-ACL result from a real `everyone allow read` entry with unchanged mode bits.
+Review the native API/source contract, accept only documented absence on the live
+descriptor, retain rejection for real ACLs and other errors, then replay all cases.
+
+Resolution: reviewed platform source and a disposable native diagnostic establish the absent ACL property result. The effect accepts only that absence on the live descriptor and continues to reject actual ACL grants and other errors. The final macOS gate passes all nine storage cases, including real ACL grants, ancestor deny-only entries and permission-bit invariance.
+
 ## D219: resource filesystem fixture retains the pre-notice file count
 
 Found 2026-10-18 in the first native gate after D218 adds the mandatory component

@@ -1,4 +1,6 @@
 pub mod database_resources;
+#[cfg(unix)]
+pub mod local_storage;
 
 #[cfg(feature = "bundled-database")]
 pub fn verify_packaged_database(

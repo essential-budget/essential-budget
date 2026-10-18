@@ -1,6 +1,7 @@
 mod hosted_http;
 mod protocol;
 mod resources;
+mod storage;
 pub use hosted_http::{
     hosted_reply, hosted_request, http_body_length, http_response_metadata,
     http_response_needs_body, HostedRequest, MAX_HTTP_BODY_BYTES,
@@ -13,4 +14,5 @@ pub use resources::{
     resource_manifest, resource_permissions, resource_plan, verify_resource_file, ResourceFile,
     ResourcePlan, POSTGRES_RESOURCE_POLICY,
 };
+pub use storage::{storage_acl_tag_allowed, storage_permissions, StorageEntry};
 pub type NativeFailure = serde_json::Value;

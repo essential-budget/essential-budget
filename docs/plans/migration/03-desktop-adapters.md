@@ -1,7 +1,7 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/native-resource-targets`, following verified
-resource-integrity commit `44a9510`. Slice 03.2 resource integrity and macOS packaging are implemented;
+Status: In progress on `feature/native-durable-storage`, following verified
+supported-target resource commit `93d860b`. Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
 native runtime or adapter conformance pass is claimed.
 
@@ -60,6 +60,13 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [Unix storage boundary](evidence/03.3-storage-locks.md) passes actual macOS
+and both Linux filesystem/process checks and per-file native coverage. It verifies
+private paths, ACLs, canonical ancestors and persistent cross-process locks.
+The application consumer, Windows ACLs, keychain credentials and authenticated
+database initialization/adoption/shutdown remain pending. No complete 03.3 pass
+is claimed; financial entry remains recovery-required.
 
 Use OS app-data storage, checksums, safe write durability settings, bundled locale/timezone data, and authenticated local connections. Use private Unix sockets where supported and verified loopback/password configuration on Windows.
 

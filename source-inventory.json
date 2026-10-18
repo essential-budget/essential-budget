@@ -1610,5 +1610,29 @@
   "scripts/check-packaged-resource-controls.py": {
     "kind": "test",
     "reason": "Compiled package trust rejects altered binaries and a self-consistent forged manifest even when generic file integrity accepts its declared digest"
+  },
+  "apps/desktop/src-tauri/native/src/storage.rs": {
+    "kind": "native-pure",
+    "reason": "Pure owner, file-kind, permission and lock-link policy measured by native unit coverage."
+  },
+  "apps/desktop/src-tauri/native/src/storage.tests.rs": {
+    "kind": "test",
+    "reason": "Independent native storage permission and ownership boundary cases."
+  },
+  "apps/desktop/src-tauri/src/local_storage.rs": {
+    "kind": "effect",
+    "reason": "Descriptor-relative native directory and persistent process-lock acquisition with actual OS metadata and ACL verification."
+  },
+  "apps/desktop/src-tauri/src/local_storage.tests.rs": {
+    "kind": "test",
+    "reason": "Owned filesystem, lock exclusion, link refusal, long path and real ACL regression fixtures."
+  },
+  "apps/desktop/src-tauri/probes/storage.rs": {
+    "kind": "fixture",
+    "reason": "Explicit standalone storage lease process driver for real exclusion and crash release checks."
+  },
+  "scripts/check-local-storage.py": {
+    "kind": "test",
+    "reason": "Actual native child-process lock contention, concurrent creation, crash release and guaranteed owned-fixture cleanup."
   }
 }

@@ -92,6 +92,14 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [Unix storage prerequisite](evidence/03.3-storage-locks.md) adds verified
+private-entry/ancestor/ACL policy, persistent process locking and explicit release.
+The complete macOS native gate and both glibc 2.34 Linux storage replays pass;
+all five pure native files meet per-file 100% across four LLVM metrics. D220–D223
+preserve original findings and scoped corrections. Windows ACLs, the application
+consumer, authenticated database lifecycle and packaged durability remain pending.
+No acceptance row or complete phase is marked Passed by this prerequisite.
+
 The [supported-target resource continuation](evidence/03.2-resource-integrity.md#supported-target-continuation-after-44a9510)
 adds passing macOS ARM/x64 debug/release package inspection and database-tool
 scenarios, plus both Linux resource/runtime targets at glibc 2.34. All source

@@ -6,6 +6,51 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 Unix storage prerequisite after `93d860b`:** branch
+`feature/native-durable-storage` adds measured private-entry/ancestor/ACL policy,
+descriptor-relative creation and persistent cross-process locking. The final
+macOS native gate passes nine storage plus five resource filesystem cases,
+thirteen command/network cases, TLS refusal, four resource controls and four
+actual process cases. All 27 native policy cases pass; all five pure Rust files
+meet per-file 100% LLVM regions/branches/functions/lines, including unimported
+source. Storage measures 23/18/2/21. Both owners' rejection controls pass.
+
+Both Linux architectures pass seven storage filesystem cases, four process cases,
+27 policy cases and standalone Clippy at glibc 2.34. x64 is local emulation.
+Their isolated test owner preserves all 28 registry tuples. All eight exact Linux
+attempt labels are independently absent; both final 42-file snapshots match the
+current source. No hosted resource or paid service is used.
+
+D220–D223 retain ACL-absence, fixture mount-point, unsafe-ancestor and inherited
+lock-descriptor findings with verified scoped corrections. A fork regression
+fails before explicit unlock and passes afterward while its child stays alive.
+Removing ancestor checks in an isolated copy fails the intended assertion.
+No original failure is relabeled as passing. Next permanent defect ID D224.
+
+The final 21-task static/build replay passes after all refinements (fourteen
+unchanged cache hits); formatting and source/privacy checks pass. Classification
+covers 409 sources; privacy covers 586 source files and 59 build artifacts with
+one unchanged exception; all 1,267 license entries remain intact. Final
+source/documentation review and all 186 relative links pass; all 512 source
+inputs remain identical. No complete foundation
+rerun is claimed for this native-only increment. Frontend `0.0.51` is unchanged.
+Current 512-input digest:
+`91891e710ae5bc928c61cda5b4531d9c2dd7884adf917c47a5ec71b78e131a40`.
+See [storage evidence](evidence/03.3-storage-locks.md) and private
+`storage-native-release-corrected.log`, `storage-coverage-ancestors.log`,
+`storage-ancestor-negative-control.log`, `storage-linux-*-run.log`,
+`storage-current-inputs.json` and `storage-cleanup-review.json`.
+
+**Next: record the verified storage prerequisite, then continue
+authenticated initialization without a milestone stop.** The application does
+not yet consume the lease. Windows ACLs, keychain credentials, authenticated
+server ownership, baseline initialization, safe adoption/shutdown and packaged
+durability remain required. Keep financial writes recovery-required until phase
+05 independent enrollment and existing-data upgrades blocked without a fresh
+verified backup. D216 and Windows redistribution blockers remain unchanged.
+
+## Prior verified checkpoints
+
 **03.2 target continuation after verified commit `44a9510`:** branch
 `feature/native-resource-targets` adds explicit compiler/package targets, standalone
 inspection and required component notices. All four fresh source builds pass the
@@ -36,7 +81,7 @@ All four final macOS package refreshes pass with unchanged resource manifests,
 rejection controls. No database-tool replay is needed for the frontend-only bump.
 Final logs are `resource-final51-*-debug.log` and `resource-final51-*-release.log`.
 Final formatting, source/artifact privacy, 182 relative links and diff review pass.
-**Next: record the local verified commit** and continue directly.
+Recorded as verified resource commit `93d860b`.
 Continue authenticated
 durable supervision without a milestone stop. Windows redistribution remains
 pending: the checked archive's libiconv 1.15/gettext 0.19.8 differ from versions
@@ -51,8 +96,6 @@ adopted: it accepts unauthenticated and cleartext-password handshakes. Review a
 narrow wrapper around bundled libpq with required SCRAM and OS peer protection;
 no connection layer has been implemented. Financial writes must retain
 recovery-required until independent phase 05 enrollment exists.
-
-## Prior verified checkpoints
 
 **03.2 resource integrity is verified for the current macOS ARM increment:**
 branch `feature/native-database-resources` follows verified commit `f3d072d`.
@@ -852,9 +895,10 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Record the verified resource increment on the conventional branch after
-   final documentation/privacy review. All four frontend-version package refreshes pass.
-2. Continue 03.3 with cross-process storage locking, durable fresh initialization,
+1. Record the verified Unix storage
+   prerequisite on its conventional branch. Continue immediately into authenticated
+   initialization; do not stop at the commit.
+2. Continue 03.3 by consuming the verified storage lease in durable fresh initialization,
    authenticated connection ownership and safe adoption/shutdown. Reuse the
    measured shared migration generator and fixed SQL RPCs; do not duplicate
    financial rules or accept arbitrary SQL, paths or actor identifiers through IPC.

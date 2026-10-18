@@ -855,3 +855,18 @@ files and 59 build artifacts with the existing single exact exception.
 Frontend `0.0.51` is retained; all four refreshed macOS packages pass.
 Windows production preparation, full Linux packages and durable supervision
 remain pending. See the linked resource evidence for exact revision boundaries.
+
+## Phase 03.3 Unix storage boundary
+
+The native `storage.rs` policy owns private-entry, ancestor and ACL-tag decisions.
+The complete 27-case native policy suite reaches per-file 100% LLVM coverage; storage itself
+measures 23 regions, 18 branches, two functions and 21 lines. Existing native pure
+files retain per-file 100%, including unimported-source enforcement. The
+`local_storage.rs` effect owns descriptor-relative filesystem access, native ACL
+inspection, synchronization and persistent locking. The standalone runtime probe,
+actual filesystem cases and four child-process scenarios are classified fixtures
+and tests. Source classification increases to 409 files; no dependency or
+lockfile changes. Full native checks and both glibc 2.34 Linux storage replays pass.
+D220–D223 preserve their initial findings and scoped corrections. The boundary
+is not yet consumed by the app; Windows ACLs and authenticated durable database
+initialization remain pending. See [storage evidence](../plans/migration/evidence/03.3-storage-locks.md).

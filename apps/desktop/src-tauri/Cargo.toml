@@ -11,6 +11,7 @@ default = ["desktop-shell"]
 desktop-shell = ["dep:tauri", "dep:tauri-build", "dep:reqwest"]
 network-probe = ["desktop-shell", "dep:serde_json"]
 resource-tools = ["dep:serde_json"]
+runtime-probe = []
 bundled-database = []
 
 [[bin]]
@@ -22,6 +23,12 @@ required-features = ["desktop-shell"]
 name = "essential-budget-resources"
 path = "probes/resources.rs"
 required-features = ["resource-tools"]
+test = false
+
+[[bin]]
+name = "essential-budget-storage-probe"
+path = "probes/storage.rs"
+required-features = ["runtime-probe"]
 test = false
 
 [[bin]]
