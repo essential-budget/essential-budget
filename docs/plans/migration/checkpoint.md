@@ -6,6 +6,47 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 private socket prerequisite after `68ab421`:** branch
+`feature/native-socket-storage` adds OS-random short namespaces under a checked
+root-owned sticky directory, private storage locks and existing-only reopening.
+Dropping a handle leaves a surviving socket intact. Application initialization
+and authenticated server adoption remain pending.
+
+All 36 policy tests and eight pure Rust files pass per-file 100% LLVM coverage
+with both owners' rejection controls. Socket name policy measures 17/2/3/16;
+updated storage policy measures 25/20/2/22. Both macOS architectures pass twenty
+filesystem and seven process cases; all four native targets pass eleven actual
+authenticated database/controlled-peer regression cases. Both Linux 59-file
+snapshots pass twelve filesystem, seven process, four environment, 36 policy,
+entropy and standalone Clippy checks at glibc 2.34, preserving 29 registry tuples.
+x64 uses local translation/emulation.
+
+The missing-lock negative control fails the intended assertion. D233 preserves
+the corrected receipt-script mismatch. Both Linux labels, eleven recorded host
+socket namespaces and owned database fixtures are independently absent. The
+21-task static/build gate passes uncached. All four macOS packages pass integrity,
+trust, privacy and strict signatures; original ARM resources are restored. Final
+review covers 426 classified sources, 606 privacy inputs, 59 artifacts and 1,267
+license entries, with one unchanged privacy exception. Formatting, links and
+historical-evidence comparison pass; no full foundation rerun
+is claimed. Frontend `0.0.51` is unchanged. Next defect ID D234.
+
+See [socket evidence](evidence/03.3-private-sockets.md) and private
+`socket-first-*.log`, `socket-x64-*.log`, `sockets-linux-*-pointer.json`,
+`socket-negative.json` and `socket-cleanup-review.json`.
+
+The 529 non-documentation inputs have digest
+`15f443153caffb6f20de628592bc94e7a11d4a6b368442c9e5a700a568a30181`.
+
+**Record the verified increment, then build
+durable fresh-initialization state and the shared local baseline without stopping.**
+Missing existing credentials or unknown nonempty data never permit replacement.
+Existing-data upgrades require a fresh verified backup; financial entry remains
+recovery-required until phase 05 independent enrollment. Retain actual keychain
+prompt/handover, Linux keychain/fallback, Windows and D216 GUI obligations.
+
+## Prior verified credential checkpoint
+
 **03.3 credential prerequisite verified after `5e11ce9`:** branch
 `feature/native-local-secrets` adds canonical installation/purpose accounts,
 OS randomness, zeroizing owned credential memory and atomic macOS file-keychain
@@ -982,23 +1023,24 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Record the completed local credential package/source/privacy review in a
-   verified increment. Continue directly; do not stop at the commit.
-2. Build short private socket allocation and durable fresh initialization around
-   the verified storage, connection and credential boundaries. Reuse the measured
-   shared migration generator and fixed native SQL; no arbitrary SQL/path/actor IPC.
-3. Preserve separate fresh-initialization and existing-data states. A missing
-   existing credential never permits regeneration. Existing-data upgrades require
-   a fresh verified backup; financial entry remains recovery-required until phase 05.
+1. Record the completed socket package/privacy review in a verified local increment;
+   continue directly without a milestone stop.
+2. Persist fresh installation ownership and the socket name before creating
+   credentials or socket storage. Keep interrupted staging distinct from existing
+   data; never initialize unknown nonempty storage or replace a missing credential.
+3. Generate the local baseline with the existing measured migration generator.
+   Bind native initialization to checked build-owned SQL, scoped credentials and
+   authenticated ownership; no arbitrary SQL/path/actor IPC.
 4. Continue authenticated adoption, recovery progress and supported shutdown.
-   Retain actual keychain prompt/handover, Linux keychain/fallback, Windows and
-   D216 full GUI obligations; standalone fixtures do not establish packaged UX.
+   Existing-data upgrades require a fresh verified backup; retain financial
+   recovery-required until phase 05 independent enrollment.
 5. Finish tests, coverage, review and evidence for each increment, then continue.
-   Do not restart ten-day observations, use production data, push or publish.
+   Actual keychain prompt/update, Linux keychain/fallback, Windows and D216 GUI
+   checks remain pending. Do not restart observations, push or publish.
 
-Private receipts and exact synthetic keychain ownership ledgers remain in
-`.local/database-baseline/`; default tests do not access the real keychain or
-load the hosted handoff. No hosted resource or paid service is used.
+Private receipts and exact synthetic ownership ledgers remain under
+`.local/database-baseline/`. Default tests do not access hosted credentials or
+real keychain items. No hosted resource or paid service is used.
 
 ## Observation follow-up after migration implementation
 

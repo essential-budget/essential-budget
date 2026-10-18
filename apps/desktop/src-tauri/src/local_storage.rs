@@ -80,18 +80,26 @@ fn check_acl(file: &File, kind: StorageEntry) -> Result<(), &'static str> {
     }
 }
 
-fn check_entry(file: &File, kind: StorageEntry) -> Result<(), &'static str> {
+pub(super) fn check_entry(file: &File, kind: StorageEntry) -> Result<(), &'static str> {
     let metadata = file.metadata().map_err(|_| UNAVAILABLE)?;
     // SAFETY: geteuid has no preconditions and returns the current process owner.
-    let owned = metadata.uid() == unsafe { libc::geteuid() }
-        || (matches!(kind, StorageEntry::Ancestor) && metadata.uid() == 0);
+    let owned = if matches!(kind, StorageEntry::TemporaryRoot) {
+        metadata.uid() == 0
+    } else {
+        metadata.uid() == unsafe { libc::geteuid() }
+            || (matches!(kind, StorageEntry::Ancestor) && metadata.uid() == 0)
+    };
     storage_permissions(kind, metadata.mode(), owned, metadata.nlink())?;
     #[cfg(target_os = "macos")]
     check_acl(file, kind)?;
     Ok(())
 }
 
-fn open_at(directory: &File, name: &CStr, flags: libc::c_int) -> Result<File, &'static str> {
+pub(super) fn open_at(
+    directory: &File,
+    name: &CStr,
+    flags: libc::c_int,
+) -> Result<File, &'static str> {
     // SAFETY: name is NUL-terminated and the borrowed directory descriptor stays
     // open. Only a successfully returned, newly owned descriptor becomes File.
     let descriptor = unsafe {
@@ -151,6 +159,16 @@ impl LocalStorageLock {
     /// already exist, belong to this user, and deny other users write access.
     /// Creation is limited to the application leaf and its persistent lock.
     pub fn acquire(root: &Path) -> Result<Self, &'static str> {
+        Self::acquire_mode(root, true)
+    }
+
+    /// Reopen only a complete existing namespace. Missing directories or lock
+    /// inodes are failures, never permission to create replacement storage.
+    pub fn acquire_existing(root: &Path) -> Result<Self, &'static str> {
+        Self::acquire_mode(root, false)
+    }
+
+    fn acquire_mode(root: &Path, create: bool) -> Result<Self, &'static str> {
         if !root.is_absolute() {
             return Err(INVALID);
         }
@@ -162,27 +180,24 @@ impl LocalStorageLock {
             .map_err(|_| UNAVAILABLE)?;
         let directory = parent.join(name);
         let name = CString::new(name.as_bytes()).map_err(|_| INVALID)?;
-        let mut parent_file = OpenOptions::new()
-            .read(true)
-            .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC)
-            .open("/")
-            .map_err(|_| UNAVAILABLE)?;
-        check_entry(&parent_file, StorageEntry::Ancestor)?;
-        for component in parent.components().skip(1) {
-            let component = CString::new(component.as_os_str().as_bytes()).map_err(|_| INVALID)?;
-            parent_file = open_at(&parent_file, &component, libc::O_RDONLY | libc::O_DIRECTORY)?;
-            check_entry(&parent_file, StorageEntry::Ancestor)?;
-        }
+        let parent_file = open_directory_chain(&parent)?;
         check_entry(&parent_file, StorageEntry::Parent)?;
         // SAFETY: parent_file is a live directory; name is a single NUL-terminated
         // final component. Existing entries are never replaced or chmodded.
-        let created = unsafe { libc::mkdirat(parent_file.as_raw_fd(), name.as_ptr(), 0o700) };
-        if created != 0 && std::io::Error::last_os_error().raw_os_error() != Some(libc::EEXIST) {
-            return Err(UNAVAILABLE);
+        if create {
+            let created = unsafe { libc::mkdirat(parent_file.as_raw_fd(), name.as_ptr(), 0o700) };
+            if created != 0 && std::io::Error::last_os_error().raw_os_error() != Some(libc::EEXIST)
+            {
+                return Err(UNAVAILABLE);
+            }
         }
         let root_file = open_at(&parent_file, &name, libc::O_RDONLY | libc::O_DIRECTORY)?;
         check_entry(&root_file, StorageEntry::Directory)?;
-        let lock = open_lock(&root_file)?;
+        let lock = if create {
+            open_lock(&root_file)?
+        } else {
+            open_at(&root_file, c"supervisor.lock", libc::O_RDWR)?
+        };
         check_entry(&lock, StorageEntry::Lock)?;
         match lock.try_lock() {
             Ok(()) => (),
@@ -198,6 +213,29 @@ impl LocalStorageLock {
             _lock: lock,
         })
     }
+}
+
+/// Open each canonical absolute ancestor without following a link and verify
+/// ownership, mode and ACLs before descending into the next component.
+pub(super) fn open_directory_chain(path: &Path) -> Result<File, &'static str> {
+    if !path.is_absolute() {
+        return Err(INVALID);
+    }
+    let mut directory = OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open("/")
+        .map_err(|_| UNAVAILABLE)?;
+    check_entry(&directory, StorageEntry::Ancestor)?;
+    for component in path.components().skip(1) {
+        let std::path::Component::Normal(value) = component else {
+            return Err(INVALID);
+        };
+        let component = CString::new(value.as_bytes()).map_err(|_| INVALID)?;
+        directory = open_at(&directory, &component, libc::O_RDONLY | libc::O_DIRECTORY)?;
+        check_entry(&directory, StorageEntry::Ancestor)?;
+    }
+    Ok(directory)
 }
 
 impl Drop for LocalStorageLock {

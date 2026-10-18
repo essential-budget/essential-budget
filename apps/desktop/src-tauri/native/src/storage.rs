@@ -3,6 +3,7 @@
 #[derive(Clone, Copy)]
 pub enum StorageEntry {
     Ancestor,
+    TemporaryRoot,
     Parent,
     Directory,
     Lock,
@@ -22,6 +23,7 @@ pub fn storage_permissions(
                 && links > 0
         }
         StorageEntry::Parent => mode & !0o055 == 0o040700 && links > 0,
+        StorageEntry::TemporaryRoot => mode == 0o041777 && links > 0,
         StorageEntry::Directory => mode == 0o040700 && links > 0,
         StorageEntry::Lock => mode == 0o100600 && links == 1,
     };

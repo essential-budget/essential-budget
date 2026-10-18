@@ -1686,5 +1686,21 @@
   "scripts/check-local-secrets.py": {
     "kind": "test",
     "reason": "Opt-in actual keychain process persistence, duplicate/concurrent creation, scope isolation, malformed-value refusal and exact owned-item cleanup checks."
+  },
+  "apps/desktop/src-tauri/native/src/local_sockets.rs": {
+    "kind": "native-pure",
+    "reason": "Canonical short native socket namespace names and validation measured by native coverage."
+  },
+  "apps/desktop/src-tauri/native/src/local_sockets.tests.rs": {
+    "kind": "test",
+    "reason": "Complete random-bit preservation and rejection of aliases, paths, malformed names and noncanonical case."
+  },
+  "apps/desktop/src-tauri/src/local_sockets.rs": {
+    "kind": "effect",
+    "reason": "Private short Unix socket directory allocation and existing-only reopening under verified root and storage leases."
+  },
+  "apps/desktop/src-tauri/src/local_sockets.tests.rs": {
+    "kind": "test",
+    "reason": "Actual socket survival, long Unicode app paths, process exclusion, collision/link refusal, missing-state and permission/ACL effects."
   }
 }

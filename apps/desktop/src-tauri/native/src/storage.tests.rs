@@ -6,6 +6,7 @@ fn requires_owned_private_storage_and_one_persistent_regular_lock() {
         (StorageEntry::Ancestor, 0o040755, 1),
         (StorageEntry::Ancestor, 0o041777, 2),
         (StorageEntry::Ancestor, 0o040711, 2),
+        (StorageEntry::TemporaryRoot, 0o041777, 1),
         (StorageEntry::Parent, 0o040700, 1),
         (StorageEntry::Parent, 0o040755, 2),
         (StorageEntry::Parent, 0o040750, 3),
@@ -32,6 +33,10 @@ fn requires_owned_private_storage_and_one_persistent_regular_lock() {
 #[test]
 fn refuses_other_user_access_special_permissions_and_wrong_file_kinds() {
     for (entry, modes) in [
+        (
+            StorageEntry::TemporaryRoot,
+            vec![0o040777, 0o040700, 0o041700, 0o043777, 0o100777],
+        ),
         (
             StorageEntry::Ancestor,
             vec![0o040777, 0o040770, 0o042755, 0o044755, 0o100755, 0o120755],
@@ -63,6 +68,7 @@ fn allows_only_deny_entries_on_ancestors_and_no_extended_acl_on_private_storage(
     assert!(storage_acl_tag_allowed(StorageEntry::Ancestor, 2));
     for entry in [
         StorageEntry::Ancestor,
+        StorageEntry::TemporaryRoot,
         StorageEntry::Parent,
         StorageEntry::Directory,
         StorageEntry::Lock,
@@ -72,6 +78,7 @@ fn allows_only_deny_entries_on_ancestors_and_no_extended_acl_on_private_storage(
         }
     }
     for entry in [
+        StorageEntry::TemporaryRoot,
         StorageEntry::Parent,
         StorageEntry::Directory,
         StorageEntry::Lock,

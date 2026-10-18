@@ -899,3 +899,16 @@ dependencies; zeroize 1.9.1 gains a direct standard-library consumer. All 453
 registry version/checksum tuples are preserved. The maintenance/advisory review,
 actual keychain and portable Linux proofs, negative control and pending OS UX
 are recorded in [credential evidence](../plans/migration/evidence/03.3-local-credentials.md).
+
+## Phase 03.3 private Unix socket boundary
+
+`native/src/local_sockets.rs` owns canonical short names and validation;
+`local_sockets.rs` owns OS entropy and the private namespace lifecycle. It reuses
+the verified storage boundary, which now exposes existing-only acquisition and
+shared checked descriptor traversal. Exact temporary-root permissions remain in
+measured storage policy. No dependency or feature-facing contract changes.
+
+All 36 native policy cases and eight pure Rust files pass their four-metric 100%
+gates. Socket policy measures 17/2/3/16; storage policy measures 25/20/2/22.
+Actual platform effects, negative-control proof, cleanup and remaining lifecycle
+work are recorded in [socket evidence](../plans/migration/evidence/03.3-private-sockets.md).

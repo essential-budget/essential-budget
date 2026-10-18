@@ -13,6 +13,8 @@
     "src/local_connection.rs": "pure",
     "src/local_connection.tests.rs": "unit-test",
     "src/local_secrets.rs": "pure",
-    "src/local_secrets.tests.rs": "unit-test"
+    "src/local_secrets.tests.rs": "unit-test",
+    "src/local_sockets.rs": "pure",
+    "src/local_sockets.tests.rs": "unit-test"
   }
 }

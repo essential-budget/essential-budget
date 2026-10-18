@@ -1,5 +1,11 @@
 # Resolved defects
 
+## D233: socket negative-control receipt expects a later assertion
+
+Found 2026-10-18 during isolated socket reopening validation. Replacing existing-only acquisition with creating acquisition fails the intended missing-lock case, but the private controller expects the later file-existence assertion. The case correctly stops earlier on unexpected process success (`0 != 1`), so the controller refuses to issue a passing control receipt. Preserve `socket-negative-first.log` and `socket-negative-first-controller.log`. Match the actual earlier refusal assertion, rerun the isolated control, and independently verify both owned namespaces are absent. No production code or test expectation is weakened.
+
+Resolution: The corrected controller matches the earlier unexpected-success assertion and the isolated repetition confirms exactly one intended failure. Both original and repeated negative-control namespaces are independently absent, as are all other recorded socket process fixtures. Production source remains unchanged.
+
 ## D232: broad evidence replacements change historical test and dependency counts
 
 Found 2026-10-18 during the credential documentation review. Updating current

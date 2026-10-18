@@ -1,6 +1,7 @@
 mod hosted_http;
 mod local_connection;
 mod local_secrets;
+mod local_sockets;
 mod protocol;
 mod resources;
 mod storage;
@@ -13,6 +14,7 @@ pub use local_secrets::{
     database_secret_account, database_secret_bytes, macos_secret_failure, validate_database_secret,
     DatabaseSecret, DatabaseSecretPurpose, LocalSecretFailure,
 };
+pub use local_sockets::LocalSocketName;
 pub use protocol::{
     decode_request, denied_reply, invalid_request_reply, next_native_slot_count, retryable_failure,
     runtime_unavailable_response, unavailable_reply, DataRequest, NativeCaller,

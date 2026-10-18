@@ -7,6 +7,8 @@ pub mod local_keychain;
 pub mod local_libpq;
 pub mod local_secrets;
 #[cfg(unix)]
+pub mod local_sockets;
+#[cfg(unix)]
 pub mod local_storage;
 
 #[cfg(feature = "bundled-database")]

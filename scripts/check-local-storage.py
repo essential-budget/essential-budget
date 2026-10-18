@@ -5,6 +5,9 @@ import json
 import os
 from pathlib import Path
 import selectors
+import secrets
+import shutil
+import socket
 import subprocess
 import tempfile
 import unittest
@@ -13,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @contextmanager
-def holder(binary, root):
-    child = subprocess.Popen([str(binary), str(root)], stdin=subprocess.PIPE,
+def holder(binary, root, *arguments):
+    child = subprocess.Popen([str(binary), str(root), *arguments], stdin=subprocess.PIPE,
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         yield child
@@ -22,6 +25,39 @@ def holder(binary, root):
         if child.poll() is None:
             child.kill()
         child.communicate(timeout=10)
+
+
+@contextmanager
+def socket_namespace():
+    name = "eb-pg-" + secrets.token_hex(16)
+    namespace = Path("/tmp").resolve() / name
+    if namespace.exists() or namespace.is_symlink():
+        raise AssertionError("Fresh synthetic socket namespace already exists")
+    receipts = ROOT / ".local/database-baseline"
+    receipts.mkdir(parents=True, exist_ok=True)
+    descriptor, ledger = tempfile.mkstemp(prefix="socket-owned-", suffix=".json", dir=receipts)
+    with os.fdopen(descriptor, "w") as output:
+        json.dump({"namespace": name, "purpose": "synthetic socket process fixture"}, output)
+        output.flush()
+        os.fsync(output.fileno())
+    parent = os.open(receipts, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(parent)
+    finally:
+        os.close(parent)
+    try:
+        yield namespace, name
+    finally:
+        # These cases start only owned holder processes and synthetic sockets,
+        # never PostgreSQL. All children/listeners close before this exact cleanup.
+        if namespace.exists():
+            metadata = namespace.lstat()
+            if metadata.st_uid != os.geteuid() or namespace.is_symlink():
+                raise AssertionError("Owned socket fixture identity changed")
+            shutil.rmtree(namespace)
+        if namespace.exists() or namespace.is_symlink():
+            raise AssertionError("Owned socket fixture remains after cleanup")
+        print("Owned socket namespace absent: " + name, flush=True)
 
 
 def response(child):
@@ -128,6 +164,76 @@ class StorageProcessTests(unittest.TestCase):
                 self.assertEqual(response(second), b"locked\n")
                 second.communicate(b"q", timeout=10)
                 self.assertEqual(second.returncode, 0)
+
+    def test_socket_survives_holder_crash_and_reopens_its_original_lock(self):
+        with tempfile.TemporaryDirectory(prefix="essential-budget-socket-crash-") as directory:
+            with socket_namespace() as (namespace, name):
+                root = Path(directory).resolve() / "budget"
+                with holder(self.binary, root, "socket-create", name) as first:
+                    self.assertEqual(response(first), b"locked\n")
+                    lock = namespace / "socket/supervisor.lock"
+                    inode = lock.stat().st_ino
+                    lock.write_bytes(b"stale synthetic PID text")
+                    path = namespace / "socket/.s.PGSQL.5432"
+                    with socket.socket(socket.AF_UNIX) as listener:
+                        listener.bind(str(path))
+                        listener.listen(1)
+                        listener.settimeout(5)
+                        first.kill()
+                        first.wait(timeout=10)
+                        self.assertLess(first.returncode, 0)
+                        with socket.socket(socket.AF_UNIX) as client:
+                            client.connect(str(path))
+                            accepted, _ = listener.accept()
+                            accepted.close()
+                        with holder(self.binary, root, "socket-reopen", name) as second:
+                            self.assertEqual(response(second), b"locked\n")
+                            self.assertEqual(lock.stat().st_ino, inode)
+                            self.assertEqual(lock.read_bytes(), b"stale synthetic PID text")
+                            self.assertTrue(path.exists())
+                            second.communicate(b"q", timeout=10)
+                            self.assertEqual(second.returncode, 0)
+                    self.assertTrue(path.exists())
+
+    def test_concurrent_socket_creation_has_one_owner_and_never_adopts_a_collision(self):
+        from contextlib import ExitStack
+        with tempfile.TemporaryDirectory(prefix="essential-budget-socket-race-") as directory:
+            with socket_namespace() as (namespace, name):
+                with ExitStack() as stack:
+                    # Different durable leases isolate the socket creation race.
+                    roots = [Path(directory).resolve() / f"budget-{index}" for index in range(8)]
+                    children = [stack.enter_context(holder(self.binary, root, "socket-create", name))
+                                for root in roots]
+                    acquired = [child for child in children if response(child) == b"locked\n"]
+                    self.assertEqual(len(acquired), 1)
+                    for child in children:
+                        if child in acquired:
+                            child.communicate(b"q", timeout=10)
+                            self.assertEqual(child.returncode, 0)
+                        else:
+                            output, error = child.communicate(timeout=10)
+                            self.assertEqual((child.returncode, output, error),
+                                             (1, b"", b"Local socket namespace already exists\n"))
+                self.assertTrue((namespace / "socket/supervisor.lock").is_file())
+
+    def test_reopen_does_not_replace_a_missing_socket_lock_or_namespace(self):
+        with tempfile.TemporaryDirectory(prefix="essential-budget-socket-missing-") as directory:
+            with socket_namespace() as (namespace, name):
+                root = Path(directory).resolve() / "budget"
+                result = subprocess.run([str(self.binary), str(root), "socket-reopen", name],
+                                        input=b"q", capture_output=True, timeout=10)
+                self.assertEqual(result.returncode, 1)
+                self.assertFalse(namespace.exists())
+                with holder(self.binary, root, "socket-create", name) as first:
+                    self.assertEqual(response(first), b"locked\n")
+                    first.communicate(b"q", timeout=10)
+                    self.assertEqual(first.returncode, 0)
+                lock = namespace / "socket/supervisor.lock"
+                lock.unlink()  # Only this test's released synthetic lock.
+                result = subprocess.run([str(self.binary), str(root), "socket-reopen", name],
+                                        input=b"q", capture_output=True, timeout=10)
+                self.assertEqual(result.returncode, 1)
+                self.assertFalse(lock.exists())
 
 
 if __name__ == "__main__":

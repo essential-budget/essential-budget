@@ -92,6 +92,11 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [private socket prerequisite](evidence/03.3-private-sockets.md) adds short
+namespaces and refuses missing-state replacement. macOS/Linux native checks,
+coverage, scoped database regressions and package/review checks pass. Durable
+initialization remains pending. No product row changes to Passed.
+
 The [local database credential prerequisite](evidence/03.3-local-credentials.md)
 adds atomic macOS keychain storage and portable secret representation/entropy.
 Actual macOS and Linux scoped checks and final review pass; complete integration,

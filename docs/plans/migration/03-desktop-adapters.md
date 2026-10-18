@@ -1,7 +1,7 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/native-local-secrets`, following verified
-authenticated connection commit `5e11ce9`. Slice 03.2 resource integrity and macOS packaging are implemented;
+Status: In progress on `feature/native-socket-storage`, following verified
+credential commit `68ab421`. Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
 native runtime or adapter conformance pass is claimed.
 
@@ -60,6 +60,11 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [private socket prerequisite](evidence/03.3-private-sockets.md) adds short
+random namespaces, held storage locks and existing-only reopening. Native
+macOS/Linux filesystem, process, coverage and database regressions pass, as do
+final package/review checks. Durable lifecycle composition remains next.
 
 The [credential prerequisite](evidence/03.3-local-credentials.md) adds scoped
 macOS file-keychain operations, Unix randomness and validated owned credential
