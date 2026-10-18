@@ -30,6 +30,7 @@ import { interruptible } from "./async-request.js";
 import { transportFailure } from "./database-errors.js";
 import { dataTimeout, matchesDataReceipt } from "./data-policy.js";
 import type { AdapterScope } from "./adapter-scope.js";
+import type { CapabilityOptions as OperationOptions } from "./capability-contracts.js";
 
 export interface DataTransport {
   execute(call: {
@@ -40,9 +41,6 @@ export interface DataTransport {
     // Called immediately before the first effect that could commit a write.
     dispatched(): void;
   }): Promise<unknown>;
-}
-interface OperationOptions {
-  signal?: AbortSignal;
 }
 
 /** Shared validation, session isolation and cleanup for both concrete transports. */

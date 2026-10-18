@@ -1470,5 +1470,61 @@
   "apps/desktop/src-tauri/src/request_slots.tests.rs": {
     "kind": "test",
     "reason": "Native concurrency, completion and unwind regression tests"
+  },
+  "packages/core/src/changes.ts": {
+    "kind": "pure",
+    "reason": "Strict portable capability schemas; unit-only per-file coverage"
+  },
+  "packages/core/tests/changes.unit.test.ts": {
+    "kind": "test",
+    "reason": "Capability payload, lifecycle, isolation and hostile-field contract tests"
+  },
+  "packages/core/src/jobs.ts": {
+    "kind": "pure",
+    "reason": "Strict portable capability schemas; unit-only per-file coverage"
+  },
+  "packages/core/tests/jobs.unit.test.ts": {
+    "kind": "test",
+    "reason": "Capability payload, lifecycle, isolation and hostile-field contract tests"
+  },
+  "packages/core/src/platform-capabilities.ts": {
+    "kind": "pure",
+    "reason": "Strict portable capability schemas; unit-only per-file coverage"
+  },
+  "packages/core/tests/platform-capabilities.unit.test.ts": {
+    "kind": "test",
+    "reason": "Capability payload, lifecycle, isolation and hostile-field contract tests"
+  },
+  "packages/platform/src/capability-contracts.ts": {
+    "kind": "wiring",
+    "reason": "Type-only feature capability interfaces; all boundary value schemas live in measured core modules"
+  },
+  "packages/core/src/job-schedules.ts": {
+    "kind": "pure",
+    "reason": "Strict portable scheduling shapes reuse shared timezones and persisted job contracts"
+  },
+  "packages/core/tests/job-schedules.unit.test.ts": {
+    "kind": "test",
+    "reason": "Cadence, missed-run, timezone, authority and nonempty update contract tests"
+  },
+  "packages/core/src/file-dialogs.ts": {
+    "kind": "pure",
+    "reason": "Strict scoped device or backup capability contracts; no effects or recovery claim"
+  },
+  "packages/core/src/notification-capability.ts": {
+    "kind": "pure",
+    "reason": "Strict scoped device or backup capability contracts; no effects or recovery claim"
+  },
+  "packages/core/src/backups.ts": {
+    "kind": "pure",
+    "reason": "Strict scoped device or backup capability contracts; no effects or recovery claim"
+  },
+  "packages/core/tests/device-capabilities.unit.test.ts": {
+    "kind": "test",
+    "reason": "Scoped handles, closed permission states, backup chain and hostile-input contract tests"
+  },
+  "packages/core/tests/backups.unit.test.ts": {
+    "kind": "test",
+    "reason": "Scoped handles, closed permission states, backup chain and hostile-input contract tests"
   }
 }

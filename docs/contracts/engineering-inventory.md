@@ -753,3 +753,27 @@ Tauri mock-runtime tests use the production builder and generated permissions;
 they do not run a packaged WebView. Native database execution and all production
 supervisor/recovery behavior remain required. See the
 [native evidence](../plans/migration/evidence/03.1-native-boundary.md).
+
+## Phase 03.1 typed capability contracts
+
+The core modules `changes.ts`, `jobs.ts`, `job-schedules.ts`,
+`platform-capabilities.ts`, `file-dialogs.ts`, `notification-capability.ts` and
+`backups.ts` own strict, inferred public request/result shapes. Existing image
+and personal-secret schemas remain their single owners; the latter now export
+inferred request types. Shared date utilities export `timeZoneSchema` for both
+bootstrap and job-schedule validation, replacing the duplicate bootstrap check.
+No scheduling engine or backup cryptography is implemented by these schemas.
+
+`packages/platform/src/capability-contracts.ts` is type-only composition wiring.
+Its granular interfaces cover subscriptions, jobs, images/files, personal secrets,
+scheduling, backups, dialogs, platform information and notifications alongside
+the implemented data adapter. Every established-session method carries explicit
+session context. Platform information is the pre-bootstrap connection-context
+exception. The existing data adapter reuses the common cancellation-options type.
+No interface grants resource authority or announces an implemented service.
+
+The focused verified scope is 469 unit, 98 platform integration, 36 actual identity
+database, 13 component and 14 browser cases. All 65 pure TypeScript files meet
+per-file 100% statements/branches/functions/lines (1433/915/377/1311). No new
+dependency, SQL migration or UI copy is added. Exact failures, limits and the
+continuation are in the [capability evidence](../plans/migration/evidence/03.1-capability-contracts.md).

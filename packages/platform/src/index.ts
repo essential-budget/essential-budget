@@ -91,3 +91,94 @@ export type {
   ResolutionCommand,
   ResolutionMutationResult,
 } from "@essential-budget/core";
+
+export type {
+  CapabilityOptions,
+  ChangeSubscription,
+  SubscriptionCapability,
+  JobCapability,
+  PlatformInformationCapability,
+  ImageFilesCapability,
+  PersonalSecretsCapability,
+  SchedulingCapability,
+  DialogsCapability,
+  NotificationsCapability,
+  BackupsCapability,
+} from "./capability-contracts.js";
+export {
+  resourceScopeSchema,
+  changeEnvelopeSchema,
+  subscriptionRequestSchema,
+  jobStatusSchema,
+  jobReadRequestSchema,
+  jobCancelRequestSchema,
+  jobCancellationResultSchema,
+  platformCapabilitiesSchema,
+  platformInformationSchema,
+  type ResourceScope,
+  type ChangeEnvelope,
+  type SubscriptionRequest,
+  type JobStatus,
+  type JobReadRequest,
+  type JobCancelRequest,
+  type JobCancellationResult,
+  type PlatformInformation,
+  type PlatformCapabilities,
+} from "@essential-budget/core";
+
+export {
+  jobCadenceSchema,
+  jobScheduleSchema,
+  jobScheduleReadSchema,
+  jobScheduleUpdateSchema,
+  jobScheduleResultSchema,
+  type JobSchedule,
+  type JobScheduleRead,
+  type JobScheduleUpdate,
+  type JobScheduleResult,
+  type PersonalSecretRequest,
+  type PersonalSecretAuthorizationRequest,
+  type PersonalSecretConsume,
+  type PersonalSecretStore,
+} from "@essential-budget/core";
+
+export {
+  fileSelectionPurposeSchema,
+  fileSelectionRequestSchema,
+  type FileSelectionRequest,
+  fileSelectionGrantSchema,
+  type FileSelectionGrant,
+  fileSelectionResultSchema,
+  type FileSelectionResult,
+  fileGrantRequestSchema,
+  type FileGrantRequest,
+  selectedImageImportSchema,
+  type SelectedImageImport,
+} from "@essential-budget/core";
+
+export {
+  notificationPermissionSchema,
+  type NotificationPermission,
+  notificationDeliveryRequestSchema,
+  type NotificationDeliveryRequest,
+  notificationDeliveryResultSchema,
+  type NotificationDeliveryResult,
+} from "@essential-budget/core";
+
+export {
+  backupScopeSchema,
+  backupGenerationSchema,
+  type BackupGeneration,
+  backupReadRequestSchema,
+  type BackupReadRequest,
+  backupCreateRequestSchema,
+  type BackupCreateRequest,
+  backupVerifyRequestSchema,
+  type BackupVerifyRequest,
+  backupDownloadRequestSchema,
+  type BackupDownloadRequest,
+  backupRestoreRequestSchema,
+  type BackupRestoreRequest,
+  backupOperationReceiptSchema,
+  type BackupOperationReceipt,
+} from "@essential-budget/core";

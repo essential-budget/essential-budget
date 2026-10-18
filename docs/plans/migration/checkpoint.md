@@ -6,6 +6,28 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified capability-contract continuation after `2116547`:** strict core
+models and granular platform interfaces now cover all ten capability families.
+Focused checks pass 469 unit, 98 platform integration, 36 actual local/hosted
+identity database, 13 component and 14 browser cases. All 65 pure TypeScript
+files meet per-file 100% across all four metrics (1433/915/377/1311). Static,
+source/build-artifact privacy and runtime builds pass. D206 preserves the initial
+lint/build-prerequisite failure and incorrect test-file selection with a verified
+resolution; next permanent ID D207. Frontend `0.0.48` is retained.
+
+See [capability evidence](evidence/03.1-capability-contracts.md). Record the local
+verified commit after final formatting/privacy checks, then implement the native
+HTTP effect for the shared hosted transport without stopping. Private
+`native-http-next-design.json` records unimplemented notes and required security
+checks. The locked `reqwest` crate currently lacks TLS dependencies; review exact
+features, licensing, security and lock changes before introducing that path.
+Concrete capability availability, worker execution, backup verification/recovery,
+production resources, durable supervisor and packaged conformance remain pending.
+Final 481-input digest: `39f7dedc7b46e225dee9b4b62d568f69c0034999c8f51b8f5871e34c1f01a981`.
+No owned disposable database fixture remains. Recovery-required remains enforced.
+D157 and existing native/release findings
+retain their owners; no phase/product row is complete.
+
 **Verified native-boundary continuation after `17775f1`:** strict local wire
 validation, fixed `data_execute` IPC, explicit main-window permissions, four-call
 admission bounds and native coverage enforcement pass the complete foundation
@@ -23,7 +45,7 @@ Final 467-input digest: `647e6cff672e4b6d31c44a052070900a60bc5bd3d9046e2bd00d1a1
 See [native evidence](evidence/03.1-native-boundary.md). Record the local verified
 commit and continue directly with typed subscription, job and capability
 interfaces. Private `capability-draft/` files and `native-capabilities-next-design.json`
-are unapplied/unverified design inputs, not passing implementation. Native HTTP
+record the initial design; current implementation/verification is tracked above. Native HTTP
 composition, other capability families, production resources, supervisor and
 packaged conformance remain required. Recovery-required remains mandatory before
 local financial entry. D157 and existing native/release findings remain assigned.

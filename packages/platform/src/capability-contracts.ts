@@ -1,0 +1,210 @@
+import type {
+  ConnectionContext,
+  PlatformInformation,
+  SessionContext,
+  SubscriptionRequest,
+  ChangeEnvelope,
+  ReconciliationReason,
+  JobReadRequest,
+  JobCancelRequest,
+  JobStatus,
+  JobCancellationResult,
+  PlatformError,
+  ImageUploadRequest,
+  ImageUploadTicket,
+  ImageObjectRequest,
+  ConfirmedImage,
+  PersonalSecretRequest,
+  PersonalSecretStatus,
+  PersonalSecretAuthorizationRequest,
+  PersonalSecretAuthorization,
+  PersonalSecretConsume,
+  PersonalSecretStore,
+  JobScheduleRead,
+  JobScheduleUpdate,
+  JobSchedule,
+  JobScheduleResult,
+  FileSelectionRequest,
+  FileSelectionResult,
+  FileGrantRequest,
+  SelectedImageImport,
+  NotificationPermission,
+  NotificationDeliveryRequest,
+  NotificationDeliveryResult,
+  BackupReadRequest,
+  BackupGeneration,
+  BackupCreateRequest,
+  BackupVerifyRequest,
+  BackupDownloadRequest,
+  BackupRestoreRequest,
+  BackupOperationReceipt,
+} from "@essential-budget/core";
+
+/** Connection context is the explicit exception before bootstrap establishes identity. */
+export interface PlatformInformationCapability {
+  read(
+    context: ConnectionContext,
+    options?: CapabilityOptions,
+  ): Promise<PlatformInformation>;
+}
+
+export interface CapabilityOptions {
+  signal?: AbortSignal;
+}
+
+/** Disposal must release underlying listeners even after scope cancellation. */
+export interface ChangeSubscription {
+  dispose(): Promise<void>;
+}
+
+/** Hints request authorized reconciliation; they never confirm a mutation. */
+export interface SubscriptionCapability {
+  subscribe(
+    context: SessionContext,
+    request: SubscriptionRequest,
+    observer: {
+      change(envelope: ChangeEnvelope): void;
+      reconcile(reason: ReconciliationReason): void;
+      error(error: PlatformError): void;
+    },
+    options?: CapabilityOptions,
+  ): Promise<ChangeSubscription>;
+}
+
+/** Workers and feature-specific enqueue commands remain separate capabilities. */
+export interface JobCapability {
+  read(
+    context: SessionContext,
+    request: JobReadRequest,
+    options?: CapabilityOptions,
+  ): Promise<JobStatus>;
+  cancel(
+    context: SessionContext,
+    request: JobCancelRequest,
+    options?: CapabilityOptions,
+  ): Promise<JobCancellationResult>;
+}
+
+/** Implementations validate bytes and committed metadata before returning content. */
+export interface ImageFilesCapability {
+  importSelection(
+    context: SessionContext,
+    request: SelectedImageImport,
+    options?: CapabilityOptions,
+  ): Promise<ConfirmedImage>;
+  prepare(
+    context: SessionContext,
+    request: ImageUploadRequest,
+    options?: CapabilityOptions,
+  ): Promise<ImageUploadTicket>;
+  upload(
+    context: SessionContext,
+    ticket: ImageUploadTicket,
+    bytes: Uint8Array,
+    options?: CapabilityOptions,
+  ): Promise<ConfirmedImage>;
+  read(
+    context: SessionContext,
+    request: ImageObjectRequest,
+    options?: CapabilityOptions,
+  ): Promise<{ image: ConfirmedImage; bytes: Uint8Array }>;
+  retire(
+    context: SessionContext,
+    request: ImageObjectRequest,
+    options?: CapabilityOptions,
+  ): Promise<true>;
+}
+
+/** No method returns plaintext credentials. Authorization receipts are ephemeral. */
+export interface PersonalSecretsCapability {
+  status(
+    context: SessionContext,
+    request: PersonalSecretRequest,
+    options?: CapabilityOptions,
+  ): Promise<PersonalSecretStatus>;
+  authorize(
+    context: SessionContext,
+    request: PersonalSecretAuthorizationRequest,
+    options?: CapabilityOptions,
+  ): Promise<PersonalSecretAuthorization>;
+  store(
+    context: SessionContext,
+    request: PersonalSecretStore,
+    options?: CapabilityOptions,
+  ): Promise<PersonalSecretStatus>;
+  remove(
+    context: SessionContext,
+    request: PersonalSecretConsume,
+    options?: CapabilityOptions,
+  ): Promise<PersonalSecretStatus>;
+}
+
+export interface SchedulingCapability {
+  read(
+    context: SessionContext,
+    request: JobScheduleRead,
+    options?: CapabilityOptions,
+  ): Promise<JobSchedule>;
+  update(
+    context: SessionContext,
+    request: JobScheduleUpdate,
+    options?: CapabilityOptions,
+  ): Promise<JobScheduleResult>;
+}
+
+/** Selection requires user action; grants expire with the captured session scope. */
+export interface DialogsCapability {
+  select(
+    context: SessionContext,
+    request: FileSelectionRequest,
+    options?: CapabilityOptions,
+  ): Promise<FileSelectionResult>;
+  release(context: SessionContext, request: FileGrantRequest): Promise<void>;
+}
+
+export interface NotificationsCapability {
+  permission(
+    context: SessionContext,
+    options?: CapabilityOptions,
+  ): Promise<NotificationPermission>;
+  /** Invoke from an explicit user gesture, never automatic bootstrap. */
+  requestPermission(
+    context: SessionContext,
+    options?: CapabilityOptions,
+  ): Promise<NotificationPermission>;
+  deliver(
+    context: SessionContext,
+    request: NotificationDeliveryRequest,
+    options?: CapabilityOptions,
+  ): Promise<NotificationDeliveryResult>;
+}
+
+/** Receipts acknowledge durable work, not successful verification or recovery.
+ * Passphrases must remain ephemeral and never enter persisted job parameters. */
+export interface BackupsCapability {
+  read(
+    context: SessionContext,
+    request: BackupReadRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupGeneration>;
+  create(
+    context: SessionContext,
+    request: BackupCreateRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupOperationReceipt>;
+  verify(
+    context: SessionContext,
+    request: BackupVerifyRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupOperationReceipt>;
+  download(
+    context: SessionContext,
+    request: BackupDownloadRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupOperationReceipt>;
+  restore(
+    context: SessionContext,
+    request: BackupRestoreRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupOperationReceipt>;
+}

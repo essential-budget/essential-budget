@@ -28,3 +28,92 @@ export * from "./errors.js";
 export * from "./search.js";
 export * from "./platform-context.js";
 export * from "./data-operations.js";
+
+export {
+  resourceScopeSchema,
+  type ResourceScope,
+  changeEntityKindSchema,
+  changeHintSchema,
+  type ChangeHint,
+  changeEnvelopeSchema,
+  type ChangeEnvelope,
+  subscriptionRequestSchema,
+  type SubscriptionRequest,
+  reconciliationReasonSchema,
+  type ReconciliationReason,
+} from "./changes.js";
+export {
+  jobStateSchema,
+  jobKindSchema,
+  jobStatusSchema,
+  type JobStatus,
+  jobReadRequestSchema,
+  type JobReadRequest,
+  jobCancelRequestSchema,
+  type JobCancelRequest,
+  jobCancellationResultSchema,
+  type JobCancellationResult,
+} from "./jobs.js";
+export {
+  platformCapabilityNameSchema,
+  type PlatformCapabilityName,
+  platformCapabilityStateSchema,
+  type PlatformCapabilityState,
+  platformCapabilitiesSchema,
+  type PlatformCapabilities,
+  platformInformationSchema,
+  type PlatformInformation,
+} from "./platform-capabilities.js";
+
+export {
+  jobCadenceSchema,
+  jobScheduleSchema,
+  type JobSchedule,
+  jobScheduleReadSchema,
+  type JobScheduleRead,
+  jobScheduleUpdateSchema,
+  type JobScheduleUpdate,
+  jobScheduleResultSchema,
+  type JobScheduleResult,
+} from "./job-schedules.js";
+
+export {
+  fileSelectionPurposeSchema,
+  fileSelectionRequestSchema,
+  type FileSelectionRequest,
+  fileSelectionGrantSchema,
+  type FileSelectionGrant,
+  fileSelectionResultSchema,
+  type FileSelectionResult,
+  fileGrantRequestSchema,
+  type FileGrantRequest,
+  selectedImageImportSchema,
+  type SelectedImageImport,
+} from "./file-dialogs.js";
+
+export {
+  notificationPermissionSchema,
+  type NotificationPermission,
+  notificationDeliveryRequestSchema,
+  type NotificationDeliveryRequest,
+  notificationDeliveryResultSchema,
+  type NotificationDeliveryResult,
+} from "./notification-capability.js";
+
+export {
+  backupScopeSchema,
+  backupGenerationSchema,
+  type BackupGeneration,
+  backupReadRequestSchema,
+  type BackupReadRequest,
+  backupCreateRequestSchema,
+  type BackupCreateRequest,
+  backupVerifyRequestSchema,
+  type BackupVerifyRequest,
+  backupDownloadRequestSchema,
+  type BackupDownloadRequest,
+  backupRestoreRequestSchema,
+  type BackupRestoreRequest,
+  backupOperationReceiptSchema,
+  type BackupOperationReceipt,
+} from "./backups.js";

@@ -5,6 +5,7 @@ export const secretProviderSchema = z.enum(["openai", "anthropic", "gemini"]);
 export const personalSecretRequestSchema = z.strictObject({
   provider: secretProviderSchema,
 });
+export type PersonalSecretRequest = z.infer<typeof personalSecretRequestSchema>;
 export const personalSecretStatusSchema = personalSecretRequestSchema
   .extend({ configured: z.boolean(), updatedAt: instantSchema.nullable() })
   .refine((value) => value.configured === (value.updatedAt !== null));
@@ -18,12 +19,16 @@ export const personalSecretAuthorizationSchema =
     authorizationId: uuidSchema,
     expiresAt: instantSchema,
   });
+export type PersonalSecretAuthorizationRequest = z.infer<
+  typeof personalSecretAuthorizationRequestSchema
+>;
 export type PersonalSecretAuthorization = z.infer<
   typeof personalSecretAuthorizationSchema
 >;
 export const personalSecretConsumeSchema = z.strictObject({
   authorizationId: uuidSchema,
 });
+export type PersonalSecretConsume = z.infer<typeof personalSecretConsumeSchema>;
 // Provider credentials are opaque printable ASCII. Do not trim or normalize a
 // value, or attach it to validation errors, receipts or persisted client state.
 export const personalSecretStoreSchema = personalSecretConsumeSchema.extend({
@@ -33,3 +38,4 @@ export const personalSecretStoreSchema = personalSecretConsumeSchema.extend({
     .max(8192)
     .refine((value) => !/[^\x21-\x7e]/.test(value)),
 });
+export type PersonalSecretStore = z.infer<typeof personalSecretStoreSchema>;

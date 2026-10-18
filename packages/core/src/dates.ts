@@ -33,6 +33,18 @@ export const dateRangeSchema = z
 export type DateRange = z.infer<typeof dateRangeSchema>;
 export type DateStyle = "short" | "medium" | "long";
 
+export const timeZoneSchema = z
+  .string()
+  .min(1)
+  .refine((value) => {
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: value });
+      return true;
+    } catch {
+      return false;
+    }
+  });
+
 /** Calendar math uses date-fns in UTC, independent of the host's local zone. */
 export function dateOnlyToNoonUtc(value: string): UTCDate {
   return new UTCDate(`${dateOnlySchema.parse(value)}T12:00:00.000Z`);
@@ -42,8 +54,7 @@ function calendarResult(value: Date): string {
   return dateOnlySchema.parse(value.toISOString().slice(0, 10));
 }
 function validateTimezone(timezone: string): void {
-  z.string().min(1).parse(timezone);
-  new Intl.DateTimeFormat("en-US", { timeZone: timezone }).format(0);
+  timeZoneSchema.parse(timezone);
 }
 export function toDateAtNoon(value: string, timezone: string): Date {
   const day = dateOnlySchema.parse(value);

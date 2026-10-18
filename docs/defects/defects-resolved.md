@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D206: capability verification starts dependent checks after a failed build
+
+Found 2026-10-18 in the complete capability-contract validation attempt. Lint
+rejects an unnecessary slash escape in the file-selection display-name regex,
+which cancels the parallel clean core build. Coverage and platform integration
+checks nevertheless start afterward: seven unit suites and all nine platform
+integration suites cannot resolve the missing core package output. A separate
+focused database command names a nonexistent bootstrap test and discovers no
+tests. These are failed verification attempts, not product behavior passes.
+Remove the unnecessary escape without changing the rejection policy, require a
+successful completed static/build run before dependent tests, and select actual
+identity test files from the repository inventory. Corrected verification is
+pending; preserve the original logs.
+
+Resolved for this verification sequence on 2026-10-18. The regex retains slash,
+backslash, control-character and traversal-name rejection without the unnecessary
+escape. The corrected static/build run completes successfully before dependent
+checks start. All 469 unit cases, all 98 platform integration cases and 36 actual
+local/hosted identity database cases pass. All 65 pure TypeScript files reach
+per-file 100% across four metrics (1433/915/377/1311). The initial failed suites
+and nonexistent test selection remain recorded in the capability evidence.
+
 ## D205: license gate omits the new first-party native crate
 
 Found 2026-10-18 in `native-admission-static-first.log`. The source gate rejects the new source-less `essential-budget-native` Cargo path package as an unreviewed dependency. The native crate is owned by this repository; add only its exact name to the existing first-party allowlist and preserve registry/checksum enforcement for every external crate. Verify both lockfiles and the existing hostile-source controls before resolving.

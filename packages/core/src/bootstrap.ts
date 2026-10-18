@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { languageSchema } from "./localization.js";
+import { timeZoneSchema } from "./dates.js";
 import {
   countSchema,
   currencySchema,
@@ -14,17 +15,6 @@ const locale = z
   .refine((value) => {
     try {
       new Intl.NumberFormat(value);
-      return true;
-    } catch {
-      return false;
-    }
-  });
-const timezone = z
-  .string()
-  .min(1)
-  .refine((value) => {
-    try {
-      new Intl.DateTimeFormat("en", { timeZone: value });
       return true;
     } catch {
       return false;
@@ -49,7 +39,7 @@ const ready = z
       formatLocale: locale,
       appearance: z.enum(["device", "light", "dark"]),
     }),
-    timezone,
+    timezone: timeZoneSchema,
     selectedBudgetId: uuidSchema.nullable(),
     localRecoveryRequired: z.boolean(),
     scopeRevision: countSchema,

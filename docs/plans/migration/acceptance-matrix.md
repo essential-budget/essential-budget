@@ -405,3 +405,10 @@ rejection/cache controls. All 58 pure TypeScript files and both native policy
 owners meet their per-file four-metric coverage gates. This strengthens the
 scoped 03.1/G8 evidence; packaged execution and remaining capability implementations
 are still pending. No product row changes to Passed.
+
+The [typed capability continuation](evidence/03.1-capability-contracts.md) defines
+all ten platform families and passes focused static, 469 unit, 98 integration,
+36 identity database, 13 component and 14 browser checks. All 65 pure TypeScript
+files meet their per-file four-metric coverage gate. Type/schema validation does
+not establish service delivery, worker execution, backup integrity, restored
+recovery or packaged native availability. No product row changes to Passed.
