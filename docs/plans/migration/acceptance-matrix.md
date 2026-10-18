@@ -17,7 +17,7 @@ Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by 
 | R9  | Own writes apply once despite early, late, duplicate, or reordered events and responses.                                                                                                                                                    | 04                          | Planned     |
 | R10 | Provider-by-feature contract fixtures and authorized live checks cover all supported structured-data and image capabilities.                                                                                                                | 08                          | Planned     |
 | R11 | Invalid, refused, truncated, or schema-incompatible provider output yields a typed error and no persisted result.                                                                                                                           | 08                          | Planned     |
-| R12 | Keys are absent from browser responses/storage, event payloads, databases, logs, and backups; personal secret access and local fallback protections pass.                                                                                   | 03, 08                      | Planned     |
+| R12 | Keys are absent from browser responses/storage, event payloads, databases, logs, and backups; personal secret access and local fallback protections pass.                                                                                   | 03, 08                      | In progress |
 | R13 | Shared-budget actions use only the acting person's provider key; an owner key never supplies missing member credentials.                                                                                                                    | 08                          | Planned     |
 | R14 | CSV/OFX/QFX import handles at least three formats per type, mapping, duplicate re-imports, legitimate identical transactions, and currency rejection.                                                                                       | 09                          | Planned     |
 | R15 | SimpleFIN claim/link/sync, schedules, limits, error handling, secret isolation, matching, and Resolve pass fixtures and available live verification.                                                                                        | 09                          | Planned     |
@@ -68,7 +68,7 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 | X2  | Common hosted/local PostgreSQL major, extensions, UUID behavior, generated types, and upgrade constraints.                                     | 00, 02         | In progress |
 | X3  | Private Broadcast authorization, replay, revocation, loss recovery, limits, and hosted public-channel rejection.                               | 00, 04         | Planned     |
 | X4  | Actual Edge CPU/memory/time budgets with image encoding and backup chunk encryption; direct RPC latency on large data.                         | 00, 04, 05, 08 | In progress |
-| X5  | Vault ownership and execute grants locally and hosted; no personal key cross-use.                                                              | 02, 08         | Planned     |
+| X5  | Vault ownership and execute grants locally and hosted; no personal key cross-use.                                                              | 02, 08         | In progress |
 | X6  | Owner setup and developer deployment path against actual services, not only local substitutes.                                                 | 00, 07         | In progress |
 | X7  | Personal receipt-report classification with no pooled-data dependencies.                                                                       | 01, 10         | Planned     |
 | X8  | Native plugin/API capabilities, permissions, keychain availability, HTTP, notifications, dialogs, and updater behavior.                        | 00, 03, 13     | In progress |
@@ -330,3 +330,21 @@ disposable targets are independently absent. Source, frontend and Edge artifact
 privacy, thirteen foundation controls, seventeen hygiene/license controls and
 all five build cache checks pass. Vault secrets, native adaptation, scheduling
 and D157 remain with their explicit owners. No product row changes to Passed.
+
+The personal Vault continuation adds scoped X5/R12/G2/G8 evidence. Sixty focused
+secret PostgreSQL cases and actual hosted encryption, ownership, rotation,
+rollback, expiry/session revocation, removal and observed-log checks pass. All
+60 historical disposable projects are independently absent. The service role
+remains a trusted backend principal; no containment of a compromised service key
+is promised. Intermediate managed row/WAL observation and direct ciphertext
+corruption injection are unavailable. The full local aggregate, native keychain,
+provider consumers and rollout integration retain their remaining owners. X5/R12
+stay In progress; no product row changes to Passed.
+
+The [personal Vault continuation](evidence/02.4-files-secrets.md#complete-personal-secret-local-gate-and-review)
+now passes the complete local gate: 394 unit, 567 database, 77 integration,
+13 component and 12 browser cases, with all 48 pure files at per-file 100% across
+four metrics. Actual hosted owner/session isolation, ciphertext, rollback,
+revocation and bounded observed-log controls pass with independent cleanup.
+Native/provider consumers, automated rollout and D157 retain their explicit
+owners. X5 and R12 remain In progress; no product row becomes Passed.

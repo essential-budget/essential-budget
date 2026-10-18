@@ -2,6 +2,24 @@
 
 Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 structural baseline](database-foundation.md) is complete with twelve shared migrations, 67 application tables and four routines on PostgreSQL 17. The [source-target reconciliation](inventory/schema-targets.csv) accounts for all 355 observed objects and preserves every pending protocol/projection/platform replacement. The complete phase 02 authorization and hostile-client gate remains in progress; no security pass is claimed.
 
+## Implemented personal-secret addition
+
+Hosted-only migration `0037` adds `eb_private.personal_secret_bindings` and
+`personal_secret_authorizations` plus twelve routines. Their owner is the acting
+person, never a budget owner or an instance administrator selecting someone else.
+The complete hosted inventory contains 73 application/private tables and 102
+routines; every entry has an explicit scope, runtime and test owner in the
+resource inventory/access matrix. Local raw types are generated separately and
+exclude this hosted-only protocol. Managed Vault objects remain provider-owned
+prerequisites, outside the application catalog.
+
+Bindings reference actual encrypted Vault rows. One-use grants bind a live user,
+Auth session, provider, operation and expiry. All application table DML stays
+private. Anonymous/authenticated roles cannot access raw Vault; the trusted
+service role retains the declared managed helper surface. The
+[secret contract](files-and-secrets.md) and [executed evidence](../plans/migration/evidence/02.4-files-secrets.md)
+record current behavior, future consumers and the complete-gate status.
+
 ## Authority and scope
 
 The approved read-only SQL input was replayed into disposable, network-isolated PostgreSQL. Two PostgreSQL 17 attempts stopped after migration 27 because the reference requires unavailable UUIDv7 generation (D105). After correcting the inspection ledger setup (D107), two PostgreSQL 18.6 replays applied all 154 inputs. The resulting catalog, rather than generated application types, is the inventory authority. Both successful databases contained zero users and zero budgets and were removed with ownership and absence checks. See [executed evidence](../plans/migration/evidence/01.2-behavior-schema.md).

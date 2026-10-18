@@ -1274,5 +1274,25 @@
   "packages/feasibility/probes/hosted-image-services.py": {
     "kind": "effect",
     "reason": "Opt-in guarded disposable hosted proof of actual built image HTTP services; no default credentials or network"
+  },
+  "supabase/migrations/0037_hosted_personal_secrets.sql": {
+    "kind": "effect",
+    "reason": "Hosted-only personal ownership, live-session authorization and Vault transactions; real database tests and separate hosted encryption proof"
+  },
+  "scripts/tests/personal-secrets.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/core/src/personal-secrets.ts": {
+    "kind": "pure",
+    "reason": "Explicit personal secret schemas; unit-only per-file coverage"
+  },
+  "packages/core/tests/personal-secrets.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/probes/hosted-personal-secrets.py": {
+    "kind": "fixture",
+    "reason": "Opt-in guarded real Vault encryption, ownership and log proof; synthetic values remain in memory"
   }
 }

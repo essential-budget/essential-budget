@@ -1,5 +1,223 @@
 # Resolved defects
 
+## D183: documented unified logs query returns HTTP 400
+
+Found 2026-10-18 in the eighth actual personal-secret proof. The managed
+migration, safe/unsafe logging controls, actual ciphertext/decryption binding
+checks, rotation, rollback, direct-write denial, personal isolation, expiry,
+session revocation, removal and user-deletion cascade pass. The final logs API
+request returns HTTP 400 after emitting a nonsecret positive control, so log
+absence is unverified and the complete run fails. No response diagnostic was
+retained in that first failed request. Guarded cleanup and independent audit at
+04:30:13 UTC confirm all 58 historical targets absent and the original project
+healthy. A separate control-only inspection compares documented endpoints,
+query shape and canonical timestamps before replaying credential tests.
+
+D183 diagnostic: the exact response rejects the offset-form timestamps as
+invalid ISO datetimes. The same current endpoint and SQL return HTTP 200 with
+millisecond UTC `Z` timestamps. The deprecated endpoint returns its documented
+410 and is not used as a fallback. The control-only inspection queried before
+its marker was ingested, so it establishes syntax compatibility, not log safety.
+The corrected proof keeps bounded ingestion polling and requires an actual
+marker event plus an ERROR event for the secret-store validation failure; DDL
+text containing an error-code literal cannot satisfy that control. Cleanup is
+independently confirmed for all 59 historical targets.
+
+Resolved for the recorded scope on 2026-10-18. Canonical millisecond UTC Z timestamps succeed. The ninth full hosted proof observes 97 records, including the actual marker and a secret-store ERROR event, with zero matches for synthetic credentials in those observed rows. This is bounded-window evidence, not a claim about unobserved logs. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
+## D182: hosted corruption fixture assumes direct Vault update authority
+
+Found 2026-10-18 in the seventh actual secret proof, after real encrypted
+storage, personal/provider separation, rotation, replay rejection and forced
+post-Vault rollback checks pass. The fixture attempts to corrupt a synthetic
+Vault row directly, but that database update returns HTTP 400. It stops before
+revocation, removal and log checks. Preserve the failed run and partial evidence.
+The next proof requires the exact managed-table privilege denial and unchanged
+ciphertext, then continues the remaining scenarios. Corrupted-helper injection
+is explicitly unavailable on the protected managed table, not counted as passing.
+Real local PostgreSQL facade tests separately require sanitized view failures,
+missing results, failed encrypted updates and transaction rollback.
+
+Resolved for the recorded scope on 2026-10-18. The corrected hosted proof asserts the exact managed-table update denial and unchanged ciphertext, then passes revocation, removal and deletion cascade. Real local facade tests cover sanitized failed/missing reads and update failures; actual hosted post-write rollback passes. Direct managed corrupt-ciphertext injection remains unavailable and is not counted as passing. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
+## D181: hosted Vault denies direct row-trigger instrumentation
+
+Found 2026-10-18 in the sixth actual secret proof. Migration, grants, actual safe
+logging readiness and deliberate unsafe-profile refusal pass. The test fixture
+then fails before any credential value is submitted. A dedicated diagnostic
+confirms schema creation and Vault reads are permitted, but the migration role
+lacks TRIGGER privilege on `vault.secrets`; installation returns permission
+denied for that table. Guarded cleanup and independent audits confirm all 55
+and 56 targets absent at 04:20:26 and 04:22:22 UTC.
+
+The revised proof observes actual ciphertext and matching decryption hashes from
+an application-owned binding trigger. It compares the complete deployed store
+body to the reviewed migration and both installed Vault helper hashes, proving
+the fixed nonsecret creation argument and encrypted-update path by source. It
+separately checks actual transactional rollback and corrupted-ciphertext errors.
+It does not claim direct observation of every intermediate Vault row or WAL.
+The original direct-trigger proof remains unavailable; the revised evidence
+must pass before resolving the implementation finding.
+
+Resolved for the recorded scope on 2026-10-18. The supported binding-table observer verifies actual ciphertext and matching decryption hashes. Installed helper hashes and complete deployed wrapper-source conformance establish the fixed-placeholder/encrypted-update path. Direct intermediate Vault-row and physical WAL observation remain unavailable. D182 separately corrects the proposed corruption fixture; that unavailable check is not represented as passing. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
+## D180: private logging diagnostic selected unrelated role settings
+
+Found 2026-10-18 while reviewing the private login-profile capability probe. Its
+role-setting query selected the full configuration array although only logging
+settings were relevant. Three unrelated entries were retained in the private
+receipt. No values or identifying details were presented in project artifacts,
+and no claim is made about those entries' sensitivity. The unrelated metadata
+was removed from the private log and ledger. The query and tracked continuation
+now select only the two explicitly named logging settings before any output.
+Final privacy review and the actual tracked query replay remain pending.
+
+Resolved for the recorded scope on 2026-10-18. The tracked hosted replay selects only the two named logging settings and passes its exact-setting assertion. The unrelated private metadata was removed, and final project privacy checks pass. No sensitivity or credential-exposure claim is inferred from the discarded entries. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
+## D179: actual service logging readiness rejects the managed profile
+
+Found 2026-10-18 in the fourth hosted personal-secret proof. The corrected
+managed-role migration, application grant matrix, reviewed Vault helper hashes
+and raw browser denial all pass. The service readiness RPC returns HTTP 200
+but never the required true result within ten polls, so no credential is sent.
+The original controller lacks a complete diagnostic for the failing setting.
+Preserve the failed run and read back all eight settings under the same actual
+service/definer context before changing the policy. Cleanup and an independent
+audit confirm target 50 is absent.
+
+D179 diagnostic follow-up: the fifth attempt reproduces the refusal and reads
+all eight settings under the actual service/definer context. Ordinary, duration,
+sampled and audit logging are disabled as expected, but
+`auto_explain.log_min_duration` is `10s`. The hosted configuration also uses
+`auto_explain.log_parameter_max_length=-1` and sample rate 1, so the complete
+profile must remain refused. No credential is submitted. Independent audit at
+04:12:26 UTC confirms all 51 historical targets absent.
+
+A separate actual-migration-role capability probe confirms no direct SET authority
+for those superuser-context parameters, but `ALTER ROLE service_role SET
+auto_explain.log_min_duration=-1` returns HTTP 201. That statement's acceptance
+is not proof of effective PostgREST settings. The run is independently absent
+with all 52 targets at 04:14:08 UTC; a separate service readback is in progress.
+The guard is unchanged, and no slower-query logging exception is allowed.
+
+D179 resolution path: changing only `service_role` leaves actual requests at
+`10s`; that failed readback is independently absent with all 53 targets at
+04:15:38 UTC. Setting the login role `authenticator` as well, then refreshing
+only REST connections on the guarded empty disposable database, produces true
+actual service readiness. The passing capability run is independently absent
+with all 54 targets at 04:16:22 UTC. Migration `0037` now persists both settings;
+it never terminates connections. Automated installation must refresh the REST
+pool before enabling credentials. The tracked hosted proof performs only its
+explicitly guarded empty-project refresh. Full credential/log behavior remains
+pending; neither accepted role SQL nor local facade tests replace it.
+
+Resolved for the recorded scope on 2026-10-18. Both service and authenticator role settings are persisted. The guarded empty-project REST pool refresh makes the setting effective before credentials are sent. Actual readiness, deliberately unsafe-profile refusal, encrypted credential operations and observed-log controls pass. Automated installation still must refresh its complete REST pool and prove readiness; migration SQL does not terminate connections. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
+## D178: managed Vault migration fails despite passing disposable SQL checks
+
+Found 2026-10-18 in the first hosted personal-secret boundary run. Project
+setup succeeds, but application of the baseline returns HTTP 400 before any
+credential operation. Local generation, static checks and 47 focused secret
+database tests pass; they do not establish managed migration compatibility.
+The initial controller retains the status but no detailed managed diagnostic,
+so the cause is not yet established. Preserve the failed run and frozen inputs.
+
+Guarded deletion succeeds. Independent audit at 03:59:15 UTC confirms all 45
+historical targets absent and the original project healthy. The second run reproduces the migration failure and captures
+`permission denied for function _crypto_aead_det_noncegen`. Its independent
+audit at 04:00:23 UTC confirms all 46 targets absent. A further read-only grant
+inspection shows that this internal helper is already denied to every client
+role, while the creation, update and decrypt helpers have service grants. That
+inspection uses the API's read-only role, so its grant-authority fields do not
+establish migration-role authority. The correction targets only currently
+executable client functions and verifies zero remaining grants, leaving
+already-denied internal helpers untouched. Actual managed reapplication and
+behavioral proof remain required.
+
+D178 follow-up: the third run reaches the explicit zero-grants assertion and
+fails with `EB_VAULT_GRANTS_UNAVAILABLE`; all 48 targets are independently
+absent at 04:04:37 UTC. A further controlled grant experiment runs as the actual
+migration role. It has grant options for the three service-accessible helpers,
+but cannot revoke grants owned by the managed administrator. Schema usage,
+two relations and three routines remain available to `service_role`; direct
+anonymous/authenticated queries are denied, while a direct service query is
+allowed. That experiment deliberately fails its service-denial assertion and
+independently removes target 49 at 04:06:54 UTC.
+
+The draft's zero-service-grants assumption exceeded the approved phase 02.4
+requirement, which restricts Vault access to the intended service role and
+requires acting-user ownership before application key use. The implementation
+now follows that explicit trusted-service boundary: anonymous/authenticated
+schema, relation and routine grants must be absent, service routine access is
+allowlisted, and actor/session wrappers retain their full ownership, replay,
+expiry and revocation tests. The revised service assertion explicitly expects
+managed backend access. This does not protect against a compromised service key,
+which also has Auth administration privileges. The contract records that limit;
+no provider/runtime choice changes and no browser or acting-user requirement is
+dropped. The stricter draft assertion is not represented as a passing result.
+Actual hosted behavior and the complete gate remain required.
+
+Resolved for the recorded scope on 2026-10-18. The implementation follows the approved trusted-service boundary: managed service access is explicit, browser access is denied, helper access is allowlisted, and application operations enforce actor/session ownership. Actual managed migration, exact grants and the full hosted behavioral proof pass. The failed zero-service-grants assumption remains preserved above. A compromised service key remains outside the wrapper security boundary. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
+## D177: credential migration uses a reserved SQL identifier
+
+Found 2026-10-18 during initial hosted type generation. The local catalog
+generates, but hosted migration compilation fails. An isolated diagnostic
+identifies the PL/pgSQL variable `authorization` in a JSON expression as a
+reserved SQL identifier. The new migration has not been deployed. Rename the
+internal variable and rerun generation, database tests and the full gate; no
+failing run is counted as passing.
+
+Resolved for the recorded scope on 2026-10-18. The internal variable is now secret_authorization. Both generated runtime catalogs, real database tests and actual managed migration compile and execute successfully. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
+## D176: managed migration role cannot grant privileged parameter redaction
+
+Found 2026-10-18 in the second disposable Vault logging proof. Setup and baseline
+migration pass. Parameter metadata reports no SET or grant authority for the
+migration connection; the attempted grant for `log_parameter_max_length` returns
+HTTP 400. The planned privileged-setting path is unavailable. No credential was
+submitted and no secret implementation ran. Preserve `vault-logging-second.log`
+and the original controller.
+
+Independent audit at 03:41:12 UTC confirms all 43 historical targets absent and
+the original project healthy. Do not assume superuser parameter authority or
+weaken plaintext-log requirements. Check the actual service request's complete
+logging profile: ordinary/sampled statement logging must not record the secret
+query, error parameters must be disabled and audit parameters must stay off.
+Only a verified safe profile may enable a secret-bearing transport. The next
+probe tests supported user-context error redaction and actual PostgREST settings;
+application enforcement and synthetic log validation remain pending.
+
+Interpretation correction: the metadata query used `read_only=true`, which
+selects the managed read-only role. It does not establish migration-role SET
+authority. The actual mutating grant rejection remains observed. The third
+logging proof passes supported error redaction and the effective service profile;
+application enforcement and actual credential log checks are still pending.
+
+Resolved for the recorded scope on 2026-10-18. The implementation does not depend on the rejected privileged parameter grant. Actual supported role/login configuration, safe service readiness, deliberately unsafe-profile refusal and synthetic hosted credential/log validation pass. Metadata from the read-only API role is not treated as migration-role authority. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
+## D174: installed Vault creation helper inserts its input before encryption
+
+Found 2026-10-18 while inspecting actual Vault 0.3.1 function definitions on an
+owned disposable project. `vault.create_secret` inserts its caller's value into
+`vault.secrets.secret`, then updates the row with ciphertext. The installed
+`vault.update_secret` instead computes ciphertext before writing the replacement.
+This source/installed-definition finding means final ciphertext alone cannot
+establish that a credential was never written as an intermediate plaintext row.
+No provider credential was submitted and no production exposure or physical WAL
+inspection is claimed.
+
+The application wrapper must never pass credential bytes to the initial creation
+helper. Compose the existing reviewed helpers with a fixed nonsecret placeholder
+and then an encrypted update in one transaction, or verify an equivalent reviewed
+library path. Do not implement custom encryption. Prove actual writes with
+synthetic hosted instrumentation, revoke raw Vault access, and test parameter
+logging independently. Implementation and those behavioral proofs are pending.
+The read-only inspection and independent cleanup are recorded in
+[02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md).
+
+Resolved for the recorded scope on 2026-10-18. Creation receives the fixed nonsecret pending-secret placeholder; the reviewed update helper encrypts credential bytes before its write in the same transaction. Actual installed helper hashes, deployed wrapper-source conformance, binding ciphertext/decryption checks and post-write rollback pass. Browser raw Vault access is denied; intended managed service access is explicit under D178. Direct intermediate-row/WAL instrumentation remains unavailable, not a passing test. The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for original failures, the corrected hosted proof and independent cleanup.
+
 ## D173: hosted bundle imports unnecessary financial modules and an upstream account URL
 
 Found 2026-10-18 by the new hosted artifact privacy gate. Both generated image

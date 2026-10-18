@@ -1,5 +1,21 @@
 # Open defects
 
+## D175: disposable signup-configuration readback returns HTTP 403
+
+Found 2026-10-18 during the first Vault logging capability proof. Disposable
+creation, health and guarded signup-disable PATCH succeed, but the immediate
+configuration GET returns HTTP 403. The setup assertion stops before baseline
+migration, logging configuration or any secret operation. The response status
+does not establish a cause; no permission or transient-error explanation is
+claimed.
+
+Guarded deletion succeeds, and independent audit at 03:39:12 UTC confirms all
+42 historical targets absent and the original project healthy. Preserve
+`vault-logging-first.log`, its original controller/hash and the audit. The next
+isolated attempt retains the setup assertion and adds the exact safe assertion
+reason to failure evidence. A later pass alone will not establish this failure's
+cause; keep it distinct from product secret-boundary results.
+
 ## D157: WASM package embeds an engine behind current security fixes
 
 Found 2026-10-18 during the new decoder dependency review. The registry's latest
@@ -108,7 +124,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D174.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D184.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

@@ -2,8 +2,8 @@
 
 Status: the hosted image database, Storage, shared operations and concrete
 HTTP/Edge boundary are implemented and verified through the complete local gate
-and isolated hosted services. Service-owned Vault secrets remain in progress
-under phase 02.4. Native storage/keychain adaptation belongs to phase 03. D157
+and isolated hosted services. The hosted personal Vault boundary also passes
+the complete local gate and isolated hosted proof under phase 02.4. Native storage/keychain adaptation belongs to phase 03. D157
 remains open before production image exposure. No complete product acceptance
 is claimed.
 
@@ -165,10 +165,64 @@ license notices. The actual hosted controller deploys these built artifacts and
 checks confirmation/replay, strict requests, session sign-out, revoked access,
 real signed/pin expiry and cleanup. See [executed evidence](../plans/migration/evidence/02.4-files-secrets.md).
 
-## Remaining secret work
+## Personal provider credentials
 
-Secret use must remain service-owned, bound to the acting user's current
-personal authority, and unavailable through raw Vault functions or browser
-responses. Native secrets use the OS keychain. Setup and dispatcher secrets do
-not enter migrations, tracked fixtures, logs or backups. No secret protocol is
-implemented by the image routines.
+Migration `0037` defines a hosted-only personal boundary. A binding contains the
+current person's ID, one supported provider (`openai`, `anthropic` or `gemini`),
+a private Vault reference and an update instant. Status returns only provider,
+configured state and that instant. Budget ownership and instance administration
+never select another person's credential. Local keychain adaptation belongs to
+phase 03; provider feature transport and client settings belong to phase 08.
+
+An authenticated, active instance member can request a one-minute authorization
+for exactly one provider and operation: store, remove or use. Ownership and the
+live Auth session come from validated request identity. Callers cannot supply an
+actor, session or Vault reference. Only the service role can consume this opaque
+one-use authorization. Consumption checks the current identity, membership,
+session and expiry under the shared identity lock, in the same transaction as
+secret access. Concurrent revocation and duplicate consumption serialize. A
+failed transaction preserves its authorization; a successful commit consumes it.
+An expired or revoked authorization never grants access. Trusted feature services
+mint each authorization using the current caller's forwarded user session, then
+consume it internally. They must not accept an arbitrary caller-supplied
+authorization as a substitute for binding the feature request to its caller.
+
+Store accepts an exact printable ASCII value of 1–8192 bytes. Values are not
+trimmed or normalized. Creation passes only a fixed nonsecret placeholder to the
+installed creation helper, then passes the credential to the reviewed encrypted
+update helper in the same transaction. Rotation keeps the existing Vault identity.
+Removal deletes only the authorized binding and Vault row; deleting a person
+cascades that person's bindings. No credential enters mutation receipts, scope
+changes or public status responses. Raw Vault schema, relation and routine
+access is denied to anonymous and authenticated clients. The managed service
+role retains its trusted backend access to Vault; its credential must never be
+exposed to a client. Application secret operations use only the actor-bound
+wrappers. These wrappers constrain ordinary application behavior, not a
+compromised service credential with direct Vault and Auth administration rights.
+
+Every credential-bearing service transport must first call the service readiness
+RPC, before transmitting the value. Readiness requires zero error-parameter
+logging and disabled ordinary, duration, sample, transaction, audit and automatic
+explain logging that could record parameters. The transaction checks that profile
+again. No privileged parameter-setting authority is assumed. A failing readiness
+check disables the operation. Migration configuration sets automatic-plan
+logging off for both the service role and the REST login role. The login setting
+applies only to new connections. Automated installation must refresh the complete
+REST connection pool before enabling credentials, then verify actual service
+readiness. The migration itself does not terminate connections. The hosted test
+refresh is separately guarded by exact project ownership and an empty migrated
+application. A role-setting acknowledgment alone is insufficient. This contract does not defend against an operator
+who can change database logging or directly decrypt Vault contents. Such changes
+require renewed operational validation.
+
+A credential lookup returns plaintext only to trusted service code for one
+explicitly authorized operation. It must never become a browser read endpoint or
+persistent client cache. Feature operations must also enforce their own resource
+permissions before outbound work. No budget-owner fallback, arbitrary destination
+or automatic retry of an uncertain secret write is permitted. Provider requests,
+client settings and native keychain use remain unimplemented here. Setup and
+dispatcher credentials stay in trusted runtime configuration and never enter
+migrations, fixtures, application responses, logs or backups.
+
+The complete local foundation gate and actual hosted Vault/log validation pass in [the evidence](../plans/migration/evidence/02.4-files-secrets.md).
+No secret protocol is implemented by the image routines.

@@ -217,6 +217,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0036_hosted_file_reconciliation.sql",
       "sha256": "82a56e13a3319d39f3da09d93e1a0335136e51256614c4b0cfdd8db5a693e5e6"
+    },
+    {
+      "id": "0037_hosted_personal_secrets",
+      "scope": "hosted",
+      "file": "supabase/migrations/0037_hosted_personal_secrets.sql",
+      "sha256": "bc8a5010de0cb572be265e67cba4f9787c5a608a453c7b371e6ba225fd86c5d3"
     }
   ]
 }

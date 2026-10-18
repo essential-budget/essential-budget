@@ -6,6 +6,41 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified personal Vault continuation after `e45a227`:** migration `0037`
+implements hosted personal provider bindings, actor/session-bound one-use
+operations, fixed-placeholder creation followed by encrypted update, transactional
+rotation/removal, private status and strict logging readiness. The complete local
+foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration,
+13 component and 12 browser cases. All 48 pure files meet per-file 100% across
+four metrics (1256/799/338/1144); native coverage, thirteen foundation, seventeen
+hygiene/license and five-task cache controls pass. Frontend `0.0.41` is retained.
+
+The ninth actual hosted proof passes reviewed Vault helper/deployed-source
+conformance, actual ciphertext/decryption binding checks, owner/provider isolation,
+replay/expiry/revocation, rollback, selective removal and user cascade. Its 97
+observed log records include both controls and no synthetic credential match.
+All 60 historical targets are independently absent at 04:34:09 UTC; the original
+project remains healthy. No local disposable fixture or hosted controller remains.
+The final 418-input digest is
+`61c215c97997918702fe64076658361d96ed60a702e36ec55991f0e686864926`;
+only the automatic frontend bump differs from the hosted snapshot.
+
+D174 and D176–D183 are resolved for their recorded scopes with original findings
+preserved. Direct managed intermediate-row/WAL observation and corruption
+injection remain unavailable, not counted as passing. Managed service keys retain
+trusted raw Vault/Auth rights. Automated installation must refresh the REST pool
+after login-role configuration and verify actual service readiness before enabling
+credentials. Native secrets/provider consumers retain phases 03/08. D175 remains
+unexplained, and D157 remains open before production image exposure.
+
+Final formatting, privacy/artifact checks and all 179 relative link targets in ten
+changed documents pass. Continue the remaining service consumers in their owning
+phases, D157 and 02.5 without milestone stops. No complete phase or product acceptance is claimed.
+Long observations remain deferred. Private receipts are in
+`.local/database-baseline/personal-secrets-full-gate.log` and the hosted-run ledger;
+[02.4 evidence](evidence/02.4-files-secrets.md) preserves all failed attempts and
+supported versus unavailable proof boundaries.
+
 **Verified HTTP/Edge continuation after `5b9ee17`:** the actual hosted image
 handlers, bounded modern-key transport, current Auth validation, signed delivery
 and service cleanup pass the complete local gate and corrected hosted replay.

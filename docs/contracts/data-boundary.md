@@ -296,3 +296,22 @@ palette rank. Explicit null description remains cleared. Due/pay dates use the
 calendar boundary; paid date is the explicit choice, nullable for skipped
 history. The retired tracking flag remains `false` for newly created history.
 It is not derived from independent progress or period preferences.
+
+## Personal secret wire boundary
+
+`packages/core/src/personal-secrets.ts` defines a provider request, consistent
+status (`provider`, `configured`, nullable millisecond `updatedAt`), authorization
+request (`provider`, `operation`) and authorization receipt (`authorizationId`,
+`provider`, `operation`, millisecond `expiresAt`). Store consumes only an
+`authorizationId` and an exact printable ASCII value of 1–8192 bytes. Use/remove
+consume only the authorization ID. Unknown keys, actor/session selectors and raw
+Vault references are rejected. Types are inferred from these strict schemas.
+
+Status never returns a key or Vault reference. Decrypted lookup is service-only;
+it is not a browser response contract or a client persistence interface. A
+successful transaction consumes the short-lived authorization once; an uncertain
+transport outcome must not automatically mint a replacement authorization or
+repeat a write. Provider consumers and translated feature errors retain their
+phase 08/02.5 owners. The [file and secret contract](files-and-secrets.md) records
+the trusted-service model, logging prerequisite, one-transaction identity checks
+and exact limits of the executed local/hosted evidence.

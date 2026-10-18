@@ -1,6 +1,26 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 319 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 324 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Personal Vault boundary in 02.4
+
+`packages/core/src/personal-secrets.ts` owns strict provider, status, one-use
+authorization and opaque-value schemas with inferred types. It is pure; all
+48 pure TypeScript files meet per-file 100% across four metrics in the current
+coverage run (1256/799/338/1144). SQL `0037` is an effect with real disposable
+PostgreSQL coverage, including both isolation levels and hostile grant controls.
+The managed-schema facade explicitly performs no encryption. The separate
+`hosted-personal-secrets.py` fixture verifies actual reviewed Vault helpers,
+deployed wrapper source, ciphertext/decryption at the binding step, current
+ownership/session checks, rollback and observed logs on an isolated free project.
+
+The focused secret suite has 60 passing cases. Types, lint, source/privacy and
+license checks pass. Actual hosted behavior and independent cleanup pass, with
+97 observed log records containing both controls and no synthetic credential
+matches. Native secrets, feature-facing provider consumers and automatic rollout
+integration retain their phase owners. No dependency or product UI is added.
+The complete foundation gate passes 394 unit, 567 database (421.67 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See
+[02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md).
 
 ## Hosted file services in 02.4
 

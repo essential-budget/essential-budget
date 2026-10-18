@@ -23,3 +23,4 @@ export * from "./images.js";
 export * from "./files.js";
 export * from "./file-access.js";
 export * from "./file-service.js";
+export * from "./personal-secrets.js";

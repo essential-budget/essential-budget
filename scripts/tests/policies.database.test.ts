@@ -31,6 +31,7 @@ const matrix = z
       z.strictObject({
         name: resourceName,
         resourcePolicy: z.string().min(1),
+        presentIn: z.array(mode),
         directRead: z.array(principalName),
         directWrite: z.array(principalName),
       }),
@@ -112,7 +113,12 @@ describe("complete installed-resource privilege matrix", () => {
         FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE n.nspname IN ('public','eb_private') AND c.relkind IN ('r','p','v','m')`),
         ),
-      ).toEqual(matrix.tables.map((t) => t.name).sort());
+      ).toEqual(
+        matrix.tables
+          .filter((t) => t.presentIn.includes(runtime))
+          .map((t) => t.name)
+          .sort(),
+      );
       expect(
         JSON.parse(
           await database.sql(`SELECT jsonb_agg(n.nspname || '.' || p.proname ORDER BY n.nspname, p.proname)
@@ -155,6 +161,7 @@ describe("complete installed-resource privilege matrix", () => {
         );
       expect(rows).toEqual(
         matrix.tables
+          .filter((t) => t.presentIn.includes(principal.mode))
           .map((t) => ({
             name: t.name,
             read: t.directRead.includes(principal.name),
@@ -192,7 +199,14 @@ describe("complete installed-resource privilege matrix", () => {
             });
       await database.sql(`BEGIN; SET LOCAL ROLE ${principal.databaseRole};
       SELECT set_config('request.jwt.claims', '${claims}', true);
-      ${matrix.tables.map((table) => deny(`PERFORM 1 FROM ${table.name} LIMIT 0`) + deny(`DELETE FROM ${table.name} WHERE false`)).join("\n")}
+      ${matrix.tables
+        .filter((t) => t.presentIn.includes(principal.mode))
+        .map(
+          (table) =>
+            deny(`PERFORM 1 FROM ${table.name} LIMIT 0`) +
+            deny(`DELETE FROM ${table.name} WHERE false`),
+        )
+        .join("\n")}
       ${deny("CREATE TABLE public.synthetic_injection (id integer)")}
       ${deny("CREATE TABLE extensions.synthetic_injection (id integer)")}
       ${deny("CREATE SCHEMA synthetic_injection")}

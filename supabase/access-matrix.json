@@ -53,425 +53,510 @@
       "name": "eb_private.installation",
       "resourcePolicy": "instance-administration",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "eb_private.schema_migrations",
       "resourcePolicy": "instance-administration",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.users",
       "resourcePolicy": "personal-identity",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.instance_members",
       "resourcePolicy": "instance-administration",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.user_settings",
       "resourcePolicy": "personal-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.currencies",
       "resourcePolicy": "reference-catalog",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.budgets",
       "resourcePolicy": "budget-or-invitation-authority",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.budget_access",
       "resourcePolicy": "budget-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.user_budget_sort",
       "resourcePolicy": "personal-budget-membership",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.invitations",
       "resourcePolicy": "invitation-authority",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.access_audit",
       "resourcePolicy": "budget-owner-or-instance-administration-by-action",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.accounts",
       "resourcePolicy": "budget-or-invitation-authority",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.categories",
       "resourcePolicy": "budget-or-invitation-authority",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.flows",
       "resourcePolicy": "budget-or-invitation-authority",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.schedules",
       "resourcePolicy": "budget-or-invitation-authority",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.occurrence_changes",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.history",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.schedule_positions",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.transactions",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.source_identities",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.file_objects",
       "resourcePolicy": "historical-file-or-recovery-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.upload_staging",
       "resourcePolicy": "historical-file-or-recovery-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.pending_object_deletions",
       "resourcePolicy": "historical-file-or-recovery-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.backup_generations",
       "resourcePolicy": "historical-file-or-recovery-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.backup_current",
       "resourcePolicy": "historical-file-or-recovery-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.object_pins",
       "resourcePolicy": "historical-file-or-recovery-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.user_themes",
       "resourcePolicy": "personal-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.icon_sets",
       "resourcePolicy": "personal-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.icon_set_items",
       "resourcePolicy": "personal-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.user_icon_overrides",
       "resourcePolicy": "personal-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.asset_revisions",
       "resourcePolicy": "personal-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.bank_connections",
       "resourcePolicy": "budget-and-acting-secret-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.bank_accounts",
       "resourcePolicy": "budget-and-acting-secret-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.import_batches",
       "resourcePolicy": "budget-and-acting-secret-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.bank_transactions",
       "resourcePolicy": "budget-and-acting-secret-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.bank_sync_checkpoints",
       "resourcePolicy": "budget-and-acting-secret-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.product_records",
       "resourcePolicy": "personal-or-budget-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.product_pairings",
       "resourcePolicy": "personal-or-budget-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.product_names",
       "resourcePolicy": "personal-or-budget-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.package_reads",
       "resourcePolicy": "personal-or-budget-owner",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipt_batches",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipts",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipt_images",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipt_lines",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipt_postings",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipt_posting_lines",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipt_match_dismissals",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.merchant_aliases",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.product_mappings",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipt_sync_rules",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.receipt_sync_proposals",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.shopping_lists",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.shopping_items",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.recipes",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.recipe_ingredients",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.recipe_images",
       "resourcePolicy": "budget",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.scope_revisions",
       "resourcePolicy": "historical-scope-and-acting-identity",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.mutation_receipts",
       "resourcePolicy": "historical-scope-and-acting-identity",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.scope_changes",
       "resourcePolicy": "historical-scope-and-acting-identity",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.change_delivery",
       "resourcePolicy": "historical-scope-and-acting-identity",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.jobs",
       "resourcePolicy": "historical-scope-and-acting-identity",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.job_attempts",
       "resourcePolicy": "historical-scope-and-acting-identity",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.job_schedules",
       "resourcePolicy": "historical-scope-and-acting-identity",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.notification_preferences",
       "resourcePolicy": "personal-recipient",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.notification_kind_preferences",
       "resourcePolicy": "personal-recipient",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.notifications",
       "resourcePolicy": "personal-recipient",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.notification_dedup",
       "resourcePolicy": "personal-recipient",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.push_subscriptions",
       "resourcePolicy": "personal-recipient",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "public.notification_deliveries",
       "resourcePolicy": "personal-recipient",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "eb_private.identity_state",
       "resourcePolicy": "privileged-provisioning-and-serialized-owner-guards",
       "directRead": [],
-      "directWrite": []
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     },
     {
       "name": "eb_private.budget_guards",
       "resourcePolicy": "budget-internal-serialization",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.personal_secret_bindings",
+      "presentIn": ["hosted"],
+      "resourcePolicy": "personal-owner-and-live-session",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.personal_secret_authorizations",
+      "presentIn": ["hosted"],
+      "resourcePolicy": "personal-owner-and-live-session",
       "directRead": [],
       "directWrite": []
     }
@@ -1035,6 +1120,80 @@
     },
     {
       "name": "public.fn_image_cleanup_reconcile",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_secret_provider",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_secret_logging_safe",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_secret_service_ready",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_personal_secret_status",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_personal_secret_status",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_personal_secret_authorize",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_take_secret_authorization",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_personal_secret_store",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_personal_secret_use",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_remove_bound_secret",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_personal_secret_remove",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_personal_secret_prune",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
     }

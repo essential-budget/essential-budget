@@ -27,6 +27,20 @@ export type Database = {
         singleton: boolean;
         mode: string;
       };
+      personal_secret_authorizations: {
+        id: string;
+        actor_id: string;
+        session_id: string;
+        provider: string;
+        operation: string;
+        expires_at: string;
+      };
+      personal_secret_bindings: {
+        owner_user_id: string;
+        provider: string;
+        vault_id: string;
+        updated_at: string;
+      };
       schema_migrations: {
         id: string;
         ordinal: number;
@@ -287,6 +301,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_personal_secret_status: {
+        Args: {
+          actor: string | null;
+          selected_provider: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_record_budget_change: {
         Args: {
           target_budget_id: string | null;
@@ -357,6 +378,23 @@ export type Database = {
       fn_schedule_timing_input: {
         Args: {
           input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_secret_logging_safe: {
+        Args: Record<string, never>;
+        Returns: boolean | null;
+      };
+      fn_secret_provider: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: string | null;
+      };
+      fn_take_secret_authorization: {
+        Args: {
+          input: DatabaseJson | null;
+          action: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -1409,6 +1447,40 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_personal_secret_authorize: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_secret_prune: {
+        Args: Record<string, never>;
+        Returns: number | null;
+      };
+      fn_personal_secret_remove: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_secret_status: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_secret_store: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_secret_use: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: string | null;
+      };
       fn_provision_first_owner: {
         Args: {
           target_user_id: string | null;
@@ -1420,6 +1492,10 @@ export type Database = {
           request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_secret_service_ready: {
+        Args: Record<string, never>;
+        Returns: boolean | null;
       };
       fn_session_bootstrap: {
         Args: Record<string, never>;

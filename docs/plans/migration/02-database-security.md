@@ -74,7 +74,12 @@ cases, with all 44 pure files at per-file 100%. Concrete HTTP/Edge transport now
 files meet per-file 100%. Actual deployed handlers pass confirmation, signing,
 cleanup and signed-out session classification, with all 40 historical targets
 independently absent. D170–D173 are resolved for their recorded scopes.
-Service-owned secrets and D157 remain required. See the
+Personal Vault migration `0037` now passes focused PostgreSQL and actual hosted
+ownership, ciphertext, rollback, revocation and observed-log checks. Its complete
+local gate passes 394 unit, 567 database, 77 integration, 13 component and 12
+browser cases, with all 48 pure files at per-file 100% across four metrics. Its managed trusted-service
+model and required REST pool refresh are explicit; native/provider consumers
+retain phases 03/08. D157 and 02.5 remain required. See the
 [file contract](../../contracts/files-and-secrets.md) and
 [02.4 evidence](evidence/02.4-files-secrets.md).
 

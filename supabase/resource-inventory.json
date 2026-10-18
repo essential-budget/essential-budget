@@ -172,6 +172,13 @@
       "scopeRule": "budget-internal-serialization",
       "test": "scripts/tests/category-invariants.database.test.ts",
       "tables": ["budget_guards"]
+    },
+    {
+      "family": "personal-provider-secrets",
+      "schema": "eb_private",
+      "scopeRule": "personal-owner-and-live-session",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "tables": ["personal_secret_bindings", "personal_secret_authorizations"]
     }
   ],
   "functions": [
@@ -623,6 +630,66 @@
     {
       "name": "public.fn_image_cleanup_reconcile",
       "test": "scripts/tests/image-lifecycle.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_secret_provider",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_secret_logging_safe",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_secret_service_ready",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_personal_secret_status",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_personal_secret_status",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_personal_secret_authorize",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_take_secret_authorization",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_personal_secret_store",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_personal_secret_use",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_remove_bound_secret",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_personal_secret_remove",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_personal_secret_prune",
+      "test": "scripts/tests/personal-secrets.database.test.ts",
       "hostedExecute": ["service_role"]
     }
   ]
