@@ -92,6 +92,13 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [authenticated Unix connection prerequisite](evidence/03.3-authenticated-connection.md)
+adds native environment isolation, required SCRAM/peer authentication and fixed
+readiness with cleanup. All four native target replays and both macOS
+architectures’ debug/release package checks pass for their explicit scopes;
+no acceptance row changes to Passed. Durable initialization, secret storage,
+recovery enrollment and the outstanding platform requirements remain pending.
+
 The [Unix storage prerequisite](evidence/03.3-storage-locks.md) adds verified
 private-entry/ancestor/ACL policy, persistent process locking and explicit release.
 The complete macOS native gate and both glibc 2.34 Linux storage replays pass;

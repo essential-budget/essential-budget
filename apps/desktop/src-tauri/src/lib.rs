@@ -1,5 +1,9 @@
 pub mod database_resources;
 #[cfg(unix)]
+pub mod local_environment;
+#[cfg(unix)]
+pub mod local_libpq;
+#[cfg(unix)]
 pub mod local_storage;
 
 #[cfg(feature = "bundled-database")]

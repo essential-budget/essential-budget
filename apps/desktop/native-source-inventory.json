@@ -9,6 +9,8 @@
     "src/resources.rs": "pure",
     "src/resources.tests.rs": "unit-test",
     "src/storage.rs": "pure",
-    "src/storage.tests.rs": "unit-test"
+    "src/storage.tests.rs": "unit-test",
+    "src/local_connection.rs": "pure",
+    "src/local_connection.tests.rs": "unit-test"
   }
 }

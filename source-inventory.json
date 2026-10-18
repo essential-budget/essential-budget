@@ -1634,5 +1634,33 @@
   "scripts/check-local-storage.py": {
     "kind": "test",
     "reason": "Actual native child-process lock contention, concurrent creation, crash release and guaranteed owned-fixture cleanup."
+  },
+  "apps/desktop/src-tauri/native/src/local_connection.rs": {
+    "kind": "native-pure",
+    "reason": "Pure PostgreSQL connection environment policy measured by native unit coverage."
+  },
+  "apps/desktop/src-tauri/native/src/local_connection.tests.rs": {
+    "kind": "test",
+    "reason": "Independent environment-name and byte-boundary native policy cases."
+  },
+  "apps/desktop/src-tauri/src/local_environment.rs": {
+    "kind": "effect",
+    "reason": "Process-entry environment isolation and actual connection-time environment verification."
+  },
+  "apps/desktop/src-tauri/probes/local-connection.rs": {
+    "kind": "fixture",
+    "reason": "Standalone native process fixture for local environment and authenticated connection scenarios."
+  },
+  "scripts/check-local-connection.py": {
+    "kind": "test",
+    "reason": "Actual process-entry replacement, environment isolation, credential non-disclosure and post-startup invalidation scenarios."
+  },
+  "apps/desktop/src-tauri/src/local_libpq.rs": {
+    "kind": "effect",
+    "reason": "Verified native libpq loading, SCRAM and peer-authenticated Unix connections, bounded readiness reads and RAII cleanup."
+  },
+  "scripts/check-local-database.py": {
+    "kind": "test",
+    "reason": "Opt-in verified bundled PostgreSQL and synthetic peer authentication, parameterization, timeout, diagnostic privacy and owned-process cleanup checks."
   }
 }

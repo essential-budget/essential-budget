@@ -88,7 +88,19 @@ fn create_app<R: tauri::Runtime>(
 }
 
 fn main() {
-    create_app(tauri::Builder::default())
+    #[cfg(all(feature = "bundled-database", unix))]
+    let environment =
+        match essential_budget_desktop::local_environment::LocalEnvironment::at_process_entry() {
+            Ok(environment) => environment,
+            Err(message) => {
+                eprintln!("{message}");
+                std::process::exit(1);
+            }
+        };
+    let builder = tauri::Builder::default();
+    #[cfg(all(feature = "bundled-database", unix))]
+    let builder = builder.manage(environment);
+    create_app(builder)
         .expect("Desktop runtime failed")
         .run(|_, _| {});
 }

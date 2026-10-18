@@ -95,22 +95,26 @@ class StorageProcessTests(unittest.TestCase):
 
     def test_concurrent_first_launches_elect_exactly_one_lock_owner(self):
         from contextlib import ExitStack
-        with tempfile.TemporaryDirectory(prefix="essential-budget-storage-race-") as directory:
-            root = Path(directory).resolve() / "budget"
-            with ExitStack() as stack:
-                children = [stack.enter_context(holder(self.binary, root)) for _ in range(8)]
-                acquired = [child for child in children if response(child) == b"locked\n"]
-                self.assertEqual(len(acquired), 1)
-                for child in children:
-                    if child in acquired:
-                        child.communicate(b"q", timeout=10)
-                        self.assertEqual(child.returncode, 0)
-                    else:
-                        output, error = child.communicate(timeout=10)
-                        self.assertEqual(child.returncode, 1)
-                        self.assertEqual(output, b"")
-                        self.assertEqual(error, b"Local storage already in use\n")
-                self.assertEqual(sorted(path.name for path in root.iterdir()), ["supervisor.lock"])
+        # Exercise enough simultaneous creations to retain the observed macOS
+        # first-create race. This repeats the test, never the production operation.
+        for attempt in range(32):
+            with self.subTest(attempt=attempt):
+                with tempfile.TemporaryDirectory(prefix="essential-budget-storage-race-") as directory:
+                    root = Path(directory).resolve() / "budget"
+                    with ExitStack() as stack:
+                        children = [stack.enter_context(holder(self.binary, root)) for _ in range(8)]
+                        acquired = [child for child in children if response(child) == b"locked\n"]
+                        self.assertEqual(len(acquired), 1)
+                        for child in children:
+                            if child in acquired:
+                                child.communicate(b"q", timeout=10)
+                                self.assertEqual(child.returncode, 0)
+                            else:
+                                output, error = child.communicate(timeout=10)
+                                self.assertEqual(child.returncode, 1)
+                                self.assertEqual(output, b"")
+                                self.assertEqual(error, b"Local storage already in use\n")
+                        self.assertEqual(sorted(path.name for path in root.iterdir()), ["supervisor.lock"])
 
     def test_error_unwind_releases_the_held_lock(self):
         with tempfile.TemporaryDirectory(prefix="essential-budget-storage-error-") as directory:

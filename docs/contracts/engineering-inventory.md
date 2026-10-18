@@ -870,3 +870,16 @@ lockfile changes. Full native checks and both glibc 2.34 Linux storage replays p
 D220–D223 preserve their initial findings and scoped corrections. The boundary
 is not yet consumed by the app; Windows ACLs and authenticated durable database
 initialization remain pending. See [storage evidence](../plans/migration/evidence/03.3-storage-locks.md).
+
+## Phase 03.3 authenticated Unix connection boundary
+
+`native/src/local_connection.rs` owns environment-name and socket-path policy:
+29 complete native cases, with the new file measured at 13/8/3/9 LLVM
+regions/branches/functions/lines, all 100%. `local_environment.rs` owns process
+replacement and verification; `local_libpq.rs` owns verified library loading,
+required SCRAM/OS peer checks and fixed asynchronous readiness. The storage lease
+now exposes an immutable path accessor and creates its persistent lock exclusively
+before opening an existing entry. No dependency version or lockfile changes.
+Opt-in native fixtures cover actual PostgreSQL and controlled authentication
+peers; the [connection evidence](../plans/migration/evidence/03.3-authenticated-connection.md)
+preserves failed attempts and outstanding integration work.

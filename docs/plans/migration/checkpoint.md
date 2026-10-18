@@ -6,6 +6,54 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 authenticated connection prerequisite after `e073953`:** branch
+`feature/native-local-connection` adds early Unix environment isolation, verified
+bundled libpq ownership, required SCRAM/OS peer authentication and bounded fixed
+readiness with private diagnostics. Both macOS and both Linux architectures pass
+eleven actual database/controlled-peer cases. x64 uses local translation/emulation.
+No complete supervisor or phase acceptance is claimed.
+
+All 29 native policy cases and all six pure Rust files pass per-file 100% LLVM
+regions/branches/functions/lines with both owners' rejection controls. Connection
+policy measures 13/8/3/9. The final macOS native gate passes fourteen filesystem,
+thirteen command/network, TLS refusal, four resource, four storage-process and
+four environment-process cases. Each final 49-file Linux snapshot passes seven
+filesystem, four storage-process, four environment-process and eleven database
+cases, 29 policy cases and standalone Clippy; all 28 registry tuples are preserved.
+All six exact historical Linux labels and owned database/socket fixtures are absent.
+
+D224–D229 preserve failed setup, invalid downgrade evidence, build ordering,
+concurrent lock creation and a truncated invocation argument. Corrected SCRAM
+negative control fails all three downgrade assertions. The reproduced macOS
+creation race is corrected by exclusive creation, with 100 eight-process
+repetitions passing and a failing isolated old-path control. The permanent
+concurrency case repeats 32 times. No test expectation or permission gate is weakened.
+Next permanent defect ID D230.
+
+The 21-task static prerequisite passes uncached. All four macOS debug/release
+packages pass integrity, trust, privacy and signature checks; default ARM resources
+are restored. Final 21-task static replay passes uncached, as do formatting, classification
+(416 sources), privacy (594 sources and 59 artifacts, one unchanged exception),
+license inventory (1,267 entries), 190 relative links and diff review.
+Final 519-input digest:
+`1c51e292f2d644ebb5abd7d7232280eb53b7e91fb58a3847e101aa5e0f10d0ae`. Frontend `0.0.51` is unchanged. No complete foundation
+aggregate rerun is claimed for this native-only increment. See
+[connection evidence](evidence/03.3-authenticated-connection.md) and private
+`local-client-final-*.log`, `connection-linux-*-pointer.json`,
+`local-client-auth-final-negative.json`, `storage-exclusive-negative.json` and
+`local-client-cleanup-review.json`.
+
+**Next: record this verified prerequisite, then
+continue durable initialization without a milestone stop.** The app holds the
+environment token but does not yet initialize or connect a persistent database.
+Continue OS credential storage, short private socket allocation, the shared
+baseline generator, authenticated ownership/adoption and supported shutdown.
+Existing-data upgrades require a fresh verified backup. Financial entry remains
+recovery-required until phase 05 independent enrollment. Windows redistribution/
+ACLs and D216 full Linux GUI work remain pending.
+
+## Prior verified checkpoints
+
 **03.3 Unix storage prerequisite after `93d860b`:** branch
 `feature/native-durable-storage` adds measured private-entry/ancestor/ACL policy,
 descriptor-relative creation and persistent cross-process locking. The final
@@ -41,15 +89,12 @@ See [storage evidence](evidence/03.3-storage-locks.md) and private
 `storage-ancestor-negative-control.log`, `storage-linux-*-run.log`,
 `storage-current-inputs.json` and `storage-cleanup-review.json`.
 
-**Next: record the verified storage prerequisite, then continue
-authenticated initialization without a milestone stop.** The application does
+**Recorded as `e073953`:** continue authenticated initialization. The application does
 not yet consume the lease. Windows ACLs, keychain credentials, authenticated
 server ownership, baseline initialization, safe adoption/shutdown and packaged
 durability remain required. Keep financial writes recovery-required until phase
 05 independent enrollment and existing-data upgrades blocked without a fresh
 verified backup. D216 and Windows redistribution blockers remain unchanged.
-
-## Prior verified checkpoints
 
 **03.2 target continuation after verified commit `44a9510`:** branch
 `feature/native-resource-targets` adds explicit compiler/package targets, standalone
@@ -895,24 +940,21 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Record the verified Unix storage
-   prerequisite on its conventional branch. Continue immediately into authenticated
-   initialization; do not stop at the commit.
-2. Continue 03.3 by consuming the verified storage lease in durable fresh initialization,
-   authenticated connection ownership and safe adoption/shutdown. Reuse the
-   measured shared migration generator and fixed SQL RPCs; do not duplicate
-   financial rules or accept arbitrary SQL, paths or actor identifiers through IPC.
-3. Keep existing-data upgrades blocked until a fresh verified backup is available.
-   Keep local financial entry recovery-required until phase 05 enrollment.
-4. Preserve D216's full Linux GUI environment and Windows source/runtime
-   redistribution blockers. Resource-only and translated execution results do
-   not establish those outstanding target requirements or packaged UI lifecycle.
-5. Test each new effect with owned disposable resources, finish its coverage and
-   review, and continue across verified increments. Do not restart ten-day
-   observations, use production data, push or publish.
+1. Record the verified authenticated-connection local increment. Continue immediately; do not stop at the commit.
+2. Consume the storage and connection boundaries in fresh durable initialization:
+   OS credential storage, a short private socket location, the existing measured
+   migration generator and fixed SQL RPCs. No arbitrary SQL, path or actor IPC.
+3. Implement authenticated adoption and supported shutdown, with recovery progress
+   and existing-data upgrades blocked without a fresh verified backup. Preserve
+   financial recovery-required until phase 05 independent enrollment.
+4. Retain Windows redistribution/ACL and D216 full Linux GUI blockers. Resource
+   and standalone proofs do not establish packaged UI lifecycle or minimum-OS
+   hardware acceptance.
+5. Finish each increment's tests, coverage, review and evidence, then continue.
+   Do not restart ten-day observations, use production data, push or publish.
 
 Private receipts/logs remain in `.local/database-baseline/`; no hosted resource
-or controller is held. Local default tests must not load the hosted handoff.
+or controller is held. Default tests must not load the hosted handoff.
 
 ## Observation follow-up after migration implementation
 

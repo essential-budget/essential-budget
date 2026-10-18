@@ -61,6 +61,13 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [authenticated connection prerequisite](evidence/03.3-authenticated-connection.md)
+adds early Unix environment isolation, verified bundled libpq ownership, required
+SCRAM and OS peer checks, bounded fixed readiness and private failure handling.
+All four native targets pass eleven actual database/controlled-peer cases; both
+macOS architectures pass debug/release package checks. It does not yet provide
+the application supervisor or keychain initialization.
+
 The [Unix storage boundary](evidence/03.3-storage-locks.md) passes actual macOS
 and both Linux filesystem/process checks and per-file native coverage. It verifies
 private paths, ACLs, canonical ancestors and persistent cross-process locks.

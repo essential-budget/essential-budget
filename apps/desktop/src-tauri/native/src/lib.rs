@@ -1,4 +1,5 @@
 mod hosted_http;
+mod local_connection;
 mod protocol;
 mod resources;
 mod storage;
@@ -6,6 +7,7 @@ pub use hosted_http::{
     hosted_reply, hosted_request, http_body_length, http_response_metadata,
     http_response_needs_body, HostedRequest, MAX_HTTP_BODY_BYTES,
 };
+pub use local_connection::{local_socket_path, postgres_environment_name};
 pub use protocol::{
     decode_request, denied_reply, invalid_request_reply, next_native_slot_count, retryable_failure,
     runtime_unavailable_response, unavailable_reply, DataRequest, NativeCaller,

@@ -1,5 +1,74 @@
 # Resolved defects
 
+## D229: final runtime invocation truncates its trusted manifest argument
+
+Found 2026-10-18 in the final ARM replay invocation. The supplied SHA-256 argument
+is truncated; resource setup correctly refuses the mismatch before initializing
+or running any case. Preserve `local-client-short-anchor-refusal.log`. Replay
+with the previously verified complete anchor; no trust check or resource changes
+are needed.
+
+Resolution: The final ARM replay with the unchanged complete trusted anchor passes all eleven cases and cleanup. The invalid-argument attempt remains an observed refusal, never a runtime pass.
+
+## D228: concurrent storage launch reports invalid storage instead of contention
+
+Found 2026-10-18 in the correctly sequenced native gate. The eight-process
+first-launch fixture elects its winner, but one loser returns `Invalid local
+storage` instead of the expected contention error. The other three process
+cases pass; the gate fails and the following environment cases do not run.
+Preserve `local-client-sequential-native.log`. The initial diagnostic does not
+identify the failing filesystem operation. Reproduce with a narrowly instrumented
+isolated source copy before changing acquisition or weakening the assertion.
+
+Resolution: An isolated instrumented copy reproduces openat ENOENT at nonexclusive lock-file creation on its first attempt. Exclusive creation followed by opening an existing inode passes 100 eight-process repetitions and the complete native gate. The permanent case repeats 32 times, and both Linux target replays pass. Restoring nonexclusive creation in an isolated copy fails the regression. No error retry, relaxed permission check or broader kernel-cause claim was added.
+
+## D227: native resource embedding overlaps a frontend output rebuild
+
+Found 2026-10-18 when a complete native gate runs concurrently with the static
+build graph. The frontend replaces its owned output while native embedding
+reads the previous asset inventory, causing 26 missing-file compiler errors.
+Preserve `local-client-reviewed-native.log`. The independent 21-task static graph
+passes. Run dependent native and package consumers after frontend builds finish;
+no source correction or relaxed assertion is justified by this orchestration error.
+
+Resolution: The correctly ordered final native gate passes after frontend output is stable. The 21-task static graph also passes. Future embedding/package consumers must follow frontend builds; the failed concurrent run remains preserved.
+
+## D226: malformed pre-authentication notice masks authentication downgrade tests
+
+Found 2026-10-18 by removing `require_auth` in an isolated source copy. All
+three downgrade assertions still pass, so the initial native and both Linux
+results do not prove required authentication. Pinned libpq source rejects the
+fixture's early NOTICE before it reads the following authentication challenge.
+Preserve `local-client-auth-negative.log` and its failed controller assertion.
+Send valid challenges directly and test notice privacy after real authentication;
+repeat the negative control and all affected target replays. Do not count the
+original downgrade results as security evidence.
+
+Resolution: Valid challenges now reach the authentication boundary. All four native target replays pass eleven cases, including separate authenticated notice privacy. Removing required SCRAM in an isolated copy fails all three downgrade subtests; the original source remains unchanged and owned fixtures are removed. The first corrected control detected only the first downgrade because its assertion was outside the subtest; the final control records all three without exposing synthetic passwords.
+
+## D225: connection fixture assumes an unbundled readiness tool and races cleanup
+
+Found 2026-10-18 in the corrected replay. The minimal approved resource inventory
+excludes `pg_isready`, but setup invokes it immediately after spawning PostgreSQL.
+Cleanup then reads a PID file before startup creates it. Zero runtime cases run;
+both failures remain in `local-client-corrected-runtime.log`. Independent process
+inspection finds no owned server remaining. Replace readiness with the actual
+native authenticated client, retain positive fixture ownership, handle the
+known child before its PID file exists, and remove temporary storage only after
+verified shutdown. No production tool is added to satisfy the fixture.
+
+Resolution: Readiness now uses the real authenticated native client. Cleanup checks the owned child even when startup has not created its PID file and only removes storage after shutdown verification. Corrected macOS and Linux replays pass with independently absent owned resources; the failed startup remains recorded.
+
+## D224: authenticated connection fixture uses an unsupported file-open argument
+
+Found 2026-10-18 in the first native local-client replay. Setup passes resource
+verification but `Path.open` rejects the custom opener before initialization;
+zero runtime cases execute. Owned directory cleanup passes. Preserve
+`local-client-first-runtime.log`. Use the built-in file opener to retain exclusive
+creation and mode 0600, then replay the actual server checks.
+
+Resolution: The built-in exclusive file opener preserves mode 0600. The corrected four-target replay passes all eleven runtime cases, and every owned database is stopped and removed.
+
 ## D223: immediate lock reacquisition reports busy after the owner is dropped
 
 Found 2026-10-18 in the first complete native replay of the ancestor checks.

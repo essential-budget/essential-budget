@@ -15,7 +15,7 @@ pub const STORAGE_BUSY: &str = "Local storage already in use";
 /// Keeps both the directory and lock inode open. Never unlink the lock: another
 /// process could otherwise acquire a different inode while this lease is live.
 pub struct LocalStorageLock {
-    pub directory: PathBuf,
+    directory: PathBuf,
     _directory: File,
     _lock: File,
 }
@@ -109,7 +109,39 @@ fn open_at(directory: &File, name: &CStr, flags: libc::c_int) -> Result<File, &'
     Ok(unsafe { File::from_raw_fd(descriptor) })
 }
 
+fn open_lock(directory: &File) -> Result<File, &'static str> {
+    // Atomic exclusive creation distinguishes a new inode from a concurrent
+    // creator. Never truncate or unlink an existing persistent lock file.
+    // SAFETY: the checked directory is live; this literal is NUL terminated.
+    let descriptor = unsafe {
+        libc::openat(
+            directory.as_raw_fd(),
+            c"supervisor.lock".as_ptr(),
+            libc::O_RDWR
+                | libc::O_CREAT
+                | libc::O_EXCL
+                | libc::O_NOFOLLOW
+                | libc::O_NONBLOCK
+                | libc::O_CLOEXEC,
+            0o600,
+        )
+    };
+    if descriptor < 0 {
+        return if std::io::Error::last_os_error().raw_os_error() == Some(libc::EEXIST) {
+            open_at(directory, c"supervisor.lock", libc::O_RDWR)
+        } else {
+            Err(INVALID)
+        };
+    }
+    // SAFETY: a successful openat returned one newly owned descriptor.
+    Ok(unsafe { File::from_raw_fd(descriptor) })
+}
+
 impl LocalStorageLock {
+    pub fn directory(&self) -> &Path {
+        &self.directory
+    }
+
     /// Normal shutdown observes unlock failures; Drop still closes the descriptor.
     pub fn release(self) -> Result<(), &'static str> {
         self._lock.unlock().map_err(|_| UNAVAILABLE)
@@ -150,7 +182,7 @@ impl LocalStorageLock {
         }
         let root_file = open_at(&parent_file, &name, libc::O_RDONLY | libc::O_DIRECTORY)?;
         check_entry(&root_file, StorageEntry::Directory)?;
-        let lock = open_at(&root_file, c"supervisor.lock", libc::O_RDWR | libc::O_CREAT)?;
+        let lock = open_lock(&root_file)?;
         check_entry(&lock, StorageEntry::Lock)?;
         match lock.try_lock() {
             Ok(()) => (),
