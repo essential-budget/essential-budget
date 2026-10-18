@@ -223,6 +223,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0037_hosted_personal_secrets.sql",
       "sha256": "bc8a5010de0cb572be265e67cba4f9787c5a608a453c7b371e6ba225fd86c5d3"
+    },
+    {
+      "id": "0038_search_documents",
+      "scope": "shared",
+      "file": "supabase/migrations/0038_search_documents.sql",
+      "sha256": "c35edec9177266b1dfee27b854d93b1479d5e98aff2cb701a30111582c1779fe"
     }
   ]
 }

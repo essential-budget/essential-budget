@@ -87,6 +87,15 @@ Design private buckets, immutable object IDs, MIME/signature/size validation, sh
 
 ### 02.5 Search and translated errors
 
+The initial maintained-document boundary now passes 68 focused database/catalog
+cases across both modes, including 44 search cases. Exact local/hosted raw types,
+private grants and source inventory are updated. Actual managed search and secret
+regression pass with independent cleanup. The complete aggregate passes 611
+database, 394 unit, 77 integration, 13 component and 12 browser cases, with all
+48 pure files at per-file 100% across four metrics. Reindex database operations, error mapping and
+adapter consumers remain required. See the [search contract](../../contracts/search.md)
+and [02.5 evidence](evidence/02.5-search-errors.md).
+
 Keep stored search-language names as text with an allowlisted mapping and fallback. Maintain vectors through triggers; reindex through jobs when language changes. Test stemming and trigram partial matching, including languages without stemming support. Avoid stored types that prevent supported major upgrades.
 
 Return stable error codes and parameters, mapped to translated client messages. Preserve G2 shapes, nulls, defaults, dates, and safe integers across both adapters.

@@ -691,6 +691,31 @@
       "name": "public.fn_personal_secret_prune",
       "test": "scripts/tests/personal-secrets.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_search_language",
+      "test": "scripts/tests/search-documents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_search_configuration",
+      "test": "scripts/tests/search-documents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_search_literal_pattern",
+      "test": "scripts/tests/search-documents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_search_document",
+      "test": "scripts/tests/search-documents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_search_money",
+      "test": "scripts/tests/search-documents.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

@@ -75,7 +75,7 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 | X9  | Storage policies, immutable names, signatures/MIME, limits, signed URL lifetime, and garbage collection.                                       | 02, 05, 10, 11 | Planned     |
 | X10 | Ten-year backup/restore time and streamed large downloads on actual iPhone, iPad, and Android.                                                 | 00, 05         | In progress |
 | X11 | Streaming encryption, independent CLI recovery, passphrase memory cost, key/identity lifecycle, and fresh-machine recovery.                    | 00, 05         | In progress |
-| X12 | Language search configurations, trigram fallback, reindex jobs, and upgrade-safe stored types.                                                 | 02, 06         | Planned     |
+| X12 | Language search configurations, trigram fallback, reindex jobs, and upgrade-safe stored types.                                                 | 02, 06         | In progress |
 | X13 | Browser-specific loopback permission/CORS behavior and honest disabled states; native Ollama transport.                                        | 00, 08         | In progress |
 | X14 | Current key formats, JWT/function authentication, signup disabled, admin invitation and reset contracts.                                       | 00, 02, 07     | In progress |
 | X15 | Scoped Management API endpoints/permissions, idempotent deployment, token usability, deep links, version routing, and keep-alive observations. | 00, 07, 13     | In progress |
@@ -348,3 +348,12 @@ four metrics. Actual hosted owner/session isolation, ciphertext, rollback,
 revocation and bounded observed-log controls pass with independent cleanup.
 Native/provider consumers, automated rollout and D157 retain their explicit
 owners. X5 and R12 remain In progress; no product row becomes Passed.
+
+The [02.5 maintained-document continuation](evidence/02.5-search-errors.md) adds
+68 focused database/catalog cases across both modes, including 44 search cases.
+It preserves private grants, language-aware text, exact canonical history terms
+and full-text/trigram index eligibility. Managed validation and independent
+cleanup pass. The complete aggregate passes 611 database, 394 unit, 77 integration,
+13 component and 12 browser cases, with 48 pure files at per-file 100% across four
+metrics. Reindex jobs, localized feature queries, translated errors and adapter
+acceptance remain pending. X12 is In progress; no product row becomes Passed.

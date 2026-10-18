@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 324 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 327 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Maintained search documents in 02.5
+
+Migration `0038` maintains seven row families through private SQL helpers and
+triggers. It adds no TypeScript pure source or registry dependency. The new SQL
+and `hosted-search.py` fixture are classified effects/fixtures; 44 real search
+cases plus 24 catalog/grant cases pass. The five helpers enter both exact raw
+catalogs and privilege inventories. Stored names remain text; shared display/date
+utilities retain their existing owners. Actual managed execution passes. Complete local aggregate,
+reindex operations and translated adapter errors remain pending in
+[02.5 evidence](../plans/migration/evidence/02.5-search-errors.md).
 
 ## Personal Vault boundary in 02.4
 

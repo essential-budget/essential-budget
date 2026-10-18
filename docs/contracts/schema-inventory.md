@@ -86,3 +86,13 @@ Retain indexed budget/date/status/history search, receipt date/merchant/product 
 Account/category deletion with a valid same-budget replacement reassigns permitted live references atomically; without one, the UI must show the affected live-flow consequences before the authorized deletion. History keeps snapshots. Removing a schedule cannot silently undo prior financial effects. Receipt deletion reverses only its own posted effects, preserves unrelated imported identities, detaches associations and queues eligible files. User deletion preserves shared resources where another owner remains and resolves last-owner obligations explicitly. Account deletion, local erase, group disconnection and project deletion are separate commands.
 
 Schema/backup/event inventories must change together with every implemented field. The executable structural baseline and its four exact routine signatures are implemented. The authorized grant matrix, mapper fixtures and complete S01–S17 checks remain pending in phase 02 and their feature owners. No reference test result is counted as a new-product pass.
+
+## Maintained search-document continuation
+
+Migration `0038` adds five private helpers, derived text/vector maintenance for
+seven existing row families, and the missing ingredient/full-document trigram
+indexes. There are 38 migrations (33 shared, five hosted); table counts remain
+71 local and 73 hosted, with 92 local and 107 hosted routines. Language fields
+remain text. Both generated catalogs and every routine's exact grants are checked.
+The [search contract](search.md) and [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md)
+retain pending reindex, query, adapter and performance obligations.

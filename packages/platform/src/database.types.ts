@@ -360,6 +360,31 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_search_configuration: {
+        Args: {
+          input: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_search_language: {
+        Args: {
+          input: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_search_literal_pattern: {
+        Args: {
+          input: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_search_money: {
+        Args: {
+          amount: string | null;
+          currency: string | null;
+        };
+        Returns: string | null;
+      };
       fn_transaction_command_input: {
         Args: {
           request: DatabaseJson | null;
@@ -655,6 +680,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        search_text: string;
       };
       import_batches: {
         id: string;
@@ -973,6 +999,7 @@ export type Database = {
         search_language: string;
         search_vector: string | null;
         created_at: string;
+        search_text: string;
       };
       receipt_match_dismissals: {
         receipt_id: string;
@@ -1073,6 +1100,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        search_text: string;
       };
       recipe_images: {
         id: string;
@@ -1101,6 +1129,9 @@ export type Database = {
         note: string | null;
         sort_order: string;
         created_at: string;
+        search_language: string;
+        search_text: string;
+        search_vector: string | null;
       };
       recipes: {
         id: string;
@@ -1119,6 +1150,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        search_text: string;
       };
       schedule_positions: {
         budget_id: string;
@@ -1302,6 +1334,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        search_text: string;
       };
       users: {
         id: string;

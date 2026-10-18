@@ -6,6 +6,37 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Active search continuation after `c4c7c40`:** branch
+`feature/search-boundaries` adds migration `0038` with maintained search documents,
+explicit language dictionaries and literal partial patterns across seven row
+families. Both raw catalogs regenerate. Static checks and 68 focused database
+cases pass, including 44 search cases; the exact hosted fixture also passes locally.
+D184–D188 preserve compilation, fixture and review corrections. D186 still assigns
+complete localized history-query integration to phase 06.
+
+The first two hosted attempts fail at the same Vault privilege query with a
+disconnection and timeout (D189); their causes remain unexplained. The third run
+materializes the small Vault catalogs and passes the unchanged exact role/count
+assertions, complete secret regression and all seven search row families. Its
+95 observed log records include both controls and zero synthetic credential
+matches. All 63 historical targets are independently absent; the original project
+is healthy. No hosted controller or local fixture remains.
+
+The complete foundation gate passes 394 unit, 611 database (444.68 seconds),
+77 integration, 13 component and 12 browser cases. All 48 pure files meet per-file
+100% across four metrics (1256/799/338/1144); native coverage and all rejection/
+cache controls pass. Frontend `0.0.42` is preserved. The final 421-input digest is
+`2ad2f6eb3b559fe604fae02ad886ac861f8deea96bf7b72e271d74257763e545`;
+only the automatic version bump differs from managed validation. D184/D185/D187/
+D188 are resolved with original findings preserved. D186's localized feature-query
+continuation and D189's unexplained attempts remain explicit.
+
+Continue into bounded reindex database operations and stable translated errors;
+feature endpoints, full adapter/runtime jobs, localized date queries and large-data
+performance remain assigned requirements. D157 remains open; long observations
+stay deferred. See [02.5 evidence](evidence/02.5-search-errors.md) for exact failures,
+commands and remaining scope. Do not stop at the next milestone.
+
 **Verified personal Vault continuation after `e45a227`:** migration `0037`
 implements hosted personal provider bindings, actor/session-bound one-use
 operations, fixed-placeholder creation followed by encrypted update, transactional

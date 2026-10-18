@@ -1,5 +1,55 @@
 # Resolved defects
 
+## D188: hosted secret pool-refresh guard hardcodes the previous migration count
+
+Found 2026-10-18 during search integration review. Adding migration `0038` would
+make the reusable personal-secret probe reject its fresh empty project because
+its guard expects exactly 37 ledger rows. This is a source-review candidate, not
+an observed hosted failure. Derive the positive count from the same manifest
+whose complete IDs/scopes/checksums were already verified by migration setup;
+retain exact project ownership, hosted mode, empty identities and restricted
+REST-connection selection. The combined hosted search/secret replay must verify
+the updated guard. No production connection termination is authorized.
+
+Resolved for the recorded scope on 2026-10-18. The guard derives a positive count from the already verified migration manifest and retains all project, mode, empty-user and connection restrictions. The actual managed replay passes the guarded pool refresh with 38 migrations. The complete foundation gate passes 394 unit, 611 database (444.68 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md) for original failures, managed execution and independent cleanup.
+
+## D187: search precision fixture assumes an unsupported currency is installed
+
+Found 2026-10-18 in the expanded search run: 64 cases pass and the two runtime
+variants of the amount test fail. The four-decimal example uses CLF, which is
+absent from the approved runtime currency catalog; the private lookup returns
+null. Do not add a production currency or alter the shared precision catalog to
+make the test pass. Use an explicitly synthetic four-decimal row inside a rolled
+back disposable test transaction, retain real supported zero/two/three-decimal
+cases, and test unsupported lookup separately. Preserve
+`search-terms-focused.log`; corrected verification remains pending.
+
+Resolved for the recorded scope on 2026-10-18. The four-decimal row is explicitly synthetic and transaction-local; supported zero/two/three-decimal currencies and unsupported lookup have separate assertions. Both runtime variants pass without a production catalog change. The complete foundation gate passes 394 unit, 611 database (444.68 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md) for original failures, managed execution and independent cleanup.
+
+## D185: private search helper introduces an unsupported raw catalog return type
+
+Found 2026-10-18 in the corrected `0038` type-generation run. SQL installation
+succeeds, but the strict generated-type schema rejects a `regconfig` return type.
+The helper is private and needs only a qualified dictionary name. Return text
+from that helper and cast only the allowlisted, qualified name at the SQL use
+site. No persisted field becomes an OID type and no raw mapper exception is
+added. Preserve `search-types-corrected.log`; regenerated catalogs and database
+checks are required before claiming the correction passes.
+
+Resolved for the recorded scope on 2026-10-18. The private helper returns qualified text and only its allowlisted result is cast at the SQL use site. Both strict raw catalogs regenerate without mapper exceptions. The complete foundation gate passes 394 unit, 611 database (444.68 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md) for original failures, managed execution and independent cleanup.
+
+## D184: search-document migration duplicates an existing receipt index name
+
+Found 2026-10-18 during initial `0038` catalog generation. The migration attempts
+to name the new whole-document trigram index `idx_receipts_partial`, already used
+by the merchant-only index from `0009`. Type generation fails; a guarded isolated
+SQL diagnostic confirms the exact duplicate-relation error. No hosted deployment
+or passing search test is claimed. Preserve `search-types-first.log` and
+`search-diagnostic.log`. Use the distinct `idx_receipts_document_partial` name,
+retain the existing merchant index, and verify both catalogs and search behavior.
+
+Resolved for the recorded scope on 2026-10-18. The new whole-document index uses a distinct name, preserving the existing merchant index. Both raw catalogs regenerate and local/managed search checks pass. The complete foundation gate passes 394 unit, 611 database (444.68 seconds), 77 integration, 13 component and 12 browser cases. All 48 pure TypeScript files meet per-file 100% across statements, branches, functions and lines (1256/799/338/1144); native coverage and every rejection/cache control also pass. See [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md) for original failures, managed execution and independent cleanup.
+
 ## D183: documented unified logs query returns HTTP 400
 
 Found 2026-10-18 in the eighth actual personal-secret proof. The managed

@@ -124,10 +124,18 @@ class SecretProbe(module.IdentityProbe):
         assert expected is not None and wrapper == [{"prosrc": expected.group(1)}], "Installed store body differs from reviewed migration"
         self.record("secret-installed-store-body-sha256", hashlib.sha256(expected.group(1).encode()).hexdigest())
 
+        # Materialize the small managed schema before evaluating privilege
+        # functions. Keep the exact role/object assertions independent of plans
+        # for unrelated catalog entries on the managed service.
         rows = self.query("secret-raw-vault-grants", """
+          WITH relations AS MATERIALIZED (
+            SELECT oid FROM pg_class WHERE relnamespace='vault'::regnamespace AND relkind IN ('r','v')
+          ), routines AS MATERIALIZED (
+            SELECT oid FROM pg_proc WHERE pronamespace='vault'::regnamespace
+          )
           SELECT role_name,has_schema_privilege(role_name,'vault','USAGE') AS schema_usage,
-            (SELECT count(*)::integer FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='vault' AND c.relkind IN ('r','v') AND has_table_privilege(role_name,c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')) AS relations,
-            (SELECT count(*)::integer FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='vault' AND has_function_privilege(role_name,p.oid,'EXECUTE')) AS routines
+            (SELECT count(*)::integer FROM relations WHERE has_table_privilege(role_name,oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')) AS relations,
+            (SELECT count(*)::integer FROM routines WHERE has_function_privilege(role_name,oid,'EXECUTE')) AS routines
           FROM unnest(ARRAY['anon','authenticated','service_role']) AS role_name ORDER BY role_name
         """, read_only=True)
         assert rows == [
@@ -155,10 +163,12 @@ class SecretProbe(module.IdentityProbe):
         self.record("secret-login-role-settings-result", settings)
         # Test-only connection refresh: owned project guard plus an empty,
         # migrated application. Production rollout uses its automated workflow.
-        self.query("secret-empty-disposable-rest-refresh", """
+        migration_count = len(json.loads((self.repo_root / "supabase/migrations.json").read_text())["migrations"])
+        assert migration_count > 0, "Empty migration manifest"
+        self.query("secret-empty-disposable-rest-refresh", f"""
           DO $guard$ BEGIN
             IF (SELECT mode FROM eb_private.installation WHERE singleton) IS DISTINCT FROM 'hosted'
-              OR (SELECT count(*) FROM eb_private.schema_migrations)<>37
+              OR (SELECT count(*) FROM eb_private.schema_migrations)<>{migration_count}
               OR EXISTS(SELECT 1 FROM public.users) THEN
               RAISE EXCEPTION 'Fresh disposable database guard failed'; END IF;
           END $guard$;

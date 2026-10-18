@@ -1294,5 +1294,17 @@
   "packages/feasibility/probes/hosted-personal-secrets.py": {
     "kind": "fixture",
     "reason": "Opt-in guarded real Vault encryption, ownership and log proof; synthetic values remain in memory"
+  },
+  "supabase/migrations/0038_search_documents.sql": {
+    "kind": "effect",
+    "reason": "Database search-document triggers, schema and privilege orchestration; real PostgreSQL tests"
+  },
+  "scripts/tests/search-documents.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction real PostgreSQL search and privilege regressions"
+  },
+  "packages/feasibility/probes/hosted-search.py": {
+    "kind": "fixture",
+    "reason": "Opt-in owned hosted search and secret regression with frozen sources and guarded cleanup"
   }
 }

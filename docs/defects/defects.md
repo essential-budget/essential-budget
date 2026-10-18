@@ -1,5 +1,45 @@
 # Open defects
 
+## D189: first managed search proof loses its connection before credential operations
+
+Found 2026-10-18 during the first combined search/personal-secret proof. Project
+setup, baseline migration, exact application grants, installed Vault version and
+reviewed helper/wrapper source checks pass. The next request raises
+`RemoteDisconnected` before logging readiness and before any provider credential
+operation. The response establishes no cause. Guarded deletion passes; independent
+audit confirms 61 historical targets absent and the original project healthy.
+Preserve `search-hosted-first.log` and its frozen 421-input receipt. A new isolated
+run may retry those unchanged inputs, but a later pass does not explain this
+failure or convert the first attempt into a passing result.
+
+D189 follow-up: the second unchanged-input run stops at the same read-only Vault
+privilege query with `TimeoutError`. It also completes guarded cleanup; independent
+audit confirms 62 historical targets absent and the original project healthy.
+The next run materializes only the small Vault relation/routine catalogs before
+calling privilege predicates, preserving the exact role/count assertions and
+30-second request bound. A changed query plan is a diagnostic/correction attempt,
+not an established root cause. Both original failures remain unexplained. The third run passes the unchanged
+role/count assertions, complete secret regression and all seven search families;
+independent audit confirms all 63 historical targets absent and the original
+project healthy. That success does not establish the original cause.
+
+## D186: initial history document omits retained amount, date and status terms
+
+Found 2026-10-18 during read-only reference review after the first 62-case search
+and catalog run passes. The new trigger includes authoritative labels and
+snapshots but omits the retained amount representations, date-only fields and
+status text. Earlier passing checks cover only the narrower document. Add exact
+minor/major-unit tokens using the authoritative currency precision, date-only
+terms and English/Spanish status labels. Do not index timezone-dependent action
+timestamps or accept client-derived financial search text. Preserve the first
+focused result; currency-precision, snapshot and date/status regression evidence
+is required. Localized date-query/display integration remains a phase 06 consumer.
+
+D186 follow-up: exact canonical amount/date/status terms now pass the expanded
+68-case focused run, actual managed execution and the 611-case database gate.
+Complete localized date/currency query forms remain required in phase 06; this
+entry stays open for that consumer scope.
+
 ## D175: disposable signup-configuration readback returns HTTP 403
 
 Found 2026-10-18 during the first Vault logging capability proof. Disposable
@@ -124,7 +164,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D184.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D190.
 
 ## D051: one hosted ownership observation failed without a classified reason
 
