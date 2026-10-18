@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 333 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 338 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Reindex database operations in 02.5
+
+`packages/core/src/search.ts` owns strict inferred reindex request, receipt, claim
+and disposition schemas, reusing the existing scope, UUID, text and safe-integer
+primitives. All 51 pure files pass per-file 100% across four metrics
+(1293/840/347/1180) in 436 unit cases. No dependency is added. Migration `0039`
+remains an effect with actual PostgreSQL verification, not a SQL coverage claim.
+
+Both raw catalogs and complete resource/access inventories include the private
+profile and four routines. All 55 final reindex tests pass, along with the earlier
+117-case search/catalog/policy run. The exact managed fixture is tested locally
+and used by the opt-in hosted controller. Actual hosted and aggregate results
+are recorded in [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md).
+The complete corrected gate passes 436 unit, 676 database, 78 integration,
+13 component and 14 browser cases, plus native and every rejection/cache control.
+Frontend `0.0.46` is retained. Runtime workers, feature settings consumers and
+native/hosted adapter conformance retain their phase owners. The [search contract](search.md) defines this boundary.
 
 ## Translated error boundary in 02.5
 

@@ -48,6 +48,16 @@ export type Database = {
         checksum: string;
         applied_at: string;
       };
+      search_reindex_targets: {
+        scope_kind: string;
+        scope_id: string;
+        resource: string;
+        language: string;
+        generation: string;
+        job_id: string;
+        after_id: string | null;
+        completed: boolean;
+      };
     };
     Functions: {
       fn_account_command_input: {
@@ -405,6 +415,30 @@ export type Database = {
           currency: string | null;
         };
         Returns: string | null;
+      };
+      fn_search_reindex_batch: {
+        Args: {
+          target_job_id: string | null;
+          claim_token: string | null;
+          claim_fence: string | null;
+          batch_size: number | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_search_reindex_request: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_search_scope_allowed: {
+        Args: {
+          actor: string | null;
+          scope_kind: string | null;
+          scope_id: string | null;
+          resource: string | null;
+        };
+        Returns: boolean | null;
       };
       fn_secret_logging_safe: {
         Args: Record<string, never>;

@@ -79,3 +79,10 @@ gate passes 416 database cases, 360 unit cases, all 40 pure files at per-file
 independent cleanup pass. Later-phase feature protocols, recovery and adapter
 acceptance remain pending. Continue 02.4 files/secrets from the
 [session checkpoint](checkpoint.md), followed by 02.5 search/errors.
+
+The [current checkpoint](checkpoint.md) now records the verified 02.5 reindex
+increment: its actual managed replay and complete corrected foundation gate pass.
+Continue phase 03.1 from the implemented minimum schema/identity boundary while
+D157 remains an explicit preproduction image blocker. Shared runtime workers and
+feature search consumers retain their later phase owners; the long observations
+remain deferred. No complete phase or product acceptance is inferred.

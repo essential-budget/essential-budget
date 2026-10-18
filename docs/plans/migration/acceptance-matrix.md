@@ -366,3 +366,15 @@ and independent cleanup pass. Its complete aggregate passes 432 unit, 621 databa
 78 integration, 13 component and 14 browser cases; final catalog-only checks pass. R32 remains In progress; complete G2 adapter verification and required
 native/hosted adapter lifecycle, runtime reconciliation and reindex jobs are not
 replaced by schema or browser evidence.
+
+The [02.5 reindex continuation](evidence/02.5-search-errors.md) adds canonical
+language generations, bounded resource pages, private claim fencing, current
+authority and complete rollback when a lease expires during writes. All 55
+reindex database cases pass in both modes, including content/revocation/generation
+races and exact managed-fixture replay. Actual isolated hosted validation and
+independent cleanup pass. X12 remains In progress: generic workers, settings
+consumers, feature queries and scale evidence still belong to later phases.
+The corrected full local aggregate passes 436 unit, 676 database, 78 integration,
+13 component and 14 browser cases; all 51 pure files meet per-file 100% across
+four metrics. The first aggregate failure and its corrected exact trigger
+inventory remain recorded. No acceptance row becomes Passed from this increment.

@@ -97,7 +97,11 @@ now passes focused unit, PostgreSQL, HTTP-handler and bilingual dialog checks;
 all 50 pure files meet per-file 100%. Managed replay and independent cleanup
 pass. Its complete aggregate passes 432 unit, 621 database, 78 integration,
 13 component and 14 browser cases; final catalog-only follow-up checks pass.
-Reindex operations and complete adapter consumers remain required. See the [search contract](../../contracts/search.md)
+Migration `0039` now adds bounded private reindex database operations. All 55
+reindex cases and actual managed replay pass, with independent cleanup. Its
+complete corrected aggregate passes 436 unit, 676 database, 78 integration,
+13 component and 14 browser cases, with all 51 pure files at per-file 100%. Generic runtime workers and complete adapter
+consumers remain required. See the [search contract](../../contracts/search.md)
 and [02.5 evidence](evidence/02.5-search-errors.md).
 
 Keep stored search-language names as text with an allowlisted mapping and fallback. Maintain vectors through triggers; reindex through jobs when language changes. Test stemming and trigram partial matching, including languages without stemming support. Avoid stored types that prevent supported major upgrades.

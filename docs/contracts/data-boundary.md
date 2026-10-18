@@ -320,3 +320,18 @@ repeat a write. Provider consumers and translated feature errors retain their
 phase 08/02.5 owners. The [file and secret contract](files-and-secrets.md) records
 the trusted-service model, logging prerequisite, one-transaction identity checks
 and exact limits of the executed local/hosted evidence.
+
+## Private search maintenance contracts
+
+`packages/core/src/search.ts` validates private reindex requests and receipts,
+worker claims and committed dispositions. Requests contain a UUID, an existing
+personal/budget scope, an allowlisted resource and bounded language text. Personal
+ownership is derived from the current actor. Receipts contain the request/job
+UUIDs, safe positive generation, resource and canonical language. Claims stay
+private; results distinguish progress/completion, lost leases, cancellation,
+denied authority and supersession without returning a token or raw error text.
+
+These schemas do not add a feature-facing client RPC. Migration `0039` supplies
+the database operation that future settings commands and the phase 04 worker
+must call atomically. Both adapters must preserve those validated results and
+the [search contract](search.md), including generation and committed progress.

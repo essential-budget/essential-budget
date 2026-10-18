@@ -229,6 +229,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0038_search_documents.sql",
       "sha256": "c35edec9177266b1dfee27b854d93b1479d5e98aff2cb701a30111582c1779fe"
+    },
+    {
+      "id": "0039_search_reindex",
+      "scope": "shared",
+      "file": "supabase/migrations/0039_search_reindex.sql",
+      "sha256": "64f653025c3e833d68042f2f2a9de879b0401e60d1ef4111533fc11332d78b2d"
     }
   ]
 }

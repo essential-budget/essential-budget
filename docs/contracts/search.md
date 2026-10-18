@@ -2,9 +2,12 @@
 
 Status: phase 02.5 is in progress. Migration `0038` implements maintained search
 documents; 68 focused database/catalog cases and actual managed validation pass.
-The complete local aggregate passes 611 database cases. Reindex jobs, translated error
-mapping, feature queries, native/hosted adapters and performance gates are still
-required. No complete search feature or phase acceptance is claimed.
+The maintained-document aggregate passes 611 database cases. The subsequent
+[translated-error boundary](errors.md) passes its separately recorded checks.
+Migration `0039` adds private reindex database operations; 55 focused reindex cases
+and actual managed validation pass. The complete corrected aggregate passes
+676 database cases and all remaining foundation checks. Runtime workers, feature queries,
+native/hosted adapters and performance gates remain required. No complete search feature or phase acceptance is claimed.
 
 ## Stored documents
 
@@ -61,16 +64,54 @@ matching, preserve stable pagination and avoid leaking foreign counts/ranks.
 History retains chronological timestamp/ID ordering; recipe ranking and its
 stable tie-break remain feature-query responsibilities.
 
-## Remaining execution boundary
+## Bounded dictionary changes
 
-Changing a row's language rebuilds that row atomically. Bulk language changes and
-existing-row backfills must use bounded jobs with recorded actor/scope, current
-authorization, fencing, cancellation, restart and stale-generation protection.
-The runtime job mechanism remains owned by phase 04; phase 02.5 must establish
-and verify its search database operations before completing this slice. The
-current migration performs no unbounded backfill. Existing-data upgrades remain
-blocked until a fresh verified backup and the automated upgrade/reindex procedure
-are available.
+The private request operation records an immutable actor, resource scope, request
+UUID, canonical language and positive generation in a queued `search.reindex`
+job. It changes the desired dictionary without scanning existing documents.
+Personal scopes derive the owner from the current identity; a budget dictionary
+change requires a current budget owner. An unrelated instance administrator has
+no budget authority. Neither a supplied actor nor a foreign personal owner is
+accepted. The operation is not granted to clients or service roles: later
+settings commands must authorize and call it within their own transaction.
+
+A resource has one desired dictionary within its personal or budget scope.
+Changing the interface language alone does not change a shared budget dictionary.
+The future settings consumer must distinguish these operations. Aliases are
+canonicalized before idempotency comparison. Replaying an exact request returns
+its original receipt without resetting progress or replacing a newer generation;
+a reused request UUID with a different scope, resource or canonical language is
+rejected. Generations and progress stay within safe integer bounds.
+
+The private batch operation requires the running job's token and fence, an
+unexpired lease and a page size from 1 through 200. It rechecks cancellation,
+active identity, current instance membership, resource ownership and the exact
+profile/job/generation/language before writing. It locks the shared identity row,
+then the job and profile, then UUID-ordered document rows in that scope. The
+existing statement-level identity trigger also runs before document write locks,
+so a stale Repeatable Read writer is rejected and may retry from a fresh snapshot.
+
+Each committed page atomically updates derived documents, its UUID cursor and
+job progress. It never changes financial fields or entity versions. Pages do not
+skip locked rows. New or updated documents use the desired dictionary immediately,
+including inserts below an existing cursor. A full page needs a subsequent page
+to establish completion; an empty page is valid. A lost response resumes at the
+committed cursor, including after a new claim. Progress counts processed rows,
+not a permanently fixed dataset size while documents are changing.
+
+Lease checks after document updates and after the final progress write roll back
+the entire page if time expires inside either write. Cancellation, lost claims,
+revoked authority and superseded generations return distinct private dispositions
+without advancing documents or progress. Claim acquisition/renewal, scheduling,
+terminal transitions, retries, user-visible status and event publication remain
+owned by phase 04. This migration does not expose a runnable client job API.
+
+This maintenance changes only derived search data. It does not enable financial
+entry before local backup/recovery onboarding; later public settings consumers
+must preserve that gate. The migration performs no unbounded backfill.
+Existing-data upgrades remain blocked until a fresh verified backup and the
+automated upgrade/reindex procedure are available. Scope/job disposal must account
+for the private profile's restrictive foreign keys in its later lifecycle protocol.
 
 The [execution evidence](../plans/migration/evidence/02.5-search-errors.md)
 distinguishes local PostgreSQL, managed hosting and remaining adapter/UI checks.

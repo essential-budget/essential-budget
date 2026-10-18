@@ -6,6 +6,32 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified reindex continuation after `ccf2f8f`:** branch `feature/search-reindex`
+adds migration `0039`, strict private contracts and bounded database pages.
+The actual hosted replay passes all seven resources, claim/generation checks and
+lease-expiry rollback, plus maintained search and personal-secret regression.
+Independent audit at 2026-10-18T16:05:32 UTC confirms all 65 historical targets
+absent and the original healthy. No controller or owned local fixture remains.
+
+The complete corrected foundation gate passes 436 unit, 676 database (490.58
+seconds), 78 integration, 13 component and 14 browser cases. All 51 pure files
+meet per-file 100% across four metrics (1293/840/347/1180); native coverage and
+all rejection/cache controls pass. Frontend `0.0.46` is preserved. The first
+aggregate's eight stale trigger-inventory failures remain recorded as D197;
+all eight corrected lifecycle cases and the full rerun pass. D193–D197 retain
+original findings and scoped resolutions.
+
+Final 432-input digest: `260725a1d650072cbe9b9022bc42be2a358661a06c58f1229d0b25980bb29a8c`.
+Only the automatic version and corrected identity-lock test inventory differ
+from the managed snapshot. See [02.5 evidence](evidence/02.5-search-errors.md)
+for commands and failures. Record the local verified commit and proceed directly
+to phase 03.1's typed adapter and bounded native boundary. Private
+`adapter-continuation-design.json` contains unimplemented design notes, not
+verification. Generic workers, public settings consumers and feature search
+queries retain their later-phase owners. D157 remains open, long observations
+stay deferred, and no complete phase/product acceptance is claimed. Do not stop
+at this milestone.
+
 **Verified translated-error continuation after `865f1fb`:** branch
 `feature/translated-errors` implements strict core envelopes, exact SQLSTATE
 mapping, dispatch-aware uncertainty and complete English/Spanish dialog messages.

@@ -54,9 +54,11 @@ class SearchProbe(module.SecretProbe):
               AND search_text LIKE '%JPY -100 100%' AND search_text LIKE '%2026-10-01%' AND search_text LIKE '%resolved resuelto%') THEN
               RAISE EXCEPTION 'History retained-term control failed'; END IF;
           END $checks$;
+        """ + (self.repo_root / "scripts/tests/search-reindex-hosted-fixture.sql").read_text() + """
           ROLLBACK;
         """)
-        self.record("search-managed-documents", "passed; seven maintained row families, English/Spanish stemming, nonstemming text, literal partial queries and retained history terms; feature endpoints and reindex workers remain pending")
+        self.record("search-managed-documents", "passed; seven maintained row families, English/Spanish stemming, nonstemming text, literal partial queries and retained history terms")
+        self.record("search-managed-reindex", "passed; seven bounded resource jobs, canonical receipts, business preservation, request replay, claim fencing, generation supersession and full rollback on lease expiry during progress; runtime worker lifecycle and feature endpoints remain pending")
 
 
 if __name__ == "__main__":

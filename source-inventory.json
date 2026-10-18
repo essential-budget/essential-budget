@@ -1330,5 +1330,25 @@
   "packages/feasibility/probes/hosted-errors.py": {
     "kind": "effect",
     "reason": "Opt-in guarded hosted fixture orchestration; no portable domain policy"
+  },
+  "supabase/migrations/0039_search_reindex.sql": {
+    "kind": "effect",
+    "reason": "Authoritative SQL transactions, triggers and security boundary; real disposable database tests"
+  },
+  "packages/core/src/search.ts": {
+    "kind": "pure",
+    "reason": "Explicit input policy/schema; unit-only per-file coverage"
+  },
+  "packages/core/tests/search.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "scripts/tests/search-reindex.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "scripts/tests/search-reindex-hosted-fixture.sql": {
+    "kind": "fixture",
+    "reason": "Synthetic managed reindex transaction shared with disposable database tests"
   }
 }

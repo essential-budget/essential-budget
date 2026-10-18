@@ -58,6 +58,14 @@ describe.each(["local", "hosted"] as const)(
               "backup_generations",
               "object_pins",
             ].map((table) => `public.${table}.tr_file_reference_00_lock`),
+            ...[
+              "history",
+              "user_themes",
+              "icon_sets",
+              "receipt_lines",
+              "recipes",
+              "recipe_ingredients",
+            ].map((table) => `public.${table}.tr_search_write_lock`),
             ...(mode === "hosted" ? ["auth.users.tr_auth_users_00_lock"] : []),
           ];
           expect(

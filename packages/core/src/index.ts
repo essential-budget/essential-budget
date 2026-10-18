@@ -25,3 +25,4 @@ export * from "./file-access.js";
 export * from "./file-service.js";
 export * from "./personal-secrets.js";
 export * from "./errors.js";
+export * from "./search.js";

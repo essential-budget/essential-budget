@@ -1,5 +1,37 @@
 # Resolved defects
 
+## D197: the exact identity-lock inventory omits new search triggers
+
+Found 2026-10-18 in the first reindex foundation aggregate. Static/build/coverage/component/integration checks pass, then the database suite reports 668 passing and eight failing cases in 484.35 seconds. Every failure occurs before the lifecycle race because its exact statement-trigger list omits the six new search triggers that reuse the shared identity-lock function. Expand the reviewed expected list by those six names, preserve exact equality and every race assertion, and rerun. No database behavior or hosted source changes are required. Verification is pending.
+
+Resolved for the inventory and lifecycle race scope on 2026-10-18. The exact expected list now includes all six new search statement locks, while receipts retain their existing file-reference lock. All eight corrected lifecycle cases pass in 20.53 seconds, across both modes and isolation levels. The original aggregate failure remains recorded; the complete corrected aggregate now passes all 676 database cases and every remaining foundation check. No runtime or managed fixture changed.
+
+## D196: paging-plan fixture requires one particular equivalent index
+
+Found 2026-10-18 in the expanded 55-case reindex run: 53 pass, including both exact managed fixtures, and two plan checks fail. PostgreSQL uses the existing history position/state index with the same leading budget/ID keys and both scoped cursor conditions; the assertion required the shorter unique index by name. Verify the actual scoped index conditions, ordered scan without a sort, and valid btree leading keys on every intended available index. This preserves the bounded paging requirement without constraining a legitimate planner choice. Corrected verification is pending.
+
+Resolved on 2026-10-18. Both-mode tests verify the actual scoped index conditions and ordered scan without a sort, and separately verify the intended available indexes are valid nonpartial btrees with scope/ID leading keys. All 55 reindex cases pass. The earlier two-failure result remains recorded rather than being reclassified as a pass.
+
+## D195: the reindex draft duplicates five existing scope indexes
+
+Found 2026-10-18 during review of migration `0039`. Its paging indexes duplicate existing unique scope/ID indexes on history, recipes, receipts, themes and icon sets. Keep those existing indexes and add only the missing receipt-line and ingredient indexes. The receipt write lock also already exists for file references; reuse that trigger and the shared identity-lock function. Exact catalog and paging-plan verification is pending.
+
+Resolved on 2026-10-18. Migration `0039` reuses the five existing indexes and shared identity trigger, adding only the missing receipt-line and ingredient cursor indexes. Exact catalogs and both-mode ordered scoped index plans pass. The plan checks verify leading keys, both cursor conditions and absence of a sort. No large-data latency claim is inferred.
+
+## D194: reindex database fixtures parse PostgreSQL booleans as JSON and query an absent role
+
+Found 2026-10-18 in the first reindex database run: 33 cases pass and eight fail. Seven failures stop at JSON parsing because final SELECT expressions return PostgreSQL boolean text rather than JSON. The hosted privilege case also queries the local-only application role, which is absent in the hosted manifest. Convert final boolean expressions to JSON and enumerate the role only in its actual mode; retain all authorization assertions. Corrected verification is pending.
+
+D194 follow-up: the second run passes 40 cases and still fails the hosted role case because the initial text replacement did not match the formatted multiline role list. The corrected list now explicitly includes the local role only for the local manifest; no grant assertion was removed.
+
+Resolved on 2026-10-18. Final boolean expressions use JSON output and only the local manifest tests the local application role. The original eight-failure run and one-failure follow-up remain recorded. The corrected 117-case expanded suite and final 55 reindex cases pass, retaining all authority and privilege assertions.
+
+## D193: a search batch can outlive its lease during the final progress write
+
+Found 2026-10-18 UTC while reviewing the uncommitted reindex migration. It checked lease expiry after document updates but before profile and job progress writes. A delayed final write could therefore return committed progress after the lease expired. Add a final clock check within the rollback subtransaction and verify expiry during both document and progress writes against real PostgreSQL. Verification is pending.
+
+Resolved for the database operation on 2026-10-18. A final lease check now runs after the job progress update inside the page rollback subtransaction. Real PostgreSQL fixtures delay both document and final progress writes and verify unchanged documents, cursor and progress. The exact managed transaction also passes locally in both modes; actual hosting is recorded separately. All 55 reindex cases and the earlier 117-case search/catalog/policy suite pass.
+
 ## D192: new error copy does not consistently follow product terminology
 
 Found 2026-10-18 during the final copy review while the original complete gate

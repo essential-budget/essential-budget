@@ -179,6 +179,13 @@
       "scopeRule": "personal-owner-and-live-session",
       "test": "scripts/tests/personal-secrets.database.test.ts",
       "tables": ["personal_secret_bindings", "personal_secret_authorizations"]
+    },
+    {
+      "family": "search-reindex",
+      "schema": "eb_private",
+      "scopeRule": "recorded-actor-and-resource-owner",
+      "test": "scripts/tests/search-reindex.database.test.ts",
+      "tables": ["search_reindex_targets"]
     }
   ],
   "functions": [
@@ -715,6 +722,26 @@
     {
       "name": "eb_private.fn_search_money",
       "test": "scripts/tests/search-documents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_search_scope_allowed",
+      "test": "scripts/tests/search-reindex.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_search_reindex_request",
+      "test": "scripts/tests/search-reindex.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_search_target_language",
+      "test": "scripts/tests/search-reindex.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_search_reindex_batch",
+      "test": "scripts/tests/search-reindex.database.test.ts",
       "hostedExecute": []
     }
   ]

@@ -559,6 +559,13 @@
       "resourcePolicy": "personal-owner-and-live-session",
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.search_reindex_targets",
+      "resourcePolicy": "recorded-actor-and-resource-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     }
   ],
   "functions": [
@@ -1219,6 +1226,26 @@
     },
     {
       "name": "eb_private.fn_search_money",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_scope_allowed",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_reindex_request",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_target_language",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_reindex_batch",
       "presentIn": ["local", "hosted"],
       "execute": []
     }
