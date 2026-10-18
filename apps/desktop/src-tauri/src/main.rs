@@ -1,7 +1,40 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod hosted_http;
 mod request_slots;
 use tauri::Manager;
+
+#[tauri::command]
+async fn hosted_data_execute<R: tauri::Runtime>(
+    window: tauri::WebviewWindow<R>,
+    payload: String,
+) -> Result<String, essential_budget_native::NativeFailure> {
+    let slots = window.state::<request_slots::RequestSlots>();
+    let _admission = slots
+        .acquire()
+        .ok_or_else(essential_budget_native::retryable_failure)?;
+    let url = window
+        .url()
+        .map_err(|_| essential_budget_native::retryable_failure())?;
+    let request = essential_budget_native::hosted_request(
+        &payload,
+        &essential_budget_native::NativeCaller {
+            label: window.label(),
+            scheme: url.scheme(),
+            host: url.host_str(),
+            port: url.port(),
+            username: url.username(),
+            password: url.password(),
+        },
+    )?;
+    let client = window.state::<Option<reqwest::Client>>();
+    let client = client
+        .as_ref()
+        .ok_or_else(essential_budget_native::retryable_failure)?;
+    hosted_http::execute(client, request)
+        .await
+        .map_err(Into::into)
+}
 
 #[tauri::command]
 async fn data_execute<R: tauri::Runtime>(
@@ -33,7 +66,8 @@ fn create_app<R: tauri::Runtime>(
 ) -> Result<tauri::App<R>, tauri::Error> {
     builder
         .manage(request_slots::RequestSlots::default())
-        .invoke_handler(tauri::generate_handler![data_execute])
+        .manage(hosted_http::client().ok())
+        .invoke_handler(tauri::generate_handler![data_execute, hosted_data_execute])
         .build(tauri::generate_context!())
 }
 

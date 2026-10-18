@@ -4,5 +4,5 @@
   "description": "Bounded data command for the bundled main window",
   "local": true,
   "windows": ["main"],
-  "permissions": ["allow-data-execute"]
+  "permissions": ["allow-data-execute", "allow-hosted-data-execute"]
 }

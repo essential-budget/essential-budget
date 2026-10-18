@@ -20,12 +20,18 @@ checks, a committed SQL scenario, actual hosted conformance and the complete loc
 foundation gate. See [actual evidence and continuation](evidence/03.1-adapter-boundary.md).
 The [native boundary increment](evidence/03.1-native-boundary.md) adds strict
 wire validation, explicit command permissions, bounded admission and measured
-Rust policies. Other capability contracts, native database execution and packaged
-conformance are still required.
+Rust policies. Native database execution, concrete capability implementations
+and packaged conformance remain required in the following slices and phases.
 
 The [typed capability continuation](evidence/03.1-capability-contracts.md) defines
 all ten capability families with scoped requests and strict public models. It
 does not establish concrete service availability or native HTTP composition.
+
+The [native HTTP continuation](evidence/03.1-native-http.md) adds shared hosted
+composition, fixed native routing, TLS and operational bounds. Focused local
+checks and the first managed proof pass; D209/D210 corrections pass local checks.
+Corrected-source managed validation and the complete foundation aggregate pass.
+No packaged or complete adapter conformance is claimed.
 
 Define typed capabilities for data, subscriptions, jobs, files, secrets, scheduling, backup, dialogs, platform information, and notifications. Online desktop uses the same Supabase adapter as web. Native commands expose bounded operations, not arbitrary SQL, shell execution, or unrestricted paths.
 

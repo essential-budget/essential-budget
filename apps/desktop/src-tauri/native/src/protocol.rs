@@ -22,7 +22,7 @@ pub struct NativeCaller<'a> {
     pub password: Option<&'a str>,
 }
 
-fn local_main_caller(caller: &NativeCaller<'_>) -> bool {
+pub(crate) fn local_main_caller(caller: &NativeCaller<'_>) -> bool {
     caller.label == "main"
         && caller.port.is_none()
         && caller.username.is_empty()
@@ -33,7 +33,7 @@ fn local_main_caller(caller: &NativeCaller<'_>) -> bool {
         )
 }
 
-fn canonical_uuid(value: &str) -> bool {
+pub(crate) fn canonical_uuid(value: &str) -> bool {
     let Ok(id) = Uuid::try_parse(value) else {
         return false;
     };
@@ -43,13 +43,13 @@ fn canonical_uuid(value: &str) -> bool {
             || (id.get_variant() == Variant::RFC4122 && (1..=8).contains(&id.get_version_num())))
 }
 
-fn exact_fields(value: &Value, fields: &[&str]) -> bool {
+pub(crate) fn exact_fields(value: &Value, fields: &[&str]) -> bool {
     value.as_object().is_some_and(|object| {
         object.len() == fields.len() && fields.iter().all(|field| object.contains_key(*field))
     })
 }
 
-fn uuid_field<'a>(object: &'a Value, name: &str) -> Option<&'a str> {
+pub(crate) fn uuid_field<'a>(object: &'a Value, name: &str) -> Option<&'a str> {
     object
         .get(name)
         .and_then(Value::as_str)
@@ -125,7 +125,7 @@ pub fn decode_request(payload: &str) -> Result<DataRequest, &'static str> {
     })
 }
 
-fn failure(code: &str, retryable: bool) -> Value {
+pub(crate) fn failure(code: &str, retryable: bool) -> Value {
     json!({ "code": code, "parameters": Map::<String, Value>::new(), "retryable": retryable })
 }
 

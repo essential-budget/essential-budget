@@ -39,9 +39,14 @@ def measure(source, inventory, output, test_filter=None, cargo_target=None):
         raise CoverageFailure("Native pure source inventory is empty or invalid")
     # Compile every classified pure source, even if no runtime/test module imports it.
     harness = output / "unit-harness.rs"
+    # Retain module names so measured modules share the production policy graph.
+    # Refuse ambiguous module names instead of silently measuring different code.
+    names = [path.stem for path in pure]
+    if len(set(names)) != len(names) or any(not name.isidentifier() for name in names):
+        raise CoverageFailure("Native pure module names are ambiguous")
     harness.write_text("\n".join(
-        f'#[path = {json.dumps(str(path), ensure_ascii=False)}] pub mod measured_{index};'
-        for index, path in enumerate(pure)
+        f'#[path = {json.dumps(str(path), ensure_ascii=False)}] pub mod {path.stem};'
+        for path in pure
     ) + "\n")
     if cargo_target is None:
         binary = output / "unit-tests"

@@ -1526,5 +1526,45 @@
   "packages/core/tests/backups.unit.test.ts": {
     "kind": "test",
     "reason": "Scoped handles, closed permission states, backup chain and hostile-input contract tests"
+  },
+  "packages/platform/src/native-hosted-policy.ts": {
+    "kind": "pure",
+    "reason": "Bounded native HTTP byte envelopes, credential routing checks and correlated response decoding"
+  },
+  "packages/platform/src/native-hosted-transport.ts": {
+    "kind": "effect",
+    "reason": "Native HTTP invocation composed into the existing shared hosted financial transport"
+  },
+  "packages/platform/tests/native-hosted-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Native HTTP byte bounds, encoding, strict envelopes and response correlation"
+  },
+  "packages/platform/tests/native-hosted-transport.integration.test.ts": {
+    "kind": "test",
+    "reason": "Injected native HTTP composition, committed receipts, failure uncertainty and late cancellation"
+  },
+  "apps/desktop/src-tauri/native/src/hosted_http.rs": {
+    "kind": "native-pure",
+    "reason": "Fixed hosted RPC routing, credential scope, native HTTP byte limits and sanitized protocol policies"
+  },
+  "apps/desktop/src-tauri/native/src/hosted_http.tests.rs": {
+    "kind": "test",
+    "reason": "Native hosted protocol trust boundaries, byte limits and failure policies"
+  },
+  "apps/desktop/src-tauri/src/hosted_http.rs": {
+    "kind": "effect",
+    "reason": "Bounded native HTTPS client and response streaming; policy guards live in measured native library"
+  },
+  "apps/desktop/src-tauri/src/hosted_http.tests.rs": {
+    "kind": "test",
+    "reason": "Real native loopback HTTP headers, response limits, redirect and incomplete response refusal"
+  },
+  "apps/desktop/src-tauri/probes/hosted-http.rs": {
+    "kind": "test",
+    "reason": "Opt-in driver reuses production native HTTP and routing policy for isolated hosted and loopback TLS validation; excluded from normal application build"
+  },
+  "scripts/check-native-tls.py": {
+    "kind": "test",
+    "reason": "Owned ephemeral loopback TLS fixture proves certificate rejection before HTTP and removes its private key after verification"
   }
 }

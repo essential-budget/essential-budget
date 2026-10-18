@@ -777,3 +777,29 @@ database, 13 component and 14 browser cases. All 65 pure TypeScript files meet
 per-file 100% statements/branches/functions/lines (1433/915/377/1311). No new
 dependency, SQL migration or UI copy is added. Exact failures, limits and the
 continuation are in the [capability evidence](../plans/migration/evidence/03.1-capability-contracts.md).
+
+## Phase 03.1 native hosted HTTP continuation
+
+`native-hosted-policy.ts` owns byte-envelope validation and correlation;
+`native-hosted-transport.ts` changes the HTTP effect while reusing the existing
+hosted data orchestration. Native `hosted_http.rs` in the policy library owns
+fixed destination/token routing and byte/response policy. The desktop shell's
+separate effect module owns TLS, deadlines and bounded response streaming.
+Both commands share the existing atomic admission owner. The opt-in Rust driver
+and local TLS fixture are verification sources, excluded from normal product
+execution. The native coverage harness retains production module names while
+compiling every classified pure file, including unimported modules.
+
+The HTTP client adds 47 reviewed TLS lock entries without changing any prior
+registry tuple. Base64 reuses an existing locked version. Focused checks pass
+473 unit cases with 66 pure TypeScript files at 100% (1465/929/381/1339), 102
+platform integration cases, thirteen actual native command/network cases and
+untrusted-certificate refusal before HTTP. Seventeen native policy cases reach
+per-file 100% across LLVM regions/branches/functions/lines; both native owners'
+four rejection controls pass. The first managed proof and D209/D210 corrections
+pass, including a fresh corrected-source managed data run. The complete foundation
+aggregate passes 473 unit, 677 database, 121 integration, 13 component and 14
+browser cases, all native checks and all rejection/cache controls. The automatic
+frontend version is `0.0.49`; current classified source count is 392.
+See [native HTTP evidence](../plans/migration/evidence/03.1-native-http.md)
+for actual revision limits, dependency review and failures.

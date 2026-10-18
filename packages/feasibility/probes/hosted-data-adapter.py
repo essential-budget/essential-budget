@@ -10,6 +10,7 @@ from pathlib import Path
 import secrets
 import subprocess
 import sys
+import time
 import traceback
 import uuid
 
@@ -19,6 +20,26 @@ spec.loader.exec_module(module)
 
 
 class DataAdapterProbe(module.ImageServiceProbe):
+    adapter_transport = "web"
+    native_probe = None
+
+    def validate_adapter_only(self):
+        self.owned()
+        status, keys = self.request("adapter-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
+        assert status == 200 and isinstance(keys, list), "Key retrieval failed"
+        self.publishable = next(key["api_key"] for key in keys if key.get("type") == "publishable")
+        self.secret = next(key["api_key"] for key in keys if key.get("type") == "secret")
+        status, owner = self.runtime("adapter-create-administrator", "POST", "/auth/v1/admin/users", {
+            "email":"administrator@example.invalid", "password":secrets.token_urlsafe(32), "email_confirm":True}, privileged=True)
+        assert status == 200 and str(uuid.UUID(owner["id"])) == owner["id"], "Administrator identity creation failed"
+        for _attempt in range(20):
+            status, result = self.runtime("adapter-provision-administrator", "POST", "/rest/v1/rpc/fn_provision_first_owner", {"target_user_id":owner["id"]}, privileged=True)
+            if status != 404 or not isinstance(result, dict) or result.get("code") != "PGRST202":
+                break
+            time.sleep(1)
+        assert status == 200 and result == owner["id"], "Deliberate administrator provisioning failed"
+        # The scenario still uses a separate ordinary member, never this owner.
+        self.validate_adapter()
     def validate_adapter(self):
         password = secrets.token_urlsafe(32)
         status, user = self.runtime("adapter-create-user", "POST", "/auth/v1/admin/users", {
@@ -33,8 +54,10 @@ class DataAdapterProbe(module.ImageServiceProbe):
             self.owned()
             checked = subprocess.run(["bun", "packages/platform/probes/hosted-data.ts", "--allow-hosted-validation"],
                 cwd=self.repo_root, input=json.dumps({"projectReference": self.target["projectRef"],
-                    "publishableKey": self.publishable, "userId": user["id"], "accessToken": token, "stage": stage}),
-                capture_output=True, text=True, timeout=180)
+                    "publishableKey": self.publishable, "userId": user["id"], "accessToken": token, "stage": stage,
+                    "transport": self.adapter_transport}),
+                capture_output=True, text=True, timeout=180,
+                env={**os.environ, **({"ESSENTIAL_BUDGET_NATIVE_PROBE":str(self.native_probe)} if self.native_probe else {})})
             assert checked.returncode == 0, "Concrete adapter scenario failed: " + stage
             result = json.loads(checked.stdout)
             assert result["stage"] == stage and result["passed"] is True, "Adapter completion receipt differs"
@@ -54,7 +77,7 @@ class DataAdapterProbe(module.ImageServiceProbe):
         status, _ = self.runtime("adapter-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "Adapter sign-out failed"
         execute("revoked")
-        self.record("adapter-boundary", "passed; all eight real HTTP operations, seven mutation families, committed financial readback, three idempotent replays, two exact errors and revoked-session refusal; native and packaged evidence remain pending")
+        self.record("adapter-boundary", {"transport":self.adapter_transport,"result":"passed; all eight real HTTP operations, seven mutation families, committed financial readback, three idempotent replays, two exact errors and revoked-session refusal; packaged evidence remains pending"})
 
     def validate_lifecycle(self, token, users, budget_id, budget_image, prepare, data):
         self.validate_adapter()
@@ -64,10 +87,13 @@ class DataAdapterProbe(module.ImageServiceProbe):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-hosted-validation", action="store_true", required=True)
-    parser.parse_args()
+    parser.add_argument("--transport", choices=["web", "native"], default="web")
+    parser.add_argument("--data-only", action="store_true", help="Revalidate data without repeating unchanged image-service deployment/expiry checks")
+    arguments = parser.parse_args()
     os.umask(0o077)
     probe = DataAdapterProbe(json.load(sys.stdin))
-    probe.ledger["purpose"] = "03.1 shared hosted data adapter and image response-reader regression"
+    probe.adapter_transport = arguments.transport
+    probe.ledger["purpose"] = "03.1 shared hosted data adapter: " + arguments.transport + ("; data only" if arguments.data_only else "; with image-service regression")
     paths = sorted(set(subprocess.check_output(["git", "ls-files", "-c", "-o", "--exclude-standard", "-z"], cwd=probe.repo_root).decode().split("\0")) - {""})
     for relative in paths:
         path = probe.repo_root / relative
@@ -82,9 +108,18 @@ if __name__ == "__main__":
     probe.save()
     failed = False
     try:
+        if probe.adapter_transport == "native":
+            native_spec = importlib.util.spec_from_file_location("native_http_validation", probe.repo_root / "scripts/check-native-tls.py")
+            native = importlib.util.module_from_spec(native_spec)
+            native_spec.loader.exec_module(native)
+            probe.native_probe = native.build_probe(probe.repo_root)
+            probe.record("native-probe-artifact", {"sha256":hashlib.sha256(probe.native_probe.read_bytes()).hexdigest()})
         probe.setup()
         probe.migrate()
-        probe.validate_services()
+        if arguments.data_only:
+            probe.validate_adapter_only()
+        else:
+            probe.validate_services()
     except (Exception, KeyboardInterrupt) as error:
         failed = True
         failure = {"stage": "data-adapter", "type": type(error).__name__}

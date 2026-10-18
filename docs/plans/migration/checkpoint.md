@@ -6,6 +6,53 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified native HTTP continuation after `fa7a33d`:** shared hosted
+composition and the bounded native TLS command are implemented on
+`feature/platform-adapters`. Focused static/build, 473 unit, 102 platform
+integration, thirteen native command/network and actual untrusted-certificate
+checks pass. All 66 pure TypeScript files and both native policy files reach
+per-file 100%; both native owners' rejection controls pass. D207/D208 preserve
+corrected initial gate failures. The TLS graph adds 47 reviewed entries and
+retains every old registry tuple; the license inventory contains 1,267 entries.
+
+Both opt-in native managed attempts pass all eight operations, seven mutation
+families, three replays, two exact errors, committed readback and sign-out
+refusal. The first also passes complete image-service regression. D209's early
+401/429 handling and D210's listening redirect-recipient assertion are corrected
+and verified, including a deliberately redirect-enabled failing control and exact
+source restoration. The second data-only attempt uses the corrected reader from
+492 frozen inputs, digest
+`fbb4a7d565c96add2e769a84ba121653c483155fa9c57fd8691af6f1b2a8cd99`.
+Both guarded deletions pass; the final independent audit confirms all 68 targets
+absent and the original healthy. No controller remains. D211 preserves a
+corrected upstream URL privacy rejection without broadening exceptions.
+
+Private logs: `native-http-hosted-first.log`, `native-http-hosted-reviewed.log`,
+`native-http-reviewed-native.log` and `native-http-reviewed-llvm.log`. Seventeen
+native policy cases reach 189/76/18/162 for HTTP and 143/54/17/125 for the shared
+protocol, all at 100%. The complete foundation aggregate passes 473 unit, 677
+database (488.27 seconds), 121 integration, 13 component and 14 browser cases,
+all native checks and every rejection/cache control. Frontend `0.0.49` is
+preserved. Final 492-input digest:
+`676304c9a9a02d0458f395fae634d563727651b5561743c3515bae67a311dabb`.
+Only the automatic frontend version differs from corrected managed validation.
+No owned local database fixture or hosted controller remains. Record the verified
+local commit after final documentation/privacy checks and continue directly.
+See [native HTTP evidence](evidence/03.1-native-http.md). Next permanent ID D212.
+
+Continue directly into production database resources and authenticated durable
+supervision. Existing feasibility recipes are inspected read-only for reuse;
+they are not production runtime proof. Recovery-required remains enforced and
+all packaged/native capability and phase 05 recovery obligations remain pending.
+Private `database-resource-next-design.json` records unimplemented resource work.
+The official 17.11 source archive is acquired and checksum verified; its 7,718
+entries contain no traversal paths or links. The observed feasibility tree has
+698 files, including 658 shared assets; production preparation/manifests remain
+unimplemented. Reuse approved recipes while adding complete asset integrity,
+atomic staging and packaging ownership rather than replaying old feasibility
+acceptance without a relevant change.
+Do not stop at a verified increment unless a concrete answer is needed.
+
 **Verified capability-contract continuation after `2116547`:** strict core
 models and granular platform interfaces now cover all ten capability families.
 Focused checks pass 469 unit, 98 platform integration, 36 actual local/hosted

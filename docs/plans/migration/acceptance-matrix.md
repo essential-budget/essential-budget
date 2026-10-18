@@ -92,6 +92,16 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+[Native HTTP continuation](evidence/03.1-native-http.md) passes focused shared
+platform tests, native command/network tests, actual untrusted-certificate
+refusal and per-file TypeScript/Rust coverage. The first isolated managed proof
+passes all eight operations and image regression with verified cleanup. D209/D210
+corrections pass local checks and a fresh managed data run with independent
+cleanup. The complete foundation aggregate passes 473 unit, 677 database, 121
+integration, 13 component and 14 browser cases, native checks and all rejection/
+cache controls. Frontend `0.0.49` is preserved. These checks add
+scoped R12/R37/R38 evidence without changing any product row to Passed.
+
 [Phase 03.1 in progress](evidence/03.1-adapter-boundary.md) adds connection/session
 isolation, shared typed data orchestration and the bounded current-user hosted
 transport. The complete foundation gate passes 446 unit, 677 database, 109

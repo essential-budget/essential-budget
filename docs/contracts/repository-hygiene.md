@@ -43,16 +43,17 @@ manifests identify the project consistently, remain private and declare MIT.
 The [MIT terms](https://opensource.org/license/mit) govern project code;
 dependencies retain their own licenses.
 
-`third-party-licenses.json` contains 1,220 unique locked name/version entries:
-787 JavaScript packages and 433 Rust crates, including development, transitive
+`third-party-licenses.json` contains 1,267 unique locked name/version entries:
+787 JavaScript packages and 480 Rust crates, including development, transitive
 and optional platform entries. Each row records lock integrity, the upstream
 license declaration and its metadata source. The phase 01.5 source baseline was 663 installed
 package manifests, 123 registry metadata records and 433 checksum-verified
-cached crate manifests. Phase 02.4 adds the pinned image decoder entry; the
+cached crate manifests. Phase 03.1 adds 47 reviewed TLS graph entries while
+preserving every previously locked registry version/checksum. Phase 02.4 adds the pinned image decoder entry; the
 platform reuses the existing Zod version. No author, customer or machine
 identifier is included.
 
-The offline check reconciles every row against `bun.lock` and both Cargo locks,
+The offline check reconciles every row against `bun.lock` and all three Cargo locks,
 rejecting missing, stale, duplicate, integrity-drifted or unresolved declarations.
 `bun run licenses:refresh` reads installed manifests and verified cached crate
 archives, retaining matching optional-package records. Explicit `--online`

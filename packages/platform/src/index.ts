@@ -75,6 +75,7 @@ export { createPreferenceStore, type PreferenceStore } from "./preferences.js";
 export { createAdapterScope, type AdapterScope } from "./adapter-scope.js";
 export { createHostedDataTransport } from "./hosted-data-transport.js";
 export { createNativeDataTransport } from "./native-data-transport.js";
+export { createNativeHostedDataTransport } from "./native-hosted-transport.js";
 export {
   createDataAdapter,
   type DataAdapter,

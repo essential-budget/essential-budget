@@ -1,5 +1,70 @@
 # Resolved defects
 
+## D210: redirect test accepts an unrelated connection failure
+
+Found 2026-10-18 while reviewing the uncommitted native HTTP tests. The redirect
+fixture points to an unavailable loopback port and accepts any sanitized native
+HTTP error. A client that followed the redirect could therefore fail to connect
+and satisfy that assertion. The implementation explicitly disables redirects,
+but this test does not independently prove the recipient receives no request.
+Use an owned listening recipient and assert no connection, then demonstrate that
+the control fails when redirects are deliberately enabled in a temporary copy.
+
+Resolved on 2026-10-18 with a separate owned listening recipient and an assertion that no connection occurs. The correct implementation passes. A guarded negative control temporarily enables one redirect; the test fails specifically because the recipient receives a connection. Original source is restored byte-for-byte before subsequent builds or managed validation. The expected control failure is preserved in native-http-redirect-control.log and is not reported as a passing ordinary test.
+
+## D209: native buffering can obscure an authoritative HTTP refusal
+
+Found 2026-10-18 while reviewing the uncommitted native HTTP reader. The shared
+hosted transport classifies HTTP 401 and 429 before reading their bodies. The
+native bridge currently validates body metadata and buffers the whole response
+first, so an oversized, stalled or truncated body can turn these authoritative
+refusals into transport uncertainty. Preserve the shared classification by
+returning these statuses without consuming an unnecessary body, while retaining
+destination checks. Add actual network cases for both statuses and invalid or
+incomplete bodies. The current hosted attempt uses its frozen earlier reader;
+any passing result must retain that revision boundary.
+
+Resolved for native HTTP parity on 2026-10-18. Destination validation now precedes a status-only return for 401/429; irrelevant content metadata and body reads are skipped. Actual network cases cover both statuses with oversized declarations, non-text content type, unwanted encoding and incomplete fixed/chunked bodies. All thirteen native command/network cases pass, as do the TLS fixture and seventeen policy unit cases. HTTP policy reaches per-file 100% LLVM coverage (189 regions, 76 branches, 18 functions, 162 lines). The first managed proof remains attributed to its earlier frozen reader; corrected managed validation is separate.
+
+## D211: native HTTP evidence introduces a disallowed account-shaped source URL
+
+Found 2026-10-18 in `native-http-reviewed-static.log`. The source privacy gate
+rejects the evidence document's upstream advisory-repository URL under its
+GitHub-account rule. This is an upstream organization link, not developer
+identity, but it is outside the approved URL policy. Cite the canonical advisory
+site while retaining the immutable commit hash and private blob-verification
+receipt. Do not broaden privacy exceptions to pass this documentation check.
+The failed prerequisite starts no dependent tests.
+
+Resolved on 2026-10-18 by linking the canonical advisory site and retaining the immutable snapshot hash. The corrected static/source privacy gate passes all 21 tasks. No privacy rule or exception is broadened; the original failed attempt remains recorded.
+
+## D208: native HTTP coverage misses the non-string publishable-key path
+
+Found 2026-10-18 in `native-http-llvm-first.log`. All sixteen native policy tests
+pass, but the new HTTP policy reaches only 182 of 183 LLVM regions. Branches,
+functions and lines reach 100%; this is still a failed coverage gate. The missing
+region propagates the error from a non-string publishable key. Add that hostile
+input without weakening the measured source set, then rerun the complete native
+measurement and rejection controls.
+
+Resolved on 2026-10-18 by adding the non-string publishable-key case. All sixteen native policy cases pass. The HTTP file reaches 183/183 regions, 74/74 branches, 17/17 functions and 157/157 lines; the shared protocol retains 143/54/17/125 at 100%. Both native owners pass all four rejection controls without exclusions or threshold changes.
+
+## D207: initial native HTTP verification omits refreshed license declarations
+
+Found 2026-10-18 during the uncommitted native HTTP increment. The first static
+attempt rejects 47 missing license inventory entries for the reviewed TLS graph;
+native warning-denying Clippy also rejects a redundant test-string formatter.
+The second static attempt rejects two unused integration-fixture parameters.
+The third rejects a fixture whose unparsed command discriminator widened to
+`string`; use the existing command schema to construct the typed fixture.
+No dependent test pass is claimed. Refresh declarations from verified cached
+archives, correct the test code, finish lock resolution before freezing inputs,
+and rerun the static prerequisites before starting tests. Preserve the initial
+logs as `native-http-static-first.log`, `native-http-static-second.log` and
+`native-http-pure-clippy-first.log` under `.local/database-baseline/`.
+
+Resolved for this verification sequence on 2026-10-18. The complete corrected static/build run passes all 21 tasks before dependent tests start. The refreshed inventory covers 1,267 exact locked versions. All 473 unit and 102 platform integration cases pass, as do warning-denying native checks. Original failed logs remain retained; no failing prerequisite is represented as a passing test.
+
 ## D206: capability verification starts dependent checks after a failed build
 
 Found 2026-10-18 in the complete capability-contract validation attempt. Lint

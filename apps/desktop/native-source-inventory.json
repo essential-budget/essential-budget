@@ -3,6 +3,8 @@
   "files": {
     "src/lib.rs": "wiring",
     "src/protocol.rs": "pure",
-    "src/protocol.tests.rs": "unit-test"
+    "src/protocol.tests.rs": "unit-test",
+    "src/hosted_http.rs": "pure",
+    "src/hosted_http.tests.rs": "unit-test"
   }
 }

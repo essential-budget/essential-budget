@@ -78,3 +78,27 @@ fn command_boundary_refuses_malformed_payloads_and_unregistered_operations() {
         assert!(invoke("main", local_origin(), command, "{}").is_err());
     }
 }
+
+#[test]
+fn hosted_command_permissions_and_validation_precede_network_io() {
+    assert_eq!(
+        invoke("main", local_origin(), "hosted_data_execute", "{"),
+        Err(json!({"code":"invalid_input","parameters":{},"retryable":false}))
+    );
+    assert!(invoke("other", local_origin(), "hosted_data_execute", "{").is_err());
+    assert!(invoke(
+        "main",
+        "https://example.invalid",
+        "hosted_data_execute",
+        "{"
+    )
+    .is_err());
+    let app = create_app(mock_builder()).unwrap();
+    let slots = app.state::<request_slots::RequestSlots>();
+    let held: Vec<_> = (0..4).map(|_| slots.acquire().unwrap()).collect();
+    assert_eq!(
+        invoke_in(&app, "main", local_origin(), "hosted_data_execute", "{"),
+        Err(json!({"code":"retry_later","parameters":{},"retryable":true}))
+    );
+    drop(held);
+}
