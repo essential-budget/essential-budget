@@ -82,6 +82,18 @@ export const errorsEn = {
   transport_outcome_unknown:
     "The connection ended before the result was confirmed. Check the current state before trying again.",
   invalid_input: "Check the entered values.",
+  not_found: "This item is no longer available.",
+  version_conflict: "This item changed. Reload it before saving your changes.",
+  duplicate_request_mismatch:
+    "This request was already used for a different change. Reload before trying again.",
+  dependency_conflict:
+    "Other items depend on this item. Review them before trying again.",
+  cancelled: "The request was canceled.",
+  membership_required: "You need access to this group to continue.",
+  recovery_required:
+    "Set up your backup passphrase and recovery method before adding financial data.",
+  secret_required:
+    "Add your own provider key in preferences before continuing.",
   invalid_image:
     "Choose a valid PNG, JPEG, or WebP image with supported dimensions.",
   image_size: "Choose an image no larger than 2 MB.",
@@ -118,6 +130,19 @@ export const errorsEs = {
   transport_outcome_unknown:
     "La conexión terminó antes de confirmar el resultado. Revisa el estado actual antes de volver a intentarlo.",
   invalid_input: "Revisa los valores ingresados.",
+  not_found: "Este elemento ya no está disponible.",
+  version_conflict:
+    "Este elemento cambió. Vuelve a cargarlo antes de guardar tus cambios.",
+  duplicate_request_mismatch:
+    "Esta solicitud ya se usó para un cambio diferente. Vuelve a cargar antes de intentarlo de nuevo.",
+  dependency_conflict:
+    "Otros elementos dependen de este. Revísalos antes de intentarlo de nuevo.",
+  cancelled: "Se canceló la solicitud.",
+  membership_required: "Necesitas acceso a este grupo para continuar.",
+  recovery_required:
+    "Configura tu frase de contraseña de la copia de seguridad y un método de recuperación antes de agregar datos financieros.",
+  secret_required:
+    "Agrega tu propia clave del proveedor en las preferencias antes de continuar.",
   invalid_image:
     "Elige una imagen PNG, JPEG o WebP válida con dimensiones compatibles.",
   image_size: "Elige una imagen de hasta 2 MB.",

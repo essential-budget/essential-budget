@@ -1,6 +1,26 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 327 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 333 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Translated error boundary in 02.5
+
+`packages/core/src/errors.ts` owns the strict G2 envelope, retry eligibility and
+validated catalog-key selection. `packages/platform/src/database-errors.ts` owns
+exact SQLSTATE/message mapping and dispatch-aware transport failure decisions.
+Both are pure and included in the per-file 100% gate: all 50 pure files pass
+1284/838/344/1171 statements/branches/functions/lines. Types are inferred from
+strict Zod schemas. No dependency is added. A narrow core export keeps unrelated
+financial initialization out of image-service bundles.
+
+Ten actual local PostgreSQL cases, 59 platform integration cases and 14 browser
+cases pass. Complete English/Spanish catalogs and dialog cleanup are exercised.
+The opt-in managed controller is an effect; its actual replay passes all twelve
+RPC mappings and deployed image regression with independent cleanup. The complete
+foundation gate passes 432 unit, 621 database, 78 integration, 13 component and
+14 browser cases. Final catalog-only follow-up checks also pass, preserving
+frontend `0.0.44`; deployed Edge bytes are unchanged. Native bridge and shared runtime consumers retain
+phases 03/04. See the [error contract](errors.md) and
+[02.5 evidence](../plans/migration/evidence/02.5-search-errors.md).
 
 ## Maintained search documents in 02.5
 
@@ -9,8 +29,8 @@ triggers. It adds no TypeScript pure source or registry dependency. The new SQL
 and `hosted-search.py` fixture are classified effects/fixtures; 44 real search
 cases plus 24 catalog/grant cases pass. The five helpers enter both exact raw
 catalogs and privilege inventories. Stored names remain text; shared display/date
-utilities retain their existing owners. Actual managed execution passes. Complete local aggregate,
-reindex operations and translated adapter errors remain pending in
+utilities retain their existing owners. Actual managed execution and the complete 611-case database aggregate pass.
+Reindex operations and complete adapter acceptance remain pending in
 [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md).
 
 ## Personal Vault boundary in 02.4

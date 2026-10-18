@@ -269,3 +269,46 @@ test("modal failures, timeout cancellation and unmount cleanup retain a retry pa
   await expect(modal).not.toBeVisible();
   await expect(page.getByLabel("Calls", { exact: true })).toHaveText("4");
 });
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} dialogs translate validated conflicts and uncertain writes without private diagnostics`, async ({
+    page,
+  }) => {
+    await page.goto(
+      `${browserTestOrigins.development}/tests/modal-harness.html?language=${language}`,
+    );
+    const modal = page.locator("ion-modal");
+    const save = language === "es" ? "Guardar" : "Save";
+    const close = language === "es" ? "Cerrar" : "Close";
+    const expected =
+      language === "es"
+        ? {
+            conflict:
+              "Este elemento cambió. Vuelve a cargarlo antes de guardar tus cambios.",
+            uncertain:
+              "La conexión terminó antes de confirmar el resultado. Revisa el estado actual antes de volver a intentarlo.",
+            forged: "Algo salió mal. Inténtalo de nuevo.",
+          }
+        : {
+            conflict:
+              "This item changed. Reload it before saving your changes.",
+            uncertain:
+              "The connection ended before the result was confirmed. Check the current state before trying again.",
+            forged: "Something went wrong. Try again.",
+          };
+    for (const mode of ["conflict", "uncertain", "forged"] as const) {
+      await page.getByLabel("Behavior").selectOption(mode);
+      await openModal(page, page.getByRole("button", { name: "Open fixture" }));
+      await modal.getByRole("button", { name: save, exact: true }).click();
+      await expect(modal.getByRole("alert")).toHaveText(expected[mode]);
+      await expect(
+        modal.getByRole("button", { name: save, exact: true }),
+      ).toBeEnabled();
+      await expect(page.getByText("private synthetic diagnostic")).toHaveCount(
+        0,
+      );
+      await modal.getByRole("button", { name: close, exact: true }).click();
+    }
+    await expect(page.getByLabel("Calls", { exact: true })).toHaveText("3");
+  });
+}

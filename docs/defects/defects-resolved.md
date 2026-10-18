@@ -1,5 +1,43 @@
 # Resolved defects
 
+## D192: new error copy does not consistently follow product terminology
+
+Found 2026-10-18 during the final copy review while the original complete gate
+was running. The membership messages use instance/instancia instead of the
+approved group/grupo terminology. The new provider and recovery wording also
+needs the established preferences and backup-passphrase terms. Preserve that
+aggregate result, correct only the catalog text after it finishes, then verify
+localization, types, unit coverage, component/browser behavior and builds. Compare
+the final service bundle bytes with the actual hosted proof; this copy correction
+does not change database behavior.
+
+Resolved for the recorded scope on 2026-10-18. The final catalogs use group/grupo, preferences/preferencias and the explicit backup-passphrase wording. Follow-up formatting, types, localization/source checks, builds, all 432 unit cases with complete per-file coverage, 13 components and 14 browser cases pass. Both final Edge bundles are byte-identical to the passing managed deployment; no database/runtime protocol changed. The complete foundation gate passes 432 unit, 621 database (461.09 seconds), 78 integration, 13 component and 14 browser cases. All 50 pure files meet per-file 100% across statements/branches/functions/lines (1284/838/344/1171), and native, foundation, hygiene/license and cache controls pass. The final catalog-only correction has the separately recorded follow-up verification. See [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md).
+
+## D191: image error mapping accepts mismatched application SQLSTATE pairs
+
+Found 2026-10-18 during shared mapper integration. The file HTTP policy accepts
+any of its known image messages under either `22023` or `P0001`, and its unit
+fixture labels all messages `P0001`. The actual immutable-file trigger raises
+`23514`, so that genuine failure falls through to `retry_later`. Reuse the exact
+shared SQLSTATE/message mapping, exercise the actual immutable-file state and
+reject mismatched pairs as unclassified failures. The existing current/legacy
+Auth session and trusted-service credential distinctions must remain intact.
+
+Resolved for the recorded scope on 2026-10-18. The image HTTP policy reuses the exact shared database mapping. Both real PostgreSQL modes exercise the immutable-file trigger and return immutable_file with retryable false; unit tests refuse mismatched pairs. Actual hosted current/legacy Auth distinctions and all twelve selected RPC mappings pass. The complete foundation gate passes 432 unit, 621 database (461.09 seconds), 78 integration, 13 component and 14 browser cases. All 50 pure files meet per-file 100% across statements/branches/functions/lines (1284/838/344/1171), and native, foundation, hygiene/license and cache controls pass. The final catalog-only correction has the separately recorded follow-up verification. See [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md).
+
+## D190: uncertain image-service outcomes are marked retryable
+
+Found 2026-10-18 during the shared error-boundary review. The image-service
+envelope marks `transport_outcome_unknown` as `retryable: true`, although its
+translated message and transport contract require reconciliation before retrying
+a potentially committed write. No existing transport automatically retries, but
+the public flag can mislead later consumers. Make that outcome nonretryable,
+retain the distinct code and correlation contract, and verify the real handler
+response after a dispatched request loses its reply. Preserve the existing
+no-blind-retry rule; shared runtime reconciliation remains a phase 04 consumer.
+
+Resolved for the recorded scope on 2026-10-18. The shared strict envelope makes an unknown write outcome nonretryable. A real handler integration with a lost dispatched confirmation reply returns that envelope after exactly three fetches and performs no automatic repeat. Native/runtime reconciliation remains explicitly pending in phases 03/04. The complete foundation gate passes 432 unit, 621 database (461.09 seconds), 78 integration, 13 component and 14 browser cases. All 50 pure files meet per-file 100% across statements/branches/functions/lines (1284/838/344/1171), and native, foundation, hygiene/license and cache controls pass. The final catalog-only correction has the separately recorded follow-up verification. See [02.5 evidence](../plans/migration/evidence/02.5-search-errors.md).
+
 ## D188: hosted secret pool-refresh guard hardcodes the previous migration count
 
 Found 2026-10-18 during search integration review. Adding migration `0038` would

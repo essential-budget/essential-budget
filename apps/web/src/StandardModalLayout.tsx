@@ -8,7 +8,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  DomainError,
+  errorTranslationKey,
   UiError,
   type errorsEn,
 } from "@essential-budget/platform";
@@ -109,11 +109,7 @@ export function StandardModalLayout({
         await modal.current?.dismiss(undefined, "saved");
     } catch (failure) {
       if (operation.current === controller)
-        setError(
-          failure instanceof UiError || failure instanceof DomainError
-            ? failure.code
-            : "unexpected",
-        );
+        setError(errorTranslationKey(failure));
     } finally {
       clearTimeout(timer);
       controller.signal.removeEventListener("abort", cancel);

@@ -156,6 +156,21 @@ describe("separate user and service image HTTP handlers", () => {
     expect(io.fetch).toHaveBeenCalledTimes(3);
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
+  it("never marks a dispatched confirmation with a lost reply as retryable", async () => {
+    const io = effects({ id, role: "authenticated" }, false);
+    const response = await createImageUserHandler(
+      config,
+      io,
+    )(request({ operation: "confirm", objectId: id }));
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      code: "transport_outcome_unknown",
+      parameters: {},
+      retryable: false,
+    });
+    expect(io.fetch).toHaveBeenCalledTimes(3);
+    expect(io.fetch.mock.calls[2]?.[0]).toMatch(/\/rpc\/fn_image_confirm$/);
+  });
   it("delivers a pinned signed read through the actual HTTP adapter", async () => {
     const io = effects({ id, role: "authenticated" }, pin, signed, image);
     const response = await createImageUserHandler(

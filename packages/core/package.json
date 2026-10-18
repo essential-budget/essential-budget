@@ -31,6 +31,10 @@
     "./file-service": {
       "types": "./dist/file-service.d.ts",
       "default": "./dist/file-service.js"
+    },
+    "./errors": {
+      "types": "./dist/errors.d.ts",
+      "default": "./dist/errors.js"
     }
   },
   "scripts": {

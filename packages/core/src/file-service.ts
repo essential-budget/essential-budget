@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DomainError, domainErrorCodeSchema } from "./primitives.js";
+import { platformError, platformErrorSchema } from "./errors.js";
 import { imageObjectRequestSchema } from "./files.js";
 
 export const imageServiceRequestSchema = imageObjectRequestSchema.extend({
@@ -13,11 +14,7 @@ export const imageCleanupResultSchema = z
     retrying: z.number().int().min(0).max(20),
   })
   .refine((value) => value.removed + value.retrying <= value.claimed);
-export const fileServiceErrorSchema = z.strictObject({
-  code: domainErrorCodeSchema,
-  parameters: z.strictObject({}),
-  retryable: z.boolean(),
-});
+export const fileServiceErrorSchema = platformErrorSchema;
 export type FileServiceError = z.infer<typeof fileServiceErrorSchema>;
 
 export function imageServiceRequest(input: unknown): ImageServiceRequest {
@@ -49,15 +46,6 @@ export function fileServiceFailure(error: unknown): {
             : 400;
   return {
     status,
-    body: {
-      code,
-      parameters: {},
-      retryable: [
-        "retry_later",
-        "transport_outcome_unknown",
-        "image_unverified",
-        "file_in_use",
-      ].includes(code),
-    },
+    body: platformError(code),
   };
 }

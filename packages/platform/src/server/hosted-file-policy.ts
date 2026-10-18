@@ -1,9 +1,6 @@
 import { z } from "zod";
-import {
-  DomainError,
-  uuidSchema,
-  type DomainErrorCode,
-} from "@essential-budget/core/primitives";
+import { databaseFailure } from "../database-errors.js";
+import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
 
 const configurationSchema = z.strictObject({
@@ -81,15 +78,6 @@ const authFailureSchema = z.union([
   z.object({ code: authFailureCodeSchema }),
   z.object({ error_code: authFailureCodeSchema }),
 ]);
-const fileCodes = new Map<string, DomainErrorCode>([
-  ["EB_INVALID_INPUT", "invalid_input"],
-  ["EB_UPLOAD_EXPIRED", "upload_expired"],
-  ["EB_IMAGE_UNVERIFIED", "image_unverified"],
-  ["EB_IMAGE_MISMATCH", "image_mismatch"],
-  ["EB_FILE_UNAVAILABLE", "file_unavailable"],
-  ["EB_FILE_IN_USE", "file_in_use"],
-  ["EB_IMMUTABLE_FILE", "immutable_file"],
-]);
 export function fileHttpFailure(
   status: number,
   body: unknown,
@@ -124,10 +112,14 @@ export function fileHttpFailure(
   if (
     status === 400 &&
     failure.success &&
-    ["22023", "P0001"].includes(failure.data.code)
+    ["22023", "P0001", "23514"].includes(failure.data.code)
   ) {
-    const code = fileCodes.get(failure.data.message);
-    if (code) return new DomainError(code);
+    return new DomainError(
+      databaseFailure(failure.data, {
+        authority: authority === "service" ? "service" : "user",
+        operation: mutation ? "mutation" : "read",
+      }).code,
+    );
   }
   return new DomainError(
     mutation && status >= 500 ? "transport_outcome_unknown" : "retry_later",

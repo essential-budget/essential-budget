@@ -105,6 +105,11 @@ Successful mutations return `{ requestId, entities, deleted, scopeRevision }` af
 
 Errors have `{ code, parameters, retryable, requestId? }`, with sanitized typed parameters. Required categories: invalid input, unsupported currency, amount overflow, unauthenticated, denied, not found, version conflict, duplicate request mismatch, dependency conflict, cancelled, capability unavailable, retry later and transport outcome unknown. A conflict may include the current authorized version/entity; it must not disclose a foreign resource. UI distinguishes required setup, denied permission and actual failure, and always releases loading/optimistic bookkeeping.
 
+The [portable error contract](errors.md) now implements the strict G2 envelope,
+shared exact SQLSTATE mapping, dispatch/cancellation policy and translated dialog
+selection. Focused PostgreSQL/HTTP/browser checks pass; complete native/hosted
+adapter lifecycle and mutation reconciliation remain required in phases 03/04.
+
 ## Implemented budget command contract
 
 `packages/core/src/budgets.ts` exports `budgetCommandSchema`,

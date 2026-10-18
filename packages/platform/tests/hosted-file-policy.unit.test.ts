@@ -144,17 +144,17 @@ describe("trusted hosted file request policy", () => {
         "user",
       ).code,
     ).toBe("denied");
-    for (const [message, code] of [
-      ["EB_INVALID_INPUT", "invalid_input"],
-      ["EB_UPLOAD_EXPIRED", "upload_expired"],
-      ["EB_IMAGE_UNVERIFIED", "image_unverified"],
-      ["EB_IMAGE_MISMATCH", "image_mismatch"],
-      ["EB_FILE_UNAVAILABLE", "file_unavailable"],
-      ["EB_FILE_IN_USE", "file_in_use"],
-      ["EB_IMMUTABLE_FILE", "immutable_file"],
+    for (const [state, message, code] of [
+      ["22023", "EB_INVALID_INPUT", "invalid_input"],
+      ["P0001", "EB_UPLOAD_EXPIRED", "upload_expired"],
+      ["P0001", "EB_IMAGE_UNVERIFIED", "image_unverified"],
+      ["22023", "EB_IMAGE_MISMATCH", "image_mismatch"],
+      ["P0001", "EB_FILE_UNAVAILABLE", "file_unavailable"],
+      ["P0001", "EB_FILE_IN_USE", "file_in_use"],
+      ["23514", "EB_IMMUTABLE_FILE", "immutable_file"],
     ])
       expect(
-        fileHttpFailure(400, { code: "P0001", message }, true, "user").code,
+        fileHttpFailure(400, { code: state, message }, true, "user").code,
       ).toBe(code);
     expect(
       fileHttpFailure(
@@ -164,16 +164,28 @@ describe("trusted hosted file request policy", () => {
         "user",
       ).code,
     ).toBe("invalid_input");
-    for (const body of [
-      null,
-      { code: "42501", message: "EB_INVALID_INPUT" },
-      { code: "P0001", message: "private diagnostic" },
-      { code: "P0001", message: "__proto__" },
-      { code: "P0001", message: "constructor" },
-    ])
+    for (const body of [null, { code: "42501", message: "EB_INVALID_INPUT" }])
       expect(fileHttpFailure(400, body, false, "user").code).toBe(
         "retry_later",
       );
+    for (const message of [
+      "EB_INVALID_INPUT",
+      "EB_IMMUTABLE_FILE",
+      "private diagnostic",
+      "__proto__",
+      "constructor",
+    ])
+      expect(
+        fileHttpFailure(400, { code: "P0001", message }, true, "user").code,
+      ).toBe("capability_unavailable");
+    expect(
+      fileHttpFailure(
+        400,
+        { code: "22023", message: "EB_INVALID_INPUT" },
+        false,
+        "service",
+      ).code,
+    ).toBe("invalid_input");
     expect(fileHttpFailure(500, null, true, "user").code).toBe(
       "transport_outcome_unknown",
     );

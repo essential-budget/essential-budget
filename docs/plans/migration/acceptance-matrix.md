@@ -357,3 +357,12 @@ cleanup pass. The complete aggregate passes 611 database, 394 unit, 77 integrati
 13 component and 12 browser cases, with 48 pure files at per-file 100% across four
 metrics. Reindex jobs, localized feature queries, translated errors and adapter
 acceptance remain pending. X12 is In progress; no product row becomes Passed.
+
+The [02.5 error continuation](evidence/02.5-search-errors.md) implements strict
+portable failures and complete English/Spanish dialog messages. Focused checks
+pass 432 unit, ten real PostgreSQL, 59 platform integration and 14 browser cases;
+all 50 pure files meet per-file 100% across four metrics. Actual managed replay
+and independent cleanup pass. Its complete aggregate passes 432 unit, 621 database,
+78 integration, 13 component and 14 browser cases; final catalog-only checks pass. R32 remains In progress; complete G2 adapter verification and required
+native/hosted adapter lifecycle, runtime reconciliation and reindex jobs are not
+replaced by schema or browser evidence.

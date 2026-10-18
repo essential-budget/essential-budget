@@ -4,6 +4,7 @@ import { IonApp, setupIonicReact } from "@ionic/react";
 import { StandardModalLayout } from "../src/StandardModalLayout.js";
 import { createLocaleSession } from "../src/localization.js";
 import { LocaleProvider } from "../src/LocaleProvider.js";
+import { platformErrorSchema } from "@essential-budget/platform";
 import "@ionic/react/css/core.css";
 import "../src/styles.scss";
 
@@ -24,6 +25,9 @@ function Harness() {
             onChange={(event) => setMode(event.target.value)}
           >
             <option value="failure">Failure</option>
+            <option value="conflict">Conflict</option>
+            <option value="uncertain">Uncertain</option>
+            <option value="forged">Forged</option>
             <option value="timeout">Timeout</option>
             <option value="unmount">Unmount</option>
             <option value="success">Success</option>
@@ -49,6 +53,21 @@ function Harness() {
               setCalls((value) => value + 1);
               if (mode === "failure")
                 throw new Error("private synthetic diagnostic");
+              if (mode === "conflict" || mode === "uncertain")
+                throw platformErrorSchema.parse({
+                  code:
+                    mode === "conflict"
+                      ? "version_conflict"
+                      : "transport_outcome_unknown",
+                  parameters: {},
+                  retryable: false,
+                });
+              if (mode === "forged")
+                throw {
+                  code: "version_conflict",
+                  parameters: { secret: "private synthetic diagnostic" },
+                  retryable: false,
+                };
               if (mode === "success") return;
               signal.addEventListener(
                 "abort",
@@ -71,7 +90,8 @@ function Harness() {
 }
 const session = await createLocaleSession({
   store: { read: () => undefined, write: () => {} },
-  browserLanguage: "en",
+  browserLanguage:
+    new URLSearchParams(location.search).get("language") === "es" ? "es" : "en",
   timeZone: "UTC",
   development: false,
   reportMissing: () => {},

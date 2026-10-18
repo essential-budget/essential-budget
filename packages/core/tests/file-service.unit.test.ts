@@ -43,7 +43,7 @@ describe("image service request and sanitized error contracts", () => {
       ["image_size", 413, false],
       ["capability_unavailable", 503, false],
       ["retry_later", 503, true],
-      ["transport_outcome_unknown", 503, true],
+      ["transport_outcome_unknown", 503, false],
       ["invalid_input", 400, false],
       ["file_in_use", 400, true],
       ["image_unverified", 400, true],

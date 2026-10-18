@@ -6,6 +6,36 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified translated-error continuation after `865f1fb`:** branch
+`feature/translated-errors` implements strict core envelopes, exact SQLSTATE
+mapping, dispatch-aware uncertainty and complete English/Spanish dialog messages.
+The actual hosted replay passes twelve RPC mappings and deployed image regression.
+Independent audit at 2026-10-18T15:30:02 UTC confirms all 64 historical targets
+absent and the original project healthy. No hosted controller or owned local
+fixture remains.
+
+The complete gate passes 432 unit, 621 database (461.09 seconds), 78 integration,
+13 component and 14 browser cases. All 50 pure files meet per-file 100% across
+four metrics (1284/838/344/1171); native and all rejection/cache controls pass.
+The final glossary correction changes only catalog prose after that aggregate.
+Focused static/localization/type/lint/build/artifact, unit coverage, component
+and browser checks pass on the corrected tree. Both final Edge bundles are
+byte-identical to the managed proof. Frontend `0.0.44` is preserved.
+
+The final 427-input digest is
+`57d5f61d547f36beaf49c63c341fb742c730ef5fa03b56d97ac31833df4c631c`;
+only catalog prose and the version differ from managed validation. D190/D191/D192
+are resolved with original findings preserved. Record the verified local commit,
+then continue reindex database operations without a milestone stop. The private
+`.local/database-baseline/search-reindex-design.json` and
+`search-reindex-draft.sql` are unimplemented/unverified. Before promotion, review
+named constraints, scope/UUID paging indexes, strict private result schemas,
+identity/row lock order, lease-expiry rollback and concurrent content/generation
+races. Runtime claims/terminal transitions and public settings consumers remain
+phase 04/feature responsibilities. D157 remains open; long observations remain
+deferred. No native adapter or complete phase/product acceptance is claimed.
+See [02.5 evidence](evidence/02.5-search-errors.md).
+
 **Active search continuation after `c4c7c40`:** branch
 `feature/search-boundaries` adds migration `0038` with maintained search documents,
 explicit language dictionaries and literal partial patterns across seven row
