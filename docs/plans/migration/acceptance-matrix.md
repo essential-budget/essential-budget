@@ -277,3 +277,13 @@ every remaining check; expanded hosted verification and independent cleanup
 pass. Resolution, receipt/
 import integration, UI and adapter acceptance remain pending; no row advances
 to passing from this intermediate evidence.
+
+The [resolution continuation](evidence/02.3-database-invariants.md#authoritative-resolution-and-full-identity-archival)
+adds stored snapshots, signed actuals, stable manual payment archival, skip and
+explicit undo reversal. All 360 unit cases and 40 pure files at per-file 100%
+pass; the corrected focused database run passes 172 cases. D146's full new
+command regression preserves another same-flow schedule at the same position.
+The complete foundation gate passes all 416 database cases and every remaining
+check; expanded real hosted verification and independent cleanup pass. Receipt/import lifecycle,
+manual history editing, bulk operations, adapters and UI remain future owners;
+no acceptance row changes to passing from this partial evidence.

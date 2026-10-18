@@ -69,3 +69,8 @@ export {
   type PreviewLocale,
 } from "@essential-budget/core";
 export { createPreferenceStore, type PreferenceStore } from "./preferences.js";
+
+export type {
+  ResolutionCommand,
+  ResolutionMutationResult,
+} from "@essential-budget/core";

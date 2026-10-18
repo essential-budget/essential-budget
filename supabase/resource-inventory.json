@@ -519,6 +519,21 @@
       "name": "public.fn_occurrence_mutate",
       "test": "scripts/tests/occurrence-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_resolution_command_input",
+      "test": "scripts/tests/resolution-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_category_snapshot",
+      "test": "scripts/tests/resolution-commands.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_resolution_mutate",
+      "test": "scripts/tests/resolution-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -1,9 +1,9 @@
 # Database foundation and migration boundary
 
 Status: phase 02.1 structural baseline and 02.2 identity/bootstrap are complete
-for their recorded database/hosted scopes. The 02.3 continuation now has twenty-nine shared
+for their recorded database/hosted scopes. The 02.3 continuation now has thirty shared
 migrations and two hosted migrations containing 67 application tables, four
-private tables and sixty-nine routines. Authorized budget metadata, account, category, flow, manual transaction and occurrence override commands exist; occurrence resolution APIs and the complete phase 02 security gate remain pending. Table structure does not prove feature or adapter acceptance.
+private tables and seventy-two routines. Authorized budget metadata, account, category, flow, manual transaction, occurrence override and resolution/restoration commands exist; the complete phase 02 security gate remains pending. Table structure does not prove feature or adapter acceptance.
 
 ## Selection and application
 
@@ -58,14 +58,14 @@ projection/session checks, last-active-owner guards and bootstrap. The
 [identity contract](identity-bootstrap.md) records exact grants and lifecycle
 limits. Auth hooks are installed only by the hosted manifest selection.
 
-Migrations `0015` through `0031` add explicit schema/object privileges, two-level
+Migrations `0015` through `0032` add explicit schema/object privileges, two-level
 category guards, exact canonical numeric input/storage, permanent currency locking,
 transfer coherence, acyclic receipt links, occurrence/source-pair membership,
 complete retained history snapshots, a private typed history mapper, consistent
 authorization/lifecycle lock ordering, transactional budget metadata commands and
 authorized account writes with exact final aggregates, category metadata/tree
 and flow aggregate/schedule commands, authoritative occurrence-date lookup and
-time-zone-independent date-only mapping and atomic manual transaction/occurrence override/balance
+time-zone-independent date-only mapping and atomic manual transaction/occurrence override/resolution/balance
 commands with grouped change records. The [invariant contract](database-invariants.md) records
 their scope, concurrency boundary and remaining command obligations.
 

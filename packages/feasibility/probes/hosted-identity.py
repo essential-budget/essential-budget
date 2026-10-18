@@ -607,6 +607,97 @@ class IdentityProbe(module.Probe):
         self.ledger["occurrence_mutations"] = "passed"
         self.save()
 
+    def validate_resolution_result(self, response):
+        result = subprocess.run(["bun", "--eval", "import {resolutionMutationResultSchema} from './packages/core/src/resolutions.ts'; resolutionMutationResultSchema.parse(await Bun.stdin.json());"],
+            cwd=self.repo_root, input=json.dumps(response), capture_output=True, text=True, timeout=15)
+        assert result.returncode == 0, "Live resolution mutation result contract failed"
+
+    def resolution_mutations(self, token, context):
+        budget_id = context["budgetId"]
+        endpoint = "/rest/v1/rpc/fn_resolution_mutate"
+        status, response = self.runtime("resolution-create-flow", "POST", "/rest/v1/rpc/fn_flow_mutate", {"request": {
+            "command": "flow.create", "requestId": str(uuid.uuid4()), "budgetId": budget_id,
+            "input": {"name": "Synthetic resolution flow", "accountId": context["accountId"], "categoryId": context["categoryId"],
+                "schedules": [{"amount": amount, "timing": {"kind": "one-time", "oneTimeDate": "2011-12-30", "startingPosition": 1, "endDate": None}} for amount in [50, 80]]}}}, token)
+        assert status == 200, "Resolution flow prerequisite failed"
+        self.validate_flow_result(response)
+        flow = response["entities"][0]["entity"]
+        # UUID ordering is independent of the insertion order; identify children
+        # through their distinct stored amounts before testing equal positions.
+        schedules = {schedule["amount"]: schedule["id"] for schedule in flow["schedules"]}
+        target = {"budgetId": budget_id, "flowId": flow["id"], "scheduleId": schedules[50], "position": 1}
+        transactions = []
+        for index, planned in enumerate([50, 80]):
+            status, posted = self.runtime("resolution-post-manual", "POST", "/rest/v1/rpc/fn_transaction_mutate", {"request": {
+                **target, "scheduleId": schedules[planned], "command": "transaction.create", "requestId": str(uuid.uuid4()), "expectedFlowVersion": index + 1,
+                "input": {"date": "2011-12-30", "amount": 10 * (index + 1)}}}, token)
+            assert status == 200, "Resolution payment prerequisite failed"
+            self.validate_transaction_result(posted)
+            transactions.append(next(entry["entity"] for entry in posted["entities"] if entry["kind"] == "transaction"))
+        resolve = {**target, "command": "occurrence.resolve", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 3, "paidDate": "2024-02-29"}
+        status, resolved = self.runtime("resolution-archive-first-schedule", "POST", endpoint, {"request": resolve}, token)
+        assert status == 200, "Resolution archival failed"
+        self.validate_resolution_result(resolved)
+        history = next(entry["entity"] for entry in resolved["entities"] if entry["kind"] == "history")
+        assert history["amount"] == -10 and history["budgetedAmount"] == 50 and history["transactionIds"] == [transactions[0]["id"]] and history["paidDate"] == "2024-02-29", "Resolution trusted an unrelated payment or lost stored snapshots"
+        assert not any(entry["kind"] == "account" for entry in resolved["entities"]), "Resolution reapplied an existing manual payment"
+        rows = self.query("resolution-other-schedule-unchanged", "SELECT version,history_id IS NULL AS open,amount::text AS amount FROM public.transactions WHERE budget_id=$1::uuid AND id=$2::uuid", [budget_id, transactions[1]["id"]], True)
+        assert rows == [{"version": 1, "open": True, "amount": "20"}], "Equal-position transaction from another schedule was archived"
+        status, replay = self.runtime("resolution-canonical-replay", "POST", endpoint, {"request": {**resolve, "position": 1.0}}, token)
+        assert status == 200 and replay == resolved, "Resolution replay changed its committed result"
+        started = time.monotonic()
+        status, denial = self.runtime("resolution-stale-version", "POST", endpoint, {"request": {**resolve, "requestId": str(uuid.uuid4())}}, token)
+        assert status == 400 and denial.get("code") == "P0001" and denial.get("message") == "EB_VERSION_CONFLICT", "Resolution conflict was not permanent"
+        self.record("resolution-conflict-response-ms", round((time.monotonic() - started) * 1000))
+        undo = {**target, "command": "occurrence.unresolve", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 4, "historyId": history["id"], "expectedVersion": 1, "reverseBalance": True}
+        status, restored = self.runtime("resolution-restore-manual", "POST", endpoint, {"request": undo}, token)
+        assert status == 200, "Manual history restoration failed"
+        self.validate_resolution_result(restored)
+        restored_payment = next(entry["entity"] for entry in restored["entities"] if entry["kind"] == "transaction")
+        assert restored_payment["id"] == transactions[0]["id"] and restored_payment["version"] == 3 and restored_payment["historyId"] is None and not any(entry["kind"] == "account" for entry in restored["entities"]), "Restoration replaced or reversed an applied payment"
+        status, replay = self.runtime("resolution-undo-replay", "POST", endpoint, {"request": undo}, token)
+        assert status == 200 and replay == restored, "Undo replay repeated its changes"
+        status, removed = self.runtime("resolution-delete-first-payment", "POST", "/rest/v1/rpc/fn_transaction_mutate", {"request": {
+            **target, "command": "transaction.delete", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 5, "transactionId": transactions[0]["id"], "expectedVersion": 3}}, token)
+        assert status == 200, "Restored payment deletion failed"
+        self.validate_transaction_result(removed)
+        second_target = {**target, "scheduleId": schedules[80]}
+        status, skipped = self.runtime("resolution-skip-second-schedule", "POST", endpoint, {"request": {**second_target, "command": "occurrence.skip", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 6}}, token)
+        assert status == 200, "Occurrence skip failed"
+        self.validate_resolution_result(skipped)
+        skipped_history = next(entry["entity"] for entry in skipped["entities"] if entry["kind"] == "history")
+        assert skipped_history["status"] == "deleted" and skipped_history["amount"] == -20 and not any(entry["kind"] == "account" for entry in skipped["entities"]), "Skip changed balances or lost actuals"
+        status, restored = self.runtime("resolution-restore-skipped", "POST", endpoint, {"request": {**undo, **second_target, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 7, "historyId": skipped_history["id"], "reverseBalance": False}}, token)
+        assert status == 200, "Skipped occurrence restoration failed"
+        self.validate_resolution_result(restored)
+        status, removed = self.runtime("resolution-delete-second-payment", "POST", "/rest/v1/rpc/fn_transaction_mutate", {"request": {
+            **second_target, "command": "transaction.delete", "requestId": str(uuid.uuid4()), "expectedFlowVersion": 8, "transactionId": transactions[1]["id"], "expectedVersion": 3}}, token)
+        assert status == 200, "Restored second payment deletion failed"
+        self.validate_transaction_result(removed)
+        status, paid = self.runtime("resolution-mark-paid-without-payments", "POST", endpoint, {"request": {**resolve, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 9, "paidDate": None}}, token)
+        assert status == 200, "No-payment resolution failed"
+        self.validate_resolution_result(paid)
+        paid_history = next(entry["entity"] for entry in paid["entities"] if entry["kind"] == "history")
+        assert paid_history["amount"] == -50 and paid_history["transactionIds"] == [] and next(entry["entity"]["balance"] for entry in paid["entities"] if entry["kind"] == "account") == -50, "No-payment resolution did not apply the stored plan once"
+        status, reversed_result = self.runtime("resolution-reverse-mark-paid", "POST", endpoint, {"request": {**undo, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 10, "historyId": paid_history["id"]}}, token)
+        assert status == 200, "Mark-paid reversal failed"
+        self.validate_resolution_result(reversed_result)
+        assert next(entry["entity"]["balance"] for entry in reversed_result["entities"] if entry["kind"] == "account") == 0, "Mark-paid reversal did not restore the balance"
+        for label, payload in [("resolution-forged-actuals", {**resolve, "actualAmount": 999}), ("resolution-forged-snapshot", {**resolve, "accountSnapshot": {}})]:
+            status, denial = self.runtime(label, "POST", endpoint, {"request": {**payload, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 11}}, token)
+            assert status == 400 and denial.get("message") == "EB_INVALID_INPUT", "Resolution accepted client financial state"
+        status, _ = self.runtime("resolution-direct-history-write-denied", "PATCH", "/rest/v1/history?id=eq." + paid_history["id"], {"amount": 0}, token)
+        assert status == 403, "Direct history write was allowed"
+        status, _ = self.runtime("resolution-service-write-denied", "POST", endpoint, {"request": resolve}, privileged=True)
+        assert status == 403, "Service credential executed resolution"
+        rows = self.query("resolution-final-commit", "SELECT (SELECT count(*)::integer FROM public.accounts WHERE budget_id=$1::uuid AND balance<>0) AS nonzero_accounts, (SELECT count(*)::integer FROM public.history WHERE budget_id=$1::uuid AND flow_id=$2::uuid) AS history, (SELECT count(*)::integer FROM public.transactions WHERE budget_id=$1::uuid AND flow_id=$2::uuid) AS transactions, (SELECT count(*)::integer FROM public.schedule_positions WHERE budget_id=$1::uuid AND schedule_id IN ($3::uuid,$4::uuid)) AS positions, (SELECT version FROM public.flows WHERE id=$2::uuid) AS flow_version, (SELECT count(*)::integer FROM public.mutation_receipts WHERE scope_id=$1::uuid AND command IN ('occurrence.resolve','occurrence.skip','occurrence.unresolve')) AS receipts", [budget_id, flow["id"], schedules[50], schedules[80]], True)
+        assert rows == [{"nonzero_accounts": 0, "history": 0, "transactions": 0, "positions": 0, "flow_version": 11, "receipts": 6}], "Resolution final atomic readback differs"
+        self.query("resolution-seed-attached-receipt", "INSERT INTO public.receipts(budget_id,currency,schedule_id,live_schedule_id,position) VALUES ($1::uuid,'BHD',$2::uuid,$2::uuid,1)", [budget_id, target["scheduleId"]])
+        status, denial = self.runtime("resolution-protected-receipt-denied", "POST", endpoint, {"request": {**resolve, "requestId": str(uuid.uuid4()), "expectedFlowVersion": 11}}, token)
+        assert status == 409 and denial.get("message") == "EB_DEPENDENCY_CONFLICT", "Resolution accepted protected receipt context"
+        self.ledger["resolution_mutations"] = "passed"
+        self.save()
+
     def scenarios(self):
         status, keys = self.request("identity-read-api-keys", "GET", "/v1/projects/" + self.target["projectRef"] + "/api-keys?reveal=true")
         assert status == 200 and isinstance(keys, list), "Key retrieval failed"
@@ -695,6 +786,7 @@ class IdentityProbe(module.Probe):
         self.calendar_validation(token, flow_context)
         self.transaction_mutations(token, flow_context)
         self.occurrence_mutations(token, flow_context)
+        self.resolution_mutations(token, flow_context)
         status, _ = self.runtime("identity-signout", "POST", "/auth/v1/logout?scope=global", token=token)
         assert status == 204, "Sign-out failed"
         status, denial = self.runtime("identity-signed-out-token-denied", "POST", "/rest/v1/rpc/fn_session_bootstrap", {}, token)

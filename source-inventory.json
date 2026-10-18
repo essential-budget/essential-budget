@@ -1102,5 +1102,21 @@
   "scripts/tests/occurrence-commands.database.test.ts": {
     "kind": "test",
     "reason": "Real occurrence authorization, inheritance, financial reposting, rollback and concurrency"
+  },
+  "packages/core/src/resolutions.ts": {
+    "kind": "pure",
+    "reason": "Strict resolution command and coherent committed-result schemas"
+  },
+  "packages/core/tests/resolutions.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "scripts/tests/resolution-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction real database resolution and archival regression boundary"
+  },
+  "supabase/migrations/0032_occurrence_resolution.sql": {
+    "kind": "effect",
+    "reason": "Transactional database authorization, archival and balance effects"
   }
 }

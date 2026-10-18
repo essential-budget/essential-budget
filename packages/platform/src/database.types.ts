@@ -108,6 +108,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_category_snapshot: {
+        Args: {
+          target_budget: string | null;
+          target_category: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_current_actor: {
         Args: Record<string, never>;
         Returns: string | null;
@@ -285,6 +292,12 @@ export type Database = {
       fn_require_mutation_actor: {
         Args: Record<string, never>;
         Returns: string | null;
+      };
+      fn_resolution_command_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_schedule_days: {
         Args: {
@@ -1308,6 +1321,12 @@ export type Database = {
           target_user_id: string | null;
         };
         Returns: string | null;
+      };
+      fn_resolution_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_session_bootstrap: {
         Args: Record<string, never>;

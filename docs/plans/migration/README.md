@@ -1,6 +1,6 @@
 # Migration execution guide
 
-Status: phase 00 in progress. Slices 00.1–00.4 are complete. Slice 00.5 has dated external contracts and verified capability fixtures. By developer direction, both ten-day keep-alive observations are deferred until migration implementation is complete. The disposable self-ping project was deleted with absence verified; the original validation project remains healthy and the spare slot is available for migration tests. Phase 01 is complete for its local foundation gate: slices 01.1–01.5 and the clean-clone full aggregate pass. Phase 02.1 is complete for the structural database baseline; 02.2 identity/bootstrap is complete for its database/hosted boundary. Continue 02.3 policies and invariants. No product acceptance gate has passed. See the [session checkpoint](checkpoint.md) and [00.5 evidence](evidence/00.5-external-capabilities.md).
+Status: phase 00 in progress. Slices 00.1–00.4 are complete. Slice 00.5 has dated external contracts and verified capability fixtures. By developer direction, both ten-day keep-alive observations are deferred until migration implementation is complete. The disposable self-ping project was deleted with absence verified; the original validation project remains healthy and the spare slot is available for migration tests. Phase 01 is complete for its local foundation gate: slices 01.1–01.5 and the clean-clone full aggregate pass. Phase 02.1 is complete for the structural database baseline; 02.2 identity/bootstrap is complete for its database/hosted boundary. 02.3 is complete for the implemented database/hosted privilege and invariant boundary. Continue 02.4 files and secrets. No product acceptance gate has passed. See the [session checkpoint](checkpoint.md) and [00.5 evidence](evidence/00.5-external-capabilities.md).
 
 This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R38, evidence G1-G8, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
 
@@ -71,7 +71,11 @@ The final current-source physical Android regression passes all six cases. The s
 
 The physical Safari fixture is public source; signing context, raw logs, cloud identifiers and synthetic archives remain private. Free Personal Team signing works without paid enrollment. Product delivery stays PWA-only on phones/tablets, and users need no mobile store account. Large archive verification and build workloads use cloud hosts. The subsequent 00.5 self-ping observation started and was deliberately stopped on 2026-10-16, with its disposable project independently confirmed absent. Both keep-alive arms are deferred until migration implementation is complete; slices 01.1–01.5 and the local foundation phase gate are complete. Preserve all failed attempts and the precise next action in the linked slice checkpoint.
 
-The active [02.3 verified checkpoint](evidence/02.3-database-invariants.md) adds
-privilege and structural protections with a passing full aggregate and corrected
-hosted proof. The later continuation verifies receipt/occurrence and exact-decimal protections.
-Complete history snapshots and authorized budget metadata commands now pass the 164-case database/full foundation gate and real hosted RPC continuation. Authorized account commands and exact aggregates now pass the corrected 199-case full gate; expanded real hosted account proof and independent cleanup pass. Category metadata/tree commands now pass the 224-case full gate; expanded real hosted category validation and independent cleanup pass. Flow aggregates and stable schedule editing now pass the 256-case full gate; expanded hosted flow proof and independent cleanup pass. Continue occurrence financial protocols from the [session checkpoint](checkpoint.md); 02.3 remains in progress.
+The completed [02.3 database boundary](evidence/02.3-database-invariants.md)
+now includes authorized financial commands, occurrence overrides and
+resolve/skip/unresolve, with a complete privilege matrix. The full foundation
+gate passes 416 database cases, 360 unit cases, all 40 pure files at per-file
+100% and every remaining required check. Expanded real hosted validation and
+independent cleanup pass. Later-phase feature protocols, recovery and adapter
+acceptance remain pending. Continue 02.4 files/secrets from the
+[session checkpoint](checkpoint.md), followed by 02.5 search/errors.

@@ -1,10 +1,46 @@
 # Migration session checkpoint
 
-Updated 2026-10-17 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-18 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
+
+**Verified resolution/archival continuation after `2c64550`:** migration `0032`
+and strict schemas implement server-derived resolve/skip/unresolve with complete
+occurrence identity. Preserve existing manual payment effects; apply the stored
+plan only when resolving without transactions, with explicit undo reversal.
+History keeps complete snapshots and stable transaction IDs. Receipt/import
+contexts remain protected. The retired history tracking flag stays false.
+Types/static checks pass. All 360 unit cases pass; 40 pure files meet per-file
+100% across all four metrics (1070/641/305/973). The first SQL run passed 155 and
+failed one metadata fixture; corrected expanded SQL passes 172 cases in five
+files, including 51 resolution cases and ten synchronized scenarios. D153/D154
+are corrected with focused evidence. D146's actual new full-identity command
+regression passes in focused, full and real hosted runs. Inventory/types are
+current: 32 migrations, 71 tables, 72 routines, 59 callable signatures, 280
+sources. The expanded hosted scenario is implemented and syntax-checked.
+The complete foundation gate passes all 416 database cases and every remaining
+check. Frontend `0.0.31` is retained. The frozen 365-input digest is
+`8aa202fa321d0dce31ac1d28badf9b9161ece74c83572d49095408bc8a0a079b`.
+Expanded hosted validation passes. Two same-position schedules preserve isolated
+payment/history links; resolve/restore/skip and explicit reversal return exact
+balances to zero. A stale request returns 400/`P0001` in 415 ms. The independent
+00:11:38 UTC audit confirms all 32 historical targets absent and the original
+project healthy. No owned fixture/controller remains. D146, D153 and D154 are
+resolved for their recorded scopes. Slice 02.3 is complete for the implemented
+database/hosted privilege and invariant boundary; later feature protocols and
+adapters remain pending and no product acceptance row passes.
+
+Final formatting, privacy, artifact/source/license hygiene, relative-link and
+unchanged-input checks pass.
+
+**Next action:** continue 02.4 files and secrets: inspect the existing file
+metadata/pinning schema and reference image behavior, implement private immutable
+storage and authoritative upload confirmation, then verify personal/budget
+ownership and service-only secret access. Follow with 02.5 search/errors.
+The ten-day observation windows remain deferred. No publication or paid action
+is authorized by these local implementation checkpoints.
 
 **Verified occurrence-override continuation after `e039256`:** shared schemas and
 migration `0031` implement explicit set/inherit, versioned update/reset and

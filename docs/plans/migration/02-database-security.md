@@ -1,6 +1,6 @@
 # Phase 02: Database, identity, and security
 
-Status: In progress. Phase 01 is complete for its local foundation gate. Slice 02.1 is complete for the structural baseline; 02.2 identity/bootstrap is complete for its database/hosted scope; continue 02.3 and the remaining security slices.
+Status: In progress. Phase 01 is complete for its local foundation gate. Slice 02.1 is complete for the structural baseline; 02.2 identity/bootstrap is complete for its database/hosted scope; 02.3 is complete for the implemented database/hosted privilege and invariant boundary. Continue 02.4 files/secrets and 02.5 search/errors.
 
 Decisions: L2, L5-L6, L8, L26, L28, L36-L41, L46. Evidence: R3-R6, R8, R12, R28, R32; G1-G2; X2, X5, X9, X12, X14.
 
@@ -33,24 +33,22 @@ Separate personal ownership, budget roles, and instance administration. Define l
 
 ### 02.3 Policies, privileges, and invariant matrix
 
-In progress on `feature/database-policies`. The [verified evidence](evidence/02.3-database-invariants.md)
-covers migrations `0015`–`0031`: privileges and structural invariants, complete
-history snapshots, lifecycle lock ordering and authorized budget/account/category/flow/manual transaction
-commands with versions, receipts and change records. The corrected full aggregate
-passes 365 database cases, 354 unit cases and all foundation gates. D139–D143
-preserve the reproduced lock, fixture, conflict, aggregate and Unicode findings.
-The expanded real hosted category/account/budget/identity proof and independent
-cleanup pass. Expanded real hosted flow proof and independent cleanup also pass.
-Authoritative occurrence-date lookup and the D147 date-only mapper correction
-pass the full local gate and expanded hosted calendar verification, with
-independent cleanup confirmed. Manual transaction commands pass the full local
-gate and expanded hosted transaction validation, with independent cleanup
-confirmed. D148–D150 retain the
-category-direction and SQL naming findings with local corrections. Occurrence
-resolution commands, populated disposal and adapters remain
-pending. Occurrence override update/reset and combined manual reposting pass 146 focused
-database cases and the complete foundation gate. Expanded hosted verification
-and independent cleanup pass. Continue from the [session checkpoint](checkpoint.md).
+Complete for the implemented database/hosted privilege and invariant boundary
+on 2026-10-18. The [verified evidence](evidence/02.3-database-invariants.md)
+covers migrations `0015`–`0032`: privileges, structural invariants, snapshots,
+lifecycle locks, authorized financial commands, occurrence overrides and
+resolve/skip/unresolve. The full foundation gate passes 416 database cases,
+360 unit cases and every remaining check; all 40 pure files meet per-file 100%
+across four metrics. Expanded real hosted validation and independent cleanup
+pass. The complete matrix covers 71 tables and 72 routines, including denied
+direct DML/private execution and explicit resource policies. D139–D151 and
+D153/D154 preserve findings and their scoped corrections; D152 remains open.
+
+Unimplemented feature writes stay denied. Local recovery gating, populated
+disposal, receipt/import protocols, feature reads and adapters retain their
+later-phase owners. This scope does not establish full product acceptance or
+complete phase 02. Continue [02.4 files/secrets](#024-files-and-secret-boundaries)
+from the [session checkpoint](checkpoint.md).
 
 For each table and function, enumerate allowed actions for unauthenticated, unrelated user, view, edit, budget owner, instance administrator, and service/job roles as applicable. Give non-budget entities their own ownership policy.
 

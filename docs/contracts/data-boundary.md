@@ -1,6 +1,6 @@
 # Database and platform data boundary
 
-Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
+Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override/resolution command RPCs exist for their scoped contracts below; full financial and SQL/adapter mapper fixtures remain pending. No adapter conformance pass is claimed.
 
 ## One mapping
 
@@ -239,7 +239,7 @@ One positive scope revision and request ID identify the whole committed result.
 The [manual financial invariant contract](database-invariants.md#authorized-manual-transactions)
 defines current permission, authoritative context, exact deltas and totals,
 protected rows, replay and rollback. This scoped API handles open occurrences;
-resolved history, receipt/import editing, atomic
+manual history editing, receipt/import editing, atomic
 collection editing, bulk operations, adapters and feature reads remain pending.
 
 ## Mapper and consumer verification
@@ -269,3 +269,30 @@ accounts. Its refinements enforce unique same-budget entities and flow/schedule
 membership. The flow version advances once per new command; transaction IDs
 and versions remain unchanged by reassignment. One scope revision covers all
 committed changes. Both adapters still need their feature-facing consumers.
+
+## Implemented occurrence resolution commands
+
+`resolutionCommandSchema` accepts `occurrence.resolve`, `occurrence.skip` and
+`occurrence.unresolve`, each with request/budget/flow/schedule IDs, position and
+expected flow version. Resolve requires an explicit nullable `paidDate` user
+choice. Skip adds no input fields. Unresolve requires history ID, expected
+history version and explicit boolean `reverseBalance`; the choice only affects
+reversal of a no-transaction resolution. No command accepts a client amount,
+actual, account context, snapshot, actor or balance delta.
+
+`resolutionMutationResultSchema` returns one complete flow plus one history
+entity or history tombstone, all archived/restored transaction entities and up
+to two affected accounts. Same-budget entities are unique; history must match
+its schedule's resolved/deleted position, and every history transaction ID must
+match a returned archived payment. Restored payments have null history links,
+share one occurrence and require an open returned schedule position. No record
+count quota is introduced for the attached transactions.
+
+History uses stored name/description overrides, original schedule amount as
+`budgetedAmount`, signed actual transaction magnitudes when payments exist,
+and effective planned magnitude otherwise. Full original account/category/
+transfer/schedule snapshots preserve labels, icons, category ancestry and
+palette rank. Explicit null description remains cleared. Due/pay dates use the
+calendar boundary; paid date is the explicit choice, nullable for skipped
+history. The retired tracking flag remains `false` for newly created history.
+It is not derived from independent progress or period preferences.

@@ -1,6 +1,6 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 276 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 280 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Identity and bootstrap in 02.2
 
@@ -541,3 +541,21 @@ pass. The complete foundation aggregate passes 365 database cases and every
 remaining required check. Expanded real hosted occurrence proof and independent
 cleanup pass. SQL is tested against PostgreSQL and has no asserted coverage
 percentage.
+
+## Resolution and archival continuation
+
+Pure `packages/core/src/resolutions.ts` owns strict transition commands and
+coherent committed-result validation. The SQL increment adds a private command
+normalizer, stored category-snapshot mapper and public resolution boundary,
+reusing existing occurrence context, calendar, balance, history/transaction/flow
+mappers and grouped change helpers. No dependency, application server or product
+UI is added. Platform exports inferred types; adapters remain phase 04 work.
+
+All 360 unit cases in 31 files pass. All 40 pure files meet per-file 100%
+statements/branches/functions/lines: 1070/641/305/973 covered units respectively.
+Catalog types, lint and type checking pass; 280 sources are classified. The
+corrected 172-case database run includes 51 transition cases and ten synchronized
+scenarios. D153/D154 retain the original result-validation gap and invalid
+metadata fixture. D146's actual new archival regression passes locally and against the hosted service. The
+complete foundation gate passes all 416 database cases and every required
+check; expanded real hosted verification and independent cleanup pass. SQL has no measured coverage percentage.

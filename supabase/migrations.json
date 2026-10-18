@@ -187,6 +187,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0031_occurrence_changes.sql",
       "sha256": "459f6452b94c962c0c8d5936b80be92c4952d229a620d60a264bc7b71a5b39f4"
+    },
+    {
+      "id": "0032_occurrence_resolution",
+      "scope": "shared",
+      "file": "supabase/migrations/0032_occurrence_resolution.sql",
+      "sha256": "61419290010195a93a57be7c75a0cfe005cd37d6a535045bce4a65dfef5d73b8"
     }
   ]
 }

@@ -1,5 +1,60 @@
 # Resolved defects
 
+## D146: reference history archival predicate omits schedule identity
+
+Found 2026-10-17 while preparing the phase 02.3 occurrence protocol. Read-only
+inspection of the approved reference finds an archival update scoped to flow ID
+and occurrence position, without schedule ID. Multiple schedules in a flow have
+independent positions. A minimal owned PostgreSQL predicate reproduction seeds
+two schedules at position one in the same flow: the update changes both rows;
+other positions and flows remain unchanged. The full reference command journey
+was not executed. Private predicate evidence is retained in
+`.local/database-baseline/occurrence-archive-scope-diagnostic.log`; its disposable
+database was removed.
+
+The earlier checkpoint had no occurrence archival command. Its 02.3/06 protocol
+must scope transaction/history changes by the complete budget, schedule and
+position identity and retain a regression with two same-flow schedules at the
+same position. The original finding required authoritative command evidence.
+
+Resolved 2026-10-18 for the new implementation: the public command journey posts
+actual payments to two same-flow schedules at position one, resolves the first,
+verifies the other's amount/history link/version unchanged, restores the first
+and rechecks the other. All 51 resolution cases pass in the corrected 172-case
+focused run and full 416-case database gate; every foundation check passes.
+The expanded real hosted journey verifies the same isolation and exact balance
+restoration. Independent cleanup confirms all 32 historical targets absent.
+The full reference command journey remains unexecuted, preserving the original
+finding's scope. See [executed evidence](../plans/migration/evidence/02.3-database-invariants.md#authoritative-resolution-and-full-identity-archival).
+
+## D154: snapshot regression renames distinct accounts to one unique name
+
+Found 2026-10-17 in the first resolution-command database run: 155 cases pass
+and one fails in five files. The snapshot-label fixture updates both accounts
+to the same name before checking retained history. An owned isolated diagnostic
+returns SQLSTATE `23505` and `idx_accounts_budget_name`, confirming uniqueness
+blocks the fixture before snapshot assertions. The fixture now renames only the
+referenced account/category. The invariant is unchanged. The corrected 172-case five-file SQL run passes, including all 51 resolution
+cases and ten synchronized scenarios. The full 416-case foundation database
+gate and all remaining checks pass; original private logs are `resolution-database-first.log` and
+`resolution-metadata-diagnostic-first.log` under `.local/database-baseline/`.
+
+## D153: resolution result schema accepts history with an open returned position
+
+Found 2026-10-17 during review of the new resolution result contract. Its first
+unit run passes 359 cases, including a result fixture with resolved history but
+empty resolved/deleted lists in the returned flow. The relational refinement
+checks schedule membership without checking that the history position is closed.
+It also permits restored transactions whose returned position remains closed.
+SQL integration results already update the correct positions; this is a response
+validation gap, not evidence of incorrect committed SQL state. Require matching
+resolved/deleted membership for new history and an open position for restored
+payments. Corrected fixtures/regressions pass all 360 unit cases with all 40 pure files
+at per-file 100% across four metrics. The expanded 172-case SQL run and full 416-case foundation database gate
+also pass, with all remaining foundation checks.
+The original passing report remains `resolution-coverage-first.log` in the
+private database evidence directory.
+
 ## D151: occurrence rank test expects a generic error instead of the precision contract
 
 Found 2026-10-17 in the first occurrence-command database run: 113 cases pass

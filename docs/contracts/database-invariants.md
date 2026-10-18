@@ -141,7 +141,8 @@ and schedule references must agree when present. History identity, budget and
 original schedule/position cannot change. Deleting live flows, schedules,
 accounts or categories preserves stored labels, amounts and historical occurrence
 IDs. Migration `0022` extends that retention proof with complete snapshot checks
-and a typed mapper below. Authorized history editing and balance reversal remain pending.
+and a typed mapper below. The resolution/restoration boundary is described below;
+arbitrary manual history editing remains pending.
 
 A source identity can outlive its transaction. While linked, deferred composite
 foreign keys require both directions to identify the same pair at commit, and
@@ -178,7 +179,8 @@ history ID. Database fixtures parse its actual result with `historyEntitySchema`
 including a non-UTC session and non-ISO database date display. The mapper has no
 client execution grant and does not authorize access by itself. Future callers
 must authenticate and authorize within the same transaction. Authorized reads,
-history edits, balance reversal, versions and request receipts remain pending.
+arbitrary manual history edits remain pending. The resolution/restoration
+boundary below adds scoped history creation, reversal, versions and receipts.
 
 ## Authorized budget metadata commands
 
@@ -498,3 +500,40 @@ overflow rollback. Eight synchronized scenarios cover duplicate/competing
 changes, writer revocation and concurrent manual posting under both supported
 isolation levels. The broader corrected run passes 146 cases in five files.
 Full-gate and hosted evidence remain separately recorded in the phase evidence.
+
+## Authorized occurrence resolution and restoration
+
+`0032_occurrence_resolution` exposes narrowly granted
+`fn_resolution_mutate(jsonb)`. It uses current actor/membership checks,
+identity-before-budget locking, canonical receipts and permanent stale-version
+errors. Resolve/skip require an open authoritative occurrence; unresolve requires
+the exact live history/flow/schedule/position, matching frozen schedule and
+resolution marker. Protected receipt/import rows, attached receipts, reverse
+posting links and detached or incoherent transaction membership fail closed.
+Their dedicated lifecycle protocols remain later work.
+
+History snapshots and signed amounts come from stored definitions, overrides
+and exact transaction sums. Resolving without transactions applies the effective
+planned magnitude once. Existing applied manual payments retain their original
+balance impact during resolve, skip and restore. Skipping creates no additional
+financial effect. Unresolve reverses only a no-transaction resolved amount when
+`reverseBalance` is true; false deliberately retains that balance change.
+Transfers apply/reverse both sides. All final individual/group totals are safe.
+
+Every archival update includes budget, flow, schedule and position. Transaction
+IDs persist while their history link, version and timestamp advance once.
+Restoration clears links before removing the matching marker/history, validates
+the restored financial context against the frozen original, and returns a
+versioned history tombstone. Affected schedule and root flow versions advance
+once; unrelated schedules and equal positions remain unchanged. Each command
+commits one grouped revision with complete entities and minimal durable events.
+Every failure rolls back financial, archival, version, event and receipt state.
+
+The corrected five-file run passes 172 cases, including 51 resolution cases
+and ten synchronized scenarios under both isolation levels. It exercises the
+full payment/resolve/undo/delete journey, same-flow equal-position schedules,
+maximum transfer magnitudes, frozen snapshots, explicit paid/null fields,
+missing/foreign/stale targets, protected dependencies, overflow and exhaustion.
+Concurrent duplicate resolve/undo, resolve versus skip/posting, and membership
+revocation preserve one coherent result. Full-gate and hosted evidence are
+tracked separately in the phase record.
