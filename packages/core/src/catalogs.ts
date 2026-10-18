@@ -78,6 +78,12 @@ export const errorsEn = {
   invalid_image:
     "Choose a valid PNG, JPEG, or WebP image with supported dimensions.",
   image_size: "Choose an image no larger than 2 MB.",
+  upload_expired: "This upload expired. Upload the image again.",
+  image_unverified: "The image is still being checked. Try again shortly.",
+  image_mismatch:
+    "The uploaded image does not match the selected file. Upload it again.",
+  file_unavailable: "This file is no longer available.",
+  immutable_file: "Upload a new file to replace this image.",
   unsupported_currency: "Choose a supported currency.",
   amount_overflow: "This amount is too large.",
   excess_precision: "This amount has too many decimal places.",
@@ -98,6 +104,13 @@ export const errorsEs = {
   invalid_image:
     "Elige una imagen PNG, JPEG o WebP válida con dimensiones compatibles.",
   image_size: "Elige una imagen de hasta 2 MB.",
+  upload_expired: "La carga caducó. Vuelve a cargar la imagen.",
+  image_unverified:
+    "La imagen aún se está verificando. Inténtalo de nuevo en un momento.",
+  image_mismatch:
+    "La imagen cargada no coincide con el archivo seleccionado. Vuelve a cargarla.",
+  file_unavailable: "Este archivo ya no está disponible.",
+  immutable_file: "Carga un archivo nuevo para reemplazar esta imagen.",
   unsupported_currency: "Elige una moneda compatible.",
   amount_overflow: "Este importe es demasiado grande.",
   excess_precision: "Este importe tiene demasiados decimales.",

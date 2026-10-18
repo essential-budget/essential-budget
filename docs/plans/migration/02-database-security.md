@@ -58,15 +58,16 @@ Enforce same-budget foreign references, ownership changes, amount bounds, histor
 
 ### 02.4 Files and secret boundaries
 
-In progress on `feature/file-secret-boundaries`, following verified 02.3 commit
-`ec109ed`. Shared image policy, trusted bounded WASM decoding and synthetic
-regressions are implemented. D155/D156/D158 preserve resource-limit, animation
-and snapshot findings with corrections. The full local gate passes 416 database,
-366 unit and 28 integration cases; 41 pure files meet per-file 100%. Isolated
-hosted verification and independent cleanup pass. D155/D156/D158 are resolved
-for their recorded scope. D157 remains open for embedded-engine security
-review before production exposure. Private storage/confirmation, cleanup coordination and service-owned
-secret protocols remain required. See [02.4 evidence](evidence/02.4-files-secrets.md).
+In progress on `feature/file-secret-boundaries`. Shared image validation and
+migrations `0033`/`0034` now implement scoped intents, immutable private Storage,
+trusted attestation, current-user confirmation and metadata reads. The complete
+local gate passes 462 database, 369 unit and 28 integration cases; all 42 pure
+files meet per-file 100% across four metrics. Corrected real hosted byte/storage
+and authorization proof passes with independent cleanup. The distinct-payload concurrent-upload control also passes. D157 remains open before production image
+exposure. Download pins/signed URLs, cleanup coordination, production transport
+and service-owned secrets remain required. See the
+[file contract](../../contracts/files-and-secrets.md) and
+[02.4 evidence](evidence/02.4-files-secrets.md).
 
 Design private buckets, immutable object IDs, MIME/signature/size validation, short-lived signed URLs, and upload confirmation. Separate personal assets from budget assets. Restrict Vault functions to the intended service role and validate acting-user ownership before key use. Setup and dispatcher secrets never enter migrations, logs, API responses, or fixtures.
 

@@ -193,6 +193,18 @@
       "scope": "shared",
       "file": "supabase/migrations/0032_occurrence_resolution.sql",
       "sha256": "61419290010195a93a57be7c75a0cfe005cd37d6a535045bce4a65dfef5d73b8"
+    },
+    {
+      "id": "0033_image_intents",
+      "scope": "shared",
+      "file": "supabase/migrations/0033_image_intents.sql",
+      "sha256": "9e80677fc1b4f6d8ebac8c954504093e0f3a82f0200aec0e1bed6bfb4632c495"
+    },
+    {
+      "id": "0034_hosted_image_storage",
+      "scope": "hosted",
+      "file": "supabase/migrations/0034_hosted_image_storage.sql",
+      "sha256": "6ae978656f287fa1001dc1a21decc4be318c3a8ba20cbbff65605e24ee54d308"
     }
   ]
 }

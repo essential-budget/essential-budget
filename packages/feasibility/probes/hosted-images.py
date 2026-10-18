@@ -24,11 +24,13 @@ class ImageProbe(module.IdentityProbe):
         self.publishable = next(key["api_key"] for key in keys if key.get("type") == "publishable")
         self.secret = next(key["api_key"] for key in keys if key.get("type") == "secret")
         password = secrets.token_urlsafe(32)
-        status, _ = self.runtime("image-create-owner", "POST", "/auth/v1/admin/users", {"email": "owner@example.invalid", "password": password, "email_confirm": True}, privileged=True)
-        assert status == 200, "Image test owner creation failed"
+        status, owner = self.runtime("image-create-owner", "POST", "/auth/v1/admin/users", {"email": "owner@example.invalid", "password": password, "email_confirm": True}, privileged=True)
+        assert status == 200 and str(uuid.UUID(owner["id"])) == owner["id"], "Image test owner creation failed"
+        self.image_owner = owner["id"]
         status, session = self.runtime("image-signin", "POST", "/auth/v1/token?grant_type=password", {"email": "owner@example.invalid", "password": password})
         assert status == 200 and isinstance(session.get("access_token"), str), "Image sign-in failed"
         token = session["access_token"]
+        self.image_token = token
         source = (self.repo_root / "packages/platform/probes/dist/image-validation.js").read_bytes()
         self.ledger["image_bundle_sha256"] = hashlib.sha256(source).hexdigest()
         (self.directory / "image-function.js").write_bytes(source)

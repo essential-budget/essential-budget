@@ -294,3 +294,11 @@ meet per-file 100%. Real hosted decoder verification and independent cleanup
 pass. Private storage confirmation,
 secret protocols and D157 embedded-engine review remain pending. This partial
 evidence does not pass an acceptance row.
+
+The image-intent continuation passes 462 database cases, 369 unit cases and
+per-file 100% across all four metrics for 42 pure files in the final complete
+aggregate. Actual isolated hosted verification establishes immutable private
+Storage behavior, exact stored-byte validation, current-user confirmation and
+personal/budget isolation, with independent cleanup. The strengthened distinct-payload race control also passes. Signed reads/pins, reference-safe cleanup,
+production transport, secret protocols and D157 remain pending. This is partial
+phase 02.4 evidence; no product acceptance row changes to Passed.

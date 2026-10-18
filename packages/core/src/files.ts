@@ -1,0 +1,36 @@
+import { z } from "zod";
+import { imageMetadataSchema } from "./images.js";
+import { instantSchema, uuidSchema } from "./primitives.js";
+
+export const fileScopeSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("personal") }),
+  z.strictObject({ kind: z.literal("budget"), budgetId: uuidSchema }),
+]);
+export const imageUploadRequestSchema = z.strictObject({
+  requestId: uuidSchema,
+  scope: fileScopeSchema,
+  metadata: imageMetadataSchema,
+});
+export const imageObjectRequestSchema = z.strictObject({
+  objectId: uuidSchema,
+});
+export const imageVerificationSchema = imageObjectRequestSchema.extend({
+  metadata: imageMetadataSchema,
+});
+export const imageVerificationResultSchema = z.literal(true);
+const imageObject = {
+  objectId: uuidSchema,
+  scope: fileScopeSchema,
+  metadata: imageMetadataSchema,
+};
+export const imageUploadTicketSchema = z.strictObject({
+  ...imageObject,
+  expiresAt: instantSchema,
+});
+export const confirmedImageSchema = z.strictObject({
+  ...imageObject,
+  confirmedAt: instantSchema,
+});
+export type ImageUploadRequest = z.infer<typeof imageUploadRequestSchema>;
+export type ImageUploadTicket = z.infer<typeof imageUploadTicketSchema>;
+export type ConfirmedImage = z.infer<typeof confirmedImageSchema>;

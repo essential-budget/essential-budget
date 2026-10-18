@@ -125,6 +125,15 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_file_scope_allowed: {
+        Args: {
+          actor_id: string | null;
+          personal_owner: string | null;
+          target_budget: string | null;
+          writing: boolean | null;
+        };
+        Returns: boolean | null;
+      };
       fn_flow_command_input: {
         Args: {
           request: DatabaseJson | null;
@@ -164,6 +173,18 @@ export type Database = {
           target_user_id: string | null;
         };
         Returns: boolean | null;
+      };
+      fn_image_json: {
+        Args: {
+          target_object_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_image_metadata_input: {
+        Args: {
+          input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_json_budget_name: {
         Args: {
@@ -1209,6 +1230,8 @@ export type Database = {
         actor_id: string;
         expires_at: string;
         created_at: string;
+        request_id: string;
+        verified_at: string | null;
       };
       user_budget_sort: {
         user_id: string;
@@ -1305,6 +1328,36 @@ export type Database = {
           request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_image_confirm: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_image_prepare: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_image_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_image_upload_allowed: {
+        Args: {
+          object_name: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_image_verify: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: boolean | null;
       };
       fn_initialize_local_identity: {
         Args: Record<string, never>;

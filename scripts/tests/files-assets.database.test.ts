@@ -16,6 +16,32 @@ const reject = (statement: string, condition: string) => `
     RAISE EXCEPTION 'Expected constraint rejection';
   END $assert$;
 `;
+const imageInput = {
+  owner_user_id: "'00000000-0000-4000-8000-000000000001'",
+  budget_id: "NULL",
+  kind: "'image'",
+  mime_type: "'image/png'",
+  sha256: "repeat('a',64)",
+  byte_size: "2097152",
+  width: "4096",
+  height: "4096",
+  state: "'pending'",
+};
+const rejectImageConstraint = (
+  patch: Partial<Record<keyof typeof imageInput, string>>,
+  constraint: string,
+) => {
+  // Build-owned synthetic SQL literals only. INSERT bypasses the UPDATE guard
+  // so each named storage constraint must independently reject its fixture.
+  const fields = { ...imageInput, ...patch };
+  return `DO $assert$ DECLARE actual text; BEGIN
+    BEGIN INSERT INTO public.file_objects(${Object.keys(fields).join(",")}) VALUES (${Object.values(fields).join(",")});
+    EXCEPTION WHEN check_violation THEN
+      GET STACKED DIAGNOSTICS actual=CONSTRAINT_NAME;
+      IF actual='${constraint}' THEN RETURN; END IF; RAISE;
+    END; RAISE EXCEPTION 'Expected named image constraint rejection';
+  END $assert$;`;
+};
 
 describe("file, personal asset and recovery metadata", () => {
   let database: DisposableDatabase;
@@ -30,14 +56,16 @@ describe("file, personal asset and recovery metadata", () => {
 
   it("enforces declared image bounds and one explicit owner namespace", async () => {
     await database.sql(`BEGIN; ${fixture}
-      ${reject("UPDATE public.file_objects SET byte_size = 2097153", "check_violation")}
-      ${reject("UPDATE public.file_objects SET width = 0", "check_violation")}
-      ${reject("UPDATE public.file_objects SET height = NULL", "check_violation")}
-      ${reject("UPDATE public.file_objects SET mime_type = 'image/svg+xml'", "check_violation")}
-      ${reject("UPDATE public.file_objects SET kind = 'document', width = NULL, height = NULL", "check_violation")}
-      ${reject("UPDATE public.file_objects SET owner_user_id = NULL", "check_violation")}
-      ${reject("UPDATE public.file_objects SET budget_id = '00000000-0000-4000-8000-000000000099'", "check_violation")}
-      ${reject("UPDATE public.file_objects SET state = 'confirmed'", "check_violation")}
+      ${rejectImageConstraint({ byte_size: "2097153" }, "ck_file_objects_image")}
+      ${rejectImageConstraint({ width: "0" }, "ck_file_objects_image")}
+      ${rejectImageConstraint({ height: "NULL" }, "ck_file_objects_image")}
+      ${rejectImageConstraint({ mime_type: "'image/svg+xml'" }, "ck_file_objects_image")}
+      ${rejectImageConstraint({ kind: "'document'", width: "NULL", height: "NULL" }, "ck_file_objects_image")}
+      ${rejectImageConstraint({ owner_user_id: "NULL" }, "ck_file_objects_owner")}
+      ${rejectImageConstraint({ budget_id: "'00000000-0000-4000-8000-000000000099'" }, "ck_file_objects_owner")}
+      ${rejectImageConstraint({ state: "'confirmed'" }, "ck_file_objects_confirmation")}
+      ${rejectImageConstraint({ width: "16385", height: "1" }, "ck_file_objects_image_extent")}
+      ${rejectImageConstraint({ width: "4097" }, "ck_file_objects_image_extent")}
       ROLLBACK;`);
   });
 

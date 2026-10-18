@@ -534,6 +534,51 @@
       "name": "public.fn_resolution_mutate",
       "test": "scripts/tests/resolution-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_image_metadata_input",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_image_json",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_file_scope_allowed",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_immutable_file",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_image_prepare",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_image_confirm",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_image_read",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_image_upload_allowed",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_image_verify",
+      "test": "scripts/tests/image-intents.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

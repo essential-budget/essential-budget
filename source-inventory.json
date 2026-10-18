@@ -1146,5 +1146,33 @@
   "packages/feasibility/probes/hosted-images.py": {
     "kind": "effect",
     "reason": "Explicit opt-in hosted decoder proof with guarded disposable resources and private credentials"
+  },
+  "packages/core/src/files.ts": {
+    "kind": "pure",
+    "reason": "Strict image intent, ownership, verification and committed metadata wire contracts"
+  },
+  "packages/core/tests/files.unit.test.ts": {
+    "kind": "test",
+    "reason": "Untrusted file intent and result boundary regression cases"
+  },
+  "supabase/migrations/0033_image_intents.sql": {
+    "kind": "effect",
+    "reason": "Authorized image intents, trusted attestation, immutable metadata and confirmation in PostgreSQL"
+  },
+  "scripts/tests/image-intents.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual PostgreSQL authorization, metadata, expiry, replay and synchronized confirmation regressions"
+  },
+  "supabase/migrations/0034_hosted_image_storage.sql": {
+    "kind": "effect",
+    "reason": "Private managed Storage bucket and operation-restricted immutable-upload policies"
+  },
+  "scripts/tests/image-storage.database.test.ts": {
+    "kind": "test",
+    "reason": "Local managed-schema policy contracts; actual Storage API proof remains separately required"
+  },
+  "packages/feasibility/probes/hosted-files.py": {
+    "kind": "effect",
+    "reason": "Opt-in real private Storage, stored-byte decoder and scoped confirmation proof with guarded disposable resources"
   }
 }

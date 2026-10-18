@@ -1,5 +1,149 @@
 # Resolved defects
 
+## D164: concurrent upload proof cannot distinguish identical payloads
+
+Found 2026-10-18 during final review of the hosted file proof. Both concurrent
+requests use identical bytes. Exactly one success and one rejection establish
+single API success, but comparing stored bytes to that shared payload cannot
+detect replacement by the losing request. Sequential overwrite refusal and
+byte-integrity controls remain valid; no runtime corruption is observed.
+
+After the complete aggregate finishes, change only the opt-in controller to send
+two distinct valid PNG fixtures and compare stored bytes to the successful
+request's payload. Keep this object pending because either fixture may win;
+independent personal/budget flows still verify complete confirmation. Syntax
+checking passes; the strengthened real hosted run is pending. Do not claim an
+unchanged aggregate on the controller edit or infer a production defect.
+
+Resolved for the proof-quality finding on 2026-10-18. The distinct valid PNG
+race returns `[200, 400]`; the retrieved 77-byte object's exact digest and bytes
+match the successful request. The complete strengthened hosted protocol passes,
+and independent audit at 01:47:26 UTC confirms all 36 historical targets absent
+and the original project healthy. Only the opt-in controller differs from the
+passing complete aggregate; production inputs and coverage are unchanged. See
+[02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for the exact
+receipts. No runtime overwrite defect is inferred from this test improvement.
+
+## D163: ordinary file states map to hosted server errors
+
+Found 2026-10-18 in the first real hosted file run. Preparation and exact replay
+pass, but an unverified confirmation returns HTTP 500 instead of the required
+client error. The controller stops; guarded deletion and independent cleanup at
+01:29:23 UTC confirm all 34 historical targets absent and the original project
+healthy. The first failure log retains status only, not the response body.
+
+Local tests establish SQLSTATE `55000` with `EB_IMAGE_UNVERIFIED`. The
+[documented gateway mapping](https://docs.postgrest.org/en/stable/references/errors.html#http-status-codes)
+maps the entire `55` class to HTTP 500. This explains the observed status; the
+initial hosted body was not retained as independent cause evidence. Change the
+new unavailable/expired/unverified file outcomes to `P0001`, which maps to HTTP
+400, retaining stable domain messages and exact local assertions. Do not accept
+500 as a successful negative control. Add safe known-code diagnostics to the
+probe, then rerun focused and actual hosted checks. Correction remains pending.
+
+Resolved for this finding's recorded scope on 2026-10-18. Corrected static,
+catalog and exact focused checks pass. The final full aggregate passes 462
+database cases, 369 unit cases, 42 pure files at per-file 100% across four
+metrics, 28 integration, 13 component and 12 browser cases, plus every
+native/rejection/cache control. The corrected actual hosted file proof passes,
+including parameterized fixture revocation, stored-byte decoding, strict service
+acknowledgement, and HTTP 400/`P0001`/`EB_IMAGE_UNVERIFIED`. Independent cleanup
+confirms all 35 historical targets absent. The [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md)
+retains original failures and exact input scopes; D164 separately strengthens
+the concurrent-upload control without changing production code.
+
+## D162: immutable-update guard masks older image constraint regressions
+
+Found 2026-10-18 while reviewing the running image/storage aggregate. The older
+file-assets tests submit invalid UPDATE statements and accept any check violation.
+The new immutability trigger can now reject those writes before the original
+MIME, byte-size, owner and confirmation constraints execute. No runtime
+constraint failure is observed, but those original tests no longer isolate the
+invariants they name.
+
+After the aggregate finishes, replace these scenarios with INSERT failures and
+assert each exact constraint name, adding the new axis/pixel limits. Preserve
+the passing aggregate as evidence for its original inputs; rerun static checks
+and the affected database suite for the strengthened fixture. No production
+source or threshold changes for this correction. Focused verification is pending.
+
+Resolved for this finding's recorded scope on 2026-10-18. Corrected static,
+catalog and exact focused checks pass. The final full aggregate passes 462
+database cases, 369 unit cases, 42 pure files at per-file 100% across four
+metrics, 28 integration, 13 component and 12 browser cases, plus every
+native/rejection/cache control. The corrected actual hosted file proof passes,
+including parameterized fixture revocation, stored-byte decoding, strict service
+acknowledgement, and HTTP 400/`P0001`/`EB_IMAGE_UNVERIFIED`. Independent cleanup
+confirms all 35 historical targets absent. The [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md)
+retains original failures and exact input scopes; D164 separately strengthens
+the concurrent-upload control without changing production code.
+
+## D161: hosted file fixture queries interpolate live identifiers
+
+Found 2026-10-18 during review before the first hosted file execution. Three
+fixture membership/revocation queries concatenate identifiers returned by hosted
+services. UUID validation bounds those identifiers, and no injection or hosted
+execution occurred, but this violates the parameterized-SQL contract. Bind all
+identifiers and role values through the existing Management query parameters.
+The corrected source is unexecuted; retain the review finding until hosted proof.
+
+Resolved for this finding's recorded scope on 2026-10-18. Corrected static,
+catalog and exact focused checks pass. The final full aggregate passes 462
+database cases, 369 unit cases, 42 pure files at per-file 100% across four
+metrics, 28 integration, 13 component and 12 browser cases, plus every
+native/rejection/cache control. The corrected actual hosted file proof passes,
+including parameterized fixture revocation, stored-byte decoding, strict service
+acknowledgement, and HTTP 400/`P0001`/`EB_IMAGE_UNVERIFIED`. Independent cleanup
+confirms all 35 historical targets absent. The [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md)
+retains original failures and exact input scopes; D164 separately strengthens
+the concurrent-upload control without changing production code.
+
+## D160: image attestation has no supported catalog return contract
+
+Found 2026-10-18 after corrected image-intent type/lint gates pass. Catalog type
+generation applies the migration but rejects the new attestation routine's
+`void` scalar, which is outside the supported raw database contract. The owned
+fixture is disposed by the generator. Preserve `image-intents-types.log`.
+
+Make successful attestation return an explicit `true` acknowledgement only after
+its database write, with a strict shared result schema. Failure still raises a
+stable error, and this acknowledgement cannot authorize user confirmation.
+This gives the worker a concrete committed result without extending the shared
+generator to an otherwise unused no-result transport. Corrected catalog and
+runtime verification remain pending; no type validation is suppressed.
+
+Resolved for this finding's recorded scope on 2026-10-18. Corrected static,
+catalog and exact focused checks pass. The final full aggregate passes 462
+database cases, 369 unit cases, 42 pure files at per-file 100% across four
+metrics, 28 integration, 13 component and 12 browser cases, plus every
+native/rejection/cache control. The corrected actual hosted file proof passes,
+including parameterized fixture revocation, stored-byte decoding, strict service
+acknowledgement, and HTTP 400/`P0001`/`EB_IMAGE_UNVERIFIED`. Independent cleanup
+confirms all 35 historical targets absent. The [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md)
+retains original failures and exact input scopes; D164 separately strengthens
+the concurrent-upload control without changing production code.
+
+## D159: image-intent source entries use an invalid inventory field
+
+Found 2026-10-18 during the first image-intent static gate. Type checking passes,
+but source classification rejects four new entries using `classification`
+instead of the required `kind`, with `effectful` instead of `effect` for SQL.
+The gate fails before any database scenario starts. Correct the entries to the
+existing inventory schema; retain `image-intents-static-first.log` under the
+private database evidence directory. No gate weakening or runtime defect is
+claimed. Corrected verification is pending.
+
+Resolved for this finding's recorded scope on 2026-10-18. Corrected static,
+catalog and exact focused checks pass. The final full aggregate passes 462
+database cases, 369 unit cases, 42 pure files at per-file 100% across four
+metrics, 28 integration, 13 component and 12 browser cases, plus every
+native/rejection/cache control. The corrected actual hosted file proof passes,
+including parameterized fixture revocation, stored-byte decoding, strict service
+acknowledgement, and HTTP 400/`P0001`/`EB_IMAGE_UNVERIFIED`. Independent cleanup
+confirms all 35 historical targets absent. The [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md)
+retains original failures and exact input scopes; D164 separately strengthens
+the concurrent-upload control without changing production code.
+
 ## D158: byte-buffer iteration changes the content after image preflight
 
 Found 2026-10-18 by an owned runtime diagnostic after the corrected animation

@@ -6,7 +6,31 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**Active 02.4 after `ec109ed`, branch `feature/file-secret-boundaries`:**
+**Verified image-intent continuation after `0695ca4`:** migrations `0033`/`0034`
+and strict shared contracts implement scoped intents, service-only verification,
+current-user confirmation, immutable metadata and operation-restricted private
+Storage. The final full aggregate passes 462 database cases (375.09 seconds),
+369 unit, 28 integration, 13 component and 12 browser cases, all 42 pure files at
+per-file 100% (1111/674/313/1011), and every native/rejection/cache control.
+Frontend `0.0.36` is retained. The distinct-payload hosted race and complete file
+protocol pass; stored bytes match the successful request. Independent audit at
+01:47:26 UTC confirms all 36 historical targets absent and the original project
+healthy. D159–D164 are resolved with original findings preserved. D157 remains
+open before production image exposure.
+
+The complete aggregate predates only D164's opt-in controller strengthening;
+production inputs are unchanged. All 387 final hosted inputs match digest
+`68bcf5f3897a6cbfccdae3f4d4fe36d0d757fb2d744e5492b04d0a6fbd768009`.
+No hosted controller or local database fixture remains. Final formatting,
+privacy/source/artifact/license hygiene and relative documentation targets pass.
+Continue into the private lifecycle drafts: reference locks, short download pins, durable
+cleanup leases and late-upload reconciliation. Those drafts/tests remain
+unimplemented and unverified. Production transport, signed-URL expiry evidence
+and service-owned secrets remain required. Continue without milestone stops.
+See the [file contract](../../contracts/files-and-secrets.md) and
+[active evidence](evidence/02.4-files-secrets.md).
+
+**Verified image foundation after `ec109ed`, branch `feature/file-secret-boundaries`:**
 Shared image policy and trusted WASM decoding are implemented with eight
 reviewed synthetic fixtures and English/Spanish errors. D155/D156/D158 preserve
 corrected resource limits, animated PNG refusal and bounded native snapshotting
