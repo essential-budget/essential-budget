@@ -19,6 +19,30 @@ const ready = {
 };
 
 describe("adapter connection and session lifetimes", () => {
+  it("releases each admission once and isolates old completions from a new selection", () => {
+    const scope = createAdapterScope();
+    const first = scope.select(selection);
+    const previous = scope.acquireData(first);
+    const current = scope.select(selection);
+    const held = Array.from({ length: 4 }, () => scope.acquireData(current));
+    previous.release();
+    previous.release();
+    expect(() => scope.acquireData(current)).toThrow(
+      expect.objectContaining({ code: "retry_later" }),
+    );
+    held[0]!.release();
+    held[0]!.release();
+    const replacement = scope.acquireData(current);
+    expect(() => scope.acquireData(current)).toThrow(
+      expect.objectContaining({ code: "retry_later" }),
+    );
+    replacement.release();
+    for (const admission of held) admission.release();
+    expect(() => scope.acquireData(first)).toThrow(
+      expect.objectContaining({ code: "cancelled" }),
+    );
+    scope.clear();
+  });
   it("binds validated bootstrap identity and exposes one cancellable lifetime", () => {
     const scope = createAdapterScope();
     const connection = scope.select(selection);

@@ -61,9 +61,11 @@ export function lockedLicenseInputs(
     for (const pkg of lock.package) {
       if (
         !pkg.source &&
-        ["essential-budget-desktop", "essential-budget-native-probe"].includes(
-          pkg.name,
-        )
+        [
+          "essential-budget-desktop",
+          "essential-budget-native-probe",
+          "essential-budget-native",
+        ].includes(pkg.name)
       )
         continue;
       if (

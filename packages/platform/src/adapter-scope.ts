@@ -10,11 +10,13 @@ import {
   type SessionContext,
 } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
+import { nextDataSlotCount } from "./data-policy.js";
 
 type ScopeState = {
   connection: Readonly<ConnectionContext>;
   session: Readonly<SessionContext> | null;
   controller: AbortController;
+  activeDataCalls: number;
 };
 
 /** Composition owns this lifetime. Context fields never grant database rights. */
@@ -53,6 +55,7 @@ export function createAdapterScope() {
         connection: selected,
         session: null,
         controller: new AbortController(),
+        activeDataCalls: 0,
       };
       return selected;
     },
@@ -87,6 +90,18 @@ export function createAdapterScope() {
     },
     captureConnection(expected: ConnectionContext): { signal: AbortSignal } {
       return { signal: connection(expected).controller.signal };
+    },
+    acquireData(expected: ConnectionContext): { release(): void } {
+      const active = connection(expected);
+      active.activeDataCalls = nextDataSlotCount(active.activeDataCalls);
+      let released = false;
+      return {
+        release(): void {
+          if (released) return;
+          released = true;
+          active.activeDataCalls -= 1;
+        },
+      };
     },
     captureSession(expected: SessionContext): { signal: AbortSignal } {
       const parsed = sessionContextSchema.safeParse(expected);

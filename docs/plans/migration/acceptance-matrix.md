@@ -391,3 +391,17 @@ The corrected full local aggregate passes 436 unit, 676 database, 78 integration
 13 component and 14 browser cases; all 51 pure files meet per-file 100% across
 four metrics. The first aggregate failure and its corrected exact trigger
 inventory remain recorded. No acceptance row becomes Passed from this increment.
+
+The [03.1 native boundary increment](evidence/03.1-native-boundary.md) passes
+focused command permissions, strict protocol, cancellation, bounded admission
+and pure coverage checks. Native database execution, packaged WebView behavior,
+remaining capability families and full adapter conformance remain pending. The
+mock-runtime IPC tests do not establish packaged acceptance. No product row
+changes to Passed.
+
+The complete native-boundary aggregate now passes 452 unit, 677 database,
+117 integration, 13 component and 14 browser cases, plus native checks and all
+rejection/cache controls. All 58 pure TypeScript files and both native policy
+owners meet their per-file four-metric coverage gates. This strengthens the
+scoped 03.1/G8 evidence; packaged execution and remaining capability implementations
+are still pending. No product row changes to Passed.

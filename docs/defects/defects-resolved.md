@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D205: license gate omits the new first-party native crate
+
+Found 2026-10-18 in `native-admission-static-first.log`. The source gate rejects the new source-less `essential-budget-native` Cargo path package as an unreviewed dependency. The native crate is owned by this repository; add only its exact name to the existing first-party allowlist and preserve registry/checksum enforcement for every external crate. Verify both lockfiles and the existing hostile-source controls before resolving.
+
+Resolved on 2026-10-18 by adding only the repository-owned native crate to the existing exact first-party allowlist. The corrected static gate and all 452 unit cases pass, including unchanged foreign-path, registry and checksum rejection controls. All 406 desktop registry tuples and all 26 native-library registry tuples retain previously locked versions and checksums; no external registry tuple was added.
+
+## D204: duplicate application context expansion prevents macOS IPC tests from linking
+
+Found 2026-10-18 in the first desktop command test build. Both the application entry and test harness expand the generated context macro, producing a duplicate embedded Info.plist symbol on macOS. Share one production application builder and have the IPC tests call it, retaining the actual generated capability manifest and command registration. The failed build is retained; corrected verification is pending.
+
+Resolved on 2026-10-18 by sharing the production application builder and its single generated-context expansion. The actual manifest/handler mock-runtime tests now link and pass on macOS. All five native IPC/concurrency tests, warning-denying Clippy and the offline native executable build pass; the first linker failure remains recorded.
+
+## D203: native WebView metadata failures are classified as denied
+
+Found 2026-10-18 while reviewing the uncommitted native command wrapper. A failure to read the actual WebView URL returns a denied envelope even though caller metadata is unavailable rather than proven unauthorized. Return a correlated retry-later envelope for a validated request, without authorizing or dispatching any data operation; malformed requests remain invalid input. The correction and focused unit verification are in progress.
+
+Resolved for the command boundary on 2026-10-18. URL-metadata failure returns the strict retry-later IPC error without dispatching a data operation. This early refusal deliberately avoids parsing a potentially large payload; shared adapter orchestration supplies request correlation. The measured pure error envelope and native transport correlation regression pass. Malformed requests reaching normal validation still return invalid input. This does not claim a packaged WebView metadata-failure simulation.
+
 ## D202: adapter runtime schemas remain inside effect-only coverage classification
 
 Found 2026-10-18 during final shared/hosted adapter review. Connection selection, deadline validation and receipt correlation schemas are declared inside effect modules, leaving handwritten validation outside the pure-file unit coverage inventory. Move selection into the existing core context module and deadline/correlation policy into a dedicated pure platform module, then verify their unit cases and unchanged integration behavior. Correction is implemented; coverage and regression verification are pending.

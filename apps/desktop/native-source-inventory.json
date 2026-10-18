@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "src/lib.rs": "wiring",
+    "src/protocol.rs": "pure",
+    "src/protocol.tests.rs": "unit-test"
+  }
+}

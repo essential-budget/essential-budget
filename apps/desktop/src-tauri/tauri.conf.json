@@ -9,12 +9,14 @@
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "Essential Budget",
         "width": 1280,
         "height": 720
       }
     ],
     "security": {
+      "capabilities": ["main-data"],
       "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
     }
   },

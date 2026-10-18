@@ -723,3 +723,33 @@ runner invokes the concrete transport with actual user credentials supplied only
 through stdin. Default tests do not load the hosted handoff. Actual execution and
 remaining native/capability work are tracked in the
 [03.1 evidence](../plans/migration/evidence/03.1-adapter-boundary.md).
+
+## Phase 03.1 native boundary increment
+
+`packages/platform/src/native-data-policy.ts` owns pure strict local wire
+validation. `native-data-transport.ts` supplies the fixed IPC effect; shared
+scope/data orchestration owns cancellation, admission, result validation and
+request correlation. The pure data policy limits four active requests per
+selected scope. Scope replacement and late cleanup cannot change new capacity.
+
+`apps/desktop/src-tauri/native` is the isolated native policy library, with
+explicit UUID, envelope, origin and admission validation. It pins existing
+`serde_json` 1.0.154 and `uuid` 1.28.0; every registry version/checksum is already
+in the desktop lockfile. The library has 26 registry packages; the desktop
+retains 406. Their manifests declare MIT OR Apache-2.0, compatible with the
+existing redistribution inventory. No new registry resolution or frontend
+runtime dependency is added. The RustSec package-directory checks find no
+entries for these two crates, with the known proc-macro advisory as a positive
+control. A standalone Cargo advisory tool is unavailable; this is not a clean
+full-graph audit and does not resolve D009/D010 or other native findings.
+
+Native policy coverage compiles every classified pure module with its actual
+locked dependencies using the pinned LLVM toolchain. Both native owners reject
+uncovered branches, unimported pure functions and unclassified nested/root
+sources. The shell owns atomic request admission and releases it on completion
+or unwinding. Its normal gate now checks both Rust owners' formatting/Clippy,
+five actual-handler IPC/concurrency tests and the offline executable build.
+Tauri mock-runtime tests use the production builder and generated permissions;
+they do not run a packaged WebView. Native database execution and all production
+supervisor/recovery behavior remain required. See the
+[native evidence](../plans/migration/evidence/03.1-native-boundary.md).

@@ -1,4 +1,4 @@
-// Features enter through this package; real adapters arrive in phases 02–04.
+// Features use typed platform contracts; composition selects the transport.
 export { runtimeSchema, type Runtime } from "@essential-budget/core";
 export {
   commonEn,
@@ -74,6 +74,7 @@ export {
 export { createPreferenceStore, type PreferenceStore } from "./preferences.js";
 export { createAdapterScope, type AdapterScope } from "./adapter-scope.js";
 export { createHostedDataTransport } from "./hosted-data-transport.js";
+export { createNativeDataTransport } from "./native-data-transport.js";
 export {
   createDataAdapter,
   type DataAdapter,

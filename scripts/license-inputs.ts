@@ -12,6 +12,7 @@ export function readLicenseInputs() {
   const bun: unknown = decoded.config;
   const cargo = [
     "apps/desktop/src-tauri/Cargo.lock",
+    "apps/desktop/src-tauri/native/Cargo.lock",
     "packages/native-probe/src-tauri/Cargo.lock",
   ].map((file): unknown =>
     JSON.parse(

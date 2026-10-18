@@ -8,8 +8,8 @@
     "reason": "Configuration, package re-export or native framework entrypoint"
   },
   "apps/desktop/src-tauri/src/main.rs": {
-    "kind": "wiring",
-    "reason": "Configuration, package re-export or native framework entrypoint"
+    "kind": "effect",
+    "reason": "Tauri application lifecycle and bounded command entry capture actual WebView metadata; pure validation and caller policy live in the measured native library"
   },
   "apps/desktop/vite.config.ts": {
     "kind": "wiring",
@@ -1430,5 +1430,45 @@
   "packages/platform/tests/data-policy.unit.test.ts": {
     "kind": "test",
     "reason": "Deadline defaults and refusal boundaries plus valid, malformed and mismatched receipt correlation"
+  },
+  "packages/platform/src/native-data-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict versioned native wire envelopes, existing command validation, UTF-8 bounds and response correlation"
+  },
+  "packages/platform/src/native-data-transport.ts": {
+    "kind": "effect",
+    "reason": "Fixed native invocation with shared data orchestration and late-response refusal; composition supplies the actual IPC effect"
+  },
+  "packages/platform/tests/native-data-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Eight native operation contracts, hostile envelopes, strict replies, exact byte boundaries and correlation"
+  },
+  "packages/platform/tests/native-data-transport.integration.test.ts": {
+    "kind": "test",
+    "reason": "Injected IPC orchestration, recovery refusal, malformed replies and scope cancellation; not packaged-native evidence"
+  },
+  "apps/desktop/src-tauri/native/src/lib.rs": {
+    "kind": "wiring",
+    "reason": "Exports the desktop protocol library; no runtime policy is implemented here"
+  },
+  "apps/desktop/src-tauri/native/src/protocol.rs": {
+    "kind": "native-pure",
+    "reason": "Bounded native request validation, operation and context policy, canonical identifiers and sanitized unavailable replies; measured by the desktop LLVM coverage owner"
+  },
+  "apps/desktop/src-tauri/native/src/protocol.tests.rs": {
+    "kind": "test",
+    "reason": "Native protocol unit cases for every operation, malformed context, exact size bounds, identifiers and refusal envelopes"
+  },
+  "apps/desktop/src-tauri/src/command.tests.rs": {
+    "kind": "test",
+    "reason": "Actual generated command manifest and IPC dispatcher through Tauri mock runtime; local main-window allowance, remote/other-window refusal and sanitized invalid input, not packaged evidence"
+  },
+  "apps/desktop/src-tauri/src/request_slots.rs": {
+    "kind": "effect",
+    "reason": "Atomic admission and drop-based cleanup; bounded policy lives in the measured native library"
+  },
+  "apps/desktop/src-tauri/src/request_slots.tests.rs": {
+    "kind": "test",
+    "reason": "Native concurrency, completion and unwind regression tests"
   }
 }

@@ -735,8 +735,18 @@ dependencies = [
 name = "essential-budget-desktop"
 version = "0.0.0"
 dependencies = [
+ "essential-budget-native",
+ "serde_json",
  "tauri",
  "tauri-build",
+]
+
+[[package]]
+name = "essential-budget-native"
+version = "0.0.0"
+dependencies = [
+ "serde_json",
+ "uuid",
 ]
 
 [[package]]

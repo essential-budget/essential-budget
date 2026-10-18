@@ -5,6 +5,13 @@ import { platformError } from "@essential-budget/core/errors";
 const timeoutSchema = z.number().int().min(1).max(30000);
 const correlationSchema = z.object({ requestId: uuidSchema });
 
+export function nextDataSlotCount(current: number): number {
+  if (!Number.isSafeInteger(current) || current < 0)
+    throw platformError("invalid_input");
+  if (current >= 4) throw platformError("retry_later");
+  return current + 1;
+}
+
 export function dataTimeout(input: unknown): number {
   const parsed = timeoutSchema.safeParse(input === undefined ? 10000 : input);
   if (!parsed.success) throw platformError("invalid_input");

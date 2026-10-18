@@ -27,7 +27,11 @@ const crate = {
   checksum: "synthetic",
 };
 const cargo = {
-  package: [crate, { name: "essential-budget-desktop", version: "0.0.0" }],
+  package: [
+    crate,
+    { name: "essential-budget-desktop", version: "0.0.0" },
+    { name: "essential-budget-native", version: "0.0.0" },
+  ],
 };
 it("enumerates all locked ecosystems, skips own workspaces and merges identical Rust versions", () => {
   expect(lockedLicenseInputs(bun, [cargo, cargo])).toEqual([

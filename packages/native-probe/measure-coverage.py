@@ -18,7 +18,7 @@ class CoverageFailure(Exception):
     pass
 
 
-def measure(source, inventory, output, test_filter=None):
+def measure(source, inventory, output, test_filter=None, cargo_target=None):
     output.mkdir()
     actual = set()
     for directory, children, names in os.walk(source):
@@ -43,12 +43,35 @@ def measure(source, inventory, output, test_filter=None):
         f'#[path = {json.dumps(str(path), ensure_ascii=False)}] pub mod measured_{index};'
         for index, path in enumerate(pure)
     ) + "\n")
-    binary = output / "unit-tests"
-    subprocess.run([
-        "rustc", "+" + toolchain, "--test", "--crate-name", "native_probe_unit",
-        "--edition=2021", "-C", "instrument-coverage", "-C", "link-dead-code",
-        "-Z", "coverage-options=branch", str(harness), "-o", str(binary),
-    ], check=True)
+    if cargo_target is None:
+        binary = output / "unit-tests"
+        subprocess.run([
+            "rustc", "+" + toolchain, "--test", "--crate-name", "native_probe_unit",
+            "--edition=2021", "-C", "instrument-coverage", "-C", "link-dead-code",
+            "-Z", "coverage-options=branch", str(harness), "-o", str(binary),
+        ], check=True)
+    else:
+        # Preserve the production dependency graph and exact lock. Only the
+        # library entry changes to include every classified pure source.
+        manifest = (source / "Cargo.toml").read_text()
+        if "[lib]" in manifest or "[workspace]" in manifest:
+            raise CoverageFailure("Native coverage harness requires an explicit isolated library owner")
+        (output / "Cargo.toml").write_text(manifest + '\n[lib]\npath = "unit-harness.rs"\n')
+        shutil.copyfile(source / "Cargo.lock", output / "Cargo.lock")
+        built = subprocess.run([
+            "cargo", "+" + toolchain, "test", "--manifest-path", str(output / "Cargo.toml"),
+            "--lib", "--no-run", "--locked", "--offline", "--message-format=json",
+        ], check=True, capture_output=True, text=True, env={
+            **os.environ,
+            "CARGO_TARGET_DIR": str(cargo_target),
+            "RUSTFLAGS": "-C instrument-coverage -C link-dead-code -Z coverage-options=branch",
+        })
+        artifacts = [json.loads(line) for line in built.stdout.splitlines()]
+        executables = [item["executable"] for item in artifacts if item.get("reason") == "compiler-artifact"
+                       and item.get("profile", {}).get("test") and item.get("executable")]
+        if len(executables) != 1:
+            raise CoverageFailure("Native unit harness executable is ambiguous")
+        binary = Path(executables[0])
     raw = output / "unit.profraw"
     subprocess.run(
         [str(binary), *([test_filter] if test_filter else [])], check=True,
@@ -94,12 +117,11 @@ def measure(source, inventory, output, test_filter=None):
     }
 
 
-def verify():
-    inventory = json.loads((package / "native-source-inventory.json").read_text())
-    local = workspace / ".local"
-    local.mkdir(exist_ok=True)
-    work = Path(tempfile.mkdtemp(prefix="native-coverage-", dir=local))
-    report = measure(package / "src-tauri", inventory, work / "baseline")
+def verify_owner(source, inventory_path, work, test_filter, cargo=False):
+    work.mkdir()
+    inventory = json.loads(inventory_path.read_text())
+    cargo_target = work / "target" if cargo else None
+    report = measure(source, inventory, work / "baseline", cargo_target=cargo_target)
     controls = (
         ("uncovered-branch", "Native unit coverage is incomplete"),
         ("unimported-pure", "Native unit coverage is incomplete"),
@@ -108,32 +130,38 @@ def verify():
     )
     for name, expected in controls:
         copy = work / name
-        copy.mkdir()
-        shutil.copytree(package / "src-tauri/src", copy / "src")
-        shutil.copyfile(package / "src-tauri/build.rs", copy / "build.rs")
+        shutil.copytree(source, copy, ignore=shutil.ignore_patterns("target", "resources", "gen"))
         classification = json.loads(json.dumps(inventory))
         if name != "uncovered-branch":
             added = "unimported.rs" if name == "unclassified-root-source" else "src/unimported.rs"
-            (copy / added).write_text(
-                "pub fn unimported_value() -> u32 { 7 }\n"
-            )
+            (copy / added).write_text("pub fn unimported_value() -> u32 { 7 }\n")
         if name == "unimported-pure":
             classification["files"]["src/unimported.rs"] = "pure"
         try:
-            measure(
-                copy, classification, work / (name + "-report"),
-                "accepts_the_exact_fixture_marker" if name == "uncovered-branch" else None,
-            )
+            measure(copy, classification, work / (name + "-report"),
+                    test_filter if name == "uncovered-branch" else None, cargo_target)
         except CoverageFailure as error:
             if not str(error).startswith(expected):
                 raise
             print(f"Negative control rejected: {name}")
         else:
             raise CoverageFailure("Negative control incorrectly passed: " + name)
+    return report
+
+
+def verify():
+    local = workspace / ".local"
+    local.mkdir(exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="native-coverage-", dir=local))
+    report = verify_owner(package / "src-tauri", package / "native-source-inventory.json",
+                          work / "probe", "accepts_the_exact_fixture_marker")
+    report.update(verify_owner(workspace / "apps/desktop/src-tauri/native",
+                              workspace / "apps/desktop/native-source-inventory.json",
+                              work / "desktop", "accepts_every_bounded_operation_without_selecting_an_actor", cargo=True))
     public_reports = workspace / ".reports"
     public_reports.mkdir(exist_ok=True)
     (public_reports / "native-coverage.json").write_text(json.dumps(report, indent=2) + "\n")
-    print("Native per-file unit coverage and all four negative controls passed.")
+    print("Native per-file unit coverage and all four negative controls passed for both owners.")
 
 
 if __name__ == "__main__":

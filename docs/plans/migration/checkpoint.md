@@ -6,6 +6,29 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified native-boundary continuation after `17775f1`:** strict local wire
+validation, fixed `data_execute` IPC, explicit main-window permissions, four-call
+admission bounds and native coverage enforcement pass the complete foundation
+gate on `feature/platform-adapters`: 452 unit, 677 database (494.16 seconds),
+117 integration, 13 component and 14 browser cases. All five native IPC/concurrency
+cases, both owners' LLVM coverage/rejection controls, thirteen foundation controls,
+seventeen hygiene/license controls and all five build cache controls pass.
+All 58 TypeScript pure files meet per-file 100% (1378/899/362/1257); native
+protocol coverage is 143/54/17/125 across regions/branches/functions/lines.
+D203–D205 retain original findings and scoped resolutions; next permanent ID D206.
+The initial static license-owner omission and first macOS linker failure remain
+recorded. Frontend `0.0.48` is preserved. No owned local database fixture remains.
+
+Final 467-input digest: `647e6cff672e4b6d31c44a052070900a60bc5bd3d9046e2bd00d1a175c9c8fa3`.
+See [native evidence](evidence/03.1-native-boundary.md). Record the local verified
+commit and continue directly with typed subscription, job and capability
+interfaces. Private `capability-draft/` files and `native-capabilities-next-design.json`
+are unapplied/unverified design inputs, not passing implementation. Native HTTP
+composition, other capability families, production resources, supervisor and
+packaged conformance remain required. Recovery-required remains mandatory before
+local financial entry. D157 and existing native/release findings remain assigned.
+No complete adapter, phase or product acceptance is claimed; do not stop here.
+
 **Verified shared/hosted adapter increment after `a21d475`:** branch
 `feature/platform-adapters` implements strict contexts, scoped cancellation,
 shared data orchestration and the concrete current-user hosted transport. The
@@ -13,7 +36,7 @@ complete foundation gate passes 446 unit, 677 database (484.25 seconds), 109
 integration, 13 component and 14 browser cases. All 57 pure files reach per-file
 100% across four metrics (1351/881/359/1232); native coverage and every rejection/
 cache control pass. Frontend `0.0.47` is preserved. D198–D202 retain original
-findings and verified scoped resolutions; the next permanent ID is D203.
+findings and verified scoped resolutions; the next permanent ID at that commit was D203.
 
 The actual isolated hosted proof passes on its first attempt in
 `adapter-hosted-first.log`: all eight operations, seven mutation families,

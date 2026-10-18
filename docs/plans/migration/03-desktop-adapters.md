@@ -18,7 +18,9 @@ A packaged offline desktop application owns durable native database storage and 
 The shared context/data orchestration and concrete hosted transport pass focused
 checks, a committed SQL scenario, actual hosted conformance and the complete local
 foundation gate. See [actual evidence and continuation](evidence/03.1-adapter-boundary.md).
-The local native command boundary, other capability contracts and packaged
+The [native boundary increment](evidence/03.1-native-boundary.md) adds strict
+wire validation, explicit command permissions, bounded admission and measured
+Rust policies. Other capability contracts, native database execution and packaged
 conformance are still required.
 
 Define typed capabilities for data, subscriptions, jobs, files, secrets, scheduling, backup, dialogs, platform information, and notifications. Online desktop uses the same Supabase adapter as web. Native commands expose bounded operations, not arbitrary SQL, shell execution, or unrestricted paths.

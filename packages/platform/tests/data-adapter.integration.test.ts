@@ -78,6 +78,52 @@ function setup(
 afterEach(() => vi.useRealTimers());
 
 describe("shared data adapter orchestration", () => {
+  it("refuses excess mutations before dispatch and releases capacity after completion", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const calls = Array.from({ length: 4 }, () =>
+      state.adapter.mutateBudget(state.session, command),
+    );
+    await expect(
+      state.adapter.mutateBudget(state.session, command),
+    ).rejects.toEqual(platformError("retry_later", id));
+    expect(state.transport.execute).toHaveBeenCalledTimes(4);
+    pending.resolve(result);
+    expect(await Promise.all(calls)).toEqual(
+      Array.from({ length: 4 }, () => result),
+    );
+    await expect(
+      state.adapter.mutateBudget(state.session, command),
+    ).resolves.toEqual(result);
+  });
+
+  it("releases cancelled reads even when the underlying effect settles late", async () => {
+    const pending = deferred();
+    const state = setup(async () => pending.promise);
+    const controller = new AbortController();
+    const calls = Array.from({ length: 4 }, () =>
+      state.adapter.bootstrap(state.connection, { signal: controller.signal }),
+    );
+    const outcomes = Promise.all(
+      calls.map((call) =>
+        expect(call).rejects.toEqual(platformError("cancelled")),
+      ),
+    );
+    await expect(state.adapter.bootstrap(state.connection)).rejects.toEqual(
+      platformError("retry_later"),
+    );
+    controller.abort();
+    await outcomes;
+    state.transport.execute.mockResolvedValue(ready);
+    await expect(state.adapter.bootstrap(state.connection)).resolves.toEqual(
+      ready,
+    );
+    pending.resolve(ready);
+    await Promise.resolve();
+  });
   it("returns strictly validated committed receipts and bootstrap state with cleanup", async () => {
     vi.useFakeTimers();
     const { adapter, session, connection, transport } = setup();

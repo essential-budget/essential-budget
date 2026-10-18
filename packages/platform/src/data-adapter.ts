@@ -74,6 +74,7 @@ export function createDataAdapter(input: {
     const abort = () => controller.abort();
     const signals: AbortSignal[] = [];
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let admission: { release(): void } | undefined;
     try {
       const parsedContext = mutation
         ? sessionContextSchema.safeParse(expected)
@@ -91,6 +92,7 @@ export function createDataAdapter(input: {
         if (signal.aborted) controller.abort();
       }
       if (controller.signal.aborted) throw platformError("cancelled");
+      admission = scope.acquireData(bound);
       timer = setTimeout(() => {
         if (!controller.signal.aborted) {
           timedOut = true;
@@ -148,6 +150,7 @@ export function createDataAdapter(input: {
       clearTimeout(timer);
       for (const signal of signals) signal.removeEventListener("abort", abort);
       controller.abort();
+      admission?.release();
     }
   }
 

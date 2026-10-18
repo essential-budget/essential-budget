@@ -1,10 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { platformError } from "@essential-budget/core/errors";
-import { dataTimeout, matchesDataReceipt } from "../src/data-policy.js";
+import {
+  dataTimeout,
+  matchesDataReceipt,
+  nextDataSlotCount,
+} from "../src/data-policy.js";
 
 const id = "00000000-0000-4000-8000-000000000001";
 const other = "00000000-0000-4000-8000-000000000002";
 describe("shared data request policies", () => {
+  it("bounds concurrent calls and refuses invalid counters", () => {
+    for (const value of [0, 1, 2, 3])
+      expect(nextDataSlotCount(value)).toBe(value + 1);
+    for (const value of [4, 5, Number.MAX_SAFE_INTEGER])
+      expect(() => nextDataSlotCount(value)).toThrow(
+        expect.objectContaining(platformError("retry_later")),
+      );
+    for (const value of [-1, 1.5, Infinity, NaN, Number.MAX_SAFE_INTEGER + 1])
+      expect(() => nextDataSlotCount(value)).toThrow(
+        expect.objectContaining(platformError("invalid_input")),
+      );
+  });
   it("defaults only an omitted deadline and rejects invalid or unbounded values", () => {
     expect(dataTimeout(undefined)).toBe(10000);
     for (const value of [1, 1000, 30000])
