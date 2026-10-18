@@ -1,7 +1,7 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/native-database-resources`, following verified
-native HTTP commit `f3d072d`. Slice 03.2 resource integrity and macOS packaging are implemented;
+Status: In progress on `feature/native-resource-targets`, following verified
+resource-integrity commit `44a9510`. Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
 native runtime or adapter conformance pass is claimed.
 
@@ -43,8 +43,13 @@ In progress: [resource integrity evidence](evidence/03.2-resource-integrity.md)
 records complete target-bound policy, bounded filesystem verification, atomic
 source-build staging and compiled package manifest trust. The macOS ARM source
 build, corrected debug package, tamper controls and packaged database-tool fixture
-pass. Windows archive path conformance passes; production Windows preparation,
-Linux/macOS x64 production builds remain pending. The full aggregate and final
+pass. The [supported-target continuation](evidence/03.2-resource-integrity.md#supported-target-continuation-after-44a9510)
+adds explicit compiler/package targets, both macOS debug/release resource packages
+and passing Linux ARM/x64 resource execution in glibc 2.34. The corrected notice
+inventory, package controls, focused checks and complete foundation aggregate pass.
+All four final packages also pass after the frontend `0.0.51` refresh. Windows archive path conformance passes;
+production Windows preparation and complete Linux app packages remain pending.
+The prior full aggregate and final
 scoped permission correction pass; a second clean build reproduces the original
 manifest under umask 0002. Existing feasibility results retain their historical scope.
 

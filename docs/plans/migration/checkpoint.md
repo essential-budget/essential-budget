@@ -6,6 +6,54 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.2 target continuation after verified commit `44a9510`:** branch
+`feature/native-resource-targets` adds explicit compiler/package targets, standalone
+inspection and required component notices. All four fresh source builds pass the
+699-file inventory and reproduce their previous 698 file hashes exactly. Both
+macOS architectures pass debug/release 704-file package checks, omitted-notice/
+tamper controls and authenticated database-tool scenarios. Both Linux resource
+and runtime checks pass at glibc 2.34 with independent container removal. x64
+execution uses local translation/emulation; no minimum-macOS hardware is claimed.
+
+The complete foundation aggregate passes 473 unit, 677 database (492.43 seconds),
+121 integration, 13 component and 14 browser cases, native coverage and all
+rejection/cache controls. All 66 pure TypeScript files and all four pure Rust
+files meet their per-file four-metric 100% gates, including unimported-source
+checks. Source classification covers 403 files; privacy covers 579 source files
+and 59 build artifacts; the license inventory remains 1,267 entries.
+
+D217–D219 retain their original findings and verified scoped resolutions. D216's
+older full GUI fixture remains open. No owned resource container or socket fixture
+remains. Default macOS Cargo metadata preserves 294 dependency feature sets,
+including development edges; the desktop Cargo/root Bun lockfiles are unchanged.
+
+Frontend `0.0.51` is preserved. It is the only change from the frozen aggregate
+inputs. Final 506-input digest:
+`a179ec4d8e11f4a2f814962dbd1e62f26bfe0f02416c7de28d745973c0dd09db`.
+The aggregate log is `resource-target-final-full-gate.log`.
+All four final macOS package refreshes pass with unchanged resource manifests,
+704 package files, architecture/floor/privacy/signature checks and compiled-anchor
+rejection controls. No database-tool replay is needed for the frontend-only bump.
+Final logs are `resource-final51-*-debug.log` and `resource-final51-*-release.log`.
+Final formatting, source/artifact privacy, 182 relative links and diff review pass.
+**Next: record the local verified commit** and continue directly.
+Continue authenticated
+durable supervision without a milestone stop. Windows redistribution remains
+pending: the checked archive's libiconv 1.15/gettext 0.19.8 differ from versions
+listed on the vendor source page; matching sources/relinking and runtime licensing
+remain unresolved. Full Linux packages also remain pending under D216.
+
+See the [target continuation](evidence/03.2-resource-integrity.md#supported-target-continuation-after-44a9510).
+No complete runtime or phase acceptance is claimed. Next ID D220. Private
+`resource-supervisor-followup-design.json` contains migration/credential notes.
+`supervisor-driver-candidate-review.json` records why the inspected driver was not
+adopted: it accepts unauthenticated and cleartext-password handshakes. Review a
+narrow wrapper around bundled libpq with required SCRAM and OS peer protection;
+no connection layer has been implemented. Financial writes must retain
+recovery-required until independent phase 05 enrollment exists.
+
+## Prior verified checkpoints
+
 **03.2 resource integrity is verified for the current macOS ARM increment:**
 branch `feature/native-database-resources` follows verified commit `f3d072d`.
 Complete native policies and Unix file-permission rules pass 24 policy tests and
@@ -804,32 +852,23 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Continue [02.4](02-database-security.md#024-files-and-secret-boundaries):
-   implement immutable private storage, authoritative upload confirmation,
-   scoped reads, coordinated cleanup and service-only secret ownership.
-2. Preserve the explicit shared/hosted manifest, exact routine grants, source
-   inventory and catalog conformance with every added capability. Keep each
-   feature denied until its complete authorized protocol exists.
-3. Continue 02.4 file/secret boundaries and 02.5 search/translated errors, then
-   phase 03. Client session generations and full mutation lifecycle remain phase
-   04; invitations/resets and complete data disposal retain phases 07/12 owners.
-4. Preserve D106's fractional/aggregate/mapper/import work and actual mutation
-   smoke requirements. Existing-data upgrades remain blocked without the later
-   fresh verified backup protocol. No manual production migration is authorized.
-5. Run database scenarios after static checks. After interruption inspect owned
-   disposable resources under D121; never delete an arbitrary listed container.
-   D091's publication decision and long keep-alive observations remain deferred.
+1. Record the verified resource increment on the conventional branch after
+   final documentation/privacy review. All four frontend-version package refreshes pass.
+2. Continue 03.3 with cross-process storage locking, durable fresh initialization,
+   authenticated connection ownership and safe adoption/shutdown. Reuse the
+   measured shared migration generator and fixed SQL RPCs; do not duplicate
+   financial rules or accept arbitrary SQL, paths or actor identifiers through IPC.
+3. Keep existing-data upgrades blocked until a fresh verified backup is available.
+   Keep local financial entry recovery-required until phase 05 enrollment.
+4. Preserve D216's full Linux GUI environment and Windows source/runtime
+   redistribution blockers. Resource-only and translated execution results do
+   not establish those outstanding target requirements or packaged UI lifecycle.
+5. Test each new effect with owned disposable resources, finish its coverage and
+   review, and continue across verified increments. Do not restart ten-day
+   observations, use production data, push or publish.
 
-The prior foundation clean clone retains its own automatic `0.0.12` bump.
-Current implementation receipts/logs are in `.local/database-baseline/`;
-foundation receipts remain in `.local/hygiene/`. No hosted handoff or long
-observation is used by the default checks.
-
-No ten-day observation is needed to proceed. D093 restricts later production
-bank integration, not workspace/schema inventory. Use the restored spare
-slot only for authorized isolated tests when needed, with target identity and
-cleanup checks. Do not replay completed native/device proofs or restart
-keep-alive observations during migration implementation.
+Private receipts/logs remain in `.local/database-baseline/`; no hosted resource
+or controller is held. Local default tests must not load the hosted handoff.
 
 ## Observation follow-up after migration implementation
 

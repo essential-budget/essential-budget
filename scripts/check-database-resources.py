@@ -12,6 +12,17 @@ spec.loader.exec_module(resources)
 
 
 class PublicationTests(unittest.TestCase):
+    def test_inspection_build_does_not_require_desktop_ui_or_http_dependencies(self):
+        graph = resources.run(["cargo", "tree", "--manifest-path", str(resources.MANIFEST),
+                               "--locked", "--offline", "--no-default-features", "--features", "resource-tools",
+                               "--edges", "normal,build", "--prefix", "none", "--format", "{p}"])
+        packages = {line.split()[0] for line in graph.splitlines()}
+        self.assertTrue({"essential-budget-native", "sha2", "serde_json"}.issubset(packages))
+        self.assertTrue({"tauri", "tauri-build", "reqwest", "gtk", "webkit2gtk"}.isdisjoint(packages))
+        tool = resources.resource_tool()
+        plan = resources.run([str(tool), "plan", "aarch64-unknown-linux-gnu"])
+        self.assertIn('"target":"aarch64-unknown-linux-gnu"', plan)
+
     @unittest.skipUnless(os.name == "posix", "Unix resource permission regression")
     def test_preparation_normalizes_and_restores_a_group_writable_umask(self):
         with tempfile.TemporaryDirectory(prefix="essential-budget-resource-permissions-") as temporary:

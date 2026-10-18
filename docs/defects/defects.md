@@ -1,5 +1,21 @@
 # Open defects
 
+## D216: older minimum-runtime fixture repository signing key is expired
+
+Found 2026-10-18 while preparing a fresh Linux production resource test using
+the historical minimum-runtime recipe. The official base repository reports a
+signing key expiration of 2026-06-19. The fresh attempt is interrupted rather
+than accepted as a verified production toolchain. Preserve
+`resource-linux-toolchain-build.log`; earlier feasibility results retain their
+original scope. Use a maintained build/runtime environment while preserving the
+declared glibc ceiling, and verify the actual produced resources there. Do not
+disable signature checks or silently raise the supported runtime floor.
+
+Follow-up: a maintained Rocky Linux 9 resource-only environment builds and
+executes both ARM and x64 database tools at glibc 2.34 with signed distribution
+packages. Both runs pass and their owned containers are independently absent. This does not replace the historical full
+UI minimum-runtime fixture; its maintained GUI build/replay remains pending.
+
 ## D189: first managed search proof loses its connection before credential operations
 
 Found 2026-10-18 during the first combined search/personal-secret proof. Project
@@ -164,7 +180,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D207.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D220.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

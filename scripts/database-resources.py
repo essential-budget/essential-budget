@@ -45,7 +45,7 @@ def run(arguments, *, cwd=ROOT, env=None):
 
 
 def resource_tool():
-    output = run(["cargo", "build", "--manifest-path", str(MANIFEST), "--locked", "--offline",
+    output = run(["cargo", "build", "--manifest-path", str(MANIFEST), "--locked", "--offline", "--no-default-features",
                   "--features", "resource-tools", "--bin", "essential-budget-resources",
                   "--message-format=json"])
     for line in reversed(output.splitlines()):
@@ -159,11 +159,12 @@ def build_source(archive, work, stage, plan):
     env = os.environ.copy()
     env.update(CFLAGS="-O2", CPPFLAGS="", LDFLAGS="", LC_ALL="C", TZ="UTC")
     if plan["platform"] == "macos":
-        env.update(MACOSX_DEPLOYMENT_TARGET="13.0", CFLAGS="-O2 -mmacosx-version-min=13.0")
+        architecture = "arm64" if plan["target"].startswith("aarch64") else "x86_64"
+        env.update(MACOSX_DEPLOYMENT_TARGET="13.0", CFLAGS=f"-O2 -mmacosx-version-min=13.0 -arch {architecture}")
     else:
         if run(["patchelf", "--version"]).strip() != "patchelf 0.19.2":
             raise RuntimeError("The reviewed patchelf 0.19.2 is required")
-    run(["./configure", "--prefix=" + prefix, "--without-icu", "--without-readline",
+    run(["./configure", "--host=" + plan["target"], "--prefix=" + prefix, "--without-icu", "--without-readline",
          "--without-openssl", "--without-libxml", "--without-gssapi", "--without-ldap",
          "--without-pam", "--without-lz4", "--without-zstd", "--with-zlib", "--disable-rpath"],
         cwd=source_root, env=env)
@@ -171,8 +172,10 @@ def build_source(archive, work, stage, plan):
     run(["make", "install", "DESTDIR=" + str(work / "install")], cwd=source_root, env=env)
     run(["make", "-C", "contrib/pg_trgm", "install", "DESTDIR=" + str(work / "install")],
         cwd=source_root, env=env)
+    notices = {"COPYRIGHT": source_root / "COPYRIGHT",
+               "THIRD-PARTY-NOTICES": ROOT / "apps/desktop/src-tauri/native/assets/postgresql-notices.txt"}
     for name in plan["files"]:
-        original = source_root / name if name == "COPYRIGHT" else installed / name
+        original = notices.get(name, installed / name)
         destination = stage / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(original, destination)

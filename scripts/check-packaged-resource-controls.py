@@ -22,6 +22,13 @@ def verify(args):
     with tempfile.TemporaryDirectory(prefix="essential-budget-resource-control-") as temporary:
         root = Path(temporary) / "postgres"
         shutil.copytree(args.resources, root)
+        notice = root / "THIRD-PARTY-NOTICES"
+        notice_bytes = notice.read_bytes()
+        notice.unlink()
+        check([str(args.verifier), "verify-packaged", str(root)], False)
+        notice.write_bytes(notice_bytes)
+        notice.chmod(0o644)
+        check([str(args.verifier), "verify-packaged", str(root)], True)
         manifest = root / "manifest.json"
         payload = json.loads(manifest.read_text())
         program = next(item for item in payload["files"] if item["path"].startswith("bin/"))
@@ -36,7 +43,7 @@ def verify(args):
         replacement = hashlib.sha256(manifest.read_bytes()).hexdigest()
         check([str(args.verifier), "verify", payload["target"], str(root), replacement], True)
         check([str(args.verifier), "verify-packaged", str(root)], False)
-    print("Compiled resource anchor rejects changed files and a self-consistent replacement manifest; owned fixture removed.")
+    print("Compiled resource anchor rejects a missing notice, changed files and a self-consistent replacement manifest; owned fixture removed.")
 
 
 def main():

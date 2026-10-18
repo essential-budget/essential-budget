@@ -25,6 +25,7 @@ fn main() {
         println!("cargo:rustc-env=EB_DATABASE_TARGET={target}");
         println!("cargo:rustc-env=EB_DATABASE_MANIFEST_SHA256={digest}");
     }
+    #[cfg(feature = "desktop-shell")]
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
         tauri_build::AppManifest::new().commands(&["data_execute", "hosted_data_execute"]),
     ))

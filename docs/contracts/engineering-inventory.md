@@ -827,3 +827,31 @@ and rejection/cache checks. Final permission/fixture corrections pass targeted
 verification and a second clean, byte-identical resource build. Frontend `0.0.50`
 is retained; 403 source files are classified. See
 [resource evidence](../plans/migration/evidence/03.2-resource-integrity.md).
+
+The subsequent target continuation uses an explicit default `desktop-shell`
+Cargo feature, required by the application and hosted probe. Resource-only
+inspection disables that feature and reuses the same integrity implementation
+and compiled manifest anchor. The default macOS Cargo metadata comparison,
+including development edges, retains all 294 resolved dependency feature sets.
+No crate, version, lock tuple, public IPC, pure runtime function or financial
+behavior changes. Four resource controls pass; an isolated dependency leak fails
+the graph control. The resource-only Docker stage reuses pinned Rust/ELF tools
+and a maintained glibc 2.34 environment without claiming GUI compatibility.
+
+The exact resource manifest now includes a 54,974-byte upstream component-notice
+asset, classified as non-executable license material. All four source targets
+pass 699-file verification and reproduce their prior 698 file hashes unchanged.
+Both macOS debug/release packages pass 704-file checks, omitted-notice/tamper
+controls and authenticated database-tool scenarios. Both Linux targets pass
+resource/runtime checks and independent cleanup at glibc 2.34; x64 evidence uses
+local emulation. D216 retains the old GUI fixture key issue; D217-D219 preserve
+corrected dependency coupling, notice omission and stale test expectations.
+The complete foundation aggregate passes 473 unit, 677 database, 121 integration,
+13 component and 14 browser cases plus native and all rejection/cache checks.
+All 66 pure TypeScript files retain per-file 100% (1465/929/381/1339); all four
+pure Rust files retain per-file 100% LLVM coverage, including unimported-source
+enforcement. Source classification covers 403 files; privacy covers 579 source
+files and 59 build artifacts with the existing single exact exception.
+Frontend `0.0.51` is retained; all four refreshed macOS packages pass.
+Windows production preparation, full Linux packages and durable supervision
+remain pending. See the linked resource evidence for exact revision boundaries.

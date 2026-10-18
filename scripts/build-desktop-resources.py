@@ -4,6 +4,8 @@ import argparse
 import importlib.util
 import json
 import os
+import plistlib
+import re
 import shlex
 import subprocess
 from pathlib import Path
@@ -28,20 +30,34 @@ def build(args):
     mappings = [f"--remap-path-prefix={resources.ROOT}=/essential-budget-source",
                 f"--remap-path-prefix={cargo}=/cargo-source"]
     if env.get("CARGO_TARGET_DIR"):
-        mappings.append(f"--remap-path-prefix={Path(env['CARGO_TARGET_DIR']).resolve()}=/native-build")
+        env["CARGO_TARGET_DIR"] = str(Path(env["CARGO_TARGET_DIR"]).resolve())
+        mappings.append(f"--remap-path-prefix={env['CARGO_TARGET_DIR']}=/native-build")
     env["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(filter(None, [env.get("CARGO_ENCODED_RUSTFLAGS", ""), *mappings]))
     native_maps = [value.replace("--remap-path-prefix=", "-ffile-prefix-map=", 1) for value in mappings]
     env["CC_SHELL_ESCAPED_FLAGS"] = "1"
     for name in ("CFLAGS", "CXXFLAGS"):
         env[name] = shlex.join([*shlex.split(env.get(name, "")), *native_maps])
-    arguments = ["bun", "x", "--no-install", "tauri", "build", "--config", "src-tauri/tauri.database.conf.json", "--bundles", "app"]
+    arguments = ["bun", "x", "--no-install", "tauri", "build", "--target", args.target,
+                 "--config", "src-tauri/tauri.database.conf.json", "--bundles", "app"]
     if args.mode == "debug":
         arguments.append("--debug")
     resources.run([*arguments, "--", "--locked", "--offline"], cwd=resources.ROOT / "apps/desktop", env=env)
     target = Path(env.get("CARGO_TARGET_DIR", resources.ROOT / "apps/desktop/src-tauri/target"))
     if not target.is_absolute():
         target = resources.ROOT / "apps/desktop" / target
-    package = target / args.mode / "bundle/macos/Essential Budget.app"
+    package = target / args.target / args.mode / "bundle/macos/Essential Budget.app"
+    with (package / "Contents/Info.plist").open("rb") as source_info:
+        info = plistlib.load(source_info)
+    if info.get("LSMinimumSystemVersion") != "13.0" or info.get("CFBundleExecutable") != "essential-budget-desktop":
+        raise RuntimeError("Unexpected desktop package identity or deployment floor")
+    executable = package / "Contents/MacOS/essential-budget-desktop"
+    architecture = "arm64" if args.target == "aarch64-apple-darwin" else "x86_64"
+    if resources.run(["lipo", "-archs", str(executable)]).strip() != architecture:
+        raise RuntimeError("Desktop package architecture does not match its database target")
+    headers = resources.run(["otool", "-l", str(executable)])
+    floor = re.search(r"\bminos ([0-9.]+)", headers)
+    if floor is None or tuple(map(int, floor[1].split("."))) > (13, 0):
+        raise RuntimeError("Desktop executable exceeds the macOS deployment floor")
     packaged = package / "Contents/Resources/postgres"
     resources.run([str(tool), "verify", args.target, str(packaged), args.manifest_sha256])
     resources.audit_native(packaged, plan)
@@ -51,7 +67,8 @@ def build(args):
     resources.audit_privacy(package, names)
     resources.run(["codesign", "--verify", "--deep", "--strict", str(package)])
     # The inspection executable uses the same compiled trust anchor as app setup.
-    output = resources.run(["cargo", "build", "--manifest-path", str(resources.MANIFEST), "--locked", "--offline",
+    output = resources.run(["cargo", "build", "--manifest-path", str(resources.MANIFEST), "--locked", "--offline", "--no-default-features",
+                            "--target", args.target,
                             "--features", "resource-tools,bundled-database", "--bin", "essential-budget-resources",
                             "--message-format=json"], env=env)
     binaries = [Path(record["executable"]) for line in output.splitlines()

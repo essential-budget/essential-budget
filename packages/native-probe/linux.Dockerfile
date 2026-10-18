@@ -1,13 +1,23 @@
 ARG PROBE_BASE_IMAGE=ubuntu@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
-FROM ${PROBE_BASE_IMAGE}
+FROM ${PROBE_BASE_IMAGE} AS toolchain
 ARG PROBE_MINIMUM_RUNTIME=false
 ENV PROBE_MINIMUM_RUNTIME=${PROBE_MINIMUM_RUNTIME}
 ARG PROBE_PHYSICAL_RECOVERY_ONLY=false
 ENV PROBE_PHYSICAL_RECOVERY_ONLY=${PROBE_PHYSICAL_RECOVERY_ONLY}
+ARG PROBE_DATABASE_RESOURCES_ONLY=false
+ENV PROBE_DATABASE_RESOURCES_ONLY=${PROBE_DATABASE_RESOURCES_ONLY}
 
 # Disposable arm64/x64 feasibility environment; this is not a product container.
 RUN case "$(uname -m)" in aarch64|x86_64) ;; *) exit 2 ;; esac \
-    && if command -v apt-get >/dev/null; then \
+    && if command -v dnf >/dev/null; then \
+       test "$PROBE_DATABASE_RESOURCES_ONLY" = true \
+       && dnf --enablerepo=crb -y --setopt=install_weak_deps=False install \
+       gcc gcc-c++ make bison flex perl curl-minimal ca-certificates gzip bzip2 xz unzip tar \
+       python3.12 pkgconf-pkg-config file binutils zlib-devel shadow-utils \
+       && ln -s /usr/bin/python3.12 /usr/local/bin/python3 \
+       && test "$(getconf GNU_LIBC_VERSION)" = 'glibc 2.34' \
+       && dnf clean all; \
+    elif command -v apt-get >/dev/null; then \
        apt-get update \
        && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
        build-essential bison flex perl curl ca-certificates bzip2 xz-utils unzip \
@@ -52,7 +62,8 @@ RUN case "$(uname -m)" in \
     && tar -xf rust.tar.xz \
     && ./rust-1.91.1-$arch-unknown-linux-gnu/install.sh --prefix=/usr/local --components=rustc,cargo,rust-std-$arch-unknown-linux-gnu,rustfmt-preview,clippy-preview --disable-ldconfig \
     && rm -rf ./*
-RUN case "$(uname -m)" in \
+RUN if [ "$PROBE_DATABASE_RESOURCES_ONLY" = true ]; then exit 0; fi; \
+    case "$(uname -m)" in \
       aarch64) arch=arm64; checksum=1c4a9933a5e45bc88f54f70b5f91232c127ec49f1a5989d23fb85824c7adf9b7 ;; \
       x86_64) arch=x64; checksum=2e5d13569282d016861fae7c8f935e741693c269101a5bebcf761a5376d1f99f ;; \
       *) exit 2 ;; \
@@ -61,7 +72,8 @@ RUN case "$(uname -m)" in \
     && printf '%s  %s\n' "$checksum" node.tar.xz | sha256sum --check \
     && tar -xf node.tar.xz --strip-components=1 -C /usr/local \
     && rm node.tar.xz
-RUN case "$(uname -m)" in \
+RUN if [ "$PROBE_DATABASE_RESOURCES_ONLY" = true ]; then exit 0; fi; \
+    case "$(uname -m)" in \
       aarch64) arch=aarch64; checksum=70bae41b3908b0a120e1e58c5c8af30e74afae3b8d11b0d3fdd8e787ddfb4b22 ;; \
       x86_64) arch=x64; checksum=79c0771fa8b92c33aae41e15a0e0d307ea99d0e2f00317c71c6c53237a78e25a ;; \
       *) exit 2 ;; \
@@ -79,6 +91,8 @@ RUN useradd --create-home --user-group --uid 1000 probe \
 ENV CARGO_HOME=/opt/cargo CARGO_BUILD_JOBS=2 XDG_RUNTIME_DIR=/tmp/probe-runtime
 WORKDIR /work
 USER probe
+FROM toolchain AS probe
+RUN test "$PROBE_DATABASE_RESOURCES_ONLY" != true
 COPY --chown=probe:probe packages/native-probe/prepare-postgres-linux.sh packages/native-probe/prepare-postgres-linux.sh
 RUN bash packages/native-probe/prepare-postgres-linux.sh
 COPY --chown=probe:probe . .

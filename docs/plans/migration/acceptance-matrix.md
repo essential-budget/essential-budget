@@ -92,6 +92,19 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [supported-target resource continuation](evidence/03.2-resource-integrity.md#supported-target-continuation-after-44a9510)
+adds passing macOS ARM/x64 debug/release package inspection and database-tool
+scenarios, plus both Linux resource/runtime targets at glibc 2.34. All source
+builds now require 699 files including component notices; each reproduces the
+previous 698 files byte for byte. Mac packages contain 704 files and reject an
+omitted notice. x64 execution uses local translation/emulation, not Intel or
+minimum-macOS hardware. The complete aggregate passes 473 unit, 677 database,
+121 integration, 13 component and 14 browser cases, native coverage and every
+rejection/cache control. All four final macOS packages also pass with frontend `0.0.51`. D216 retains the old
+GUI fixture issue; D217-D219 preserve corrected findings and earlier failures.
+Full Linux/Windows packaging, Windows redistribution and durable supervision
+remain pending; no requirement row changes to Passed.
+
 [Database resource continuation](evidence/03.2-resource-integrity.md) adds strict
 complete resource policy, bounded native filesystem checks and compiled manifest
 trust. The macOS ARM source build, corrected 703-file debug package, actual

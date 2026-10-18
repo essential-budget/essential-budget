@@ -1,5 +1,45 @@
 # Resolved defects
 
+## D219: resource filesystem fixture retains the pre-notice file count
+
+Found 2026-10-18 in the first native gate after D218 adds the mandatory component
+notice. The complete-tree fixture correctly verifies 699 files, but its explicit
+expected count and nine-byte-per-file total still describe 698 files. The gate
+fails at the count assertion with four filesystem cases passing and one failing;
+dependent command/TLS checks do not run. Preserve `resource-notice-native.log`.
+Update both independently specified fixture expectations for the added required
+notice, retaining every integrity and permission assertion, then rerun the gate.
+
+Resolution: both explicit expectations now describe 699 required files and their synthetic byte total. The corrected focused native gate and complete foundation aggregate pass all five filesystem and thirteen command/network cases, TLS refusal and four resource controls. No integrity or permission assertion was weakened.
+
+## D218: source-built database resources omit component redistribution notices
+
+Found 2026-10-18 during target/resource supply-chain review. The current minimal
+source-built resource inventory includes the top-level PostgreSQL `COPYRIGHT`
+only. The verified official source archive also contains the regular-expression
+component's Tcl notice, which requires inclusion in distributions. Review the
+other compiled components' notice requirements and include the complete required
+notice set in the exact hashed resource inventory. Preserve the passing binary
+and runtime results with their original inventories; they are not redistribution
+acceptance. Rebuild/reinspect affected resources and packages before accepting
+this target increment.
+
+Resolution: the reviewed 34-section component notice is mandatory in the hashed Mac/Linux resource inventory. Fresh builds for both architectures on both operating systems reproduce every original binary/data hash and add only the notice. All four macOS packages reject omitted notices and pass authenticated database-tool scenarios; both Linux targets pass at glibc 2.34. The complete foundation gate passes. This resolves the source-built resource notice scope; Windows and complete application redistribution retain their separate review requirements.
+
+## D217: resource inspection unnecessarily requires the desktop UI toolchain
+
+Found 2026-10-18 during supported-target resource preparation. The standalone
+resource inspection binary inherits the desktop package's unconditional UI and
+HTTP dependencies. A maintained glibc 2.34 candidate installs signed packages
+successfully but rejects the required `webkit2gtk-4.1` API check; its WebKit
+development package exposes a different API. Preserve
+`resource-rocky-toolchain-build.log` and the earlier successful macOS packages.
+Do not substitute an incompatible UI API or raise the runtime floor. Make the
+existing inspection mode build without the desktop shell, verify that the
+default application retains its dependency features, and replay both modes.
+
+Resolution: the standalone resource build explicitly disables the default desktop-shell feature. Its graph/executable control and deliberate dependency-leak rejection pass; all 294 existing default macOS dependency feature sets, including development edges, are unchanged. Both Linux architectures compile and execute the actual verifier at glibc 2.34. Default desktop builds, native checks and the complete foundation aggregate pass. The incompatible full GUI candidate remains recorded and is not treated as supported.
+
 ## D215: preparation inherits group-writable resource creation permissions
 
 Found 2026-10-18 in final review after the full resource foundation gate passes.

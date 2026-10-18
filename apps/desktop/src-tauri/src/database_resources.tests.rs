@@ -98,8 +98,8 @@ impl Drop for Fixture {
 fn verifies_complete_tree_and_detects_same_length_tampering_and_wrong_trust_anchor() {
     let fixture = Fixture::new();
     let result = fixture.verify().unwrap();
-    assert_eq!(result.files, 698);
-    assert_eq!(result.bytes, 698 * 9);
+    assert_eq!(result.files, 699);
+    assert_eq!(result.bytes, 699 * 9);
     assert_eq!(
         verify_bundle(&fixture.root, &fixture.plan, &"0".repeat(64)).err(),
         Some(INVALID)

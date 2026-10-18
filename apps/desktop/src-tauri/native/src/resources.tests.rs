@@ -30,10 +30,10 @@ fn refuse_manifest(value: Value) {
 #[test]
 fn selects_complete_pinned_resources_for_all_five_supported_targets() {
     for (target, platform, count) in [
-        (TARGET, "macos", 698),
-        ("x86_64-apple-darwin", "macos", 698),
-        ("aarch64-unknown-linux-gnu", "linux", 698),
-        ("x86_64-unknown-linux-gnu", "linux", 698),
+        (TARGET, "macos", 699),
+        ("x86_64-apple-darwin", "macos", 699),
+        ("aarch64-unknown-linux-gnu", "linux", 699),
+        ("x86_64-unknown-linux-gnu", "linux", 699),
         ("x86_64-pc-windows-msvc", "windows", 711),
     ] {
         let plan = resource_plan(POSTGRES_RESOURCE_POLICY, target).unwrap();
@@ -62,6 +62,10 @@ fn selects_complete_pinned_resources_for_all_five_supported_targets() {
         assert!(plan.paths.contains(program));
         assert!(plan.paths.contains(share));
         assert!(plan.paths.contains(notice));
+        assert_eq!(
+            plan.paths.contains("THIRD-PARTY-NOTICES"),
+            platform != "windows"
+        );
         assert!(plan.source_url.starts_with(origin));
         assert!(plan
             .paths
@@ -208,7 +212,7 @@ fn accepts_only_complete_sorted_target_bound_manifests() {
     let value = manifest();
     let plan = plan();
     let files = resource_manifest(&value.to_string(), &plan).unwrap();
-    assert_eq!(files.len(), 698);
+    assert_eq!(files.len(), 699);
     assert_eq!(files[0].path, "COPYRIGHT");
     assert_eq!(files[0].bytes, 1);
     assert_eq!(files[0].sha256, HASH);
@@ -247,6 +251,12 @@ fn accepts_only_complete_sorted_target_bound_manifests() {
     refuse_manifest(changed);
     let mut changed = manifest();
     changed["files"][1] = changed["files"][0].clone();
+    refuse_manifest(changed);
+    let mut changed = manifest();
+    changed["files"]
+        .as_array_mut()
+        .unwrap()
+        .retain(|file| file["path"] != "THIRD-PARTY-NOTICES");
     refuse_manifest(changed);
     let raw = manifest().to_string();
     let exact = raw.clone() + &" ".repeat(MAX_MANIFEST_BYTES - raw.len());

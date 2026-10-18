@@ -57,7 +57,7 @@
         "lib/postgresql/utf8_and_uhc.dylib",
         "lib/postgresql/utf8_and_win.dylib"
       ],
-      "notices": ["COPYRIGHT"]
+      "notices": ["COPYRIGHT", "THIRD-PARTY-NOTICES"]
     },
     "linux": {
       "targets": ["aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"],
@@ -104,7 +104,7 @@
         "lib/postgresql/utf8_and_uhc.so",
         "lib/postgresql/utf8_and_win.so"
       ],
-      "notices": ["COPYRIGHT"]
+      "notices": ["COPYRIGHT", "THIRD-PARTY-NOTICES"]
     },
     "windows": {
       "targets": ["x86_64-pc-windows-msvc"],
