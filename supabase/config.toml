@@ -1,0 +1,9 @@
+project_id = "essential-budget"
+
+[functions.eb-images]
+verify_jwt = true
+entrypoint = "../packages/platform/edge/dist/images.js"
+
+[functions.eb-image-cleanup]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/image-cleanup.js"

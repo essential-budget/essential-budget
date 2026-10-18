@@ -27,8 +27,8 @@ def restore():
     originals.clear()
 
 
-def reject(label, script, marker):
-    result = subprocess.run(['bun', script], cwd=root, capture_output=True, text=True, timeout=60)
+def reject(label, script, marker, arguments=()):
+    result = subprocess.run(['bun', script, *arguments], cwd=root, capture_output=True, text=True, timeout=60)
     output = result.stdout + result.stderr
     (logs / (label + '.log')).write_text(output)
     assert result.returncode != 0 and marker in output, 'Missing expected rejection: ' + label
@@ -49,6 +49,12 @@ try:
         replace(fixture, '// ' + value + '\n')
         reject(label, 'scripts/check-hygiene.ts', marker)
         restore()
+    artifact = 'packages/platform/edge/dist/hygiene-control.js'
+    assert (root / artifact).parent.is_dir(), 'Build the hosted text artifacts before this control'
+    assert not (root / artifact).exists(), 'Control refuses to replace an existing artifact'
+    replace(artifact, '// ' + 'sb_secret_' + 'S' * 30 + '\n')
+    reject('hosted-artifact-credential', 'scripts/check-hygiene.ts', 'credential-token', ('packages/platform/edge/dist',))
+    restore()
     policy = json.loads((root / 'hygiene-policy.json').read_text())
     policy['brandingFingerprints'].append(hashlib.sha256(b'syntheticretiredbrand').hexdigest())
     replace('hygiene-policy.json', json.dumps(policy))
@@ -94,4 +100,4 @@ try:
         restore()
 finally:
     restore()
-print('All sixteen hygiene/license rejection controls passed')
+print('All seventeen hygiene/license rejection controls passed')

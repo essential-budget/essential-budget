@@ -1,7 +1,7 @@
 # Repository hygiene and dependency declarations
 
 Status: implemented in slice 01.5. These gates protect the current source and
-frontend outputs. Historical commit metadata, native installers and final
+frontend and hosted Edge outputs. Historical commit metadata, native installers and final
 redistribution notices remain publication gates in phases 13/14.
 
 ## Source and artifact boundaries
@@ -29,7 +29,8 @@ PNG streams contain only image-header, pixel-data and end chunks, with no
 textual metadata. Visual inspection confirmed synthetic project glyphs.
 
 `bun run check:hygiene-artifacts` scans paths and contents of both built
-frontend directories, without inheriting source exceptions. Missing outputs,
+frontend directories and `packages/platform/edge/dist`, without inheriting source
+exceptions. Missing outputs,
 symlinks and binary artifacts fail this text gate. Native archives, screenshots,
 logs, history and release payloads require their own artifact review. Pattern
 checks supplement that review; they cannot prove the absence of every possible
@@ -42,12 +43,14 @@ manifests identify the project consistently, remain private and declare MIT.
 The [MIT terms](https://opensource.org/license/mit) govern project code;
 dependencies retain their own licenses.
 
-`third-party-licenses.json` contains 1,219 unique locked name/version entries:
-786 JavaScript packages and 433 Rust crates, including development, transitive
+`third-party-licenses.json` contains 1,220 unique locked name/version entries:
+787 JavaScript packages and 433 Rust crates, including development, transitive
 and optional platform entries. Each row records lock integrity, the upstream
-license declaration and its metadata source. Current sources are 663 installed
+license declaration and its metadata source. The phase 01.5 source baseline was 663 installed
 package manifests, 123 registry metadata records and 433 checksum-verified
-cached crate manifests. No author, customer or machine identifier is included.
+cached crate manifests. Phase 02.4 adds the pinned image decoder entry; the
+platform reuses the existing Zod version. No author, customer or machine
+identifier is included.
 
 The offline check reconciles every row against `bun.lock` and both Cargo locks,
 rejecting missing, stale, duplicate, integrity-drifted or unresolved declarations.
@@ -81,7 +84,8 @@ Filesystem, Git, subprocess and optional network operations stay in their
 effect scripts. No new application dependency or platform bypass is introduced.
 
 The same source and artifact checks run through local and CI aggregate commands.
-Sixteen real rejection controls cover credentials, paths, retired identifiers,
+Seventeen real rejection controls cover credentials in source and built hosted
+artifacts, paths, retired identifiers,
 provenance, account URLs, branding, package name/private flag, dependency removal,
 stale exceptions, binary/encoding/symlink boundaries and license completeness,
 integrity and unresolved terms. Controls restore original bytes in `finally`

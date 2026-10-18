@@ -69,8 +69,12 @@ pass with independent cleanup. D165–D169 preserve corrected fixture, probe,
 catalog and test assumptions. D157 remains open before production image exposure.
 Shared service confirmation/signing/cleanup orchestration and import controls
 now pass a further complete local gate: 377 unit, 507 database and 39 integration
-cases, with all 44 pure files at per-file 100%. Concrete HTTP/Edge transport and
-its hosted proof, service-owned secrets and D157 remain required. See the
+cases, with all 44 pure files at per-file 100%. Concrete HTTP/Edge transport now also passes the complete gate with 391 unit,
+507 database, 77 integration, 13 component and 12 browser cases; all 47 pure
+files meet per-file 100%. Actual deployed handlers pass confirmation, signing,
+cleanup and signed-out session classification, with all 40 historical targets
+independently absent. D170–D173 are resolved for their recorded scopes.
+Service-owned secrets and D157 remain required. See the
 [file contract](../../contracts/files-and-secrets.md) and
 [02.4 evidence](evidence/02.4-files-secrets.md).
 

@@ -74,6 +74,13 @@ export const commonEs = {
   plannerRemaining: "Restante",
 } satisfies TranslationOf<typeof commonEn>;
 export const errorsEn = {
+  unauthenticated: "Sign in again to continue.",
+  denied: "You do not have permission to do this.",
+  capability_unavailable:
+    "This feature is unavailable. Check its setup and try again.",
+  retry_later: "The service is temporarily unavailable. Try again shortly.",
+  transport_outcome_unknown:
+    "The connection ended before the result was confirmed. Check the current state before trying again.",
   invalid_input: "Check the entered values.",
   invalid_image:
     "Choose a valid PNG, JPEG, or WebP image with supported dimensions.",
@@ -102,6 +109,14 @@ export const errorsEn = {
   translation_load: "This page could not load. Try again.",
 } satisfies Record<DomainErrorCode, string> & Record<string, string>;
 export const errorsEs = {
+  unauthenticated: "Vuelve a iniciar sesión para continuar.",
+  denied: "No tienes permiso para hacer esto.",
+  capability_unavailable:
+    "Esta función no está disponible. Revisa su configuración e inténtalo de nuevo.",
+  retry_later:
+    "El servicio no está disponible temporalmente. Inténtalo de nuevo en un momento.",
+  transport_outcome_unknown:
+    "La conexión terminó antes de confirmar el resultado. Revisa el estado actual antes de volver a intentarlo.",
   invalid_input: "Revisa los valores ingresados.",
   invalid_image:
     "Elige una imagen PNG, JPEG o WebP válida con dimensiones compatibles.",

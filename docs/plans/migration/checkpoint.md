@@ -6,6 +6,35 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**Verified HTTP/Edge continuation after `5b9ee17`:** the actual hosted image
+handlers, bounded modern-key transport, current Auth validation, signed delivery
+and service cleanup pass the complete local gate and corrected hosted replay.
+D170–D173 preserve original failures and are resolved for their recorded scopes.
+D172's actual sign-out failure led to both current/legacy Auth and exact SQL
+session classification; the corrected Edge response is HTTP 401.
+
+The full gate passes 391 unit, 507 database (409.10 seconds), 77 integration,
+13 component and 12 browser cases. All 47 pure TypeScript files meet per-file
+100% across four metrics (1247/799/336/1135); every native, thirteen foundation,
+seventeen hygiene/license and five-task cache control passes. Frontend `0.0.40`
+is retained. Final 413-input digest:
+`cf3e84a8c0df607d69599bf3fd5c42a46fdfbfd24a4f79f8b3b91415e89ffe0c`.
+Only the automatic bump changed during the gate. All 40 historical hosted
+targets are independently absent at 2026-10-18T03:23:11 UTC and the original
+project is healthy. No local fixture or hosted controller remains.
+
+Final formatting/privacy/hygiene and all 140 relative targets in nine changed
+documents pass. Record the verified local commit, then continue directly into
+service-owned Vault secrets and 02.5. The ignored
+`inspect-hosted-vault.py` controller is syntax-checked but unexecuted; it inspects
+installed Vault helper definitions, effective grants and logging settings on a
+new guarded disposable project. `vault-continuation-design.json` is unimplemented
+design, including the published helper's initial plaintext-insert behavior and
+pre-query parameter logging questions. Inspect the actual installed behavior
+before implementing the secret wrapper; never infer encryption/log safety from
+final ciphertext alone. Continue without milestone stops. D157 remains open
+before production image exposure; long observation windows remain deferred.
+
 **Verified shared service orchestration after `d2494e1`:** core helpers validate
 requested object identity, fixed hosted origin and actual signed capability
 expiry within a download pin. Service-only confirmation uses actual decoding

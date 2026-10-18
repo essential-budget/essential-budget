@@ -1,5 +1,95 @@
 # Resolved defects
 
+## D173: hosted bundle imports unnecessary financial modules and an upstream account URL
+
+Found 2026-10-18 by the new hosted artifact privacy gate. Both generated image
+bundles retain a financial dependency's legal header, including an upstream
+personal account URL. The gate reports two `github-account-url` findings and
+stops before the next integration run. No developer identity or secret is found;
+no offending account name is copied into this record.
+
+Image services import the broad public core entry, which initializes unrelated
+financial modules. Add narrow public exports for the already existing image,
+file, capability, service and primitive modules, then use those exports from
+service code. Preserve license notices and privacy enforcement; do not strip
+copyright text or exempt the generated bundles. Rebuild and inspect the actual
+artifacts. Preserve `image-edge-artifact-review.log`; corrected verification is
+pending.
+
+Resolved for the recorded scope on 2026-10-18. Narrow public core imports remove the unrelated financial module from both hosted bundles without stripping license notices. Source and all 59 build artifacts pass privacy checks; the new real hosted-artifact credential rejection control also passes. The complete foundation gate passes 391 unit, 507 database, 77 integration, 13 component and 12 browser cases, with all 47 pure files at per-file 100% across four metrics and every native/rejection/cache control. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for preserved failures, corrected hosted proof and independent cleanup.
+
+## D172: revoked-session SQL failures are mapped as ordinary permission denial
+
+Found 2026-10-18 during HTTP boundary review. The database uses SQLSTATE `42501`
+and `EB_UNAUTHENTICATED` for a missing live session; its hosted HTTP status is 403.
+The new HTTP mapper handles every user 403 as `denied`, so a session revoked
+after the Auth check could produce the wrong client state. The direct pure
+control reproduces that mapping in `image-http-session-classification.json`.
+No deployed Edge misclassification is claimed yet.
+
+Recognize only the exact SQL state/message pair from a current-user RPC as
+unauthenticated. Keep ordinary permission denial and service-key configuration
+failures distinct, and do not inspect arbitrary diagnostics as authority. Add
+pure and handler regressions, then verify the actual signed-out hosted path.
+Correction and verification are pending.
+
+The first actual Edge run establishes a second path for this same finding:
+after global sign-out, the handler returns HTTP 403/`denied` even though the
+database returns `EB_UNAUTHENTICATED`. Earlier service confirmation, revocation,
+expiry and cleanup checks pass; the full hosted run fails at sign-out. The Auth
+check precedes the database call, and its documented current/legacy error shapes
+also require exact session/token classification. Scope those codes to the Auth
+endpoint, preserve resource denial, and add both wire-shape regressions. The
+corrected hosted replay must directly record only the recognized Auth code.
+
+Preserve `image-edge-hosted-first.log`. Independent audit at
+2026-10-18T03:17:21 UTC confirms all 39 historical disposable targets absent and
+the original project healthy. No passing full hosted result is claimed.
+
+Resolved for the recorded scope on 2026-10-18. Exact SQL session failures and current/legacy Auth session/token failures now map to unauthenticated in their own endpoint contexts. Resource denials remain distinct. The corrected actual hosted replay records Auth session_not_found and Edge HTTP 401 after global sign-out; both wire formats and the post-Auth SQL race pass regression tests. The complete foundation gate passes 391 unit, 507 database, 77 integration, 13 component and 12 browser cases, with all 47 pure files at per-file 100% across four metrics and every native/rejection/cache control. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for preserved failures, corrected hosted proof and independent cleanup.
+
+## D171: early HTTP response rejection skips explicit body cancellation
+
+Found 2026-10-18 in the first bounded transport integration run: 22 cases pass
+and the declared-size case fails. The request aborts its signal, but rejecting
+`Content-Length` before acquiring a reader never invokes the injected response
+stream's cancellation callback. Redirect rejection follows the same early path.
+Native fetch may release its body on abort; the existing test establishes no
+real hosted leak, but explicit ownership cleanup is missing at this boundary.
+
+Cancel any unlocked acquired response body in the request's final cleanup, and
+cancel a late response even when its fetch promise settles after the deadline.
+Do not await an unresponsive producer's cancellation promise. Preserve the
+original failure in `image-http-integration-first.log`; add redirect/late-response
+controls and retain the exact cancellation assertion. Corrected verification is
+pending.
+
+The first correction's static run rejects the optional response holder after
+contextual generic inference; no coverage or integration command starts. Use a
+nonoptional local awaited result and a separate optional holder for final cleanup,
+without an assertion or suppression. Preserve `image-http-static-corrected.log`.
+
+During the adjacent handler review, method/preflight returns are also moved
+inside the request cleanup scope. Their streams must be canceled even when no
+body parser or authentication call runs. Add direct handler controls for these
+early exits; this extends the same D171 ownership correction.
+
+Resolved for the recorded scope on 2026-10-18. Explicit cleanup covers early header/redirect rejection, delayed fetch completion, stalled streams and method/preflight exits. The original cancellation assertion and added ownership controls pass without awaiting an unresponsive producer. Corrected static checks also retain the supported server type environment. The complete foundation gate passes 391 unit, 507 database, 77 integration, 13 component and 12 browser cases, with all 47 pure files at per-file 100% across four metrics and every native/rejection/cache control. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for preserved failures, corrected hosted proof and independent cleanup.
+
+## D170: HTTP fixture assumes a DOM-only global body type
+
+Found 2026-10-18 in the first transport-test static run. The supported server
+TypeScript configuration provides `Response`, but does not declare the browser
+`BodyInit` alias globally. The new response fixture fails with TS2304 before its
+HTTP tests run. Production transport type checks had already passed.
+
+Infer the fixture argument from `ConstructorParameters<typeof Response>[0]`
+and keep the existing runtime library configuration unchanged. Explicitly type
+the stalled-fetch mock as well. Preserve `image-http-test-static.log`; corrected
+static and behavioral verification remain pending. No runtime defect is inferred.
+
+Resolved for the recorded scope on 2026-10-18. The fixture now infers the Response constructor body argument and explicitly types the stalled-fetch effect. The existing server library configuration remains unchanged; corrected type checks and all HTTP behavioral cases pass. The complete foundation gate passes 391 unit, 507 database, 77 integration, 13 component and 12 browser cases, with all 47 pure files at per-file 100% across four metrics and every native/rejection/cache control. See [02.4 evidence](../plans/migration/evidence/02.4-files-secrets.md) for preserved failures, corrected hosted proof and independent cleanup.
+
 ## D169: new hosted raw types lack their compile-time contract checks
 
 Found 2026-10-18 after separate local/hosted catalog generation succeeds. Type

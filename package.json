@@ -17,7 +17,7 @@
     "test:unit": "node scripts/run-local.mjs check:unit",
     "test:coverage": "node scripts/run-local.mjs check:source check:coverage probe:coverage && bun run report:coverage",
     "test:integration": "node scripts/run-local.mjs test:integration",
-    "verify": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build lint lint:styles check:lint type-check check:types check:source check:unused check:coverage probe:coverage test:component check:hygiene-artifacts check:network check:native && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run report:coverage",
+    "verify": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused check:coverage probe:coverage test:component check:hygiene-artifacts check:network check:native && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run report:coverage",
     "build:probe": "turbo run build:probe",
     "probe:native": "turbo run probe:native",
     "probe:restricted-network": "turbo run probe:restricted-network",
@@ -55,12 +55,13 @@
     "report:coverage": "bun scripts/report-coverage.ts",
     "verify:native": "node scripts/run-local.mjs check:native --filter=@essential-budget/desktop",
     "check:hygiene": "bun scripts/check-hygiene.ts && bun scripts/check-licenses.ts",
-    "check:hygiene-artifacts": "bun scripts/check-hygiene.ts apps/web/dist apps/desktop/dist",
+    "check:hygiene-artifacts": "bun scripts/check-hygiene.ts apps/web/dist apps/desktop/dist packages/platform/edge/dist",
     "check:hygiene-controls": "python3 scripts/hygiene-controls.py",
     "licenses:refresh": "bun scripts/refresh-licenses.ts",
     "check:database": "vitest run --config vitest.database.config.ts",
     "database:types": "bun scripts/generate-database-types.ts",
-    "build:image-probe": "node scripts/build-image-probe.mjs"
+    "build:image-probe": "node scripts/build-image-probe.mjs",
+    "build:image-services": "node scripts/run-local.mjs build:image-services --filter=@essential-budget/platform"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

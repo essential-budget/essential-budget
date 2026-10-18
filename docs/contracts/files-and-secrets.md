@@ -1,11 +1,10 @@
 # File and secret boundaries
 
-Status: image intents, trusted byte verification, immutable hosted uploads,
-confirmed reads, download pins and coordinated cleanup are implemented and
-verified locally and against isolated hosted services. Shared service
-orchestration is implemented with narrow effect interfaces. Concrete HTTP/Edge
-transport and secret storage remain in progress under phase 02.4. Native
-storage/keychain adaptation belongs to phase 03. No complete product acceptance
+Status: the hosted image database, Storage, shared operations and concrete
+HTTP/Edge boundary are implemented and verified through the complete local gate
+and isolated hosted services. Service-owned Vault secrets remain in progress
+under phase 02.4. Native storage/keychain adaptation belongs to phase 03. D157
+remains open before production image exposure. No complete product acceptance
 is claimed.
 
 ## Image ownership and bytes
@@ -51,7 +50,8 @@ alone never makes an object readable. The opt-in hosted controller verifies
 the database/Storage protocol. `packages/platform/src/server/image-operations.ts`
 now shares the actual decoder and confirmation orchestration. It can recover an
 uncertain attestation only through a currently authorized committed confirmation.
-A concrete production Edge transport and its actual hosted proof remain required.
+The concrete user Edge handler now executes this same transport and orchestration
+in isolated hosted verification.
 
 ## Private hosted Storage
 
@@ -85,8 +85,8 @@ access. A signed capability already issued remains valid until its expiry even
 if the user loses access; new pins are denied immediately. The real hosted proof
 verifies that bounded window and actual expiration. The shared signing operation
 rechecks current read permission after signing and remaining validity after that
-read. Concrete HTTP transport and actual hosted execution of that shared
-operation remain required.
+read. The concrete Edge handler and its actual hosted
+execution now verify the same operation, including expiry and revocation.
 
 `fn_image_retire` requires current personal ownership or budget write authority.
 Only the original staging actor may retire an unconfirmed intent. Retirement
@@ -117,8 +117,8 @@ The shared cleanup operation counts only acknowledged Storage successes or
 retries, ignores stale acknowledgements in its counts and propagates an uncertain
 acknowledgement without pretending it completed. Local and hosted raw database
 catalogs are generated and checked separately;
-reconciliation is intentionally hosted-only. Native byte cleanup, concrete HTTP
-transport and authenticated scheduling retain their later owners.
+reconciliation is intentionally hosted-only. The concrete private cleanup handler now executes this same protocol. Native
+byte cleanup and authenticated scheduling retain their later phase 03/04 owners.
 
 ## Service implementation boundary
 
@@ -129,10 +129,41 @@ both paths alongside the existing private-import and dependency rules.
 
 Core capability helpers validate exact image identity, fixed hosted destination,
 strict signing paths and bounded actual expiry. Inspecting the payload of a
-trusted Storage signing response does not validate a user's JWT. Concrete
-transport must validate current user authentication, bind every current-user
-call to that session, refuse secret-bearing redirects and bound response bytes
-and waits. No secret appears in a public module or client result.
+trusted Storage signing response does not validate a user's JWT. The concrete
+transport validates the live Auth user, binds all current-user calls to that
+session, refuses redirects and bounds bytes and waits. No secret appears in a
+public module or client result.
+
+## Hosted HTTP entries
+
+`eb-images` accepts only JSON `{operation, objectId}`, where the operation is
+`confirm` or `read`. Gateway JWT verification remains enabled; the handler also
+checks the live Auth user. Modern publishable/secret key dictionaries come from
+trusted runtime configuration. Every upstream URL uses the validated fixed
+project origin and a narrow Auth, image RPC or private Storage path. Callers
+cannot supply an actor, bucket, raw path or destination.
+
+`eb-image-cleanup` accepts only an empty JSON object and a constant-time match
+against the configured service key. It has no browser CORS capability. Gateway
+JWT verification is disabled only for this separate service-key endpoint; a user
+bearer or publishable key cannot authorize cleanup. Database claims select the
+objects, and exact missing-object readback is required before acknowledgement.
+
+Requests are limited to 2048 bytes, upstream JSON to 64 KiB and image bytes to
+2 MiB. Each input/upstream wait has a bounded deadline; upstream calls default to
+ten seconds. Early rejection, timeout, late fetch completion and method/preflight
+exits release owned bodies. No ad hoc transport retry duplicates writes.
+Uncertain write outcomes remain explicit. Auth session/token failure, resource
+denial, unavailable configuration and retry are separate translated categories;
+errors contain only a known code, empty parameters and retryability.
+
+The two entrypoints are configured in `supabase/config.toml` and built with
+`bun run build:image-services`. Both outputs participate in artifact privacy and
+cold/warm/source/configuration cache controls. Narrow public core exports keep
+unrelated financial modules out of these bundles while preserving dependency
+license notices. The actual hosted controller deploys these built artifacts and
+checks confirmation/replay, strict requests, session sign-out, revoked access,
+real signed/pin expiry and cleanup. See [executed evidence](../plans/migration/evidence/02.4-files-secrets.md).
 
 ## Remaining secret work
 

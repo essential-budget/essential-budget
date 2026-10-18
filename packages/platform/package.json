@@ -19,17 +19,27 @@
     "./server/image-operations": {
       "types": "./dist/server/image-operations.d.ts",
       "default": "./dist/server/image-operations.js"
+    },
+    "./server/hosted-image-transport": {
+      "types": "./dist/server/hosted-image-transport.d.ts",
+      "default": "./dist/server/hosted-image-transport.js"
+    },
+    "./server/image-service-handlers": {
+      "types": "./dist/server/image-service-handlers.d.ts",
+      "default": "./dist/server/image-service-handlers.js"
     }
   },
   "scripts": {
     "build": "node ../../scripts/build-library.mjs",
     "lint": "eslint .",
     "type-check": "tsc --project tsconfig.json && tsc --project tsconfig.tests.json",
-    "test:integration": "vitest run --config vitest.integration.config.ts"
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "build:image-services": "node ../../scripts/build-image-services.mjs"
   },
   "dependencies": {
     "@essential-budget/core": "workspace:*",
-    "@imagemagick/magick-wasm": "0.0.44"
+    "@imagemagick/magick-wasm": "0.0.44",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "vitest": "5.0.4"

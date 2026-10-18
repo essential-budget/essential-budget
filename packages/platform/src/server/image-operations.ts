@@ -1,10 +1,12 @@
+import { DomainError } from "@essential-budget/core/primitives";
 import {
-  DomainError,
   IMAGE_SIGNED_URL_SECONDS,
   imageObjectInput,
   confirmedImageFor,
   imagePinFor,
   signedImageReadFor,
+} from "@essential-budget/core/file-access";
+import {
   imageVerificationResultSchema,
   imageCleanupClaimsSchema,
   imageCleanupAcknowledgementSchema,
@@ -13,7 +15,7 @@ import {
   type ImageObjectRequest,
   type ImageVerification,
   type ImageCleanupFinish,
-} from "@essential-budget/core";
+} from "@essential-budget/core/files";
 import { validateImageBytes } from "./image-validation.js";
 
 // A currentUser capability is scoped to one verified token and instance.

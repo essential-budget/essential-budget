@@ -85,7 +85,7 @@ const scanArtifact = (directory: string) => {
         throw new Error(
           "Binary artifact requires the native/image privacy review",
         );
-      // Reuse production patterns for generated frontend text, with no exception inheritance.
+      // Reuse production patterns for generated build text, with no exception inheritance.
       const artifactPath = "apps/artifact/" + relative(process.cwd(), file);
       reviewed.findings.push(
         ...scanHygiene(artifactPath, artifactPath, policy, privateTerms),
@@ -102,12 +102,16 @@ const scanArtifact = (directory: string) => {
 };
 for (const root of artifactRoots) {
   if (
-    !["apps/web/dist", "apps/desktop/dist"].includes(root) ||
+    ![
+      "apps/web/dist",
+      "apps/desktop/dist",
+      "packages/platform/edge/dist",
+    ].includes(root) ||
     lstatSync(root).isSymbolicLink() ||
     !statSync(resolve(root)).isDirectory()
   )
     throw new Error(
-      "Only existing frontend build outputs are accepted by this text-artifact gate",
+      "Only existing reviewed text build outputs are accepted by this text-artifact gate",
     );
   scanArtifact(root);
 }
@@ -122,5 +126,5 @@ if (reviewed.findings.length || reviewed.issues.length || identities.length) {
   process.exitCode = 1;
 } else
   console.log(
-    `Hygiene passes: ${files.length} source files, ${artifacts} frontend artifacts, ${policy.exceptions.length} exact exceptions`,
+    `Hygiene passes: ${files.length} source files, ${artifacts} build artifacts, ${policy.exceptions.length} exact exceptions`,
   );

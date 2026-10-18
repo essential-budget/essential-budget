@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 280 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 319 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Hosted file services in 02.4
+
+The [file contract](files-and-secrets.md) and [executed evidence](../plans/migration/evidence/02.4-files-secrets.md)
+cover concrete HTTP/Edge transport after the shared database and service
+orchestration. Core service schemas, hosted request/error policy and environment/
+credential policy are pure. HTTP streams, deadlines, Auth/Storage/RPC calls,
+handlers, runtime entries and build/deployment orchestration are effects.
+The full gate passes 391 unit cases with all 47 pure files at per-file 100%
+across four metrics, plus 77 integration cases and the complete remaining gate.
+Actual built handlers also pass isolated hosted execution and cleanup.
+
+The platform explicitly reuses pinned Zod 4.6.7; this adds no registry package.
+The current license inventory has 1220 entries. Narrow public core subpaths keep
+unrelated financial initialization out of service bundles; license notices stay
+intact. Both Edge artifacts join frontend artifact hygiene. Seventeen hygiene/
+license controls and cold/warm/source/configuration cache checks for all five
+build tasks pass. Earlier foundation counts below retain their historical scope.
 
 ## Identity and bootstrap in 02.2
 

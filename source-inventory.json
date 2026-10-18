@@ -1214,5 +1214,65 @@
   "scripts/tests/server-imports.unit.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/src/server/hosted-file-policy.ts": {
+    "kind": "pure",
+    "reason": "Explicit fixed-destination, authentication-result and file response policy; per-file unit coverage required"
+  },
+  "packages/platform/tests/hosted-file-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral checks for fixed hosted file boundaries"
+  },
+  "packages/platform/src/server/hosted-image-transport.ts": {
+    "kind": "effect",
+    "reason": "Bounded authenticated HTTP and Storage/database effect ports; policy lives in the separately covered server module"
+  },
+  "packages/platform/tests/hosted-image-transport.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic fixed-origin HTTP boundary tests with actual shared image decoding and operation orchestration"
+  },
+  "packages/core/src/file-service.ts": {
+    "kind": "pure",
+    "reason": "Strict service schemas and sanitized failure mapping; per-file unit coverage required"
+  },
+  "packages/core/tests/file-service.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction service contract and safe-error behavioral tests"
+  },
+  "packages/platform/src/server/image-handler-policy.ts": {
+    "kind": "pure",
+    "reason": "Explicit environment, caller credential and inbound protocol policy; per-file unit coverage required"
+  },
+  "packages/platform/tests/image-handler-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction environment, credential comparison and request policy tests"
+  },
+  "packages/platform/src/server/bounded-response.ts": {
+    "kind": "effect",
+    "reason": "Bounded stream reads and asynchronous abort/cancellation ownership"
+  },
+  "packages/platform/src/server/image-service-handlers.ts": {
+    "kind": "effect",
+    "reason": "Separate user and service HTTP handlers compose bounded input with existing image operations"
+  },
+  "packages/platform/tests/image-service-handlers.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual handler/HTTP composition with synthetic external responses, credential and cancellation controls"
+  },
+  "packages/platform/src/server/edge/images.ts": {
+    "kind": "effect",
+    "reason": "Hosted runtime environment, decoder initialization and HTTP entry composition; pure request/auth policy is separately covered"
+  },
+  "packages/platform/src/server/edge/image-cleanup.ts": {
+    "kind": "effect",
+    "reason": "Hosted runtime environment and private HTTP entry composition; pure request/auth policy is separately covered"
+  },
+  "scripts/build-image-services.mjs": {
+    "kind": "effect",
+    "reason": "Deterministic workspace build orchestration for pinned hosted runtime bundles; no deployment or credentials"
+  },
+  "packages/feasibility/probes/hosted-image-services.py": {
+    "kind": "effect",
+    "reason": "Opt-in guarded disposable hosted proof of actual built image HTTP services; no default credentials or network"
   }
 }

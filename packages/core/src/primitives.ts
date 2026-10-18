@@ -1,6 +1,11 @@
 import { z } from "zod";
 
 export const domainErrorCodeSchema = z.enum([
+  "unauthenticated",
+  "denied",
+  "capability_unavailable",
+  "retry_later",
+  "transport_outcome_unknown",
   "invalid_input",
   "invalid_image",
   "image_size",

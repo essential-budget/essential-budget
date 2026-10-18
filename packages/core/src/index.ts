@@ -22,3 +22,4 @@ export * from "./resolutions.js";
 export * from "./images.js";
 export * from "./files.js";
 export * from "./file-access.js";
+export * from "./file-service.js";

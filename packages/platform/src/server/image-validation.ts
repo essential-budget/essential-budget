@@ -5,8 +5,8 @@ import {
   MagickReadSettings,
   ResourceLimits,
 } from "@imagemagick/magick-wasm";
+import { DomainError } from "@essential-budget/core/primitives";
 import {
-  DomainError,
   IMAGE_MAX_BYTES,
   IMAGE_MAX_DIMENSION,
   IMAGE_MAX_PIXELS,
@@ -15,7 +15,7 @@ import {
   imageDimensionsSchema,
   imageMetadataSchema,
   type ImageMetadata,
-} from "@essential-budget/core";
+} from "@essential-budget/core/images";
 
 // Only the trusted runtime entry loads this module and supplies bundled WASM.
 // There is no network/file-name decoder input and no decoder in the UI entry.

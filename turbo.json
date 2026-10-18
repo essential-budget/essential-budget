@@ -166,14 +166,20 @@
       "cache": false,
       "dependsOn": [
         "@essential-budget/web#build",
-        "@essential-budget/desktop#build"
+        "@essential-budget/desktop#build",
+        "@essential-budget/platform#build:image-services"
       ]
     },
     "//#check:hygiene-controls": {
-      "cache": false
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build:image-services"]
     },
     "//#check:database": {
       "cache": false
+    },
+    "@essential-budget/platform#build:image-services": {
+      "dependsOn": ["^build"],
+      "outputs": ["edge/dist/**"]
     }
   },
   "globalPassThroughEnv": [
