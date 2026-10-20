@@ -16,7 +16,9 @@ The approved reference is already located by the private inventory tooling;
 keep those locators outside tracked artifacts. Native lifecycle work continues
 without treating test windows as accepted product UI.
 
-**03.3 actual packaged lifecycle after `b57afbd`:** worker recovery is committed.
+**03.3 actual packaged lifecycle committed as `e7a7bce`:** worker recovery and
+the scoped packaged verification increment are committed. The host-blocked
+x64 release lifecycle remains pending; this is not a complete phase pass.
 Branch `test/packaged-local-lifecycle` adds the established WebDriver as an
 optional test-only dependency and an opt-in macOS package scenario. The test
 build requires a synthetic compiled identifier matching pre-reserved metadata;
