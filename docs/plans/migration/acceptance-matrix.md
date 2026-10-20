@@ -92,6 +92,12 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [temporary socket recovery correction](evidence/03.3-socket-recovery.md)
+adds scoped X1/X8/R38 crash/relaunch evidence while preserving credential,
+process and storage refusal boundaries. Both macOS and both Linux process runs,
+native coverage and all four macOS package checks pass. Running-worker recovery
+and packaged event-loop lifecycle remain pending. No row changes to Passed.
+
 The [authenticated supervisor continuation](evidence/03.3-supervisor-lifecycle.md)
 adds scoped X1/X8/G8/R37/R38 evidence for committed initialization, restricted
 native login, authenticated adoption, cancellation and supported shutdown.

@@ -6,7 +6,7 @@ use crate::{
     local_installation::{self, InstallationObservation},
     local_libpq::{LocalClient, LocalCredentials, LocalDatabaseResources},
     local_secrets::{generate_database_secret, DatabaseSecretStore},
-    local_sockets::{new_socket_name, LocalSocketDirectory, SOCKET_EXISTS},
+    local_sockets::{new_socket_name, socket_location, LocalSocketDirectory, SOCKET_EXISTS},
     local_storage::{check_entry, open_at, open_directory_chain, LocalStorageLock},
 };
 use essential_budget_native::{
@@ -267,7 +267,6 @@ impl<'a> LocalSupervisor<'a> {
         let identity;
         let mut process;
         {
-            let socket = LocalSocketDirectory::reopen(lease, record.socket())?;
             let data = open_at(
                 lease.directory_handle(),
                 c"data",
@@ -277,7 +276,7 @@ impl<'a> LocalSupervisor<'a> {
             process = ProcessOwner {
                 resources,
                 data: lease.directory().join("data"),
-                socket: socket.directory().to_owned(),
+                socket: socket_location(record.socket())?.1,
                 child: None,
                 authenticated: false,
             };
@@ -294,6 +293,18 @@ impl<'a> LocalSupervisor<'a> {
                         return Err(UNAVAILABLE);
                     }
                 }
+            };
+            let socket = match LocalSocketDirectory::reopen(lease, record.socket()) {
+                Ok(socket) => socket,
+                Err(error) if !running => {
+                    // The OS may remove temporary storage after a clean stop or
+                    // reboot. Both credentials and durable data were checked,
+                    // and no live PID exists. Recreate only this recorded name.
+                    // Exclusive creation refuses partial/linked namespaces;
+                    // existing-only reopening never repairs their contents.
+                    LocalSocketDirectory::create(lease, record.socket()).map_err(|_| error)?
+                }
+                Err(error) => return Err(error),
             };
             if !running {
                 environment.verify()?;

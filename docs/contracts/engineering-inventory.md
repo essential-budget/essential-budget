@@ -953,4 +953,10 @@ native gate also compiles the baseline-enabled supervisor. Explicit process
 fixtures use isolated synthetic credentials; actual keychain access requires a
 separate opt-in flag and an owned cleanup ledger. See
 [supervisor evidence](../plans/migration/evidence/03.3-supervisor-lifecycle.md)
-for failed attempts, actual checks and pending final/platform scopes.
+for failed attempts, actual checks and remaining platform scopes.
+
+The [socket recovery correction](../plans/migration/evidence/03.3-socket-recovery.md)
+keeps temporary-root resolution in the existing socket effect owner and composes
+exclusive recreation with supervisor process observation. Existing-only reopening
+and pure coverage ownership are unchanged. Actual process cases verify clean
+and crashed recovery, live/reused PID refusal and damaged-namespace preservation.

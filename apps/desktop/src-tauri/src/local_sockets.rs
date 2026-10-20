@@ -25,6 +25,23 @@ pub fn new_socket_name() -> Result<LocalSocketName, &'static str> {
     Ok(LocalSocketName::from_random(random))
 }
 
+/// Resolve the recorded namespace beneath the verified temporary root without
+/// opening or creating the namespace. Process observation must precede repair.
+pub(crate) fn socket_location(
+    name: &LocalSocketName,
+) -> Result<(std::fs::File, PathBuf), &'static str> {
+    // Ignore TMPDIR and other process configuration. Canonicalization resolves
+    // the macOS /tmp alias; the descriptor chain and exact root policy follow.
+    let temporary = PathBuf::from("/tmp")
+        .canonicalize()
+        .map_err(|_| UNAVAILABLE)?;
+    let root = open_directory_chain(&temporary)?;
+    check_entry(&root, StorageEntry::TemporaryRoot)?;
+    let socket_path = temporary.join(name.as_str()).join("socket");
+    local_socket_path(socket_path.as_os_str().as_bytes())?;
+    Ok((root, socket_path))
+}
+
 impl<'a> LocalSocketDirectory<'a> {
     pub fn directory(&self) -> &Path {
         self.socket.directory()
@@ -57,16 +74,7 @@ impl<'a> LocalSocketDirectory<'a> {
         name: &LocalSocketName,
         create: bool,
     ) -> Result<Self, &'static str> {
-        // Ignore TMPDIR and other process configuration. Canonicalization resolves
-        // the macOS /tmp alias; the descriptor chain and exact root policy follow.
-        let temporary = PathBuf::from("/tmp")
-            .canonicalize()
-            .map_err(|_| UNAVAILABLE)?;
-        let root = open_directory_chain(&temporary)?;
-        check_entry(&root, StorageEntry::TemporaryRoot)?;
-        let namespace = temporary.join(name.as_str());
-        let socket_path = namespace.join("socket");
-        local_socket_path(socket_path.as_os_str().as_bytes())?;
+        let (root, socket_path) = socket_location(name)?;
         let component = CString::new(name.as_str()).map_err(|_| UNAVAILABLE)?;
         if create {
             // SAFETY: root is a verified live directory; the validated name is a

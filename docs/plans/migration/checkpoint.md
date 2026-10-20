@@ -6,6 +6,29 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 temporary socket recovery after `887a1f6`:** the authenticated database
+initialization and supervisor lifecycle increment is committed. Branch
+`fix/native-socket-recovery` now recreates only an absent recorded socket
+namespace after checking durable data and proving the recorded PID nonexistent
+or absent. Missing credentials, live/reused PIDs and damaged namespaces remain
+refused. Both macOS eighteen-case runs, native coverage and static/build checks
+pass. Both glibc 2.34 Linux replays pass eighteen lifecycle and thirteen client
+cases plus policy/filesystem/process regressions; both 115-input snapshots match
+and owned containers are independently absent. All four macOS packages pass;
+original ARM resources are restored and frontend `0.0.53` is unchanged.
+Host fixture/socket namespaces are independently absent. See
+[socket recovery evidence](evidence/03.3-socket-recovery.md). D243 is resolved;
+D244 records the reproduced running-worker crash recovery gap. Next ID D245.
+Final classification/privacy checks cover 439 sources, 622 source inputs and
+59 artifacts with one unchanged exact exception; formatting and review pass.
+Record the verified correction, then correct D244 and continue packaged lifecycle
+without a milestone stop.
+
+The 542 repository inputs outside `docs/` have digest
+`bb43de10e8f06d939d1b632af7681e534833d7f6dc75ccf5ffd43e18064f026a`.
+
+## Prior verified supervisor checkpoint
+
 **03.3 authenticated supervisor implementation after `c4cd038`:** branch
 `feature/native-database-supervisor` now composes the existing installation,
 credential, socket and database boundaries. The compiled baseline executes
@@ -34,11 +57,11 @@ advance to `0.0.53` is retained. Independent cleanup confirms the final keychain
 scopes, Linux containers and host fixture namespaces absent. D237–D242 preserve
 failures and corrections; next defect ID D243. No product row changes to Passed.
 
-The 542 non-documentation tracked/unignored inputs have digest
+The 542 repository inputs outside `docs/` have digest
 `cda5ea505dbab3e62d7a372b4aa5a86fc441c054f54c0e539dff5049c6641938`.
 
 See [supervisor evidence](evidence/03.3-supervisor-lifecycle.md) and private
-`supervisor-*` logs/receipts. Record the verified local increment, then continue
+`supervisor-*` logs/receipts. This increment is committed as `887a1f6`. Continue
 safe recovery of a lost temporary socket namespace. Preserve existing-only
 socket reopening and missing-credential refusal; recreate only the recorded
 namespace after positively proving no live postmaster. Continue packaged

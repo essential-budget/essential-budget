@@ -1,5 +1,20 @@
 # Open defects
 
+## D244: the running local worker cannot recover after a postmaster crash
+
+Found 2026-10-20 during phase 03.3 lifecycle continuation. Killing the owned
+postmaster after successful worker bootstrap makes the next call return
+`retry_later`, but subsequent calls retain the failed supervisor and never
+restart it. A real process regression reproduces the failed second bootstrap.
+Explicit worker shutdown followed by a new supervisor preserves committed
+identity and enables guarded cleanup. The retry message has no effective
+recovery path while the app remains open.
+
+Retire the failed supervisor through supported cleanup and retry lifecycle
+initialization on the next admitted bootstrap. Preserve bounded admission,
+joined cancellation, committed identity and refusal to replace credentials or
+unknown storage. No passing running-worker recovery result is claimed yet.
+
 ## D216: older minimum-runtime fixture repository signing key is expired
 
 Found 2026-10-18 while preparing a fresh Linux production resource test using
@@ -180,7 +195,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D243.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D245.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

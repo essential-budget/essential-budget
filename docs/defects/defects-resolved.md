@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D243: temporary socket loss prevents reopening a stopped local database
+
+Found 2026-10-20 while continuing phase 03.3. After a clean supported shutdown,
+removing the recorded temporary socket namespace makes the next launch refuse
+with a storage error. The durable cluster, credentials and committed identity
+remain intact. The regression reproduces the failure and guarded cleanup passes.
+
+Resolution: recreate the same recorded namespace exclusively only after checking
+durable storage and confirming that the expected PID is absent or nonexistent.
+Both macOS and both Linux eighteen-case runs pass clean-stop/crash recovery and
+live/reused PID, missing-credential, dangling-PID and partial-namespace refusal.
+Existing-only reopening is unchanged. An isolated missing-liveness-guard control
+fails as intended; guarded cleanup and final packages pass. Complete phase 03.3
+acceptance remains pending.
+
 ## D242: a dangling postmaster link is mistaken for an absent record
 
 Found 2026-10-20 during supervisor review. The failed descriptor-relative open

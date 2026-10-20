@@ -128,6 +128,20 @@ class LocalSupervisorTests(unittest.TestCase):
         self.assertEqual(driver.child.stderr.read(), expected)
         self.assertFalse(any('"ready":true' in line for line in driver.output))
 
+    def lose_stopped_socket_namespace(self):
+        self.assertEqual((self.root / "owned-fixture").read_text(), self.marker)
+        record, socket = self.record()
+        self.assertEqual(record["stage"], "ready")
+        pid_file = self.data / "postmaster.pid"
+        if pid_file.exists():
+            lines = pid_file.read_text().splitlines()
+            self.assertEqual(Path(lines[1]), self.data)
+            with self.assertRaises(ProcessLookupError):
+                os.kill(int(lines[0]), 0)
+        shutil.rmtree(socket.parent)
+        self.assertFalse(socket.parent.exists())
+        return socket.parent
+
     def cleanup(self):
         if (self.root / "owned-fixture").read_text() != self.marker or self.data.parent != self.installation:
             raise AssertionError("Disposable supervisor ownership mismatch; cleanup refused")
@@ -219,12 +233,75 @@ class LocalSupervisorTests(unittest.TestCase):
     def test_missing_existing_credential_is_never_replaced(self):
         driver, _ = self.ready()
         self.assertEqual(driver.finish(), (0, ""))
+        namespace = self.lose_stopped_socket_namespace()
         metadata = (self.installation / "installation.json").read_bytes()
         path = self.root / "credentials/supervisor"
         path.unlink()
         self.refused()
         self.assertFalse(path.exists())
         self.assertEqual((self.installation / "installation.json").read_bytes(), metadata)
+        self.assertFalse((self.data / "postmaster.pid").exists())
+        self.assertFalse(namespace.exists())
+
+    def test_lost_socket_namespace_is_recreated_after_clean_shutdown(self):
+        driver, identity = self.ready()
+        self.assertEqual(driver.finish(), (0, ""))
+        metadata = (self.installation / "installation.json").read_bytes()
+        credentials = {path.name: path.read_bytes() for path in (self.root / "credentials").iterdir()}
+        namespace = self.lose_stopped_socket_namespace()
+        second, recovered = self.ready()
+        self.assertEqual(recovered, identity)
+        self.assertEqual(self.record()[1].parent, namespace)
+        self.assertEqual((self.installation / "installation.json").read_bytes(), metadata)
+        self.assertEqual(credentials, {path.name: path.read_bytes() for path in (self.root / "credentials").iterdir()})
+        self.assertEqual(namespace.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(second.finish(), (0, ""))
+
+    def test_lost_namespace_with_live_postmaster_is_not_recreated_or_stopped(self):
+        driver, _ = self.ready()
+        pid = int((self.data / "postmaster.pid").read_text().splitlines()[0])
+        _, socket = self.record()
+        driver.child.kill()
+        driver.child.wait(timeout=10)
+        held = self.root / "held-live-socket"
+        socket.parent.rename(held)
+        try:
+            self.refused("Invalid local storage\n")
+            os.kill(pid, 0)
+            self.assertFalse(socket.parent.exists())
+            self.assertTrue((held / "socket/.s.PGSQL.5432").exists())
+        finally:
+            held.rename(socket.parent)
+
+    def test_lost_namespace_with_reused_live_pid_is_not_recreated_or_signalled(self):
+        driver, _ = self.ready()
+        pid_file = self.data / "postmaster.pid"
+        stale = pid_file.read_text().splitlines()
+        self.assertEqual(driver.finish(), (0, ""))
+        namespace = self.lose_stopped_socket_namespace()
+        unrelated = subprocess.Popen(["sleep", "60"])
+        try:
+            stale[0] = str(unrelated.pid)
+            with open(pid_file, "x", opener=lambda name, flags: os.open(name, flags, 0o600)) as output:
+                output.write("\n".join(stale) + "\n")
+            self.refused("Invalid local storage\n")
+            self.assertIsNone(unrelated.poll())
+            self.assertFalse(namespace.exists())
+            self.assertEqual(pid_file.read_text(), "\n".join(stale) + "\n")
+        finally:
+            pid_file.unlink()
+            unrelated.terminate()
+            unrelated.wait(timeout=10)
+
+    def test_incomplete_existing_namespace_is_never_repaired(self):
+        driver, _ = self.ready()
+        self.assertEqual(driver.finish(), (0, ""))
+        _, socket = self.record()
+        lock = socket / "supervisor.lock"
+        lock.unlink()
+        self.refused("Invalid local storage\n")
+        self.assertFalse(lock.exists())
+        self.assertTrue(socket.is_dir())
         self.assertFalse((self.data / "postmaster.pid").exists())
 
     def test_unknown_storage_is_preserved_without_initialization(self):
@@ -308,6 +385,7 @@ class LocalSupervisorTests(unittest.TestCase):
     def test_dangling_postmaster_link_is_refused_without_touching_its_target(self):
         driver, _ = self.ready()
         self.assertEqual(driver.finish(), (0, ""))
+        namespace = self.lose_stopped_socket_namespace()
         pid_file = self.data / "postmaster.pid"
         target = self.root / "absent-pid-target"
         pid_file.symlink_to(target)
@@ -315,6 +393,7 @@ class LocalSupervisorTests(unittest.TestCase):
             self.refused("Invalid local storage\n")
             self.assertFalse(target.exists())
             self.assertTrue(pid_file.is_symlink())
+            self.assertFalse(namespace.exists())
         finally:
             pid_file.unlink()
 
@@ -329,6 +408,21 @@ class LocalSupervisorTests(unittest.TestCase):
         self.assertEqual(driver.child.stderr.read(), "Local database unavailable\n")
         second, recovered = self.ready()
         self.assertEqual(recovered, identity)
+        self.assertEqual(second.finish(), (0, ""))
+
+    def test_postmaster_crash_with_lost_socket_namespace_recovers_committed_identity(self):
+        driver, identity = self.ready()
+        pid = int((self.data / "postmaster.pid").read_text().splitlines()[0])
+        os.kill(pid, signal.SIGKILL)
+        driver.command("check")
+        driver.child.wait(timeout=30)
+        driver.reader.join(timeout=2)
+        self.assertEqual(driver.child.returncode, 1)
+        self.assertEqual(driver.child.stderr.read(), "Local database unavailable\n")
+        namespace = self.lose_stopped_socket_namespace()
+        second, recovered = self.ready()
+        self.assertEqual(recovered, identity)
+        self.assertEqual(self.record()[1].parent, namespace)
         self.assertEqual(second.finish(), (0, ""))
 
     def test_keychain_credentials_initialize_and_relaunch_without_replacement(self):
