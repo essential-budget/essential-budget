@@ -1,6 +1,10 @@
 pub mod database_resources;
+#[cfg(feature = "local-baseline")]
+pub const LOCAL_BASELINE_SQL: &str = include_str!(concat!(env!("OUT_DIR"), "/local-baseline.sql"));
 #[cfg(unix)]
 pub mod local_environment;
+#[cfg(unix)]
+pub mod local_installation;
 #[cfg(target_os = "macos")]
 pub mod local_keychain;
 #[cfg(unix)]

@@ -2,7 +2,11 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["scripts/no-network.mjs", "scripts/tests/**/*.unit.test.ts"],
+      "entry": [
+        "scripts/no-network.mjs",
+        "scripts/build-local-baseline.ts",
+        "scripts/tests/**/*.unit.test.ts"
+      ],
       "project": ["scripts/**/*.{ts,mjs}", "*.{ts,mjs}"]
     },
     "apps/web": {

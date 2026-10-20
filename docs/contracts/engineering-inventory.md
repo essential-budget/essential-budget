@@ -912,3 +912,20 @@ All 36 native policy cases and eight pure Rust files pass their four-metric 100%
 gates. Socket policy measures 17/2/3/16; storage policy measures 25/20/2/22.
 Actual platform effects, negative-control proof, cleanup and remaining lifecycle
 work are recorded in [socket evidence](../plans/migration/evidence/03.3-private-sockets.md).
+
+## Phase 03.3 initialization records and embedded local baseline
+
+`native/src/local_installation.rs` owns bounded canonical metadata and ordered
+stage/identity policy. Its 148/22/19/140 LLVM regions/branches/functions/lines
+reach per-file 100% in the 39-case native policy suite. All nine pure Rust files
+retain their four-metric gate and rejection controls. `local_installation.rs`
+in the desktop shell owns lease-bound filesystem reads, exclusively borrowed durable staging,
+publication and exact interrupted-write reconciliation.
+
+`scripts/build-local-baseline.ts` is effect orchestration around existing
+measured migration policy. Cargo's `local-baseline` feature embeds its checked
+output and is required by bundled database builds. No dependency, migration or
+feature-facing command changes. Classified filesystem/process and actual
+compiled-baseline database tests retain the recovery-required boundary.
+See [initialization evidence](../plans/migration/evidence/03.3-initialization-state.md)
+for source scope, actual results, build controls and remaining lifecycle work.

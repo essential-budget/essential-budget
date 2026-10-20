@@ -3,6 +3,37 @@
 mod database_resources;
 
 fn main() {
+    #[cfg(feature = "local-baseline")]
+    {
+        // Reuse the checked migration owner rather than maintaining native SQL
+        // generation. The default standalone native build does not require Bun.
+        for input in [
+            "../../../scripts/build-local-baseline.ts",
+            "../../../scripts/database-inputs.ts",
+            "../../../scripts/policy/migrations.ts",
+            "../../../supabase/migrations.json",
+            "../../../supabase/migrations",
+            "../../../package.json",
+            "../../../bun.lock",
+        ] {
+            println!("cargo:rerun-if-changed={input}");
+        }
+        println!("cargo:rerun-if-env-changed=PATH");
+        let generated = std::process::Command::new("bun")
+            .args(["run", "--silent", "scripts/build-local-baseline.ts"])
+            .current_dir("../../..")
+            .output()
+            .expect("Local baseline build requires the pinned Bun installation");
+        assert!(
+            generated.status.success(),
+            "Checked local baseline generation failed"
+        );
+        let output = std::path::PathBuf::from(
+            std::env::var_os("OUT_DIR").expect("Local baseline output directory is required"),
+        );
+        std::fs::write(output.join("local-baseline.sql"), generated.stdout)
+            .expect("Local baseline build output could not be written");
+    }
     println!("cargo:rerun-if-env-changed=EB_DATABASE_MANIFEST_SHA256");
     #[cfg(feature = "bundled-database")]
     {

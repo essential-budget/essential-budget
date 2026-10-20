@@ -1,5 +1,51 @@
 # Resolved defects
 
+## D236: metadata publication accepts a concurrently shared installation lease
+
+Found 2026-10-20 during review of the uncommitted initialization boundary.
+`LocalStorageLock` is shareable between threads, while metadata publication
+accepts a shared borrow. The OS lock excludes other acquisitions, but does not
+serialize callers sharing that same lease. Another caller can finish one pending
+record and stage its successor between the first caller's inspection and
+publication. No data-loss reproduction is claimed. Require an exclusive borrow
+for metadata writes and prove that shared-lease publication fails to compile,
+then rerun the affected native checks and controls.
+
+Resolution: All staging/publication entry points require an exclusive borrow.
+The real package's compile-fail contract passes on both macOS architectures.
+An isolated copy with identical public module/dependency names first passes,
+then restoring shared borrows fails the contract because the forbidden caller
+compiles. Both macOS filesystem/process replays, the complete macOS native gate,
+both final Linux source replays and the repeated unknown-data omission control
+pass. No runtime failure is hidden and no test expectation is weakened.
+
+## D235: uncached static invocation combines mutually exclusive cache options
+
+Found 2026-10-20 during phase 03.3 verification. Passing `--force` through the
+local runner conflicts with its explicit `--cache=local:rw`, and Turborepo
+rejects the command before any task starts. Preserve
+`initialization-static-rejected.log`; it is not a failed implementation test.
+
+Resolution: The same tasks run with `--cache=local:w` and the unchanged local
+network preload. All 22 tasks pass with zero cache hits. No check or cache
+invalidation rule is removed.
+
+## D234: resumed Linux initialization checks cannot reach the local container runtime
+
+Found 2026-10-20 while resuming phase 03.3. Both architecture controllers fail
+before building or starting their fixtures because the local container daemon is
+not running. Their cleanup queries also fail, leaving nonterminal receipts.
+Preserve both failed attempts, start the installed local runtime, independently
+check their exact labels for absence, and rerun the unchanged scenarios. No Linux
+initialization result or cleanup success is established by the failed attempts.
+
+Resolution: The installed local runtime starts successfully. Both failed-attempt
+labels are independently absent. Fresh ARM and x64 attempts pass the unchanged
+19 filesystem, ten process, 39 policy, four environment and eleven database
+cases, entropy reconstruction and standalone Clippy at glibc 2.34. Each
+successful controller verifies its container is absent. x64 uses local
+emulation. The failed attempts remain recorded separately.
+
 ## D233: socket negative-control receipt expects a later assertion
 
 Found 2026-10-18 during isolated socket reopening validation. Replacing existing-only acquisition with creating acquisition fails the intended missing-lock case, but the private controller expects the later file-existence assertion. The case correctly stops earlier on unexpected process success (`0 != 1`), so the controller refuses to issue a passing control receipt. Preserve `socket-negative-first.log` and `socket-negative-first-controller.log`. Match the actual earlier refusal assertion, rerun the isolated control, and independently verify both owned namespaces are absent. No production code or test expectation is weakened.

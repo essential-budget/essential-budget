@@ -1,10 +1,57 @@
 # Migration session checkpoint
 
-Updated 2026-10-18 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-20 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
+
+**03.3 initialization metadata and compiled baseline after `8364569`:** branch
+`feature/native-initialization-state` preserves the interrupted session's work
+and adds build-owned local SQL through the existing checked migration generator.
+Physical installation/socket scope remains separate from logical instance/user
+identity. Unknown initial storage and invalid pending records fail closed.
+No application database initialization or financial entry is enabled.
+
+Scoped verification passes 39 native policy cases, all nine pure Rust files at
+per-file 100% LLVM coverage and both owners' rejection controls. New state policy
+measures 148/22/19/140. Both macOS metadata/process checks and both Linux glibc
+2.34 replays pass. An isolated unknown-data guard omission fails as intended.
+The compiled baseline and existing migration suite pass ten real database/build
+cases. Six build controls prove invalidation, input refusal and standalone Bun
+independence. The uncached 22-task static/build gate and baseline Clippy pass.
+
+The full foundation gate passes 473 unit, 682 database, 121 integration,
+13 component and 14 browser cases, plus native and all rejection/cache checks.
+All 66 pure TypeScript files retain per-file 100% across four metrics. D236's
+exclusive-borrow correction separately passes the full native gate, both macOS
+filesystem/process/doc checks and both final Linux replays. Final Linux snapshots
+match all 63 native inputs; eight attempt labels and 27 host socket namespaces
+are independently absent. D234–D236 retain the original findings and corrections.
+
+All four macOS debug/release packages pass integrity, trust, privacy, signatures
+and exact compiled-baseline checks. Original ARM resources are restored.
+Classification covers 432 sources; privacy covers 613 sources and 59 artifacts,
+with one unchanged exception; the license inventory retains 1,267 entries.
+The automatic frontend bump to `0.0.52` is retained. Next defect ID D237.
+
+The 538 non-documentation inputs have digest
+`facc56e5147e78ba4fe23948eaf8527da319badc61794b9eb428460280630260`.
+See [initialization evidence](evidence/03.3-initialization-state.md), private
+`initialization-full-gate.log`, `initialization-exclusive-*.log`,
+`initialization-package-review.json`, `initialization-cleanup-review.json` and
+`baseline-build-controls.json` for exact scope and failure history.
+
+Next: extend the native-only authenticated client to execute the compiled local
+baseline and return committed logical identity, without arbitrary SQL IPC. Then
+compose the installation lease/state, credential provisioning, private socket
+and fresh database process lifecycle. Missing existing credentials and unknown
+storage must fail closed. Preserve supported shutdown and authenticated adoption.
+Existing-data upgrades require a fresh verified backup; financial entry remains
+recovery-required until phase 05 independent enrollment. Linux secret integration,
+Windows, D216 GUI, packaged lifecycle and transaction stress remain pending.
+
+## Prior verified socket checkpoint
 
 **03.3 private socket prerequisite after `68ab421`:** branch
 `feature/native-socket-storage` adds OS-random short namespaces under a checked

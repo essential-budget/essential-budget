@@ -6,6 +6,10 @@ use std::path::Path;
 
 fn run() -> Result<serde_json::Value, &'static str> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    #[cfg(feature = "local-baseline")]
+    if args.as_slice() == ["local-baseline"] {
+        return Ok(json!({"sql": essential_budget_desktop::LOCAL_BASELINE_SQL}));
+    }
     #[cfg(feature = "bundled-database")]
     if args.len() == 2 && args[0] == "verify-packaged" {
         let checked = essential_budget_desktop::verify_packaged_database(Path::new(&args[1]))?;

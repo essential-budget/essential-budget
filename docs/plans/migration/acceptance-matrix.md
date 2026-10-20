@@ -92,6 +92,14 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [initialization metadata and compiled baseline](evidence/03.3-initialization-state.md)
+add scoped X1/G8/R37/R38 evidence for ordered private metadata, interrupted
+publication, unknown-data refusal and embedded checked local SQL. Actual
+database execution retains stable identity and recovery-required bootstrap.
+The complete foundation aggregate, final native replays, four macOS package
+checks and review pass. Supervisor lifecycle, independent recovery and product
+acceptance remain pending. No row changes to Passed.
+
 The [private socket prerequisite](evidence/03.3-private-sockets.md) adds short
 namespaces and refuses missing-state replacement. macOS/Linux native checks,
 coverage, scoped database regressions and package/review checks pass. Durable

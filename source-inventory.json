@@ -1702,5 +1702,29 @@
   "apps/desktop/src-tauri/src/local_sockets.tests.rs": {
     "kind": "test",
     "reason": "Actual socket survival, long Unicode app paths, process exclusion, collision/link refusal, missing-state and permission/ACL effects."
+  },
+  "apps/desktop/src-tauri/native/src/local_installation.rs": {
+    "kind": "native-pure",
+    "reason": "Strict installation metadata representation, ordered initialization stages, immutable physical/logical identity and bounded canonical parsing."
+  },
+  "apps/desktop/src-tauri/native/src/local_installation.tests.rs": {
+    "kind": "test",
+    "reason": "Initialization transition matrix, identity preservation, canonical roundtrips and untrusted metadata refusal."
+  },
+  "apps/desktop/src-tauri/src/local_installation.rs": {
+    "kind": "effect",
+    "reason": "Lease-scoped bounded reads, exclusive-borrow staging, durable atomic publication and interrupted-write reconciliation."
+  },
+  "apps/desktop/src-tauri/src/local_installation.tests.rs": {
+    "kind": "test",
+    "reason": "Actual metadata durability, interrupted publication, unknown-data refusal and filesystem permission/link/type boundaries."
+  },
+  "scripts/build-local-baseline.ts": {
+    "kind": "effect",
+    "reason": "Build-time checked migration reads and local SQL emission using the existing measured migration policy."
+  },
+  "scripts/tests/native-baseline.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual compiled native baseline, disposable PostgreSQL ledger/identity/recovery verification and invalid input emission refusal."
   }
 }

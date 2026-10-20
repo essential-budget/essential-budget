@@ -12,7 +12,8 @@ desktop-shell = ["dep:tauri", "dep:tauri-build", "dep:reqwest"]
 network-probe = ["desktop-shell", "dep:serde_json"]
 resource-tools = ["dep:serde_json"]
 runtime-probe = ["dep:serde_json"]
-bundled-database = []
+local-baseline = []
+bundled-database = ["local-baseline"]
 
 [[bin]]
 name = "essential-budget-desktop"

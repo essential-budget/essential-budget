@@ -146,6 +146,10 @@ fn open_lock(directory: &File) -> Result<File, &'static str> {
 }
 
 impl LocalStorageLock {
+    pub(super) fn directory_handle(&self) -> &File {
+        &self._directory
+    }
+
     pub fn directory(&self) -> &Path {
         &self.directory
     }

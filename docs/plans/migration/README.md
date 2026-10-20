@@ -6,6 +6,12 @@ This is the execution entry point for Essential Budget. The [product contract](p
 
 The [engineering standards](../../architecture/STANDARDS.md) apply to every slice and phase. Read them before implementation or review. Phase 01 establishes the engineering inventory and proves the local/CI quality gates; every later phase maintains their evidence. Writing the standards does not satisfy R36-R38.
 
+The current native increment implements durable initialization metadata and a
+compiled local baseline through the existing checked migration generator.
+Scoped tests, the complete foundation aggregate, native replays and four macOS
+package checks pass. Remaining lifecycle composition is tracked in the
+[initialization evidence](evidence/03.3-initialization-state.md).
+
 ## Confirmed planning decisions
 
 - Use Turborepo over Bun workspaces, Vite for the shared frontend, and Vitest for TypeScript unit/component tests. Preserve the established technology and utility baseline except for explicit migration replacements. Apply SOLID design, prefer pure domain functions, and enforce 100% unit coverage of handwritten pure functions as defined in the standards.

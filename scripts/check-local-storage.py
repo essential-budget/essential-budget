@@ -235,6 +235,64 @@ class StorageProcessTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 1)
                 self.assertFalse(lock.exists())
 
+    def test_committed_installation_survives_process_death_with_unchanged_scope(self):
+        with tempfile.TemporaryDirectory(prefix="essential-budget-state-committed-") as directory:
+            root = Path(directory).resolve() / "budget"
+            identity = "019eea3b-04f0-7000-8000-000000000001"
+            name = "eb-pg-" + secrets.token_hex(16)
+            with holder(self.binary, root, "installation-write", identity, name) as first:
+                self.assertEqual(response(first), b"locked\n")
+                before = (root / "installation.json").read_bytes()
+                first.kill()
+                first.wait(timeout=10)
+            result = subprocess.run([str(self.binary), str(root), "installation-read", identity, name],
+                                    input=b"q", capture_output=True, timeout=10)
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"locked\n", b""))
+            self.assertEqual((root / "installation.json").read_bytes(), before)
+            self.assertFalse((root / "installation.pending").exists())
+
+    def test_interrupted_installation_publication_recovers_the_exact_staged_record(self):
+        with tempfile.TemporaryDirectory(prefix="essential-budget-state-pending-") as directory:
+            root = Path(directory).resolve() / "budget"
+            identity = "019eea3b-04f0-7000-8000-000000000001"
+            name = "eb-pg-" + secrets.token_hex(16)
+            with holder(self.binary, root, "installation-stage", identity, name) as first:
+                self.assertEqual(response(first), b"locked\n")
+                before = (root / "installation.pending").read_bytes()
+                self.assertFalse((root / "installation.json").exists())
+                first.kill()
+                first.wait(timeout=10)
+            result = subprocess.run([str(self.binary), str(root), "installation-recover", identity, name],
+                                    input=b"q", capture_output=True, timeout=10)
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"locked\n", b""))
+            self.assertEqual((root / "installation.json").read_bytes(), before)
+            self.assertFalse((root / "installation.pending").exists())
+
+    def test_file_size_write_failure_never_acknowledges_or_replaces_partial_state(self):
+        import resource
+
+        def limit_file_size():
+            resource.setrlimit(resource.RLIMIT_FSIZE, (64, 64))
+
+        with tempfile.TemporaryDirectory(prefix="essential-budget-state-write-limit-") as directory:
+            root = Path(directory).resolve() / "budget"
+            identity = "019eea3b-04f0-7000-8000-000000000001"
+            name = "eb-pg-" + secrets.token_hex(16)
+            result = subprocess.run([str(self.binary), str(root), "installation-write", identity, name],
+                                    input=b"q", capture_output=True, timeout=10, preexec_fn=limit_file_size)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, b"")
+            self.assertFalse((root / "installation.json").exists())
+            pending = root / "installation.pending"
+            before = pending.read_bytes()
+            self.assertLessEqual(len(before), 64)
+            result = subprocess.run([str(self.binary), str(root), "installation-recover", identity, name],
+                                    input=b"q", capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stdout, b"")
+            self.assertEqual(pending.read_bytes(), before)
+            self.assertFalse((root / "installation.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
