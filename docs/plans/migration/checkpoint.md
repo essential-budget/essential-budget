@@ -6,6 +6,46 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 authenticated supervisor implementation after `c4cd038`:** branch
+`feature/native-database-supervisor` now composes the existing installation,
+credential, socket and database boundaries. The compiled baseline executes
+through authenticated libpq; physical ownership and restricted application
+credentials commit with logical identity. A lazy worker supplies macOS local
+bootstrap and joined shutdown. Financial entry remains recovery-required.
+
+The current scoped macOS ARM run passes fourteen native lifecycle/worker cases,
+including actual keychain initialization/relaunch/cleanup, crash recovery,
+credential/identity refusal and cancellation. Thirteen authenticated client
+cases and all 43 native policy cases pass. All ten combined pure Rust files
+meet per-file 100% LLVM coverage with both owners' rejection controls.
+Both macOS architectures pass fourteen lifecycle and thirteen client cases.
+Both glibc 2.34 Linux replays pass thirteen lifecycle and thirteen client cases;
+their 115-input snapshots match and owned containers are independently absent.
+The isolated missing-idle-check control fails as intended. The full foundation
+gate passes 473 unit, 682 database, 121 integration, 13 component and 14 browser
+cases, all native/coverage checks and all rejection/cache controls. All four
+macOS debug/release packages pass integrity, trust, signatures, privacy and exact
+compiled-baseline verification. Original ARM resources are restored. Bundled
+Cargo tests pass 27 library, 13 command/network and one documentation case.
+
+Final review covers 439 classified sources, 621 privacy inputs, 59 build artifacts
+and 1,267 license entries, with one unchanged exact exception. The frontend
+advance to `0.0.53` is retained. Independent cleanup confirms the final keychain
+scopes, Linux containers and host fixture namespaces absent. D237–D242 preserve
+failures and corrections; next defect ID D243. No product row changes to Passed.
+
+The 542 non-documentation tracked/unignored inputs have digest
+`cda5ea505dbab3e62d7a372b4aa5a86fc441c054f54c0e539dff5049c6641938`.
+
+See [supervisor evidence](evidence/03.3-supervisor-lifecycle.md) and private
+`supervisor-*` logs/receipts. Record the verified local increment, then continue
+safe recovery of a lost temporary socket namespace. Preserve existing-only
+socket reopening and missing-credential refusal; recreate only the recorded
+namespace after positively proving no live postmaster. Continue packaged
+event-loop lifecycle and remaining phase 03 work without a milestone stop.
+
+## Prior verified initialization checkpoint
+
 **03.3 initialization metadata and compiled baseline after `8364569`:** branch
 `feature/native-initialization-state` preserves the interrupted session's work
 and adds build-owned local SQL through the existing checked migration generator.
@@ -1070,20 +1110,16 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Record the completed socket package/privacy review in a verified local increment;
-   continue directly without a milestone stop.
-2. Persist fresh installation ownership and the socket name before creating
-   credentials or socket storage. Keep interrupted staging distinct from existing
-   data; never initialize unknown nonempty storage or replace a missing credential.
-3. Generate the local baseline with the existing measured migration generator.
-   Bind native initialization to checked build-owned SQL, scoped credentials and
-   authenticated ownership; no arbitrary SQL/path/actor IPC.
-4. Continue authenticated adoption, recovery progress and supported shutdown.
-   Existing-data upgrades require a fresh verified backup; retain financial
-   recovery-required until phase 05 independent enrollment.
-5. Finish tests, coverage, review and evidence for each increment, then continue.
-   Actual keychain prompt/update, Linux keychain/fallback, Windows and D216 GUI
-   checks remain pending. Do not restart observations, push or publish.
+1. Finish authenticated supervisor verification recorded in the current milestone.
+   Preserve the original failed attempts and independently verify owned cleanup.
+2. Complete tests, coverage, package checks, review and evidence; commit the
+   meaningful verified local increment without pushing or publishing.
+3. Continue actual packaged local bootstrap/shutdown and recovery-progress UX,
+   then remaining supported-platform credential/storage integration and 03.5
+   durability. Keep existing-data upgrades backup-required and financial entry
+   recovery-required until independent phase 05 enrollment.
+4. Retain Linux keychain/fallback, Windows redistribution/ACLs, D216 GUI and real
+   macOS prompt/update requirements. Do not restart deferred observations.
 
 Private receipts and exact synthetic ownership ledgers remain under
 `.local/database-baseline/`. Default tests do not access hosted credentials or

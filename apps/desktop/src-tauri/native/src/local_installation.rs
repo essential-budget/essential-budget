@@ -59,6 +59,12 @@ pub struct LocalDatabaseIdentity {
 }
 
 impl LocalDatabaseIdentity {
+    /// Fixed native identity response, validated before it enters durable state.
+    pub fn from_database(value: &str) -> Result<Self, &'static str> {
+        let (instance, user) = value.split_once('/').ok_or(INVALID)?;
+        Self::new(instance, user)
+    }
+
     pub fn new(instance: &str, user: &str) -> Result<Self, &'static str> {
         canonical_id(instance)?;
         canonical_id(user)?;
@@ -91,6 +97,17 @@ pub struct LocalInstallation {
 }
 
 impl LocalInstallation {
+    pub fn from_random(random: [u8; 16], socket: LocalSocketName) -> Self {
+        Self {
+            installation: uuid::Builder::from_random_bytes(random)
+                .into_uuid()
+                .to_string(),
+            socket,
+            stage: InitializationStage::Reserved,
+            identity: None,
+        }
+    }
+
     pub fn reserve(installation: &str, socket: LocalSocketName) -> Result<Self, &'static str> {
         canonical_id(installation)?;
         Ok(Self {

@@ -101,7 +101,7 @@ class LocalDatabaseTests(unittest.TestCase):
             raise AssertionError("Resource trust anchor mismatch")
         build = subprocess.run([
             "cargo", "build", "--manifest-path", str(ROOT / "apps/desktop/src-tauri/Cargo.toml"),
-            "--locked", "--offline", "--no-default-features", "--features", "runtime-probe,resource-tools",
+            "--locked", "--offline", "--no-default-features", "--features", "runtime-probe,resource-tools" + (",local-baseline" if OPTIONS.with_local_baseline else ""),
             "--bin", "essential-budget-local-probe", "--bin", "essential-budget-resources", "--message-format=json",
         ], cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
         binaries = {item["target"]["name"]: Path(item["executable"])
@@ -189,7 +189,55 @@ class LocalDatabaseTests(unittest.TestCase):
         return subprocess.run([
             str(cls.binary), "connect", OPTIONS.target, str(cls.resources),
             digest or OPTIONS.manifest_sha256, str(directory or cls.socket), operation,
-        ], input=json.dumps(configuration).encode(), env=child_environment, capture_output=True, timeout=12)
+        ], input=json.dumps(configuration).encode(), env=child_environment, capture_output=True, timeout=100)
+
+    @classmethod
+    def sql(cls, sql):
+        env = environment()
+        env["PGPASSWORD"] = cls.password
+        result = subprocess.run([str(cls.resources / "bin/psql"), "-X", "-w", "-At", "-h", str(cls.socket),
+                                 "-p", "5432", "-U", "eb_fixture", "-d", "postgres", "-v", "ON_ERROR_STOP=1"],
+                                input=sql.encode(), env=env, capture_output=True, check=True, timeout=20)
+        return result.stdout.decode().strip()
+
+    def test_batch_errors_rollbacks_and_uncommitted_results_close_without_success(self):
+        for operation in ["batch-error", "batch-open", "batch-rollback"]:
+            with self.subTest(operation=operation):
+                result = self.invoke(operation)
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(result.stderr, b"")
+                self.assertEqual(json.loads(result.stdout), {"refused": True, "closed": True})
+                self.assertEqual(self.sql("SELECT to_regclass('public.synthetic_batch_failure') IS NULL"), "t")
+
+    def test_z_compiled_baseline_commits_identity_and_refuses_unsafe_replay(self):
+        self.assert_refused(self.invoke("identity"))
+        result = self.invoke("schema")
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stderr, b"")
+        identity = json.loads(result.stdout)
+        self.assertNotEqual(identity["instance"], identity["user"])
+        self.assertEqual(json.loads(self.invoke("identity").stdout), identity)
+        ledger = self.sql("SELECT jsonb_agg(to_jsonb(m) ORDER BY ordinal) FROM eb_private.schema_migrations m")
+        self.assertEqual(json.loads(self.invoke("schema").stdout), identity)
+        self.assertEqual(self.sql("SELECT jsonb_agg(to_jsonb(m) ORDER BY ordinal) FROM eb_private.schema_migrations m"), ledger)
+        self.assertEqual(self.sql("SELECT count(*) FROM public.budgets"), "0")
+        self.assertEqual(self.sql("SELECT public.fn_session_bootstrap()->>'localRecoveryRequired'"), "true")
+        self.assertEqual(self.sql("SELECT rolcanlogin OR rolsuper OR rolbypassrls FROM pg_roles WHERE rolname='eb_local_app'"), "f")
+        first = json.loads(ledger)[0]
+        self.sql("UPDATE eb_private.schema_migrations SET checksum=repeat('0',64) WHERE ordinal=1")
+        try:
+            self.assert_refused(self.invoke("schema"))
+            self.assertEqual(json.loads(self.invoke("identity").stdout), identity)
+        finally:
+            self.sql("UPDATE eb_private.schema_migrations SET checksum='" + first["checksum"] + "' WHERE ordinal=1")
+        last = json.loads(ledger)[-1]
+        self.sql("DELETE FROM eb_private.schema_migrations WHERE ordinal=" + str(last["ordinal"]))
+        try:
+            self.assert_refused(self.invoke("schema"))
+            self.assertEqual(json.loads(self.invoke("identity").stdout), identity)
+        finally:
+            self.sql("INSERT INTO eb_private.schema_migrations SELECT * FROM jsonb_populate_record(NULL::eb_private.schema_migrations, '" + json.dumps(last) + "')")
+        self.assertEqual(self.sql("SELECT jsonb_agg(to_jsonb(m) ORDER BY ordinal) FROM eb_private.schema_migrations m"), ledger)
 
     def assert_refused(self, result):
         self.assertEqual(result.returncode, 1)
@@ -288,5 +336,10 @@ if __name__ == "__main__":
     parser.add_argument("--resources", type=Path, required=True)
     parser.add_argument("--target", required=True)
     parser.add_argument("--manifest-sha256", required=True)
+    parser.add_argument("--with-local-baseline", action="store_true")
     OPTIONS = parser.parse_args()
+    if not OPTIONS.with_local_baseline:
+        # Standalone connection replays do not require the baseline emitter/Bun.
+        # The explicitly selected initialization suite owns that additional case.
+        del LocalDatabaseTests.test_z_compiled_baseline_commits_identity_and_refuses_unsafe_replay
     unittest.main(argv=[__file__], verbosity=2)

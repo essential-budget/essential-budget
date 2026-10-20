@@ -94,7 +94,16 @@ fn connection_fixture(
             serde_json::json!({"ready": true})
         }
         "echo" | "notice" => serde_json::json!({"value": client.fixture_query(&args[5], &value)?}),
-        "error" | "stall" => {
+        #[cfg(feature = "local-baseline")]
+        "schema" => {
+            let identity = client.initialize_schema()?;
+            serde_json::json!({"instance": identity.instance(), "user": identity.user()})
+        }
+        "identity" => {
+            let identity = client.local_identity()?;
+            serde_json::json!({"instance": identity.instance(), "user": identity.user()})
+        }
+        "error" | "stall" | "batch-error" | "batch-open" | "batch-rollback" => {
             let refused = client.fixture_query(&args[5], &value).is_err();
             let closed = client.check_ready().is_err();
             if !refused || !closed {

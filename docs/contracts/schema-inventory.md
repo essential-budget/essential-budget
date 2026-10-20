@@ -2,6 +2,26 @@
 
 Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 structural baseline](database-foundation.md) is complete with twelve shared migrations, 67 application tables and four routines on PostgreSQL 17. The [source-target reconciliation](inventory/schema-targets.csv) accounts for all 355 observed objects and preserves every pending protocol/projection/platform replacement. The complete phase 02 authorization and hostile-client gate remains in progress; no security pass is claimed.
 
+## Native installation metadata
+
+Phase 03.3 adds `eb_private.native_installation` only during authenticated native
+initialization. Its single row binds a physical installation UUID separately
+from the shared logical instance/user identity. The native supervisor owns this
+table; public clients receive no schema or table grant. No secret value is
+stored in it. Hosted migrations and portable feature records do not include it.
+
+The native cluster also has an `eb_supervisor` authority and an `eb_local_login`
+credential role. The latter is non-inheriting and receives only membership in
+the shared non-login `eb_local_app` role and database connection permission.
+The fixed native client selects that application role. Creation, physical
+binding and implicit identity commit together; replay never rotates credentials.
+Tests retain zero budgets and database-enforced recovery refusal.
+
+Physical recovery in phase 05 must reconcile installation binding and fresh
+native credentials without depending on the original keychain. Current startup
+does not implement restored-machine rebinding or unbacked existing-data upgrades.
+See [native lifecycle evidence](../plans/migration/evidence/03.3-supervisor-lifecycle.md).
+
 ## Implemented personal-secret addition
 
 Hosted-only migration `0037` adds `eb_private.personal_secret_bindings` and

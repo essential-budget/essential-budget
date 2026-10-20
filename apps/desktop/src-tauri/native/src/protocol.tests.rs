@@ -274,3 +274,53 @@ fn bounds_native_admission_without_counter_overflow() {
         assert_eq!(next_native_slot_count(count), None);
     }
 }
+
+#[test]
+fn correlates_native_bootstrap_only_with_committed_recovery_required_identity() {
+    let instance = "00000000-0000-4000-8000-000000000001";
+    let user = "00000000-0000-4000-8000-000000000002";
+    let identity = crate::local_installation::LocalDatabaseIdentity::new(instance, user).unwrap();
+    let mut request = DataRequest {
+        call_id: instance.into(),
+        operation: "bootstrap".into(),
+        context: Value::Null,
+        request: Value::Null,
+    };
+    let value = json!({"state":"ready","mode":"local","instanceId":instance,"user":{"id":user},"localRecoveryRequired":true,"budgets":[]});
+    assert_eq!(
+        serde_json::from_str::<Value>(&local_bootstrap_reply(
+            &request,
+            &value.to_string(),
+            &identity
+        ))
+        .unwrap(),
+        json!({"protocolVersion":1,"callId":instance,"status":"ok","value":value})
+    );
+    let expected = retryable_reply(&request);
+    assert_eq!(
+        serde_json::from_str::<Value>(&expected).unwrap(),
+        json!({"protocolVersion":1,"callId":instance,"status":"error","error":{"code":"retry_later","parameters":{},"retryable":true}})
+    );
+    for raw in ["{", "null", "[]", "{}"] {
+        assert_eq!(local_bootstrap_reply(&request, raw, &identity), expected);
+    }
+    for (key, replacement) in [
+        ("state", json!("setup-required")),
+        ("mode", json!("hosted")),
+        ("instanceId", json!(user)),
+        ("user", json!({"id":instance})),
+        ("localRecoveryRequired", json!(false)),
+    ] {
+        let mut wrong = value.clone();
+        wrong[key] = replacement;
+        assert_eq!(
+            local_bootstrap_reply(&request, &wrong.to_string(), &identity),
+            expected
+        );
+    }
+    request.operation = "budget.mutate".into();
+    assert_eq!(
+        local_bootstrap_reply(&request, &value.to_string(), &identity),
+        unavailable_reply(&request)
+    );
+}

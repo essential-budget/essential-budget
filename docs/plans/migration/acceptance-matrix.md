@@ -92,6 +92,14 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [authenticated supervisor continuation](evidence/03.3-supervisor-lifecycle.md)
+adds scoped X1/X8/G8/R37/R38 evidence for committed initialization, restricted
+native login, authenticated adoption, cancellation and supported shutdown.
+Both macOS process/keychain runs, both Linux process runs, native policy coverage,
+all four macOS packages and the full foundation aggregate pass. Actual packaged
+event-loop lifecycle, independent recovery and 03.5 financial transaction stress
+remain pending. No acceptance row becomes Passed.
+
 The [initialization metadata and compiled baseline](evidence/03.3-initialization-state.md)
 add scoped X1/G8/R37/R38 evidence for ordered private metadata, interrupted
 publication, unknown-data refusal and embedded checked local SQL. Actual

@@ -929,3 +929,28 @@ feature-facing command changes. Classified filesystem/process and actual
 compiled-baseline database tests retain the recovery-required boundary.
 See [initialization evidence](../plans/migration/evidence/03.3-initialization-state.md)
 for source scope, actual results, build controls and remaining lifecycle work.
+
+## Phase 03.3 authenticated supervisor composition
+
+`native/src/local_supervisor.rs` owns bounded process-record policy;
+`local_installation.rs` additionally validates committed database identity and
+constructs physical installation identifiers from supplied entropy. Protocol
+policy validates the caller and correlates bootstrap with committed scope and
+mandatory recovery. The 43-case native suite and ten combined pure files meet
+per-file 100% LLVM coverage. New process policy measures 29/16/2/31; installation
+measures 159/22/21/154; protocol measures 175/68/21/151.
+
+`local_libpq.rs` owns fixed compiled transaction execution and result draining.
+`local_supervisor.rs` owns lease/credential/process orchestration;
+`local_runtime.rs` owns bounded lazy worker admission, bootstrap delivery and
+joined cancellation/shutdown. The macOS shell supplies OS paths, resource trust
+and the existing keychain implementation. Runtime-only SQL binds physical
+installation ownership and a restricted login; it does not replace the shared
+migration or financial-policy owners. No dependency or lockfile changes.
+
+Standalone compilation retains its Bun-independent feature selection. The
+native gate also compiles the baseline-enabled supervisor. Explicit process
+fixtures use isolated synthetic credentials; actual keychain access requires a
+separate opt-in flag and an owned cleanup ledger. See
+[supervisor evidence](../plans/migration/evidence/03.3-supervisor-lifecycle.md)
+for failed attempts, actual checks and pending final/platform scopes.

@@ -48,7 +48,7 @@ async fn data_execute<R: tauri::Runtime>(
     let Ok(url) = window.url() else {
         return Err(essential_budget_native::retryable_failure());
     };
-    Ok(essential_budget_native::runtime_unavailable_response(
+    let request = match essential_budget_native::local_request(
         &payload,
         &essential_budget_native::NativeCaller {
             label: window.label(),
@@ -58,7 +58,20 @@ async fn data_execute<R: tauri::Runtime>(
             username: url.username(),
             password: url.password(),
         },
-    ))
+    ) {
+        Ok(request) => request,
+        Err(reply) => return Ok(reply),
+    };
+    #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+    if let Some(runtime) =
+        window.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>()
+    {
+        let runtime = std::sync::Arc::clone(&runtime);
+        return tauri::async_runtime::spawn_blocking(move || runtime.execute(request))
+            .await
+            .map_err(|_| essential_budget_native::retryable_failure());
+    }
+    Ok(essential_budget_native::unavailable_reply(&request))
 }
 
 fn create_app<R: tauri::Runtime>(
@@ -79,6 +92,27 @@ fn create_app<R: tauri::Runtime>(
                             &directory.join("postgres"),
                         )
                     });
+                #[cfg(target_os = "macos")]
+                if checked.is_ok() {
+                    if let (Some(environment), Ok(resources), Ok(installation)) = (
+                        _app.try_state::<essential_budget_desktop::local_environment::LocalEnvironment>(),
+                        _app.path().resource_dir(),
+                        _app.path().app_local_data_dir(),
+                    ) {
+                        if let Ok(runtime) = essential_budget_desktop::local_runtime::LocalRuntime::new(
+                            essential_budget_desktop::local_runtime::LocalRuntimeConfig {
+                                resources: resources.join("postgres"),
+                                target: env!("EB_DATABASE_TARGET").into(),
+                                manifest_sha256: env!("EB_DATABASE_MANIFEST_SHA256").into(),
+                                installation,
+                            },
+                            *environment,
+                            || essential_budget_desktop::local_keychain::MacDatabaseSecrets::open_default().map_err(|_| "Local credentials unavailable"),
+                        ) {
+                            _app.manage(std::sync::Arc::new(runtime));
+                        }
+                    }
+                }
                 _app.manage(checked);
             }
             Ok(())
@@ -102,7 +136,14 @@ fn main() {
     let builder = builder.manage(environment);
     create_app(builder)
         .expect("Desktop runtime failed")
-        .run(|_, _| {});
+        .run(|_app, _event| {
+            #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+            if matches!(_event, tauri::RunEvent::Exit) {
+                if let Some(runtime) = _app.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>() {
+                    if runtime.shutdown().is_err() { eprintln!("Local database shutdown incomplete"); }
+                }
+            }
+        });
 }
 
 #[cfg(test)]

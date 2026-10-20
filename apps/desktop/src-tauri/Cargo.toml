@@ -45,6 +45,12 @@ required-features = ["runtime-probe"]
 test = false
 
 [[bin]]
+name = "essential-budget-supervisor-probe"
+path = "probes/local-supervisor.rs"
+required-features = ["runtime-probe", "local-baseline"]
+test = false
+
+[[bin]]
 name = "essential-budget-hosted-probe"
 path = "probes/hosted-http.rs"
 required-features = ["network-probe"]

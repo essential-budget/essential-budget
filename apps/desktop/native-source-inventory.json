@@ -17,6 +17,8 @@
     "src/local_sockets.rs": "pure",
     "src/local_sockets.tests.rs": "unit-test",
     "src/local_installation.rs": "pure",
-    "src/local_installation.tests.rs": "unit-test"
+    "src/local_installation.tests.rs": "unit-test",
+    "src/local_supervisor.rs": "pure",
+    "src/local_supervisor.tests.rs": "unit-test"
   }
 }

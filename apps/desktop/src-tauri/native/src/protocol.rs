@@ -154,6 +154,41 @@ pub fn retryable_failure() -> Value {
     failure("retry_later", true)
 }
 
+pub fn retryable_reply(request: &DataRequest) -> String {
+    error_reply(Some(&request.call_id), "retry_later", true)
+}
+
+pub fn local_request(payload: &str, caller: &NativeCaller<'_>) -> Result<DataRequest, String> {
+    if !local_main_caller(caller) {
+        return Err(denied_reply());
+    }
+    decode_request(payload).map_err(|_| invalid_request_reply())
+}
+
+/// The shared adapter validates the full bootstrap schema. Native composition
+/// additionally binds the response to its committed installation identity.
+pub fn local_bootstrap_reply(
+    request: &DataRequest,
+    raw: &str,
+    identity: &crate::local_installation::LocalDatabaseIdentity,
+) -> String {
+    if request.operation != "bootstrap" {
+        return unavailable_reply(request);
+    }
+    let Ok(value) = serde_json::from_str::<Value>(raw) else {
+        return retryable_reply(request);
+    };
+    if value["state"] != "ready"
+        || value["mode"] != "local"
+        || value["instanceId"] != identity.instance()
+        || value["user"]["id"] != identity.user()
+        || value["localRecoveryRequired"] != true
+    {
+        return retryable_reply(request);
+    }
+    json!({"protocolVersion":1,"callId":request.call_id,"status":"ok","value":value}).to_string()
+}
+
 pub fn next_native_slot_count(current: usize) -> Option<usize> {
     if current < 4 {
         Some(current + 1)
@@ -164,12 +199,9 @@ pub fn next_native_slot_count(current: usize) -> Option<usize> {
 
 /// Until the supervisor exists, the shell exposes validation and refusal only.
 pub fn runtime_unavailable_response(payload: &str, caller: &NativeCaller<'_>) -> String {
-    if !local_main_caller(caller) {
-        return denied_reply();
-    }
-    match decode_request(payload) {
+    match local_request(payload, caller) {
         Ok(request) => unavailable_reply(&request),
-        Err(_) => invalid_request_reply(),
+        Err(reply) => reply,
     }
 }
 

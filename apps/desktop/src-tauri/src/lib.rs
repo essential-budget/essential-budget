@@ -9,11 +9,15 @@ pub mod local_installation;
 pub mod local_keychain;
 #[cfg(unix)]
 pub mod local_libpq;
+#[cfg(all(unix, feature = "local-baseline"))]
+pub mod local_runtime;
 pub mod local_secrets;
 #[cfg(unix)]
 pub mod local_sockets;
 #[cfg(unix)]
 pub mod local_storage;
+#[cfg(all(unix, feature = "local-baseline"))]
+pub mod local_supervisor;
 
 #[cfg(feature = "bundled-database")]
 pub fn verify_packaged_database(

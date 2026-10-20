@@ -1,5 +1,77 @@
 # Resolved defects
 
+## D242: a dangling postmaster link is mistaken for an absent record
+
+Found 2026-10-20 during supervisor review. The failed descriptor-relative open
+used `try_exists`, which follows links, to distinguish absence. A dangling link
+could therefore reach the startup path as if no PID file existed.
+
+Resolution: inspect the link entry itself and reject every failure except an
+actual missing entry. Directory observation also uses checked descriptor-chain
+traversal. The real stopped-cluster regression preserves the link, refuses
+startup and confirms its absent target is never created.
+
+## D241: integrated keychain fixture crosses executable authorization boundaries
+
+Found 2026-10-20 in the first integrated keychain run. The supervisor fixture
+created credentials, but a different fixture executable attempted fingerprint
+readback. macOS authorization did not complete within twenty seconds; subsequent
+cross-executable deletion also failed. Initialization alone was observed, not
+successful lifecycle verification. The retained fixture and two exact synthetic
+scopes were independently cleaned through metadata-only native account queries.
+
+Resolution: scoped readback and deletion now run in the same native executable
+that creates and consumes the credentials. Its owned ledger records absence
+before creation. The corrected integrated run passes initialization, stable
+fingerprints across relaunch, deletion and independent native rereads. Actual
+application update handover and OS prompt behavior remain pending in 03.4;
+this fixture correction makes no broader authorization claim.
+
+## D240: shutdown waits on an unreaped crashed postmaster
+
+Found 2026-10-20 in the first postmaster-termination regression. Shutdown invoked
+`pg_ctl stop` while its dead child was still unreaped, so process liveness
+checks waited for the stale PID. The thirty-second test and initial guarded
+cleanup failed. A later independent liveness/control check confirmed the exact
+owned postmaster absent before removing the retained fixture and socket.
+
+Resolution: reap an exited owned child before any PID-based control operation,
+clear the process authority and preserve stale metadata for PostgreSQL startup.
+The corrected real crash/recovery case preserves committed identity. Early
+startup without a complete PID record uses the supported `pg_ctl kill INT`
+operation only for the exact unreaped child. No PID-only adoption or forced
+termination fallback was added.
+
+## D239: bootstrap policy assumes the production root reexport in coverage
+
+Found 2026-10-20 when the isolated native coverage harness could not compile
+the new bootstrap policy and its test. They referred to a root reexport absent
+from the harness that deliberately imports every classified pure source.
+
+Resolution: both use the actual owning module path. The unchanged harness
+passes all 43 native policy cases, all ten combined pure files at per-file
+100% and both owners' rejection controls. No coverage inclusion was removed.
+
+## D238: initdb password pipe uses an unsupported filename convention
+
+Found 2026-10-20 in the first supervisor process run. `--pwfile=-` names a literal
+file; it does not select standard input. Four initialization scenarios failed,
+and their owned staging was cleaned without claiming successful startup.
+
+Resolution: the Unix supervisor passes the inherited standard-input descriptor as the fixed file argument
+and writes the credential through its inherited pipe. No password argument,
+environment value or persistent password file is created. Corrected real
+initialization, authentication, relaunch and failure-preservation cases pass.
+
+## D237: initial supervisor draft fails warning-denying Clippy
+
+Found 2026-10-20 in the first standalone supervisor compilation. Two unused
+imports and a nonminimal boolean expression stop the required Clippy gate.
+
+Resolution: remove the imports and simplify the expression without changing
+its ownership check. Subsequent standalone and bundled warning-denying Clippy
+checks pass. The first failure remains in the private supervisor log.
+
 ## D236: metadata publication accepts a concurrently shared installation lease
 
 Found 2026-10-20 during review of the uncommitted initialization boundary.

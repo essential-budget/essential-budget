@@ -2,6 +2,7 @@
 use essential_budget_native::postgres_environment_name;
 use std::os::unix::process::CommandExt;
 
+#[derive(Clone, Copy)]
 pub struct LocalEnvironment {
     _sealed: (),
 }

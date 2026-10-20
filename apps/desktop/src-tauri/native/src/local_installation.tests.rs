@@ -4,6 +4,29 @@ const INSTALLATION: &str = "019eea3b-04f0-7000-8000-000000000001";
 const INSTANCE: &str = "019eea3b-04f0-7000-8000-000000000002";
 const USER: &str = "019eea3b-04f0-7000-8000-000000000003";
 
+#[test]
+fn validates_the_committed_database_identity_response() {
+    let reserved = LocalInstallation::from_random([0; 16], LocalSocketName::from_random([1; 16]));
+    assert_eq!(
+        reserved.installation(),
+        "00000000-0000-4000-8000-000000000000"
+    );
+    assert_eq!(reserved.stage(), InitializationStage::Reserved);
+    assert!(reserved.identity().is_none());
+    assert_eq!(LocalInstallation::parse(&reserved.encode()), Ok(reserved));
+    assert_eq!(
+        LocalDatabaseIdentity::from_database(&format!("{INSTANCE}/{USER}")),
+        LocalDatabaseIdentity::new(INSTANCE, USER)
+    );
+    for value in ["", "missing-separator", "/", "invalid/invalid"] {
+        assert!(LocalDatabaseIdentity::from_database(value).is_err());
+    }
+    for user in ["", "invalid", "00000000-0000-0000-0000-000000000000", USER] {
+        assert!(LocalDatabaseIdentity::from_database(&format!("{INSTANCE}/{user}/extra")).is_err());
+    }
+    assert!(LocalDatabaseIdentity::from_database(&format!("{INSTANCE}/invalid")).is_err());
+}
+
 fn reserved() -> LocalInstallation {
     LocalInstallation::reserve(INSTALLATION, LocalSocketName::from_random([42; 16])).unwrap()
 }

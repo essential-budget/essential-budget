@@ -1726,5 +1726,33 @@
   "scripts/tests/native-baseline.database.test.ts": {
     "kind": "test",
     "reason": "Actual compiled native baseline, disposable PostgreSQL ledger/identity/recovery verification and invalid input emission refusal."
+  },
+  "apps/desktop/src-tauri/native/src/local_supervisor.rs": {
+    "kind": "native-pure",
+    "reason": "Bounded postmaster record parsing with expected physical data/socket scope and explicit startup states."
+  },
+  "apps/desktop/src-tauri/native/src/local_supervisor.tests.rs": {
+    "kind": "test",
+    "reason": "Complete process record states, path/port/listener mismatches and malformed PID refusal."
+  },
+  "apps/desktop/src-tauri/native/assets/local-initialize.sql": {
+    "kind": "effect",
+    "reason": "Native-only transactional physical installation binding and restricted application login provisioning."
+  },
+  "apps/desktop/src-tauri/src/local_supervisor.rs": {
+    "kind": "effect",
+    "reason": "Lease-scoped initialization, credential effects, authenticated process adoption, progress and supported shutdown."
+  },
+  "apps/desktop/src-tauri/probes/local-supervisor.rs": {
+    "kind": "fixture",
+    "reason": "Owned synthetic native supervisor process driver with separate fixture-only credential storage."
+  },
+  "scripts/check-local-supervisor.py": {
+    "kind": "test",
+    "reason": "Real native startup, relaunch, surviving-server adoption, process exclusion, credential and identity refusal with guarded cleanup."
+  },
+  "apps/desktop/src-tauri/src/local_runtime.rs": {
+    "kind": "effect",
+    "reason": "Lazy native worker composition, bounded request admission, credential factory effects, bootstrap delivery and joined cancellation/shutdown."
   }
 }

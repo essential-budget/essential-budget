@@ -1,6 +1,8 @@
 mod hosted_http;
 mod local_connection;
 mod local_installation;
+mod local_supervisor;
+pub use local_supervisor::{postmaster_observation, PostmasterObservation, PostmasterPhase};
 mod local_secrets;
 mod local_sockets;
 mod protocol;
@@ -20,8 +22,9 @@ pub use local_secrets::{
 };
 pub use local_sockets::LocalSocketName;
 pub use protocol::{
-    decode_request, denied_reply, invalid_request_reply, next_native_slot_count, retryable_failure,
-    runtime_unavailable_response, unavailable_reply, DataRequest, NativeCaller,
+    decode_request, denied_reply, invalid_request_reply, local_bootstrap_reply, local_request,
+    next_native_slot_count, retryable_failure, retryable_reply, runtime_unavailable_response,
+    unavailable_reply, DataRequest, NativeCaller,
 };
 pub use resources::{
     resource_manifest, resource_permissions, resource_plan, verify_resource_file, ResourceFile,
