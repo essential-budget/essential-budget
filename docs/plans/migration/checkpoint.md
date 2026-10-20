@@ -6,6 +6,27 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 running-worker recovery after `6a13be8`:** socket-loss recovery is
+committed. Branch `fix/native-worker-recovery` retires a failed supervisor and
+reloads the normal authenticated lifecycle on the next admitted bootstrap.
+Both macOS twenty-case suites pass repeated crashes within one running worker
+and credential-restoration retry, preserving identity and joined shutdown.
+Native coverage and static/build checks pass. Both glibc 2.34 Linux replays pass
+twenty lifecycle/worker and thirteen client cases plus policy/filesystem/process
+regressions. Both 115-input snapshots match and both containers are independently
+absent. All four macOS packages pass; original ARM resources are restored and
+frontend `0.0.53` is unchanged. Host fixture/socket namespaces are independently
+absent. Final classification/privacy review covers 439 sources, 623 source inputs
+and 59 artifacts with one unchanged exception. Formatting and review pass.
+D244 is resolved; next ID D245. Record the verified correction and continue
+actual packaged WebView/exit/relaunch lifecycle without a stop. See
+[worker evidence](evidence/03.3-worker-recovery.md).
+
+The 542 repository inputs outside `docs/` have digest
+`782a0d17e17cb04b79e6cb2b7526bec077a2cb91e06ae019c1b792360990ce29`.
+
+## Prior verified socket-recovery checkpoint
+
 **03.3 temporary socket recovery after `887a1f6`:** the authenticated database
 initialization and supervisor lifecycle increment is committed. Branch
 `fix/native-socket-recovery` now recreates only an absent recorded socket
@@ -21,8 +42,8 @@ Host fixture/socket namespaces are independently absent. See
 D244 records the reproduced running-worker crash recovery gap. Next ID D245.
 Final classification/privacy checks cover 439 sources, 622 source inputs and
 59 artifacts with one unchanged exact exception; formatting and review pass.
-Record the verified correction, then correct D244 and continue packaged lifecycle
-without a milestone stop.
+This correction is committed as `6a13be8`. Correct D244 and continue packaged
+lifecycle without a milestone stop.
 
 The 542 repository inputs outside `docs/` have digest
 `bb43de10e8f06d939d1b632af7681e534833d7f6dc75ccf5ffd43e18064f026a`.

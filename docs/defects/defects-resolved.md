@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D244: the running local worker cannot recover after a postmaster crash
+
+Found 2026-10-20 during phase 03.3 lifecycle continuation. Killing the owned
+postmaster after successful worker bootstrap makes the next call return
+`retry_later`, but subsequent calls retain the failed supervisor and never
+restart it. A real process regression reproduces the failed second bootstrap.
+Explicit worker shutdown followed by a new supervisor preserves committed
+identity and enables guarded cleanup. The retry message has no effective
+recovery path while the app remains open.
+
+Resolution: retire the failed supervisor through supported cleanup before the
+next admitted bootstrap reloads the normal authenticated lifecycle. Both macOS
+and both Linux twenty-case suites pass repeated postmaster crashes within one
+running worker and restored-credential retry, with stable identity, unchanged
+metadata and joined final shutdown. Native/static checks, four macOS packages
+and independent cleanup pass. Actual packaged event-loop coverage remains pending.
+
 ## D243: temporary socket loss prevents reopening a stopped local database
 
 Found 2026-10-20 while continuing phase 03.3. After a clean supported shutdown,

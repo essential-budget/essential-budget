@@ -133,6 +133,7 @@ fn run<S: DatabaseSecretStore>(
         target: &config.target,
         manifest_sha256: &config.manifest_sha256,
     };
+    let mut shutdown = Ok(());
     while let Ok(first) = receiver.recv() {
         if cancelled.load(Ordering::Acquire) {
             let _ = first.reply.send(retryable_reply(&first.request));
@@ -171,6 +172,7 @@ fn run<S: DatabaseSecretStore>(
             }
         };
         let mut call = Some(first);
+        let mut restart = false;
         loop {
             let Some(current) = call.take() else {
                 break;
@@ -180,15 +182,28 @@ fn run<S: DatabaseSecretStore>(
             } else {
                 match supervisor.bootstrap() {
                     Ok(raw) => local_bootstrap_reply(&current.request, &raw, supervisor.identity()),
-                    Err(_) => retryable_reply(&current.request),
+                    Err(_) => {
+                        restart = true;
+                        retryable_reply(&current.request)
+                    }
                 }
             };
             let _ = current.reply.send(reply);
+            if restart {
+                break;
+            }
             call = receiver.recv().ok();
         }
-        supervisor.shutdown()?;
+        // Retire a failed connection/lifecycle before the next admitted call.
+        // Shutdown reaps owned crashes or uses supported authenticated control;
+        // surviving processes remain subject to normal adoption on the retry.
+        shutdown = supervisor.shutdown();
         lease.release()?;
-        break;
+        if !restart {
+            break;
+        }
     }
-    Ok(())
+    // A later successful lifecycle supersedes an earlier cleanup failure. If
+    // shutdown arrives before recovery, preserve that failure for the caller.
+    shutdown
 }

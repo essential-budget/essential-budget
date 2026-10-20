@@ -960,3 +960,8 @@ keeps temporary-root resolution in the existing socket effect owner and composes
 exclusive recreation with supervisor process observation. Existing-only reopening
 and pure coverage ownership are unchanged. Actual process cases verify clean
 and crashed recovery, live/reused PID refusal and damaged-namespace preservation.
+
+The [running-worker correction](../plans/migration/evidence/03.3-worker-recovery.md)
+keeps bootstrap retry and cleanup orchestration in `local_runtime.rs`. A failed
+supervisor is retired before the next admitted request reloads credentials and
+durable state. No pure owner, dependency or feature-facing contract changes.

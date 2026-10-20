@@ -192,6 +192,12 @@ class LocalSupervisorTests(unittest.TestCase):
         self.assertEqual(result.stderr, "")
         return json.loads(result.stdout)
 
+    def worker_bootstrap(self, driver):
+        scope = "019eea3b-04f0-7000-8000-000000000042"
+        driver.command(json.dumps({"protocolVersion": 1, "callId": scope, "operation": "bootstrap",
+                                   "context": {"mode": "local", "connectionId": scope, "generation": 1}, "request": None}))
+        return driver.until("status")
+
     def test_fresh_initialization_relaunch_and_restricted_application_identity(self):
         driver, identity = self.ready()
         record, _ = self.record()
@@ -365,6 +371,41 @@ class LocalSupervisorTests(unittest.TestCase):
             restored.write(original.decode())
         worker.command(json.dumps(request))
         self.assertEqual(worker.until("status")["status"], "ok")
+        self.assertEqual(worker.finish(), (0, ""))
+
+    def test_running_worker_recovers_committed_identity_after_repeated_postmaster_crashes(self):
+        worker = self.start("worker")
+        worker.until("worker")
+        first = self.worker_bootstrap(worker)
+        self.assertEqual(first["status"], "ok")
+        self.record()
+        metadata = (self.installation / "installation.json").read_bytes()
+        credentials = {path.name: path.read_bytes() for path in (self.root / "credentials").iterdir()}
+        for _ in range(2):
+            pid = int((self.data / "postmaster.pid").read_text().splitlines()[0])
+            os.kill(pid, signal.SIGKILL)
+            self.assertEqual(self.worker_bootstrap(worker)["error"]["code"], "retry_later")
+            self.assertEqual(self.worker_bootstrap(worker), first)
+            self.assertNotEqual(int((self.data / "postmaster.pid").read_text().splitlines()[0]), pid)
+            self.assertEqual((self.installation / "installation.json").read_bytes(), metadata)
+            self.assertEqual(credentials, {path.name: path.read_bytes() for path in (self.root / "credentials").iterdir()})
+        self.assertEqual(worker.finish(), (0, ""))
+        self.assertFalse((self.data / "postmaster.pid").exists())
+
+    def test_running_worker_retires_failed_connection_and_reloads_restored_credentials(self):
+        worker = self.start("worker")
+        worker.until("worker")
+        first = self.worker_bootstrap(worker)
+        self.assertEqual(first["status"], "ok")
+        self.record()
+        self.sql("ALTER ROLE eb_local_login PASSWORD '" + "0" * 64 + "'")
+        self.assertEqual(self.worker_bootstrap(worker)["error"]["code"], "retry_later")
+        deadline = time.monotonic() + 10
+        while (self.data / "postmaster.pid").exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        self.assertFalse((self.data / "postmaster.pid").exists())
+        (self.root / "credentials/application").write_bytes(b"0" * 64)
+        self.assertEqual(self.worker_bootstrap(worker), first)
         self.assertEqual(worker.finish(), (0, ""))
 
     def test_initialization_failure_preserves_staging_and_refuses_reinitialization(self):

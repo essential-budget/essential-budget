@@ -19,6 +19,11 @@ removal of temporary sockets after a stopped database. Both macOS and both Linux
 process runs, native checks and four macOS packages pass. Running-worker crash
 recovery and actual packaged lifecycle remain next.
 
+The [running-worker continuation](evidence/03.3-worker-recovery.md) now recovers
+after database failure without restarting the app. Both macOS and both Linux
+process suites, native/static checks and four macOS packages pass. Actual
+packaged event-loop lifecycle remains next.
+
 ## Confirmed planning decisions
 
 - Use Turborepo over Bun workspaces, Vite for the shared frontend, and Vitest for TypeScript unit/component tests. Preserve the established technology and utility baseline except for explicit migration replacements. Apply SOLID design, prefer pure domain functions, and enforce 100% unit coverage of handwritten pure functions as defined in the standards.
