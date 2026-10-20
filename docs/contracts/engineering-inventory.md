@@ -965,3 +965,20 @@ The [running-worker correction](../plans/migration/evidence/03.3-worker-recovery
 keeps bootstrap retry and cleanup orchestration in `local_runtime.rs`. A failed
 supervisor is retired before the next admitted request reloads credentials and
 durable state. No pure owner, dependency or feature-facing contract changes.
+
+## Phase 03.3 actual packaged lifecycle fixture
+
+`src/lifecycle_fixture.rs` is nonproduction fixture wiring, compiled only by
+`native-lifecycle-test`. It reuses the established pinned WebDriver dependency,
+requires a synthetic compiled identifier and matching pre-reserved installation,
+and preserves real OS paths, keychain, commands and exit behavior. Production
+package checks reject the optional driver dependency and executable markers.
+`scripts/check-packaged-local-lifecycle.py` owns opt-in process/WebView driving
+and exact-scope cleanup; it does not replace application lifecycle code.
+
+The measured storage ACL policy permits deny-only entries on the immediate
+parent as well as ancestors. It still refuses grants and all ACLs on private
+storage. Existing pure/effect owners and all ten Rust coverage gates remain.
+The desktop lock adds 27 optional test-driver tuples while preserving all 453
+previous registry tuples; the shared license catalog remains 1,267 entries.
+See [actual verification and limits](../plans/migration/evidence/03.3-packaged-lifecycle.md).

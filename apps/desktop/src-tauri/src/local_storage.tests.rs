@@ -196,33 +196,35 @@ fn rejects_replaceable_ancestors_and_accepts_owned_children_of_sticky_shared_dir
 
 #[cfg(target_os = "macos")]
 #[test]
-fn checks_ancestor_acl_grants_but_accepts_the_normal_home_directory_delete_denial() {
+fn checks_ancestor_and_parent_acl_grants_but_accepts_normal_os_delete_denials() {
     let fixture = Fixture::new();
     let ancestor = fixture.0.join("protected-ancestor");
     let parent = ancestor.join("private-parent");
     fs::DirBuilder::new().mode(0o700).create(&ancestor).unwrap();
     fs::DirBuilder::new().mode(0o700).create(&parent).unwrap();
     let root = parent.join("budget");
-    for (rule, expected) in [
-        ("everyone deny delete", None),
-        ("everyone allow read", Some(INVALID)),
-    ] {
-        assert!(std::process::Command::new("/bin/chmod")
-            .args(["+a", rule])
-            .arg(&ancestor)
-            .status()
-            .unwrap()
-            .success());
-        let result = LocalStorageLock::acquire(&root).err();
-        // Always remove the synthetic delete denial before any result assertion
-        // or fixture cleanup, including when the implementation is incorrect.
-        assert!(std::process::Command::new("/bin/chmod")
-            .arg("-N")
-            .arg(&ancestor)
-            .status()
-            .unwrap()
-            .success());
-        assert_eq!(result, expected);
+    for path in [&ancestor, &parent] {
+        for (rule, expected) in [
+            ("everyone deny delete", None),
+            ("everyone allow read", Some(INVALID)),
+        ] {
+            assert!(std::process::Command::new("/bin/chmod")
+                .args(["+a", rule])
+                .arg(path)
+                .status()
+                .unwrap()
+                .success());
+            let result = LocalStorageLock::acquire(&root).err();
+            // Always remove the synthetic delete denial before any result assertion
+            // or fixture cleanup, including when the implementation is incorrect.
+            assert!(std::process::Command::new("/bin/chmod")
+                .arg("-N")
+                .arg(path)
+                .status()
+                .unwrap()
+                .success());
+            assert_eq!(result, expected);
+        }
     }
 }
 

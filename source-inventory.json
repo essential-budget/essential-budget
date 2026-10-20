@@ -3,6 +3,10 @@
     "kind": "effect",
     "reason": "Filesystem, process or report orchestration; no portable domain policy"
   },
+  "scripts/check-packaged-local-lifecycle.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged WebDriver, real OS keychain and disposable database lifecycle with guarded cleanup"
+  },
   "apps/desktop/src-tauri/build.rs": {
     "kind": "wiring",
     "reason": "Configuration, package re-export or native framework entrypoint"
@@ -10,6 +14,10 @@
   "apps/desktop/src-tauri/src/main.rs": {
     "kind": "effect",
     "reason": "Tauri application lifecycle and bounded command entry capture actual WebView metadata; pure validation and caller policy live in the measured native library"
+  },
+  "apps/desktop/src-tauri/src/lifecycle_fixture.rs": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged WebDriver wiring validates a synthetic app identifier and pre-reserved installation; excluded from production compilation"
   },
   "apps/desktop/vite.config.ts": {
     "kind": "wiring",

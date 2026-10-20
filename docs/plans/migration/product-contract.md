@@ -57,6 +57,13 @@ This contract defines the intended product, not claims about software already bu
 | L47 | Desktop creates, joins, manages, resumes, and updates online groups through supported Management API endpoints and scoped tokens. Support multiple remembered groups, co-owner handover, deep links, safe uninstall, version compatibility, and historical web builds.                                                                                                                                                                         |
 | L48 | Prepare a recordable setup flow, optional language-specific setup-video links, exact-label script checks, and a recording checklist. Recording/publishing the video remains the developer's later task; written instructions stay complete.                                                                                                                                                                                                    |
 
+Developer clarification, 2026-10-20: the desktop and web clients must retain the
+original UI. Port the existing components, SASS, layout, navigation and
+interactions; do not recreate or redesign retained screens. Approved runtime,
+branding, localization, feature-removal and defect corrections remain required.
+The temporary foundation shell is not the intended product UI and establishes
+no visual parity. This clarification applies to every UI-owning phase and R16.
+
 The [engineering standards](../../architecture/STANDARDS.md) define the approved technology baseline, utility reuse, design principles, testing obligations, and completion gates for these decisions. Their enforcement is tracked by R36-R38.
 
 ## Repository layout to build

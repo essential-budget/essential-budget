@@ -35,7 +35,7 @@ pub fn storage_permissions(
 }
 
 pub fn storage_acl_tag_allowed(entry: StorageEntry, tag: u32) -> bool {
-    matches!(entry, StorageEntry::Ancestor) && tag == 2 // ACL_EXTENDED_DENY
+    matches!(entry, StorageEntry::Ancestor | StorageEntry::Parent) && tag == 2 // ACL_EXTENDED_DENY
 }
 
 #[cfg(test)]

@@ -1,7 +1,7 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `fix/native-worker-recovery`, following verified
-socket-recovery commit `6a13be8`. Slice 03.2 resource integrity and macOS packaging are implemented;
+Status: In progress on `test/packaged-local-lifecycle`, following verified
+worker-recovery commit `b57afbd`. Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
 native runtime or adapter conformance pass is claimed.
 
@@ -60,6 +60,14 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [actual packaged lifecycle continuation](evidence/03.3-packaged-lifecycle.md)
+passes macOS ARM debug/release and x64 debug WebView/keychain/exit/relaunch/
+adoption/recovery scenarios. It corrects normal parent deny-only ACL handling
+while retaining access-grant refusal. X64 release lifecycle remains pending a
+reproduced host-wide shared-memory allocation failure (D249). The full foundation
+and both Linux regressions pass; no complete phase acceptance is claimed.
+D248 requires original-component/style ports before recovery/progress UI work.
 
 The [running-worker correction](evidence/03.3-worker-recovery.md) makes retry
 reinitialize the authenticated lifecycle after a failed bootstrap. Both macOS

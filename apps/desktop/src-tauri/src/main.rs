@@ -1,7 +1,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod hosted_http;
+#[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+mod lifecycle_fixture;
 mod request_slots;
+#[cfg(all(feature = "native-lifecycle-test", not(target_os = "macos")))]
+compile_error!("Packaged local lifecycle fixture currently requires macOS");
 use tauri::Manager;
 
 #[tauri::command]
@@ -77,10 +81,15 @@ async fn data_execute<R: tauri::Runtime>(
 fn create_app<R: tauri::Runtime>(
     builder: tauri::Builder<R>,
 ) -> Result<tauri::App<R>, tauri::Error> {
+    let context = tauri::generate_context!();
+    #[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+    let builder = lifecycle_fixture::configure(builder, &context)?;
     builder
         .manage(request_slots::RequestSlots::default())
         .manage(hosted_http::client().ok())
         .setup(|_app| {
+            #[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+            lifecycle_fixture::verify(_app)?;
             #[cfg(feature = "bundled-database")]
             {
                 let checked = _app
@@ -118,7 +127,7 @@ fn create_app<R: tauri::Runtime>(
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![data_execute, hosted_data_execute])
-        .build(tauri::generate_context!())
+        .build(context)
 }
 
 fn main() {

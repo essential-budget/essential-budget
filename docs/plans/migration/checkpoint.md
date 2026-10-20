@@ -6,6 +6,63 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**UI direction, 2026-10-20:** the developer explicitly requires preserving the
+original UI, not recreating it. Read-only source comparison confirms D248: the
+current home/preferences/modal/theme presentation is temporary scaffolding.
+The prior foundation gate proves its functional scope, not visual fidelity.
+Port the retained components and SASS before adding recovery/progress UI; carry
+the same source-port and visual-comparison requirement through phases 06–12.
+The approved reference is already located by the private inventory tooling;
+keep those locators outside tracked artifacts. Native lifecycle work continues
+without treating test windows as accepted product UI.
+
+**03.3 actual packaged lifecycle after `b57afbd`:** worker recovery is committed.
+Branch `test/packaged-local-lifecycle` adds the established WebDriver as an
+optional test-only dependency and an opt-in macOS package scenario. The test
+build requires a synthetic compiled identifier matching pre-reserved metadata;
+it uses the real OS app-data path, keychain, WebView command and exit lifecycle.
+The first bundled compile refused an omitted resource digest; the corrected
+compile passes (D245). All 453 prior registry tuples are preserved; 27 optional
+test-driver tuples are added. The first actual ARM run exposed D246: a normal
+deny-delete ACL on the OS app-data parent was rejected. The corrected parent
+policy retains grant refusal and strict private-entry ACLs. All nine filesystem
+cases and all ten pure files at per-file 100% pass; storage remains 25/20/2/22.
+
+The actual ARM debug/release and x64 debug packages pass WebView initialization,
+real keychain use, native exit/database shutdown, relaunch, surviving-server
+adoption and running-worker recovery. ARM production debug/release packages
+also pass with driver absence. X64 release packaging passes but its lifecycle
+fails (D249); a diagnostic reproduces `retry_later` at cluster initialization.
+The exact packaged initdb and a separate native ARM 56-byte `shmget` both fail
+with ENOMEM, establishing a current host-wide IPC allocation problem. Do not
+remove unrelated shared segments or change kernel configuration. User input
+about a later host restart is pending; continue independent UI source-port work.
+All completed test attempts have successful exact-scope cleanup receipts.
+D247 retains the earlier synchronous driver timeout uncertainty; DOM readiness
+passes. D248 tracks the original-UI correction. Next permanent ID D250.
+
+The full foundation aggregate passes 473 unit, 682 database, 121 integration,
+13 component and 14 browser cases plus native/coverage/rejection/cache gates.
+Both glibc 2.34 Linux replays pass twenty lifecycle and thirteen client cases,
+with owned containers independently absent. Each 118-input snapshot matches
+117 current inputs; only the subsequently edited macOS-only fixture differs.
+All executed Linux inputs match. Source checks cover 441 classified files,
+626 privacy inputs and 1,267 license entries. Frontend `0.0.54` is retained.
+
+All four ordinary production packages pass, including test-driver absence;
+original ARM resources are restored and independently hashed. Final cleanup
+confirms eighteen keychain and fifty-four application/socket scopes absent.
+D246 is resolved. Keep x64 release lifecycle explicitly pending until
+the host allocation failure is cleared and the whole scenario passes. Preserve
+current evidence under ignored `packaged-lifecycle-*` logs/receipts. Then port
+shared UI components and SASS from the approved reference before adding native
+recovery/progress presentation. Full phase 03 acceptance remains pending.
+
+The 544 repository inputs outside `docs/` have digest
+`53fa568601ebbf8b1be629364f6cbbcb6e2fa7311fe622784c5201e250cbdcdb`.
+
+## Prior verified worker-recovery checkpoint
+
 **03.3 running-worker recovery after `6a13be8`:** socket-loss recovery is
 committed. Branch `fix/native-worker-recovery` retires a failed supervisor and
 reloads the normal authenticated lifecycle on the next admitted bootstrap.
@@ -18,7 +75,7 @@ absent. All four macOS packages pass; original ARM resources are restored and
 frontend `0.0.53` is unchanged. Host fixture/socket namespaces are independently
 absent. Final classification/privacy review covers 439 sources, 623 source inputs
 and 59 artifacts with one unchanged exception. Formatting and review pass.
-D244 is resolved; next ID D245. Record the verified correction and continue
+D244 is resolved; next ID D245. This correction is committed as `b57afbd`. Continue
 actual packaged WebView/exit/relaunch lifecycle without a stop. See
 [worker evidence](evidence/03.3-worker-recovery.md).
 
@@ -1154,14 +1211,16 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Finish authenticated supervisor verification recorded in the current milestone.
-   Preserve the original failed attempts and independently verify owned cleanup.
-2. Complete tests, coverage, package checks, review and evidence; commit the
-   meaningful verified local increment without pushing or publishing.
-3. Continue actual packaged local bootstrap/shutdown and recovery-progress UX,
-   then remaining supported-platform credential/storage integration and 03.5
-   durability. Keep existing-data upgrades backup-required and financial entry
-   recovery-required until independent phase 05 enrollment.
+1. Preserve D249's host-wide IPC allocation failure and the pending host-restart
+   question. Once allocation recovers, complete the x64 release lifecycle and
+   current diagnostic fixture matrix, preserving all failed attempts and cleanup.
+2. Port the original shared UI components and SASS to correct D248 before adding
+   recovery/progress UI. Reuse the private approved source locators, preserve
+   verified localization/accessibility behavior, and compare matching synthetic
+   screens. Do not recreate retained screens or call the foundation shell parity.
+3. Continue remaining supported-platform credential/storage integration and
+   phase 03.5 durability. Existing-data upgrades remain backup-required and
+   financial entry recovery-required until independent phase 05 enrollment.
 4. Retain Linux keychain/fallback, Windows redistribution/ACLs, D216 GUI and real
    macOS prompt/update requirements. Do not restart deferred observations.
 

@@ -64,8 +64,9 @@ fn refuses_other_user_access_special_permissions_and_wrong_file_kinds() {
 }
 
 #[test]
-fn allows_only_deny_entries_on_ancestors_and_no_extended_acl_on_private_storage() {
+fn allows_only_deny_entries_on_ancestors_and_parents_and_no_acl_on_private_storage() {
     assert!(storage_acl_tag_allowed(StorageEntry::Ancestor, 2));
+    assert!(storage_acl_tag_allowed(StorageEntry::Parent, 2));
     for entry in [
         StorageEntry::Ancestor,
         StorageEntry::TemporaryRoot,
@@ -79,7 +80,6 @@ fn allows_only_deny_entries_on_ancestors_and_no_extended_acl_on_private_storage(
     }
     for entry in [
         StorageEntry::TemporaryRoot,
-        StorageEntry::Parent,
         StorageEntry::Directory,
         StorageEntry::Lock,
     ] {

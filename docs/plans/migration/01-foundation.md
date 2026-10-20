@@ -1,6 +1,6 @@
 # Phase 01: Foundation and behavioral contracts
 
-Status: Complete for the local foundation gate on 2026-10-17. Slices 01.1–01.5 and a clean-clone full aggregate pass. Product acceptance, remote CI and later feature/platform gates remain pending. Phase 00's deferred keep-alive observations retain their later owner.
+Status: Complete for the local foundation gate on 2026-10-17. Slices 01.1–01.5 and a clean-clone full aggregate pass. Original-UI preservation remains incomplete (D248); the passing gate covers functional scaffolding only. Product acceptance, remote CI and later feature/platform gates remain pending. Phase 00's deferred keep-alive observations retain their later owner.
 
 Decisions: L6-L7, L9, L16, L21-L22, L24, L29-L30, L33, L36, L40, L43, L46. Evidence: G1-G8; R5, R16-R20, R26, R28, R32, R36-R38; X7.
 

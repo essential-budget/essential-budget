@@ -21,7 +21,7 @@ Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by 
 | R13 | Shared-budget actions use only the acting person's provider key; an owner key never supplies missing member credentials.                                                                                                                    | 08                          | Planned     |
 | R14 | CSV/OFX/QFX import handles at least three formats per type, mapping, duplicate re-imports, legitimate identical transactions, and currency rejection.                                                                                       | 09                          | Planned     |
 | R15 | SimpleFIN claim/link/sync, schedules, limits, error handling, secret isolation, matching, and Resolve pass fixtures and available live verification.                                                                                        | 09                          | Planned     |
-| R16 | Every retained feature has behavioral coverage on each applicable adapter, documented test disposition, and no silent loss of capabilities.                                                                                                 | 01, 06-12                   | In progress |
+| R16 | Every retained feature preserves the original UI through source ports and visual comparison, has behavioral coverage on each applicable adapter and a documented test disposition, and loses no capabilities silently.                      | 01, 06-12                   | In progress |
 | R17 | All retained features are available without commercial gates or usage-credit state.                                                                                                                                                         | 01, 06-12, 14               | Planned     |
 | R18 | Skipping the optional sample leaves zero budgets; selecting it creates one localized sample after local recovery setup.                                                                                                                     | 06                          | Planned     |
 | R19 | Reviewed repository-wide checks find no retired branding, obsolete product machinery, private identifiers, or development provenance; necessary third-party identifiers have narrow documented exceptions.                                  | 01, 14                      | In progress |
@@ -91,6 +91,14 @@ For each L1-L48 decision, the phase that owns its implementation must record whe
 Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Android regression passes all six cases. The same signed readback package passes archive download, generation/save-prompt cancellation, physical storage refusal, staging cleanup, release and retry on both iPhone and iPad. Both saved 1,000,244,893-byte Apple archives independently pass cloud SHA-256, ZIP CRC and age-header verification. All device reservations are terminal, all verifier/Android host resources and Apple buckets are independently absent. D092 is resolved; D090 retains the unexplained earlier pressure variation without converting failed attempts into passes. No mid-copy Apple cancellation, current-iPadOS release coverage or physical low-memory termination is claimed. See the [00.4 evidence](evidence/00.4-recovery-progress.md).
 
 ## Current evidence
+
+The [actual packaged lifecycle continuation](evidence/03.3-packaged-lifecycle.md)
+adds scoped X1/X8/G8/R38 evidence through actual macOS ARM debug/release and x64
+debug WebView/keychain/exit lifecycles. Native relaunch/adoption/crash recovery
+passes in those runs. X64 release remains pending the reproduced host allocation
+failure D249. The full foundation and Linux regressions pass. D248 separately
+requires porting the original UI; the temporary shell is no visual acceptance
+evidence. No row becomes Passed.
 
 The [running-worker correction](evidence/03.3-worker-recovery.md) adds scoped
 X1/X8/R38 evidence for retry after a database crash while the app remains open.

@@ -80,6 +80,16 @@ Follow the approved recovery and secrets contracts. Validate uploads and outboun
 
 Preserve UI lifecycle, accessibility, keyboard/focus, responsive layout, localization, and observer timing requirements. Start independent reads concurrently, distinguish errors from denied/required states, and bound retry/loading paths. Use American English for English user-facing text and no em dashes in `docs/user-documentation/`.
 
+Port the approved reference UI from its existing components and SASS. Preserve
+its layout, typography, spacing, colors, icons, navigation, dialogs and responsive
+behavior. Do not recreate retained screens or introduce a new visual design.
+Adapt platform bindings, localization, approved feature removals and documented
+defect corrections while retaining the presentation. New setup or recovery
+states must use the retained visual components. Review comparable synthetic
+screens at matching viewport, theme and text size; behavior tests alone do not
+establish visual preservation. Temporary foundation screens are test scaffolding,
+not completed product UI.
+
 ## Pure-function unit coverage
 
 All handwritten pure functions require **100% statements, branches, functions, and lines from unit tests**, enforced per source file. For Rust, use **100% LLVM regions, branches, functions, and lines** under the native measurement decision below. This applies throughout the repository, including pure logic outside `packages/core`. Extract pure domain logic from mixed UI/IO modules into cohesive modules where practical. A mixed module retaining pure domain functions remains in the per-file coverage scope until they are extracted; its location cannot remove them from the obligation.

@@ -133,3 +133,13 @@ Fallbacks must cover Arabic, Hebrew, Cyrillic, Greek, Devanagari, Thai and CJK,
 alongside English/Spanish. Theme references unavailable locally fall back
 predictably with a translated notice. No font binaries or license review are
 claimed shipped by this feasibility work; R30/R32 remain pending.
+
+### Packaged local lifecycle continuation
+
+The opt-in macOS lifecycle fixture uses the same pinned WebDriver already used
+by the native feasibility harness. It drives the actual packaged WebView and OS
+keychain through synthetic pre-reserved application scopes. Production packages
+exclude the driver; default local gates do not load keychain test credentials.
+See [packaged lifecycle evidence](../plans/migration/evidence/03.3-packaged-lifecycle.md)
+for actual architecture/build results and remaining platform limits. This is
+native integration evidence, not visual preservation of the original UI.

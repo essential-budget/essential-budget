@@ -8,6 +8,14 @@ Decisions: L8, L15, L34, L36-L37, L40-L42, L46. Evidence: R5-R6, R16-R18, R20, R
 
 Deliver complete everyday budgeting through both adapters while preserving calculation and interaction behavior. Each slice includes its own schemas, RPC invariants, UI, events, backup coverage, translations, documentation, and tests.
 
+Port the original UI implementation and styles for every retained screen.
+Preserve its appearance, layout and navigation while adapting data bindings to
+the platform boundary. Do not design replacement screens from the behavior
+inventory. The developer reaffirmed this requirement on 2026-10-20; D248 records
+the current foundation gap. Before UI acceptance, compare synthetic states with
+the approved reference at matching viewport, theme and text size, and document
+only the differences required by approved product changes or defect fixes.
+
 ## Incremental slices
 
 ### 06.1 Onboarding and application shell

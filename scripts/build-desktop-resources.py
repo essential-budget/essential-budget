@@ -16,7 +16,7 @@ resources = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(resources)
 
 
-def build(args):
+def build(args, *, config="src-tauri/tauri.database.conf.json", product_name="Essential Budget", instrumented_fixture=False):
     if sys.platform != "darwin":
         raise RuntimeError("Production package verification currently requires macOS; other targets remain pending")
     tool = resources.resource_tool()
@@ -38,19 +38,28 @@ def build(args):
     for name in ("CFLAGS", "CXXFLAGS"):
         env[name] = shlex.join([*shlex.split(env.get(name, "")), *native_maps])
     arguments = ["bun", "x", "--no-install", "tauri", "build", "--target", args.target,
-                 "--config", "src-tauri/tauri.database.conf.json", "--bundles", "app"]
+                 "--config", config, "--bundles", "app"]
     if args.mode == "debug":
         arguments.append("--debug")
     resources.run([*arguments, "--", "--locked", "--offline"], cwd=resources.ROOT / "apps/desktop", env=env)
     target = Path(env.get("CARGO_TARGET_DIR", resources.ROOT / "apps/desktop/src-tauri/target"))
     if not target.is_absolute():
         target = resources.ROOT / "apps/desktop" / target
-    package = target / args.target / args.mode / "bundle/macos/Essential Budget.app"
+    package = target / args.target / args.mode / "bundle/macos" / (product_name + ".app")
     with (package / "Contents/Info.plist").open("rb") as source_info:
         info = plistlib.load(source_info)
     if info.get("LSMinimumSystemVersion") != "13.0" or info.get("CFBundleExecutable") != "essential-budget-desktop":
         raise RuntimeError("Unexpected desktop package identity or deployment floor")
     executable = package / "Contents/MacOS/essential-budget-desktop"
+    if not instrumented_fixture:
+        tree = resources.run(["cargo", "tree", "--manifest-path", str(resources.MANIFEST), "--locked", "--offline",
+                              "--target", args.target, "--features", "bundled-database", "--edges", "normal"], env=env)
+        if "tauri-plugin-wdio-webdriver" in tree:
+            raise RuntimeError("Test driver remains in the production dependency graph")
+        contents = executable.read_bytes()
+        if any(marker in contents for marker in [b"EB_LIFECYCLE_DRIVER_PORT", b"TAURI_WEBDRIVER_PORT",
+                                                  b"org.essentialbudget.lifecycle.", b"/wdio/eval"]):
+            raise RuntimeError("Test lifecycle capability remains in the production executable")
     architecture = "arm64" if args.target == "aarch64-apple-darwin" else "x86_64"
     if resources.run(["lipo", "-archs", str(executable)]).strip() != architecture:
         raise RuntimeError("Desktop package architecture does not match its database target")
@@ -80,7 +89,9 @@ def build(args):
     resources.run([sys.executable, str(resources.ROOT / "scripts/check-packaged-resource-controls.py"),
                    "--verifier", str(binaries[0]), "--resources", str(packaged)])
     print(json.dumps({"verified": True, "target": args.target, "mode": args.mode,
-                      "packageFiles": len(names), "databaseFiles": len(plan["files"]), "manifestSha256": args.manifest_sha256}))
+                      "packageFiles": len(names), "databaseFiles": len(plan["files"]), "manifestSha256": args.manifest_sha256,
+                      "productionDriverAbsent": not instrumented_fixture}))
+    return package
 
 
 def main():

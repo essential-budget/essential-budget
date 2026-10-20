@@ -35,8 +35,9 @@ fn check_acl(file: &File, kind: StorageEntry) -> Result<(), &'static str> {
         fn acl_get_tag_type(entry: *mut c_void, tag: *mut u32) -> libc::c_int;
     }
     // macOS ACLs can grant access independently of mode bits. Fail closed for
-    // extended grants. Harmless deny-only ACLs are allowed on ancestors, including
-    // normal home directories. Never change an existing directory's permissions.
+    // extended grants. Harmless deny-only ACLs are allowed on ancestors and the
+    // parent, including normal OS app-data parents. They confer no access. Never
+    // change an existing directory's permissions or accept ACLs on private storage.
     // SAFETY: the descriptor remains open; each ACL pointer is validated, used
     // only by its matching libc API, and freed exactly once before returning.
     unsafe {

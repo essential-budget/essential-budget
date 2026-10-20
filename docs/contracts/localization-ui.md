@@ -4,6 +4,14 @@ Slice 01.4 implements this foundation for the shared web and desktop frontend.
 Authenticated bootstrap, persisted user settings in database adapters, financial
 feature screens, and the complete device/browser matrix remain later-phase work.
 
+Visual preservation is incomplete. The temporary home/preferences surfaces,
+modal presentation and theme styles are foundation scaffolding, not a port of
+the approved reference UI. D248 tracks their replacement with retained source
+components and SASS. Keep the verified localization, cancellation and accessibly
+named dialog behavior while restoring the original presentation. Foundation
+tests and screenshots establish their stated functional scope only; they do
+not establish original-UI fidelity.
+
 ## Translation ownership
 
 `packages/core/src/catalogs.ts` owns English/Spanish common and error strings.

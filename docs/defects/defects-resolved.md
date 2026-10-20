@@ -1,5 +1,43 @@
 # Resolved defects
 
+## D246: the native storage parent check rejects normal macOS delete-denial ACLs
+
+Found 2026-10-20 in the first actual packaged local lifecycle run. Both native
+setup and the reservation fixture refuse the OS app-data parent before creating
+the application directory. Read-only inspection establishes that its mode and
+ownership are private but it carries the normal deny-delete ACL. The policy
+allows deny-only ACLs on ancestors but rejects the same harmless restriction on
+the immediate parent. No database or keychain credential was created. Guarded
+cleanup and an independent repeat of the parent observation confirm absence of
+the owned application scopes.
+
+Permit deny-only parent entries while retaining refusal of all extended grants
+and every ACL on private database/socket directories and lock files. Never edit
+the actual OS parent permissions. The corrected policy and real filesystem
+regression are in progress; packaged lifecycle acceptance remains pending.
+
+Resolution, 2026-10-20: the parent accepts deny-only ACL entries and still refuses
+all grants; private database/socket directories and lock files still reject all
+ACLs. All nine actual filesystem cases, 43 native policy cases and all ten pure
+Rust files at per-file 100% pass. The full foundation gate and both Linux
+regressions pass. Actual ARM debug/release and x64 debug packaged lifecycles
+initialize through the normal OS parent and complete cleanup. The diagnostic
+x64 release reaches cluster initialization with both credentials present,
+confirming this parent check passes there too; its later host IPC allocation
+failure is tracked separately in D249. No OS parent permissions were changed.
+
+## D245: first packaged-lifecycle compile omits the required resource digest
+
+Found 2026-10-20 while enabling the opt-in packaged lifecycle fixture. The first
+Cargo invocation enables bundled resources without supplying the previously
+verified manifest digest. The existing build guard correctly refuses before
+application compilation. No successful fixture build is claimed from that run.
+
+Resolution: the corrected invocation supplies the verified target-specific
+digest and the fixture compilation passes. The original failure log remains
+recorded and the production resource-trust guard is unchanged. Compilation does
+not establish packaged event-loop lifecycle behavior.
+
 ## D244: the running local worker cannot recover after a postmaster crash
 
 Found 2026-10-20 during phase 03.3 lifecycle continuation. Killing the owned

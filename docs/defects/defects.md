@@ -1,5 +1,72 @@
 # Open defects
 
+## D249: first x64 release packaged bootstrap fails without retained state
+
+Found 2026-10-20 during actual macOS packaged lifecycle verification under local
+x64 emulation. Package integrity and WebView readiness pass, but the first valid
+bootstrap fails the recovery-required/empty-budget assertion. The fixture does
+not yet retain its result classification or installation stage, so the cause is
+unknown. Guarded cleanup passes. ARM debug/release and x64 debug success cannot
+replace this failed release result. Add bounded non-secret state observations
+and reproduce before claiming the fourth package scenario passes.
+
+The diagnostic replay returns `retry_later` at `cluster-initializing`, with both
+credential scopes present. The exact bundled x64 `initdb` independently fails
+with `shmget`/ENOMEM for a 56-byte segment. A native ARM process also fails to
+allocate a new 56-byte private segment with ENOMEM. This establishes a host-wide
+shared-memory allocation failure at the time of the replay, rather than a
+release-only application failure. Two existing segments are visible, so a simple
+segment-count explanation is not established. Neither belongs to a positively
+identified current disposable scope; neither was removed. No kernel setting was
+changed. The original sparse first attempt's cause remains unproved.
+
+Owned application/keychain/database scopes and the separate initdb-only scope
+are absent. Actual x64 release lifecycle remains pending host recovery and a
+fresh complete scenario; a later pass must not erase these failed attempts.
+
+## D248: shared foundation presentation does not preserve the original UI
+
+Reported by the developer on 2026-10-20 after observing the desktop app. Read-only
+comparison with the approved reference confirms that the temporary home,
+preferences, modal presentation and theme styles are newly written substitutes.
+The original application uses retained header/toolbar components and established
+SASS and theme presentation. Existing foundation behavior/localization tests do
+not establish visual parity. The native lifecycle continuation did not introduce
+these surfaces, but displaying them as the app exposes the incomplete UI port.
+
+Port the original components and styles rather than recreating their appearance.
+Preserve required localization, accessibility, cancellation and platform
+boundaries; exclude only approved removed features and correct documented
+defects. Compare synthetic states at matching viewport, theme and text size.
+Do not count the temporary shell, native lifecycle success or new screenshots
+of substitute screens as completed UI migration. Resolve the shared foundation
+before implementing additional recovery/progress presentation; full retained
+feature screens remain with their numbered migration slices.
+
+## D247: first release WebDriver readiness request returns an unexplained error
+
+Found 2026-10-20 in the first macOS ARM release packaged lifecycle run. Package
+integrity checks pass and the reserved app starts, but the first synchronous
+WebView readiness script returns HTTP 500. The initial fixture does not retain
+the response body, so that result establishes no cause. No bootstrap/database
+or keychain creation is reached; guarded cleanup passes. The ARM debug scenario
+passes separately and cannot substitute for this failed release result.
+
+Capture bounded private driver diagnostics, reproduce and resolve the actual
+failure before claiming release lifecycle coverage. Do not hide it with an
+unexplained retry or substitute a debug build.
+
+Follow-up: the diagnostic replay reproduces HTTP 500 with the explicit driver
+error `script timeout` during synchronous readiness evaluation. The driver uses
+window-global result polling, which is unsuitable for observing a document that
+may still navigate. The fixture now uses the established bounded element/text
+readiness path, retries only element absence and continues to reject HTTP 500.
+Navigation interference is an inference from the driver source, not a captured
+browser trace. The corrected actual ARM release scenario passes all lifecycle assertions and
+cleanup. The original synchronous-evaluation failure cause remains unproved;
+retain this historical uncertainty separately from the passing DOM-readiness
+scenario.
+
 ## D216: older minimum-runtime fixture repository signing key is expired
 
 Found 2026-10-18 while preparing a fresh Linux production resource test using
@@ -180,7 +247,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D245.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D250.
 
 ## D051: one hosted ownership observation failed without a classified reason
 
