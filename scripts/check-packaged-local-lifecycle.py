@@ -236,6 +236,12 @@ class Fixture:
             os.killpg(self.paused_initializer, signal.SIGCONT)
             self.paused_initializer = None
 
+    def startup_progress(self, unrelated=False):
+        method = "unrelatedProgress" if unrelated else "progress"
+        return self.request(f"/session/{self.session}/execute/async", {
+            "script": "const done = arguments[arguments.length - 1]; window.__ebLifecycleProbe." + method + "().then(done, () => done({failed:true}));",
+            "args": []})
+
     def slow_bootstrap(self):
         self.request(f"/session/{self.session}/execute/async", {
             "script": self.adapter_probe + "\nwindow.__ebLifecycleProbe = window.__EB_LOCAL_BOOTSTRAP_PROBE__({callId: () => crypto.randomUUID(), invoke: (command, args) => window.__TAURI_INTERNALS__.invoke(command, args)}); arguments[arguments.length - 1](true);",
@@ -262,6 +268,12 @@ class Fixture:
             self.wait_probe(4, {"state": "failed", "code": "retry_later"})
             if self.probe("window.__ebLifecycleProbe.read(0)") != {"state": "pending"}:
                 raise RuntimeError("Cancellation affected the independent startup waiter")
+            if self.startup_progress() != {"stage": "initializing"}:
+                raise RuntimeError("Progress unavailable while startup admission is occupied")
+            if self.startup_progress(unrelated=True) != {"stage": "waiting"}:
+                raise RuntimeError("Native progress leaked across connection generations")
+            if self.startup_progress() != {"stage": "initializing"}:
+                raise RuntimeError("Unrelated progress read changed native startup")
             elapsed = time.monotonic() - started
         finally:
             self.resume_initializer()
@@ -282,10 +294,13 @@ class Fixture:
             raise RuntimeError("Native admission was not released after startup completion")
         for index in range(1, 4):
             self.wait_probe(index, {"state": "failed", "code": "cancelled"})
+        if self.startup_progress() != {"stage": "recovery-required"}:
+            raise RuntimeError("Committed startup progress did not preserve recovery enrollment")
         (self.work / "slow-bootstrap.json").write_text(json.dumps({
             "verified": True, "heldSeconds": round(elapsed, 3),
             "realSharedAdapter": True, "cancelledWaiters": 3,
             "nativeAdmissionRefusedWhileHeld": True,
+            "progressAvailableWhileHeld": True, "progressConnectionIsolated": True,
             "retryIdentityUnchanged": True}) + "\n")
         return first["value"]
 

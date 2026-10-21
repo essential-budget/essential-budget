@@ -2,6 +2,22 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  local_startup_waiting: "Waiting for local startup…",
+  local_startup_preparing: "Preparing local storage…",
+  local_startup_credentials: "Opening local credentials…",
+  local_startup_initializing: "Setting up your local database…",
+  local_startup_recovering: "Recovering your local database…",
+  local_startup_schema: "Preparing your local database…",
+  local_startup_finishing: "Finishing local startup…",
+  local_startup_failed: "Local startup needs another attempt.",
+  local_startup_progress_unavailable: "Startup progress is unavailable",
+  local_startup_progress_retry:
+    "Local startup may still be running. Try reading its progress again.",
+  local_startup_stop_waiting: "Stop waiting",
+  local_startup_stopped: "You stopped waiting",
+  local_startup_stopped_description:
+    "Local startup may continue in the background.",
+  loading_caption: "Loading...",
   brand: "Essential Budget",
   welcome: "Make room for what matters.",
   preferences: "Settings",
@@ -48,6 +64,23 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  local_startup_waiting: "Esperando el inicio local…",
+  local_startup_preparing: "Preparando el almacenamiento local…",
+  local_startup_credentials: "Abriendo las credenciales locales…",
+  local_startup_initializing: "Configurando tu base de datos local…",
+  local_startup_recovering: "Recuperando tu base de datos local…",
+  local_startup_schema: "Preparando tu base de datos local…",
+  local_startup_finishing: "Finalizando el inicio local…",
+  local_startup_failed: "El inicio local necesita otro intento.",
+  local_startup_progress_unavailable:
+    "El progreso del inicio no está disponible",
+  local_startup_progress_retry:
+    "El inicio local puede seguir en curso. Intenta consultar su progreso de nuevo.",
+  local_startup_stop_waiting: "Dejar de esperar",
+  local_startup_stopped: "Dejaste de esperar",
+  local_startup_stopped_description:
+    "El inicio local puede continuar en segundo plano.",
+  loading_caption: "Cargando...",
   brand: "Essential Budget",
   welcome: "Haz espacio para lo que importa.",
   preferences: "Ajustes",

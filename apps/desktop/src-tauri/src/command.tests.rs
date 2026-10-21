@@ -102,3 +102,33 @@ fn hosted_command_permissions_and_validation_precede_network_io() {
     );
     drop(held);
 }
+
+#[test]
+fn progress_bypasses_busy_startup_slots_but_keeps_caller_and_payload_checks() {
+    let payload = json!({"protocolVersion":1,"callId":ID,"operation":"bootstrap","context":{"connectionId":ID,"generation":1,"mode":"local"},"request":null}).to_string();
+    let app = create_app(mock_builder()).unwrap();
+    let slots = app.state::<request_slots::RequestSlots>();
+    let held: Vec<_> = (0..4).map(|_| slots.acquire().unwrap()).collect();
+    let reply = invoke_in(
+        &app,
+        "main",
+        local_origin(),
+        "local_startup_progress",
+        &payload,
+    )
+    .unwrap();
+    assert_eq!(reply["error"]["code"], "capability_unavailable");
+    assert_eq!(
+        invoke("main", local_origin(), "local_startup_progress", "{").unwrap()["error"]["code"],
+        "invalid_input"
+    );
+    assert!(invoke("other", local_origin(), "local_startup_progress", &payload).is_err());
+    assert!(invoke(
+        "main",
+        "https://example.invalid",
+        "local_startup_progress",
+        &payload
+    )
+    .is_err());
+    drop(held);
+}

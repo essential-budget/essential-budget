@@ -183,3 +183,11 @@ export {
   backupOperationReceiptSchema,
   type BackupOperationReceipt,
 } from "@essential-budget/core";
+
+export {
+  localStartupProgressSchema,
+  localStartupMessage,
+  type LocalStartupProgress,
+} from "@essential-budget/core";
+export { createNativeStartupProgress } from "./native-startup-progress.js";
+export type { LocalStartupProgressCapability } from "./capability-contracts.js";

@@ -1030,3 +1030,28 @@ and checks cancellable waits, retained native admission, completion and retry.
 It resumes that group before every cleanup path. The fixture is absent from
 application composition and ordinary production output. It does not supply
 product progress UI or prove database crash-replay duration.
+
+## Connection-scoped startup progress during phase 03.3
+
+`packages/core/src/local-startup.ts` owns the strict stage schema, inferred type,
+and typed message-key mapping. It is included in unit-only per-file coverage.
+`packages/platform/src/native-startup-progress.ts` owns native invocation,
+connection capture, timeout, cancellation, sanitization and single-read admission
+as effect orchestration. `LocalStartupProgressCapability` exposes only the
+connection-scoped read; features do not import native invocation APIs.
+
+The pure native `local_progress.rs` owns fixed stage serialization and connection
+matching. It is classified in both source inventories and measured by the
+existing LLVM gate, including its unimported-source and rejection controls.
+`local_runtime.rs` publishes snapshots alongside its existing supervisor effects;
+the shell's explicitly permitted command reads them without startup admission.
+No SQL, dependency, lockfile, or credential-storage contract changes.
+
+`DelayedSpinner` ports the original full-page caption and content wrapper;
+`HomeCard` explicitly retains inline presentation. `LocalStartupProgress` uses
+that component, `EmptyListMessage`, and existing Ionic controls and SASS for
+localized, accessible observation, retry and cancellation. Separate component
+and browser tests cover lifecycle behavior. Mode-entry/application composition
+remains 06.1. The [progress evidence](../plans/migration/evidence/03.3-startup-progress.md)
+records exact coverage, original-source visual comparison, native/package
+verification and remaining acceptance limits.

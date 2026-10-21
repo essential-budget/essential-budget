@@ -363,3 +363,36 @@ fence older asynchronous work. HTTP effects are supplied at composition; desktop
 composition must use the required native network path. Features consume the
 shared interface without choosing their own transport. The native implementation
 and other capability families remain required by phase 03.
+
+## Local startup progress
+
+`LocalStartupProgressCapability.read(connection, options)` returns the strict
+`localStartupProgressSchema`: one `stage` from `waiting`, `preparing`,
+`credentials`, `initializing`, `recovering`, `schema`, `recovery-required`, or
+`failed`. It contains no paths, credentials, process output, counts, percentages,
+or financial data. This is an informational hint; only validated bootstrap can
+establish identity, and phase 05 recovery enrollment still gates financial entry.
+
+The native `local_startup_progress` command uses the existing version-one
+bootstrap request envelope and reply correlation. It accepts only the bundled
+main WebView under an explicit capability permission. It reads a small snapshot
+with a nonblocking lock, bypassing the startup worker queue and data-command
+slots. It does not initialize, retry, cancel, or mutate the database. The native
+snapshot belongs to the bootstrap's connection ID, generation, and mode; a
+nonmatching connection sees `waiting` without another connection's stage.
+
+The platform reader captures the selected connection and invalidates results on
+caller cancellation or scope change. Each reader admits one native read until
+its underlying invocation settles, even if its caller stops waiting. Progress
+reads retain an ordinary bounded deadline; local bootstrap remains exempt.
+Malformed, extra-field, uncorrelated, and raw native failures become sanitized
+platform failures. Progress cannot bind a session or grant access.
+
+The retained `LocalStartupProgress` component mounts while its owner's bootstrap
+wait is pending. It polls serially every half second after settlement, stops
+after three consecutive read failures, and offers an explicit progress-read
+retry. Stopping the wait cancels observation and notifies the bootstrap owner;
+it does not claim to stop initialization. Unmount and generation changes discard
+late results and release timers/listeners. Progress announcing
+`recovery-required` is displayed as finishing startup until the owner's validated
+bootstrap resolves. Full mode-entry/bootstrap composition remains phase 06.1.

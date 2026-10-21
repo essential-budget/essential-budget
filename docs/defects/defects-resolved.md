@@ -1,5 +1,48 @@
 # Resolved defects
 
+## D261: cleanup readback assumes the casing of a Docker diagnostic
+
+Found 2026-10-21 in the private startup-progress cleanup audit. The helper expects
+`No such object`, while the installed Docker returns `no such object` for both
+already removed Linux fixtures. Inspection returns an empty JSON array and the
+independent run-label listings are empty. The failed helper result is retained;
+it is not evidence that those containers remained.
+
+Resolution, 2026-10-21: normalize the diagnostic's case while requiring exit one,
+an empty JSON inspection result and a successful empty exact-run-label listing.
+The final independent audit passes. No deletion authority or disposable-target
+guard changes. D121 separately records the actual interrupted-run leftovers and
+their guarded removal.
+
+## D260: stopping startup observation removes its status announcement
+
+Found 2026-10-21 during 03.3 accessibility review. The progress consumer shows
+its stopped-wait confirmation but removes the live status region, leaving the
+state change without explicit announcement semantics. A new component regression
+fails because the confirmation has no accessible status role.
+
+Resolution, 2026-10-21: retain a polite atomic status announcement around the
+existing stopped-wait presentation. The regression passes without changing its
+layout, native cancellation, or bootstrap authority. Component and keyboard
+browser checks assert the stopped message and absence of the loading spinner.
+The failed control is preserved in the progress evidence.
+
+## D259: new progress test wiring violates existing gate contracts
+
+Found 2026-10-21 during the first 03.3 progress checks. The new Rust source was
+classified as TypeScript pure code in the root inventory, a test closure retained
+an overly long inferred borrow, and the native coverage harness could not resolve
+a crate-root re-export used by the test. The platform assertion also compared
+JSON field order, and the tests used a Promise helper newer than the approved
+TypeScript library target. Those attempts failed and do not count as verification.
+
+Resolution, 2026-10-21: use `native-pure` classification, a test function with
+typed reference parameters, direct policy-module import, parsed payload comparison,
+and a compatible deferred-promise fixture. The corrected scoped static, unit,
+integration and component gates pass. Native unit coverage and every rejection
+control pass for both owners. No production target, threshold, assertion outcome,
+or deadline was weakened. Earlier failed logs remain in the private receipt set.
+
 ## D257: the shared request deadline abandons slow native bootstrap
 
 Found 2026-10-21 while tracing 03.3 progress admission before adding its UI

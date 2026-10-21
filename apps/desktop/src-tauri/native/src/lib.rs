@@ -32,3 +32,6 @@ pub use resources::{
 };
 pub use storage::{storage_acl_tag_allowed, storage_permissions, StorageEntry};
 pub type NativeFailure = serde_json::Value;
+
+mod local_progress;
+pub use local_progress::{local_progress_reply, LocalProgress, LocalProgressSnapshot};

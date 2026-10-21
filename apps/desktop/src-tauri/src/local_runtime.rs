@@ -8,7 +8,8 @@ use crate::{
     local_supervisor::{LocalProgress, LocalSupervisor},
 };
 use essential_budget_native::{
-    local_bootstrap_reply, retryable_reply, unavailable_reply, DataRequest,
+    local_bootstrap_reply, local_progress_reply, retryable_reply, unavailable_reply, DataRequest,
+    LocalProgressSnapshot,
 };
 use std::{
     path::PathBuf,
@@ -36,7 +37,7 @@ pub struct LocalRuntime {
     sender: Mutex<Option<SyncSender<Call>>>,
     worker: Mutex<Option<JoinHandle<Result<(), &'static str>>>>,
     cancelled: Arc<AtomicBool>,
-    progress: Arc<Mutex<Option<LocalProgress>>>,
+    progress: Arc<Mutex<Option<LocalProgressSnapshot>>>,
 }
 
 impl LocalRuntime {
@@ -93,7 +94,18 @@ impl LocalRuntime {
     }
 
     pub fn progress(&self) -> Option<LocalProgress> {
-        self.progress.lock().ok().and_then(|progress| *progress)
+        self.progress
+            .try_lock()
+            .ok()
+            .and_then(|progress| progress.as_ref().map(|snapshot| snapshot.stage))
+    }
+
+    pub fn progress_reply(&self, request: &DataRequest) -> String {
+        // No worker queue, process IO or startup admission. Never block the event loop.
+        match self.progress.try_lock() {
+            Ok(progress) => local_progress_reply(request, progress.as_ref()),
+            Err(_) => retryable_reply(request),
+        }
     }
 
     pub fn shutdown(&self) -> Result<(), &'static str> {
@@ -126,7 +138,7 @@ fn run<S: DatabaseSecretStore>(
     secrets: impl Fn() -> Result<S, &'static str>,
     receiver: Receiver<Call>,
     cancelled: &AtomicBool,
-    progress: &Mutex<Option<LocalProgress>>,
+    progress: &Mutex<Option<LocalProgressSnapshot>>,
 ) -> Result<(), &'static str> {
     let resources = LocalDatabaseResources {
         root: &config.resources,
@@ -139,9 +151,19 @@ fn run<S: DatabaseSecretStore>(
             let _ = first.reply.send(retryable_reply(&first.request));
             continue;
         }
+        let report = |stage| {
+            if let Ok(mut current) = progress.lock() {
+                *current = Some(LocalProgressSnapshot {
+                    context: first.request.context.clone(),
+                    stage,
+                });
+            }
+        };
+        report(LocalProgress::Preparing);
         let mut lease = match LocalStorageLock::acquire(&config.installation) {
             Ok(lease) => lease,
             Err(_) => {
+                report(LocalProgress::Failed);
                 let _ = first.reply.send(retryable_reply(&first.request));
                 continue;
             }
@@ -149,6 +171,7 @@ fn run<S: DatabaseSecretStore>(
         let secrets = match secrets() {
             Ok(secrets) => secrets,
             Err(_) => {
+                report(LocalProgress::Failed);
                 let _ = first.reply.send(retryable_reply(&first.request));
                 continue;
             }
@@ -159,14 +182,11 @@ fn run<S: DatabaseSecretStore>(
             &mut lease,
             &secrets,
             cancelled,
-            |state| {
-                if let Ok(mut current) = progress.lock() {
-                    *current = Some(state);
-                }
-            },
+            report,
         ) {
             Ok(supervisor) => supervisor,
             Err(_) => {
+                report(LocalProgress::Failed);
                 let _ = first.reply.send(retryable_reply(&first.request));
                 continue;
             }
@@ -177,6 +197,12 @@ fn run<S: DatabaseSecretStore>(
             let Some(current) = call.take() else {
                 break;
             };
+            if let Ok(mut progress) = progress.lock() {
+                *progress = Some(LocalProgressSnapshot {
+                    context: current.request.context.clone(),
+                    stage: LocalProgress::RecoveryRequired,
+                });
+            }
             let reply = if cancelled.load(Ordering::Acquire) {
                 retryable_reply(&current.request)
             } else {
@@ -184,6 +210,12 @@ fn run<S: DatabaseSecretStore>(
                     Ok(raw) => local_bootstrap_reply(&current.request, &raw, supervisor.identity()),
                     Err(_) => {
                         restart = true;
+                        if let Ok(mut progress) = progress.lock() {
+                            *progress = Some(LocalProgressSnapshot {
+                                context: current.request.context.clone(),
+                                stage: LocalProgress::Failed,
+                            });
+                        }
                         retryable_reply(&current.request)
                     }
                 }

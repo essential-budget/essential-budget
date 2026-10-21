@@ -110,7 +110,7 @@ const HomeCard: FC<HomeCardProps> = ({
               testId="home-card-error"
             />
           ) : isLoading ? (
-            <DelayedSpinner delay={200} />
+            <DelayedSpinner inline delay={200} />
           ) : isEmpty ? (
             <EmptyListMessage
               title={emptyTitle}

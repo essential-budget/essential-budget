@@ -2,9 +2,16 @@
 import { platformErrorSchema } from "@essential-budget/core/errors";
 import { createAdapterScope } from "../src/adapter-scope.js";
 import { createDataAdapter } from "../src/data-adapter.js";
+import { createNativeStartupProgress } from "../src/native-startup-progress.js";
 import { createNativeDataTransport } from "../src/native-data-transport.js";
 
-function createProbe(effects: Parameters<typeof createNativeDataTransport>[0]) {
+function createProbe(effects: {
+  callId(): string;
+  invoke(
+    command: "data_execute" | "local_startup_progress",
+    arguments_: { payload: string },
+  ): Promise<unknown>;
+}) {
   const scope = createAdapterScope();
   const connection = scope.select({
     connectionId: "019eea3b-04f0-7000-8000-000000000042",
@@ -15,12 +22,40 @@ function createProbe(effects: Parameters<typeof createNativeDataTransport>[0]) {
     scope,
     transport: createNativeDataTransport(effects),
   });
+  const progress = createNativeStartupProgress({
+    connection,
+    scope,
+    ...effects,
+  });
   type Outcome =
     | { state: "pending" }
     | { state: "ready"; value: Awaited<ReturnType<typeof adapter.bootstrap>> }
     | { state: "failed"; code: string };
   const calls: { controller: AbortController; outcome: Outcome }[] = [];
   return {
+    progress() {
+      return progress.read(connection);
+    },
+    async unrelatedProgress() {
+      const otherScope = createAdapterScope();
+      otherScope.select({
+        connectionId: connection.connectionId,
+        mode: "local",
+      });
+      const other = otherScope.select({
+        connectionId: connection.connectionId,
+        mode: "local",
+      });
+      try {
+        return await createNativeStartupProgress({
+          connection: other,
+          scope: otherScope,
+          ...effects,
+        }).read(other);
+      } finally {
+        otherScope.clear();
+      }
+    },
     start() {
       const call: (typeof calls)[number] = {
         controller: new AbortController(),

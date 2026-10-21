@@ -1,5 +1,6 @@
 import type {
   ConnectionContext,
+  LocalStartupProgress,
   PlatformInformation,
   SessionContext,
   SubscriptionRequest,
@@ -207,4 +208,12 @@ export interface BackupsCapability {
     request: BackupRestoreRequest,
     options?: CapabilityOptions,
   ): Promise<BackupOperationReceipt>;
+}
+
+/** Connection-scoped hints only; progress never establishes identity or recovery. */
+export interface LocalStartupProgressCapability {
+  read(
+    context: ConnectionContext,
+    options?: CapabilityOptions,
+  ): Promise<LocalStartupProgress>;
 }

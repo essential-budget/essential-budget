@@ -1,7 +1,7 @@
 # Phase 03: Native desktop runtime and platform adapters
 
 Status: In progress on `fix/local-bootstrap-wait`, following packaged checkpoint
-`097aa2d`. The current macOS packaged lifecycle matrix passes, including slow
+`2708d35`. The current macOS packaged lifecycle matrix passes, including slow
 initialization through the shared adapter and bounded native admission.
 Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
@@ -62,6 +62,15 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [connection-scoped progress continuation](evidence/03.3-startup-progress.md)
+adds fixed native stages through an explicitly permitted snapshot command,
+available while startup admission is occupied. The scoped platform reader and
+retained full-page loading/error components preserve cancellation, stale-result
+isolation, bounded read retry, localization and accessibility. Original spinner
+comparisons, scoped gates, all four macOS lifecycles, four ordinary packages and
+both Linux process suites pass. Full mode-entry/bootstrap composition stays in 06.1 and
+financial entry remains recovery-required until 05.
 
 The [bootstrap lifetime prerequisite](evidence/03.3-bootstrap-lifetime.md)
 resolves D257: only local bootstrap is exempt from the ordinary request deadline.

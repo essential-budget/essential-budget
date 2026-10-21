@@ -92,6 +92,16 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [connection-scoped startup progress continuation](evidence/03.3-startup-progress.md)
+adds scoped X1/X8/G2/G8/R16/R32/R37/R38 evidence. Sanitized snapshots bypass startup
+admission, remain connection-scoped and never establish identity or recovery.
+The retained loading presentation passes eighteen exact original/port comparisons;
+477 unit, 136 integration, 682 database, seventeen component and twenty-four
+browser cases pass. All 67 pure TypeScript and eleven pure native files meet their per-file
+four-metric gates. All four macOS lifecycles, four ordinary packages and both
+Linux process suites pass. Full mode-entry composition and phase acceptance retain their owners;
+no product row becomes Passed.
+
 The [local bootstrap lifetime prerequisite](evidence/03.3-bootstrap-lifetime.md)
 adds scoped X1/X8/G8/R37/R38 evidence and resolves D257. Local startup remains
 cancellable beyond ordinary deadlines; actual packaged tests verify retained

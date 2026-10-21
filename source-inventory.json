@@ -1802,5 +1802,41 @@
   "apps/web/tests/e2e/foundation.spec.ts": {
     "kind": "test",
     "reason": "Browser regression for retained card states and responsive controls, text scaling and device appearance"
+  },
+  "packages/core/src/local-startup.ts": {
+    "kind": "pure",
+    "reason": "Strict native progress schema and stage-to-message policy; unit-only per-file coverage."
+  },
+  "packages/core/tests/local-startup.unit.test.ts": {
+    "kind": "test",
+    "reason": "Native progress schema and localized label contract."
+  },
+  "packages/platform/src/native-startup-progress.ts": {
+    "kind": "effect",
+    "reason": "Scoped native read orchestration, cancellation, timeout and bounded in-flight admission; policy lives in measured schemas."
+  },
+  "packages/platform/tests/native-startup-progress.integration.test.ts": {
+    "kind": "test",
+    "reason": "Progress boundary failure, admission and scope integration scenarios."
+  },
+  "apps/web/src/components/LocalStartupProgress.tsx": {
+    "kind": "component",
+    "reason": "Retained loading/error components with scoped progress polling and explicit retry/cancel lifecycle."
+  },
+  "apps/desktop/src-tauri/native/src/local_progress.rs": {
+    "kind": "native-pure",
+    "reason": "Sanitized progress response and connection matching; native unit coverage."
+  },
+  "apps/desktop/src-tauri/native/src/local_progress.tests.rs": {
+    "kind": "test",
+    "reason": "Native stage serialization and connection isolation scenarios."
+  },
+  "apps/web/tests/startup-progress.component.test.tsx": {
+    "kind": "test",
+    "reason": "Retained loading presentation, localized progress, cancellation, bounded retry and stale-result component contracts."
+  },
+  "apps/web/tests/e2e/startup-progress.spec.ts": {
+    "kind": "test",
+    "reason": "Browser keyboard, narrow/enlarged localized layout and progress retry/cancellation behavior."
   }
 }

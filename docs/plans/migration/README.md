@@ -32,7 +32,14 @@ production packages. Its x64 release failure D249 is now resolved by the
 lifecycle scenarios and all four ordinary packages pass with the restored UI.
 The original failures remain recorded. No complete phase acceptance is claimed.
 
-The latest [bootstrap lifetime continuation](evidence/03.3-bootstrap-lifetime.md)
+The [connection-scoped progress continuation](evidence/03.3-startup-progress.md)
+adds fixed native stages through a separate read path and the retained full-page
+loading component. Scoped native, coverage, integration, component, browser and
+original-source visual checks pass, as do all four macOS lifecycles, all four
+ordinary packages and both Linux process suites. Full mode entry/application bootstrap remains 06.1 and
+recovery enrollment remains 05. No product acceptance row advances.
+
+The prior [bootstrap lifetime continuation](evidence/03.3-bootstrap-lifetime.md)
 removes the unsafe ordinary deadline from local bootstrap while preserving
 cancellation and bounded native admission. The current four packaged lifecycle
 scenarios and four production package checks pass; D258 retains the first

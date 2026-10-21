@@ -26,14 +26,7 @@ const UNAVAILABLE: &str = "Local supervisor unavailable";
 const INTERRUPTED: &str = "Local cluster initialization interrupted";
 const CANCELLED: &str = "Local startup cancelled";
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum LocalProgress {
-    Credentials,
-    Initializing,
-    Recovering,
-    Schema,
-    RecoveryRequired,
-}
+pub use essential_budget_native::LocalProgress;
 
 struct ProcessOwner<'a> {
     resources: LocalDatabaseResources<'a>,

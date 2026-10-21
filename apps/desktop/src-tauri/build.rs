@@ -58,7 +58,11 @@ fn main() {
     }
     #[cfg(feature = "desktop-shell")]
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
-        tauri_build::AppManifest::new().commands(&["data_execute", "hosted_data_execute"]),
+        tauri_build::AppManifest::new().commands(&[
+            "data_execute",
+            "hosted_data_execute",
+            "local_startup_progress",
+        ]),
     ))
     .expect("Desktop permissions could not be built");
 }

@@ -6,6 +6,52 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 connection-scoped startup progress, 2026-10-21:** implemented on
+`fix/local-bootstrap-wait` after `2708d35`. Native progress reads bypass startup
+admission and return only fixed stages for the matching connection generation.
+The platform boundary validates correlation, bounds each progress read, preserves
+cancellation and discards stale results. Local bootstrap still has no ordinary
+deadline. The retained full-page spinner and progress/error components provide
+English/Spanish announcements, bounded read retry and stop-waiting behavior.
+They do not bind identity or bypass recovery enrollment.
+
+Scoped checks pass 477 unit, 136 integration, 682 database, seventeen component and
+twenty-four browser cases. All 67 pure TypeScript and eleven pure native files
+meet their per-file four-metric gates; native rejection controls and ordinary native checks
+pass. Eighteen equivalent original/port spinner comparisons match exactly.
+The automatic frontend advance to `0.0.66` is preserved. D259 records corrected
+new-test gate wiring; D260 fixes the stopped-wait status announcement.
+D261 corrects an audit diagnostic comparison. D247/D254/D258 remain open.
+D121 recurred when early failed gates interrupted two stateful fixtures; guarded
+removal and independent absence pass. Keep stateful tests sequential after static
+gates. Next defect ID: D262.
+
+All four packaged lifecycle scenarios and all four ordinary production package
+checks pass. Progress remains readable during native admission saturation and
+isolated across connection generations. Both Linux process suites pass and
+remove their containers. Independent readback confirms sixteen keychain entries,
+forty-eight owned paths, both Linux containers and all disposable database
+containers absent. Resources are restored, all production test capabilities are
+absent, and ARM packages contain only ARM binaries. See the
+[progress evidence](evidence/03.3-startup-progress.md). Complete mode entry and
+centralized bootstrap stay in 06.1, financial entry stays recovery-required until
+05, and no product acceptance row advances.
+
+Next implementation: resume 03.3 with the Windows durable-storage/ACL/lock
+prerequisite. Read the approved Windows feasibility and resource evidence, then
+compare the current Unix storage policy and effect boundary before implementing
+the Windows equivalent. Continue remaining supervision cases, then 03.4
+secrets/native UX and 03.5 durability. Keep the reusable progress consumer for
+06.1 composition.
+
+The 580 repository inputs outside `docs/` have digest
+`34962785ca6bfc350f5e66e2a559fcd44cc83a171213c646a55671ebd2ab7d47`.
+Private receipts are under `.local/inventory/startup-progress-20261021/`; the
+final package matrix and source receipt are in `review/`. No full foundation
+aggregate, hosted replay or Windows runtime execution is claimed for this slice.
+
+## Prior local bootstrap lifetime checkpoint
+
 **03.3 local bootstrap lifetime, 2026-10-21:** implemented on
 `fix/local-bootstrap-wait` after `097aa2d`. D257 is resolved: local bootstrap
 has no ordinary request deadline, while hosted bootstrap and all mutations

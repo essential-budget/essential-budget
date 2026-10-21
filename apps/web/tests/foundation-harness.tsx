@@ -5,6 +5,9 @@ import { IonReactRouter } from "@ionic/react-router";
 import { calculatorOutline, lockClosedOutline } from "ionicons/icons";
 import { LocaleProvider } from "../src/LocaleProvider.js";
 import { createLocaleSession } from "../src/localization.js";
+import { DelayedSpinner } from "../src/components/DelayedSpinner.js";
+import { LocalStartupProgress } from "../src/components/LocalStartupProgress.js";
+import { localStartupProgressSchema } from "@essential-budget/platform";
 import { AppHeader } from "../src/components/AppHeader.js";
 import { PreferencesPage } from "../src/PreferencesPage.js";
 import { StandardModalLayout } from "../src/StandardModalLayout.js";
@@ -29,7 +32,7 @@ const params = new URLSearchParams(location.search);
 const session = await createLocaleSession({
   store: {
     read: () => ({
-      language: "en",
+      language: params.get("language") === "es" ? "es" : "en",
       formatLocale: "en-US",
       theme: params.get("theme") === "dark" ? "dark" : "light",
       fontScale: Number(params.get("scale") ?? "1"),
@@ -42,6 +45,17 @@ const session = await createLocaleSession({
   reportMissing: () => {},
 });
 const state = params.get("state");
+const progress = {
+  read: async () => {
+    if (state === "error") throw new Error("Synthetic unavailable progress");
+    return localStartupProgressSchema.parse({ stage: state ?? "waiting" });
+  },
+};
+const connection = {
+  connectionId: "00000000-0000-4000-8000-000000000001",
+  generation: 1,
+  mode: "local" as const,
+};
 const items =
   state === "loading"
     ? null
@@ -59,7 +73,19 @@ function Harness() {
     <LocaleProvider session={session}>
       <IonApp>
         <IonReactRouter>
-          {params.get("view") === "settings" ? (
+          {params.get("view") === "spinner" ? (
+            <IonPage>
+              <DelayedSpinner delay={0} />
+            </IonPage>
+          ) : params.get("view") === "startup" ? (
+            <IonPage>
+              <LocalStartupProgress
+                connection={connection}
+                progress={progress}
+                onCancel={() => {}}
+              />
+            </IonPage>
+          ) : params.get("view") === "settings" ? (
             <PreferencesPage />
           ) : (
             <IonPage>

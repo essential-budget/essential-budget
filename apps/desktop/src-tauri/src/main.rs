@@ -78,6 +78,38 @@ async fn data_execute<R: tauri::Runtime>(
     Ok(essential_budget_native::unavailable_reply(&request))
 }
 
+/// A small read-only snapshot stays available while all startup slots are held.
+#[tauri::command]
+async fn local_startup_progress<R: tauri::Runtime>(
+    window: tauri::WebviewWindow<R>,
+    payload: String,
+) -> Result<String, essential_budget_native::NativeFailure> {
+    let url = window
+        .url()
+        .map_err(|_| essential_budget_native::retryable_failure())?;
+    let request = match essential_budget_native::local_request(
+        &payload,
+        &essential_budget_native::NativeCaller {
+            label: window.label(),
+            scheme: url.scheme(),
+            host: url.host_str(),
+            port: url.port(),
+            username: url.username(),
+            password: url.password(),
+        },
+    ) {
+        Ok(request) => request,
+        Err(reply) => return Ok(reply),
+    };
+    #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+    if let Some(runtime) =
+        window.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>()
+    {
+        return Ok(runtime.progress_reply(&request));
+    }
+    Ok(essential_budget_native::unavailable_reply(&request))
+}
+
 fn create_app<R: tauri::Runtime>(
     builder: tauri::Builder<R>,
 ) -> Result<tauri::App<R>, tauri::Error> {
@@ -126,7 +158,7 @@ fn create_app<R: tauri::Runtime>(
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![data_execute, hosted_data_execute])
+        .invoke_handler(tauri::generate_handler![data_execute, hosted_data_execute, local_startup_progress])
         .build(context)
 }
 

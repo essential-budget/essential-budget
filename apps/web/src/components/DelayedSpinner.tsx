@@ -1,8 +1,18 @@
-import { useEffect, useState } from "react";
-import { IonSpinner } from "@ionic/react";
+import { useEffect, useState, type ReactNode } from "react";
+import { IonContent, IonSpinner } from "@ionic/react";
 import { useTranslation } from "react-i18next";
 
-export function DelayedSpinner({ delay }: { delay: number }) {
+export function DelayedSpinner({
+  delay = 500,
+  inline = false,
+  message,
+  children,
+}: {
+  delay?: number;
+  inline?: boolean;
+  message?: string;
+  children?: ReactNode;
+}) {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -10,10 +20,8 @@ export function DelayedSpinner({ delay }: { delay: number }) {
     return () => clearTimeout(timer);
   }, [delay]);
   if (!visible) return null;
-  return (
+  const spinner = (
     <div
-      role="status"
-      aria-label={t("loading")}
       style={{
         position: "absolute",
         left: "50%",
@@ -22,11 +30,36 @@ export function DelayedSpinner({ delay }: { delay: number }) {
         textAlign: "center",
       }}
     >
-      <IonSpinner
-        name="lines-sharp-small"
-        color="primary"
-        style={{ transform: "scale(2)" }}
-      />
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-label={inline ? t("loading") : undefined}
+      >
+        <IonSpinner
+          name="lines-sharp-small"
+          color="primary"
+          style={{ transform: "scale(2)" }}
+          aria-hidden="true"
+        />
+        {!inline && (
+          <div
+            style={{
+              marginTop: "1.5rem",
+              fontSize: "0.875rem",
+              color: "var(--eb-theme-text-muted, var(--ion-color-medium))",
+            }}
+          >
+            {message ?? t("loading_caption")}
+          </div>
+        )}
+      </div>
+      {children}
     </div>
+  );
+  return inline ? (
+    spinner
+  ) : (
+    <IonContent className="ion-text-center">{spinner}</IonContent>
   );
 }

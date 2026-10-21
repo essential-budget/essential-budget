@@ -172,6 +172,17 @@ Found 2026-10-17 during phase 02.1's exploratory combined static/database task. 
 
 Recovery verified the exact container image, no-network/no-mount/tmpfs configuration, creation time, database run marker and current migration checksums. Guarded removal and independent absence passed. The subsequent complete foundation aggregate ended with no fixture container. General process-interruption cleanup remains unimplemented; keep database scenarios sequential after static gates and inspect disposable-resource absence after interrupted runs. No arbitrary listed container or hosted project was removed.
 
+Recurrence, 2026-10-21: two early startup-progress static/integration attempts
+failed and cancelled the stateful feasibility runner before its final cleanup.
+The final independent audit found two remaining isolated fixtures despite the
+later passing integration/database suites. Exact creation times, pinned image,
+run labels, no-network/no-port/no-mount/tmpfs configuration and in-database run
+markers positively identified both as those interrupted runs. The existing
+`assertDisposableTarget` guard preceded removal; independent absence passed.
+No product data or unrelated container was removed. D121 remains open. Keep
+stateful integration/database runs sequential after static gates, and retain an
+independent cleanup audit after interrupted attempts.
+
 ## D106: reference money boundaries do not enforce the new currency contract
 
 Found 2026-10-16 during slice 01.2 read-only schema/utility review. Budget creation/update schemas accept only USD despite the retained currency utilities supporting other precision counts. Several transaction/history shapes accept arbitrary numbers. A synthetic invocation accepts a transaction amount of 0.25 minor units, rejects a JPY budget, and converts a decimal amount to the unsafe integer 9,007,199,254,740,992. The account integer schema correctly rejects that unsafe integer, so no account-schema bypass is claimed. Currency conversion lacks a final safe-integer check; these are boundary results, not proof of persistence through every database path. Preserve the useful conversion responsibilities while implementing currency selection, strict integer bounds, aggregate overflow refusal and exact-decimal input tests in 01.3, 02 and 09. Do not preserve USD-only validation or unsafe acceptance as feature parity.
