@@ -27,8 +27,10 @@ packaged event-loop lifecycle remains next.
 The [packaged lifecycle continuation](evidence/03.3-packaged-lifecycle.md) now
 passes actual ARM debug/release and x64 debug WebView/keychain/exit/relaunch
 scenarios, the full foundation gate, Linux regressions and all four ordinary
-production packages. X64 release lifecycle remains pending the reproduced
-host-wide IPC allocation failure D249. No complete phase acceptance is claimed.
+production packages. Its x64 release failure D249 is now resolved by the
+[post-restart replay](evidence/03.3-post-restart-lifecycle.md): all four current
+lifecycle scenarios and all four ordinary packages pass with the restored UI.
+The original failures remain recorded. No complete phase acceptance is claimed.
 
 Developer clarification, 2026-10-20: preserve the original UI by porting its
 components and styles. Do not recreate retained screens. D248 recorded the

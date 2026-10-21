@@ -146,7 +146,7 @@ class Fixture:
         while time.monotonic() < deadline:
             try:
                 element = self.request(f"/session/{self.session}/element", {
-                    "using": "css selector", "value": "h1"})["element-6066-11e4-a52e-4f735466cecf"]
+                    "using": "css selector", "value": 'h1, [role="heading"][aria-level="1"]'})["element-6066-11e4-a52e-4f735466cecf"]
                 if self.request(f"/session/{self.session}/element/{element}/text") == "Essential Budget":
                     return
             except urllib.error.HTTPError as error:

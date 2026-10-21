@@ -92,8 +92,15 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [post-restart packaged replay](evidence/03.3-post-restart-lifecycle.md)
+resolves D249's measured host blocker and D255's outdated readiness selector.
+All four current macOS ARM/x64 debug/release lifecycle scenarios and ordinary
+packages pass with the original shared UI. Independent cleanup and resource
+restoration, static/privacy checks and twenty browser cases pass. This extends
+X1/X8/G8/R38 evidence; no product row becomes Passed.
+
 The [original shared UI foundation port](evidence/03.3-original-ui-foundation.md)
-adds scoped R16/R23/R36–R38/G8 evidence and resolves D248. Matching synthetic
+adds scoped R16/R32/R36–R38/G8 evidence and resolves D248. Matching synthetic
 captures include ninety exact pixel pairs and thirty explained composition or
 accessibility differences. The scoped gate passes 475 unit, thirteen component,
 one preference integration and twenty browser cases, plus build/static/privacy
@@ -103,8 +110,9 @@ remain pending. No product row becomes Passed.
 The [actual packaged lifecycle continuation](evidence/03.3-packaged-lifecycle.md)
 adds scoped X1/X8/G8/R38 evidence through actual macOS ARM debug/release and x64
 debug WebView/keychain/exit lifecycles. Native relaunch/adoption/crash recovery
-passes in those runs. X64 release remains pending the reproduced host allocation
-failure D249. The full foundation and Linux regressions pass. The temporary shell used in those
+passes in those runs. The initial x64 release host allocation failure D249 is
+preserved; its current replay is covered above. The full foundation and Linux
+regressions passed at that earlier checkpoint. The temporary shell used in those
 native runs is no visual acceptance evidence; the later shared UI correction
 is separately scoped above. No row becomes Passed.
 

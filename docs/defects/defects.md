@@ -16,30 +16,6 @@ sequential with browser verification. The concurrent attempt and sparse failure
 context remain in private `ui-browser-final-5*` logs; the exact historical blank
 page cause remains uncertain. The passing final run is `ui-browser-final-6.log`.
 
-## D249: first x64 release packaged bootstrap fails without retained state
-
-Found 2026-10-20 during actual macOS packaged lifecycle verification under local
-x64 emulation. Package integrity and WebView readiness pass, but the first valid
-bootstrap fails the recovery-required/empty-budget assertion. The fixture does
-not yet retain its result classification or installation stage, so the cause is
-unknown. Guarded cleanup passes. ARM debug/release and x64 debug success cannot
-replace this failed release result. Add bounded non-secret state observations
-and reproduce before claiming the fourth package scenario passes.
-
-The diagnostic replay returns `retry_later` at `cluster-initializing`, with both
-credential scopes present. The exact bundled x64 `initdb` independently fails
-with `shmget`/ENOMEM for a 56-byte segment. A native ARM process also fails to
-allocate a new 56-byte private segment with ENOMEM. This establishes a host-wide
-shared-memory allocation failure at the time of the replay, rather than a
-release-only application failure. Two existing segments are visible, so a simple
-segment-count explanation is not established. Neither belongs to a positively
-identified current disposable scope; neither was removed. No kernel setting was
-changed. The original sparse first attempt's cause remains unproved.
-
-Owned application/keychain/database scopes and the separate initdb-only scope
-are absent. Actual x64 release lifecycle remains pending host recovery and a
-fresh complete scenario; a later pass must not erase these failed attempts.
-
 ## D247: first release WebDriver readiness request returns an unexplained error
 
 Found 2026-10-20 in the first macOS ARM release packaged lifecycle run. Package
@@ -244,7 +220,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D255.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D257.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

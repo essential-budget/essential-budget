@@ -1,5 +1,28 @@
 # Resolved defects
 
+## D256: UI evidence cites the backup requirement instead of localization
+
+Found 2026-10-21 while reviewing the current acceptance record for the packaged
+replay. The original UI foundation paragraph cites R23, which requires backup
+round trips, although that slice only exercises localization and presentation.
+The intended localization mapping is R32. No backup proof occurred in that slice.
+
+Resolution, 2026-10-21: correct the mapping to R32. Preserve the actual UI
+evidence and every row's status; R23 remains Planned. Documentation review
+checks the mapping against the matrix definitions and the recorded tests.
+
+## D255: packaged readiness assumes the temporary header's HTML element
+
+Found 2026-10-21 during the post-restart packaged test review. The native
+WebView fixture searches only for `h1`, while the restored original header
+exposes a level-one heading through `role="heading"` and `aria-level="1"`.
+This selector no longer describes the shared UI's semantic readiness contract.
+Accept either native or explicit level-one heading markup while retaining the
+exact product-title assertion. Verify the current packaged lifecycle matrix;
+source review alone does not establish a passing native run.
+
+Resolution, 2026-10-21: the fixture accepts native or explicit level-one heading markup and retains the exact product-title assertion. All four current ARM/x64 debug/release packaged lifecycle scenarios pass with the restored original UI. All twenty shared browser cases also pass. No native application logic or readiness timeout changes.
+
 ## D253: modal comparison captures a sheet before presentation
 
 Found 2026-10-20 during manual review of the original-component screenshot
@@ -54,6 +77,32 @@ mount translated settings content only after namespace readiness. Verify failed
 load/retry and both preview locales without premature missing-key reports.
 
 Resolution, 2026-10-20: loading/error returns precede settings-catalog evaluation. Common translations cover those states; settings controls mount only after namespace readiness. Missing-catalog retry and both pseudo-locale browser cases pass without premature missing-key warnings in the final twenty-case run.
+
+## D249: first x64 release packaged bootstrap fails without retained state
+
+Found 2026-10-20 during actual macOS packaged lifecycle verification under local
+x64 emulation. Package integrity and WebView readiness pass, but the first valid
+bootstrap fails the recovery-required/empty-budget assertion. The fixture does
+not yet retain its result classification or installation stage, so the cause is
+unknown. Guarded cleanup passes. ARM debug/release and x64 debug success cannot
+replace this failed release result. Add bounded non-secret state observations
+and reproduce before claiming the fourth package scenario passes.
+
+The diagnostic replay returns `retry_later` at `cluster-initializing`, with both
+credential scopes present. The exact bundled x64 `initdb` independently fails
+with `shmget`/ENOMEM for a 56-byte segment. A native ARM process also fails to
+allocate a new 56-byte private segment with ENOMEM. This establishes a host-wide
+shared-memory allocation failure at the time of the replay, rather than a
+release-only application failure. Two existing segments are visible, so a simple
+segment-count explanation is not established. Neither belongs to a positively
+identified current disposable scope; neither was removed. No kernel setting was
+changed. The original sparse first attempt's cause remains unproved.
+
+Owned application/keychain/database scopes and the separate initdb-only scope
+are absent. Actual x64 release lifecycle remains pending host recovery and a
+fresh complete scenario; a later pass must not erase these failed attempts.
+
+Resolution of the current blocker, 2026-10-21: after the developer restarted the host, the native 56-byte allocation succeeds before and after the complete packaged matrix; each probe removes only its own segment. Current ARM/x64 debug/release lifecycle scenarios and all four ordinary production package checks pass. Independent rereads confirm eight owned keychain and twenty-four application/socket scopes absent; default ARM resources are restored. The original sparse failure remains unexplained and all failed attempts are preserved. This resolves the measured host allocation blocker without asserting its underlying cause or complete phase acceptance. See [post-restart evidence](../plans/migration/evidence/03.3-post-restart-lifecycle.md).
 
 ## D248: shared foundation presentation does not preserve the original UI
 

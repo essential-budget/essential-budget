@@ -1,10 +1,50 @@
 # Migration session checkpoint
 
-Updated 2026-10-20 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-21 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
+
+**Post-restart packaged lifecycle, 2026-10-21:** verified on
+`test/packaged-lifecycle-restart` after `5160196`. D249's measured host allocation
+blocker is resolved. The developer restarted the host; 56-byte private allocation
+probes pass before and after the matrix, removing only their own segments.
+All four current ARM/x64 debug/release lifecycle scenarios and all four ordinary
+production packages pass with the restored original UI and frontend `0.0.63`.
+
+D255 corrects the test's obsolete h1-only selector to accept the original header's
+accessible level-one heading while preserving its exact title assertion. No
+native runtime or pure-function logic changes. Independent cleanup confirms
+eight keychain scopes and twenty-four application/socket scopes absent. Default
+ARM resources and x64 staging are restored with matching original hashes; no
+application process remains. The uncached 23-task static/build gate and twenty
+serialized browser cases pass. Classification/privacy/license checks cover
+450 sources, 653 privacy inputs, 61 artifacts and 1,268 license entries.
+
+The reported Intel-support warning is consistent with deliberate x64 testing
+through Rosetta. Both ARM production packages contain forty ARM-only binaries
+and no Intel components. Intel hardware and future macOS coverage remain pending;
+the screenshot alone does not identify which bundle generated the warning.
+See [post-restart evidence](evidence/03.3-post-restart-lifecycle.md).
+
+D249's original sparse failure remains unexplained; its failed attempts are
+preserved. D247 and D254 retain their historical uncertainties. D256 corrects
+an acceptance-evidence reference from R23 backup to R32 localization. Next ID
+D257. No full foundation, database suite, native coverage or Linux rerun is
+claimed for this scoped replay, and no product acceptance row becomes Passed.
+
+Next: continue 03.3 recovery/progress through the retained UI and platform
+boundary, addressing slow bootstrap without a short UI timeout. Complete
+remaining supported-platform cases, then 03.4 and 03.5 in order. Financial entry
+remains recovery-required until phase 05; full feature screens remain in 06–12.
+The host-restart question is answered and no longer blocks this work.
+
+The 569 repository inputs outside `docs/` have digest
+`896ddd027b86b35fef98b67d8830d687ce2f1a9bba60b88edaf6edcc5dabfec0`.
+Private receipts are under `.local/inventory/host-restart-20261021/`.
+
+## Prior original UI foundation checkpoint
 
 **Original shared UI foundation, 2026-10-20:** implemented on
 `fix/original-ui-foundation` after `1988138`. D248 is resolved for the shared
@@ -1246,9 +1286,8 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 
 ## Exact next action
 
-1. Preserve D249's host-wide IPC allocation failure and the pending host-restart
-   question. Once allocation recovers, complete the x64 release lifecycle and
-   current diagnostic fixture matrix, preserving all failed attempts and cleanup.
+1. Preserve the completed post-restart matrix and D249's earlier failed attempts.
+   Host recovery is confirmed; all four current packaged lifecycle scenarios pass.
 2. Continue 03.3 recovery/progress through the verified original UI foundation.
    Inspect bootstrap timeout/admission ownership before adding the consumer;
    preserve slow recovery, cancellation and the platform boundary. Retain the

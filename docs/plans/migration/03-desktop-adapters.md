@@ -1,7 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `test/packaged-local-lifecycle`, following verified
-worker-recovery commit `b57afbd`. Slice 03.2 resource integrity and macOS packaging are implemented;
+Status: In progress on `test/packaged-lifecycle-restart`, following original UI
+foundation commit `5160196`. The current macOS packaged lifecycle matrix passes.
+Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
 native runtime or adapter conformance pass is claimed.
 
@@ -64,9 +65,11 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 The [actual packaged lifecycle continuation](evidence/03.3-packaged-lifecycle.md)
 passes macOS ARM debug/release and x64 debug WebView/keychain/exit/relaunch/
 adoption/recovery scenarios. It corrects normal parent deny-only ACL handling
-while retaining access-grant refusal. X64 release lifecycle remains pending a
-reproduced host-wide shared-memory allocation failure (D249). The full foundation
-and both Linux regressions pass; no complete phase acceptance is claimed.
+while retaining access-grant refusal. Its original x64 release failure is
+preserved as D249. The [post-restart replay](evidence/03.3-post-restart-lifecycle.md)
+now passes all four current ARM/x64 debug/release lifecycles and ordinary
+production packages. The earlier full foundation and Linux regressions retain
+their original scope; no complete phase acceptance is claimed.
 The [original UI foundation port](evidence/03.3-original-ui-foundation.md) now
 resolves D248 for the shared header/menu, cards, settings, modal and SASS. Scoped
 visual comparisons and twenty browser cases pass. Continue recovery/progress
