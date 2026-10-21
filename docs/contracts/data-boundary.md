@@ -345,6 +345,16 @@ work and never authorize a database actor. Bootstrap establishes instance/user
 identity before mutation dispatch. Timeout and caller cancellation differ;
 a dispatched write with an uncertain outcome never retries automatically.
 
+Local bootstrap has no ordinary request deadline: the native supervisor owns
+initialization/recovery until completion, failure or application shutdown. The
+caller can stop waiting or change connections at any time; late results are
+discarded and UI admission is released. Stopping a waiter does not stop the
+native lifecycle or claim rollback. The native command retains its own admission
+until it settles, so repeated cancelled waits cannot create an unbounded queue.
+Hosted bootstrap and all mutations keep their validated ordinary deadline
+(ten seconds by default, at most thirty seconds). This exception is selected by
+the captured connection mode and operation, never a feature-supplied opt-out.
+
 The hosted transport uses fixed canonical RPC destinations, a publishable key
 and the selected user's access token. It refuses redirects and bounds JSON to
 8 MiB in both directions. Decoded routing claims detect mismatches while the

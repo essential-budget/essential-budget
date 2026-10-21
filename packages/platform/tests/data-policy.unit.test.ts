@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { platformError } from "@essential-budget/core/errors";
 import {
   dataTimeout,
+  dataRequestTimeout,
   matchesDataReceipt,
   nextDataSlotCount,
 } from "../src/data-policy.js";
@@ -29,6 +30,21 @@ describe("shared data request policies", () => {
       expect(() => dataTimeout(value)).toThrow(
         expect.objectContaining(platformError("invalid_input")),
       );
+  });
+  it("exempts only local bootstrap from the validated ordinary deadline", () => {
+    expect(dataRequestTimeout("local", "bootstrap", 1)).toBeUndefined();
+    expect(dataRequestTimeout("hosted", "bootstrap", 10000)).toBe(10000);
+    for (const mode of ["local", "hosted"] as const)
+      for (const operation of [
+        "budget.mutate",
+        "account.mutate",
+        "category.mutate",
+        "flow.mutate",
+        "transaction.mutate",
+        "occurrence.mutate",
+        "resolution.mutate",
+      ] as const)
+        expect(dataRequestTimeout(mode, operation, 30000)).toBe(30000);
   });
   it("requires a valid exact request correlation after full result validation", () => {
     expect(matchesDataReceipt({ requestId: id, entities: [] }, id)).toBe(true);

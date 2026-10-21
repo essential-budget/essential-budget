@@ -1,7 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `test/packaged-lifecycle-restart`, following original UI
-foundation commit `5160196`. The current macOS packaged lifecycle matrix passes.
+Status: In progress on `fix/local-bootstrap-wait`, following packaged checkpoint
+`097aa2d`. The current macOS packaged lifecycle matrix passes, including slow
+initialization through the shared adapter and bounded native admission.
 Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
 native runtime or adapter conformance pass is claimed.
@@ -61,6 +62,14 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [bootstrap lifetime prerequisite](evidence/03.3-bootstrap-lifetime.md)
+resolves D257: only local bootstrap is exempt from the ordinary request deadline.
+Cancellation, stale-result isolation, mutation deadlines and native admission
+remain intact. All four current packaged lifecycles and ordinary packages pass;
+D258 preserves an earlier unexplained driver timeout. The scoped unit, database,
+integration, component and browser gates pass. Continue sanitized progress
+through the retained UI; full mode-entry/bootstrap composition stays in 06.1.
 
 The [actual packaged lifecycle continuation](evidence/03.3-packaged-lifecycle.md)
 passes macOS ARM debug/release and x64 debug WebView/keychain/exit/relaunch/

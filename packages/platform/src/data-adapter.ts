@@ -28,7 +28,11 @@ import {
 } from "@essential-budget/core/errors";
 import { interruptible } from "./async-request.js";
 import { transportFailure } from "./database-errors.js";
-import { dataTimeout, matchesDataReceipt } from "./data-policy.js";
+import {
+  dataRequestTimeout,
+  dataTimeout,
+  matchesDataReceipt,
+} from "./data-policy.js";
 import type { AdapterScope } from "./adapter-scope.js";
 import type { CapabilityOptions as OperationOptions } from "./capability-contracts.js";
 
@@ -91,12 +95,14 @@ export function createDataAdapter(input: {
       }
       if (controller.signal.aborted) throw platformError("cancelled");
       admission = scope.acquireData(bound);
-      timer = setTimeout(() => {
-        if (!controller.signal.aborted) {
-          timedOut = true;
-          controller.abort();
-        }
-      }, timeoutMs);
+      const deadline = dataRequestTimeout(bound.mode, operation, timeoutMs);
+      if (deadline !== undefined)
+        timer = setTimeout(() => {
+          if (!controller.signal.aborted) {
+            timedOut = true;
+            controller.abort();
+          }
+        }, deadline);
       const raw = await interruptible(
         transport.execute({
           operation,

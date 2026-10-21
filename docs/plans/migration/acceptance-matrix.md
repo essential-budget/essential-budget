@@ -92,6 +92,15 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [local bootstrap lifetime prerequisite](evidence/03.3-bootstrap-lifetime.md)
+adds scoped X1/X8/G8/R37/R38 evidence and resolves D257. Local startup remains
+cancellable beyond ordinary deadlines; actual packaged tests verify retained
+native admission and late-result isolation. All four current lifecycles and
+ordinary production packages pass, along with 476 unit, 682 database, 125
+integration, thirteen component and twenty browser cases. D258 preserves an
+earlier failed driver request. Progress UI and complete phase acceptance remain
+pending; no product row becomes Passed.
+
 The [post-restart packaged replay](evidence/03.3-post-restart-lifecycle.md)
 resolves D249's measured host blocker and D255's outdated readiness selector.
 All four current macOS ARM/x64 debug/release lifecycle scenarios and ordinary

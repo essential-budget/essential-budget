@@ -1,5 +1,27 @@
 # Open defects
 
+## D258: an Intel debug WebDriver call times out after successful slow bootstrap
+
+Found 2026-10-21 in the expanded packaged matrix. The x64 debug run passes
+the actual shared adapter's delayed initialization, cancellation, native admission
+and same-identity retry. Its next raw bootstrap WebDriver request receives no
+HTTP response within seventy seconds. The full lifecycle scenario fails;
+cleanup verifies both keychain entries and all owned application/socket scopes
+absent. The corresponding ARM debug/release and x64 release scenarios pass.
+
+The initial failed request has no callback-stage observation, so it does not
+establish whether native completion or test-driver delivery stalled. No product
+timeout is increased and no failed step is retried automatically. A diagnostic
+continuation marks only bounded callback stages on the synthetic document and
+attempts separate driver/DOM observations before cleanup. Retain the failed
+attempt even if a subsequent full replay passes. D247's older uncertainty is
+separate; an identical cause has not been established.
+
+The final diagnostic-source replay passes all four current packaged lifecycles
+and ordinary production packages without changing timeouts or retrying failed
+steps. D258 remains open as historical uncertainty. Its failed attempt and
+verified cleanup are preserved in the [lifetime evidence](../plans/migration/evidence/03.3-bootstrap-lifetime.md).
+
 ## D254: a browser verification run overlaps replacement of served build output
 
 Found 2026-10-20 during final shared UI verification. The fifth final browser
@@ -220,7 +242,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D257.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D259.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

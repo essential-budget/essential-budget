@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { budgetCommandSchema } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
 import { createAdapterScope } from "../src/adapter-scope.js";
@@ -44,7 +44,105 @@ function harness(
 const reply = (value: unknown) =>
   JSON.stringify({ protocolVersion: 1, callId: id, status: "ok", value });
 
+afterEach(() => vi.useRealTimers());
+
 describe("native invocation orchestration with an injected IPC effect", () => {
+  it("keeps slow local bootstrap pending beyond ordinary request deadlines", async () => {
+    vi.useFakeTimers();
+    let complete: (value: unknown) => void = () => {};
+    const state = harness(
+      () =>
+        new Promise((resolve) => {
+          complete = resolve;
+        }),
+    );
+    const settled = vi.fn();
+    const pending = state.adapter.bootstrap(state.connection);
+    void pending.then(settled, settled);
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(settled).not.toHaveBeenCalled();
+    complete(reply(ready));
+    await expect(pending).resolves.toEqual(ready);
+    expect(state.effects.invoke).toHaveBeenCalledTimes(1);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("still bounds concurrent local waits and releases them after cancellation", async () => {
+    vi.useFakeTimers();
+    let complete: (value: unknown) => void = () => {};
+    const effect = new Promise((resolve) => {
+      complete = resolve;
+    });
+    const state = harness(() => effect);
+    const controller = new AbortController();
+    const outcomes = Array.from({ length: 4 }, () =>
+      expect(
+        state.adapter.bootstrap(state.connection, {
+          signal: controller.signal,
+        }),
+      ).rejects.toEqual(platformError("cancelled")),
+    );
+    await expect(state.adapter.bootstrap(state.connection)).rejects.toEqual(
+      platformError("retry_later"),
+    );
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(state.effects.invoke).toHaveBeenCalledTimes(4);
+    controller.abort();
+    await Promise.all(outcomes);
+    // Stop waiting does not assert that the native owner stopped its lifecycle.
+    complete(reply(ready));
+    state.effects.invoke.mockResolvedValue(reply(ready));
+    await expect(state.adapter.bootstrap(state.connection)).resolves.toEqual(
+      ready,
+    );
+    expect(state.effects.invoke).toHaveBeenCalledTimes(5);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("keeps local mutations bounded and reports an uncertain dispatched outcome", async () => {
+    vi.useFakeTimers();
+    let fail: (reason: unknown) => void = () => {};
+    const state = harness(
+      () =>
+        new Promise((_resolve, reject) => {
+          fail = reject;
+        }),
+    );
+    const session = state.scope.bind(state.connection, ready);
+    const outcome = expect(
+      state.adapter.mutateBudget(session, request),
+    ).rejects.toEqual(platformError("transport_outcome_unknown", other));
+    await vi.advanceTimersByTimeAsync(10000);
+    await outcome;
+    fail(new Error("Synthetic late native failure"));
+    await Promise.resolve();
+    expect(state.effects.invoke).toHaveBeenCalledTimes(1);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("discards slow local completion after a connection change", async () => {
+    vi.useFakeTimers();
+    let complete: (value: unknown) => void = () => {};
+    const state = harness(
+      () =>
+        new Promise((resolve) => {
+          complete = resolve;
+        }),
+    );
+    const outcome = expect(
+      state.adapter.bootstrap(state.connection),
+    ).rejects.toEqual(platformError("cancelled"));
+    await vi.advanceTimersByTimeAsync(120_000);
+    state.scope.select({ connectionId: other, mode: "hosted" });
+    await outcome;
+    complete(reply(ready));
+    await Promise.resolve();
+    await expect(state.adapter.bootstrap(state.connection)).rejects.toEqual(
+      platformError("cancelled"),
+    );
+    expect(state.effects.invoke).toHaveBeenCalledTimes(1);
+    expect(vi.getTimerCount()).toBe(0);
+  });
   it("preserves a bounded native admission failure and supplies its own request correlation", async () => {
     const state = harness(async () => {
       throw platformError("retry_later", id);

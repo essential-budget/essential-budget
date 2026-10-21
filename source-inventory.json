@@ -1,4 +1,8 @@
 {
+  "packages/platform/probes/local-bootstrap.ts": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged lifecycle fixture injects real shared adapters into the synthetic WebView; absent from production composition."
+  },
   ".githooks/pre-push": {
     "kind": "effect",
     "reason": "Filesystem, process or report orchestration; no portable domain policy"

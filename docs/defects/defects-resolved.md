@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D257: the shared request deadline abandons slow native bootstrap
+
+Found 2026-10-21 while tracing 03.3 progress admission before adding its UI
+consumer. The shared data adapter applies its ten-second ordinary request
+deadline to local bootstrap, although the native supervisor deliberately permits
+long initialization/recovery. A new controlled-clock regression fails with
+`retry_later` before a pending local bootstrap can complete. The native lifecycle
+continues, so repeated retries can occupy its bounded command slots.
+
+Resolution, 2026-10-21: only local bootstrap is exempt from the ordinary
+request deadline. Caller/scope cancellation, stale-result refusal and native
+admission stay intact; hosted requests and mutations remain bounded. All 476
+unit, 125 integration, 682 database, thirteen component and twenty browser cases
+pass. All four current packaged lifecycle scenarios verify slow initialization,
+cancelled waiters, retained native admission and same-identity retry; all four
+ordinary production packages pass. D258 separately retains the first matrix's
+unexplained Intel debug driver timeout. See the [lifetime evidence](../plans/migration/evidence/03.3-bootstrap-lifetime.md).
+
 ## D256: UI evidence cites the backup requirement instead of localization
 
 Found 2026-10-21 while reviewing the current acceptance record for the packaged

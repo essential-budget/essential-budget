@@ -63,6 +63,7 @@ class Fixture:
         self.owned = False
         self.log = (self.work / "application.log").open("w")
         self.port = None
+        self.paused_initializer = None
         self.ledger = self.work / "ownership.json"
 
     def preflight(self):
@@ -79,6 +80,11 @@ class Fixture:
         self.owned = True
 
     def build(self):
+        probe = self.work / "local-bootstrap.js"
+        subprocess.run(["bun", "build", "packages/platform/probes/local-bootstrap.ts",
+                        "--target", "browser", "--format", "iife", "--outfile", str(probe)],
+                       cwd=ROOT, capture_output=True, check=True, timeout=60)
+        self.adapter_probe = probe.read_text()
         config = json.loads((ROOT / "apps/desktop/src-tauri/tauri.database.conf.json").read_text())
         config.update(identifier=self.identifier, productName=PRODUCT)
         config["build"]["features"].append("native-lifecycle-test")
@@ -168,12 +174,131 @@ class Fixture:
                        input="q", text=True, capture_output=True, check=True, timeout=10)
 
     def execute(self, payload):
-        result = self.request(f"/session/{self.session}/execute/async", {
-            "script": "const done = arguments[arguments.length - 1]; window.__TAURI_INTERNALS__.invoke('data_execute', {payload: arguments[0]}).then(value => done({reply: JSON.parse(value)})).catch(() => done({failed: true}));",
-            "args": [payload]})
+        try:
+            result = self.request(f"/session/{self.session}/execute/async", {
+                "script": "const done = arguments[arguments.length - 1]; document.documentElement.dataset.lifecycleRequest = 'native-pending'; window.__TAURI_INTERNALS__.invoke('data_execute', {payload: arguments[0]}).then(value => { document.documentElement.dataset.lifecycleRequest = 'native-replied'; done({reply: JSON.parse(value)}); document.documentElement.dataset.lifecycleRequest = 'callback-called'; }).catch(() => { document.documentElement.dataset.lifecycleRequest = 'native-rejected'; done({failed: true}); });",
+                "args": [payload]})
+        except (OSError, ValueError):
+            self.record_execute_failure()
+            raise
         if "reply" not in result:
             raise RuntimeError("Packaged data command failed")
         return result["reply"]
+
+    def record_execute_failure(self):
+        observation = {"applicationAlive": self.child is not None and self.child.poll() is None,
+                       "driverReady": None, "callbackState": None}
+        try:
+            observation["driverReady"] = self.request("/status", timeout=3)["ready"] is True
+            element = self.request(f"/session/{self.session}/element", {
+                "using": "css selector", "value": "html"}, timeout=3)["element-6066-11e4-a52e-4f735466cecf"]
+            state = self.request(f"/session/{self.session}/element/{element}/attribute/data-lifecycle-request", timeout=3)
+            if state in ("native-pending", "native-replied", "callback-called", "native-rejected"):
+                observation["callbackState"] = state
+        except (OSError, ValueError, KeyError):
+            # Diagnostic failure must not replace the original failed scenario.
+            pass
+        (self.work / "execute-failure.json").write_text(json.dumps(observation) + "\n")
+
+    def probe(self, expression):
+        return self.request(f"/session/{self.session}/execute/async", {
+            "script": "const done = arguments[arguments.length - 1]; done(" + expression + ");",
+            "args": []})
+
+    def initializer_process(self, pid):
+        result = subprocess.run(["ps", "-p", str(pid), "-o", "ppid=,pgid=,comm="],
+                                capture_output=True, text=True, timeout=5)
+        fields = result.stdout.strip().split(maxsplit=2)
+        return (result.returncode == 0 and len(fields) == 3 and self.child is not None
+                and fields[:2] == [str(self.child.pid), str(pid)]
+                and fields[2] == str(self.resources / "bin/initdb"))
+
+    def pause_initializer(self):
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            children = subprocess.run(["pgrep", "-P", str(self.child.pid)], capture_output=True,
+                                      text=True, timeout=5)
+            for candidate in children.stdout.split():
+                pid = int(candidate)
+                if self.initializer_process(pid):
+                    # This fresh process group belongs to this exact app child.
+                    # Pausing also holds initdb's bootstrap child, if present.
+                    os.killpg(pid, signal.SIGSTOP)
+                    self.paused_initializer = pid
+                    return
+            time.sleep(0.02)
+        raise RuntimeError("Owned initializer was not observed for slow startup proof")
+
+    def resume_initializer(self):
+        if self.paused_initializer is not None:
+            if not self.initializer_process(self.paused_initializer):
+                raise RuntimeError("Paused initializer ownership changed; signal refused")
+            os.killpg(self.paused_initializer, signal.SIGCONT)
+            self.paused_initializer = None
+
+    def slow_bootstrap(self):
+        self.request(f"/session/{self.session}/execute/async", {
+            "script": self.adapter_probe + "\nwindow.__ebLifecycleProbe = window.__EB_LOCAL_BOOTSTRAP_PROBE__({callId: () => crypto.randomUUID(), invoke: (command, args) => window.__TAURI_INTERNALS__.invoke(command, args)}); arguments[arguments.length - 1](true);",
+            "args": []})
+        if self.probe("window.__ebLifecycleProbe.start()") != 0:
+            raise RuntimeError("Unexpected adapter probe state")
+        self.pause_initializer()
+        try:
+            started = time.monotonic()
+            # Exceed both the ordinary default and maximum request deadline.
+            while time.monotonic() - started < 35:
+                if self.probe("window.__ebLifecycleProbe.read(0)") != {"state": "pending"}:
+                    raise RuntimeError("Shared adapter abandoned slow local startup")
+                time.sleep(0.5)
+            for index in range(1, 4):
+                if self.probe("window.__ebLifecycleProbe.start()") != index:
+                    raise RuntimeError("Unexpected concurrent adapter probe state")
+            # Waiters can cancel without terminating the native-owned lifecycle.
+            for index in range(1, 4):
+                self.probe(f"(window.__ebLifecycleProbe.cancel({index}), true)")
+                self.wait_probe(index, {"state": "failed", "code": "cancelled"})
+            if self.probe("window.__ebLifecycleProbe.start()") != 4:
+                raise RuntimeError("Unexpected bounded-admission probe state")
+            self.wait_probe(4, {"state": "failed", "code": "retry_later"})
+            if self.probe("window.__ebLifecycleProbe.read(0)") != {"state": "pending"}:
+                raise RuntimeError("Cancellation affected the independent startup waiter")
+            elapsed = time.monotonic() - started
+        finally:
+            self.resume_initializer()
+        first = self.wait_probe(0)
+        if first.get("state") != "ready":
+            raise RuntimeError("Slow local startup did not complete through the shared adapter")
+        # A real new native request must be admitted after held commands settle.
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            index = self.probe("window.__ebLifecycleProbe.start()")
+            retried = self.wait_probe(index)
+            if retried == first:
+                break
+            if retried != {"state": "failed", "code": "retry_later"}:
+                raise RuntimeError("Post-cancellation bootstrap returned an unexpected result")
+            time.sleep(0.1)
+        else:
+            raise RuntimeError("Native admission was not released after startup completion")
+        for index in range(1, 4):
+            self.wait_probe(index, {"state": "failed", "code": "cancelled"})
+        (self.work / "slow-bootstrap.json").write_text(json.dumps({
+            "verified": True, "heldSeconds": round(elapsed, 3),
+            "realSharedAdapter": True, "cancelledWaiters": 3,
+            "nativeAdmissionRefusedWhileHeld": True,
+            "retryIdentityUnchanged": True}) + "\n")
+        return first["value"]
+
+    def wait_probe(self, index, expected=None):
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            result = self.probe(f"window.__ebLifecycleProbe.read({index})")
+            if result != {"state": "pending"}:
+                if expected is not None and result != expected:
+                    raise RuntimeError("Shared adapter probe returned an unexpected state")
+                return result
+            time.sleep(0.05)
+        raise RuntimeError("Shared adapter fixture wait expired")
 
     def bootstrap(self):
         scope = "019eea3b-04f0-7000-8000-000000000042"
@@ -224,9 +349,12 @@ class Fixture:
         self.launch()
         if self.execute("{")["error"]["code"] != "invalid_input" or (self.storage / "data").exists():
             raise RuntimeError("Invalid WebView request initialized financial storage")
+        slow = self.slow_bootstrap()
         first = self.bootstrap()
         if first["status"] != "ok" or not first["value"]["localRecoveryRequired"] or first["value"]["budgets"]:
             raise RuntimeError("Unexpected packaged recovery-required bootstrap")
+        if slow != first["value"]:
+            raise RuntimeError("Shared adapter and native bootstrap identities differ")
         record = json.loads((self.storage / "installation.json").read_text())
         if record["installation"] != self.installation or record["identity"] != {"instance": first["value"]["instanceId"], "user": first["value"]["user"]["id"]}:
             raise RuntimeError("Packaged bootstrap identity was not committed")
@@ -258,6 +386,7 @@ class Fixture:
         owned = json.loads(self.ledger.read_text())
         if owned["installation"] != self.installation or owned["socket"] != self.namespace.name or not owned["systemPathsObservedAbsent"]:
             raise RuntimeError("Packaged fixture ledger mismatch; cleanup refused")
+        self.resume_initializer()
         if self.child is not None and self.child.poll() is None:
             self.child.kill()
             self.child.wait(timeout=10)

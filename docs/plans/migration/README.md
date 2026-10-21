@@ -32,6 +32,13 @@ production packages. Its x64 release failure D249 is now resolved by the
 lifecycle scenarios and all four ordinary packages pass with the restored UI.
 The original failures remain recorded. No complete phase acceptance is claimed.
 
+The latest [bootstrap lifetime continuation](evidence/03.3-bootstrap-lifetime.md)
+removes the unsafe ordinary deadline from local bootstrap while preserving
+cancellation and bounded native admission. The current four packaged lifecycle
+scenarios and four production package checks pass; D258 retains the first
+matrix's unexplained driver timeout. Recovery/progress presentation remains the
+next 03.3 step, with mode entry and full application bootstrap still in 06.1.
+
 Developer clarification, 2026-10-20: preserve the original UI by porting its
 components and styles. Do not recreate retained screens. D248 recorded the
 temporary foundation presentation gap, now corrected for the shared foundation

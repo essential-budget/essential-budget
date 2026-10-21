@@ -6,6 +6,54 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 local bootstrap lifetime, 2026-10-21:** implemented on
+`fix/local-bootstrap-wait` after `097aa2d`. D257 is resolved: local bootstrap
+has no ordinary request deadline, while hosted bootstrap and all mutations
+remain bounded. Caller/scope cancellation discards late results without claiming
+that native initialization stopped. Native admission remains held until the
+actual command settles. Original UI components and SASS are unchanged.
+
+The final current-source matrix passes all four ARM/x64 debug/release packaged
+lifecycles and all four ordinary production packages. Real shared adapters in
+the reserved WebView survive an initializer hold beyond thirty seconds; three
+cancelled waiters stay cancelled, excess native admission is refused, and retry
+returns the same committed identity. This is controlled slow initialization,
+not a slow WAL-replay measurement. The first x64 debug run fails on a later
+driver request; D258 preserves that unexplained failure despite the passing
+diagnostic-source matrix. D247 and D254 also remain historical uncertainties.
+
+Scoped checks pass 476 unit, 682 database, 125 integration, thirteen component
+and twenty browser cases. All 66 pure TypeScript files meet per-file 100%
+across four metrics. Static/build/privacy checks pass; the automatic frontend
+version advance to `0.0.64` is preserved. No full foundation aggregate, native
+coverage, Linux/Windows runtime or hosted replay is claimed for this increment.
+
+Independent audit confirms sixteen keychain entries and forty-eight owned
+application/socket paths absent across both matrix attempts. No fixture app or
+disposable database container remains. Default ARM resources and x64 staging
+are restored with original hashes. Both ARM packages contain forty ARM-only
+binaries; all four production packages exclude test capabilities. The new
+Intel-support notification explicitly names the intentionally executed Intel
+**Essential Budget Lifecycle Check** fixture. It can recur during Intel tests;
+it is separate from the resolved D249 host-allocation blocker.
+
+Next: expose sanitized native progress through a connection-scoped platform
+contract and retained UI components. Progress reads must remain available while
+startup command slots are occupied, discard stale results and never substitute
+for validated bootstrap or recovery enrollment. Port the original full-page
+loading presentation where needed and compare equivalent synthetic states.
+Full mode entry/centralized application bootstrap remains in 06.1; financial
+entry stays recovery-required until phase 05. Continue the remaining 03.3
+platform cases, then 03.4 and 03.5. Next defect ID: D259.
+
+The 570 repository inputs outside `docs/` have digest
+`352aa500a7b12e51866cb422aede76af6bb5e7e872816c9a81d49d115c1379c6`.
+Private receipts are under `.local/inventory/local-bootstrap-20261021/`, with
+the final matrix and source receipt under `replay/`. See the
+[lifetime evidence](evidence/03.3-bootstrap-lifetime.md).
+
+## Prior post-restart packaged checkpoint
+
 **Post-restart packaged lifecycle, 2026-10-21:** verified on
 `test/packaged-lifecycle-restart` after `5160196`. D249's measured host allocation
 blocker is resolved. The developer restarted the host; 56-byte private allocation
@@ -1289,7 +1337,8 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 1. Preserve the completed post-restart matrix and D249's earlier failed attempts.
    Host recovery is confirmed; all four current packaged lifecycle scenarios pass.
 2. Continue 03.3 recovery/progress through the verified original UI foundation.
-   Inspect bootstrap timeout/admission ownership before adding the consumer;
+   The bootstrap deadline/admission prerequisite now passes. Expose sanitized,
+   scoped progress without starving reads behind occupied startup slots;
    preserve slow recovery, cancellation and the platform boundary. Retain the
    private source/visual receipts and keep full feature ports in phases 06–12.
 3. Complete remaining 03.3 cases, then supported-platform credential/storage

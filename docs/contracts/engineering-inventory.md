@@ -1013,3 +1013,20 @@ permission to publish every binary. All new components and synthetic fixtures
 are included in the source inventory. See the
 [shared UI evidence](../plans/migration/evidence/03.3-original-ui-foundation.md)
 for measurements, corrections and remaining visual/adapter scope.
+
+## Local bootstrap lifetime prerequisite during phase 03.3
+
+`packages/platform/src/data-policy.ts` owns the pure operation/mode deadline
+decision; only local bootstrap delegates its lifetime to the native supervisor.
+`data-adapter.ts` remains the effect owner for timers, scope cancellation,
+validation and cleanup. No feature-facing transport selection or new dependency
+is introduced. Existing pure-file coverage applies to the new policy function.
+
+`packages/platform/probes/local-bootstrap.ts` is a nonproduction fixture injected
+only into a reserved synthetic packaged WebView. It composes the real scope,
+adapter and native transport. The existing opt-in packaged controller pauses
+only its identified initializer process group, holds it beyond thirty seconds,
+and checks cancellable waits, retained native admission, completion and retry.
+It resumes that group before every cleanup path. The fixture is absent from
+application composition and ordinary production output. It does not supply
+product progress UI or prove database crash-replay duration.

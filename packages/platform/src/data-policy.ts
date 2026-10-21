@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ConnectionContext, DataOperation } from "@essential-budget/core";
 import { uuidSchema } from "@essential-budget/core/primitives";
 import { platformError } from "@essential-budget/core/errors";
 
@@ -16,6 +17,15 @@ export function dataTimeout(input: unknown): number {
   const parsed = timeoutSchema.safeParse(input === undefined ? 10000 : input);
   if (!parsed.success) throw platformError("invalid_input");
   return parsed.data;
+}
+
+/** Native recovery owns its lifetime; a caller may stop waiting at any time. */
+export function dataRequestTimeout(
+  mode: ConnectionContext["mode"],
+  operation: DataOperation,
+  timeoutMs: number,
+): number | undefined {
+  return mode === "local" && operation === "bootstrap" ? undefined : timeoutMs;
 }
 
 export function matchesDataReceipt(
