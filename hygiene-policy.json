@@ -143,6 +143,12 @@
       "path": "packages/platform/tests/fixtures/images/animated.png",
       "sha256": "f2424f837e95640444f07ed485847b6da93beaaebda487354df42e97e7da4248",
       "reason": "Synthetic two-frame color PNG regression; exact bytes, frame count and metadata inspected; no private content or EXIF/ICC profile."
+    },
+    {
+      "path": "apps/web/public/logo.png",
+      "sha256": "574a37da292ef6fe4c4a4c6c904f3f7feb6f85af9857db75fd2cba3ed025458f",
+      "reason": "Retained product logo visually reviewed; PNG text and EXIF removed without changing image pixels; only IHDR, sRGB, IDAT and IEND chunks remain.",
+      "artifactPaths": ["apps/web/dist/logo.png", "apps/desktop/dist/logo.png"]
     }
   ]
 }

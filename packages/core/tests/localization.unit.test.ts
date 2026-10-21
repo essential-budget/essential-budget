@@ -88,6 +88,21 @@ describe("localization contracts", () => {
     expect(new Set(values.map(preferenceKey)).size).toBe(3);
     expect(() => preferenceKey({ instance: "", user: "u" })).toThrow();
   });
+  it("keeps old preference records valid and bounds optional text scaling", () => {
+    const stored = { language: "en", formatLocale: "en-US", theme: "system" };
+    expect(preferencesSchema.parse(stored)).toEqual(stored);
+    for (const fontScale of [0.75, 1, 1.5, 2]) {
+      expect(initialPreferences({ ...stored, fontScale }, "es")).toEqual({
+        ...stored,
+        fontScale,
+      });
+    }
+    for (const fontScale of [0.74, 2.01, Number.NaN, Infinity, "1.5", null]) {
+      expect(
+        preferencesSchema.safeParse({ ...stored, fontScale }).success,
+      ).toBe(false);
+    }
+  });
   it("exposes pseudo-locales only during development", () => {
     expect(previewLocale("en-XA", true)).toBe("en-XA");
     expect(previewLocale("en-XB", true)).toBe("en-XB");

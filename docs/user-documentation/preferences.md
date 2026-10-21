@@ -1,19 +1,27 @@
 # Language and appearance
 
-Open **Preferences**, then **Edit preferences**. Choose an interface language,
-number and date format, and appearance. Select **Save** to keep your choices.
-English and Spanish are available. Changing the interface language leaves your
-number and date format unchanged unless you also change that setting.
+Open **Menu**, then **Settings**. On wider screens, the list beside the cards
+jumps to each settings section. The logo returns to the dashboard.
 
-Appearance can follow your device setting or use a light or dark theme. The
-example on the preferences page shows how your selected regional format looks.
-It is an illustration, not a financial record.
+Under **Interface language**, select the language row, choose **English** or
+**Español**, and select **Save** in the dialog toolbar. Changing the interface
+language leaves your regional format unchanged. Open **Number and date format**
+to change that separately. The example shows your selected format; it is an
+illustration rather than a financial record.
 
-If you close the dialog with unsaved changes, choose **Keep editing** to return
-to the form or **Discard changes** to leave it. Keyboard users can press Escape
-to request the same close action.
+The **Theme Variant** card switches between light and dark appearance. Select
+**Use device appearance** to follow your device again. These changes save
+immediately. The sun or moon button in the header also switches appearance
+when there is room to display it.
 
-If saving fails, your previous preferences remain in effect. Try saving again.
-If the preferences page cannot load, select **Try again**. If your browser blocks
-or clears local storage, the application may use default preferences on your
-next visit.
+On tablets and wider screens, **Accessibility** provides a text-size slider
+from 75% to 200%. Use its arrow keys or drag the slider. Your choice persists
+for this instance and user, including when the window becomes narrower.
+
+If you close a language or format dialog with unsaved changes, choose
+**Keep editing** or **Discard changes**. Escape requests the same close action.
+The save and close icons have keyboard-accessible labels.
+
+If saving fails, your previous preferences remain in effect. Try again. If
+Settings cannot load, select **Try again**. If your browser blocks or clears
+local storage, the application may use defaults on your next visit.

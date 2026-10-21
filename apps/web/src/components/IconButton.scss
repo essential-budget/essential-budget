@@ -1,0 +1,41 @@
+:root {
+  --eb-icon-button-size: 3rem;
+}
+
+.eb-icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--eb-icon-button-size);
+  height: var(--eb-icon-button-size);
+  min-width: var(--eb-icon-button-size);
+  min-height: var(--eb-icon-button-size);
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+  overflow: visible;
+
+  &:hover:not(.disabled) {
+    background: rgb(var(--ion-color-primary-rgb), 0.1);
+  }
+
+  &:active:not(.disabled) {
+    background: rgb(var(--ion-color-primary-rgb), 0.2);
+  }
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ion-color-primary);
+    outline-offset: 2px;
+  }
+}

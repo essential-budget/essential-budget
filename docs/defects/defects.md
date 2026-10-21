@@ -1,5 +1,21 @@
 # Open defects
 
+## D254: a browser verification run overlaps replacement of served build output
+
+Found 2026-10-20 during final shared UI verification. The fifth final browser
+attempt passes nineteen cases but finds a blank page before the safe-area
+settings assertion. A separately started type-check command rebuilds the same
+served bundle during that run. The retained error context contains no page
+content and no failed-request diagnostics; the exact failed request is not
+established. Do not treat this overlapping run as valid final evidence or infer
+an application regression from it.
+
+After the build completes, the serialized current-source browser run passes all
+twenty cases with unchanged assertions. Keep builds that replace served output
+sequential with browser verification. The concurrent attempt and sparse failure
+context remain in private `ui-browser-final-5*` logs; the exact historical blank
+page cause remains uncertain. The passing final run is `ui-browser-final-6.log`.
+
 ## D249: first x64 release packaged bootstrap fails without retained state
 
 Found 2026-10-20 during actual macOS packaged lifecycle verification under local
@@ -23,25 +39,6 @@ changed. The original sparse first attempt's cause remains unproved.
 Owned application/keychain/database scopes and the separate initdb-only scope
 are absent. Actual x64 release lifecycle remains pending host recovery and a
 fresh complete scenario; a later pass must not erase these failed attempts.
-
-## D248: shared foundation presentation does not preserve the original UI
-
-Reported by the developer on 2026-10-20 after observing the desktop app. Read-only
-comparison with the approved reference confirms that the temporary home,
-preferences, modal presentation and theme styles are newly written substitutes.
-The original application uses retained header/toolbar components and established
-SASS and theme presentation. Existing foundation behavior/localization tests do
-not establish visual parity. The native lifecycle continuation did not introduce
-these surfaces, but displaying them as the app exposes the incomplete UI port.
-
-Port the original components and styles rather than recreating their appearance.
-Preserve required localization, accessibility, cancellation and platform
-boundaries; exclude only approved removed features and correct documented
-defects. Compare synthetic states at matching viewport, theme and text size.
-Do not count the temporary shell, native lifecycle success or new screenshots
-of substitute screens as completed UI migration. Resolve the shared foundation
-before implementing additional recovery/progress presentation; full retained
-feature screens remain with their numbered migration slices.
 
 ## D247: first release WebDriver readiness request returns an unexplained error
 
@@ -247,7 +244,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D250.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D255.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

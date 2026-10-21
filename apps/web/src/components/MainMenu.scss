@@ -1,0 +1,41 @@
+.popover-menu-content {
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+  }
+
+  ion-item ion-icon[slot="start"] {
+    font-size: 1.5rem;
+    min-width: 1.5rem;
+  }
+
+  ion-item ion-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .small-phone-only {
+    display: none;
+  }
+
+  @media (width <= 480px) {
+    .small-phone-only {
+      display: flex;
+    }
+  }
+
+  .version-item {
+    --min-height: 32px;
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+
+    .version-label {
+      font-size: 0.75rem;
+      color: var(--ion-color-medium);
+      text-align: center;
+      margin: 0;
+    }
+  }
+}

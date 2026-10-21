@@ -10,3 +10,11 @@ vi.stubGlobal(
     removeEventListener: vi.fn(),
   })),
 );
+
+vi.stubGlobal(
+  "ResizeObserver",
+  class {
+    observe() {}
+    disconnect() {}
+  },
+);

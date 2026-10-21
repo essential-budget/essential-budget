@@ -1,10 +1,5 @@
-import {
-  IonModal,
-  IonHeader,
-  IonToolbar,
-  IonContent,
-  IonFooter,
-} from "@ionic/react";
+import { IonModal, IonContent, IonSpinner, IonButton } from "@ionic/react";
+import { closeOutline, saveOutline } from "ionicons/icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -12,6 +7,9 @@ import {
   UiError,
   type errorsEn,
 } from "@essential-budget/platform";
+import { Toolbar } from "./components/Toolbar.js";
+import { IconButton } from "./components/IconButton.js";
+import "./StandardModalLayout.scss";
 
 interface ModalProps {
   isOpen: boolean;
@@ -19,8 +17,9 @@ interface ModalProps {
   title: string;
   children: ReactNode;
   dirty?: boolean;
-  onSave: (signal: AbortSignal) => Promise<void>;
+  onSave?: (signal: AbortSignal) => Promise<void>;
   timeoutMs?: number;
+  className?: string;
 }
 
 export function StandardModalLayout({
@@ -31,12 +30,15 @@ export function StandardModalLayout({
   dirty = false,
   onSave,
   timeoutMs = 15_000,
+  className = "",
 }: ModalProps) {
   const { t } = useTranslation();
   const modal = useRef<HTMLIonModalElement>(null);
   const operation = useRef<AbortController | null>(null);
   const confirmation = useRef<((value: boolean) => void) | null>(null);
-  const confirmButton = useRef<HTMLButtonElement>(null);
+  const dismissConfirmed = useRef(false);
+  const confirmButton = useRef<HTMLIonButtonElement>(null);
+  const discardButton = useRef<HTMLIonButtonElement>(null);
   const [pending, setPending] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<keyof typeof errorsEn | null>(null);
@@ -49,6 +51,7 @@ export function StandardModalLayout({
   useEffect(synchronizeLabel, [title]);
   useEffect(() => {
     if (isOpen) {
+      dismissConfirmed.current = false;
       setError(null);
       setPending(false);
       setConfirming(false);
@@ -63,14 +66,17 @@ export function StandardModalLayout({
   useEffect(() => {
     if (!confirming) return;
     const previous = document.activeElement;
-    confirmButton.current?.focus();
+    const frame = requestAnimationFrame(() => {
+      confirmButton.current?.shadowRoot?.querySelector("button")?.focus();
+    });
     return () => {
+      cancelAnimationFrame(frame);
       if (previous instanceof HTMLElement && previous.isConnected)
         previous.focus();
     };
   }, [confirming]);
   const canDismiss = async (_data?: unknown, role?: string) => {
-    if (role === "saved") return true;
+    if (dismissConfirmed.current || role === "saved") return true;
     if (operation.current || confirmation.current) return false;
     if (!dirty) return true;
     setConfirming(true);
@@ -84,7 +90,7 @@ export function StandardModalLayout({
     setConfirming(false);
   };
   const save = async () => {
-    if (operation.current || confirmation.current) return;
+    if (!onSave || operation.current || confirmation.current) return;
     const controller = new AbortController();
     operation.current = controller;
     setPending(true);
@@ -130,59 +136,94 @@ export function StandardModalLayout({
         operation.current?.abort();
         operation.current = null;
       }}
-      onDidDismiss={onClose}
-      className="standard-modal"
+      onDidDismiss={() => {
+        dismissConfirmed.current = true;
+        requestAnimationFrame(() => {
+          if (
+            !document.querySelector(
+              "ion-modal.show-modal, ion-alert.show-alert, ion-action-sheet.show-action-sheet",
+            )
+          )
+            document.body.classList.remove("backdrop-no-scroll");
+        });
+        onClose();
+      }}
+      breakpoints={[0, 1]}
+      initialBreakpoint={1}
+      className={`standard-modal-layout ${className}`}
     >
-      <IonHeader>
-        <IonToolbar>
-          <div className="modal-heading">
-            <h2>{title}</h2>
-            <button
-              type="button"
+      <Toolbar
+        title={title}
+        rightContent={
+          <>
+            {onSave && (
+              <IconButton
+                ionIcon={saveOutline}
+                ariaLabel={pending ? t("saving") : t("save")}
+                disabled={pending || confirming}
+                onClick={() => {
+                  void save();
+                }}
+              />
+            )}
+            <IconButton
+              ionIcon={closeOutline}
+              ariaLabel={t("close")}
               disabled={pending || confirming}
               onClick={() => {
                 void modal.current?.dismiss();
               }}
-            >
-              {t("close")}
-            </button>
-          </div>
-        </IonToolbar>
-      </IonHeader>
+            />
+          </>
+        }
+      />
       <IonContent>
         <div className="modal-content" aria-busy={pending}>
-          <fieldset disabled={pending || confirming}>{children}</fieldset>
+          <fieldset
+            disabled={pending || confirming}
+            inert={pending || confirming}
+          >
+            {children}
+          </fieldset>
           {error && <p role="alert">{t(error, { ns: "errors" })}</p>}
           {confirming && (
-            <div role="alertdialog" aria-label={t("unsaved")}>
+            <div
+              role="alertdialog"
+              aria-label={t("unsaved")}
+              onKeyDown={(event) => {
+                if (event.key !== "Tab") return;
+                event.preventDefault();
+                const keep = confirmButton.current;
+                const next =
+                  keep && event.nativeEvent.composedPath().includes(keep)
+                    ? discardButton.current
+                    : keep;
+                next?.shadowRoot?.querySelector("button")?.focus();
+              }}
+            >
               <p>{t("unsaved")}</p>
-              <button
-                ref={confirmButton}
-                type="button"
-                onClick={() => confirm(false)}
-              >
+              <IonButton ref={confirmButton} onClick={() => confirm(false)}>
                 {t("keepEditing")}
-              </button>
-              <button type="button" onClick={() => confirm(true)}>
+              </IonButton>
+              <IonButton
+                ref={discardButton}
+                fill="outline"
+                onClick={() => confirm(true)}
+              >
                 {t("discard")}
-              </button>
+              </IonButton>
             </div>
           )}
         </div>
-      </IonContent>
-      <IonFooter>
-        <div className="modal-actions">
-          <button
-            type="button"
-            disabled={pending || confirming}
-            onClick={() => {
-              void save();
-            }}
+        {pending && (
+          <div
+            className="standard-modal-layout-loading-overlay"
+            aria-hidden="true"
           >
-            {pending ? t("saving") : t("save")}
-          </button>
-        </div>
-      </IonFooter>
+            <IonSpinner name="crescent" />
+          </div>
+        )}
+      </IonContent>
     </IonModal>
   );
 }

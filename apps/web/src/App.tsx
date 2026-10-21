@@ -5,25 +5,22 @@ import { useTranslation } from "react-i18next";
 import type { Runtime } from "@essential-budget/platform";
 import type { LocaleSession } from "./localization.js";
 import { LocaleProvider, useLocaleSession } from "./LocaleProvider.js";
-import { useNavigation } from "./useNavigation.js";
+import { AppHeader } from "./components/AppHeader.js";
 import { PreferencesPage } from "./PreferencesPage.js";
+import "./home/HomePage.scss";
 
 function HomePage() {
   const { t } = useTranslation();
   const { session } = useLocaleSession();
-  const { navigate } = useNavigation();
   return (
     <IonPage>
+      <AppHeader contextName={t("dashboard")} />
       <IonContent role="main">
-        <div className="app-shell">
-          <h1>{t("brand")}</h1>
-          <p>{t("welcome")}</p>
+        <div className="home-page">
           {session.readFailed && (
             <p role="alert">{t("preferences_load", { ns: "errors" })}</p>
           )}
-          <button type="button" onClick={() => navigate("/preferences")}>
-            {t("preferences")}
-          </button>
+          <div className="home-cards-grid" />
         </div>
       </IonContent>
     </IonPage>
@@ -44,6 +41,7 @@ export function App({
           <IonRouterOutlet>
             <Route exact path="/" component={HomePage} />
             <Route exact path="/preferences" component={PreferencesPage} />
+            <Route exact path="/user/settings" component={PreferencesPage} />
             <Redirect to="/" />
           </IonRouterOutlet>
         </IonReactRouter>

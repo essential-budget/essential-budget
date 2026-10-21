@@ -1,0 +1,30 @@
+.empty-list-message {
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+
+  & .icon-sample {
+    vertical-align: middle;
+    margin: 0 6px;
+    font-size: 20px;
+  }
+
+  & .description {
+    font-size: 0.9em;
+    margin-top: 16px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  &-icon {
+    display: block;
+    margin: 0 auto 8px;
+    font-size: 48px;
+    color: var(--ion-color-medium);
+  }
+
+  &-action {
+    margin-top: 1.25rem;
+  }
+}

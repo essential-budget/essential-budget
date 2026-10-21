@@ -7,6 +7,7 @@ import {
   hygienePolicySchema,
   packageIdentityIssues,
   scanHygiene,
+  reviewedBinaryArtifact,
 } from "../policy/hygiene.js";
 
 const policy = hygienePolicySchema.parse({
@@ -22,6 +23,58 @@ const policy = hygienePolicySchema.parse({
   brandingFingerprints: [digestText("retiredfixturebrand")],
   exceptions: [],
   reviewedBinaries: [],
+});
+
+it("requires an exact artifact destination and reviewed bytes for public binary assets", () => {
+  const reviewed = hygienePolicySchema.parse({
+    ...policy,
+    reviewedBinaries: [
+      {
+        path: "apps/web/public/logo.png",
+        sha256: "1".repeat(64),
+        reason: "Synthetic byte-exact asset review fixture",
+        artifactPaths: ["apps/web/dist/logo.png", "apps/desktop/dist/logo.png"],
+      },
+      {
+        path: "fixture.png",
+        sha256: "2".repeat(64),
+        reason: "Source-only binary review does not authorize distribution",
+      },
+    ],
+  });
+  expect(
+    reviewedBinaryArtifact("apps/web/dist/logo.png", "1".repeat(64), reviewed),
+  ).toBe(true);
+  expect(
+    reviewedBinaryArtifact(
+      "apps/desktop/dist/logo.png",
+      "1".repeat(64),
+      reviewed,
+    ),
+  ).toBe(true);
+  expect(
+    reviewedBinaryArtifact("apps/web/dist/logo.png", "2".repeat(64), reviewed),
+  ).toBe(false);
+  expect(
+    reviewedBinaryArtifact("apps/web/dist/other.png", "1".repeat(64), reviewed),
+  ).toBe(false);
+  expect(reviewedBinaryArtifact("fixture.png", "2".repeat(64), reviewed)).toBe(
+    false,
+  );
+  expect(
+    reviewedBinaryArtifact("apps/web/dist/logo.png", "1".repeat(64), policy),
+  ).toBe(false);
+  expect(
+    hygienePolicySchema.safeParse({
+      ...reviewed,
+      reviewedBinaries: [
+        {
+          ...reviewed.reviewedBinaries[0],
+          artifactPaths: ["apps/web/dist/../secret.png"],
+        },
+      ],
+    }).success,
+  ).toBe(false);
 });
 it("finds exact branding words across punctuation without publishing identities", () => {
   expect(

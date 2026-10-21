@@ -1,140 +1,546 @@
 :root {
-  color-scheme: light;
+  --logo-bg-color: #0b25f5;
+  --logo-text-color: #f3b53f;
+  --ion-safe-area-top: env(safe-area-inset-top, 0px);
+  --ion-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --ion-safe-area-left: env(safe-area-inset-left, 0px);
+  --ion-safe-area-right: env(safe-area-inset-right, 0px);
+  --ion-color-primary-contrast: #fff;
+  --eb-readable-font:
+    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", roboto,
+    "Helvetica Neue", arial, sans-serif;
+  --eb-legal-text-color: #000;
+}
 
-  --ion-font-family: system-ui, sans-serif;
+:root:not(.eb-custom-theme) {
   --ion-background-color: #fff;
-  --ion-text-color: #17352b;
-  --surface: #f3f6f4;
-  --border: #8a9e94;
-  --focus: #087a50;
+  --ion-text-color: #000;
+  --ion-border-color: rgb(0 0 0 / 13%);
+  --eb-legal-text-color: #000;
 }
 
-@mixin dark-theme {
-  color-scheme: dark;
-
-  --ion-background-color: #12231c;
-  --ion-text-color: #eff8f2;
-  --surface: #203c30;
-  --border: #9ab0a2;
-  --focus: #84e9b0;
-  --ion-toolbar-background: #203c30;
-  --ion-toolbar-color: #eff8f2;
+html.ion-palette-dark:not(.eb-custom-theme),
+body.ion-palette-dark:not(.eb-custom-theme),
+.ion-palette-dark:not(.eb-custom-theme) {
+  --ion-text-color: #f4f5f8 !important;
+  --ion-background-color: #1f1f1f !important;
+  --ion-card-background: #2a2a2a !important;
+  --ion-item-background: #2a2a2a !important;
+  --ion-border-color: rgb(255 255 255 / 13%) !important;
+  --ion-color-primary-contrast: #fff;
+  --eb-legal-text-color: #f4f5f8 !important;
 }
 
-:root[data-theme="dark"] {
-  @include dark-theme;
+body.ion-palette-dark:not(.eb-custom-theme) {
+  background-color: #1f1f1f !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] {
-    @include dark-theme;
+.ion-palette-dark ion-modal,
+.eb-custom-theme ion-modal {
+  ion-item {
+    --ion-item-background: transparent !important;
+    --background: transparent !important;
+  }
+
+  ion-list,
+  ion-input,
+  ion-select,
+  ion-textarea {
+    --background: transparent !important;
+  }
+
+  ion-list.list-md,
+  ion-list.list-ios {
+    --ion-background-color: transparent !important;
+    --background: transparent !important;
+
+    background: transparent !important;
   }
 }
 
-body {
-  margin: 0;
+.ion-palette-dark ion-modal,
+.eb-custom-theme ion-modal {
+  ion-input,
+  ion-textarea {
+    --background: transparent !important;
+  }
 }
 
-.app-shell {
-  max-width: 70rem;
-  margin-inline: auto;
-  padding-block: max(2rem, var(--ion-safe-area-top, 0px))
-    max(2rem, var(--ion-safe-area-bottom, 0px));
-  padding-left: max(1.5rem, var(--ion-safe-area-left, 0px));
-  padding-right: max(1.5rem, var(--ion-safe-area-right, 0px));
-  color: var(--ion-text-color);
-  font-family: system-ui, sans-serif;
+.action-buttons,
+.modal-action-buttons {
+  margin-top: 2rem;
+  padding: 0 1rem;
 }
 
-button,
-select {
-  min-block-size: 2.75rem;
-  max-inline-size: 100%;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--surface);
-  color: var(--ion-text-color);
-  font: inherit;
+@media (width >= 768px) {
+  ion-button.responsive-button {
+    --width: auto;
+
+    min-width: 120px;
+    display: inline-block;
+  }
+
+  .action-buttons,
+  .modal-action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0;
+
+    ion-button {
+      flex: initial !important;
+      min-width: 150px;
+    }
+  }
 }
 
-button {
-  cursor: pointer;
+@media (width <= 767px) {
+  ion-button.responsive-button {
+    display: block;
+    width: 100%;
+  }
+
+  .action-buttons,
+  .modal-action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    ion-button {
+      width: 100%;
+    }
+  }
 }
 
-select {
-  box-sizing: border-box;
-  inline-size: 100%;
-  min-inline-size: 0;
+.text-right {
+  text-align: right;
+  justify-content: flex-end;
 }
 
-button:disabled {
-  cursor: default;
-  opacity: 0.65;
+ion-item {
+  --transition: none;
 }
 
-button:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+.account-mgmt-content > :first-child {
+  max-width: 450px;
 }
 
-.standard-modal {
-  --width: min(38rem, 100%);
-  --height: min(38rem, 100%);
-  --border-radius: 0.75rem;
+.eb-form {
+  > .item {
+    margin-right: 16px;
+  }
 }
 
-.modal-heading {
+.item {
+  &.centered {
+    margin-right: 16px;
+  }
+
+  & > .in-item > .input-bottom {
+    margin-bottom: 10px !important;
+  }
+
+  ion-item.no-border {
+    --border-color: transparent;
+  }
+}
+
+.form-field-row {
+  display: flex;
+  flex-direction: column;
+
+  > div {
+    display: flex;
+    flex-direction: row;
+    gap: 27px;
+    align-items: center;
+  }
+}
+
+.no-underline {
+  --border-width: 0px;
+}
+
+.accordion-animated {
+  & > .item {
+    margin-right: 0;
+  }
+}
+
+ion-header {
+  &::after {
+    display: none !important;
+  }
+
+  &.header-md {
+    box-shadow: none !important;
+  }
+
+  &.app-header > .eb-toolbar:first-child {
+    padding-top: var(--ion-safe-area-top, env(safe-area-inset-top, 0));
+  }
+}
+
+ion-toolbar {
+  --border-width: 0 !important;
+  --box-shadow: none !important;
+
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 16px;
+
+  --min-height: 48px;
+
+  min-height: 48px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  scrollbar-width: none;
+
+  .toolbar-container {
+    overflow: visible;
+  }
+
+  ion-buttons {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+}
+
+ion-toolbar ion-button {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+
+  --border-radius: 50%;
+
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 1.25rem;
+  justify-content: center;
 
-  h2 {
-    margin: 0;
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-    font-size: 1.25rem;
+  svg {
+    display: block;
+  }
+
+  ion-icon {
+    font-size: 22px;
+    color: var(--ion-color-primary) !important;
   }
 }
 
-.modal-content,
-.modal-actions {
-  padding: 1.25rem;
+@media (width <= 400px) {
+  ion-toolbar ion-button {
+    min-width: 36px;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
+
+    --padding-start: 6px;
+    --padding-end: 6px;
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
 }
 
-.modal-actions {
+ion-popover ion-label {
+  white-space: nowrap;
+}
+
+ion-popover {
+  --width: auto;
+  --min-width: fit-content;
+}
+
+ion-popover ion-item {
+  --inner-padding-start: 16px;
+  --inner-padding-end: 0;
+  --padding-start: 0;
+  --padding-end: 16px;
+}
+
+ion-popover ion-item ion-icon[slot="start"] {
+  margin-inline: 16px;
+}
+
+.page-layout {
   display: flex;
-  justify-content: flex-end;
-  padding-block-end: max(1.25rem, var(--ion-safe-area-bottom, 0px));
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+
+  > ion-toolbar {
+    flex-shrink: 0;
+    z-index: 1;
+  }
 }
 
-.modal-content fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-inline-size: 0;
+:root {
+  --eb-content-max-width: 800px;
 }
 
-.modal-content label {
-  display: grid;
-  min-inline-size: 0;
-  gap: 0.5rem;
-  margin-block-end: 1.25rem;
+ion-content.eb-content-narrow::part(scroll) {
+  max-width: var(--eb-content-max-width);
+  margin-inline: auto;
 }
 
-.modal-content [role="alertdialog"] button {
-  margin-inline-end: 0.5rem;
-  margin-block-end: 0.5rem;
+.eb-list-row-chevron {
+  color: var(--ion-color-primary);
+
+  --eb-icon-button-size: 2.5rem;
 }
 
-@media (width <= 40rem) {
-  .standard-modal {
-    --width: 100%;
-    --height: 100%;
-    --border-radius: 0;
+ion-list.eb-lined-list {
+  background: transparent;
+
+  ion-item {
+    --background: var(--ion-background-color);
+    --border-width: 0 0 1px 0;
+    --border-color: var(--ion-border-color);
+  }
+
+  > ion-item:last-child,
+  > ion-item-sliding:last-child ion-item,
+  > ion-reorder-group > ion-item-sliding:last-child ion-item {
+    --border-width: 0;
+  }
+}
+
+.grid-container {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.tree-container {
+  flex: 1 1 auto;
+  width: 100%;
+  overflow: hidden auto;
+}
+
+.section-header,
+ion-card .section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 1.2em;
+    color: var(--ion-color-primary);
+  }
+
+  span {
+    color: var(--ion-text-color);
+    font-weight: 600;
+  }
+}
+
+html {
+  font-size: var(--user-font-scale, 16px);
+}
+
+ion-tab-bar {
+  font-size: 1rem;
+  height: 4rem;
+
+  ion-tab-button {
+    font-size: 0.75rem;
+    max-height: none;
+    min-height: 2.75rem;
+
+    ion-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.125rem;
+    }
+
+    ion-label {
+      font-size: 0.75rem;
+      margin-top: 0.125rem;
+      margin-bottom: 0;
+    }
+  }
+}
+
+ion-segment {
+  ion-segment-button {
+    font-size: calc(var(--eb-theme-font-heading-size, 1) * 0.9375rem);
+    min-height: 2.5rem;
+    font-weight: var(--eb-theme-font-heading-weight, 500);
+
+    &::part(native) {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    ion-label {
+      font-family: var(
+        --eb-theme-font-heading,
+        var(--ion-font-family, system-ui, sans-serif)
+      ) !important;
+      font-size: calc(var(--eb-theme-font-heading-size, 1) * 1em) !important;
+      font-weight: var(--eb-theme-font-heading-weight, 500) !important;
+    }
+
+    @media (width <= 480px) {
+      font-size: calc(var(--eb-theme-font-heading-size, 1) * 0.8125rem);
+    }
+  }
+}
+
+ion-icon.lucide-icon {
+  transform: scale(0.75);
+  display: inline-block;
+}
+
+.modal-delete-button-container {
+  margin-top: 2rem;
+  padding: 0 1rem 1rem;
+  display: flex;
+  justify-content: center;
+
+  ion-button {
+    --border-width: 0;
+    --box-shadow: none;
+
+    font-weight: 500;
+  }
+}
+
+@media (width >= 768px) {
+  .modal-delete-button-container {
+    ion-button {
+      width: auto;
+      min-width: 150px;
+    }
+  }
+}
+
+@media (width <= 767px) {
+  .modal-delete-button-container {
+    ion-button {
+      width: 100%;
+    }
+  }
+}
+
+ion-card-content,
+.content-area {
+  font-size: 1rem;
+}
+
+ion-input,
+ion-select,
+ion-textarea {
+  --min-height: 44px;
+
+  min-height: 44px;
+}
+
+ion-checkbox,
+ion-radio {
+  --size: 24px;
+}
+
+ion-item {
+  --min-height: 44px;
+}
+
+ion-toggle {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+ion-action-sheet,
+ion-alert {
+  .action-sheet-button,
+  .alert-button {
+    min-height: 48px;
+  }
+}
+
+ion-card-title {
+  font-family: var(
+    --eb-theme-font-heading,
+    var(--ion-font-family, system-ui, sans-serif)
+  );
+  font-size: calc(var(--eb-theme-font-heading-size, 1) * 1em);
+  font-weight: var(--eb-theme-font-heading-weight, 500);
+}
+
+ion-accordion {
+  ion-item[slot="header"] {
+    ion-label {
+      font-family: var(
+        --eb-theme-font-heading,
+        var(--ion-font-family, system-ui, sans-serif)
+      ) !important;
+      font-size: calc(var(--eb-theme-font-heading-size, 1) * 1em);
+      font-weight: var(--eb-theme-font-heading-weight, 500);
+    }
+  }
+}
+
+.section-header span {
+  font-family: var(
+    --eb-theme-font-heading,
+    var(--ion-font-family, system-ui, sans-serif)
+  );
+  font-size: calc(var(--eb-theme-font-heading-size, 1) * 1em);
+  font-weight: var(--eb-theme-font-heading-weight, 500);
+}
+
+.field-label {
+  font-family: var(
+    --eb-theme-font-heading,
+    var(--ion-font-family, system-ui, sans-serif)
+  );
+  font-size: calc(var(--eb-theme-font-heading-size, 1) * 1em);
+  font-weight: var(--eb-theme-font-heading-weight, 500);
+}
+
+ion-list-header {
+  ion-label {
+    font-family: var(
+      --eb-theme-font-heading,
+      var(--ion-font-family, system-ui, sans-serif)
+    ) !important;
+    font-size: calc(var(--eb-theme-font-heading-size, 1) * 1em) !important;
+    font-weight: var(--eb-theme-font-heading-weight, 500) !important;
+  }
+}
+
+ion-alert {
+  .alert-wrapper {
+    font-family: var(--eb-readable-font) !important;
+  }
+
+  .alert-head,
+  .alert-title,
+  .alert-sub-title,
+  .alert-message,
+  .alert-button,
+  .alert-input {
+    font-family: var(--eb-readable-font) !important;
+    color: var(--eb-legal-text-color) !important;
+  }
+
+  .alert-button {
+    color: var(--ion-color-primary) !important;
+  }
+
+  .alert-button.alert-button-role-destructive {
+    color: var(--ion-color-danger) !important;
   }
 }
 
@@ -143,5 +549,7 @@ select:focus-visible {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
   }
 }

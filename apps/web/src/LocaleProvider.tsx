@@ -27,8 +27,21 @@ export function LocaleProvider({
     updateLanguage();
     document.documentElement.dir = session.direction;
     document.documentElement.dataset.theme = preferences.theme;
+    document.documentElement.style.setProperty(
+      "--user-font-scale",
+      `${16 * (preferences.fontScale ?? 1)}px`,
+    );
+    document.documentElement.style.setProperty(
+      "--user-font-scale-factor",
+      `${preferences.fontScale ?? 1}`,
+    );
     const media = matchMedia("(prefers-color-scheme: dark)");
     const updateThemeColor = () => {
+      document.documentElement.classList.toggle(
+        "ion-palette-dark",
+        preferences.theme === "dark" ||
+          (preferences.theme === "system" && media.matches),
+      );
       document
         .querySelector('meta[name="theme-color"]')
         ?.setAttribute(

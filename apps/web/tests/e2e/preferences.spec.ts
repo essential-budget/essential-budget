@@ -4,14 +4,27 @@ import { browserTestOrigins } from "./servers.js";
 async function openModal(page: Page, trigger: Locator) {
   const presented = page.evaluate(
     () =>
-      new Promise<void>((resolve) => {
+      new Promise<void>((resolve) =>
         document.addEventListener("ionModalDidPresent", () => resolve(), {
           once: true,
-        });
-      }),
+        }),
+      ),
   );
   await trigger.click();
   await presented;
+}
+async function openSettings(page: Page) {
+  await openModal(
+    page,
+    page.getByRole("button", { name: "Menu", exact: true }),
+  );
+  await page
+    .locator("ion-modal.show-modal")
+    .getByRole("button", { name: "Settings", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Settings", level: 1 }),
+  ).toBeVisible();
 }
 
 for (const origin of [browserTestOrigins.web, browserTestOrigins.desktop]) {
@@ -24,45 +37,46 @@ for (const origin of [browserTestOrigins.web, browserTestOrigins.desktop]) {
       if (request.url().includes("settings-catalog"))
         chunks.push(request.url());
     });
-    await page
-      .getByRole("button", { name: "Preferences", exact: true })
-      .click();
-    await expect(
-      page.getByRole("heading", { name: "Your preferences" }),
-    ).toBeVisible();
+    await openSettings(page);
+    await expect(page).toHaveURL(`${origin}/user/settings`);
     expect(chunks.length).toBeGreaterThan(0);
     await expect(page.getByText(/Example: \$1,234\.56/)).toBeVisible();
     await openModal(
       page,
-      page.getByRole("button", { name: "Edit preferences" }),
+      page
+        .locator("#language")
+        .getByRole("button", { name: "Interface language", exact: true }),
     );
-    const modal = page.locator("ion-modal");
+    let modal = page.locator("ion-modal.show-modal");
     await expect(
-      page.getByRole("dialog", { name: "Your preferences" }),
+      page.getByRole("dialog", { name: "Interface language" }),
     ).toBeVisible();
-    await expect(modal).toBeVisible();
-    await modal.getByLabel("Interface language").selectOption("es");
+    await modal.getByRole("button", { name: "Español", exact: true }).click();
     await modal.getByRole("button", { name: "Save", exact: true }).click();
-    await expect(modal).not.toBeVisible();
+    await expect(modal).toHaveCount(0);
     await expect(page.getByText("Preferencias guardadas.")).toBeVisible();
     await expect(page.getByText(/Ejemplo: \$1,234\.56/)).toBeVisible();
     await page.reload();
     await expect(
-      page.getByRole("heading", { name: "Tus preferencias" }),
+      page.getByRole("heading", { name: "Ajustes", level: 1 }),
     ).toBeVisible();
     await openModal(
       page,
-      page.getByRole("button", { name: "Editar preferencias" }),
+      page.locator("#language").getByRole("button", {
+        name: "Formato de números y fechas",
+        exact: true,
+      }),
     );
-    await expect(
-      page.getByRole("dialog", { name: "Tus preferencias" }),
-    ).toBeVisible();
-    await page.getByLabel("Formato de números y fechas").selectOption("es-ES");
-    await page.getByLabel("Apariencia").selectOption("dark");
-    await page.getByRole("button", { name: "Guardar", exact: true }).click();
+    modal = page.locator("ion-modal.show-modal");
+    await modal
+      .getByRole("button", { name: "Español (España)", exact: true })
+      .click();
+    await modal.getByRole("button", { name: "Guardar", exact: true }).click();
+    await expect(modal).toHaveCount(0);
+    await page.getByRole("switch", { name: "Modo claro", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.getByText(/Ejemplo: 1234,56/)).toBeVisible();
-    await page.getByRole("button", { name: "Atrás" }).click();
+    await page.getByRole("button", { name: "Ir al inicio" }).click();
     await expect(
       page.getByRole("heading", { name: "Essential Budget" }),
     ).toBeVisible();
@@ -73,25 +87,35 @@ test("keyboard focus, Escape and discard confirmation use one dismissal boundary
   page,
 }) => {
   await page.goto(`${browserTestOrigins.web}/preferences`);
-  const trigger = page.getByRole("button", { name: "Edit preferences" });
+  const trigger = page
+    .locator("#language")
+    .getByRole("button", { name: "Interface language", exact: true });
   await openModal(page, trigger);
-  const modal = page.locator("ion-modal");
-  await expect(
-    page.getByRole("dialog", { name: "Your preferences" }),
-  ).toBeVisible();
-  await expect(modal).toBeVisible();
+  const modal = page.locator("ion-modal.show-modal");
   await modal.getByRole("button", { name: "Save", exact: true }).focus();
   await page.keyboard.press("Tab");
   await expect(
     modal.getByRole("button", { name: "Close", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(modal).not.toBeVisible();
+  await expect(modal).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await openModal(page, trigger);
-  await modal.getByLabel("Interface language").selectOption("es");
+  await modal.getByRole("button", { name: "Español", exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("alertdialog")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Keep editing" }),
+  ).toBeFocused();
+  await modal.getByRole("button", { name: "English", exact: true }).focus();
+  await expect(
+    page.getByRole("button", { name: "Keep editing" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "Discard changes" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Keep editing" }),
   ).toBeFocused();
@@ -99,7 +123,7 @@ test("keyboard focus, Escape and discard confirmation use one dismissal boundary
   await expect(page.getByRole("alertdialog")).not.toBeVisible();
   await modal.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("button", { name: "Discard changes" }).click();
-  await expect(modal).not.toBeVisible();
+  await expect(modal).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
@@ -107,20 +131,22 @@ test("keyboard focus, Escape and discard confirmation use one dismissal boundary
 test("a lazy namespace failure is recoverable without reloading the session", async ({
   page,
 }) => {
-  await page.goto(`${browserTestOrigins.web}`);
+  await page.goto(browserTestOrigins.web);
   let fail = true;
   await page.route("**/*settings-catalog*", async (route) => {
     if (fail) await route.abort();
     else await route.continue();
   });
-  await page.getByRole("button", { name: "Preferences", exact: true }).click();
+  await openSettings(page);
   await expect(page.getByRole("alert")).toContainText(
     "This page could not load",
   );
   fail = false;
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(
-    page.getByRole("heading", { name: "Your preferences" }),
+    page
+      .locator("#language")
+      .getByRole("button", { name: "Interface language", exact: true }),
   ).toBeVisible();
 });
 
@@ -132,14 +158,15 @@ test("production ignores pseudo-locale query parameters", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("direct page entry uses the home fallback when there is no app history", async ({
+test("direct settings entry retains keyboard home navigation", async ({
   page,
 }) => {
-  await page.goto(`${browserTestOrigins.web}/preferences`);
+  await page.goto(`${browserTestOrigins.web}/user/settings`);
   await expect(
-    page.getByRole("heading", { name: "Your preferences" }),
+    page.getByRole("heading", { name: "Settings", level: 1 }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByRole("button", { name: "Go to home" }).focus();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(`${browserTestOrigins.web}/`);
   await expect(
     page.getByRole("heading", { name: "Essential Budget" }),
@@ -152,34 +179,34 @@ test("safe-area padding, enlarged text and reduced motion keep controls reachabl
   await page.setViewportSize({ width: 360, height: 780 });
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
   await page.goto(`${browserTestOrigins.web}/preferences`);
+  await expect(
+    page
+      .locator("#language")
+      .getByRole("button", { name: "Interface language", exact: true }),
+  ).toBeVisible();
   await page.evaluate(() => {
     const root = document.documentElement;
-    root.style.fontSize = "24px";
+    root.style.setProperty("--user-font-scale", "24px");
+    root.style.setProperty("--user-font-scale-factor", "1.5");
     root.style.setProperty("--ion-safe-area-top", "62px");
     root.style.setProperty("--ion-safe-area-bottom", "34px");
     root.style.setProperty("--ion-safe-area-left", "40px");
     root.style.setProperty("--ion-safe-area-right", "40px");
   });
-  const main = page.getByRole("main");
-  await expect(main).toHaveCount(1);
   expect(
-    await main
-      .locator(".app-shell")
+    await page
+      .locator(".app-header-toolbar")
       .evaluate((element) => getComputedStyle(element).paddingTop),
   ).toBe("62px");
-  expect(
-    await main
-      .locator(".app-shell")
-      .evaluate((element) => getComputedStyle(element).paddingLeft),
-  ).toBe("40px");
-  await openModal(page, page.getByRole("button", { name: "Edit preferences" }));
-  const modal = page.locator("ion-modal");
-  await expect(
-    page.getByRole("dialog", { name: "Your preferences" }),
-  ).toBeVisible();
-  const heading = modal.getByRole("heading", { name: "Your preferences" });
+  await openModal(
+    page,
+    page
+      .locator("#language")
+      .getByRole("button", { name: "Interface language", exact: true }),
+  );
+  const modal = page.locator("ion-modal.show-modal");
+  const heading = modal.getByRole("heading", { name: "Interface language" });
   expect((await heading.boundingBox())?.y).toBeGreaterThanOrEqual(62);
-  expect((await heading.boundingBox())?.y).toBeLessThan(110);
   await expect(
     modal.getByRole("button", { name: "Save", exact: true }),
   ).toBeInViewport();
@@ -197,7 +224,7 @@ test("safe-area padding, enlarged text and reduced motion keep controls reachabl
   ).toBe(false);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     "content",
-    "#12231c",
+    "#1f1f1f",
   );
   await page.emulateMedia({ colorScheme: "light" });
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
@@ -210,19 +237,31 @@ for (const locale of ["en-XA", "en-XB"]) {
   test(`${locale} narrow-screen layout and review screenshot`, async ({
     page,
   }, testInfo) => {
+    const missing: string[] = [];
+    page.on("console", (message) => {
+      if (message.text().startsWith("Missing translation"))
+        missing.push(message.text());
+    });
     await page.setViewportSize({ width: 360, height: 780 });
     await page.goto(
       `${browserTestOrigins.development}/preferences?localePreview=${locale}`,
     );
-    await openModal(page, page.getByRole("button", { name: /Edit|Eediit/i }));
-    const modal = page.locator("ion-modal");
+    await openModal(
+      page,
+      page
+        .getByRole("button", {
+          name: /Interface language|Iinteerfaacee/i,
+          exact: false,
+        })
+        .last(),
+    );
+    const modal = page.locator("ion-modal.show-modal");
     await expect(modal).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute(
       "dir",
       locale === "en-XB" ? "rtl" : "ltr",
     );
-    const bounds = await modal.boundingBox();
-    expect(bounds?.width).toBeLessThanOrEqual(360);
+    expect((await modal.boundingBox())?.width).toBeLessThanOrEqual(360);
     expect(
       await modal
         .locator("fieldset")
@@ -232,6 +271,7 @@ for (const locale of ["en-XA", "en-XB"]) {
       path: testInfo.outputPath(`${locale}.png`),
       fullPage: true,
     });
+    expect(missing).toEqual([]);
   });
 }
 

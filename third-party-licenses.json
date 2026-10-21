@@ -8363,6 +8363,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "lucide-react",
+      "version": "1.41.0",
+      "integrity": "sha512-6lksP35l6KszDKUeRTi4LV7i6DEe0Yzl2ALJm9j4c5xEYN91GdW1xGsawGMOg2mgjF5GHBVX8pKX9kP+cWsP3Q==",
+      "declaredLicense": "ISC",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
       "name": "lz-string",
       "version": "1.5.0",
       "integrity": "sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==",

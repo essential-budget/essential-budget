@@ -1,0 +1,164 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-in-out;
+}
+
+ion-item {
+  overflow: visible;
+}
+
+ion-item::part(native) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+ion-segment {
+  ion-label {
+    overflow: visible;
+  }
+
+  ion-segment-button {
+    text-transform: none;
+  }
+}
+
+ion-note {
+  font-size: 0.875rem;
+}
+
+ion-toast.app-toast-top-left {
+  --start: 56px;
+  --end: auto;
+
+  transform: translateY(var(--app-toast-stack-offset, 0));
+  transition: transform 0.2s ease-out;
+
+  &::part(container) {
+    max-width: 400px;
+  }
+
+  @keyframes toast-slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  &::part(container) {
+    animation: toast-slide-in 0.2s ease-out;
+  }
+}
+
+.plain-badge-style {
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--ion-text-color);
+  color: var(--ion-background-color);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.75rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+ion-alert.connection-alert {
+  .alert-button-group {
+    flex-flow: row wrap;
+    justify-content: center;
+  }
+}
+
+ion-button {
+  text-transform: none;
+  letter-spacing: normal;
+
+  [slot="start"] {
+    margin-inline-end: 0.5rem;
+  }
+
+  [slot="end"] {
+    margin-inline-start: 0.5rem;
+  }
+}
+
+.compact-toolbar-row {
+  --min-height: 40px;
+  --padding-top: 0;
+  --padding-bottom: 0;
+
+  .toolbar-container {
+    justify-content: center;
+  }
+
+  ion-buttons {
+    justify-content: center;
+    flex: 0 0 auto;
+
+    ion-button {
+      --padding-start: 6px;
+      --padding-end: 6px;
+
+      margin: 0 2px;
+    }
+  }
+}
+
+ion-alert .alert-button {
+  text-transform: none !important;
+}
+
+ion-toast::part(button) {
+  text-transform: none;
+}

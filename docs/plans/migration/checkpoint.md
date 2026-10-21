@@ -6,15 +6,48 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**UI direction, 2026-10-20:** the developer explicitly requires preserving the
-original UI, not recreating it. Read-only source comparison confirms D248: the
-current home/preferences/modal/theme presentation is temporary scaffolding.
-The prior foundation gate proves its functional scope, not visual fidelity.
-Port the retained components and SASS before adding recovery/progress UI; carry
-the same source-port and visual-comparison requirement through phases 06–12.
-The approved reference is already located by the private inventory tooling;
-keep those locators outside tracked artifacts. Native lifecycle work continues
-without treating test windows as accepted product UI.
+**Original shared UI foundation, 2026-10-20:** implemented on
+`fix/original-ui-foundation` after `1988138`. D248 is resolved for the shared
+foundation: original header/menu, toolbar/icons, home cards, settings structure,
+standard modal and SASS are ported from the approved read-only reference. The
+live home has the original header/grid; card content remains synthetic until
+its feature dependencies. This is not full feature UI or phase 03 acceptance.
+
+Matching original/port captures cover three viewports, both appearances and
+100%/150%/200% text. Of 120 equivalent pairs, 90 match pixels exactly; twelve
+phone frames contain the documented enlarged-text correction and eighteen
+settings-control crops reflect different phase-appropriate contents-list width.
+All eighteen actual modal pairs match. Earlier unpresented-modal captures are
+invalid. See [foundation evidence](evidence/03.3-original-ui-foundation.md).
+
+The scoped gate passes 475 unit cases with all 66 pure TypeScript files at
+per-file 100%, 13 component cases, one preference-store integration case and
+20 browser cases. Web/desktop builds, lint, types, source/privacy/license checks,
+61 built-artifact checks and nineteen hygiene rejection controls pass. The
+source inventory covers 450 files and licenses cover 1,268 entries. Frontend
+`0.0.62` preserves every automatic advance. D250–D253 are resolved. D254 retains
+an invalid overlapping browser/build attempt and uncertainty about its exact
+blank-page cause; the final serialized twenty-case run passes. Next ID D255.
+
+No full foundation, database mutation smoke, native coverage, Linux replay or
+packaged lifecycle rerun is claimed for this UI slice. D249 remains open: host
+recovery/restart was not confirmed. Do not remove unrelated IPC segments or
+change kernel settings. D247's historical driver-timeout cause remains uncertain.
+Comparison servers were stopped after checking exact process ownership.
+
+Next: extend 03.3 recovery/progress through the retained components. Inspect the
+bootstrap timeout/admission contract before introducing the consumer so slow
+recovery is not abandoned by a short UI timeout. After confirmed host recovery,
+rerun the current packaged lifecycle matrix; diagnostic fixture changes postdate
+the prior successes. Complete the remaining 03.3 cases, then 03.4 and 03.5 in
+order. Financial entry stays recovery-required until phase 05. Full feature
+screens stay in phases 06–12 with source ports and visual comparison.
+
+The 569 repository inputs outside `docs/` have digest
+`c6bf37090564ef81f83ce731af4c1a2b21c8280de25bc21682833cf612dcf03f`.
+Private `ui-reviewed-inputs.json` retains the relative-path/hash receipt.
+
+## Prior packaged lifecycle checkpoint
 
 **03.3 actual packaged lifecycle committed as `e7a7bce`:** worker recovery and
 the scoped packaged verification increment are committed. The host-blocked
@@ -1216,13 +1249,13 @@ the OS credential store through the local-only handoff in `AGENTS.md`.
 1. Preserve D249's host-wide IPC allocation failure and the pending host-restart
    question. Once allocation recovers, complete the x64 release lifecycle and
    current diagnostic fixture matrix, preserving all failed attempts and cleanup.
-2. Port the original shared UI components and SASS to correct D248 before adding
-   recovery/progress UI. Reuse the private approved source locators, preserve
-   verified localization/accessibility behavior, and compare matching synthetic
-   screens. Do not recreate retained screens or call the foundation shell parity.
-3. Continue remaining supported-platform credential/storage integration and
-   phase 03.5 durability. Existing-data upgrades remain backup-required and
-   financial entry recovery-required until independent phase 05 enrollment.
+2. Continue 03.3 recovery/progress through the verified original UI foundation.
+   Inspect bootstrap timeout/admission ownership before adding the consumer;
+   preserve slow recovery, cancellation and the platform boundary. Retain the
+   private source/visual receipts and keep full feature ports in phases 06–12.
+3. Complete remaining 03.3 cases, then supported-platform credential/storage
+   integration in 03.4 and durability in 03.5. Existing-data upgrades remain
+   backup-required and financial entry recovery-required until phase 05 enrollment.
 4. Retain Linux keychain/fallback, Windows redistribution/ACLs, D216 GUI and real
    macOS prompt/update requirements. Do not restart deferred observations.
 

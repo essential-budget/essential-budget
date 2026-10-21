@@ -31,9 +31,11 @@ production packages. X64 release lifecycle remains pending the reproduced
 host-wide IPC allocation failure D249. No complete phase acceptance is claimed.
 
 Developer clarification, 2026-10-20: preserve the original UI by porting its
-components and styles. Do not recreate retained screens. D248 records the
-temporary foundation presentation gap; functional/native test success is not
-visual parity. Apply the [UI preservation standard](../../architecture/STANDARDS.md#required-shared-utilities-and-product-conventions)
+components and styles. Do not recreate retained screens. D248 recorded the
+temporary foundation presentation gap, now corrected for the shared foundation
+by the [original UI port](evidence/03.3-original-ui-foundation.md). Its scoped
+visual and functional checks pass; full feature ports and packaged visual
+acceptance remain pending. Apply the [UI preservation standard](../../architecture/STANDARDS.md#required-shared-utilities-and-product-conventions)
 before further product UI work.
 
 ## Confirmed planning decisions

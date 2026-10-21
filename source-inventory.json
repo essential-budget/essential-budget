@@ -1762,5 +1762,41 @@
   "apps/desktop/src-tauri/src/local_runtime.rs": {
     "kind": "effect",
     "reason": "Lazy native worker composition, bounded request admission, credential factory effects, bootstrap delivery and joined cancellation/shutdown."
+  },
+  "apps/web/src/home/HomeCard.tsx": {
+    "kind": "component",
+    "reason": "Retained presentation component and React lifecycle; platform effects remain in the scoped session boundary"
+  },
+  "apps/web/src/components/EmptyListMessage.tsx": {
+    "kind": "component",
+    "reason": "Retained presentation component and React lifecycle; platform effects remain in the scoped session boundary"
+  },
+  "apps/web/src/components/Icon.tsx": {
+    "kind": "component",
+    "reason": "Retained presentation component and React lifecycle; platform effects remain in the scoped session boundary"
+  },
+  "apps/web/src/components/Toolbar.tsx": {
+    "kind": "component",
+    "reason": "Retained presentation component and React lifecycle; platform effects remain in the scoped session boundary"
+  },
+  "apps/web/src/components/AppHeader.tsx": {
+    "kind": "component",
+    "reason": "Retained presentation component and React lifecycle; platform effects remain in the scoped session boundary"
+  },
+  "apps/web/src/components/DelayedSpinner.tsx": {
+    "kind": "component",
+    "reason": "Retained presentation component and React lifecycle; platform effects remain in the scoped session boundary"
+  },
+  "apps/web/src/components/IconButton.tsx": {
+    "kind": "component",
+    "reason": "Retained presentation component and React lifecycle; platform effects remain in the scoped session boundary"
+  },
+  "apps/web/tests/foundation-harness.tsx": {
+    "kind": "fixture",
+    "reason": "Synthetic isolated presentation fixture without financial, account or hosted data access"
+  },
+  "apps/web/tests/e2e/foundation.spec.ts": {
+    "kind": "test",
+    "reason": "Browser regression for retained card states and responsive controls, text scaling and device appearance"
   }
 }

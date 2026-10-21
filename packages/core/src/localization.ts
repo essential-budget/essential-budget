@@ -20,6 +20,7 @@ export const preferencesSchema = z.strictObject({
   language: languageSchema,
   formatLocale: z.enum(["en-US", "es-ES"]),
   theme: z.enum(["system", "light", "dark"]),
+  fontScale: z.number().min(0.75).max(2).optional(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
 export const preferenceScopeSchema = z.strictObject({

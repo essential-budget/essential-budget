@@ -112,9 +112,7 @@ describe("session localization", () => {
     await expect(session.loadSettings()).rejects.toThrow("translation_load");
     await Promise.all([session.loadSettings(), session.loadSettings()]);
     expect(loadSettings).toHaveBeenCalledTimes(2);
-    expect(session.i18n.t("title", { ns: "settings" })).toBe(
-      "Your preferences",
-    );
+    expect(session.i18n.t("title", { ns: "settings" })).toBe("Settings");
     session.dispose();
     await expect(session.loadSettings()).rejects.toThrow("translation_load");
   });
@@ -147,9 +145,7 @@ describe("session localization", () => {
     });
     await expect(session.loadSettings()).rejects.toThrow("translation_load");
     await session.loadSettings();
-    expect(session.i18n.t("title", { ns: "settings" })).toBe(
-      "Your preferences",
-    );
+    expect(session.i18n.t("title", { ns: "settings" })).toBe("Settings");
     session.dispose();
   });
   it("prevents duplicate and canceled preference writes", async () => {
@@ -193,9 +189,7 @@ describe("session localization", () => {
       </LocaleProvider>,
     );
     expect(document.documentElement.dir).toBe("rtl");
-    expect(session.i18n.t("title", { ns: "settings" })).toContain(
-      "[Your preferences]",
-    );
+    expect(session.i18n.t("title", { ns: "settings" })).toContain("[Settings]");
     await act(() =>
       session.save(
         { language: "es", formatLocale: "es-ES", theme: "dark" },

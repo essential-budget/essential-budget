@@ -1,5 +1,81 @@
 # Resolved defects
 
+## D253: modal comparison captures a sheet before presentation
+
+Found 2026-10-20 during manual review of the original-component screenshot
+matrix. The fixture treats the presence of `show-modal` as readiness and captures
+an unpresented sheet. Pixel agreement between those frames establishes no modal
+fidelity. Discard the modal comparison results. Open both fixtures after app
+mount and wait for `ionModalDidPresent` before capturing; manually inspect the
+resulting dialogs. The first correction places its trigger behind the page and
+is also invalid; the trigger must be visibly actionable inside page content.
+
+Resolution, 2026-10-20: both fixtures open a visible in-page trigger and wait for ionModalDidPresent. Screenshot animation suppression was also moving the settled sheet out of view, so capture now preserves animation state and verifies the visible title geometry. The port fixture imports the same Ionic padding stylesheet. Eighteen actual presented-modal pairs match exactly and were manually reviewed. The persistent browser fixture verifies visible heading, actions and content at phone/desktop sizes. Its first locator incorrectly searched for slotted light-DOM descendants beneath the shadow dialog wrapper; corrected semantic locators pass. All initial unpresented captures are invalid, not evidence.
+
+## D252: discard confirmation focuses an unready Ionic button
+
+Found 2026-10-20 during the shared UI port. The keyboard browser regression
+shows the discard prompt, but its Keep editing control is not focused. The
+focus effect runs before Ionic has attached the button's inner native element.
+Review also finds that a disabled native fieldset alone does not make custom
+Ionic option controls inert while confirmation or saving is active.
+
+Schedule focus after component layout, cancel the frame during cleanup, and
+make the option region inert during confirmation/saving. Preserve the single
+dismissal gate, restore focus, cancellation and retry tests. Verification pending.
+
+Resolution, 2026-10-20: a cancellable layout frame focuses the hydrated Keep editing button; the option fieldset is inert during saving/confirmation. Explicit Tab cycling handles the nested confirmation, with focus restoration and the single dismissal gate retained. Final keyboard, dismissal, pending cleanup and cancellation cases pass. Intermediate attempts and the incorrect assumption that inert controls disappear from role locators remain in private browser logs.
+
+## D251: retained home-card header overflows at enlarged phone text
+
+Found 2026-10-20 in the original-component comparison and responsive browser
+fixture at a 360px viewport with 150% text. The port and original have the same
+horizontal overflow: the title group will not shrink beside the fixed icon
+controls. Equivalent screenshots initially match, but that is not acceptable
+control accessibility. Keep the original dimensions and styles while permitting
+title truncation and preserving the count and both action targets. Verification
+of the narrow correction and unchanged ordinary layouts is pending.
+
+Further 200% visual review finds the original app title pushing the menu outside
+the viewport and card action icons colliding even after simple title truncation.
+Allow the app title to shrink, and wrap the original card controls into a second
+row only when their container cannot accommodate enlarged text. Keep fonts,
+icons, colors, fixed card heights and ordinary layouts unchanged.
+
+Resolution, 2026-10-20: the title can shrink without clipping glyph overhang, and the original card action controls wrap only at insufficient container width. Original fonts, icon targets, colors and fixed card heights remain. Ordinary layouts match pixels; twelve enlarged-phone comparisons document the intentional correction. Browser checks verify separate 200% action targets, header menu access and scrolling/clicking empty and retry actions.
+
+## D250: settings reads its lazy catalog before namespace readiness
+
+Found 2026-10-20 during the initial shared UI port browser run. The new settings
+component computes section labels and a hidden selection dialog before the
+settings catalog has loaded, producing missing-translation warnings in the
+expanded and RTL fixtures. Loading/error states must use the common catalog;
+mount translated settings content only after namespace readiness. Verify failed
+load/retry and both preview locales without premature missing-key reports.
+
+Resolution, 2026-10-20: loading/error returns precede settings-catalog evaluation. Common translations cover those states; settings controls mount only after namespace readiness. Missing-catalog retry and both pseudo-locale browser cases pass without premature missing-key warnings in the final twenty-case run.
+
+## D248: shared foundation presentation does not preserve the original UI
+
+Reported by the developer on 2026-10-20 after observing the desktop app. Read-only
+comparison with the approved reference confirms that the temporary home,
+preferences, modal presentation and theme styles are newly written substitutes.
+The original application uses retained header/toolbar components and established
+SASS and theme presentation. Existing foundation behavior/localization tests do
+not establish visual parity. The native lifecycle continuation did not introduce
+these surfaces, but displaying them as the app exposes the incomplete UI port.
+
+Port the original components and styles rather than recreating their appearance.
+Preserve required localization, accessibility, cancellation and platform
+boundaries; exclude only approved removed features and correct documented
+defects. Compare synthetic states at matching viewport, theme and text size.
+Do not count the temporary shell, native lifecycle success or new screenshots
+of substitute screens as completed UI migration. Resolve the shared foundation
+before implementing additional recovery/progress presentation; full retained
+feature screens remain with their numbered migration slices.
+
+Resolution, 2026-10-20: the shared foundation now ports the original header, menu, toolbar, icons, home-card rendering, settings structure, modal presentation and SASS. Matching synthetic comparisons establish the scoped visual result: 90 exact pairs and 30 explained composition/accessibility differences. Full feature screens remain in their numbered phases; neither full R16 acceptance nor native packaged visual fidelity is claimed. See [foundation evidence](../plans/migration/evidence/03.3-original-ui-foundation.md).
+
 ## D246: the native storage parent check rejects normal macOS delete-denial ACLs
 
 Found 2026-10-20 in the first actual packaged local lifecycle run. Both native

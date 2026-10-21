@@ -8,6 +8,7 @@ import {
   scanHygiene,
   applyHygieneExceptions,
   packageIdentityIssues,
+  reviewedBinaryArtifact,
   type HygieneFinding,
 } from "./policy/hygiene.js";
 
@@ -81,10 +82,20 @@ const scanArtifact = (directory: string) => {
     if (entry.isDirectory()) scanArtifact(file);
     else {
       const content = readFileSync(file);
-      if (content.includes(0) || !isUtf8(content))
-        throw new Error(
-          "Binary artifact requires the native/image privacy review",
-        );
+      if (content.includes(0) || !isUtf8(content)) {
+        if (
+          !reviewedBinaryArtifact(
+            relative(process.cwd(), file),
+            createHash("sha256").update(content).digest("hex"),
+            policy,
+          )
+        )
+          throw new Error(
+            "Binary artifact requires the native/image privacy review",
+          );
+        artifacts++;
+        continue;
+      }
       // Reuse production patterns for generated build text, with no exception inheritance.
       const artifactPath = "apps/artifact/" + relative(process.cwd(), file);
       reviewed.findings.push(

@@ -56,6 +56,16 @@ try:
     reject('hosted-artifact-credential', 'scripts/check-hygiene.ts', 'credential-token', ('packages/platform/edge/dist',))
     restore()
     policy = json.loads((root / 'hygiene-policy.json').read_text())
+    public_logo = 'apps/web/dist/logo.png'
+    assert (root / public_logo).is_file(), 'Build the reviewed public logo before this control'
+    replace(public_logo, (root / public_logo).read_bytes() + b'\0synthetic-metadata')
+    reject('changed-public-binary', 'scripts/check-hygiene.ts', 'Binary artifact requires', ('apps/web/dist',))
+    restore()
+    unreviewed_logo = 'apps/web/dist/unreviewed.png'
+    assert not (root / unreviewed_logo).exists(), 'Refuse to replace an existing artifact'
+    replace(unreviewed_logo, (root / public_logo).read_bytes())
+    reject('unreviewed-binary-destination', 'scripts/check-hygiene.ts', 'Binary artifact requires', ('apps/web/dist',))
+    restore()
     policy['brandingFingerprints'].append(hashlib.sha256(b'syntheticretiredbrand').hexdigest())
     replace('hygiene-policy.json', json.dumps(policy))
     replace(fixture, '// synthetic retired brand\n')
@@ -100,4 +110,4 @@ try:
         restore()
 finally:
     restore()
-print('All seventeen hygiene/license rejection controls passed')
+print('All nineteen hygiene/license rejection controls passed')

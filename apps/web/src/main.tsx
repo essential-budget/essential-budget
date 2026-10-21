@@ -10,9 +10,20 @@ import { App } from "./App.js";
 import { createLocaleSession } from "./localization.js";
 import "@ionic/react/css/core.css";
 import "@ionic/react/css/normalize.css";
+import "@ionic/react/css/structure.css";
+import "@ionic/react/css/typography.css";
+import "@ionic/react/css/padding.css";
+import "@ionic/react/css/float-elements.css";
+import "@ionic/react/css/text-alignment.css";
+import "@ionic/react/css/text-transformation.css";
+import "@ionic/react/css/flex-utils.css";
+import "@ionic/react/css/display.css";
+import "@ionic/react/css/palettes/dark.class.css";
+import "./theme/global.scss";
 import "./styles.scss";
 
 setupIonicReact({
+  mode: "md",
   animated: !matchMedia("(prefers-reduced-motion: reduce)").matches,
 });
 const runtime = runtimeSchema.parse(import.meta.env.VITE_APP_RUNTIME);

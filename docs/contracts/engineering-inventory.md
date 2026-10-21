@@ -982,3 +982,34 @@ storage. Existing pure/effect owners and all ten Rust coverage gates remain.
 The desktop lock adds 27 optional test-driver tuples while preserving all 453
 previous registry tuples; the shared license catalog remains 1,267 entries.
 See [actual verification and limits](../plans/migration/evidence/03.3-packaged-lifecycle.md).
+
+## Shared presentation correction during phase 03.3
+
+The shared client now ports the retained header, fixed-content toolbar branch,
+icon/icon-button rendering, home card, inline empty/loading states, settings
+card/table-of-contents layout, selection list and standard modal presentation.
+`apps/web/src/components/`, `home/`, `theme/` and the adjacent page/modal SASS
+hold the presentation. Full feature data, search/overflow consumers, custom
+assets and notification consumers retain their phase owners. Home cards run
+in the synthetic fixture until their real data dependencies are implemented.
+
+`LocaleProvider` and the existing locale session remain the only owners of
+committed preferences. The schema adds optional bounded `fontScale` while old
+records remain valid. UI language, formatting locale and appearance stay
+independent and scoped. Native, hosted and financial APIs are unchanged.
+
+The icon port makes the existing `ionicons` 8.1.0 dependency explicit and retains
+`lucide-react` 1.41.0 for the original settings glyph. Named imports keep the
+full dynamic icon catalog out of this foundation. The latter declares React 19
+support and ISC licensing; the locked license inventory gains one entry. All
+previous registry tuples are preserved, with only lockfile placement changes.
+The existing development dependency advisory remains unresolved.
+
+The reviewed logo has unchanged pixels and no text/EXIF chunks. The privacy
+policy binds its source and both public build destinations to exact bytes.
+`scripts/policy/hygiene.ts` remains pure and measured; its new artifact decision
+rejects changed bytes and unknown destinations. Source review is not blanket
+permission to publish every binary. All new components and synthetic fixtures
+are included in the source inventory. See the
+[shared UI evidence](../plans/migration/evidence/03.3-original-ui-foundation.md)
+for measurements, corrections and remaining visual/adapter scope.

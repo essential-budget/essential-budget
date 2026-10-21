@@ -23,10 +23,24 @@ export const hygienePolicySchema = z.strictObject({
       path: z.string(),
       sha256: z.string().regex(/^[a-f0-9]{64}$/),
       reason: z.string().min(20),
+      artifactPaths: z
+        .array(z.string().regex(/^apps\/(?:web|desktop)\/dist\/[\w.-]+$/))
+        .optional(),
     }),
   ),
 });
 export type HygienePolicy = z.infer<typeof hygienePolicySchema>;
+
+export function reviewedBinaryArtifact(
+  path: string,
+  sha256: string,
+  policy: HygienePolicy,
+): boolean {
+  return policy.reviewedBinaries.some(
+    (review) =>
+      review.sha256 === sha256 && review.artifactPaths?.includes(path) === true,
+  );
+}
 export type HygieneFinding = {
   rule: string;
   path: string;

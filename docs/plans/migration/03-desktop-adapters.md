@@ -67,7 +67,10 @@ adoption/recovery scenarios. It corrects normal parent deny-only ACL handling
 while retaining access-grant refusal. X64 release lifecycle remains pending a
 reproduced host-wide shared-memory allocation failure (D249). The full foundation
 and both Linux regressions pass; no complete phase acceptance is claimed.
-D248 requires original-component/style ports before recovery/progress UI work.
+The [original UI foundation port](evidence/03.3-original-ui-foundation.md) now
+resolves D248 for the shared header/menu, cards, settings, modal and SASS. Scoped
+visual comparisons and twenty browser cases pass. Continue recovery/progress
+through those retained components; full feature screens retain their phases.
 
 The [running-worker correction](evidence/03.3-worker-recovery.md) makes retry
 reinitialize the authenticated lifecycle after a failed bootstrap. Both macOS
