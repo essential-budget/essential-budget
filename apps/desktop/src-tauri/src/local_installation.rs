@@ -1,9 +1,14 @@
 //! Durable setup metadata behind the held native installation lease.
-use crate::local_storage::{check_entry, LocalStorageLock};
-use essential_budget_native::{LocalInstallation, StorageEntry, MAX_INSTALLATION_BYTES};
+#[cfg(unix)]
+use crate::local_storage::check_entry;
+use crate::local_storage::LocalStorageLock;
+#[cfg(unix)]
+use essential_budget_native::StorageEntry;
+use essential_budget_native::{LocalInstallation, MAX_INSTALLATION_BYTES};
 use std::ffi::CStr;
 use std::fs::File;
 use std::io::{Read, Write};
+#[cfg(unix)]
 use std::os::fd::{AsRawFd, FromRawFd};
 
 const COMMITTED: &CStr = c"installation.json";
@@ -26,6 +31,29 @@ fn read_record(
     lease: &LocalStorageLock,
     name: &CStr,
 ) -> Result<Option<(LocalInstallation, File)>, &'static str> {
+    #[cfg(windows)]
+    let Some(file) = lease.open_installation_record(name == PENDING, false)?
+    else {
+        return Ok(None);
+    };
+    #[cfg(unix)]
+    let file = open_record(lease, name)?;
+    #[cfg(unix)]
+    let Some(file) = file
+    else {
+        return Ok(None);
+    };
+    let mut bytes = Vec::new();
+    (&file)
+        .take((MAX_INSTALLATION_BYTES + 1) as u64)
+        .read_to_end(&mut bytes)
+        .map_err(|_| UNAVAILABLE)?;
+    let record = LocalInstallation::parse(&bytes)?;
+    Ok(Some((record, file)))
+}
+
+#[cfg(unix)]
+fn open_record(lease: &LocalStorageLock, name: &CStr) -> Result<Option<File>, &'static str> {
     // SAFETY: the directory lease and fixed NUL-terminated leaf remain live.
     // NONBLOCK prevents a substituted FIFO from blocking before type validation.
     let descriptor = unsafe {
@@ -45,13 +73,7 @@ fn read_record(
     // SAFETY: openat returned one new owned descriptor.
     let file = unsafe { File::from_raw_fd(descriptor) };
     check_entry(&file, StorageEntry::Lock)?;
-    let mut bytes = Vec::new();
-    (&file)
-        .take((MAX_INSTALLATION_BYTES + 1) as u64)
-        .read_to_end(&mut bytes)
-        .map_err(|_| UNAVAILABLE)?;
-    let record = LocalInstallation::parse(&bytes)?;
-    Ok(Some((record, file)))
+    Ok(Some(file))
 }
 
 pub fn inspect(lease: &LocalStorageLock) -> Result<InstallationObservation, &'static str> {
@@ -88,6 +110,26 @@ fn stage(lease: &mut LocalStorageLock, next: &LocalInstallation) -> Result<(), &
     if !next.follows(previous.as_ref()) {
         return Err(INVALID);
     }
+    #[cfg(windows)]
+    let mut file = lease
+        .open_installation_record(true, true)?
+        .ok_or(UNAVAILABLE)?;
+    #[cfg(unix)]
+    let mut file = create_pending(lease)?;
+    file.write_all(&next.encode()).map_err(|_| UNAVAILABLE)?;
+    file.sync_all().map_err(|_| UNAVAILABLE)?;
+    // Windows creates the private file with FILE_FLAG_WRITE_THROUGH. Publication
+    // uses MOVEFILE_WRITE_THROUGH; Unix additionally flushes the directory here.
+    #[cfg(unix)]
+    lease
+        .directory_handle()
+        .sync_all()
+        .map_err(|_| UNAVAILABLE)?;
+    Ok(())
+}
+
+#[cfg(unix)]
+fn create_pending(lease: &LocalStorageLock) -> Result<File, &'static str> {
     // SAFETY: only one fresh fixed leaf is created under the held directory;
     // exclusive creation refuses a surviving staged record or a substituted link.
     let descriptor = unsafe {
@@ -102,11 +144,9 @@ fn stage(lease: &mut LocalStorageLock, next: &LocalInstallation) -> Result<(), &
         return Err(UNAVAILABLE);
     }
     // SAFETY: the successful openat returned one new owned descriptor.
-    let mut file = unsafe { File::from_raw_fd(descriptor) };
+    let file = unsafe { File::from_raw_fd(descriptor) };
     check_entry(&file, StorageEntry::Lock)?;
-    file.write_all(&next.encode()).map_err(|_| UNAVAILABLE)?;
-    file.sync_all().map_err(|_| UNAVAILABLE)?;
-    lease.directory_handle().sync_all().map_err(|_| UNAVAILABLE)
+    Ok(file)
 }
 
 /// Persist a new reservation or the next confirmed setup stage. Write errors
@@ -151,8 +191,21 @@ pub fn finish_pending(
     }
     let (_, file) = read_record(lease, PENDING)?.ok_or(INVALID)?;
     file.sync_all().map_err(|_| UNAVAILABLE)?;
+    #[cfg(windows)]
+    {
+        // The checked Windows handle deliberately denies delete sharing. Close
+        // it before the supported rename, while retaining the directory lease.
+        drop(file);
+        lease.publish_installation_record(committed.is_some())
+    }
+    #[cfg(unix)]
+    publish(lease, committed.is_some())
+}
+
+#[cfg(unix)]
+fn publish(lease: &LocalStorageLock, replace: bool) -> Result<(), &'static str> {
     let directory = lease.directory_handle().as_raw_fd();
-    let result = if committed.is_some() {
+    let result = if replace {
         // SAFETY: both fixed leaves belong to the held private directory. The
         // checked predecessor is replaced atomically; no absent-file window exists.
         unsafe { libc::renameat(directory, PENDING.as_ptr(), directory, COMMITTED.as_ptr()) }
@@ -165,6 +218,7 @@ pub fn finish_pending(
     lease.directory_handle().sync_all().map_err(|_| UNAVAILABLE)
 }
 
+#[cfg(unix)]
 fn rename_new(directory: libc::c_int) -> Result<libc::c_int, &'static str> {
     // SAFETY: the caller holds directory and both names are fixed NUL-terminated
     // leaves. Unsupported exclusive rename fails closed without an overwrite.
@@ -192,6 +246,6 @@ fn rename_new(directory: libc::c_int) -> Result<libc::c_int, &'static str> {
     Err(UNAVAILABLE)
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 #[path = "local_installation.tests.rs"]
 mod tests;

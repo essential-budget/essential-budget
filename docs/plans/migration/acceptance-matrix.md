@@ -106,6 +106,14 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 
 ## Current evidence
 
+The [Windows metadata prerequisite](evidence/03.3-windows-initialization-state.md)
+adds scoped X1/G8/R37/R38 evidence. Actual Windows Server 2022 x64 passes eleven
+storage methods, eight metadata methods and fifty native policy cases. Both
+Windows compiler targets and both focused Linux regressions pass; all twelve
+pure native files and 67 pure TypeScript files retain their four-metric gates.
+Independent audits confirm cloud/container/socket cleanup. Complete supervision,
+client/minimum-version and packaged acceptance remain pending; no row advances.
+
 The [Windows storage prerequisite](evidence/03.3-windows-storage.md) adds scoped
 G8/R37/R38 policy, compilation and local regression evidence, plus scoped X1
 execution on Windows Server 2022 x64. Eleven actual ACL/process methods and fifty

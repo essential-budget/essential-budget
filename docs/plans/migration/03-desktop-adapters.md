@@ -1,6 +1,6 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `7386e76`.
+Status: In progress on `feature/windows-database-resources` after `e5c4402`.
 Windows preparation is implemented; actual Windows unit/analysis gates pass.
 The full resource scenario remains failed under D279. D272 retains the production redistribution
 evidence gap and does not prevent private implementation/testing.
@@ -75,6 +75,15 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [Windows metadata continuation](evidence/03.3-windows-initialization-state.md)
+adds protected setup records, exact interrupted-write recovery and write-through
+publication under the existing lease. Actual Windows execution passes eleven
+storage methods, eight metadata methods and fifty policy cases. Both Windows
+compiler targets, local native/static/coverage gates and both focused Linux
+regressions pass. All owned cloud resources and containers are independently
+absent. Authenticated connections, credentials and complete supervisor composition
+remain pending; this fixture starts no PostgreSQL process.
 
 The [Windows storage prerequisite](evidence/03.3-windows-storage.md) implements
 protected creation, handle-based ACL checks and persistent process locking.

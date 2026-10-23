@@ -136,8 +136,8 @@ def fixture():
 
 
 @contextmanager
-def holder(binary, root, mode="create"):
-    child = subprocess.Popen([str(binary), str(root), mode], stdin=subprocess.PIPE,
+def holder(binary, root, mode="create", *arguments):
+    child = subprocess.Popen([str(binary), str(root), mode, *arguments], stdin=subprocess.PIPE,
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         yield child

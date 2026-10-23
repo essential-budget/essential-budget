@@ -6,6 +6,48 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 Windows initialization metadata, 2026-10-23:** verified on
+`feature/windows-database-resources` after `e5c4402`. The shared state policy now
+composes with protected Windows record creation, exact interrupted-write recovery
+and write-through publication under the held lease. Actual Windows Server 2022
+x64 passes eleven storage methods, eight metadata methods and fifty policy cases,
+plus formatting and warning-denying analysis. The uncached task takes 82.139 seconds.
+
+Both Windows compiler targets, seven focused macOS metadata methods, the ordinary
+native graph, all 21 scoped static tasks and both focused Linux architectures
+pass. All twelve pure Rust and 67 pure TypeScript files meet their per-file
+four-metric gates. Both Linux source snapshots match 119 relevant files. All
+cloud resources, both Linux containers and three macOS socket namespaces are
+independently absent. Every cloud controller has exited.
+
+The 587 repository inputs outside `docs/` have compact sorted-map SHA-256
+`39848bdc2b47ada89086c2d5a3608a3d6c38dcb2e880cb535018f41466ac325d`.
+Private receipts: `.local/windows-installation-20261023/`, including
+`source-receipt.json`, `authenticated-run-pointer.json`,
+`controller-authenticated.log` and `independent-cloud-audit.json`. The Linux
+receipts use `windows-metadata-linux-` under `.local/database-baseline/`.
+Do not expose private account/project values. See the
+[metadata evidence](evidence/03.3-windows-initialization-state.md).
+
+The complete 03.2 resource scenario remains failed under D279, after eight
+applicable Windows resource methods and fifty policy cases pass. Its last child
+fails without output; the logger omits the child identity/status. Four attempts
+retain separate outcomes and independently verified cleanup. Add fixed phase
+observations and structured private command diagnostics, reproduce and resolve
+that failure. Latest resource pointer:
+`.local/windows-resources-20261023/wire-names-run-pointer.json`.
+D272 remains a production redistribution obligation, not an internal-work stop.
+D275–D278 are resolved within their verified scopes. Next defect ID: D280.
+
+Continue resource diagnostics, then authenticated Windows connection/credential/
+supervisor prerequisites, 03.4 secrets/UX and 03.5 durability. This metadata
+fixture starts no PostgreSQL process and proves no packaged/client/minimum-version
+or full phase gate. Financial entry remains recovery-required until phase 05;
+frontend `0.0.66` is preserved. No acceptance row advances. Local commits remain
+authorized; no push or publication. Continue after each verified increment.
+
+## Prior Windows archive-name correction
+
 **03.2 Windows original archive-name correction, 2026-10-23:** actual Windows
 Server 2022 x64 analysis, fifty native policy cases and eight applicable resource
 methods pass; the Unix permission method is skipped. D278 is resolved by checking

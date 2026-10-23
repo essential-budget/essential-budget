@@ -6,6 +6,7 @@ use essential_budget_native::windows_storage::{
 };
 use std::ffi::c_void;
 use std::fs::{File, TryLockError};
+use std::os::windows::ffi::OsStrExt;
 use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::path::{Path, PathBuf};
 use std::ptr::null_mut;
@@ -302,6 +303,90 @@ impl LocalStorageLock {
 
     pub fn acquire_existing(root: &Path) -> Result<Self, &'static str> {
         Self::acquire_mode(root, false)
+    }
+
+    /// Only the two fixed setup records are available through this internal
+    /// boundary. The held directory chain prevents ancestor substitution.
+    pub(crate) fn open_installation_record(
+        &self,
+        pending: bool,
+        create: bool,
+    ) -> Result<Option<File>, &'static str> {
+        if create && !pending {
+            return Err(INVALID);
+        }
+        let user = CurrentUser::load()?;
+        let path = self.directory.join(if pending {
+            "installation.pending"
+        } else {
+            "installation.json"
+        });
+        let path: Vec<u16> = path.as_os_str().encode_wide().chain(Some(0)).collect();
+        let security = SECURITY_ATTRIBUTES {
+            nLength: std::mem::size_of::<SECURITY_ATTRIBUTES>() as u32,
+            lpSecurityDescriptor: user.descriptor.0,
+            bInheritHandle: 0,
+        };
+        // SAFETY: the fixed leaf is under the pinned private directory, all
+        // input buffers remain live and the returned handle is owned once.
+        let handle = unsafe {
+            CreateFileW(
+                path.as_ptr(),
+                GENERIC_READ | GENERIC_WRITE,
+                FILE_SHARE_READ | FILE_SHARE_WRITE,
+                &security,
+                if create { CREATE_NEW } else { OPEN_EXISTING },
+                FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_WRITE_THROUGH,
+                null_mut(),
+            )
+        };
+        if handle == INVALID_HANDLE_VALUE {
+            // Missing is distinct from denial or an invalid path. A failed
+            // exclusive creation never authorizes reuse of a surviving record.
+            return if !create && unsafe { GetLastError() } == ERROR_FILE_NOT_FOUND {
+                Ok(None)
+            } else {
+                Err(UNAVAILABLE)
+            };
+        }
+        // SAFETY: CreateFileW returned one new owned handle.
+        let file = unsafe { File::from_raw_handle(handle) };
+        user.check(&file, WindowsStorageEntry::Lock)?;
+        Ok(Some(file))
+    }
+
+    /// The metadata owner has checked the predecessor and flushed the pending
+    /// file. Its exclusive lease serializes all cooperating native writers.
+    pub(crate) fn publish_installation_record(
+        &mut self,
+        replace: bool,
+    ) -> Result<(), &'static str> {
+        let pending: Vec<u16> = self
+            .directory
+            .join("installation.pending")
+            .as_os_str()
+            .encode_wide()
+            .chain(Some(0))
+            .collect();
+        let committed: Vec<u16> = self
+            .directory
+            .join("installation.json")
+            .as_os_str()
+            .encode_wide()
+            .chain(Some(0))
+            .collect();
+        let flags = MOVEFILE_WRITE_THROUGH
+            | if replace {
+                MOVEFILE_REPLACE_EXISTING
+            } else {
+                0
+            };
+        // SAFETY: both fixed leaves belong to the held directory on one local
+        // volume. No copy fallback, delayed operation or first-write replacement.
+        if unsafe { MoveFileExW(pending.as_ptr(), committed.as_ptr(), flags) } == 0 {
+            return Err(UNAVAILABLE);
+        }
+        Ok(())
     }
 
     fn acquire_mode(root: &Path, create: bool) -> Result<Self, &'static str> {

@@ -1102,3 +1102,21 @@ and verifies effective OS denial before testing native refusal. No Windows
 client, minimum-version, packaged supervisor or full platform pass is implied. See the
 [scoped evidence](../plans/migration/evidence/03.3-windows-storage.md) for the
 failure, security review, complete commands and required continuation.
+
+## Phase 03.3 Windows initialization metadata, 2026-10-23
+
+`local_installation.rs` now reuses the existing pure installation policy on Unix
+and Windows. Platform-specific file effects retain checked leases, bounded
+canonical reads, exclusive staging and exact interrupted-write reconciliation.
+`windows_storage.rs` adds protected creation/opening of the two fixed records
+and write-through publication. The native storage probe remains test-only and
+accepts synthetic record operations only under its explicit runtime-probe feature.
+
+`scripts/check-windows-installation.py` owns eight actual Windows metadata methods
+and reuses the existing constrained process setup and owned cleanup. Its uncached
+task runs the eleven existing storage methods first. All nineteen methods and
+fifty native policy cases pass on Windows Server 2022 x64. Both compiler targets,
+local native/static checks, all twelve pure native four-metric gates and both
+focused Linux regressions pass. This adds one test owner and changes no pure
+policy or dependency. See the [metadata evidence](../plans/migration/evidence/03.3-windows-initialization-state.md)
+for source identity, cleanup and remaining platform/package requirements.

@@ -77,18 +77,61 @@ fn main() {
 
 #[cfg(windows)]
 fn run() -> Result<(), &'static str> {
+    use essential_budget_desktop::local_installation::{self, InstallationObservation};
     use essential_budget_desktop::local_storage::LocalStorageLock;
+    use essential_budget_native::LocalInstallation;
     use std::io::{Read, Write};
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    let [root, mode] = args.as_slice() else {
+    if args.len() != 2 && args.len() != 3 {
         return Err("Storage fixture directory and mode required");
-    };
-    let root = std::path::Path::new(root);
-    let lease = match mode.to_str() {
-        Some("create") => LocalStorageLock::acquire(root)?,
-        Some("existing") => LocalStorageLock::acquire_existing(root)?,
+    }
+    let root = std::path::Path::new(&args[0]);
+    let mode = args[1].to_str().ok_or("Invalid storage fixture mode")?;
+    let mut lease = match mode {
+        "installation-write"
+        | "installation-stage"
+        | "installation-recover"
+        | "installation-read"
+        | "installation-pending"
+        | "installation-vacant" => LocalStorageLock::acquire(root)?,
+        "create" => LocalStorageLock::acquire(root)?,
+        "existing" => LocalStorageLock::acquire_existing(root)?,
         _ => return Err("Invalid storage fixture mode"),
     };
+    if mode == "installation-vacant" {
+        if local_installation::inspect(&lease)? != InstallationObservation::Vacant {
+            return Err("Unexpected installation fixture state");
+        }
+    } else if args.len() == 3 {
+        let record = LocalInstallation::parse(
+            args[2]
+                .to_str()
+                .ok_or("Invalid installation fixture record")?
+                .as_bytes(),
+        )?;
+        match mode {
+            "installation-write" => local_installation::persist(&mut lease, &record)?,
+            "installation-stage" => local_installation::fixture_stage(&mut lease, &record)?,
+            "installation-recover" => local_installation::finish_pending(&mut lease, &record)?,
+            "installation-read" => {
+                if local_installation::inspect(&lease)?
+                    != InstallationObservation::Committed(record)
+                {
+                    return Err("Unexpected installation fixture state");
+                }
+            }
+            "installation-pending" => {
+                if !matches!(local_installation::inspect(&lease)?,
+                    InstallationObservation::Interrupted { pending, .. } if pending == record)
+                {
+                    return Err("Unexpected installation fixture state");
+                }
+            }
+            _ => return Err("Invalid installation fixture operation"),
+        }
+    } else if mode != "create" && mode != "existing" {
+        return Err("Installation fixture record required");
+    }
     let mut output = std::io::stdout().lock();
     output
         .write_all(b"locked\n")

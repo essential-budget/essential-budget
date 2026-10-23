@@ -15,6 +15,14 @@ production redistribution obligations without blocking internal work. D274
 corrects the earlier unnecessary acquisition-route decision stop. No acquisition
 choice or support floor has changed.
 
+The [Windows metadata continuation](evidence/03.3-windows-initialization-state.md)
+reuses shared initialization policy with protected file creation, interrupted
+write recovery and write-through publication. Actual Windows execution passes
+eleven storage methods, eight metadata methods and fifty policy cases. Local
+native/static/coverage and both focused Linux regressions pass; cloud/container
+cleanup is independently verified. Complete supervision and phase gates remain
+pending, and no financial-entry restriction changes.
+
 The [Windows storage prerequisite](evidence/03.3-windows-storage.md) now passes
 eleven actual Windows Server 2022 x64 ACL/process cases and fifty native policy
 cases, with complete pure coverage and local regressions. It recognizes the
