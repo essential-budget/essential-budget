@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -16,6 +17,22 @@ spec.loader.exec_module(resources)
 
 
 class PublicationTests(unittest.TestCase):
+    def test_failed_commands_retain_status_even_without_output(self):
+        for status, output in [(23, ""), (24, "synthetic diagnostic")]:
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                code = f"import sys; sys.stdout.write({output!r}); raise SystemExit({status})"
+                with patch.object(resources, "ROOT", root):
+                    with self.assertRaisesRegex(RuntimeError, "Resource command failed") as failure:
+                        resources.run([sys.executable, "-c", code], cwd=root)
+                self.assertNotIn(str(root), str(failure.exception))
+                logs = list((root / ".local").glob("database-resource-command-*.log"))
+                self.assertEqual(len(logs), 1)
+                header, retained = logs[0].read_bytes().split(b"\n", 1)
+                self.assertEqual(json.loads(header), {"program": Path(sys.executable).name,
+                                 "returnCode": status, "returnCodeHex": f"0x{status:08x}"})
+                self.assertEqual(retained, output.encode())
+
     def test_inspection_build_does_not_require_desktop_ui_or_http_dependencies(self):
         graph = resources.run(["cargo", "tree", "--manifest-path", str(resources.MANIFEST),
                                "--locked", "--offline", "--no-default-features", "--features", "resource-tools",

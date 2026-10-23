@@ -47,17 +47,22 @@ def verify(args):
         rejected = subprocess.run([*damaged_command, "--destination", str(copied)], capture_output=True, timeout=180)
         if rejected.returncode == 0 or b"archive checksum mismatch" not in rejected.stderr or copied.exists():
             raise RuntimeError("Windows archive integrity refusal failed")
+        print("Windows resources: archive checksum refusal passed", flush=True)
         result = json.loads(resources.run([*command, "--destination", str(copied)]))
         if (result.get("redistributionReady") is not False or result.get("redistributionIssue") != "D272"
                 or result.get("files") != 711 or result.get("verified") is not True):
             raise RuntimeError("Windows readiness limitation is missing")
+        print(json.dumps({"phase": "prepared", "files": result["files"],
+                          "manifestSha256": result["manifestSha256"]}), flush=True)
         original_manifest = (copied / "manifest.json").read_bytes()
         reconstructed = json.loads(resources.run([*command, "--destination", str(copied), "--verify-existing"]))
         if not reconstructed.get("reconstructed") or result["manifestSha256"] != reconstructed["manifestSha256"]:
             raise RuntimeError("Windows independent reconstruction differs")
+        print("Windows resources: independent reconstruction passed", flush=True)
         failed = subprocess.run([*command, "--destination", str(copied)], capture_output=True, timeout=180)
         if failed.returncode == 0 or b"overwrite refused" not in failed.stderr:
             raise RuntimeError("Windows overwrite refusal failed")
+        print("Windows resources: overwrite refusal passed", flush=True)
         executable = copied / "bin/initdb.exe"
         original = executable.read_bytes()
         for failure in ("modified", "unexpected", "missing", "forged"):
@@ -76,6 +81,7 @@ def verify(args):
                                      capture_output=True, timeout=180)
             if refused.returncode == 0 or refused.stderr.strip() != b"Database resource integrity verification failed":
                 raise RuntimeError("Windows reconstruction tamper control failed")
+            print("Windows resources: tamper refusal passed: " + failure, flush=True)
             executable.write_bytes(original)
             (copied / "unexpected.txt").unlink(missing_ok=True)
             (copied / "manifest.json").write_bytes(original_manifest)
@@ -98,6 +104,7 @@ def verify(args):
             raise RuntimeError("Compiled Windows resource verifier is ambiguous")
         resources.run([sys.executable, str(resources.ROOT / "scripts/check-packaged-resource-controls.py"),
                        "--verifier", str(binaries[0]), "--resources", str(copied)])
+        print("Windows resources: compiled manifest controls passed", flush=True)
 
         acl = r"""
 $ErrorActionPreference = 'Stop'
@@ -117,9 +124,13 @@ Set-Acl -LiteralPath $p -AclObject $a
                                  input=json.dumps(str(root)).encode("ascii"), capture_output=True, timeout=30)
         if secured.returncode:
             raise RuntimeError("Windows fixture ACL setup failed")
+        print("Windows resources: fixture ACL setup passed", flush=True)
         password = root / "password"
         password.write_text(secrets.token_hex(32) + "\n")
         env = {name: value for name, value in os.environ.items() if not name.upper().startswith("PG")}
+        print(json.dumps({"phase": "unicode-initialization", "environmentPresent": {
+            name: name in env for name in ("COMSPEC", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "PATH")
+        }}), flush=True)
         resources.run([str(executable), "-D", str(root / "datos espa\u00f1oles"), "--username=resource_owner",
                        "--locale=C", "--locale-provider=builtin", "--builtin-locale=C.UTF-8", "--encoding=UTF8",
                        "--data-checksums", "--auth-local=scram-sha-256", "--auth-host=scram-sha-256",

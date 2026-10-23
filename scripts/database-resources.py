@@ -40,6 +40,9 @@ def run(arguments, *, cwd=ROOT, env=None, failure_message=None, timeout=1800):
         directory = ROOT / ".local"
         directory.mkdir(exist_ok=True)
         with tempfile.NamedTemporaryFile(prefix="database-resource-command-", suffix=".log", dir=directory, delete=False) as log:
+            metadata = {"program": Path(arguments[0]).name, "returnCode": result.returncode,
+                        "returnCodeHex": f"0x{result.returncode & 0xffffffff:08x}"}
+            log.write(json.dumps(metadata, separators=(",", ":")).encode("ascii") + b"\n")
             log.write(result.stdout + result.stderr)
             name = Path(log.name).name
         raise RuntimeError(failure_message or "Resource command failed; inspect .local/" + name)

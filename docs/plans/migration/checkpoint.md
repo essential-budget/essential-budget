@@ -6,6 +6,22 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.2 diagnostic continuation, in progress:** the fifth Windows resource run
+fails specifically at `initdb.exe` with `0xc0000135` (`STATUS_DLL_NOT_FOUND`). All
+preparation/reconstruction/tamper/compiled-anchor/ACL phases pass first. Nine
+applicable Windows resource methods and fifty policy cases pass. The fifth
+controller exits one and final independent queries confirm all five resource
+types absent. The DLL resolution/access cause remains open as D279.
+
+The sixth run is active at the private pointer
+`.local/windows-resources-20261023/complete-run-pointer.json`. Its private
+harness compares Unicode/ordinary executable paths and explicit current-user
+file permissions, preserves the original failure, and runs the separate Windows
+environment prerequisite. Do not claim those pending outcomes. Require guarded
+cleanup and an independent absence audit. New environment code remains a separate
+uncommitted increment; D280 tracks its native C-runtime cache boundary. Next
+ID: D281. See the [resource evidence](evidence/03.2-windows-resource-preparation.md#child-status-diagnostic-continuation).
+
 **03.3 Windows initialization metadata, 2026-10-23:** verified on
 `feature/windows-database-resources` after `e5c4402`. The shared state policy now
 composes with protected Windows record creation, exact interrupted-write recovery

@@ -1,5 +1,19 @@
 # Open defects
 
+## D280: OS-only Windows environment removal can leave cached native defaults
+
+Found 2026-10-23 during review of the uncommitted Windows connection prerequisite.
+The first draft removed inherited PostgreSQL names from the OS environment in
+place. Microsoft documents separate native C-runtime environment tables initialized
+at startup; checking only the OS view cannot prove that every native dependency
+has discarded inherited defaults. No product connection consumer used this draft.
+
+The replacement starts a clean image before application resources exist, relays
+its exit status, and keeps the existing Unix replacement behavior. A native fixture
+initializes the C-runtime environment before entry and verifies it again afterward.
+Actual Windows execution and a negative control remain pending before closure.
+See the [native environment documentation](https://learn.microsoft.com/en-us/cpp/c-runtime-library/environ-wenviron?view=msvc-170).
+
 ## D279: Windows resource scenario fails without retaining the child status
 
 Found 2026-10-23 in the fourth authenticated resource run. Windows native analysis,
@@ -14,6 +28,14 @@ The controller exits nonzero and all five cloud resource types are independently
 absent. Add fixed phase observations and structured private command failure
 metadata, reproduce, and resolve the actual failure before claiming resource
 completion. Preserve this failed attempt even if a later replay passes.
+
+The fifth diagnostic run narrows the failure to `initdb.exe` returning
+`0xc0000135` (`STATUS_DLL_NOT_FOUND`). Preparation, independent reconstruction,
+all tamper controls, the compiled anchor and fixture ACL setup pass; all six
+observed Windows environment names are present. The specific dependency/access
+failure remains unproved. The fifth run fails and its final independent cleanup
+audit passes. A sixth differential run is active. See the
+[diagnostic evidence](../plans/migration/evidence/03.2-windows-resource-preparation.md#child-status-diagnostic-continuation).
 
 ## D272: Windows production dependencies lack verified redistribution inputs
 
@@ -32,7 +54,7 @@ using a build host with runtimes installed cannot close it. See the
 Production redistribution readiness remains pending. Internal preparation and
 validation continue with the approved archive; D274 corrects the unnecessary
 request to decide a new route before that work. No locked choice, source pin,
-support floor or acceptance gate has changed. Next ID: D280.
+support floor or acceptance gate has changed. Next ID: D281.
 
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 
