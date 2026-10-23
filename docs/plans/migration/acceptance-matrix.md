@@ -93,11 +93,12 @@ Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Andr
 ## Current evidence
 
 The [Windows storage prerequisite](evidence/03.3-windows-storage.md) adds scoped
-G8/R37/R38 policy, compilation and local regression evidence. All twelve pure
-native files meet their four-metric gates; both Windows compiler targets pass
-analysis. Actual X1 Windows ACL/process proof is blocked by CLI reauthentication
-(D263), before cloud resource creation. Its ten cases remain unexecuted; no
-product row or supported-platform gate advances.
+G8/R37/R38 policy, compilation and local regression evidence, plus scoped X1
+execution on Windows Server 2022 x64. Eleven actual ACL/process methods and fifty
+native policy cases pass. All twelve pure native files meet their four-metric
+gates; both Windows compiler targets pass analysis. Earlier failures and cleanup
+audits remain recorded. Windows client/minimum-version and packaged runtime
+requirements remain pending; no product row or supported-platform gate advances.
 
 The [connection-scoped startup progress continuation](evidence/03.3-startup-progress.md)
 adds scoped X1/X8/G2/G8/R16/R32/R37/R38 evidence. Sanitized snapshots bypass startup

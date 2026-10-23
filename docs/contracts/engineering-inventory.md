@@ -1059,9 +1059,9 @@ verification and remaining acceptance limits.
 ## Windows storage prerequisite, 2026-10-22
 
 `apps/desktop/src-tauri/native/src/windows_storage.rs` owns pure Windows path,
-metadata, ownership and ACL policy. Its five unit cases exercise explicit hostile
+metadata, ownership and ACL policy. Its six unit cases exercise explicit hostile
 and boundary matrices; the file reaches 100% LLVM regions/branches/functions/lines
-at 90/52/6/90. All twelve native pure files and both owners' rejection controls
+at 93/54/6/93. All twelve native pure files and both owners' rejection controls
 pass. `apps/desktop/src-tauri/src/windows_storage.rs` owns Win32 handle, token,
 security-descriptor, protected creation and process-lock effects. The existing
 `LocalStorageLock` library surface selects that implementation only on Windows.
@@ -1069,10 +1069,14 @@ The supervisor's Windows consumer remains pending.
 
 The Windows-specific direct dependency `windows-sys` 0.61.2 reuses the already
 locked and licensed binding package. No package version/checksum changes.
-The standalone storage probe and `scripts/check-windows-storage.py` own the ten
+The standalone storage probe and `scripts/check-windows-storage.py` own the eleven
 actual Windows scenarios. `bun run verify:windows-storage` uses a separate
 uncached Turbo task. Root and native source inventories classify every new file.
-Both Windows targets compile with Clippy, and local native/static gates pass;
-actual Windows execution is blocked by CLI reauthentication. See the
+Both Windows targets compile with Clippy, and local native/static gates pass.
+Actual Windows Server 2022 x64 execution passes fifty policy cases and all eleven
+storage methods, including protected ACLs, process competition, held paths,
+permission refusal and failure cleanup. The fixture disables its own privileges
+and verifies effective OS denial before testing native refusal. No Windows
+client, minimum-version, packaged supervisor or full platform pass is implied. See the
 [scoped evidence](../plans/migration/evidence/03.3-windows-storage.md) for the
 failure, security review, complete commands and required continuation.

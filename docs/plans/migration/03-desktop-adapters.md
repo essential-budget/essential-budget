@@ -66,9 +66,11 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 The [Windows storage prerequisite](evidence/03.3-windows-storage.md) implements
 protected creation, handle-based ACL checks and persistent process locking.
 Pure coverage, Windows MSVC/GNU compilation and macOS native regressions pass.
-Actual Windows filesystem/process cases remain blocked by CLI reauthentication
-(D263); no cloud resource was created. Complete that proof before treating this
-boundary as verified on Windows or composing Windows database initialization.
+Eleven actual Windows Server 2022 x64 filesystem/process cases and fifty native
+policy cases pass after correcting OS-installer ancestry and fixture controls.
+All temporary cloud resources are independently absent. Complete the outstanding
+Windows 03.2 production resource prerequisite before supervisor composition;
+Windows client/minimum-version and packaged runtime proof remain pending.
 
 The [connection-scoped progress continuation](evidence/03.3-startup-progress.md)
 adds fixed native stages through an explicitly permitted snapshot command,

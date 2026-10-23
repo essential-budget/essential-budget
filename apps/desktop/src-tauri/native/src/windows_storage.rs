@@ -13,6 +13,7 @@ pub enum StoragePrincipal {
     User,
     System,
     Administrators,
+    TrustedInstaller,
     Other,
 }
 
@@ -67,7 +68,12 @@ pub fn windows_storage_acl(
         if !private && ace.flags & 0x08 != 0 {
             continue; // INHERIT_ONLY_ACE; descendants are independently checked.
         }
-        if ace.principal != StoragePrincipal::Other {
+        if matches!(
+            ace.principal,
+            StoragePrincipal::User | StoragePrincipal::System | StoragePrincipal::Administrators
+        ) || (ace.principal == StoragePrincipal::TrustedInstaller
+            && entry == WindowsStorageEntry::Ancestor)
+        {
             continue;
         }
         // Ancestors may allow creating unrelated children, as a normal drive

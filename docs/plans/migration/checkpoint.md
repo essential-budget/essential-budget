@@ -1,49 +1,58 @@
 # Migration session checkpoint
 
-Updated 2026-10-22 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-23 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**03.3 Windows storage prerequisite, 2026-10-22:** implementation and local
-verification are complete on `fix/local-bootstrap-wait` after `f3b59b3`;
-actual Windows execution remains blocked by CLI reauthentication (D263).
-The new native boundary creates protected user-owned storage, checks handle-based
-ACLs/metadata, pins ancestors and retains the persistent process lock. It is
-available to the standalone test driver; full Windows runtime composition is pending.
-No UI or financial-entry behavior changes. Frontend `0.0.66` is preserved.
+**03.3 Windows storage prerequisite, 2026-10-23:** actual Windows Server 2022 x64
+execution now passes on `fix/local-bootstrap-wait`, continuing after `81b5aa7`.
+The boundary recognizes the OS TrustedInstaller SID on ancestors only and retains
+user-owned protected private storage. The installer URL is immutable; Windows
+fixtures verify permission denial, process locking and long-path failure cleanup.
+Frontend `0.0.66` is preserved. No UI or financial-entry behavior changes.
 
-The scoped static graph passes 477 TypeScript unit cases and 67 pure-file gates.
-All 49 native policy cases and twelve pure Rust four-metric gates pass, including
-all rejection controls. Windows MSVC/GNU target compilation/Clippy and the
-serialized macOS native gate pass. Ten actual Windows filesystem/process cases
-are implemented but have not executed. No Windows runtime, packaged or complete
-phase acceptance is claimed. See the [Windows storage evidence](evidence/03.3-windows-storage.md).
-D262 records corrected compilation/lint findings. D144 recurred when two task
-graphs rebuilt shared output concurrently; the serialized native run passes.
-Keep all output-sharing task graphs sequential. D264 corrects an upstream
-documentation URL rejected by the privacy gate.
-Next defect ID: D265.
+All eleven actual Windows filesystem/process methods and fifty native policy
+cases pass, with formatting and warning-denying native analysis. All twelve pure
+Rust files meet their four-metric 100% gates and all eight rejection controls pass.
+Windows policy measures 93 regions, 54 branches, six functions and 93 lines.
+Both Windows cross-target Clippy checks and the serialized macOS native gate
+pass. The scoped static/TypeScript coverage graph passes 21 tasks (eighteen
+executed, three cached builds), 477 unit cases and all 67 pure-file gates. The
+native graph executes all five tasks uncached. Three native socket namespaces
+are independently absent. Keep output-sharing task graphs sequential and run
+stateful suites only after static checks finish.
 
-**Immediate next action:** the developer must renew the existing cloud CLI login
-with `gcloud auth login`. A request is pending; do not substitute elapsed time
-for reauthentication or change accounts. The prepared storage-only controller
-retains the existing two-hour deadline, ownership guards and cleanup. Resume a
-fresh run only after authentication works, preserve exact source receipts, run
-all ten Windows cases, and independently verify removal of every created resource.
-The first attempt failed at its initial read-only image query, before creation;
-its ledger has zero resources and no instance, and its controller exited.
+The five authenticated cloud attempts retain their exact outcomes: installer
+pin failure (D266), incomplete acquisition (D267), original policy/cleanup failure
+(D268/D269), ineffective permission-denial setup (D271), then the complete passing
+constrained fixture. All five resource types from every attempt are independently
+absent; every controller has exited. The original authentication failure created
+nothing. D263 and D265–D271 are resolved within their documented scopes; D270
+concerns private readback assumptions only. D247/D254/D258 retain their open scopes.
+No failed attempt is reclassified as passing. See the
+[Windows storage evidence](evidence/03.3-windows-storage.md).
 
-Private continuation: `.local/windows-storage-20261022/`, including
-`controller.py`, `windows-storage-vm.ps1`, `project.json`, `run-pointer.json` and
-`source-receipt.json`. Do not expose their private project/account values.
-The 584 source inputs outside `docs/` have SHA-256
-`3acc4d6ee0ddb479707b2ad55efb1d39b227312e9cc90a361d67380a520a4a66`.
-The original UI reference remains read-only through the local inventory locator.
-After actual Windows proof, continue remaining 03.3 supervision, 03.4 native
-secrets/UX and 03.5 durability. Financial entry stays recovery-required until 05;
-full mode entry/bootstrap stays 06.1. D247/D254/D258 retain their open scopes.
+The current 584 source inputs outside `docs/` have SHA-256
+`107346499d7f65cc568d65652c878076304cc79ee60427b89f00381a025b9cd6`.
+Private receipts remain in `.local/windows-storage-20261022/` and Git metadata.
+`final-source-receipt.json`, `authenticated-run-pointer.json`,
+`controller-restricted-fixture.log` and `final-cloud-audit.log` identify the
+passing source, execution and cleanup. Earlier pointers/audits remain separate.
+Do not expose private project/account values. Next defect ID: D272.
+
+Before Windows supervisor composition, finish its outstanding 03.2 production
+resource prerequisite: compare `scripts/database-resources.py` with the approved
+`packages/native-probe/prepare-postgres-windows.py` feasibility work, then add
+production manifest/dependency/redistribution checks and actual Windows proof.
+Continue remaining 03.3 durable initialization and authenticated supervision,
+then 03.4 native secrets/UX and 03.5 durability. Windows 10/11, minimum-version
+and packaged-app gates remain pending. The original UI reference stays read-only
+through `.local/inventory/write-test-inventory.py`. Financial entry stays
+recovery-required until 05; full mode entry/bootstrap stays 06.1. No product
+acceptance row advances. Local implementation commits remain authorized;
+no push, publication, reset or history rewriting is authorized.
 
 ## Prior connection-scoped startup progress checkpoint
 

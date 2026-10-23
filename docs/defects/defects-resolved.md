@@ -1,5 +1,144 @@
 # Resolved defects
 
+## D271: Windows permission-denial fixture does not establish effective refusal
+
+Found 2026-10-22 in the corrected-policy Windows replay. All fifty native policy
+cases and ten of eleven filesystem/process methods pass, including ancestor
+classification, private installer-grant refusal and both long-path cleanup
+paths. The creation-denial method fails because native creation returns success
+despite the fixture's intended deny rule. The entire suite remains failed.
+
+Resolved 2026-10-23 UTC in the fifth fresh Windows replay. The launcher observation confirms
+backup and restore privileges enabled. The fixture disables privileges in its
+own Python process and inherited children, verifies the intended deny ACE, and
+requires independent OS directory creation to receive permission denial before
+invoking native code. All eleven methods and fifty native policy cases pass;
+the original native refusal, unchanged-ACL and absent-directory assertions are
+preserved. Independent queries confirm every cloud resource absent. No host
+account setting or production ACL policy changes. The original failed attempt
+remains in the [Windows storage evidence](../plans/migration/evidence/03.3-windows-storage.md).
+
+## D270: a private process monitor assumes a nonempty JSON pipeline
+
+Found and resolved 2026-10-22 while monitoring the corrected Windows storage
+replay. The read-only remote process query succeeds with empty output when no
+process matches its filter. The local diagnostic unconditionally parses JSON
+and raises an error. Readback now handles an empty pipeline as zero matching
+processes at that instant; it does not infer workload completion or success.
+The controller, native checks and cleanup are unaffected and retain their own
+results. No tracked production or test implementation changes for this monitor.
+
+A related private readback incorrectly expects exit 1 from the non-Windows
+zero-case refusal; the installed unittest runner returns 5. The fixture already
+reports the required explicit refusal with zero cases. The corrected audit
+requires a nonzero exit, that refusal and zero cases together. This is an
+expected platform rejection, not a Windows pass, and no test assertion changes.
+
+## D269: Windows long-path fixture cleanup uses the ordinary path namespace
+
+Found 2026-10-22 in the first actual Windows storage suite. The long-path case
+first fails acquisition under D268, then recursive cleanup raises Windows error
+145 (directory not empty), obscuring that assertion. Nested fixture creation
+uses extended paths, but cleanup passed an ordinary path to the filesystem.
+The test result is failed with thirteen assertion failures and one error across
+ten methods; subtest failures are counted separately. No success is inferred
+from negative cases that encountered the earlier ancestor rejection.
+
+Cleanup now uses the extended namespace for the same marker-verified owned
+root, without changing host registry settings or broadening deletion scope.
+An additional actual Windows case deliberately raises after creating long-path
+contents and requires both the original exception and complete fixture removal.
+The positive long-path case also creates each intermediate through the protected
+native boundary, ensuring explicit user ownership under the elevated fixture.
+Both cases pass in the fourth and fifth runs; the fifth complete eleven-method
+suite passes. Every attempt's cloud resources are independently absent. The
+original cleanup error remains failed evidence, with boot-disk deletion verified.
+
+## D268: Windows storage rejects the operating system's TrustedInstaller ancestor owner
+
+Found 2026-10-22 during the third authenticated storage attempt. Sanitized
+read-only ACL diagnostics classify the drive root owner as Other. An independent
+OS account lookup confirms that owner is TrustedInstaller and matches Microsoft's
+documented fixed service SID. The original classifier only recognizes the user,
+System and Administrators, so policy rejects the normal ancestor chain before
+application storage can be acquired. The original-source actual suite now
+reproduces that refusal; its complete failed result is retained under D269.
+
+The classifier now recognizes only the documented fixed TrustedInstaller SID
+for ancestor ownership and grants. Immediate-parent, application-directory and
+lock ownership remain user-only; installer grants on private entries and the
+immediate parent remain refused. Fifty native policy cases, complete four-metric
+pure coverage, both Windows cross-target Clippy checks and macOS regressions
+pass. Actual Windows execution passes the targeted cases in the fourth run and
+all eleven methods in the fifth run, with independent cloud cleanup. No Windows
+client/minimum-version, packaged supervisor or full phase pass is inferred.
+
+## D267: target-filtered acquisition leaves the Windows offline analysis cache incomplete
+
+Found 2026-10-22 in the second authenticated Windows storage attempt. The pinned
+installer succeeds, but offline Clippy panics while attempting to acquire the
+locked `core-foundation` 0.10.1 crate. The preceding Windows-target-only fetch
+did not populate that dependency. No policy or filesystem test runs; this is a
+failed workload preparation attempt, not Windows storage execution evidence.
+
+The private workload now performs both locked fetches without a target filter,
+following the documented [complete dependency acquisition](https://doc.rust-lang.org/cargo/commands/cargo-fetch.html).
+Compilation and tests retain `--locked --offline`; no dependency version,
+checksum, assertion or warning policy changes. The third authenticated run
+passes formatting, both native Clippy checks and all 49 original policy cases.
+Its storage-suite failures belong to D268/D269. Independent queries confirm
+all five cloud resource types absent. The original failure does not establish
+why this Cargo analysis path requests an inactive-platform dependency.
+
+## D266: the Windows installer pin uses a mutable rustup distribution URL
+
+Found 2026-10-22 in the first authenticated Windows storage run. Microsoft build
+tools install successfully, then the rustup download fails its pinned SHA-256.
+No Rust installation or native test runs. Guarded deletion and an independent
+five-resource absence audit pass; the failed attempt remains recorded.
+
+The official archive checksum and downloaded bytes for rustup 1.29.1 match the
+existing approved pin exactly. The mutable distribution endpoint now publishes
+1.29.2 with another checksum. The pin now uses the documented versioned archive
+URL without changing the hash or Rust 1.91.1 toolchain. The next two fresh Windows runs
+verify and install that exact archive successfully. All five resource types
+from each run are independently absent. No checksum check, signature check
+or transport validation is relaxed; subsequent failures retain D267–D269.
+
+## D265: Windows storage fixture contains invalid embedded commands
+
+Found 2026-10-22 while reviewing the first authenticated Windows replay. Both
+embedded PowerShell scripts contain a stray leading addition marker. Python
+syntax compilation cannot validate the embedded shell language. The earlier
+compilation-only milestone never ran these cases on Windows and did not claim
+they passed.
+
+The markers are corrected before the fresh cloud source snapshot. A Windows
+parser control rejects the original prefix and accepts the corrected prefix.
+Initial review also suspected literal backslash/n byte expectations; comparison
+with the committed file and AST readback establishes those were already actual
+newlines and require no change. Both corrected scripts execute in the first
+actual Windows suite; its separate policy and cleanup failures retain D268/D269.
+No production policy or assertion outcome is weakened. The original committed
+fixture remains the finding's source.
+
+## D263: Windows storage execution cannot refresh the cloud CLI login
+
+Found 2026-10-22 at the first read-only image query of the prepared Windows
+storage fixture. The CLI reports that interactive reauthentication is required
+and cannot prompt during noninteractive execution. The controller exits with
+failure before any create operation; its ledger has zero resources and no
+instance identity. No Windows test ran and no cloud runtime result is claimed.
+
+Resolved 2026-10-22 after the developer renewed the existing CLI login. The
+same account executes the bounded Windows fixtures, including the first actual
+native policy and storage suites. Every created resource from all five
+authenticated attempts is independently confirmed absent. Their installer,
+cache, policy and fixture failures retain D266–D269 and D271 and are not test passes.
+The original zero-resource authentication failure remains preserved. No account
+change, credential copy or compilation-only runtime claim is made. See the
+[Windows storage evidence](../plans/migration/evidence/03.3-windows-storage.md).
+
 ## D264: new evidence uses an upstream URL rejected by repository privacy policy
 
 Found 2026-10-22 during the final Windows storage documentation scan. The
@@ -23,7 +162,8 @@ Resolution, 2026-10-22: use the documented fixed-drive value, remove the unused
 import and express the independent test matrix with `matches!`. Windows GNU/MSVC
 Clippy and the native/local static gates pass without warnings or suppressions;
 all twelve pure native files meet 100% across four LLVM metrics. Actual Windows
-runtime evidence remains separately blocked under D263.
+runtime evidence was separately blocked under D263; the subsequent authenticated
+storage continuation passes its scoped Windows Server cases and cleanup.
 
 ## D261: cleanup readback assumes the casing of a Docker diagnostic
 

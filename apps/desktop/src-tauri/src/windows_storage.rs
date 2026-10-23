@@ -33,6 +33,7 @@ struct CurrentUser {
     // u64 storage provides alignment for TOKEN_USER and its inline SID.
     token: Vec<u64>,
     descriptor: LocalAllocation,
+    trusted_installer: LocalAllocation,
 }
 
 impl CurrentUser {
@@ -99,9 +100,21 @@ impl CurrentUser {
             {
                 return Err(UNAVAILABLE);
             }
+            // Windows Resource Protection's fixed service SID. Resolve no
+            // account name or network identity, and trust it only on ancestors.
+            let installer: Vec<u16> =
+                "S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464"
+                    .encode_utf16()
+                    .chain(Some(0))
+                    .collect();
+            let mut trusted_installer = LocalAllocation(null_mut());
+            if ConvertStringSidToSidW(installer.as_ptr(), &mut trusted_installer.0) == 0 {
+                return Err(UNAVAILABLE);
+            }
             Ok(Self {
                 token: buffer,
                 descriptor,
+                trusted_installer,
             })
         }
     }
@@ -120,6 +133,8 @@ impl CurrentUser {
                 StoragePrincipal::System
             } else if IsWellKnownSid(sid, WinBuiltinAdministratorsSid) != 0 {
                 StoragePrincipal::Administrators
+            } else if EqualSid(sid, self.trusted_installer.0) != 0 {
+                StoragePrincipal::TrustedInstaller
             } else {
                 StoragePrincipal::Other
             })

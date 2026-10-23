@@ -1,21 +1,5 @@
 # Open defects
 
-## D263: Windows storage execution cannot refresh the cloud CLI login
-
-Found 2026-10-22 at the first read-only image query of the prepared Windows
-storage fixture. The CLI reports that interactive reauthentication is required
-and cannot prompt during noninteractive execution. The controller exits with
-failure before any create operation; its ledger has zero resources and no
-instance identity. No Windows test ran and no cloud runtime result is claimed.
-
-The developer has been asked to renew the existing CLI login. Preserve this
-failed attempt, then start a fresh bounded fixture after authentication works.
-Do not change accounts, copy credentials into the repository, or count the
-passing Windows compilation checks as actual ACL/process execution. The prepared
-controller and private receipts are identified in the
-[checkpoint](../plans/migration/checkpoint.md). D263 remains open until the
-actual fixture can execute and cleanup is independently verified.
-
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 
 Found 2026-10-21 in the expanded packaged matrix. The x64 debug run passes

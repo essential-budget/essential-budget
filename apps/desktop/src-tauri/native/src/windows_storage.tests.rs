@@ -35,6 +35,7 @@ fn ownership_and_protection_are_independent_of_access_entries() {
             StoragePrincipal::User,
             StoragePrincipal::System,
             StoragePrincipal::Administrators,
+            StoragePrincipal::TrustedInstaller,
             StoragePrincipal::Other,
         ] {
             for protected in [false, true] {
@@ -44,7 +45,8 @@ fn ownership_and_protection_are_independent_of_access_entries() {
                         WindowsStorageEntry::Ancestor,
                         StoragePrincipal::User
                             | StoragePrincipal::System
-                            | StoragePrincipal::Administrators,
+                            | StoragePrincipal::Administrators
+                            | StoragePrincipal::TrustedInstaller,
                         _
                     ) | (WindowsStorageEntry::Parent, StoragePrincipal::User, _)
                         | (
@@ -59,6 +61,36 @@ fn ownership_and_protection_are_independent_of_access_entries() {
                 );
             }
         }
+    }
+}
+
+#[test]
+fn trusted_installer_authority_is_limited_to_ancestors() {
+    // Windows Resource Protection owns system ancestors; it does not own or
+    // receive a new grant to this user's application directory or lock.
+    for entry in [
+        WindowsStorageEntry::Ancestor,
+        WindowsStorageEntry::Parent,
+        WindowsStorageEntry::Directory,
+        WindowsStorageEntry::Lock,
+    ] {
+        let installer = StorageAce {
+            kind: 0,
+            flags: 0,
+            mask: 0x1f01ff,
+            principal: StoragePrincipal::TrustedInstaller,
+        };
+        assert_eq!(
+            windows_storage_acl(entry, StoragePrincipal::User, true, &[installer]).is_ok(),
+            entry == WindowsStorageEntry::Ancestor
+        );
+        let stranger = StorageAce {
+            kind: 0,
+            flags: 0,
+            mask: 0x1f01ff,
+            principal: StoragePrincipal::Other,
+        };
+        assert!(windows_storage_acl(entry, StoragePrincipal::User, true, &[stranger]).is_err());
     }
 }
 

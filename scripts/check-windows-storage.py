@@ -6,6 +6,8 @@ database, GUI driver or application data is used. Non-Windows execution fails.
 
 from contextlib import contextmanager, ExitStack
 import base64
+import ctypes
+from ctypes import wintypes
 import json
 import os
 from pathlib import Path
@@ -19,6 +21,34 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def disable_fixture_privileges():
+    # Only this disposable Python process and its children are constrained.
+    # Elevated backup/restore privileges must not bypass filesystem ACL cases.
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    security = ctypes.WinDLL("advapi32", use_last_error=True)
+    kernel.GetCurrentProcess.argtypes = []
+    kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel.CloseHandle.restype = wintypes.BOOL
+    security.OpenProcessToken.argtypes = [wintypes.HANDLE, wintypes.DWORD,
+                                         ctypes.POINTER(wintypes.HANDLE)]
+    security.OpenProcessToken.restype = wintypes.BOOL
+    security.AdjustTokenPrivileges.argtypes = [wintypes.HANDLE, wintypes.BOOL,
+                                               ctypes.c_void_p, wintypes.DWORD,
+                                               ctypes.c_void_p, ctypes.c_void_p]
+    security.AdjustTokenPrivileges.restype = wintypes.BOOL
+    token = wintypes.HANDLE()
+    if not security.OpenProcessToken(kernel.GetCurrentProcess(), 0x20, ctypes.byref(token)):
+        raise RuntimeError("Fixture process token unavailable")
+    try:
+        ctypes.set_last_error(0)
+        if not security.AdjustTokenPrivileges(token, True, None, 0, None, None) or ctypes.get_last_error():
+            raise RuntimeError("Fixture privileges could not be disabled")
+    finally:
+        if not kernel.CloseHandle(token):
+            raise RuntimeError("Fixture process token cleanup failed")
+
+
 def powershell(script, values):
     encoded = base64.b64encode(script.encode("utf-16le")).decode("ascii")
     return subprocess.run(
@@ -29,7 +59,8 @@ def powershell(script, values):
 
 
 def acl(path, operation):
-    return powershell(r"""+$ErrorActionPreference = 'Stop'
+    return powershell(r"""
+$ErrorActionPreference = 'Stop'
 $v = [Console]::In.ReadToEnd() | ConvertFrom-Json
 $p = $v.path
 $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
@@ -43,10 +74,15 @@ if ($v.operation -eq 'private') {
         $a.AddAccessRule($r)
     }
     Set-Acl -LiteralPath $p -AclObject $a
-} elseif ($v.operation -eq 'grant-read' -or $v.operation -eq 'grant-write') {
+} elseif ($v.operation -in @('grant-read', 'grant-write', 'grant-installer')) {
     $a = Get-Acl -LiteralPath $p
-    $s = New-Object System.Security.Principal.SecurityIdentifier('S-1-1-0')
-    $rights = if ($v.operation -eq 'grant-read') { 'ReadAndExecute' } else { 'Modify' }
+    if ($v.operation -eq 'grant-installer') {
+        $s = New-Object System.Security.Principal.SecurityIdentifier('S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464')
+        $rights = 'FullControl'
+    } else {
+        $s = New-Object System.Security.Principal.SecurityIdentifier('S-1-1-0')
+        $rights = if ($v.operation -eq 'grant-read') { 'ReadAndExecute' } else { 'Modify' }
+    }
     $r = New-Object System.Security.AccessControl.FileSystemAccessRule($s, $rights, 'Allow')
     $a.AddAccessRule($r)
     Set-Acl -LiteralPath $p -AclObject $a
@@ -59,6 +95,11 @@ if ($v.operation -eq 'private') {
     $r = New-Object System.Security.AccessControl.FileSystemAccessRule($sid, 'CreateDirectories', 'Deny')
     $a.AddAccessRule($r)
     Set-Acl -LiteralPath $p -AclObject $a
+    $observed = Get-Acl -LiteralPath $p
+    $denials = @($observed.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier]) | Where-Object {
+        $_.IdentityReference.Value -eq $sid.Value -and $_.AccessControlType -eq 'Deny' -and ([int]$_.FileSystemRights -band 4) -eq 4
+    })
+    if ($denials.Count -ne 1) { throw 'Creation denial fixture is missing' }
 } elseif ($v.operation -eq 'null-dacl') {
     $a = Get-Acl -LiteralPath $p
     $a.SetSecurityDescriptorSddlForm('D:NO_ACCESS_CONTROL', [System.Security.AccessControl.AccessControlSections]::Access)
@@ -87,7 +128,9 @@ def fixture():
             raise AssertionError("Storage fixture ownership changed; cleanup refused")
         # Every child process exits before this boundary. Python rmtree on
         # Windows removes junction entries without traversing their targets.
-        shutil.rmtree(parent)
+        # Deep children use extended paths even when the host has not opted in
+        # to legacy Win32 long-path handling. Cleanup needs the same namespace.
+        shutil.rmtree(Path("\\\\?\\" + str(parent)))
         if parent.exists():
             raise AssertionError("Owned storage fixture remains")
 
@@ -133,6 +176,7 @@ class WindowsStorageTests(unittest.TestCase):
         if len(binaries) != 1:
             raise AssertionError("Storage executable is ambiguous")
         cls.binary = binaries[0]
+        disable_fixture_privileges()
 
     def invoke(self, root, mode="create", release=b"q"):
         return subprocess.run([str(self.binary), str(root), mode], input=release,
@@ -149,7 +193,9 @@ class WindowsStorageTests(unittest.TestCase):
             parent = Path("\\\\?\\" + str(parent))
             for _ in range(8):
                 parent = parent / ("synthetic-path-" + "a" * 24)
-                parent.mkdir()
+                # Explicit native ownership also applies when the test runner's
+                # default token owner is Administrators instead of its user SID.
+                self.assertEqual(self.invoke(parent).returncode, 0)
             root = parent / "Synthetic ñ 数据 budget"
             self.assertGreater(len(str(root)), 300)
             self.assertEqual(self.invoke(root).returncode, 0)
@@ -163,6 +209,17 @@ class WindowsStorageTests(unittest.TestCase):
             self.assertEqual(lock.stat().st_ino, inode)
             self.assertEqual(lock.read_bytes(), b"stale synthetic PID text")
             self.assertEqual(sentinel.read_bytes(), b"acknowledged synthetic contents")
+
+    def test_long_path_fixture_is_removed_after_failure(self):
+        with self.assertRaisesRegex(RuntimeError, "Synthetic fixture failure"):
+            with fixture() as parent:
+                nested = Path("\\\\?\\" + str(parent))
+                for _ in range(8):
+                    nested = nested / ("synthetic-path-" + "a" * 24)
+                    nested.mkdir()
+                (nested / "sentinel").write_bytes(b"synthetic cleanup control")
+                raise RuntimeError("Synthetic fixture failure")
+        self.assertFalse(parent.exists())
 
     def test_second_process_is_refused_and_clean_release_reuses_the_lock(self):
         with fixture() as parent:
@@ -221,7 +278,8 @@ class WindowsStorageTests(unittest.TestCase):
         for target, operation in [("root", "grant-read"), ("lock", "grant-read"),
                                   ("root", "inherit"), ("lock", "inherit"),
                                   ("parent", "grant-write"), ("root", "null-dacl"),
-                                  ("lock", "null-dacl")]:
+                                  ("lock", "null-dacl"), ("root", "grant-installer"),
+                                  ("lock", "grant-installer"), ("parent", "grant-installer")]:
             with self.subTest(target=target, operation=operation), fixture() as parent:
                 root = parent / "budget"
                 self.assertEqual(self.invoke(root).returncode, 0)
@@ -235,6 +293,9 @@ class WindowsStorageTests(unittest.TestCase):
         with fixture() as parent:
             acl(parent, "deny-create")
             before = acl(parent, "read")
+            with self.assertRaises(PermissionError):
+                (parent / "independent-denial-control").mkdir()
+            self.assertFalse((parent / "independent-denial-control").exists())
             self.assert_refused(parent / "budget")
             self.assertFalse((parent / "budget").exists())
             self.assertEqual(acl(parent, "read"), before)
@@ -257,7 +318,8 @@ class WindowsStorageTests(unittest.TestCase):
             real = parent / "real"
             real.mkdir()
             alias = parent / "alias"
-            powershell(r"""+$ErrorActionPreference = 'Stop'
+            powershell(r"""
+$ErrorActionPreference = 'Stop'
 $v = [Console]::In.ReadToEnd() | ConvertFrom-Json
 New-Item -ItemType Junction -Path $v.alias -Target $v.target | Out-Null
 """, {"alias": str(alias), "target": str(real)})
