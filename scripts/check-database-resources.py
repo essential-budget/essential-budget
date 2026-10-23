@@ -1,10 +1,14 @@
 """Exercise resource publication using owned disposable filesystem fixtures."""
 
 import importlib.util
+import json
 import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
+import zipfile
 
 spec = importlib.util.spec_from_file_location("database_resources", Path(__file__).with_name("database-resources.py"))
 resources = importlib.util.module_from_spec(spec)
@@ -79,6 +83,109 @@ class PublicationTests(unittest.TestCase):
             file.write_bytes(b"x" * 65532 + marker)
             with self.assertRaisesRegex(RuntimeError, "private path"):
                 resources.audit_privacy(root, ["asset"])
+            for encoding in ("utf-16le", "utf-16be"):
+                for offset in (65531, 65532):
+                    file.write_bytes(b"x" * offset + marker.decode("ascii").encode(encoding))
+                    with self.subTest(encoding=encoding, offset=offset), self.assertRaisesRegex(RuntimeError, "private path"):
+                        resources.audit_privacy(root, ["asset"])
+
+
+class WindowsResourceTests(unittest.TestCase):
+    def test_windows_preflight_requires_supported_build_acquisition_and_tools(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            args = SimpleNamespace(target="x86_64-pc-windows-msvc", archive=None,
+                                   manifest_tool=None, pe_reader=None, verify_existing=False,
+                                   destination=root / "output")
+            with (patch.object(resources, "resource_tool", return_value=Path("tool")),
+                  patch.object(resources, "run", return_value=json.dumps({"platform": "windows"})),
+                  patch.object(resources.sys, "platform", "win32"),
+                  patch.object(resources.platform, "machine", return_value="AMD64"),
+                  patch.object(resources.sys, "getwindowsversion", create=True,
+                               return_value=SimpleNamespace(build=18361)) as version):
+                with self.assertRaisesRegex(RuntimeError, "1903 or later"):
+                    resources.prepare(args)
+                version.return_value = SimpleNamespace(build=18362)
+                with self.assertRaisesRegex(RuntimeError, "native HTTPS"):
+                    resources.prepare(args)
+                args.archive = root / "input.zip"
+                with self.assertRaisesRegex(RuntimeError, "SDK manifest tool"):
+                    resources.prepare(args)
+                self.assertFalse(args.destination.exists())
+                self.assertEqual(list(root.iterdir()), [])
+
+    def test_exact_archive_selection_excludes_unrelated_files_and_requires_every_member(self):
+        with tempfile.TemporaryDirectory(prefix="essential-budget-windows-selection-") as temporary:
+            root = Path(temporary)
+            archive = root / "input.zip"
+            with zipfile.ZipFile(archive, "w") as source:
+                source.writestr("pgsql/bin/postgres.exe", b"synthetic executable")
+                source.writestr("pgsql/share/required", b"synthetic data")
+                source.writestr("pgsql/share/unrelated", b"excluded")
+            stage = root / "selected"
+            plan = {"files": ["bin/postgres.exe", "share/required"]}
+            resources.extract_windows(archive, stage, plan)
+            self.assertEqual({p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()},
+                             {"bin/postgres.exe", "share/required"})
+            self.assertEqual((stage / "share/required").read_bytes(), b"synthetic data")
+            with self.assertRaises(KeyError):
+                resources.extract_windows(archive, root / "missing", {"files": ["bin/postgres.exe", "share/missing"]})
+            self.assertFalse((root / "missing").exists())
+
+    def test_rejects_unsafe_unselected_archive_names_before_any_output(self):
+        for name in ("/pgsql/absolute", "pgsql/../escape", "pgsql/./alias", "pgsql//alias",
+                     "pgsql/back\\slash", "pgsql/drive:stream", "other/file"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                archive = root / "input.zip"
+                with zipfile.ZipFile(archive, "w") as source:
+                    source.writestr("pgsql/bin/postgres.exe", b"synthetic")
+                    source.writestr(name, b"invalid")
+                with self.assertRaisesRegex(RuntimeError, "archive entry"):
+                    resources.extract_windows(archive, root / "stage", {"files": ["bin/postgres.exe"]})
+                self.assertFalse((root / "stage").exists())
+
+    def test_rejects_case_collisions_links_and_directory_members(self):
+        for kind in ("collision", "link", "directory"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                archive = root / "input.zip"
+                with zipfile.ZipFile(archive, "w") as source:
+                    if kind == "collision":
+                        source.writestr("pgsql/bin/postgres.exe", b"first")
+                        source.writestr("pgsql/bin/POSTGRES.exe", b"second")
+                    else:
+                        entry = zipfile.ZipInfo("pgsql/bin/postgres.exe")
+                        entry.create_system = 3
+                        entry.external_attr = ((0o120777 if kind == "link" else 0o040755) << 16)
+                        source.writestr(entry, b"target")
+                with self.assertRaises(RuntimeError):
+                    resources.extract_windows(archive, root / "stage", {"files": ["bin/postgres.exe"]})
+                self.assertFalse((root / "stage").exists())
+
+    def test_pe_audit_rejects_wrong_architecture_unreviewed_and_delayed_imports(self):
+        headers = ("Format: COFF-x86-64\n  Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)\n"
+                   "  Magic: 0x20B\n  Magic: MZ\n    DelayImportDescriptorSize: 0x0\n"
+                   "    ImportTableSize: 0x3C\n"
+                   "  MajorSubsystemVersion: 6\n  MinorSubsystemVersion: 0\n"
+                   "Import {\n  Name: KERNEL32.dll\n}\nImport {\n  Name: libpq.dll\n}\n")
+        plan = {"files": ["bin/postgres.exe", "bin/libpq.dll"]}
+        with patch.object(resources, "run", return_value=headers):
+            self.assertEqual(resources.audit_windows_native(Path("synthetic"), plan, Path("reader")), ["kernel32.dll"])
+        with patch.object(resources, "run", return_value=headers.replace("\n", "\r\n")):
+            self.assertEqual(resources.audit_windows_native(Path("synthetic"), plan, Path("reader")), ["kernel32.dll"])
+        for damaged in (headers.replace("COFF-x86-64", "COFF-i386"),
+                        headers.replace("0x8664", "0x14C"), headers.replace("0x20B", "0x10B"),
+                        headers.replace("Size: 0x0", "Size: 0x20"),
+                        headers.replace("MajorSubsystemVersion: 6", "MajorSubsystemVersion: 11"),
+                        headers.replace("MinorSubsystemVersion: 0", "UnrecognizedVersion: 0"),
+                        headers.replace("ImportTableSize: 0x3C", "ImportTableSize: 0x0"),
+                        headers.replace("KERNEL32.dll", "unreviewed.dll"),
+                        headers.replace("KERNEL32.dll", "api-ms-win-unreviewed-l1-1-0.dll"),
+                        headers.replace("  Name: libpq.dll", "  Unexpected: libpq.dll")):
+            with self.subTest(damaged=damaged), patch.object(resources, "run", return_value=damaged):
+                with self.assertRaises(RuntimeError):
+                    resources.audit_windows_native(Path("synthetic"), plan, Path("reader"))
 
 if __name__ == "__main__":
     unittest.main()

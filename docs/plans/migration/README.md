@@ -6,11 +6,13 @@ This is the execution entry point for Essential Budget. The [product contract](p
 
 The [engineering standards](../../architecture/STANDARDS.md) apply to every slice and phase. Read them before implementation or review. Phase 01 establishes the engineering inventory and proves the local/CI quality gates; every later phase maintains their evidence. Writing the standards does not satisfy R36-R38.
 
-The [Windows production resource preflight](evidence/03.2-windows-resource-preflight.md)
-passes fresh archive inventory and static x64 inspection. Production preparation
-is blocked on matching dependency source/build materials and runtime
-redistribution evidence (D272). A source-build route is proposed for developer
-direction; no acquisition choice or support floor has changed.
+The [Windows preparation continuation](evidence/03.2-windows-resource-preparation.md)
+implements the approved archive's extraction, manifest merge, dependency audit,
+independent reconstruction and atomic staging. Scoped local checks pass; actual
+Windows execution awaits renewal of the authorized cloud login. D272 retains
+production redistribution obligations without blocking internal work. D274
+corrects the earlier unnecessary acquisition-route decision stop. No acquisition
+choice or support floor has changed.
 
 The [Windows storage prerequisite](evidence/03.3-windows-storage.md) now passes
 eleven actual Windows Server 2022 x64 ACL/process cases and fifty native policy

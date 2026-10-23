@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D274: resource preflight treats redistribution evidence as an implementation blocker
+
+Found and resolved 2026-10-23 after the developer questioned the stop following
+`6756123`. The preflight correctly identifies missing production redistribution
+evidence, but incorrectly requires an acquisition-route decision before doing
+authorized internal implementation and Windows tests. That decision is not a
+prerequisite for continuing with the already-approved pinned EDB archive.
+
+The continuation preserves that archive and D272's preproduction scope, adds
+preparation/reconstruction and actual-Windows test orchestration, and reports
+redistribution readiness separately. No locked technology choice or acceptance
+requirement changes. Local checks pass; actual Windows execution remains
+pending the separate expired cloud-login condition. See the
+[implementation evidence](../plans/migration/evidence/03.2-windows-resource-preparation.md).
+
 ## D273: resource-review draft overstates archive-wide runtime absence
 
 Found and resolved 2026-10-23 before committing the Windows resource preflight.

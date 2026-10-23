@@ -856,6 +856,26 @@ Frontend `0.0.51` is retained; all four refreshed macOS packages pass.
 Windows production preparation, full Linux packages and durable supervision
 remain pending. See the linked resource evidence for exact revision boundaries.
 
+## Phase 03.2 Windows resource preparation continuation, 2026-10-23
+
+The existing effect owner `scripts/database-resources.py` now handles pinned
+Windows archive extraction, SDK manifest merging/readback, LLVM PE inspection,
+independent reconstruction and atomic resource staging. Its privacy scan adds
+both UTF-16 encodings and alignments. The new UTF-8 manifest asset is
+non-executable build input. No library dependency, source pin, platform floor,
+portable domain logic or native pure-policy module changes.
+
+`scripts/check-windows-resources.py` owns opt-in actual-Windows resource and
+Unicode-initialization scenarios, dispatched by an uncached workspace task.
+The existing publication tests add archive/import/privacy rejection controls;
+compiled-anchor controls select the Windows vendor notice. Nine local methods,
+raw 711-file Windows inspection, existing macOS resources and 21 scoped static/
+coverage tasks pass. Actual Windows execution awaits the existing cloud login
+being refreshed; its presence as a fixture is not passing evidence. The source
+inventory adds one test owner. D272 remains a production redistribution gap,
+and D274 corrects the earlier stop before internal implementation. See the
+[preparation evidence](../plans/migration/evidence/03.2-windows-resource-preparation.md).
+
 ## Phase 03.3 Unix storage boundary
 
 The native `storage.rs` policy owns private-entry, ancestor and ACL-tag decisions.

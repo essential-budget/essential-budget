@@ -14,9 +14,10 @@ This formalizes the unresolved supply-chain finding from the earlier 03.2
 evidence. Preserving notices, observing successful feasibility execution or
 using a build host with runtimes installed cannot close it. See the
 [fresh measurements and proposed source-build route](../plans/migration/evidence/03.2-windows-resource-preflight.md).
-Production Windows preparation and dependent supervisor composition remain
-pending. Developer direction on the acquisition route is requested; no locked
-choice, source pin, support floor or gate has been changed. Next ID: D274.
+Production redistribution readiness remains pending. Internal preparation and
+validation continue with the approved archive; D274 corrects the unnecessary
+request to decide a new route before that work. No locked choice, source pin,
+support floor or acceptance gate has changed. Next ID: D275.
 
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 
@@ -271,7 +272,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D274.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D275.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

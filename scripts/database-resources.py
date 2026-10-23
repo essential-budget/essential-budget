@@ -14,6 +14,8 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import xml.etree.ElementTree as ET
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "apps/desktop/src-tauri/Cargo.toml"
@@ -30,8 +32,8 @@ def preparation_permissions():
         os.umask(previous)
 
 
-def run(arguments, *, cwd=ROOT, env=None):
-    result = subprocess.run(arguments, cwd=cwd, env=env, capture_output=True, timeout=1800)
+def run(arguments, *, cwd=ROOT, env=None, failure_message=None, timeout=1800):
+    result = subprocess.run(arguments, cwd=cwd, env=env, capture_output=True, timeout=timeout)
     if result.returncode:
         # Build diagnostics can contain private paths. Callers retain them only in
         # their ignored local log, and normal command output remains portable.
@@ -40,7 +42,7 @@ def run(arguments, *, cwd=ROOT, env=None):
         with tempfile.NamedTemporaryFile(prefix="database-resource-command-", suffix=".log", dir=directory, delete=False) as log:
             log.write(result.stdout + result.stderr)
             name = Path(log.name).name
-        raise RuntimeError("Resource command failed; inspect .local/" + name)
+        raise RuntimeError(failure_message or "Resource command failed; inspect .local/" + name)
     return result.stdout.decode("utf-8")
 
 
@@ -83,7 +85,48 @@ def publish(source, destination):
         raise RuntimeError("Atomic resource publication refused; existing destination preserved")
 
 
-def audit_native(root, plan):
+def audit_windows_native(root, plan, reader):
+    """Inspect every selected PE with the supplied Rust LLVM tools installation."""
+    bundled = {Path(name).name.lower() for name in plan["files"] if name.startswith(("bin/", "lib/"))}
+    # Exact observed Windows API/CRT boundary; do not accept arbitrary API-set names.
+    external = {"advapi32.dll", "bcrypt.dll", "crypt32.dll", "kernel32.dll", "msvcp140.dll",
+                "msvcrt.dll", "secur32.dll", "shell32.dll", "user32.dll", "vcruntime140.dll",
+                "wldap32.dll", "ws2_32.dll"}
+    external.update("api-ms-win-crt-" + part + "-l1-1-0.dll" for part in (
+        "convert", "environment", "filesystem", "heap", "locale", "math", "multibyte",
+        "runtime", "stdio", "string", "time", "utility"))
+    observed = set()
+    for name in plan["files"]:
+        if not name.startswith(("bin/", "lib/")):
+            continue
+        path = root / name
+        # ASCII basenames keep tool diagnostics independent of the host code page.
+        headers = run([str(reader), "--file-headers", "--coff-imports", path.name], cwd=path.parent, timeout=30).replace("\r\n", "\n")
+        if (re.findall(r"^Format: (.+)$", headers, re.M) != ["COFF-x86-64"]
+                or re.findall(r"^  Machine: (.+)$", headers, re.M) != ["IMAGE_FILE_MACHINE_AMD64 (0x8664)"]
+                or re.findall(r"^  Magic: (.+)$", headers, re.M) != ["0x20B", "MZ"]):
+            raise RuntimeError("Unexpected Windows database architecture")
+        if re.findall(r"DelayImportDescriptorSize: (\S+)", headers) != ["0x0"]:
+            raise RuntimeError("Unreviewed Windows delay-loaded dependency")
+        major = re.findall(r"MajorSubsystemVersion: (\d+)", headers)
+        minor = re.findall(r"MinorSubsystemVersion: (\d+)", headers)
+        if len(major) != 1 or len(minor) != 1 or (int(major[0]), int(minor[0])) > (10, 0):
+            raise RuntimeError("Windows database exceeds the subsystem version floor")
+        imports = re.findall(r"^Import \{\n  Name: ([^\r\n]+)", headers, re.M)
+        table = re.findall(r"^    ImportTableSize: (0x[0-9A-Fa-f]+)$", headers, re.M)
+        if (len(imports) != len(re.findall(r"^Import \{", headers, re.M)) or len(table) != 1
+                or bool(imports) != (int(table[0], 16) != 0)):
+            raise RuntimeError("Incomplete Windows dependency inspection")
+        folded = {name.lower() for name in imports}
+        if not folded.issubset(bundled | external):
+            raise RuntimeError("Unexpected Windows database dependency")
+        observed.update(folded - bundled)
+    return sorted(observed)
+
+
+def audit_native(root, plan, *, pe_reader=None):
+    if plan["platform"] == "windows":
+        audit_windows_native(root, plan, pe_reader)
     native = [root / name for name in plan["files"] if name.startswith(("bin/", "lib/"))]
     for path in native:
         if plan["platform"] == "macos":
@@ -119,23 +162,28 @@ def audit_native(root, plan):
             versions = [tuple(map(int, value.split("."))) for value in re.findall(r"Name: GLIBC_([0-9.]+)", info)]
             if (versions and max(versions) > (2, 34)) or "GLIBC_PRIVATE" in info:
                 raise RuntimeError("Database exceeds the direct glibc symbol floor")
-        else:
-            raise RuntimeError("Windows production resource auditing remains pending")
+        elif plan["platform"] != "windows":
+            raise RuntimeError("Unsupported database resource platform")
     for name in plan["files"]:
-        if name.startswith("bin/"):
-            if plan["postgresVersion"] not in run([str(root / name), "--version"]):
+        if name.startswith("bin/") and (plan["platform"] != "windows" or name.endswith(".exe")):
+            if plan["postgresVersion"] not in run([str(root / name), "--version"], timeout=30):
                 raise RuntimeError("Rewritten database tool did not report the pinned version")
 
 
 def audit_privacy(root, names):
-    prefixes = {os.fsencode(Path.home()), os.fsencode(ROOT)}
+    prefixes = {str(path).encode(encoding) for path in (Path.home(), ROOT)
+                for encoding in ("utf-8", "utf-16le", "utf-16be")}
     pattern = re.compile(rb"(?:/Users/|/home/|[A-Za-z]:\\Users\\)[^\s\x00/\\]+[/\\]")
     for name in names:
         with (root / name).open("rb") as source:
             overlap = b""
             while chunk := source.read(65536):
                 data = overlap + chunk
-                if any(prefix in data for prefix in prefixes) or pattern.search(data):
+                # Scan both UTF-16 alignments as Windows version/debug resources
+                # need not start on a chunk boundary. ASCII remains byte-exact.
+                utf16 = [data[offset:].decode(encoding, errors="ignore").encode("utf-8")
+                         for encoding in ("utf-16le", "utf-16be") for offset in (0, 1)]
+                if any(prefix in data for prefix in prefixes) or any(pattern.search(value) for value in [data, *utf16]):
                     raise RuntimeError("Database resource contains a private path; no path printed")
                 overlap = data[-4096:]
 
@@ -197,6 +245,65 @@ def build_source(archive, work, stage, plan):
             run(["patchelf", "--set-rpath", rpath, str(path)])
 
 
+def extract_windows(archive, stage, plan):
+    """Copy only policy-owned members after checking the complete pinned ZIP index."""
+    with zipfile.ZipFile(archive) as source:
+        entries = source.infolist()
+        if len(entries) > 40000 or sum(entry.file_size for entry in entries) > 4 * 1024**3:
+            raise RuntimeError("Windows archive exceeds extraction bounds")
+        seen = set()
+        for entry in entries:
+            name = entry.filename.rstrip("/")
+            path = PurePosixPath(name)
+            mode = (entry.external_attr >> 16) & 0o170000
+            if (not name or path.is_absolute() or ".." in path.parts or "\\" in name
+                    or ":" in name or path.parts[0] != "pgsql" or path.as_posix() != name
+                    or name.casefold() in seen or mode not in (0, 0o100000, 0o040000)
+                    or entry.flag_bits & 1):
+                raise RuntimeError("Unexpected Windows archive entry")
+            seen.add(name.casefold())
+        selected = [source.getinfo("pgsql/" + name) for name in plan["files"]]
+        if any(entry.is_dir() or (entry.external_attr >> 16) & 0o170000 == 0o040000
+               or entry.file_size > 1024**3 for entry in selected):
+            raise RuntimeError("Unexpected Windows resource member")
+        if sum(entry.file_size for entry in selected) > 2 * 1024**3:
+            raise RuntimeError("Windows resources exceed extraction bounds")
+        for name, entry in zip(plan["files"], selected, strict=True):
+            destination = stage / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with source.open(entry) as content, destination.open("xb") as output:
+                shutil.copyfileobj(content, output, length=65536)
+
+
+def prepare_windows(archive, work, stage, plan, manifest_tool):
+    extract_windows(archive, stage, plan)
+    utf8 = ROOT / "apps/desktop/src-tauri/native/assets/postgresql-windows-utf8.manifest"
+    for name in plan["files"]:
+        if not name.endswith(".exe"):
+            continue
+        executable = stage / name
+        with tempfile.TemporaryDirectory(prefix="manifest-", dir=work) as temporary:
+            directory = Path(temporary)
+            original, merged, observed = [directory / name for name in ("original.xml", "merged.xml", "observed.xml")]
+            inspection = subprocess.run([str(manifest_tool), "-nologo", f"-inputresource:{executable};#1",
+                                         f"-out:{original}"], capture_output=True, timeout=30)
+            if inspection.returncode not in (0, 31):
+                raise RuntimeError("Windows manifest inspection failed")
+            inputs = [str(original), str(utf8)] if inspection.returncode == 0 else [str(utf8)]
+            for arguments in (["-manifest", *inputs, f"-out:{merged}"],
+                              ["-manifest", str(merged), f"-outputresource:{executable};#1"],
+                              [f"-inputresource:{executable};#1", f"-out:{observed}"]):
+                result = subprocess.run([str(manifest_tool), "-nologo", *arguments], capture_output=True, timeout=30)
+                if result.returncode:
+                    raise RuntimeError("Windows UTF-8 manifest preparation failed")
+            if observed.read_bytes() != merged.read_bytes():
+                raise RuntimeError("Windows embedded manifest differs from the preserved merge")
+            codepages = ET.parse(observed).findall(
+                ".//{http://schemas.microsoft.com/SMI/2019/WindowsSettings}activeCodePage")
+            if len(codepages) != 1 or codepages[0].text != "UTF-8":
+                raise RuntimeError("Windows executable lacks its UTF-8 process setting")
+
+
 def prepare(args):
     tool = resource_tool()
     plan = json.loads(run([str(tool), "plan", args.target]))
@@ -206,9 +313,21 @@ def prepare(args):
         "x86_64-apple-darwin": ("darwin", "x86_64"),
         "aarch64-unknown-linux-gnu": ("linux", "aarch64"),
         "x86_64-unknown-linux-gnu": ("linux", "x86_64"),
+        "x86_64-pc-windows-msvc": ("win32", "amd64"),
     }
     if supported.get(args.target) != host:
         raise RuntimeError("Resource preparation requires its supported native build host")
+    if plan["platform"] == "windows":
+        if sys.getwindowsversion().build < 18362:
+            raise RuntimeError("Windows resource preparation requires Windows 10 version 1903 or later")
+        if args.archive is None:
+            raise RuntimeError("Windows preparation requires a pinned archive acquired with native HTTPS")
+        if any(path is None or not path.is_file() for path in (args.manifest_tool, args.pe_reader)):
+            raise RuntimeError("Windows preparation requires the SDK manifest tool and LLVM PE reader")
+        args.manifest_tool = args.manifest_tool.resolve()
+        args.pe_reader = args.pe_reader.resolve()
+    elif args.verify_existing:
+        raise RuntimeError("Independent existing-resource reconstruction currently requires Windows")
     destination = args.destination.absolute()
     destination.parent.mkdir(parents=True, exist_ok=True)
     lock = destination.parent / ("." + destination.name + ".prepare.lock")
@@ -216,7 +335,10 @@ def prepare(args):
     descriptor = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     try:
         os.close(descriptor)
-        if os.path.lexists(destination):
+        if args.verify_existing:
+            if not destination.is_dir() or destination.is_symlink():
+                raise RuntimeError("Existing resource directory is required")
+        elif os.path.lexists(destination):
             raise RuntimeError("Resource destination exists; overwrite refused")
         with tempfile.TemporaryDirectory(prefix=".postgres-prepare-", dir=destination.parent) as temporary:
             work = Path(temporary)
@@ -229,15 +351,18 @@ def prepare(args):
                 raise RuntimeError("Database archive checksum mismatch; extraction refused")
             stage = work / "prepared"
             stage.mkdir()
-            build_source(archive, work, stage, plan)
-            audit_native(stage, plan)
+            if plan["platform"] == "windows":
+                prepare_windows(archive, work, stage, plan, args.manifest_tool)
+            else:
+                build_source(archive, work, stage, plan)
+            audit_native(stage, plan, pe_reader=args.pe_reader)
             audit_privacy(stage, plan["files"])
             payload = {"format": 1, "postgresVersion": plan["postgresVersion"], "target": args.target,
                        "sourceSha256": plan["sourceSha256"], "files": []}
             for name in plan["files"]:
                 path = stage / name
                 payload["files"].append({"path": name, "bytes": path.stat().st_size, "sha256": checksum(path)})
-                with path.open("rb") as resource:
+                with path.open("r+b") as resource:
                     os.fsync(resource.fileno())
             manifest = stage / "manifest.json"
             with manifest.open("x", encoding="utf-8") as output:
@@ -245,11 +370,17 @@ def prepare(args):
                 output.flush()
                 os.fsync(output.fileno())
             digest = checksum(manifest)
-            result = json.loads(run([str(tool), "verify", args.target, str(stage), digest]))
-            publish(stage, destination)
+            result = json.loads(run([str(tool), "verify", args.target, str(stage), digest],
+                                    failure_message="Database resource integrity verification failed"))
+            if not args.verify_existing:
+                publish(stage, destination)
             # Re-read the promoted bytes before reporting success.
-            run([str(tool), "verify", args.target, str(destination), digest])
-            print(json.dumps({**result, "target": args.target, "manifestSha256": digest}))
+            run([str(tool), "verify", args.target, str(destination), digest],
+                failure_message="Database resource integrity verification failed")
+            print(json.dumps({**result, "target": args.target, "manifestSha256": digest,
+                              "reconstructed": args.verify_existing,
+                              **({"redistributionReady": False, "redistributionIssue": "D272"}
+                                 if plan["platform"] == "windows" else {})}))
     finally:
         lock.unlink()
 
@@ -258,12 +389,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True)
     parser.add_argument("--archive", type=Path)
+    parser.add_argument("--manifest-tool", type=Path)
+    parser.add_argument("--pe-reader", type=Path)
+    parser.add_argument("--verify-existing", action="store_true",
+                        help="Independently reconstruct Windows resources from the pinned archive")
     parser.add_argument("--destination", type=Path,
                         default=ROOT / "apps/desktop/src-tauri/resources/postgres")
     try:
         with preparation_permissions():
             prepare(parser.parse_args())
-    except (OSError, RuntimeError, subprocess.SubprocessError, tarfile.TarError, ValueError) as error:
+    except (OSError, RuntimeError, subprocess.SubprocessError, tarfile.TarError,
+            zipfile.BadZipFile, KeyError, ET.ParseError, ValueError) as error:
         message = str(error) if isinstance(error, RuntimeError) else "Database resource preparation failed"
         print(message, file=sys.stderr)
         raise SystemExit(1) from None

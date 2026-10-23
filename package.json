@@ -62,7 +62,8 @@
     "database:types": "bun scripts/generate-database-types.ts",
     "build:image-probe": "node scripts/build-image-probe.mjs",
     "build:image-services": "node scripts/run-local.mjs build:image-services --filter=@essential-budget/platform",
-    "verify:windows-storage": "node scripts/run-local.mjs check:windows-storage --filter=@essential-budget/desktop"
+    "verify:windows-storage": "node scripts/run-local.mjs check:windows-storage --filter=@essential-budget/desktop",
+    "verify:windows-resources": "node scripts/run-local.mjs check:windows-resources --filter=@essential-budget/desktop"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

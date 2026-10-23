@@ -1854,5 +1854,9 @@
   "scripts/check-windows-storage.py": {
     "kind": "test",
     "reason": "Actual Windows process exclusion, crash release, hostile ACL, junction and long Unicode path tests with guarded disposable storage cleanup."
+  },
+  "scripts/check-windows-resources.py": {
+    "kind": "test",
+    "reason": "Opt-in actual Windows resource preparation, independent archive reconstruction, compiled trust rejection and Unicode initialization with owned fixture cleanup"
   }
 }

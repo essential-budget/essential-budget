@@ -85,9 +85,14 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 The [03.2 Windows production resource preflight](evidence/03.2-windows-resource-preflight.md)
 adds static archive/dependency evidence for X1 and G8. All 711 selected files and
 51 x64 binaries are inspected; four existing publication/privacy tests pass.
-D272 blocks production preparation on dependency source/build correspondence
-and runtime redistribution evidence. No Windows runtime, packaged-app,
-minimum-version or product acceptance pass is inferred. No row status changes.
+D272 retains production redistribution obligations for dependency source/build
+correspondence and runtime distribution. The
+[implementation continuation](evidence/03.2-windows-resource-preparation.md)
+adds preparation/reconstruction and actual-Windows test orchestration while
+preserving that open scope. Nine local resource methods and 21 static/coverage
+tasks pass; actual Windows proof awaits cloud reauthentication. D274 corrects
+the unnecessary decision stop. No Windows runtime, packaged-app, minimum-version
+or product acceptance pass is inferred. No row status changes.
 
 The [engineering standards](../../architecture/STANDARDS.md) are mandatory for every phase. R36-R38 are In progress from the executable 01.1 workspace gates and scoped evidence; subsequent foundation/feature phases extend enforcement and verification before final acceptance.
 

@@ -184,6 +184,16 @@
     "check:windows-storage": {
       "cache": false,
       "passThroughEnv": ["CARGO_TARGET_DIR", "CARGO_NET_OFFLINE"]
+    },
+    "check:windows-resources": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "EB_POSTGRES_ARCHIVE",
+        "EB_WINDOWS_MANIFEST_TOOL",
+        "EB_WINDOWS_PE_READER"
+      ]
     }
   },
   "globalPassThroughEnv": [

@@ -6,6 +6,49 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.2 Windows resource preparation implementation, 2026-10-23:** implemented
+locally on `feature/windows-database-resources` after `6756123`, preserving the
+approved pinned EDB archive. Extraction, SDK UTF-8 manifest merge/readback,
+direct PE dependency inspection, independent byte reconstruction and atomic
+staging now share the production resource preparer. Windows receipts explicitly
+retain unresolved redistribution readiness (D272). The source-build proposal is
+not adopted and no route decision is needed to continue private validation.
+D274 records and corrects the earlier unnecessary stop.
+
+Nine local resource tests pass. Fresh production-code inspection passes all
+711 raw Windows files and 51 native binaries, including the expanded UTF-16
+privacy checks. Existing macOS ARM resources retain their 699-file manifest and
+pass native/integrity/privacy audits. The scoped static/coverage graph passes
+21 tasks uncached, 477 unit cases and all 67 pure TypeScript file gates. No
+Windows execution, new packaged lifecycle, native coverage or full foundation
+aggregate is claimed. Frontend `0.0.66` is unchanged. See the
+[implementation evidence](evidence/03.2-windows-resource-preparation.md).
+
+The macOS compiled-manifest rejection controls also pass. Final source digest
+for the 586 inputs outside `docs/` is
+`b761e90893e2a74ee32bfba240bae10a92643bca7abff851e635d6a365ee88aa`;
+`implementation-source-receipt.json` records its compact sorted-map method and
+individual hashes. Formatting, hygiene, diff review and 289 relative links pass.
+
+Actual Windows execution needs the existing authorized cloud login refreshed
+with `gcloud auth login`. Both read-only authentication checks fail before any
+controller or resource creation. The prepared bounded controller and workload
+are in `.local/windows-resources-20261023/`; do not expose their project/account
+values. After login succeeds, run the current-source workflow and audit cleanup
+independently. The opt-in local entry is `bun run verify:windows-resources` on
+Windows with the three resource/tool path variables described in the evidence.
+
+Next defect ID: D275. Finish actual resource proof, then continue 03.3 Windows
+supervision, 03.4 secrets/UX and 03.5 durability. D272 continues to block
+production redistribution acceptance, not internal implementation. Financial
+entry remains recovery-required until phase 05; no product acceptance row
+advances. Local implementation commits remain authorized. No push or publication.
+
+## Prior Windows resource preflight
+
+The decision stop recorded below is superseded by D274 and the continuation
+above. The measured dependency-source findings remain valid within D272's scope.
+
 **03.2 Windows production resource preflight, 2026-10-23:** investigated on
 `feature/windows-database-resources` after `7386e76`. Fresh inspection of the
 pinned archive passes all 711 production-selected paths and 51 x64 native

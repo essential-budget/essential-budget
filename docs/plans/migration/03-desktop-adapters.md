@@ -1,7 +1,9 @@
 # Phase 03: Native desktop runtime and platform adapters
 
 Status: In progress on `feature/windows-database-resources` after `7386e76`.
-Windows production preparation has a supply-chain decision blocker (D272).
+Windows preparation is implemented locally; actual Windows execution awaits
+renewal of the authorized cloud login. D272 retains the production redistribution
+evidence gap and does not prevent private implementation/testing.
 The current macOS packaged lifecycle matrix passes, including slow
 initialization through the shared adapter and bounded native admission.
 Slice 03.2 resource integrity and macOS packaging are implemented;
@@ -42,14 +44,14 @@ Preserve consistent errors, cancellation, date/number mapping, and identity cont
 
 ### 03.2 Reproducible database resources
 
-The [Windows production preflight](evidence/03.2-windows-resource-preflight.md)
-passes fresh archive inventory and static inspection of all 51 x64 native files.
-Matching dependency source/build materials and the Visual C++ runtime
-distribution route remain unresolved (D272). Developer direction is pending
-between a minimal verified source build and retaining the EDB binary route
-pending those materials. No production Windows preparation or runtime gate
-passes from this static audit. Complete this prerequisite before Windows
-supervisor composition.
+The [Windows preparation continuation](evidence/03.2-windows-resource-preparation.md)
+implements exact extraction, manifest merging, PE audits, independent byte
+reconstruction and atomic staging using the approved archive. Nine local
+resource tests, fresh 711-file static inspection, macOS resource regressions
+and 21 scoped static/coverage tasks pass. Actual Windows proof is pending cloud
+reauthentication. D272 retains unresolved dependency source/build materials and
+the runtime distribution route for production readiness. D274 corrects the
+earlier unnecessary stop; no source-build alternative has been adopted.
 
 In progress: [resource integrity evidence](evidence/03.2-resource-integrity.md)
 records complete target-bound policy, bounded filesystem verification, atomic

@@ -22,7 +22,9 @@ def verify(args):
     with tempfile.TemporaryDirectory(prefix="essential-budget-resource-control-") as temporary:
         root = Path(temporary) / "postgres"
         shutil.copytree(args.resources, root)
-        notice = root / "THIRD-PARTY-NOTICES"
+        target = json.loads((root / "manifest.json").read_text())["target"]
+        notice = root / ("commandlinetools_3rd_party_licenses.txt" if target == "x86_64-pc-windows-msvc"
+                         else "THIRD-PARTY-NOTICES")
         notice_bytes = notice.read_bytes()
         notice.unlink()
         check([str(args.verifier), "verify-packaged", str(root)], False)
