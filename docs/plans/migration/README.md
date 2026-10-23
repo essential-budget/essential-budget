@@ -6,6 +6,13 @@ This is the execution entry point for Essential Budget. The [product contract](p
 
 The [engineering standards](../../architecture/STANDARDS.md) apply to every slice and phase. Read them before implementation or review. Phase 01 establishes the engineering inventory and proves the local/CI quality gates; every later phase maintains their evidence. Writing the standards does not satisfy R36-R38.
 
+The [Windows storage prerequisite](evidence/03.3-windows-storage.md) now has
+implementation, measured pure policy, both Windows target compilation checks and
+passing local native/static gates. Actual Windows ACL/process execution is
+blocked by CLI reauthentication before any cloud resource creation (D263).
+Resume the prepared fixture after login renewal; no Windows or phase acceptance
+is inferred from cross-compilation.
+
 The current native increment composes authenticated initialization and supervisor
 lifecycle with lazy macOS bootstrap and joined shutdown. Scoped process/keychain
 and policy coverage checks pass on both macOS and both Linux architectures.

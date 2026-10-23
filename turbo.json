@@ -180,6 +180,10 @@
     "@essential-budget/platform#build:image-services": {
       "dependsOn": ["^build"],
       "outputs": ["edge/dist/**"]
+    },
+    "check:windows-storage": {
+      "cache": false,
+      "passThroughEnv": ["CARGO_TARGET_DIR", "CARGO_NET_OFFLINE"]
     }
   },
   "globalPassThroughEnv": [

@@ -1,5 +1,30 @@
 # Resolved defects
 
+## D264: new evidence uses an upstream URL rejected by repository privacy policy
+
+Found 2026-10-22 during the final Windows storage documentation scan. The
+upstream binding repository link triggers the generic GitHub account-URL rule.
+The check fails; no documentation is committed on that failed result.
+
+Resolution: link to the official Windows documentation for the same binding
+instead. The account-URL rule and exception inventory remain unchanged. Final
+source/document privacy verification passes for 671 inputs with the original
+rule and exception inventory unchanged.
+
+## D262: initial Windows storage analysis rejects constant and test syntax
+
+Found 2026-10-22 while compiling the new storage boundary. The first Windows
+cross-target check references a constant not exported by its selected binding
+features and retains an unused import. Native Clippy separately rejects a
+boolean test match expression that should use `matches!`. These attempts fail
+before real Windows execution and do not count as platform verification.
+
+Resolution, 2026-10-22: use the documented fixed-drive value, remove the unused
+import and express the independent test matrix with `matches!`. Windows GNU/MSVC
+Clippy and the native/local static gates pass without warnings or suppressions;
+all twelve pure native files meet 100% across four LLVM metrics. Actual Windows
+runtime evidence remains separately blocked under D263.
+
 ## D261: cleanup readback assumes the casing of a Docker diagnostic
 
 Found 2026-10-21 in the private startup-progress cleanup audit. The helper expects
@@ -2630,6 +2655,15 @@ the sequential direct coverage run passes all 348 cases and all 37 pure files
 at per-file 100% statements/branches/functions/lines (989/989, 579/579, 270/270,
 897/897). The dependency-aware full aggregate remains the final gate. No build
 or coverage policy was weakened; the failed exploratory log remains preserved.
+
+Recurrence, 2026-10-22 during Windows storage work: an exploratory native task
+graph overlaps the static graph rebuilding shared outputs and fails while the
+desktop Vite configuration resolves the temporarily absent core entry. No native
+checks run in that failed attempt. The next serialized native graph passes all
+five tasks, including the full native command. Keep output-sharing task graphs
+sequential, not merely browser runs. Private logs are
+`.local/windows-storage-native.log` and
+`.local/windows-storage-native-sequential.log`. No product change is inferred.
 
 ## D145: detached-transaction fixture omits the durable source account key
 

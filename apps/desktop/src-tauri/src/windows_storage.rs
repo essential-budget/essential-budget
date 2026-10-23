@@ -1,0 +1,345 @@
+//! Windows storage effects. Only native OS app-data composition supplies paths.
+//! Handles pin the entire checked chain without delete sharing for the lease.
+use essential_budget_native::windows_storage::{
+    windows_storage_acl, windows_storage_metadata, windows_storage_paths, StorageAce,
+    StoragePrincipal, WindowsStorageEntry,
+};
+use std::ffi::c_void;
+use std::fs::{File, TryLockError};
+use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+use std::path::{Path, PathBuf};
+use std::ptr::null_mut;
+use windows_sys::Win32::Foundation::*;
+use windows_sys::Win32::Security::Authorization::*;
+use windows_sys::Win32::Security::*;
+use windows_sys::Win32::Storage::FileSystem::*;
+use windows_sys::Win32::System::Threading::*;
+
+const INVALID: &str = "Invalid local storage";
+const UNAVAILABLE: &str = "Local storage unavailable";
+pub const STORAGE_BUSY: &str = "Local storage already in use";
+
+struct LocalAllocation(*mut c_void);
+
+impl Drop for LocalAllocation {
+    fn drop(&mut self) {
+        // SAFETY: each instance exclusively owns one allocation returned by an
+        // API whose documented deallocator is LocalFree, including null on error.
+        unsafe { LocalFree(self.0) };
+    }
+}
+
+struct CurrentUser {
+    // u64 storage provides alignment for TOKEN_USER and its inline SID.
+    token: Vec<u64>,
+    descriptor: LocalAllocation,
+}
+
+impl CurrentUser {
+    fn load() -> Result<Self, &'static str> {
+        // SAFETY: outputs point to writable, aligned storage. Successful token
+        // ownership is transferred once to OwnedHandle. SID/descriptor buffers
+        // remain alive throughout use and are released through their OS APIs.
+        unsafe {
+            let mut token = null_mut();
+            if OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token) == 0 {
+                return Err(UNAVAILABLE);
+            }
+            let token = OwnedHandle::from_raw_handle(token);
+            let mut size = 0;
+            GetTokenInformation(token.as_raw_handle(), TokenUser, null_mut(), 0, &mut size);
+            if size < std::mem::size_of::<TOKEN_USER>() as u32 || size > 65536 {
+                return Err(INVALID);
+            }
+            let mut buffer = vec![0_u64; (size as usize).div_ceil(8)];
+            if GetTokenInformation(
+                token.as_raw_handle(),
+                TokenUser,
+                buffer.as_mut_ptr().cast(),
+                size,
+                &mut size,
+            ) == 0
+            {
+                return Err(UNAVAILABLE);
+            }
+            let sid = (*(buffer.as_ptr().cast::<TOKEN_USER>())).User.Sid;
+            if IsValidSid(sid) == 0 {
+                return Err(INVALID);
+            }
+            let mut sid_text = null_mut();
+            if ConvertSidToStringSidW(sid, &mut sid_text) == 0 {
+                return Err(UNAVAILABLE);
+            }
+            let sid_allocation = LocalAllocation(sid_text.cast());
+            let mut units = Vec::new();
+            // OS-generated SID text is NUL-terminated, with bounded SID length.
+            for offset in 0..256 {
+                let value = *sid_text.add(offset);
+                if value == 0 {
+                    break;
+                }
+                units.push(value);
+            }
+            let sid = String::from_utf16(&units).map_err(|_| INVALID)?;
+            drop(sid_allocation);
+            // Protected DACL at creation, inheritable only to this user's data.
+            // System/administrators already control the OS, as root does on Unix.
+            let sddl: Vec<u16> =
+                format!("O:{sid}D:P(A;OICI;FA;;;{sid})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)")
+                    .encode_utf16()
+                    .chain(Some(0))
+                    .collect();
+            let mut descriptor = LocalAllocation(null_mut());
+            if ConvertStringSecurityDescriptorToSecurityDescriptorW(
+                sddl.as_ptr(),
+                SDDL_REVISION_1,
+                &mut descriptor.0,
+                null_mut(),
+            ) == 0
+            {
+                return Err(UNAVAILABLE);
+            }
+            Ok(Self {
+                token: buffer,
+                descriptor,
+            })
+        }
+    }
+
+    fn principal(&self, sid: PSID) -> Result<StoragePrincipal, &'static str> {
+        // SAFETY: SID pointers originate in validated OS descriptors or ACEs;
+        // their owner allocations and the current-user buffer remain live.
+        unsafe {
+            if sid.is_null() || IsValidSid(sid) == 0 {
+                return Err(INVALID);
+            }
+            let current = (*(self.token.as_ptr().cast::<TOKEN_USER>())).User.Sid;
+            Ok(if EqualSid(sid, current) != 0 {
+                StoragePrincipal::User
+            } else if IsWellKnownSid(sid, WinLocalSystemSid) != 0 {
+                StoragePrincipal::System
+            } else if IsWellKnownSid(sid, WinBuiltinAdministratorsSid) != 0 {
+                StoragePrincipal::Administrators
+            } else {
+                StoragePrincipal::Other
+            })
+        }
+    }
+
+    fn check(&self, file: &File, entry: WindowsStorageEntry) -> Result<(), &'static str> {
+        // SAFETY: live borrowed handle, initialized output storage, API-owned
+        // security descriptor retained until all borrowed owner/ACL/ACE reads end.
+        unsafe {
+            if GetFileType(file.as_raw_handle()) != FILE_TYPE_DISK {
+                return Err(INVALID);
+            }
+            let mut information = std::mem::zeroed::<BY_HANDLE_FILE_INFORMATION>();
+            if GetFileInformationByHandle(file.as_raw_handle(), &mut information) == 0 {
+                return Err(UNAVAILABLE);
+            }
+            windows_storage_metadata(
+                entry,
+                information.dwFileAttributes,
+                information.nNumberOfLinks,
+            )?;
+            let mut flags = 0;
+            if GetVolumeInformationByHandleW(
+                file.as_raw_handle(),
+                null_mut(),
+                0,
+                null_mut(),
+                null_mut(),
+                &mut flags,
+                null_mut(),
+                0,
+            ) == 0
+            {
+                return Err(UNAVAILABLE);
+            }
+            if flags & 0x00000008 == 0 {
+                // FILE_PERSISTENT_ACLS
+                return Err(INVALID);
+            }
+            let mut descriptor = LocalAllocation(null_mut());
+            let mut owner = null_mut();
+            let mut acl = null_mut();
+            if GetSecurityInfo(
+                file.as_raw_handle(),
+                SE_FILE_OBJECT,
+                OWNER_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION,
+                &mut owner,
+                null_mut(),
+                &mut acl,
+                null_mut(),
+                &mut descriptor.0,
+            ) != ERROR_SUCCESS
+            {
+                return Err(UNAVAILABLE);
+            }
+            if descriptor.0.is_null()
+                || IsValidSecurityDescriptor(descriptor.0) == 0
+                || acl.is_null()
+                || IsValidAcl(acl) == 0
+            {
+                return Err(INVALID);
+            }
+            let mut control = 0;
+            let mut revision = 0;
+            if GetSecurityDescriptorControl(descriptor.0, &mut control, &mut revision) == 0
+                || control & SE_DACL_PRESENT == 0
+            {
+                return Err(INVALID);
+            }
+            let mut aces = Vec::new();
+            for index in 0..u32::from((*acl).AceCount) {
+                let mut raw = null_mut();
+                if GetAce(acl, index, &mut raw) == 0 || raw.is_null() {
+                    return Err(INVALID);
+                }
+                let header = &*raw.cast::<ACE_HEADER>();
+                if header.AceType > 1 || header.AceSize < 16 {
+                    return Err(INVALID);
+                }
+                // Ordinary allow and deny ACEs share the same mask/SID layout.
+                let ace = &*raw.cast::<ACCESS_ALLOWED_ACE>();
+                let sid = std::ptr::addr_of!(ace.SidStart).cast_mut().cast();
+                if GetLengthSid(sid) as usize + 8 > usize::from(header.AceSize) {
+                    return Err(INVALID);
+                }
+                let principal = self.principal(sid)?;
+                aces.push(StorageAce {
+                    kind: header.AceType,
+                    flags: header.AceFlags,
+                    mask: ace.Mask,
+                    principal,
+                });
+            }
+            windows_storage_acl(
+                entry,
+                self.principal(owner)?,
+                control & SE_DACL_PROTECTED != 0,
+                &aces,
+            )
+        }
+    }
+
+    fn open(&self, path: &str, lock: bool, create: bool) -> Result<File, &'static str> {
+        let name: Vec<u16> = path.encode_utf16().chain(Some(0)).collect();
+        let security = SECURITY_ATTRIBUTES {
+            nLength: std::mem::size_of::<SECURITY_ATTRIBUTES>() as u32,
+            lpSecurityDescriptor: self.descriptor.0,
+            bInheritHandle: 0,
+        };
+        // SAFETY: path and descriptor stay live through each call; handles are
+        // non-inheritable and transferred to File exactly once on success.
+        unsafe {
+            if create
+                && !lock
+                && CreateDirectoryW(name.as_ptr(), &security) == 0
+                && GetLastError() != ERROR_ALREADY_EXISTS
+            {
+                return Err(UNAVAILABLE);
+            }
+            let handle = CreateFileW(
+                name.as_ptr(),
+                if lock {
+                    GENERIC_READ | GENERIC_WRITE
+                } else {
+                    // Request directory data access so this handle participates
+                    // in share-access checks; an attributes-only handle is not
+                    // sufficient for the no-delete-sharing path pin.
+                    READ_CONTROL | FILE_READ_ATTRIBUTES | FILE_LIST_DIRECTORY
+                },
+                FILE_SHARE_READ | FILE_SHARE_WRITE,
+                &security,
+                if create && lock {
+                    OPEN_ALWAYS
+                } else {
+                    OPEN_EXISTING
+                },
+                FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS,
+                null_mut(),
+            );
+            if handle == INVALID_HANDLE_VALUE {
+                return Err(UNAVAILABLE);
+            }
+            Ok(File::from_raw_handle(handle))
+        }
+    }
+}
+
+/// The lock inode and every ancestor remain pinned until release. Never truncate
+/// or unlink the persistent lock; its contents are not process authority.
+pub struct LocalStorageLock {
+    directory: PathBuf,
+    _chain: Vec<File>,
+    lock: File,
+}
+
+impl LocalStorageLock {
+    pub fn directory(&self) -> &Path {
+        &self.directory
+    }
+
+    pub fn acquire(root: &Path) -> Result<Self, &'static str> {
+        Self::acquire_mode(root, true)
+    }
+
+    pub fn acquire_existing(root: &Path) -> Result<Self, &'static str> {
+        Self::acquire_mode(root, false)
+    }
+
+    fn acquire_mode(root: &Path, create: bool) -> Result<Self, &'static str> {
+        let paths = windows_storage_paths(root.to_str().ok_or(INVALID)?)?;
+        let user = CurrentUser::load()?;
+        let drive: Vec<u16> = paths[0].encode_utf16().chain(Some(0)).collect();
+        // SAFETY: drive is a NUL-terminated absolute root. Remote/removable
+        // storage is not accepted as the application's live database directory.
+        if unsafe { GetDriveTypeW(drive.as_ptr()) } != 3
+        /* DRIVE_FIXED */
+        {
+            return Err(INVALID);
+        }
+        let mut chain = Vec::new();
+        for (index, path) in paths.iter().enumerate() {
+            let entry = if index == paths.len() - 1 {
+                WindowsStorageEntry::Directory
+            } else if index == paths.len() - 2 {
+                WindowsStorageEntry::Parent
+            } else {
+                WindowsStorageEntry::Ancestor
+            };
+            let file = user.open(
+                path,
+                false,
+                create && entry == WindowsStorageEntry::Directory,
+            )?;
+            user.check(&file, entry)?;
+            chain.push(file);
+        }
+        let directory = paths.last().ok_or(INVALID)?;
+        let lock = user.open(&format!("{directory}\\supervisor.lock"), true, create)?;
+        user.check(&lock, WindowsStorageEntry::Lock)?;
+        match lock.try_lock() {
+            Ok(()) => (),
+            Err(TryLockError::WouldBlock) => return Err(STORAGE_BUSY),
+            Err(TryLockError::Error(_)) => return Err(UNAVAILABLE),
+        }
+        lock.sync_all().map_err(|_| UNAVAILABLE)?;
+        Ok(Self {
+            directory: PathBuf::from(directory),
+            _chain: chain,
+            lock,
+        })
+    }
+
+    pub fn release(self) -> Result<(), &'static str> {
+        self.lock.unlock().map_err(|_| UNAVAILABLE)
+    }
+}
+
+impl Drop for LocalStorageLock {
+    fn drop(&mut self) {
+        let _ = self.lock.unlock();
+    }
+}

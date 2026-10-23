@@ -1,10 +1,51 @@
 # Migration session checkpoint
 
-Updated 2026-10-21 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-22 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
+
+**03.3 Windows storage prerequisite, 2026-10-22:** implementation and local
+verification are complete on `fix/local-bootstrap-wait` after `f3b59b3`;
+actual Windows execution remains blocked by CLI reauthentication (D263).
+The new native boundary creates protected user-owned storage, checks handle-based
+ACLs/metadata, pins ancestors and retains the persistent process lock. It is
+available to the standalone test driver; full Windows runtime composition is pending.
+No UI or financial-entry behavior changes. Frontend `0.0.66` is preserved.
+
+The scoped static graph passes 477 TypeScript unit cases and 67 pure-file gates.
+All 49 native policy cases and twelve pure Rust four-metric gates pass, including
+all rejection controls. Windows MSVC/GNU target compilation/Clippy and the
+serialized macOS native gate pass. Ten actual Windows filesystem/process cases
+are implemented but have not executed. No Windows runtime, packaged or complete
+phase acceptance is claimed. See the [Windows storage evidence](evidence/03.3-windows-storage.md).
+D262 records corrected compilation/lint findings. D144 recurred when two task
+graphs rebuilt shared output concurrently; the serialized native run passes.
+Keep all output-sharing task graphs sequential. D264 corrects an upstream
+documentation URL rejected by the privacy gate.
+Next defect ID: D265.
+
+**Immediate next action:** the developer must renew the existing cloud CLI login
+with `gcloud auth login`. A request is pending; do not substitute elapsed time
+for reauthentication or change accounts. The prepared storage-only controller
+retains the existing two-hour deadline, ownership guards and cleanup. Resume a
+fresh run only after authentication works, preserve exact source receipts, run
+all ten Windows cases, and independently verify removal of every created resource.
+The first attempt failed at its initial read-only image query, before creation;
+its ledger has zero resources and no instance, and its controller exited.
+
+Private continuation: `.local/windows-storage-20261022/`, including
+`controller.py`, `windows-storage-vm.ps1`, `project.json`, `run-pointer.json` and
+`source-receipt.json`. Do not expose their private project/account values.
+The 584 source inputs outside `docs/` have SHA-256
+`3acc4d6ee0ddb479707b2ad55efb1d39b227312e9cc90a361d67380a520a4a66`.
+The original UI reference remains read-only through the local inventory locator.
+After actual Windows proof, continue remaining 03.3 supervision, 03.4 native
+secrets/UX and 03.5 durability. Financial entry stays recovery-required until 05;
+full mode entry/bootstrap stays 06.1. D247/D254/D258 retain their open scopes.
+
+## Prior connection-scoped startup progress checkpoint
 
 **03.3 connection-scoped startup progress, 2026-10-21:** implemented on
 `fix/local-bootstrap-wait` after `2708d35`. Native progress reads bypass startup
@@ -1378,7 +1419,7 @@ in the Git metadata `hosted-runs` ledger. Never reuse the deleted run as a new
 observation or count its preflight as a ten-day result. Credentials remain in
 the OS credential store through the local-only handoff in `AGENTS.md`.
 
-## Exact next action
+## Historical post-restart next action
 
 1. Preserve the completed post-restart matrix and D249's earlier failed attempts.
    Host recovery is confirmed; all four current packaged lifecycle scenarios pass.

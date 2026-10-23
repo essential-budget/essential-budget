@@ -8,6 +8,7 @@ mod local_sockets;
 mod protocol;
 mod resources;
 mod storage;
+pub mod windows_storage;
 pub use hosted_http::{
     hosted_reply, hosted_request, http_body_length, http_response_metadata,
     http_response_needs_body, HostedRequest, MAX_HTTP_BODY_BYTES,

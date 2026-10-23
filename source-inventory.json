@@ -1838,5 +1838,21 @@
   "apps/web/tests/e2e/startup-progress.spec.ts": {
     "kind": "test",
     "reason": "Browser keyboard, narrow/enlarged localized layout and progress retry/cancellation behavior."
+  },
+  "apps/desktop/src-tauri/native/src/windows_storage.rs": {
+    "kind": "native-pure",
+    "reason": "Windows ownership, ACL, file metadata and absolute-path policy measured by native unit coverage."
+  },
+  "apps/desktop/src-tauri/native/src/windows_storage.tests.rs": {
+    "kind": "test",
+    "reason": "Independent Windows ACL grants, ownership, link, path alias and boundary cases."
+  },
+  "apps/desktop/src-tauri/src/windows_storage.rs": {
+    "kind": "effect",
+    "reason": "Win32 handle-based ownership and DACL inspection, protected creation and persistent process locking with pinned ancestors."
+  },
+  "scripts/check-windows-storage.py": {
+    "kind": "test",
+    "reason": "Actual Windows process exclusion, crash release, hostile ACL, junction and long Unicode path tests with guarded disposable storage cleanup."
   }
 }

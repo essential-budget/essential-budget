@@ -16,6 +16,9 @@ pub mod local_secrets;
 pub mod local_sockets;
 #[cfg(unix)]
 pub mod local_storage;
+#[cfg(windows)]
+#[path = "windows_storage.rs"]
+pub mod local_storage;
 #[cfg(all(unix, feature = "local-baseline"))]
 pub mod local_supervisor;
 

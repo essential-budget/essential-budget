@@ -1,7 +1,7 @@
 # Phase 03: Native desktop runtime and platform adapters
 
 Status: In progress on `fix/local-bootstrap-wait`, following packaged checkpoint
-`2708d35`. The current macOS packaged lifecycle matrix passes, including slow
+`f3b59b3`. The current macOS packaged lifecycle matrix passes, including slow
 initialization through the shared adapter and bounded native admission.
 Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
@@ -62,6 +62,13 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [Windows storage prerequisite](evidence/03.3-windows-storage.md) implements
+protected creation, handle-based ACL checks and persistent process locking.
+Pure coverage, Windows MSVC/GNU compilation and macOS native regressions pass.
+Actual Windows filesystem/process cases remain blocked by CLI reauthentication
+(D263); no cloud resource was created. Complete that proof before treating this
+boundary as verified on Windows or composing Windows database initialization.
 
 The [connection-scoped progress continuation](evidence/03.3-startup-progress.md)
 adds fixed native stages through an explicitly permitted snapshot command,

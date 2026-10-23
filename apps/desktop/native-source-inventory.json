@@ -21,6 +21,8 @@
     "src/local_supervisor.rs": "pure",
     "src/local_supervisor.tests.rs": "unit-test",
     "src/local_progress.rs": "pure",
-    "src/local_progress.tests.rs": "unit-test"
+    "src/local_progress.tests.rs": "unit-test",
+    "src/windows_storage.rs": "pure",
+    "src/windows_storage.tests.rs": "unit-test"
   }
 }
