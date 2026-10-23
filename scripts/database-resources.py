@@ -253,7 +253,11 @@ def extract_windows(archive, stage, plan):
             raise RuntimeError("Windows archive exceeds extraction bounds")
         seen = set()
         for entry in entries:
-            name = entry.filename.rstrip("/")
+            # ZipInfo normalizes Windows separators and truncates at NUL. Check
+            # the original decoded wire name before selection or extraction.
+            if entry.orig_filename != entry.filename:
+                raise RuntimeError("Unexpected Windows archive entry")
+            name = entry.orig_filename.removesuffix("/")
             path = PurePosixPath(name)
             mode = (entry.external_attr >> 16) & 0o170000
             if (not name or path.is_absolute() or ".." in path.parts or "\\" in name

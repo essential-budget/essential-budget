@@ -90,7 +90,9 @@ correspondence and runtime distribution. The
 [implementation continuation](evidence/03.2-windows-resource-preparation.md)
 adds preparation/reconstruction and actual-Windows test orchestration while
 preserving that open scope. Nine local resource methods and 21 static/coverage
-tasks pass; actual Windows proof awaits cloud reauthentication. D274 corrects
+tasks pass. Actual Windows analysis, fifty policy cases and eight applicable
+resource methods pass, with one Unix-only skip. The full scenario fails under
+D279; all four attempts have independently verified cleanup. D274 corrects
 the unnecessary decision stop. No Windows runtime, packaged-app, minimum-version
 or product acceptance pass is inferred. No row status changes.
 

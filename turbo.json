@@ -192,7 +192,13 @@
         "CARGO_NET_OFFLINE",
         "EB_POSTGRES_ARCHIVE",
         "EB_WINDOWS_MANIFEST_TOOL",
-        "EB_WINDOWS_PE_READER"
+        "EB_WINDOWS_PE_READER",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
       ]
     }
   },

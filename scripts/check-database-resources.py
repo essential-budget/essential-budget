@@ -133,16 +133,29 @@ class WindowsResourceTests(unittest.TestCase):
             self.assertFalse((root / "missing").exists())
 
     def test_rejects_unsafe_unselected_archive_names_before_any_output(self):
-        for name in ("/pgsql/absolute", "pgsql/../escape", "pgsql/./alias", "pgsql//alias",
-                     "pgsql/back\\slash", "pgsql/drive:stream", "other/file"):
+        class WindowsNormalizedInfo(zipfile.ZipInfo):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                # Exercise the Windows reader's normalization on every host.
+                self.filename = self.filename.replace("\\", "/")
+
+        for name in ("/pgsql/absolute", "pgsql/../escape", "pgsql/./alias", "pgsql//alias", "pgsql/trailing//",
+                     "pgsql/back\\slash", "pgsql/null\x00suffix", "pgsql/drive:stream", "other/file"):
             with self.subTest(name=name), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary)
                 archive = root / "input.zip"
                 with zipfile.ZipFile(archive, "w") as source:
                     source.writestr("pgsql/bin/postgres.exe", b"synthetic")
-                    source.writestr(name, b"invalid")
-                with self.assertRaisesRegex(RuntimeError, "archive entry"):
-                    resources.extract_windows(archive, root / "stage", {"files": ["bin/postgres.exe"]})
+                    entry = zipfile.ZipInfo("placeholder")
+                    # Construct the actual malformed local/central header bytes;
+                    # ZipInfo(name) would sanitize this fixture on Windows.
+                    entry.filename = name
+                    entry.orig_filename = name
+                    source.writestr(entry, b"invalid")
+                self.assertEqual(archive.read_bytes().count(name.encode("utf-8")), 2)
+                with patch.object(zipfile, "ZipInfo", WindowsNormalizedInfo):
+                    with self.assertRaisesRegex(RuntimeError, "archive entry"):
+                        resources.extract_windows(archive, root / "stage", {"files": ["bin/postgres.exe"]})
                 self.assertFalse((root / "stage").exists())
 
     def test_rejects_case_collisions_links_and_directory_members(self):

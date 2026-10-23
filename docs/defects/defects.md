@@ -1,5 +1,20 @@
 # Open defects
 
+## D279: Windows resource scenario fails without retaining the child status
+
+Found 2026-10-23 in the fourth authenticated resource run. Windows native analysis,
+fifty policy cases and all eight applicable resource methods pass; one Unix-only
+method is skipped. The subsequent complete resource scenario exits nonzero after
+3 minutes 51 seconds for the whole task. Its final command log is empty, and the
+failure logger does not retain the command identity or exit status. Four separate
+integrity-refusal logs are retained, but no final preparation/initialization
+receipt is produced. The exact failing operation and root cause are unproved.
+
+The controller exits nonzero and all five cloud resource types are independently
+absent. Add fixed phase observations and structured private command failure
+metadata, reproduce, and resolve the actual failure before claiming resource
+completion. Preserve this failed attempt even if a later replay passes.
+
 ## D272: Windows production dependencies lack verified redistribution inputs
 
 Found 2026-10-23 while resuming 03.2 production resource preparation. The pinned
@@ -17,7 +32,7 @@ using a build host with runtimes installed cannot close it. See the
 Production redistribution readiness remains pending. Internal preparation and
 validation continue with the approved archive; D274 corrects the unnecessary
 request to decide a new route before that work. No locked choice, source pin,
-support floor or acceptance gate has changed. Next ID: D275.
+support floor or acceptance gate has changed. Next ID: D280.
 
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 

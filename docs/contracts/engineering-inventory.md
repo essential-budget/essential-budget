@@ -870,8 +870,10 @@ Unicode-initialization scenarios, dispatched by an uncached workspace task.
 The existing publication tests add archive/import/privacy rejection controls;
 compiled-anchor controls select the Windows vendor notice. Nine local methods,
 raw 711-file Windows inspection, existing macOS resources and 21 scoped static/
-coverage tasks pass. Actual Windows execution awaits the existing cloud login
-being refreshed; its presence as a fixture is not passing evidence. The source
+coverage tasks pass. Actual Windows analysis, fifty native policy cases and
+eight applicable resource methods pass, with one Unix-only skip. D278 fixes
+original ZIP-name validation and its fixture. The full resource scenario remains
+failed under D279, with independent cleanup confirmed for all four attempts. The source
 inventory adds one test owner. D272 remains a production redistribution gap,
 and D274 corrects the earlier stop before internal implementation. See the
 [preparation evidence](../plans/migration/evidence/03.2-windows-resource-preparation.md).

@@ -6,6 +6,42 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.2 Windows original archive-name correction, 2026-10-23:** actual Windows
+Server 2022 x64 analysis, fifty native policy cases and eight applicable resource
+methods pass; the Unix permission method is skipped. D278 is resolved by checking
+original ZIP names before normalization and verifying malformed fixture headers.
+The old extractor fails all three new regression controls. Nine local methods
+and fresh extraction/privacy of all 711 pinned files pass.
+
+The complete resource scenario remains failed under D279: a child exits nonzero
+without output and the logger omits its status and identity. Four earlier
+integrity-refusal diagnostics survive, but there is no final preparation or
+initialization receipt. Add fixed phase observations and private structured
+command diagnostics, reproduce and resolve this failure without weakening gates.
+
+All four resource attempts are preserved as failed complete workflows. Every
+controller has exited, and independent queries confirm the VM, disk, firewall,
+subnet and network absent for each. D275–D277 are resolved within their compiler
+environment and transport scopes. D272 remains a production redistribution
+obligation and does not prevent internal implementation/testing. See the
+[Windows resource evidence](evidence/03.2-windows-resource-preparation.md).
+
+The 586 repository inputs outside `docs/` have compact sorted-map SHA-256
+`27c32adf3b352b70f7ad3863789d2a00a01b0fcf53734e2c438bee3ac206a662`.
+Private receipts: `.local/windows-resources-20261023/`, especially
+`wire-name-source-receipt.json`, `wire-names-run-pointer.json`,
+`controller-wire-names.log` and `wire-names-independent-cloud-audit.json`.
+Do not expose account/project values. Frontend `0.0.66` remains unchanged.
+
+Next defect ID: D280. Continue D279 diagnostics and independent Windows 03.3
+initialization metadata, then authenticated connections/supervision, 03.4 secrets
+and 03.5 durability. Financial entry remains recovery-required until phase 05.
+No product acceptance row advances. Local commits remain authorized; no push,
+publication, reset or history rewriting is authorized. Continue after each
+verified increment rather than stopping for routine permission.
+
+## Prior Windows preparation implementation
+
 **03.2 Windows resource preparation implementation, 2026-10-23:** implemented
 locally on `feature/windows-database-resources` after `6756123`, preserving the
 approved pinned EDB archive. Extraction, SDK UTF-8 manifest merge/readback,

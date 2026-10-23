@@ -1,8 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
 Status: In progress on `feature/windows-database-resources` after `7386e76`.
-Windows preparation is implemented locally; actual Windows execution awaits
-renewal of the authorized cloud login. D272 retains the production redistribution
+Windows preparation is implemented; actual Windows unit/analysis gates pass.
+The full resource scenario remains failed under D279. D272 retains the production redistribution
 evidence gap and does not prevent private implementation/testing.
 The current macOS packaged lifecycle matrix passes, including slow
 initialization through the shared adapter and bounded native admission.
@@ -48,8 +48,9 @@ The [Windows preparation continuation](evidence/03.2-windows-resource-preparatio
 implements exact extraction, manifest merging, PE audits, independent byte
 reconstruction and atomic staging using the approved archive. Nine local
 resource tests, fresh 711-file static inspection, macOS resource regressions
-and 21 scoped static/coverage tasks pass. Actual Windows proof is pending cloud
-reauthentication. D272 retains unresolved dependency source/build materials and
+and 21 scoped static/coverage tasks pass. Actual Windows analysis, fifty policy cases and eight applicable
+resource methods pass; one Unix-only method is skipped. The full scenario fails
+under D279. All four attempts have independently verified cloud cleanup. D272 retains unresolved dependency source/build materials and
 the runtime distribution route for production readiness. D274 corrects the
 earlier unnecessary stop; no source-build alternative has been adopted.
 

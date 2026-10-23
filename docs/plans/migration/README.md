@@ -8,8 +8,9 @@ The [engineering standards](../../architecture/STANDARDS.md) apply to every slic
 
 The [Windows preparation continuation](evidence/03.2-windows-resource-preparation.md)
 implements the approved archive's extraction, manifest merge, dependency audit,
-independent reconstruction and atomic staging. Scoped local checks pass; actual
-Windows execution awaits renewal of the authorized cloud login. D272 retains
+independent reconstruction and atomic staging. Scoped local checks and actual Windows unit/analysis gates pass. The full
+scenario remains failed under D279; four attempts and independent cleanup
+audits are preserved. D272 retains
 production redistribution obligations without blocking internal work. D274
 corrects the earlier unnecessary acquisition-route decision stop. No acquisition
 choice or support floor has changed.

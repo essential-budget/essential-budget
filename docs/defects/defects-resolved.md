@@ -1,5 +1,73 @@
 # Resolved defects
 
+## D278: Windows ZIP validation observes normalized names instead of archive names
+
+Found 2026-10-23 in the third authenticated Windows resource run. Native analysis
+and fifty policy cases pass, but the resource unit gate has one failed method
+and one Unix-only skip. The malformed backslash case does not raise. Python's
+ZIP writer normalizes the fixture name on Windows; inspection also finds that
+the production reader validates the normalized member name, losing original
+backslashes or NUL suffixes. Removing every trailing slash additionally accepts
+a noncanonical repeated separator. No production preparation case runs after
+the failed unit gate.
+
+The extractor now requires original and normalized names to agree and removes
+only one directory terminator before canonical checks. The fixture writes and
+checks exact malformed header bytes, then simulates Windows reader normalization
+on every host. The new control rejects the old extractor for all three cases;
+all nine corrected local methods pass. Fresh pinned-archive extraction and
+privacy pass all 711 selected files, with owned cleanup. Actual corrected
+Windows replay remains pending. All five cloud resource types from the failed
+third attempt are independently absent.
+
+Resolution verified 2026-10-23 in the fourth actual Windows run: all eight
+applicable resource methods pass, with the Unix-only permission method skipped.
+The corrected original-name boundary and unchanged production archive pass that
+gate. The subsequent full resource scenario fails separately under D279; it is
+not represented as passing. All five resource types are independently absent.
+
+## D277: default SCP transfer closes before Windows source acquisition
+
+Found 2026-10-23 in the second authenticated resource attempt. The cloud CLI's
+default SCP transfer exits 255 with `Connection closed`, before checksum
+readback, tool acquisition or tests. Guarded cleanup and independent provider
+queries confirm the VM, disk, firewall, subnet and network absent.
+
+The continuation selects the legacy SCP protocol explicitly and preserves the
+exact previous archive and hash verification. A protocol mismatch is an inference
+from the client/server combination, not a captured server-side diagnosis. The
+first framed-upload failure remains separate under D276.
+
+Resolution verified 2026-10-23: Resolved for transport compatibility in the third authenticated run: explicitly selecting the legacy SCP protocol transfers the complete unchanged archive, and independent remote SHA-256 readback matches. The later unit failure is D278. The original connection-closure cause remains unproved; the failed default-protocol attempt and its independent cleanup evidence are retained.
+
+## D276: Windows resource source upload stalls before checksum readback
+
+Found 2026-10-23 after the authorized cloud login was refreshed. The fresh
+resource run reaches an authenticated SSH connection, but the framed source
+upload produces no checksum within its 180-second bound. No tool acquisition,
+build or Windows test runs. The controller exits nonzero after guarded cleanup.
+This resembles D046's earlier transport symptom; an identical cause is not
+established. Preserve this failed attempt separately from any later replay.
+
+The private continuation uses the cloud CLI's supported SCP transfer for Windows
+Server, followed by an independent SHA-256 readback before extraction or execution.
+Actual corrected execution and independent cleanup verification remain pending.
+
+Resolution verified 2026-10-23: Resolved for source transport in the third authenticated run: the supported SCP path with its compatible protocol transfers the complete archive and passes the unchanged remote SHA-256 guard. The original framed-upload timeout cause remains unproved. No timeout was relaxed, no partial upload was accepted, and the failed attempt retains its independent cleanup evidence. The later unit failure is D278.
+
+## D275: strict task environment omits the installed Windows compiler settings
+
+Found 2026-10-23 before the authenticated Windows resource run. The uncached
+resource task passes resource paths but drops `CARGO_HOME`, `RUSTUP_HOME` and
+MSVC include/library settings under Turborepo's strict environment. The prepared
+host installs Rust outside its default location and initializes MSVC explicitly;
+the task must retain those settings for its Rust builds.
+
+The task now passes the two toolchain homes plus `INCLUDE`, `LIB`, `LIBPATH` and
+`VSLANG`. The actual Windows task invocation remains required to verify the fix.
+
+Resolution verified 2026-10-23: Resolved in the third authenticated run: the actual uncached Windows task successfully builds and runs its native resource inspector through Cargo in the configured toolchain locations. This validates environment forwarding despite the separate later ZIP-name method failure (D278); the whole resource task remains failed. The new metadata/storage task forwarding uses the same explicitly scoped variables.
+
 ## D274: resource preflight treats redistribution evidence as an implementation blocker
 
 Found and resolved 2026-10-23 after the developer questioned the stop following
