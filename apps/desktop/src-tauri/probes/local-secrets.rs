@@ -1,5 +1,5 @@
 //! Explicit synthetic keychain test driver. No production IPC is registered.
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 fn entropy_fixture() -> Result<serde_json::Value, essential_budget_native::LocalSecretFailure> {
     use essential_budget_desktop::local_secrets::generate_database_secret;
     use essential_budget_native::DatabaseSecret;
@@ -58,9 +58,19 @@ fn run() -> Result<serde_json::Value, essential_budget_native::LocalSecretFailur
 }
 
 fn main() {
-    #[cfg(unix)]
-    if std::env::args().skip(1).eq(["entropy"]) {
-        match entropy_fixture() {
+    #[cfg(any(unix, windows))]
+    if let Some(operation @ ("entropy" | "entropy-failure")) = std::env::args()
+        .nth(1)
+        .as_deref()
+        .filter(|_| std::env::args().len() == 2)
+    {
+        let result = if operation == "entropy" {
+            entropy_fixture()
+        } else {
+            essential_budget_desktop::local_secrets::fixture_entropy_failure()
+                .map(|()| serde_json::json!({"unavailable": true}))
+        };
+        match result {
             Ok(result) => println!("{result}"),
             Err(error) => {
                 eprintln!("{error:?}");

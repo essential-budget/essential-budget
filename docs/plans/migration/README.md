@@ -18,6 +18,14 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [Windows credential entropy prerequisite](evidence/03.3-windows-credential-entropy.md)
+passes both actual Windows generation/failure methods, native analysis and fifty
+policy cases. Both compiler targets, all 21 scoped static tasks, the native graph
+and both focused Linux regressions pass. Its controller exits zero; all owned
+cloud resources, containers and local socket scopes are independently absent.
+Credential persistence, authenticated Windows connections and full supervisor
+composition remain pending. No product acceptance row advances.
+
 The [Windows connection-environment prerequisite](evidence/03.3-windows-environment-isolation.md)
 passes all six actual Windows process methods, including the independent native
 runtime negative control. Both compiler targets, the local native/static gates

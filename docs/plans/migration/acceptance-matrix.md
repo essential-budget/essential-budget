@@ -82,6 +82,14 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [Windows credential entropy prerequisite](evidence/03.3-windows-credential-entropy.md)
+passes both actual Windows generation/failure methods, native analysis and fifty
+policy cases. Both compiler targets, all 21 scoped static tasks, the native graph
+and both focused Linux regressions pass. Its controller exits zero; all owned
+cloud resources, containers and local socket scopes are independently absent.
+Credential persistence, authenticated Windows connections and full supervisor
+composition remain pending. No product acceptance row advances.
+
 The [03.2 Windows production resource preflight](evidence/03.2-windows-resource-preflight.md)
 adds static archive/dependency evidence for X1 and G8. All 711 selected files and
 51 x64 binaries are inspected; four existing publication/privacy tests pass.

@@ -6,6 +6,33 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 Windows credential entropy, 2026-10-23:** verified after `00edc0a`.
+The system-preferred native generator reuses the existing 32-byte zeroizing
+buffer and measured credential representation. Both actual Windows process
+methods pass, including partial-buffer failure refusal, with native analysis
+and fifty policy cases. The strict uncached task finishes in 10.2 seconds.
+
+Both Windows compiler targets, all 21 scoped static tasks, the final native
+graph and both focused Linux regressions pass. All 67 pure TypeScript files
+meet their four-metric per-file 100% gates. The pure Rust policy is unchanged.
+The controller exits zero and all five cloud resource types are independently
+absent; both Linux containers and three local socket scopes are also absent.
+All 588 source inputs outside `docs/` have compact sorted-map SHA-256
+`4a69359b186328787568bcfa15db87fb9cdb2c4369f8045f719622edfaf4801b`.
+Private receipts use `entropy-` under `.local/windows-resources-20261023/`
+and `windows-entropy-linux-` under `.local/database-baseline/`. See the
+[entropy evidence](evidence/03.3-windows-credential-entropy.md). Never expose
+private account/project values.
+
+Continue the verified client-library boundary for Windows, then credential
+persistence, authenticated loopback/process ownership and supervisor composition,
+03.4 and 03.5. D272 retains production redistribution obligations without blocking
+internal work. Financial entry stays recovery-required until phase 05; frontend
+`0.0.66` remains unchanged. No product row advances. Next defect ID: D282.
+Local commits and continued work remain authorized; no push or publication.
+
+## Prior Windows resource preparation
+
 **03.2 Windows resource preparation, 2026-10-23:** the complete original scenario
 passes on Windows Server 2022 x64 after `195c455`. Eleven applicable resource
 methods, fifty policy cases and native analysis pass. The strict uncached task

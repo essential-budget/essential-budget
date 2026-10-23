@@ -235,6 +235,19 @@
         "LIBPATH",
         "VSLANG"
       ]
+    },
+    "check:windows-entropy": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
     }
   },
   "globalPassThroughEnv": [

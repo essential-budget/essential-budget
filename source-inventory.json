@@ -1685,7 +1685,7 @@
   },
   "apps/desktop/src-tauri/src/local_secrets.rs": {
     "kind": "effect",
-    "reason": "Unix OS entropy with zeroizing scratch buffers and conversion through the measured native credential representation."
+    "reason": "Unix and Windows OS entropy with zeroizing scratch buffers and conversion through the measured native credential representation."
   },
   "apps/desktop/src-tauri/src/local_keychain.rs": {
     "kind": "effect",
@@ -1862,5 +1862,9 @@
   "scripts/check-windows-installation.py": {
     "kind": "test",
     "reason": "Actual Windows installation metadata publication, staged crash recovery, scope preservation, hostile records and permission failures in guarded disposable storage."
+  },
+  "scripts/check-local-entropy.py": {
+    "kind": "test",
+    "reason": "Actual native credential generation, fixed non-disclosing output and partial OS entropy failure refusal."
   }
 }

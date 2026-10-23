@@ -1132,3 +1132,16 @@ the local native/static graph and both focused Linux runs pass. No pure policy,
 dependency or source owner is added. See the [environment evidence](../plans/migration/evidence/03.3-windows-environment-isolation.md)
 for the negative control, source identity, cleanup and pending application/
 connection/supervisor consumers.
+
+## Phase 03.3 Windows credential entropy prerequisite
+
+The existing native `local_secrets.rs` effect now supplies 32 bytes from Windows
+`BCryptGenRandom` and preserves Unix `getentropy`, zeroizing buffers and the
+measured shared credential representation. The existing `windows-sys` dependency
+enables cryptography without a version or lockfile change. The runtime-only
+fixture and `scripts/check-local-entropy.py` verify non-disclosing generation
+and partial-buffer failure refusal. Both actual Windows methods, both compiler
+targets, local native/static gates and both focused Linux regressions pass.
+Pure-source scope is unchanged; all owned cloud resources and containers are
+independently absent. See the
+[entropy evidence](../plans/migration/evidence/03.3-windows-credential-entropy.md).
