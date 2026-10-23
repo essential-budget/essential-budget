@@ -1866,5 +1866,13 @@
   "scripts/check-local-entropy.py": {
     "kind": "test",
     "reason": "Actual native credential generation, fixed non-disclosing output and partial OS entropy failure refusal."
+  },
+  "apps/desktop/src-tauri/src/local_libpq_library.rs": {
+    "kind": "effect",
+    "reason": "Verified native libpq library loading, platform loader search controls, loaded-module file identity checks and owned symbol lifetime."
+  },
+  "scripts/check-local-library.py": {
+    "kind": "test",
+    "reason": "Opt-in actual verified libpq loading, Unicode paths, owner lifetime, manifest integrity, Windows dependency search and preloaded-module conflict controls with owned cleanup."
   }
 }

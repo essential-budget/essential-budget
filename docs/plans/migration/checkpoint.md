@@ -6,6 +6,41 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 Windows client library, 2026-10-23:** verified after `9f04353`.
+All eight actual Windows Server 2022 x64 loader methods pass. Removing loaded-module
+checks, removing search flags and bypassing the trusted manifest each fails the
+corresponding process control. Exact source is restored and all eight methods
+pass again; the final strict task takes 29.165 seconds. Native analysis and fifty
+policy cases also pass. This fixture starts no Windows PostgreSQL server.
+
+Both compiler targets, five applicable macOS loader methods, thirteen local
+connection cases, both focused Linux loader/connection runs, the native graph
+and all 21 scoped static tasks pass. All 67 pure TypeScript files meet per-file
+100% across four metrics; the twelve pure Rust owners are unchanged. The controller
+exits zero. All five cloud resource types, both Linux containers and local owned
+socket/database scopes are independently absent. No controller remains active.
+
+All 590 source inputs outside `docs/` have compact sorted-map SHA-256
+`71c1a47ce9c65c4f986b34f19a26a66f72808cf97558074acb740cec1cc67afa`.
+Private receipts use `library-` under `.local/windows-resources-20261023/`, including
+`library-source-receipt.json`, `library-independent-cloud-audit.json` and the
+three-control receipt. Linux receipts use `windows-library-linux-` under
+`.local/database-baseline/`. See the
+[client-library evidence](evidence/03.3-windows-client-library.md). Never expose
+private account/project values.
+
+Continue 03.3 Windows credential persistence through Credential Manager, then
+authenticated loopback/process ownership and supervisor composition, 03.4 and
+03.5. Credential persistence requires the existing interactive desktop harness;
+a missing logon session is an error. Serialize native credential creation so the
+upsert API cannot replace a surviving value. D272 retains production redistribution
+obligations without blocking internal work. Financial entry stays recovery-required
+until phase 05; frontend `0.0.66` remains unchanged. No product row advances.
+Next defect ID: D282. Local commits and continued work remain authorized; no push
+or publication.
+
+## Prior Windows credential entropy
+
 **03.3 Windows credential entropy, 2026-10-23:** verified after `00edc0a`.
 The system-preferred native generator reuses the existing 32-byte zeroizing
 buffer and measured credential representation. Both actual Windows process

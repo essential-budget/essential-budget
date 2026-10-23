@@ -1,9 +1,11 @@
 //! Native-only authenticated Unix connection. No SQL, path or credential API is
 //! registered with the WebView. The verified package remains immutable while used.
+pub use crate::local_libpq_library::LocalDatabaseResources;
 use crate::{
-    database_resources, local_environment::LocalEnvironment, local_storage::LocalStorageLock,
+    local_environment::LocalEnvironment, local_libpq_library::LocalLibpqLibrary,
+    local_storage::LocalStorageLock,
 };
-use essential_budget_native::{local_socket_path, resource_plan, POSTGRES_RESOURCE_POLICY};
+use essential_budget_native::local_socket_path;
 use std::ffi::{c_char, c_int, c_void, CStr, CString};
 use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
@@ -28,36 +30,18 @@ struct PgResult {
 }
 type Notice = unsafe extern "C" fn(*mut c_void, *const c_char);
 
-struct Library(NonNull<c_void>);
-impl Drop for Library {
-    fn drop(&mut self) {
-        // SAFETY: dlopen created this sole handle; all owned connections and
-        // results are destroyed before their library owner.
-        unsafe {
-            libc::dlclose(self.0.as_ptr());
-        }
-    }
-}
-
 macro_rules! libpq_api {
     ($($field:ident: $signature:ty = $symbol:literal),+ $(,)?) => {
-        struct Api { $($field: $signature,)+ _library: Library }
+        struct Api { $($field: $signature,)+ _library: LocalLibpqLibrary }
         impl Api {
-            fn load(path: &Path) -> Result<Self, &'static str> {
-                let path = CString::new(path.as_os_str().as_bytes()).map_err(|_| INVALID)?;
-                // SAFETY: absolute verified library name is NUL terminated.
-                // RTLD_LOCAL prevents exporting its symbols to future modules.
-                let raw = unsafe { libc::dlopen(path.as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL) };
-                let library = Library(NonNull::new(raw).ok_or(UNAVAILABLE)?);
+            fn load(resources: LocalDatabaseResources<'_>) -> Result<Self, &'static str> {
+                let library = LocalLibpqLibrary::open(resources)?;
                 $(
                     let name = CString::new($symbol).map_err(|_| INVALID)?;
-                    // SAFETY: the loaded library stays alive in Api; each exact
-                    // export has the concrete pinned header signature below.
-                    let raw = unsafe { libc::dlsym(library.0.as_ptr(), name.as_ptr()) };
-                    if raw.is_null() { return Err(UNAVAILABLE); }
-                    // POSIX dlsym function pointers use this representation. The
-                    // concrete transmute also checks pointer sizes at compile time.
-                    let $field = unsafe { std::mem::transmute::<*mut c_void, $signature>(raw) };
+                    let raw = library.symbol(&name)?;
+                    // SAFETY: each pinned export has the exact concrete C ABI
+                    // below; the library owner outlives all native objects.
+                    let $field = unsafe { std::mem::transmute::<*mut c_void, $signature>(raw.as_ptr()) };
                 )+
                 Ok(Self { $($field,)+ _library: library })
             }
@@ -65,7 +49,6 @@ macro_rules! libpq_api {
     };
 }
 libpq_api! {
-    version: unsafe extern "C" fn() -> c_int = "PQlibVersion",
     start: unsafe extern "C" fn(*const *const c_char, *const *const c_char, c_int) -> *mut PgConnection = "PQconnectStartParams",
     connect_poll: unsafe extern "C" fn(*mut PgConnection) -> c_int = "PQconnectPoll",
     finish: unsafe extern "C" fn(*mut PgConnection) = "PQfinish",
@@ -103,13 +86,6 @@ impl Drop for ResultGuard<'_> {
     }
 }
 
-#[derive(Clone, Copy)]
-pub struct LocalDatabaseResources<'a> {
-    pub root: &'a Path,
-    pub target: &'a str,
-    /// Supplied by the compiled package trust anchor, never by an on-disk manifest.
-    pub manifest_sha256: &'a str,
-}
 pub struct LocalCredentials<'a> {
     pub role: &'a CStr,
     pub database: &'a CStr,
@@ -206,18 +182,7 @@ impl<'a> LocalClient<'a> {
                 return Err(INVALID);
             }
         }
-        let plan = resource_plan(POSTGRES_RESOURCE_POLICY, resources.target)?;
-        database_resources::verify_bundle(resources.root, &plan, resources.manifest_sha256)?;
-        #[cfg(target_os = "macos")]
-        let library_path = "lib/libpq.5.dylib";
-        #[cfg(not(target_os = "macos"))]
-        let library_path = "lib/libpq.so.5";
-        let root = resources.root.canonicalize().map_err(|_| UNAVAILABLE)?;
-        let api = Api::load(&root.join(library_path))?;
-        // SAFETY: exact signature from the verified library, with no arguments.
-        if unsafe { (api.version)() } != 170011 {
-            return Err(UNAVAILABLE);
-        }
+        let api = Api::load(resources)?;
         let host = CString::new(socket.directory().as_os_str().as_bytes()).map_err(|_| INVALID)?;
         let options = [
             (c"host", host.as_c_str()), (c"port", c"5432"),

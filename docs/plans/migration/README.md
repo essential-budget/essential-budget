@@ -18,6 +18,16 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [Windows client-library prerequisite](evidence/03.3-windows-client-library.md)
+passes all eight actual Windows methods, three independent refusal controls and
+a complete restored-source replay. Unicode paths, resource integrity, loader
+lifetime, search restrictions and preloaded-library conflicts are verified.
+Both compiler targets, local native/static gates and macOS/Linux connection
+regressions pass. Its controller exits zero and all owned cloud resources and
+containers are independently absent. Windows credential persistence, authenticated
+connections, supervisor composition and packaged/client gates remain pending.
+No product acceptance row advances.
+
 The [Windows credential entropy prerequisite](evidence/03.3-windows-credential-entropy.md)
 passes both actual Windows generation/failure methods, native analysis and fifty
 policy cases. Both compiler targets, all 21 scoped static tasks, the native graph

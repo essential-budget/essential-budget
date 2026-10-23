@@ -1145,3 +1145,19 @@ targets, local native/static gates and both focused Linux regressions pass.
 Pure-source scope is unchanged; all owned cloud resources and containers are
 independently absent. See the
 [entropy evidence](../plans/migration/evidence/03.3-windows-credential-entropy.md).
+
+## Phase 03.3 Windows client library prerequisite
+
+`local_libpq_library.rs` owns verified resource loading, pinned client version,
+native symbol lookup and loader-reference lifetime for Unix and Windows. The
+existing Unix client reuses this owner without changing SQL or authentication
+policy. Windows confines dependency search and rejects bundled DLL basenames
+already loaded from other file identities. Existing `windows-sys` features add
+loader/process-status APIs without changing dependency versions or locks.
+
+Eight actual Windows methods, three refusal controls and a complete restored-source
+replay pass. Five macOS loader methods, thirteen existing local connection cases,
+both compiler targets, both focused Linux regressions and local native/static
+gates pass. Cloud/container cleanup is independently verified. Pure-source scope
+is unchanged. See the
+[client-library evidence](../plans/migration/evidence/03.3-windows-client-library.md).

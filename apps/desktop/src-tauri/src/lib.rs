@@ -9,6 +9,8 @@ pub mod local_installation;
 pub mod local_keychain;
 #[cfg(unix)]
 pub mod local_libpq;
+#[cfg(any(unix, windows))]
+pub mod local_libpq_library;
 #[cfg(all(unix, feature = "local-baseline"))]
 pub mod local_runtime;
 pub mod local_secrets;
