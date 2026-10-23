@@ -134,7 +134,9 @@ Set-Acl -LiteralPath $p -AclObject $a
         resources.run([str(executable), "-D", str(root / "datos espa\u00f1oles"), "--username=resource_owner",
                        "--locale=C", "--locale-provider=builtin", "--builtin-locale=C.UTF-8", "--encoding=UTF8",
                        "--data-checksums", "--auth-local=scram-sha-256", "--auth-host=scram-sha-256",
-                       "--pwfile=" + str(password)], env=env)
+                       "--pwfile=" + str(password)], env=env, decode_output=False)
+        # Administrative status is not a UTF-8 data protocol. Completion is
+        # established by the successful process and the resulting cluster version.
         if (root / "datos espa\u00f1oles/PG_VERSION").read_text().strip() != "17":
             raise RuntimeError("Windows resource initialization did not complete")
     finally:
@@ -160,7 +162,8 @@ def main():
     try:
         verify(parser.parse_args())
     except (OSError, RuntimeError, subprocess.SubprocessError, ValueError) as error:
-        print(str(error) if isinstance(error, RuntimeError) else "Windows resource verification failed", file=sys.stderr)
+        print(str(error) if isinstance(error, RuntimeError) else
+              "Windows resource verification failed (" + type(error).__name__ + ")", file=sys.stderr)
         raise SystemExit(1) from None
 
 

@@ -1,36 +1,5 @@
 # Open defects
 
-## D279: Windows resource scenario fails without retaining the child status
-
-Found 2026-10-23 in the fourth authenticated resource run. Windows native analysis,
-fifty policy cases and all eight applicable resource methods pass; one Unix-only
-method is skipped. The subsequent complete resource scenario exits nonzero after
-3 minutes 51 seconds for the whole task. Its final command log is empty, and the
-failure logger does not retain the command identity or exit status. Four separate
-integrity-refusal logs are retained, but no final preparation/initialization
-receipt is produced. The exact failing operation and root cause are unproved.
-
-The controller exits nonzero and all five cloud resource types are independently
-absent. Add fixed phase observations and structured private command failure
-metadata, reproduce, and resolve the actual failure before claiming resource
-completion. Preserve this failed attempt even if a later replay passes.
-
-The fifth diagnostic run narrows the failure to `initdb.exe` returning
-`0xc0000135` (`STATUS_DLL_NOT_FOUND`). Preparation, independent reconstruction,
-all tamper controls, the compiled anchor and fixture ACL setup pass; all six
-observed Windows environment names are present. The specific dependency/access
-failure remains unproved. The fifth run fails and its final independent cleanup
-audit passes. The sixth differential run repeats the original status outside
-strict task filtering. Both path variants report their version; ordinary-path
-initialization and Unicode-path initialization after explicit user permissions
-succeed in separate fresh ASCII data directories. The original failed workflow
-is preserved, and all five cloud resource types are independently absent.
-Resource records show administrator ownership and inherited owner-rights rules;
-the observations do not identify one specific DLL. The production staging
-correction now establishes explicit current-user inheritance before extraction;
-its full Unicode-path strict-task proof is pending in the seventh run. See the
-[diagnostic evidence](../plans/migration/evidence/03.2-windows-resource-preparation.md#child-status-diagnostic-continuation).
-
 ## D272: Windows production dependencies lack verified redistribution inputs
 
 Found 2026-10-23 while resuming 03.2 production resource preparation. The pinned
@@ -48,7 +17,7 @@ using a build host with runtimes installed cannot close it. See the
 Production redistribution readiness remains pending. Internal preparation and
 validation continue with the approved archive; D274 corrects the unnecessary
 request to decide a new route before that work. No locked choice, source pin,
-support floor or acceptance gate has changed. Next ID: D281.
+support floor or acceptance gate has changed. Next ID: D282.
 
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 

@@ -88,15 +88,15 @@ adds static archive/dependency evidence for X1 and G8. All 711 selected files an
 D272 retains production redistribution obligations for dependency source/build
 correspondence and runtime distribution. The
 [implementation continuation](evidence/03.2-windows-resource-preparation.md)
-adds preparation/reconstruction and actual-Windows test orchestration while
-preserving that open scope. Ten local resource methods and 21 static/coverage
-tasks pass. Actual Windows analysis, fifty policy cases and nine applicable
-resource methods pass, with one Unix-only skip. The fifth run reaches
-initialization after all integrity controls and fails with a DLL-loading status
-under D279. Six attempts have independently verified cleanup; the seventh tests the
-explicit current-user staging correction. D274 corrects
-the unnecessary decision stop. No Windows runtime, packaged-app, minimum-version
-or product acceptance pass is inferred. No row status changes.
+now passes complete preparation and reconstruction of all 711 files, four tamper
+controls, compiled trust and Unicode binary/data initialization on actual Windows
+Server 2022 x64. Eleven applicable resource methods, fifty policy cases and native
+analysis pass; one Unix-only method is skipped. The eighth strict task takes
+2 minutes 56.607 seconds, its controller exits zero and all five cloud resource
+types are independently absent. D279/D281 are resolved within this scope, with
+seven failed workflows preserved. D272 remains open. No authenticated-server,
+packaged-app, Windows client/minimum-version or product acceptance pass is inferred.
+No row status changes.
 
 The [engineering standards](../../architecture/STANDARDS.md) are mandatory for every phase. R36-R38 are In progress from the executable 01.1 workspace gates and scoped evidence; subsequent foundation/feature phases extend enforcement and verification before final acceptance.
 

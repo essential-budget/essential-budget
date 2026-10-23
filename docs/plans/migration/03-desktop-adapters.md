@@ -1,8 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `dd43799`.
-Windows preparation is implemented; actual Windows unit/analysis gates pass.
-The full resource scenario remains failed under D279. D272 retains the production redistribution
+Status: In progress on `feature/windows-database-resources` after `195c455`.
+Windows preparation and its full actual Windows scenario pass. D279 and D281
+are resolved within that scope. D272 retains the production redistribution
 evidence gap and does not prevent private implementation/testing.
 The current macOS packaged lifecycle matrix passes, including slow
 initialization through the shared adapter and bounded native admission.
@@ -45,17 +45,16 @@ Preserve consistent errors, cancellation, date/number mapping, and identity cont
 ### 03.2 Reproducible database resources
 
 The [Windows preparation continuation](evidence/03.2-windows-resource-preparation.md)
-implements exact extraction, manifest merging, PE audits, independent byte
-reconstruction and atomic staging using the approved archive. Ten local
-resource tests, fresh 711-file static inspection, macOS resource regressions
-and 21 scoped static/coverage tasks pass. Actual Windows analysis, fifty policy
-cases and nine applicable resource methods pass; one Unix-only method is skipped.
-The fifth run fails at initialization with a DLL-loading status under D279,
-after all preparation/integrity controls pass. Six attempts have independently
-verified cloud cleanup; the seventh tests the explicit current-user staging
-correction. D272 retains unresolved dependency source/build materials and
-the runtime distribution route for production readiness. D274 corrects the
-earlier unnecessary stop; no source-build alternative has been adopted.
+passes the full original Unicode binary/data scenario on Windows Server 2022 x64.
+All 711 prepared files reconstruct independently; archive/overwrite refusal,
+four tamper controls, compiled trust, protected staging and owned cleanup pass.
+Eleven applicable methods, fifty policy cases and native analysis pass. The
+strict task takes 2 minutes 56.607 seconds; the controller exits zero and all
+five cloud resource types are independently absent. D279/D281 are resolved;
+seven failed workflows remain preserved. D272 retains unresolved dependency
+source/build materials and runtime distribution obligations. Client/minimum-version,
+authenticated-server and packaged application proof remain pending. No approved
+acquisition choice or support floor changes.
 
 In progress: [resource integrity evidence](evidence/03.2-resource-integrity.md)
 records complete target-bound policy, bounded filesystem verification, atomic
@@ -66,7 +65,7 @@ adds explicit compiler/package targets, both macOS debug/release resource packag
 and passing Linux ARM/x64 resource execution in glibc 2.34. The corrected notice
 inventory, package controls, focused checks and complete foundation aggregate pass.
 All four final packages also pass after the frontend `0.0.51` refresh. Windows archive path conformance passes;
-production Windows preparation and complete Linux app packages remain pending.
+production Windows redistribution acceptance and complete Linux app packages remain pending.
 The prior full aggregate and final
 scoped permission correction pass; a second clean build reproduces the original
 manifest under umask 0002. Existing feasibility results retain their historical scope.

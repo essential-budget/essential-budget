@@ -1,5 +1,76 @@
 # Resolved defects
 
+## D281: Windows administrative output is decoded as a UTF-8 protocol
+
+Found 2026-10-23 after the seventh resource run passes all ten applicable Windows
+resource methods and reaches initialization, then exits with a generic verification
+error. The original error class is not retained, so that run alone does not
+identify its cause. Separately retained sixth-run initialization output has exit
+zero and contains invalid UTF-8. Replaying those exact bytes through the previous
+runner deterministically raises `UnicodeDecodeError`. This repeats the known
+administrative-output boundary from D034; it is not a UTF-8 database-data failure.
+
+The correction treats initialization output as opaque status bytes while checking
+the exit code and actual cluster version. Text/JSON commands still require UTF-8;
+invalid text now retains raw output, exit status and a structured decoder-failure
+label. Real child-process controls verify opaque success, strict-text rejection
+and nonzero refusal in both modes. Eleven local methods pass; the Windows-only
+ACL method is skipped locally. The eighth replay result is recorded below.
+All five cloud resource types from the seventh failed attempt are independently
+absent. Preserve its generic-error uncertainty instead of assigning an unobserved
+exception class to it.
+
+Resolution verified 2026-10-23: the eighth actual Windows strict task passes
+all eleven applicable resource methods and the complete original Unicode binary/
+data initialization scenario in 2 minutes 56.607 seconds. Strict text rejection,
+opaque status preservation and both nonzero failure modes remain tested. The
+controller exits zero and all five cloud resource types are independently absent.
+The seventh generic failure retains its unobserved exception-class uncertainty.
+See the [complete corrected evidence](../plans/migration/evidence/03.2-windows-resource-preparation.md#complete-corrected-windows-verification).
+
+## D279: Windows resource scenario fails without retaining the child status
+
+Found 2026-10-23 in the fourth authenticated resource run. Windows native analysis,
+fifty policy cases and all eight applicable resource methods pass; one Unix-only
+method is skipped. The subsequent complete resource scenario exits nonzero after
+3 minutes 51 seconds for the whole task. Its final command log is empty, and the
+failure logger does not retain the command identity or exit status. Four separate
+integrity-refusal logs are retained, but no final preparation/initialization
+receipt is produced. The exact failing operation and root cause are unproved.
+
+The controller exits nonzero and all five cloud resource types are independently
+absent. Add fixed phase observations and structured private command failure
+metadata, reproduce, and resolve the actual failure before claiming resource
+completion. Preserve this failed attempt even if a later replay passes.
+
+The fifth diagnostic run narrows the failure to `initdb.exe` returning
+`0xc0000135` (`STATUS_DLL_NOT_FOUND`). Preparation, independent reconstruction,
+all tamper controls, the compiled anchor and fixture ACL setup pass; all six
+observed Windows environment names are present. The specific dependency/access
+failure remains unproved. The fifth run fails and its final independent cleanup
+audit passes. The sixth differential run repeats the original status outside
+strict task filtering. Both path variants report their version; ordinary-path
+initialization and Unicode-path initialization after explicit user permissions
+succeed in separate fresh ASCII data directories. The original failed workflow
+is preserved, and all five cloud resource types are independently absent.
+Resource records show administrator ownership and inherited owner-rights rules;
+the observations do not identify one specific DLL. The production staging
+correction now establishes explicit current-user inheritance before extraction;
+the seventh run passes the actual ACL method and all integrity stages but fails
+at initialization with a generic verification error. D281 records the independent
+administrative-output defect. The complete corrected result is recorded below. See the
+[diagnostic evidence](../plans/migration/evidence/03.2-windows-resource-preparation.md#child-status-diagnostic-continuation).
+
+Resolution verified 2026-10-23: the protected explicit current-user staging
+correction, structured command diagnostics and D281 output correction pass the
+complete original Windows resource scenario. Preparation, independent byte
+reconstruction, four tamper controls, the compiled anchor, Unicode binary/data
+initialization and owned cleanup all pass. Removing the staging effect fails the
+independent real ACL control. The controller exits zero and all five cloud
+resource types are independently absent. Earlier failures remain preserved;
+no particular DLL or unrecorded seventh-run exception is retrospectively inferred.
+Production redistribution remains separately pending under D272.
+
 ## D280: OS-only Windows environment removal can leave cached native defaults
 
 Found 2026-10-23 during review of the uncommitted Windows connection prerequisite.

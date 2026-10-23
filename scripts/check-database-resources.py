@@ -1,6 +1,7 @@
 """Exercise resource publication using owned disposable filesystem fixtures."""
 
 import importlib.util
+import base64
 import json
 import os
 from pathlib import Path
@@ -17,14 +18,63 @@ spec.loader.exec_module(resources)
 
 
 class PublicationTests(unittest.TestCase):
+    def test_status_output_preserves_bytes_while_text_protocols_reject_invalid_utf8(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            command = [sys.executable, "-c", "import sys; sys.stdout.buffer.write(b'\\xffsynthetic')"]
+            with patch.object(resources, "ROOT", root):
+                self.assertEqual(resources.run(command, cwd=root, decode_output=False), b"\xffsynthetic")
+                self.assertFalse((root / ".local").exists())
+                with self.assertRaisesRegex(RuntimeError, "Resource command failed"):
+                    resources.run(command, cwd=root)
+            logs = list((root / ".local").glob("database-resource-command-*.log"))
+            self.assertEqual(len(logs), 1)
+            header, raw = logs[0].read_bytes().split(b"\n", 1)
+            self.assertEqual(json.loads(header), {"program": Path(sys.executable).name,
+                             "returnCode": 0, "returnCodeHex": "0x00000000", "failure": "invalid-utf8-output"})
+            self.assertEqual(raw, b"\xffsynthetic")
+
+    @unittest.skipUnless(os.name == "nt", "Actual Windows staging permission control")
+    def test_windows_staging_has_protected_explicit_user_permissions_inherited_by_resources(self):
+        with tempfile.TemporaryDirectory(prefix="essential-budget-staging-acl-") as temporary:
+            root = Path(temporary)
+            resources.secure_windows_staging(root)
+            child = root / "presupuesto espa\u00f1ol"
+            child.mkdir()
+            (child / "dato.txt").write_text("synthetic")
+            script = r"""
+$ErrorActionPreference = 'Stop'
+$paths = [Console]::In.ReadToEnd() | ConvertFrom-Json
+$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+for ($index = 0; $index -lt $paths.Count; $index++) {
+    $acl = Get-Acl -LiteralPath $paths[$index]
+    $rules = @($acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]))
+    if ($index -eq 0 -and (-not $acl.AreAccessRulesProtected -or $acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $sid)) {
+        throw 'Staging owner or protection differs'
+    }
+    if (@($rules | Where-Object { $_.AccessControlType -ne 'Allow' -or $_.IdentityReference.Value -notin @($sid, 'S-1-5-18', 'S-1-5-32-544') }).Count) {
+        throw 'Unexpected resource permission'
+    }
+    $user = @($rules | Where-Object { $_.IdentityReference.Value -eq $sid -and $_.FileSystemRights -eq 'FullControl' -and $_.IsInherited -eq ($index -ne 0) })
+    if ($user.Count -ne 1) { throw 'Explicit user permission was not inherited' }
+}
+Write-Output 'protected-user-staging'
+"""
+            encoded = base64.b64encode(script.encode("utf-16le")).decode("ascii")
+            paths = [str(root), str(child), str(child / "dato.txt")]
+            output = resources.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+                                   input_bytes=json.dumps(paths).encode("ascii"), timeout=30)
+            self.assertEqual(output.strip(), "protected-user-staging")
+
     def test_failed_commands_retain_status_even_without_output(self):
-        for status, output in [(23, ""), (24, "synthetic diagnostic")]:
-            with self.subTest(status=status), tempfile.TemporaryDirectory() as temporary:
+        for status, output, decode in [(23, "", True), (24, "synthetic diagnostic", True),
+                                       (23, "", False), (24, "synthetic diagnostic", False)]:
+            with self.subTest(status=status, decode=decode), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary)
                 code = f"import sys; sys.stdout.write({output!r}); raise SystemExit({status})"
                 with patch.object(resources, "ROOT", root):
                     with self.assertRaisesRegex(RuntimeError, "Resource command failed") as failure:
-                        resources.run([sys.executable, "-c", code], cwd=root)
+                        resources.run([sys.executable, "-c", code], cwd=root, decode_output=decode)
                 self.assertNotIn(str(root), str(failure.exception))
                 logs = list((root / ".local").glob("database-resource-command-*.log"))
                 self.assertEqual(len(logs), 1)

@@ -1,6 +1,7 @@
 """Prepare verified desktop PostgreSQL resources; never access user database storage."""
 
 import argparse
+import base64
 import ctypes
 from contextlib import contextmanager
 import hashlib
@@ -32,21 +33,29 @@ def preparation_permissions():
         os.umask(previous)
 
 
-def run(arguments, *, cwd=ROOT, env=None, failure_message=None, timeout=1800):
-    result = subprocess.run(arguments, cwd=cwd, env=env, capture_output=True, timeout=timeout)
-    if result.returncode:
-        # Build diagnostics can contain private paths. Callers retain them only in
-        # their ignored local log, and normal command output remains portable.
-        directory = ROOT / ".local"
-        directory.mkdir(exist_ok=True)
-        with tempfile.NamedTemporaryFile(prefix="database-resource-command-", suffix=".log", dir=directory, delete=False) as log:
-            metadata = {"program": Path(arguments[0]).name, "returnCode": result.returncode,
-                        "returnCodeHex": f"0x{result.returncode & 0xffffffff:08x}"}
-            log.write(json.dumps(metadata, separators=(",", ":")).encode("ascii") + b"\n")
-            log.write(result.stdout + result.stderr)
-            name = Path(log.name).name
-        raise RuntimeError(failure_message or "Resource command failed; inspect .local/" + name)
-    return result.stdout.decode("utf-8")
+def run(arguments, *, cwd=ROOT, env=None, failure_message=None, timeout=1800, input_bytes=None, decode_output=True):
+    result = subprocess.run(arguments, cwd=cwd, env=env, input=input_bytes, capture_output=True, timeout=timeout)
+    failure = None
+    if not result.returncode:
+        if not decode_output:
+            return result.stdout
+        try:
+            return result.stdout.decode("utf-8")
+        except UnicodeDecodeError:
+            failure = "invalid-utf8-output"
+    # Build diagnostics can contain private paths. Callers retain them only in
+    # their ignored local log, and normal command output remains portable.
+    directory = ROOT / ".local"
+    directory.mkdir(exist_ok=True)
+    with tempfile.NamedTemporaryFile(prefix="database-resource-command-", suffix=".log", dir=directory, delete=False) as log:
+        metadata = {"program": Path(arguments[0]).name, "returnCode": result.returncode,
+                    "returnCodeHex": f"0x{result.returncode & 0xffffffff:08x}"}
+        if failure is not None:
+            metadata["failure"] = failure
+        log.write(json.dumps(metadata, separators=(",", ":")).encode("ascii") + b"\n")
+        log.write(result.stdout + result.stderr)
+        name = Path(log.name).name
+    raise RuntimeError(failure_message or "Resource command failed; inspect .local/" + name)
 
 
 def resource_tool():
@@ -311,6 +320,34 @@ def prepare_windows(archive, work, stage, plan, manifest_tool):
                 raise RuntimeError("Windows executable lacks its UTF-8 process setting")
 
 
+def secure_windows_staging(directory):
+    # Python's owner-rights ACE may refer to Administrators on an elevated
+    # builder. PostgreSQL's restricted child must inherit an explicit user ACE.
+    # Only the freshly created, private staging directory reaches this effect.
+    script = r"""
+$ErrorActionPreference = 'Stop'
+$p = [Console]::In.ReadToEnd() | ConvertFrom-Json
+$item = Get-Item -LiteralPath $p -Force
+if (-not $item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    throw 'Invalid resource staging directory'
+}
+$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+$acl = New-Object Security.AccessControl.DirectorySecurity
+$acl.SetOwner($sid)
+$acl.SetAccessRuleProtection($true, $false)
+foreach ($id in @($sid.Value, 'S-1-5-18', 'S-1-5-32-544')) {
+    $identity = New-Object Security.Principal.SecurityIdentifier($id)
+    $rule = New-Object Security.AccessControl.FileSystemAccessRule($identity, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow')
+    $acl.AddAccessRule($rule)
+}
+Set-Acl -LiteralPath $p -AclObject $acl
+"""
+    encoded = base64.b64encode(script.encode("utf-16le")).decode("ascii")
+    run(["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+        input_bytes=json.dumps(str(directory)).encode("ascii"), timeout=30,
+        failure_message="Windows resource staging permissions unavailable")
+
+
 def prepare(args):
     tool = resource_tool()
     plan = json.loads(run([str(tool), "plan", args.target]))
@@ -349,6 +386,8 @@ def prepare(args):
             raise RuntimeError("Resource destination exists; overwrite refused")
         with tempfile.TemporaryDirectory(prefix=".postgres-prepare-", dir=destination.parent) as temporary:
             work = Path(temporary)
+            if plan["platform"] == "windows":
+                secure_windows_staging(work)
             archive = args.archive or work / "source.tar.bz2"
             if args.archive is None:
                 run(["curl", "--fail", "--silent", "--show-error", "--location", "--proto", "=https",

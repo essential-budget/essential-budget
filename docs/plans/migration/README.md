@@ -7,15 +7,16 @@ This is the execution entry point for Essential Budget. The [product contract](p
 The [engineering standards](../../architecture/STANDARDS.md) apply to every slice and phase. Read them before implementation or review. Phase 01 establishes the engineering inventory and proves the local/CI quality gates; every later phase maintains their evidence. Writing the standards does not satisfy R36-R38.
 
 The [Windows preparation continuation](evidence/03.2-windows-resource-preparation.md)
-implements the approved archive's extraction, manifest merge, dependency audit,
-independent reconstruction and atomic staging. Scoped local checks and actual Windows unit/analysis gates pass. The full
-scenario remains failed under D279; the fifth diagnostic run identifies a DLL
-loading status at initialization after preparation and integrity controls pass.
-Six failed resource attempts and independent cleanup audits are preserved. The
-seventh run tests explicit current-user staging permissions. D272 retains
-production redistribution obligations without blocking internal work. D274
-corrects the earlier unnecessary acquisition-route decision stop. No acquisition
-choice or support floor has changed.
+passes its complete actual Windows Server 2022 x64 scenario: 711-file preparation
+and independent reconstruction, four tamper controls, compiled trust, Unicode
+binary/data initialization and owned cleanup. Eleven applicable resource methods,
+fifty policy cases and native analysis pass. The eighth strict task takes
+2 minutes 56.607 seconds; its controller exits zero and all five cloud resource
+types are independently absent. D279/D281 are resolved while seven earlier failed
+workflows remain preserved. D272 retains production redistribution obligations
+without blocking internal work. Client/minimum-version, authenticated-server and
+packaged application gates remain pending. No acquisition choice or support floor
+has changed.
 
 The [Windows connection-environment prerequisite](evidence/03.3-windows-environment-isolation.md)
 passes all six actual Windows process methods, including the independent native
