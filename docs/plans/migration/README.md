@@ -9,11 +9,20 @@ The [engineering standards](../../architecture/STANDARDS.md) apply to every slic
 The [Windows preparation continuation](evidence/03.2-windows-resource-preparation.md)
 implements the approved archive's extraction, manifest merge, dependency audit,
 independent reconstruction and atomic staging. Scoped local checks and actual Windows unit/analysis gates pass. The full
-scenario remains failed under D279; four attempts and independent cleanup
-audits are preserved. D272 retains
+scenario remains failed under D279; the fifth diagnostic run identifies a DLL
+loading status at initialization after preparation and integrity controls pass.
+Six failed resource attempts and independent cleanup audits are preserved. The
+seventh run tests explicit current-user staging permissions. D272 retains
 production redistribution obligations without blocking internal work. D274
 corrects the earlier unnecessary acquisition-route decision stop. No acquisition
 choice or support floor has changed.
+
+The [Windows connection-environment prerequisite](evidence/03.3-windows-environment-isolation.md)
+passes all six actual Windows process methods, including the independent native
+runtime negative control. Both compiler targets, the local native/static gates
+and both focused Linux runs pass. D280 is resolved and cloud/container cleanup
+is independently verified. Authenticated Windows connections, application entry
+and full supervisor composition remain pending; no acceptance row advances.
 
 The [Windows metadata continuation](evidence/03.3-windows-initialization-state.md)
 reuses shared initialization policy with protected file creation, interrupted

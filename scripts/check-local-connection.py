@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class LocalEnvironmentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if os.name != "posix":
-            raise RuntimeError("Windows local connection isolation remains unavailable")
+        if os.name not in ("posix", "nt"):
+            raise RuntimeError("Native local connection isolation is unsupported")
         build = subprocess.run([
             "cargo", "build", "--manifest-path", str(ROOT / "apps/desktop/src-tauri/Cargo.toml"),
             "--locked", "--offline", "--no-default-features", "--features", "runtime-probe",
@@ -52,32 +52,60 @@ class LocalEnvironmentTests(unittest.TestCase):
             "unrelatedSetting": "preserved",
         })
 
-    def test_replacement_discards_hostile_connection_defaults_without_printing_their_values(self):
+    def test_startup_discards_hostile_connection_defaults_without_printing_their_values(self):
         environment = self.clean_environment()
         environment.update({
             "PGHOST": "127.0.0.1", "PGHOSTADDR": "127.0.0.1", "PGPORT": "1",
             "PGSERVICE": "synthetic-service", "PGSERVICEFILE": "synthetic-service-file",
             "PGSYSCONFDIR": "synthetic-directory", "PGREQUIREAUTH": "none",
             "PGPASSWORD": "synthetic-secret-never-print", "pgoptions": "synthetic-options",
-            "pGFutureOption": "synthetic-future-setting", "EB_SYNTHETIC_SETTING": "preserved",
+            "pGFutureOption": "synthetic-future-setting", "PG\u6570\u636e": "synthetic-unicode-setting",
+            "EB_SYNTHETIC_SETTING": "preserved",
         })
         pid, code, output, error = self.observe(environment)
         self.assertEqual(code, 0)
         self.assertEqual(error, b"")
-        self.assertEqual(json.loads(output), {
-            "isolated": True, "pid": pid, "argument": "Synthetic argument ñ 数据",
+        observed = json.loads(output)
+        if os.name == "nt":
+            self.assertNotEqual(observed["pid"], pid)
+        else:
+            self.assertEqual(observed["pid"], pid)
+        self.assertEqual(observed, {
+            "isolated": True, "pid": observed["pid"], "argument": "Synthetic argument ñ 数据",
             "unrelatedSetting": "preserved",
         })
         self.assertNotIn(b"synthetic-secret", output + error)
 
     def test_non_utf8_environment_names_cannot_bypass_isolation_or_break_enumeration(self):
-        environment = {os.fsencode(key): os.fsencode(value) for key, value in self.clean_environment().items()}
-        environment[b"PG\xff"] = b"synthetic-secret-never-print"
+        if os.name == "nt":
+            # Windows permits unpaired UTF-16 units in environment names. Rust
+            # must classify the ASCII prefix without requiring Unicode decoding.
+            environment = self.clean_environment()
+            environment["PG\udcff"] = "synthetic-secret-never-print"
+        else:
+            environment = {os.fsencode(key): os.fsencode(value) for key, value in self.clean_environment().items()}
+            environment[b"PG\xff"] = b"synthetic-secret-never-print"
         pid, code, output, error = self.observe(environment)
         self.assertEqual(code, 0)
         self.assertEqual(error, b"")
-        self.assertEqual(json.loads(output)["pid"], pid)
+        if os.name == "nt":
+            self.assertNotEqual(json.loads(output)["pid"], pid)
+        else:
+            self.assertEqual(json.loads(output)["pid"], pid)
         self.assertTrue(json.loads(output)["isolated"])
+
+    def test_filtered_startup_preserves_nonzero_exit_status_without_diagnostics(self):
+        environment = self.clean_environment()
+        environment["PGPASSWORD"] = "synthetic-secret-never-print"
+        _, code, output, error = self.observe(environment, "exit-status")
+        self.assertEqual((code, output, error), (23, b"", b""))
+
+    @unittest.skipUnless(os.name == "nt", "Windows native-runtime environment control")
+    def test_os_only_removal_is_rejected_by_the_independent_native_runtime_view(self):
+        environment = self.clean_environment()
+        environment["PGHOSTADDR"] = "synthetic-secret-never-print"
+        _, code, output, error = self.observe(environment, "os-only-environment")
+        self.assertEqual((code, output, error), (1, b"", b"Invalid native runtime environment\n"))
 
     def test_connection_verification_refuses_settings_reintroduced_after_startup(self):
         _, code, output, error = self.observe(self.clean_environment(), "reintroduced-environment")

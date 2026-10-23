@@ -1,19 +1,5 @@
 # Open defects
 
-## D280: OS-only Windows environment removal can leave cached native defaults
-
-Found 2026-10-23 during review of the uncommitted Windows connection prerequisite.
-The first draft removed inherited PostgreSQL names from the OS environment in
-place. Microsoft documents separate native C-runtime environment tables initialized
-at startup; checking only the OS view cannot prove that every native dependency
-has discarded inherited defaults. No product connection consumer used this draft.
-
-The replacement starts a clean image before application resources exist, relays
-its exit status, and keeps the existing Unix replacement behavior. A native fixture
-initializes the C-runtime environment before entry and verifies it again afterward.
-Actual Windows execution and a negative control remain pending before closure.
-See the [native environment documentation](https://learn.microsoft.com/en-us/cpp/c-runtime-library/environ-wenviron?view=msvc-170).
-
 ## D279: Windows resource scenario fails without retaining the child status
 
 Found 2026-10-23 in the fourth authenticated resource run. Windows native analysis,
@@ -34,7 +20,15 @@ The fifth diagnostic run narrows the failure to `initdb.exe` returning
 all tamper controls, the compiled anchor and fixture ACL setup pass; all six
 observed Windows environment names are present. The specific dependency/access
 failure remains unproved. The fifth run fails and its final independent cleanup
-audit passes. A sixth differential run is active. See the
+audit passes. The sixth differential run repeats the original status outside
+strict task filtering. Both path variants report their version; ordinary-path
+initialization and Unicode-path initialization after explicit user permissions
+succeed in separate fresh ASCII data directories. The original failed workflow
+is preserved, and all five cloud resource types are independently absent.
+Resource records show administrator ownership and inherited owner-rights rules;
+the observations do not identify one specific DLL. The production staging
+correction now establishes explicit current-user inheritance before extraction;
+its full Unicode-path strict-task proof is pending in the seventh run. See the
 [diagnostic evidence](../plans/migration/evidence/03.2-windows-resource-preparation.md#child-status-diagnostic-continuation).
 
 ## D272: Windows production dependencies lack verified redistribution inputs

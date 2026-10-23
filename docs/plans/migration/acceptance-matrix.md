@@ -89,10 +89,12 @@ D272 retains production redistribution obligations for dependency source/build
 correspondence and runtime distribution. The
 [implementation continuation](evidence/03.2-windows-resource-preparation.md)
 adds preparation/reconstruction and actual-Windows test orchestration while
-preserving that open scope. Nine local resource methods and 21 static/coverage
-tasks pass. Actual Windows analysis, fifty policy cases and eight applicable
-resource methods pass, with one Unix-only skip. The full scenario fails under
-D279; all four attempts have independently verified cleanup. D274 corrects
+preserving that open scope. Ten local resource methods and 21 static/coverage
+tasks pass. Actual Windows analysis, fifty policy cases and nine applicable
+resource methods pass, with one Unix-only skip. The fifth run reaches
+initialization after all integrity controls and fails with a DLL-loading status
+under D279. Six attempts have independently verified cleanup; the seventh tests the
+explicit current-user staging correction. D274 corrects
 the unnecessary decision stop. No Windows runtime, packaged-app, minimum-version
 or product acceptance pass is inferred. No row status changes.
 
@@ -105,6 +107,13 @@ For each L1-L48 decision, the phase that owns its implementation must record whe
 Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Android regression passes all six cases. The same signed readback package passes archive download, generation/save-prompt cancellation, physical storage refusal, staging cleanup, release and retry on both iPhone and iPad. Both saved 1,000,244,893-byte Apple archives independently pass cloud SHA-256, ZIP CRC and age-header verification. All device reservations are terminal, all verifier/Android host resources and Apple buckets are independently absent. D092 is resolved; D090 retains the unexplained earlier pressure variation without converting failed attempts into passes. No mid-copy Apple cancellation, current-iPadOS release coverage or physical low-memory termination is claimed. See the [00.4 evidence](evidence/00.4-recovery-progress.md).
 
 ## Current evidence
+
+The [Windows connection-environment prerequisite](evidence/03.3-windows-environment-isolation.md)
+passes all six actual Windows process methods, including the independent native
+runtime negative control. Both compiler targets, the local native/static gates
+and both focused Linux runs pass. D280 is resolved and cloud/container cleanup
+is independently verified. Authenticated Windows connections, application entry
+and full supervisor composition remain pending; no acceptance row advances.
 
 The [Windows metadata prerequisite](evidence/03.3-windows-initialization-state.md)
 adds scoped X1/G8/R37/R38 evidence. Actual Windows Server 2022 x64 passes eleven

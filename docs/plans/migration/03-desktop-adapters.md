@@ -1,6 +1,6 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `e5c4402`.
+Status: In progress on `feature/windows-database-resources` after `dd43799`.
 Windows preparation is implemented; actual Windows unit/analysis gates pass.
 The full resource scenario remains failed under D279. D272 retains the production redistribution
 evidence gap and does not prevent private implementation/testing.
@@ -46,11 +46,14 @@ Preserve consistent errors, cancellation, date/number mapping, and identity cont
 
 The [Windows preparation continuation](evidence/03.2-windows-resource-preparation.md)
 implements exact extraction, manifest merging, PE audits, independent byte
-reconstruction and atomic staging using the approved archive. Nine local
+reconstruction and atomic staging using the approved archive. Ten local
 resource tests, fresh 711-file static inspection, macOS resource regressions
-and 21 scoped static/coverage tasks pass. Actual Windows analysis, fifty policy cases and eight applicable
-resource methods pass; one Unix-only method is skipped. The full scenario fails
-under D279. All four attempts have independently verified cloud cleanup. D272 retains unresolved dependency source/build materials and
+and 21 scoped static/coverage tasks pass. Actual Windows analysis, fifty policy
+cases and nine applicable resource methods pass; one Unix-only method is skipped.
+The fifth run fails at initialization with a DLL-loading status under D279,
+after all preparation/integrity controls pass. Six attempts have independently
+verified cloud cleanup; the seventh tests the explicit current-user staging
+correction. D272 retains unresolved dependency source/build materials and
 the runtime distribution route for production readiness. D274 corrects the
 earlier unnecessary stop; no source-build alternative has been adopted.
 
@@ -75,6 +78,13 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [Windows connection-environment prerequisite](evidence/03.3-windows-environment-isolation.md)
+passes all six actual Windows process methods, including the independent native
+runtime negative control. Both compiler targets, the local native/static gates
+and both focused Linux runs pass. D280 is resolved and cloud/container cleanup
+is independently verified. Authenticated Windows connections, application entry
+and full supervisor composition remain pending; no acceptance row advances.
 
 The [Windows metadata continuation](evidence/03.3-windows-initialization-state.md)
 adds protected setup records, exact interrupted-write recovery and write-through

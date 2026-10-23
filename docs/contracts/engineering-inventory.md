@@ -1120,3 +1120,15 @@ local native/static checks, all twelve pure native four-metric gates and both
 focused Linux regressions pass. This adds one test owner and changes no pure
 policy or dependency. See the [metadata evidence](../plans/migration/evidence/03.3-windows-initialization-state.md)
 for source identity, cleanup and remaining platform/package requirements.
+
+## Phase 03.3 Windows connection environment, 2026-10-23
+
+`local_environment.rs` reuses the existing environment-name policy on Windows.
+Its entry-only effect starts a clean image when PostgreSQL defaults are inherited,
+then relays the child's status; Unix keeps process replacement. The runtime-only
+connection probe and existing Python process fixture check both OS and native
+C-runtime environment views. Six actual Windows methods, both compiler targets,
+the local native/static graph and both focused Linux runs pass. No pure policy,
+dependency or source owner is added. See the [environment evidence](../plans/migration/evidence/03.3-windows-environment-isolation.md)
+for the negative control, source identity, cleanup and pending application/
+connection/supervisor consumers.

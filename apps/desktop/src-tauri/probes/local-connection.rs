@@ -1,10 +1,18 @@
 //! Isolated native local-connection fixture; never exposes an application IPC.
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 fn run(
     environment: essential_budget_desktop::local_environment::LocalEnvironment,
 ) -> Result<(), &'static str> {
     use std::io::Write;
     let arguments: Vec<_> = std::env::args().skip(1).collect();
+    #[cfg(windows)]
+    if !crt_environment_is_clean() {
+        return Err("Invalid native runtime environment");
+    }
+    if arguments.first().map(String::as_str) == Some("exit-status") {
+        std::process::exit(23);
+    }
+    #[cfg(unix)]
     if arguments.first().map(String::as_str) == Some("connect") {
         return connection_fixture(&environment, &arguments);
     }
@@ -120,11 +128,41 @@ fn connection_fixture(
         .map_err(|_| "Fixture output unavailable")
 }
 
+#[cfg(windows)]
+fn crt_environment_is_clean() -> bool {
+    #[cfg_attr(target_env = "msvc", link(name = "ucrt"))]
+    #[cfg_attr(target_env = "gnu", link(name = "msvcrt"))]
+    unsafe extern "C" {
+        fn getenv(name: *const std::ffi::c_char) -> *mut std::ffi::c_char;
+    }
+    [c"PGHOSTADDR", c"PGPASSWORD", c"PGSERVICEFILE"]
+        .iter()
+        // SAFETY: fixed NUL-terminated names, single-threaded fixture. Only the
+        // nullness is inspected; stored values are never copied or disclosed.
+        .all(|name| unsafe { getenv(name.as_ptr()).is_null() })
+}
+
 fn main() {
-    #[cfg(unix)]
+    #[cfg(windows)]
+    let _initial = crt_environment_is_clean();
+    #[cfg(windows)]
+    if std::env::args().nth(1).as_deref() == Some("os-only-environment") {
+        // Negative control: demonstrate why changing only the OS environment
+        // cannot satisfy the independent native-runtime assertion in run().
+        let names: Vec<_> = std::env::vars_os()
+            .filter_map(|(name, _)| {
+                essential_budget_native::postgres_environment_name(name.as_encoded_bytes())
+                    .then_some(name)
+            })
+            .collect();
+        for name in names {
+            std::env::remove_var(name);
+        }
+    }
+    #[cfg(any(unix, windows))]
     let result = essential_budget_desktop::local_environment::LocalEnvironment::at_process_entry()
         .and_then(run);
-    #[cfg(not(unix))]
+    #[cfg(not(any(unix, windows)))]
     let result: Result<(), &'static str> = Err("Local connection fixture unavailable");
     if let Err(message) = result {
         eprintln!("{message}");

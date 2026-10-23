@@ -1,5 +1,24 @@
 # Resolved defects
 
+## D280: OS-only Windows environment removal can leave cached native defaults
+
+Found 2026-10-23 during review of the uncommitted Windows connection prerequisite.
+The first draft removed inherited PostgreSQL names from the OS environment in
+place. Microsoft documents separate native C-runtime environment tables initialized
+at startup; checking only the OS view cannot prove that every native dependency
+has discarded inherited defaults. No product connection consumer used this draft.
+
+The replacement starts a clean image before application resources exist, relays
+its exit status, and keeps the existing Unix replacement behavior. A native fixture
+initializes the C-runtime environment before entry and verifies it again afterward.
+Resolution verified 2026-10-23: all six actual Windows process methods pass,
+including rejection of OS-only removal by the independent native-runtime view.
+The strict uncached task passes in 7.481 seconds. Both Windows compiler targets,
+the final local native graph, and both focused Linux runs pass. All owned cloud
+resources and containers are independently absent. The accompanying resource
+experiment fails separately under D279; that workflow is not counted as a pass.
+See the [native environment documentation](https://learn.microsoft.com/en-us/cpp/c-runtime-library/environ-wenviron?view=msvc-170).
+
 ## D278: Windows ZIP validation observes normalized names instead of archive names
 
 Found 2026-10-23 in the third authenticated Windows resource run. Native analysis

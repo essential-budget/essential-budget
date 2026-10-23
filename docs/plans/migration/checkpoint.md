@@ -6,21 +6,34 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
-**03.2 diagnostic continuation, in progress:** the fifth Windows resource run
-fails specifically at `initdb.exe` with `0xc0000135` (`STATUS_DLL_NOT_FOUND`). All
-preparation/reconstruction/tamper/compiled-anchor/ACL phases pass first. Nine
-applicable Windows resource methods and fifty policy cases pass. The fifth
-controller exits one and final independent queries confirm all five resource
-types absent. The DLL resolution/access cause remains open as D279.
+**03.3 Windows connection environment, 2026-10-23:** verified after `dd43799`.
+All six actual Windows process methods pass, including the independent C-runtime
+negative control; D280 is resolved. Both compiler targets, all 21 static tasks,
+the final five-task native graph and both focused Linux runs pass. All owned
+cloud resources, containers and socket namespaces from this proof are
+independently absent. The accompanying resource experiment fails separately;
+its failure is preserved. Full source digest for 587 inputs outside `docs/`:
+`11a37726bd105397babe29203c88a49d0ba2e24793cf96bcf0955658f9719689`.
+See the [environment evidence](evidence/03.3-windows-environment-isolation.md).
 
-The sixth run is active at the private pointer
-`.local/windows-resources-20261023/complete-run-pointer.json`. Its private
-harness compares Unicode/ordinary executable paths and explicit current-user
-file permissions, preserves the original failure, and runs the separate Windows
-environment prerequisite. Do not claim those pending outcomes. Require guarded
-cleanup and an independent absence audit. New environment code remains a separate
-uncommitted increment; D280 tracks its native C-runtime cache boundary. Next
-ID: D281. See the [resource evidence](evidence/03.2-windows-resource-preparation.md#child-status-diagnostic-continuation).
+**03.2 resource correction is active:** the fifth and sixth runs fail at
+`initdb.exe` with `0xc0000135`. Preparation and all integrity controls pass.
+The sixth diagnostic variants initialize successfully after explicit user
+permissions are granted, but use separate ASCII data paths and preserve the
+original failure. Resource ACLs show administrator ownership/owner-rights rules;
+no single DLL is identified. Six failed resource workflows retain independently
+verified cleanup. D279 remains open.
+
+The seventh run at `.local/windows-resources-20261023/staging-run-pointer.json`
+tests protected current-user staging before extraction, an independent ACL
+method, the unchanged strict resource task with Unicode binary/data paths and
+an omitted-permission negative control. Its result and cleanup remain pending.
+Two resource script changes are a separate uncommitted increment. Require the
+complete task and independent absence audit before acceptance. Private prior
+pointers use `diagnostic-` and `complete-`; no account/project values belong in
+tracked material. Next ID: D281. Continue authenticated Windows connections,
+credentials and supervisor composition after this prerequisite, then 03.4 and
+03.5. No push, publication or financial-entry change is authorized.
 
 **03.3 Windows initialization metadata, 2026-10-23:** verified on
 `feature/windows-database-resources` after `e5c4402`. The shared state policy now
