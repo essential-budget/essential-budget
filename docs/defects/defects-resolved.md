@@ -1,5 +1,16 @@
 # Resolved defects
 
+## D273: resource-review draft overstates archive-wide runtime absence
+
+Found and resolved 2026-10-23 before committing the Windows resource preflight.
+The draft says that both imported Visual C++ runtime DLLs are absent from the
+entire archive. The initial import audit establishes their absence from the
+production selection only. A separate complete archive-name readback finds
+`vcruntime140.dll` in the excluded pgAdmin Python subtree, while `msvcp140.dll`
+and a redistributable installer are absent. The evidence and D272 now state the
+precise scope. The unrelated runtime copy does not complete the dependency or
+redistribution gate. No source, resource selection or production behavior changes.
+
 ## D271: Windows permission-denial fixture does not establish effective refusal
 
 Found 2026-10-22 in the corrected-policy Windows replay. All fifty native policy

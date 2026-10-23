@@ -1,7 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `fix/local-bootstrap-wait`, following packaged checkpoint
-`f3b59b3`. The current macOS packaged lifecycle matrix passes, including slow
+Status: In progress on `feature/windows-database-resources` after `7386e76`.
+Windows production preparation has a supply-chain decision blocker (D272).
+The current macOS packaged lifecycle matrix passes, including slow
 initialization through the shared adapter and bounded native admission.
 Slice 03.2 resource integrity and macOS packaging are implemented;
 D157 remains a separate preproduction image blocker. No complete
@@ -40,6 +41,15 @@ Define typed capabilities for data, subscriptions, jobs, files, secrets, schedul
 Preserve consistent errors, cancellation, date/number mapping, and identity context. Feature code imports the interface only. Include instance/user identity in every operation context.
 
 ### 03.2 Reproducible database resources
+
+The [Windows production preflight](evidence/03.2-windows-resource-preflight.md)
+passes fresh archive inventory and static inspection of all 51 x64 native files.
+Matching dependency source/build materials and the Visual C++ runtime
+distribution route remain unresolved (D272). Developer direction is pending
+between a minimal verified source build and retaining the EDB binary route
+pending those materials. No production Windows preparation or runtime gate
+passes from this static audit. Complete this prerequisite before Windows
+supervisor composition.
 
 In progress: [resource integrity evidence](evidence/03.2-resource-integrity.md)
 records complete target-bound policy, bounded filesystem verification, atomic

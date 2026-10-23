@@ -6,6 +6,36 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.2 Windows production resource preflight, 2026-10-23:** investigated on
+`feature/windows-database-resources` after `7386e76`. Fresh inspection of the
+pinned archive passes all 711 production-selected paths and 51 x64 native
+files. The existing four resource publication/privacy tests pass. No Windows
+runtime or production preparation is claimed. See the
+[preflight evidence and concrete route proposal](evidence/03.2-windows-resource-preflight.md).
+
+The production prerequisite is blocked on D272: matching source/build materials
+for bundled dependencies and a verified Visual C++ runtime distribution route
+are not established. Current vendor catalog labels still differ from measured
+libiconv 1.15/gettext 0.19.8 versions. Do not substitute stock source archives,
+drop required DLLs or treat installed build-host runtimes as distribution proof.
+The developer has been asked whether to use verified official source builds for
+Windows or retain the EDB route pending matching materials. The proposed source
+route preserves PostgreSQL 17.11, Windows x64, the approved minimum version,
+required tools and all existing verification/recovery gates. It remains a
+proposal until that decision arrives.
+
+No runtime source or dependency changes. Frontend `0.0.66` and the previous
+source receipt are unchanged. Private inspection receipts are under
+`.local/windows-resources-20261023/`; no cloud resource or controller was created.
+Final review corrects the draft's archive-wide runtime claim (D273): one DLL
+exists only under excluded pgAdmin assets; the production selection lacks both.
+Next defect ID: D274. Resume the selected production preparation route, prove
+actual Windows execution, then continue Windows 03.3 supervisor composition,
+03.4 secrets/UX and 03.5 durability. No product acceptance row advances. Local
+commits remain authorized; no push or publication is authorized.
+
+## Prior Windows storage checkpoint
+
 **03.3 Windows storage prerequisite, 2026-10-23:** actual Windows Server 2022 x64
 execution now passes on `fix/local-bootstrap-wait`, continuing after `81b5aa7`.
 The boundary recognizes the OS TrustedInstaller SID on ancestors only and retains

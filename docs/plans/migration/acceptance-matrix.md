@@ -82,6 +82,13 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [03.2 Windows production resource preflight](evidence/03.2-windows-resource-preflight.md)
+adds static archive/dependency evidence for X1 and G8. All 711 selected files and
+51 x64 binaries are inspected; four existing publication/privacy tests pass.
+D272 blocks production preparation on dependency source/build correspondence
+and runtime redistribution evidence. No Windows runtime, packaged-app,
+minimum-version or product acceptance pass is inferred. No row status changes.
+
 The [engineering standards](../../architecture/STANDARDS.md) are mandatory for every phase. R36-R38 are In progress from the executable 01.1 workspace gates and scoped evidence; subsequent foundation/feature phases extend enforcement and verification before final acceptance.
 
 Each completed row links actual test/measurement evidence, identifies the applicable platform and versions, and states any unsupported cases. Device gaps and paid-service checks remain pending until run or explicitly excluded by a developer decision. Do not claim current service limits from old research without rechecking them.

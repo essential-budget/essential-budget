@@ -1,5 +1,23 @@
 # Open defects
 
+## D272: Windows production dependencies lack verified redistribution inputs
+
+Found 2026-10-23 while resuming 03.2 production resource preparation. The pinned
+Windows archive has libiconv 1.15 and gettext 0.19.8 version resources, while the
+vendor source catalog lists older versions. Exact corresponding source, patches
+and build instructions are not established for the selected DLLs, including
+the precise source/license mapping of `libwinpthread-1.dll`. Static import
+inspection also confirms required Visual C++ runtime DLLs outside the selected
+payload; the production installation/distribution route remains unverified.
+
+This formalizes the unresolved supply-chain finding from the earlier 03.2
+evidence. Preserving notices, observing successful feasibility execution or
+using a build host with runtimes installed cannot close it. See the
+[fresh measurements and proposed source-build route](../plans/migration/evidence/03.2-windows-resource-preflight.md).
+Production Windows preparation and dependent supervisor composition remain
+pending. Developer direction on the acquisition route is requested; no locked
+choice, source pin, support floor or gate has been changed. Next ID: D274.
+
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 
 Found 2026-10-21 in the expanded packaged matrix. The x64 debug run passes
@@ -253,7 +271,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D259.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D274.
 
 ## D051: one hosted ownership observation failed without a classified reason
 
