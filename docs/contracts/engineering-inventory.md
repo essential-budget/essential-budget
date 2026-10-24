@@ -1276,3 +1276,17 @@ a fresh authenticated account because the remote network logon has no credential
 set. Source and failed evidence remain preserved. Production resource staging,
 installation selection and existing-data migration are separate obligations. See
 the [fallback storage evidence](../plans/migration/evidence/03.3-windows-fallback-storage.md).
+
+## Phase 03.3 Windows resource-preparation policy continuation
+
+The native policy owner now classifies `windows_resource_layout.rs` and
+`windows_resource_stage.rs` as pure, with separate unit-test files. The layout
+shares the existing resource digest validator and validates every complete pinned
+Windows resource path. The staging record binds a canonical resource intent to
+an immutable native directory identity with one bounded canonical encoding.
+Eight new cases pass; nineteen pure Rust files reach all four 100% metrics.
+The all-source harness retains its unimported-source and rejection controls.
+D312 records and resolves direct-module import integration. Both Windows compiler
+targets and local native/static graphs pass. Native copying, publication, recovery
+and initialization consumption remain pending. See the
+[resource-preparation evidence](../plans/migration/evidence/03.3-windows-resource-preparation.md).

@@ -4,6 +4,38 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Active production resource preparation
+
+The pure resource-preparation policy boundary after `8212e35` is verified on
+`feature/windows-database-resources`. Finish its local documentation review and
+commit, then continue native resource effects without stopping at that milestone.
+No VM or controller remains active. No push or publication.
+
+Integrated `windows_resource_layout.rs` and `windows_resource_stage.rs` have eight
+new cases; all 78 native policy cases and nineteen pure Rust coverage files pass.
+The layout uses the existing digest validator; the record uses the existing native
+volume/file-index identity shape. D312 preserves a failed independent-harness
+compile and its direct-module import correction. Both Windows compiler targets
+and the local native/static graphs pass. All three native socket scopes are absent.
+The 628 inputs outside `docs/` have compact sorted-map SHA-256
+`c18ffaa1fd9eaa8ed640e6469596d75f1c2a081ddb188518118ebbc6a1c8054f`.
+Private receipts are in `.local/windows-resource-preparation-20261024/`.
+See [resource-preparation evidence](evidence/03.3-windows-resource-preparation.md).
+
+Next implement native file ownership, exact-inventory copying, durable intent/bound
+record transitions, cancellation and interrupted recovery. A reservation must be
+durable before directory creation; a native identity must be durable before any
+resource copy. Only a verified empty surviving reserved directory may be bound.
+Unknown content, unsafe ownership, reparse points and hard links require refusal.
+Use the current fallback lease's protected parent; resource generations and staging
+are siblings of the database. Never replace an existing generation. Reopen and
+reverify after publication, retaining native resource ownership through consumers.
+
+Then verify full pinned initialization through this production boundary, safe
+normal/fallback selection and persistent supervisor ownership, followed by 03.4 and
+03.5. D286/D272 retain their scope. Financial entry stays recovery-required until
+phase 05; frontend `0.0.66` is unchanged. Next defect ID: D313. Continue autonomously.
+
 ## Current verified fallback boundary and resource preparation
 
 The fallback implementation is verified and committed locally as `cf773a0` on

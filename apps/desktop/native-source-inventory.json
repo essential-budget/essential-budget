@@ -33,6 +33,10 @@
     "src/windows_password.rs": "pure",
     "src/windows_password.tests.rs": "unit-test",
     "src/windows_fallback.rs": "pure",
-    "src/windows_fallback.tests.rs": "unit-test"
+    "src/windows_fallback.tests.rs": "unit-test",
+    "src/windows_resource_layout.rs": "pure",
+    "src/windows_resource_layout.tests.rs": "unit-test",
+    "src/windows_resource_stage.rs": "pure",
+    "src/windows_resource_stage.tests.rs": "unit-test"
   }
 }

@@ -82,6 +82,14 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [Windows resource-preparation policies](evidence/03.3-windows-resource-preparation.md)
+pass eight new cases and the complete nineteen-file pure Rust coverage gate.
+Digest-addressed resource layouts reserve legacy path headroom, and canonical
+staging records bind immutable native directory identity. Both Windows compiler
+targets and local native/static graphs pass. D312 is resolved; native copying,
+interrupted recovery, publication and initialization consumption remain pending.
+No product acceptance row advances.
+
 The [private Windows fallback storage continuation](evidence/03.3-windows-fallback-storage.md)
 passes three eight-method actual replays, six standard-account methods, four verified
 refusal controls, fourteen storage regressions and seven credential methods in an

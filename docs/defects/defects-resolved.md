@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D312: resource-layout imports depend on omitted crate-root wiring
+
+Found 2026-10-24 during production resource-preparation policy integration. All
+78 ordinary native policy cases pass, but the all-source coverage harness cannot
+compile the new resource layout and its tests. They import public crate-root
+reexports; the harness intentionally includes each classified pure module directly
+without runtime wiring. A focused compiler diagnostic confirms unresolved imports
+and a consequent type error. No passing integrated coverage result is claimed.
+
+Import the defining policy modules directly, preserving the harness's independent
+all-source inventory and four-metric enforcement. Rerun the complete gate and its
+rejection controls; retain both the original failure and compiler diagnostic.
+
+Correction verified 2026-10-24: the layout and tests import their defining modules directly. The unchanged all-source harness passes for all nineteen pure Rust files, with all four metrics at 100% and all four rejection controls per owner. The 78 policy cases, both Windows compiler targets and complete local native/static graphs pass. Original failed receipts remain preserved.
+
 ## D311: final verification sequence continues after an additional review fails
 
 Found 2026-10-24 after the fallback's native, local, Linux, privacy and link checks

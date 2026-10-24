@@ -2010,5 +2010,21 @@
   "scripts/check-windows-fallback.py": {
     "kind": "test",
     "reason": "Opt-in actual Windows known-folder fallback, private ownership, competing processes, ancestor pinning, tampering and guarded cleanup checks."
+  },
+  "apps/desktop/src-tauri/native/src/windows_resource_layout.rs": {
+    "kind": "native-pure",
+    "reason": "Manifest-addressed resource and nonce-addressed staging paths with complete validated inventory headroom, measured by all four native coverage metrics."
+  },
+  "apps/desktop/src-tauri/native/src/windows_resource_layout.tests.rs": {
+    "kind": "test",
+    "reason": "Stable resource layout, canonical identity validation, complete inventory headroom and malformed path refusal."
+  },
+  "apps/desktop/src-tauri/native/src/windows_resource_stage.rs": {
+    "kind": "native-pure",
+    "reason": "Bounded canonical resource-copy intent and immutable native directory identity, measured by all four native coverage metrics."
+  },
+  "apps/desktop/src-tauri/native/src/windows_resource_stage.tests.rs": {
+    "kind": "test",
+    "reason": "Reservation and identity round trips, immutable binding, malformed metadata and ambiguous encoding refusal."
   }
 }

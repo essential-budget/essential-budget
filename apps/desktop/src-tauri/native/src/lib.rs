@@ -55,3 +55,11 @@ pub use windows_password::{
 
 mod windows_fallback;
 pub use windows_fallback::{windows_fallback_installation, windows_fallback_storage_paths};
+
+mod windows_resource_layout;
+pub use windows_resource_layout::{windows_resource_layout, WindowsResourceLayout};
+
+mod windows_resource_stage;
+pub use windows_resource_stage::{
+    ResourceDirectoryIdentity, WindowsResourceStage, MAX_RESOURCE_STAGE_BYTES,
+};

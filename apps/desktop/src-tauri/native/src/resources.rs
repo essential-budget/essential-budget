@@ -28,7 +28,7 @@ fn text<'a>(value: &'a Value, key: &str) -> Result<&'a str, &'static str> {
     value[key].as_str().ok_or(INVALID)
 }
 
-fn sha256(value: &str) -> bool {
+pub(crate) fn sha256(value: &str) -> bool {
     value.len() == 64
         && value
             .bytes()
