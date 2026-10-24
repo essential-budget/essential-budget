@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D311: final verification sequence continues after an additional review fails
+
+Found 2026-10-24 after the fallback's native, local, Linux, privacy and link checks
+pass. An additional staged review uses an overly broad phrase match and rejects
+D134's existing description of values produced by the ordering utility. The
+enclosing command sequence does not check that failure before running the local
+commit. The fallback commit therefore exists before that additional review has
+completed. No push or publication occurs; the failed review remains preserved.
+
+Correction verified 2026-10-24: inspect the actual matching sentence and retain
+its valid product description. The corrected attribution check passes on every
+changed committed artifact. All 624 committed runtime hashes match the verified
+Windows snapshot and current files. Subsequent mutations run only after the
+preceding verification result has been inspected successfully. Preserve the local
+commit and record this correction in a separate commit; do not rewrite history.
+
 ## D310: focused control workload assumes its diagnostics directory already exists
 
 Found 2026-10-24 in the first focused fallback-control workflow. Tool installation,

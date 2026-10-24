@@ -6,9 +6,9 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current verified fallback boundary and resource preparation
 
-The fallback implementation after `66fe158` is verified on
-`feature/windows-database-resources`. Complete the final local review and commit,
-then continue autonomously into production resource preparation. No push or publication.
+The fallback implementation is verified and committed locally as `cf773a0` on
+`feature/windows-database-resources`. Continue autonomously into production
+resource preparation. No push or publication.
 
 Three complete eight-method fallback replays, six standard-account methods,
 four valid refusal controls, fourteen storage methods, seven credential methods
@@ -32,7 +32,10 @@ wrong-assertion log. Source restoration, the third complete eight-method product
 replay, atomic completion and six final native absence observations pass. Every
 controller has ended and all five cloud resource kinds are independently absent
 for each run. D302–D310 are resolved with original findings retained. No VM remains.
-See the [fallback evidence](evidence/03.3-windows-fallback-storage.md).
+See the [fallback evidence](evidence/03.3-windows-fallback-storage.md). D311 records
+an additional review's false-positive phrase match and the verification sequence
+continuing into the local commit. The corrected committed-source review passes;
+the original commit is preserved and the finding is resolved separately.
 
 Next integrate the private resource-layout draft in
 `.local/windows-resource-preparation-20261024/`, reusing the existing digest
@@ -47,7 +50,7 @@ Continue production resource staging and initialization consumption, safe
 normal/fallback selection and persistent supervisor ownership, then 03.4 and 03.5.
 D286 remains open; D272 is not an internal-work blocker. Never move existing data
 without a fresh verified backup. Financial entry remains recovery-required until
-phase 05; frontend `0.0.66` stays unchanged. Next defect ID: D311. Do not stop at
+phase 05; frontend `0.0.66` stays unchanged. Next defect ID: D312. Do not stop at
 a milestone.
 
 ## Current password/full-initialization boundary
