@@ -7,7 +7,7 @@ pub mod local_environment;
 pub mod local_installation;
 #[cfg(target_os = "macos")]
 pub mod local_keychain;
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 pub mod local_libpq;
 #[cfg(any(unix, windows))]
 pub mod local_libpq_library;
@@ -41,3 +41,8 @@ pub fn verify_packaged_database(
 mod windows_file_identity;
 #[cfg(windows)]
 pub mod windows_process;
+
+#[cfg(any(unix, windows))]
+mod local_socket_wait;
+#[cfg(windows)]
+pub mod windows_loopback;

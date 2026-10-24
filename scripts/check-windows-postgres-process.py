@@ -49,7 +49,7 @@ def tcp_rows(port):
     return result
 
 
-def verify(args):
+def verify(args, exercise=None):
     if os.name != "nt" or args.resources is None or not args.manifest_sha256:
         raise RuntimeError("Actual Windows and pinned resources are required")
     build = subprocess.run([
@@ -85,7 +85,8 @@ def verify(args):
     with processes.storage.fixture() as root:
         data = root / "base espa\u00f1ola \u6570\u636e"
         password = root / "initial-password"
-        password.write_text(secrets.token_hex(32) + "\n")
+        secret = secrets.token_hex(32)
+        password.write_text(secret + "\n")
         try:
             run([str(resources / "bin/initdb.exe"), "-D", str(data), "--username=process_fixture",
                  "--locale=C", "--locale-provider=builtin", "--builtin-locale=C.UTF-8", "--encoding=UTF8",
@@ -145,6 +146,9 @@ def verify(args):
                                connectedOwnerVerified=True,
                                acceptedOwnerMatchesPostmaster=peers[0]["pid"] == pid,
                                authenticationStarted=False)
+            if exercise is not None:
+                receipt["authenticationStarted"] = True
+                receipt.update(exercise(resources=resources, root=root, pid=pid, port=port, password=secret))
         finally:
             try:
                 if (data / "postmaster.pid").exists():

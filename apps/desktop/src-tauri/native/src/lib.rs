@@ -37,3 +37,6 @@ pub type NativeFailure = serde_json::Value;
 
 mod local_progress;
 pub use local_progress::{local_progress_reply, LocalProgress, LocalProgressSnapshot};
+
+mod windows_tcp;
+pub use windows_tcp::{verify_windows_tcp_owner, WindowsTcpEndpoint, WindowsTcpRow};

@@ -1,5 +1,27 @@
 # Open defects
 
+## D286: pinned Windows tool self-relaunch needs long executable-path proof
+
+Found 2026-10-24 during preparation for Windows supervisor composition. The
+pinned PostgreSQL 17.11 `get_restricted_token` routine copies its command line
+and calls `CreateProcessAsUser` with a null application-name argument when it
+relaunches `initdb` under a restricted token. Microsoft's
+[process-creation contract](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasusera)
+limits command-line module discovery to `MAX_PATH` in that mode. The
+[pinned implementation](https://github.com/postgres/postgres/blob/REL_17_11/src/common/restricted_token.c)
+therefore retains a potential executable-path limit even when the initial native
+launcher supplies its image explicitly.
+
+This is a source-based candidate, not an observed PostgreSQL execution failure.
+The verified process-owner long-path test uses a synthetic executable; it does
+not exercise PostgreSQL's restricted self-relaunch. Existing Unicode tool/data
+proofs remain valid within their measured paths. Require actual long executable
+and data-path observations during supervisor/packaged verification before making
+a broader compatibility claim. Do not change the pinned resource or advertised
+support floor, weaken path tests or treat a shorter fixture as equivalent.
+Any necessary redistribution change remains subject to D272 and developer
+control. This does not block the active authenticated transport work.
+
 ## D272: Windows production dependencies lack verified redistribution inputs
 
 Found 2026-10-23 while resuming 03.2 production resource preparation. The pinned
@@ -17,7 +39,7 @@ using a build host with runtimes installed cannot close it. See the
 Production redistribution readiness remains pending. Internal preparation and
 validation continue with the approved archive; D274 corrects the unnecessary
 request to decide a new route before that work. No locked choice, source pin,
-support floor or acceptance gate has changed. Next ID: D286.
+support floor or acceptance gate has changed. Next ID: D287.
 
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 
@@ -272,7 +294,7 @@ Found 2026-10-14 during the 00.2 native dependency review. The pinned Linux depe
 
 Found 2026-10-14 during the 00.2 native dependency review. The GTK/GLib macro chain includes `proc-macro-error` 1.0.4, covered by [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370.html). This is an unmaintained-package warning, not a reported vulnerability. A maintained compatible resolution remains pending; no warning suppression was added. Slice 01.1 confirms the same registry version/checksum in the new desktop lockfile and retains this warning for that graph.
 
-Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D286.
+Unavailable devices and service access are tracked separately in migration evidence. Permanent resolved IDs and their original findings are preserved in [resolved defects](defects-resolved.md). The next ID is D287.
 
 ## D051: one hosted ownership observation failed without a classified reason
 

@@ -18,6 +18,15 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [authenticated Windows transport continuation](evidence/03.3-windows-authenticated-transport.md)
+passes all twelve actual Windows connection methods, two refusal controls and
+a complete restored-source replay. The shared client verifies the connected
+loopback tuple against a held native process before authentication. Both compiler
+targets, local gates, thirteen-file native coverage and macOS/Linux regressions
+pass. All five database fixtures stop and remove owned storage; the controller
+exits zero and all five cloud resource types are independently absent. Supervisor
+composition and packaged/client acceptance remain pending. No acceptance row advances.
+
 The [Windows process-ownership prerequisite](evidence/03.3-windows-process-ownership.md)
 passes all nine actual child/user methods, pinned PostgreSQL identity and shutdown,
 four native refusal controls, the original-launcher control and restored-source
@@ -25,8 +34,7 @@ replay. The connected reverse tuple belongs to the held postmaster in both
 successful observations. Both compiler targets and scoped local gates pass;
 all owned cloud resources are independently absent. D284/D285 are resolved; the
 original nonzero controller result is preserved with a verified receipt correction.
-Authenticated Windows transport, supervisor composition and packaged/client
-acceptance remain pending. No product acceptance row advances.
+Supervisor composition and packaged/client acceptance remain pending. No product acceptance row advances.
 
 The [Windows credential-persistence prerequisite](evidence/03.3-windows-credential-persistence.md)
 passes all seven actual Windows credential methods, fourteen storage methods,

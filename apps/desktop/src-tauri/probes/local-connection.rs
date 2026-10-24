@@ -15,7 +15,6 @@ fn run(
     if arguments.first().map(String::as_str) == Some("library") {
         return library_fixture(&environment, &arguments);
     }
-    #[cfg(unix)]
     if arguments.first().map(String::as_str) == Some("connect") {
         return connection_fixture(&environment, &arguments);
     }
@@ -93,7 +92,7 @@ fn library_fixture(
         .map_err(|_| "Fixture output unavailable")
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 fn connection_fixture(
     environment: &essential_budget_desktop::local_environment::LocalEnvironment,
     args: &[String],
@@ -101,13 +100,23 @@ fn connection_fixture(
     use essential_budget_desktop::local_libpq::{
         LocalClient, LocalCredentials, LocalDatabaseResources,
     };
+    #[cfg(unix)]
     use essential_budget_desktop::local_storage::LocalStorageLock;
     use std::ffi::CString;
     use std::io::{Read, Write};
     use std::path::Path;
+    #[cfg(unix)]
     if args.len() != 6 {
         return Err("Invalid local connection fixture operation");
     }
+    #[cfg(windows)]
+    if !(7..=8).contains(&args.len()) {
+        return Err("Invalid local connection fixture operation");
+    }
+    #[cfg(unix)]
+    let operation = &args[5];
+    #[cfg(windows)]
+    let operation = &args[6];
     // Synthetic credentials arrive on stdin, never in process arguments.
     let mut input = Vec::new();
     std::io::stdin()
@@ -132,32 +141,54 @@ fn connection_fixture(
     let database = text("database")?;
     let password = text("password")?;
     let value = text("value")?;
+    let resources = LocalDatabaseResources {
+        target: &args[1],
+        root: Path::new(&args[2]),
+        manifest_sha256: &args[3],
+    };
+    #[cfg(unix)]
     let socket = LocalStorageLock::acquire(Path::new(&args[4]))?;
-    let connect = if args[5] == "wrong-peer" {
+    #[cfg(unix)]
+    let endpoint = &socket;
+    #[cfg(unix)]
+    let connect = if operation == "wrong-peer" {
         LocalClient::fixture_wrong_peer
     } else {
         LocalClient::connect
     };
+    #[cfg(windows)]
+    let process = {
+        use essential_budget_desktop::windows_process::WindowsDatabaseProcess;
+        let pid = args[4].parse().map_err(|_| "Invalid fixture process")?;
+        if args.len() == 8 {
+            WindowsDatabaseProcess::fixture_open(pid, Path::new(&args[7]))?
+        } else {
+            WindowsDatabaseProcess::open(resources, pid)?
+        }
+    };
+    #[cfg(windows)]
+    let endpoint = &essential_budget_desktop::windows_loopback::WindowsLoopback::new(
+        &process,
+        args[5].parse().map_err(|_| "Invalid fixture port")?,
+    )?;
+    #[cfg(windows)]
+    let connect = LocalClient::connect;
     let mut client = connect(
-        LocalDatabaseResources {
-            target: &args[1],
-            root: Path::new(&args[2]),
-            manifest_sha256: &args[3],
-        },
+        resources,
         environment,
-        &socket,
+        endpoint,
         LocalCredentials {
             role: &role,
             database: &database,
             password: &password,
         },
     )?;
-    let result = match args[5].as_str() {
+    let result = match operation.as_str() {
         "ready" => {
             client.check_ready()?;
             serde_json::json!({"ready": true})
         }
-        "echo" | "notice" => serde_json::json!({"value": client.fixture_query(&args[5], &value)?}),
+        "echo" | "notice" => serde_json::json!({"value": client.fixture_query(operation, &value)?}),
         #[cfg(feature = "local-baseline")]
         "schema" => {
             let identity = client.initialize_schema()?;
@@ -168,7 +199,7 @@ fn connection_fixture(
             serde_json::json!({"instance": identity.instance(), "user": identity.user()})
         }
         "error" | "stall" | "batch-error" | "batch-open" | "batch-rollback" => {
-            let refused = client.fixture_query(&args[5], &value).is_err();
+            let refused = client.fixture_query(operation, &value).is_err();
             let closed = client.check_ready().is_err();
             if !refused || !closed {
                 return Err("Fixture expected a closed failed connection");
@@ -178,6 +209,7 @@ fn connection_fixture(
         _ => return Err("Invalid local connection fixture operation"),
     };
     drop(client);
+    #[cfg(unix)]
     socket.release()?;
     std::io::stdout()
         .write_all(result.to_string().as_bytes())

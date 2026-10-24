@@ -6,6 +6,56 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 authenticated Windows transport, 2026-10-24:** verified after local
+commit `5a11475`. The shared libpq client now uses fixed IPv4 loopback, a nonzero
+port and a borrowed verified process owner. Native socket/TCP observations and
+an exact pure reverse-tuple policy run before startup or authentication output.
+The existing SQL/result/deadline behavior is shared across platforms. Supervisor
+composition and product acceptance remain pending.
+
+Both Windows compiler targets and the production MSVC library pass. The native
+graph passes five tasks uncached in 37.599 seconds; all three socket namespaces
+are independently absent. The static graph passes 21 tasks uncached in 15.396
+seconds with 477 unit cases and all 67 pure TypeScript files at four-metric 100%.
+All thirteen pure Rust owners and rejection controls pass; the TCP policy is
+37/37 regions, 36/36 branches, 1/1 functions and 38/38 lines. macOS passes thirteen
+connection methods in 28.572 seconds and its owned namespace is absent. Both
+Linux runs pass five applicable loader methods, twelve connection methods and
+56 policy cases; all 135 inputs match and both containers are independently absent.
+
+Actual Windows Server 2022 x64 passes eight loader methods, eight applicable
+child-process methods (one explicit foreign-user skip), 56 policy cases and both
+complete twelve-case authenticated replays. Bypassing connected-owner verification
+and weakening required SCRAM each causes exactly one assertion failure, with no
+errors or skips. Source is restored exactly. The final replay takes 72.191 seconds;
+the strict task takes 94.935 seconds. All five PostgreSQL fixtures stop, signal
+the held process and remove owned storage. The controller exits zero with the
+matching exact-line marker; all five cloud resource types are independently absent.
+No controller remains active.
+
+Private receipts use `transport-` under `.local/windows-connections-20261024/`,
+including `transport-source-receipt.json`, `transport-result-review.json` and
+`transport-independent-cloud-audit.json`. The 602 source inputs outside `docs/`
+have compact sorted-map SHA-256
+`889681e600aef38ce603a2819def1a403fdad5d13e08424e0d0e5eaed25a4a4e`.
+All working and staged source hashes match. Final formatting, diff review,
+documentation privacy and relative-link checks pass. See the
+[transport evidence](evidence/03.3-windows-authenticated-transport.md).
+
+D286 records the pinned tool self-relaunch path-limit candidate; actual long-path
+PostgreSQL execution remains required in supervisor/packaged verification.
+No resource or support-floor change is adopted.
+
+Continue Windows supervisor composition immediately after the transport commit,
+starting with protected data-directory ownership and bounded fixed-file reads.
+Private `supervisor-next-boundaries.json` records read-only preparation and the
+remaining restricted-initdb, password-input and cancellation boundaries; no
+supervisor prototype is claimed. Continue through 03.4 and 03.5. No push or publication. D272 is not an internal-work blocker.
+Financial entry remains recovery-required until phase 05; frontend `0.0.66`
+remains unchanged. Next defect ID: D287.
+
+## Prior verified Windows process ownership
+
 **03.3 Windows process ownership, 2026-10-24:** verified after `70cf078`.
 All nine actual child/user methods, pinned PostgreSQL ownership and shutdown,
 eight library regressions and 53 policy cases pass on Windows Server 2022 x64.

@@ -12,6 +12,7 @@ import shutil
 import socket
 import struct
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -40,13 +41,19 @@ def receive_exact(connection, count):
 
 
 @contextmanager
-def synthetic_peer(root, response, expect_startup=True):
-    directory = root / ("peer-" + secrets.token_hex(4))
-    directory.mkdir(mode=0o700)
-    path = directory / ".s.PGSQL.5432"
-    listener = socket.socket(socket.AF_UNIX)
+def synthetic_peer(root, response, expect_startup=True, loopback=False):
+    if loopback:
+        listener = socket.socket(socket.AF_INET)
+        listener.bind(("127.0.0.1", 0))
+        directory = (os.getpid(), listener.getsockname()[1], Path(sys.executable))
+        path = None
+    else:
+        directory = root / ("peer-" + secrets.token_hex(4))
+        directory.mkdir(mode=0o700)
+        path = directory / ".s.PGSQL.5432"
+        listener = socket.socket(socket.AF_UNIX)
+        listener.bind(str(path))
     listener.settimeout(10)
-    listener.bind(str(path))
     listener.listen(1)
     observed = {"startup": None, "after": bytearray(), "closed": False, "errors": []}
 
@@ -87,7 +94,8 @@ def synthetic_peer(root, response, expect_startup=True):
         listener.close()
         if worker.is_alive() or observed["errors"]:
             raise AssertionError("Synthetic peer did not finish cleanly: " + repr(observed["errors"]))
-        path.unlink()
+        if path is not None:
+            path.unlink()
 
 
 class LocalDatabaseTests(unittest.TestCase):
@@ -239,6 +247,9 @@ class LocalDatabaseTests(unittest.TestCase):
             self.sql("INSERT INTO eb_private.schema_migrations SELECT * FROM jsonb_populate_record(NULL::eb_private.schema_migrations, '" + json.dumps(last) + "')")
         self.assertEqual(self.sql("SELECT jsonb_agg(to_jsonb(m) ORDER BY ordinal) FROM eb_private.schema_migrations m"), ledger)
 
+    def synthetic_peer(self, response, expect_startup=True):
+        return synthetic_peer(self.root, response, expect_startup)
+
     def assert_refused(self, result):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stdout, b"")
@@ -258,7 +269,7 @@ class LocalDatabaseTests(unittest.TestCase):
         self.assert_refused(self.invoke(password="synthetic-wrong-password-never-print"))
 
     def test_wrong_os_peer_expectation_is_refused_before_startup_or_credentials(self):
-        with synthetic_peer(self.root, b"", expect_startup=False) as (directory, observed):
+        with self.synthetic_peer(b"", expect_startup=False) as (directory, observed):
             self.assert_refused(self.invoke("wrong-peer", directory=directory))
         self.assertIsNone(observed["startup"])
         self.assertTrue(observed["closed"])
@@ -300,7 +311,7 @@ class LocalDatabaseTests(unittest.TestCase):
         ]
         for response in responses:
             with self.subTest(challenge=response[:9]):
-                with synthetic_peer(self.root, response) as (directory, observed):
+                with self.synthetic_peer(response) as (directory, observed):
                     result = self.invoke(directory=directory)
                     self.assert_refused(result)
                 self.assertEqual(observed["startup"][:4], struct.pack("!I", 196608))
@@ -316,17 +327,17 @@ class LocalDatabaseTests(unittest.TestCase):
 
     def test_stalled_handshake_is_bounded_and_closes_socket(self):
         started = time.monotonic()
-        with synthetic_peer(self.root, b"") as (directory, observed):
+        with self.synthetic_peer(b"") as (directory, observed):
             self.assert_refused(self.invoke(directory=directory))
         self.assertTrue(observed["closed"])
         self.assertLess(time.monotonic() - started, 8)
 
-    def test_disconnected_handshake_is_private_and_releases_socket_lock(self):
+    def test_disconnected_handshake_is_private_and_releases_transport(self):
         # A malformed startup message must not leak the server-provided text.
-        with synthetic_peer(self.root, b"?\x00\x00\x00\x04") as (directory, observed):
+        with self.synthetic_peer(b"?\x00\x00\x00\x04") as (directory, observed):
             self.assert_refused(self.invoke(directory=directory))
         self.assertTrue(observed["closed"])
-        # The previous client process's socket lease must have been released.
+        # A new attempt must not retain the previous client transport.
         self.assert_refused(self.invoke(directory=directory))
 
 

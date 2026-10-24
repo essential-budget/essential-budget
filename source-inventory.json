@@ -1669,7 +1669,7 @@
   },
   "apps/desktop/src-tauri/src/local_libpq.rs": {
     "kind": "effect",
-    "reason": "Verified native libpq loading, SCRAM and peer-authenticated Unix connections, bounded readiness reads and RAII cleanup."
+    "reason": "Shared authenticated native libpq lifecycle, parameterized SQL, bounded results and cleanup; Unix peer identity and Windows connected-owner verification precede authentication."
   },
   "scripts/check-local-database.py": {
     "kind": "test",
@@ -1902,5 +1902,25 @@
   "scripts/check-windows-postgres-process.py": {
     "kind": "test",
     "reason": "Opt-in pinned PostgreSQL process and loopback TCP-owner observations with exact owned-cluster shutdown and storage cleanup."
+  },
+  "apps/desktop/src-tauri/src/local_socket_wait.rs": {
+    "kind": "effect",
+    "reason": "Bounded native socket readiness with an absolute deadline for the shared client."
+  },
+  "apps/desktop/src-tauri/src/windows_loopback.rs": {
+    "kind": "effect",
+    "reason": "Native connected-socket and bounded TCP ownership observations before authentication."
+  },
+  "apps/desktop/src-tauri/native/src/windows_tcp.rs": {
+    "kind": "native-pure",
+    "reason": "Exact loopback listener and reverse connected-tuple ownership policy measured by native unit coverage."
+  },
+  "apps/desktop/src-tauri/native/src/windows_tcp.tests.rs": {
+    "kind": "test",
+    "reason": "Independent ownership, tuple, ambiguity and destination policy cases."
+  },
+  "scripts/check-windows-database.py": {
+    "kind": "test",
+    "reason": "Actual Windows authenticated transport using the shared protocol cases and owned PostgreSQL fixture."
   }
 }

@@ -1,13 +1,18 @@
-//! Native-only authenticated Unix connection. No SQL, path or credential API is
+//! Native-only authenticated local connection. No SQL, path or credential API is
 //! registered with the WebView. The verified package remains immutable while used.
 pub use crate::local_libpq_library::LocalDatabaseResources;
-use crate::{
-    local_environment::LocalEnvironment, local_libpq_library::LocalLibpqLibrary,
-    local_storage::LocalStorageLock,
-};
+use crate::local_socket_wait::{wait, Interest};
+#[cfg(unix)]
+use crate::local_storage::LocalStorageLock;
+#[cfg(windows)]
+use crate::windows_loopback::WindowsLoopback;
+use crate::{local_environment::LocalEnvironment, local_libpq_library::LocalLibpqLibrary};
+#[cfg(unix)]
 use essential_budget_native::local_socket_path;
 use std::ffi::{c_char, c_int, c_void, CStr, CString};
+#[cfg(unix)]
 use std::os::unix::ffi::OsStrExt;
+#[cfg(unix)]
 use std::path::Path;
 use std::ptr::{self, NonNull};
 use std::time::{Duration, Instant};
@@ -93,11 +98,14 @@ pub struct LocalCredentials<'a> {
 }
 
 /// Owns a single connection on its creating worker. Raw pointers deliberately
-/// prevent Send/Sync. The socket lease must remain held until this owner drops.
+/// prevent Send/Sync. The native transport guard remains borrowed until this owner drops.
 pub struct LocalClient<'a> {
     raw: Option<NonNull<PgConnection>>,
     api: Api,
+    #[cfg(unix)]
     _socket: &'a LocalStorageLock,
+    #[cfg(windows)]
+    endpoint: &'a WindowsLoopback<'a>,
 }
 impl Drop for LocalClient<'_> {
     fn drop(&mut self) {
@@ -108,6 +116,7 @@ impl Drop for LocalClient<'_> {
 // Raw PostgreSQL notices can include private SQL, values and machine paths.
 unsafe extern "C" fn discard_notice(_argument: *mut c_void, _message: *const c_char) {}
 
+#[cfg(unix)]
 fn current_peer_name() -> Result<CString, &'static str> {
     // A bounded buffer avoids assuming an OS-specific struct string length.
     let mut buffer = vec![0_u8; 64 * 1024];
@@ -137,6 +146,7 @@ fn current_peer_name() -> Result<CString, &'static str> {
 }
 
 impl<'a> LocalClient<'a> {
+    #[cfg(unix)]
     pub fn connect(
         resources: LocalDatabaseResources<'_>,
         environment: &LocalEnvironment,
@@ -152,7 +162,7 @@ impl<'a> LocalClient<'a> {
         )
     }
 
-    #[cfg(feature = "runtime-probe")]
+    #[cfg(all(unix, feature = "runtime-probe"))]
     pub fn fixture_wrong_peer(
         resources: LocalDatabaseResources<'_>,
         environment: &LocalEnvironment,
@@ -168,6 +178,7 @@ impl<'a> LocalClient<'a> {
         )
     }
 
+    #[cfg(unix)]
     fn connect_checked_peer(
         resources: LocalDatabaseResources<'_>,
         environment: &LocalEnvironment,
@@ -175,19 +186,62 @@ impl<'a> LocalClient<'a> {
         credentials: LocalCredentials<'_>,
         peer: &CStr,
     ) -> Result<Self, &'static str> {
-        environment.verify()?;
         local_socket_path(socket.directory().as_os_str().as_bytes())?;
+        let host = CString::new(socket.directory().as_os_str().as_bytes()).map_err(|_| INVALID)?;
+        Self::connect_inner(
+            resources,
+            environment,
+            socket,
+            credentials,
+            &host,
+            c"5432",
+            peer,
+        )
+    }
+
+    #[cfg(windows)]
+    pub fn connect(
+        resources: LocalDatabaseResources<'_>,
+        environment: &LocalEnvironment,
+        endpoint: &'a WindowsLoopback<'a>,
+        credentials: LocalCredentials<'_>,
+    ) -> Result<Self, &'static str> {
+        let port = CString::new(endpoint.port().to_string()).map_err(|_| INVALID)?;
+        Self::connect_inner(
+            resources,
+            environment,
+            endpoint,
+            credentials,
+            c"127.0.0.1",
+            &port,
+        )
+    }
+
+    fn connect_inner(
+        resources: LocalDatabaseResources<'_>,
+        environment: &LocalEnvironment,
+        #[cfg(unix)] socket: &'a LocalStorageLock,
+        #[cfg(windows)] endpoint: &'a WindowsLoopback<'a>,
+        credentials: LocalCredentials<'_>,
+        host: &CStr,
+        port: &CStr,
+        #[cfg(unix)] peer: &CStr,
+    ) -> Result<Self, &'static str> {
+        environment.verify()?;
         for value in [credentials.role, credentials.database, credentials.password] {
             if value.is_empty() || value.to_bytes().len() > 1024 {
                 return Err(INVALID);
             }
         }
         let api = Api::load(resources)?;
-        let host = CString::new(socket.directory().as_os_str().as_bytes()).map_err(|_| INVALID)?;
         let options = [
-            (c"host", host.as_c_str()), (c"port", c"5432"),
+            (c"host", host), (c"port", port),
+            #[cfg(windows)]
+            (c"hostaddr", c"127.0.0.1"),
             (c"user", credentials.role), (c"dbname", credentials.database),
-            (c"password", credentials.password), (c"requirepeer", peer),
+            (c"password", credentials.password),
+            #[cfg(unix)]
+            (c"requirepeer", peer),
             (c"require_auth", c"scram-sha-256"), (c"sslmode", c"disable"),
             (c"gssencmode", c"disable"), (c"client_encoding", c"UTF8"),
             (c"application_name", c"essential-budget-local"),
@@ -211,12 +265,23 @@ impl<'a> LocalClient<'a> {
         let mut client = Self {
             raw: Some(NonNull::new(raw).ok_or(UNAVAILABLE)?),
             api,
+            #[cfg(unix)]
             _socket: socket,
+            #[cfg(windows)]
+            endpoint,
         };
         // The pinned start routine stops before reading server messages. Install
         // this callback before the first authentication or notice response.
         unsafe {
             (client.api.notice)(raw, Some(discard_notice), ptr::null_mut());
+        }
+        #[cfg(windows)]
+        {
+            // Pinned PQconnectStartParams stops in WRITING before startup or
+            // authentication bytes. Verify this connected socket's owner first.
+            client.wait(Interest::Write, deadline)?;
+            let descriptor = unsafe { (client.api.socket)(raw) };
+            client.endpoint.verify_connected(descriptor)?;
         }
         loop {
             if Instant::now() >= deadline {
@@ -224,8 +289,8 @@ impl<'a> LocalClient<'a> {
             }
             // SAFETY: owned live connection and exact libpq ABI.
             match unsafe { (client.api.connect_poll)(raw) } {
-                1 => client.wait(libc::POLLIN, deadline)?,
-                2 => client.wait(libc::POLLOUT, deadline)?,
+                1 => client.wait(Interest::Read, deadline)?,
+                2 => client.wait(Interest::Write, deadline)?,
                 3 => break,
                 _ => return Err(UNAVAILABLE),
             }
@@ -249,35 +314,10 @@ impl<'a> LocalClient<'a> {
         }
     }
 
-    fn wait(&self, events: i16, deadline: Instant) -> Result<(), &'static str> {
+    fn wait(&self, interest: Interest, deadline: Instant) -> Result<(), &'static str> {
         let raw = self.raw.ok_or(UNAVAILABLE)?.as_ptr();
         // SAFETY: live borrowed connection; no concurrent operation uses it.
-        let descriptor = unsafe { (self.api.socket)(raw) };
-        if descriptor < 0 {
-            return Err(UNAVAILABLE);
-        }
-        loop {
-            let remaining = deadline.saturating_duration_since(Instant::now());
-            if remaining.is_zero() {
-                return Err(UNAVAILABLE);
-            }
-            let milliseconds =
-                c_int::try_from(remaining.as_millis().max(1)).map_err(|_| UNAVAILABLE)?;
-            let mut descriptor = libc::pollfd {
-                fd: descriptor,
-                events,
-                revents: 0,
-            };
-            // SAFETY: poll receives exactly one valid writable descriptor record.
-            let count = unsafe { libc::poll(&mut descriptor, 1, milliseconds) };
-            if count > 0 && descriptor.revents & events != 0 {
-                return Ok(());
-            }
-            if count < 0 && std::io::Error::last_os_error().raw_os_error() == Some(libc::EINTR) {
-                continue;
-            }
-            return Err(UNAVAILABLE);
-        }
+        wait(unsafe { (self.api.socket)(raw) }, interest, deadline)
     }
 
     /// Fixed native health operation; a ready reply is read through ReadyForQuery.
@@ -342,6 +382,7 @@ impl<'a> LocalClient<'a> {
 
     /// Authenticate the expected physical directory and durability settings before
     /// adoption, migration or supported shutdown. Caller paths are native-owned.
+    #[cfg(unix)]
     pub fn verify_server(&mut self, data: &Path, socket: &Path) -> Result<(), &'static str> {
         let data = CString::new(data.as_os_str().as_bytes()).map_err(|_| INVALID)?;
         let socket = CString::new(socket.as_os_str().as_bytes()).map_err(|_| INVALID)?;
@@ -505,7 +546,7 @@ impl<'a> LocalClient<'a> {
             match unsafe { (self.api.flush)(raw) } {
                 0 => return Ok(()),
                 1 => {
-                    self.wait(libc::POLLIN | libc::POLLOUT, deadline)?;
+                    self.wait(Interest::ReadWrite, deadline)?;
                     // Read as well as write to avoid full-duplex deadlock.
                     if unsafe { (self.api.consume)(raw) } != 1 {
                         return Err(UNAVAILABLE);
@@ -527,7 +568,7 @@ impl<'a> LocalClient<'a> {
                 return Err(UNAVAILABLE);
             }
             if unsafe { (self.api.busy)(raw) } != 0 {
-                self.wait(libc::POLLIN, deadline)?;
+                self.wait(Interest::Read, deadline)?;
                 continue;
             }
             let result = unsafe { (self.api.result)(raw) };

@@ -1185,7 +1185,22 @@ See the [persistence evidence](../plans/migration/evidence/03.3-windows-credenti
 `windows_process.rs` owns bounded process/user/image observations and native
 handle lifetime. `windows_file_identity.rs` extracts the existing loader's
 file-handle identity query for shared use. The standalone process probe and two
-Python fixtures are test effects. Their actual Windows verification is in
-progress; compiler success does not establish process or transport acceptance.
+Python fixtures are test effects. All nine actual Windows child/user methods,
+pinned PostgreSQL ownership and shutdown, and refusal controls pass.
 No dependency version or pure native source changes. See the
 [process evidence](../plans/migration/evidence/03.3-windows-process-ownership.md).
+
+## Windows authenticated transport continuation
+
+`local_libpq.rs` owns one shared authentication/SQL/result lifecycle across Unix
+and Windows. `local_socket_wait.rs` supplies bounded platform readiness; the
+Windows-only `windows_loopback.rs` queries the already-connected socket and a
+bounded native owner table while borrowing the verified process owner. The pure
+`windows_tcp.rs` owns exact listener/reverse-tuple matching and is included in the
+native four-metric gate. No SQL implementation or WebView command is duplicated.
+
+The shared protocol fixture now supports Unix sockets and Windows loopback.
+`check-windows-database.py` reuses twelve connection cases inside the owned pinned
+PostgreSQL process fixture. Runtime-only synthetic-image selection never enters
+normal app builds. Native supervisor adoption and Windows lifecycle composition
+remain separate. See the [verification scope](../plans/migration/evidence/03.3-windows-authenticated-transport.md).
