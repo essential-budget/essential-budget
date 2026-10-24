@@ -6,6 +6,54 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 Windows process ownership, 2026-10-24:** verified after `70cf078`.
+All nine actual child/user methods, pinned PostgreSQL ownership and shutdown,
+eight library regressions and 53 policy cases pass on Windows Server 2022 x64.
+Four native refusal controls and the original-launcher control fail as required;
+exact source is restored and the full strict process task passes in 26.349 seconds.
+D284/D285 are resolved. Both original nonzero controller results remain preserved.
+
+Both successful PostgreSQL observations report the connected reverse tuple owned
+by the held postmaster. No authentication bytes are sent. Supported shutdown
+signals the exact held native process and removes owned storage. The separate
+resource-anchor control also stops its server and signals the held process.
+The foreign task/process/image and all five cloud resource types are independently
+absent. The remote workload succeeds, but the controller exits one because its
+final check expects the old library marker. A corrected exact-line check accepts
+the captured output and rejects five invalid-marker controls. The original result
+and controller remain unchanged; `process-completion-reconciliation.json` records
+the separate correction. No controller remains active.
+
+Both Windows compiler targets and the production MSVC library without runtime
+fixtures pass. The native graph passes five tasks uncached in 30.621 seconds;
+three socket namespaces are independently absent. The static graph passes 21
+tasks uncached in 19.059 seconds with 477 unit cases and all 67 pure TypeScript
+files at per-file 100% across four metrics. Both focused Linux runs pass two
+entropy methods, 53 policy cases and runtime-probe analysis; both containers are
+independently absent. Their original 127-input snapshots differ from final source
+only in the unused Windows test launcher. All twelve measured pure Rust owners
+are unchanged. Final formatting, privacy, links and staged-source review pass.
+
+The 597 final source inputs outside `docs/` have compact sorted-map SHA-256
+`7001340f1953c44a388146ec6b1dd367ca6ec7d703939cdff57116b63e12bee0`.
+Every working and staged source hash matches. Corrected receipts use
+`process-corrected-` under `.local/windows-connections-20261024/`, including the
+source receipt, result review and independent cloud audit. The first failed
+workflow retains `process-` receipts and its earlier digest in the evidence.
+See the [process evidence](evidence/03.3-windows-process-ownership.md).
+
+Continue immediately with authenticated Windows transport, then supervisor
+composition, 03.4 and 03.5. Private drafts and `integrate-transport.py` are in the
+same local directory. They reuse shared SQL/result handling and add native socket
+readiness, exact connected-owner policy and twelve shared protocol cases. Compiler
+checks and an isolated three-case pure-policy measurement pass; they have no
+actual Windows transport proof yet. Integrate only after the process commit,
+then run all final source gates, actual Windows controls and cleanup. D272 is
+not an internal-work blocker. Financial entry stays recovery-required until 05;
+frontend `0.0.66` is unchanged. No push or publication. Next defect ID: D286.
+
+## Prior verified Windows credential persistence
+
 **03.3 Windows credential persistence, 2026-10-24:** verified after local commit
 `99c5e8d`. All seven actual Windows credential methods, fourteen storage methods,
 eight metadata regressions and 53 policy cases pass. Five weakened-implementation

@@ -168,38 +168,19 @@ impl Drop for Library {
 #[cfg(windows)]
 mod windows {
     use super::{Library, UNAVAILABLE};
+    use crate::windows_file_identity::file_identity;
     use essential_budget_native::ResourcePlan;
     use std::ffi::OsString;
     use std::fs::File;
     use std::os::windows::ffi::OsStringExt;
-    use std::os::windows::io::AsRawHandle;
     use std::path::{Path, PathBuf};
     use std::ptr::{null_mut, NonNull};
     use windows_sys::Win32::Foundation::HMODULE;
-    use windows_sys::Win32::Storage::FileSystem::{
-        GetFileInformationByHandle, BY_HANDLE_FILE_INFORMATION,
-    };
     use windows_sys::Win32::System::LibraryLoader::{
         GetModuleFileNameW, GetModuleHandleExW, GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
     };
     use windows_sys::Win32::System::ProcessStatus::{K32EnumProcessModulesEx, LIST_MODULES_ALL};
     use windows_sys::Win32::System::Threading::GetCurrentProcess;
-
-    fn file_identity(path: &Path) -> Result<(u32, u32, u32), &'static str> {
-        let file = File::open(path).map_err(|_| UNAVAILABLE)?;
-        let mut information = BY_HANDLE_FILE_INFORMATION::default();
-        // SAFETY: live file handle and writable, correctly aligned output.
-        if unsafe { GetFileInformationByHandle(file.as_raw_handle(), &mut information) } == 0
-            || (information.nFileIndexHigh == 0 && information.nFileIndexLow == 0)
-        {
-            return Err(UNAVAILABLE);
-        }
-        Ok((
-            information.dwVolumeSerialNumber,
-            information.nFileIndexHigh,
-            information.nFileIndexLow,
-        ))
-    }
 
     fn module_path(module: &Library) -> Result<PathBuf, &'static str> {
         let mut path = vec![0_u16; 32768];
@@ -265,7 +246,9 @@ mod windows {
                     && entry[4..].eq_ignore_ascii_case(name)
             });
             if let Some(expected) = expected {
-                if file_identity(&path)? != file_identity(&root.join(expected))? {
+                if file_identity(&File::open(&path).map_err(|_| UNAVAILABLE)?)?
+                    != file_identity(&File::open(root.join(expected)).map_err(|_| UNAVAILABLE)?)?
+                {
                     return Err(UNAVAILABLE);
                 }
             }

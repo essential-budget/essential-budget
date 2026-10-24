@@ -36,3 +36,8 @@ pub fn verify_packaged_database(
     )?;
     database_resources::verify_bundle(root, &plan, env!("EB_DATABASE_MANIFEST_SHA256"))
 }
+
+#[cfg(windows)]
+mod windows_file_identity;
+#[cfg(windows)]
+pub mod windows_process;

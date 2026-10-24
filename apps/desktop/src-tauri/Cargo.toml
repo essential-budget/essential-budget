@@ -46,6 +46,12 @@ required-features = ["runtime-probe"]
 test = false
 
 [[bin]]
+name = "essential-budget-process-probe"
+path = "probes/windows-process.rs"
+required-features = ["runtime-probe"]
+test = false
+
+[[bin]]
 name = "essential-budget-supervisor-probe"
 path = "probes/local-supervisor.rs"
 required-features = ["runtime-probe", "local-baseline"]

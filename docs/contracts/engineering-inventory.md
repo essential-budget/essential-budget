@@ -1179,3 +1179,13 @@ scopes and five cloud resource types are independently absent. Local/cross-targe
 gates pass; twelve pure Rust and 67 pure TypeScript files retain their measured
 four-metric per-file 100% gates. The Windows supervisor consumer remains pending.
 See the [persistence evidence](../plans/migration/evidence/03.3-windows-credential-persistence.md).
+
+## Phase 03.3 Windows process ownership prerequisite
+
+`windows_process.rs` owns bounded process/user/image observations and native
+handle lifetime. `windows_file_identity.rs` extracts the existing loader's
+file-handle identity query for shared use. The standalone process probe and two
+Python fixtures are test effects. Their actual Windows verification is in
+progress; compiler success does not establish process or transport acceptance.
+No dependency version or pure native source changes. See the
+[process evidence](../plans/migration/evidence/03.3-windows-process-ownership.md).

@@ -82,6 +82,16 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [Windows process-ownership prerequisite](evidence/03.3-windows-process-ownership.md)
+passes all nine actual child/user methods, pinned PostgreSQL identity and shutdown,
+four native refusal controls, the original-launcher control and restored-source
+replay. The connected reverse tuple belongs to the held postmaster in both
+successful observations. Both compiler targets and scoped local gates pass;
+all owned cloud resources are independently absent. D284/D285 are resolved; the
+original nonzero controller result is preserved with a verified receipt correction.
+Authenticated Windows transport, supervisor composition and packaged/client
+acceptance remain pending. No product acceptance row advances.
+
 The [Windows credential-persistence prerequisite](evidence/03.3-windows-credential-persistence.md)
 passes all seven actual Windows credential methods, fourteen storage methods,
 eight metadata regressions, five refusal controls and a second-boot persistence

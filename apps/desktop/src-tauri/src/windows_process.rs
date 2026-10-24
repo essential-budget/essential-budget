@@ -1,0 +1,182 @@
+//! Native Windows process identity. Holding this owner never authorizes shutdown
+//! or database adoption; those also require authenticated installation checks.
+use crate::{local_libpq_library::LocalDatabaseResources, windows_file_identity::file_identity};
+use essential_budget_native::{resource_plan, POSTGRES_RESOURCE_POLICY};
+use std::ffi::OsString;
+use std::fs::{File, OpenOptions};
+use std::os::windows::ffi::OsStringExt;
+use std::os::windows::fs::OpenOptionsExt;
+use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+use std::path::{Path, PathBuf};
+use std::ptr::null_mut;
+use windows_sys::Win32::Foundation::{FILETIME, HANDLE, WAIT_TIMEOUT};
+use windows_sys::Win32::Security::{
+    EqualSid, GetTokenInformation, IsValidSid, TokenUser, TOKEN_QUERY, TOKEN_USER,
+};
+use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
+use windows_sys::Win32::System::Threading::{
+    GetCurrentProcess, GetProcessId, GetProcessTimes, OpenProcess, OpenProcessToken,
+    QueryFullProcessImageNameW, WaitForSingleObject, PROCESS_QUERY_LIMITED_INFORMATION,
+    PROCESS_SYNCHRONIZE,
+};
+
+const UNAVAILABLE: &str = "Local database process unavailable";
+
+/// Owns the observed kernel process and pins its verified executable file. A PID
+/// cannot be used as a replacement for this live handle by a connection caller.
+pub struct WindowsDatabaseProcess {
+    process: OwnedHandle,
+    _image: File,
+    pid: u32,
+    creation: u64,
+}
+
+impl WindowsDatabaseProcess {
+    pub fn open(resources: LocalDatabaseResources<'_>, pid: u32) -> Result<Self, &'static str> {
+        let plan = resource_plan(POSTGRES_RESOURCE_POLICY, resources.target)?;
+        crate::database_resources::verify_bundle(resources.root, &plan, resources.manifest_sha256)?;
+        Self::open_image(pid, &resources.root.join("bin/postgres.exe"))
+    }
+
+    fn open_image(pid: u32, expected: &Path) -> Result<Self, &'static str> {
+        // Deny image replacement or modification for this owner's lifetime.
+        let image = OpenOptions::new()
+            .read(true)
+            .share_mode(FILE_SHARE_READ)
+            .open(expected)
+            .map_err(|_| UNAVAILABLE)?;
+        // SAFETY: query/synchronize rights only; the successful process handle
+        // is non-inheritable and transfers exactly once to its native owner.
+        let raw = unsafe {
+            OpenProcess(
+                PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SYNCHRONIZE,
+                0,
+                pid,
+            )
+        };
+        if raw.is_null() {
+            return Err(UNAVAILABLE);
+        }
+        let process = unsafe { OwnedHandle::from_raw_handle(raw) };
+        if unsafe { GetProcessId(process.as_raw_handle()) } != pid {
+            return Err(UNAVAILABLE);
+        }
+        same_user(process.as_raw_handle())?;
+        let actual =
+            File::open(process_image(process.as_raw_handle())?).map_err(|_| UNAVAILABLE)?;
+        if file_identity(&actual)? != file_identity(&image)? {
+            return Err(UNAVAILABLE);
+        }
+        let mut creation = FILETIME::default();
+        let mut exit = FILETIME::default();
+        let mut kernel = FILETIME::default();
+        let mut user = FILETIME::default();
+        // SAFETY: the owned handle has query rights; all outputs are writable.
+        if unsafe {
+            GetProcessTimes(
+                process.as_raw_handle(),
+                &mut creation,
+                &mut exit,
+                &mut kernel,
+                &mut user,
+            )
+        } == 0
+        {
+            return Err(UNAVAILABLE);
+        }
+        let owner = Self {
+            process,
+            _image: image,
+            pid,
+            creation: (u64::from(creation.dwHighDateTime) << 32)
+                | u64::from(creation.dwLowDateTime),
+        };
+        owner.verify_live()?;
+        Ok(owner)
+    }
+
+    pub fn verify_live(&self) -> Result<(), &'static str> {
+        // SAFETY: zero-duration observation on an owned synchronization handle.
+        // Signaled/dead handles and failed observations are both refusals.
+        if unsafe { WaitForSingleObject(self.process.as_raw_handle(), 0) } != WAIT_TIMEOUT {
+            return Err(UNAVAILABLE);
+        }
+        Ok(())
+    }
+
+    pub fn pid(&self) -> u32 {
+        self.pid
+    }
+
+    pub fn creation_time(&self) -> u64 {
+        self.creation
+    }
+
+    #[cfg(feature = "runtime-probe")]
+    pub fn fixture_open(pid: u32, expected: &Path) -> Result<Self, &'static str> {
+        // A standalone fixture can verify its own held child image. Production
+        // callers can only select a file through the verified resource bundle.
+        Self::open_image(pid, expected)
+    }
+}
+
+fn process_image(process: HANDLE) -> Result<PathBuf, &'static str> {
+    let mut path = vec![0_u16; 32768];
+    let mut size = path.len() as u32;
+    // SAFETY: live process query handle and advertised writable UTF-16 buffer.
+    if unsafe { QueryFullProcessImageNameW(process, 0, path.as_mut_ptr(), &mut size) } == 0
+        || size == 0
+        || size as usize >= path.len()
+    {
+        return Err(UNAVAILABLE);
+    }
+    Ok(PathBuf::from(OsString::from_wide(&path[..size as usize])))
+}
+
+fn same_user(process: HANDLE) -> Result<(), &'static str> {
+    let current = token_user(unsafe { GetCurrentProcess() })?;
+    let remote = token_user(process)?;
+    // SAFETY: successful TOKEN_USER queries return owned, aligned buffers with
+    // inline SID storage. Both allocations remain live for the comparison.
+    unsafe {
+        let current_sid = (*(current.as_ptr().cast::<TOKEN_USER>())).User.Sid;
+        let remote_sid = (*(remote.as_ptr().cast::<TOKEN_USER>())).User.Sid;
+        if IsValidSid(current_sid) == 0
+            || IsValidSid(remote_sid) == 0
+            || EqualSid(current_sid, remote_sid) == 0
+        {
+            return Err(UNAVAILABLE);
+        }
+    }
+    Ok(())
+}
+
+fn token_user(process: HANDLE) -> Result<Vec<u64>, &'static str> {
+    let mut token = null_mut();
+    // SAFETY: borrowed process handle, query-only token and writable output.
+    if unsafe { OpenProcessToken(process, TOKEN_QUERY, &mut token) } == 0 {
+        return Err(UNAVAILABLE);
+    }
+    let token = unsafe { OwnedHandle::from_raw_handle(token) };
+    let mut size = 0;
+    // SAFETY: initial size query supplies no output allocation.
+    unsafe { GetTokenInformation(token.as_raw_handle(), TokenUser, null_mut(), 0, &mut size) };
+    if size < std::mem::size_of::<TOKEN_USER>() as u32 || size > 65536 {
+        return Err(UNAVAILABLE);
+    }
+    let mut buffer = vec![0_u64; (size as usize).div_ceil(8)];
+    // SAFETY: the aligned allocation contains at least the advertised byte count.
+    if unsafe {
+        GetTokenInformation(
+            token.as_raw_handle(),
+            TokenUser,
+            buffer.as_mut_ptr().cast(),
+            size,
+            &mut size,
+        )
+    } == 0
+    {
+        return Err(UNAVAILABLE);
+    }
+    Ok(buffer)
+}

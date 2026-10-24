@@ -1882,5 +1882,25 @@
   "scripts/check-windows-credential-relogon.py": {
     "kind": "test",
     "reason": "Explicit interactive Windows credential persistence across boots, session-only control and durable exact-scope cleanup receipts."
+  },
+  "apps/desktop/src-tauri/src/windows_file_identity.rs": {
+    "kind": "effect",
+    "reason": "Windows file-handle identity observations shared by loaded-library and process checks."
+  },
+  "apps/desktop/src-tauri/src/windows_process.rs": {
+    "kind": "effect",
+    "reason": "Owned Windows process handles, current-user token comparison, pinned executable identity and bounded native observations; no process signaling or WebView command."
+  },
+  "apps/desktop/src-tauri/probes/windows-process.rs": {
+    "kind": "test",
+    "reason": "Standalone synthetic child and process-owner lifetime driver, including production resource-bound observations."
+  },
+  "scripts/check-windows-process.py": {
+    "kind": "test",
+    "reason": "Actual Windows process identity, independent creation time, Unicode/long paths, wrong-image/user refusal and native-handle lifetime checks."
+  },
+  "scripts/check-windows-postgres-process.py": {
+    "kind": "test",
+    "reason": "Opt-in pinned PostgreSQL process and loopback TCP-owner observations with exact owned-cluster shutdown and storage cleanup."
   }
 }

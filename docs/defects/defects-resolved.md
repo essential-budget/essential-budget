@@ -1,5 +1,58 @@
 # Resolved defects
 
+## D285: the Windows process controller expects the previous workload marker
+
+Found 2026-10-24 after the corrected Windows process workload passes all child,
+foreign-user, pinned PostgreSQL, refusal-control and restored-source checks.
+The workload emits `EB_WINDOWS_PROCESS_PASSED` and the remote command returns
+success, but the private controller still requires `EB_WINDOWS_LIBRARY_PASSED`.
+It raises a completion-receipt error and exits one. Its guarded cleanup completes;
+independent queries establish all five cloud resource types absent. The original
+controller, captured output and source ledger remain unchanged.
+
+The controller copied the older library completion check without updating its
+expected workload. Correct the exact-line marker check and test the captured
+output plus missing, repeated, wrong-workload and decorated-marker controls.
+Do not rewrite the historical nonzero controller result or count the receipt
+failure as a failed native process test.
+
+Resolution, 2026-10-24: the original controller digest matches its captured
+ledger, and its completion error reproduces against the captured successful
+workload. A separate corrected controller requires exactly one complete process
+marker line. Its actual check accepts the unchanged captured output and refuses
+all five missing, duplicate, old-workload, prefixed and suffixed controls. The
+native results and independent cleanup remain valid; the original controller
+exit remains one. D285 is resolved by the separately verified receipt correction,
+without claiming a rerun or rewriting the historical controller.
+
+## D284: the Windows process fixture cannot launch an extended-length image path
+
+Found 2026-10-24 during the first actual Windows process-ownership workflow.
+Seven applicable child-process methods pass, but the Unicode/long-path method
+fails before invoking the native identity boundary: Python process creation
+returns Windows error 206. One separately supplied foreign-user method is
+skipped, and the full task fails after 4.413 seconds. The eight library
+regressions and 53 policy cases pass. PostgreSQL and refusal controls do not run.
+The controller fails; independent queries confirm all five cloud resource types
+absent.
+
+The fixture omits the explicit executable argument. Windows documents a
+`MAX_PATH` limit on command-line module discovery when `lpApplicationName` is
+null, even though the selected image uses extended-length syntax. The correction
+supplies the executable separately and retains a path longer than 260 characters.
+A fresh complete workflow, original-launcher failure control and exact-source
+replay are pending. No native identity policy is weakened. See the
+[process evidence](../plans/migration/evidence/03.3-windows-process-ownership.md).
+
+Resolution, 2026-10-24: the corrected actual Windows method passes with the
+same extended Unicode path and an explicit assertion that it exceeds 260
+characters. Reinstating the original omitted executable produces exactly one
+Windows error 206. Restoring exact fixture bytes passes the complete method
+again. All nine child/user methods, pinned PostgreSQL cases, native refusal
+controls and the final strict replay pass. Both workflows terminate and all five
+cloud resource types from each are independently absent. D284 is resolved as a
+fixture-launcher defect; no native process-identity policy was weakened.
+
 ## D283: profile environment overrides make Windows credentials unavailable
 
 Found 2026-10-24 during the corrected Windows credential-persistence workflow.
