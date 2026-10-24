@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D337: final-runner adjustment falls through after a preparation guard fails
+
+Found during the bounded adoption session on 2026-10-24. The private timeout
+adjustment matched process command text without constraining the executable,
+so its single-runner guard rejected. A following shell command still launched a
+second waiting final-runner process. Both waiters had no children and neither
+had started a final native attempt; the active ordinary-account work was separate.
+
+Resolution: verify executable identity as well as the exact script, require both
+waiters to have no children, stop only those waiters and launch the replacement
+from the successful preparation process. Exactly one replacement runner is
+independently observed. The final command timeout decreases from 1100 to 1000
+seconds; the same fourteen methods, receipt review and conservative 75-minute
+session bound remain intact. No host is created, session extended or acceptance
+assertion changed. The original rejection and adjustment receipt are retained in
+the private adoption evidence. This resolves orchestration duplication only;
+final replay and cleanup still require their own successful receipts.
+
+## D335: adoption fixture assumes the wrong metadata receipt and path spelling
+
+Found in source review before the first native adoption replay on 2026-10-24.
+The new stage helper expects a `reserved` receipt, but the existing location
+probe returns the selected-location receipt after writing. The physical-directory
+case also adds an extended prefix to an already extended native path. Correct
+the fixture to verify the existing selection receipt and exact persisted bytes,
+and compare the native path with its unprefixed spelling. Production admission
+and refusal assertions remain unchanged. Actual native verification is pending.
+
+Resolution, 2026-10-24: corrected the synthetic metadata receipt and path
+spelling before the frozen 648-input replay. All fourteen native adoption methods
+pass, including metadata stage publication, original/fallback authenticated
+adoption and all eight physical-path observations. Separate collection succeeds;
+the original source-review findings are retained above. D336 separately retains
+the untested observed-ancestor boundary and does not reopen these fixture fixes.
+
 ## D328: local capacity exhaustion interrupts static coverage
 
 Found 2026-10-24 after the process-record compiler and native gates pass. The

@@ -4,6 +4,96 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Paused at the Windows adoption verification and cleanup checkpoint
+
+The developer requested a pause at the next milestone. Evidence review and
+complete cloud cleanup are finished; the final native replay failed. Commit only
+this truthful documentation handoff with the required neutral identity, if not
+already committed, and stop. Preserve the implementation changes uncommitted.
+Resume only when requested. This supersedes older instructions below to continue
+immediately after a commit. No complete adoption or product acceptance is granted.
+
+Branch: `feature/windows-database-resources`. Completed local implementation
+commits are `5da682b` (native installation locations), `a54c89a` (postmaster
+observations), `a8fef87` (persistent creation) and `b335603` (signed signal
+identifiers), following the previously completed `fb835ef` and `d8b3d89`.
+Authenticated Windows adoption and its fixtures remain uncommitted. See the
+[measured evidence](evidence/03.3-windows-authenticated-adoption.md).
+
+Initial attempt 1 and ordinary-account attempt 3 each pass all fourteen methods.
+Attempt 2's four fault controls produce seven independently reviewed expected
+failures. Attempt 4 passes all 33 initialization/password/connection regressions.
+Source restoration and separate collection succeed for all four passing attempts.
+The ordinary account, profile, workspace, private desktop and foreign storage
+scope are absent. Earlier failed evidence remains preserved, including the old
+attempt-16 collection failure that became irrecoverable after its VM/disk deletion.
+
+Final attempt 5 runs all fourteen methods in 959.072 seconds: thirteen pass, but
+the resumed-child crash-control subcase errors during fallback fixture teardown.
+Removing the positively owned resource generation's `bin/postgres.exe` is denied
+with Windows error 5. Scope verification then reports a remaining fallback scope,
+preventing a new scope receipt. The separately collected scope log matches the
+initial receipt exactly and is stale, not final proof. The attempt exits 1 with
+successful collection. D338 preserves the actual failure; its cause is unresolved.
+
+Attempt 6 verifies all frozen source inputs at admission and passes five atomic
+publication controls, but its native absence audit also exits 1. Database/probe
+processes, accounts, profiles, workspaces and original scopes are absent; a
+fallback scope remains. Separate collection succeeds. The controller is then
+interrupted through its existing guarded cleanup and exits -2 at 72.095 minutes.
+No typed success or successful workload completion is published. Independent
+queries confirm VM, disk, firewall, subnet and network absence. No host remains.
+A later read-only scope diagnostic fails after cleanup begins; no extra live
+snapshot was recovered. Do not conflate cloud cleanup with native fixture cleanup.
+
+Private records are in `.local/windows-server-adoption-20261024/`. Read
+`location-session-run-pointer.json` and its exact referenced ledger before any
+remote ownership inspection. This session is finished: never extend, revive or
+reuse it. `failed-checkpoint-review.json` records the independent review;
+`failed-final-evidence-review.json` records the stale scope receipt. The original
+success reviewer and prepared success-finalization scripts have not passed and
+assume a successful final replay. Inspect and adapt orchestration before use.
+
+The frozen runtime map contains 648 inputs, SHA-256
+`0cc67bccf826fe9ce3af046f88959cfa164d5d417b33dc05603d5584ed4d28b6`.
+All three preceding sessions were independently rechecked absent before this host
+was created. A future host requires a fresh bounded session within the existing
+authorization and a new independent cleanup preflight. Preserve all existing
+passing and failing receipts before changing the map or repeating focused work.
+
+Both Windows compiler targets, production analysis and local native/static gates
+pass. Thirteen lifetime controls pass. All 52 pure coverage inputs remain
+unchanged: 97 policy cases and 22 pure Rust files retain 100% LLVM regions,
+branches, functions and lines. Both Linux regressions pass with 171 verified
+inputs, glibc 2.34, 97 policy cases and two entropy methods; both containers and
+three local socket namespaces are independently absent. The two local Windows-only
+skips are not native evidence. D335 and D337 are resolved with original findings
+preserved. D336 and D338 remain open. Next defect ID: D339.
+
+On resumption, investigate D338's process/job descendant and image-reference
+release and exact fixture teardown before fixing or repeating the focused case.
+Do not weaken exit/absence checks or force-stop an adopted persistent server.
+Then add native junction-ancestor refusal coverage and correct D336's observed
+path lookup using checked relative descent and fixed-drive admission. Preserve
+physical identity and the OS-known fallback ancestor's existing policy. Complete
+final replay, native absence and successful bounded-controller completion before
+committing the adoption implementation. Keep complete phase acceptance pending.
+
+A separate prototype in `.local/windows-metadata-capability-20261024/` has eight
+compiler controls and eight local metadata tests passing only in that source
+copy. It separates a unique metadata writer from shared pinned storage while
+retaining the public exclusive-write API. This is neither integrated production
+code nor native Windows evidence. After the adoption corrections, read the private
+`composition-next.md` in the adoption directory, then port and verify its three
+effect-file changes and added metadata test against the corrected source.
+
+Continue full Windows supervisor composition and stale-record recovery, packaged
+lifecycle, 03.4 and 03.5 after those prerequisites. D286/D272, frontend `0.0.66`,
+recovery-required financial entry until phase 05, neutral local commit identity,
+and all cost/data/history/publication restrictions remain unchanged. No pushes
+or publication occurred. Keep the private receipts and uncommitted source for
+resumption.
+
 ## Verified signal guard, adoption next
 
 Persistent Windows creation is committed as `a8fef87`. The following D333 signed

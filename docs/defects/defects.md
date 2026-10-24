@@ -1,5 +1,55 @@
 # Open defects
 
+## D338: resumed-child crash fixture cannot remove the PostgreSQL executable
+
+Found in the final native adoption replay on 2026-10-24. Thirteen of fourteen
+methods pass; the resumed subcase of
+`test_crash_before_persistence_cancels_the_exact_child` errors during fallback
+fixture teardown. `shutil.rmtree` receives Windows error 5 while removing the
+owned resource generation's `bin/postgres.exe`. The exact child-exit assertion
+preceding teardown has completed, but this does not prove that every image
+reference is released. Do not assume a live survivor or a harmless timing race.
+
+The suite runs all fourteen methods in 959.072 seconds and fails with one error.
+Its final cleanup assertion then reports an owned fallback scope remaining, so a
+new scope receipt is never written. The separately collected scope log is
+byte-identical to the initial successful run and must not be treated as final
+proof. Attempt 5 exits 1 with successful collection. Attempt 6 also exits 1 with
+successful collection: its independent audit finds database/probe processes,
+accounts, profiles, workspaces and original storage scopes absent, but a fallback
+scope remains. All source inputs match at that audit's admission boundary.
+
+Preserve the raw traceback, both failed receipts and the stale-receipt comparison
+in `.local/windows-server-adoption-20261024/`. Investigate process/job descendant
+and image-handle release, plus positively owned fixture teardown, before fixing
+or repeating the focused case. Retain the initial and ordinary-account passes,
+all four fault controls and 33 regressions. Do not weaken the exit/absence checks,
+force-stop an adopted persistent server, or claim a final replay pass. Complete
+cloud cleanup is independent of native fixture cleanup. D336 remains separate.
+The controller subsequently exits -2 after guarded cleanup; independent VM,
+disk, firewall, subnet and network absence is confirmed. A follow-up read-only
+scope query fails after cleanup starts, so no additional live snapshot is claimed.
+
+## D336: observed directory lookup does not inspect every ancestor
+
+Found in the authenticated-adoption source review on 2026-10-24.
+`WindowsDataDirectory::verify_observed_path` validates the local-drive spelling,
+opens the complete observed path and checks the final directory and physical
+identity. Unlike installation acquisition, that lookup does not inspect and pin
+each observed ancestor before descending. The final no-reparse flag does not
+establish that intermediate components were ordinary directories, and a lexical
+drive name alone does not establish a fixed local drive.
+
+This is a source-review candidate; the current native suite covers path spellings
+and different directories but does not establish junction-ancestor refusal.
+Retain the active frozen-source receipts. Add native alias/ancestor refusal
+coverage, use checked relative descent and fixed-drive admission for observations,
+and preserve the physical identity comparison before closing this finding.
+No complete adoption or phase acceptance is granted by the current path cases.
+The [native object-attributes contract](https://learn.microsoft.com/en-us/windows/win32/api/ntdef/ns-ntdef-_object_attributes)
+specifies relative roots and refusal of reparsing during name resolution; the
+existing installation walk already applies that boundary.
+
 ## D286: pinned Windows initialization refuses long executable and data paths
 
 Found 2026-10-24 during preparation for Windows supervisor composition. The
