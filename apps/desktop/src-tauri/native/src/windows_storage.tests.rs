@@ -260,3 +260,30 @@ fn paths_preserve_unicode_and_use_extended_length_without_normalizing_aliases() 
         assert!(windows_storage_paths(&format!("C:\\{name}")).is_ok());
     }
 }
+
+#[test]
+fn nested_storage_keeps_both_application_levels_private_below_os_ancestors() {
+    use WindowsStorageEntry::{Ancestor, Directory, Parent};
+    for (nested, expected) in [
+        (false, [Ancestor, Ancestor, Parent, Directory]),
+        (true, [Ancestor, Ancestor, Directory, Directory]),
+    ] {
+        for (index, entry) in expected.into_iter().enumerate() {
+            assert_eq!(windows_storage_entry(index, 4, nested), Ok(entry));
+        }
+    }
+    assert_eq!(windows_storage_entry(0, 2, false), Ok(Parent));
+    assert_eq!(windows_storage_entry(0, 3, true), Ok(Ancestor));
+    for (index, count, nested) in [
+        (0, 0, false),
+        (0, 1, true),
+        (0, 2, true),
+        (2, 2, false),
+        (usize::MAX, usize::MAX, true),
+    ] {
+        assert_eq!(
+            windows_storage_entry(index, count, nested),
+            Err("Invalid local storage")
+        );
+    }
+}

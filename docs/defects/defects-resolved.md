@@ -1,5 +1,86 @@
 # Resolved defects
 
+## D283: profile environment overrides make Windows credentials unavailable
+
+Found 2026-10-24 during the corrected Windows credential-persistence workflow.
+All eight metadata methods, fourteen storage methods and 53 policy cases pass.
+Six of seven credential methods pass, including concurrent create-only writes,
+malformed-value refusal and bounded lock contention. The environment-override
+method receives `Unavailable` instead of the expected duplicate refusal when
+`LOCALAPPDATA`, `APPDATA` and `USERPROFILE` point to a fresh decoy. All eight owned
+credential scopes are independently absent. The complete task fails in 62.946
+seconds; refusal controls and second-boot persistence are not reached.
+
+This outcome does not identify the failing native boundary. Preserve the failed
+source and logs under `credential-corrected-` in
+`.local/windows-resources-20261023/`. Its controller exits one and all five cloud
+resource types are independently absent. Add native path-resolution observations
+and individual-variable cases. The fourth workflow's independent API observations identify the failure:
+implicit known-folder lookup returns `0x80070003` under `USERPROFILE` overrides.
+The explicit owned process-token lookup returns the identical OS path under
+every individual and combined override. The complete credential suite and
+restored-source replay now pass. Second-boot persistence and final cleanup are
+still pending, so D283 remains open.
+
+Resolution, 2026-10-24: the complete fourth Windows workflow passes all
+seven credential methods, fourteen storage methods, eight metadata regressions,
+five independent refusal controls, exact-source replay and second actual boot.
+Persistent fingerprints survive, duplicate replacement is refused and the
+session-only control disappears. All 31 historical synthetic scopes and all
+five cloud resource types are independently absent. The controller exits zero.
+Local/cross-target gates pass; the pure Rust and TypeScript four-metric gates
+remain enforced. See the [credential evidence](../plans/migration/evidence/03.3-windows-credential-persistence.md).
+
+## D282: first interactive Windows credential reads are unavailable
+
+Found 2026-10-23 during the Windows credential-persistence prerequisite after
+`99c5e8d`. Actual Windows Server 2022 x64 native analysis and 52 policy cases
+pass. In a verified interactive desktop session, six of seven process methods
+fail on their initial read of a fresh synthetic scope with `Unavailable`;
+invalid-scope rejection passes. The seven-method run takes 8.393 seconds.
+No fixture credential is created, and the owned-scope ledger is empty. Refusal
+controls, restored-source replay and second-boot persistence are not reached.
+
+The current portable error deliberately omits OS details, so the retained first
+run does not identify whether known-folder resolution, protected coordination or
+Credential Manager itself rejects the read. Do not infer a root cause from the
+shared error. Preserve the failed workflow, add bounded private boundary
+observations, reproduce and fix the cause without weakening ownership, locking,
+create-only semantics or the interactive gate. Private evidence uses
+`credentials-` under `.local/windows-resources-20261023/`. The controller exits
+one after guarded cloud cleanup; all five cloud resource types are independently
+absent. A second isolated run adds bounded private boundary observations and
+restores exact original source before the full test replay.
+
+The second workflow reproduces the same six failures after exact diagnostic
+source restoration, in 1.772 seconds. Both direct and strict task environments
+report the same rejection: the OS app-data directory has an Administrators owner
+and grants only the current user, System and Administrators full access. The
+ordinary storage lease requires a user-owned immediate parent, so it refuses
+that directory before credential access. This is a composition error, not a
+Credential Manager denial or strict-environment difference. Both failed
+controllers exit one and all five resource types are independently absent for
+each. Diagnostic receipts use `credential-diagnostic-` in the same private directory.
+
+The correction creates two protected user-owned application levels below the
+existing OS-managed ancestors. Existing owner/ACL policies and ordinary acquisition
+remain strict; no OS directory ACL is changed. New actual-process tests require
+both private levels, preserve the parent ACL, reject junctions and share the
+persistent lock across acquisition modes. Both compiler targets and the expanded
+pure coverage gate pass. The corrected interactive workflow passes all fourteen storage methods and the
+initial credential operations. Its separate environment-override failure is D283.
+All eight owned credential scopes and all five cloud resource types are
+independently absent. D282 remains open until the complete corrected proof passes.
+
+Resolution, 2026-10-24: the complete fourth Windows workflow passes all
+seven credential methods, fourteen storage methods, eight metadata regressions,
+five independent refusal controls, exact-source replay and second actual boot.
+Persistent fingerprints survive, duplicate replacement is refused and the
+session-only control disappears. All 31 historical synthetic scopes and all
+five cloud resource types are independently absent. The controller exits zero.
+Local/cross-target gates pass; the pure Rust and TypeScript four-metric gates
+remain enforced. See the [credential evidence](../plans/migration/evidence/03.3-windows-credential-persistence.md).
+
 ## D281: Windows administrative output is decoded as a UTF-8 protocol
 
 Found 2026-10-23 after the seventh resource run passes all ten applicable Windows
@@ -706,6 +787,12 @@ rejects the command before any task starts. Preserve
 Resolution: The same tasks run with `--cache=local:w` and the unchanged local
 network preload. All 22 tasks pass with zero cache hits. No check or cache
 invalidation rule is removed.
+
+The 2026-10-24 Windows credential continuation repeats this command-line
+conflict before any task starts. Its failed log is retained as
+`credential-profile-static.log`; a fresh local cache directory then runs all
+21 static tasks successfully with zero cache hits. This is the same D235
+invocation error, not an implementation regression.
 
 ## D234: resumed Linux initialization checks cannot reach the local container runtime
 
@@ -2988,6 +3075,13 @@ five tasks, including the full native command. Keep output-sharing task graphs
 sequential, not merely browser runs. Private logs are
 `.local/windows-storage-native.log` and
 `.local/windows-storage-native-sequential.log`. No product change is inferred.
+
+The Windows credential continuation on 2026-10-23 repeats this orchestration
+failure when two independent task graphs rebuild the same library outputs.
+The first native graph fails with missing core exports; its private
+`credentials-native.log` is preserved under `.local/windows-resources-20261023/`.
+After the static graph completes, the sequential native replay passes all five
+tasks uncached in 32.397 seconds. No product code or test requirement changes.
 
 ## D145: detached-transaction fixture omits the durable source account key
 

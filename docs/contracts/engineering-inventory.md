@@ -1161,3 +1161,21 @@ both compiler targets, both focused Linux regressions and local native/static
 gates pass. Cloud/container cleanup is independently verified. Pure-source scope
 is unchanged. See the
 [client-library evidence](../plans/migration/evidence/03.3-windows-client-library.md).
+
+## Phase 03.3 Windows credential persistence prerequisite
+
+`windows_credentials.rs` implements the shared native database-secret contract
+with scoped Credential Manager records and per-operation protected storage
+coordination. Shared pure policy owns native target encoding, error classification
+and nested storage roles. Both private application levels retain existing strict
+ACLs. Explicit process-token known-folder resolution keeps the namespace stable
+under profile environment overrides. Existing dependency versions are unchanged.
+
+Runtime-only fixtures extend the shared keychain suite and verify a second actual
+interactive boot with a session-only control. All seven Windows credential
+methods, fourteen storage methods, eight metadata regressions and five refusal
+controls pass, including restored/post-boot replays. All 31 historical synthetic
+scopes and five cloud resource types are independently absent. Local/cross-target
+gates pass; twelve pure Rust and 67 pure TypeScript files retain their measured
+four-metric per-file 100% gates. The Windows supervisor consumer remains pending.
+See the [persistence evidence](../plans/migration/evidence/03.3-windows-credential-persistence.md).

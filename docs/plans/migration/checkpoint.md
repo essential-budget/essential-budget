@@ -1,10 +1,60 @@
 # Migration session checkpoint
 
-Updated 2026-10-23 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
+
+**03.3 Windows credential persistence, 2026-10-24:** verified after local commit
+`99c5e8d`. All seven actual Windows credential methods, fourteen storage methods,
+eight metadata regressions and 53 policy cases pass. Five weakened-implementation
+controls fail as required, exact source is restored, and the complete strict task
+passes again. A second actual interactive boot preserves both credential
+fingerprints, refuses replacements and loses the session-only control. The final
+strict replay passes in 53.456 seconds. All 31 historical synthetic scopes are
+independently absent.
+
+The controller exits zero. Independent queries establish the VM, disk, firewall,
+subnet and network absent; no controller remains active. D282 and D283 are resolved.
+Their three earlier failed workflows, source snapshots and independent cleanup
+remain preserved separately. Native profile observations reproduce the implicit
+lookup failure under `USERPROFILE` overrides; explicit process-token lookup
+retains the identical OS location. Two protected application-directory levels
+preserve every existing ownership and ACL policy below OS-managed ancestors.
+
+Both Windows compiler targets, the production MSVC library without runtime
+fixtures and final macOS keychain regression pass. The 21-task static graph passes
+uncached in 14.398 seconds, with 477 unit cases and all 67 pure TypeScript files
+at per-file 100% across four metrics. The corrected native graph passes five
+tasks uncached in 37.574 seconds; three socket namespaces are independently absent.
+Both focused glibc 2.34 Linux replays pass two entropy methods and 53 policy cases,
+with all 122 inputs matching and both containers independently absent. All twelve
+pure Rust owners and coverage rejection controls pass. The subsequent token
+change adds no pure source. Preserve earlier D144/D235 command failures; their
+corrected replays pass. Do not overlap native/static graphs that rebuild shared
+library output.
+
+All 592 source inputs outside `docs/` have compact sorted-map SHA-256
+`07fa45a4acb6c2f18c7dc08ba51ee41cb7a93faab4cba28019b2e6ed24727831`.
+All staged source hashes match the Windows snapshot. Private final receipts use
+`credential-profile-` under `.local/windows-resources-20261023/`, including
+`credential-profile-source-receipt.json` and
+`credential-profile-independent-cloud-audit.json`. Failed attempts use
+`credentials-`, `credential-diagnostic-` and `credential-corrected-` in the same
+directory. See the [persistence evidence](evidence/03.3-windows-credential-persistence.md).
+
+Continue 03.3 authenticated Windows loopback/process ownership, then supervisor
+composition, 03.4 and 03.5. Next-boundary observations and an unintegrated native
+process-owner prototype are private under `.local/windows-connections-20261024/`;
+its MSVC analysis passes, but it has no actual-process proof or production
+consumer yet. Reuse the shared SQL/result/deadline logic, hold verified process
+identity before authentication, and measure actual PostgreSQL socket ownership.
+Continue after the credential commit. No push or publication. Next defect ID: D284.
+D272 is a redistribution obligation, not an internal-work blocker. Financial
+entry remains recovery-required until phase 05; frontend `0.0.66` is unchanged.
+
+## Prior verified client-library milestone
 
 **03.3 Windows client library, 2026-10-23:** verified after `9f04353`.
 All eight actual Windows Server 2022 x64 loader methods pass. Removing loaded-module

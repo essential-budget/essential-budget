@@ -74,6 +74,14 @@ if ($v.operation -eq 'private') {
         $a.AddAccessRule($r)
     }
     Set-Acl -LiteralPath $p -AclObject $a
+} elseif ($v.operation -eq 'admin-owner') {
+    $a = Get-Acl -LiteralPath $p
+    $s = New-Object System.Security.Principal.SecurityIdentifier('S-1-5-32-544')
+    $a.SetOwner($s)
+    Set-Acl -LiteralPath $p -AclObject $a
+    if ((Get-Acl -LiteralPath $p).GetOwner([System.Security.Principal.SecurityIdentifier]).Value -ne $s.Value) {
+        throw 'Administrator-owned fixture is missing'
+    }
 } elseif ($v.operation -in @('grant-read', 'grant-write', 'grant-installer')) {
     $a = Get-Acl -LiteralPath $p
     if ($v.operation -eq 'grant-installer') {
@@ -209,6 +217,56 @@ class WindowsStorageTests(unittest.TestCase):
             self.assertEqual(lock.stat().st_ino, inode)
             self.assertEqual(lock.read_bytes(), b"stale synthetic PID text")
             self.assertEqual(sentinel.read_bytes(), b"acknowledged synthetic contents")
+
+    def test_nested_private_storage_preserves_an_administrator_owned_os_parent(self):
+        with fixture() as parent:
+            acl(parent, "admin-owner")
+            before = acl(parent, "read")
+            self.assert_refused(parent / "direct")
+            self.assertFalse((parent / "direct").exists())
+            root = parent / "private coordination" / "operations"
+            result = self.invoke(root, "nested")
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"locked\n", b""))
+            self.assertEqual(acl(parent, "read"), before)
+            inode = (root / "supervisor.lock").stat().st_ino
+            with holder(self.binary, root, "nested") as child:
+                self.assertEqual(response(child), b"locked\n")
+                for mode in ["nested", "create", "existing"]:
+                    refused = self.invoke(root, mode)
+                    self.assertEqual((refused.returncode, refused.stdout, refused.stderr),
+                                     (1, b"", b"Local storage already in use\n"))
+                child.kill()
+                child.wait(timeout=10)
+            self.assertEqual(self.invoke(root, "nested").returncode, 0)
+            self.assertEqual(self.invoke(root, "existing").returncode, 0)
+            self.assertEqual((root / "supervisor.lock").stat().st_ino, inode)
+
+    def test_both_nested_private_levels_refuse_acl_or_owner_changes_without_repair(self):
+        for level, operation in [("parent", "grant-read"), ("parent", "inherit"),
+                                  ("parent", "admin-owner"), ("root", "grant-read"),
+                                  ("root", "inherit")]:
+            with self.subTest(level=level, operation=operation), fixture() as parent:
+                root = parent / "private coordination" / "operations"
+                self.assertEqual(self.invoke(root, "nested").returncode, 0)
+                target = root.parent if level == "parent" else root
+                acl(target, operation)
+                before = acl(target, "read")
+                self.assert_refused(root, "nested")
+                self.assertEqual(acl(target, "read"), before)
+
+    def test_nested_private_parent_junction_cannot_redirect_creation(self):
+        with fixture() as parent:
+            target = parent / "untouched"
+            target.mkdir()
+            alias = parent / "private coordination"
+            powershell(r"""
+$ErrorActionPreference = 'Stop'
+$v = [Console]::In.ReadToEnd() | ConvertFrom-Json
+New-Item -ItemType Junction -Path $v.alias -Target $v.target | Out-Null
+""", {"alias": str(alias), "target": str(target)})
+            self.assert_refused(alias / "operations", "nested")
+            self.assertEqual(list(target.iterdir()), [])
+            alias.rmdir()
 
     def test_long_path_fixture_is_removed_after_failure(self):
         with self.assertRaisesRegex(RuntimeError, "Synthetic fixture failure"):

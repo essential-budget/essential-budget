@@ -23,6 +23,8 @@ pub mod local_storage;
 pub mod local_storage;
 #[cfg(all(unix, feature = "local-baseline"))]
 pub mod local_supervisor;
+#[cfg(windows)]
+pub mod windows_credentials;
 
 #[cfg(feature = "bundled-database")]
 pub fn verify_packaged_database(

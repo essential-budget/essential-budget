@@ -84,6 +84,27 @@ pub fn macos_secret_failure(code: i32) -> LocalSecretFailure {
     }
 }
 
+pub fn windows_secret_failure(code: u32) -> LocalSecretFailure {
+    match code {
+        1168 => LocalSecretFailure::Missing,
+        5 => LocalSecretFailure::Denied,
+        _ => LocalSecretFailure::Unavailable,
+    }
+}
+
+pub fn windows_database_secret_target(
+    installation: &str,
+    purpose: DatabaseSecretPurpose,
+) -> Result<Vec<u16>, LocalSecretFailure> {
+    let account = database_secret_account(installation, purpose)?;
+    Ok(
+        format!("org.essentialbudget.desktop.local-postgres/{account}")
+            .encode_utf16()
+            .chain(Some(0))
+            .collect(),
+    )
+}
+
 #[cfg(test)]
 #[path = "local_secrets.tests.rs"]
 mod tests;

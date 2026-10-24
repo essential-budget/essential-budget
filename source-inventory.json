@@ -1874,5 +1874,13 @@
   "scripts/check-local-library.py": {
     "kind": "test",
     "reason": "Opt-in actual verified libpq loading, Unicode paths, owner lifetime, manifest integrity, Windows dependency search and preloaded-module conflict controls with owned cleanup."
+  },
+  "apps/desktop/src-tauri/src/windows_credentials.rs": {
+    "kind": "effect",
+    "reason": "Current-user Credential Manager calls and verified per-operation filesystem coordination; no WebView command."
+  },
+  "scripts/check-windows-credential-relogon.py": {
+    "kind": "test",
+    "reason": "Explicit interactive Windows credential persistence across boots, session-only control and durable exact-scope cleanup receipts."
   }
 }

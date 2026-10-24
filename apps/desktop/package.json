@@ -14,7 +14,8 @@
     "check:windows-installation": "bun run check:windows-storage && python ../../scripts/check-windows-installation.py",
     "check:windows-environment": "cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --locked --offline --no-default-features --features runtime-probe --lib --bin essential-budget-local-probe -- -D warnings && python ../../scripts/check-local-connection.py",
     "check:windows-entropy": "cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --locked --offline --no-default-features --features runtime-probe --lib --bin essential-budget-secret-probe -- -D warnings && python ../../scripts/check-local-entropy.py",
-    "check:windows-library": "cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --locked --offline --no-default-features --features runtime-probe --lib --bin essential-budget-local-probe -- -D warnings && python ../../scripts/check-local-library.py --allow-local-library-validation"
+    "check:windows-library": "cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --locked --offline --no-default-features --features runtime-probe --lib --bin essential-budget-local-probe -- -D warnings && python ../../scripts/check-local-library.py --allow-local-library-validation",
+    "check:windows-credentials": "bun run check:windows-storage && cargo clippy --manifest-path src-tauri/Cargo.toml --locked --offline --no-default-features --features runtime-probe --lib --bin essential-budget-secret-probe -- -D warnings && python ../../scripts/check-local-secrets.py --allow-keychain-validation"
   },
   "dependencies": {
     "@essential-budget/web": "workspace:*"

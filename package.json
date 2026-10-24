@@ -67,7 +67,8 @@
     "verify:windows-installation": "node scripts/run-local.mjs check:windows-installation --filter=@essential-budget/desktop",
     "verify:windows-environment": "node scripts/run-local.mjs check:windows-environment --filter=@essential-budget/desktop",
     "verify:windows-entropy": "node scripts/run-local.mjs check:windows-entropy --filter=@essential-budget/desktop",
-    "verify:windows-library": "node scripts/run-local.mjs check:windows-library --filter=@essential-budget/desktop"
+    "verify:windows-library": "node scripts/run-local.mjs check:windows-library --filter=@essential-budget/desktop",
+    "verify:windows-credentials": "node scripts/run-local.mjs check:windows-credentials --filter=@essential-budget/desktop"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

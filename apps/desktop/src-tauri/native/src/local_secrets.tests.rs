@@ -97,3 +97,33 @@ fn owned_credentials_preserve_exact_bytes_and_one_terminator_without_accepting_b
         ));
     }
 }
+
+#[test]
+fn windows_targets_preserve_canonical_scope_and_one_native_terminator() {
+    let id = "019eea3b-04f0-7000-8000-000000000001";
+    for (purpose, name) in [
+        (DatabaseSecretPurpose::Supervisor, "supervisor"),
+        (DatabaseSecretPurpose::Application, "application"),
+    ] {
+        let target = windows_database_secret_target(id, purpose).unwrap();
+        let expected = format!("org.essentialbudget.desktop.local-postgres/v1/{id}/{name}\0");
+        assert_eq!(target, expected.encode_utf16().collect::<Vec<_>>());
+    }
+    assert_eq!(
+        windows_database_secret_target("invalid", DatabaseSecretPurpose::Supervisor),
+        Err(LocalSecretFailure::InvalidScope)
+    );
+}
+
+#[test]
+fn windows_login_or_unexpected_errors_never_look_like_missing_credentials() {
+    for (code, expected) in [
+        (1168, LocalSecretFailure::Missing),
+        (5, LocalSecretFailure::Denied),
+        (1312, LocalSecretFailure::Unavailable),
+        (0, LocalSecretFailure::Unavailable),
+        (87, LocalSecretFailure::Unavailable),
+    ] {
+        assert_eq!(windows_secret_failure(code), expected);
+    }
+}

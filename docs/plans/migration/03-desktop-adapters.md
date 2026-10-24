@@ -1,6 +1,6 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `9f04353`.
+Status: In progress on `feature/windows-database-resources` after `99c5e8d`.
 Windows preparation and its full actual Windows scenario pass. D279 and D281
 are resolved within that scope. D272 retains the production redistribution
 evidence gap and does not prevent private implementation/testing.
@@ -77,6 +77,15 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [Windows credential-persistence prerequisite](evidence/03.3-windows-credential-persistence.md)
+passes all seven actual Windows credential methods, fourteen storage methods,
+eight metadata regressions, five refusal controls and a second-boot persistence
+proof. The restored and post-boot strict tasks pass; all 31 historical synthetic
+credential scopes and all five cloud resource types are independently absent.
+Local/cross-target checks pass. D282/D283 are resolved; authenticated Windows
+connections, supervisor composition and packaged/client acceptance remain pending.
+No product acceptance row advances.
 
 The [Windows client-library prerequisite](evidence/03.3-windows-client-library.md)
 passes all eight actual Windows methods, three independent refusal controls and

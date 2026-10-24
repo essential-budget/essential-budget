@@ -96,6 +96,7 @@ fn run() -> Result<(), &'static str> {
         | "installation-vacant" => LocalStorageLock::acquire(root)?,
         "create" => LocalStorageLock::acquire(root)?,
         "existing" => LocalStorageLock::acquire_existing(root)?,
+        "nested" => LocalStorageLock::acquire_nested(root)?,
         _ => return Err("Invalid storage fixture mode"),
     };
     if mode == "installation-vacant" {
@@ -129,7 +130,7 @@ fn run() -> Result<(), &'static str> {
             }
             _ => return Err("Invalid installation fixture operation"),
         }
-    } else if mode != "create" && mode != "existing" {
+    } else if mode != "create" && mode != "existing" && mode != "nested" {
         return Err("Installation fixture record required");
     }
     let mut output = std::io::stdout().lock();

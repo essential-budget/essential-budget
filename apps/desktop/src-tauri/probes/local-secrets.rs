@@ -13,11 +13,13 @@ fn entropy_fixture() -> Result<serde_json::Value, essential_budget_native::Local
     Ok(serde_json::json!({"generated": true, "distinct": true, "recovered": true}))
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", windows))]
 fn run() -> Result<serde_json::Value, essential_budget_native::LocalSecretFailure> {
-    use essential_budget_desktop::{
-        local_keychain::MacDatabaseSecrets, local_secrets::generate_database_secret,
-    };
+    #[cfg(target_os = "macos")]
+    use essential_budget_desktop::local_keychain::MacDatabaseSecrets as Store;
+    use essential_budget_desktop::local_secrets::generate_database_secret;
+    #[cfg(windows)]
+    use essential_budget_desktop::windows_credentials::WindowsDatabaseSecrets as Store;
     use essential_budget_native::{
         database_secret_account, DatabaseSecret, DatabaseSecretPurpose, LocalSecretFailure,
     };
@@ -32,7 +34,7 @@ fn run() -> Result<serde_json::Value, essential_budget_native::LocalSecretFailur
         _ => return Err(LocalSecretFailure::InvalidScope),
     };
     database_secret_account(&args[1], purpose)?;
-    let store = MacDatabaseSecrets::open_default()?;
+    let store = Store::open_default()?;
     let fingerprint =
         |secret: &DatabaseSecret| format!("{:x}", Sha256::digest(secret.as_c_str().to_bytes()));
     match args[0].as_str() {
@@ -48,6 +50,17 @@ fn run() -> Result<serde_json::Value, essential_budget_native::LocalSecretFailur
         "delete" => {
             store.remove(&args[1], purpose)?;
             Ok(serde_json::json!({"removed": true}))
+        }
+        #[cfg(windows)]
+        "session-control" => {
+            let secret = generate_database_secret()?;
+            store.fixture_session_credential(&args[1], purpose, &secret)?;
+            Ok(serde_json::json!({"sessionControlPresent": true}))
+        }
+        #[cfg(windows)]
+        "hold-coordination" => {
+            store.fixture_hold_coordination()?;
+            Ok(serde_json::json!({"released": true}))
         }
         "malformed" => {
             store.fixture_malformed(&args[1], purpose)?;
@@ -79,7 +92,7 @@ fn main() {
         }
         return;
     }
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", windows))]
     {
         use std::io::Write;
         match run() {
@@ -98,7 +111,7 @@ fn main() {
             }
         }
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(not(any(target_os = "macos", windows)))]
     {
         eprintln!("Native keychain fixture unavailable");
         std::process::exit(1);

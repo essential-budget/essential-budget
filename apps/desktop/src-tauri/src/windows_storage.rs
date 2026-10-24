@@ -1,8 +1,8 @@
 //! Windows storage effects. Only native OS app-data composition supplies paths.
 //! Handles pin the entire checked chain without delete sharing for the lease.
 use essential_budget_native::windows_storage::{
-    windows_storage_acl, windows_storage_metadata, windows_storage_paths, StorageAce,
-    StoragePrincipal, WindowsStorageEntry,
+    windows_storage_acl, windows_storage_entry, windows_storage_metadata, windows_storage_paths,
+    StorageAce, StoragePrincipal, WindowsStorageEntry,
 };
 use std::ffi::c_void;
 use std::fs::{File, TryLockError};
@@ -298,11 +298,18 @@ impl LocalStorageLock {
     }
 
     pub fn acquire(root: &Path) -> Result<Self, &'static str> {
-        Self::acquire_mode(root, true)
+        Self::acquire_mode(root, true, false)
     }
 
     pub fn acquire_existing(root: &Path) -> Result<Self, &'static str> {
-        Self::acquire_mode(root, false)
+        Self::acquire_mode(root, false, false)
+    }
+
+    /// Create two protected user-owned application leaves beneath existing OS
+    /// ancestors. This supports app-data folders with a system-managed owner.
+    /// Both new levels retain private ACL and owner checks; no existing ACL changes.
+    pub fn acquire_nested(root: &Path) -> Result<Self, &'static str> {
+        Self::acquire_mode(root, true, true)
     }
 
     /// Only the two fixed setup records are available through this internal
@@ -389,7 +396,7 @@ impl LocalStorageLock {
         Ok(())
     }
 
-    fn acquire_mode(root: &Path, create: bool) -> Result<Self, &'static str> {
+    fn acquire_mode(root: &Path, create: bool, private_parent: bool) -> Result<Self, &'static str> {
         let paths = windows_storage_paths(root.to_str().ok_or(INVALID)?)?;
         let user = CurrentUser::load()?;
         let drive: Vec<u16> = paths[0].encode_utf16().chain(Some(0)).collect();
@@ -402,13 +409,7 @@ impl LocalStorageLock {
         }
         let mut chain = Vec::new();
         for (index, path) in paths.iter().enumerate() {
-            let entry = if index == paths.len() - 1 {
-                WindowsStorageEntry::Directory
-            } else if index == paths.len() - 2 {
-                WindowsStorageEntry::Parent
-            } else {
-                WindowsStorageEntry::Ancestor
-            };
+            let entry = windows_storage_entry(index, paths.len(), private_parent)?;
             let file = user.open(
                 path,
                 false,

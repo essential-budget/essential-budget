@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 import uuid
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,8 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class LocalKeychainTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if sys.platform != "darwin":
-            raise RuntimeError("This credential fixture requires the macOS keychain")
+        if sys.platform != "darwin" and os.name != "nt":
+            raise RuntimeError("This credential fixture requires a supported OS credential store")
         build = subprocess.run([
             "cargo", "build", "--manifest-path", str(ROOT / "apps/desktop/src-tauri/Cargo.toml"),
             "--locked", "--offline", "--no-default-features", "--features", "runtime-probe",
@@ -39,11 +40,24 @@ class LocalKeychainTests(unittest.TestCase):
             os.fsync(descriptor)
         finally:
             os.close(descriptor)
-        parent = os.open(receipts, os.O_RDONLY | os.O_DIRECTORY)
-        try:
-            os.fsync(parent)
-        finally:
-            os.close(parent)
+        if os.name == "nt":
+            # Publish the flushed ledger with the native write-through boundary
+            # before any item mutation. Append fsync then protects each record.
+            import ctypes
+            from ctypes import wintypes
+            move = ctypes.WinDLL("kernel32", use_last_error=True).MoveFileExW
+            move.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.DWORD]
+            move.restype = wintypes.BOOL
+            published = cls.ledger.with_suffix(".owned.jsonl")
+            if not move(str(cls.ledger), str(published), 8):
+                raise RuntimeError("Owned credential ledger publication failed")
+            cls.ledger = published
+        else:
+            parent = os.open(receipts, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(parent)
+            finally:
+                os.close(parent)
         print("Owned keychain ledger: " + cls.ledger.relative_to(ROOT).as_posix(), flush=True)
 
     @classmethod
@@ -55,9 +69,9 @@ class LocalKeychainTests(unittest.TestCase):
         print(f"All {len(cls.owned)} exact owned keychain scopes are independently absent.", flush=True)
 
     @classmethod
-    def invoke(cls, operation, installation, purpose="supervisor"):
+    def invoke(cls, operation, installation, purpose="supervisor", environment=None):
         child = subprocess.Popen([str(cls.binary), operation, installation, purpose],
-                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment)
         try:
             output, error = child.communicate(timeout=20)
             return child.returncode, output, error
@@ -141,6 +155,46 @@ class LocalKeychainTests(unittest.TestCase):
     def test_invalid_scope_is_refused_before_accessing_a_keychain_item(self):
         for installation, purpose in [("invalid", "supervisor"), (str(uuid.uuid4()), "unscoped")]:
             self.assertEqual(self.invoke("create", installation, purpose), (1, b"", b"InvalidScope\n"))
+
+    @unittest.skipUnless(os.name == "nt", "Windows credential coordination")
+    def test_busy_coordination_is_bounded_and_releases_after_process_exit(self):
+        installation = self.own()
+        child = subprocess.Popen([str(self.binary), "hold-coordination", installation, "supervisor"],
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            with ThreadPoolExecutor(max_workers=1) as worker:
+                ready = worker.submit(child.stdout.readline)
+                try:
+                    self.assertEqual(ready.result(timeout=10), b'{"held":true}\n')
+                except BaseException:
+                    child.kill()
+                    raise
+            start = time.monotonic()
+            self.assertEqual(self.invoke("read", installation), (1, b"", b"Unavailable\n"))
+            self.assertLess(time.monotonic() - start, 5)
+            output, error = child.communicate(timeout=10)
+            self.assertEqual((child.returncode, error), (0, b""))
+            self.assertEqual(json.loads(output), {"released": True})
+        finally:
+            if child.poll() is None:
+                child.kill()
+            child.communicate(timeout=10)
+        self.assertEqual(self.success("read", installation), {"missing": True})
+
+    @unittest.skipUnless(os.name == "nt", "Windows OS-known profile")
+    def test_profile_environment_cannot_select_another_coordination_namespace(self):
+        installation = self.own()
+        created = self.success("create", installation)
+        with tempfile.TemporaryDirectory(prefix="credential-profile-decoy-") as decoy:
+            names = ("LOCALAPPDATA", "APPDATA", "USERPROFILE")
+            for selected in [(name,) for name in names] + [names]:
+                environment = {**os.environ, **dict.fromkeys(selected, decoy)}
+                code, output, error = self.invoke("create", installation, environment=environment)
+                self.assertEqual((code, output, error), (1, b"", b"AlreadyExists\n"), selected)
+                self.assertEqual(self.invoke("read", installation, environment=environment),
+                                 (0, json.dumps({"fingerprint": created["fingerprint"]}, separators=(",", ":")).encode(), b""), selected)
+                self.assertEqual(list(Path(decoy).iterdir()), [], selected)
+        self.assertEqual(self.success("read", installation), {"fingerprint": created["fingerprint"]})
 
 
 if __name__ == "__main__":

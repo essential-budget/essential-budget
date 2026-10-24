@@ -91,6 +91,27 @@ pub fn windows_storage_acl(
     Ok(())
 }
 
+/// Select the checked role while walking native storage. Nested acquisition
+/// creates two protected user-owned leaves below existing OS-managed ancestors.
+pub fn windows_storage_entry(
+    index: usize,
+    count: usize,
+    private_parent: bool,
+) -> Result<WindowsStorageEntry, &'static str> {
+    if count < 2 || (private_parent && count < 3) || index >= count {
+        return Err("Invalid local storage");
+    }
+    Ok(
+        if index == count - 1 || (private_parent && index == count - 2) {
+            WindowsStorageEntry::Directory
+        } else if index == count - 2 {
+            WindowsStorageEntry::Parent
+        } else {
+            WindowsStorageEntry::Ancestor
+        },
+    )
+}
+
 /// Accept only absolute local drive paths. Return extended-length prefixes so
 /// effects can pin and verify each ancestor before descending. UNC, device,
 /// stream, dot, reserved-device and ambiguous trailing-space/dot forms fail.

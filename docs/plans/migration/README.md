@@ -18,6 +18,15 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [Windows credential-persistence prerequisite](evidence/03.3-windows-credential-persistence.md)
+passes all seven actual Windows credential methods, fourteen storage methods,
+eight metadata regressions, five refusal controls and a second-boot persistence
+proof. The restored and post-boot strict tasks pass; all 31 historical synthetic
+credential scopes and all five cloud resource types are independently absent.
+Local/cross-target checks pass. D282/D283 are resolved; authenticated Windows
+connections, supervisor composition and packaged/client acceptance remain pending.
+No product acceptance row advances.
+
 The [Windows client-library prerequisite](evidence/03.3-windows-client-library.md)
 passes all eight actual Windows methods, three independent refusal controls and
 a complete restored-source replay. Unicode paths, resource integrity, loader

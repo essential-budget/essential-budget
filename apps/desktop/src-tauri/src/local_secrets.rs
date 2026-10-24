@@ -45,6 +45,28 @@ impl DatabaseSecretStore for crate::local_keychain::MacDatabaseSecrets {
     }
 }
 
+#[cfg(windows)]
+impl DatabaseSecretStore for crate::windows_credentials::WindowsDatabaseSecrets {
+    fn read(
+        &self,
+        installation: &str,
+        purpose: essential_budget_native::DatabaseSecretPurpose,
+    ) -> Result<
+        Option<essential_budget_native::DatabaseSecret>,
+        essential_budget_native::LocalSecretFailure,
+    > {
+        self.read(installation, purpose)
+    }
+    fn create(
+        &self,
+        installation: &str,
+        purpose: essential_budget_native::DatabaseSecretPurpose,
+        value: &essential_budget_native::DatabaseSecret,
+    ) -> Result<(), essential_budget_native::LocalSecretFailure> {
+        self.create(installation, purpose, value)
+    }
+}
+
 #[cfg(any(unix, windows))]
 pub fn generate_database_secret() -> Result<DatabaseSecret, LocalSecretFailure> {
     generate_with(fill_random)

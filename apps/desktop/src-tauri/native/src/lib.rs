@@ -19,7 +19,8 @@ pub use local_installation::{
 };
 pub use local_secrets::{
     database_secret_account, database_secret_bytes, macos_secret_failure, validate_database_secret,
-    DatabaseSecret, DatabaseSecretPurpose, LocalSecretFailure,
+    windows_database_secret_target, windows_secret_failure, DatabaseSecret, DatabaseSecretPurpose,
+    LocalSecretFailure,
 };
 pub use local_sockets::LocalSocketName;
 pub use protocol::{
