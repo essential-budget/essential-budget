@@ -47,6 +47,10 @@ pub(crate) struct CurrentUser {
 }
 
 impl CurrentUser {
+    pub(crate) fn storage_descriptor(&self) -> &LocalAllocation {
+        &self.descriptor
+    }
+
     pub(crate) fn load() -> Result<Self, &'static str> {
         // SAFETY: outputs point to writable, aligned storage. Successful token
         // ownership is transferred once to OwnedHandle. SID/descriptor buffers
@@ -437,6 +441,23 @@ pub struct LocalStorageLock {
 impl LocalStorageLock {
     pub fn directory(&self) -> &Path {
         &self.directory
+    }
+
+    /// Resource generations live beside the database. Retain the checked chain
+    /// through that private account parent, without duplicating the installation
+    /// byte-range lock. Immutable resource pins can outlive preparation without
+    /// preventing later installation metadata transitions through this lease.
+    pub(crate) fn resource_parent_chain(&self) -> Result<Vec<File>, &'static str> {
+        let end = self._chain.len().checked_sub(1).ok_or(INVALID)?;
+        let parent = self
+            ._chain
+            .get(end.checked_sub(1).ok_or(INVALID)?)
+            .ok_or(INVALID)?;
+        CurrentUser::load()?.check(parent, WindowsStorageEntry::Directory)?;
+        self._chain[..end]
+            .iter()
+            .map(|file| file.try_clone().map_err(|_| UNAVAILABLE))
+            .collect()
     }
 
     pub fn acquire(root: &Path) -> Result<Self, &'static str> {

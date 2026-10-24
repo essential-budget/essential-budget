@@ -122,9 +122,17 @@ fn run() -> Result<(), &'static str> {
             }
         }
     }
-    if (operation == "initialize" || operation == "initialize-fallback") && args.len() == 4 {
-        let lease = if operation == "initialize-fallback" {
-            let lease = essential_budget_desktop::windows_fallback::acquire_default()?;
+    if ((operation == "initialize" || operation == "initialize-fallback") && args.len() == 4)
+        || (operation == "initialize-prepared" && args.len() == 5)
+    {
+        let lease = if operation == "initialize-fallback" || operation == "initialize-prepared" {
+            let lease = if operation == "initialize-prepared" {
+                essential_budget_desktop::windows_fallback::fixture_acquire_under(Path::new(
+                    &args[4],
+                ))?
+            } else {
+                essential_budget_desktop::windows_fallback::acquire_default()?
+            };
             let expected =
                 std::fs::canonicalize(&args[3]).map_err(|_| "Fixture fallback path unavailable")?;
             if expected
@@ -137,17 +145,31 @@ fn run() -> Result<(), &'static str> {
         } else {
             LocalStorageLock::acquire(Path::new(&args[3]))?
         };
+        let packaged = LocalDatabaseResources {
+            target: "x86_64-pc-windows-msvc",
+            root: Path::new(&args[1]),
+            manifest_sha256: args[2].to_str().ok_or("Invalid fixture digest")?,
+        };
+        let prepared = if operation == "initialize-prepared" {
+            Some(
+                essential_budget_desktop::windows_resources::WindowsPreparedResources::prepare(
+                    &lease,
+                    packaged,
+                    &std::sync::atomic::AtomicBool::new(false),
+                )?,
+            )
+        } else {
+            None
+        };
+        let resources = prepared
+            .as_ref()
+            .map_or(packaged, |owner| owner.resources());
+        if prepared.is_some() {
+            emit(serde_json::json!({"resourcesPrepared":true}))?;
+        }
         let data = WindowsDataDirectory::create(&lease)?;
-        let mut initialization = WindowsInitialization::start(
-            LocalDatabaseResources {
-                target: "x86_64-pc-windows-msvc",
-                root: Path::new(&args[1]),
-                manifest_sha256: args[2].to_str().ok_or("Invalid fixture digest")?,
-            },
-            &data,
-            &environment,
-            password,
-        )?;
+        let mut initialization =
+            WindowsInitialization::start(resources, &data, &environment, password)?;
         emit(serde_json::json!({"started":true,"pid":initialization.fixture_pid()}))?;
         loop {
             match command()? {

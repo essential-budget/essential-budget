@@ -64,6 +64,15 @@ $ErrorActionPreference = 'Stop'
 $v = [Console]::In.ReadToEnd() | ConvertFrom-Json
 $p = $v.path
 $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
+# Persist only the sections this fixture modified. Set-Acl requests audit
+# security as well and requires SeSecurityPrivilege on a standard account.
+function Set-FixtureAcl($path, $security) {
+    if ($security -is [System.Security.AccessControl.DirectorySecurity]) {
+        [System.IO.Directory]::SetAccessControl($path, $security)
+    } else {
+        [System.IO.File]::SetAccessControl($path, $security)
+    }
+}
 if ($v.operation -eq 'private') {
     $a = New-Object System.Security.AccessControl.DirectorySecurity
     $a.SetOwner($sid)
@@ -73,12 +82,12 @@ if ($v.operation -eq 'private') {
         $r = New-Object System.Security.AccessControl.FileSystemAccessRule($s, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow')
         $a.AddAccessRule($r)
     }
-    Set-Acl -LiteralPath $p -AclObject $a
+    Set-FixtureAcl $p $a
 } elseif ($v.operation -eq 'admin-owner') {
     $a = Get-Acl -LiteralPath $p
     $s = New-Object System.Security.Principal.SecurityIdentifier('S-1-5-32-544')
     $a.SetOwner($s)
-    Set-Acl -LiteralPath $p -AclObject $a
+    Set-FixtureAcl $p $a
     if ((Get-Acl -LiteralPath $p).GetOwner([System.Security.Principal.SecurityIdentifier]).Value -ne $s.Value) {
         throw 'Administrator-owned fixture is missing'
     }
@@ -93,16 +102,16 @@ if ($v.operation -eq 'private') {
     }
     $r = New-Object System.Security.AccessControl.FileSystemAccessRule($s, $rights, 'Allow')
     $a.AddAccessRule($r)
-    Set-Acl -LiteralPath $p -AclObject $a
+    Set-FixtureAcl $p $a
 } elseif ($v.operation -eq 'inherit') {
     $a = Get-Acl -LiteralPath $p
     $a.SetAccessRuleProtection($false, $true)
-    Set-Acl -LiteralPath $p -AclObject $a
+    Set-FixtureAcl $p $a
 } elseif ($v.operation -eq 'deny-create') {
     $a = Get-Acl -LiteralPath $p
     $r = New-Object System.Security.AccessControl.FileSystemAccessRule($sid, 'CreateDirectories', 'Deny')
     $a.AddAccessRule($r)
-    Set-Acl -LiteralPath $p -AclObject $a
+    Set-FixtureAcl $p $a
     $observed = Get-Acl -LiteralPath $p
     $denials = @($observed.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier]) | Where-Object {
         $_.IdentityReference.Value -eq $sid.Value -and $_.AccessControlType -eq 'Deny' -and ([int]$_.FileSystemRights -band 4) -eq 4
@@ -111,7 +120,7 @@ if ($v.operation -eq 'private') {
 } elseif ($v.operation -eq 'null-dacl') {
     $a = Get-Acl -LiteralPath $p
     $a.SetSecurityDescriptorSddlForm('D:NO_ACCESS_CONTROL', [System.Security.AccessControl.AccessControlSections]::Access)
-    Set-Acl -LiteralPath $p -AclObject $a
+    Set-FixtureAcl $p $a
 } elseif ($v.operation -eq 'read') {
     $a = Get-Acl -LiteralPath $p
     [Console]::Write($a.Sddl)

@@ -4,6 +4,19 @@ const STAGE: &str = "12345678-1234-4234-8234-123456789abc";
 const DIGEST: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
 #[test]
+fn native_randomness_supplies_a_canonical_version_four_intent() {
+    let first = WindowsResourceStage::from_random([0; 16], DIGEST).unwrap();
+    assert_eq!(first.stage(), "00000000-0000-4000-8000-000000000000");
+    let second = WindowsResourceStage::from_random([255; 16], DIGEST).unwrap();
+    assert_eq!(second.stage(), "ffffffff-ffff-4fff-bfff-ffffffffffff");
+    assert_ne!(first.stage(), second.stage());
+    assert_eq!(
+        WindowsResourceStage::from_random([1; 16], "wrong"),
+        Err(INVALID)
+    );
+}
+
+#[test]
 fn canonical_intent_and_bound_identity_round_trip_without_scope_changes() {
     let reserved = WindowsResourceStage::reserve(STAGE, DIGEST).unwrap();
     assert_eq!(reserved.stage(), STAGE);

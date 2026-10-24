@@ -4,39 +4,57 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Active production resource preparation
+## Verified production resource preparation
 
-The pure resource-preparation policy boundary after `8212e35` is verified on
-`feature/windows-database-resources`. Finish its local documentation review and
-commit, then continue native resource effects without stopping at that milestone.
-No VM or controller remains active. No push or publication.
+The native resource-preparation boundary after `3a67154` is verified on
+`feature/windows-database-resources` and ready for its local implementation commit.
+Complete that commit, then continue immediately into safe original/fallback
+selection and persistent supervisor ownership. No push or publication.
 
-Integrated `windows_resource_layout.rs` and `windows_resource_stage.rs` have eight
-new cases; all 78 native policy cases and nineteen pure Rust coverage files pass.
-The layout uses the existing digest validator; the record uses the existing native
-volume/file-index identity shape. D312 preserves a failed independent-harness
-compile and its direct-module import correction. Both Windows compiler targets
-and the local native/static graphs pass. All three native socket scopes are absent.
-The 628 inputs outside `docs/` have compact sorted-map SHA-256
-`c18ffaa1fd9eaa8ed640e6469596d75f1c2a081ddb188518118ebbc6a1c8054f`.
-Private receipts are in `.local/windows-resource-preparation-20261024/`.
-See [resource-preparation evidence](evidence/03.3-windows-resource-preparation.md).
+Both fifteen-method Windows replays pass, as do four exact refusal controls,
+seven ordinary-account resource/initialization methods, six ordinary fallback
+methods, seven credential methods and the fallback/storage/password regressions.
+Local Windows compiler/production checks, nineteen-file pure Rust coverage,
+native/static gates and both Linux regressions pass. All four coverage metrics are
+100% per pure file; all 67 pure TypeScript files and 477 cases pass. Three local
+native socket namespaces and both Linux containers are independently absent.
 
-Next implement native file ownership, exact-inventory copying, durable intent/bound
-record transitions, cancellation and interrupted recovery. A reservation must be
-durable before directory creation; a native identity must be durable before any
-resource copy. Only a verified empty surviving reserved directory may be bound.
-Unknown content, unsafe ownership, reparse points and hard links require refusal.
-Use the current fallback lease's protected parent; resource generations and staging
-are siblings of the database. Never replace an existing generation. Reopen and
-reverify after publication, retaining native resource ownership through consumers.
+The bounded `resource-preparation-` controller exits one after its stale SSH
+child is signaled under an exact process-chain guard. D317 preserves the missing
+transport completion; independently successful native receipts remain valid.
+Every owned native process, account/profile/workspace and fixture scope is absent;
+independent queries
+confirm all five cloud resource kinds absent. No VM remains. Verified role indices:
+initial 4, ordinary account 9, controls 10, regressions 11, final 12 and absence 13. Receipts and final review are under
+`.local/windows-resource-preparation-20261024/`. D313–D316 are resolved with original
+failures retained. D317 remains open for durable workload completion and
+transport-liveness evidence before another native session. Next defect ID: D318.
 
-Then verify full pinned initialization through this production boundary, safe
-normal/fallback selection and persistent supervisor ownership, followed by 03.4 and
-03.5. D286/D272 retain their scope. Financial entry stays recovery-required until
-phase 05; frontend `0.0.66` is unchanged. Next defect ID: D313. Continue autonomously.
+The native-validated snapshot has 633 inputs outside `docs/`, compact sorted-map SHA-256
+`24378911ed1639c46e317913681dbb56367cb99a1afd41099f9a831485c4b781`.
+The commit snapshot differs only in `turbo.json` formatting, with identical parsed
+JSON values; its map SHA-256 is
+`63f53e686537d0e1c8f4450085fac15c6c04534c90952025a2cb2532b638248f`.
+The initial complete replay predates only the shared ACL fixture correction;
+production native code is unchanged. Both source corrections and every attempt's
+original source map remain preserved. See the
+[resource-preparation evidence](evidence/03.3-windows-resource-preparation.md).
 
-## Current verified fallback boundary and resource preparation
+Next integrate the reviewed private selection draft in
+`.local/windows-location-selection-20261024/`. Its four isolated cases cover all
+eight vacant/recorded combinations and measure 100% on 11 regions, four branches,
+one function and fifteen lines. Integration, inventory-wide coverage and native
+location effects remain pending. Retain both locations under native ownership,
+refuse ambiguity, preserve recorded installations and never infer vacancy from
+an error. Existing data never moves without a fresh verified backup.
+
+Then complete persistent Windows supervisor ownership, 03.4 and 03.5. D286 retains
+selection/supervisor/package obligations; D272 retains redistribution obligations
+and does not block internal work. Client/minimum-version, packaged and power-loss
+claims remain pending. Financial entry stays recovery-required until phase 05;
+frontend `0.0.66` is unchanged. Continue after each verified local commit.
+
+## Prior verified fallback boundary and resource preparation
 
 The fallback implementation is verified and committed locally as `cf773a0` on
 `feature/windows-database-resources`. Continue autonomously into production
@@ -85,7 +103,7 @@ without a fresh verified backup. Financial entry remains recovery-required until
 phase 05; frontend `0.0.66` stays unchanged. Next defect ID: D312. Do not stop at
 a milestone.
 
-## Current password/full-initialization boundary
+## Prior password/full-initialization boundary
 
 **03.3 protected Windows password delivery and full initialization, 2026-10-24:**
 the implementation after local commit `0af8f71` is verified on

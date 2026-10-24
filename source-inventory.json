@@ -2026,5 +2026,25 @@
   "apps/desktop/src-tauri/native/src/windows_resource_stage.tests.rs": {
     "kind": "test",
     "reason": "Reservation and identity round trips, immutable binding, malformed metadata and ambiguous encoding refusal."
+  },
+  "apps/desktop/src-tauri/src/windows_resource_files.rs": {
+    "kind": "effect",
+    "reason": "Protected exclusive handle-relative resource creation, no-write file pins, metadata checks and native publication."
+  },
+  "apps/desktop/src-tauri/src/windows_resource_tree.rs": {
+    "kind": "effect",
+    "reason": "Pinned exact-inventory resource trees, bounded copying, cancellation and owned partial-file resumption."
+  },
+  "apps/desktop/src-tauri/src/windows_resources.rs": {
+    "kind": "effect",
+    "reason": "Durable resource reservations, native identity binding, interrupted recovery and nonreplacement generation ownership."
+  },
+  "apps/desktop/src-tauri/probes/windows-resources.rs": {
+    "kind": "fixture",
+    "reason": "Opt-in native resource preparation checkpoints, crash and cancellation control, and retained resource pins after installation lock release."
+  },
+  "scripts/check-windows-resource-preparation.py": {
+    "kind": "test",
+    "reason": "Actual Windows resource-copy, identity, ACL, corruption, interruption, cancellation, publication and full-initialization fixtures with guarded cleanup."
   }
 }

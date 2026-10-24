@@ -1287,6 +1287,35 @@ an immutable native directory identity with one bounded canonical encoding.
 Eight new cases pass; nineteen pure Rust files reach all four 100% metrics.
 The all-source harness retains its unimported-source and rejection controls.
 D312 records and resolves direct-module import integration. Both Windows compiler
-targets and local native/static graphs pass. Native copying, publication, recovery
-and initialization consumption remain pending. See the
+targets and local native/static graphs pass. Native effects were still pending
+at that policy boundary and are verified in the continuation below. See the
 [resource-preparation evidence](../plans/migration/evidence/03.3-windows-resource-preparation.md).
+
+## Phase 03.3 Windows resource-preparation native continuation
+
+`windows_resource_files.rs` owns native relative opens, protected creation and
+same-volume nonreplacement publication. `windows_resource_tree.rs` owns pinned
+exact inventories, trusted manifest verification, bounded streaming and known
+partial-resource repair. `windows_resources.rs` coordinates durable reservation
+and native-identity binding, interrupted recovery, cancellation and immutable
+resource generations. These three source files are classified as effects. They
+reuse the existing resource policy, manifest verifier, storage metadata/ACL checks,
+native identity observation and OS entropy boundary.
+
+`WindowsPreparedResources` retains files and ancestors independently of the
+installation lock. Initialization borrows its descriptor through explicit native
+process destruction. `windows_resource_stage.rs` adds explicit random bytes as a
+pure input, with complete four-metric unit coverage. The full native gate covers
+nineteen pure files and 79 cases; source inventory includes the new runtime-only
+probe and opt-in Python fixture. The fixture reuses the existing complete password,
+SCRAM, checksum, authenticated-client and shutdown assertions.
+
+`verify:windows-resource-preparation` dispatches an uncached desktop task with
+explicit resource path, target and manifest inputs. Both fifteen-method Windows
+replays, four exact refusal controls, ordinary-account resource/initialization
+execution and the fallback/storage/password regressions pass. All owned native
+and cloud resources are independently absent. Local compiler, coverage,
+native/static and Linux checks pass; D313–D316 retain their original findings and
+verified corrections. The shared ACL fixture persists only modified sections
+through .NET, preserving ordinary-user execution and all original assertions.
+See the [current evidence](../plans/migration/evidence/03.3-windows-resource-preparation.md).

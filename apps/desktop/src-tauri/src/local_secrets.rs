@@ -83,7 +83,7 @@ fn generate_with(
 }
 
 #[cfg(unix)]
-fn fill_random(random: &mut [u8; 32]) -> Result<(), LocalSecretFailure> {
+pub(crate) fn fill_random(random: &mut [u8; 32]) -> Result<(), LocalSecretFailure> {
     // SAFETY: the writable buffer is exactly 32 bytes, below getentropy's
     // 256-byte limit. Failure never falls back to deterministic randomness.
     if unsafe { libc::getentropy(random.as_mut_ptr().cast(), random.len()) } != 0 {
@@ -93,7 +93,7 @@ fn fill_random(random: &mut [u8; 32]) -> Result<(), LocalSecretFailure> {
 }
 
 #[cfg(windows)]
-fn fill_random(random: &mut [u8; 32]) -> Result<(), LocalSecretFailure> {
+pub(crate) fn fill_random(random: &mut [u8; 32]) -> Result<(), LocalSecretFailure> {
     use windows_sys::Win32::Security::Cryptography::{
         BCryptGenRandom, BCRYPT_USE_SYSTEM_PREFERRED_RNG,
     };

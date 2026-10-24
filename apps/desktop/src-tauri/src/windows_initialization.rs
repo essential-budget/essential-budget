@@ -17,13 +17,25 @@ pub struct WindowsInitialization<'a> {
     pipe: Option<PasswordPipe>,
     password: Option<DatabaseSecret>,
     _data: &'a WindowsDataDirectory<'a>,
+    _resources: LocalDatabaseResources<'a>,
     complete: bool,
     failed: bool,
 }
 
+impl Drop for WindowsInitialization<'_> {
+    fn drop(&mut self) {
+        // Keep borrowed resource/data owners live through native job shutdown.
+        // An explicit destructor also makes this ordering part of drop checking;
+        // retaining an otherwise unused reference field alone is insufficient.
+        let _ = self.process.cancel();
+        // The process field's own destructor still closes the kill-on-close job
+        // before the remaining channel and password fields are released.
+    }
+}
+
 impl<'a> WindowsInitialization<'a> {
     pub fn start(
-        resources: LocalDatabaseResources<'_>,
+        resources: LocalDatabaseResources<'a>,
         data: &'a WindowsDataDirectory<'a>,
         environment: &LocalEnvironment,
         password: DatabaseSecret,
@@ -53,6 +65,7 @@ impl<'a> WindowsInitialization<'a> {
             pipe: Some(pipe),
             password: Some(password),
             _data: data,
+            _resources: resources,
             complete: false,
             failed: false,
         })

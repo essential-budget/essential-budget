@@ -1,5 +1,88 @@
 # Resolved defects
 
+## D316: a continuation selector includes a collected receipt as an attempt
+
+Found 2026-10-24 after resource-preparation attempt ten succeeds. The private
+continuation uses a broad receipt glob that also matches a collected standard-
+account receipt. Its exact-one assertion stops dependent work before regressions;
+no native success is inferred from the ambiguous list. The actual attempt exits
+zero and all four corrected-source controls pass.
+
+The selector now requires the complete numbered attempt filename. A focused
+counterexample admits the real attempt receipt and rejects the collected receipt.
+Resume from the already verified attempt rather than repeat or discard it; retain
+the original continuation failure. Full sequence completion remains pending.
+
+Correction verified 2026-10-24: The selector requires the complete numbered attempt filename and rejects a collected receipt in a focused counterexample. It resumes from the verified successful controls, completes regressions/final replay/absence, and the final evidence review and independent cloud cleanup pass. The original continuation failure remains preserved.
+
+## D315: standard-account ACL fixture operations fail before their assertions
+
+Found 2026-10-24 in guarded resource-preparation attempt six. Six fallback methods
+and all seven credential methods pass under a fresh authenticated non-administrator
+account. Resource pins, eight interrupted transitions, partial-file repair and
+nonempty-reservation refusal pass. PowerShell ACL fixture operations fail during
+two long-source setups and all four unsafe-permission setups, producing six errors
+and no assertion failures. Full initialization has not started in that account.
+The helper's exception text omits its captured stderr, so the underlying native
+cause is not yet established.
+
+All fifteen acquired fallback scopes, eight credential scopes and the temporary
+account, profile, private desktop, workspace and foreign-account scope are
+independently absent. The failed run and restored source remain preserved. Capture
+the underlying ACL helper error in an isolated diagnostic before changing the
+fixture; retain all original resource assertions and ordinary-user execution.
+
+Guarded attempt seven reproduces the failures and captures their stderr:
+`Set-Acl` requires `SeSecurityPrivilege`. The native preparation methods that do
+not use that fixture helper continue to pass. Guarded attempt eight replaces only
+the helper's writes with `Directory.SetAccessControl` or `File.SetAccessControl`,
+which persist modified sections without requesting audit-security changes. No
+account privilege or native permission rule is relaxed. Both failed-account
+cleanup receipts remain intact. Attempt nine passes all six fallback, seven
+credential and seven resource/initialization methods with unchanged assertions.
+All owned resources are absent; corrected refusal controls and the broader
+storage regression remain required.
+
+Correction verified 2026-10-24: The shared fixture writes only modified owner/DACL sections through the .NET file/directory APIs. The full ordinary-account sequence, repeated exact refusal controls, all fourteen storage methods and the final strict resource replay pass without additional privileges or weaker assertions. Both failed diagnostic attempts and independent cleanup remain preserved.
+
+## D314: resource copying consumes an unrelated initialization fixture deadline
+
+Found 2026-10-24 in guarded resource-preparation attempt one. All fourteen resource
+methods pass, but full initialization fails at the reused ten-second process-start
+response. The new preparation operation copies and verifies resources before
+emitting that response. The fixture therefore combines resource preparation with
+an existing deadline that only measured initialization launch. All 37 fallback
+scope lifetimes, eight source scopes and the initialization account scope are
+independently absent; the failed attempt remains preserved.
+
+The correction introduces a distinct resource-prepared fixture checkpoint under
+the existing bounded resource-response helper. The reused initialization deadline,
+SCRAM/checksum/authentication/shutdown assertions and production implementation
+remain unchanged. Guarded attempt three passes full initialization, checksums,
+SCRAM, accepted/refused passwords and supported shutdown; all owned scopes are
+absent. The complete replay and remaining regression checks are still required.
+
+Correction verified 2026-10-24: A separate bounded resource-prepared checkpoint leaves the existing ten-second initialization-start deadline and every authentication/shutdown assertion unchanged. Focused initialization, both complete resource replays and the ordinary-account run pass. The original failed attempt and complete cleanup remain preserved.
+
+## D313: an unused resource borrow does not enforce initialization destruction order
+
+Found 2026-10-24 during native resource-preparation review. Adding a borrowed
+resource descriptor to initialization without an explicit destructor still allows
+Rust to drop the resource owner before the initialization value's implicit field
+destruction. A focused Windows compile control confirms that early release compiles
+when the explicit destructor is absent. File pins could therefore end before the
+initialization process owner's cleanup.
+
+The correction adds an explicit initialization destructor that requests job
+shutdown while borrowed owners remain live; the process field then closes its job
+before channel and secret fields end. Valid consumer ordering compiles, invalid
+implicit ordering is rejected with E0505, removing the destructor makes that exact
+invalid program compile, and exact source restoration rejects it again. Actual
+Windows initialization, cancellation and resource-owner regression evidence remains
+required before closing this boundary. All private control receipts are preserved.
+
+Correction verified 2026-10-24: The exact compiler control rejects early resource-owner release with E0505, permits it only when the explicit destructor is removed, and rejects it again after exact restoration. Full initialization, cancellation, destruction, ordinary-account execution and the final resource replay pass; all native and cloud scopes are absent.
+
 ## D312: resource-layout imports depend on omitted crate-root wiring
 
 Found 2026-10-24 during production resource-preparation policy integration. All

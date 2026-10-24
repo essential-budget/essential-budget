@@ -63,3 +63,9 @@ pub mod windows_password_pipe;
 pub mod windows_fallback;
 #[cfg(windows)]
 mod windows_known_folder;
+#[cfg(windows)]
+mod windows_resource_files;
+#[cfg(windows)]
+mod windows_resource_tree;
+#[cfg(windows)]
+pub mod windows_resources;

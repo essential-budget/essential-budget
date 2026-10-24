@@ -18,13 +18,17 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
-The [Windows resource-preparation policies](evidence/03.3-windows-resource-preparation.md)
-pass eight new cases and the complete nineteen-file pure Rust coverage gate.
-Digest-addressed resource layouts reserve legacy path headroom, and canonical
-staging records bind immutable native directory identity. Both Windows compiler
-targets and local native/static graphs pass. D312 is resolved; native copying,
-interrupted recovery, publication and initialization consumption remain pending.
-No product acceptance row advances.
+The [Windows resource-preparation continuation](evidence/03.3-windows-resource-preparation.md)
+passes both complete fifteen-method native replays, four exact refusal controls,
+seven resource/initialization methods under an authenticated ordinary account,
+and the fallback/storage/password regressions. Protected copying, interrupted
+recovery, nonreplacement publication and consumer file ownership are verified.
+All nineteen pure Rust files reach four-metric 100%; local gates and both Linux
+regressions pass. D313–D316 are resolved with original failures retained. The
+native checks pass independently of the failed controller transport (D317);
+all owned native/cloud resources are independently absent. Safe installation
+selection and persistent supervisor ownership remain next; D286/D272 and product
+acceptance retain their scope.
 
 The [private Windows fallback storage continuation](evidence/03.3-windows-fallback-storage.md)
 passes three eight-method actual replays, six standard-account methods, four verified

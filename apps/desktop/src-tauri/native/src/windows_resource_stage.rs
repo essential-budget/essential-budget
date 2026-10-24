@@ -25,6 +25,15 @@ pub struct WindowsResourceStage {
 }
 
 impl WindowsResourceStage {
+    pub fn from_random(random: [u8; 16], manifest_sha256: &str) -> Result<Self, &'static str> {
+        Self::reserve(
+            &uuid::Builder::from_random_bytes(random)
+                .into_uuid()
+                .to_string(),
+            manifest_sha256,
+        )
+    }
+
     /// Persist this intent before creating the fixed, nonce-addressed directory.
     /// An interrupted unbound directory must be verified private and empty before
     /// binding it. Nonempty unbound contents never become owned through adoption.

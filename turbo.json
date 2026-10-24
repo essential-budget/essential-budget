@@ -370,6 +370,22 @@
         "LIBPATH",
         "VSLANG"
       ]
+    },
+    "check:windows-resource-preparation": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
     }
   },
   "globalPassThroughEnv": [

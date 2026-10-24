@@ -210,6 +210,9 @@ class WindowsPasswordTests(unittest.TestCase):
     def initialize(self, root, secret, digest=None):
         return self.launch(["initialize", self.resources, digest or OPTIONS.manifest_sha256, root], secret)
 
+    def complete_root(self, parent):
+        return parent / "complete ñ 数据"
+
     def test_full_initialization_cancellation_and_lease_release(self):
         for command in [b"q", b"d", b"x"]:
             with self.subTest(command=command), self.scope() as parent:
@@ -256,7 +259,7 @@ class WindowsPasswordTests(unittest.TestCase):
         secret = secrets.token_hex(32).encode()
         environment = {k: v for k, v in os.environ.items() if not k.upper().startswith("PG")}
         with self.scope() as parent:
-            root = parent / "complete ñ 数据"; data = root / "data"
+            root = self.complete_root(parent); data = root / "data"
             with self.initialize(root, secret) as child:
                 started_pid = self.started(child)["pid"]
                 with processes.held_process(started_pid) as handle:
