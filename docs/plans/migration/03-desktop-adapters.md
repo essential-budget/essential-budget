@@ -78,6 +78,17 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [protected Windows data-directory continuation](evidence/03.3-windows-data-directory.md)
+passes both complete twelve-method actual Windows replays, three native refusal
+controls and reproduction of the original fixture-privilege failure. Protected
+creation, held directory ownership and bounded private inherited-record reads
+are verified. Storage/metadata and twelve authenticated connection regressions
+pass, as do both compiler targets, local gates and thirteen-file pure coverage.
+All retained database fixtures stop and remove owned storage; the controller exits
+zero and all five cloud resource types are independently absent. D287/D288 are
+resolved with the original failures preserved. Restricted initialization, supervisor
+composition and packaged acceptance remain pending. No product acceptance row advances.
+
 The [authenticated Windows transport continuation](evidence/03.3-windows-authenticated-transport.md)
 passes all twelve actual Windows connection methods, two refusal controls and
 a complete restored-source replay. The shared client verifies the connected

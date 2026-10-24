@@ -7,8 +7,12 @@ fn metadata_rejects_links_devices_wrong_kinds_and_link_counts() {
         WindowsStorageEntry::Parent,
         WindowsStorageEntry::Directory,
         WindowsStorageEntry::Lock,
+        WindowsStorageEntry::DatabaseFile,
     ] {
-        let attributes = if entry == WindowsStorageEntry::Lock {
+        let attributes = if matches!(
+            entry,
+            WindowsStorageEntry::Lock | WindowsStorageEntry::DatabaseFile
+        ) {
             0x80
         } else {
             0x10
@@ -30,6 +34,7 @@ fn ownership_and_protection_are_independent_of_access_entries() {
         WindowsStorageEntry::Parent,
         WindowsStorageEntry::Directory,
         WindowsStorageEntry::Lock,
+        WindowsStorageEntry::DatabaseFile,
     ] {
         for owner in [
             StoragePrincipal::User,
@@ -48,12 +53,15 @@ fn ownership_and_protection_are_independent_of_access_entries() {
                             | StoragePrincipal::Administrators
                             | StoragePrincipal::TrustedInstaller,
                         _
-                    ) | (WindowsStorageEntry::Parent, StoragePrincipal::User, _)
-                        | (
-                            WindowsStorageEntry::Directory | WindowsStorageEntry::Lock,
-                            StoragePrincipal::User,
-                            true
-                        )
+                    ) | (
+                        WindowsStorageEntry::Parent | WindowsStorageEntry::DatabaseFile,
+                        StoragePrincipal::User,
+                        _
+                    ) | (
+                        WindowsStorageEntry::Directory | WindowsStorageEntry::Lock,
+                        StoragePrincipal::User,
+                        true
+                    )
                 );
                 assert_eq!(
                     windows_storage_acl(entry, owner, protected, &[]).is_ok(),
@@ -73,6 +81,7 @@ fn trusted_installer_authority_is_limited_to_ancestors() {
         WindowsStorageEntry::Parent,
         WindowsStorageEntry::Directory,
         WindowsStorageEntry::Lock,
+        WindowsStorageEntry::DatabaseFile,
     ] {
         let installer = StorageAce {
             kind: 0,
@@ -96,7 +105,11 @@ fn trusted_installer_authority_is_limited_to_ancestors() {
 
 #[test]
 fn private_acls_allow_only_trusted_grants_and_ordinary_denies() {
-    for entry in [WindowsStorageEntry::Directory, WindowsStorageEntry::Lock] {
+    for entry in [
+        WindowsStorageEntry::Directory,
+        WindowsStorageEntry::Lock,
+        WindowsStorageEntry::DatabaseFile,
+    ] {
         for principal in [
             StoragePrincipal::User,
             StoragePrincipal::System,
@@ -285,5 +298,45 @@ fn nested_storage_keeps_both_application_levels_private_below_os_ancestors() {
             windows_storage_entry(index, count, nested),
             Err("Invalid local storage")
         );
+    }
+}
+
+#[test]
+fn database_files_accept_inheritance_but_never_untrusted_grants() {
+    for protected in [false, true] {
+        for flags in [0, 8, 16, 19, 31] {
+            for principal in [
+                StoragePrincipal::User,
+                StoragePrincipal::System,
+                StoragePrincipal::Administrators,
+                StoragePrincipal::TrustedInstaller,
+                StoragePrincipal::Other,
+            ] {
+                let ace = StorageAce {
+                    kind: 0,
+                    flags,
+                    mask: 1,
+                    principal,
+                };
+                assert_eq!(
+                    windows_storage_acl(
+                        WindowsStorageEntry::DatabaseFile,
+                        StoragePrincipal::User,
+                        protected,
+                        &[ace]
+                    )
+                    .is_ok(),
+                    matches!(
+                        principal,
+                        StoragePrincipal::User
+                            | StoragePrincipal::System
+                            | StoragePrincipal::Administrators
+                    )
+                );
+            }
+        }
+    }
+    for entry in [WindowsStorageEntry::Directory, WindowsStorageEntry::Lock] {
+        assert!(windows_storage_acl(entry, StoragePrincipal::User, false, &[]).is_err());
     }
 }

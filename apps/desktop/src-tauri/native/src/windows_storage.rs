@@ -6,6 +6,8 @@ pub enum WindowsStorageEntry {
     Parent,
     Directory,
     Lock,
+    /// PostgreSQL-created leaf beneath a pinned, protected data directory.
+    DatabaseFile,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -29,7 +31,10 @@ pub fn windows_storage_metadata(
     attributes: u32,
     links: u32,
 ) -> Result<(), &'static str> {
-    let directory = !matches!(entry, WindowsStorageEntry::Lock);
+    let directory = !matches!(
+        entry,
+        WindowsStorageEntry::Lock | WindowsStorageEntry::DatabaseFile
+    );
     // FILE_ATTRIBUTE_DIRECTORY, DEVICE and REPARSE_POINT. Junctions and all
     // other reparse points are refused, including otherwise ordinary directories.
     if attributes & (0x40 | 0x400) != 0 || (attributes & 0x10 != 0) != directory || links != 1 {
@@ -46,11 +51,13 @@ pub fn windows_storage_acl(
 ) -> Result<(), &'static str> {
     let private = matches!(
         entry,
-        WindowsStorageEntry::Directory | WindowsStorageEntry::Lock
+        WindowsStorageEntry::Directory
+            | WindowsStorageEntry::Lock
+            | WindowsStorageEntry::DatabaseFile
     );
     if owner == StoragePrincipal::Other
         || (!matches!(entry, WindowsStorageEntry::Ancestor) && owner != StoragePrincipal::User)
-        || (private && !protected)
+        || (private && entry != WindowsStorageEntry::DatabaseFile && !protected)
     {
         return Err("Invalid local storage");
     }
@@ -82,7 +89,9 @@ pub fn windows_storage_acl(
         let allowed = match entry {
             WindowsStorageEntry::Ancestor => 0xa01200af,
             WindowsStorageEntry::Parent => 0xa01200a9,
-            WindowsStorageEntry::Directory | WindowsStorageEntry::Lock => 0,
+            WindowsStorageEntry::Directory
+            | WindowsStorageEntry::Lock
+            | WindowsStorageEntry::DatabaseFile => 0,
         };
         if ace.mask & !allowed != 0 {
             return Err("Invalid local storage");

@@ -30,7 +30,7 @@ impl Drop for LocalAllocation {
     }
 }
 
-struct CurrentUser {
+pub(crate) struct CurrentUser {
     // u64 storage provides alignment for TOKEN_USER and its inline SID.
     token: Vec<u64>,
     descriptor: LocalAllocation,
@@ -38,7 +38,7 @@ struct CurrentUser {
 }
 
 impl CurrentUser {
-    fn load() -> Result<Self, &'static str> {
+    pub(crate) fn load() -> Result<Self, &'static str> {
         // SAFETY: outputs point to writable, aligned storage. Successful token
         // ownership is transferred once to OwnedHandle. SID/descriptor buffers
         // remain alive throughout use and are released through their OS APIs.
@@ -142,7 +142,11 @@ impl CurrentUser {
         }
     }
 
-    fn check(&self, file: &File, entry: WindowsStorageEntry) -> Result<(), &'static str> {
+    pub(crate) fn check(
+        &self,
+        file: &File,
+        entry: WindowsStorageEntry,
+    ) -> Result<(), &'static str> {
         // SAFETY: live borrowed handle, initialized output storage, API-owned
         // security descriptor retained until all borrowed owner/ACL/ACE reads end.
         unsafe {
@@ -239,7 +243,7 @@ impl CurrentUser {
         }
     }
 
-    fn open(&self, path: &str, lock: bool, create: bool) -> Result<File, &'static str> {
+    pub(crate) fn open(&self, path: &str, lock: bool, create: bool) -> Result<File, &'static str> {
         let name: Vec<u16> = path.encode_utf16().chain(Some(0)).collect();
         let security = SECURITY_ATTRIBUTES {
             nLength: std::mem::size_of::<SECURITY_ATTRIBUTES>() as u32,
@@ -281,6 +285,21 @@ impl CurrentUser {
             }
             Ok(File::from_raw_handle(handle))
         }
+    }
+
+    pub(crate) fn create_directory(&self, path: &Path) -> Result<(), &'static str> {
+        let name: Vec<u16> = path.as_os_str().encode_wide().chain(Some(0)).collect();
+        let security = SECURITY_ATTRIBUTES {
+            nLength: std::mem::size_of::<SECURITY_ATTRIBUTES>() as u32,
+            lpSecurityDescriptor: self.descriptor.0,
+            bInheritHandle: 0,
+        };
+        // SAFETY: the fixed child path and protected descriptor remain live.
+        // Every failure, including an existing empty directory, refuses reuse.
+        if unsafe { CreateDirectoryW(name.as_ptr(), &security) } == 0 {
+            return Err(UNAVAILABLE);
+        }
+        Ok(())
     }
 }
 

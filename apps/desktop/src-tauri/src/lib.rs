@@ -45,4 +45,6 @@ pub mod windows_process;
 #[cfg(any(unix, windows))]
 mod local_socket_wait;
 #[cfg(windows)]
+pub mod windows_data_directory;
+#[cfg(windows)]
 pub mod windows_loopback;

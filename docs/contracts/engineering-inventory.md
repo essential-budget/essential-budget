@@ -1204,3 +1204,20 @@ The shared protocol fixture now supports Unix sockets and Windows loopback.
 PostgreSQL process fixture. Runtime-only synthetic-image selection never enters
 normal app builds. Native supervisor adoption and Windows lifecycle composition
 remain separate. See the [verification scope](../plans/migration/evidence/03.3-windows-authenticated-transport.md).
+
+## Phase 03.3 Windows data-directory ownership continuation
+
+`windows_data_directory.rs` owns protected fixed-data creation/reopening and
+bounded PID-file reads beneath the existing lease. The Windows storage effect
+shares its current-user descriptor and metadata observations internally. The
+existing pure storage policy adds a private inherited database-file role without
+relaxing directory or lock protection. The standalone data probe and twelve-method
+Python suite own synthetic native effects and a disposable pinned PostgreSQL
+lifecycle. Both twelve-method actual Windows replays, three native refusal controls,
+the original privilege-failure control and twelve authenticated connection methods
+pass. Native policy coverage remains per-file 100% across all four metrics; the
+storage owner measures 112 regions, 72 branches, 7 functions and 110 lines.
+The corrected fixture disables only backup/restore privileges while preserving
+all other attributes. All retained database fixtures and cloud resources are
+independently absent. See the
+[data-directory scope](../plans/migration/evidence/03.3-windows-data-directory.md).

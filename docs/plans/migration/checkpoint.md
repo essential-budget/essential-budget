@@ -6,6 +6,61 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 protected Windows data directory, 2026-10-24:** verified after local
+commit `007081e`. Fixed data creation/reopening borrows the installation lease,
+pins the native directory without delete sharing and refuses existing data or
+unsafe permissions without repair. Bounded fixed PID-file reads accept private
+inherited ACLs through a narrow pure-policy role; records never confer authority.
+
+Both Windows compiler targets, production MSVC analysis, five uncached native
+tasks and all thirteen pure Rust coverage gates pass. The storage policy measures
+112/112 regions, 72/72 branches, 7/7 functions and 110/110 lines. The final corrected
+static graph passes 21 uncached tasks in 16.206 seconds, with 477 cases and 67 pure
+TypeScript files at four-metric 100%. Both Linux runs pass two entropy methods,
+57 policy cases and native analysis; all 135 inputs match and both containers are
+independently absent. All three native socket namespaces are absent.
+
+Actual Windows Server 2022 x64 passes 57 policy cases, fourteen storage methods,
+a repeated fourteen-method storage run, eight metadata methods and both complete
+twelve-method data replays. Three weakened native controls reject existing-data
+reuse, deletion of the pinned directory and unsafe record permissions. The fourth
+control reproduces the original all-privileges-disabled signal-pipe failure.
+D288 is resolved by correcting only the test privilege setup; production source
+is unchanged. All original failure receipts remain preserved. Exact source is
+restored and the final strict data replay passes in 41.824 seconds. All twelve
+authenticated connection regression methods pass; their strict task takes 96.038
+seconds. Both data PostgreSQL fixtures and the transport fixture stop, signal the
+held process and remove owned storage. The final 22 data scopes and nine control
+scopes are independently absent.
+
+The controller exits zero with the matching exact-line marker. All five cloud
+resource types are independently absent; no controller remains active. D287's
+late transport documentation links are corrected with official source archive
+links, without changing hygiene rules. Final formatting, repository hygiene,
+privacy, relative links and source review pass. Preserve the earlier D235 command
+rejection, D287 static failure and D288 failed Windows workflow separately.
+
+Corrected private receipts use `data-corrected-` under
+`.local/windows-connections-20261024/`, including the source receipt, result review
+and independent cloud audit. The 605 source inputs outside `docs/` have compact
+sorted-map SHA-256
+`c591c38a156aae0ab2fe65f300d7f54f20170bb5b6db045ee0d2ca4296a4b40d`.
+All working and staged source hashes match. Original `data-` receipts remain
+preserved. See [data-directory evidence](evidence/03.3-windows-data-directory.md).
+
+Continue immediately with restricted initialization, password delivery and full
+tree cancellation, then Windows supervisor composition, 03.4 and 03.5. Private
+`supervisor-next-boundaries.json` records read-only preparation; unintegrated
+command-line and restricted-launch drafts have compiler/pure checks only, with
+no actual process proof or production consumer. Require pinned resources, a
+sealed child environment, fixed tool selection, creation-time job assignment,
+verified restricted tokens and bounded native effects before integration. D286
+retains actual PostgreSQL long-path proof. D272 is not an internal-work blocker.
+No push or publication. Financial entry remains recovery-required until phase 05;
+frontend `0.0.66` stays unchanged. Next defect ID: D289.
+
+## Prior verified authenticated Windows transport
+
 **03.3 authenticated Windows transport, 2026-10-24:** verified after local
 commit `5a11475`. The shared libpq client now uses fixed IPv4 loopback, a nonzero
 port and a borrowed verified process owner. Native socket/TCP observations and

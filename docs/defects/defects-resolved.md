@@ -1,5 +1,52 @@
 # Resolved defects
 
+## D288: data-directory fixture removes privileges needed by PostgreSQL bootstrap
+
+Found 2026-10-24 in the first actual protected-data Windows run. Eleven data
+methods pass, but the pinned PostgreSQL initialization method exits one during
+post-bootstrap initialization. Its private diagnostics report repeated access
+denials and signal-listener pipe error 5. Earlier initialization stages, including
+creation of the protected directory's children and configuration files, complete.
+The twelve-method suite fails in 30.551 seconds; refusal controls and the restored
+replay are not reached. Preserve the original controller, source and logs.
+
+The fixture disables every process-token privilege before running both filesystem
+and PostgreSQL cases. That restriction exceeds its intended purpose of preventing
+backup/restore bypass of ACL checks. The correction disables only those two
+privileges and checks that every other privilege is unchanged. An independent
+control must reproduce the original failure with all privileges disabled, followed
+by a full original-source replay and cleanup. The exact privilege behind the pipe
+failure is not yet isolated; do not infer a production data-directory ACL defect
+or weaken its ownership, inheritance or pinning requirements.
+
+Resolution verified 2026-10-24 on a fresh actual Windows run: both complete
+twelve-method corrected replays pass, including pinned initialization, inherited
+PID-file reads and supported shutdown. The old all-privileges-disabled control
+reproduces the exact signal-listener pipe error 5 and one expected assertion
+failure; its owned scope is independently absent. Production Rust source is
+unchanged. Three native refusal controls, storage/metadata regressions and all
+twelve authenticated connection methods pass. Both data PostgreSQL receipts
+establish verified resources, private inheritance, unchanged data ACL, stopped
+server, signaled held process and absent storage. The controller exits zero;
+all five cloud resource types are independently absent. The exact individual
+privilege responsible remains unisolated and is not needed to justify preserving
+unrelated privileges. Original failure receipts remain unchanged. See the
+[data-directory evidence](../plans/migration/evidence/03.3-windows-data-directory.md).
+
+## D287: late transport source links miss the final repository hygiene gate
+
+Found 2026-10-24 during the next data-directory static graph. Two upstream
+source links added after the transport static run fail the repository's
+reviewed-organization URL rule. The transport commit's custom documentation
+review does not exercise that rule; its final evidence therefore omits a required
+post-documentation hygiene replay. These are upstream source references, not
+private developer-account links. Preserve `data-static.log` and the prior commit.
+
+Resolution: both references now link to the pinned official PostgreSQL source
+archive. No hygiene rule or exception is changed. Run the repository hygiene gate
+again after final documentation changes, in addition to the privacy/link review.
+The initial data-directory static attempt remains a failed gate, not a pass.
+
 ## D285: the Windows process controller expects the previous workload marker
 
 Found 2026-10-24 after the corrected Windows process workload passes all child,
@@ -846,6 +893,11 @@ conflict before any task starts. Its failed log is retained as
 `credential-profile-static.log`; a fresh local cache directory then runs all
 21 static tasks successfully with zero cache hits. This is the same D235
 invocation error, not an implementation regression.
+
+The data-directory continuation repeats the same conflict in `data-native.log`
+before any task starts. The unchanged native graph then passes with
+`--cache=local:w` and the existing network preload; its corrected result is
+retained separately as `data-native-corrected.log`.
 
 ## D234: resumed Linux initialization checks cannot reach the local container runtime
 

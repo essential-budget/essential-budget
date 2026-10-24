@@ -1922,5 +1922,17 @@
   "scripts/check-windows-database.py": {
     "kind": "test",
     "reason": "Actual Windows authenticated transport using the shared protocol cases and owned PostgreSQL fixture."
+  },
+  "apps/desktop/src-tauri/src/windows_data_directory.rs": {
+    "kind": "effect",
+    "reason": "Protected fixed data-directory creation and reopening under a held lease, with bounded no-follow postmaster record reads."
+  },
+  "apps/desktop/src-tauri/probes/windows-data-directory.rs": {
+    "kind": "test",
+    "reason": "Standalone held data-directory fixture with bounded fixed-record observations and non-disclosing digests."
+  },
+  "scripts/check-windows-data-directory.py": {
+    "kind": "test",
+    "reason": "Actual Windows protected data and inherited-file ACL checks, refusal boundaries, long paths and pinned PostgreSQL lifecycle with owned cleanup."
   }
 }

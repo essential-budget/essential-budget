@@ -8,7 +8,7 @@ and calls `CreateProcessAsUser` with a null application-name argument when it
 relaunches `initdb` under a restricted token. Microsoft's
 [process-creation contract](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessasusera)
 limits command-line module discovery to `MAX_PATH` in that mode. The
-[pinned implementation](https://github.com/postgres/postgres/blob/REL_17_11/src/common/restricted_token.c)
+[pinned implementation](https://ftp.postgresql.org/pub/source/v17.11/postgresql-17.11.tar.bz2)
 therefore retains a potential executable-path limit even when the initial native
 launcher supplies its image explicitly.
 
@@ -39,7 +39,7 @@ using a build host with runtimes installed cannot close it. See the
 Production redistribution readiness remains pending. Internal preparation and
 validation continue with the approved archive; D274 corrects the unnecessary
 request to decide a new route before that work. No locked choice, source pin,
-support floor or acceptance gate has changed. Next ID: D287.
+support floor or acceptance gate has changed. Next ID: D289.
 
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 
