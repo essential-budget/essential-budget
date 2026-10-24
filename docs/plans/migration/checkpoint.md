@@ -4,6 +4,52 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Current verified fallback boundary and resource preparation
+
+The fallback implementation after `66fe158` is verified on
+`feature/windows-database-resources`. Complete the final local review and commit,
+then continue autonomously into production resource preparation. No push or publication.
+
+Three complete eight-method fallback replays, six standard-account methods,
+four valid refusal controls, fourteen storage methods, seven credential methods
+under an authenticated account and full pinned fallback initialization pass.
+Both Windows compiler targets, production analysis, seventeen pure Rust coverage
+files, local native/static graphs and both Linux regressions pass. The 624 runtime
+inputs have compact sorted-map SHA-256
+`d2b671593a5235b17cf5e5dfdec60d55ab46184fc6a197cd89ec8fc75487c33e`.
+Private receipts remain under `.local/windows-connections-20261024/`.
+
+The original `fallback-session-` workflow succeeds and cleans up. Its role indices
+are five, ten, thirteen and fifteen. Final traceback review invalidated its fourth
+control, preserving the earlier failure and reopening D304 under D309. The first
+focused `fallback-control-` workflow fails before any control because its diagnostics
+directory is missing; D310 retains that failure and complete cleanup.
+
+The corrected `fallback-control-corrected-` workflow succeeds in guarded attempt
+one. The weakened child is independently observed in the redirected target and
+fails the exact original refusal assertion. The predicate rejects the preserved
+wrong-assertion log. Source restoration, the third complete eight-method production
+replay, atomic completion and six final native absence observations pass. Every
+controller has ended and all five cloud resource kinds are independently absent
+for each run. D302–D310 are resolved with original findings retained. No VM remains.
+See the [fallback evidence](evidence/03.3-windows-fallback-storage.md).
+
+Next integrate the private resource-layout draft in
+`.local/windows-resource-preparation-20261024/`, reusing the existing digest
+validator. Its four isolated cases and measured four-metric coverage pass, but
+integration, inventory gates and production effects remain pending. Verified
+resource generations and staging are siblings of the database; validate every
+planned path against legacy headroom. Preserve trusted manifest anchors, protected
+native ownership, exact inventories, interruption recovery and nonreplacement
+publication. Fixture copying is compatibility evidence only.
+
+Continue production resource staging and initialization consumption, safe
+normal/fallback selection and persistent supervisor ownership, then 03.4 and 03.5.
+D286 remains open; D272 is not an internal-work blocker. Never move existing data
+without a fresh verified backup. Financial entry remains recovery-required until
+phase 05; frontend `0.0.66` stays unchanged. Next defect ID: D311. Do not stop at
+a milestone.
+
 ## Current password/full-initialization boundary
 
 **03.3 protected Windows password delivery and full initialization, 2026-10-24:**

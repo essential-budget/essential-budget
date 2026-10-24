@@ -10,11 +10,19 @@ use std::os::windows::ffi::OsStrExt;
 use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::path::{Path, PathBuf};
 use std::ptr::null_mut;
+use windows_sys::Wdk::{
+    Foundation::OBJECT_ATTRIBUTES,
+    Storage::FileSystem::{
+        NtCreateFile, FILE_DIRECTORY_FILE, FILE_OPEN, FILE_OPEN_IF, FILE_OPEN_REPARSE_POINT,
+        FILE_SYNCHRONOUS_IO_NONALERT,
+    },
+};
 use windows_sys::Win32::Foundation::*;
 use windows_sys::Win32::Security::Authorization::*;
 use windows_sys::Win32::Security::*;
 use windows_sys::Win32::Storage::FileSystem::*;
 use windows_sys::Win32::System::Threading::*;
+use windows_sys::Win32::System::IO::IO_STATUS_BLOCK;
 
 const INVALID: &str = "Invalid local storage";
 const UNAVAILABLE: &str = "Local storage unavailable";
@@ -33,7 +41,7 @@ impl Drop for LocalAllocation {
 pub(crate) struct CurrentUser {
     // u64 storage provides alignment for TOKEN_USER and its inline SID.
     token: Vec<u64>,
-    sid: String,
+    pub(crate) sid: String,
     descriptor: LocalAllocation,
     trusted_installer: LocalAllocation,
 }
@@ -294,7 +302,7 @@ impl CurrentUser {
                     // Request directory data access so this handle participates
                     // in share-access checks; an attributes-only handle is not
                     // sufficient for the no-delete-sharing path pin.
-                    READ_CONTROL | FILE_READ_ATTRIBUTES | FILE_LIST_DIRECTORY
+                    READ_CONTROL | FILE_READ_ATTRIBUTES | FILE_LIST_DIRECTORY | FILE_TRAVERSE
                 },
                 FILE_SHARE_READ | FILE_SHARE_WRITE,
                 &security,
@@ -327,6 +335,95 @@ impl CurrentUser {
         }
         Ok(())
     }
+
+    fn open_child_directory(
+        &self,
+        parent: &File,
+        component: &std::ffi::OsStr,
+        create: bool,
+    ) -> Result<File, &'static str> {
+        // The caller takes this single component from a validated storage path.
+        // Never resolve the complete ancestor path again while descending.
+        let mut wide: Vec<u16> = component.encode_wide().collect();
+        let bytes = u16::try_from(wide.len() * 2).map_err(|_| INVALID)?;
+        let name = UNICODE_STRING {
+            Length: bytes,
+            MaximumLength: bytes,
+            Buffer: wide.as_mut_ptr(),
+        };
+        let attributes = OBJECT_ATTRIBUTES {
+            Length: std::mem::size_of::<OBJECT_ATTRIBUTES>() as u32,
+            RootDirectory: parent.as_raw_handle(),
+            ObjectName: &name,
+            Attributes: OBJ_CASE_INSENSITIVE | OBJ_DONT_REPARSE,
+            SecurityDescriptor: self.descriptor.0.cast(),
+            SecurityQualityOfService: std::ptr::null(),
+        };
+        let mut status = IO_STATUS_BLOCK::default();
+        let mut handle = null_mut();
+        // SAFETY: the parent, name and protected descriptor remain live. This
+        // synchronous call opens one directory without inheriting or sharing
+        // deletion. Reparse traversal is refused even if an empty parent changed
+        // after observation. Once its child is held, that parent cannot become
+        // empty and acquire a reparse point before the lease ends.
+        let result = unsafe {
+            NtCreateFile(
+                &mut handle,
+                READ_CONTROL
+                    | FILE_LIST_DIRECTORY
+                    | FILE_READ_ATTRIBUTES
+                    | FILE_TRAVERSE
+                    | SYNCHRONIZE,
+                &attributes,
+                &mut status,
+                std::ptr::null(),
+                0,
+                FILE_SHARE_READ | FILE_SHARE_WRITE,
+                if create { FILE_OPEN_IF } else { FILE_OPEN },
+                FILE_DIRECTORY_FILE | FILE_OPEN_REPARSE_POINT | FILE_SYNCHRONOUS_IO_NONALERT,
+                std::ptr::null(),
+                0,
+            )
+        };
+        if result < 0 || handle.is_null() || handle == INVALID_HANDLE_VALUE {
+            return Err(UNAVAILABLE);
+        }
+        // SAFETY: a successful native call returned one new noninheritable handle.
+        Ok(unsafe { File::from_raw_handle(handle) })
+    }
+}
+
+/// A disposable native fixture exposes the exact production relative-open
+/// boundary while a test changes an otherwise empty parent into a junction.
+#[cfg(feature = "runtime-probe")]
+pub struct RelativeDirectoryFixture {
+    user: CurrentUser,
+    parent: File,
+    child: Option<File>,
+}
+
+#[cfg(feature = "runtime-probe")]
+impl RelativeDirectoryFixture {
+    pub fn create(path: &Path) -> Result<Self, &'static str> {
+        let user = CurrentUser::load()?;
+        user.create_directory(path)?;
+        let parent = user.open(path.to_str().ok_or(INVALID)?, false, false)?;
+        user.check(&parent, WindowsStorageEntry::Directory)?;
+        Ok(Self {
+            user,
+            parent,
+            child: None,
+        })
+    }
+
+    pub fn create_child(&mut self) -> Result<(), &'static str> {
+        let child =
+            self.user
+                .open_child_directory(&self.parent, std::ffi::OsStr::new("guard"), true)?;
+        self.user.check(&child, WindowsStorageEntry::Directory)?;
+        self.child = Some(child);
+        Ok(())
+    }
 }
 
 /// The lock inode and every ancestor remain pinned until release. Never truncate
@@ -343,18 +440,22 @@ impl LocalStorageLock {
     }
 
     pub fn acquire(root: &Path) -> Result<Self, &'static str> {
-        Self::acquire_mode(root, true, false)
+        Self::acquire_mode(root, true, false, None)
     }
 
     pub fn acquire_existing(root: &Path) -> Result<Self, &'static str> {
-        Self::acquire_mode(root, false, false)
+        Self::acquire_mode(root, false, false, None)
     }
 
     /// Create two protected user-owned application leaves beneath existing OS
     /// ancestors. This supports app-data folders with a system-managed owner.
     /// Both new levels retain private ACL and owner checks; no existing ACL changes.
     pub fn acquire_nested(root: &Path) -> Result<Self, &'static str> {
-        Self::acquire_mode(root, true, true)
+        Self::acquire_mode(root, true, true, None)
+    }
+
+    pub(crate) fn acquire_fallback(root: &Path, common_data: &Path) -> Result<Self, &'static str> {
+        Self::acquire_mode(root, true, true, Some(common_data))
     }
 
     /// Only the two fixed setup records are available through this internal
@@ -441,10 +542,31 @@ impl LocalStorageLock {
         Ok(())
     }
 
-    fn acquire_mode(root: &Path, create: bool, private_parent: bool) -> Result<Self, &'static str> {
-        let paths = windows_storage_paths(root.to_str().ok_or(INVALID)?)?;
+    fn acquire_mode(
+        root: &Path,
+        create: bool,
+        private_parent: bool,
+        common_data: Option<&Path>,
+    ) -> Result<Self, &'static str> {
+        let root = root.to_str().ok_or(INVALID)?;
+        let entries = if let Some(common_data) = common_data {
+            essential_budget_native::windows_fallback_storage_paths(
+                root,
+                common_data.to_str().ok_or(INVALID)?,
+            )?
+        } else {
+            let paths = windows_storage_paths(root)?;
+            let count = paths.len();
+            paths
+                .into_iter()
+                .enumerate()
+                .map(|(index, path)| {
+                    Ok((path, windows_storage_entry(index, count, private_parent)?))
+                })
+                .collect::<Result<Vec<_>, &'static str>>()?
+        };
         let user = CurrentUser::load()?;
-        let drive: Vec<u16> = paths[0].encode_utf16().chain(Some(0)).collect();
+        let drive: Vec<u16> = entries[0].0.encode_utf16().chain(Some(0)).collect();
         // SAFETY: drive is a NUL-terminated absolute root. Remote/removable
         // storage is not accepted as the application's live database directory.
         if unsafe { GetDriveTypeW(drive.as_ptr()) } != 3
@@ -453,17 +575,20 @@ impl LocalStorageLock {
             return Err(INVALID);
         }
         let mut chain = Vec::new();
-        for (index, path) in paths.iter().enumerate() {
-            let entry = windows_storage_entry(index, paths.len(), private_parent)?;
-            let file = user.open(
-                path,
-                false,
-                create && entry == WindowsStorageEntry::Directory,
-            )?;
-            user.check(&file, entry)?;
+        for (path, entry) in &entries {
+            let file = if let Some(parent) = chain.last() {
+                user.open_child_directory(
+                    parent,
+                    Path::new(path).file_name().ok_or(INVALID)?,
+                    create && *entry == WindowsStorageEntry::Directory,
+                )?
+            } else {
+                user.open(path, false, false)?
+            };
+            user.check(&file, *entry)?;
             chain.push(file);
         }
-        let directory = paths.last().ok_or(INVALID)?;
+        let directory = &entries.last().ok_or(INVALID)?.0;
         let lock = user.open(&format!("{directory}\\supervisor.lock"), true, create)?;
         user.check(&lock, WindowsStorageEntry::Lock)?;
         match lock.try_lock() {

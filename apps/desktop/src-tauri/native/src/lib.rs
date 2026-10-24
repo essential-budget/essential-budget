@@ -52,3 +52,6 @@ mod windows_password;
 pub use windows_password::{
     password_pipe_connection, verify_password_pipe_client, PasswordPipeConnection,
 };
+
+mod windows_fallback;
+pub use windows_fallback::{windows_fallback_installation, windows_fallback_storage_paths};

@@ -87,6 +87,35 @@ fn run() -> Result<(), &'static str> {
     }
     let root = std::path::Path::new(&args[0]);
     let mode = args[1].to_str().ok_or("Invalid storage fixture mode")?;
+    if mode == "relative-parent" {
+        let mut held =
+            essential_budget_desktop::local_storage::RelativeDirectoryFixture::create(root)?;
+        let mut output = std::io::stdout().lock();
+        output
+            .write_all(b"parent-held\n")
+            .map_err(|_| "Fixture output unavailable")?;
+        output.flush().map_err(|_| "Fixture output unavailable")?;
+        let mut command = [0_u8];
+        std::io::stdin()
+            .read_exact(&mut command)
+            .map_err(|_| "Fixture command unavailable")?;
+        if command != [b'c'] {
+            return Err("Invalid fixture command");
+        }
+        held.create_child()?;
+        output
+            .write_all(b"child-held\n")
+            .map_err(|_| "Fixture output unavailable")?;
+        output.flush().map_err(|_| "Fixture output unavailable")?;
+        std::io::stdin()
+            .read_exact(&mut command)
+            .map_err(|_| "Fixture command unavailable")?;
+        return if command == [b'q'] {
+            Ok(())
+        } else {
+            Err("Invalid fixture command")
+        };
+    }
     let mut lease = match mode {
         "installation-write"
         | "installation-stage"
@@ -97,6 +126,13 @@ fn run() -> Result<(), &'static str> {
         "create" => LocalStorageLock::acquire(root)?,
         "existing" => LocalStorageLock::acquire_existing(root)?,
         "nested" => LocalStorageLock::acquire_nested(root)?,
+        "fallback-nested" => {
+            essential_budget_desktop::windows_fallback::fixture_acquire_nested(root)?
+        }
+        "fallback-default" => essential_budget_desktop::windows_fallback::acquire_default()?,
+        "fallback-parent" => {
+            essential_budget_desktop::windows_fallback::fixture_acquire_under(root)?
+        }
         _ => return Err("Invalid storage fixture mode"),
     };
     if mode == "installation-vacant" {
@@ -130,8 +166,20 @@ fn run() -> Result<(), &'static str> {
             }
             _ => return Err("Invalid installation fixture operation"),
         }
-    } else if mode != "create" && mode != "existing" && mode != "nested" {
+    } else if ![
+        "create",
+        "existing",
+        "nested",
+        "fallback-default",
+        "fallback-parent",
+        "fallback-nested",
+    ]
+    .contains(&mode)
+    {
         return Err("Installation fixture record required");
+    }
+    if mode.starts_with("fallback-") {
+        println!("{}", serde_json::json!({"directory":lease.directory()}));
     }
     let mut output = std::io::stdout().lock();
     output

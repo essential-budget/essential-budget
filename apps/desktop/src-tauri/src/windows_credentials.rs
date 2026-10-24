@@ -1,13 +1,13 @@
 //! Installation-scoped Windows Credential Manager effects. No arbitrary target,
 //! credential enumeration or deletion API is exposed through the WebView.
-use crate::local_storage::{LocalStorageLock, STORAGE_BUSY};
+use crate::{
+    local_storage::{LocalStorageLock, STORAGE_BUSY},
+    windows_known_folder::{application_data, ApplicationData},
+};
 use essential_budget_native::{
     windows_database_secret_target, windows_secret_failure, DatabaseSecret, DatabaseSecretPurpose,
     LocalSecretFailure,
 };
-use std::ffi::OsString;
-use std::os::windows::ffi::OsStringExt;
-use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::path::PathBuf;
 use std::ptr::{null_mut, NonNull};
 use std::time::{Duration, Instant};
@@ -16,10 +16,6 @@ use windows_sys::Win32::Security::Credentials::{
     CredDeleteW, CredFree, CredReadW, CredWriteW, CREDENTIALW, CRED_MAX_CREDENTIAL_BLOB_SIZE,
     CRED_PERSIST_LOCAL_MACHINE, CRED_TYPE_GENERIC,
 };
-use windows_sys::Win32::Security::{TOKEN_DUPLICATE, TOKEN_IMPERSONATE, TOKEN_QUERY};
-use windows_sys::Win32::System::Com::CoTaskMemFree;
-use windows_sys::Win32::System::Threading::{GetCurrentProcess, OpenProcessToken};
-use windows_sys::Win32::UI::Shell::{FOLDERID_LocalAppData, SHGetKnownFolderPath};
 use zeroize::Zeroize;
 
 pub struct WindowsDatabaseSecrets {
@@ -28,49 +24,13 @@ pub struct WindowsDatabaseSecrets {
 
 impl WindowsDatabaseSecrets {
     pub fn open_default() -> Result<Self, LocalSecretFailure> {
-        // Resolve the specific process user's profile with an explicit token,
-        // instead of asking for implicit current-user resolution. Every native
-        // client must use the same per-user coordination namespace.
-        let mut token = null_mut();
-        // SAFETY: borrow the current-process pseudo handle and transfer the
-        // successful token exactly once to its native handle owner.
-        if unsafe {
-            OpenProcessToken(
-                GetCurrentProcess(),
-                TOKEN_QUERY | TOKEN_IMPERSONATE | TOKEN_DUPLICATE,
-                &mut token,
-            )
-        } == 0
-        {
-            return Err(LocalSecretFailure::Unavailable);
-        }
-        let token = unsafe { OwnedHandle::from_raw_handle(token) };
-        let mut raw = null_mut();
-        // SAFETY: fixed known-folder ID, owned user token and valid output pointer.
-        let status = unsafe {
-            SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, token.as_raw_handle(), &mut raw)
-        };
-        let path = KnownFolder(raw);
-        if status != 0 || path.0.is_null() {
-            return Err(LocalSecretFailure::Unavailable);
-        }
-        for size in 0..32768 {
-            // SAFETY: the OS returns a NUL-terminated allocation. The bound
-            // refuses oversized paths without copying an unbounded string.
-            if unsafe { *path.0.add(size) } == 0 {
-                let value = unsafe { std::slice::from_raw_parts(path.0, size) };
-                let parent = PathBuf::from(OsString::from_wide(value));
-                if !parent.is_absolute() {
-                    return Err(LocalSecretFailure::Unavailable);
-                }
-                return Ok(Self {
-                    coordination: parent
-                        .join("EssentialBudgetCredentialCoordination")
-                        .join("operations"),
-                });
-            }
-        }
-        Err(LocalSecretFailure::Unavailable)
+        let parent =
+            application_data(ApplicationData::User).map_err(|_| LocalSecretFailure::Unavailable)?;
+        Ok(Self {
+            coordination: parent
+                .join("EssentialBudgetCredentialCoordination")
+                .join("operations"),
+        })
     }
 
     fn lease(&self) -> Result<LocalStorageLock, LocalSecretFailure> {
@@ -252,16 +212,6 @@ impl WindowsDatabaseSecrets {
 fn last_failure() -> LocalSecretFailure {
     // SAFETY: read immediately after the failed native operation.
     windows_secret_failure(unsafe { GetLastError() })
-}
-
-struct KnownFolder(*mut u16);
-
-impl Drop for KnownFolder {
-    fn drop(&mut self) {
-        // SAFETY: the known-folder API requires freeing even on failure; null
-        // is accepted. No path allocation escapes this owner.
-        unsafe { CoTaskMemFree(self.0.cast()) };
-    }
 }
 
 struct Credential(NonNull<CREDENTIALW>);

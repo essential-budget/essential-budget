@@ -122,8 +122,21 @@ fn run() -> Result<(), &'static str> {
             }
         }
     }
-    if operation == "initialize" && args.len() == 4 {
-        let lease = LocalStorageLock::acquire(Path::new(&args[3]))?;
+    if (operation == "initialize" || operation == "initialize-fallback") && args.len() == 4 {
+        let lease = if operation == "initialize-fallback" {
+            let lease = essential_budget_desktop::windows_fallback::acquire_default()?;
+            let expected =
+                std::fs::canonicalize(&args[3]).map_err(|_| "Fixture fallback path unavailable")?;
+            if expected
+                != std::fs::canonicalize(lease.directory())
+                    .map_err(|_| "Fixture fallback path unavailable")?
+            {
+                return Err("Fixture fallback directory mismatch");
+            }
+            lease
+        } else {
+            LocalStorageLock::acquire(Path::new(&args[3]))?
+        };
         let data = WindowsDataDirectory::create(&lease)?;
         let mut initialization = WindowsInitialization::start(
             LocalDatabaseResources {

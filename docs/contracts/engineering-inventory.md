@@ -1256,3 +1256,23 @@ pass. Native scopes and temporary account/profile resources are absent. Earlier
 failures remain preserved. D286's measured path failures require the approved
 owner-only ASCII fallback before supervisor/package acceptance. See the
 [verification evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## Phase 03.3 private Windows fallback storage continuation
+
+`windows_fallback.rs` in the native policy crate validates the account namespace,
+ASCII layout, legacy path headroom and exact known-folder ancestor role. Four
+cases and all four coverage metrics pass; seventeen pure Rust files remain covered.
+The shared native known-folder owner preserves explicit-token credential lookup.
+Storage descent uses held-parent relative opens and pins each checked child. Only
+the known common ancestor receives its measured attribute allowance; ordinary
+policy and private ACL/owner checks remain unchanged.
+
+Actual fallback, standard-account, four refusal controls, credential/storage
+regression and pinned initialization checks pass. The corrected fourth control
+observes redirected creation and the exact refusal assertion; the restored-source
+eight-method suite passes again. Both compiler targets and local/Linux gates
+pass; native/account/cloud resources are independently absent. Credential tests use
+a fresh authenticated account because the remote network logon has no credential
+set. Source and failed evidence remain preserved. Production resource staging,
+installation selection and existing-data migration are separate obligations. See
+the [fallback storage evidence](../plans/migration/evidence/03.3-windows-fallback-storage.md).

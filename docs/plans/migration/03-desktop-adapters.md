@@ -78,6 +78,17 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [private Windows fallback storage continuation](evidence/03.3-windows-fallback-storage.md)
+passes three eight-method actual replays, six standard-account methods, four verified
+refusal controls, fourteen storage regressions and seven credential methods in an
+authenticated user session. Pinned initialization through the fallback passes
+with a verified copy from a long Unicode source. The focused redirection control
+observes the redirected child and fails at the exact required assertion; its
+review also rejects the preserved false-positive log. All owned resources are
+absent. D302–D310 are resolved with failed attempts retained. D286 remains open
+for production resource staging and safe supervisor selection. No product
+acceptance row advances.
+
 The [Windows password/full-initialization continuation](evidence/03.3-windows-password-initialization.md)
 passes two complete actual ten-method password replays, six refusal controls,
 three standard-account methods and twelve authenticated transport regressions.

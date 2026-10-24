@@ -73,7 +73,8 @@
     "verify:windows-connection": "node scripts/run-local.mjs check:windows-connection --filter=@essential-budget/desktop",
     "verify:windows-data-directory": "node scripts/run-local.mjs check:windows-data-directory --filter=@essential-budget/desktop",
     "verify:windows-initialization-process": "node scripts/run-local.mjs check:windows-initialization-process --filter=@essential-budget/desktop",
-    "verify:windows-password": "node scripts/run-local.mjs check:windows-password --filter=@essential-budget/desktop"
+    "verify:windows-password": "node scripts/run-local.mjs check:windows-password --filter=@essential-budget/desktop",
+    "verify:windows-fallback": "node scripts/run-local.mjs check:windows-fallback --filter=@essential-budget/desktop"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -31,6 +31,8 @@
     "src/windows_token.rs": "pure",
     "src/windows_token.tests.rs": "unit-test",
     "src/windows_password.rs": "pure",
-    "src/windows_password.tests.rs": "unit-test"
+    "src/windows_password.tests.rs": "unit-test",
+    "src/windows_fallback.rs": "pure",
+    "src/windows_fallback.tests.rs": "unit-test"
   }
 }

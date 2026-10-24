@@ -4,6 +4,7 @@ use super::*;
 fn metadata_rejects_links_devices_wrong_kinds_and_link_counts() {
     for entry in [
         WindowsStorageEntry::Ancestor,
+        WindowsStorageEntry::FallbackAncestor,
         WindowsStorageEntry::Parent,
         WindowsStorageEntry::Directory,
         WindowsStorageEntry::Lock,
@@ -31,6 +32,7 @@ fn metadata_rejects_links_devices_wrong_kinds_and_link_counts() {
 fn ownership_and_protection_are_independent_of_access_entries() {
     for entry in [
         WindowsStorageEntry::Ancestor,
+        WindowsStorageEntry::FallbackAncestor,
         WindowsStorageEntry::Parent,
         WindowsStorageEntry::Directory,
         WindowsStorageEntry::Lock,
@@ -47,7 +49,7 @@ fn ownership_and_protection_are_independent_of_access_entries() {
                 let expected = matches!(
                     (entry, owner, protected),
                     (
-                        WindowsStorageEntry::Ancestor,
+                        WindowsStorageEntry::Ancestor | WindowsStorageEntry::FallbackAncestor,
                         StoragePrincipal::User
                             | StoragePrincipal::System
                             | StoragePrincipal::Administrators
@@ -78,6 +80,7 @@ fn trusted_installer_authority_is_limited_to_ancestors() {
     // receive a new grant to this user's application directory or lock.
     for entry in [
         WindowsStorageEntry::Ancestor,
+        WindowsStorageEntry::FallbackAncestor,
         WindowsStorageEntry::Parent,
         WindowsStorageEntry::Directory,
         WindowsStorageEntry::Lock,
@@ -91,7 +94,10 @@ fn trusted_installer_authority_is_limited_to_ancestors() {
         };
         assert_eq!(
             windows_storage_acl(entry, StoragePrincipal::User, true, &[installer]).is_ok(),
-            entry == WindowsStorageEntry::Ancestor
+            matches!(
+                entry,
+                WindowsStorageEntry::Ancestor | WindowsStorageEntry::FallbackAncestor
+            )
         );
         let stranger = StorageAce {
             kind: 0,
@@ -338,5 +344,54 @@ fn database_files_accept_inheritance_but_never_untrusted_grants() {
     }
     for entry in [WindowsStorageEntry::Directory, WindowsStorageEntry::Lock] {
         assert!(windows_storage_acl(entry, StoragePrincipal::User, false, &[]).is_err());
+    }
+}
+
+#[test]
+fn fallback_ancestor_attribute_rights_require_the_separate_guarded_role() {
+    for mask in [0x10, 0x100, 0x116, 0xa01201bf] {
+        let ace = StorageAce {
+            kind: 0,
+            flags: 0,
+            mask,
+            principal: StoragePrincipal::Other,
+        };
+        assert!(windows_storage_acl(
+            WindowsStorageEntry::Ancestor,
+            StoragePrincipal::System,
+            false,
+            &[ace]
+        )
+        .is_err());
+        let ace = StorageAce {
+            kind: 0,
+            flags: 0,
+            mask,
+            principal: StoragePrincipal::Other,
+        };
+        assert!(windows_storage_acl(
+            WindowsStorageEntry::FallbackAncestor,
+            StoragePrincipal::System,
+            false,
+            &[ace]
+        )
+        .is_ok());
+    }
+    for mask in [
+        0x40, 0x10000, 0x40000, 0x80000, 0x40000000, 0x10000000, 0x02000000,
+    ] {
+        let ace = StorageAce {
+            kind: 0,
+            flags: 0,
+            mask,
+            principal: StoragePrincipal::Other,
+        };
+        assert!(windows_storage_acl(
+            WindowsStorageEntry::FallbackAncestor,
+            StoragePrincipal::System,
+            false,
+            &[ace]
+        )
+        .is_err());
     }
 }

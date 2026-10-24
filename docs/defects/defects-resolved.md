@@ -1,5 +1,171 @@
 # Resolved defects
 
+## D310: focused control workload assumes its diagnostics directory already exists
+
+Found 2026-10-24 in the first focused fallback-control workflow. Tool installation,
+70 policy cases and source verification pass. Removing the unrelated resource
+preparation also removes the step that created the diagnostics directory. Writing
+the private control payload raises `DirectoryNotFoundException` before any control
+runs. No control result is claimed. The controller fails with guarded cleanup;
+all five cloud resource kinds are independently absent.
+
+Create the fresh diagnostics directory explicitly after preparation. Use a bounded
+owned diagnostic session for the focused replay so further fixture failures can be
+inspected without rebuilding the host. Preserve exact source, assertion-location,
+native absence and cloud cleanup requirements; no production source changes.
+
+Correction verified 2026-10-24: The corrected focused workload explicitly creates its diagnostics directory. Its first guarded attempt passes the exact redirection control, restored eight-method production suite, atomic-completion controls and native absence audit. The controller exits zero; all five cloud resource kinds are independently absent. The original failed workflow remains preserved. No production source changes.
+
+## D309: refusal-control review accepts a failure at the wrong assertion
+
+Found 2026-10-24 during final fallback log review after successful cloud cleanup.
+The relative-open control's one failure and one absent scope satisfied the private
+reviewer's count checks. Inspection of the traceback shows it failed while waiting
+for the ordinary pinned child, not because the changed-parent creation redirected.
+The mutation's native full-path discovery can itself fail under the fixture token.
+No passing redirection counterexample is established; D304 remains open. All actual
+production tests, pinned initialization and resource absence results remain valid.
+
+Replace only the fixture's fixed child open with a complete path derived from its
+already supplied fixture parent, avoiding an unrelated native path-discovery API.
+Require the exact changed-parent refusal assertion to observe successful child
+creation, plus one absent owned scope and exact source restoration. Prove the new
+review predicate rejects the preserved false-positive log, then run the focused
+control and restored-source native suite on another bounded disposable Windows host.
+
+Correction verified 2026-10-24: The corrected control replaces only the fixed child open with the complete path derived from its supplied parent. Independent observations find the changed parent is a reparse point and the child exists in its external target. The original changed-parent refusal assertion rejects the successful child. The strengthened predicate rejects the preserved wrong-assertion log. Exact source restoration, the full eight-method production replay, native absence and guarded cloud cleanup pass.
+
+## D304: relative-open refusal control changes fixture setup too early
+
+Found 2026-10-24 in corrected Windows fallback attempt six. Six standard-account
+methods and the first three weakened-source controls pass. The fourth control
+replaces every relative descent with full-path lookup, so its one assertion fails
+while creating the disposable scope, before the intended changed-parent boundary.
+Its required owned-scope count is zero instead of one; the aggregate correctly
+fails. No passing redirection-control result is claimed. Source bytes are restored
+in the control's finally block, and failed diagnostics remain preserved.
+
+Limit the deliberate weakening to the fixed child used by the redirection fixture.
+Require that setup succeeds, the changed parent redirects the weakened creation,
+the exact assertion rejects it, and the owned scope is independently absent.
+Production source and the passing eight-method native suite are unchanged.
+
+Further review, 2026-10-24: the corrected control produces one assertion failure
+and one absent scope, but its log shows failure while waiting for the second,
+ordinary child. The changed-parent case returned the expected error without proving
+redirection. The claimed boundary-specific resolution is withdrawn; D309 records
+the insufficient control-review predicate. Production native cases remain passing.
+
+Correction verified 2026-10-24: The focused control reaches the intended changed-parent assertion after successful fixture setup. It observes redirected child creation and the assertion rejects the weakened successful result. Its one owned scope is independently absent. Exact source is restored, all eight native methods pass again, and the final native/cloud absence audits pass. Both earlier invalid designs and the withdrawn resolution remain preserved above.
+
+## D308: final validation wrapper omits its native tool environment
+
+Found 2026-10-24 in fallback attempt fourteen. The final absence payload adds an
+atomic-completion Python proof but does not load the existing native tool environment
+used by the other payloads. The fresh remote shell cannot locate Python and fails
+before the proof or audit. No resource or production code changes. Load the existing
+reviewed environment in both this payload and the completion publisher, then verify
+the native proof, absence audit and actual controller result. Preserve the failed run.
+
+Correction verified 2026-10-24: both final wrappers load the existing reviewed native tool environment. The atomic visibility/collision proof and native absence audit pass. The actual completion publisher succeeds and the controller exits zero; all five cloud resource kinds are independently absent. No product source changes.
+
+## D307: compatibility fixture applies a storage-only privilege constraint to initialization
+
+Found 2026-10-24 in fallback attempt twelve. The adapted full-initialization suite
+fails during `setUpClass`: resolving the pinned resource folder reports native
+access denied. No test or data acquisition is reached. Its subsequent private
+receipt tries to inspect an uninitialized class field and obscures that first
+failure; both errors remain retained.
+
+The compatibility wrapper first calls the standalone storage fixture, which
+disables every token privilege. That context differs from the established full
+PostgreSQL fixtures, which disable only backup/restore bypasses and independently
+verify all other privilege attributes are unchanged. Reuse that existing helper
+for this compatibility run, preserving the stricter standalone storage tests.
+Initialize empty receipt bookkeeping before setup so preparation failures remain
+reportable. Product code and tracked tests are unchanged; corrected proof is pending.
+
+Correction verified 2026-10-24: the compatibility wrapper reuses the established backup/restore-only constraint, including its independent check that every other privilege attribute is preserved. The full pinned initialization/authentication/shutdown method passes. Its resource/data scopes are independently absent. Standalone storage tests retain their stricter token constraint, and production code is unchanged.
+
+## D306: initialization fixture adaptation loses the method's indentation context
+
+Found 2026-10-24 in fallback attempt eleven. The private compatibility fixture
+uses `textwrap.dedent` on an existing method containing an unindented embedded
+PowerShell string. The method's outer indentation remains, so compilation raises
+`IndentationError` before any test or scope acquisition. No initialization result
+is claimed. Production and tracked test source remain unchanged.
+
+Preserve the method exactly inside an explicit compilation block, changing only
+its synthetic root name. Check that adaptation's syntax locally before replaying
+the complete native initialization, authentication, shutdown and cleanup method.
+
+Correction verified 2026-10-24: the exact method is compiled within an explicit block, preserving its embedded script and changing only the synthetic root. Local syntax validation and the complete native pinned initialization/authentication/shutdown case pass. All owned resource/data scopes are absent; production and tracked tests remain unchanged.
+
+## D305: fallback regression cannot read fresh credential scopes
+
+Found 2026-10-24 in corrected fallback attempt seven. Fourteen storage methods,
+seventy policy cases, six standard-account methods and all four corrected refusal
+controls pass. The credential suite fails six of seven methods on the first fresh
+scope read with `Unavailable`; its ledger contains no owned credential and no
+create is reached. Preserve the failed aggregate. The portable error alone does
+not establish whether native folder resolution, storage coordination or the OS
+credential store failed. Instrument those boundaries in a reversible private
+diagnostic before changing product behavior or claiming a credential pass.
+
+The original finding's four-control claim is superseded by D309: only three
+controls were valid at that point. The later focused correction supplies the
+fourth valid counterexample without changing this credential diagnosis.
+
+The first diagnostic refuses an ambiguous replacement pattern before modifying
+source. The corrected diagnostic reaches `CredReadW` and observes error 1312;
+folder lookup and coordination succeeded. Its exact restored-source read retains
+`Unavailable`, and the only credential ledger is empty. Windows documents that
+[network logon sessions have no credential set](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credreadw).
+Run the unchanged seven credential methods in a fresh authenticated standard-user
+session with its profile loaded, retaining independent absence checks. Do not
+reinterpret this unavailable state as missing or weaken the production mapping.
+
+Correction verified 2026-10-24: all seven unchanged credential methods pass in a fresh authenticated standard-user session with the profile loaded. Eight exact credentials are independently absent before account/profile cleanup. The native storage regression, credential analysis and restored fallback replay pass. No production error mapping or credential behavior changed, and every failed remote-session attempt is preserved.
+
+## D303: validation completion record is visible before its writer closes
+
+Found 2026-10-24 during review of the private Windows session handoff. The prior
+helper creates the final completion filename before writing, flushing and closing
+its exclusive handle. The polling controller can observe that name while its
+contents are incomplete or temporarily unreadable. This is a source-review
+candidate; no earlier controller failure is attributed to it. The preceding
+password workflow completed successfully and its receipts remain valid.
+
+The next handoff must stage and flush a separate fresh record, then publish it
+without replacing an existing completion file. Retain a deterministic visibility/
+collision check and the actual controller result before resolving this candidate.
+
+Correction verified 2026-10-24: the private handoff now creates a fresh pending record, writes and flushes it, closes its handle and atomically publishes without replacement. Native controls prove the final filename remains absent during a partial write, completed content is readable and collision cannot overwrite it. Pending and fixture scopes are absent. The actual controller accepts the completed record, exits zero and removes all owned cloud resources.
+
+## D302: common application-data ACL prevents the proposed fallback acquisition
+
+Found 2026-10-24 in the first actual Windows fallback-storage attempt. Seven
+methods produce eight assertion failures and no errors, all before fallback
+acquisition. The existing storage policy returns `Invalid local storage`; no
+owned fallback scope is created. Pure coverage, compiler and local/Linux passes
+do not establish native fallback compatibility.
+
+A separate native observation confirms the common folder grants Builtin Users
+an applicable `0x116` directory-write ACE. Its extended-attribute and ordinary
+attribute write bits are outside the existing ancestor allowance. No ACL is
+changed. An independent enumeration finds no fallback fixture names remaining.
+The original failed task and diagnostic are preserved as attempts one and two
+under the private `fallback-session-` receipts.
+
+Inspect safe native handle-relative creation and reparse protection before
+changing this boundary. Do not remove existing policy checks merely to accept
+the folder. The proposed common-folder implementation remains unverified, and
+D286 still owns complete PostgreSQL path compatibility.
+
+See the [fallback storage evidence](../plans/migration/evidence/03.3-windows-fallback-storage.md).
+
+Correction verified 2026-10-24: only the exact OS-known common ancestor receives the measured attribute allowance. Handle-relative descent refuses changed reparse parents; pinned children prevent later substitution. Ordinary ACL policy and protected private checks remain unchanged. Both eight-method native replays, six standard-account methods and four refusal controls pass. All owned scopes and cloud resources are independently absent.
+
 ## D301: long-data fixture does not establish its immediate parent's native ownership
 
 Found 2026-10-24 in the fourth Windows password workflow. Both long-data cases

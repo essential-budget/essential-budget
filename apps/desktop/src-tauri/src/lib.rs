@@ -58,3 +58,8 @@ mod windows_initialization_token;
 pub mod windows_initialization;
 #[cfg(windows)]
 pub mod windows_password_pipe;
+
+#[cfg(windows)]
+pub mod windows_fallback;
+#[cfg(windows)]
+mod windows_known_folder;

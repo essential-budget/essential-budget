@@ -3,6 +3,9 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WindowsStorageEntry {
     Ancestor,
+    /// Only the OS-known fallback ancestor. Effects must descend relative to
+    /// held handles and pin its child before using any complete descendant path.
+    FallbackAncestor,
     Parent,
     Directory,
     Lock,
@@ -55,8 +58,12 @@ pub fn windows_storage_acl(
             | WindowsStorageEntry::Lock
             | WindowsStorageEntry::DatabaseFile
     );
+    let ancestor = matches!(
+        entry,
+        WindowsStorageEntry::Ancestor | WindowsStorageEntry::FallbackAncestor
+    );
     if owner == StoragePrincipal::Other
-        || (!matches!(entry, WindowsStorageEntry::Ancestor) && owner != StoragePrincipal::User)
+        || (!ancestor && owner != StoragePrincipal::User)
         || (private && entry != WindowsStorageEntry::DatabaseFile && !protected)
     {
         return Err("Invalid local storage");
@@ -78,8 +85,7 @@ pub fn windows_storage_acl(
         if matches!(
             ace.principal,
             StoragePrincipal::User | StoragePrincipal::System | StoragePrincipal::Administrators
-        ) || (ace.principal == StoragePrincipal::TrustedInstaller
-            && entry == WindowsStorageEntry::Ancestor)
+        ) || (ace.principal == StoragePrincipal::TrustedInstaller && ancestor)
         {
             continue;
         }
@@ -88,6 +94,10 @@ pub fn windows_storage_acl(
         // Every ancestor handle stays open without delete sharing for the lease.
         let allowed = match entry {
             WindowsStorageEntry::Ancestor => 0xa01200af,
+            // The measured common folder also grants attribute/EA writes.
+            // Handle-relative descent refuses reparse traversal; a pinned child
+            // keeps this ancestor nonempty, preventing reparse-point creation.
+            WindowsStorageEntry::FallbackAncestor => 0xa01201bf,
             WindowsStorageEntry::Parent => 0xa01200a9,
             WindowsStorageEntry::Directory
             | WindowsStorageEntry::Lock
