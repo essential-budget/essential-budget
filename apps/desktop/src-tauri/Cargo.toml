@@ -28,6 +28,12 @@ required-features = ["resource-tools"]
 test = false
 
 [[bin]]
+name = "essential-budget-location-probe"
+path = "probes/windows-locations.rs"
+required-features = ["runtime-probe"]
+test = false
+
+[[bin]]
 name = "essential-budget-local-probe"
 path = "probes/local-connection.rs"
 required-features = ["runtime-probe"]

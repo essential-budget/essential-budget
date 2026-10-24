@@ -124,8 +124,18 @@ fn run() -> Result<(), &'static str> {
     }
     if ((operation == "initialize" || operation == "initialize-fallback") && args.len() == 4)
         || (operation == "initialize-prepared" && args.len() == 5)
+        || (operation == "initialize-selected" && args.len() == 6)
     {
-        let lease = if operation == "initialize-fallback" || operation == "initialize-prepared" {
+        let locations = if operation == "initialize-selected" {
+            Some(essential_budget_desktop::windows_locations::WindowsInstallationLocations::fixture_acquire(
+                Path::new(&args[4]), Path::new(&args[5]),
+            )?)
+        } else {
+            None
+        };
+        let single_lease = if locations.is_some() {
+            None
+        } else if operation == "initialize-fallback" || operation == "initialize-prepared" {
             let lease = if operation == "initialize-prepared" {
                 essential_budget_desktop::windows_fallback::fixture_acquire_under(Path::new(
                     &args[4],
@@ -141,19 +151,32 @@ fn run() -> Result<(), &'static str> {
             {
                 return Err("Fixture fallback directory mismatch");
             }
-            lease
+            Some(lease)
         } else {
-            LocalStorageLock::acquire(Path::new(&args[3]))?
+            Some(LocalStorageLock::acquire(Path::new(&args[3]))?)
+        };
+        let lease = if let Some(locations) = &locations {
+            if std::fs::canonicalize(&args[3]).map_err(|_| "Fixture selected path unavailable")?
+                != std::fs::canonicalize(locations.selected().directory())
+                    .map_err(|_| "Fixture selected path unavailable")?
+            {
+                return Err("Fixture selected directory mismatch");
+            }
+            locations.selected()
+        } else {
+            single_lease.as_ref().ok_or("Fixture storage unavailable")?
         };
         let packaged = LocalDatabaseResources {
             target: "x86_64-pc-windows-msvc",
             root: Path::new(&args[1]),
             manifest_sha256: args[2].to_str().ok_or("Invalid fixture digest")?,
         };
-        let prepared = if operation == "initialize-prepared" {
+        let prepared = if operation == "initialize-prepared" || locations.is_some() {
             Some(
                 essential_budget_desktop::windows_resources::WindowsPreparedResources::prepare(
-                    &lease,
+                    locations
+                        .as_ref()
+                        .map_or(lease, |owner| owner.resource_lease()),
                     packaged,
                     &std::sync::atomic::AtomicBool::new(false),
                 )?,
@@ -167,7 +190,7 @@ fn run() -> Result<(), &'static str> {
         if prepared.is_some() {
             emit(serde_json::json!({"resourcesPrepared":true}))?;
         }
-        let data = WindowsDataDirectory::create(&lease)?;
+        let data = WindowsDataDirectory::create(lease)?;
         let mut initialization =
             WindowsInitialization::start(resources, &data, &environment, password)?;
         emit(serde_json::json!({"started":true,"pid":initialization.fixture_pid()}))?;
@@ -205,7 +228,12 @@ fn run() -> Result<(), &'static str> {
         }
         drop(initialization);
         drop(data);
-        lease.release()?;
+        if let Some(lease) = single_lease {
+            lease.release()?;
+        }
+        if let Some(locations) = locations {
+            locations.release()?;
+        }
         return Ok(());
     }
     Err("Invalid password fixture")

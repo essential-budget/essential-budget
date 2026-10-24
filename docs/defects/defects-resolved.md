@@ -1,5 +1,182 @@
 # Resolved defects
 
+## D325: credential reauthentication interrupts final evidence collection
+
+Found 2026-10-24 after guarded location-validation attempt sixteen completes all
+eight fallback, fourteen storage, ten password and fifteen resource-preparation
+methods and its final source-restoration check. The command exits zero, but the
+separate collection connection fails because the cloud CLI cannot refresh its
+credentials without interactive reauthentication. The failed collection is
+preserved separately from successful native execution; no complete role or
+workflow success is inferred.
+
+Renewed developer authentication is required to collect retained receipts and
+finish the remaining verification and guarded resource cleanup. Preserve the
+existing two-hour VM deletion limit and prepared-session deadline. A collection
+retry must verify the same owned instance and frozen source; it must not erase
+the failed receipt or rerun successful native work merely to conceal it.
+
+Later handoff observation: the controller exits with code one. Workload completion,
+diagnostic collection and the pre-deletion ownership observation all fail. The
+ledger records no completed VM/network cleanup. Actual cloud absence remains
+unverified even if the automatic VM deadline has elapsed. Renewed authentication
+must first recover available evidence and complete guarded cleanup; the failed
+session must not be resumed or represented as successful.
+
+Recovery observation 2026-10-24: renewed authentication succeeds. Independent
+queries find the VM and disk absent, making remote-only diagnostic files
+unavailable. The remaining firewall, subnet and network match the original
+ledger's exact identities and ownership descriptions; guarded deletion and five
+independent absence queries pass. Attempt sixteen's local command output,
+source-restoration marker and all 47 passing methods remain verified. The original
+controller and separate collection remain failed. A fresh bounded session is
+running only the missing final replay, native absence and normal completion;
+its result is not yet established.
+
+Correction verified 2026-10-24: Renewed authentication permits exact ownership checks and guarded removal of the three retained network resources. VM and disk were already absent, so remote-only collection is unavailable and the original failure remains failed. Local guarded execution output, all 47 regression methods and source restoration are independently reviewed. A fresh authorized bounded session verifies only the missing final location replay, native absence and normal controller completion against the frozen runtime map. Both sessions have independent VM/disk/firewall/subnet/network absence. No expired session is extended or revived, and passing regressions are not repeated to conceal the collection failure.
+
+## D324: ordinary-account original-path fixtures are classified as incompatible
+
+Found 2026-10-24 in guarded location-validation attempt thirteen. Six fallback
+methods and seven credential methods pass under a fresh ordinary account. The
+fourteen location methods produce 25 assertion failures, with fresh originals
+selecting fallback and recorded originals requiring recovery. Full fallback
+initialization passes; original initialization does not. All 32 original and
+fallback scopes, two resource sources, eight credential scopes and the temporary
+account/profile/workspace/private desktop/foreign scope are independently absent.
+
+Preserve the failed run and unchanged source. Inspect the actual temporary-path
+spelling and its qualified canonical spelling before changing fixtures or policy.
+The path-length assertions already pass; no weakened production admission rule
+or successful ordinary-account location suite is claimed.
+
+Guarded attempt fourteen identifies `~` as the only excluded character in the
+temporary ancestor's short-name alias. The short and Unicode candidate paths are
+69 and 85 bytes; their canonical spellings are 74 and 90 bytes with no excluded
+characters. Both aliases correctly select fallback under the current contract.
+All diagnostic scopes and account resources are absent. The private worker now
+requires the canonical temporary parent to have the same filesystem identity,
+then uses that spelling for fixtures. Runtime source, production policy, privilege
+level and every test assertion remain unchanged. Attempt fifteen then passes all fourteen location methods, six fallback methods
+and seven credential methods, including both complete initialization scenarios.
+All owned account and fixture scopes are absent. Final session cleanup remains
+required.
+
+Correction verified 2026-10-24: The private ordinary-account worker resolves only the temporary parent spelling after requiring identical filesystem identity and qualified characters. Production admission, source and privileges are unchanged. All fourteen location methods, six fallback methods and seven credential methods pass, including both full initialization scenarios. Every temporary account/profile/workspace/private-desktop and native scope is absent. The failed 25-assertion run and focused alias diagnostic remain preserved.
+
+## D323: a lock mutation affects setup before its intended ownership assertion
+
+Found 2026-10-24 in guarded location-validation attempt nine. Four controls reach
+their intended assertions. The fallback-lock mutation then unlocks the helper
+used to prepare a fresh fixture, whose explicit release fails before the test
+body. The exact-assertion checker refuses this unrelated failure. Source is
+restored and original diagnostics are preserved; no passing fifth control is
+claimed. Setup can leave a newly created fallback scope before its marker exists.
+
+Both private lock mutations are narrowed to the location-owner executable;
+independent storage competitors and fixture setup retain their original behavior.
+The setup failure remains a rejected counterexample. Fresh native replay and a
+guarded audit of the interrupted setup scope remain required.
+
+Correction verified 2026-10-24: The private mutations are narrowed to the owner executable, compile, and reach the intended lock assertions while fixture setup remains unchanged. The one interrupted empty setup scope is identified by its creation during the failed attempt, current-user owner and exact contents, then removed under reparse/type/content guards. Its absence and final native/cloud absence pass. The rejected setup failure remains preserved.
+
+## D322: a refusal-control checker expects the wrong mutated-lock exit detail
+
+Found 2026-10-24 in guarded location-validation attempt eight. The first three
+controls reach their intended assertions. The original-lock mutation also reaches
+the intended refusal assertion, but the checker expects exit zero. The probe
+actually emits its lock-acquired marker and exits one when releasing the already
+unlocked handle. The full 14-case suite passed in attempt seven; this control run
+is retained as failed, with the original checker and diagnostics preserved.
+
+The private checker now requires the exact lock assertion, nonempty lock-acquired
+output and the observed exit-one tuple. Three unrelated failure variants are
+rejected locally. Product code and behavioral assertions are unchanged. All five
+controls must replay successfully, followed by independent final absence checks.
+
+Correction verified 2026-10-24: Both final private lock mutations target only the location-owner executable. Unmodified competing probes then exit zero after acquiring the deliberately released lock, reaching the exact refusal assertions. All five controls pass with eleven individually reviewed failure blocks; unrelated setup failures remain rejected. The earlier checker failure is retained and all scopes are absent.
+
+## D321: held installation leases conflict with a reused fixture's file scan
+
+Found 2026-10-24 in guarded location-validation attempt four. All twelve location
+methods pass. Both initialization scenarios reach the reused plaintext-file scan
+and raise `PermissionError` while reading a fixture file, before authenticated
+server checks. All 32 original scopes, 32 fallback scopes, two resource-source
+scopes and both initialization scopes are independently absent. The failed run
+and its original source remain preserved.
+
+The selected-location fixture reacquires both exclusive installation leases before
+that scan. Windows [exclusive byte-range ownership](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-lockfileex)
+can deny reads through another handle. A focused diagnostic is identifying the
+exact leaf before any correction. Preserve the entire plaintext scan, private
+permissions and lock assertions; native ownership and fixture phase ordering
+must be reconciled without treating an unreadable file as inspected.
+
+Correction verified 2026-10-24: The focused diagnostic identifies supervisor.lock as the only unreadable leaf. Guarded fixture correction retains the entire plaintext scan and all original assertions, then acquires both native leases before server commands. Both administrator and ordinary-account full scenarios pass at original and fallback locations; resources and both leases remain held through authentication and shutdown. All failed and successful scopes are independently absent; production ownership rules are unchanged.
+
+## D320: a new Windows validation task uses an unavailable interpreter name
+
+Found 2026-10-24 in guarded location-validation attempt two. The uncached task
+calls `python3`, but the pinned Windows environment provides `python`. Dispatch
+fails before any native method starts; the successful independent outcome-publisher
+proof from attempt one remains intact. The original failed command and source
+snapshot are preserved.
+
+The new task is corrected to use the same interpreter name as the existing
+Windows validation tasks. This changes only the desktop package script; no test
+assertion, native code or deadline changes. A source-guarded installation of that
+correction, actual replay and final cleanup remain required.
+
+Correction verified 2026-10-24: The task uses the pinned Windows interpreter name. Both complete fourteen-method task replays pass, corrected static verification passes, and final native/cloud cleanup succeeds. The original dispatch failure and exclusive source backup remain preserved.
+
+## D319: a private readiness marker drifts between workload and consumers
+
+Found 2026-10-24 after the location-validation host finishes preparation. The
+frozen workload emits a readiness marker with a repeated session component;
+two local consumers expect a different marker and remain idle. No behavioral
+attempt starts and no native result is inferred. The workload itself remains
+active with bounded heartbeats and its existing cleanup owner.
+
+After verifying that the local waiting driver is owned and has no child, only
+that driver is stopped. Both consumers are corrected to the exact frozen marker,
+and source review checks that the workload emits it exactly once. The original
+consumer sources and zero-attempt observation remain preserved. Successful
+continuation and final cleanup are still required before resolution.
+
+Correction verified 2026-10-24: Corrected consumers recognize the exact frozen readiness marker. Native roles execute under source guards; the fresh final-only session completes with durable outcome verification and independent cleanup. The original consumer failure and expired controller result remain preserved.
+
+## D318: composing a candidate fallback path can hide an invalid anchor
+
+Found 2026-10-24 during review of an uncommitted shared path-policy refactor.
+Validating only the composed installation would turn the invalid drive-relative
+anchor `Q:` into an apparently valid absolute path. The existing separate anchor
+validation must remain before composition. The draft refactor is rejected before
+native execution; production retains its previous anchor and ASCII restrictions.
+Explicit drive-relative and extended drive-relative regression cases are added.
+Final coverage and native regression verification remain pending.
+
+Correction verified 2026-10-24: The original separate anchor validation is retained. Drive-relative and extended drive-relative regressions pass locally, on actual Windows and on both Linux targets; all 21 pure Rust files meet all four coverage metrics. No normalization-based bypass enters production.
+
+## D317: a completed native session leaves a stale controller transport
+
+Found 2026-10-24 after resource-preparation attempts fourteen and fifteen exit
+zero. The atomic completion publisher reads back the exact expected handoff;
+an independent observation confirms that handoff exists and the original remote
+workload process is absent. The original local SSH child remains open, and its
+output has no completion marker. Its cause is not established. The controller
+therefore cannot be reported as a successful workflow, even though every native
+role has its own successful source-guarded receipt.
+
+The exact local process chain, owned VM name and workload command are checked
+before signaling only the stale SSH child. The controller retains responsibility
+for guarded cleanup. Preserve its nonzero result and all original output; require
+independent absence queries for all five cloud resource types. Future bounded
+sessions need durable remote workload completion and transport-liveness evidence
+before this finding can be resolved. Native verification must remain separate
+from controller success.
+
+Correction verified 2026-10-24: A fresh bounded final-only session completes normally with the existing heartbeat and SSH liveness controls. Its flushed nonreplacement outcome publisher passes all five native observations; the controller independently validates the typed terminal outcome, exits zero and cleans up. Independent queries confirm all five cloud resource types absent for both location sessions. The prior resource-preparation and expired location controllers remain failed; their successful native commands retain separate evidence. No unknown transport cause is retrospectively claimed as diagnosed.
+
 ## D316: a continuation selector includes a collected receipt as an attempt
 
 Found 2026-10-24 after resource-preparation attempt ten succeeds. The private

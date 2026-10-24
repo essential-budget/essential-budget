@@ -38,6 +38,8 @@ fn invalid_namespaces_and_unsafe_os_locations_are_refused() {
     for parent in [
         "",
         "relative",
+        "Q:",
+        r"\\?\Q:",
         r"Q:\",
         r"\\server\share",
         r"\\.\Q:\Data",

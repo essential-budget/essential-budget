@@ -18,6 +18,8 @@ pub fn windows_fallback_installation(
         return Err(INVALID);
     }
     let parent = common_data.strip_prefix(r"\\?\").unwrap_or(common_data);
+    // Validate the supplied anchor itself. Appending a separator must never
+    // turn a drive-relative anchor into an apparently absolute installation.
     windows_storage_paths(parent).map_err(|_| INVALID)?;
     // The pinned utilities can invoke a command processor internally. Keep the
     // fallback ASCII and exclude shell expansion/metacharacters as well as all

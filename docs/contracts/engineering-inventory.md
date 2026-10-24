@@ -1335,3 +1335,35 @@ policy cases and all rejection controls passing. Both Windows compiler targets,
 production analysis and local native/static gates pass. Native selection effects,
 path compatibility and persistent supervisor integration remain pending; see the
 [selection evidence](../plans/migration/evidence/03.3-windows-installation-selection.md).
+
+## Phase 03.3 Windows installation-location ownership
+
+`windows_database_path.rs` owns pure original-path admission after shared storage
+syntax validation. Its 120-byte bound preserves qualified Unicode and space
+paths; excluded valid paths are distinct from invalid syntax. Fallback anchor
+validation remains separate and retains its prior ASCII restrictions. Four new
+cases include exact ASCII and Unicode byte boundaries. All 21 pure Rust files
+reach 100% regions, branches, functions and lines; the complete policy suite has
+87 cases. Both inventories classify the new policy, effects, probes and tests.
+
+`windows_locations.rs` owns both installation leases in fallback/original order,
+reuses `local_installation::inspect`, and supplies verified observations to the
+existing choice policy. Pending reservations count as recorded; invalid, denied
+or ambiguous state is never vacancy. Resources remain under the fallback account
+parent even when original data is selected. The owner exposes borrowed selected
+storage and resource storage, and never relocates or deletes an installation.
+
+The opt-in location probe and `check-windows-locations.py` exercise twelve native
+selection/ownership methods and two complete initialization scenarios by reusing
+the existing storage, resource and password fixtures. All fourteen methods pass
+on Windows, including Unicode original and long-path fallback data. Five private
+mutations reach eleven exact refusal assertions; all their scopes are absent.
+Lifetime compiler controls reject releasing locations or resource pins before
+active initialization. All fourteen ordinary-account location methods and both
+full initialization scenarios pass; all owned account resources are absent.
+All 47 regression methods and source restoration pass. Their separate collection
+failed and is unavailable after expired-host deletion. A fresh final replay,
+six native absence observations and normal controller completion pass against
+the same frozen runtime inputs. Both sessions have independent cloud absence.
+Persistent server ownership and packaged supervisor composition remain separate
+obligations.

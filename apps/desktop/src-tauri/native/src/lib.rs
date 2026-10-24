@@ -68,3 +68,6 @@ mod windows_location;
 pub use windows_location::{
     windows_database_location, WindowsDatabaseLocation, WindowsInstallationPresence,
 };
+
+mod windows_database_path;
+pub use windows_database_path::windows_database_path_compatible;

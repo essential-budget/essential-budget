@@ -1,23 +1,5 @@
 # Open defects
 
-## D317: a completed native session leaves a stale controller transport
-
-Found 2026-10-24 after resource-preparation attempts fourteen and fifteen exit
-zero. The atomic completion publisher reads back the exact expected handoff;
-an independent observation confirms that handoff exists and the original remote
-workload process is absent. The original local SSH child remains open, and its
-output has no completion marker. Its cause is not established. The controller
-therefore cannot be reported as a successful workflow, even though every native
-role has its own successful source-guarded receipt.
-
-The exact local process chain, owned VM name and workload command are checked
-before signaling only the stale SSH child. The controller retains responsibility
-for guarded cleanup. Preserve its nonzero result and all original output; require
-independent absence queries for all five cloud resource types. Future bounded
-sessions need durable remote workload completion and transport-liveness evidence
-before this finding can be resolved. Native verification must remain separate
-from controller success.
-
 ## D286: pinned Windows initialization refuses long executable and data paths
 
 Found 2026-10-24 during preparation for Windows supervisor composition. The

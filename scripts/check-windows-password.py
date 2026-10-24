@@ -213,6 +213,11 @@ class WindowsPasswordTests(unittest.TestCase):
     def complete_root(self, parent):
         return parent / "complete ñ 数据"
 
+    def retain_server_storage(self, root):
+        # Subclasses may retain native leases for server checks after the full
+        # plaintext scan, which must also read the installation lock itself.
+        pass
+
     def test_full_initialization_cancellation_and_lease_release(self):
         for command in [b"q", b"d", b"x"]:
             with self.subTest(command=command), self.scope() as parent:
@@ -279,6 +284,7 @@ if(-not $p){throw 'Owned initialization process missing'}
             self.assertTrue(hba); self.assertTrue(all(line[-1] == "scram-sha-256" for line in hba))
             for path in root.rglob("*"):
                 if path.is_file(): self.assertNotIn(secret, path.read_bytes(), "Plaintext fixture password persisted")
+            self.retain_server_storage(root)
             logroot = ROOT / ".local/database-baseline"; logroot.mkdir(parents=True, exist_ok=True)
             report = logroot / ("windows-password-" + secrets.token_hex(12) + ".json")
             receipt = {"initialized": True, "plaintextAbsent": True, "scramRules": True}

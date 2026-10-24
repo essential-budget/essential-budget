@@ -1,6 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `5a11475`.
+Status: In progress on `feature/windows-database-resources` after `d8b3d89`.
+Native installation-location ownership is verified; persistent Windows server
+ownership remains in progress.
 Windows preparation and its full actual Windows scenario pass. D279 and D281
 are resolved within that scope. D272 retains the production redistribution
 evidence gap and does not prevent private implementation/testing.
@@ -78,13 +80,19 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
-The [Windows installation-selection policy](evidence/03.3-windows-installation-selection.md)
-passes all eight vacant/recorded combinations in four new cases. It preserves
-recorded locations, refuses ambiguity and requires recovery before relocating an
-incompatible original installation. Twenty pure Rust files reach all four 100%
-metrics; Windows compiler checks and local native/static gates pass. Native
-both-root ownership, path compatibility and supervisor consumption remain pending.
-D317 remains open before another native session; no acceptance row advances.
+The [Windows installation-location continuation](evidence/03.3-windows-installation-selection.md)
+holds both roots in a fixed order, preserves recorded data and checks original-path
+compatibility before selection. Both fourteen-method Windows replays, five exact
+refusal controls, all fourteen ordinary-account location methods and 47 regression
+methods pass. All 21 pure Rust files reach four-metric 100%; local gates and both
+Linux regressions pass. D317–D325 are resolved with original failures retained.
+The expired controller remains failed; its separate regression collection is
+unavailable after VM/disk deletion. Its remaining network resources were removed
+under exact ownership guards. A fresh bounded final-only controller exits zero,
+verifies its durable outcome and completes cleanup; independent queries confirm
+all five resource types absent for both sessions. Persistent server ownership and
+packaged composition remain next. No product acceptance row advances; D286/D272
+retain their scope.
 
 The [Windows resource-preparation continuation](evidence/03.3-windows-resource-preparation.md)
 passes both complete fifteen-method native replays, four exact refusal controls,

@@ -4,10 +4,61 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Verified installation-selection policy
+## Verified native installation-location ownership
 
-The pure selection continuation after `fb835ef` is verified on
-`feature/windows-database-resources` and ready for its local commit. Four cases
+Native both-root ownership and conservative original-path admission are verified
+on `feature/windows-database-resources`, after policy commit `d8b3d89`. Final
+formatting, hygiene/license, documentation privacy/links and diff review pass.
+Continue persistent Windows server ownership, 03.4 and 03.5 after this local
+implementation commit, without a milestone stop.
+
+Attempts 7, 12 and 15 preserve fourteen location methods, five exact refusal
+controls with eleven independently reviewed expected failures, and fourteen
+ordinary-account location/six fallback/seven credential methods. All fixture and
+account cleanup observations pass. Attempt 16 passes all 47 regression methods
+and exact source restoration; its separate collection fails. The expired controller
+exits one and remains failed. Renewed authentication finds VM/disk absent, making
+remote-only collection unavailable. Exact guarded removal of firewall/subnet/network
+and independent queries confirm all five resource types absent.
+
+A fresh final-only bounded session passes the second fourteen-method replay,
+six native absence observations and all five outcome-publication controls. The
+controller independently verifies its typed durable outcome, exits zero and
+completes guarded cleanup. All five cloud resource types are independently absent
+for both sessions. No VM remains. All earlier failures and original ledgers remain
+preserved. D317–D325 are resolved; next defect ID D326.
+
+All 21 pure Rust files reach 100% regions, branches, functions and lines; 87 policy
+cases pass. Both Windows compiler targets, production analysis, uncached native/
+static graphs and both glibc 2.34 Linux regressions pass. Static verification has
+477 cases and all 67 pure TypeScript files at four-metric 100%. Three local socket
+namespaces and both Linux containers are absent; all 165 Linux inputs match.
+
+The 640-input frozen runtime source map remains
+`a4a66206be1d2226833127dd12aecd06129cad3c9d94ab2aa137c603bb3d9664`.
+Retained results and cleanup recovery are under
+`.local/windows-location-selection-20261024/`; fresh final/completion results are
+under `.local/windows-location-final-20261024/`. Each has its own review, pointer
+and ledger. See the [full evidence](evidence/03.3-windows-installation-selection.md).
+No unavailable old collection or old final native audit is reported as passing.
+
+Next read the private `server-ownership-next.md` in the retained-evidence directory.
+Persistent startup needs its own owner, distinct from kill-on-close initialization,
+with crash survival and authenticated adoption. Reuse native process/image/token
+identity and verified loopback ownership; require authenticated physical-directory,
+durability and installation checks. Keep both location leases and resource pins
+live through supported shutdown. The compatibility fixture is not a production
+supervisor. Continue 03.4/03.5 afterward; D286/D272 retain their remaining scope.
+
+Financial entry remains recovery-required until phase 05; frontend `0.0.66` stays
+unchanged. Preserve all restrictions below: no pushes, publication, production/
+customer data, new paid scope or history rewriting. Continue after every verified
+local boundary.
+
+## Prior verified installation-selection policy
+
+The pure selection continuation is committed locally as `d8b3d89` on
+`feature/windows-database-resources`. Four cases
 cover all eight verified vacant/recorded combinations. Recorded fallback remains
 stable, two recorded roots are refused and an incompatible recorded original
 requires recovery. This policy never moves or initializes data.
@@ -25,7 +76,7 @@ Private receipts are in `.local/windows-location-selection-20261024/`. The exact
 `61bba8a283b03f7fdfbe5249264b7ee00cf489dc1e65ad583e4102f57580c177`.
 See the [selection evidence](evidence/03.3-windows-installation-selection.md).
 Final documentation privacy/links, formatting, hygiene and exact source review
-pass. Commit this verified boundary, then continue without stopping.
+pass. Continue into native ownership without stopping.
 
 Next establish original-path compatibility and native ownership of both roots
 in a fixed order. Reuse the existing installation inspection and reservation

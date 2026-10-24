@@ -2054,5 +2054,25 @@
   "apps/desktop/src-tauri/native/src/windows_location.tests.rs": {
     "kind": "test",
     "reason": "All eight verified-vacant or recorded installation combinations, original-path compatibility, stable fallback and ambiguous-root refusal."
+  },
+  "apps/desktop/src-tauri/native/src/windows_database_path.rs": {
+    "kind": "native-pure",
+    "reason": "Conservative validated original data-path admission with bounded headroom, measured Unicode/space support and separate invalid versus fallback outcomes."
+  },
+  "apps/desktop/src-tauri/native/src/windows_database_path.tests.rs": {
+    "kind": "test",
+    "reason": "Original path syntax, Unicode and ASCII byte boundaries, qualified names and shell-sensitive fallback cases."
+  },
+  "apps/desktop/src-tauri/src/windows_locations.rs": {
+    "kind": "effect",
+    "reason": "Fixed-order native ownership and existing metadata inspection of both original and fallback installations through location selection."
+  },
+  "apps/desktop/src-tauri/probes/windows-locations.rs": {
+    "kind": "fixture",
+    "reason": "Opt-in held installation selection and positively owned reservation setup for native regression checks."
+  },
+  "scripts/check-windows-locations.py": {
+    "kind": "test",
+    "reason": "Actual dual-location locks, ambiguity, existing-data preservation, interruption, malformed records, unsafe permissions and selected full initialization."
   }
 }

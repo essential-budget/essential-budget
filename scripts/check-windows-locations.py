@@ -1,0 +1,327 @@
+"""Opt-in dual-installation ownership and selected initialization on Windows."""
+from contextlib import contextmanager, ExitStack
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+OPTIONS = None
+spec = importlib.util.spec_from_file_location("location_resources", Path(__file__).with_name("check-windows-resource-preparation.py"))
+resources = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(resources)
+storage = resources.storage
+metadata = resources.load("location_metadata", "check-windows-installation.py")
+
+
+class WindowsLocationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if os.name != "nt":
+            raise RuntimeError("Actual Windows execution is required")
+        storage.disable_fixture_privileges = resources.data.disable_backup_restore_privileges
+        resources.fallback.WindowsFallbackTests.setUpClass()
+        cls.fallback = resources.fallback.WindowsFallbackTests()
+        build = subprocess.run([
+            "cargo", "build", "--manifest-path", str(ROOT / "apps/desktop/src-tauri/Cargo.toml"),
+            "--locked", "--offline", "--no-default-features", "--features", "runtime-probe,resource-tools",
+            "--bin", "essential-budget-location-probe", "--message-format=json",
+        ], cwd=ROOT, capture_output=True, text=True, check=True, timeout=300)
+        binaries = [Path(item["executable"]) for item in map(json.loads, build.stdout.splitlines())
+                    if item.get("reason") == "compiler-artifact" and item.get("executable")]
+        if len(binaries) != 1:
+            raise AssertionError("Location probe is ambiguous")
+        cls.binary = binaries[0]
+        cls.original_scopes = []
+
+    @contextmanager
+    def scope(self, kind="short"):
+        with storage.fixture() as parent, self.fallback.scope() as fallback:
+            self.original_scopes.append(parent)
+            original = parent / "o" / ("complete ñ 数据" if kind == "unicode" else "db")
+            if kind == "long":
+                ancestor = parent
+                for _ in range(8):
+                    ancestor /= "synthetic-path-" + "a" * 24
+                    result = subprocess.run([str(self.fallback.binary), str(ancestor), "create"],
+                                            input=b"q", capture_output=True, timeout=10)
+                    self.assertEqual((result.returncode, result.stderr), (0, b""))
+                original = Path("\\\\?\\" + str(ancestor / "o" / "db"))
+                self.assertGreater(len(str(original)), 300)
+            elif kind == "shell":
+                original = parent / "o" / "db%PATH%"
+            elif kind in ("short", "unicode"):
+                self.assertLessEqual(len(str(original).encode("utf-8")), 120,
+                                     "Owned fixture needs a qualified short original root")
+            yield original, fallback, parent
+
+    def invoke(self, original, fallback, *operation):
+        return subprocess.run([str(self.binary), str(original), str(fallback), *operation],
+                              input=b"q", capture_output=True, timeout=15)
+
+    @contextmanager
+    def held(self, original, fallback, *operation):
+        child = subprocess.Popen([str(self.binary), str(original), str(fallback), *operation],
+                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            yield child
+        finally:
+            if child.poll() is None:
+                child.kill()
+            child.communicate(timeout=10)
+
+    def selected(self, result, original, fallback, expected):
+        self.assertEqual((result.returncode, result.stderr), (0, b""))
+        return self.selection(json.loads(result.stdout), original, fallback, expected)
+
+    def selection(self, receipt, original, fallback, expected):
+        self.assertEqual(receipt["location"], expected)
+        target = original if expected == "original" else self.fallback.installation(fallback)
+        self.assertTrue(Path(receipt["directory"]).samefile(target))
+        self.assertTrue(Path(receipt["resourceDirectory"]).samefile(self.fallback.installation(fallback)))
+        return target
+
+    def seed(self, original, fallback, side, pending=False, stage="reserved"):
+        result = self.invoke(original, fallback, ("stage-" if pending else "seed-") + side, metadata.record(stage))
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b'{"seeded":true}\n', b""))
+
+    def refused(self, result, expected=None):
+        self.assertEqual((result.returncode, result.stdout), (1, b""))
+        allowed = [b"Invalid local storage\n", b"Local storage unavailable\n",
+                   b"Invalid local installation state\n", b"Invalid local installation metadata\n",
+                   b"Local installation storage unavailable\n", b"Local storage already in use\n",
+                   b"Ambiguous local database installations\n",
+                   b"Existing local database requires verified recovery\n"]
+        if expected is None:
+            self.assertIn(result.stderr, allowed)
+        else:
+            self.assertEqual(result.stderr, expected.encode() + b"\n")
+
+    def test_two_vacant_roots_choose_the_qualified_original_without_initializing(self):
+        for kind in ["short", "unicode"]:
+            with self.subTest(kind=kind), self.scope(kind) as (original, fallback, _):
+                self.selected(self.invoke(original, fallback), original, fallback, "original")
+                for root in [original, self.fallback.installation(fallback)]:
+                    self.assertEqual({p.name for p in root.iterdir()}, {"supervisor.lock"})
+
+    def test_long_or_unqualified_vacant_original_uses_the_private_fallback(self):
+        for kind in ["long", "shell"]:
+            with self.subTest(kind=kind), self.scope(kind) as (original, fallback, _):
+                self.selected(self.invoke(original, fallback), original, fallback, "fallback")
+                for root in [original, self.fallback.installation(fallback)]:
+                    self.assertEqual({p.name for p in root.iterdir()}, {"supervisor.lock"})
+
+    def test_recorded_original_is_preserved_through_every_committed_stage(self):
+        with self.scope("unicode") as (original, fallback, _):
+            for stage in metadata.STAGES:
+                with self.subTest(stage=stage):
+                    self.seed(original, fallback, "original", stage=stage)
+                    record = original / "installation.json"
+                    before = record.read_bytes(), record.stat().st_ino
+                    self.selected(self.invoke(original, fallback), original, fallback, "original")
+                    self.assertEqual((record.read_bytes(), record.stat().st_ino), before)
+                    self.assertFalse((self.fallback.installation(fallback) / "installation.json").exists())
+
+    def test_recorded_fallback_wins_even_when_original_is_now_qualified(self):
+        for kind in ["short", "long"]:
+            with self.subTest(kind=kind), self.scope(kind) as (original, fallback, _):
+                self.seed(original, fallback, "fallback")
+                root = self.fallback.installation(fallback)
+                (root / "data").mkdir()
+                sentinel = root / "data/synthetic-existing-data"
+                sentinel.write_bytes(b"preserve recorded installation")
+                before = (root / "installation.json").read_bytes(), sentinel.stat().st_ino
+                self.selected(self.invoke(original, fallback), original, fallback, "fallback")
+                self.assertEqual(((root / "installation.json").read_bytes(), sentinel.stat().st_ino), before)
+                self.assertEqual(sentinel.read_bytes(), b"preserve recorded installation")
+                self.assertFalse((original / "installation.json").exists())
+
+    def test_two_recorded_roots_are_ambiguous_even_with_an_incompatible_original(self):
+        for kind, pending in [("short", False), ("long", False), ("short", True)]:
+            with self.subTest(kind=kind, pending=pending), self.scope(kind) as (original, fallback, _):
+                for side in ["original", "fallback"]:
+                    self.seed(original, fallback, side, pending=pending)
+                roots = [original, self.fallback.installation(fallback)]
+                filename = "installation.pending" if pending else "installation.json"
+                before = [(r / filename).read_bytes() for r in roots]
+                self.refused(self.invoke(original, fallback), "Ambiguous local database installations")
+                self.assertEqual([(r / filename).read_bytes() for r in roots], before)
+
+    def test_recorded_long_original_requires_recovery_and_is_never_relocated(self):
+        with self.scope("long") as (original, fallback, _):
+            self.seed(original, fallback, "original")
+            (original / "data").mkdir()
+            sentinel = original / "data/synthetic-existing-data"
+            sentinel.write_bytes(b"do not relocate")
+            before = (original / "installation.json").read_bytes(), sentinel.stat().st_ino
+            self.refused(self.invoke(original, fallback), "Existing local database requires verified recovery")
+            self.assertEqual(((original / "installation.json").read_bytes(), sentinel.stat().st_ino), before)
+            self.assertEqual(sentinel.read_bytes(), b"do not relocate")
+            self.assertFalse((self.fallback.installation(fallback) / "data").exists())
+
+    def test_pending_first_and_next_reservations_are_recorded_without_recovery_writes(self):
+        for side in ["original", "fallback"]:
+            for predecessor in [False, True]:
+                with self.subTest(side=side, predecessor=predecessor), self.scope() as (original, fallback, _):
+                    if predecessor:
+                        self.seed(original, fallback, side)
+                    self.seed(original, fallback, side, pending=True,
+                              stage="credentials-ready" if predecessor else "reserved")
+                    root = original if side == "original" else self.fallback.installation(fallback)
+                    pending = root / "installation.pending"
+                    before = pending.read_bytes(), pending.stat().st_ino
+                    self.selected(self.invoke(original, fallback), original, fallback, side)
+                    self.assertEqual((pending.read_bytes(), pending.stat().st_ino), before)
+                    self.assertEqual((root / "installation.json").exists(), predecessor)
+
+    def test_unknown_contents_and_invalid_records_in_either_root_never_mean_vacant(self):
+        for side in ["original", "fallback"]:
+            for kind in ["unknown", "empty-data", "malformed", "oversized", "invalid-pending"]:
+                with self.subTest(side=side, kind=kind), self.scope() as (original, fallback, _):
+                    self.selected(self.invoke(original, fallback), original, fallback, "original")
+                    root = original if side == "original" else self.fallback.installation(fallback)
+                    if kind in ["malformed", "oversized", "invalid-pending"]:
+                        self.seed(original, fallback, side, pending=kind == "invalid-pending")
+                        path = root / ("installation.pending" if kind == "invalid-pending" else "installation.json")
+                        path.write_bytes(b"x" * 10000 if kind == "oversized" else b"{}")
+                    elif kind == "empty-data":
+                        path = root / "data"; path.mkdir()
+                    else:
+                        path = root / "unknown-content"; path.write_bytes(b"preserved unknown content")
+                    before = path.stat().st_ino, path.read_bytes() if path.is_file() else None
+                    self.refused(self.invoke(original, fallback))
+                    self.assertEqual((path.stat().st_ino, path.read_bytes() if path.is_file() else None), before)
+
+    def test_both_locks_and_ancestors_remain_held_and_survive_owner_crash(self):
+        with self.scope() as (original, fallback, _):
+            with self.held(original, fallback) as child:
+                self.selection(json.loads(storage.response(child)), original, fallback, "original")
+                self.refused(self.invoke(original, fallback), "Local storage already in use")
+                other = subprocess.run([str(self.fallback.binary), str(original), "existing"],
+                                       input=b"q", capture_output=True, timeout=10)
+                self.refused(other, "Local storage already in use")
+                self.refused(self.fallback.invoke(fallback), "Local storage already in use")
+                roots = [original, self.fallback.installation(fallback)]
+                before = [(r / "supervisor.lock").stat().st_ino for r in roots]
+                for root in roots:
+                    for path in [root, root.parent]:
+                        with self.assertRaises(PermissionError):
+                            path.rename(path.with_name(path.name + "-moved"))
+                child.kill(); child.communicate(timeout=10)
+            self.selected(self.invoke(original, fallback), original, fallback, "original")
+            self.assertEqual([(r / "supervisor.lock").stat().st_ino for r in roots], before)
+
+    def test_unsafe_ownership_in_either_root_refuses_selection_without_acl_repair(self):
+        for side in ["original", "fallback"]:
+            with self.subTest(side=side), self.scope() as (original, fallback, _):
+                self.selected(self.invoke(original, fallback), original, fallback, "original")
+                root = original if side == "original" else self.fallback.installation(fallback)
+                storage.acl(root, "grant-write")
+                before = storage.acl(root, "read")
+                self.refused(self.invoke(original, fallback))
+                self.assertEqual(storage.acl(root, "read"), before)
+                storage.acl(root, "private")
+                self.selected(self.invoke(original, fallback), original, fallback, "original")
+
+    def test_original_creation_denial_is_not_permission_to_select_fallback(self):
+        with self.scope() as (original, fallback, parent):
+            storage.acl(parent, "deny-create")
+            before = storage.acl(parent, "read")
+            try:
+                self.refused(self.invoke(original, fallback))
+                self.assertFalse(original.exists())
+                self.assertEqual(storage.acl(parent, "read"), before)
+            finally:
+                storage.acl(parent, "private")
+            self.selected(self.invoke(original, fallback), original, fallback, "original")
+
+    def test_invalid_original_syntax_is_rejected_before_fallback_creation(self):
+        with self.scope() as (_, fallback, _):
+            for original in ["relative", "Q:", "Q:\\Data\\.."]:
+                self.refused(self.invoke(original, fallback), "Invalid local storage")
+                self.assertFalse(self.fallback.installation(fallback).exists())
+
+    @classmethod
+    def verify_cleanup(cls):
+        if any(p.exists() or p.is_symlink() for p in cls.original_scopes):
+            raise AssertionError("Owned original storage fixture remains")
+        return {"originalScopes": len(cls.original_scopes), "originalScopesAbsent": True,
+                "fallback": resources.fallback.WindowsFallbackTests.verify_cleanup()}
+
+
+class SelectedInitializationTests(resources.PreparedInitializationTests):
+    original_kind = "unicode"
+
+    def complete_root(self, parent):
+        return self.selected_root
+
+    @contextmanager
+    def scope(self):
+        self.location_case = WindowsLocationTests()
+        self.resource_case = resources.WindowsResourcePreparationTests()
+        with self.location_case.scope(self.original_kind) as (original, fallback, owned), self.resource_case.source(long=True) as source, ExitStack() as holders:
+            self.original_root, self.resource_parent = original, fallback
+            self.expected_location = "fallback" if self.original_kind == "long" else "original"
+            self.location_case.seed(original, fallback, self.expected_location)
+            self.selected_root = original if self.expected_location == "original" else self.location_case.fallback.installation(fallback)
+            self.source_resources = source
+            self.resources = self.resource_case.generation(fallback)
+            self.owned.add(owned)
+            self.holders = holders
+            self.retained = []
+            try:
+                yield owned
+            finally:
+                for child in reversed(self.retained):
+                    if child.poll() is None:
+                        output, error = child.communicate(b"q", timeout=10)
+                        self.assertEqual((child.returncode, output, error), (0, b"", b""))
+
+    @contextmanager
+    def initialize(self, root, secret, digest=None):
+        with self.launch(["initialize-selected", self.source_resources, digest or OPTIONS.manifest_sha256,
+                          root, self.original_root, self.resource_parent], secret) as child:
+            self.assertEqual(resources.response(child), {"resourcesPrepared": True})
+            self.location_case.refused(self.location_case.invoke(self.original_root, self.resource_parent), "Local storage already in use")
+            yield child
+        if child.returncode == 0:
+            resource_owner = self.holders.enter_context(self.resource_case.launch(self.resource_parent, self.source_resources))
+            self.assertTrue(resources.response(resource_owner)["prepared"])
+            self.retained.append(resource_owner)
+            self.resource_case.verify(self.resources)
+
+    def retain_server_storage(self, root):
+        self.assertTrue(root.samefile(self.selected_root))
+        location_owner = self.holders.enter_context(self.location_case.held(self.original_root, self.resource_parent))
+        self.location_case.selection(json.loads(storage.response(location_owner)), self.original_root, self.resource_parent, self.expected_location)
+        self.retained.append(location_owner)
+
+
+class FallbackSelectedInitializationTests(SelectedInitializationTests):
+    original_kind = "long"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-local-database-validation", action="store_true", required=True)
+    parser.add_argument("--resources", type=Path, default=os.environ.get("EB_DATABASE_RESOURCE_PATH"))
+    parser.add_argument("--manifest-sha256", default=os.environ.get("EB_DATABASE_MANIFEST_SHA256"))
+    OPTIONS = parser.parse_args()
+    resources.OPTIONS = OPTIONS
+    resources.WindowsResourcePreparationTests.setUpClass()
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(WindowsLocationTests)
+    method = "test_pinned_full_initialization_authentication_and_supported_shutdown"
+    suite.addTest(SelectedInitializationTests(method))
+    suite.addTest(FallbackSelectedInitializationTests(method))
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    receipt = WindowsLocationTests.verify_cleanup() if hasattr(WindowsLocationTests, "original_scopes") else {"setupIncomplete": True}
+    receipt["resources"] = resources.WindowsResourcePreparationTests.verify_cleanup()
+    receipt["originalInitialization"] = SelectedInitializationTests.verify_cleanup() if hasattr(SelectedInitializationTests, "owned") else {"setupIncomplete": True}
+    receipt["fallbackInitialization"] = FallbackSelectedInitializationTests.verify_cleanup() if hasattr(FallbackSelectedInitializationTests, "owned") else {"setupIncomplete": True}
+    destination = ROOT / ".local/database-resource-command-location-scopes.log"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(receipt) + "\n", encoding="utf-8")
+    raise SystemExit(0 if result.wasSuccessful() else 1)

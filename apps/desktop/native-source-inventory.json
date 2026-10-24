@@ -39,6 +39,8 @@
     "src/windows_resource_stage.rs": "pure",
     "src/windows_resource_stage.tests.rs": "unit-test",
     "src/windows_location.rs": "pure",
-    "src/windows_location.tests.rs": "unit-test"
+    "src/windows_location.tests.rs": "unit-test",
+    "src/windows_database_path.rs": "pure",
+    "src/windows_database_path.tests.rs": "unit-test"
   }
 }
