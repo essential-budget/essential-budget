@@ -1,5 +1,252 @@
 # Resolved defects
 
+## D301: long-data fixture does not establish its immediate parent's native ownership
+
+Found 2026-10-24 in the fourth Windows password workflow. Both long-data cases
+return `Invalid local storage` before an initialization process starts. The private
+fixture builds nested directories with Python's default ownership, unlike the
+established long-path tests, which create every parent through the native storage
+owner. Observe the actual owner and repeat with explicitly verified native
+parents. This is a setup candidate; do not describe the two refusals as measured
+PostgreSQL long-data-path failures. The separate long-resource/short-data case
+starts the owned initialization process and fails later; its cause remains D286.
+All three measurements and their removed test scope remain preserved.
+
+Resolution, 2026-10-24: the bounded replay observes a Python-created parent's
+Administrators ownership and the expected native refusal. It then creates and
+verifies all eight parents through the existing native storage owner. Every
+long-path case now starts the owned initialization process; all three later fail
+inside pinned initialization. The scope is independently absent. This resolves
+the fixture's premature storage refusal, while PostgreSQL path compatibility
+remains D286.
+
+See the [password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D299: standard-account tests fail during directory ACL setup
+
+Found 2026-10-24 in the fourth Windows password workflow. Three selected methods
+report five errors, all from the existing PowerShell directory-ACL setup before
+native password or initialization work begins. The exception includes the failed
+command but omits its captured error stream, so no specific permission or privilege
+cause is established. Retain that stream in a bounded diagnostic replay, then
+correct the fixture without granting administrative privileges or broadening
+production permissions. Account, profile, private desktop and workspace cleanup
+pass. This is not a failing production initialization observation.
+
+The first bounded diagnostic attempt reproduces all five setup errors and retains
+the error streams: `Set-Acl` requests `SeSecurityPrivilege`, absent from the
+standard account. Its separate-account JSON receipt also confirms the expected
+identity, loaded profile and native foreign-pipe access denial before those setup
+failures. The proposed correction checks the existing native owner and updates
+only the protected DACL, preserving the same current-user/SYSTEM/Administrators
+file permissions. The [native security API](https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfow)
+distinguishes DACL updates from privileged SACL changes. Corrected actual account
+verification remains pending; no privilege is granted.
+
+Resolution, 2026-10-24: after retaining the exact original privilege error,
+the corrected fixture verifies each fresh directory's current-user owner and
+updates only its protected DACL with the native API. It preserves the same three
+file-access principals and grants no privilege. All three standard-account methods
+pass in 31.463 seconds, including five DACL updates, full pinned initialization,
+correct-password authentication, wrong-password refusal and supported shutdown.
+All five scopes, the account, loaded profile, private desktop and workspace are
+independently absent. Production source and permissions are unchanged.
+
+See the [password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D296: closed pipe observation assumes a Win32 error survives the CRT
+
+Found 2026-10-24 in the first Windows password workflow. The unrelated-reader
+case correctly observes refusal, but its subsequent Python file read sees CRT
+`EINVAL` with no `winerror`, outside the fixture's assumed Win32 error list.
+Observe the still-open pipe with native `PeekNamedPipe` after a retained refusal
+response and require zero available bytes before closing it. This also avoids
+mistaking discarded bytes during disconnection for proof that nothing was sent.
+The separate standard-account fixture contains the same CRT-to-Win32 error-field
+assumption in its foreign-reader check. Use native `CreateFileW` and require exact
+access denial there. The original failure remains preserved; corrected actual
+verification is pending.
+
+Resolution, 2026-10-24: corrected native same-user observations require a
+retained live pipe, exact client refusal and zero available bytes before closing
+it. The actual password suites and the weakened client-identity control pass.
+The separately provisioned standard account also passes native `CreateFileW`
+access denial with error five before running its three passing methods. Neither
+observation depends on a CRT error-field translation or discarded buffered data.
+All corresponding scopes and account resources are absent; the first failure
+remains preserved.
+
+See the [password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D292: standard-account fixture references another account's private resources
+
+Found 2026-10-24 while reviewing the active password-channel verification
+workflow. Resource preparation intentionally retains its first account's private
+ACL. The separate standard-account fixture initially points to that same bundle,
+so the second account lacks access even when initialization is correct. This is
+a test setup defect, not a reason to broaden production resource permissions.
+Stage a fresh byte-identical copy under the independently owned standard-account
+scope, preserve the manifest anchor and verify cleanup. Native execution and the
+corrected account result remain pending. The original workflow remains preserved.
+
+Resolution, 2026-10-24: the separately provisioned nonadministrator account
+passes all three selected methods with a byte-identical resource/executable copy
+inside its own protected workspace and the unchanged manifest anchor. Full
+initialization, authentication, password refusal and supported shutdown pass.
+The actual profile/identity and foreign-channel denial are verified; all five
+scopes, the account, profile, private desktop and workspace are absent. Original
+resource permissions are unchanged. D299 preserves and separately resolves the
+intervening ACL-setup failure.
+
+See the [password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D300: diagnostic collection omits separate-account JSON receipts
+
+Found 2026-10-24 while reviewing the fourth Windows password workflow. The worker
+copies its JSON receipt and database observations into the private diagnostics
+folder, but the controller collects only `database-resource-command-*.log` plus
+other explicitly named database files. The separate-account JSON files are omitted
+before the VM is removed. Extend collection to those exact receipt names and
+verify their retained contents. Keep the original failure and available account
+cleanup log; do not infer an unavailable receipt's contents.
+
+Resolution, 2026-10-24: the first bounded diagnostic attempt collects fourteen
+outputs, including the separate-account JSON receipt and all five original error
+streams. Its ownership, profile and foreign-channel observations remain available
+alongside the explicit three-method/five-error result. The controller's final
+collection uses the same precise additional JSON pattern. This closes receipt
+loss; it does not turn the failing account setup into passing initialization.
+
+## D298: encoding-control source rewrite uses the Windows default code page
+
+Found 2026-10-24 during review of the third Windows password workflow. The
+private encoding-reproduction fixture decodes the UTF-8 Python source, then
+rewrites it with `Path.write_text` without an explicit encoding. That source
+contains Chinese test paths, while the first actual workflow establishes a
+default Windows code page that cannot represent them. The control can therefore
+fail before exercising the intended metadata-decoding error. Use an explicit
+UTF-8 byte rewrite and preserve the original source exactly. This is a
+pre-execution review finding confirmed by the third actual workflow: the rewrite
+raises `UnicodeEncodeError` before invoking the intended test. Its preceding ten
+password methods and all six security controls pass. The original source is
+restored in `finally`; the intended decoding-error cleanup reproduction remains
+pending. Preserve this setup failure separately from a test result.
+
+Resolution, 2026-10-24: the fourth actual workflow uses an explicit UTF-8 byte
+rewrite, executes the intended case and observes exactly one `UnicodeDecodeError`,
+with no assertion failures or skipped tests. It verifies supported shutdown,
+a signaled held process, removed test storage and exact source restoration.
+The original setup failure remains preserved. The later standard-account setup
+failure D299 prevents an aggregate workflow pass.
+
+See the [password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D293: UTF-8 postmaster metadata decoding prevents fixture shutdown
+
+Found 2026-10-24 in the first Windows password workflow. Full initialization,
+SCRAM HBA rules, plaintext-file absence and enabled checksums succeed. The fixture
+starts PostgreSQL, then reads its Unicode PID-file body with Python's default
+Windows code page. Decoding fails before native process ownership is acquired;
+the cleanup path refuses a PID-only shutdown and storage removal fails while the
+server is live. This run supplies no authentication, supported-shutdown or native
+scope-absence pass. Its isolated VM cleanup is audited separately.
+
+Acquire native process ownership from the bounded ASCII PID field before decoding
+the UTF-8 body. Validate the data path and port explicitly, and let the guarded
+cleanup path acquire that ownership when startup or observation fails. Retain the
+original error and prove the corrected Unicode case and failure cleanup. Corrected
+actual verification is pending; production initialization is unchanged.
+
+Resolution, 2026-10-24: corrected full initialization/authentication/shutdown
+passes in the second, third and fourth Windows workflows. The fourth additionally
+reintroduces the default-code-page decoding error after acquiring native process
+ownership. Exactly one expected `UnicodeDecodeError` occurs; guarded supported
+shutdown, the signaled held process and independent test-scope absence all pass.
+The original source is restored exactly. The first run's missing native shutdown
+proof remains preserved, and the separate D299 failure prevents an aggregate pass.
+
+See the [password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D297: command-line inspection assumes PowerShell emits UTF-8 JSON
+
+Found 2026-10-24 by a targeted native observation while the corrected password
+workflow was active. A nested PowerShell process serializes a Unicode value using
+its default console encoding; the captured bytes are not valid UTF-8 JSON and do
+not preserve the original text. The password fixture's new command-line check
+uses that same unconfigured output boundary. Return only the required boolean
+observations for secret absence and fixed pipe arguments; do not return paths or
+raw command lines. Preserve the failed encoding observation and verify the exact
+corrected report on Windows. Corrected suite verification is pending.
+
+Resolution, 2026-10-24: the third actual workflow passes the command-line check
+using only the three required ASCII boolean observations. It transports no raw
+command line or Unicode path. The preceding targeted encoding failure remains
+preserved; the second full suite's same check passed in its build environment,
+so no identical failure context is inferred. All ten third-run password methods
+pass and all fifteen scopes are absent. The separate diagnostic setup failure
+D298 prevents an aggregate workflow pass.
+
+See the [password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D295: pipe metadata fixture requests rights absent from the outbound handle
+
+Found 2026-10-24 in the first Windows password workflow. Duplicating the outbound
+server handle preserves its access mask; `GetNamedPipeHandleStateW` then fails.
+The API requires read-attributes access in addition to write access. Preserve the
+production outbound rights. Inspect its descriptor with read-control access,
+inspect byte type/instance count through an authorized readable client, and prove
+nonblocking behavior with bounded operations and a blocking-mode refusal control.
+Require explicit metadata-access denial instead of broadening production access.
+The second actual workflow confirms the expected metadata-access denial, then
+observes client flags 8 and maximum instances 1. The fixture incorrectly expected
+flags zero, omitting the configured remote-client refusal bit. Require the exact
+observed flags and add a control removing that bit. Descriptor verification beyond
+that assertion remains pending. Both failed workflows remain preserved.
+
+Resolution, 2026-10-24: the third actual workflow passes outbound metadata
+access denial, exact client flags eight, maximum instances one, current-user
+ownership and the protected two-entry current-user/SYSTEM descriptor. Independent
+source controls removing remote-client refusal or granting Everyone read access
+both fail the corresponding native assertions; blocking mode also fails the
+bounded operation case. All six control scopes and fifteen password scopes are
+absent, and source is restored exactly. Production access rights are unchanged;
+the separate D298 setup failure prevents an aggregate workflow pass.
+
+See the [password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D294: single-instance pipe test assumes the first-instance error takes precedence
+
+Found 2026-10-24 in the first Windows password workflow. A second server creation
+is refused with `ERROR_PIPE_BUSY` (231) because the one permitted instance is
+occupied, rather than the fixture's expected `ERROR_ACCESS_DENIED` (5).
+Check the measured single-instance refusal both with and without the first-instance
+flag, retaining an invalid returned handle and exact error expectations. Do not
+claim this alone isolates the first-instance flag's separate behavior. The original
+assertion failure remains preserved; corrected actual verification is pending.
+
+Resolution, 2026-10-24: the second actual Windows workflow passes both native
+creation refusals with invalid handles and exact pipe-busy 231 errors. The test
+retains the one-instance production limit and does not claim that this result
+isolates the first-instance flag. All fifteen password test scopes and all five
+cloud resource types are independently absent. The workflow's separate metadata
+assertion failure remains D295, so this resolution claims no aggregate pass.
+Original failure receipts and the corrected source snapshot are preserved in the
+[password initialization evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).
+
+## D291: password policy was also classified under the unrelated probe owner
+
+Found 2026-10-24 by the native coverage gate during Windows password-channel
+implementation. The new desktop policy and its tests were correctly added to the
+desktop native inventory, but were also added to the separate feasibility probe
+inventory, where neither file exists. The gate correctly refuses the mismatched
+source set before measuring coverage. Remove only those two unrelated inventory
+entries and rerun the complete native coverage gate and rejection controls. The
+original classification failure remains in the private password receipts; no
+runtime or coverage exclusion is warranted. Corrected verification passes: all sixteen pure Rust files across both owners meet per-file
+100% across regions, branches, functions and lines. Both coverage owners pass
+all four rejection controls. The full uncached coverage task takes 18.276 seconds.
+No runtime source or policy changes for this correction.
+
 ## D290: handle-isolation fixture treats a numeric handle as object identity
 
 Found 2026-10-24 in the first actual restricted-initialization process run.

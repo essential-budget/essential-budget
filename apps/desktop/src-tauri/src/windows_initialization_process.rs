@@ -56,6 +56,21 @@ impl WindowsInitializationProcess {
         )
     }
 
+    pub(crate) fn initialize(
+        resources: LocalDatabaseResources<'_>,
+        arguments: &[Vec<u16>],
+        environment: &LocalEnvironment,
+    ) -> Result<Self, &'static str> {
+        let plan = resource_plan(POSTGRES_RESOURCE_POLICY, resources.target)?;
+        crate::database_resources::verify_bundle(resources.root, &plan, resources.manifest_sha256)?;
+        Self::spawn(
+            &resources.root.join("bin/initdb.exe"),
+            arguments,
+            environment,
+            None,
+        )
+    }
+
     #[cfg(feature = "runtime-probe")]
     pub fn fixture_spawn(
         application: &Path,
@@ -320,22 +335,19 @@ fn initialization_environment(
     }
     system.truncate(system_length);
     windows.truncate(windows_length);
-    let mut variables: Vec<(Vec<u16>, Vec<u16>)> = std::env::vars_os()
-        .filter(|(name, _)| {
-            !name.to_str().is_some_and(|value| {
-                ["PATH", "SystemRoot", "WINDIR"]
-                    .iter()
-                    .any(|fixed| value.eq_ignore_ascii_case(fixed))
-            })
-        })
-        .map(|(name, value)| (name.encode_wide().collect(), value.encode_wide().collect()))
-        .collect();
-    variables.push(("PATH".encode_utf16().collect(), system.clone()));
-    variables.push(("SystemRoot".encode_utf16().collect(), windows.clone()));
-    variables.push(("WINDIR".encode_utf16().collect(), windows));
+    // Initialization receives no inherited configuration or module search paths.
+    // The fixed shell is needed by initdb's own bootstrap subprocesses.
+    let mut shell = system.clone();
+    shell.extend("\\cmd.exe".encode_utf16());
     // Only this restricted child bypasses PostgreSQL's redundant self-relaunch.
     // The parent environment remains unchanged; the token is checked before resume.
-    variables.push(("PG_RESTRICT_EXEC".encode_utf16().collect(), vec![49]));
+    let mut variables: Vec<(Vec<u16>, Vec<u16>)> = vec![
+        ("COMSPEC".encode_utf16().collect(), shell),
+        ("PATH".encode_utf16().collect(), system.clone()),
+        ("SystemRoot".encode_utf16().collect(), windows.clone()),
+        ("WINDIR".encode_utf16().collect(), windows),
+        ("PG_RESTRICT_EXEC".encode_utf16().collect(), vec![49]),
+    ];
     let mut invalid = false;
     variables.sort_by(|left, right| {
         // SAFETY: exact bounded input lengths, with Windows ordinal case folding.

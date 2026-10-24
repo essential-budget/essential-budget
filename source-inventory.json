@@ -1966,5 +1966,29 @@
   "scripts/check-windows-initialization-process.py": {
     "kind": "test",
     "reason": "Actual restricted child tokens, native argument round trips, job descendants and parent-crash cleanup checks"
+  },
+  "apps/desktop/src-tauri/native/src/windows_password.rs": {
+    "kind": "native-pure",
+    "reason": "Exact live password-pipe client admission and nonblocking connection result policy; measured by four native coverage metrics."
+  },
+  "apps/desktop/src-tauri/native/src/windows_password.tests.rs": {
+    "kind": "test",
+    "reason": "Connection-state and exact live client refusal boundaries."
+  },
+  "apps/desktop/src-tauri/src/windows_password_pipe.rs": {
+    "kind": "effect",
+    "reason": "Private Windows pipe creation, observed client identity, one-shot nonblocking password output and owned cleanup."
+  },
+  "apps/desktop/src-tauri/src/windows_initialization.rs": {
+    "kind": "effect",
+    "reason": "Pinned full initialization composition with protected data, password channel and cancellable job ownership."
+  },
+  "apps/desktop/src-tauri/probes/windows-password.rs": {
+    "kind": "test",
+    "reason": "Synthetic one-shot pipe and full initialization driver with secrets only on stdin."
+  },
+  "scripts/check-windows-password.py": {
+    "kind": "test",
+    "reason": "Actual private channel, exact reader, cancellation, full initialization, authentication and guarded shutdown fixtures."
   }
 }

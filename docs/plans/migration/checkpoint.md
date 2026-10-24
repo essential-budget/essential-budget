@@ -4,7 +4,69 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Current milestone
+## Current password/full-initialization boundary
+
+**03.3 protected Windows password delivery and full initialization, 2026-10-24:**
+the implementation after local commit `0af8f71` is verified on
+`feature/windows-database-resources`. The protected one-shot pipe checks the exact
+live initialization process before writing the secret. Fixed pinned initialization
+uses SCRAM, checksums and a minimal native child environment. Cancellation and
+ownership drop terminate the initialization job before releasing the channel or
+data directory. This owner must never hold a persistent server.
+
+Both compiler targets, production MSVC analysis, sixteen-file pure Rust coverage,
+uncached native/static graphs and both Linux regressions pass. All four native
+coverage metrics are 100% per file; the new policy measures 17/17 regions,
+8/8 branches, 2/2 functions and 22/22 lines. The native graph passes five tasks
+in 19.565 seconds and the static graph passes 21 tasks in 16.119 seconds, with
+477 cases and all 67 pure TypeScript files at four-metric 100%. Both Linux runs
+pass two entropy methods, 65 policy cases and native analysis; all 147 inputs
+match and both containers are independently absent. All three native socket
+namespaces are absent.
+
+Actual Windows Server 2022 x64 passes 65 policy cases, eleven initialization
+methods, two complete ten-method password replays, six weakened-source controls,
+a deliberate metadata-decoding failure with guarded cleanup, three separate
+standard-account methods and twelve authenticated transport methods. The final
+strict password replay takes 40.485 seconds and transport takes 95.661 seconds.
+The separate worker proves ordinary-user identity, profile loading and native
+foreign-channel denial. All owned database/process scopes, the temporary account,
+profile, private desktop and workspace are independently absent. A final native
+audit finds no database/probe process or owned fixture scope remaining.
+
+Four earlier failed workflows and the fifth session's initial failed ACL
+diagnostic remain preserved. D291–D301 are resolved with original findings and
+actual correction evidence. D286 remains open: after verifying native-owned
+parents, all three long-resource/data combinations start initialization and fail.
+A reversible private output diagnostic shows companion-program lookup failure
+for long resource paths and extended drive-prefix creation failure for long data
+paths. Source restoration is exact; these failures require the already approved
+verified owner-only ASCII fallback before Windows supervisor/package acceptance.
+
+The final workflow uses `password-session-` receipts under
+`.local/windows-connections-20261024/`, with six numbered attempts and the source
+receipt. The 619 inputs outside `docs/` have compact sorted-map SHA-256
+`3bffda3d810b080ec4b5f0b65e2a7db90273277ef520feba3d1cd342a690d58a`.
+The controller exits zero with the exact completion marker and 57 collected
+outputs. All five cloud resource types are independently absent; no controller
+remains active. Final formatting, hygiene, privacy, links and staged-source review
+complete the boundary before its local commit.
+Earlier `password-`, `password-corrected-`, `password-native-` and `password-utf8-`
+receipts remain intact, including every failed result and independent cloud audit.
+See the [initialization evidence](evidence/03.3-windows-password-initialization.md).
+
+Continue immediately with the verified owner-only ASCII path fallback, then
+Windows supervisor composition, 03.4 and 03.5. Preserve pinned resources, OS
+app-data semantics, explicit physical ownership and stable discovery; never move
+existing data without a fresh verified backup. Private
+`supervisor-next-boundaries.json` records read-only preparation. The unintegrated
+record-policy draft has three cases and measured 47/47 regions, 20/20 branches,
+3/3 functions and 38/38 lines; no production or native-effect proof is claimed.
+D272 is not an internal-work blocker. No push, publication or production data.
+Financial entry stays recovery-required until phase 05; frontend `0.0.66` is
+unchanged. Next defect ID: D302. Do not stop at this milestone.
+
+## Prior verified restricted initialization processes
 
 **03.3 restricted Windows initialization processes, 2026-10-24:** verified
 after local commit `7e843d5`. The native owner restricts a copy of the current

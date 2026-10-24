@@ -20,7 +20,7 @@ const INVALID: &str = "Invalid local storage";
 const UNAVAILABLE: &str = "Local storage unavailable";
 pub const STORAGE_BUSY: &str = "Local storage already in use";
 
-struct LocalAllocation(*mut c_void);
+pub(crate) struct LocalAllocation(pub(crate) *mut c_void);
 
 impl Drop for LocalAllocation {
     fn drop(&mut self) {
@@ -33,6 +33,7 @@ impl Drop for LocalAllocation {
 pub(crate) struct CurrentUser {
     // u64 storage provides alignment for TOKEN_USER and its inline SID.
     token: Vec<u64>,
+    sid: String,
     descriptor: LocalAllocation,
     trusted_installer: LocalAllocation,
 }
@@ -114,10 +115,35 @@ impl CurrentUser {
             }
             Ok(Self {
                 token: buffer,
+                sid,
                 descriptor,
                 trusted_installer,
             })
         }
+    }
+
+    /// A protected current-user/System descriptor for a private local channel.
+    pub(crate) fn private_descriptor(&self) -> Result<LocalAllocation, &'static str> {
+        let sid = &self.sid;
+        let text: Vec<u16> = format!("O:{sid}D:P(A;;GA;;;{sid})(A;;GA;;;SY)")
+            .encode_utf16()
+            .chain(Some(0))
+            .collect();
+        let mut descriptor = LocalAllocation(null_mut());
+        // SAFETY: the API owns the returned allocation; LocalAllocation frees it
+        // once, after the caller finishes creating the secured object.
+        if unsafe {
+            ConvertStringSecurityDescriptorToSecurityDescriptorW(
+                text.as_ptr(),
+                SDDL_REVISION_1,
+                &mut descriptor.0,
+                null_mut(),
+            )
+        } == 0
+        {
+            return Err(UNAVAILABLE);
+        }
+        Ok(descriptor)
     }
 
     fn principal(&self, sid: PSID) -> Result<StoragePrincipal, &'static str> {

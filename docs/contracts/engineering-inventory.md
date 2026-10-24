@@ -1236,3 +1236,23 @@ it does not treat a numeric handle as object identity. Production selects only
 pinned version verification until the protected password/full initialization
 consumer is implemented. All owned cloud resources are independently absent. See the
 [initialization-process scope](../plans/migration/evidence/03.3-windows-initialization-process.md).
+
+## Phase 03.3 Windows password and full-initialization continuation
+
+`windows_password.rs` owns pure connection-result and exact live-client policy.
+The desktop native inventory includes its unit tests; the unrelated feasibility
+probe inventory does not. `windows_password_pipe.rs` owns protected one-shot pipe
+creation, native client observation and secret output. It reuses the existing
+current-user descriptor owner. `windows_initialization.rs` composes pinned fixed
+initialization with the borrowed data directory, password lifetime and child job.
+The existing launcher now builds a minimal native child environment including the
+OS command processor. No new package version or frontend change is required.
+
+The password probe and opt-in uncached task cover real native effects and full
+initialization. Both actual ten-method replays, six refusal controls, three
+standard-account methods and twelve authenticated transport regressions pass.
+Sixteen pure Rust files meet all four coverage metrics; local and Linux regressions
+pass. Native scopes and temporary account/profile resources are absent. Earlier
+failures remain preserved. D286's measured path failures require the approved
+owner-only ASCII fallback before supervisor/package acceptance. See the
+[verification evidence](../plans/migration/evidence/03.3-windows-password-initialization.md).

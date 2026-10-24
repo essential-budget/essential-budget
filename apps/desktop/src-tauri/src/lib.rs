@@ -53,3 +53,8 @@ pub mod windows_loopback;
 pub mod windows_initialization_process;
 #[cfg(windows)]
 mod windows_initialization_token;
+
+#[cfg(windows)]
+pub mod windows_initialization;
+#[cfg(windows)]
+pub mod windows_password_pipe;

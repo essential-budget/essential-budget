@@ -47,3 +47,8 @@ mod windows_token;
 pub use windows_token::{
     verify_windows_initialization_token, WindowsTokenGroup, WindowsTokenPrivilege,
 };
+
+mod windows_password;
+pub use windows_password::{
+    password_pipe_connection, verify_password_pipe_client, PasswordPipeConnection,
+};

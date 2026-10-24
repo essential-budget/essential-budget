@@ -309,7 +309,7 @@ class WindowsInitializationProcessTests(unittest.TestCase):
             executable.rename(directory / "renamed.exe")
 
     def test_child_directory_and_library_path_ignore_inherited_overrides(self):
-        environment = {**os.environ, "PATH": "C:\\synthetic-untrusted", "SystemRoot": "C:\\synthetic-untrusted", "WINDIR": "C:\\synthetic-untrusted"}
+        environment = {**os.environ, "PATH": "C:\\synthetic-untrusted", "SystemRoot": "C:\\synthetic-untrusted", "WINDIR": "C:\\synthetic-untrusted", "COMSPEC": "C:\\synthetic-untrusted\\cmd.exe", "OPENSSL_CONF": "C:\\synthetic-untrusted\\crypto.conf", "OPENSSL_MODULES": "C:\\synthetic-untrusted", "EB_SYNTHETIC_INHERITED": "refuse"}
         kernel = kernel_api()
         expected = []
         for name in ["GetSystemDirectoryW", "GetWindowsDirectoryW"]:
@@ -320,6 +320,8 @@ class WindowsInitializationProcessTests(unittest.TestCase):
         with self.scope() as root, self.launch(self.binary, ["child", root / "report.json"], environment=environment) as process:
             with held_process(self.started(process)) as handle:
                 report = read_report(root / "report.json")
+                self.assertEqual({name.upper() for name in report["environmentNames"]}, {"COMSPEC", "PATH", "SYSTEMROOT", "WINDIR", "PG_RESTRICT_EXEC"})
+                self.assertEqual(Path(report["commandProcessor"]), Path(expected[0]) / "cmd.exe")
                 self.assertEqual(report["path"].casefold(), expected[0].casefold())
                 self.assertEqual(report["systemRoot"].casefold(), expected[1].casefold())
                 self.assertEqual(report["windowsDirectory"].casefold(), expected[1].casefold())

@@ -44,6 +44,11 @@ fn run() -> Result<(), &'static str> {
             value["candidateSignalSucceeded"] =
                 serde_json::json!(unsafe { SetEvent(handle as _) } != 0);
         }
+        value["environmentNames"] = serde_json::json!(std::env::vars_os()
+            .map(|(name, _)| name.to_string_lossy().into_owned())
+            .collect::<Vec<_>>());
+        value["commandProcessor"] =
+            serde_json::json!(std::env::var("COMSPEC").map_err(|_| "Fixture shell unavailable")?);
         value["path"] =
             serde_json::json!(std::env::var("PATH").map_err(|_| "Fixture path unavailable")?);
         value["systemRoot"] =

@@ -18,6 +18,17 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [Windows password/full-initialization continuation](evidence/03.3-windows-password-initialization.md)
+passes two complete actual ten-method password replays, six refusal controls,
+three standard-account methods and twelve authenticated transport regressions.
+Full initialization, SCRAM, checksums, exact client authorization and supported
+shutdown are verified. Local gates, sixteen-file pure Rust coverage and both Linux
+regressions pass. All native fixture scopes and temporary account/profile resources
+are absent. The controller exits zero and all five cloud resource types are
+independently absent; earlier failed workflows remain preserved. D286's three measured
+long-path failures require the approved owner-only ASCII fallback next. Supervisor,
+package and every product acceptance row remain pending.
+
 The [restricted Windows initialization-process continuation](evidence/03.3-windows-initialization-process.md)
 passes both eleven-method actual Windows replays, six weakened-source controls,
 twelve data regressions and twelve authenticated connection regressions. Native
@@ -25,8 +36,8 @@ job ownership, restricted tokens, argument handling and exact event isolation ar
 verified. Both compiler targets, local gates, fifteen-file pure Rust coverage and
 both Linux regressions pass. The controller exits zero; all retained owned scopes
 and all five cloud resource types are independently absent. D289/D290 are resolved
-with the original failed workflow preserved. Full initialization, password delivery,
-a separate standard-account case and supervisor/package acceptance remain pending.
+with the original failed workflow preserved. The later password boundary establishes full initialization and the separate
+standard-account case; supervisor/package acceptance remains pending.
 No product acceptance row advances.
 
 The [protected Windows data-directory continuation](evidence/03.3-windows-data-directory.md)

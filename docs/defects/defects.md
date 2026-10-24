@@ -1,6 +1,6 @@
 # Open defects
 
-## D286: pinned Windows tool self-relaunch needs long executable-path proof
+## D286: pinned Windows initialization refuses long executable and data paths
 
 Found 2026-10-24 during preparation for Windows supervisor composition. The
 pinned PostgreSQL 17.11 `get_restricted_token` routine copies its command line
@@ -22,6 +22,23 @@ support floor, weaken path tests or treat a shorter fixture as equivalent.
 Any necessary redistribution change remains subject to D272 and developer
 control. This does not block the active authenticated transport work.
 
+Actual measurements, 2026-10-24: after correcting D301's parent-ownership setup,
+all three long-resource/data combinations start the exactly owned restricted
+initialization process and then fail. A reversible private output-capture control
+shows companion-program lookup failure for long resource paths. With short
+resources and long data, initialization reports permission denial while trying
+to create an extended drive-prefix fragment. Every process is signaled, the test
+scope is absent and production source is restored exactly. The current launcher
+already avoids the redundant restricted self-relaunch; do not attribute these
+observed failures to that original source candidate without further evidence.
+
+The phase plan's approved verified owner-only ASCII fallback is now required
+before Windows supervisor/packaged long-path acceptance. Preserve the pinned
+bundle and compiled anchor, native ownership checks and existing data. Do not
+relocate existing data without a fresh verified backup or claim these measured
+refusals as compatibility passes. The password-delivery boundary can be verified
+separately while complete phase 03.3 acceptance remains pending.
+
 ## D272: Windows production dependencies lack verified redistribution inputs
 
 Found 2026-10-23 while resuming 03.2 production resource preparation. The pinned
@@ -39,7 +56,7 @@ using a build host with runtimes installed cannot close it. See the
 Production redistribution readiness remains pending. Internal preparation and
 validation continue with the approved archive; D274 corrects the unnecessary
 request to decide a new route before that work. No locked choice, source pin,
-support floor or acceptance gate has changed. Next ID: D291.
+support floor or acceptance gate has changed. Next ID: D302.
 
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 
