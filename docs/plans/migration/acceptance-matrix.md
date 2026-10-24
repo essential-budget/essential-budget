@@ -89,9 +89,10 @@ lifetime controls and both Linux regressions pass. The final replay has thirteen
 passing methods and one teardown error (D338); native fallback-scope absence fails.
 All receipts are collected. The controller ends without workload success, and
 VM/disk/firewall/subnet/network absence is independently confirmed. D335/D337 are
-resolved; D336 and D338 remain open. Work pauses at this documented cleanup
-checkpoint, with implementation changes preserved uncommitted and no product
-acceptance advanced.
+resolved; D336 and D338 remain open. At the developer's subsequent request,
+implementation, fixtures and handoff documentation are retained together in a local
+checkpoint commit. Work remains incomplete and paused; no product acceptance
+advances. Resume from the current checkpoint rather than older continuation notes.
 
 The [signed signal guard](evidence/03.3-windows-signal-identifiers.md) follows
 created-server commit `a8fef87`. Exact numeric boundaries, 97 policy cases,

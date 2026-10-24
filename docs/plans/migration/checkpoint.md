@@ -6,19 +6,23 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Paused at the Windows adoption verification and cleanup checkpoint
 
-The developer requested a pause at the next milestone. Evidence review and
-complete cloud cleanup are finished; the final native replay failed. Commit only
-this truthful documentation handoff with the required neutral identity, if not
-already committed, and stop. Preserve the implementation changes uncommitted.
-Resume only when requested. This supersedes older instructions below to continue
-immediately after a commit. No complete adoption or product acceptance is granted.
+The developer requested a pause, then explicitly requested a future-session
+handoff and a local commit of all remaining changes. This checkpoint therefore
+records the adoption implementation, fixtures and documentation together, with
+the final native replay still failed. The previous documentation-only checkpoint
+is `9ac499d`. The commit containing this updated handoff is a checkpoint of
+incomplete work, not a completed slice or acceptance pass. Its author and committer
+use the required neutral identity. Remain paused after committing; resume
+implementation only when requested. This supersedes older instructions below
+to leave source uncommitted or continue immediately after a commit.
 
 Branch: `feature/windows-database-resources`. Completed local implementation
 commits are `5da682b` (native installation locations), `a54c89a` (postmaster
 observations), `a8fef87` (persistent creation) and `b335603` (signed signal
 identifiers), following the previously completed `fb835ef` and `d8b3d89`.
-Authenticated Windows adoption and its fixtures remain uncommitted. See the
-[measured evidence](evidence/03.3-windows-authenticated-adoption.md).
+Authenticated Windows adoption and its fixtures are included in the commit
+containing this checkpoint. The frozen runtime is unchanged from the measured
+replays. See the [evidence and remaining work](evidence/03.3-windows-authenticated-adoption.md).
 
 Initial attempt 1 and ordinary-account attempt 3 each pass all fourteen methods.
 Attempt 2's four fault controls produce seven independently reviewed expected
@@ -53,6 +57,10 @@ reuse it. `failed-checkpoint-review.json` records the independent review;
 `failed-final-evidence-review.json` records the stale scope receipt. The original
 success reviewer and prepared success-finalization scripts have not passed and
 assume a successful final replay. Inspect and adapt orchestration before use.
+These private records are intentionally absent from fresh clones. If unavailable,
+retain the documented historical results but obtain new evidence from the
+committed probes; do not invent missing ownership records or treat old summaries
+as a fresh verification.
 
 The frozen runtime map contains 648 inputs, SHA-256
 `0cc67bccf826fe9ce3af046f88959cfa164d5d417b33dc05603d5584ed4d28b6`.
@@ -72,12 +80,16 @@ preserved. D336 and D338 remain open. Next defect ID: D339.
 
 On resumption, investigate D338's process/job descendant and image-reference
 release and exact fixture teardown before fixing or repeating the focused case.
+Capture the owned scope marker, permissions, process observations and fresh
+failure diagnostics before cloud cleanup. A failed cleanup must still produce
+a clearly identified failure receipt; never reuse the previous scope log.
 Do not weaken exit/absence checks or force-stop an adopted persistent server.
 Then add native junction-ancestor refusal coverage and correct D336's observed
 path lookup using checked relative descent and fixed-drive admission. Preserve
 physical identity and the OS-known fallback ancestor's existing policy. Complete
 final replay, native absence and successful bounded-controller completion before
-committing the adoption implementation. Keep complete phase acceptance pending.
+marking adoption verified. This checkpoint commit does not satisfy those gates.
+Keep complete phase acceptance pending.
 
 A separate prototype in `.local/windows-metadata-capability-20261024/` has eight
 compiler controls and eight local metadata tests passing only in that source
@@ -85,14 +97,17 @@ copy. It separates a unique metadata writer from shared pinned storage while
 retaining the public exclusive-write API. This is neither integrated production
 code nor native Windows evidence. After the adoption corrections, read the private
 `composition-next.md` in the adoption directory, then port and verify its three
-effect-file changes and added metadata test against the corrected source.
+effect-file changes and added metadata test against the corrected source. The
+tracked evidence also summarizes that design, so the private prototype is not
+a prerequisite for rebuilding the next increment in a fresh checkout.
 
 Continue full Windows supervisor composition and stale-record recovery, packaged
 lifecycle, 03.4 and 03.5 after those prerequisites. D286/D272, frontend `0.0.66`,
 recovery-required financial entry until phase 05, neutral local commit identity,
 and all cost/data/history/publication restrictions remain unchanged. No pushes
-or publication occurred. Keep the private receipts and uncommitted source for
-resumption.
+or publication occurred. Keep available private receipts alongside the committed
+source for resumption. The tracked working tree should be clean after this
+checkpoint commit; the ignored receipts and prototype remain local-only.
 
 ## Verified signal guard, adoption next
 

@@ -77,7 +77,8 @@
     "verify:windows-fallback": "node scripts/run-local.mjs check:windows-fallback --filter=@essential-budget/desktop",
     "verify:windows-resource-preparation": "node scripts/run-local.mjs check:windows-resource-preparation --filter=@essential-budget/desktop",
     "verify:windows-locations": "node scripts/run-local.mjs check:windows-locations --filter=@essential-budget/desktop",
-    "verify:windows-server": "node scripts/run-local.mjs check:windows-server --filter=@essential-budget/desktop"
+    "verify:windows-server": "node scripts/run-local.mjs check:windows-server --filter=@essential-budget/desktop",
+    "verify:windows-adoption": "node scripts/run-local.mjs check:windows-adoption --filter=@essential-budget/desktop"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

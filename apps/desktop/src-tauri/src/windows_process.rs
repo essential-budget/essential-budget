@@ -104,6 +104,10 @@ impl WindowsDatabaseProcess {
         Ok(())
     }
 
+    pub(crate) fn verify_restricted(&self) -> Result<(), &'static str> {
+        crate::windows_initialization_token::verify_restricted_process(self.process.as_raw_handle())
+    }
+
     /// Observe the held kernel object, never a newly looked-up numeric PID.
     pub fn try_wait(&self) -> Result<Option<u32>, &'static str> {
         match unsafe { WaitForSingleObject(self.process.as_raw_handle(), 0) } {

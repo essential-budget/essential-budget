@@ -408,6 +408,23 @@ impl<'a> LocalClient<'a> {
         }
     }
 
+    /// The connected endpoint already proves native process ownership before
+    /// authentication. Verify server policy and physical data identity before
+    /// granting adoption authority to a surviving Windows server.
+    #[cfg(windows)]
+    pub fn verify_server(
+        &mut self,
+        data: &crate::windows_data_directory::WindowsDataDirectory<'_>,
+    ) -> Result<(), &'static str> {
+        let port = CString::new(self.endpoint.port().to_string()).map_err(|_| INVALID)?;
+        let result = self.scalar(c"SELECT CASE WHEN session_user = 'eb_supervisor' AND current_user = 'eb_supervisor' AND current_database() = 'postgres' AND current_setting('port') = $1 AND current_setting('unix_socket_directories') = '' AND current_setting('listen_addresses') = '127.0.0.1' AND current_setting('fsync') = 'on' AND current_setting('synchronous_commit') = 'on' AND current_setting('full_page_writes') = 'on' AND current_setting('password_encryption') = 'scram-sha-256' AND current_setting('log_statement') = 'none' AND current_setting('log_min_error_statement') = 'panic' AND current_setting('log_parameter_max_length_on_error') = '0' AND (SELECT data_page_checksum_version FROM pg_catalog.pg_control_init()) = 1 AND NOT EXISTS (SELECT FROM pg_catalog.pg_hba_file_rules WHERE error IS NOT NULL OR auth_method <> 'scram-sha-256') THEN current_setting('data_directory') ELSE NULL END", &[&port]);
+        let verified = result.and_then(|path| data.verify_observed_path(&path));
+        if verified.is_err() {
+            self.close();
+        }
+        verified
+    }
+
     pub fn session_bootstrap(&mut self) -> Result<String, &'static str> {
         self.batch(c"SET ROLE eb_local_app", c"SET", QUERY_WAIT)?;
         self.scalar(c"SELECT public.fn_session_bootstrap()::text", &[])

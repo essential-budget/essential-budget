@@ -110,17 +110,52 @@ fn run() -> Result<(), &'static str> {
     emit(
         serde_json::json!({"started":true,"pid":server.process().pid(),"creation":server.process().creation_time()}),
     )?;
-    match command()? {
-        b'q' => {
-            server.stop()?;
-            server.stop()?;
-            emit(
-                serde_json::json!({"stopped":true,"repeatedStop":true,"recordAbsent":data.read_postmaster_record()?.is_none()}),
-            )?;
+    loop {
+        match command()? {
+            #[cfg(feature = "local-baseline")]
+            b'i' => {
+                use essential_budget_desktop::{
+                    local_libpq::{LocalClient, LocalCredentials},
+                    windows_loopback::WindowsLoopback,
+                };
+                let mut bytes = zeroize::Zeroizing::new(vec![0; 128]);
+                std::io::stdin()
+                    .read_exact(&mut bytes)
+                    .map_err(|_| "Fixture secret unavailable")?;
+                let supervisor = DatabaseSecret::from_stored(bytes[..64].to_vec())
+                    .map_err(|_| "Invalid fixture secret")?;
+                let application = DatabaseSecret::from_stored(bytes[64..].to_vec())
+                    .map_err(|_| "Invalid fixture secret")?;
+                let endpoint = WindowsLoopback::new(
+                    server.process(),
+                    std::num::NonZeroU16::new(port).ok_or("Invalid fixture port")?,
+                )?;
+                let mut client = LocalClient::connect(
+                    resources.resources(),
+                    &environment,
+                    &endpoint,
+                    LocalCredentials {
+                        role: c"eb_supervisor",
+                        database: c"postgres",
+                        password: supervisor.as_c_str(),
+                    },
+                )?;
+                client.verify_server(&data)?;
+                let identity = client.initialize_database(&data.installation()?, &application)?;
+                emit(serde_json::json!({"instance":identity.instance(),"user":identity.user()}))?;
+            }
+            b'q' => {
+                server.stop()?;
+                server.stop()?;
+                emit(
+                    serde_json::json!({"stopped":true,"repeatedStop":true,"recordAbsent":data.read_postmaster_record()?.is_none()}),
+                )?;
+                break;
+            }
+            b'd' => break,
+            b'x' => std::process::exit(91),
+            _ => return Err("Invalid fixture command"),
         }
-        b'd' => (),
-        b'x' => std::process::exit(91),
-        _ => return Err("Invalid fixture command"),
     }
     drop(server);
     drop(data);

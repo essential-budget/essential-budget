@@ -1,8 +1,16 @@
 //! Persistent ownership of a server created by this native process.
 use crate::{
-    local_environment::LocalEnvironment, windows_child_process::WindowsChildProcess,
-    windows_data_directory::WindowsDataDirectory, windows_process::WindowsDatabaseProcess,
+    local_environment::LocalEnvironment,
+    local_libpq::{LocalClient, LocalCredentials},
+    windows_child_process::WindowsChildProcess,
+    windows_data_directory::WindowsDataDirectory,
+    windows_loopback::WindowsLoopback,
+    windows_process::WindowsDatabaseProcess,
     windows_resources::WindowsPreparedResources,
+};
+use essential_budget_native::{
+    windows_postmaster_observation, DatabaseSecret, LocalDatabaseIdentity, PostmasterPhase,
+    WindowsPostmasterRecord,
 };
 use std::os::windows::ffi::OsStrExt;
 use std::time::{Duration, Instant};
@@ -10,8 +18,8 @@ use std::time::{Duration, Instant};
 const UNAVAILABLE: &str = "Local database server unavailable";
 
 /// Creation authority is retained together with the native process handle.
-/// Existing servers require a separate authenticated adoption boundary. Neither
-/// a PID file nor a matching executable alone can construct this owner.
+/// Existing servers gain this authority only through authenticated adoption.
+/// Neither a PID file nor a matching executable alone can construct this owner.
 pub struct WindowsServerProcess<'a> {
     process: WindowsDatabaseProcess,
     resources: &'a WindowsPreparedResources,
@@ -22,6 +30,102 @@ pub struct WindowsServerProcess<'a> {
 }
 
 impl<'a> WindowsServerProcess<'a> {
+    /// A single ready-server admission attempt. Incomplete/starting observations
+    /// remain caller-visible through the data owner; a supervisor may wait with
+    /// cancellation and progress without granting this owner prematurely.
+    pub fn adopt(
+        resources: &'a WindowsPreparedResources,
+        data: &'a WindowsDataDirectory<'a>,
+        environment: &'a LocalEnvironment,
+        password: &DatabaseSecret,
+    ) -> Result<(Self, LocalDatabaseIdentity), &'static str> {
+        Self::admit(resources, data, environment, password, None)
+    }
+
+    fn admit(
+        resources: &'a WindowsPreparedResources,
+        data: &'a WindowsDataDirectory<'a>,
+        environment: &'a LocalEnvironment,
+        password: &DatabaseSecret,
+        checkpoint: Option<fn()>,
+    ) -> Result<(Self, LocalDatabaseIdentity), &'static str> {
+        let installation = data.installation()?;
+        let record = data.read_postmaster_record()?.ok_or(UNAVAILABLE)?;
+        let WindowsPostmasterRecord::Complete(observed) = windows_postmaster_observation(&record)?
+        else {
+            return Err(UNAVAILABLE);
+        };
+        if observed.phase != PostmasterPhase::Ready {
+            return Err(UNAVAILABLE);
+        }
+        data.verify_observed_path(&observed.data_directory)?;
+        let process = WindowsDatabaseProcess::open(resources.resources(), observed.pid)?;
+        process.verify_restricted()?;
+        let identity = {
+            let endpoint = WindowsLoopback::new(
+                &process,
+                std::num::NonZeroU16::new(observed.port).ok_or(UNAVAILABLE)?,
+            )?;
+            let mut client = LocalClient::connect(
+                resources.resources(),
+                environment,
+                &endpoint,
+                LocalCredentials {
+                    role: c"eb_supervisor",
+                    database: c"postgres",
+                    password: password.as_c_str(),
+                },
+            )?;
+            client.verify_server(data)?;
+            // Always require the authenticated marker, even if metadata did not
+            // publish the completed schema stage before its owner crashed.
+            client.verify_installation(&installation)?;
+            let identity = client.local_identity()?;
+            if installation
+                .identity()
+                .is_some_and(|expected| expected != &identity)
+            {
+                return Err(UNAVAILABLE);
+            }
+            identity
+        };
+        if let Some(observe) = checkpoint {
+            observe();
+        }
+        process.verify_live()?;
+        let final_record = data.read_postmaster_record()?.ok_or(UNAVAILABLE)?;
+        if windows_postmaster_observation(&final_record)?
+            != WindowsPostmasterRecord::Complete(observed)
+            || data.installation()? != installation
+        {
+            return Err(UNAVAILABLE);
+        }
+        // Every earlier failure drops only observation handles. No destructor
+        // with shutdown authority exists until all checks have succeeded.
+        Ok((
+            Self {
+                process,
+                resources,
+                data,
+                environment,
+                stopped: false,
+                signaled: false,
+            },
+            identity,
+        ))
+    }
+
+    #[cfg(feature = "runtime-probe")]
+    pub fn fixture_adopt(
+        resources: &'a WindowsPreparedResources,
+        data: &'a WindowsDataDirectory<'a>,
+        environment: &'a LocalEnvironment,
+        password: &DatabaseSecret,
+        checkpoint: fn(),
+    ) -> Result<(Self, LocalDatabaseIdentity), &'static str> {
+        Self::admit(resources, data, environment, password, Some(checkpoint))
+    }
+
     pub fn start(
         resources: &'a WindowsPreparedResources,
         data: &'a WindowsDataDirectory<'a>,

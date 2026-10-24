@@ -1,5 +1,9 @@
 //! Protected PostgreSQL data ownership beneath a held installation lease.
-use crate::local_storage::{CurrentUser, LocalStorageLock};
+use crate::{
+    local_installation::{self, InstallationObservation},
+    local_storage::{CurrentUser, LocalStorageLock},
+    windows_file_identity::file_identity,
+};
 use essential_budget_native::windows_storage::WindowsStorageEntry;
 use std::fs::File;
 use std::io::Read;
@@ -47,6 +51,30 @@ impl<'a> WindowsDataDirectory<'a> {
 
     pub fn path(&self) -> &Path {
         &self.path
+    }
+
+    /// Observe only the committed record under this same held installation.
+    /// Interrupted publication must be reconciled before server adoption.
+    pub fn installation(&self) -> Result<essential_budget_native::LocalInstallation, &'static str> {
+        match local_installation::inspect(self._lease)? {
+            InstallationObservation::Committed(record) => Ok(record),
+            _ => Err(INVALID),
+        }
+    }
+
+    /// Compare the physical directory, including case/slash spelling variants.
+    /// Untrusted observations never choose or replace the owned data location.
+    pub fn verify_observed_path(&self, observed: &str) -> Result<(), &'static str> {
+        let normalized = observed.replace('/', "\\");
+        essential_budget_native::windows_storage::windows_storage_paths(&normalized)?;
+        let user = CurrentUser::load()?;
+        user.check(&self.directory, WindowsStorageEntry::Directory)?;
+        let observed = user.open(&normalized, false, false)?;
+        user.check(&observed, WindowsStorageEntry::Directory)?;
+        if file_identity(&observed)? != file_identity(&self.directory)? {
+            return Err(INVALID);
+        }
+        Ok(())
     }
 
     /// Missing differs from denial or malformed metadata. The record is only

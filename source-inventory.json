@@ -2098,5 +2098,13 @@
   "scripts/check-windows-server.py": {
     "kind": "test",
     "reason": "Opt-in actual Windows creation, early crash cancellation, persistent crash survival, authentication, resource lifetimes and shutdown checks."
+  },
+  "apps/desktop/src-tauri/probes/windows-adoption.rs": {
+    "kind": "test",
+    "reason": "Synthetic persistent-server driver for initialization, launch checkpoints, crash survival and supported shutdown."
+  },
+  "scripts/check-windows-adoption.py": {
+    "kind": "test",
+    "reason": "Opt-in actual Windows creation, early crash cancellation, persistent crash survival, authentication, resource lifetimes and shutdown checks."
   }
 }
