@@ -4080,3 +4080,35 @@ All record owner readbacks preserve inheritance and bytes. Independent native an
 five-kind cloud absence, controller completion and source restoration pass. The
 production implementation and exact refusal assertion remain unchanged; all
 original failure evidence is retained.
+
+## D333: explicitly bound the PostgreSQL signal identifier
+
+Found in the final created-server source review on 2026-10-24. The native owner
+retains a Windows `u32` process identifier, while the pinned PostgreSQL 17.11
+`pg_ctl.c` parses its `kill` argument through `atol` into `pid_t` and Windows
+`kill.c` accepts a positive signed `int`. The current command formatter does not
+explicitly reject values outside that signed range. Native observation and held
+process identity remain verified; no observed wrong-target signal or actual
+out-of-range Windows process is claimed.
+
+The existing postmaster parser already enforces the signed identifier bound.
+Add a shared pure signal-argument guard, exercise its exact numeric boundaries,
+and consume it before persistence and signaling. Preserve the completed native
+creation receipt and distinguish its frozen source from the following correction.
+Actual operating-system allocation at the extreme bound is not established by
+the existing ordinary-PID tests. This review candidate remains open for the next
+verified increment; no release acceptance is granted.
+
+Resolution verified 2026-10-24: The shared pure guard rejects reserved and out-of-signed-range identifiers before clearing the creation job guard and before starting the signal helper. Exact boundaries and canonical decimal output pass; all 22 pure files retain four-metric 100%. Both Windows targets and production analysis pass. The earlier native creation receipt remains frozen at its original source; no extreme operating-system PID allocation or new native replay is claimed.
+
+## D334: signal guard consumer bypasses the native public export
+
+Found 2026-10-24 during the first Windows compiler check for D333. Both consumers
+refer to the private `windows_postmaster` module, producing `E0603`; the new
+function also lacks the established public re-export. Independent pure coverage
+passes but cannot establish cross-crate wiring. Export the function through the
+native crate's existing public surface and use that path in both consumers.
+Retain the failed compiler log and rerun both Windows targets and production
+analysis before resolving this finding.
+
+Resolution verified 2026-10-24: The native public surface now exports the guard; both consumers use that export. Both Windows targets, production analysis and the native/static graphs pass. The first compiler failure remains in the private signal receipts.

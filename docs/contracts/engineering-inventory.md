@@ -1405,3 +1405,10 @@ Both Windows targets, production analysis, native/static graphs and both Linux
 regressions pass. No dependency, UI or schema change. Authenticated adoption and
 complete packaged composition remain pending; see the
 [creation evidence](../plans/migration/evidence/03.3-windows-server-creation.md).
+
+The later D333 signal formatter adds two exact-boundary policy cases, bringing the
+suite to 97. Both native consumers use the exported pure guard before persistence
+and signaling; all 22 pure files retain four-metric 100%. Windows compiler targets
+and local gates pass. Native creation evidence stays attached to its prior frozen
+source; ordinary native replay of this narrow correction is included in the next
+adoption work. See the [signal evidence](../plans/migration/evidence/03.3-windows-signal-identifiers.md).

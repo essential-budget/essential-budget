@@ -116,6 +116,9 @@ impl<'a> WindowsServerProcess<'a> {
                 return Err(UNAVAILABLE);
             }
             if !self.signaled {
+                let signal_pid = essential_budget_native::windows_postmaster_signal_argument(
+                    self.process.pid(),
+                )?;
                 // PostgreSQL's signal pipe can appear after process creation.
                 // A rejected early request is retried within the same deadline.
                 let control = WindowsChildProcess::spawn(
@@ -123,7 +126,7 @@ impl<'a> WindowsServerProcess<'a> {
                     &[
                         "kill".encode_utf16().collect(),
                         "INT".encode_utf16().collect(),
-                        self.process.pid().to_string().encode_utf16().collect(),
+                        signal_pid.encode_utf16().collect(),
                     ],
                     self.environment,
                     Some(self.data.path()),

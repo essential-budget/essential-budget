@@ -1,10 +1,25 @@
 use super::{
-    windows_postmaster_observation, WindowsPostmasterObservation, WindowsPostmasterRecord,
+    windows_postmaster_observation, windows_postmaster_signal_argument,
+    WindowsPostmasterObservation, WindowsPostmasterRecord,
 };
 use crate::local_supervisor::PostmasterPhase;
 
 const RECORD: &[u8] = b"314\nQ:/Budget/data\n1792800000\n49152\n\n127.0.0.1\n\nready   \n";
 const INVALID: &str = "Invalid local database process state";
+
+#[test]
+fn supported_signal_identifiers_have_canonical_signed_decimal_arguments() {
+    for (pid, argument) in [(2, "2"), (314, "314"), (i32::MAX as u32, "2147483647")] {
+        assert_eq!(windows_postmaster_signal_argument(pid), Ok(argument.into()));
+    }
+}
+
+#[test]
+fn reserved_and_overflowing_signal_identifiers_are_refused() {
+    for pid in [0, 1, i32::MAX as u32 + 1, u32::MAX] {
+        assert_eq!(windows_postmaster_signal_argument(pid), Err(INVALID));
+    }
+}
 
 fn field(index: usize, value: &[u8]) -> Vec<u8> {
     let mut fields: Vec<_> = RECORD.split(|byte| *byte == b'\n').collect();

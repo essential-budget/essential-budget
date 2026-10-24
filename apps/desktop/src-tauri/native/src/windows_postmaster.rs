@@ -2,6 +2,16 @@
 use crate::{local_supervisor::PostmasterPhase, windows_storage::windows_storage_paths};
 
 const INVALID: &str = "Invalid local database process state";
+const MAX_SIGNAL_PID: u32 = i32::MAX as u32;
+
+/// PostgreSQL's Windows signal helper parses a positive signed identifier.
+/// Numeric validity alone never grants authority to signal a process.
+pub fn windows_postmaster_signal_argument(pid: u32) -> Result<String, &'static str> {
+    if !(2..=MAX_SIGNAL_PID).contains(&pid) {
+        return Err(INVALID);
+    }
+    Ok(pid.to_string())
+}
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct WindowsPostmasterObservation {
@@ -37,7 +47,7 @@ pub fn windows_postmaster_observation(
     // field is not interpreted, and no partial file supplies process identity.
     let fields = &lines[..lines.len() - 1];
     let pid = match fields.first() {
-        Some(value) => decimal(value, 2, i32::MAX as u64)? as u32,
+        Some(value) => decimal(value, 2, u64::from(MAX_SIGNAL_PID))? as u32,
         None => 0,
     };
     let directory = match fields.get(1) {

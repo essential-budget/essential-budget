@@ -4,6 +4,36 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Verified signal guard, adoption next
+
+Persistent Windows creation is committed as `a8fef87`. The following D333 signed
+signal guard is implemented and locally verified; finish its neutral local commit
+if not already present, then continue authenticated adoption and supervisor
+composition, 03.4 and 03.5 without stopping at the commit.
+
+The shared guard runs before persistence and signaling. Two numeric boundary
+cases bring policy tests to 97. All 22 pure Rust files retain four-metric 100%,
+with all coverage controls passing. Both Windows compiler targets, production
+analysis and uncached native/static graphs pass. Three native socket namespaces
+are independently absent. D334's initial missing-export compiler failure is
+preserved and resolved; D333 is resolved. Next defect ID: D335.
+
+The 646-input map is `78089ccb03b9cc1a533eac055fb0179108cb027a2334af94ca797d32b84b7358`.
+Receipts are the `signal-*` files under
+`.local/windows-server-ownership-20261024/`; see the
+[signal guard evidence](evidence/03.3-windows-signal-identifiers.md).
+The previous created-server native/cloud proof remains frozen at its original
+map. No cloud host remains and none was created for this narrow correction.
+Include ordinary creation/shutdown in the next adoption replay; do not claim
+extreme native PID allocation or a new packaged pass.
+
+Read `adoption-and-composition-next.md` in the private ownership receipts. Require
+physical-directory, authenticated settings and installation verification before
+constructing a stop-authorized adopted owner. Keep both location leases and
+resource pins through supported shutdown, and preserve exclusive metadata writing.
+D286/D272, frontend `0.0.66`, recovery-required financial entry until phase 05 and
+all data, cost, identity and publication restrictions remain unchanged.
+
 ## Verified persistent Windows server creation
 
 Persistent created-server ownership is verified on

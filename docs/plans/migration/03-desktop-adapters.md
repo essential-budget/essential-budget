@@ -80,6 +80,13 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [signed signal guard](evidence/03.3-windows-signal-identifiers.md) follows
+created-server commit `a8fef87`. Exact numeric boundaries, 97 policy cases,
+22-file four-metric Rust coverage, both Windows compiler targets and local gates
+pass. D333/D334 are resolved with the initial compiler failure preserved. The
+next native adoption replay must include creation/shutdown on this correction;
+complete 03.3, 03.4 and 03.5 acceptance remains pending.
+
 The [persistent Windows creation continuation](evidence/03.3-windows-server-creation.md)
 passes the focused record correction, all six ordinary-account and final server
 methods, three native fault controls and 33 regressions. The initial five passing

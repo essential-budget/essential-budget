@@ -231,6 +231,7 @@ impl WindowsChildProcess {
         resources: LocalDatabaseResources<'_>,
     ) -> Result<WindowsDatabaseProcess, &'static str> {
         let process = WindowsDatabaseProcess::open(resources, self.pid())?;
+        essential_budget_native::windows_postmaster_signal_argument(process.pid())?;
         let limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
         // SAFETY: the verified, resumed child remains assigned to this owned job.
         // The empty limit set removes only the temporary kill-on-close policy.
