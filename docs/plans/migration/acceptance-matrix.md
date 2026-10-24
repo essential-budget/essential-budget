@@ -82,6 +82,13 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [Windows process-record prerequisite](evidence/03.3-windows-server-ownership.md)
+adds bounded incremental observations without process authority. All 95 native
+policy cases, 22 pure-file four-metric coverage gates, Windows compiler targets
+and native/static graphs pass. D326–D328 are resolved with the failed coverage
+import, malformed-field regression and capacity interruption retained. Persistent
+creation/adoption, 03.4 and 03.5 remain in progress; no acceptance row advances.
+
 The [Windows installation-location continuation](evidence/03.3-windows-installation-selection.md)
 holds both roots in a fixed order, preserves recorded data and checks original-path
 compatibility before selection. Both fourteen-method Windows replays, five exact

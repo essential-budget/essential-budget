@@ -41,6 +41,8 @@
     "src/windows_location.rs": "pure",
     "src/windows_location.tests.rs": "unit-test",
     "src/windows_database_path.rs": "pure",
-    "src/windows_database_path.tests.rs": "unit-test"
+    "src/windows_database_path.tests.rs": "unit-test",
+    "src/windows_postmaster.rs": "pure",
+    "src/windows_postmaster.tests.rs": "unit-test"
   }
 }

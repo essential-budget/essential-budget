@@ -1367,3 +1367,16 @@ six native absence observations and normal controller completion pass against
 the same frozen runtime inputs. Both sessions have independent cloud absence.
 Persistent server ownership and packaged supervisor composition remain separate
 obligations.
+
+## Phase 03.3 Windows process-record observation
+
+`windows_postmaster.rs` owns bounded incremental-record parsing and reuses the
+shared phase and storage-path contracts. Eight cases cover valid publication
+prefixes, malformed completed fields, native numeric bounds, strict endpoint
+fields and statuses. The complete suite has 95 cases; all 22 pure Rust files meet
+the four-metric 100% gate. The new policy measures 81 regions, 34 branches, six
+functions and 67 lines, all covered by unit tests. Both inventories classify it.
+
+The parser returns no identity for incomplete data and grants no process authority.
+Production consumers, actual Windows process lifetime and authenticated adoption
+remain pending in the [server-ownership evidence](../plans/migration/evidence/03.3-windows-server-ownership.md).

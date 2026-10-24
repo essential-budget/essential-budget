@@ -4,13 +4,42 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Active persistent server ownership
+
+Installation-location ownership is committed locally as `5da682b`. Its fresh
+controller succeeds and every owned cloud resource is independently absent.
+The next pure process-record prerequisite is implemented and verified locally,
+including final formatting, hygiene, privacy and diff review. Continue native
+persistent creation and authenticated adoption after its local commit.
+
+Eight new cases bring the native policy suite to 95. All 22 pure Rust files reach
+100% regions, branches, functions and lines; the new parser measures 81/34/6/67
+covered metrics. Both Windows compiler targets, production analysis and the native
+graph pass. After guarded compiler-cache reclamation, the unchanged static graph
+passes all 21 tasks, 477 cases and all 67 pure TypeScript files at four-metric 100%.
+Three native socket namespaces are absent. D326–D328 preserve and resolve the
+coverage import, malformed completed-field and capacity failures. Next ID: D329.
+
+Private receipts are in `.local/windows-server-ownership-20261024/`; the exact
+642-input runtime map is `85103b02d627d78e816ad65436895b2f2e1a155165ca9ce0fc6d41c103843c0a`.
+No new cloud host is created for this pure increment. See the
+[server-ownership evidence](evidence/03.3-windows-server-ownership.md).
+
+Next share the reviewed restricted child-launch mechanics while preserving the
+initializer's kill-on-close behavior. Persistent creation must survive application
+crash only after safe creation and resume. Keep a held native process and both
+installation/resource owners, use authenticated physical-directory/durability/
+installation checks for adoption, and verify supported shutdown completion.
+Then continue 03.4 and 03.5. D286/D272, recovery-required financial entry until
+phase 05, frontend `0.0.66`, neutral local commits and every publication restriction
+remain unchanged.
+
 ## Verified native installation-location ownership
 
-Native both-root ownership and conservative original-path admission are verified
-on `feature/windows-database-resources`, after policy commit `d8b3d89`. Final
-formatting, hygiene/license, documentation privacy/links and diff review pass.
-Continue persistent Windows server ownership, 03.4 and 03.5 after this local
-implementation commit, without a milestone stop.
+Native both-root ownership and conservative original-path admission are committed
+locally as `5da682b` on `feature/windows-database-resources`. Final formatting,
+hygiene/license, documentation privacy/links and diff review pass. Continue
+persistent Windows server ownership, 03.4 and 03.5 without a milestone stop.
 
 Attempts 7, 12 and 15 preserve fourteen location methods, five exact refusal
 controls with eleven independently reviewed expected failures, and fourteen

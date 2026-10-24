@@ -71,3 +71,8 @@ pub use windows_location::{
 
 mod windows_database_path;
 pub use windows_database_path::windows_database_path_compatible;
+
+mod windows_postmaster;
+pub use windows_postmaster::{
+    windows_postmaster_observation, WindowsPostmasterObservation, WindowsPostmasterRecord,
+};

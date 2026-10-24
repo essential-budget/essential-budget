@@ -1,5 +1,53 @@
 # Resolved defects
 
+## D328: local capacity exhaustion interrupts static coverage
+
+Found 2026-10-24 after the process-record compiler and native gates pass. The
+uncached static graph completes twenty of twenty-one tasks, but Vitest cannot
+write a coverage receipt because the local filesystem reports `ENOSPC`. The
+result retains an unhandled error, incomplete case count and failed coverage
+thresholds; none is reported as a passing static gate.
+
+The original log is preserved. Only rebuildable library and metadata files under
+the verified desktop Cargo cache are reclaimed, with an exact file identity
+manifest and no active compiler. Source, copied fixtures, executable evidence,
+profiles and reports remain intact. A first cleanup guard refuses an incorrectly
+spelled cache signature without deleting anything; the corrected guard matches
+the actual Cargo cache marker. The unchanged static graph must replay before
+resolution.
+
+Correction verified 2026-10-24: After recording exact identities and confirming no compiler is active, 7,071 rebuildable Cargo library/metadata cache entries are removed. Source snapshots, executable evidence, profiles and reports remain intact; free space rises to about 5.8 GiB. The exact unchanged uncached static graph then passes all 21 tasks, 477 cases and 67 pure TypeScript files at four-metric 100%. The first ENOSPC result and conservative cleanup refusal remain preserved; no threshold or test is weakened.
+
+## D327: malformed terminated process-record fields appear incomplete
+
+Found 2026-10-24 while reviewing the uncommitted Windows process-record parser.
+The first draft classifies every short record as incomplete before validating
+fields already terminated by a newline. A retained regression reproduces this
+with an invalid PID and other completed malformed fields. No process identity or
+authority is exposed, but a future recovery loop could confuse corruption with
+ongoing publication.
+
+Validate each completed field immediately while leaving a partial final field
+uninterpreted. Incomplete records must never permit initialization, adoption or
+shutdown. Preserve incrementally populated later fields and the original failed
+assertion. Corrected coverage and review remain pending.
+
+Correction verified 2026-10-24: The parser validates each completed field immediately, while leaving only an unterminated final field uninterpreted. The retained regression now passes for malformed completed PIDs, paths, timestamps, ports and listeners. Every valid publication prefix remains incomplete without exposing a process identity; complete records enforce all required fields. All 95 policy cases, all 22 pure-file coverage gates and compiler/native/static checks pass.
+
+## D326: process-record imports depend on production entry-point exports
+
+Found 2026-10-24 when the first Windows process-record draft passes its normal
+94-case native suite but fails the independent all-source coverage harness. The
+new policy and tests import the shared phase enum through the production crate
+entry point; the coverage harness deliberately replaces that entry point. A
+separate compiler replay preserves the unresolved-import diagnostic.
+
+Import the phase from its owning pure module in both files. Keep the independent
+harness, complete inventory and all four per-file metrics unchanged. Corrected
+coverage and review remain pending.
+
+Correction verified 2026-10-24: Both policy and tests import the phase enum from its owning pure module. The unchanged independent all-source coverage harness now passes with all 22 pure Rust files at four-metric 100%, including its unimported-source controls. Both Windows compiler targets and native/static gates pass. The initial normal-suite result and independent compiler failure remain preserved.
+
 ## D325: credential reauthentication interrupts final evidence collection
 
 Found 2026-10-24 after guarded location-validation attempt sixteen completes all

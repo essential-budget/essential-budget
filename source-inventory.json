@@ -2074,5 +2074,13 @@
   "scripts/check-windows-locations.py": {
     "kind": "test",
     "reason": "Actual dual-location locks, ambiguity, existing-data preservation, interruption, malformed records, unsafe permissions and selected full initialization."
+  },
+  "apps/desktop/src-tauri/native/src/windows_postmaster.rs": {
+    "kind": "native-pure",
+    "reason": "Bounded Windows postmaster observation parsing, canonical numeric fields, incremental publication and explicit incomplete versus validated record states; grants no process authority."
+  },
+  "apps/desktop/src-tauri/native/src/windows_postmaster.tests.rs": {
+    "kind": "test",
+    "reason": "Every partial publication prefix, exact primary statuses, native numeric bounds, invalid paths and foreign listener/socket/shared-memory rejection."
   }
 }
