@@ -4,6 +4,52 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Verified persistent Windows server creation
+
+Persistent created-server ownership is verified on
+`feature/windows-database-resources`, after local commits `5da682b` and `a54c89a`.
+Finish the neutral local commit if it is not already present, then continue
+immediately into authenticated adoption and full Windows supervisor composition,
+03.4 and 03.5. Do not stop at the commit. Read the private
+`adoption-and-composition-next.md` under the local ownership receipts before
+changing the lease/metadata borrowing boundary.
+
+The initial replay passes five methods and fails three synthetic record subcases.
+Focused native readback establishes and corrects only their file owner; the exact
+method then passes all four subcases. Three native fault controls produce four
+expected failing outcomes plus the expected chained stale-record assertion.
+All six ordinary-account and final methods, all 33 regressions, native absence and
+atomic outcome checks pass. Every receipt is collected. The controller exits zero;
+independent queries confirm VM, disk, firewall, subnet and network absence. No host
+remains. D329–D332 are resolved with original failures preserved. D333 records the final
+signed signal-identifier review candidate; resolve it next. Next ID: D334.
+
+Both Windows compiler targets, production analysis, native/static graphs and both
+Linux regressions pass. Thirteen lifetime controls pass. All 52 pure-coverage
+inputs match the verified 22-file four-metric 100% receipt; 477 static cases and
+all 67 pure TypeScript files pass. Three native socket namespaces and both Linux
+containers are independently absent. No product acceptance row advances.
+
+The corrected 646-input runtime map is
+`2cd1a067e7896b7db58c429f39f07e2f4df11322de93638be1947ca6495bc2b3`.
+The original map differs only in the synthetic record-owner fixture. Native/cloud
+receipts, both maps and the guarded correction are under
+`.local/windows-server-launch-20261024/`; local/compiler/lifetime/Linux receipts
+are under `.local/windows-server-ownership-20261024/`. Role indices are focused
+correction 2, controls 3, ordinary account 4, regressions 5, final 6, absence 7,
+and completion 8. Attempt 1 remains failed. See the
+[creation evidence](evidence/03.3-windows-server-creation.md).
+
+First add the explicit PostgreSQL signed signal-identifier guard from D333,
+retaining the frozen native creation evidence. Then require authenticated
+physical-directory, role, database, durability and
+installation checks before adopting or signaling an existing server. Hold native
+process identity, both installation leases and all resource pins through supported
+shutdown. Preserve conservative incomplete/stale states and safe durable metadata
+mutation while the data owner is borrowed. D286/D272, recovery-required financial
+entry until phase 05, frontend `0.0.66`, neutral local commits and every publication,
+data and cost restriction remain unchanged.
+
 ## Active persistent server ownership
 
 Installation-location ownership is committed locally as `5da682b`. Its fresh

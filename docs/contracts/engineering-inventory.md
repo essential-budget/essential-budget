@@ -1380,3 +1380,28 @@ functions and 67 lines, all covered by unit tests. Both inventories classify it.
 The parser returns no identity for incomplete data and grants no process authority.
 Production consumers, actual Windows process lifetime and authenticated adoption
 remain pending in the [server-ownership evidence](../plans/migration/evidence/03.3-windows-server-ownership.md).
+
+## Phase 03.3 persistent Windows creation
+
+`windows_child_process.rs` shares the restricted native launch mechanism without
+changing initialization's at-birth kill-on-close contract. The separate
+`windows_server_process.rs` owns created-server authority, requires prepared
+resource pins and held protected data, and changes to persistence only after
+native verification and resume. `WindowsDatabaseProcess::try_wait` observes the
+held kernel object. Shutdown requires supported signaling, successful held-process
+exit and record absence; forced postmaster termination is not a recovery path.
+
+The server probe and six-method actual fixture are classified tests; all new
+production owners are effects. Fixed settings queries remain opt-in fixture code.
+Thirteen compile controls prove four retained lifetimes with exact rejection,
+destructor-removal and restoration observations. Three native mutations produce
+four expected failing outcomes and an additional chained stale-record assertion.
+All six ordinary-account and final methods, 33 regressions and complete native/
+cloud cleanup pass. The first fixture-owner failure remains recorded as D332.
+
+No pure source changed: 52 coverage inputs match the preceding 22-file four-metric
+100% receipt. Static coverage passes all 67 pure TypeScript files and 477 cases.
+Both Windows targets, production analysis, native/static graphs and both Linux
+regressions pass. No dependency, UI or schema change. Authenticated adoption and
+complete packaged composition remain pending; see the
+[creation evidence](../plans/migration/evidence/03.3-windows-server-creation.md).

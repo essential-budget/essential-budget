@@ -98,6 +98,12 @@ name = "essential-budget-resource-preparation-probe"
 path = "probes/windows-resources.rs"
 required-features = ["runtime-probe"]
 
+[[bin]]
+name = "essential-budget-server-probe"
+path = "probes/windows-server.rs"
+required-features = ["runtime-probe"]
+test = false
+
 [dependencies]
 zeroize = { version = "=1.9.1", features = ["std"] }
 tauri = { version = "=2.12.3", features = [], optional = true }

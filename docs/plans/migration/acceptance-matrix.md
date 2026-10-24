@@ -82,6 +82,17 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [persistent Windows creation continuation](evidence/03.3-windows-server-creation.md)
+passes the focused record correction, all six ordinary-account and final server
+methods, three native fault controls and 33 regressions. The initial five passing
+methods and three fixture failures remain preserved. Thirteen lifetime controls,
+local native/static gates and both Linux regressions pass; unchanged pure owners
+retain per-file four-metric 100%. D329–D332 are resolved with original failures
+retained. Final native absence, typed controller completion and independent
+VM/disk/firewall/subnet/network absence pass. Authenticated adoption, supervisor
+composition, 03.4 and 03.5 remain pending; D286/D272 and all product gates retain
+their remaining obligations.
+
 The [Windows process-record prerequisite](evidence/03.3-windows-server-ownership.md)
 adds bounded incremental observations without process authority. All 95 native
 policy cases, 22 pure-file four-metric coverage gates, Windows compiler targets

@@ -188,7 +188,9 @@ fn connection_fixture(
             client.check_ready()?;
             serde_json::json!({"ready": true})
         }
-        "echo" | "notice" => serde_json::json!({"value": client.fixture_query(operation, &value)?}),
+        "echo" | "notice" | "server-settings" => {
+            serde_json::json!({"value": client.fixture_query(operation, &value)?})
+        }
         #[cfg(feature = "local-baseline")]
         "schema" => {
             let identity = client.initialize_schema()?;

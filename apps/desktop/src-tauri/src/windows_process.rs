@@ -9,15 +9,15 @@ use std::os::windows::fs::OpenOptionsExt;
 use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::path::{Path, PathBuf};
 use std::ptr::null_mut;
-use windows_sys::Win32::Foundation::{FILETIME, HANDLE, WAIT_TIMEOUT};
+use windows_sys::Win32::Foundation::{FILETIME, HANDLE, WAIT_OBJECT_0, WAIT_TIMEOUT};
 use windows_sys::Win32::Security::{
     EqualSid, GetTokenInformation, IsValidSid, TokenUser, TOKEN_QUERY, TOKEN_USER,
 };
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
 use windows_sys::Win32::System::Threading::{
-    GetCurrentProcess, GetProcessId, GetProcessTimes, OpenProcess, OpenProcessToken,
-    QueryFullProcessImageNameW, WaitForSingleObject, PROCESS_QUERY_LIMITED_INFORMATION,
-    PROCESS_SYNCHRONIZE,
+    GetCurrentProcess, GetExitCodeProcess, GetProcessId, GetProcessTimes, OpenProcess,
+    OpenProcessToken, QueryFullProcessImageNameW, WaitForSingleObject,
+    PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE,
 };
 
 const UNAVAILABLE: &str = "Local database process unavailable";
@@ -102,6 +102,21 @@ impl WindowsDatabaseProcess {
             return Err(UNAVAILABLE);
         }
         Ok(())
+    }
+
+    /// Observe the held kernel object, never a newly looked-up numeric PID.
+    pub fn try_wait(&self) -> Result<Option<u32>, &'static str> {
+        match unsafe { WaitForSingleObject(self.process.as_raw_handle(), 0) } {
+            WAIT_TIMEOUT => Ok(None),
+            WAIT_OBJECT_0 => {
+                let mut code = 0;
+                if unsafe { GetExitCodeProcess(self.process.as_raw_handle(), &mut code) } == 0 {
+                    return Err(UNAVAILABLE);
+                }
+                Ok(Some(code))
+            }
+            _ => Err(UNAVAILABLE),
+        }
     }
 
     pub fn pid(&self) -> u32 {

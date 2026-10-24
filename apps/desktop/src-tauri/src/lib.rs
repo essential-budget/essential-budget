@@ -50,9 +50,13 @@ pub mod windows_data_directory;
 pub mod windows_loopback;
 
 #[cfg(windows)]
+mod windows_child_process;
+#[cfg(windows)]
 pub mod windows_initialization_process;
 #[cfg(windows)]
 mod windows_initialization_token;
+#[cfg(windows)]
+pub mod windows_server_process;
 
 #[cfg(windows)]
 pub mod windows_initialization;

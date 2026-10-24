@@ -4009,3 +4009,74 @@ Correction verified 2026-10-17: all 32 expanded flow cases pass with the require
 synthetic namespace. The full 256-case database/foundation aggregate also passes.
 The original constraint and command behavior are unchanged; owned resources were
 removed. No failed run is counted as passing.
+
+## D329 — Persistent server fixture did not map secret-decoding errors
+
+- Status: Resolved.
+- Finding: The first complete Windows compiler check rejected the new opt-in
+  server fixture with E0277 because its fixed string error boundary used `?` on
+  `DatabaseSecret::from_stored`, whose error is `LocalSecretFailure`.
+- Evidence: The original compiler output is retained privately in
+  `.local/windows-server-ownership-20261024/launch-msvc-2.log`.
+- Required resolution: Use the existing fixed, non-disclosing fixture error
+  conversion and repeat the Windows compiler and native checks. No runtime
+  result is claimed from the failed compilation.
+- Resolution: The opt-in fixture now maps the typed secret error to the existing fixed, non-disclosing error. Both Windows targets and production analysis pass; the uncached native and static graphs also pass.
+
+## D330 — Persistent lifetime control referenced the wrong module
+
+- Status: Resolved.
+- Finding: The private lifetime-control adaptation referenced `windows_server`
+  instead of `windows_server_process`. Its required positive case failed with
+  E0433 before any expected borrow-check rejection could be evaluated.
+- Evidence: The original script and `lifetime-valid.stderr` remain under
+  `.local/windows-server-ownership-20261024/`.
+- Required resolution: Correct only the control import, retain the positive
+  baseline and exact E0505 expectations, and complete removal/restoration
+  controls. Do not count unrelated compile errors as lifetime evidence.
+- Resolution: The corrected module reference passes its positive baseline. The final boxed-owner suite completes all thirteen cases: four exact E0505 rejections, four compiling destructor-removal controls, four restored E0505 rejections and the valid ownership order. Private source restoration is verified.
+
+## D331 — Environment lifetime control dropped a copied marker
+
+- Status: Resolved.
+- Finding: The corrected lifetime fixture required E0505 from
+  `drop(environment)`, but `LocalEnvironment` intentionally implements `Copy`.
+  That expression dropped a copy and left the original borrowed value alive.
+  The compiler correctly accepted it and warned that the drop had no effect.
+- Evidence: `lifetime-corrected-early-environment.stderr` is retained under
+  `.local/windows-server-ownership-20261024/`.
+- Required resolution: Make the fixture own a boxed marker so the attempted
+  move actually ends the borrowed owner's lifetime; preserve the exact E0505
+  expectation and positive/removal/restoration controls. No product lifetime
+  failure is established by this invalid control.
+- Resolution: The control now owns a boxed environment marker. Moving that owner early is rejected with E0505; removing the explicit server destructor permits the move, and restoring it restores the rejection. All thirteen lifetime controls pass. No production defect was inferred from dropping a Copy value.
+
+## D332: synthetic postmaster records retained the elevated fixture owner
+
+Found 2026-10-24 during the first persistent-server Windows replay. Five methods
+pass, but three synthetic existing-record subcases receive `Invalid local storage`
+instead of the expected `Local database server unavailable`. The existing file
+validator rejects these records before the server-state refusal. The failed
+six-method run, original source map and collected scope receipts are retained
+under `.local/windows-server-launch-20261024/`.
+
+The fixture wrote the files from its elevated Python caller without establishing
+the current-user ownership required of PostgreSQL-created records. Correct only
+the synthetic file owner, independently read it back while preserving inherited
+permissions and bytes, and repeat the exact refusal assertion. The original
+refusal must not be broadened to hide the setup failure. Focused verification,
+ordinary-account replay and final complete replay remain pending.
+
+The focused replay now passes the unchanged method and all four subcases. Native
+readback confirms all three synthetic records initially had a different owner,
+then the current-user owner with inherited permissions preserved. Their bytes
+remain unchanged; all four owned scopes are independently absent. Production
+source is byte-identical. Ordinary-account and final complete replay remain
+pending before closure.
+
+Resolution verified 2026-10-24: the focused unchanged method passes all four
+subcases, followed by all six ordinary-account and final elevated-account methods.
+All record owner readbacks preserve inheritance and bytes. Independent native and
+five-kind cloud absence, controller completion and source restoration pass. The
+production implementation and exact refusal assertion remain unchanged; all
+original failure evidence is retained.

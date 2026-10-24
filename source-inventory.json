@@ -2082,5 +2082,21 @@
   "apps/desktop/src-tauri/native/src/windows_postmaster.tests.rs": {
     "kind": "test",
     "reason": "Every partial publication prefix, exact primary statuses, native numeric bounds, invalid paths and foreign listener/socket/shared-memory rejection."
+  },
+  "apps/desktop/src-tauri/src/windows_child_process.rs": {
+    "kind": "effect",
+    "reason": "Restricted native process creation with explicit inherited handles and an at-birth temporary job guard."
+  },
+  "apps/desktop/src-tauri/src/windows_server_process.rs": {
+    "kind": "effect",
+    "reason": "Persistent created-server ownership retaining native identity, protected data and resource pins through supported shutdown."
+  },
+  "apps/desktop/src-tauri/probes/windows-server.rs": {
+    "kind": "test",
+    "reason": "Synthetic persistent-server driver for initialization, launch checkpoints, crash survival and supported shutdown."
+  },
+  "scripts/check-windows-server.py": {
+    "kind": "test",
+    "reason": "Opt-in actual Windows creation, early crash cancellation, persistent crash survival, authentication, resource lifetimes and shutdown checks."
   }
 }

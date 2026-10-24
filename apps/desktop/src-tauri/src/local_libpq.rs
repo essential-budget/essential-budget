@@ -588,6 +588,7 @@ impl<'a> LocalClient<'a> {
     pub fn fixture_query(&mut self, operation: &str, value: &CStr) -> Result<String, &'static str> {
         match operation {
             "echo" => self.scalar(c"SELECT $1::text", &[value]),
+            "server-settings" => self.scalar(c"SELECT json_build_object('data',current_setting('data_directory'),'listen',current_setting('listen_addresses'),'socket',current_setting('unix_socket_directories'),'fsync',current_setting('fsync'),'sync',current_setting('synchronous_commit'),'fullPages',current_setting('full_page_writes'),'password',current_setting('password_encryption'),'statements',current_setting('log_statement'),'errors',current_setting('log_min_error_statement'),'parameters',current_setting('log_parameter_max_length_on_error'),'checksums',(SELECT data_page_checksum_version FROM pg_catalog.pg_control_init()),'role',current_user,'database',current_database())::text", &[]),
             "error" => self.scalar(c"SELECT $1::int::text", &[value]),
             "notice" => self.scalar(c"SELECT public.synthetic_notice($1::text)", &[value]),
             "stall" => self.scalar(c"SELECT 'ready'::text FROM pg_catalog.pg_sleep(60)", &[]),

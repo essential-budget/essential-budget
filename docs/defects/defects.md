@@ -1,5 +1,23 @@
 # Open defects
 
+## D333: explicitly bound the PostgreSQL signal identifier
+
+Found in the final created-server source review on 2026-10-24. The native owner
+retains a Windows `u32` process identifier, while the pinned PostgreSQL 17.11
+`pg_ctl.c` parses its `kill` argument through `atol` into `pid_t` and Windows
+`kill.c` accepts a positive signed `int`. The current command formatter does not
+explicitly reject values outside that signed range. Native observation and held
+process identity remain verified; no observed wrong-target signal or actual
+out-of-range Windows process is claimed.
+
+The existing postmaster parser already enforces the signed identifier bound.
+Add a shared pure signal-argument guard, exercise its exact numeric boundaries,
+and consume it before persistence and signaling. Preserve the completed native
+creation receipt and distinguish its frozen source from the following correction.
+Actual operating-system allocation at the extreme bound is not established by
+the existing ordinary-PID tests. This review candidate remains open for the next
+verified increment; no release acceptance is granted.
+
 ## D286: pinned Windows initialization refuses long executable and data paths
 
 Found 2026-10-24 during preparation for Windows supervisor composition. The
@@ -44,6 +62,11 @@ Unicode source into a private short generation, full initialization/authenticati
 shutdown and ordinary-account execution. D286 remains open for safe original/
 fallback installation selection, persistent supervisor composition and packaged
 long-path acceptance. No existing data has been relocated.
+
+The later native location and created-server continuations verify original/fallback
+selection, resource retention, persistent creation and supported shutdown at both
+locations. D286 still requires authenticated supervisor composition and packaged
+long-path acceptance. This narrows completed work without closing those obligations.
 
 ## D272: Windows production dependencies lack verified redistribution inputs
 
