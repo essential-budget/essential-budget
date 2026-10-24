@@ -78,6 +78,14 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [Windows installation-selection policy](evidence/03.3-windows-installation-selection.md)
+passes all eight vacant/recorded combinations in four new cases. It preserves
+recorded locations, refuses ambiguity and requires recovery before relocating an
+incompatible original installation. Twenty pure Rust files reach all four 100%
+metrics; Windows compiler checks and local native/static gates pass. Native
+both-root ownership, path compatibility and supervisor consumption remain pending.
+D317 remains open before another native session; no acceptance row advances.
+
 The [Windows resource-preparation continuation](evidence/03.3-windows-resource-preparation.md)
 passes both complete fifteen-method native replays, four exact refusal controls,
 seven resource/initialization methods under an authenticated ordinary account,

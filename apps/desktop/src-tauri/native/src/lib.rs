@@ -63,3 +63,8 @@ mod windows_resource_stage;
 pub use windows_resource_stage::{
     ResourceDirectoryIdentity, WindowsResourceStage, MAX_RESOURCE_STAGE_BYTES,
 };
+
+mod windows_location;
+pub use windows_location::{
+    windows_database_location, WindowsDatabaseLocation, WindowsInstallationPresence,
+};

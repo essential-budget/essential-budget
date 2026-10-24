@@ -4,12 +4,48 @@ Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Verified production resource preparation
+## Verified installation-selection policy
 
-The native resource-preparation boundary after `3a67154` is verified on
-`feature/windows-database-resources` and ready for its local implementation commit.
-Complete that commit, then continue immediately into safe original/fallback
-selection and persistent supervisor ownership. No push or publication.
+The pure selection continuation after `fb835ef` is verified on
+`feature/windows-database-resources` and ready for its local commit. Four cases
+cover all eight verified vacant/recorded combinations. Recorded fallback remains
+stable, two recorded roots are refused and an incompatible recorded original
+requires recovery. This policy never moves or initializes data.
+
+All twenty pure Rust files pass 100% regions, branches, functions and lines,
+including the unimported-source and per-owner rejection controls. The complete
+native policy suite passes 83 cases. Both Windows compiler targets, production
+analysis and the uncached native/static graphs pass. The graphs complete five
+and 21 tasks respectively; 477 static cases and all 67 pure TypeScript files pass.
+All three native socket namespaces are independently absent. No Windows VM was
+created for this pure policy increment.
+
+Private receipts are in `.local/windows-location-selection-20261024/`. The exact
+635-input source map outside `docs/` has SHA-256
+`61bba8a283b03f7fdfbe5249264b7ee00cf489dc1e65ad583e4102f57580c177`.
+See the [selection evidence](evidence/03.3-windows-installation-selection.md).
+Final documentation privacy/links, formatting, hygiene and exact source review
+pass. Commit this verified boundary, then continue without stopping.
+
+Next establish original-path compatibility and native ownership of both roots
+in a fixed order. Reuse the existing installation inspection and reservation
+policy. Treat pending initialization as recorded; never turn denial, malformed
+metadata or unknown contents into vacancy. Keep resource generations under the
+protected fallback parent, and retain both installation leases through selection
+and startup. Preserve recorded data; relocation requires a fresh verified backup.
+
+Before the next actual Windows session, address D317 with durable remote workload
+completion and bounded transport-liveness evidence. All resources from its failed
+controller are independently absent. D317 remains open; next defect ID D318.
+Then continue persistent server ownership, 03.4 and 03.5. D286/D272 retain their
+scope. Financial entry remains recovery-required until phase 05; frontend `0.0.66`
+is unchanged. No pushes, publication, production/customer data or new paid scope.
+
+## Prior verified production resource preparation
+
+The native resource-preparation boundary is committed locally as `fb835ef` on
+`feature/windows-database-resources`. Continue safe original/fallback selection
+and persistent supervisor ownership. No push or publication.
 
 Both fifteen-method Windows replays pass, as do four exact refusal controls,
 seven ordinary-account resource/initialization methods, six ordinary fallback

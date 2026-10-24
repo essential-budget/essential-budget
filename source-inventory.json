@@ -2046,5 +2046,13 @@
   "scripts/check-windows-resource-preparation.py": {
     "kind": "test",
     "reason": "Actual Windows resource-copy, identity, ACL, corruption, interruption, cancellation, publication and full-initialization fixtures with guarded cleanup."
+  },
+  "apps/desktop/src-tauri/native/src/windows_location.rs": {
+    "kind": "native-pure",
+    "reason": "Conservative selection between independently held installation roots, preserving existing locations and refusing ambiguity or unsafe relocation."
+  },
+  "apps/desktop/src-tauri/native/src/windows_location.tests.rs": {
+    "kind": "test",
+    "reason": "All eight verified-vacant or recorded installation combinations, original-path compatibility, stable fallback and ambiguous-root refusal."
   }
 }

@@ -1319,3 +1319,19 @@ native/static and Linux checks pass; D313–D316 retain their original findings 
 verified corrections. The shared ACL fixture persists only modified sections
 through .NET, preserving ordinary-user execution and all original assertions.
 See the [current evidence](../plans/migration/evidence/03.3-windows-resource-preparation.md).
+
+## Phase 03.3 Windows installation-selection policy
+
+`windows_location.rs` is a pure decision over independently verified installation
+presence and original-path compatibility. It preserves recorded locations,
+refuses two recorded installations and requires verified recovery for an
+incompatible recorded original. Effects must reject invalid or denied states
+before providing these inputs. No data migration or initialization authority is
+returned. The four tests cover all eight combinations.
+
+Both source inventories include the new policy and its tests. The all-source
+native harness measures twenty pure files at four-metric 100%, with 83 desktop
+policy cases and all rejection controls passing. Both Windows compiler targets,
+production analysis and local native/static gates pass. Native selection effects,
+path compatibility and persistent supervisor integration remain pending; see the
+[selection evidence](../plans/migration/evidence/03.3-windows-installation-selection.md).
