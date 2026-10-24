@@ -40,3 +40,10 @@ pub use local_progress::{local_progress_reply, LocalProgress, LocalProgressSnaps
 
 mod windows_tcp;
 pub use windows_tcp::{verify_windows_tcp_owner, WindowsTcpEndpoint, WindowsTcpRow};
+
+mod windows_command_line;
+pub use windows_command_line::windows_command_line;
+mod windows_token;
+pub use windows_token::{
+    verify_windows_initialization_token, WindowsTokenGroup, WindowsTokenPrivilege,
+};

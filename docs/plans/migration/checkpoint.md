@@ -6,6 +6,61 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Current milestone
 
+**03.3 restricted Windows initialization processes, 2026-10-24:** verified
+after local commit `7e843d5`. The native owner restricts a copy of the current
+user token, supplies an explicit executable and bounded UTF-16 arguments, creates
+the suspended child inside a fresh kill-on-close job and verifies image/token/job
+identity before resume. Only explicit NUL handles are inherited. The production
+entry currently verifies pinned `initdb --version`; full initialization and secret
+delivery remain the next boundary. Never use this owner for a persistent server.
+
+Both Windows compiler targets, production MSVC analysis and fifteen pure Rust
+coverage gates pass. Argument encoding measures 41/41 regions, 16/16 branches,
+2/2 functions and 37/37 lines; token admission measures 18/18 regions, 14/14
+branches, 1/1 functions and 19/19 lines. The native graph passes five uncached
+tasks in 39.683 seconds, with all three socket namespaces independently absent.
+The corrected static graph passes 21 uncached tasks in 19.735 seconds, with 477
+cases and all 67 pure TypeScript files at four-metric 100%. Both corrected Linux
+runs pass two entropy methods, 63 policy cases and native analysis. All 142 inputs
+match each run and both containers are independently absent.
+
+Actual Windows Server 2022 x64 passes 63 policy cases, twelve data methods, both
+complete eleven-method initialization replays and twelve authenticated connection
+methods. Six weakened-source controls reject inherited handles, missing job-close
+cleanup, missing creation-time job assignment, unrestricted tokens, broken quoting
+and inherited child PATH. Every source file is restored exactly. The final strict
+initialization replay passes in 11.917 seconds; the connection task in 95.593 seconds.
+The exact original event stays unsignaled and the launcher token/environment remain
+unchanged. All twelve final initialization scopes, eight control scopes and 22 data
+scopes are independently absent. Both retained PostgreSQL fixtures stop, signal
+the held process and remove owned storage.
+
+The controller exits zero with the exact completion marker. All five cloud
+resource types are independently absent; no controller remains active. D289/D290
+are resolved. Preserve the first failed workflow: it passed ten of eleven methods
+but used an ambiguous numeric-handle check. Only two fixture files change for the
+correction; production and pure source are unchanged. Final formatting, repository
+hygiene, privacy, links and staged-source review pass.
+
+Corrected private receipts use `initproc-corrected-` under
+`.local/windows-connections-20261024/`, including the source receipt, result review
+and independent cloud audit. The 613 inputs outside `docs/` have compact sorted-map
+SHA-256 `2fc9e076e9c8c30b0d44c0f80966134f1fa242f4e86213e1eb71cb2b105d6956`.
+All working and staged runtime hashes match. Original `initproc-` receipts remain
+preserved. See the [process evidence](evidence/03.3-windows-initialization-process.md).
+
+Continue immediately with protected password delivery and fixed full initialization,
+then Windows supervisor composition, 03.4 and 03.5. Private password-pipe and pure
+admission drafts have compiler/unit measurements only; no actual named-pipe or
+pinned CRT proof is claimed. `supervisor-next-boundaries.json` records the candidate,
+minimal child-environment requirements, standard-account proof and persistent-server
+ownership considerations. Validate all before integration. D286 retains actual
+long PostgreSQL executable/data-path proof; D272 is not an internal-work blocker.
+No push or publication. Financial entry remains recovery-required until phase 05;
+frontend `0.0.66` is unchanged. Next defect ID: D291.
+
+## Prior verified protected Windows data directory
+
 **03.3 protected Windows data directory, 2026-10-24:** verified after local
 commit `007081e`. Fixed data creation/reopening borrows the installation lease,
 pins the native directory without delete sharing and refuses existing data or

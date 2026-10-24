@@ -1221,3 +1221,18 @@ The corrected fixture disables only backup/restore privileges while preserving
 all other attributes. All retained database fixtures and cloud resources are
 independently absent. See the
 [data-directory scope](../plans/migration/evidence/03.3-windows-data-directory.md).
+
+## Phase 03.3 restricted Windows initialization-process continuation
+
+`windows_command_line.rs` owns bounded pure UTF-16 argument encoding, and
+`windows_token.rs` owns pure restricted-token admission. Both are included in
+full per-file native coverage. `windows_initialization_token.rs` owns token/ACL
+native effects; `windows_initialization_process.rs` owns image, process, job and
+child-environment effects. The standalone initialization fixture and eleven-method
+Python suite supply owned synthetic child/cancellation observations. Both complete
+actual Windows replays and six refusal controls pass. The corrected fixture checks
+the exact original event, native launcher token and complete parent environment;
+it does not treat a numeric handle as object identity. Production selects only
+pinned version verification until the protected password/full initialization
+consumer is implemented. All owned cloud resources are independently absent. See the
+[initialization-process scope](../plans/migration/evidence/03.3-windows-initialization-process.md).

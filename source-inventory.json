@@ -1934,5 +1934,37 @@
   "scripts/check-windows-data-directory.py": {
     "kind": "test",
     "reason": "Actual Windows protected data and inherited-file ACL checks, refusal boundaries, long paths and pinned PostgreSQL lifecycle with owned cleanup."
+  },
+  "apps/desktop/src-tauri/native/src/windows_command_line.rs": {
+    "kind": "native-pure",
+    "reason": "Bounded UTF-16 native command-line encoding; measured by the per-file four-metric Rust coverage gate"
+  },
+  "apps/desktop/src-tauri/native/src/windows_command_line.tests.rs": {
+    "kind": "test",
+    "reason": "Pure native boundary tests"
+  },
+  "apps/desktop/src-tauri/native/src/windows_token.rs": {
+    "kind": "native-pure",
+    "reason": "Restricted initialization token admission from explicit native observations; measured by the per-file four-metric Rust coverage gate"
+  },
+  "apps/desktop/src-tauri/native/src/windows_token.tests.rs": {
+    "kind": "test",
+    "reason": "Pure native boundary tests"
+  },
+  "apps/desktop/src-tauri/src/windows_initialization_token.rs": {
+    "kind": "effect",
+    "reason": "Native Windows token/process/job ownership; explicit admission and argument policy live in measured pure owners"
+  },
+  "apps/desktop/src-tauri/src/windows_initialization_process.rs": {
+    "kind": "effect",
+    "reason": "Native Windows token/process/job ownership; explicit admission and argument policy live in measured pure owners"
+  },
+  "apps/desktop/src-tauri/probes/windows-initialization.rs": {
+    "kind": "test",
+    "reason": "Standalone restricted process, descendant, argument, exit and parent-crash driver"
+  },
+  "scripts/check-windows-initialization-process.py": {
+    "kind": "test",
+    "reason": "Actual restricted child tokens, native argument round trips, job descendants and parent-crash cleanup checks"
   }
 }

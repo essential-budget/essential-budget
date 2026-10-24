@@ -1,5 +1,59 @@
 # Resolved defects
 
+## D290: handle-isolation fixture treats a numeric handle as object identity
+
+Found 2026-10-24 in the first actual restricted-initialization process run.
+Ten methods pass, but the unrelated-handle method observes that the parent's
+numeric handle value is valid in the child and reports one assertion failure.
+Windows handle values are process-local; the child can use the same value for a
+different object. The observation does not by itself establish inheritance of
+the parent's event. Preserve the failed controller, source and diagnostics.
+
+Correct the fixture to signal the candidate child event and observe the exact
+parent event, then remove the explicit inheritance list in a control to prove
+the check rejects real inheritance. Also observe the native launcher token
+before/after creation directly, instead of treating the outer Python process as
+the launcher, and compare the launcher's complete environment. These fixture
+improvements require fresh actual replay and cleanup. No production inheritance
+or token restriction may be weakened to satisfy the test.
+
+Resolution verified 2026-10-24 on a fresh actual Windows run: both eleven-method
+replays pass the exact-event check. The final candidate child handle is invalid,
+and the original parent event remains unsignaled; this does not retroactively
+identify the earlier candidate object. Removing the explicit inherited-handle
+list causes exactly one assertion failure, with no errors or skips, and its owned
+scope is absent. Direct launcher-token and complete-environment comparisons also
+pass. Production source is unchanged; only the native and Python fixtures differ
+from the first failed snapshot. All six controls, data/connection regressions,
+local gates and independent cloud cleanup pass. Preserve the original failed
+workflow. See the [process evidence](../plans/migration/evidence/03.3-windows-initialization-process.md).
+
+## D289: restricted initialization draft inherits unsafe library search locations
+
+Found 2026-10-24 during review before the first actual restricted-process run.
+The uncommitted launcher supplies the executable explicitly but inherits the
+parent working directory and PATH. Windows may search those locations for a
+missing DLL dependency. Token restriction and an image hash do not constrain that
+search. This is a source-review finding; no injected DLL or actual exploit is
+claimed. Keep the pinned resource and redistribution constraints unchanged.
+
+The correction observes the native Windows/system directories, fixes the child
+working directory and PATH to the system directory, and replaces inherited
+SystemRoot/WINDIR values in the child block. The parent environment is unchanged.
+Require actual override refusal, an independent weakened-source control, full
+replay and cleanup before resolution. Password delivery and server composition
+remain separate work.
+
+Resolution verified 2026-10-24 on actual Windows: malicious inherited PATH,
+SystemRoot and WINDIR values do not change the child's native system directory,
+fixed PATH or OS location values. The parent's complete environment remains
+unchanged. Restoring inherited child PATH causes exactly one assertion failure,
+with no errors or skips; its scope is independently absent. Both complete
+initialization-process replays, the other five controls, data/connection regressions,
+local gates and independent cloud cleanup pass. Full initdb helper/shell/crypto
+environment policy remains part of the next consumer, beyond the current fixed
+version command. See the [process evidence](../plans/migration/evidence/03.3-windows-initialization-process.md).
+
 ## D288: data-directory fixture removes privileges needed by PostgreSQL bootstrap
 
 Found 2026-10-24 in the first actual protected-data Windows run. Eleven data

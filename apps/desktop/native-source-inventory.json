@@ -25,6 +25,10 @@
     "src/windows_storage.rs": "pure",
     "src/windows_storage.tests.rs": "unit-test",
     "src/windows_tcp.rs": "pure",
-    "src/windows_tcp.tests.rs": "unit-test"
+    "src/windows_tcp.tests.rs": "unit-test",
+    "src/windows_command_line.rs": "pure",
+    "src/windows_command_line.tests.rs": "unit-test",
+    "src/windows_token.rs": "pure",
+    "src/windows_token.tests.rs": "unit-test"
   }
 }

@@ -77,6 +77,11 @@ sha2 = "=0.10.9"
 [target.'cfg(unix)'.build-dependencies]
 libc = "=0.2.190"
 
+[[bin]]
+name = "essential-budget-initialization-probe"
+path = "probes/windows-initialization.rs"
+required-features = ["runtime-probe"]
+
 [dependencies]
 zeroize = { version = "=1.9.1", features = ["std"] }
 tauri = { version = "=2.12.3", features = [], optional = true }
@@ -94,7 +99,7 @@ security-framework = { version = "=3.7.0", default-features = false }
 libc = "=0.2.190"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Security_Credentials", "Win32_UI_Shell", "Win32_System_Com", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_ProcessStatus", "Win32_Networking_WinSock", "Win32_NetworkManagement_IpHelper"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Security_Credentials", "Win32_UI_Shell", "Win32_System_Com", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_ProcessStatus", "Win32_Networking_WinSock", "Win32_NetworkManagement_IpHelper", "Win32_System_JobObjects", "Win32_Globalization", "Win32_System_SystemInformation"] }
 
 [dev-dependencies]
 tauri = { version = "=2.12.3", features = ["test"] }

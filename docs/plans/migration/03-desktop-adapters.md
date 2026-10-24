@@ -78,6 +78,17 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [restricted Windows initialization-process continuation](evidence/03.3-windows-initialization-process.md)
+passes both eleven-method actual Windows replays, six weakened-source controls,
+twelve data regressions and twelve authenticated connection regressions. Native
+job ownership, restricted tokens, argument handling and exact event isolation are
+verified. Both compiler targets, local gates, fifteen-file pure Rust coverage and
+both Linux regressions pass. The controller exits zero; all retained owned scopes
+and all five cloud resource types are independently absent. D289/D290 are resolved
+with the original failed workflow preserved. Full initialization, password delivery,
+a separate standard-account case and supervisor/package acceptance remain pending.
+No product acceptance row advances.
+
 The [protected Windows data-directory continuation](evidence/03.3-windows-data-directory.md)
 passes both complete twelve-method actual Windows replays, three native refusal
 controls and reproduction of the original fixture-privilege failure. Protected

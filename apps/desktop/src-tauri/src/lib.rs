@@ -48,3 +48,8 @@ mod local_socket_wait;
 pub mod windows_data_directory;
 #[cfg(windows)]
 pub mod windows_loopback;
+
+#[cfg(windows)]
+pub mod windows_initialization_process;
+#[cfg(windows)]
+mod windows_initialization_token;

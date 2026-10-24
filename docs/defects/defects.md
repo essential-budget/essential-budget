@@ -39,7 +39,7 @@ using a build host with runtimes installed cannot close it. See the
 Production redistribution readiness remains pending. Internal preparation and
 validation continue with the approved archive; D274 corrects the unnecessary
 request to decide a new route before that work. No locked choice, source pin,
-support floor or acceptance gate has changed. Next ID: D289.
+support floor or acceptance gate has changed. Next ID: D291.
 
 ## D258: an Intel debug WebDriver call times out after successful slow bootstrap
 
