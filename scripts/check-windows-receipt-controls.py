@@ -57,5 +57,79 @@ class ReceiptControls(unittest.TestCase):
     def test_incomplete_setup_never_claims_absence(self): self.exercise(setup=False)
 
 
+class CleanupDiagnosticControls(unittest.TestCase):
+    def exercise(self, snapshot_error=False, users_error=False):
+        fallback = server.locations.resources.fallback
+        with tempfile.TemporaryDirectory(prefix="eb-cleanup-receipt-") as directory:
+            root = Path(directory)
+            log = root / ".local/database-resource-command-fallback-cleanup-failures.log"
+            log.parent.mkdir()
+            log.write_text('{"previousFailure":true}\n')
+            marker = {"purpose": "windows-fallback", "token": "synthetic", "name": "owned"}
+            error = PermissionError(13, "Synthetic denial", str(root / "owned/postgres.exe"))
+            error.winerror = 5
+            snapshot = {"processes": [], "file": {"present": True}}
+            users = {"status": "observed", "processes": [{"pid": 42}], "referenceAbsenceProven": False}
+            with patch.object(fallback, "ROOT", root), patch.object(
+                fallback, "cleanup_snapshot", return_value=snapshot,
+                side_effect=RuntimeError("Synthetic observation failure") if snapshot_error else None,
+            ), patch.object(
+                fallback, "file_users_snapshot", return_value=users,
+                side_effect=TimeoutError("Synthetic observation deadline") if users_error else None,
+            ):
+                fallback.preserve_cleanup_failure(root / "owned", marker, error)
+            previous, current = map(json.loads, log.read_text().splitlines())
+            self.assertEqual(previous, {"previousFailure": True})
+            self.assertEqual(current["marker"], marker)
+            self.assertEqual((current["winerror"], current["errorType"]), (5, "PermissionError"))
+            if snapshot_error:
+                self.assertEqual(current["diagnosticErrorType"], "RuntimeError")
+            else:
+                self.assertEqual(current["snapshot"], snapshot)
+            if users_error:
+                self.assertEqual(current["fileUsersErrorType"], "TimeoutError")
+            else:
+                self.assertEqual(current["fileUsers"], users)
+
+    def test_resource_users_survive_failed_process_snapshot(self): self.exercise(snapshot_error=True)
+    def test_user_query_timeout_preserves_original_error_and_snapshot(self): self.exercise(users_error=True)
+    def test_both_diagnostic_failures_preserve_original_error(self): self.exercise(True, True)
+
+
+    def test_unverified_mapping_failure_never_retries_scope_removal(self):
+        from contextlib import contextmanager
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        fallback = server.locations.resources.fallback
+        fixture = fallback.WindowsFallbackTests()
+        with tempfile.TemporaryDirectory(prefix="eb-mapping-guard-") as directory:
+            root = Path(directory)
+
+            class ScopePath(type(root)):
+                def stat(self, *args, **kwargs):
+                    observed = super().stat(*args, **kwargs)
+                    if self.name == "owned":
+                        return SimpleNamespace(st_dev=observed.st_dev, st_ino=observed.st_ino, st_file_attributes=0)
+                    return observed
+
+            owned = ScopePath(root / "owned"); owned.mkdir()
+            (owned / "fallback-fixture.json").write_text('{"purpose":"synthetic-early-failure"}')
+
+            @contextmanager
+            def scope():
+                yield owned
+
+            kernel = Mock()
+            kernel.CreateFileW.return_value = fallback.ctypes.c_void_p(-1).value
+            with patch.object(fallback, "ROOT", root), patch.object(fixture, "scope", scope), patch.object(
+                fallback.ctypes, "WinDLL", return_value=kernel, create=True,
+            ), patch.object(fixture, "assert_private"), patch.object(fallback.shutil, "rmtree") as removal:
+                with self.assertRaises(AssertionError) as rejected:
+                    fixture.test_mapped_image_denial_keeps_fresh_diagnostics_until_exact_release()
+                self.assertEqual(removal.call_count, 0, "Unverified failure must not retry scope removal")
+                self.assertIn("Unverified mapping denial", str(rejected.exception))
+            self.assertTrue(owned.exists())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

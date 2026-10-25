@@ -53,6 +53,18 @@ entry is byte-identical to the deliberate mapping control. These new passing
 results do not convert the 2026-10-24 failure into a pass or resolve its cause.
 See the [recovery evidence](../plans/migration/evidence/03.3-windows-adoption-recovery.md).
 
+Further investigation, 2026-10-25: file-user observations now supplement the
+image-path process query. Both original and corrected diagnostic replays identify
+the known ordinary-file and mapped-image holder, including under an ordinary
+account. Incomplete API results remain unavailable and even an empty successful
+list never proves reference absence. The historical crash method passes ten
+repetitions and the instrumented method passes two: all 24 exact child exits and
+original/fallback scope absence checks pass. The crash study adds no cleanup
+failure to the deliberate control's raw log. This does not reproduce the original
+failure or identify its cause. D341 separately corrects the new mapping control's
+unexpected-failure cleanup path. Full adoption remains pending. See
+[the new evidence](../plans/migration/evidence/03.3-windows-deletion-observation.md).
+
 ## D286: pinned Windows initialization refuses long executable and data paths
 
 Found 2026-10-24 during preparation for Windows supervisor composition. The

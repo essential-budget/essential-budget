@@ -13,6 +13,7 @@ import secrets
 import shutil
 import subprocess
 import struct
+import sys
 import time
 import unittest
 
@@ -63,12 +64,95 @@ def preserve_cleanup_failure(owned, marker, error):
         receipt["snapshot"] = cleanup_snapshot(owned, error.filename)
     except Exception as diagnostic:
         receipt["diagnosticErrorType"] = type(diagnostic).__name__
+    # Query the failed resource itself, including users whose executable lives
+    # elsewhere. Keep this separate so API failure cannot erase the ACL snapshot.
+    try:
+        receipt["fileUsers"] = file_users_snapshot(owned, error.filename)
+    except Exception as diagnostic:
+        receipt["fileUsersErrorType"] = type(diagnostic).__name__
     destination = ROOT / ".local/database-resource-command-fallback-cleanup-failures.log"
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("a", encoding="utf-8") as output:
         output.write(json.dumps(receipt) + "\n")
         output.flush()
         os.fsync(output.fileno())
+
+
+def file_users_snapshot(owned, failed):
+    """Bounded observation only; an empty result is not proof of no references."""
+    if failed is None:
+        raise ValueError("Cleanup failure has no file path")
+    return json.loads(storage.powershell(r"""
+$ErrorActionPreference='Stop';$v=[Console]::In.ReadToEnd()|ConvertFrom-Json
+$root=[IO.Path]::GetFullPath($v.root).TrimEnd('\')+'\'
+$path=[IO.Path]::GetFullPath($v.failed)
+if(-not $path.StartsWith($root,[StringComparison]::OrdinalIgnoreCase)){throw 'Failure path is outside owned scope'}
+$item=Get-Item -LiteralPath $path -Force
+if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Failure path is not an ordinary file'}
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class FixtureFileUsers {
+    [StructLayout(LayoutKind.Sequential)]
+    public struct UniqueProcess {
+        public uint Id;
+        public System.Runtime.InteropServices.ComTypes.FILETIME Started;
+    }
+    [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
+    public struct ProcessInfo {
+        public UniqueProcess Process;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst=256)] public string AppName;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst=64)] public string ServiceName;
+        public uint AppType;
+        public uint Status;
+        public uint Session;
+        [MarshalAs(UnmanagedType.Bool)] public bool Restartable;
+    }
+    [DllImport("rstrtmgr.dll", CharSet=CharSet.Unicode)]
+    public static extern uint RmStartSession(out uint session, uint flags, StringBuilder key);
+    [DllImport("rstrtmgr.dll", CharSet=CharSet.Unicode)]
+    public static extern uint RmRegisterResources(uint session, uint count, string[] files,
+        uint applications, IntPtr processes, uint services, IntPtr names);
+    [DllImport("rstrtmgr.dll")]
+    public static extern uint RmGetList(uint session, out uint needed, ref uint count,
+        [In, Out] ProcessInfo[] processes, out uint reasons);
+    [DllImport("rstrtmgr.dll")]
+    public static extern uint RmEndSession(uint session);
+}
+'@
+[uint32]$session=0
+$result=@{status='unavailable';stage='start';error=0;processes=@();referenceAbsenceProven=$false}
+$result.error=[FixtureFileUsers]::RmStartSession([ref]$session,0,[Text.StringBuilder]::new(33))
+if($result.error -eq 0){
+    try {
+        $result.stage='register'
+        $result.error=[FixtureFileUsers]::RmRegisterResources($session,1,[string[]]@($path),0,[IntPtr]::Zero,0,[IntPtr]::Zero)
+        if($result.error -eq 0){
+            # One fixed-capacity read. ERROR_MORE_DATA remains unavailable;
+            # never retry deletion or infer absence from an incomplete list.
+            $result.stage='list'
+            [uint32]$needed=0;[uint32]$count=128;[uint32]$reasons=0
+            $items=[FixtureFileUsers+ProcessInfo[]]::new(128)
+            $result.error=[FixtureFileUsers]::RmGetList($session,[ref]$needed,[ref]$count,$items,[ref]$reasons)
+            $result.needed=$needed;$result.rebootReasons=$reasons
+            if($result.error -eq 0 -and $count -le 128){
+                $result.status='observed'
+                $result.processes=@(for($i=0;$i -lt $count;$i++){
+                    $p=$items[$i]
+                    # PID plus creation time is an observation, never authority
+                    # to signal. Omit names, paths, accounts and command lines.
+                    @{pid=$p.Process.Id;startedLow=$p.Process.Started.dwLowDateTime;startedHigh=$p.Process.Started.dwHighDateTime;applicationType=$p.AppType;status=$p.Status;session=$p.Session;restartable=$p.Restartable}
+                })
+            }
+        }
+    } finally {
+        $result.endSessionError=[FixtureFileUsers]::RmEndSession($session)
+        if($result.endSessionError -ne 0){$result.status='unavailable'}
+    }
+}
+$result|ConvertTo-Json -Depth 5 -Compress
+""", {"root": str(owned), "failed": str(failed)}))
 
 
 @contextmanager
@@ -303,6 +387,84 @@ $bad=@($rules|Where-Object {$_.AccessControlType -ne 'Allow' -or $_.IdentityRefe
                 self.assertEqual((process.returncode, output, error), (0, b"", b""))
             self.assertEqual(list(target.iterdir()), [])
             self.observations.append({"changedParentRefused": True, "targetUntouched": True, "pinnedChildPreventsReparse": True})
+
+    def test_file_users_observe_an_open_file_outside_the_image_path_query(self):
+        with self.scope() as owned:
+            path = owned / "synthetic-open-file"
+            path.write_bytes(b"synthetic diagnostic fixture")
+            with path.open("rb"):
+                observed = file_users_snapshot(owned, path)
+                self.assertEqual((observed["status"], observed["error"], observed["endSessionError"]), ("observed", 0, 0))
+                self.assertIn(os.getpid(), [p["pid"] for p in observed["processes"]])
+                self.assertFalse(observed["referenceAbsenceProven"])
+                self.assertEqual(cleanup_snapshot(owned)["processes"], [])
+            released = file_users_snapshot(owned, path)
+            self.assertEqual(released["status"], "observed")
+            self.assertNotIn(os.getpid(), [p["pid"] for p in released["processes"]])
+            self.observations.append({"fileUsers": observed, "releasedFileUsers": released})
+
+    def test_mapped_image_denial_keeps_fresh_diagnostics_until_exact_release(self):
+        api = ctypes.WinDLL("kernel32", use_last_error=True)
+        for name, arguments, result in [
+            ("CreateFileW", [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE], wintypes.HANDLE),
+            ("CreateFileMappingW", [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.DWORD, wintypes.LPCWSTR], wintypes.HANDLE),
+            ("MapViewOfFile", [wintypes.HANDLE, wintypes.DWORD, wintypes.DWORD, wintypes.DWORD, ctypes.c_size_t], ctypes.c_void_p),
+            ("UnmapViewOfFile", [ctypes.c_void_p], wintypes.BOOL),
+            ("CloseHandle", [wintypes.HANDLE], wintypes.BOOL),
+        ]:
+            function = getattr(api, name); function.argtypes = arguments; function.restype = result
+        log = ROOT / ".local/database-resource-command-fallback-cleanup-failures.log"
+        previous = log.read_bytes() if log.exists() else b""
+        owned = identity = marker = mapping = view = None
+        verified_denial = False
+        try:
+            with self.assertRaises(PermissionError) as denied:
+                with self.scope() as owned:
+                    identity = (owned.stat().st_dev, owned.stat().st_ino)
+                    marker = json.loads((owned / "fallback-fixture.json").read_text())
+                    path = owned / "mapped-image.exe"
+                    shutil.copyfile(sys.executable, path)
+                    file = api.CreateFileW(str(path), 0x80000000, 7, None, 3, 0, None)
+                    self.assertNotEqual(file, ctypes.c_void_p(-1).value)
+                    try:
+                        mapping = api.CreateFileMappingW(file, None, 0x1000000 | 2, 0, 0, None)
+                        self.assertTrue(mapping)
+                        view = api.MapViewOfFile(mapping, 4, 0, 0, 0)
+                        self.assertTrue(view)
+                    finally:
+                        self.assertTrue(api.CloseHandle(file))
+                    # SEC_IMAGE, read-only view; never execute the copied image.
+            self.assertEqual(denied.exception.winerror, 5)
+            current = log.read_bytes()
+            self.assertTrue(current.startswith(previous))
+            lines = current[len(previous):].splitlines(); self.assertEqual(len(lines), 1)
+            observed = json.loads(lines[0])
+            self.assertEqual(observed["marker"], marker)
+            self.assertTrue(observed["markerVerifiedBeforeRemoval"] and observed["privateNonreparseScopeVerified"])
+            self.assertEqual(observed["winerror"], 5)
+            self.assertEqual(observed["snapshot"]["processes"], [])
+            self.assertTrue(observed["snapshot"]["file"]["present"])
+            self.assertEqual(observed["snapshot"]["file"]["attributes"] & 1, 0)
+            self.assertEqual(observed["fileUsers"]["status"], "observed")
+            self.assertFalse(observed["fileUsers"]["referenceAbsenceProven"])
+            self.observations.append({"deliberateMappedImageDenial": True, "failure": observed})
+            verified_denial = True
+        finally:
+            try:
+                if view: self.assertTrue(api.UnmapViewOfFile(view))
+            finally:
+                if mapping: self.assertTrue(api.CloseHandle(mapping))
+            if owned is not None and owned.exists():
+                self.assertTrue(verified_denial, "Unverified mapping denial; scope retained without another removal")
+                self.assertEqual(identity, (owned.stat().st_dev, owned.stat().st_ino))
+                self.assertEqual(owned.stat(follow_symlinks=False).st_file_attributes & 0x400, 0)
+                if (owned / "fallback-fixture.json").exists():
+                    self.assertEqual(json.loads((owned / "fallback-fixture.json").read_text()), marker)
+                self.assert_private(owned)
+                # Only this deliberately injected view was released. This is
+                # not a retry policy for unexplained fixture deletion failures.
+                shutil.rmtree(owned)
+                self.assertFalse(owned.exists())
 
     @classmethod
     def verify_cleanup(cls):

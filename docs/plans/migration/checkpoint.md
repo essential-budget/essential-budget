@@ -4,7 +4,67 @@ Updated 2026-10-25 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Verified Windows path correction; deletion failure remains open
+## Verified deletion diagnostics; D338 remains unexplained
+
+Continuation from `3a38171` remains on `feature/windows-database-resources`.
+See the [deletion observations](evidence/03.3-windows-deletion-observation.md).
+File-user diagnostics now identify known open-file and mapped-image references
+that the image-path process query misses. API failure or incomplete results stay
+unavailable, and no successful empty list proves reference absence. No production
+ownership, mutation or shutdown behavior changes.
+
+D338 does not recur in ten exact historical-method repetitions and two
+instrumented repetitions: all twelve methods pass in 711.421 seconds, with 24
+exact child exits and all 24 original/fallback scopes absent. This neither
+identifies the original cause nor converts the historical failed replay into a
+pass. D338 and complete adoption acceptance remain pending.
+
+D341 is resolved. The new mapping test initially permitted a second removal
+before verifying its injected denial; a portable control detects exactly one
+unwanted call. The corrected guard requires verified deliberate failure evidence
+and preserves unexpected failures without another removal. The original finding
+and failing control remain preserved. Next unused defect ID: D342.
+
+Both initial and corrected native diagnostic sequences pass ten fallback methods,
+two ordinary-account methods, three resource-list boundary controls, five atomic
+publication controls and six independent native absence checks. The corrected
+portable suite has ten passing controls. All account, profile, workspace, desktop,
+foreign and fallback scopes are absent. Exactly four deliberate mapping failures
+are matched across both source versions/account contexts; no unexpected cleanup
+failure is present. Local formatting, source and unused-code checks pass.
+All 52 Rust coverage inputs are unchanged: prior per-file four-metric coverage is
+retained, not newly measured. Fresh Windows setup also passes all 97 policy cases.
+
+The finished session is under `.local/windows-deletion-observation-20261025/`.
+Read `location-session-run-pointer.json` and its exact referenced ledger before
+ownership inspection. All five prior sessions were independently absent before
+launch. The original 649-input map is retained separately from the guarded two-
+file correction. The corrected repository map has SHA-256
+`daefeb5b66b326f1a6e46abf69b6a7373a6c8bd8a54d667c163c4d4c5851785f`.
+Eight native attempts have successful separate collection. Attempt 9 publishes
+reviewed typed completion; the controller exits zero after 34.929 minutes.
+Independent queries confirm VM, disk, firewall, subnet and network absence, and
+`result-review.json` passes complete post-cleanup review. No host remains. Never
+extend, revive or reuse this or any preceding finished session.
+
+Next, investigate D338 if the original scenario recurs, retaining the failed
+resource's users with PID/creation time alongside ownership, ACL and job/process
+observations before teardown. Do not infer historical causality from injected
+mappings, introduce blind retries, relax absence checks or force-stop an adopted
+server. A further native session requires a fresh source map, ownership preflight,
+bounded execution and independent cleanup. Private evidence is intentionally
+absent from fresh clones; committed probes retain the new diagnostic controls.
+
+The unique metadata-writer prototype remains unintegrated and its checks remain
+separate from production/native evidence. Complete the adoption prerequisites
+before integrating it, preserving exclusive metadata mutation and selected
+installation/fallback-resource lifetimes. Windows supervisor composition,
+stale-record recovery, packaged lifecycle and phases 03.4/03.5 follow. D286/D272,
+frontend `0.0.66` and recovery-required financial entry until phase 05 remain
+unchanged. Verified neutral local commits remain authorized; pushes and public
+publication remain developer-controlled.
+
+## Previous verified Windows path correction; deletion failure remains open
 
 The developer requested continuation after checkpoint `c4ad2c7`; the earlier
 pause is superseded. Work remains on `feature/windows-database-resources`.

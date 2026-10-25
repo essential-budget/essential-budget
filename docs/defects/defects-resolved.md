@@ -1,5 +1,32 @@
 # Resolved defects
 
+## D341: mapping diagnostic control can retry removal before verifying its injected denial
+
+Found 2026-10-25 during review of the uncommitted D338 diagnostic continuation.
+The new mapping control releases any acquired view and mapping in `finally`,
+then removes an existing positively owned scope. That second removal is not
+conditional on establishing the deliberate Windows error 5 and its fresh failure
+receipt. An earlier setup or observation failure could therefore enter cleanup
+without proving that the injected mapping was the observed obstacle.
+
+This is a test-control source finding, not a new occurrence or explanation of
+D338. The initial actual mapping case passes its expected-denial assertions;
+that success does not cover this failure branch. Require the verified deliberate
+denial before the control's second removal, preserve unexpected failures and add
+a portable early-failure refusal control. Keep the active native source map
+frozen, then verify the correction against a separately recorded source map.
+
+Resolved 2026-10-25. A portable early-setup failure control detects exactly one
+unwanted second removal call in the original fixture. The corrected fixture
+requires its verified deliberate denial before another removal; it still releases
+only handles it actually acquired. The same control then passes without a second
+removal. All ten portable receipt/diagnostic controls pass in the main checkout
+and on Windows. The corrected ten-method fallback replay, both ordinary-account
+diagnostic methods and independent native absence audit pass. The first source
+map and its actual results are preserved separately from the guarded two-file
+correction. This fixes the new test control only; D338 remains unexplained. See
+[deletion observations](../plans/migration/evidence/03.3-windows-deletion-observation.md).
+
 ## D336: observed directory lookup does not inspect every ancestor
 
 Found in the authenticated-adoption source review on 2026-10-24.

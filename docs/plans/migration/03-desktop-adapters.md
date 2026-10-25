@@ -80,6 +80,14 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [Windows deletion observation continuation](evidence/03.3-windows-deletion-observation.md)
+adds bounded file-user diagnostics and verifies known open-file and image-mapping
+holders in both account contexts. All 24 crash exits pass without reproducing
+D338. Corrected ten-method fallback and two-method ordinary-account replays,
+ten portable receipt controls and independent native absence checks pass. D341's
+mapping-control cleanup guard is corrected with the original failing control
+preserved. D338 and complete adoption remain pending; no product row advances.
+
 The [Windows adoption recovery continuation](evidence/03.3-windows-adoption-recovery.md)
 resolves D336 with checked ancestor descent, native junction refusals and a
 weakened-walk control. Complete ordinary-account and final replays each pass
