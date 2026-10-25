@@ -395,6 +395,41 @@ impl CurrentUser {
         // SAFETY: a successful native call returned one new noninheritable handle.
         Ok(unsafe { File::from_raw_handle(handle) })
     }
+
+    fn open_directory_chain(
+        &self,
+        entries: &[(String, WindowsStorageEntry)],
+        create: bool,
+    ) -> Result<Vec<File>, &'static str> {
+        let drive: Vec<u16> = entries
+            .first()
+            .ok_or(INVALID)?
+            .0
+            .encode_utf16()
+            .chain(Some(0))
+            .collect();
+        // SAFETY: a validated absolute drive root, never a caller-selected device.
+        if unsafe { GetDriveTypeW(drive.as_ptr()) } != 3
+        /* DRIVE_FIXED */
+        {
+            return Err(INVALID);
+        }
+        let mut chain = Vec::new();
+        for (path, entry) in entries {
+            let file = if let Some(parent) = chain.last() {
+                self.open_child_directory(
+                    parent,
+                    Path::new(path).file_name().ok_or(INVALID)?,
+                    create && *entry == WindowsStorageEntry::Directory,
+                )?
+            } else {
+                self.open(path, false, false)?
+            };
+            self.check(&file, *entry)?;
+            chain.push(file);
+        }
+        Ok(chain)
+    }
 }
 
 /// A disposable native fixture exposes the exact production relative-open
@@ -436,11 +471,34 @@ pub struct LocalStorageLock {
     directory: PathBuf,
     _chain: Vec<File>,
     lock: File,
+    common_data: Option<PathBuf>,
 }
 
 impl LocalStorageLock {
     pub fn directory(&self) -> &Path {
         &self.directory
+    }
+
+    /// Observe an untrusted spelling without creating anything or acquiring a
+    /// second lock. Every ancestor remains pinned until the caller compares the
+    /// final physical directory. The fallback exception retains the OS anchor
+    /// supplied at this lease's original acquisition.
+    pub(crate) fn observed_directory(&self, path: &str) -> Result<Vec<File>, &'static str> {
+        let entries = if let Some(common) = &self.common_data {
+            essential_budget_native::windows_fallback_storage_paths(
+                path,
+                common.to_str().ok_or(INVALID)?,
+            )?
+        } else {
+            let paths = windows_storage_paths(path)?;
+            let count = paths.len();
+            paths
+                .into_iter()
+                .enumerate()
+                .map(|(index, path)| Ok((path, windows_storage_entry(index, count, true)?)))
+                .collect::<Result<Vec<_>, &'static str>>()?
+        };
+        CurrentUser::load()?.open_directory_chain(&entries, false)
     }
 
     /// Resource generations live beside the database. Retain the checked chain
@@ -587,28 +645,7 @@ impl LocalStorageLock {
                 .collect::<Result<Vec<_>, &'static str>>()?
         };
         let user = CurrentUser::load()?;
-        let drive: Vec<u16> = entries[0].0.encode_utf16().chain(Some(0)).collect();
-        // SAFETY: drive is a NUL-terminated absolute root. Remote/removable
-        // storage is not accepted as the application's live database directory.
-        if unsafe { GetDriveTypeW(drive.as_ptr()) } != 3
-        /* DRIVE_FIXED */
-        {
-            return Err(INVALID);
-        }
-        let mut chain = Vec::new();
-        for (path, entry) in &entries {
-            let file = if let Some(parent) = chain.last() {
-                user.open_child_directory(
-                    parent,
-                    Path::new(path).file_name().ok_or(INVALID)?,
-                    create && *entry == WindowsStorageEntry::Directory,
-                )?
-            } else {
-                user.open(path, false, false)?
-            };
-            user.check(&file, *entry)?;
-            chain.push(file);
-        }
+        let chain = user.open_directory_chain(&entries, create)?;
         let directory = &entries.last().ok_or(INVALID)?.0;
         let lock = user.open(&format!("{directory}\\supervisor.lock"), true, create)?;
         user.check(&lock, WindowsStorageEntry::Lock)?;
@@ -622,6 +659,7 @@ impl LocalStorageLock {
             directory: PathBuf::from(directory),
             _chain: chain,
             lock,
+            common_data: common_data.map(Path::to_path_buf),
         })
     }
 

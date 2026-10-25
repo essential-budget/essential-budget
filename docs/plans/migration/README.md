@@ -18,6 +18,17 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [Windows adoption recovery continuation](evidence/03.3-windows-adoption-recovery.md)
+resolves D336 with checked ancestor descent, native junction refusals and a
+weakened-walk control. Complete ordinary-account and final replays each pass
+fifteen methods; all 47 adjacent regressions, six receipt controls and native
+absence checks pass. Compiler, native/static and thirteen lifetime controls pass.
+D339/D340 retain their original findings and verified corrections. D338 remains
+open: the diagnostic image-mapping control proves fresh failure collection, not
+the earlier failure's cause. The previous failed replay remains failed. The bounded
+controller exits zero, and independent queries confirm all five cloud resource
+types absent. No complete adoption or product acceptance advances.
+
 The [authenticated Windows adoption increment](evidence/03.3-windows-authenticated-adoption.md)
 passes fourteen initial and ordinary-account methods, all 33 regressions and four
 fault controls with seven reviewed expected failures. Local gates, thirteen
@@ -25,10 +36,11 @@ lifetime controls and both Linux regressions pass. The final replay has thirteen
 passing methods and one teardown error (D338); native fallback-scope absence fails.
 All receipts are collected. The controller ends without workload success, and
 VM/disk/firewall/subnet/network absence is independently confirmed. D335/D337 are
-resolved; D336 and D338 remain open. At the developer's subsequent request,
-implementation, fixtures and handoff documentation are retained together in a local
-checkpoint commit. Work remains incomplete and paused; no product acceptance
-advances. Resume from the current checkpoint rather than older continuation notes.
+resolved at that checkpoint, with D336 and D338 then open. At the developer's
+subsequent request, implementation, fixtures and handoff documentation were
+retained together in a local checkpoint commit. That historical pause is
+superseded by the recovery continuation above; complete product acceptance
+remains pending. Resume from the current checkpoint.
 
 The [signed signal guard](evidence/03.3-windows-signal-identifiers.md) follows
 created-server commit `a8fef87`. Exact numeric boundaries, 97 policy cases,

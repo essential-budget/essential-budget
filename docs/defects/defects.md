@@ -30,25 +30,28 @@ The controller subsequently exits -2 after guarded cleanup; independent VM,
 disk, firewall, subnet and network absence is confirmed. A follow-up read-only
 scope query fails after cleanup starts, so no additional live snapshot is claimed.
 
-## D336: observed directory lookup does not inspect every ancestor
-
-Found in the authenticated-adoption source review on 2026-10-24.
-`WindowsDataDirectory::verify_observed_path` validates the local-drive spelling,
-opens the complete observed path and checks the final directory and physical
-identity. Unlike installation acquisition, that lookup does not inspect and pin
-each observed ancestor before descending. The final no-reparse flag does not
-establish that intermediate components were ordinary directories, and a lexical
-drive name alone does not establish a fixed local drive.
-
-This is a source-review candidate; the current native suite covers path spellings
-and different directories but does not establish junction-ancestor refusal.
-Retain the active frozen-source receipts. Add native alias/ancestor refusal
-coverage, use checked relative descent and fixed-drive admission for observations,
-and preserve the physical identity comparison before closing this finding.
-No complete adoption or phase acceptance is granted by the current path cases.
-The [native object-attributes contract](https://learn.microsoft.com/en-us/windows/win32/api/ntdef/ns-ntdef-_object_attributes)
-specifies relative roots and refusal of reparsing during name resolution; the
-existing installation walk already applies that boundary.
+Investigation continuation, 2026-10-25: the original-timing and instrumented
+focused replay passes eight exact child exits with ten absent fixture scopes.
+A separate observation-only job study passes four more resumed crashes,
+alternating immediate startup and authenticated readiness. Every observer job
+is already empty after the exact child exit; all four scopes are absent. No
+observer termination policy is installed. Fresh failure receipts and scoped
+ownership/permission/process diagnostics are implemented. These passing cases
+do not reproduce or explain the original deletion failure, so D338 remains open.
+The ordinary-account replay passes all fifteen methods and verifies fixture,
+account/profile/workspace/desktop absence. A separate deliberate image-mapping
+control produces Windows error 5 without starting a server: the ordinary file
+handle is already closed and the scoped process query is empty. Fresh failure
+diagnostics record the verified marker and non-readonly file permissions;
+releasing the exact injected mapping permits owned cleanup. This verifies the
+diagnostic path and shows that an empty process query cannot exclude mapped
+image references. It does not identify the original reference or prove original
+causality. No generic teardown retry or broader termination is introduced.
+The final fifteen-method replay also passes, with twenty-two original/fallback
+scopes absent and a clean independent native audit. Its only cleanup-failure
+entry is byte-identical to the deliberate mapping control. These new passing
+results do not convert the 2026-10-24 failure into a pass or resolve its cause.
+See the [recovery evidence](../plans/migration/evidence/03.3-windows-adoption-recovery.md).
 
 ## D286: pinned Windows initialization refuses long executable and data paths
 

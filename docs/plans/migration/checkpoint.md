@@ -1,10 +1,89 @@
 # Migration session checkpoint
 
-Updated 2026-10-24 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-25 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Paused at the Windows adoption verification and cleanup checkpoint
+## Verified Windows path correction; deletion failure remains open
+
+The developer requested continuation after checkpoint `c4ad2c7`; the earlier
+pause is superseded. Work remains on `feature/windows-database-resources`.
+See the [recovery evidence](evidence/03.3-windows-adoption-recovery.md).
+
+D336 is resolved: observed paths share the fixed-drive, checked relative walk
+and retain every ancestor through physical identity comparison. Native cases
+refuse ancestor/leaf junctions reaching the same data for both locations; the
+weakened-walk control fails at the exact acceptance assertions. D339's source
+classification and D340's empty-junction fixture corrections are also verified,
+with their original findings retained. D338's original cause remains unresolved.
+Next unused defect ID: D341. Complete adoption and phase acceptance stay pending.
+
+Both Windows compiler targets, production analysis, all five native tasks,
+thirteen lifetime controls and the corrected 21-task static graph pass. The
+static run has 477 cases and 67 pure TypeScript files at per-file four-metric
+100%. All 52 native coverage inputs match the preceding measured receipt:
+97 policy cases and 22 pure Rust files retain four-metric 100%. This is retained
+coverage, not a new native coverage run. The initial D339 static failure remains
+preserved. No UI changed; frontend `0.0.66` remains unchanged.
+
+The new bounded session is under `.local/windows-adoption-recovery-20261025/`.
+Read `location-session-run-pointer.json` and its exact referenced ledger before
+ownership inspection. Four previous sessions were independently absent before
+launch. The original archive and two guarded fixture/inventory corrections are
+separately retained. The corrected map has 649 inputs, SHA-256
+`1877edc81c76f75a8dee6db8086fc658f12426517dd4d6a8fff1f05108ccb359`.
+
+Attempt 2 passes five focused methods: eight exact exits and four junction/
+adoption refusals, with ten original/fallback scopes absent. Attempt 3 passes
+five weakened controls with nine exact expected failures and restored source.
+Attempt 4 passes all fifteen ordinary-account methods, with twenty-two original/
+fallback scopes and the account, profile, workspace, desktop and foreign scope
+absent. Attempt 5 passes 47 adjacent regressions plus six receipt controls using
+a separate fresh build directory. Attempt 6 passes all fifteen final methods in
+988.520 seconds; all twenty-two original/fallback scopes are absent. Attempt 7
+passes five atomic-publication controls and all six independent native absence
+checks. Each test attempt has separate successful collection and restored source.
+The complete precleanup review passes; attempt 8 publishes typed completion.
+The controller verifies completion and exits zero after 66.691 minutes.
+Independent queries confirm VM, disk, firewall, subnet and network absence;
+`location-result-review.json` passes the complete post-cleanup review. No host
+remains. This session is finished: never extend, revive or reuse it.
+
+D338 did not recur in the original-timing, instrumented, ordinary-account or
+final replays. Four separate observation-only job cases show no active job
+processes after the exact child exit. A deliberate read-only image mapping causes
+Windows error 5 without starting a server, even after the ordinary file handle
+closes and with an empty image-path process query. The new diagnostic log records
+the verified marker, file attributes and ACL categories. Releasing that exact
+injected mapping permits owned cleanup. Its one raw failure log matches final
+collection byte for byte; no unexpected cleanup failure appears. This validates
+the diagnostics and a possible mechanism without proving historical causality.
+The original 2026-10-24 failure and stale receipt remain failed evidence.
+
+Next, investigate D338 with the preserved exact marker, file attributes and
+permissions, job/process observations and fresh failure receipts. On a new
+reproduction, collect read-only information about users of the failed executable
+before teardown; an empty image-path query cannot exclude mapped references.
+Do not introduce blind deletion retries, relax absence checks or force-stop an
+adopted server. A fresh bounded session must have its own source map and cleanup
+preflight; never revive a finished session. Private receipts are absent from
+fresh clones by design; reconstruct evidence using committed probes if needed.
+
+After the adoption corrections, integrate the previously inspected unique
+metadata-writer capability without weakening the exclusive public mutation API.
+The private prototype remains unintegrated; its eight compiler controls and
+eight metadata tests are not production or native Windows evidence. Preserve
+the selected installation and fallback-resource lifetimes, then compose the
+Windows supervisor, stale-record recovery and packaged lifecycle. Continue 03.4
+and 03.5 afterward. D286/D272 and recovery-required financial entry until phase
+05 remain unchanged. Local verified commits are authorized; pushes, public
+hosting and publication remain developer-controlled.
+
+## Historical paused checkpoint from 2026-10-24
+
+The following records the earlier failed replay and pause. Its resumption
+restrictions and defect status are historical; the current checkpoint above
+controls ongoing work.
 
 The developer requested a pause, then explicitly requested a future-session
 handoff and a local commit of all remaining changes. This checkpoint therefore

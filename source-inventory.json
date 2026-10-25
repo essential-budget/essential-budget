@@ -2106,5 +2106,9 @@
   "scripts/check-windows-adoption.py": {
     "kind": "test",
     "reason": "Opt-in actual Windows creation, early crash cancellation, persistent crash survival, authentication, resource lifetimes and shutdown checks."
+  },
+  "scripts/check-windows-receipt-controls.py": {
+    "kind": "test",
+    "reason": "Portable fault controls verify opt-in native receipt failure and cleanup reporting."
   }
 }

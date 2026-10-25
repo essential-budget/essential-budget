@@ -66,12 +66,11 @@ impl<'a> WindowsDataDirectory<'a> {
     /// Untrusted observations never choose or replace the owned data location.
     pub fn verify_observed_path(&self, observed: &str) -> Result<(), &'static str> {
         let normalized = observed.replace('/', "\\");
-        essential_budget_native::windows_storage::windows_storage_paths(&normalized)?;
         let user = CurrentUser::load()?;
         user.check(&self.directory, WindowsStorageEntry::Directory)?;
-        let observed = user.open(&normalized, false, false)?;
-        user.check(&observed, WindowsStorageEntry::Directory)?;
-        if file_identity(&observed)? != file_identity(&self.directory)? {
+        let chain = self._lease.observed_directory(&normalized)?;
+        let observed = chain.last().ok_or(INVALID)?;
+        if file_identity(observed)? != file_identity(&self.directory)? {
             return Err(INVALID);
         }
         Ok(())

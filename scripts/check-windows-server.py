@@ -20,6 +20,42 @@ processes = locations.resources.password.processes
 storage = locations.storage
 
 
+def run_with_receipt(case, destination, suite=None):
+    """Replace stale success before execution; preserve cleanup failure as failure."""
+    receipt = {"run": secrets.token_hex(16), "startedAt": time.time(), "status": "running"}
+    destination.parent.mkdir(parents=True, exist_ok=True)
+
+    def publish():
+        temporary = destination.with_suffix(".pending")
+        with temporary.open("w", encoding="utf-8") as output:
+            output.write(json.dumps(receipt) + "\n")
+            output.flush()
+            os.fsync(output.fileno())
+        temporary.replace(destination)
+
+    publish()
+    result = None
+    try:
+        result = unittest.TextTestRunner(verbosity=2).run(
+            suite if suite is not None else unittest.defaultTestLoader.loadTestsFromTestCase(case))
+        receipt["tests"] = {"run": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
+                            "skipped": len(result.skipped)}
+        if not hasattr(locations.WindowsLocationTests, "original_scopes"):
+            raise AssertionError("Fixture setup did not establish owned scopes")
+        receipt.update(locations.WindowsLocationTests.verify_cleanup())
+        receipt["status"] = "passed" if result.wasSuccessful() and not result.skipped else "failed"
+    except BaseException as error:
+        receipt["status"] = "failed"
+        receipt["receiptErrorType"] = type(error).__name__
+        raise
+    finally:
+        for key in ["observations", "record_owners", "admissions", "refusals", "paths"]:
+            receipt[key] = getattr(case, key, [])
+        receipt["finishedAt"] = time.time()
+        publish()
+    return 0 if receipt["status"] == "passed" else 1
+
+
 class WindowsServerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -166,12 +202,14 @@ class WindowsServerTests(unittest.TestCase):
                 with self.launch(original, fallback, secrets.token_hex(32).encode(), phase) as (child, initialized, _):
                     checkpoint = self.command(child, b"s"); self.assertEqual(checkpoint["checkpoint"], phase)
                     with processes.held_process(checkpoint["pid"]) as handle:
+                        before = locations.resources.fallback.cleanup_snapshot(fallback)
                         output, error = child.communicate(b"x", timeout=10)
                         self.assertEqual((child.returncode, output, error), (91, b"", b""))
                         self.assertEqual(processes.kernel_api().WaitForSingleObject(handle, 5000), 0)
                     # Cancellation can leave a partial startup record. It is
                     # preserved with this disposable data, never called clean.
-                    self.observations.append({"phase": phase, "guardedChildExited": True})
+                    self.observations.append({"phase": phase, "guardedChildExited": True,
+                                              "beforeCrash": before})
 
     def test_crash_after_persistence_preserves_the_authentic_server(self):
         with self.scope() as (original, fallback, _):
@@ -233,12 +271,4 @@ if __name__ == "__main__":
     parser.add_argument("--resources", type=Path, default=os.environ.get("EB_DATABASE_RESOURCE_PATH"))
     parser.add_argument("--manifest-sha256", default=os.environ.get("EB_DATABASE_MANIFEST_SHA256"))
     OPTIONS = parser.parse_args()
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(WindowsServerTests)
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
-    receipt = locations.WindowsLocationTests.verify_cleanup() if hasattr(locations.WindowsLocationTests, "original_scopes") else {"setupIncomplete": True}
-    receipt["processes"] = WindowsServerTests.observations if hasattr(WindowsServerTests, "observations") else []
-    receipt["recordOwners"] = WindowsServerTests.record_owners if hasattr(WindowsServerTests, "record_owners") else []
-    destination = ROOT / ".local/database-resource-command-server-scopes.log"
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(receipt) + "\n", encoding="utf-8")
-    raise SystemExit(0 if result.wasSuccessful() else 1)
+    raise SystemExit(run_with_receipt(WindowsServerTests, ROOT / ".local/database-resource-command-server-scopes.log"))

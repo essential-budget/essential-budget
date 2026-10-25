@@ -1412,3 +1412,25 @@ and signaling; all 22 pure files retain four-metric 100%. Windows compiler targe
 and local gates pass. Native creation evidence stays attached to its prior frozen
 source; ordinary native replay of this narrow correction is included in the next
 adoption work. See the [signal evidence](../plans/migration/evidence/03.3-windows-signal-identifiers.md).
+
+## Phase 03.3 observed Windows paths and failure receipts
+
+`windows_storage.rs` shares the fixed-drive, checked relative directory walk
+between installation acquisition and data-path observation. Its lease retains
+the OS-supplied fallback anchor. `windows_data_directory.rs` keeps the observed
+ancestor chain alive through physical identity comparison. These remain native
+effects using existing pure path and ACL policies, with no new dependency or
+pure production module.
+
+The adoption fixture adds same-identity junction ancestor/leaf refusals for both
+selected locations. Fallback cleanup records scoped failure diagnostics, and the
+server/adoption runners publish a new running receipt before tests and a final
+failed receipt even when scope verification fails. The six portable controls in
+`scripts/check-windows-receipt-controls.py` are classified tests and run through
+`check:native`. The first missing-classification failure is preserved as D339;
+the corrected static gate and native/lifetime checks pass. Focused, complete
+ordinary-account and final native replays plus the weakened-walk control resolve
+D336. All 47 adjacent regressions and six receipt controls pass on Windows; native
+scopes are absent. A deliberately held image mapping validates failure diagnostics
+without establishing D338's original cause. D338 remains open in the
+[recovery continuation](../plans/migration/evidence/03.3-windows-adoption-recovery.md).

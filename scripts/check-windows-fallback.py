@@ -13,12 +13,62 @@ import secrets
 import shutil
 import subprocess
 import struct
+import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("fallback_storage", ROOT / "scripts/check-windows-storage.py")
 storage = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(storage)
+
+
+def cleanup_snapshot(owned, failed=None):
+    """Read-only observations of one positively owned disposable scope."""
+    return json.loads(storage.powershell(r"""
+$ErrorActionPreference='Stop';$v=[Console]::In.ReadToEnd()|ConvertFrom-Json
+$root=[IO.Path]::GetFullPath($v.root).TrimEnd('\')+'\'
+$sid=[System.Security.Principal.WindowsIdentity]::GetCurrent().User
+$processes=@(Get-CimInstance Win32_Process | Where-Object {
+    $_.ExecutablePath -and $_.ExecutablePath.StartsWith($root,[StringComparison]::OrdinalIgnoreCase)
+} | ForEach-Object {
+    @{pid=$_.ProcessId;parent=$_.ParentProcessId;created=$_.CreationDate.ToUniversalTime().ToString('o');image=$_.ExecutablePath.Substring($root.Length)}
+})
+if($processes.Count -gt 128){throw 'Unbounded fixture process observations'}
+$file=$null
+if($v.failed){
+    $path=[IO.Path]::GetFullPath($v.failed)
+    if(-not $path.StartsWith($root,[StringComparison]::OrdinalIgnoreCase)){throw 'Failure path is outside owned scope'}
+    if(Test-Path -LiteralPath $path){
+        $item=Get-Item -LiteralPath $path -Force
+        if($item.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Failure path is a reparse point'}
+        $acl=Get-Acl -LiteralPath $path
+        $rules=@($acl.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier]) | ForEach-Object {
+            $principal=if($_.IdentityReference.Value -eq $sid.Value){'user'}elseif($_.IdentityReference.Value -eq 'S-1-5-18'){'system'}elseif($_.IdentityReference.Value -eq 'S-1-5-32-544'){'administrators'}else{'other'}
+            @{principal=$principal;rights=[int]$_.FileSystemRights;type=[int]$_.AccessControlType;inherited=$_.IsInherited}
+        })
+        $file=@{present=$true;relative=$path.Substring($root.Length);attributes=[int]$item.Attributes;ownerIsUser=($acl.GetOwner([System.Security.Principal.SecurityIdentifier]).Value -eq $sid.Value);protected=$acl.AreAccessRulesProtected;rules=$rules}
+    }else{$file=@{present=$false;relative=$path.Substring($root.Length)}}
+}
+@{processes=$processes;file=$file}|ConvertTo-Json -Depth 5 -Compress
+""", {"root": str(owned), "failed": str(failed) if failed else None}))
+
+
+def preserve_cleanup_failure(owned, marker, error):
+    # Capture the verified marker before rmtree: it may already have removed it
+    # when a later image deletion fails. Never retry, change ACLs or kill a process.
+    receipt = {"observedAt": time.time(), "marker": marker, "markerVerifiedBeforeRemoval": True,
+               "privateNonreparseScopeVerified": True, "winerror": getattr(error, "winerror", None),
+               "errorType": type(error).__name__}
+    try:
+        receipt["snapshot"] = cleanup_snapshot(owned, error.filename)
+    except Exception as diagnostic:
+        receipt["diagnosticErrorType"] = type(diagnostic).__name__
+    destination = ROOT / ".local/database-resource-command-fallback-cleanup-failures.log"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("a", encoding="utf-8") as output:
+        output.write(json.dumps(receipt) + "\n")
+        output.flush()
+        os.fsync(output.fileno())
 
 
 @contextmanager
@@ -121,7 +171,11 @@ $bad=@($rules|Where-Object {$_.AccessControlType -ne 'Allow' -or $_.IdentityRefe
             self.assert_private(owned)
             # Only the positively identified fresh fixture is removed. Windows
             # rmtree removes junction entries without following their targets.
-            shutil.rmtree(owned)
+            try:
+                shutil.rmtree(owned)
+            except OSError as error:
+                preserve_cleanup_failure(owned, receipt, error)
+                raise
             self.assertFalse(owned.exists())
 
     def assert_success(self, result, expected):

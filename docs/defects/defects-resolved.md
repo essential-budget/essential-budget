@@ -1,5 +1,73 @@
 # Resolved defects
 
+## D336: observed directory lookup does not inspect every ancestor
+
+Found in the authenticated-adoption source review on 2026-10-24.
+`WindowsDataDirectory::verify_observed_path` validates the local-drive spelling,
+opens the complete observed path and checks the final directory and physical
+identity. Unlike installation acquisition, that lookup does not inspect and pin
+each observed ancestor before descending. The final no-reparse flag does not
+establish that intermediate components were ordinary directories, and a lexical
+drive name alone does not establish a fixed local drive.
+
+This is a source-review candidate; the current native suite covers path spellings
+and different directories but does not establish junction-ancestor refusal.
+Retain the active frozen-source receipts. Add native alias/ancestor refusal
+coverage, use checked relative descent and fixed-drive admission for observations,
+and preserve the physical identity comparison before closing this finding.
+No complete adoption or phase acceptance is granted by the current path cases.
+The [native object-attributes contract](https://learn.microsoft.com/en-us/windows/win32/api/ntdef/ns-ntdef-_object_attributes)
+specifies relative roots and refusal of reparsing during name resolution; the
+existing installation walk already applies that boundary.
+
+Resolved 2026-10-25 for observed-path admission. Installation acquisition and
+observation now share the fixed-drive, handle-relative walk; each checked
+ancestor stays pinned through the final physical identity comparison. The lease
+retains the OS-known fallback anchor and observations never create directories
+or take another lock. Focused, ordinary-account and final native replays refuse
+same-physical-directory junction ancestors and leaves for both selected roots,
+while spelling variants remain accepted and live-server records remain intact.
+The weakened-walk control produces two exact junction-acceptance failures.
+The complete final replay passes fifteen methods; all twenty-two original and
+fallback scopes and the independent native audit are clean. Compiler, lifetime
+and local gates pass. The original finding is retained above; D338 and complete
+supervisor/phase acceptance remain separate. See the
+[recovery evidence](../plans/migration/evidence/03.3-windows-adoption-recovery.md).
+
+## D340: junction refusal fixture initially creates a nonempty alias
+
+Found in source review on 2026-10-25 before native execution. The first fixture
+uses the storage acquisition probe to create an alias, which also creates
+`supervisor.lock`. Windows junction setup requires the alias directory to be
+empty. This would fail during fixture setup rather than verify observed-path
+refusal. Create an empty owned directory, apply the existing synthetic private
+ACL helper and assert emptiness before installing the junction. Native setup,
+same-identity refusal and the weakened-walk control remain to be verified.
+
+Resolution, 2026-10-25: create the empty owned alias directly, apply the existing
+synthetic private ACL helper and verify emptiness before installing the junction.
+The actual Windows focused case passes all four same-physical-directory junction
+refusals and survivor checks. The weakened ancestor walk produces the two exact
+expected acceptance failures, with successful fixture setup, restored source
+and absent scopes. Separate collection and review pass. This resolves fixture
+construction only; D336's later resolution is recorded above and complete
+adoption remains pending.
+
+## D339: receipt failure controls are missing from source classification
+
+Found 2026-10-25 during the Windows adoption recovery continuation. The first
+uncached static graph rejects `scripts/check-windows-receipt-controls.py` as
+unclassified and stops before completing its checks. Native compilation and the
+local native graph had passed, but that does not establish static-gate success.
+The original failed log remains under the private recovery evidence.
+
+Resolution: classify the six portable receipt controls as tests and keep them in
+the desktop native gate. The corrected uncached static graph passes all 21 tasks,
+477 cases and all 67 pure TypeScript files at four-metric 100%. No source rule,
+coverage threshold or native acceptance requirement changes. The cloud archive
+preceded this inventory-only correction; its exact predecessor and replacement
+hashes are retained for separately guarded synchronization before native replay.
+
 ## D337: final-runner adjustment falls through after a preparation guard fails
 
 Found during the bounded adoption session on 2026-10-24. The private timeout

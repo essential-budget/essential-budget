@@ -92,6 +92,7 @@ class WindowsAdoptionTests(server.WindowsServerTests):
         if expected is not None: self.assertEqual(result.stderr, expected.encode() + b"\n")
         else: self.assertIn(result.stderr, [b"Local database unavailable\n", b"Local database process unavailable\n",
                                            b"Local database server unavailable\n", b"Invalid local storage\n",
+                                           b"Local storage unavailable\n", b"Invalid Windows database fallback\n",
                                            b"Invalid local database process state\n"])
         self.assertEqual(server.processes.kernel_api().WaitForSingleObject(handle, 0), 258)
         self.assertEqual(record.read_bytes() if record.exists() else None, before)
@@ -238,6 +239,38 @@ class WindowsAdoptionTests(server.WindowsServerTests):
                 self.assertEqual((result.returncode, result.stdout), (1, b""))
                 self.paths.append({"foreignOrInvalidDirectoryRefused": True})
 
+    def test_same_physical_data_through_junction_ancestors_and_leaf_is_refused(self):
+        for kind in ["short", "long"]:
+            with self.subTest(kind=kind), self.survivor(kind) as fixture:
+                original, fallback, initialized, port, secret, started, handle, _ = fixture
+                data = Path(initialized["data"])
+                alias = data.parent.parent / "observed-junction"
+                alias.mkdir()
+                server.storage.acl(alias, "private")
+                self.assertEqual(list(alias.iterdir()), [], "Junction fixture must start empty")
+                record = data / "postmaster.pid"
+                before = record.read_bytes()
+                try:
+                    with server.locations.resources.fallback.reparse_writer(alias) as change:
+                        for target, observed in [(data.parent, alias / "data"), (data, alias)]:
+                            self.assertTrue(change(Path(str(target).removeprefix("\\\\?\\")))[0], "Owned junction setup failed")
+                            self.assertTrue(observed.samefile(data), "Junction must reach the same physical data")
+                            result = subprocess.run(self.arguments(original, fallback, "verify-path", observed),
+                                                    input=b"", capture_output=True, timeout=20)
+                            self.assertEqual((result.returncode, result.stdout), (1, b""),
+                                             "Same-identity junction observation was accepted")
+                            self.assertIn(result.stderr, [b"Invalid local storage\n", b"Local storage unavailable\n"])
+                            fields = before.split(b"\n"); fields[1] = str(observed).encode("utf-8")
+                            record.write_bytes(b"\n".join(fields))
+                            try: self.refused_adoption(fixture)
+                            finally: record.write_bytes(before)
+                            self.paths.append({"samePhysicalJunctionRefused": True, "location": kind,
+                                               "ancestor": observed != alias})
+                            self.assertTrue(change()[0], "Owned junction reset failed")
+                finally:
+                    record.write_bytes(before)
+                self.ready(handle, started["pid"], initialized, port, secret)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -245,11 +278,4 @@ if __name__ == "__main__":
     parser.add_argument("--resources", type=Path, default=os.environ.get("EB_DATABASE_RESOURCE_PATH"))
     parser.add_argument("--manifest-sha256", default=os.environ.get("EB_DATABASE_MANIFEST_SHA256"))
     OPTIONS = parser.parse_args()
-    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(WindowsAdoptionTests))
-    receipt = server.locations.WindowsLocationTests.verify_cleanup() if hasattr(server.locations.WindowsLocationTests, "original_scopes") else {"setupIncomplete": True}
-    for key in ["observations", "record_owners", "admissions", "refusals", "paths"]:
-        receipt[key] = getattr(WindowsAdoptionTests, key, [])
-    destination = ROOT / ".local/database-resource-command-adoption-scopes.log"
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(receipt) + "\n", encoding="utf-8")
-    raise SystemExit(0 if result.wasSuccessful() else 1)
+    raise SystemExit(server.run_with_receipt(WindowsAdoptionTests, ROOT / ".local/database-resource-command-adoption-scopes.log"))
