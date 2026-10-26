@@ -10,6 +10,7 @@
     "test:coverage": "vitest run --config vitest.config.ts --coverage",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "verify:cloud-target": "bun cloud-guard.ts",
+    "verify:cloud-list": "bun cloud-list-guard.ts",
     "verify:device-target": "bun device-guard.ts",
     "verify:desktop-proof": "bun desktop-proof-guard.ts",
     "probe:recovery": "python3 probes/prepare-age.py && vitest run --config vitest.recovery.config.ts",

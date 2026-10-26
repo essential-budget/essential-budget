@@ -10,6 +10,29 @@ export const cloudTargetSchema = z.strictObject({
 });
 export type CloudTarget = z.infer<typeof cloudTargetSchema>;
 
+const cloudListReceiptSchema = z.strictObject({
+  exitCode: z.number().int(),
+  stdout: z.string(),
+  stderr: z.string(),
+});
+const namedResourcesSchema = z.array(
+  z.looseObject({ name: z.string().min(1) }),
+);
+
+/** Empty output proves absence only after a complete, diagnostic-free query. */
+export function matchingCloudResources(
+  observation: unknown,
+  runToken: unknown,
+) {
+  const token = runTokenSchema.parse(runToken);
+  const receipt = cloudListReceiptSchema.parse(observation);
+  if (receipt.exitCode !== 0 || receipt.stderr.trim() !== "") {
+    throw new Error("Cloud listing is incomplete; observation refused");
+  }
+  const resources = namedResourcesSchema.parse(JSON.parse(receipt.stdout));
+  return resources.filter((resource) => resource.name === `eb-native-${token}`);
+}
+
 const instanceSchema = z.object({
   id: z.string(),
   name: z.string(),

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   assertDisposableCloudTarget,
   cloudRunLabel,
+  matchingCloudResources,
 } from "../src/cloud-target.js";
 
 const token = "6a69b94d-4d19-4e9b-8600-6332a074762c";
@@ -15,6 +16,60 @@ const name = `eb-native-${token}`;
 const project =
   "https://www.googleapis.com/compute/v1/projects/synthetic-project";
 const zone = `${project}/zones/us-central1-a`;
+
+describe("complete cloud resource observations", () => {
+  const complete = { exitCode: 0, stdout: "[]", stderr: "" };
+
+  it("accepts a complete empty listing and whitespace-only diagnostics", () => {
+    expect(matchingCloudResources(complete, token)).toEqual([]);
+    expect(
+      matchingCloudResources({ ...complete, stderr: "\r\n " }, token),
+    ).toEqual([]);
+  });
+
+  it("selects only the exact run and preserves complete resource identity", () => {
+    const resource = observation();
+    const input = {
+      ...complete,
+      stdout: JSON.stringify([{ name: name + "-foreign" }, resource]),
+    };
+    const before = structuredClone(input);
+    expect(matchingCloudResources(input, token)).toEqual([resource]);
+    expect(input).toEqual(before);
+  });
+
+  it.each([
+    { ...complete, exitCode: 1 },
+    {
+      ...complete,
+      stderr:
+        "WARNING: Some requests did not succeed.\nRequired 'compute.instances.list' permission.\n",
+    },
+    { ...complete, stderr: "An unfamiliar diagnostic" },
+    {
+      ...complete,
+      stderr: "WARNING: Partial result",
+      stdout: JSON.stringify([observation()]),
+    },
+    { ...complete, stdout: "" },
+    { ...complete, stdout: "[" },
+    { ...complete, stdout: "null" },
+    { ...complete, stdout: '{"items":[],"warning":"partial"}' },
+    { ...complete, stdout: '[{"name":""}]' },
+    { ...complete, stdout: "[{}]" },
+    { ...complete, stdout: "[null]" },
+    { ...complete, exitCode: "0" },
+    { ...complete, stderr: null },
+    { exitCode: 0, stdout: "[]" },
+    null,
+  ])("refuses incomplete or malformed command evidence %#", (input) => {
+    expect(() => matchingCloudResources(input, token)).toThrow();
+  });
+
+  it("rejects invalid run identity before selecting resources", () => {
+    expect(() => matchingCloudResources(complete, "foreign-run")).toThrow();
+  });
+});
 
 function observation() {
   return {

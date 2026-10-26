@@ -1462,3 +1462,16 @@ portable methods and the native/static graphs pass. Both files remain classified
 tests, with no new dependency or production pure scope. The actual Windows replay
 requires cloud reauthentication; no native acceptance is inferred. See the
 [receipt correction](../plans/migration/evidence/03.3-windows-receipt-completeness.md).
+
+## Phase 03.3 Complete cloud observation boundary
+
+`packages/feasibility/src/cloud-target.ts` retains its pure classification and
+adds complete command-receipt validation before exact resource-name selection.
+Eighteen new cases bring the full unit suite to 495, with all 67 pure TypeScript
+files at per-file four-metric 100%. `cloud-list-guard.ts` is a nonproduction
+stdin/stdout fixture; the existing native cloud controller remains a process
+orchestration fixture. `scripts/check-cloud-list-controls.py` and the feasibility
+integration case are tests. Six controls exercise the actual query function and
+real local guard without service access; the integration/default discovery path
+passes. No dependency changes. See the [actual denied-query refusal and pending
+live work](../plans/migration/evidence/03.3-cloud-query-completeness.md).

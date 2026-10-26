@@ -4,6 +4,50 @@ Updated 2026-10-26 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Complete cloud-query guard; correct-account sign-in still required
+
+Continuation from `9e4ec82` remains on `feature/windows-database-resources`.
+See the [cloud-query evidence](evidence/03.3-cloud-query-completeness.md).
+The developer reported completing cloud sign-in. The configured active account
+still fails refresh; a different existing account refreshes but lacks required
+project permissions. Its instance/disk queries return exit zero and empty arrays
+with denial warnings. The initial access inference and those two apparent absence
+observations are rejected. The preflight stops at the firewall denial before any
+controller or resource starts; no current cloud absence proof is claimed.
+
+D344 is resolved for the native controller. A shared pure guard refuses noisy,
+partial or malformed query receipts before exact run-name selection. Queries
+explicitly show warnings and use unfiltered lists. Eighteen new policy cases,
+six actual-controller controls, focused integration and all 21 static tasks pass.
+The live denied zero-exit query is refused. Both weakened-guard controls detect
+the missing refusal. All 495 unit cases and 67 pure TypeScript files at per-file
+four-metric 100% pass; 52 unchanged Rust inputs retain prior coverage. Source
+classification covers 534 files. No new native Windows evidence is claimed.
+
+D345 logs the same source pattern in the unrelated iOS archive verifier; leave
+that verifier unchanged until directed or required by its owning phase. D338,
+D286/D272, frontend `0.0.66`, all pending acceptance and recovery-required entry
+until phase 05 remain unchanged. Next unused defect ID: D346.
+
+The six prior sessions' thirty saved independent query logs contain no partial,
+permission-denial or authentication warning. Their original evidence is retained;
+this is not a fresh service query. The failed preflight and original 652-input
+map remain under `.local/windows-adoption-continuation-20261026/`. Do not reuse
+that map after the query-guard changes. Current correction receipts, historical
+review and the denied live-query refusal are under
+`.local/windows-cloud-observation-20261026/`.
+
+The exact required input is sign-in to the configured account with existing test
+access: `gcloud auth login "$(gcloud config get-value account)"`. No credentials
+need to be shared and no new permissions or paid scope are requested. Afterward,
+use the new guard for complete warning-aware queries over every resource kind in
+all six exact prior ledgers. Freeze a fresh source map and start a new bounded
+Windows session. Never revive a finished host or treat an empty warned list as
+absence. Complete native adoption/diagnostic prerequisites before integrating the
+unique metadata writer, then continue supervisor/stale-record/packaged work and
+03.4/03.5. Preserve D338 unless its cause is established. Verified local commits
+remain authorized; publication, production and cost restrictions remain in force.
+
 ## Verified receipt completeness; Windows sign-in required
 
 Continuation from `2dc3afe` remains on `feature/windows-database-resources`.

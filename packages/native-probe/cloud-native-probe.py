@@ -63,12 +63,13 @@ def gcloud(step, command, timeout=180, parse=True, project=None, stdin=None, inp
     global sequence
     sequence += 1
     print(step + "...", flush=True)
+    listing = command[:3] in (["compute", "instances", "list"], ["compute", "disks", "list"])
     with (private / f"{sequence:02d}-{step}.stdout").open("w+") as output:
         with (private / f"{sequence:02d}-{step}.stderr").open("w") as errors:
             try:
                 result = subprocess.run(
                     ["gcloud", *command, "--project=" + (project or args.project), "--quiet",
-                     *(["--format=json"] if parse else [])],
+                     *(["--format=json"] if parse else []), *(["--verbosity=warning"] if listing else [])],
                     stdin=stdin, input=input_text, stdout=output, stderr=errors,
                     text=True, timeout=timeout,
                 )
@@ -79,6 +80,21 @@ def gcloud(step, command, timeout=180, parse=True, project=None, stdin=None, inp
         if result.returncode:
             raise RuntimeError(step + " failed; details retained in private Git metadata.")
         output.seek(0)
+        if listing:
+            # Aggregated lists can exit zero with an empty array and permission
+            # warnings. Preserve both streams and require complete evidence.
+            receipt = {"exitCode": result.returncode, "stdout": output.read(),
+                       "stderr": (private / f"{sequence:02d}-{step}.stderr").read_text()}
+            checked = subprocess.run(
+                ["bun", "run", "--cwd", "packages/feasibility", "verify:cloud-list"],
+                input=json.dumps({"observation": receipt, "token": token}),
+                text=True, capture_output=True, timeout=30,
+            )
+            (private / f"{sequence:02d}-{step}.guard.stdout").write_text(checked.stdout)
+            (private / f"{sequence:02d}-{step}.guard.stderr").write_text(checked.stderr)
+            if checked.returncode:
+                raise RuntimeError(step + " listing is unavailable; cleanup observation refused.")
+            return json.loads(checked.stdout)
         return json.load(output) if parse else output.read()
 
 
@@ -343,8 +359,7 @@ try:
 finally:
     # Re-observe immediately before deletion. A failed guard retains resources.
     if "instance_id" in ledger:
-        instances = gcloud("observe-before-delete", ["compute", "instances", "list",
-            "--filter=name=" + name])
+        instances = gcloud("observe-before-delete", ["compute", "instances", "list"])
         if instances:
             if len(instances) != 1:
                 raise RuntimeError("Ambiguous cloud instance identity; cleanup refused.")
@@ -355,8 +370,7 @@ finally:
         # successful list with no match permits continuing to disk/network checks.
         ledger["instance_deleted"] = True
         persist()
-        disks = gcloud("verify-boot-disk-deletion", ["compute", "disks", "list",
-            "--filter=name=" + name])
+        disks = gcloud("verify-boot-disk-deletion", ["compute", "disks", "list"])
         if disks:
             raise RuntimeError("The disposable boot disk remains; retained cleanup evidence.")
     for resource in reversed(ledger["resources"]):

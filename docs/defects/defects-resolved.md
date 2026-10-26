@@ -1,5 +1,35 @@
 # Resolved defects
 
+## D344: partial cloud lists can be accepted as resource absence
+
+Found 2026-10-26 during the Windows session cleanup preflight after `9e4ec82`.
+An existing refreshed account returns exit zero and `[]` for instance and disk
+queries while stderr reports missing list permissions. The private preflight
+accepts those two observations before the firewall query fails nonzero. No
+controller, VM or other new resource starts. The initial account-selection read
+also incorrectly treats the empty array as successful access. Neither query
+establishes access or resource absence.
+
+Source review finds the same exit-status-only admission in
+`packages/native-probe/cloud-native-probe.py`: cleanup can treat a partial empty
+instance list as absence before proceeding to its disk/network checks. Preserve
+the denied queries and failed preflight under
+`.local/windows-adoption-continuation-20261026/`. Require complete, validated
+command evidence before selecting exact run resources or claiming absence.
+Correction, local controls and historical-receipt review are in progress.
+
+Resolved 2026-10-26 for the native controller. The shared pure guard requires
+complete command receipts before exact run-name selection; cleanup queries force
+warnings to remain visible and avoid empty-filter notices by listing without a
+filter. Eighteen policy cases, six real-boundary controls, the focused integration
+case and all 21 static tasks pass. Both weakened-guard refusals fail as expected.
+The actual denied zero-exit query is rejected by the new guard. All 67 pure
+TypeScript files retain per-file four-metric 100%. Historical query-log review
+finds no corresponding partial/permission warnings in the six prior sessions.
+Fresh successful cloud validation remains blocked by account authentication and
+permissions. D345 separately retains the unrelated iOS verifier candidate.
+See the [cloud-query evidence](../plans/migration/evidence/03.3-cloud-query-completeness.md).
+
 ## D343: native receipt can accept incomplete test execution
 
 Found 2026-10-26 during review of the Windows adoption receipt boundary after

@@ -2122,5 +2122,17 @@
   "scripts/run-windows-ownership.mjs": {
     "kind": "effect",
     "reason": "Cross-platform process launcher for the offline Windows ownership compiler gate and its portable evidence controls."
+  },
+  "packages/feasibility/cloud-list-guard.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction stdin/stdout boundary for complete cloud query receipts"
+  },
+  "packages/feasibility/tests/cloud-list.integration.test.ts": {
+    "kind": "test",
+    "reason": "Cloud receipt boundary controls without service access"
+  },
+  "scripts/check-cloud-list-controls.py": {
+    "kind": "test",
+    "reason": "Native controller observation controls with simulated cloud commands and real local receipt validation"
   }
 }

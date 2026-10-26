@@ -1,5 +1,19 @@
 # Open defects
 
+## D345: iOS archive verifier has the same incomplete-list admission pattern
+
+Found 2026-10-26 while tracing D344's cloud-list consumers.
+`packages/feasibility/probes/ios/verify-cloud-archive.py` admits cloud command
+stdout after checking only the exit code. Its instance/disk cleanup and final
+independent lists can therefore accept incomplete empty results with warnings.
+This is a source-review candidate supported by D344's actual CLI behavior, not
+a newly observed iOS cleanup failure. No archive-verifier host was started.
+
+Keep the completed physical-device evidence at its recorded scope. Before this
+verifier runs again, apply the shared complete-list guard, retain both raw
+streams, and verify warning/partial-result refusals through this exact caller.
+The active Windows continuation does not change this unrelated verifier.
+
 ## D338: resumed-child crash fixture cannot remove the PostgreSQL executable
 
 Found in the final native adoption replay on 2026-10-24. Thirteen of fourteen

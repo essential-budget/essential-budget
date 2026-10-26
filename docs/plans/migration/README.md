@@ -18,6 +18,14 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [cloud-query correction](evidence/03.3-cloud-query-completeness.md)
+resolves D344 for the native controller: warning-bearing empty or partial lists
+cannot establish absence or authorize cleanup. The actual denied zero-exit query
+is rejected; 495 unit cases, six controller controls, focused integration and all
+21 static tasks pass. The refreshed account lacks project permissions while the
+configured account still requires sign-in. No host starts. D345 records the
+unrelated verifier candidate; D338 and all native acceptance remain pending.
+
 The [Windows receipt completeness correction](evidence/03.3-windows-receipt-completeness.md)
 resolves D343: empty suites, expected failures and incomplete execution can no
 longer publish successful native receipts. Eleven portable methods, all five

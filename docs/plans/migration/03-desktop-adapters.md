@@ -1,6 +1,6 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `2dc3afe`.
+Status: In progress on `feature/windows-database-resources` after `9e4ec82`.
 Native installation-location ownership is verified; persistent Windows server
 ownership remains in progress.
 Windows preparation and its full actual Windows scenario pass. D279 and D281
@@ -79,6 +79,14 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [cloud-query correction](evidence/03.3-cloud-query-completeness.md)
+resolves D344 for the native controller: warning-bearing empty or partial lists
+cannot establish absence or authorize cleanup. The actual denied zero-exit query
+is rejected; 495 unit cases, six controller controls, focused integration and all
+21 static tasks pass. The refreshed account lacks project permissions while the
+configured account still requires sign-in. No host starts. D345 records the
+unrelated verifier candidate; D338 and all native acceptance remain pending.
 
 The [Windows receipt completeness correction](evidence/03.3-windows-receipt-completeness.md)
 resolves D343: empty suites, expected failures and incomplete execution can no
