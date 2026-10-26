@@ -1,5 +1,32 @@
 # Resolved defects
 
+## D342: Windows ownership compiler controls are absent from repository gates
+
+Found during the 2026-10-25 continuation from `1fabd78`. The thirteen recorded
+adoption lifetime controls run from private session scripts; a fresh checkout
+cannot execute them through a repository command. Existing native tests verify
+observed ownership behavior but do not enforce the compiler's retention of the
+installation, data, resources and environment through the shutdown destructor.
+The private passing results remain valid for their measured revisions, not an
+automated regression gate. Public metadata mutation also needs executable
+controls preserving its exclusive lease requirement before writer composition.
+
+Add an isolated, offline compiler gate using actual production types, valid
+orders, exact expected borrow diagnostics and a removed-destructor control.
+Restore copied source and reject unrelated compiler failures. Retain the native
+execution requirements and D338 separately; compiler proof cannot pass them.
+
+Resolved 2026-10-25. The committed offline compiler gate verifies thirty
+controls for created/adopted lifetimes and exclusive metadata writes on both
+Windows compiler targets. Eight portable controls reject misleading compiler
+evidence. A separate whole-gate run with the shutdown destructor removed is
+rejected at the exact premature-release fixture and preserves a failed receipt.
+Temporary source copies are absent and production inputs remain unchanged.
+The native/static gates pass. Adoption validation now depends on the uncached
+ownership task; Windows CI invokes the same command but has not run remotely.
+No production behavior changes, D338 resolution or native Windows acceptance
+are inferred. See the [ownership evidence](../plans/migration/evidence/03.3-windows-ownership-gate.md).
+
 ## D341: mapping diagnostic control can retry removal before verifying its injected denial
 
 Found 2026-10-25 during review of the uncommitted D338 diagnostic continuation.

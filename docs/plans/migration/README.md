@@ -18,6 +18,14 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [Windows ownership compiler gate](evidence/03.3-windows-ownership-gate.md)
+resolves D342 by replacing private-only lifetime controls with a repository task.
+Both Windows compiler targets pass thirty ownership controls and eight portable
+evidence controls; a complete weakened-destructor run is correctly rejected.
+The native/static graphs pass. Production behavior and the private writer
+prototype are unchanged; D338 and complete adoption remain pending. No product
+row advances, and remote CI wiring is not an executed CI result.
+
 The [Windows deletion observation continuation](evidence/03.3-windows-deletion-observation.md)
 adds bounded file-user diagnostics and verifies known open-file and image-mapping
 holders in both account contexts. All 24 crash exits pass without reproducing

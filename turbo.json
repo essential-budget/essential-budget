@@ -433,6 +433,19 @@
         "EB_DATABASE_RESOURCE_PATH",
         "EB_DATABASE_TARGET",
         "EB_DATABASE_MANIFEST_SHA256"
+      ],
+      "dependsOn": ["check:windows-ownership"]
+    },
+    "check:windows-ownership": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
       ]
     }
   },

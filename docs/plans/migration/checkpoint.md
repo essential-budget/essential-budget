@@ -4,6 +4,41 @@ Updated 2026-10-25 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Reproducible Windows ownership gate; adoption remains pending
+
+Continuation from `1fabd78` remains on `feature/windows-database-resources`.
+See the [ownership gate evidence](evidence/03.3-windows-ownership-gate.md).
+D342 is resolved: the previously private lifetime controls now have a repository
+command, `bun run verify:windows-ownership`, required before the native adoption
+task and wired into Windows CI. Next unused defect ID: D343.
+
+Both MSVC and GNU checks pass thirty compiler controls and eight portable
+evidence controls. Created and adopted servers retain the installation,
+resources, data and environment through shutdown; public metadata writes still
+require exclusive access. Removing the destructor in a separate source copy
+makes early release compile, and the complete gate correctly rejects that result
+with a fresh failed receipt. All temporary source copies are absent and real
+production inputs remain unchanged.
+
+All five native tasks and all 21 static tasks pass, including 477 unit cases and
+67 pure TypeScript files at per-file four-metric 100%. Two Windows-only local
+skips remain unavailable native evidence. The 52 Rust coverage inputs are
+unchanged; retain the prior 97-case, 22-file four-metric result without calling
+it a new measurement. Source classification covers 531 files. Private final
+logs and review are under `.local/windows-ownership-verification-20261025/`.
+No cloud resource or native Windows session was started; remote CI is unexecuted.
+
+D338's failed replay and later diagnostics remain unchanged. Investigate with
+the committed file-user observations if the scenario recurs; do not infer its
+cause from passing repetitions or deliberate mappings. Complete adoption remains
+pending. The unique metadata-writer prototype stays unintegrated until the
+adoption prerequisites are complete. Extend the new gate for unique writers and
+selected-location lifetimes during that work, retaining real native metadata
+publication/interruption/collision checks. Supervisor composition, stale-record
+recovery, packaged lifecycle and 03.4/03.5 follow. D286/D272, frontend `0.0.66`,
+and recovery-required financial entry until phase 05 remain unchanged. Local
+verified commits remain authorized; pushes and publication are developer-controlled.
+
 ## Verified deletion diagnostics; D338 remains unexplained
 
 Continuation from `3a38171` remains on `feature/windows-database-resources`.

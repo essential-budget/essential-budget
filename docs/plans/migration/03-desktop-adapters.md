@@ -1,6 +1,6 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `d8b3d89`.
+Status: In progress on `feature/windows-database-resources` after `1fabd78`.
 Native installation-location ownership is verified; persistent Windows server
 ownership remains in progress.
 Windows preparation and its full actual Windows scenario pass. D279 and D281
@@ -79,6 +79,14 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [Windows ownership compiler gate](evidence/03.3-windows-ownership-gate.md)
+resolves D342 by replacing private-only lifetime controls with a repository task.
+Both Windows compiler targets pass thirty ownership controls and eight portable
+evidence controls; a complete weakened-destructor run is correctly rejected.
+The native/static graphs pass. Production behavior and the private writer
+prototype are unchanged; D338 and complete adoption remain pending. No product
+row advances, and remote CI wiring is not an executed CI result.
 
 The [Windows deletion observation continuation](evidence/03.3-windows-deletion-observation.md)
 adds bounded file-user diagnostics and verifies known open-file and image-mapping

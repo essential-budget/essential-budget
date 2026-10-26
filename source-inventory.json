@@ -2110,5 +2110,17 @@
   "scripts/check-windows-receipt-controls.py": {
     "kind": "test",
     "reason": "Portable fault controls verify opt-in native receipt failure and cleanup reporting."
+  },
+  "scripts/check-windows-ownership.py": {
+    "kind": "test",
+    "reason": "Offline compiler controls for real created/adopted Windows server lifetimes and exclusive public metadata mutation, with isolated destructor removal and exact diagnostics."
+  },
+  "scripts/check-windows-ownership-controls.py": {
+    "kind": "test",
+    "reason": "Portable controls reject unrelated compiler errors, incorrect spans, absent artifacts and contradictory exit status in the Windows ownership evidence gate."
+  },
+  "scripts/run-windows-ownership.mjs": {
+    "kind": "effect",
+    "reason": "Cross-platform process launcher for the offline Windows ownership compiler gate and its portable evidence controls."
   }
 }

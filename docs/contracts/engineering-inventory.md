@@ -1434,3 +1434,20 @@ D336. All 47 adjacent regressions and six receipt controls pass on Windows; nati
 scopes are absent. A deliberately held image mapping validates failure diagnostics
 without establishing D338's original cause. D338 remains open in the
 [recovery continuation](../plans/migration/evidence/03.3-windows-adoption-recovery.md).
+
+## Phase 03.3 Windows ownership compiler enforcement
+
+`scripts/check-windows-ownership.py` replaces private-only lifetime controls with
+an offline, isolated-source compiler gate over the actual production types.
+Thirty controls cover created/adopted server release order, destructor removal
+and restoration, and exclusive public metadata mutation. Eight portable evidence
+controls reject unrelated diagnostics and missing artifacts. The Python owners
+are classified tests; `scripts/run-windows-ownership.mjs` is the cross-platform
+process effect boundary. No pure production scope or dependency changes.
+
+`bun run verify:windows-ownership` is uncached, precedes native adoption validation
+and is wired into the Windows CI job. Both Windows compiler targets and the
+complete weakened-destructor rejection control pass locally. The default native
+gate runs the portable evidence controls without requiring an installed Windows
+target. Remote CI and actual native Windows behavior remain separate evidence.
+See the [ownership gate scope](../plans/migration/evidence/03.3-windows-ownership-gate.md).
