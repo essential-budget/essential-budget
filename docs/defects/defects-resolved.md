@@ -1,5 +1,52 @@
 # Resolved defects
 
+## D346: prepared writer fixtures can miss the intended publication boundary
+
+Found 2026-10-26 while reviewing the unique metadata-writer increment. The
+initial private fixture always creates its data directory after a committed
+record, so later stages or interrupted recovery would fail on the existing
+directory. Its initial collision case installs conflicting metadata before
+acquisition, allowing location admission to reject it before writer publication.
+These are source-review findings, not previously executed Windows failures.
+
+A further review finds that passing an unchanged `FileSecurity` object from one
+file directly to `File.SetAccessControl` does not copy its ACL. The proposed
+collision file could retain inherited security and fail for the wrong reason.
+The [documented copy contract](https://learn.microsoft.com/en-us/dotnet/api/system.io.file.setaccesscontrol?view=netframework-4.8.1)
+requires a destination security object with modified sections.
+
+The first actual Windows run executes all 17 location methods with two errors
+in the initial-record collision setup, one at each selected location. Two
+focused diagnostics reproduce them. The ACL readback adds only `AI`, the DACL
+auto-inherited processing flag; owner and all ACEs are identical. Exact string
+comparison therefore rejects the intended fixture before publication. The
+[descriptor format](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
+and [control flags](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-control)
+distinguish that flag from protected-DACL enforcement. All original/fallback
+scopes from the failed run and both diagnostics are independently absent.
+
+The corrected fixture reopens existing data through the checked native boundary,
+injects collisions while the same staged writer remains held, and copies only
+Access/Owner sections through a new security object. Readback requires a protected
+DACL and exact binary descriptor equality after clearing only the auto-inherited
+processing bit in comparison objects. Negative controls retain owner, protection
+and permission distinctions. Both
+record bytes and file identities must remain unchanged after publication refusal.
+The original fixture findings and original ACL-copy source are retained under
+`.local/windows-writer-preparation-20261026/` and
+`.local/windows-writer-validation-20261026/`. Actual original/fallback and
+ordinary-account writer verification is pending; keep this entry open until
+those scenarios and independent cleanup pass.
+
+Resolved 2026-10-26. The corrected full native run passes all 17 location methods,
+including both initial/predecessor collision cases at original/fallback locations.
+All three writer methods then pass under an authenticated ordinary account.
+Record bytes and identities remain unchanged after publication refusal; all
+owned scopes are absent. Complete adoption regression, final native absence,
+typed completion and independent five-kind cloud absence pass. The original
+failed 17-method run, both expected-failure diagnostics and guarded one-file
+source transition remain preserved. See the [writer evidence](../plans/migration/evidence/03.3-windows-metadata-writer.md).
+
 ## D344: partial cloud lists can be accepted as resource absence
 
 Found 2026-10-26 during the Windows session cleanup preflight after `9e4ec82`.

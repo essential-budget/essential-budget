@@ -389,6 +389,7 @@
     },
     "check:windows-locations": {
       "cache": false,
+      "dependsOn": ["check:windows-ownership"],
       "passThroughEnv": [
         "CARGO_TARGET_DIR",
         "CARGO_NET_OFFLINE",

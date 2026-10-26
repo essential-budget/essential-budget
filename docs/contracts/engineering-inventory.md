@@ -1475,3 +1475,28 @@ integration case are tests. Six controls exercise the actual query function and
 real local guard without service access; the integration/default discovery path
 passes. No dependency changes. See the [actual denied-query refusal and pending
 live work](../plans/migration/evidence/03.3-cloud-query-completeness.md).
+
+## Phase 03.3 Verified unique native metadata writer
+
+`local_installation.rs` now separates one mutable `InstallationWriter` from
+shared pinned storage through an exclusive lease borrow. Public `persist` and
+`finish_pending` signatures remain exclusive. Durable staging/publication reuse
+the existing filesystem boundary and pure installation policy.
+`windows_locations.rs` supplies a single access object retaining both roots;
+its storage references retain the original locations lifetime. The only storage
+implementation change is the internal publication receiver and its ownership
+comment. These remain effect/capability wiring, with no new pure policy scope.
+
+The existing metadata unit suite gains a writer/interruption case. The location
+probe and test owner add three methods for stage publication, interrupted
+publication and collision preservation at original/fallback locations. The
+corrected actual Windows run passes all 17 location methods with all owned
+scopes absent. All three ordinary-account methods and fifteen adoption methods
+also pass. The compiler gate expands from thirty to 52 checks,
+retaining all original destructor controls and proving writer uniqueness,
+exclusive mutation, live-server composition, both root lifetimes and reacquisition.
+Both compiler targets and local gates pass; the location task now depends on
+the uncached ownership gate. D346 retains the original fixture findings and
+failed ACL comparison, with its correction verified. Independent native/cloud
+absence and final evidence review pass. D347 retains the next runner-completeness
+correction. See the [writer evidence](../plans/migration/evidence/03.3-windows-metadata-writer.md).

@@ -89,9 +89,9 @@ fn persists_each_confirmed_stage_and_logical_identity_with_private_atomic_record
 #[test]
 fn interrupted_initial_and_next_writes_retain_their_exact_identity_after_relocking() {
     let fixture = Fixture::new();
-    let mut lease = fixture.lease();
+    let lease = fixture.lease();
     let first = reserved();
-    stage(&mut lease, &first).unwrap();
+    stage(&lease, &first).unwrap();
     assert!(!lease.directory().join("installation.json").exists());
     drop(lease);
     let mut lease = fixture.lease();
@@ -107,7 +107,7 @@ fn interrupted_initial_and_next_writes_retain_their_exact_identity_after_relocki
     let next = first
         .advance(InitializationStage::CredentialsReady, None)
         .unwrap();
-    stage(&mut lease, &next).unwrap();
+    stage(&lease, &next).unwrap();
     drop(lease);
     let mut lease = fixture.lease();
     assert_eq!(
@@ -136,7 +136,7 @@ fn no_record_or_pending_reservation_can_authorize_unknown_existing_data() {
     assert_eq!(persist(&mut lease, &record), Err(INVALID));
     assert!(!lease.directory().join("installation.pending").exists());
     fs::remove_dir(&database).unwrap();
-    stage(&mut lease, &record).unwrap();
+    stage(&lease, &record).unwrap();
     fs::create_dir(&database).unwrap();
     fs::write(
         database.join("financial-sentinel"),
@@ -212,9 +212,9 @@ fn refuses_links_shared_inodes_fifos_and_exposed_metadata_without_modifying_them
 #[test]
 fn exclusive_initial_publication_cannot_replace_an_existing_record() {
     let fixture = Fixture::new();
-    let mut lease = fixture.lease();
+    let lease = fixture.lease();
     let record = reserved();
-    stage(&mut lease, &record).unwrap();
+    stage(&lease, &record).unwrap();
     let path = lease.directory().join("installation.json");
     private_file(&path, b"existing synthetic record");
     assert_ne!(rename_new(lease.directory_handle().as_raw_fd()).unwrap(), 0);
@@ -247,5 +247,39 @@ fn refuses_unobserved_completion_stale_updates_and_out_of_order_stages() {
     assert_eq!(
         inspect(&lease),
         Ok(InstallationObservation::Committed(record))
+    );
+}
+
+#[test]
+fn writer_publishes_and_reconciles_while_storage_remains_borrowed() {
+    let fixture = Fixture::new();
+    let mut lease = fixture.lease();
+    let first = reserved();
+    let next = first
+        .advance(InitializationStage::CredentialsReady, None)
+        .unwrap();
+    let (storage, mut writer) = split_ownership(&mut lease);
+    writer.persist(&first).unwrap();
+    assert_eq!(
+        inspect(storage),
+        Ok(InstallationObservation::Committed(first.clone()))
+    );
+    // Simulate interruption between the existing durable stage and publication.
+    stage(storage, &next).unwrap();
+    assert_eq!(writer.persist(&next), Err(INTERRUPTED));
+    assert_eq!(writer.finish_pending(&first), Err(INVALID));
+    assert_eq!(
+        fs::read(storage.directory().join("installation.pending")).unwrap(),
+        next.encode()
+    );
+    writer.finish_pending(&next).unwrap();
+    assert_eq!(
+        inspect(storage),
+        Ok(InstallationObservation::Committed(next.clone()))
+    );
+    assert!(!storage.directory().join("installation.pending").exists());
+    assert_eq!(
+        fs::read(storage.directory().join("installation.json")).unwrap(),
+        next.encode()
     );
 }

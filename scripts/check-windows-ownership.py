@@ -27,10 +27,10 @@ PRELUDE = """#[cfg(not(windows))]
 compile_error!("Windows compiler target required");
 use essential_budget_desktop::{
     local_environment::LocalEnvironment,
-    local_installation::{persist, finish_pending},
+    local_installation::{persist, finish_pending, split_ownership, InstallationWriter},
     local_storage::LocalStorageLock,
     windows_data_directory::WindowsDataDirectory,
-    windows_locations::WindowsInstallationLocations,
+    windows_locations::{WindowsInstallationLocations, WindowsInstallationAccess},
     windows_resources::WindowsPreparedResources,
     windows_server_process::WindowsServerProcess,
 };
@@ -116,7 +116,7 @@ def run(target):
                            "CARGO_NET_OFFLINE": "true"}
 
             def check(name, body, expected=None, statement=""):
-                text = PRELUDE + body
+                text = PRELUDE + body.replace("; ", ";\n    ")
                 (source / PROBE).write_text(text, encoding="utf-8")
                 (output / (name + ".rs")).write_text(text, encoding="utf-8")
                 started = time.monotonic()
@@ -175,6 +175,37 @@ pub fn publish(lease: LEASE, next: &LocalInstallation) -> Result<(), &'static st
 """.replace("OPERATION", operation)
                 check(operation + "-exclusive", body.replace("LEASE", "&mut LocalStorageLock"))
                 check(operation + "-shared", body.replace("LEASE", "&LocalStorageLock"), "E0308", operation + "(lease, next)")
+
+            for label, construction in constructions.items():
+                body = LIFETIME.replace("locations: WindowsInstallationLocations", "mut locations: WindowsInstallationLocations")
+                body = body.replace("    password: DatabaseSecret,", "    password: DatabaseSecret,\n    next: &LocalInstallation,")
+                body = body.replace("let data = WindowsDataDirectory::reopen(locations.selected())?;", "let mut access = locations.access();\n    let data = WindowsDataDirectory::reopen(access.storage())?;")
+                check(label + "-writer-with-live-server", body.replace("CREATE", construction).replace("ORDER", "access.persist(next)?; drop(server); drop(data); locations.release()?;"))
+
+            for owner in ["InstallationWriter", "WindowsInstallationAccess"]:
+                for operation in ["persist", "finish_pending"]:
+                    body = "pub fn write(writer: &MUT OWNER<'_>, next: &LocalInstallation) -> Result<(), &'static str> { writer.OPERATION(next) }"
+                    body = body.replace("OWNER", owner).replace("OPERATION", operation)
+                    check(owner + "-" + operation + "-exclusive", body.replace("MUT", "mut"))
+                    check(owner + "-" + operation + "-shared", body.replace("MUT", ""), "E0596", "writer." + operation + "(next)")
+
+            writer_cases = [
+                ("unique-writer", "pub fn check(lease: &mut LocalStorageLock, next: &LocalInstallation) -> Result<(), &'static str> { let (_, mut first) = split_ownership(lease); let (_, mut second) = split_ownership(lease); first.persist(next)?; second.persist(next) }", "E0499", "let (_, mut second) = split_ownership(lease)"),
+                ("shared-lease-split", "pub fn check(lease: &LocalStorageLock) { let _ = split_ownership(lease); }", "E0308", "split_ownership(lease)"),
+                ("writer-not-clone", "pub fn check(writer: InstallationWriter<'_>) { let _ = writer.clone(); }", "E0599", "writer.clone()"),
+                ("access-not-clone", "pub fn check(access: WindowsInstallationAccess<'_>) { let _ = access.clone(); }", "E0599", "access.clone()"),
+                ("unique-access", "pub fn check(locations: &mut WindowsInstallationLocations, next: &LocalInstallation) -> Result<(), &'static str> { let mut first = locations.access(); let mut second = locations.access(); first.persist(next)?; second.persist(next) }", "E0499", "let mut second = locations.access()"),
+                ("direct-writer-overlap", "pub fn check(lease: &mut LocalStorageLock, next: &LocalInstallation) -> Result<(), &'static str> { let (_, mut writer) = split_ownership(lease); persist(lease, next)?; writer.persist(next) }", "E0499", "persist(lease, next)"),
+                ("direct-access-overlap", "pub fn check(locations: &mut WindowsInstallationLocations, next: &LocalInstallation) -> Result<(), &'static str> { let mut access = locations.access(); persist(locations.selected_mut(), next)?; access.persist(next) }", "E0499", "persist(locations.selected_mut(), next)"),
+                ("lease-before-writer", "pub fn check(mut lease: LocalStorageLock, next: &LocalInstallation) -> Result<(), &'static str> { let (_, mut writer) = split_ownership(&mut lease); lease.release()?; writer.persist(next) }", "E0505", "lease.release()"),
+                ("writer-reacquire", "pub fn check(lease: &mut LocalStorageLock, next: &LocalInstallation) -> Result<(), &'static str> { { let (_, mut first) = split_ownership(lease); first.persist(next)?; } let (_, mut second) = split_ownership(lease); second.persist(next) }", None, ""),
+                ("access-reacquire", "pub fn check(locations: &mut WindowsInstallationLocations, next: &LocalInstallation) -> Result<(), &'static str> { { let mut first = locations.access(); first.persist(next)?; } let mut second = locations.access(); second.persist(next) }", None, ""),
+            ]
+            for case, body, expected, statement in writer_cases:
+                check(case, body, expected, statement)
+            for getter in ["storage", "resource_lease"]:
+                body = "pub fn check(mut locations: WindowsInstallationLocations) -> Result<(), &'static str> { let access = locations.access(); let lease = access.GETTER(); locations.release()?; lease.directory(); Ok(()) }".replace("GETTER", getter)
+                check(getter + "-locations-retained", body, "E0505", "locations.release()")
 
             for name, content in inputs.items():
                 assert (source / name).read_bytes() == (manifest if name == "Cargo.toml" else content), "Control source was not restored"

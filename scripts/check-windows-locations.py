@@ -244,6 +244,107 @@ class WindowsLocationTests(unittest.TestCase):
                 self.refused(self.invoke(original, fallback), "Invalid local storage")
                 self.assertFalse(self.fallback.installation(fallback).exists())
 
+    def test_unique_writer_publishes_each_stage_with_data_and_both_roots_pinned(self):
+        for kind, side in [("unicode", "original"), ("long", "fallback")]:
+            with self.subTest(side=side), self.scope(kind) as (original, fallback, _):
+                for index, stage in enumerate(metadata.STAGES):
+                    value = metadata.record(stage)
+                    with self.held(original, fallback, "writer-write", value) as child:
+                        receipt = json.loads(storage.response(child))
+                        root = self.selection(receipt, original, fallback, side)
+                        self.assertTrue(receipt["writer"])
+                        self.assertEqual(receipt["dataPinned"], index > 0)
+                        self.assertEqual((root / "installation.json").read_bytes(), value.encode())
+                        self.assertFalse((root / "installation.pending").exists())
+                        self.refused(self.invoke(original, fallback), "Local storage already in use")
+                        self.refused(self.fallback.invoke(fallback), "Local storage already in use")
+                        if index:
+                            data = root / "data"
+                            with self.assertRaises(PermissionError): data.rename(root / "moved-data")
+                        output, error = child.communicate(b"q", timeout=10)
+                        self.assertEqual((child.returncode, output, error), (0, b"", b""))
+                self.selected(self.invoke(original, fallback), original, fallback, side)
+                self.assertEqual((root / "installation.json").read_bytes(), metadata.record("ready").encode())
+
+    def test_unique_writer_recovers_exact_initial_and_next_records_after_owner_crash(self):
+        for kind, side in [("unicode", "original"), ("long", "fallback")]:
+            with self.subTest(side=side), self.scope(kind) as (original, fallback, _):
+                for index, stage in enumerate(metadata.STAGES[:2]):
+                    value = metadata.record(stage)
+                    with self.held(original, fallback, "writer-stage", value) as child:
+                        receipt = json.loads(storage.response(child))
+                        root = self.selection(receipt, original, fallback, side)
+                        self.assertTrue(receipt["writer"])
+                        self.assertEqual(receipt["dataPinned"], index > 0)
+                        self.assertEqual((root / "installation.pending").read_bytes(), value.encode())
+                        self.refused(self.invoke(original, fallback), "Local storage already in use")
+                        output, error = child.communicate(b"x", timeout=10)
+                        self.assertEqual((child.returncode, output, error), (91, b"", b""))
+                    self.assertEqual((root / "installation.json").exists(), index > 0)
+                    if index:
+                        self.assertEqual((root / "installation.json").read_bytes(), metadata.record().encode())
+                    self.refused(self.invoke(original, fallback, "writer-write", value), "Local installation write interrupted")
+                    wrong = metadata.record(stage, installation="019eea3b-04f0-7000-8000-000000000004")
+                    self.refused(self.invoke(original, fallback, "writer-recover", wrong))
+                    self.assertEqual((root / "installation.pending").read_bytes(), value.encode())
+                    self.selected(self.invoke(original, fallback, "writer-recover", value), original, fallback, side)
+                    self.assertFalse((root / "installation.pending").exists())
+                    self.assertEqual((root / "installation.json").read_bytes(), value.encode())
+
+    def test_unique_writer_preserves_colliding_initial_and_committed_records(self):
+        for kind, side in [("unicode", "original"), ("long", "fallback")]:
+            for predecessor in [False, True]:
+                with self.subTest(side=side, predecessor=predecessor), self.scope(kind) as (original, fallback, _):
+                    if predecessor:
+                        self.selected(self.invoke(original, fallback, "writer-write", metadata.record()), original, fallback, side)
+                    expected = metadata.record("credentials-ready" if predecessor else "reserved")
+                    with self.held(original, fallback, "writer-stage", expected) as child:
+                        receipt = json.loads(storage.response(child))
+                        root = self.selection(receipt, original, fallback, side)
+                        self.assertEqual(receipt["dataPinned"], predecessor)
+                        pending, committed = root / "installation.pending", root / "installation.json"
+                        self.assertEqual(pending.read_bytes(), expected.encode())
+                        committed.write_bytes(metadata.record(installation="019eea3b-04f0-7000-8000-000000000004").encode())
+                        if not predecessor:
+                            storage.powershell(r"""
+$ErrorActionPreference = 'Stop'
+$v = [Console]::In.ReadToEnd() | ConvertFrom-Json
+$sections = [System.Security.AccessControl.AccessControlSections]'Access,Owner'
+$source = [IO.File]::GetAccessControl($v.source, $sections)
+$expected = $source.GetSecurityDescriptorSddlForm($sections)
+$a = New-Object System.Security.AccessControl.FileSecurity
+$a.SetSecurityDescriptorSddlForm($expected, $sections)
+[IO.File]::SetAccessControl($v.destination, $a)
+$actual = [IO.File]::GetAccessControl($v.destination, $sections).GetSecurityDescriptorSddlForm($sections)
+function Comparable-Security($text) {
+    $descriptor = New-Object System.Security.AccessControl.RawSecurityDescriptor($text)
+    $protected = [System.Security.AccessControl.ControlFlags]::DiscretionaryAclProtected
+    if (($descriptor.ControlFlags -band $protected) -eq 0) { return 'unprotected' }
+    # Windows may record automatic-inheritance processing while retaining a
+    # protected DACL and the exact same explicit ACEs. Preserve every other bit.
+    $history = [System.Security.AccessControl.ControlFlags]::DiscretionaryAclAutoInherited
+    $descriptor.SetFlags($descriptor.ControlFlags -band (-bnot $history))
+    $bytes = New-Object byte[] $descriptor.BinaryLength
+    $descriptor.GetBinaryForm($bytes, 0)
+    return [Convert]::ToBase64String($bytes)
+}
+$required = Comparable-Security $expected
+if ($required -eq 'unprotected' -or (Comparable-Security $actual) -ne $required) {
+    throw 'Collision file security differs'
+}
+$changed = New-Object System.Security.AccessControl.RawSecurityDescriptor($actual)
+$changed.SetFlags($changed.ControlFlags -band (-bnot [System.Security.AccessControl.ControlFlags]::DiscretionaryAclProtected))
+if ((Comparable-Security ($changed.GetSddlForm($sections))) -eq $required) { throw 'Unprotected descriptor accepted' }
+$changed = New-Object System.Security.AccessControl.RawSecurityDescriptor($actual)
+$changed.Owner = New-Object System.Security.Principal.SecurityIdentifier('S-1-1-0')
+if ((Comparable-Security ($changed.GetSddlForm($sections))) -eq $required) { throw 'Foreign owner accepted' }
+if ((Comparable-Security ($actual + '(A;;FA;;;WD)')) -eq $required) { throw 'Foreign grant accepted' }
+""", {"source": str(pending), "destination": str(committed)})
+                        before = committed.read_bytes(), pending.read_bytes(), committed.stat().st_ino, pending.stat().st_ino
+                        output, error = child.communicate(b"f", timeout=10)
+                        self.assertEqual((child.returncode, output, error), (1, b"", b"Invalid local installation state\n"))
+                        self.assertEqual((committed.read_bytes(), pending.read_bytes(), committed.stat().st_ino, pending.stat().st_ino), before)
+
     @classmethod
     def verify_cleanup(cls):
         if any(p.exists() or p.is_symlink() for p in cls.original_scopes):

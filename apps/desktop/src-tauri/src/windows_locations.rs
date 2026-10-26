@@ -19,6 +19,46 @@ pub struct WindowsInstallationLocations {
     location: WindowsDatabaseLocation,
 }
 
+/// Mutable record authority and immutable access share one exclusive locations
+/// borrow. References outlive this access value only while the locations stay held.
+pub struct WindowsInstallationAccess<'a> {
+    storage: &'a LocalStorageLock,
+    resources: &'a LocalStorageLock,
+    writer: local_installation::InstallationWriter<'a>,
+}
+
+impl<'a> WindowsInstallationAccess<'a> {
+    pub fn storage(&self) -> &'a LocalStorageLock {
+        self.storage
+    }
+    pub fn resource_lease(&self) -> &'a LocalStorageLock {
+        self.resources
+    }
+    pub fn inspect(&self) -> Result<InstallationObservation, &'static str> {
+        self.writer.inspect()
+    }
+    pub fn persist(
+        &mut self,
+        next: &essential_budget_native::LocalInstallation,
+    ) -> Result<(), &'static str> {
+        self.writer.persist(next)
+    }
+    pub fn finish_pending(
+        &mut self,
+        expected: &essential_budget_native::LocalInstallation,
+    ) -> Result<(), &'static str> {
+        self.writer.finish_pending(expected)
+    }
+
+    #[cfg(feature = "runtime-probe")]
+    pub fn fixture_stage(
+        &mut self,
+        next: &essential_budget_native::LocalInstallation,
+    ) -> Result<(), &'static str> {
+        self.writer.fixture_stage(next)
+    }
+}
+
 impl WindowsInstallationLocations {
     pub fn acquire(original: &Path) -> Result<Self, &'static str> {
         let compatible =
@@ -83,6 +123,28 @@ impl WindowsInstallationLocations {
     /// parent, including when the selected database is at its original location.
     pub fn resource_lease(&self) -> &LocalStorageLock {
         &self.fallback
+    }
+
+    /// Keep both installation roots held while metadata and pinned data coexist.
+    pub fn access(&mut self) -> WindowsInstallationAccess<'_> {
+        match self.location {
+            WindowsDatabaseLocation::Original => {
+                let (storage, writer) = local_installation::split_ownership(&mut self.original);
+                WindowsInstallationAccess {
+                    storage,
+                    resources: &self.fallback,
+                    writer,
+                }
+            }
+            WindowsDatabaseLocation::Fallback => {
+                let (storage, writer) = local_installation::split_ownership(&mut self.fallback);
+                WindowsInstallationAccess {
+                    storage,
+                    resources: storage,
+                    writer,
+                }
+            }
+        }
     }
 
     pub fn release(self) -> Result<(), &'static str> {

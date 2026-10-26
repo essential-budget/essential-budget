@@ -588,11 +588,9 @@ impl LocalStorageLock {
     }
 
     /// The metadata owner has checked the predecessor and flushed the pending
-    /// file. Its exclusive lease serializes all cooperating native writers.
-    pub(crate) fn publish_installation_record(
-        &mut self,
-        replace: bool,
-    ) -> Result<(), &'static str> {
+    /// file. The exclusive metadata writer serializes cooperating publication
+    /// while the installation lease keeps this directory pinned.
+    pub(crate) fn publish_installation_record(&self, replace: bool) -> Result<(), &'static str> {
         let pending: Vec<u16> = self
             .directory
             .join("installation.pending")

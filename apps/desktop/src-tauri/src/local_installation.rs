@@ -27,6 +27,40 @@ pub enum InstallationObservation {
     },
 }
 
+/// A single metadata writer created only from exclusive installation ownership.
+/// The paired storage reference may pin data while this capability advances state.
+pub struct InstallationWriter<'a> {
+    lease: &'a LocalStorageLock,
+}
+
+/// Split an exclusive borrow into storage access and one serialized writer.
+/// Both capabilities retain the original lease borrow.
+pub fn split_ownership(
+    lease: &mut LocalStorageLock,
+) -> (&LocalStorageLock, InstallationWriter<'_>) {
+    (lease, InstallationWriter { lease })
+}
+
+impl InstallationWriter<'_> {
+    pub fn inspect(&self) -> Result<InstallationObservation, &'static str> {
+        inspect(self.lease)
+    }
+
+    pub fn persist(&mut self, next: &LocalInstallation) -> Result<(), &'static str> {
+        stage(self.lease, next)?;
+        finish_pending_shared(self.lease, next)
+    }
+
+    pub fn finish_pending(&mut self, expected: &LocalInstallation) -> Result<(), &'static str> {
+        finish_pending_shared(self.lease, expected)
+    }
+
+    #[cfg(feature = "runtime-probe")]
+    pub fn fixture_stage(&mut self, next: &LocalInstallation) -> Result<(), &'static str> {
+        stage(self.lease, next)
+    }
+}
+
 fn read_record(
     lease: &LocalStorageLock,
     name: &CStr,
@@ -101,7 +135,7 @@ pub fn inspect(lease: &LocalStorageLock) -> Result<InstallationObservation, &'st
     Ok(InstallationObservation::Vacant)
 }
 
-fn stage(lease: &mut LocalStorageLock, next: &LocalInstallation) -> Result<(), &'static str> {
+fn stage(lease: &LocalStorageLock, next: &LocalInstallation) -> Result<(), &'static str> {
     let previous = match inspect(lease)? {
         InstallationObservation::Vacant => None,
         InstallationObservation::Committed(record) => Some(record),
@@ -181,6 +215,13 @@ pub fn fixture_stage(
 /// only metadata publication; it never starts, adopts or modifies a database.
 pub fn finish_pending(
     lease: &mut LocalStorageLock,
+    expected: &LocalInstallation,
+) -> Result<(), &'static str> {
+    finish_pending_shared(lease, expected)
+}
+
+fn finish_pending_shared(
+    lease: &LocalStorageLock,
     expected: &LocalInstallation,
 ) -> Result<(), &'static str> {
     let InstallationObservation::Interrupted { committed, pending } = inspect(lease)? else {

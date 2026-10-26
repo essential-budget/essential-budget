@@ -4,6 +4,67 @@ Updated 2026-10-26 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Verified metadata writer; continue runner completeness
+
+The unique writer is integrated after guarded adoption commit `d27eb76` on
+`feature/windows-database-resources`. See the [writer evidence](evidence/03.3-windows-metadata-writer.md).
+One exclusive metadata capability can publish beside pinned data and servers,
+while public direct mutation APIs and both root lifetimes remain exclusive.
+The checked ancestor walk and all existing native storage checks are preserved.
+
+Both Windows targets pass 52 strict ownership compiler controls and eight
+portable evidence controls. Target/production analysis, all five native tasks
+and all 21 static tasks pass. The deliberately cloneable-writer control is
+rejected, with temporary source absent. The static graph passes 495 unit cases
+and all 67 pure TypeScript files at per-file four-metric 100%. The unchanged
+52 Rust inputs retain their prior 22-file four-metric result.
+
+Actual Windows execution passes 14 storage, eight metadata and all 17 location
+methods. Complete adoption passes fifteen methods; three writer methods pass
+under an authenticated ordinary account. All owned native scopes, accounts,
+profiles and processes are absent. Five publication controls, six final native
+absence checks, exact-source review and typed completion pass. The controller
+exits zero after 58.270 minutes, and five fresh complete service queries confirm
+all cloud resources absent. Final post-cleanup review passes. No host remains;
+the source freeze has ended. Never revive this completed session.
+
+D346 is resolved. Preserve the first failed 17-method run, both expected-failure
+diagnostics, earlier fixture findings and the guarded one-file ACL comparison
+correction. The original 655-input map is
+`744d8a17a6c588f23fa94a70c59494636860a407d13c551d06a7aa31e1e5ec72`;
+the corrected verified map is
+`f94bd3444ad2d74a2ba3c3ebea1241d263748d44d2b2a28895e848862ca7e600`.
+Both use base commit `d27eb76`. Private receipts and the exact session pointer
+remain under `.local/windows-writer-validation-20261026/`.
+
+Both focused Linux filesystem runs pass: 20 filesystem cases, one compile-fail
+documentation test, 97 policy cases and two entropy methods. ARM runs natively
+and x64 uses emulation; all 171 copied inputs and 29 dependency tuples match.
+All five attempted containers are independently absent. The stopped service,
+missing offline dependency and unavailable GUI-library failures remain preserved;
+the full GUI test build is not passed.
+
+D347 is next: legacy Windows fixture result predicates can admit skipped,
+expected-failure, empty or incomplete execution. The current writer review
+independently verifies every distinct method as `ok`, with exact counts; its
+actual evidence remains valid. Correct the reusable runner and prove rejection
+through its actual callers before integrating the supervisor. D345 is unrelated
+and remains unchanged. Next unused defect ID: D348.
+
+Separate preparation under `.local/windows-supervisor-preparation-20261026/`
+contains a two-stage setup/server context and native-credential probe. Both
+compiler targets and sixteen ownership controls pass in that private copy.
+Its first missing-baseline build and copied-environment control failure remain
+preserved. This is preparation, with no actual Windows supervisor result.
+Use an authenticated account/profile harness for credential validation; the
+known network-logon limitation remains an error. Stale-record recovery and
+complete lifecycle requirements still need implementation and evidence.
+
+Continue D347 directly, then complete supervisor/stale-record recovery and packaged lifecycle, followed by 03.4/03.5.
+D338's historical cause remains unknown. D286/D272, frontend `0.0.66`,
+recovery-required financial entry until phase 05, and all publication/data/cost
+restrictions remain unchanged. No product acceptance row advances.
+
 ## Verified guarded adoption; continue metadata ownership
 
 Continuation from `182b543` remains on `feature/windows-database-resources`.

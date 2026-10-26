@@ -1,6 +1,6 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `9e4ec82`.
+Status: In progress on `feature/windows-database-resources` after `d27eb76`.
 Native installation-location ownership is verified; persistent Windows server
 ownership remains in progress.
 Windows preparation and its full actual Windows scenario pass. D279 and D281
@@ -79,6 +79,16 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [unique Windows metadata writer](evidence/03.3-windows-metadata-writer.md)
+now preserves one mutable publication capability beside pinned data and servers.
+Both compiler targets pass 52 ownership controls; native execution passes all
+17 location methods, fifteen adoption methods and three ordinary-account writer
+methods. Native absence, typed completion and independent five-kind cloud absence
+pass. D346 is resolved with failed evidence preserved. D347 records remaining
+legacy runner completeness checks and is next, before supervisor integration.
+D338 remains unexplained; full supervisor, stale-record and packaged lifecycle
+work, 03.4/03.5 and product acceptance remain pending.
 
 The [guarded Windows adoption replay](evidence/03.3-windows-adoption-guarded.md)
 now passes all fifteen adoption methods, thirty ownership compiler controls,

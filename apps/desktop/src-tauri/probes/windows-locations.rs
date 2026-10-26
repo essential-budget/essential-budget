@@ -43,6 +43,16 @@ fn run() -> Result<(), &'static str> {
     if args.len() == 4 {
         let record =
             LocalInstallation::parse(args[3].to_str().ok_or("Invalid fixture record")?.as_bytes())?;
+        if args[2]
+            .to_str()
+            .is_some_and(|mode| mode.starts_with("writer-"))
+        {
+            return writer(
+                locations,
+                args[2].to_str().ok_or("Invalid fixture operation")?,
+                &record,
+            );
+        }
         match args[2].to_str() {
             Some("reserve") => local_installation::persist(locations.selected_mut(), &record)?,
             Some("pending") => {
@@ -72,6 +82,83 @@ fn run() -> Result<(), &'static str> {
         .map_err(|_| "Fixture command unavailable")?;
     match byte[0] {
         b'q' => locations.release(),
+        b'x' => std::process::exit(91),
+        _ => Err("Invalid fixture command"),
+    }
+}
+
+#[cfg(windows)]
+fn writer(
+    mut locations: essential_budget_desktop::windows_locations::WindowsInstallationLocations,
+    mode: &str,
+    record: &essential_budget_native::LocalInstallation,
+) -> Result<(), &'static str> {
+    use essential_budget_desktop::{
+        local_installation::InstallationObservation, windows_data_directory::WindowsDataDirectory,
+    };
+    use essential_budget_native::WindowsDatabaseLocation;
+    use std::io::{Read, Write};
+
+    let location = match locations.location() {
+        WindowsDatabaseLocation::Original => "original",
+        WindowsDatabaseLocation::Fallback => "fallback",
+    };
+    let mut access = locations.access();
+    let storage = access.storage();
+    let resources = access.resource_lease();
+    let data = match access.inspect()? {
+        InstallationObservation::Vacant
+        | InstallationObservation::Interrupted {
+            committed: None, ..
+        } => None,
+        _ => Some(
+            match std::fs::symlink_metadata(storage.directory().join("data")) {
+                Ok(_) => WindowsDataDirectory::reopen(storage)?,
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                    WindowsDataDirectory::create(storage)?
+                }
+                Err(_) => return Err("Fixture data observation unavailable"),
+            },
+        ),
+    };
+    match mode {
+        "writer-write" => access.persist(record)?,
+        "writer-stage" => access.fixture_stage(record)?,
+        "writer-recover" => access.finish_pending(record)?,
+        _ => return Err("Invalid fixture operation"),
+    }
+    if let Some(data) = &data {
+        if data.read_postmaster_record()?.is_some() {
+            return Err("Unexpected fixture database process");
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({
+            "location": location,
+            "directory": storage.directory(),
+            "resourceDirectory": resources.directory(),
+            "writer": true,
+            "dataPinned": data.is_some(),
+        })
+    );
+    std::io::stdout()
+        .flush()
+        .map_err(|_| "Fixture output unavailable")?;
+    let mut byte = [0];
+    std::io::stdin()
+        .read_exact(&mut byte)
+        .map_err(|_| "Fixture command unavailable")?;
+    match byte[0] {
+        b'q' => {
+            drop(data);
+            locations.release()
+        }
+        b'f' if mode == "writer-stage" => {
+            access.finish_pending(record)?;
+            drop(data);
+            locations.release()
+        }
         b'x' => std::process::exit(91),
         _ => Err("Invalid fixture command"),
     }

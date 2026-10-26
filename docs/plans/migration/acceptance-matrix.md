@@ -82,6 +82,16 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [unique Windows metadata writer](evidence/03.3-windows-metadata-writer.md)
+now preserves one mutable publication capability beside pinned data and servers.
+Both compiler targets pass 52 ownership controls; native execution passes all
+17 location methods, fifteen adoption methods and three ordinary-account writer
+methods. Native absence, typed completion and independent five-kind cloud absence
+pass. D346 is resolved with failed evidence preserved. D347 records remaining
+legacy runner completeness checks and is next, before supervisor integration.
+D338 remains unexplained; full supervisor, stale-record and packaged lifecycle
+work, 03.4/03.5 and product acceptance remain pending.
+
 The [guarded Windows adoption replay](evidence/03.3-windows-adoption-guarded.md)
 now passes all fifteen adoption methods, thirty ownership compiler controls,
 eight evidence controls, native diagnostics and exact receipt completeness.
