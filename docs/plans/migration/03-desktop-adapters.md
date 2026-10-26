@@ -1,6 +1,6 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `1fabd78`.
+Status: In progress on `feature/windows-database-resources` after `2dc3afe`.
 Native installation-location ownership is verified; persistent Windows server
 ownership remains in progress.
 Windows preparation and its full actual Windows scenario pass. D279 and D281
@@ -79,6 +79,13 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The [Windows receipt completeness correction](evidence/03.3-windows-receipt-completeness.md)
+resolves D343: empty suites, expected failures and incomplete execution can no
+longer publish successful native receipts. Eleven portable methods, all five
+native tasks and all 21 static tasks pass. Actual Windows replay is blocked by
+interactive cloud reauthentication. D338, adoption acceptance and the unintegrated
+writer prototype retain their existing status; no product row advances.
 
 The [Windows ownership compiler gate](evidence/03.3-windows-ownership-gate.md)
 resolves D342 by replacing private-only lifetime controls with a repository task.

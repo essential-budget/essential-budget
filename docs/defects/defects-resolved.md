@@ -1,5 +1,32 @@
 # Resolved defects
 
+## D343: native receipt can accept incomplete test execution
+
+Found 2026-10-26 during review of the Windows adoption receipt boundary after
+`2dc3afe`. Three portable controls reproduce false success when fixture scope
+state exists: an empty selected suite, a test marked as an expected failure,
+and a suite reporting two cases while running only one. Each returns zero and
+publishes `passed` after cleanup succeeds. Cleanup success does not establish
+that the required native cases executed successfully.
+
+The original eleven-method control run fails at all three new acceptance
+assertions; its log is preserved under
+`.local/windows-adoption-receipts-20261026/`. No prior native result is relabeled:
+the recorded full replays retain their measured case counts and failures.
+Require a positive expected count, an exact executed count and no expected
+failures, while still recording owned cleanup independently. Corrected portable
+and dependency-gate verification was pending at discovery. D338 stays open.
+
+Resolved 2026-10-26. The runner records the expected test count before execution
+and requires a positive, exact completed count without expected failures.
+Cleanup remains independently verified. Eleven portable control methods pass,
+including all three reproduced refusals and their exact receipt fields. All five
+native tasks and all 21 static tasks pass; the two local Windows skips remain
+unavailable native evidence. Original failure logs remain preserved. Actual
+Windows replay is blocked by interactive cloud reauthentication; this portable
+receipt correction does not establish native adoption acceptance or resolve D338.
+See the [receipt evidence](../plans/migration/evidence/03.3-windows-receipt-completeness.md).
+
 ## D342: Windows ownership compiler controls are absent from repository gates
 
 Found during the 2026-10-25 continuation from `1fabd78`. The thirteen recorded

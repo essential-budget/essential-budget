@@ -14,6 +14,46 @@ spec.loader.exec_module(server)
 
 
 class ReceiptControls(unittest.TestCase):
+    def test_incomplete_execution_cannot_publish_success(self):
+        for outcome in ["empty", "expected-failure", "short-run"]:
+            with self.subTest(outcome=outcome), tempfile.TemporaryDirectory(prefix="eb-receipt-control-") as directory:
+                destination = Path(directory) / "receipt.log"
+                destination.write_text('{"status":"passed","run":"stale"}\n')
+
+                class Fixture(unittest.TestCase):
+                    def test_observation(self): pass
+
+                    @unittest.expectedFailure
+                    def test_expected_failure(self): self.fail("Expected failure is not native acceptance")
+
+                class IncompleteSuite(unittest.TestSuite):
+                    def countTestCases(self): return 2
+
+                suite = {
+                    "empty": unittest.TestSuite(),
+                    "expected-failure": unittest.TestSuite([Fixture("test_expected_failure")]),
+                    "short-run": IncompleteSuite([Fixture("test_observation")]),
+                }[outcome]
+                owner = server.locations.WindowsLocationTests
+                with patch.object(owner, "original_scopes", [], create=True), patch.object(
+                    owner, "verify_cleanup", return_value={"originalScopesAbsent": True},
+                ) as cleanup, redirect_stderr(io.StringIO()):
+                    status = server.run_with_receipt(Fixture, destination, suite=suite)
+                receipt = json.loads(destination.read_text())
+                cleanup.assert_called_once_with()
+                self.assertEqual(status, 1, "Incomplete native execution must fail")
+                self.assertEqual(receipt["status"], "failed")
+                self.assertNotEqual(receipt["run"], "stale")
+                self.assertTrue(receipt["originalScopesAbsent"])
+                expected, run, failures = {
+                    "empty": (0, 0, 0), "expected-failure": (1, 1, 1), "short-run": (2, 1, 0),
+                }[outcome]
+                self.assertEqual(receipt["tests"], {
+                    "expected": expected, "run": run, "failures": 0, "errors": 0,
+                    "skipped": 0, "expectedFailures": failures, "unexpectedSuccesses": 0,
+                })
+                self.assertFalse(destination.with_suffix(".pending").exists())
+
     def exercise(self, outcome="pass", cleanup_error=False, setup=True):
         with tempfile.TemporaryDirectory(prefix="eb-receipt-control-") as directory:
             destination = Path(directory) / "receipt.log"
@@ -45,6 +85,10 @@ class ReceiptControls(unittest.TestCase):
             self.assertEqual(receipt["status"], "passed" if outcome == "pass" and setup and not cleanup_error else "failed")
             self.assertGreaterEqual(receipt["finishedAt"], receipt["startedAt"])
             self.assertFalse(destination.with_suffix(".pending").exists())
+            self.assertEqual(receipt["tests"]["expected"], 1)
+            self.assertEqual(receipt["tests"]["run"], 1)
+            self.assertEqual(receipt["tests"]["expectedFailures"], 0)
+            self.assertEqual(receipt["tests"]["unexpectedSuccesses"], 0)
             if cleanup_error or not setup:
                 self.assertEqual(receipt["receiptErrorType"], "AssertionError")
                 self.assertNotIn("originalScopesAbsent", receipt)

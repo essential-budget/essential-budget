@@ -36,14 +36,19 @@ def run_with_receipt(case, destination, suite=None):
     publish()
     result = None
     try:
-        result = unittest.TextTestRunner(verbosity=2).run(
-            suite if suite is not None else unittest.defaultTestLoader.loadTestsFromTestCase(case))
-        receipt["tests"] = {"run": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
-                            "skipped": len(result.skipped)}
+        selected = suite if suite is not None else unittest.defaultTestLoader.loadTestsFromTestCase(case)
+        expected = selected.countTestCases()
+        result = unittest.TextTestRunner(verbosity=2).run(selected)
+        receipt["tests"] = {"expected": expected, "run": result.testsRun,
+                            "failures": len(result.failures), "errors": len(result.errors),
+                            "skipped": len(result.skipped), "expectedFailures": len(result.expectedFailures),
+                            "unexpectedSuccesses": len(result.unexpectedSuccesses)}
         if not hasattr(locations.WindowsLocationTests, "original_scopes"):
             raise AssertionError("Fixture setup did not establish owned scopes")
         receipt.update(locations.WindowsLocationTests.verify_cleanup())
-        receipt["status"] = "passed" if result.wasSuccessful() and not result.skipped else "failed"
+        complete = result.testsRun == expected and expected > 0
+        receipt["status"] = "passed" if (complete and result.wasSuccessful() and
+                                         not result.skipped and not result.expectedFailures) else "failed"
     except BaseException as error:
         receipt["status"] = "failed"
         receipt["receiptErrorType"] = type(error).__name__

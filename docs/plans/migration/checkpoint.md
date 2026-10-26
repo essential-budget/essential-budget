@@ -1,8 +1,46 @@
 # Migration session checkpoint
 
-Updated 2026-10-25 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-26 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
+
+## Verified receipt completeness; Windows sign-in required
+
+Continuation from `2dc3afe` remains on `feature/windows-database-resources`.
+See the [receipt correction evidence](evidence/03.3-windows-receipt-completeness.md).
+D343 is resolved: empty suites, expected failures and incomplete execution cannot
+publish successful native receipts. All three original false successes are
+reproduced and preserved. The corrected eleven portable methods, all five native
+tasks and all 21 static tasks pass. Next unused defect ID: D344.
+
+The static run passes 477 cases and 67 pure TypeScript files at per-file
+four-metric 100%. Two Windows-only local skips remain unavailable native evidence.
+All 52 Rust coverage inputs are unchanged; retain the prior 97-case, 22-file
+four-metric result without claiming a new measurement. Production behavior,
+frontend `0.0.66`, D338 and every pending acceptance row remain unchanged.
+Private logs and review are under `.local/windows-adoption-receipts-20261026/`.
+
+The concrete blocker is interactive cloud reauthentication. Both automatic token
+refresh and a read-only test-instance listing fail with the same noninteractive
+reauthentication refusal. No resource or native Windows session was started.
+No Windows image is available in this workspace; cross-compilation cannot
+replace native acceptance. The developer must run `gcloud auth login` for the existing
+authorized test account and confirm completion. No credential needs to be shared.
+
+After sign-in, independently recheck the exact ledgers of all six finished
+Windows sessions before creating a fresh bounded host and source map. Run the
+corrected receipt controls and actual adoption/diagnostic scenarios, preserving
+D338's original failure and collecting file-user/ownership/permission/job evidence
+before teardown if it recurs. Do not infer causality from passing repetitions.
+The prior finished session pointers remain authoritative for ownership audits;
+never revive or extend those sessions.
+
+The unique metadata-writer prototype stays unintegrated until the adoption
+prerequisites are complete. Supervisor composition, stale-record recovery,
+packaged lifecycle and 03.4/03.5 follow. D286/D272 and recovery-required financial
+entry until phase 05 remain unchanged. Continue authorized local implementation
+and verified commits after the access blocker clears; pushes, publication,
+production actions and paid-scope changes remain developer-controlled.
 
 ## Reproducible Windows ownership gate; adoption remains pending
 

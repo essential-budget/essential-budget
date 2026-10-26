@@ -1451,3 +1451,14 @@ complete weakened-destructor rejection control pass locally. The default native
 gate runs the portable evidence controls without requiring an installed Windows
 target. Remote CI and actual native Windows behavior remain separate evidence.
 See the [ownership gate scope](../plans/migration/evidence/03.3-windows-ownership-gate.md).
+
+## Phase 03.3 Windows receipt completeness
+
+The existing test owners `scripts/check-windows-server.py` and
+`scripts/check-windows-receipt-controls.py` now reject empty, expected-failure
+and incompletely executed suites before successful evidence admission. Expected
+and actual counts are recorded; cleanup remains independently required. Eleven
+portable methods and the native/static graphs pass. Both files remain classified
+tests, with no new dependency or production pure scope. The actual Windows replay
+requires cloud reauthentication; no native acceptance is inferred. See the
+[receipt correction](../plans/migration/evidence/03.3-windows-receipt-completeness.md).

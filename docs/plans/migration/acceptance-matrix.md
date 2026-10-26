@@ -82,6 +82,13 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [Windows receipt completeness correction](evidence/03.3-windows-receipt-completeness.md)
+resolves D343: empty suites, expected failures and incomplete execution can no
+longer publish successful native receipts. Eleven portable methods, all five
+native tasks and all 21 static tasks pass. Actual Windows replay is blocked by
+interactive cloud reauthentication. D338, adoption acceptance and the unintegrated
+writer prototype retain their existing status; no product row advances.
+
 The [Windows ownership compiler gate](evidence/03.3-windows-ownership-gate.md)
 resolves D342 by replacing private-only lifetime controls with a repository task.
 Both Windows compiler targets pass thirty ownership controls and eight portable
