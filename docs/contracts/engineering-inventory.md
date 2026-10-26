@@ -1500,3 +1500,14 @@ the uncached ownership gate. D346 retains the original fixture findings and
 failed ACL comparison, with its correction verified. Independent native/cloud
 absence and final evidence review pass. D347 retains the next runner-completeness
 correction. See the [writer evidence](../plans/migration/evidence/03.3-windows-metadata-writer.md).
+
+## Phase 03.3 Shared native result accounting
+
+`native-test-results.py` supplies the complete-result runner used by eleven
+Windows fixture entry points. `check-native-test-results-controls.py` verifies
+its outcomes, both runner entry forms, the actual location caller and complete
+wiring. Both are nonproduction verification code; no production pure scope or
+native implementation changes. The required native task gains the seven portable
+methods. All 536 source files are classified. The seven controls, eleven prior
+receipt methods, full native/static graphs and weakened-source refusal pass.
+See the [result-boundary evidence](../plans/migration/evidence/03.3-windows-suite-completeness.md).

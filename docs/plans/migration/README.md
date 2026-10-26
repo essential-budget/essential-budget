@@ -18,6 +18,13 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
+The [shared native result runner](evidence/03.3-windows-suite-completeness.md)
+resolves D347 across eleven Windows entry points. The actual location entry
+reproduces four false successes; the correction and weakened-source rejection
+pass seven new controls, eleven receipt controls and the full native/static
+graphs. Native implementation inputs are unchanged, and no new Windows feature
+result is inferred. Continue supervisor/stale-record/packaged work and 03.4/03.5.
+
 The [unique Windows metadata writer](evidence/03.3-windows-metadata-writer.md)
 now preserves one mutable publication capability beside pinned data and servers.
 Both compiler targets pass 52 ownership controls; native execution passes all

@@ -8,6 +8,7 @@ from contextlib import contextmanager, ExitStack
 import base64
 import ctypes
 from ctypes import wintypes
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,10 @@ import threading
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("native_test_results", Path(__file__).with_name("native-test-results.py"))
+results = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(results)
+NativeTestRunner = results.NativeTestRunner
 
 
 def disable_fixture_privileges():
@@ -408,4 +413,4 @@ New-Item -ItemType Junction -Path $v.alias -Target $v.target | Out-Null
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    unittest.main(verbosity=2, testRunner=NativeTestRunner)

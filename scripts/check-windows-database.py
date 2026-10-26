@@ -80,8 +80,8 @@ def exercise(**fixture):
     # remains in supervisor composition and its explicitly selected baseline gate.
     methods = [name for name in unittest.defaultTestLoader.getTestCaseNames(WindowsDatabaseTests)
                if name != "test_z_compiled_baseline_commits_identity_and_refuses_unsafe_replay"]
-    result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(WindowsDatabaseTests(name) for name in methods))
-    if not result.wasSuccessful() or result.testsRun != 12 or result.skipped:
+    result = postgres.processes.storage.NativeTestRunner(verbosity=2).run(unittest.TestSuite(WindowsDatabaseTests(name) for name in methods))
+    if not result.wasSuccessful() or result.testsRun != 12:
         raise AssertionError("Windows authenticated connection cases failed")
     return {"authenticatedMethods": result.testsRun, "authenticatedConnectionVerified": True}
 

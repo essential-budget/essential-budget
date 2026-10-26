@@ -349,8 +349,9 @@ if __name__ == "__main__":
     parser.add_argument("--resources", type=Path, default=os.environ.get("EB_DATABASE_RESOURCE_PATH"))
     parser.add_argument("--manifest-sha256", default=os.environ.get("EB_DATABASE_MANIFEST_SHA256"))
     OPTIONS, remaining = parser.parse_known_args()
-    result = unittest.main(argv=[__file__, *remaining], exit=False).result
+    result = unittest.main(argv=[__file__, *remaining], exit=False, testRunner=storage.NativeTestRunner).result
     if hasattr(WindowsInitializationProcessTests, "owned"):
         receipt = WindowsInitializationProcessTests.verify_cleanup()
+        receipt["tests"] = result.counts()
         (ROOT / ".local/database-resource-command-initialization-scopes.log").write_text(json.dumps(receipt) + "\n")
     raise SystemExit(0 if result.wasSuccessful() else 1)

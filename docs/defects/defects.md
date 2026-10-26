@@ -1,25 +1,5 @@
 # Open defects
 
-## D347: legacy Windows fixture exits do not require complete execution
-
-Found 2026-10-26 during review of the metadata-writer replay.
-`scripts/check-windows-locations.py` uses only `result.wasSuccessful()` for its
-exit code. The same final predicate appears in resource preparation, fallback,
-data-directory, initialization-process and password fixture runners. The database
-runner adds count/skip checks but does not explicitly refuse expected failures.
-A skipped or expected-failure suite can therefore exit successfully; an empty
-or interrupted suite can also satisfy the simpler predicate. These are source
-findings; no new false native feature success is claimed.
-
-The current writer's collected output independently shows all 22 storage/metadata,
-eight ownership-evidence and 17 location results as distinct `ok` entries, with
-exact total counts. The private completion reviewer now requires those entries,
-so the current actual run is not inferred from the weaker exit predicate.
-Server/adoption receipts retain the D343 completeness guard. Preserve the active
-frozen session and its failures. Correct the remaining reusable runner boundary
-and prove its refusals before integrating the supervisor; do not treat skips,
-expected failures, empty or incomplete execution as passing native evidence.
-
 ## D345: iOS archive verifier has the same incomplete-list admission pattern
 
 Found 2026-10-26 while tracing D344's cloud-list consumers.

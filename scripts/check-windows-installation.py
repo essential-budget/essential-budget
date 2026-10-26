@@ -241,4 +241,4 @@ New-Item -ItemType Junction -Path $v.path -Target $v.target | Out-Null
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    unittest.main(verbosity=2, testRunner=storage.NativeTestRunner)

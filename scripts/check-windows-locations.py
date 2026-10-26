@@ -417,8 +417,9 @@ if __name__ == "__main__":
     method = "test_pinned_full_initialization_authentication_and_supported_shutdown"
     suite.addTest(SelectedInitializationTests(method))
     suite.addTest(FallbackSelectedInitializationTests(method))
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    result = storage.NativeTestRunner(verbosity=2).run(suite)
     receipt = WindowsLocationTests.verify_cleanup() if hasattr(WindowsLocationTests, "original_scopes") else {"setupIncomplete": True}
+    receipt["tests"] = result.counts()
     receipt["resources"] = resources.WindowsResourcePreparationTests.verify_cleanup()
     receipt["originalInitialization"] = SelectedInitializationTests.verify_cleanup() if hasattr(SelectedInitializationTests, "owned") else {"setupIncomplete": True}
     receipt["fallbackInitialization"] = FallbackSelectedInitializationTests.verify_cleanup() if hasattr(FallbackSelectedInitializationTests, "owned") else {"setupIncomplete": True}

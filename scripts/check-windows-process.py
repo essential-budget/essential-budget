@@ -193,4 +193,4 @@ if __name__ == "__main__":
     parser.add_argument("--foreign-pid", type=int)
     parser.add_argument("--foreign-image", type=Path)
     OPTIONS = parser.parse_args()
-    unittest.main(argv=[__file__], verbosity=2)
+    unittest.main(argv=[__file__], verbosity=2, testRunner=storage.NativeTestRunner)

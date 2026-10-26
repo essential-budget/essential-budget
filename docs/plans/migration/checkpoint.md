@@ -4,6 +4,39 @@ Updated 2026-10-26 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Verified native suite completeness; continue supervisor
+
+D347 is resolved after writer commit `11d7204`. See the [suite-completeness evidence](evidence/03.3-windows-suite-completeness.md).
+The original location entry reproduces four false successes: skipped,
+expected-failure, empty and incomplete execution. One complete-result runner
+now governs eleven Windows entry points. Seven new controls, eleven existing
+receipt controls, the full five-task native graph and all 21 static tasks pass.
+The weakened predicate is rejected through all four actual-entry refusal cases;
+temporary scopes/source are absent. Original failed evidence remains preserved.
+
+The static graph passes 495 unit cases and all 67 pure TypeScript files at
+per-file four-metric 100%, with 536 source files classified. All 106 native
+implementation inputs match the verified writer. Retain the prior Rust coverage
+scope without claiming another measurement. The 657-input map is
+`6396b7012ad406248d10c6857019ec49f1c95599a3099a02bf954872fd4afa50`.
+Private receipts remain under `.local/windows-suite-completeness-20261026/`.
+No host was started for this portable verification correction.
+
+Continue the private preparation under
+`.local/windows-supervisor-preparation-20261026/`, rebasing only reviewed changes
+onto current source. It has two-stage setup/server ownership, a native-credential
+probe and sixteen passing compiler controls, but no actual Windows supervisor
+result. Preserve its failed missing-baseline preparation and copied-environment
+control. Actual native credentials require the established authenticated
+account/profile harness; never reinterpret network-logon unavailability as missing.
+
+Integrate and verify supervisor composition, complete stale-record recovery and
+packaged lifecycle, then 03.4/03.5. Every numbered slice still needs its tests,
+review, evidence and verified local commit. Continue immediately across those
+milestones. D338, unrelated D345, D286/D272, frontend `0.0.66`, recovery-required
+financial entry until phase 05 and all publication/data/cost restrictions remain
+unchanged. No product acceptance row advances. Next unused defect ID: D348.
+
 ## Verified metadata writer; continue runner completeness
 
 The unique writer is integrated after guarded adoption commit `d27eb76` on

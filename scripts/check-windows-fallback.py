@@ -479,8 +479,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.allow_storage_validation:
         parser.error("Explicit disposable Windows storage validation is required")
-    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(WindowsFallbackTests))
+    result = storage.NativeTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(WindowsFallbackTests))
     receipt = WindowsFallbackTests.verify_cleanup()
+    receipt["tests"] = result.counts()
     destination = ROOT / ".local/database-resource-command-fallback-scopes.log"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(receipt) + "\n", encoding="utf-8")

@@ -2134,5 +2134,13 @@
   "scripts/check-cloud-list-controls.py": {
     "kind": "test",
     "reason": "Native controller observation controls with simulated cloud commands and real local receipt validation"
+  },
+  "scripts/native-test-results.py": {
+    "kind": "test",
+    "reason": "Shared complete-execution result and runner for opt-in native fixture suites."
+  },
+  "scripts/check-native-test-results-controls.py": {
+    "kind": "test",
+    "reason": "Portable complete-result, native program entry, cleanup-preserving location entry and caller wiring controls."
   }
 }
