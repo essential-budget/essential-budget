@@ -4,6 +4,58 @@ Updated 2026-10-26 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Verified guarded adoption; continue metadata ownership
+
+Continuation from `182b543` remains on `feature/windows-database-resources`.
+See the [guarded replay evidence](evidence/03.3-windows-adoption-guarded.md).
+The configured account refreshes successfully. All thirty fresh complete queries
+verify absence for the six preceding sessions before the new bounded host starts.
+The earlier authentication failures and rejected access inference remain below.
+
+The fresh Windows session passes ten diagnostic methods, eleven receipt methods,
+three file-user controls, thirty ownership compiler controls, eight evidence
+controls and the complete fifteen-method adoption task. All 22 original and
+22 fallback adoption scopes are absent. Ordinary-account diagnostics, five
+atomic-publication controls and all six native absence checks pass. Only the
+two deliberate mapping denials appear in cleanup-failure evidence.
+
+Reviewed typed completion passes. The controller exits zero after 38.919 minutes,
+and five independent complete queries confirm VM, disk, firewall, subnet and
+network absence. Final post-cleanup review passes. No host remains and the
+source freeze has ended. Private receipts are under
+`.local/windows-adoption-guarded-20261026/`; its session pointer and exact ledger
+remain authoritative for ownership audits. Never revive or extend this session.
+The verified map has 655 inputs, SHA-256
+`49d66e0779533f36bc8452ab5557b13507c82b347e9f7c5c5dbed22a42290bc9`.
+
+D338 remains open: passing repetitions do not establish its historical cause.
+Keep its original failed replay and all later observations. The current corrected
+native prerequisites permit integrating the unique metadata-writer boundary;
+complete adoption, packaged lifecycle and product acceptance remain pending.
+No source requirement, absence check or dependency is weakened.
+
+The separate preparation under `.local/windows-writer-preparation-20261026/`
+contains five native-file changes, three prospective Windows methods and an
+expanded 52-case ownership gate. Its local 28-test native suite, strict compiler
+checks, deliberately cloneable-writer rejection and focused Windows analysis
+pass. Preserve its earlier failed Clippy checks and fixture-review findings.
+It remains unintegrated and is not actual Windows writer evidence. Apply only
+the reviewed changes to current source, retaining the checked ancestor walk and
+exclusive public mutation signatures. Extend the location task's ownership
+dependency, then run the full applicable local checks and actual Windows tests.
+
+Next-session scripts under `.local/windows-writer-validation-20261026/` remain
+unlaunched and have no frozen map. Review them against the integrated source,
+recheck all seven finished sessions, freeze a fresh map and run writer metadata,
+selected-location, ordinary-account and adoption regressions with independent
+cleanup. Complete each slice's review, documentation and verified local commit,
+then continue supervisor composition, stale-record recovery, packaged lifecycle
+and 03.4/03.5 without stopping at the milestone.
+
+D345 and D286/D272, frontend `0.0.66`, recovery-required financial entry until
+phase 05, and publication/data/cost restrictions remain unchanged. Next unused
+defect ID: D346.
+
 ## Complete cloud-query guard; correct-account sign-in still required
 
 Continuation from `9e4ec82` remains on `feature/windows-database-resources`.

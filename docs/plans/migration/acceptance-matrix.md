@@ -82,6 +82,15 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [guarded Windows adoption replay](evidence/03.3-windows-adoption-guarded.md)
+now passes all fifteen adoption methods, thirty ownership compiler controls,
+eight evidence controls, native diagnostics and exact receipt completeness.
+Ordinary-account diagnostics, all native absence checks, typed completion,
+controller cleanup and five independent complete service queries pass. The
+finished session has no remaining cloud resource. D338's historical cause and
+full adoption acceptance stay pending. Continue the unique metadata writer,
+then supervisor/stale-record/packaged work and 03.4/03.5; no product row advances.
+
 The [cloud-query correction](evidence/03.3-cloud-query-completeness.md)
 resolves D344 for the native controller: warning-bearing empty or partial lists
 cannot establish absence or authorize cleanup. The actual denied zero-exit query

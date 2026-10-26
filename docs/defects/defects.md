@@ -79,6 +79,15 @@ failure or identify its cause. D341 separately corrects the new mapping control'
 unexpected-failure cleanup path. Full adoption remains pending. See
 [the new evidence](../plans/migration/evidence/03.3-windows-deletion-observation.md).
 
+Further verification, 2026-10-26: the corrected full adoption task passes all
+fifteen methods in 1,051.059 seconds, including the historical crash scenario,
+with exact expected/executed counts and no skips or expected failures. All
+22 original and 22 fallback scopes are absent. Its raw failure log adds nothing
+to the deliberate diagnostic mapping entry. Ordinary-account diagnostics,
+independent native absence, reviewed completion and fresh complete cloud absence
+queries also pass. This does not establish the historical cause or resolve D338.
+See the [guarded replay](../plans/migration/evidence/03.3-windows-adoption-guarded.md).
+
 ## D286: pinned Windows initialization refuses long executable and data paths
 
 Found 2026-10-24 during preparation for Windows supervisor composition. The
