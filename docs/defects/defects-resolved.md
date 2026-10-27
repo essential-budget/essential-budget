@@ -1,5 +1,142 @@
 # Resolved defects
 
+## D374: cloud ownership guard cannot validate the shorter absolute deadline
+
+Found 2026-10-27 during fresh bounded build-host admission. The controller creates
+an instance with an absolute deletion timestamp at its original 75-minute bound,
+but the shared ownership schema requires a two-hour maximum-duration field.
+The exact instance is rejected both before workload admission and during guarded
+cleanup. The controller exits 1, and an independent absence query correctly
+reports the remaining resource. No source upload or application test executes.
+All original guard failures, the failed absence query and the frozen source map
+remain under `.local/windows-packaged-correction-build-20261027/`.
+
+An isolated correction requires an explicit expected start and termination time,
+a positive interval no longer than 75 minutes, the matching observed instant,
+automatic restart disabled, deletion at expiry, and all existing ownership,
+disk, network and service-account checks. A competing duration/timestamp is
+refused. Legacy two-hour scopes retain their exact existing contract. Four of
+62 controls fail against the original; all 62 corrected controls pass with
+per-file 100% statements, branches, functions and lines. The actual exact-deadline
+guard passes, and the owned VM and boot disk are deleted. A subsequent owned
+subnet deletion times out after 300 seconds; its streams and unconfirmed result
+are retained, and fresh complete queries govern recovery. Final cloud absence,
+integration, local gates and a new fresh scope remain pending. Never reuse this
+failed host or reinterpret the admission failure as a native result.
+
+Resolved 2026-10-27 for the exact deadline ownership boundary. Fresh complete
+queries show the timed-out subnet deletion completed; the remaining network is
+re-observed against its original identity and deleted. Five complete independent
+queries confirm VM, disk, firewall, subnet and network absence. The source freeze
+ends with the failed workload still failed. The controller and failed absence
+query remain unchanged, including the subnet command timeout.
+
+The correction is integrated with 62 passing focused controls, 514 unit cases
+and all 21 static tasks uncached. All 67 pure TypeScript files meet per-file
+four-metric 100%. The integrated command accepts the retained actual observation
+and refuses four unsafe variants. Fresh controller, command and observer callers
+now supply the exact ledger deadline; their expectation also passes the retained
+actual observation. No new cloud operation is used for that replay. Native
+application builds and runtime validation require a new fresh scope; no product
+acceptance advances. See the [deadline evidence](../plans/migration/evidence/03.3-cloud-absolute-deadline.md).
+
+## D373: original-root control expects a driver after setup rejects the directory
+
+Found 2026-10-27 during review of the D358 control. Its original application and
+fixture both select the shared WebView directory. Fixture setup inspects that
+directory before driver readiness, so unknown WebView contents cause setup
+refusal before the control can issue its planned bootstrap request. The old
+control therefore waits for an unreachable driver. This is a source-supported
+candidate, not an executed native control failure.
+
+Require the specific installation-state setup refusal, a nonzero application
+exit, actual new WebView contents, byte-identical reserved metadata, absent
+credentials and absent database. Keep unreserved-fixture refusal distinct and
+reject generic storage errors. The original control remains preserved; actual
+packaged rejection and cleanup are still required.
+
+Dismissed 2026-10-27 by reading the full installation inspection contract:
+unknown-directory enumeration occurs only when no committed record exists. This
+control first commits its synthetic reservation, so setup accepts that record and
+the supervisor performs the later strict content refusal. The original control's
+bootstrap assertion is correct. The proposed setup-refusal rewrite is discarded
+and preserved privately; all three public fixture files are restored byte-for-byte.
+No native execution or new passing control is claimed by this dismissal. D358
+remains open for actual original-root rejection after the D370 prerequisite fix.
+
+## D363: direct Windows package preparation omits frontend build
+
+After the PE-reader correction, the actual debug instrumented attempt reaches
+Tauri and fails because the clean workspace has no desktop frontend assets.
+The direct prepare-only path builds native probes but never runs the frontend
+graph. Preserve attempt 3 and its diagnostic under
+`.local/windows-packaged-build-20261026/`. No MSI was produced.
+
+The correction runs the existing desktop Turborepo build through the guarded
+local task runner before packaging. It retains the current frontend version
+and compiled source. Require a guarded source transition, actual Windows build
+and package inspection; the original missing-assets failure remains evidence.
+
+Resolved 2026-10-27 for native package preparation. The exact guarded correction
+passes all four actual Windows debug/release instrumented and ordinary MSI builds.
+Each archive has 720 independently verified files; all variants pass native
+analysis and package/resource/privacy checks, and ordinary variants prove test
+driver absence. Six native absence checks, five publication controls, typed
+completion, controller exit zero and five independent complete cloud queries
+pass. The original failed attempt and source transition remain preserved.
+Interactive lifecycle and release redistribution are separate pending obligations.
+
+See the [packaged continuation](../plans/migration/evidence/03.3-windows-packaged-lifecycle.md).
+
+## D362: Windows package builder omits the native PE reader
+
+The first actual debug instrumented package attempt fails before MSI creation.
+Both resource audit calls omit the required PE reader keyword argument, so the
+Windows subprocess attempts to execute `None` and raises `WinError 2`. The
+71.111-second failed attempt, exact source and traceback remain under
+`.local/windows-packaged-build-20261026/`. No package success is inferred.
+
+The correction supplies the configured pinned LLVM reader at both call sites.
+Record the exact guarded source transition and rerun the actual Windows matrix
+within the existing session bounds. Package checks and cleanup remain required.
+
+Resolved 2026-10-27 for native package preparation. The exact guarded correction
+passes all four actual Windows debug/release instrumented and ordinary MSI builds.
+Each archive has 720 independently verified files; all variants pass native
+analysis and package/resource/privacy checks, and ordinary variants prove test
+driver absence. Six native absence checks, five publication controls, typed
+completion, controller exit zero and five independent complete cloud queries
+pass. The original failed attempt and source transition remain preserved.
+Interactive lifecycle and release redistribution are separate pending obligations.
+
+See the [packaged continuation](../plans/migration/evidence/03.3-windows-packaged-lifecycle.md).
+
+## D360: application compilation exhausts storage after capacity preflight
+
+Found 2026-10-26 during packaged-application preparation after verified backend
+commit `2b41d76`. The bundled application analysis begins after a ten-GiB free-space
+check, then dependency archive, object and temporary-file writes report storage
+exhaustion. The verification process exits 120 without its terminal JSON receipt.
+Neither instrumented analysis nor command tests run. No packaged runtime result
+exists. Preserve the original compiler log and absent-receipt observation under
+`.local/windows-packaged-preparation-20261026/`; the completed backend and its
+independent cloud cleanup remain verified.
+
+Review remaining inactive rebuildable caches, retain all source and evidence,
+reduce compiler concurrency and monitor local capacity before retrying in a
+separate attempt. Do not treat the capacity preflight as a guarantee or infer a
+passing application check from earlier backend verification. Resolution requires
+the complete unchanged application checks and honest preservation of this failure.
+
+Resolved 2026-10-26 for application compiler preparation. Inactive caches from
+prior isolated validation workspaces are removed while preserving source, raw
+logs, receipts, top-level executables and package artifacts. The separate retry
+uses one compiler job, the retained foundation build cache and a three-GiB
+capacity stop condition. Bundled and instrumented analysis plus the existing
+command tests all pass against unchanged application inputs. Observed free space
+stays above twelve GiB. The original failed compiler log, exit 120 and missing
+terminal receipt remain preserved. No native Windows package result is inferred.
+
 ## D356: local disk exhaustion interrupts validation and automatic cleanup
 
 Found 2026-10-26 during the integrated worker replay. Local storage exhaustion

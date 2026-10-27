@@ -1,5 +1,180 @@
 # Open defects
 
+## D372: initializer controls reserve beneath a missing application parent
+
+Found 2026-10-27 while reviewing the next packaged controls after D370. Those
+controls reserve the database before launching WebView. Their fresh disposable
+scope has no application parent, while the single-child storage acquisition
+requires an existing validated ancestor. The main lifecycle case creates that
+parent during its unreserved launch, hiding this prerequisite from that case.
+
+Create only the absent, ledger-owned synthetic application parent before the
+control reservation, with normal inherited permissions. Preserve actual native
+validation of that parent and the database child; do not repair existing ACLs
+or pre-create the database. Verify fresh, existing and refused ownership paths,
+then run the actual initializer controls before resolution.
+
+## D371: private runtime controller exceeds its wall-clock workload bound
+
+Found 2026-10-27 after both ordinary runtime matrices failed. The controller
+remains in its completion wait beyond the original 75-minute wall-clock bound.
+Its predicate uses only the monotonic clock. The exact clock discrepancy is not
+established; no cause or successful deadline enforcement is inferred. No further
+validation is admitted after observing the overrun. Exact owned-process checks
+precede interruption at 5,402.407 wall-clock seconds. An initial parent-command
+guard refusal, final stop receipt and all controller streams remain preserved.
+
+Account, profile, task, credential, network and native-path cleanup pass before
+interruption. The controller exits with signal status -2 after guarded cloud
+cleanup; five independent complete queries confirm VM, disk, firewall, subnet
+and network absence. No workload success or typed successful completion exists.
+The source freeze has ended. Never revive this finished host. Before another
+scope, enforce both elapsed and wall deadlines, verify deadline controls and
+provide an independent cleanup trigger. Do not extend the authorized bound.
+
+## D370: packaged Windows startup refuses storage before the expected fixture guard
+
+Found 2026-10-27 in the fresh matrix after the UTF-8 correction. The actual debug
+application exits during its setup hook with `Invalid local storage`, rather than
+the expected unreserved-fixture rejection. The case fails after 10.306 seconds;
+both credential targets and all claimed system paths are absent afterward. The
+second matrix and its complete independent archive remain separate from D369.
+
+The cause is not yet established. Inspect the actual application-selected paths
+and storage ACL boundary under the same ordinary visible account. Do not broaden
+the refusal assertion, precondition away a product startup defect, or count either
+matrix as passing. The five later cases remain unexecuted.
+
+The subsequent ordinary-account diagnostic establishes the failing boundary.
+The compiled identifier and selected directory match. WebView has created that
+directory with inherited access for the current user, SYSTEM and Administrators;
+its DACL is not protected. Single-child native storage acquisition passes there,
+while nested acquisition reproduces `Invalid local storage`. The fallback
+account parent and database both have protected DACLs. Diagnostic cleanup passes.
+Use existing-ancestor validation for the application parent while preserving
+private database-child and fallback requirements, then verify actual startup and
+hostile ACL refusals. No successful lifecycle result is inferred from diagnosis.
+
+## D369: ordinary Windows fixture reads the UTF-8 adapter probe as CP1252
+
+Found 2026-10-27 in the first actual debug lifecycle case. Fixture preparation
+reads the pinned JavaScript adapter probe with the machine's default encoding.
+The ordinary Windows session uses CP1252 and raises `UnicodeDecodeError` at byte
+182336 before creating a session or launching the application. The case fails
+after 11.369 seconds; both credential targets and all owned system paths are
+independently confirmed absent. The other five cases never execute.
+
+The failed matrix, task exit, complete diagnostic archive and independent archive
+review remain under `.local/windows-packaged-runtime-20261027/`. Require explicit
+UTF-8 decoding, an exact guarded source transition, local verification and a fresh
+complete runtime matrix. Preserve the original failed case and its cleanup proof.
+
+## D368: PowerShell-only isolation wrapper misreads an unset native exit code
+
+Found 2026-10-27 in actual runtime attempt 3. The isolation script publishes its
+verified admission marker, then the outer wrapper fails because it compares
+`$LASTEXITCODE` with zero even though that script invokes only PowerShell commands.
+The variable is unset in this invocation. The failed wrapper and collected
+receipt remain preserved under the private runtime directory. Do not repeat
+isolation over its already owned rule or count this failed attempt as passing.
+
+Use terminating PowerShell errors and an explicit successful script exit. Require
+native controls for unset and stale native-command status, independent inspection
+of the existing admission proof and complete actual matrix/network cleanup.
+
+## D367: optional task diagnostics refuse an actively written Windows stream
+
+Found 2026-10-27 during actual ordinary-session observation. Adding console
+diagnostics through `ReadAllText` fails because its sharing mode conflicts with
+the running task's open output stream. Observation 5 remains failed with both
+streams and its terminal receipt preserved; this does not establish a workload
+failure. The exact reader is retained under the private runtime directory.
+
+Use an explicitly shared, bounded read for active diagnostics and require a new
+actual observation. Do not erase the failed read or infer a desktop result from
+successful account setup.
+
+## D366: interrupted private runtime observations can overwrite failed evidence
+
+Found 2026-10-27 while preparing polling across the scheduled desktop reboot.
+The private reader numbers attempts from completed JSON receipts only. An
+interrupted read leaves streams without that receipt, so the next call can reuse
+the number, overwrite the guard stream and then fail opening an existing output.
+Failed target reads also discard their raw streams. Three portable controls fail
+against the original reader, including retained timeout evidence, independent
+attempt allocation and target-read refusal diagnostics. Original source and logs
+remain under `.local/windows-packaged-runtime-20261027/`.
+
+Reserve a new observation before network work, count every existing attempt
+artifact, and retain terminal failure metadata and both streams on every path.
+This is private validation evidence handling; no application source changes.
+
+All three corrected portable controls pass, and a fresh guarded read from the
+active Windows host succeeds with the new reserved-attempt receipt. Replaying
+the original source against the same final controls still fails all three. Final
+review and session cleanup remain pending; neither original log is overwritten.
+
+## D365: packaged database cleanup admits a handle before creation verification
+
+Found 2026-10-27 during pre-runtime ownership review. The packaged scope first
+probes a database process, then enters the server cleanup context, and only then
+compares the opened handle's creation time. If ownership changes between the
+probe and handle acquisition, the mismatch rejects the observation after cleanup
+has already been armed. Closing that context can signal the unverified process.
+No interactive host has started. Exact original sources remain under
+`.local/windows-packaged-preparation-20261026/process-admission/`.
+
+Require creation verification on the retained handle before cleanup admission;
+refused handles must only be closed. Preserve the original failure controls and
+verify accepted ownership, missing creation evidence, exited processes and cleanup
+errors before continuing native validation.
+
+The original twelve-control run fails four cases: changed creation and missing
+creation both signal an unverified process, an exited process enters the owned
+body, and a signaling error skips handle closure. All twelve corrected controls
+pass. The native run must also refuse an intentionally mismatched creation time
+while the same real database process remains live. D365 remains open for that
+actual Windows evidence.
+
+## D364: runtime bootstrap draft retains an unmatched session wrapper
+
+Found 2026-10-27 while reviewing the fresh interactive-host preparation. Truncating
+the earlier long-session bootstrap before its readiness loop also removes the
+closing handler while retaining its opening `try` scope. This is an unexecuted
+private draft; no host is launched and no parser pass is claimed. The exact draft
+and source hashes remain under `.local/windows-packaged-runtime-20261027/`.
+
+The correction removes that obsolete outer wrapper while retaining the bounded
+local controller and typed outcome requirement. Require the actual Windows
+parser to reject the preserved original and accept all current PowerShell
+payloads before ordinary workflow admission. No application source changes.
+
+The fresh Windows parser now rejects the exact preserved original and accepts
+all five current private PowerShell payloads. Both corrected instrumented package
+archives rehydrate into four fresh roots with all 1,440 file hashes verified.
+These are actual preparation results; interactive cases and final cleanup remain
+pending.
+
+## D361: initializer resume failure skips packaged application cleanup
+
+Review of the packaged fixture finds that `WindowsSession.close` resumes the
+initializer before attempting application cleanup in the same block. A resume
+error therefore prevents termination of the already verified owned application.
+Three portable controls run against the preserved draft: two fail and one passes.
+The failures reproduce skipped application termination and loss of the independent
+exit failure; the unknown-owner refusal remains intact. Original source and logs
+remain under `.local/windows-packaged-preparation-20261026/`.
+
+Attempt initializer cleanup and exact owned application cleanup independently,
+retain all errors and always close the diagnostic stream. Unknown ownership must
+still refuse process mutation. The private correction needs portable controls
+and actual Windows failure-cleanup evidence before resolution.
+
+The correction is now integrated after verified build-session cleanup. All six
+portable cleanup controls pass, including independent termination after resume
+failure, preservation of all errors, unknown-owner refusal and failed-termination
+reporting. Native packaged failure cleanup remains pending.
+
 ## D359: initializer resume draft accepts a changed pause count
 
 Status: Open; private fixture correction passes portable controls, actual Windows

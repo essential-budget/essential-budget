@@ -7,6 +7,12 @@ export const cloudTargetSchema = z.strictObject({
   token: runTokenSchema,
   project: z.string().regex(/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/),
   zone: z.string().regex(/^[a-z]+-[a-z]+[0-9]-[a-z]$/),
+  deadline: z
+    .strictObject({
+      startedAt: z.iso.datetime({ offset: true }),
+      terminationTime: z.iso.datetime({ offset: true }),
+    })
+    .optional(),
 });
 export type CloudTarget = z.infer<typeof cloudTargetSchema>;
 
@@ -52,7 +58,8 @@ const instanceSchema = z.object({
   scheduling: z.object({
     automaticRestart: z.literal(false),
     instanceTerminationAction: z.literal("DELETE"),
-    maxRunDuration: z.object({ seconds: z.literal("7200") }),
+    maxRunDuration: z.object({ seconds: z.literal("7200") }).optional(),
+    terminationTime: z.iso.datetime({ offset: true }).optional(),
   }),
 });
 
@@ -63,6 +70,25 @@ export function assertDisposableCloudTarget(
 ): void {
   const target = cloudTargetSchema.parse(expected);
   const instance = instanceSchema.parse(observation);
+  const schedule = instance.scheduling;
+  if (target.deadline) {
+    const termination = Date.parse(target.deadline.terminationTime);
+    const duration = termination - Date.parse(target.deadline.startedAt);
+    if (
+      duration <= 0 ||
+      duration > 75 * 60 * 1000 ||
+      schedule.maxRunDuration !== undefined ||
+      schedule.terminationTime === undefined ||
+      Date.parse(schedule.terminationTime) !== termination
+    ) {
+      throw new Error("Disposable cloud deadline mismatch; operation refused");
+    }
+  } else if (
+    schedule.maxRunDuration === undefined ||
+    schedule.terminationTime !== undefined
+  ) {
+    throw new Error("Disposable cloud duration mismatch; operation refused");
+  }
   const name = `eb-native-${target.token}`;
   const project = `https://www.googleapis.com/compute/v1/projects/${target.project}`;
   const zone = `${project}/zones/${target.zone}`;

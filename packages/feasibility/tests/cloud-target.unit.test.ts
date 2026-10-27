@@ -177,3 +177,105 @@ describe("disposable cloud VM identification", () => {
     expect(() => assertDisposableCloudTarget(observation(), value)).toThrow();
   });
 });
+
+const deadline = {
+  startedAt: "2026-01-01T00:00:00.000Z",
+  terminationTime: "2026-01-01T01:15:00Z",
+};
+function absoluteObservation() {
+  return {
+    ...observation(),
+    scheduling: {
+      automaticRestart: false,
+      instanceTerminationAction: "DELETE",
+      terminationTime: deadline.terminationTime,
+    },
+  };
+}
+describe("absolute owned workload deadlines", () => {
+  it("accepts the exact bounded absolute deadline without changing inputs", () => {
+    const value = absoluteObservation();
+    const target = { ...expected, deadline };
+    const before = structuredClone({ value, target });
+    expect(() => assertDisposableCloudTarget(value, target)).not.toThrow();
+    expect({ value, target }).toEqual(before);
+  });
+  it("accepts equivalent UTC offsets and a shorter rounded deadline", () => {
+    expect(() =>
+      assertDisposableCloudTarget(absoluteObservation(), {
+        ...expected,
+        deadline: {
+          ...deadline,
+          startedAt: "2026-01-01T00:00:00.750+00:00",
+          terminationTime: "2026-01-01T01:15:00+00:00",
+        },
+      }),
+    ).not.toThrow();
+  });
+  it.each([
+    undefined,
+    { ...deadline, startedAt: "2026-01-01T01:15:00Z" },
+    { ...deadline, startedAt: "2026-01-01T02:00:00Z" },
+    { ...deadline, startedAt: "2025-12-31T23:59:59Z" },
+    { ...deadline, terminationTime: "2026-01-01T01:14:59Z" },
+    { ...deadline, startedAt: "invalid" },
+    { ...deadline, terminationTime: "invalid" },
+    { ...deadline, terminationTime: "2026-02-30T01:15:00Z" },
+  ])(
+    "refuses absent, mismatched, malformed or unbounded expected deadlines %#",
+    (value) => {
+      expect(() =>
+        assertDisposableCloudTarget(absoluteObservation(), {
+          ...expected,
+          deadline: value,
+        }),
+      ).toThrow();
+    },
+  );
+  it.each([
+    { automaticRestart: false, instanceTerminationAction: "DELETE" },
+    {
+      ...absoluteObservation().scheduling,
+      terminationTime: "2026-01-01T01:15:01Z",
+    },
+    { ...absoluteObservation().scheduling, terminationTime: "invalid" },
+    {
+      ...absoluteObservation().scheduling,
+      maxRunDuration: { seconds: "7200" },
+    },
+    { ...absoluteObservation().scheduling, automaticRestart: true },
+    { ...absoluteObservation().scheduling, instanceTerminationAction: "STOP" },
+    observation().scheduling,
+  ])(
+    "refuses missing, changed or competing observed schedules %#",
+    (scheduling) => {
+      expect(() =>
+        assertDisposableCloudTarget(
+          { ...observation(), scheduling },
+          { ...expected, deadline },
+        ),
+      ).toThrow();
+    },
+  );
+  it("refuses absent or competing deadlines in the legacy duration mode", () => {
+    for (const scheduling of [
+      { automaticRestart: false, instanceTerminationAction: "DELETE" },
+      {
+        ...observation().scheduling,
+        terminationTime: deadline.terminationTime,
+      },
+    ]) {
+      expect(() =>
+        assertDisposableCloudTarget({ ...observation(), scheduling }, expected),
+      ).toThrow();
+    }
+  });
+  it("still refuses foreign identity under an exact absolute schedule", () => {
+    expect(() =>
+      assertDisposableCloudTarget(
+        { ...absoluteObservation(), id: "987654321" },
+        { ...expected, deadline },
+      ),
+    ).toThrow(/identity mismatch/);
+  });
+});
