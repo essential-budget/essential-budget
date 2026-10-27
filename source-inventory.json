@@ -2142,5 +2142,21 @@
   "scripts/check-native-test-results-controls.py": {
     "kind": "test",
     "reason": "Portable complete-result, native program entry, cleanup-preserving location entry and caller wiring controls."
+  },
+  "apps/desktop/src-tauri/src/windows_supervisor.rs": {
+    "kind": "effect",
+    "reason": "Native setup, credential, process and committed database orchestration; shared metadata, identity and process parsing policies remain in measured owners"
+  },
+  "apps/desktop/src-tauri/probes/windows-supervisor.rs": {
+    "kind": "fixture",
+    "reason": "Opt-in actual Windows lifecycle and credential ownership fixtures with explicit cleanup and scoped fault controls"
+  },
+  "scripts/check-windows-supervisor.py": {
+    "kind": "fixture",
+    "reason": "Opt-in native Windows lifecycle, cancellation, stale-record, credential and authenticated adoption scenarios with exact owned cleanup"
+  },
+  "scripts/check-windows-supervisor-controls.py": {
+    "kind": "test",
+    "reason": "Portable actual-child exit ordering, closed native stdin, confirmed failure preservation and unrelated-error refusal controls for the Windows supervisor fixture"
   }
 }

@@ -1511,3 +1511,43 @@ native implementation changes. The required native task gains the seven portable
 methods. All 536 source files are classified. The seven controls, eleven prior
 receipt methods, full native/static graphs and weakened-source refusal pass.
 See the [result-boundary evidence](../plans/migration/evidence/03.3-windows-suite-completeness.md).
+
+## Phase 03.3 verified Windows supervisor and shared worker
+
+`windows_supervisor.rs` composes dual-root leases, the unique metadata writer,
+prepared resources, native credentials, initialization, authenticated connections
+and the committed baseline. Setup outlives the serving borrower; sixty compiler
+controls preserve the relationship on both Windows targets. Complete native
+process snapshots gate PostgreSQL-owned stale-record restart. Starting-process
+handles and cached installation identity remain required through admission.
+The application never deletes the startup record.
+
+The fresh initialization owner now retains its creation-time job until schema,
+application identity and durable metadata commit (D350). The shared worker uses
+that setup on Windows and keeps the existing Unix constructor and serving loop.
+A runtime-only fixture injects disposable root acquisition into the same worker;
+production construction still uses normal native locations. Application entry-point
+composition and packaged behavior remain separate pending verification.
+
+The twelve-method Windows suite adds pre-schema crash recovery and worker queue,
+relaunch, lock-retry and exact owned postmaster-crash cases. Four portable fixture
+controls enforce exit observation and closed-pipe cleanup without masking failed
+native assertions (D355); they join the default native gate. The supervisor task
+is uncached and depends on sixty ownership controls plus the resource-only build.
+The baseline generator, resource versions and native pure coverage inputs are
+unchanged. The new IO control file is classified as a test.
+
+The earlier host passes eight supervisor and fifteen adoption methods but fails
+the first negative control in fixture teardown. Its failed receipt and complete
+native/cloud absence evidence remain preserved. D351's earlier resource-only
+failure is also retained. The integrated correction passes all twelve native
+supervisor/worker methods, fifteen adoption methods, three exact negative controls,
+native absence, typed completion and independent cloud cleanup. Actual macOS
+regression passes all 21 methods after D354's preserved isolated-receipt failure.
+Both Linux worker replays pass twenty applicable methods, exact input comparison
+and independent container absence; D356 preserves the first x64 storage failure.
+The integrated static graph classifies 540 source files. All 52 native coverage
+inputs remain unchanged, retaining the prior 22-file four-metric measurement.
+Application composition, complete slice 03.3, packaged lifecycle and product
+acceptance remain pending. See the
+[supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).

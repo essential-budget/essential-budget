@@ -1,5 +1,58 @@
 # Open defects
 
+## D359: initializer resume draft accepts a changed pause count
+
+Status: Open; private fixture correction passes portable controls, actual Windows
+verification remains pending.
+
+The unintegrated packaged fixture accepts any successful `ResumeThread` return.
+A zero previous count means its pause was already lost; a count above one leaves
+the thread paused after removing its own increment. Neither establishes the
+claimed held interval and successful continuation. Two added controls reproduce
+both false successes in the first draft. The original source and failing log
+remain under `.local/windows-packaged-preparation-20261026/`.
+
+The private correction requires exactly one previous pause on each live thread,
+while still closing every retained handle and accepting an independently exited
+process during cleanup. All six portable hold/resume controls pass. Actual native
+pause, resume, negative controls and the complete packaged lifecycle remain
+required. No application source or product acceptance changes from this finding.
+
+## D358: draft Windows app wiring shares the WebView data root
+
+Found 2026-10-26 while reviewing the unintegrated application entry-point draft.
+The pinned Tauri 2.12.3 Windows WebView manager defaults browser storage to the
+application local-data directory. The first draft also uses that directory as
+the database installation root. The supervisor correctly refuses unrelated
+contents in a reserved installation, so WebView storage can prevent startup.
+This is a source-supported integration candidate; no packaged run has executed.
+
+Preserve the original application and fixture files and their exact hashes under
+`.local/windows-packaged-preparation-20261026/app-data-root-first-draft/`. The
+private correction selects the `database` child of the Windows application
+local-data directory and updates fixture reservation to the same location. Keep
+unknown-data refusal, native path/ACL validation and existing macOS locations
+unchanged. Actual fresh packaged startup, the original-path rejection, relaunch
+and owned cleanup are required before resolution. The integrated worker backend
+and its frozen native-validation source are unchanged.
+
+## D357: packaged initializer-hold draft can miss newly created threads
+
+Found 2026-10-26 while preparing the Windows packaged lifecycle fixture outside
+the integrated source tree. A single thread snapshot can report a complete hold
+without observing a thread created during suspension. The first draft also never
+reaches refusal and cleanup checks for such a newly observed thread. Four portable
+controls reproduce four failures. Preserve that draft and its diagnostics under
+`.local/windows-packaged-preparation-20261026/`.
+
+The working correction repeats complete snapshots within a fixed bound, verifies
+each opened thread belongs to the held process, and retains only its own suspend
+operations for cleanup. All four portable controls pass, including new-thread
+observation, unavailable-thread refusal, foreign-thread refusal and failed-snapshot
+cleanup. This is private fixture preparation, not an integrated product change or
+actual Windows process evidence. Verify real initializer pause/resume and packaged
+lifecycle before claiming the native boundary.
+
 ## D345: iOS archive verifier has the same incomplete-list admission pattern
 
 Found 2026-10-26 while tracing D344's cloud-list consumers.

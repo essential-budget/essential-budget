@@ -1,8 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `11d7204`.
-Native installation-location ownership is verified; persistent Windows server
-ownership remains in progress.
+Status: In progress on `feature/windows-database-resources` after `d44cdd8`.
+Windows installation, persistent server, supervisor and shared worker ownership
+are verified; packaged application composition remains in progress.
 Windows preparation and its full actual Windows scenario pass. D279 and D281
 are resolved within that scope. D272 retains the production redistribution
 evidence gap and does not prevent private implementation/testing.
@@ -79,6 +79,16 @@ Allowlist database/runtime tools, modules, `pg_trgm`, encoding conversions, and 
 Audit load paths and binary dependencies before and after packaging. Ad-hoc sign every required macOS binary/resource and the app consistently; do not enable a hardened runtime configuration incompatible with the chosen signatures.
 
 ### 03.3 Supervisor and durable initialization
+
+The Windows supervisor and shared worker backend are verified after `d44cdd8`.
+All twelve supervisor/worker methods, fifteen adoption methods, sixty ownership
+controls per native gate and three exact negative controls pass. Native scopes,
+credentials and account resources are absent; typed completion, controller
+cleanup and five fresh complete cloud queries pass. The unchanged 661-input map
+is recorded in the [supervisor evidence](evidence/03.3-windows-supervisor.md).
+D348–D356 are resolved within their recorded scopes. D338 remains unexplained.
+Packaged Windows application composition, complete 03.3 acceptance and 03.4/03.5
+remain required. No product acceptance row advances.
 
 The [shared native result runner](evidence/03.3-windows-suite-completeness.md)
 resolves D347 across eleven Windows entry points. The actual location entry

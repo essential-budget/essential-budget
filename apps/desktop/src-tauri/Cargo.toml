@@ -121,7 +121,7 @@ security-framework = { version = "=3.7.0", default-features = false }
 libc = "=0.2.190"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Security_Credentials", "Win32_UI_Shell", "Win32_System_Com", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_ProcessStatus", "Win32_Networking_WinSock", "Win32_NetworkManagement_IpHelper", "Win32_System_JobObjects", "Win32_Globalization", "Win32_System_SystemInformation", "Win32_System_Pipes", "Win32_System_IO", "Wdk_Foundation", "Wdk_Storage_FileSystem"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Security_Credentials", "Win32_UI_Shell", "Win32_System_Com", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_System_LibraryLoader", "Win32_System_ProcessStatus", "Win32_Networking_WinSock", "Win32_NetworkManagement_IpHelper", "Win32_System_JobObjects", "Win32_Globalization", "Win32_System_SystemInformation", "Win32_System_Pipes", "Win32_System_IO", "Wdk_Foundation", "Wdk_Storage_FileSystem"] }
 
 [dev-dependencies]
 tauri = { version = "=2.12.3", features = ["test"] }
@@ -135,4 +135,10 @@ incremental = false
 name = "essential-budget-adoption-probe"
 path = "probes/windows-adoption.rs"
 required-features = ["runtime-probe", "resource-tools"]
+test = false
+
+[[bin]]
+name = "essential-budget-windows-supervisor-probe"
+path = "probes/windows-supervisor.rs"
+required-features = ["runtime-probe", "resource-tools", "local-baseline"]
 test = false

@@ -1,15 +1,21 @@
 //! One native worker owns the database lifecycle. It starts on local bootstrap,
 //! admits bounded requests and completes supported shutdown before releasing leases.
 use crate::{
-    local_environment::LocalEnvironment,
-    local_libpq::LocalDatabaseResources,
+    local_environment::LocalEnvironment, local_libpq::LocalDatabaseResources,
     local_secrets::DatabaseSecretStore,
-    local_storage::LocalStorageLock,
-    local_supervisor::{LocalProgress, LocalSupervisor},
+};
+#[cfg(unix)]
+use crate::{
+    local_storage::LocalStorageLock as RuntimeLocations, local_supervisor::LocalSupervisor,
+};
+#[cfg(windows)]
+use crate::{
+    windows_locations::WindowsInstallationLocations as RuntimeLocations,
+    windows_supervisor::WindowsSetup,
 };
 use essential_budget_native::{
     local_bootstrap_reply, local_progress_reply, retryable_reply, unavailable_reply, DataRequest,
-    LocalProgressSnapshot,
+    LocalProgress, LocalProgressSnapshot,
 };
 use std::{
     path::PathBuf,
@@ -46,6 +52,27 @@ impl LocalRuntime {
         environment: LocalEnvironment,
         secrets: impl Fn() -> Result<S, &'static str> + Send + 'static,
     ) -> Result<Self, &'static str> {
+        Self::with_locations(config, environment, secrets, RuntimeLocations::acquire)
+    }
+
+    #[cfg(all(windows, feature = "runtime-probe"))]
+    pub fn fixture_new<S: DatabaseSecretStore + 'static>(
+        config: LocalRuntimeConfig,
+        environment: LocalEnvironment,
+        secrets: impl Fn() -> Result<S, &'static str> + Send + 'static,
+        fallback_parent: PathBuf,
+    ) -> Result<Self, &'static str> {
+        Self::with_locations(config, environment, secrets, move |original| {
+            RuntimeLocations::fixture_acquire(original, &fallback_parent)
+        })
+    }
+
+    fn with_locations<S: DatabaseSecretStore + 'static>(
+        config: LocalRuntimeConfig,
+        environment: LocalEnvironment,
+        secrets: impl Fn() -> Result<S, &'static str> + Send + 'static,
+        locations: impl Fn(&std::path::Path) -> Result<RuntimeLocations, &'static str> + Send + 'static,
+    ) -> Result<Self, &'static str> {
         let (sender, receiver) = mpsc::sync_channel(4);
         let cancelled = Arc::new(AtomicBool::new(false));
         let progress = Arc::new(Mutex::new(None));
@@ -58,6 +85,7 @@ impl LocalRuntime {
                     config,
                     environment,
                     secrets,
+                    locations,
                     receiver,
                     &worker_cancelled,
                     &worker_progress,
@@ -136,6 +164,7 @@ fn run<S: DatabaseSecretStore>(
     config: LocalRuntimeConfig,
     environment: LocalEnvironment,
     secrets: impl Fn() -> Result<S, &'static str>,
+    locations: impl Fn(&std::path::Path) -> Result<RuntimeLocations, &'static str>,
     receiver: Receiver<Call>,
     cancelled: &AtomicBool,
     progress: &Mutex<Option<LocalProgressSnapshot>>,
@@ -160,7 +189,7 @@ fn run<S: DatabaseSecretStore>(
             }
         };
         report(LocalProgress::Preparing);
-        let mut lease = match LocalStorageLock::acquire(&config.installation) {
+        let mut lease = match locations(&config.installation) {
             Ok(lease) => lease,
             Err(_) => {
                 report(LocalProgress::Failed);
@@ -176,6 +205,23 @@ fn run<S: DatabaseSecretStore>(
                 continue;
             }
         };
+        #[cfg(windows)]
+        let mut setup = match WindowsSetup::prepare(
+            &mut lease,
+            resources,
+            &environment,
+            &secrets,
+            cancelled,
+            report,
+        ) {
+            Ok(setup) => setup,
+            Err(_) => {
+                report(LocalProgress::Failed);
+                let _ = first.reply.send(retryable_reply(&first.request));
+                continue;
+            }
+        };
+        #[cfg(unix)]
         let supervisor = match LocalSupervisor::start(
             resources,
             &environment,
@@ -184,6 +230,15 @@ fn run<S: DatabaseSecretStore>(
             cancelled,
             report,
         ) {
+            Ok(supervisor) => supervisor,
+            Err(_) => {
+                report(LocalProgress::Failed);
+                let _ = first.reply.send(retryable_reply(&first.request));
+                continue;
+            }
+        };
+        #[cfg(windows)]
+        let supervisor = match setup.start(cancelled, report) {
             Ok(supervisor) => supervisor,
             Err(_) => {
                 report(LocalProgress::Failed);
@@ -230,6 +285,8 @@ fn run<S: DatabaseSecretStore>(
         // Shutdown reaps owned crashes or uses supported authenticated control;
         // surviving processes remain subject to normal adoption on the retry.
         shutdown = supervisor.shutdown();
+        #[cfg(windows)]
+        drop(setup);
         lease.release()?;
         if !restart {
             break;

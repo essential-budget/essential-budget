@@ -102,11 +102,19 @@ fn run() -> Result<(), &'static str> {
     emit(
         serde_json::json!({"initialized":true,"data":data.path(),"resources":resources.resources().root}),
     )?;
-    if command()? != b's' {
-        return Err("Invalid fixture start");
-    }
-    let mut server =
-        WindowsServerProcess::fixture_start(&resources, &data, &environment, port, checkpoints)?;
+    let mut server = match command()? {
+        b's' => {
+            WindowsServerProcess::fixture_start(&resources, &data, &environment, port, checkpoints)?
+        }
+        b'r' => WindowsServerProcess::fixture_restart(
+            &resources,
+            &data,
+            &environment,
+            port,
+            checkpoints,
+        )?,
+        _ => return Err("Invalid fixture start"),
+    };
     emit(
         serde_json::json!({"started":true,"pid":server.process().pid(),"creation":server.process().creation_time()}),
     )?;

@@ -9,11 +9,17 @@ use std::os::windows::fs::OpenOptionsExt;
 use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::path::{Path, PathBuf};
 use std::ptr::null_mut;
-use windows_sys::Win32::Foundation::{FILETIME, HANDLE, WAIT_OBJECT_0, WAIT_TIMEOUT};
+use windows_sys::Win32::Foundation::{
+    GetLastError, ERROR_NO_MORE_FILES, FILETIME, HANDLE, INVALID_HANDLE_VALUE, WAIT_OBJECT_0,
+    WAIT_TIMEOUT,
+};
 use windows_sys::Win32::Security::{
     EqualSid, GetTokenInformation, IsValidSid, TokenUser, TOKEN_QUERY, TOKEN_USER,
 };
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
+use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+    CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS,
+};
 use windows_sys::Win32::System::Threading::{
     GetCurrentProcess, GetExitCodeProcess, GetProcessId, GetProcessTimes, OpenProcess,
     OpenProcessToken, QueryFullProcessImageNameW, WaitForSingleObject,
@@ -32,6 +38,42 @@ pub struct WindowsDatabaseProcess {
 }
 
 impl WindowsDatabaseProcess {
+    /// Complete read-only enumeration distinguishes absence from query failure.
+    /// This observation never grants signaling authority. PostgreSQL still owns
+    /// stale lock-file recovery and rechecks for competitors during startup.
+    pub(crate) fn absent(pid: u32) -> Result<bool, &'static str> {
+        essential_budget_native::windows_postmaster_signal_argument(pid)?;
+        // SAFETY: fixed process-only snapshot, no remote memory or mutation rights.
+        let raw = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
+        if raw == INVALID_HANDLE_VALUE || raw.is_null() {
+            return Err(UNAVAILABLE);
+        }
+        // SAFETY: the successful snapshot transfers to one owned handle.
+        let snapshot = unsafe { OwnedHandle::from_raw_handle(raw) };
+        let mut entry = PROCESSENTRY32W {
+            dwSize: std::mem::size_of::<PROCESSENTRY32W>() as u32,
+            ..PROCESSENTRY32W::default()
+        };
+        // An empty process snapshot cannot represent the running caller.
+        if unsafe { Process32FirstW(snapshot.as_raw_handle(), &mut entry) } == 0 {
+            return Err(UNAVAILABLE);
+        }
+        for _ in 0..65536 {
+            if entry.th32ProcessID == pid {
+                return Ok(false);
+            }
+            // SAFETY: the same owned snapshot and correctly sized writable entry.
+            if unsafe { Process32NextW(snapshot.as_raw_handle(), &mut entry) } == 0 {
+                return if unsafe { GetLastError() } == ERROR_NO_MORE_FILES {
+                    Ok(true)
+                } else {
+                    Err(UNAVAILABLE)
+                };
+            }
+        }
+        Err(UNAVAILABLE)
+    }
+
     pub fn open(resources: LocalDatabaseResources<'_>, pid: u32) -> Result<Self, &'static str> {
         let plan = resource_plan(POSTGRES_RESOURCE_POLICY, resources.target)?;
         crate::database_resources::verify_bundle(resources.root, &plan, resources.manifest_sha256)?;

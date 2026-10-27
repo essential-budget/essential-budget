@@ -11,7 +11,7 @@ pub mod local_keychain;
 pub mod local_libpq;
 #[cfg(any(unix, windows))]
 pub mod local_libpq_library;
-#[cfg(all(unix, feature = "local-baseline"))]
+#[cfg(all(any(unix, windows), feature = "local-baseline"))]
 pub mod local_runtime;
 pub mod local_secrets;
 #[cfg(unix)]
@@ -75,3 +75,6 @@ mod windows_resource_files;
 mod windows_resource_tree;
 #[cfg(windows)]
 pub mod windows_resources;
+
+#[cfg(all(windows, feature = "local-baseline"))]
+pub mod windows_supervisor;

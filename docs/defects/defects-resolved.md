@@ -1,5 +1,241 @@
 # Resolved defects
 
+## D356: local disk exhaustion interrupts validation and automatic cleanup
+
+Found 2026-10-26 during the integrated worker replay. Local storage exhaustion
+stops the Windows controller before native admission and prevents its cleanup
+query and terminal receipt from being written. The simultaneous x64 Linux build
+fails, and the container service reports an I/O error during cleanup. Neither
+attempt supplies passing native evidence. The earlier ARM run passes all twenty
+applicable lifecycle methods and independently removes its container.
+
+Preserve the Windows controller traceback, unchanged 661-input map and terminal
+observation under `.local/windows-worker-validation-20261026/`, and the Linux
+build and cleanup diagnostics under `.local/database-baseline/`. Only inactive,
+rebuildable compiler output is removed to recover space; source, logs, receipts,
+resources and packaged artifacts remain. Complete guarded cleanup from each exact
+ownership ledger, independently verify absence, then require adequate local
+capacity before any fresh run. Never revive the terminal Windows host or turn
+either failed attempt into a pass.
+
+Resolved 2026-10-26 for this interrupted verification scope. Exact ledger-owned
+cloud cleanup and independent five-kind absence pass for the failed host; the
+failed container is independently absent after service recovery. The fresh x64
+replay passes all twenty applicable methods. A separate Windows session passes
+the ten-GiB capacity prerequisite, all twelve supervisor/worker methods, fifteen
+adoption methods, three negative controls, typed completion and independent cloud
+cleanup. The original storage failures and missing terminal receipt remain failed
+evidence; neither failed attempt was reused or reclassified.
+
+See the [complete supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## D355: native fixture teardown masks the expected exit refusal
+
+Found 2026-10-26 in the redundant-credential-read weakened-source control. The
+actual supervisor fixture first raises the intended response-unavailable
+assertion. Its output pipe has closed while `poll()` still reports a running
+process; teardown writes to stdin and Windows returns invalid argument. This
+replaces the intended failure with an error. The strict control correctly
+rejects one error instead of the required one failure. The second control does
+not run. Preserve the original source, traceback and failed receipt under
+`.local/windows-supervisor-corrected-20261026/`.
+
+The one original/fallback scope pair, owned credentials, private source copy and
+all five account/profile resources are absent. Confirm process exit when output
+closes and handle a closed stdin only with independent exit confirmation; do not
+swallow arbitrary I/O errors or broaden the expected native result. Repeat the
+complete suite and both controls before claiming corrected verification.
+
+Resolved 2026-10-26. Output EOF now requires independent exit confirmation;
+closed stdin is accepted only after bounded confirmed exit. Four permanent
+portable controls pass, with the original one-failure/two-error result preserved.
+The complete native twelve-method suite and all three weakened-source controls
+pass. The redundant-read and live-PID controls each produce exactly one failure
+and no errors; the pre-schema control produces exactly two intended subtest
+failures and no errors. Native credentials, owned processes, scopes and account
+resources are absent, with final independent cloud cleanup verified.
+
+See the [complete supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## D353: installation-change fixture writes noncanonical metadata
+
+Found 2026-10-26 in the first corrected-host supervisor run. All eight methods
+execute, but the installation-change subcase receives invalid metadata instead
+of reaching the intended identity-change refusal. The fixture writes JSON with
+spaces; the installation parser requires exact canonical encoding. Preserve the
+failed receipt, raw assertion and original source under
+`.local/windows-supervisor-corrected-20261026/`. All thirteen scope pairs, owned
+credentials and temporary account/profile resources are independently absent.
+
+Use compact, sorted JSON without broadening the accepted errors. A guarded
+one-file transition also strengthens D352; repeat the full native suite and
+retain both source maps before resolving either finding.
+
+Resolved 2026-10-26. The complete corrected twelve-method native replay
+exercises the canonical installation-change record and rejects the changed
+identity without granting shutdown authority. Original failed receipts, source
+maps and the guarded one-file correction remain preserved. All original/fallback
+scopes and native credentials are absent; complete controls and independent
+session cleanup pass.
+
+See the [complete supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## D352: partial-record cancellation fixture can cancel before observation
+
+Found 2026-10-26 during source review while the frozen supervisor suite runs.
+Its partial-record case waits for the first `Recovering` progress event, which
+occurs before the record observer. Cancellation can therefore pass without
+establishing that an incomplete record was read and the wait path entered.
+This is a verification gap, not an observed production failure. Preserve the
+original fixture and review under
+`.local/windows-supervisor-preparation-20261026/`; any result from that source
+retains its original assertion scope.
+
+Synchronize on the existing second recovery checkpoint, after observation, then
+send cancellation and release that checkpoint. Verify exact retained record
+bytes and refusal through the actual native caller. The corrected native replay
+contains this stronger case; its result must pass before resolution.
+
+Resolved 2026-10-26. The fixture waits at the second recovery checkpoint,
+after reading the partial process record, before requesting cancellation. The
+complete twelve-method native replay verifies refusal and unchanged record bytes.
+All three negative controls and independent cleanup pass; the earlier weaker
+observation scope remains explicitly retained.
+
+See the [complete supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## D351: supervisor-only helper breaks the resource-only Windows build
+
+Found 2026-10-26 on the first supervisor validation host before native fixture
+admission. Warning-denying resource-only analysis rejects `adopt_observed` as
+unused because its sole consumer requires `local-baseline`. Local Windows checks
+included that feature and therefore missed the required smaller configuration.
+The controller exits one and removes its resources; independent absence must be
+checked separately. No supervisor fixture ran and this remains failed evidence.
+
+Preserve the exact source map, compiler output, controller and cleanup receipts
+under `.local/windows-supervisor-validation-20261026/`. Compile the private helper
+under its consumer's feature gate and require both resource-only and baseline
+builds on both Windows targets. The fresh corrected host must pass the original
+resource preparation path as well as the native scenarios before resolution.
+
+Resolved 2026-10-26. The helper is gated by its sole consumer's baseline
+feature. Both Windows compiler targets pass resource-only and baseline analysis,
+all sixty ownership controls, and the isolated missing-feature negative control.
+The fresh native host passes resource preparation, both complete positive suites,
+all three negative controls and independently verified cloud cleanup. The first
+host's build failure remains failed and no fixture result is inferred from it.
+
+See the [complete supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## D350: fresh server can survive before its adoption marker commits
+
+Found 2026-10-26 during supervisor source review. This is a source-supported
+crash-window candidate, not an executed failure. The supervisor creates a
+persistent server before initializing the shared schema and installation marker.
+If its owner exits in that interval, the next launch correctly refuses adoption
+because the required authenticated marker is missing, leaving startup unable
+to resume through the normal path.
+
+Preserve the current creation/adoption requirements and the reviewed source
+hashes under `.local/windows-supervisor-preparation-20261026/`. Do not weaken
+marker authentication or authorize shutdown from a process record. Investigate
+retaining creation-time job ownership during fresh schema initialization, then
+releasing that guard only after authenticated marker/identity commitment. Keep
+existing completed installations and authenticated survivors on their established
+supported shutdown path. Actual pre-schema crash, recovery and refusal evidence
+is required before complete supervisor acceptance.
+
+Resolved 2026-10-26 for the fresh initialization crash window. Creation-time
+job ownership remains until shared schema, application identity and durable ready
+metadata are committed. Both original and fallback native pre-schema owner-crash
+cases observe the exact server exit, retain the same installation metadata and
+recover successfully. Disabling that guard produces the two required native
+subtest failures, with no errors. Completed authenticated adoption and supported
+shutdown retain their previous policy; all fifteen adoption methods pass.
+
+See the [complete supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## D349: draft stale-record fixture applies directory security to a regular file
+
+Found 2026-10-26 during source review before Windows supervisor execution.
+The new fixture calls the existing directory-only ACL constructor for a
+regular `postmaster.pid` file. This can fail setup before testing stale-record
+or refusal behavior; no actual Windows outcome is claimed. The original
+fixture and review are preserved under
+`.local/windows-supervisor-preparation-20261026/`.
+
+Use the established file ACL API to set and independently verify the synthetic
+file's current-user owner, preserving its inherited private data-directory
+permissions. The correction is in the working fixture. Actual stale-record,
+foreign-PID/path, malformed and partial-record scenarios must pass before this
+finding is resolved.
+
+Resolved 2026-10-26. The fixture uses and independently verifies file ACLs
+for synthetic process records. The complete native twelve-method suite reaches
+stale-record recovery, foreign process/path refusal, malformed records and the
+synchronized partial-record case in their intended scopes. All owned native
+resources and cloud resources are independently absent. The initial draft and
+source-supported finding remain preserved.
+
+See the [complete supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## D348: prepared supervisor can lose confirmed initialization and unpin startup observation
+
+Found 2026-10-26 during source review of the private Windows supervisor
+preparation after `d44cdd8`. This is not an executed Windows failure or a shipped
+application behavior. The prototype rereads the supervisor credential after
+successful initialization but before publishing `cluster-ready`; a transient
+keychain failure can leave confirmed completion recorded as uncertain. Its
+starting-server loop also polls process metadata without retaining the observed
+process object through readiness and authenticated admission.
+
+Preserve the original prototype and findings under
+`.local/windows-supervisor-preparation-20261026/`. Retain the verified serving
+credential and give initialization a separate zeroizing owner. Keep a verified
+process observation through admission, including the expected port and cached
+installation record, and reject changes before shutdown authority exists.
+Stale-record recovery must prove complete process absence and let PostgreSQL
+perform its own startup lock recovery; the application must not delete the record.
+Private corrections and compiler checks are in progress. Actual native
+initialization, cancellation, refusal, restart and adoption evidence remain
+required before resolving this entry.
+
+Resolved 2026-10-26 for the supervisor backend. Initialization consumes a
+separate zeroizing secret while the confirmed serving credential remains held.
+Starting-process observations retain verified native process identity, port and
+installation metadata through authenticated admission. All twelve native methods
+pass, including original/fallback stale-record recovery and four observation
+changes. The redundant-read and live-PID mutants are rejected at their exact
+assertions. PostgreSQL owns stale-file replacement. All fifteen adoption methods,
+three negative controls and independent cleanup pass. Packaged application
+composition remains a separate required increment.
+
+See the [complete supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## D354: isolated macOS regression omits its receipt directory
+
+Found 2026-10-26 during the unintegrated Windows-worker regression preparation.
+All 21 macOS methods run, but native-keychain cleanup cannot write its receipt
+because the isolated source copy lacks `.local/database-baseline/`. The preceding
+credential and socket cleanup assertions succeed; the receipt error prevents
+final removal of that one owned fixture. This is failed verification preparation,
+not an observed application failure. Preserve its raw result under
+`.local/windows-worker-preparation-20261026/`.
+
+Independently recheck both owned credential targets, database record and socket
+absence before removing the exact marker-owned fixture. Create the private
+receipt directory before replaying all 21 methods; do not reinterpret the first
+run as passing or alter the unchanged macOS assertions.
+
+Resolved 2026-10-26 for isolated verification preparation. Both credential
+targets, database record and socket namespace were independently absent before
+the exact marker-owned fixture was removed. Creating the private receipt
+directory allows the unchanged suite to complete: all 21 distinct methods pass
+in 94.767 seconds, with no new temporary scopes and an independently verified
+native-keychain cleanup receipt. The original 94.832-second failed run remains
+failed. No production behavior or macOS test assertion changed.
+
 ## D347: legacy Windows fixture exits do not require complete execution
 
 Found 2026-10-26 during review of the metadata-writer replay.

@@ -82,6 +82,16 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The Windows supervisor and shared worker backend are verified after `d44cdd8`.
+All twelve supervisor/worker methods, fifteen adoption methods, sixty ownership
+controls per native gate and three exact negative controls pass. Native scopes,
+credentials and account resources are absent; typed completion, controller
+cleanup and five fresh complete cloud queries pass. The unchanged 661-input map
+is recorded in the [supervisor evidence](evidence/03.3-windows-supervisor.md).
+D348–D356 are resolved within their recorded scopes. D338 remains unexplained.
+Packaged Windows application composition, complete 03.3 acceptance and 03.4/03.5
+remain required. No product acceptance row advances.
+
 The [shared native result runner](evidence/03.3-windows-suite-completeness.md)
 resolves D347 across eleven Windows entry points. The actual location entry
 reproduces four false successes; the correction and weakened-source rejection

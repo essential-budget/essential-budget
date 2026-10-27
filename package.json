@@ -79,7 +79,8 @@
     "verify:windows-locations": "node scripts/run-local.mjs check:windows-locations --filter=@essential-budget/desktop",
     "verify:windows-server": "node scripts/run-local.mjs check:windows-server --filter=@essential-budget/desktop",
     "verify:windows-adoption": "node scripts/run-local.mjs check:windows-adoption --filter=@essential-budget/desktop",
-    "verify:windows-ownership": "node scripts/run-local.mjs check:windows-ownership --filter=@essential-budget/desktop"
+    "verify:windows-ownership": "node scripts/run-local.mjs check:windows-ownership --filter=@essential-budget/desktop",
+    "verify:windows-supervisor": "node scripts/run-local.mjs check:windows-supervisor --filter=@essential-budget/desktop"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

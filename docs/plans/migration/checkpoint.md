@@ -4,6 +4,60 @@ Updated 2026-10-26 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Verified supervisor and shared worker; continue packaged application
+
+The Windows supervisor and shared worker backend are verified after `d44cdd8`.
+All twelve supervisor/worker methods, fifteen adoption methods, sixty ownership
+controls per native gate and three exact negative controls pass. Native scopes,
+credentials and account resources are absent; typed completion, controller
+cleanup and five fresh complete cloud queries pass. The unchanged 661-input map
+is recorded in the [supervisor evidence](evidence/03.3-windows-supervisor.md).
+D348–D356 are resolved within their recorded scopes. D338 remains unexplained.
+Packaged Windows application composition, complete 03.3 acceptance and 03.4/03.5
+remain required. No product acceptance row advances.
+
+All 661 source inputs match the native receipts and final post-cleanup review:
+`88c7a8f07b9afc28d3d0dc15fc6ce7054c7b0b4aad995ecf6cbf62a4a7b1e0e7`.
+Private results are under `.local/windows-worker-replay-20261026/`. The controller
+exits zero after typed completion; five independent complete service queries
+confirm all cloud resources absent. The source freeze has ended. Never revive
+this completed session or any of its eleven absent predecessors.
+
+Local verification passes all five native and 21 static tasks, 495 unit cases,
+67 pure TypeScript files at per-file four-metric 100%, and 540 classified source
+files. Both Windows targets pass sixty ownership controls and resource-only
+analysis. All 52 native coverage inputs match the prior 22-file four-metric
+measurement; no new Rust coverage run is claimed. Actual macOS passes 21 methods;
+Linux ARM and emulated x64 each pass twenty applicable lifecycle methods with
+all 170 inputs matching and both containers independently absent. Linux native
+keychain and prior GUI-library limitations retain their original scope.
+
+Preserve the original compiler, formatting, canonical-JSON, fixture teardown,
+stale entry-point count, missing receipt-directory and storage-exhaustion failures.
+The first worker host has guarded cleanup and independent cloud absence but no
+fabricated terminal receipt or native pass. The successful Windows and x64 runs
+are separate fresh scopes. Only inactive compiler caches were removed; source,
+logs, receipts, top-level executables and packaged artifacts remain.
+
+Continue directly to the separately prepared application entry point and packaged
+lifecycle under `.local/windows-packaged-preparation-20261026/`. That candidate is
+unintegrated and its Python workflow has only syntax/portable control evidence.
+D357 preserves the incomplete thread-snapshot draft; D359 preserves two changed
+pause-count false successes. All six corrected portable hold/resume controls pass,
+but actual native evidence remains required. D358 preserves the original shared
+WebView/database root draft; the Windows database child correction requires fresh
+packaged startup and an original-path rejection control. The prepared workflow
+builds internal MSI artifacts separately from ordinary interactive-account runtime
+execution and pins package/probe bytes before execution. Neither a packaged build
+nor this prepared runtime has executed. Review failure cleanup and complete the
+debug/release matrix and ordinary-driver-absence checks before claiming success.
+
+Make the verified local backend commit, then continue this next increment without
+stopping. D338 remains unexplained; unrelated D345 and D286/D272 remain unchanged.
+Frontend `0.0.66` and recovery-required financial entry until phase 05 are unchanged.
+Publication, production, real-data and paid-scope restrictions remain in force.
+Next unused defect ID: D360.
+
 ## Verified native suite completeness; continue supervisor
 
 D347 is resolved after writer commit `11d7204`. See the [suite-completeness evidence](evidence/03.3-windows-suite-completeness.md).
