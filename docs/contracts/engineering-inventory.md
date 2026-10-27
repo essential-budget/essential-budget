@@ -1551,3 +1551,46 @@ inputs remain unchanged, retaining the prior 22-file four-metric measurement.
 Application composition, complete slice 03.3, packaged lifecycle and product
 acceptance remain pending. See the
 [supervisor evidence](../plans/migration/evidence/03.3-windows-supervisor.md).
+
+## Phase 03.3 packaged Windows composition in progress
+
+The application entry point and instrumented identity guard compose the verified
+Windows supervisor through the shared worker. These remain effectful application
+boundaries. Nine new nonproduction Python files own internal MSI inspection,
+exact artifact plans, native process/thread controls, real WebView sessions,
+disposable storage and independent cleanup-error verification. All are explicitly
+classified; the inventory covers 549 source files. Hold/resume and application
+cleanup controls join the default native gate. Fourteen Windows entry points use
+the shared complete-result boundary.
+
+All four actual Windows MSI variants pass native analysis, package/resource/privacy
+inspection and independent 720-file archive verification. Ordinary packages prove
+test-driver absence. Typed completion, native absence and independent cloud cleanup
+pass. D362/D363 preserve the two original failures and guarded corrections. The
+latest six cleanup and seven runner controls pass. Updated native/static gates
+pass all five and 21 uncached tasks after fixture integration, including 495 unit
+cases and 67 pure TypeScript files at per-file four-metric 100%. Bundled/instrumented macOS analysis
+and fourteen command/HTTP tests pass after D360's preserved capacity failure. All
+52 native coverage inputs remain unchanged. Actual ordinary interactive lifecycle
+and native controls remain pending, including D357–D359 and D361.
+See the [packaged continuation](../plans/migration/evidence/03.3-windows-packaged-lifecycle.md).
+
+The subsequent D365 review expands packaged cleanup controls to twelve. Four
+original failures are preserved; all twelve corrected controls, five native tasks
+and 21 static tasks pass against the 670-input map recorded in the packaged
+evidence. Creation and liveness verification precede process cleanup admission.
+The actual ordinary Windows mismatch control remains pending; no pure domain
+source or measured coverage scope changes.
+
+The D370 correction treats the existing framework-owned app parent as a validated
+ancestor, retaining protected database/fallback leaves and both location leases.
+It adds three Windows location methods. The complete actual twenty-method suite
+now passes, including five owner transitions that preserve inherited parent ACLs,
+private-leaf refusals, both leases and WebView contents. D377's original fixture
+failure and verified owner correction are retained. No pure source is added.
+D372 adds three portable reservation controls for absent, existing and refused
+synthetic parents, bringing cleanup/reservation controls to fifteen passing cases.
+No pure native source or coverage classification changes. The later exact-deadline
+guard passes 62 focused controls at four-metric 100%; the integrated static gate
+passes 514 unit cases and all 67 pure TypeScript files at per-file four-metric
+100%. No native package or lifecycle pass is inferred from those local results.

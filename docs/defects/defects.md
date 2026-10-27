@@ -1,5 +1,40 @@
 # Open defects
 
+## D375: native validation loses transport during local maintenance sleep
+
+Found 2026-10-27 in the fresh rebuild scope after D374. Preparation passes all
+97 native policy tests and publishes readiness. The first location attempt is
+admitted after 15.637 minutes, then exits 255 with a remotely closed SSH stream
+after 969.518 seconds. Collection exits zero with no command-result files. No
+complete location-suite or package result exists. The controller is interrupted
+through its exact ownership guard and exits 1 after 35.643 minutes, within the
+75-minute bound. Its VM-delete command reports a connection reset.
+
+The first independent audit confirms VM and disk absence but finds the firewall
+still present. Fresh complete queries and original-ledger identity checks remove
+the owned firewall, subnet and network; all five resource types are independently
+absent and the source freeze has ended. The failed attempt, empty collection,
+cleanup failure and first failed audit remain preserved under
+`.local/windows-packaged-rebuild-20261027/`. Never revive this host.
+
+Sanitized local power history shows maintenance sleep overlapping the failed
+SSH operation. The overlap is observed; the exact disconnect cause and remote
+command state remain unproved. A bounded AC-power sleep-prevention control holds both
+required assertions for 60.320 seconds with aligned wall and monotonic clocks,
+then releases its exact owned process. Before another scope, bind that temporary
+assertion to the complete controller/review/cleanup lifetime and retain the
+independent cloud deadline. Preserve remote command transcripts so transport
+failure cannot erase partial native evidence. Actual stable native execution
+remains required; no product acceptance advances.
+
+The prepared build and runtime wrappers now own that bounded temporary assertion
+through review and cleanup. The next build preflight is refused before creating
+a host because credentials require interactive renewal. All three configured
+accounts are checked without changing global selection; none passes the complete
+authorized-project query. Twelve failed-admission files and independently absent
+power assertions are preserved. This authentication refusal supplies no additional
+Windows evidence and does not resolve the transport uncertainty.
+
 ## D372: initializer controls reserve beneath a missing application parent
 
 Found 2026-10-27 while reviewing the next packaged controls after D370. Those

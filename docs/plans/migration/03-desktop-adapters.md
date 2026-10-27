@@ -80,6 +80,21 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [packaged Windows continuation](evidence/03.3-windows-packaged-lifecycle.md)
+integrates the application entry point and native fixture after `2b41d76`.
+Four earlier internal MSI variants pass analysis, package inspection, independent
+artifact verification and cleanup. Both subsequent ordinary runtime attempts
+fail; D369/D370 retain decoding and storage-boundary evidence. The corrected
+storage boundary now passes all twenty actual Windows location methods and five
+verified owner transitions; D376/D377 are resolved within their lint/fixture
+scopes. Five local native and 21 static tasks pass, including 514 unit cases.
+The fresh suite completes after AC power is lost; the next package attempt is
+held and guarded cleanup completes. All five cloud resource types are absent.
+Rebuilt packages and the full ordinary lifecycle matrix remain required. Follow
+the [checkpoint](checkpoint.md) for the stable-AC prerequisite and fresh scope.
+D375's transport uncertainty and all existing defect scopes remain preserved.
+No phase dependency or product acceptance row advances.
+
 The Windows supervisor and shared worker backend are verified after `d44cdd8`.
 All twelve supervisor/worker methods, fifteen adoption methods, sixty ownership
 controls per native gate and three exact negative controls pass. Native scopes,

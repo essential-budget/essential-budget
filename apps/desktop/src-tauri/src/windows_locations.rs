@@ -60,10 +60,18 @@ impl<'a> WindowsInstallationAccess<'a> {
 }
 
 impl WindowsInstallationLocations {
+    /// The application framework owns the existing app-data parent. Pin and
+    /// validate that ancestor without requiring a protected leaf DACL there;
+    /// the database child still requires private ownership and a protected DACL.
     pub fn acquire(original: &Path) -> Result<Self, &'static str> {
         let compatible =
             windows_database_path_compatible(original.to_str().ok_or("Invalid local storage")?)?;
-        Self::finish(original, compatible, windows_fallback::acquire_default()?)
+        Self::finish(
+            original,
+            compatible,
+            windows_fallback::acquire_default()?,
+            LocalStorageLock::acquire,
+        )
     }
 
     #[cfg(feature = "runtime-probe")]
@@ -74,6 +82,22 @@ impl WindowsInstallationLocations {
             original,
             compatible,
             windows_fallback::fixture_acquire_under(fallback_parent)?,
+            LocalStorageLock::acquire_nested,
+        )
+    }
+
+    #[cfg(feature = "runtime-probe")]
+    pub fn fixture_acquire_app_parent(
+        original: &Path,
+        fallback_parent: &Path,
+    ) -> Result<Self, &'static str> {
+        let compatible =
+            windows_database_path_compatible(original.to_str().ok_or("Invalid local storage")?)?;
+        Self::finish(
+            original,
+            compatible,
+            windows_fallback::fixture_acquire_under(fallback_parent)?,
+            LocalStorageLock::acquire,
         )
     }
 
@@ -81,8 +105,9 @@ impl WindowsInstallationLocations {
         original: &Path,
         compatible: bool,
         fallback: LocalStorageLock,
+        acquire_original: fn(&Path) -> Result<LocalStorageLock, &'static str>,
     ) -> Result<Self, &'static str> {
-        let original = LocalStorageLock::acquire_nested(original)?;
+        let original = acquire_original(original)?;
         let mut presence = [WindowsInstallationPresence::Vacant; 2];
         for (observed, lease) in presence.iter_mut().zip([&original, &fallback]) {
             *observed = match local_installation::inspect(lease)? {

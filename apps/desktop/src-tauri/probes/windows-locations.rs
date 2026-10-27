@@ -10,7 +10,7 @@ fn run() -> Result<(), &'static str> {
         path::Path,
     };
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    if !matches!(args.len(), 2 | 4) {
+    if !matches!(args.len(), 2..=4) {
         return Err("Invalid location fixture");
     }
     if args.len() == 4
@@ -38,8 +38,17 @@ fn run() -> Result<(), &'static str> {
         println!("{{\"seeded\":true}}");
         return Ok(());
     }
-    let mut locations =
-        WindowsInstallationLocations::fixture_acquire(Path::new(&args[0]), Path::new(&args[1]))?;
+    let mut locations = if args.len() == 3 {
+        if args[2].to_str() != Some("app-parent") {
+            return Err("Invalid fixture operation");
+        }
+        WindowsInstallationLocations::fixture_acquire_app_parent(
+            Path::new(&args[0]),
+            Path::new(&args[1]),
+        )?
+    } else {
+        WindowsInstallationLocations::fixture_acquire(Path::new(&args[0]), Path::new(&args[1]))?
+    };
     if args.len() == 4 {
         let record =
             LocalInstallation::parse(args[3].to_str().ok_or("Invalid fixture record")?.as_bytes())?;

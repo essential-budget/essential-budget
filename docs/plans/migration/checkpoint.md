@@ -1,8 +1,255 @@
 # Migration session checkpoint
 
-Updated 2026-10-26 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-27 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
+
+## Native storage boundary verified; packaged validation needs stable AC power
+
+Continue on `feature/windows-database-resources`. The verified local scope after
+`9741b71` is the four-file storage correction and its evidence. Application wiring
+and packaged fixture additions remain uncommitted pending actual package/runtime
+verification. The completed scope is
+`.local/windows-packaged-parent-build-20261027/`. Its source freeze has ended,
+all five cloud resource types are independently absent, and both owned temporary
+power assertions are removed. Never revive this host or any earlier scope.
+
+All twenty actual Windows location methods pass in 277.722 seconds, with zero
+failures, errors or skips. Five owner transitions reproduce administrator-owner
+refusal before database creation, then prove that changing only the fixture
+owner to the current user preserves access/group descriptors and protection.
+Inherited-parent acceptance, WebView preservation, both locks, hostile parent
+writes and private data/fallback refusal pass. Both full initializations and all
+native scope absence checks pass. Attempt 1 exits zero in 386.583 seconds;
+collection exits zero. D377 is resolved for that fixture boundary. The earlier
+three failing subcases and one error remain preserved; D376 retains its original
+lint failure and verified correction.
+
+The Mac changes from AC to battery during the admitted native suite. Both owned
+assertions still exist, but system-sleep prevention requires AC. The exact local
+sequence is held while its already-admitted child finishes; the controller and
+independent deadline remain active. AC does not return during a 180-second hold,
+so the sequence resumes and receives its guarded interruption. No second payload
+or package build starts. The controller exits -2 after 28.938 minutes. Independent
+cloud absence, unchanged source and assertion removal pass. The full package
+workflow remains incomplete; there is no typed successful completion.
+
+The frozen 670-input source map is
+`d614cdcce3b4039d7e5b2fd8cadc2922e62dcf766d8f16de63833e9f147771e4`,
+based on `9741b71`. Local gates pass all five native and 21 static tasks uncached
+in 27.717/15.626 seconds, with 514 unit cases, 549 classified sources and all 67
+pure TypeScript files at per-file four-metric 100%. Product Rust and pure native
+coverage inputs are unchanged since the preceding checked source; retain the
+prior 22-file four-metric measurement without claiming a new native coverage run.
+The native final review independently verifies all twenty results, five owner
+transitions, both initializations, native/cloud absence and source-freeze release. A separate
+export of `9741b71` plus only the four storage files passes warning-denying Clippy
+for both Windows targets in 3.228/1.857 seconds, native formatting and all seven
+complete-result controls. No uncommitted application or package task is included.
+
+The developer has been asked to reconnect and retain AC power through validation
+and cleanup. Authentication is renewed and complete cloud queries pass; power is
+the remaining admission prerequisite. Do not substitute idle-only assertions,
+lengthen the authorized bound or restart a completed host. Once AC is verified,
+prepare a fresh build scope from the new HEAD and source map, retaining all five
+package variants, the full native suite, independent artifact review, native
+absence, typed completion and the unchanged 75-minute absolute deletion deadline.
+Its preflight must cover nineteen prior scopes with ninety-five fresh complete
+queries. Retain continuous power observation and guarded interruption if AC fails.
+
+The future ordinary workflow remains prepared under
+`.local/windows-packaged-correction-runtime-20261027/`, but its finalizer still
+points at the now-incomplete parent build and must be repinned to the successful
+fresh build before use. That runtime will then require twenty predecessor scopes
+absent in one hundred fresh complete queries. Never run the older preparation
+producer over reviewed deadline callers. Execute all six ordinary cases, review
+and commit the application composition, then continue 03.3 before 03.4/03.5.
+Financial entry stays recovery-required, frontend `0.0.66` is unchanged, and D338,
+unrelated D345 and D286/D272 retain their scopes. No acceptance row advances.
+Publication, production and paid-scope restrictions remain. Next unused defect
+ID: D378.
+
+## Prior Windows location lint correction and failed native replay
+
+At this preceding checkpoint, HEAD was `9741b71` on
+`feature/windows-database-resources`; the verified native backend was `2b41d76`.
+Application wiring, fixtures and the storage correction were uncommitted. All authorized local
+implementation, review, testing, documentation and commits continue across slices.
+Complete 03.3 before 03.4/03.5; no product acceptance row advances. Frontend
+`0.0.66`, recovery-required financial entry until phase 05, D338, unrelated D345
+and the existing D286/D272 scope remain unchanged.
+
+The four previously verified internal MSIs and all 720-file archives remain under
+`.local/windows-packaged-build-20261026/`. That build controller completed in
+67.980 minutes with native absence, typed completion and five independent cloud
+absence queries. D362/D363 preserve the original PE-reader and frontend failures
+and their exact transitions. Those packages predate the new storage correction;
+they establish build evidence only. Never revive that host or any predecessor.
+
+The next runtime host is also finished and independently absent. Evidence remains
+under `.local/windows-packaged-runtime-20261027/`. Preparation passed 97 native
+policy tests, rejected the original malformed PowerShell wrapper, accepted five
+corrected payloads and verified 1,440 rehydrated hashes. The original-root control
+artifact built in 516.645 seconds and passed independent 720-file review.
+
+Both actual ordinary-account matrices failed. The first debug case failed before
+launch in 11.369 seconds because of CP1252 decoding of the UTF-8 adapter (D369).
+Guarded attempt 5 proved an exact UTF-8 round trip and corrected only that reader.
+The fresh retry failed in 10.306 seconds during setup with `Invalid local storage`
+(D370). Each failure has its own complete archive and independent review; all five
+later cases remain unexecuted. Neither run is a lifecycle pass.
+
+The subsequent native diagnostic proves the D370 boundary: the correctly selected
+application parent contains WebView storage and trusted inherited permissions.
+Single-child acquisition passes; nested acquisition reproduces refusal. The
+fallback parent and database have protected ACLs. Diagnostic cleanup passes.
+The integrated correction validates the existing app parent as an ancestor and
+keeps the database child and fallback private. Three new native location methods
+cover inherited-parent acceptance, locks and WebView preservation, hostile parent
+writes, and unprotected data/fallback refusal. Actual execution is pending.
+
+D372 records initializer controls reserving beneath a missing app parent. A new
+portable control reproduces this in the original fixture. The correction creates
+only its absent ledger-owned synthetic parent before native reservation. All
+fifteen cleanup/reservation controls pass. D373's proposed setup-refusal rewrite
+was dismissed after full record-inspection review: committed metadata permits
+setup; the supervisor performs the later strict content check. Original fixture
+files were restored byte-for-byte, and D358 still requires actual rejection.
+
+Account/profile/task/credential/session/network and native-path cleanup pass for
+the failed runtime host. D371 preserves its deadline failure: the controller was
+still waiting beyond its 75-minute wall bound and was interrupted after exact
+process ownership checks at 5,402.407 wall-clock seconds. It exits -2 after guarded
+cleanup. Five independent complete queries confirm VM, disk, firewall, subnet and
+network absence. No typed successful completion exists. The source freeze ended;
+never revive this host. The precise clock discrepancy remains unestablished.
+
+Current local verification passes all five native and 21 static tasks uncached,
+495 unit cases, 67 pure TypeScript files at per-file four-metric 100%, and 549
+classified source files. Native/static execution takes 28.449/14.662 seconds.
+The 670-input source map is
+`66d0750762188076e811029d67f0d13c73aa1f5da5477f0fb603a87e95e299ae`.
+Pure native source is unchanged; retain the prior 22-file four-metric measurement
+without claiming a new coverage run. D365 still needs its actual creation-mismatch
+refusal while the same postmaster remains live. D357–D359, D361 and D369–D372 retain
+their outstanding native scopes and all original failures.
+
+The first corrected-deadline build scope is finished without workload admission.
+Its guard required the old two-hour duration field and refused the new absolute
+75-minute timestamp during both admission and cleanup (D374). The tested exact-
+deadline extension passes 62 controls at four-metric 100%, accepts the actual VM
+before deletion and retains every existing identity check. A subnet deletion
+command times out; fresh queries confirm its eventual absence, and guarded
+network deletion completes. Five independent complete queries confirm all cloud
+resources absent. Never revive this scope. Its unchanged failed controller and
+first failed absence audit remain under
+`.local/windows-packaged-correction-build-20261027/`.
+
+The integrated guard passes all 21 static tasks uncached, 514 unit cases and
+67 pure TypeScript files at per-file four-metric 100%. Five actual-entry controls
+and the corrected private caller expectation pass against retained evidence.
+D374 is resolved for this boundary; see the [deadline evidence](evidence/03.3-cloud-absolute-deadline.md).
+The guard correction is committed locally as `9741b71`; application/runtime
+changes remain uncommitted and retain the earlier native gate scope.
+
+The subsequent rebuild scope is also finished and independently absent. Its
+absolute deadline guard and cloud schedule pass, and preparation passes 97 native
+policy tests. The first location attempt loses SSH transport after 969.518 seconds
+and has no complete native result. The controller exits 1 after 35.643 minutes;
+VM deletion reports a connection reset. The first audit confirms VM/disk absence
+but finds network resources. Fresh original-ledger guards remove those resources,
+and five complete queries confirm absence. Never revive this host. D375 retains
+its failed transport, empty collection, failed cleanup/audit and sanitized power
+history, which shows overlapping maintenance sleep. No new package was built.
+
+A bounded AC-power sleep-prevention check passes seven observations over 60.320
+seconds, with wall/monotonic clocks aligned and both exact assertions removed
+after exit. The next fresh scope is prepared under
+`.local/windows-packaged-awake-build-20261027/`. Its local assertion covers the
+launcher, sequence, review and cleanup, expires after at most 90 minutes and
+changes no persistent power setting. The cloud workload remains bounded at
+75 minutes with an independently verified absolute deletion timestamp. Remote
+command transcripts preserve partial evidence if transport fails.
+
+The 670-input source map for that admission is
+`df1e3a0af678fa101919505059fb5a4aa68175b1d2dbebcc1bfb434eaa34b83d`,
+based on `9741b71`. Admit only after all sixteen predecessors pass eighty complete
+absence queries. `run-awake-session.py` owns the launcher and `run-sequence.py`.
+The exact attempt order is: complete twenty-case locations; debug instrumented;
+debug original-root control; release instrumented; ordinary debug; ordinary
+release; native absence; typed completion. Every package needs independent
+artifact verification. Admission was refused before creating a host because the
+active account requires interactive reauthentication. Read-only checks exhaust
+all three configured accounts: two require reauthentication and the third lacks
+project permissions. A zero-exit partial listing from that account is correctly
+rejected by the complete-query guard. No account selection or credentials change.
+The failed admission's twelve files are preserved byte-for-byte in `admission-001/`;
+both temporary power assertions are independently absent. No source freeze began.
+
+The developer renewed login, and a complete authorized-project query now passes.
+The next local admission refuses before creating a controller or cloud host
+because the validation client is on battery. Its original log is preserved in
+`admission-002/`. The installed power utility documents that system-sleep
+prevention requires AC power; idle-sleep prevention alone does not establish
+that boundary. No power assertion or source freeze began.
+
+The developer connects AC power. Actual AC state and both owned temporary power
+assertions pass. All eighty fresh complete queries confirm the sixteen prior
+scopes absent, and the new host passes its ownership/deadline guard. Preparation
+passes 97 native policy tests and pinned resources. The first location attempt
+fails the denied `manual_range_patterns` lint before any location test (D376),
+exiting 1 after 59.782 seconds. One remote transcript is collected; native compiler
+diagnostics remain in the separate direct stderr. The first independent review
+incorrectly expects that diagnostic inside the transcript and remains preserved.
+Corrected review checks the two sources separately.
+
+That controller exits -2 after 17.315 minutes. Five independent complete queries
+confirm all cloud resources absent, the temporary power assertions are removed,
+and the source freeze ends. Ten active power observations verify both assertions
+and AC power; maximum observed elapsed-clock difference is 0.022 seconds. Never
+revive `.local/windows-packaged-awake-build-20261027/`.
+
+Local Windows-target Clippy reproduces the exact failure against preserved source.
+Changing only the equivalent argument pattern from `2 | 3 | 4` to `2..=4` passes
+all available native probes and library analysis for both Windows compiler targets.
+Five native tasks and 21 static tasks pass uncached in 28.460/14.687 seconds,
+including 514 unit cases and the unchanged 67-file four-metric TypeScript gate.
+The 670-input map now is
+`ad30998a53c2b31e836b4c5dfb83241800967cc77f36a9a30db2a02808e4dea7`.
+Only `apps/desktop/src-tauri/probes/windows-locations.rs` differs from the failed
+scope's source map. Pure native coverage inputs remain unchanged.
+
+The subsequent workflow ran under `.local/windows-packaged-lint-build-20261027/`.
+Its failed twenty-method result and completed cleanup are recorded above.
+Its launcher requires seventeen predecessor scopes absent in eighty-five complete
+queries. The reviewed sequence, original-root inputs, absolute deadline and
+temporary power controls are unchanged. `run-awake-session.py` owns launcher,
+sequence, review and cleanup. Never duplicate attempts or edit source during an
+active freeze. Actual twenty-case locations and all five package results remain
+required before the runtime dependency can proceed.
+
+The future ordinary interactive workflow is prepared under
+`.local/windows-packaged-correction-runtime-20261027/`; its artifacts and source
+freeze must come from the successful new build. All guard callers must provide
+the recorded absolute deadline. D371's eight deadline controls remain passing;
+verify the independently configured cloud timestamp before workload admission.
+Its prepared `run-awake-session.py` now owns launcher, ordinary matrix, review and
+cleanup. Execute `finalize-preparation.py` only after successful build review and
+cloud absence; it pins three new artifacts and fourteen payloads. The runtime
+then requires nineteen predecessor scopes absent in ninety-five fresh queries.
+Its finalizer requires the successful framework-parent build scope above.
+Do not rerun the older preparation producer over the reviewed deadline callers.
+
+An earlier capacity preflight refused without creating a host. Only inactive
+compiler caches were removed, retaining source, failures, logs and all top-level
+artifacts; free space rose from 9,355,649,024 to 13,219,008,512 bytes. Its admission
+failure remains preserved. Independent source, security and coverage review is
+complete for this preparation; actual twenty-case Windows execution, rebuilt
+packages and the ordinary matrix remain required before an application commit.
+The earlier authentication and power refusals remain preserved. Continue the
+active scope through independent cleanup, then its dependent runtime; 03.4/03.5
+cannot bypass 03.3. No publication, production or paid-scope expansion is authorized.
+Next unused defect ID: D377.
 
 ## Verified supervisor and shared worker; continue packaged application
 

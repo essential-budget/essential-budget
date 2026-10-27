@@ -1,5 +1,80 @@
 # Resolved defects
 
+## D377: framework-parent cases fail before their intended security assertions
+
+Found 2026-10-27 after D376's corrected probe passes actual Windows Clippy.
+The complete twenty-method location suite runs in 155.512 seconds and reports
+three failing subcases and one error. The initial `app-parent` acquisition returns
+`Invalid local storage` for each leaf-security subcase, before changing any leaf
+ACL. The held-parent case receives empty output and fails JSON decoding. The
+foreign-write parent case, existing location cases and both full initialization
+methods pass. The full attempt exits 1 after 227.090 seconds; no package is built.
+
+Preserve the failed suite and raw diagnostics. Compare the synthetic parent's
+owner and inherited ACL with the measured ordinary-account application parent
+before changing product policy or fixture setup. The administrative fixture's
+default owner is a candidate, not an established cause. Keep private leaf checks,
+hostile-parent refusal and the full twenty-method requirement unchanged.
+
+Native scope cleanup and five complete cloud absence queries pass. The controller
+exits -2 after 18.568 minutes, and temporary power assertions are removed. The
+ordinary-account diagnostic independently confirms that the real parent belongs
+to its user and has an unprotected inherited DACL. The candidate fixture correction
+sets only a fresh synthetic parent's owner to that user, retaining exact access
+and group descriptors and protection flags. It first reproduces refusal for an
+administrator-owned parent and records five transitions for native review.
+All five local native and 21 static tasks pass, including 514 unit cases; actual
+Windows owner-transition and complete suite evidence remain required.
+
+Resolved 2026-10-27 within the native fixture boundary. The fresh complete suite
+passes all twenty methods in 277.722 seconds. All five recorded parents begin
+with Administrators ownership; the original acquisition refuses each before
+creating a database or altering its ACL. Changing only the owner to the current
+user preserves the exact access/group descriptor and both unprotected flags.
+The inherited-parent/WebView case, both locks, hostile-parent refusal and all
+three unprotected private-leaf refusals then pass. Both full initializations and
+all native scope absence checks pass. The attempt exits zero after 386.583 seconds.
+
+Independent review verifies the complete receipt and unchanged 670-input map.
+AC power is lost during the admitted suite; no subsequent package attempt starts.
+A bounded hold resumes and interrupts only the exactly identified sequence,
+allowing the controller to clean up. The controller exits -2 after 28.938 minutes;
+five complete queries confirm cloud absence and temporary power assertions are
+removed. The full build workflow remains incomplete. The failed earlier suite
+is retained, D370 still requires packaged startup evidence, and no acceptance
+row advances. Private evidence: `.local/windows-packaged-parent-build-20261027/`.
+
+## D376: Windows location probe fails the required native lint gate
+
+Found 2026-10-27 in the fresh AC-powered build scope. Preparation passes all
+97 native policy tests, source verification and pinned resource preparation.
+The first location attempt fails Clippy's denied `manual_range_patterns` lint
+at `probes/windows-locations.rs:13`: its new `2 | 3 | 4` argument-count pattern
+must use `2..=4`. The attempt exits 1 after 59.782 seconds, before any location
+test or package build. Collection succeeds and preserves the remote transcript.
+
+Retain the original source, failed gate and collected transcript. Correct only
+the equivalent pattern after independent cloud cleanup ends the source freeze,
+then require local checks and fresh actual Windows validation. Do not suppress
+the lint or treat preparation as the twenty-case location result.
+
+Guarded cleanup completes in 17.315 minutes with five independent cloud absence
+queries and both temporary power assertions removed. Local Windows-target Clippy
+reproduces the exact original failure. The equivalent `2..=4` correction passes
+library and all available probe analysis for both Windows compiler targets, five
+native tasks and 21 static tasks, including 514 unit cases and the unchanged
+67-file four-metric coverage gate. Actual Windows execution remains pending.
+The first independent failure review wrongly expects native stderr inside the
+PowerShell transcript; preserve that failed review. Corrected review verifies
+the direct native diagnostic and completed transcript markers separately.
+
+Resolved 2026-10-27 for the probe lint boundary: actual Windows Clippy passes
+with warnings denied in 19.950 seconds against the corrected source. Both local
+Windows-target analyses and full local native/static gates also pass. The later
+twenty-method suite fails under D377; no complete native-suite or package success
+is inferred. Original source, failed native/local diagnostics and the first
+failed review remain preserved.
+
 ## D374: cloud ownership guard cannot validate the shorter absolute deadline
 
 Found 2026-10-27 during fresh bounded build-host admission. The controller creates

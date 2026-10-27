@@ -36,6 +36,7 @@ class WindowsLocationTests(unittest.TestCase):
             raise AssertionError("Location probe is ambiguous")
         cls.binary = binaries[0]
         cls.original_scopes = []
+        cls.framework_parent_observations = []
 
     @contextmanager
     def scope(self, kind="short"):
@@ -106,6 +107,73 @@ class WindowsLocationTests(unittest.TestCase):
                 self.selected(self.invoke(original, fallback), original, fallback, "original")
                 for root in [original, self.fallback.installation(fallback)]:
                     self.assertEqual({p.name for p in root.iterdir()}, {"supervisor.lock"})
+
+    def framework_parent(self, original, fallback):
+        original.parent.mkdir()
+        before = storage.acl(original.parent, "read")
+        administrator_owned = before.startswith(b"O:BA")
+        if administrator_owned:
+            # An elevated fixture can default to the Administrators owner;
+            # the measured ordinary application parent belongs to its user.
+            self.refused(self.invoke(original, fallback, "app-parent"), "Invalid local storage")
+            self.assertFalse(original.exists())
+            self.assertEqual(storage.acl(original.parent, "read"), before)
+        observed = json.loads(storage.acl(original.parent, "user-owner"))
+        self.assertEqual(observed, {
+            "ownerWasUser": not administrator_owned,
+            "ownerWasAdministrators": administrator_owned,
+            "ownerIsUser": True, "accessAndGroupUnchanged": True,
+            "protectedBefore": False, "protectedAfter": False,
+        })
+        observed["administratorOwnerRefusedBeforeCreation"] = administrator_owned
+        self.framework_parent_observations.append(observed)
+
+    def test_framework_parent_keeps_inherited_security_and_webview_contents(self):
+        with self.scope("unicode") as (original, fallback, _):
+            self.framework_parent(original, fallback)
+            webview = original.parent / "EBWebView"
+            webview.mkdir()
+            sentinel = webview / "synthetic-browser-state"
+            sentinel.write_bytes(b"preserve browser state")
+            before = storage.acl(original.parent, "read"), sentinel.stat().st_ino
+            self.assertNotIn(b"D:P", before[0])
+            # The old nested boundary must reproduce the actual startup refusal.
+            self.refused(self.invoke(original, fallback), "Invalid local storage")
+            self.assertFalse(original.exists())
+            with self.held(original, fallback, "app-parent") as child:
+                self.selection(json.loads(storage.response(child)), original, fallback, "original")
+                self.assertIn(b"D:P", storage.acl(original, "read"))
+                self.refused(self.invoke(original, fallback, "app-parent"), "Local storage already in use")
+                self.refused(self.fallback.invoke(fallback), "Local storage already in use")
+                with self.assertRaises(PermissionError):
+                    original.parent.rename(original.parent.with_name("moved-app-parent"))
+                output, error = child.communicate(b"q", timeout=10)
+                self.assertEqual((child.returncode, output, error), (0, b"", b""))
+            self.assertEqual((storage.acl(original.parent, "read"), sentinel.stat().st_ino), before)
+            self.assertEqual(sentinel.read_bytes(), b"preserve browser state")
+            self.assertEqual({p.name for p in original.iterdir()}, {"supervisor.lock"})
+
+    def test_framework_parent_foreign_write_refuses_creation_without_acl_repair(self):
+        with self.scope() as (original, fallback, _):
+            self.framework_parent(original, fallback)
+            storage.acl(original.parent, "grant-write")
+            before = storage.acl(original.parent, "read")
+            self.refused(self.invoke(original, fallback, "app-parent"), "Invalid local storage")
+            self.assertFalse(original.exists())
+            self.assertEqual(storage.acl(original.parent, "read"), before)
+
+    def test_framework_parent_does_not_relax_database_or_fallback_leaf_security(self):
+        for side in ["original", "fallback", "fallback-parent"]:
+            with self.subTest(side=side), self.scope() as (original, fallback, _):
+                self.framework_parent(original, fallback)
+                self.selected(self.invoke(original, fallback, "app-parent"), original, fallback, "original")
+                target = original if side == "original" else self.fallback.installation(fallback)
+                if side == "fallback-parent":
+                    target = target.parent
+                storage.acl(target, "inherit")
+                before = storage.acl(target, "read")
+                self.refused(self.invoke(original, fallback, "app-parent"), "Invalid local storage")
+                self.assertEqual(storage.acl(target, "read"), before)
 
     def test_long_or_unqualified_vacant_original_uses_the_private_fallback(self):
         for kind in ["long", "shell"]:
@@ -350,7 +418,8 @@ if ((Comparable-Security ($actual + '(A;;FA;;;WD)')) -eq $required) { throw 'For
         if any(p.exists() or p.is_symlink() for p in cls.original_scopes):
             raise AssertionError("Owned original storage fixture remains")
         return {"originalScopes": len(cls.original_scopes), "originalScopesAbsent": True,
-                "fallback": resources.fallback.WindowsFallbackTests.verify_cleanup()}
+                "fallback": resources.fallback.WindowsFallbackTests.verify_cleanup(),
+                "frameworkParentObservations": cls.framework_parent_observations}
 
 
 class SelectedInitializationTests(resources.PreparedInitializationTests):

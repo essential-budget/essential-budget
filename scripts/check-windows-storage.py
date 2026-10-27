@@ -88,6 +88,29 @@ if ($v.operation -eq 'private') {
         $a.AddAccessRule($r)
     }
     Set-FixtureAcl $p $a
+} elseif ($v.operation -eq 'user-owner') {
+    $a = Get-Acl -LiteralPath $p
+    $owner = $a.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
+    if ($owner -notin @($sid.Value, 'S-1-5-32-544')) { throw 'Unexpected synthetic parent owner' }
+    $sections = [System.Security.AccessControl.AccessControlSections]'Access,Group'
+    $before = $a.GetSecurityDescriptorSddlForm($sections)
+    $protected = $a.AreAccessRulesProtected
+    $a.SetOwner($sid)
+    Set-FixtureAcl $p $a
+    $observed = Get-Acl -LiteralPath $p
+    if ($observed.GetOwner([System.Security.Principal.SecurityIdentifier]).Value -ne $sid.Value -or
+        $observed.GetSecurityDescriptorSddlForm($sections) -ne $before -or
+        $observed.AreAccessRulesProtected -ne $protected) {
+        throw 'Synthetic parent ownership setup changed its access rules'
+    }
+    @{
+        ownerWasUser = ($owner -eq $sid.Value)
+        ownerWasAdministrators = ($owner -eq 'S-1-5-32-544')
+        ownerIsUser = $true
+        accessAndGroupUnchanged = $true
+        protectedBefore = $protected
+        protectedAfter = $observed.AreAccessRulesProtected
+    } | ConvertTo-Json -Compress
 } elseif ($v.operation -eq 'admin-owner') {
     $a = Get-Acl -LiteralPath $p
     $s = New-Object System.Security.Principal.SecurityIdentifier('S-1-5-32-544')
