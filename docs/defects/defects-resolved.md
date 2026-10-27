@@ -1,5 +1,43 @@
 # Resolved defects
 
+## D378: validation admission unnecessarily requires AC power
+
+Found 2026-10-27 during review of the interrupted parent-build workflow. The
+private wrapper requires AC power and both idle-sleep and AC-only system-sleep
+assertions. A later power-source change holds the next attempt, then ends the
+workflow through guarded cleanup even though the admitted native suite passes.
+Battery charge is not the failing condition. This extra admission prerequisite
+is not a migration product requirement.
+
+The installed operating-system documentation states that idle-sleep prevention
+works without an AC restriction; only the supplemental system-sleep assertion
+requires AC. Require an owned bounded idle-sleep assertion through validation and
+cleanup, record power source as telemetry, and retain the existing independent
+cloud deletion deadline, dual-clock workload limits and ownership checks.
+Preserve the earlier interruption and passing native evidence. Verify rejection
+of the original battery observation, corrected admission on either power source,
+actual idle-only assertion lifetime and removal, then fresh workflow admission.
+Do not claim that an idle assertion prevents lid closure or forced system sleep.
+
+Resolved 2026-10-27 for the power-admission rule. Evaluating the preserved wrapper
+against a battery observation reproduces refusal. The corrected wrapper admits
+both AC and battery observations. A native `caffeinate -i` control holds only the
+owned idle-sleep assertion for 31.108 seconds, with aligned elapsed clocks, then
+verifies its removal. These are portable power-source controls plus an actual
+idle-assertion control; no actual battery-powered long workflow is claimed.
+The fresh build wrapper verifies its owned idle assertion and begins preflight.
+The future ordinary-runtime wrapper uses the same corrected rule. All cloud
+deadline, ownership, source, artifact and completion guards are unchanged. The
+prior interrupted workflow remains incomplete and independently cleaned up.
+Private controls: `.local/windows-packaged-idle-build-20261027/power-admission-controls.json`.
+
+The subsequent complete build provides actual continuation evidence across a power
+transition: fifteen observations span 19.353 minutes on battery, the original-root
+package starts and finishes in that interval, and all five variants pass. The
+controller completes in 60.448 minutes with typed completion, independent cloud
+absence and removed power assertions. All 49 active observations retain the owned
+idle assertion. The original interrupted scope remains incomplete.
+
 ## D377: framework-parent cases fail before their intended security assertions
 
 Found 2026-10-27 after D376's corrected probe passes actual Windows Clippy.

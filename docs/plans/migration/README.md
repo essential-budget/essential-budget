@@ -19,19 +19,16 @@ packaged application gates remain pending. No acquisition choice or support floo
 has changed.
 
 The [packaged Windows continuation](evidence/03.3-windows-packaged-lifecycle.md)
-integrates the application entry point and native fixture after `2b41d76`.
-Four earlier internal MSI variants pass analysis, package inspection, independent
-artifact verification and cleanup. Both subsequent ordinary runtime attempts
-fail; D369/D370 retain decoding and storage-boundary evidence. The corrected
-storage boundary now passes all twenty actual Windows location methods and five
-verified owner transitions; D376/D377 are resolved within their lint/fixture
-scopes. Five local native and 21 static tasks pass, including 514 unit cases.
-The fresh suite completes after AC power is lost; the next package attempt is
-held and guarded cleanup completes. All five cloud resource types are absent.
-Rebuilt packages and the full ordinary lifecycle matrix remain required. Follow
-the [checkpoint](checkpoint.md) for the stable-AC prerequisite and fresh scope.
-D375's transport uncertainty and all existing defect scopes remain preserved.
-No phase dependency or product acceptance row advances.
+now verifies all five rebuilt MSI variants after storage commit `4cb78d5`.
+All twenty native location methods, five owner controls, both full initializations
+and five independent 720-file artifact reviews pass. Native absence, typed
+completion and all five cloud absence checks pass; the controller exits zero in
+60.448 minutes. D378 removes the unnecessary AC-only admission rule, and the
+completed workflow includes observed battery operation without interruption.
+The full ordinary-account runtime matrix remains next. Earlier failed attempts,
+D369/D370's remaining runtime evidence and D375's transport uncertainty are
+preserved. Follow the [checkpoint](checkpoint.md); no phase dependency or product
+acceptance row advances.
 
 The Windows supervisor and shared worker backend are verified after `d44cdd8`.
 All twelve supervisor/worker methods, fifteen adoption methods, sixty ownership

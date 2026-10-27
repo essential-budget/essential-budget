@@ -4,7 +4,58 @@ Updated 2026-10-27 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Native storage boundary verified; packaged validation needs stable AC power
+## Rebuilt Windows packages verified; ordinary runtime is next
+
+Continue on `feature/windows-database-resources`. Native storage commit `4cb78d5`
+and its four-file correction remain verified. The fresh build scope
+`.local/windows-packaged-idle-build-20261027/` is complete and independently absent.
+The controller exits zero after 60.448 minutes, all five cloud resource types are
+absent, temporary power assertions are removed and the source freeze has ended.
+Never revive this host or any predecessor.
+
+D378 resolves the unnecessary AC-only admission rule. The corrected wrapper
+requires bounded owned idle-sleep prevention, while power source is telemetry.
+Original battery refusal and corrected AC/battery admission controls pass; an
+actual idle-only assertion and its removal pass after 31.108 seconds. During the
+completed build, fifteen observations cover 19.353 minutes on battery, with the
+owned idle assertion present. The original-root build starts and finishes during
+that interval. All 49 active power observations retain the assertion; maximum
+observed elapsed-clock difference is 0.049 seconds. The unchanged independent
+cloud deadline remains 75 minutes. The earlier interrupted scope stays failed;
+D375's historical disconnect cause remains unproved.
+
+The build uses the unchanged 670-input map
+`d614cdcce3b4039d7e5b2fd8cadc2922e62dcf766d8f16de63833e9f147771e4`,
+based on `4cb78d5`. All ninety-five fresh preflight queries confirm nineteen
+predecessors absent. Preparation passes 97 native policy tests. The complete
+location suite passes twenty methods in 175.723 seconds, with five verified owner
+transitions, both full initializations and native scope absence. All five package
+variants pass: debug instrumented, exact original-root control, release
+instrumented, ordinary debug and ordinary release. Each archive independently
+verifies 720 files. Native absence, typed completion and all eight attempts and
+collections pass. Ordinary packages exclude the test driver. Full interactive
+runtime evidence is still required; no product acceptance row advances.
+
+The prepared ordinary workflow is
+`.local/windows-packaged-correction-runtime-20261027/`. Its finalizer has bound
+three verified archives and fourteen exact payloads to the successful build and
+matching source. Before launching, verify the prepared base HEAD against any
+subsequent documentation-only commit while retaining all 670 source hashes.
+Its preflight requires twenty predecessors absent in one hundred fresh complete
+queries. If its run pointer exists, observe the existing wrapper/launcher/
+`run-runtime-sequence.py`; never launch a duplicate. Otherwise start the prepared
+`run-awake-session.py`. Power-source changes alone do not stop the workflow.
+Keep source frozen from admission through independently verified cleanup.
+
+Run both actual debug/release lifecycles and all four native refusal controls,
+review the complete evidence, then commit the application composition and
+fixture/task additions. Those implementation drafts remain uncommitted until
+their required runtime evidence passes. Continue 03.3 before 03.4/03.5. Frontend
+`0.0.66`, recovery-required financial entry until phase 05, D338, unrelated D345
+and D286/D272 retain their scopes. Publication, production and paid-scope
+restrictions remain. Next unused defect ID: D379.
+
+## Verified native storage boundary and historical AC interruption
 
 Continue on `feature/windows-database-resources`. The verified local scope after
 `9741b71` is the four-file storage correction and its evidence. Application wiring
@@ -47,15 +98,13 @@ export of `9741b71` plus only the four storage files passes warning-denying Clip
 for both Windows targets in 3.228/1.857 seconds, native formatting and all seven
 complete-result controls. No uncommitted application or package task is included.
 
-The developer has been asked to reconnect and retain AC power through validation
-and cleanup. Authentication is renewed and complete cloud queries pass; power is
-the remaining admission prerequisite. Do not substitute idle-only assertions,
-lengthen the authorized bound or restart a completed host. Once AC is verified,
-prepare a fresh build scope from the new HEAD and source map, retaining all five
-package variants, the full native suite, independent artifact review, native
-absence, typed completion and the unchanged 75-minute absolute deletion deadline.
-Its preflight must cover nineteen prior scopes with ninety-five fresh complete
-queries. Retain continuous power observation and guarded interruption if AC fails.
+The preceding checkpoint incorrectly treats AC power as a mandatory prerequisite.
+D378 above supersedes that admission rule while retaining its observed failure
+and complete cleanup evidence. Authentication was renewed and complete cloud
+queries passed. The next fresh scope still requires all five package variants,
+the full native suite, independent artifact review, native absence, typed
+completion and the unchanged 75-minute absolute deletion deadline. Power source
+changes alone do not require interruption.
 
 The future ordinary workflow remains prepared under
 `.local/windows-packaged-correction-runtime-20261027/`, but its finalizer still
@@ -66,8 +115,7 @@ producer over reviewed deadline callers. Execute all six ordinary cases, review
 and commit the application composition, then continue 03.3 before 03.4/03.5.
 Financial entry stays recovery-required, frontend `0.0.66` is unchanged, and D338,
 unrelated D345 and D286/D272 retain their scopes. No acceptance row advances.
-Publication, production and paid-scope restrictions remain. Next unused defect
-ID: D378.
+Publication, production and paid-scope restrictions remain. The next unused defect at that preceding checkpoint was D378.
 
 ## Prior Windows location lint correction and failed native replay
 

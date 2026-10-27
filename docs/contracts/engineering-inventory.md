@@ -1594,3 +1594,11 @@ No pure native source or coverage classification changes. The later exact-deadli
 guard passes 62 focused controls at four-metric 100%; the integrated static gate
 passes 514 unit cases and all 67 pure TypeScript files at per-file four-metric
 100%. No native package or lifecycle pass is inferred from those local results.
+
+The corrected native/build continuation now passes all twenty location methods,
+five owner controls and five rebuilt internal MSI variants, each with independent
+720-file archive verification. Native absence, typed completion and cloud cleanup
+pass in a 60.448-minute scope. D378 corrects the private validation power admission;
+observed battery operation does not interrupt the run. Product source and pure
+coverage inputs remain unchanged. Actual ordinary-account lifecycle and refusal
+controls are still required before the application composition is committed.
