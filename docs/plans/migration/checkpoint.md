@@ -4,6 +4,27 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Focused recovery diagnostics and independent controls are prepared
+
+Continue on `feature/windows-database-resources` after `a177185`. D392 remains
+unresolved. Both focused macOS worker regressions pass in 17.152 seconds. Private
+Windows diagnostic instrumentation passes cross-compilation after the preserved
+D393 syntax failure; no production correction is inferred.
+
+The fresh workflow draft is `.local/windows-packaged-crash-runtime-20261028/`.
+It retains the three verified packages and every original lifecycle assertion.
+Independent ordinary cases continue only after positive native/credential/path
+cleanup; 23 controls verify that boundary and the failed aggregate remains failed.
+Native diagnostics use an isolated source copy, static error-location traces and
+three repetitions of the existing crash method per build mode. Every original
+assertion and error remains enforced. Actual diagnostics, all six ordinary cases,
+terminal evidence retrieval and complete cleanup are still required. Complete
+preparation review before admission; this draft has no host or source freeze yet.
+
+The preceding operation-runtime scope is independently absent and must never be
+revived. No product acceptance or phase dependency changes. Continue remaining
+Windows long-path and Linux 03.3 work before 03.4/03.5. Next unused ID: D394.
+
 ## Archived release crash-recovery failure; native investigation is next
 
 Continue on `feature/windows-database-resources` after `76acd9a`. The scope

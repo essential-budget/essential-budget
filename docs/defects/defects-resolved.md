@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D393: private diagnostic tracing produces an invalid Rust match arm
+
+Found 2026-10-28 during local cross-compilation of an isolated diagnostic source
+copy. Inserting a trace statement before a direct `return Err` match arm leaves
+two statements where Rust requires one expression. Compilation rejects the copy
+before any new Windows host is admitted. Repository implementation and retained
+packages are unchanged. The original compiler failure remains in
+`.local/windows-crash-recovery-preparation-20261028/diagnostic-cross-check-first-failed.log`.
+
+Resolved by enclosing the trace and original return in one block expression.
+The instrumented supervisor probe then passes the Windows GNU target check.
+Tracing records only static source locations and preserves original error values.
+This verifies diagnostic compilation, not Windows execution or D392 recovery.
+
 ## D391: Windows operation receipt replacement rejects the null backup argument
 
 Found 2026-10-28 in the first operation-effect control. The complete seventeen-file

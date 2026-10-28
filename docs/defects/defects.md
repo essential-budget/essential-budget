@@ -24,6 +24,11 @@ sleeps, add successful retries to this assertion, or relabel the failed case.
 Independent initializer-control work may proceed when prior case cleanup is
 positively verified; the complete six-case gate must still fail if any case fails.
 
+Focused local worker regressions pass both repeated-crash recovery and restored
+credential recovery in 17.152 seconds. These macOS checks do not reproduce or
+resolve the Windows failure. A private diagnostic source copy passes Windows
+cross-compilation after D393; actual diagnostic execution remains pending.
+
 ## D386: initializer controls retain immediate shared-probe injection
 
 Found 2026-10-28 after the corrected Windows replay reports both lifecycle cases
