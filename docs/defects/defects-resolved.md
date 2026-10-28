@@ -5790,3 +5790,64 @@ failed-session absence, all 673 source bindings and independent container absenc
 are verified. Evidence: `.local/linux-x64-initializer-package-replay-20261028/`.
 Production bytes and every original lifecycle assertion remain unchanged.
 Release packaging and physical/minimum-runtime acceptance remain pending.
+
+## D428: uncached verification invocation conflicts with the local cache option
+
+Found 2026-10-28 during resource-handover verification. Both requested graph
+invocations exit before running tasks because `--force` conflicts with the
+local runner's explicit `--cache` option. The preceding formatting check also
+rejects a trailing blank line in the defect update. Original logs and exit codes
+remain in the isolated checkout's
+`.local/linux-resource-handover-local-gates-20261028/`. Neither invocation is
+counted as executed verification.
+
+Resolved by formatting the document and using separate fresh local cache
+directories through the unchanged supported runner. All twenty static tasks and
+all five native tasks pass with zero cached tasks, in 12.063 and 85.137 seconds
+respectively. The complete formatting check passes. No source rule, test, task
+dependency or verification requirement changes.
+
+## D431: isolated repack preparation attempts to change a copied input's mode
+
+Found 2026-10-28 before the resource-preservation experiment executes its input
+AppImage. The ordinary fixture account cannot change the mode of an input copied
+into the container by its controller. Preparation fails with `PermissionError`;
+no repack or application result is claimed. The failed script, complete log and
+independent container absence remain in
+`.local/linux-appimage-resource-preservation-20261028/`. A fresh correction copies
+inputs into the ordinary account's owned working directory before setting their
+executable mode. Keep the original resource-integrity checks and account scope.
+
+Resolved in the fresh owned-directory scope. The ordinary account copies the
+inputs into its own work directory, successfully extracts and repacks the image,
+and retains all 699 verified database resource bytes plus 361 unchanged regular
+files outside that tree. Repack takes 34.781 seconds. Collection and independent
+container absence pass. Evidence:
+`.local/linux-appimage-owned-resource-preservation-20261028/`. This resolves
+preparation ownership only; mounted artifact and application proof are separate.
+
+## D432: AppImage lifecycle prerequisite build fails without its compiler diagnostic
+
+Found 2026-10-28 in the first actual AppImage application scope, after mounted
+verification preserves all 699 database resources. Native credential fixture
+compilation exits 101 before the application starts. The inherited test setup
+captures compiler output but only its subprocess exception reaches the outer
+log, so the precise cause is not yet established. The failed 33.954-second run,
+source bindings, retained session, collection and independent container absence
+remain in `.local/linux-appimage-arm-handover-20261028/`.
+
+Reproduce the exact build with retained stdout/stderr and correct the verified
+prerequisite before application evidence. Do not count mounted-file verification
+as application execution or replace the original failure with a later pass.
+
+Resolved for the prerequisite: the exact retained compiler run identifies checked
+baseline generation as the failing build step. A fresh direct baseline command
+then reproduces missing locked Zod. Frozen-lockfile installation makes the same
+generator pass, and the exact native prerequisite build passes in 42.502 seconds.
+The original compiler/generator failures remain in
+`.local/linux-appimage-native-prerequisite-20261028/` and
+`.local/linux-appimage-prerequisite-corrected-20261028/`. The corrected scope
+reaches the actual AppImage UI and initializes its committed identity, then fails
+a separate mount-lifetime assertion (D433). Both credential scopes, data/socket/
+system paths, mounts and containers are absent. This resolves missing build
+prerequisites, not the application lifecycle gate.

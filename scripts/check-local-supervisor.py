@@ -11,6 +11,7 @@ import secrets
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -235,6 +236,88 @@ class LocalSupervisorTests(unittest.TestCase):
         self.assertEqual(adopted, identity)
         self.assertEqual((self.data / "postmaster.pid").read_text().splitlines()[0], pid)
         self.assertEqual(second.finish(), (0, ""))
+
+    def relocation_resources(self):
+        original = self.root / "mounted resources A ñ 数据"
+        replacement = self.root / "mounted resources B ñ 数据"
+        shutil.copytree(self.resources, original)
+        shutil.copytree(self.resources, replacement)
+        self.resources = original
+        return original, replacement
+
+    if sys.platform == "linux":
+        def test_resource_location_api_distinguishes_relocation_from_version_incompatibility(self):
+            driver, identity = self.ready()
+            pid = int((self.data / "postmaster.pid").read_text().splitlines()[0])
+            driver.child.kill()
+            driver.child.wait(timeout=10)
+            (self.root / "resource-location-control").mkdir(mode=0o700)
+            control = self.start("resource-location-controls")
+            self.assertEqual(control.until("resourceLocationVerified"),
+                             {"resourceLocationVerified": True, "versionMismatchRefused": True})
+            control.child.wait(timeout=10)
+            control.reader.join(timeout=2)
+            self.assertEqual(control.child.returncode, 0)
+            self.assertEqual(control.child.stderr.read(), "")
+            os.kill(pid, 0)
+            second, adopted = self.ready()
+            self.assertEqual(adopted, identity)
+            self.assertEqual(int((self.data / "postmaster.pid").read_text().splitlines()[0]), pid)
+            self.assertEqual(second.finish(), (0, ""))
+
+        def test_relocated_resources_restart_authenticated_server_and_preserve_identity(self):
+            original, replacement = self.relocation_resources()
+            driver, identity = self.ready()
+            pid = int((self.data / "postmaster.pid").read_text().splitlines()[0])
+            metadata = (self.installation / "installation.json").read_bytes()
+            credentials = {p.name: p.read_bytes() for p in (self.root / "credentials").iterdir()}
+            self.assertEqual(self.sql("SELECT extensions.similarity('same', 'same')").stdout.strip(), "1")
+            driver.child.kill()
+            driver.child.wait(timeout=10)
+            original.rename(self.root / "retained original resources")
+            self.resources = replacement
+            second, recovered = self.ready()
+            self.assertEqual(recovered, identity)
+            self.assertNotEqual(int((self.data / "postmaster.pid").read_text().splitlines()[0]), pid)
+            self.assertEqual((self.installation / "installation.json").read_bytes(), metadata)
+            self.assertEqual({p.name: p.read_bytes() for p in (self.root / "credentials").iterdir()}, credentials)
+            self.assertEqual(self.sql("SELECT extensions.similarity('same', 'same')").stdout.strip(), "1")
+            self.assertEqual(self.sql("SET ROLE eb_local_app; SELECT public.fn_session_bootstrap()->>'localRecoveryRequired'",
+                                      "eb_local_login").stdout.splitlines()[-1], "true")
+            self.assertEqual(second.finish(), (0, ""))
+
+        def test_relocation_never_stops_a_foreign_installation(self):
+            original, replacement = self.relocation_resources()
+            driver, _ = self.ready()
+            pid = int((self.data / "postmaster.pid").read_text().splitlines()[0])
+            self.sql("UPDATE eb_private.native_installation SET installation_id='019eea3b-04f0-7000-8000-000000000099'")
+            driver.child.kill()
+            driver.child.wait(timeout=10)
+            original.rename(self.root / "retained original resources")
+            self.resources = replacement
+            self.refused("Local database unavailable\n")
+            os.kill(pid, 0)
+            self.assertEqual(int((self.data / "postmaster.pid").read_text().splitlines()[0]), pid)
+            self.assertEqual(self.sql("SELECT 1").stdout.strip(), "1")
+
+        def test_relocation_refuses_damaged_resources_before_stopping_the_server(self):
+            original, replacement = self.relocation_resources()
+            driver, _ = self.ready()
+            pid = int((self.data / "postmaster.pid").read_text().splitlines()[0])
+            driver.child.kill()
+            driver.child.wait(timeout=10)
+            original.rename(self.root / "retained original resources")
+            self.resources = replacement
+            notice = replacement / "THIRD-PARTY-NOTICES"
+            original_notice = notice.read_bytes()
+            notice.write_bytes(original_notice + b"synthetic tamper")
+            try:
+                self.refused("Invalid database resources\n")
+                os.kill(pid, 0)
+                self.assertEqual(int((self.data / "postmaster.pid").read_text().splitlines()[0]), pid)
+                self.assertEqual(self.sql("SELECT 1").stdout.strip(), "1")
+            finally:
+                notice.write_bytes(original_notice)
 
     def test_missing_existing_credential_is_never_replaced(self):
         driver, _ = self.ready()

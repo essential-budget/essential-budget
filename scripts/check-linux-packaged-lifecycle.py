@@ -51,10 +51,43 @@ class LinuxFixture(common.Fixture):
 
     def scenario(self):
         super().scenario()
+        self.relocated_package_scenario()
         if (self.storage.parent.stat().st_mode & 0o777 != self.application_mode
                 or self.storage.stat().st_mode & 0o777 != 0o700
                 or self.layout_control.read_text() != "Synthetic non-database application entry"):
             raise RuntimeError("Database lifecycle changed unrelated application storage")
+
+    def relocated_package_scenario(self):
+        self.launch()
+        committed = self.bootstrap()
+        if committed["status"] != "ok" or not committed["value"]["localRecoveryRequired"]:
+            raise RuntimeError("Relocation requires an existing committed recovery-required identity")
+        metadata = (self.storage / "installation.json").read_bytes()
+        previous = self.postmaster()
+        self.child.kill()
+        self.child.wait(timeout=10)
+        self.child = None
+        original = self.package
+        executable = self.executable.relative_to(original)
+        resources = self.resources.relative_to(original)
+        relocated = self.work / "relocated package ñ 数据"
+        if os.path.lexists(relocated):
+            raise RuntimeError("Relocated package destination already exists")
+        original.rename(relocated)
+        self.package = relocated
+        self.executable = relocated / executable
+        self.resources = relocated / resources
+        self.launch()
+        if (self.bootstrap() != committed or self.postmaster() == previous
+                or (self.storage / "installation.json").read_bytes() != metadata
+                or os.path.lexists(original)):
+            raise RuntimeError("Packaged resource handover did not preserve committed identity")
+        self.quit()
+        (self.work / "resource-handover.json").write_text(json.dumps({
+            "verified": True, "originalResourcePathAbsent": True,
+            "committedIdentityPreserved": True, "authenticatedServerRestarted": True,
+            "actualAppImageMountProof": False,
+        }) + "\n")
 
     def keychain(self, operation, purpose):
         result = subprocess.run([str(self.secret_binary), "read" if operation == "find" else "delete",
