@@ -80,6 +80,18 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The [Linux packaged continuation](evidence/03.3-linux-packaged-lifecycle.md)
+composes the verified credential worker with the shared native commands and
+private database storage. Fresh ARM64 debug/release packages pass the complete
+lifecycle, 703-file resource/privacy audits and exact native cleanup; all 671
+source inputs remain unchanged and the container is independently absent.
+The comparison with a non-reaping container preserves its original failed
+postmaster recovery; D414–D420 retain scoped findings and corrections. The first x64 matrix fails at package target discovery (D422);
+its native cleanup and container absence pass. Glibc 2.35 supplies no D216 minimum-GUI acceptance. AppImage behavior,
+remaining Windows cases and all 03.3 dependencies remain before 03.4/03.5.
+No product row advances. D421 retains a separate Windows collection-bound
+preparation finding with local controls and pending actual Windows evidence.
+
 The [packaged Windows continuation](evidence/03.3-windows-packaged-lifecycle.md)
 now verifies all five rebuilt MSI variants after storage commit `4cb78d5`.
 All twenty native location methods, five owner controls, both full initializations

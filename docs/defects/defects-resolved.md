@@ -5473,3 +5473,183 @@ Correction: use the upstream project's canonical versioned source location for
 both citations. No privacy rule or exception is changed. Corrected hygiene passes
 for 789 source files and all 1,268 exact license entries; the original rejection
 remains preserved.
+
+## D414: generalized Linux isolation wrapper deletes session data after a failed package run
+
+Found 2026-10-28 while reviewing the new packaged Linux fixture. The credential
+wrapper originally owns only a synthetic keyring. Its new command option permits
+a packaged database scenario, but the unconditional final directory removal can
+then delete database files after that scenario reports failed cleanup. A stopped
+command process does not establish that every separately grouped database child
+is absent. This is a draft cleanup-boundary finding, not a production-data event.
+
+Preserve the original wrapper source and the first bounded container scope in
+`.local/linux-packaged-arm-debug-20261028/`. Require successful packaged completion
+before removing its session directory; otherwise retain the positively owned
+scope and a private cleanup pointer. Test failure retention before relying on
+the reusable wrapper. Independent deletion of a disposable container remains
+separate from successful native cleanup within it.
+
+The correction passes two complete actual ARM64 credential runs, each with
+thirteen methods and no skipped, failed or expected-failure outcomes. The new
+method starts a separate private bus, verifies an unsuccessful owned command
+retains its exact 0700 scope/marker/sentinel and cleanup pointer, independently
+removes that process-only scope, and verifies successful-command removal.
+Prior evidence remains unchanged; source comparison and independent container
+absence pass. The later D416 package failure also demonstrably retains its
+session pointer. D417 separately records the outer collector's omission.
+Evidence: `.local/linux-session-retention-20261028/`. No product cleanup or
+full packaged lifecycle pass follows from this wrapper-only result.
+
+## D415: first packaged Linux refusal reaches an unexpected storage failure
+
+Found 2026-10-28 in the first ARM64 packaged lifecycle run on the Ubuntu GUI
+environment. Warning-denying native analysis and the instrumented Debian package
+build pass. The 703-file package/resource/privacy review passes. The first
+unreserved launch exits at the setup hook with `Invalid local storage`, rather
+than the expected `Invalid packaged lifecycle fixture`; the unchanged assertion
+correctly fails before bootstrap or a database process starts.
+
+The original package, exact source, application log and failed result remain in
+`.local/linux-packaged-arm-debug-20261028/`. Its fixture cleanup verifies both
+credential scopes, database/socket and owned paths absent; source comparison and
+independent container absence also pass. The glibc 2.35 run does not establish
+the minimum-runtime gate. Inspect the actual Linux app-data layout and permissions
+before changing composition. Keep the native ownership/permission checks and
+the exact refusal assertion; no production cause is established yet.
+
+A fresh disposable diagnostic reuses the exact failed package bytes and observes
+the cause: WebKit creates the owned application directory with mode 0755 and a
+`mediakeys` subtree before the setup hook. The database lease requires a private
+0700 leaf, and its initialization guard also requires unrelated entries absent.
+The original refusal repeats with exit 101; no database directory exists.
+The diagnostic container is independently absent. Evidence:
+`.local/linux-package-layout-diagnostic-20261028/`.
+
+The Linux draft now places database storage in a dedicated `database` child,
+retaining native parent checks and the 0700 leaf policy. The packaged fixture
+uses that same path and adds a preserved unrelated application-entry control.
+Actual corrected lifecycle evidence remains required.
+
+The unchanged corrected package now passes the complete ARM64 debug lifecycle
+under an owned reaping init. The dedicated database child remains 0700 while
+the WebKit parent mode and unrelated synthetic entry remain unchanged. Exact
+unreserved refusal, initialization, offline relaunch, adoption, postmaster-crash
+recovery and native cleanup pass. This resolves the storage-layout finding;
+release/x64/minimum-runtime and the complete phase gate remain separate.
+Evidence: `.local/linux-adopted-crash-init-corrected-20261028/`.
+
+## D416: packaged Linux recovery times out after an adopted postmaster crash
+
+Found 2026-10-28 in the corrected ARM64 debug package run. The dedicated private
+database child reaches exact unreserved refusal, initialization, committed
+recovery-required identity, offline relaunch and authenticated adoption after an
+application crash. After killing that adopted postmaster, a bootstrap driver
+request times out at its unchanged 60-second bound. The application and driver
+remain alive; the observed callback state is `native-pending`. Cleanup then
+fails its supported `pg_ctl stop` request. Native credential/process/path absence
+is not established. The disposable container is independently absent.
+
+Preserve the exact package, source, original driver error, application log and
+failed cleanup in `.local/linux-package-layout-corrected-arm-debug-20261028/`.
+The container originally uses `sleep` as PID 1 and no child-reaping init. An
+unreaped adopted-process hypothesis requires actual process evidence; it is not
+a proven production cause. Keep the immediate retry identity assertion and all
+existing deadlines. Do not count container deletion as successful native cleanup.
+
+Two fresh diagnostics reuse the identical failed package and unchanged native
+source. Without init, process observations show the adopted postmaster parented
+to PID 1 (`sleep`), then permanently in zombie state after the exact crash.
+The same timeout and failed supported cleanup repeat. With reaping init as the
+only container lifecycle change, the PID disappears and the immediate next
+bootstrap returns the committed identity; graceful quit and exact native
+cleanup pass. The fixture environment caused this reproduced failure. No
+production code, deadline, retry requirement or assertion changes. Both owned
+containers are independently absent. The negative run remains failed.
+Evidence: `.local/linux-adopted-crash-noinit-corrected-20261028/` and
+`.local/linux-adopted-crash-init-corrected-20261028/`. Future package containers
+must provide normal orphan reaping. Full platform acceptance remains pending.
+
+## D417: container failure collection omits retained native session files
+
+Found 2026-10-28 while reviewing D416. The corrected isolation wrapper preserves
+its failed private session and writes a cleanup pointer, but the outer private
+container collector copies only the source evidence directory. The retained
+session lives outside that directory; deleting the disposable container loses
+its database/process-state files. The pointer and failed logs remain, but cannot
+reconstruct those missing files. This is synthetic validation evidence loss,
+not a production-data event.
+
+Future bounded scopes must verify the exact owned session marker and copy its
+retained data before container removal. Preserve D416 as incomplete native
+cleanup evidence. Require an actual failure-collection replay before closing
+this finding; a later successful application run alone is insufficient.
+
+The fresh negative adopted-process diagnostic reproduces failed native cleanup.
+Before removing its owned container, the corrected private collector verifies
+the retained session's UID, mode, exact marker and original pointer, then copies
+its regular files and records special-file names separately. Independent review
+confirms the synthetic database, keyring and marker are retained and records
+1:1 collected-file hashes. Container absence passes. This is diagnostic retention,
+not a consistent backup or successful native cleanup. Original lost files cannot
+be reconstructed and the first failure remains incomplete. Evidence:
+`.local/linux-adopted-crash-noinit-corrected-20261028/`.
+
+## D418: package-reuse diagnostic omits the shared-library build prerequisite
+
+Found 2026-10-28 in both initial adopted-process diagnostics. The private
+controller removes the frontend build while reusing the exact previous package,
+but its browser probe still imports the core package's built public exports.
+Probe bundling exits one before application launch. The subprocess exception
+omits its captured diagnostic output, so that first error text is unavailable.
+Native cleanup and owned session collection pass; both containers are absent.
+
+Preserve `.local/linux-adopted-crash-noinit-20261028/` and
+`.local/linux-adopted-crash-init-20261028/`. A fresh prerequisite control must
+capture the actual missing-build error, restore the dependency graph build and
+then execute the unchanged package/probe scenario. These failed preparations
+supply no adopted-process comparison or product recovery evidence.
+
+Fresh controls capture the exact unresolved `@essential-budget/core/errors`
+public export before the library graph builds. Both then run the normal build
+dependency graph and successfully bundle the unchanged probe. The init diagnostic
+passes the complete packaged scenario; the no-init diagnostic reaches its intended
+crash boundary and preserves the original failure. Both containers are absent.
+This resolves preparation, not the intentionally failed negative scenario.
+Evidence: `.local/linux-adopted-crash-noinit-corrected-20261028/` and
+`.local/linux-adopted-crash-init-corrected-20261028/`.
+
+## D419: static verification requests a script that is not a declared task
+
+Found 2026-10-28 during Linux application review. The local graph command adds
+`check:hygiene` as a top-level task, but it is a root script invoked by the
+existing `check:source` task, not a separately declared task. Task discovery
+correctly exits one before checks run. Preserve the original `static-gate.log`
+in the isolated Linux checkout's `.local/linux-application-verification-20261028/`.
+Use the established declared graph, which already includes hygiene through source
+checking; do not add a duplicate task or omit that nested check.
+
+The corrected command uses the established twenty-task graph. All twenty tasks
+pass in 11.594 seconds, including three unchanged cached dependencies; nested
+source checking executes hygiene and the full locked license inventory. No task
+or requirement is removed. The original failed log remains alongside
+`static-gate-corrected.log` in the same private evidence directory.
+
+## D420: empty container-client configuration hides the build plugin
+
+Found 2026-10-28 preparing the isolated x64 GUI toolchain. The empty client
+configuration prevents private registry credentials from loading, but also omits
+the installed build-plugin search path. The command falls back to a legacy
+builder and rejects `--progress` before a build starts. Preserve the recipe,
+original command and failed log in `.local/linux-gui-x64-toolchain-20261028/`.
+A fresh configuration may expose the existing plugin directory while retaining
+an empty authentication map; no account or registry access is required.
+
+A fresh empty-authentication configuration exposes only the installed build
+plugin directory. The digest-pinned official Ubuntu toolchain build then passes
+in 254.395 seconds with signed distribution packages and checksum-verified
+Rust, Node, Bun and ELF-editor archives. Independent image inspection verifies
+amd64 and its ordinary runtime user. No private registry account is loaded.
+Evidence: `.local/linux-gui-x64-toolchain-corrected-20261028/`.
+The image is local only and has not been pushed; glibc 2.35 remains outside the
+minimum GUI proof. Application execution is still a separate required check.

@@ -4,6 +4,38 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Linux application committed; corrected x64 matrix continues
+
+Continue root `feature/windows-database-resources` after `75ea034`. The isolated
+Linux checkout has verified local commit `696a753` on
+`feature/linux-database-credentials`. Its ARM64 debug/release packages pass the
+complete lifecycle and exact native cleanup in 224.997/297.767 seconds; both
+703-file artifacts and all 671 Linux inputs are independently verified. The
+root Windows 671-input map remains unchanged. See the
+[Linux package evidence](evidence/03.3-linux-packaged-lifecycle.md).
+
+The first x64 matrix is finished and independently absent. D422 preserves its
+CLI target-discovery failure after passing analysis; native cleanup passes.
+The corrected toolchain supplies actual target discovery with compiler, Cargo
+and Clippy bytes unchanged. Fresh
+`.local/linux-packaged-x64-target-matrix-20261028/` is active. Follow its existing
+receipt through collection and independent cleanup; do not launch a duplicate.
+Compiler warmup is separately bounded from unchanged native runtime assertions.
+
+D414–D420 preserve resolved scoped findings and original failed evidence.
+D421 retains the Windows preparation encoding mismatch and six local correction
+controls in `.local/windows-preparation-collection-bound-20261028/`; integrate
+that helper and regenerate bindings only in a fresh authenticated workflow.
+The latest cloud token check still requires reauthentication. No cloud host or
+root source freeze is active; battery operation is permitted. Keep the pending
+login request and existing 75-minute cloud scope. Never revive a failed workflow.
+
+Continue x64, minimum GUI/production packages, AppImage behavior and remaining
+03.3 cases before 03.4/03.5. D216's glibc 2.34 GUI requirement is not satisfied
+by Ubuntu's 2.35 runtime. Windows release recovery/long paths remain required.
+Financial entry stays recovery-required until 05. No product row advances.
+Next unused defect ID: D423.
+
 ## Linux credential prerequisite committed; application integration continues
 
 Continue on `feature/windows-database-resources` after `70bd6af`. The independent

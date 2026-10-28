@@ -899,3 +899,54 @@ D039 follow-up: the noninteractive exit failure was isolated with bare-window co
 ## D054: project restore did not reach healthy state within the probe deadline
 
 Found 2026-10-15 during hosted attempt 7. Earlier disposable restore runs passed, but this attempt exhausted all 60 healthy-state polls. The original health logger records HTTP status only, so the intermediate project states are unknown. Later runs must preserve recognized lifecycle states and bounded elapsed observations. This failed attempt is not replaced by earlier successes. Attempts 8, 10, and 11 subsequently reached healthy within the unchanged bound; attempt 10 recorded COMING_UP and RESTORING before ACTIVE_HEALTHY after 39 polls (211.942 seconds). Attempt 11 restored after 38 polls (197.157 seconds) and passed the complete scenario. Retain the failed attempt and evaluate production retry/recovery behavior in phase 07; the original intermediate states cannot be reconstructed.
+
+## D421: diagnostic preparation encoding can exceed its collector limit
+
+Found 2026-10-28 in read-only review of the pending Windows diagnostic workflow.
+The producer accepts eight MiB of raw preparation evidence, encodes every byte
+as hexadecimal and adds JSON. An admitted maximum input therefore exceeds the
+collector's unchanged sixteen-MiB aggregate limit before other diagnostics are
+included. An actual local boundary control reproduces this mismatch. No cloud
+host is created and the failed no-host workflow is not revived.
+
+A separate prepared helper uses base64, retains the eight-MiB raw bound and
+checks the complete encoded output against twelve MiB. Six local controls pass,
+including original rejection, exact maximum binary round trip, multiple/empty
+files, Unicode names and both oversized input/encoding refusals. Original and
+corrected helper hashes, complete source and results are retained in
+`.local/windows-preparation-collection-bound-20261028/`. The sixteen-MiB collector
+limit remains unchanged. Integrate this reviewed helper into a fresh workflow,
+regenerate payload/source bindings and run actual Windows collection before
+closing the finding. No remote or packaged acceptance follows from these local
+controls; larger aggregate diagnostics remain a deliberate bounded refusal.
+
+## D422: x64 package CLI refuses the toolchain target after native analysis passes
+
+Found 2026-10-28 in the first x64 Linux package matrix. Frozen dependency install,
+frontend build and warning-denying native analysis pass; analysis takes 445.272
+seconds. The package CLI then reports that `x86_64-unknown-linux-gnu` does not
+exist and suggests inspecting installed targets. No package is built or launched,
+and release remains unexecuted. Both credential scopes and all owned native
+paths are absent; retained session collection and independent container removal
+pass. Source inputs remain unchanged.
+
+Preserve the original build log and exact toolchain/source receipts in
+`.local/linux-packaged-x64-matrix-20261028/`. Inspect actual compiler/toolchain
+and CLI target discovery before correcting the fixture environment. Do not
+remove the explicit package target or infer x64 execution from analysis.
+
+Both images contain the pinned compiler and their real target standard library.
+A minimal Rust subprocess observation finds the relevant difference: the native
+ARM64 environment reports a missing `rustup` command as `NotFound`; the emulated
+x64 environment instead returns a completed process with exit 127 and empty
+output. The CLI's versioned implementation treats any completed target-list
+process as a valid list without checking its exit status, producing the false
+missing-target error. A second nonexistent-command control reproduces the same
+architecture-dependent observation. All four diagnostic containers are absent.
+Evidence: `.local/linux-target-discovery-20261028/`.
+
+The correction in preparation installs the actual checksum-pinned Rust toolchain
+manager with the unchanged Rust 1.91.1 compiler and components. Do not fake a
+target list, remove the explicit target, or weaken the CLI requirement. Actual
+corrected target discovery and package execution remain required. The upstream
+source is inspected at the exact CLI release tag; no dependency code is patched.
