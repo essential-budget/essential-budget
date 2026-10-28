@@ -23,6 +23,7 @@ common = load("shared_packaged_lifecycle", "check-packaged-local-lifecycle.py")
 credentials = load("isolated_packaged_credentials", "check-linux-secrets.py")
 isolation = load("owned_packaged_session", "run-linux-secrets.py")
 resources = load("linux_packaged_resources", "database-resources.py")
+initializer = load("linux_initializer_identity", "linux-initializer.py")
 
 
 class LinuxFixture(common.Fixture):
@@ -141,18 +142,14 @@ class LinuxFixture(common.Fixture):
             "files": len(names), "resourceManifestVerified": True,
             "glibcRuntime": subprocess.check_output(["getconf", "GNU_LIBC_VERSION"], text=True).strip(),
             "minimumRuntimeProof": False,
+            "emulatedInitializerValidation": self.args.allow_emulated_x64,
         }) + "\n")
 
     def initializer_process(self, pid):
         if self.child is None:
             return False
-        try:
-            result = subprocess.run(["ps", "-p", str(pid), "-o", "ppid=,pgid="],
-                                    capture_output=True, text=True, timeout=5)
-            return (result.returncode == 0 and result.stdout.split() == [str(self.child.pid), str(pid)]
-                    and Path(f"/proc/{pid}/exe").resolve(strict=True) == self.resources / "bin/initdb")
-        except FileNotFoundError:
-            return False
+        return initializer.matches(pid, self.child.pid, self.resources / "bin/initdb", self.args.target,
+                                   allow_emulated_x64=self.args.allow_emulated_x64)
 
 
 def main():
@@ -163,9 +160,12 @@ def main():
     parser.add_argument("--manifest-sha256", required=True)
     parser.add_argument("--mode", choices=("debug", "release"), default="debug")
     parser.add_argument("--owned-session", action="store_true")
+    parser.add_argument("--allow-emulated-x64", action="store_true")
     args = parser.parse_args()
     if sys.platform != "linux":
         raise RuntimeError("Actual Linux execution is required")
+    if args.allow_emulated_x64 and args.target != "x86_64-unknown-linux-gnu":
+        raise RuntimeError("Initializer emulation is supported only for the verified x64 fixture")
     if not args.owned_session:
         if shutil.which("xvfb-run") is None:
             raise RuntimeError("The isolated display fixture is unavailable")
@@ -177,6 +177,12 @@ def main():
         fixture = LinuxFixture(args)
         fixture.preflight()
         fixture.build()
+        control = [sys.executable, str(ROOT / "scripts/check-linux-initializer-controls.py"),
+                   "--allow-local-database-validation", "--resources", str(fixture.resources),
+                   "--manifest-sha256", args.manifest_sha256, "--target", args.target]
+        if args.allow_emulated_x64:
+            control.append("--allow-emulated-x64")
+        subprocess.run(control, check=True, timeout=90)
         fixture.scenario()
         passed = True
     finally:
@@ -184,13 +190,14 @@ def main():
             if fixture is not None:
                 fixture.cleanup()
                 (fixture.work / "result.json").write_text(json.dumps({"verified": passed, "target": args.target,
-                    "mode": args.mode, "instrumentedPackage": True, "minimumRuntimeProof": False}) + "\n")
+                    "mode": args.mode, "instrumentedPackage": True, "minimumRuntimeProof": False,
+                    "emulatedInitializerValidation": args.allow_emulated_x64}) + "\n")
         finally:
             credentials.LinuxSecretTests.doClassCleanups()
             if credentials.LinuxSecretTests.tearDown_exceptions:
                 raise RuntimeError("Owned Linux credential daemon cleanup failed")
     print(json.dumps({"verified": True, "packagedWebViewLifecycle": True, "ownedResourcesRemoved": True,
-                      "minimumRuntimeProof": False}))
+                      "minimumRuntimeProof": False, "emulatedInitializerValidation": args.allow_emulated_x64}))
     return 0
 
 

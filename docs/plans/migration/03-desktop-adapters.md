@@ -87,8 +87,9 @@ lifecycle, 703-file resource/privacy audits and exact native cleanup; all 671
 source inputs remain unchanged and the container is independently absent.
 The comparison with a non-reaping container preserves its original failed
 postmaster recovery; D414–D420 retain scoped findings and corrections. Corrected x64 target discovery now builds and audits the debug package (D422
-resolved), but its slow-start initializer observation fails under emulation
-(D426). Native cleanup and container absence pass. Actual resource relocation
+resolved). Explicit kernel-backed initializer controls and exact-package replay
+now pass the full debug lifecycle (D426/D427 resolved); release packaging remains
+pending. Native cleanup and container absence pass. Actual resource relocation
 also exposes the surviving-server module-path failure D425; handover remains
 required. Glibc 2.35 supplies no D216 minimum-GUI acceptance. AppImage behavior,
 remaining Windows cases and all 03.3 dependencies remain before 03.4/03.5.

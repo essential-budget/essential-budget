@@ -955,28 +955,3 @@ server's unavailable modules. Preserve exact physical/installation authorization
 committed identity, data and credentials. Add refusal and restart regression
 coverage. Renamed directories demonstrate the native failure but do not establish
 actual AppImage mount/unmount acceptance; that packaged case remains required.
-
-## D426: emulated x64 initializer cannot match the native executable-link check
-
-Found 2026-10-28 after corrected target discovery builds the x64 debug package.
-Both compiler modes and the 703-file package audits pass. The actual WebView
-scenario then fails in 185.161 seconds because slow-start observation does not
-recognize an owned initializer. Native cleanup verifies both credential scopes,
-process/socket/data paths and system paths absent; retained-session collection,
-unchanged source bindings and independent container removal pass. The release
-package scenario is unexecuted. Preserve
-`.local/linux-packaged-x64-target-matrix-20261028/` without relaxing the scenario.
-
-An actual held-initializer comparison finds that both architectures have the
-expected parent and private process group. ARM64's kernel executable link names
-`initdb`; emulated x64's link names the native translation runtime. The x64 kernel
-memory map nevertheless identifies executable pages from the exact initdb file,
-including device/inode identity. Both child scopes and containers are absent.
-The translation runtime's reported host path is unavailable inside the container;
-that failed follow-up read and its cleanup are also preserved. Evidence:
-`.local/linux-initializer-identity-observation-20261028/`.
-
-Use an explicitly scoped emulation check with kernel-backed executable identity
-and refusal controls before any signal. Do not accept argv alone, remove process
-ownership checks, extend deadlines or claim physical x64 evidence. Reuse the exact
-failed package for diagnosis, then run fresh complete package checks as required.

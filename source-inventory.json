@@ -2198,5 +2198,13 @@
   "scripts/check-linux-packaged-lifecycle.py": {
     "kind": "fixture",
     "reason": "Actual Linux Debian package, isolated Secret Service and shared WebView database lifecycle with exact owned credential/filesystem cleanup"
+  },
+  "scripts/linux-initializer.py": {
+    "kind": "test",
+    "reason": "Opt-in lifecycle fixture verifies native or explicitly emulated initializer parent, group and kernel executable identity before signalling"
+  },
+  "scripts/check-linux-initializer-controls.py": {
+    "kind": "test",
+    "reason": "Actual Linux child-process controls reject wrong parents, process groups, resource identity, retired processes and argv impersonation under native and explicit emulation modes"
   }
 }
