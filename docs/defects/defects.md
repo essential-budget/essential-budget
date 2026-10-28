@@ -1,5 +1,51 @@
 # Open defects
 
+## D398: observation expiry leaves insufficient time for the failure archive
+
+Found 2026-10-28 after D397 leaves the controller receipt nonterminal. The private
+sequence waits until minute 69 for a terminal result and a successful network
+watch. The watch restores networking at its fixed bound but correctly reports
+failure. The sequence then requests its failure archive, whose unchanged admission
+requires the operation timeout plus 420 seconds before absolute deletion. That
+request is refused before remote execution because the remaining time is too short.
+Two additional read-only drafts also refuse their local time reservations before
+external access; neither yields case bytes.
+
+No terminal or final package archive is recovered. Original observations retain
+six reported case exits, the actual failed task and both publication exceptions;
+they do not replace full case evidence. The controller exits -2 after 70.327
+minutes, and all five cloud resource types are independently absent. Native/account
+cleanup remains unverified. Preserve the failed sequence and admission logs in
+`.local/windows-packaged-bounded-replay-20261028/`.
+
+Observe the independently closed task as well as the controller receipt. Restore
+and collect a failed task promptly without changing its outcome, and reserve the
+existing collection/cleanup budget before waiting. A stale receipt must neither
+pass the matrix nor postpone failure collection beyond its admission boundary.
+
+## D397: ordinary status replacement fails and leaves a running receipt after task exit
+
+Found 2026-10-28 in the bounded ordinary Windows replay. All six package cases
+execute: debug lifecycle exits zero in 171.090 seconds; release exits one in
+82.083 seconds; the four initializer controls exit zero in 46.947, 50.743,
+24.004 and 28.033 seconds. The first five cases report native cleanup verified.
+After the last case, replacing `controller-result.json` raises Windows access-denied
+error 5. Final failure publication raises the same error. The independent task
+receipt records exit one after 454.637 seconds, while the controller receipt
+remains `running` and lacks the last case's cleanup verification.
+
+The network watch sees only that stale controller receipt and restores networking
+at its bounded deadline, with a failed watch outcome. Its original code and the
+observer read the replaceable file without explicitly permitting Windows delete
+sharing. Concurrent readers are a source-level candidate, not an established
+historical cause. Preserve both original exceptions and the task/receipt mismatch;
+do not rewrite the receipt to a terminal outcome or infer full case acceptance.
+
+Use stable shared reads and bounded, ownership-checked status publication with
+actual held-reader controls. The watch must also observe independent task closure,
+and failure archives must preserve the inconsistent original receipts. Cloud
+absence does not resolve missing native/account cleanup or D398's archive gap.
+
 ## D396: native diagnostic preparation fails credential reads and overstates cleanup
 
 Found 2026-10-28 in the bounded Windows replay's diagnostic source copy. Both
@@ -25,30 +71,13 @@ the unchanged recovery assertions, and require explicit credential cleanup as
 well as filesystem absence. Preserve the original failed methods and misleading
 summary field. Do not reinterpret this as a product recovery pass.
 
-## D395: complete payload verification exceeds the Windows command-line bound
-
-Found 2026-10-28 in the fresh crash-diagnostic replay after 135 complete queries
-verify all 27 predecessor scopes absent. Its exact source map and absolute deletion
-deadline pass, and all nineteen payload transfers complete. The combined hash
-verification command is 8,750 characters and Windows rejects it as too long.
-Transferred contents are not accepted without their hashes. No tool preparation,
-native diagnostic or ordinary runtime test starts.
-
-The controller exits 1 after 5.948 minutes. All five cloud resource types are
-independently absent, source freeze ends and the owned idle assertion is removed.
-Preserve `.local/windows-packaged-crash-replay-20261028/`, including original
-streams and `independent-payload-failure-review.json`; never revive that host.
-
-The fresh draft divides verification into groups of at most four exact files,
-checks every resulting command against a conservative 6,000-character bound before
-external effects, and requires every group receipt before preparation. Thirteen
-local controls cover exact file coverage, maximum names/counts and invalid inputs.
-Actual Windows verification and the complete runtime/cleanup proof remain pending.
-
-The next bounded replay now verifies all nineteen payloads in five actual Windows
-commands, each between 2,566 and 3,450 characters. Its source binding and early
-operation controls also pass. Native diagnostics, the runtime matrix and complete
-cleanup are still pending in that active scope; retain the original failed evidence.
+A separate private draft now splits binary preparation from ordinary interactive
+execution. It pins original successful compiler output and executable hashes,
+retains all three repetitions per mode, and independently checks both credential
+targets for each of six installation scopes. Twenty-two cleanup controls and
+eleven original-build controls pass. Failed scenarios remain failed even when
+cleanup passes. Integration and actual Windows execution remain pending; this
+draft does not resolve D396.
 
 ## D392: release packaged worker does not recover on the next bootstrap after its second crash
 
@@ -152,6 +181,15 @@ failure streams remain preserved. The earlier guarded setup collection already
 retains the diagnostic bundle; a second source-copy read requires verified network
 restoration, fresh ownership/source guards and its existing deadline. No mutation
 is replayed and no authentication cause is inferred.
+
+A further bounded read uses the existing key and pinned host identity without
+updating instance SSH metadata. It also receives authentication refusal and no
+native source-copy bytes. Guarded serial-port reads succeed; their retained guest
+logs report metadata socket access denied by network policy and skipped SSH-key
+setup during isolation. This establishes current guest metadata unavailability,
+not the complete cause of every historical authentication failure or the ordinary
+task outcome. Preserve `independent-transport-observation.json` and all original
+streams. No workload or cleanup mutation is replayed.
 
 ## D381: packaged fixture cleanup cannot remove a WebView metrics file
 

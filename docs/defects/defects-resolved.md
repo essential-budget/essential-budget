@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D395: complete payload verification exceeds the Windows command-line bound
+
+Found 2026-10-28 in the fresh crash-diagnostic replay after 135 complete queries
+verify all 27 predecessor scopes absent. Its exact source map and absolute deletion
+deadline pass, and all nineteen payload transfers complete. The combined hash
+verification command is 8,750 characters and Windows rejects it as too long.
+Transferred contents are not accepted without their hashes. No tool preparation,
+native diagnostic or ordinary runtime test starts.
+
+The controller exits 1 after 5.948 minutes. All five cloud resource types are
+independently absent, source freeze ends and the owned idle assertion is removed.
+Preserve `.local/windows-packaged-crash-replay-20261028/`, including original
+streams and `independent-payload-failure-review.json`; never revive that host.
+
+The fresh draft divides verification into groups of at most four exact files,
+checks every resulting command against a conservative 6,000-character bound before
+external effects, and requires every group receipt before preparation. Thirteen
+local controls cover exact file coverage, maximum names/counts and invalid inputs.
+Actual Windows verification and the complete runtime/cleanup proof remain pending.
+
+The next bounded replay now verifies all nineteen payloads in five actual Windows
+commands, each between 2,566 and 3,450 characters. Its source binding and early
+operation controls also pass. Native diagnostics, the runtime matrix and complete
+cleanup are still pending in that active scope; retain the original failed evidence.
+
+Resolved 2026-10-28 for bounded payload verification. The corrected replay transfers
+and verifies all nineteen payloads through five actual commands of 3,450, 2,866,
+2,886, 2,822 and 2,566 characters. All thirteen local controls, exact remote source
+binding and actual operation controls pass. That workflow later fails diagnostics
+and status publication, which remain D396–D398; this resolution claims no runtime
+pass. Its controller exits -2 after 70.327 minutes, all five cloud resource types
+are independently absent, and the source freeze and owned idle assertion end.
+The original command-length failure and all unavailable cleanup evidence remain
+preserved in their original scopes.
+
 ## D394: copied private controller retains its predecessor workload path
 
 Found 2026-10-28 during final preparation inspection. Two controller expressions

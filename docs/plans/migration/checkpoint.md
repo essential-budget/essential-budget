@@ -4,6 +4,43 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Bounded replay is absent; repair status publication and diagnostic context
+
+Continue on `feature/windows-database-resources` after `ae1138e`. The scope
+`.local/windows-packaged-bounded-replay-20261028/` is finished and independently
+absent; never revive it. The controller exits -2 after 70.327 minutes. All five
+cloud resource types are absent, all 671 source inputs remain unchanged, and the
+source freeze and owned idle-sleep assertion are cleared. Battery power remains
+permitted. `independent-failure-review.json` preserves the failed workflow.
+
+All six package cases execute. Debug reports a pass in 171.090 seconds; release
+fails in 82.083 seconds. The four initializer controls exit zero in 46.947, 50.743,
+24.004 and 28.033 seconds. Status replacement then fails twice with Windows error
+5 (D397), leaving `running` despite the independent task's failed exit. The first
+five cleanup summaries are present; the sixth and complete case archive are not
+verified. Network restoration passes only at the watch's fixed bound; its failed
+outcome remains failed. Waiting until minute 69 makes failure collection miss its
+unchanged admission budget (D398). Account/native cleanup and both runtime archives
+remain unavailable. Do not treat reported case exits as complete acceptance or
+infer the exact release exception without its archive.
+
+The earlier diagnostic bundle is preserved, and a guarded read after restoration
+verifies every byte of its 671-input instrumented source copy. Both native modes
+still fail credential reads before startup; the filesystem-only cleanup claim is
+rejected (D396). Serial evidence records blocked metadata and skipped SSH-key setup
+during isolation. Existing-key authentication also fails before restoration. D379
+retains historical uncertainty; D392 remains unresolved.
+
+D395 resolves actual bounded payload verification, separately from these failures.
+Next, correct status publication and failed-task collection, then integrate the
+ordinary-session diagnostic draft in
+`.local/windows-interactive-diagnostics-preparation-20261028/`. Its 22 cleanup and
+11 build-artifact controls pass; actual Windows execution remains pending. Preserve
+every original lifecycle assertion, independent cleanup requirement and all six
+cases. Complete the application composition evidence before committing it, then
+remaining Windows long-path and Linux 03.3 work before 03.4/03.5. No product
+acceptance row advances. Next unused ID: D399.
+
 ## Independent Windows package cases are running; diagnostics failed before startup
 
 Continue on `feature/windows-database-resources` after `88da55c`. The existing

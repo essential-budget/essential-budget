@@ -98,10 +98,15 @@ after 93.195 seconds; four initializer controls remain unexecuted. The 42-file
 terminal archive precedes account cleanup, and the 44-file final archive preserves
 all case bytes. Native, account, network and cloud cleanup pass.
 
-The active bounded replay adds focused native diagnostics and permits independent
-cases only after positive prior cleanup. All 140 predecessor queries, nineteen
-payload hashes and early operation controls pass; its native/runtime results and
-cleanup remain pending. D395 preserves the earlier command-length refusal.
+The bounded replay verifies all 140 predecessor queries, nineteen payload hashes
+and early operation controls, resolving D395 within its command-verification scope.
+Both diagnostic modes fail before startup at credential reads (D396); their exact
+671-input copied source is independently verified. All six ordinary cases execute,
+but status replacement fails twice after the final case (D397), leaving a running
+receipt despite task exit one. The bounded network restoration passes; late archive
+admission fails (D398). Case archives and native/account cleanup remain unavailable.
+The controller exits -2 in 70.327 minutes, and all five cloud types are independently
+absent. No reported case exit substitutes for the missing complete evidence.
 D379/D381, D386/D387, D338 and the earlier build/control findings retain their
 recorded unresolved scope; original failures remain in the linked evidence.
 Follow the [checkpoint](checkpoint.md). Complete Windows long-path and Linux 03.3
