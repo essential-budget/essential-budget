@@ -4,6 +4,39 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Focused ordinary native replay is in final preparation
+
+Continue on `feature/windows-database-resources` after `9eb8c95`. No host or source
+freeze is active. The preceding bounded replay is independently absent; its failed
+status publication, unavailable archives and cleanup gaps remain D396–D398 below.
+The fresh draft is `.local/windows-native-interactive-replay-20261028/`.
+
+This next scope runs all three original crash-method repetitions in both native
+build modes under the actual ordinary interactive account. Binary preparation
+retains original compiler output and pins executable hashes; tests reuse those
+protected artifacts. Both credential targets must independently be absent for
+each native installation. Keep the complete six-case packaged gate as a separate
+required step after this focused investigation. Splitting the scopes preserves
+the existing absolute 75-minute limit and collection budget; no case is dropped
+from migration acceptance.
+
+The draft adds Windows delete-sharing reads, bounded ownership-checked publication,
+actual held-reader controls, independent failed-task observation, and collection
+of stale original receipts without changing their outcome. The watch has a fixed
+restoration bound with collection time reserved. Local preparation passes 177
+controls; actual Windows publication and diagnostic results remain pending.
+Twenty payloads and 29 predecessor scopes require final source/payload review and
+145 complete absence queries before admission. No external resource is admitted
+by the local controls alone.
+
+D399–D402 retain preparation failures and their scoped corrections. Inactive
+library/metadata cache cleanup restores the unchanged local capacity requirement;
+all package/source/failure evidence is preserved. Complete final preparation,
+then run the existing bounded wrapper and follow its original pointer through
+independent cleanup. Continue directly to the required correction or next gate,
+then Windows long-path and Linux 03.3 work before 03.4/03.5. No acceptance row
+advances. Next unused ID: D403.
+
 ## Bounded replay is absent; repair status publication and diagnostic context
 
 Continue on `feature/windows-database-resources` after `ae1138e`. The scope

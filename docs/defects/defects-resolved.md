@@ -1,5 +1,61 @@
 # Resolved defects
 
+## D402: final preparation retains the prior payload uniqueness count
+
+Found 2026-10-28 before host admission. Adding the receipt helper makes the fresh
+payload list twenty entries, but two copied uniqueness assertions still require
+nineteen. Finalization refuses after writing three preliminary files; the dependent
+review then refuses the absent complete source receipt. No transfer or cloud
+operation occurs. Preserve the preliminary files and failure review in
+`.local/windows-native-interactive-replay-20261028/first-finalization-failure/`.
+
+The correction makes both assertions require exactly twenty distinct payloads,
+retaining the existing count, filename, hash, source and bounded-command policies.
+Fresh finalization and complete preparation review are required before admission;
+this records the local counter correction, not actual Windows acceptance.
+
+## D401: inherited six-case control rejects a focused native diagnostic draft
+
+Found 2026-10-28 during private workflow preparation. The new scope intentionally
+runs native crash diagnostics before the separately required packaged matrix, but
+its copied continuation control still requires the six-case controller's final
+aggregation source. That source assertion fails. No host is admitted.
+
+Resolved by removing the unused packaged-case evaluator from the focused controller
+and testing its actual native-mode continuation boundary instead. All 23 controls
+require complete native/credential cleanup before another mode and preserve failed
+aggregates. The original full packaged gate remains required in its separate scope.
+The failed log and corrected control output are retained in
+`.local/windows-native-interactive-replay-20261028/`.
+
+## D400: local capacity interrupts private payload-admission controls
+
+Found 2026-10-28 while checking both private launch entry points. The existing
+10 GiB local capacity requirement refuses the fixture before its intended invalid
+payload assertion; available space is approximately 8.2 GiB. No cloud host starts,
+and the capacity requirement is not lowered or bypassed.
+
+Resolved for preparation by removing only 1,654 inactive Rust `.rlib` and `.rmeta`
+cache files after confirming no compiler is active. A repository-relative inventory
+records every removed file's hash and size. Package archives, executables, source
+copies and failed evidence are preserved. Available space then measures 11.103 GiB;
+all fifteen payload controls pass with the real admission requirement unchanged.
+Original failure, cache inventory and successful replay remain in
+`.local/windows-native-interactive-replay-20261028/`.
+
+## D399: stale-task negative control mistakenly expects a Boolean exit to pass
+
+Found 2026-10-28 while extending terminal snapshot controls. The new numeric-task
+negative case supplies Boolean `False` as an exit code. The implementation correctly
+refuses it, but a broad fixture-list edit incorrectly includes that case among
+expected successes, causing the control assertion to fail.
+
+Resolved by restoring the negative expectation without changing runtime validation.
+All fourteen terminal snapshot controls pass, including preservation of a failed
+task's stale controller receipt and refusal of Boolean exit evidence. Preserve
+`terminal-control-first-failure.json` and the corrected output under
+`.local/windows-native-interactive-replay-20261028/`.
+
 ## D395: complete payload verification exceeds the Windows command-line bound
 
 Found 2026-10-28 in the fresh crash-diagnostic replay after 135 complete queries
