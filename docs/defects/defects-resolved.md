@@ -5252,3 +5252,97 @@ Retain the failed compiler log and rerun both Windows targets and production
 analysis before resolving this finding.
 
 Resolution verified 2026-10-24: The native public surface now exports the guard; both consumers use that export. Both Windows targets, production analysis and the native/static graphs pass. The first compiler failure remains in the private signal receipts.
+
+## D403: isolated Linux credential fixture omits package file-capability permission
+
+Found 2026-10-28 before native API execution in the first maintained Rocky Linux
+credential experiment. Signed package installation fails while unpacking the
+keyring daemon and account utilities: RPM reports `cap_set_file` failure. The
+fixture drops all container capabilities and restores a small installation set,
+but omits `SETFCAP`, which native packages need to install their file capabilities.
+No credential scenario runs. The owned container is independently absent, and
+original installation/controller output remains in
+`.local/linux-gui-prerequisite-20261028/`.
+
+Prepare a fresh owned container with the required installation capability;
+retain package signature checks, ordinary-user execution, resource bounds,
+network isolation and every native assertion. Do not treat the failed transaction
+as a usable environment. The corrected native result remains pending.
+
+Resolution, 2026-10-28: The corrected signed-package installation succeeds with `SETFCAP`. Later native API validation and independent cleanup also pass; no signature check was disabled.
+
+## D404: Linux credential fixture loses daemon startup evidence
+
+Found 2026-10-28 in the corrected-capability native API experiment. Signed
+installation and warning-denying compilation pass, but ordinary-user keyring
+readiness exits one before any credential assertion. The cleanup trap removes
+its owned synthetic directory before retaining the daemon log, leaving the
+startup cause unknown. Container absence passes. Preserve the original native
+and controller logs in `.local/linux-secret-api-capabilities-20261028/`.
+
+A fresh diagnostic run must retain each daemon startup log before cleanup and
+preserve the same readiness and credential assertions. Do not infer a credential
+API pass, invent a startup cause or waive the actual service requirement.
+
+D404 follow-up: the fresh diagnostic retains the daemon error before cleanup:
+`Operation not permitted` at execution, before acquiring the service bus name.
+A missing daemon file capability in the container bounding set is the current
+candidate. The next isolated fixture admits `IPC_LOCK` for that native executable while
+retaining ordinary-user execution, `no-new-privileges`, no host mounts, network
+isolation and the same assertions. The earlier missing log is not reconstructed;
+its original result remains failed. Actual credential execution is still pending.
+
+Resolution, 2026-10-28: The diagnostic captures the execution refusal. The signed package reports exactly `cap_ipc_lock=ep`; the isolated ordinary-user replay permits that capability and preserves it across execution. Daemon startup and all 70 native assertions pass without the earlier insecure-memory warning. Every owned experiment container is absent. The original lost diagnostic remains unavailable.
+
+## D405: Linux cancellation fixture does not observe the intended stalled request
+
+Found 2026-10-28 in the ordinary-user native API experiment after correcting the
+container execution prerequisite. Creation/readback, refusal to overwrite,
+purpose separation, duplicate and malformed preservation, daemon restart,
+native lock and locked-item observations complete 39, 18 and eight assertions.
+The cancellation scenario then fails because its synthetic service never records
+the expected session request. It supplies no cancellation acceptance result.
+
+Preserve `.local/linux-secret-api-native-20261028/`, including the original failed
+native log and verified container absence. Collect native error classification
+and service observations before changing the fixture. The daemon also reports
+that process capabilities are unavailable under `no-new-privileges`; its memory
+protection is not established by this scope. A fresh ordinary-user fixture must
+verify the signed daemon's precise file capability and retain every assertion.
+
+D405 diagnostic follow-up: native opening succeeds without an error while the
+synthetic service sees zero property or session requests. The pinned upstream
+libsecret 0.20.4 implementation accepts a service-name parameter but does not pass
+it into proxy construction. The fixture therefore reaches the ordinary default
+service instead of its separately named stalled service. The corrected fixture
+uses another disposable session bus and owns the default service name there;
+all original request-observation, cancellation-error, deadline and thread-join
+assertions remain. Production composition already uses the default service name.
+[Versioned upstream implementation](https://gitlab.gnome.org/GNOME/libsecret/-/blob/0.20.4/libsecret/secret-service.c).
+
+Resolution, 2026-10-28: Using an additional disposable bus with the default service name reaches the actual stalled request. The native call returns the required cancellation error within its bound and both owning threads join. All 70 assertions pass; original failures are retained. This is native API evidence, not production Rust or GUI acceptance.
+
+## D406: native fixture recipe treats an image ID as a registry reference
+
+Found 2026-10-28 while preparing a reusable signed-package Linux test toolchain.
+The build frontend interprets `FROM sha256:...` as a registry repository/tag and
+refuses the pull. No toolchain or native test is produced. The original recipe
+and failed build output remain in `.local/linux-secret-toolchain-20261028/`.
+
+Bind a local fixture tag to the exact retained image ID, independently verify
+that binding before building, and retain the recipe hash. No remote image push
+or registry publication is authorized. The corrected build remains pending.
+
+Resolution, 2026-10-28: The corrected build uses the locally verified exact base-image binding. Signed packages, pinned Rust 1.91.1, glibc 2.34, libsecret 0.20.4 and the daemon capability are recorded. The reusable fixture image builds successfully and supplies the passing API experiment. No remote image was published.
+
+## D408: native prerequisite documentation uses an account-shaped source URL
+
+Found 2026-10-28 during documentation hygiene verification. Two links to an
+upstream source mirror trigger the existing `github-account-url` rule. No developer
+account is present, but the required gate fails. Preserve the original output and
+both source hashes in `.local/linux-gui-prerequisite-20261028/`.
+
+Correction: use the upstream project's canonical versioned source location for
+both citations. No privacy rule or exception is changed. Corrected hygiene passes
+for 789 source files and all 1,268 exact license entries; the original rejection
+remains preserved.

@@ -4,6 +4,35 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Linux credential implementation proceeds in an isolated local checkout
+
+Continue on `feature/windows-database-resources` after `04e2544`. Cloud login
+still needs reauthentication; no Windows host or source freeze is active. The
+Windows implementation draft and 671-input source map remain unchanged. Do not
+revive its failed preflight. Keep the pending login request and existing 75-minute
+cloud limit; battery operation remains permitted.
+
+Independent Linux work uses local branch `feature/linux-database-credentials` in
+`.local/linux-credential-worktree/`. The production credential draft is not yet
+verified or committed. The portable native suite passes 98 tests, while a fresh
+actual Linux compilation fails at a Windows-only storage constructor (D407).
+The original source and failure remain in
+`.local/linux-secret-rust-check-20261028/`, whose container is independently absent.
+Correct the Unix call, then run a fresh bound compiler/integration scope.
+
+The prerequisite native API experiment passes all 70 assertions on ARM64 at
+glibc 2.34, including persistence, locked/duplicate/malformed observations and
+actual stalled-call cancellation with joined threads. All six experiment
+containers and the synthetic keyring are independently absent. Source and final
+review are in `.local/linux-secret-api-isolated-bus-20261028/`. The reusable local
+signed-package fixture image is recorded in
+`.local/linux-secret-toolchain-20261028/`. D403–D406 preserve the failed attempts
+and scoped corrections. Full Rust integration, four-metric pure coverage, x64,
+GUI D216 and all 03.3/03.4/03.5 dependencies remain required. The draft retains
+100% across all four Rust metrics in each of 22 pure files; all four control kinds
+reject for both native owners. D408 preserves the corrected source-link hygiene
+rejection. Next unused ID: D409.
+
 ## Windows replay refused before admission; continue independent Linux work
 
 Continue on `feature/windows-database-resources` after `f6e56d7`. The focused
