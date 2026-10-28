@@ -450,8 +450,11 @@ The [Linux integration preparation](evidence/03.3-linux-integration-preparation.
 records the remaining production credential boundary and packaged application
 work. Existing resource/supervisor regressions use synthetic credential stores;
 they do not establish Secret Service persistence or packaged Linux lifecycle.
-Complete the current Windows source freeze before implementing this prerequisite.
-The fallback UX and durability requirements remain in 03.4 and 03.5 respectively.
+The Windows source freeze has ended; a fresh cloud preflight needs renewed
+authentication. Independent Linux prerequisite work can continue. The maintained
+Rocky package query does not supply the required WebKitGTK 4.1 interface, so D216
+remains open. The fallback UX and durability requirements remain in 03.4 and 03.5
+respectively.
 
 Use OS app-data storage, checksums, safe write durability settings, bundled locale/timezone data, and authenticated local connections. Use private Unix sockets where supported and verified loopback/password configuration on Windows.
 

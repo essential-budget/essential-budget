@@ -4,6 +4,35 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Windows replay refused before admission; continue independent Linux work
+
+Continue on `feature/windows-database-resources` after `f6e56d7`. The focused
+workflow `.local/windows-native-interactive-replay-20261028/` finishes without
+creating a host or starting a source freeze. Final preparation passes 177 local
+controls, 22 missing/failed-result rejections and all twenty payload bindings.
+The first predecessor query then fails because the configured cloud login
+requires interactive reauthentication. A usable alternate cached account lacks
+project access; application-default credentials also require reauthentication.
+No account selection changes, credential disclosure or remote mutation occurs.
+The owned idle-sleep assertion is removed. Battery operation remains permitted;
+AC power is not an admission requirement.
+
+The developer has been asked to renew the account used for earlier successful
+Windows validation. After authentication is restored, create a fresh workflow
+from the reviewed preparation inputs, bind the current source and commit, and
+repeat the unchanged admission checks. Never revive the failed preflight or add
+its no-host scope to the 29 actual predecessor scopes. Preserve
+`preflight-authentication-review.json` and the original failed query. D392 and
+D396–D398 remain unresolved; no native or packaged result is inferred.
+
+Independent Linux prerequisite work continues. The maintained Rocky Linux 9
+ARM64 metadata probe finds GTK and libsecret but no required WebKitGTK 4.1 or
+Ayatana pkg-config provider in its configured repositories. Its disposable
+container is independently absent. This is package availability evidence only;
+D216 and the complete GUI gate remain open. Credential API review and isolated
+Secret Service validation can proceed independently. Keep 03.3 before 03.4/03.5.
+Next unused defect ID: D403.
+
 ## Focused ordinary native replay is in final preparation
 
 Continue on `feature/windows-database-resources` after `9eb8c95`. No host or source
