@@ -6,12 +6,12 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Focused recovery diagnostics and independent controls are prepared
 
-Continue on `feature/windows-database-resources` after `a177185`. D392 remains
+Continue on `feature/windows-database-resources` after `ebe0dbb`. D392 remains
 unresolved. Both focused macOS worker regressions pass in 17.152 seconds. Private
 Windows diagnostic instrumentation passes cross-compilation after the preserved
 D393 syntax failure; no production correction is inferred.
 
-The fresh workflow draft is `.local/windows-packaged-crash-runtime-20261028/`.
+The fresh workflow draft is `.local/windows-packaged-crash-replay-20261028/`.
 It retains the three verified packages and every original lifecycle assertion.
 Independent ordinary cases continue only after positive native/credential/path
 cleanup; 23 controls verify that boundary and the failed aggregate remains failed.
@@ -20,10 +20,14 @@ three repetitions of the existing crash method per build mode. Every original
 assertion and error remains enforced. Actual diagnostics, all six ordinary cases,
 terminal evidence retrieval and complete cleanup are still required. Complete
 preparation review before admission; this draft has no host or source freeze yet.
+D394 preserves the preceding crash-runtime draft's interrupted preflight: a copied
+controller still referenced the old workload. No host was admitted, and the owned
+idle assertion ended. Nine source-binding controls and both pre-effect entry-point
+checks now pass. Never reuse that draft's attempt logs or preparation receipts.
 
 The preceding operation-runtime scope is independently absent and must never be
 revived. No product acceptance or phase dependency changes. Continue remaining
-Windows long-path and Linux 03.3 work before 03.4/03.5. Next unused ID: D394.
+Windows long-path and Linux 03.3 work before 03.4/03.5. Next unused ID: D395.
 
 ## Archived release crash-recovery failure; native investigation is next
 

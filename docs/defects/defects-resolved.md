@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D394: copied private controller retains its predecessor workload path
+
+Found 2026-10-28 during final preparation inspection. Two controller expressions
+still select the preceding scope's PowerShell workload, while the new source map
+binds the diagnostic workload. The running preflight is interrupted before host
+admission. No controller log or host pointer is created; the launcher exits -2,
+the sequence exits 1 and the owned sleep assertion is removed. Preserve
+`.local/windows-packaged-crash-runtime-20261028/preflight-interruption.json` and
+its original logs. No Windows execution occurred in that draft.
+
+Resolved for local admission by selecting the workload beside the current
+controller and validating its complete source binding at both launch entry points
+before external effects. Nine controls reject changed, missing, redirected,
+malformed and stale inputs; both entry-point ordering checks pass. The fresh
+replay remains subject to remote source verification, actual diagnostics, the
+complete runtime matrix and independent cleanup.
+
 ## D393: private diagnostic tracing produces an invalid Rust match arm
 
 Found 2026-10-28 during local cross-compilation of an isolated diagnostic source
