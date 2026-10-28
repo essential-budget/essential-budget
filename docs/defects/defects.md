@@ -1,5 +1,49 @@
 # Open defects
 
+## D386: initializer controls retain immediate shared-probe injection
+
+Found 2026-10-28 after the corrected Windows replay reports both lifecycle cases
+successful, then fails the `foreign-thread` case after 81.445 seconds. The final
+archive is unavailable because of D387, so that case's original exception and
+cleanup result are not established. Three later cases remain unexecuted.
+
+Source review finds `NativeControl.start` still injecting the adapter immediately,
+using the same pattern that the local browser control rejects under CSP. The
+lifecycle correction had not reached this second entry point. Use one shared
+probe-initialization method for both lifecycle and initializer controls, retaining
+all native refusal assertions. Twenty-five portable controls pass after that
+correction, including initialization failure before data bootstrap. Actual
+corrected controls and complete archived cleanup remain required. Do not infer
+that this source finding alone establishes the original case's exact exception.
+
+## D387: transport loss leaves account cleanup and the runtime archive unverified
+
+Found 2026-10-28 after the ordinary Windows matrix becomes terminal. Read-only
+observations 4–9 time out; observation 10 reports successful debug/release
+lifecycles and a failed first initializer control. Network restoration and the
+separate guarded deferred read pass. The account-cleanup script uploads, but its
+execution connection exits 255 with IAP `destination read failed`. Its actual
+execution state is uncertain; there is no successful account-cleanup receipt.
+
+The later failure-archive script upload also fails with the same transport error,
+before that archive operation executes. The controller's final diagnostic read
+fails. The controller exits 1 after 29.724 minutes, and independent complete
+queries verify all five cloud resource types absent. Source freeze and owned
+power assertions end. No runtime archive was recovered. Host deletion does not
+replace missing native/account cleanup evidence or independently verify the two
+reported lifecycle passes. Never revive the finished host.
+
+Preserve the complete original streams, observation, source archive and partial
+review in `.local/windows-packaged-csp-runtime-20261028/`. Collect a terminal
+snapshot automatically inside the already-owned Windows workflow, before account
+cleanup, then independently retrieve and verify it with bounded read-only retries.
+Retain explicit operation stages so failed transport is not confused with an
+operation that never started. Do not automatically replay uncertain cleanup.
+Local preparation now passes twelve terminal-snapshot, 21 archive-retrieval,
+nine deferred-read and fifteen operation-identity controls. Actual Windows
+operation effects and the full archived matrix remain required. The original
+transport cause remains unestablished.
+
 ## D379: ordinary runtime evidence collection loses SSH authentication
 
 Found 2026-10-27 in the corrected package runtime scope. The isolation payload

@@ -4,6 +4,43 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Windows partial runtime is absent; initializer and evidence corrections continue
+
+Continue on `feature/windows-database-resources` after `84bbc94`. The scope
+`.local/windows-packaged-csp-runtime-20261028/` is finished and independently
+absent. Never revive it. Both actual lifecycle cases report success in 214.696
+and 127.395 seconds; the first initializer control fails after 81.445 seconds.
+Three cases remain unexecuted. Network restoration and the guarded deferred read
+pass, but IAP transport fails during cleanup execution and the later archive
+upload (D387). Cleanup execution is uncertain and no runtime archive is available.
+The controller exits 1 after 29.724 minutes; source freeze and idle assertions end.
+No independently reviewed full lifecycle or account-cleanup pass is claimed.
+
+`independent-partial-failure-review.json` verifies the frozen source archive,
+reported terminal observation, 97 native policies, network/cloud cleanup and
+limitations. Re-serializing the observation does not reproduce the original
+controller-file hash; the rejected first review draft is preserved. Full semantic
+hash binding still requires original archive bytes. The original 671-input map is
+`3784a637d60ca69ee4e62d32a74ecc9e4e3f7903aec853701fe5edb30d257177`.
+
+D386 identifies a remaining immediate probe-injection path in initializer controls.
+Both paths now call a shared scheduled initialization method; 25 portable controls
+and all five native tasks pass. The code remains uncommitted pending the complete
+actual matrix. The next draft workflow is
+`.local/windows-packaged-terminal-runtime-20261028/`. No host is launched and no
+source freeze is active. Its terminal-snapshot, durable-operation and bounded read-only retrieval
+corrections pass 12, 15 and 21 local controls; nine deferred-read controls also
+pass. Actual Windows effect controls are prepared and mandatory before runtime.
+Complete final source/payload binding and preparation review before launch. It must require 24 predecessors absent in 120 complete queries, unchanged
+compiled package inputs and the existing 75-minute absolute deadline. Do not
+replay cleanup whose execution remains uncertain.
+
+The four retained macOS regression passes and D384/D385 resolutions remain
+verified in `macos-independent-review.json` in the preceding scope. No new product
+build is claimed. D380 and D381 retain their required evidence; D338, unrelated
+D345 and D286/D272 keep their scopes. Complete 03.3 before 03.4/03.5. AC is telemetry,
+frontend remains `0.0.66`, and no acceptance row advances. Next unused ID: D388.
+
 ## Probe initialization corrected locally; fresh Windows replay prepared
 
 Continue on `feature/windows-database-resources`. The completed progress-transport
