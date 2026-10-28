@@ -20,6 +20,11 @@ external effects, and requires every group receipt before preparation. Thirteen
 local controls cover exact file coverage, maximum names/counts and invalid inputs.
 Actual Windows verification and the complete runtime/cleanup proof remain pending.
 
+The next bounded replay now verifies all nineteen payloads in five actual Windows
+commands, each between 2,566 and 3,450 characters. Its source binding and early
+operation controls also pass. Native diagnostics, the runtime matrix and complete
+cleanup are still pending in that active scope; retain the original failed evidence.
+
 ## D392: release packaged worker does not recover on the next bootstrap after its second crash
 
 Found 2026-10-28 in the independently archived ordinary Windows matrix. Debug
