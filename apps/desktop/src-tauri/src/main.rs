@@ -1,11 +1,17 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod hosted_http;
-#[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+#[cfg(all(
+    feature = "native-lifecycle-test",
+    any(target_os = "macos", target_os = "linux")
+))]
 mod lifecycle_fixture;
 mod request_slots;
-#[cfg(all(feature = "native-lifecycle-test", not(target_os = "macos")))]
-compile_error!("Packaged local lifecycle fixture currently requires macOS");
+#[cfg(all(
+    feature = "native-lifecycle-test",
+    not(any(target_os = "macos", target_os = "linux"))
+))]
+compile_error!("Packaged local lifecycle fixture currently requires macOS or Linux");
 use tauri::Manager;
 
 #[tauri::command]
@@ -66,7 +72,10 @@ async fn data_execute<R: tauri::Runtime>(
         Ok(request) => request,
         Err(reply) => return Ok(reply),
     };
-    #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+    #[cfg(all(
+        feature = "bundled-database",
+        any(target_os = "macos", target_os = "linux")
+    ))]
     if let Some(runtime) =
         window.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>()
     {
@@ -101,7 +110,10 @@ async fn local_startup_progress<R: tauri::Runtime>(
         Ok(request) => request,
         Err(reply) => return Ok(reply),
     };
-    #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+    #[cfg(all(
+        feature = "bundled-database",
+        any(target_os = "macos", target_os = "linux")
+    ))]
     if let Some(runtime) =
         window.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>()
     {
@@ -114,13 +126,16 @@ fn create_app<R: tauri::Runtime>(
     builder: tauri::Builder<R>,
 ) -> Result<tauri::App<R>, tauri::Error> {
     let context = tauri::generate_context!();
-    #[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+    #[cfg(all(
+        feature = "native-lifecycle-test",
+        any(target_os = "macos", target_os = "linux")
+    ))]
     let builder = lifecycle_fixture::configure(builder, &context)?;
     builder
         .manage(request_slots::RequestSlots::default())
         .manage(hosted_http::client().ok())
         .setup(|_app| {
-            #[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+            #[cfg(all(feature = "native-lifecycle-test", any(target_os = "macos", target_os = "linux")))]
             lifecycle_fixture::verify(_app)?;
             #[cfg(feature = "bundled-database")]
             {
@@ -133,23 +148,36 @@ fn create_app<R: tauri::Runtime>(
                             &directory.join("postgres"),
                         )
                     });
-                #[cfg(target_os = "macos")]
+                #[cfg(any(target_os = "macos", target_os = "linux"))]
                 if checked.is_ok() {
                     if let (Some(environment), Ok(resources), Ok(installation)) = (
                         _app.try_state::<essential_budget_desktop::local_environment::LocalEnvironment>(),
                         _app.path().resource_dir(),
                         _app.path().app_local_data_dir(),
                     ) {
-                        if let Ok(runtime) = essential_budget_desktop::local_runtime::LocalRuntime::new(
-                            essential_budget_desktop::local_runtime::LocalRuntimeConfig {
-                                resources: resources.join("postgres"),
-                                target: env!("EB_DATABASE_TARGET").into(),
-                                manifest_sha256: env!("EB_DATABASE_MANIFEST_SHA256").into(),
-                                installation,
-                            },
-                            *environment,
+                        #[cfg(target_os = "linux")]
+                        let coordination = installation.with_file_name(format!("{}.credentials", _app.config().identifier));
+                        // WebKit owns entries in the Linux application directory.
+                        // The supervisor requires its own private, otherwise vacant leaf.
+                        #[cfg(target_os = "linux")]
+                        let installation = installation.join("database");
+                        let config = essential_budget_desktop::local_runtime::LocalRuntimeConfig {
+                            resources: resources.join("postgres"),
+                            target: env!("EB_DATABASE_TARGET").into(),
+                            manifest_sha256: env!("EB_DATABASE_MANIFEST_SHA256").into(),
+                            installation,
+                        };
+                        #[cfg(target_os = "macos")]
+                        let runtime = essential_budget_desktop::local_runtime::LocalRuntime::new(
+                            config, *environment,
                             || essential_budget_desktop::local_keychain::MacDatabaseSecrets::open_default().map_err(|_| "Local credentials unavailable"),
-                        ) {
+                        );
+                        #[cfg(target_os = "linux")]
+                        let runtime = essential_budget_desktop::local_runtime::LocalRuntime::new_cancellable(
+                            config, *environment,
+                            move |shutdown| Ok(essential_budget_desktop::linux_credentials::LinuxDatabaseSecrets::new(coordination.clone(), shutdown)),
+                        );
+                        if let Ok(runtime) = runtime {
                             _app.manage(std::sync::Arc::new(runtime));
                         }
                     }
@@ -178,7 +206,7 @@ fn main() {
     create_app(builder)
         .expect("Desktop runtime failed")
         .run(|_app, _event| {
-            #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+            #[cfg(all(feature = "bundled-database", any(target_os = "macos", target_os = "linux")))]
             if matches!(_event, tauri::RunEvent::Exit) {
                 if let Some(runtime) = _app.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>() {
                     if runtime.shutdown().is_err() { eprintln!("Local database shutdown incomplete"); }

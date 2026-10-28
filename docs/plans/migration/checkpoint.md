@@ -4,6 +4,40 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Linux ARM64 application verified; x64 package matrix continues
+
+Continue the isolated `feature/linux-database-credentials` checkout after
+`375d999`. Fresh public ARM64 debug/release packages pass in 224.997/297.767
+seconds, with exact native cleanup, two 703-file artifact reviews and all 671
+source inputs unchanged. The container is independently absent. See the
+[Linux package evidence](evidence/03.3-linux-packaged-lifecycle.md).
+
+The first x64 public matrix, `.local/linux-packaged-x64-matrix-20261028/`,
+is finished and independently absent. Analysis passes in 445.272 seconds, but
+the package CLI refuses the installed target before building. Native cleanup
+passes. D422 retains the original error; inspect toolchain target discovery
+before a fresh run. No x64 application result is claimed.
+The corrected toolchain image now has a real pinned toolchain manager. Fresh
+`.local/linux-packaged-x64-target-matrix-20261028/` is active; follow that receipt
+without duplicating it. Compiler warmup is separately bounded; native runtime
+assertions and deadlines remain unchanged. No cloud host or
+root Windows freeze is active. Battery operation remains permitted. A fresh
+cloud token check still requires reauthentication; retain the pending login
+request and unchanged 75-minute cloud scope.
+
+D414–D420 preserve failures and scoped corrections. Reaping init resolves the
+controlled Linux zombie-process failure with unchanged package bytes and
+assertions. The failed negative scope retains its diagnostic database files.
+D421 preserves a Windows preparation encoding mismatch: six local controls pass
+for the helper in `.local/windows-preparation-collection-bound-20261028/`, but a
+fresh authenticated workflow must integrate it and regenerate every binding.
+Never revive the failed no-host preflight.
+
+Continue x64, minimum GUI/production package and AppImage work, then remaining
+03.3 cases before 03.4/03.5. Glibc 2.35 evidence does not pass D216's 2.34 GUI
+ceiling. Windows release recovery/long paths remain required. Financial entry
+is recovery-required until 05; no product row advances. Next unused ID: D423.
+
 ## Linux credential prerequisite verified in its isolated checkout
 
 Continue the Windows strand on `feature/windows-database-resources`. Its 671-input

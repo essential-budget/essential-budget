@@ -2190,5 +2190,13 @@
   "apps/desktop/src-tauri/probes/linux-runtime-secrets.rs": {
     "kind": "fixture",
     "reason": "Actual Linux worker shutdown cancels a deliberately stalled native credential operation and joins its worker and caller without starting PostgreSQL"
+  },
+  "apps/web/tests/e2e/packaged-probe.spec.ts": {
+    "kind": "test",
+    "reason": "Browser regression verifies the real packaged adapter probe under desktop CSP, asynchronous replies, held admission and malformed response rejection"
+  },
+  "scripts/check-linux-packaged-lifecycle.py": {
+    "kind": "fixture",
+    "reason": "Actual Linux Debian package, isolated Secret Service and shared WebView database lifecycle with exact owned credential/filesystem cleanup"
   }
 }

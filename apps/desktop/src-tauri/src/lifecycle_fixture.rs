@@ -36,7 +36,10 @@ pub fn verify<R: tauri::Runtime>(app: &tauri::App<R>) -> Result<(), Box<dyn std:
         .identifier
         .strip_prefix(PREFIX)
         .ok_or(INVALID)?;
-    let lease = LocalStorageLock::acquire(&app.path().app_local_data_dir()?)?;
+    let directory = app.path().app_local_data_dir()?;
+    #[cfg(target_os = "linux")]
+    let directory = directory.join("database");
+    let lease = LocalStorageLock::acquire(&directory)?;
     match local_installation::inspect(&lease)? {
         InstallationObservation::Committed(record) if record.installation() == installation => (),
         _ => return Err(INVALID.into()),

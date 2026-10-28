@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import selectors
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,6 +26,7 @@ def load(name, filename):
 
 common = load("shared_native_credentials", "check-local-secrets.py")
 results = load("complete_linux_credentials", "native-test-results.py")
+isolation = load("owned_linux_session", "run-linux-secrets.py")
 
 
 def line(process, expected):
@@ -220,6 +222,34 @@ class LinuxSecretTests(common.LocalKeychainTests):
                                         capture_output=True, timeout=45)
                 self.assertEqual((result.returncode, result.stderr), (0, b""))
                 self.assertEqual(json.loads(result.stdout), {"mode": mode, "requestObserved": True, "passed": True})
+
+    def test_owned_command_failure_preserves_session_until_verified_cleanup(self):
+        with tempfile.TemporaryDirectory(dir=self.coordination.parent, prefix="session-retention-") as directory:
+            observation = Path(directory) / "observed.json"
+            command = [sys.executable, "-c",
+                       "import os,json,sys;from pathlib import Path;"
+                       "scope=Path(os.environ['XDG_DATA_HOME']).parent;"
+                       "(scope/'synthetic-retention-control').write_text('owned synthetic control');"
+                       "Path(sys.argv[1]).write_text(json.dumps({'scope':str(scope),'identity':json.loads((scope/'owned-session.json').read_text())}));"
+                       "raise SystemExit(int(sys.argv[2]))", str(observation)]
+            self.assertEqual(isolation.run([*command, "7"]), 7)
+            observed = json.loads(observation.read_text())
+            scope = Path(observed["scope"])
+            marker = scope / "owned-session.json"
+            self.assertFalse(scope.is_symlink())
+            self.assertEqual(scope.stat().st_uid, os.getuid())
+            self.assertEqual(scope.stat().st_mode & 0o777, 0o700)
+            self.assertEqual(json.loads(marker.read_text()), observed["identity"])
+            self.assertEqual((scope / "synthetic-retention-control").read_text(), "owned synthetic control")
+            pointer = ROOT / ".local/database-baseline" / ("retained-linux-session-" + observed["identity"]["owner"] + ".json")
+            self.assertEqual(json.loads(pointer.read_text()), {**observed, "nativeCleanupRequired": True})
+            # This exact owned command starts only Python; no database or keyring
+            # daemon was started. Retain the pointer while verifying its cleanup.
+            shutil.rmtree(scope)
+            self.assertFalse(scope.exists())
+            pointer.with_suffix(".cleanup.json").write_text(json.dumps({"verified": True, "syntheticProcessOnly": True}) + "\n")
+            self.assertEqual(isolation.run([*command, "0"]), 0)
+            self.assertFalse(Path(json.loads(observation.read_text())["scope"]).exists())
 
 
 if __name__ == "__main__":

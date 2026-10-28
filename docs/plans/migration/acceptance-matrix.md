@@ -82,6 +82,18 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The [Linux packaged continuation](evidence/03.3-linux-packaged-lifecycle.md)
+composes the verified credential worker with the shared native commands and
+private database storage. Fresh ARM64 debug/release packages pass the complete
+lifecycle, 703-file resource/privacy audits and exact native cleanup; all 671
+source inputs remain unchanged and the container is independently absent.
+The comparison with a non-reaping container preserves its original failed
+postmaster recovery; D414–D420 retain scoped findings and corrections. The first x64 matrix fails at package target discovery (D422);
+its native cleanup and container absence pass. Glibc 2.35 supplies no D216 minimum-GUI acceptance. AppImage behavior,
+remaining Windows cases and all 03.3 dependencies remain before 03.4/03.5.
+No product row advances. D421 retains a separate Windows collection-bound
+preparation finding with local controls and pending actual Windows evidence.
+
 The [Linux credential prerequisite](evidence/03.3-linux-credentials.md) now has
 actual ARM64/x64 Secret Service and worker-cancellation evidence at glibc 2.34.
 Both final twelve-method runs per architecture pass with independent credential

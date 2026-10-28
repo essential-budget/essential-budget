@@ -27,7 +27,7 @@ def stop(process):
             process.wait(timeout=5)
 
 
-def run():
+def run(command=None):
     if sys.platform != "linux" or os.getuid() == 0:
         raise RuntimeError("An ordinary Linux user is required")
     for program in ("dbus-daemon", "dbus-run-session", "gnome-keyring-daemon", "gdbus", "cc", "pkg-config", "cargo", "bun"):
@@ -38,11 +38,12 @@ def run():
     marker = scope / "owned-session.json"
     identity = None
     bus = child = None
+    completed = False
     environment = dict(os.environ)
     for name in list(environment):
         if name.startswith(("DBUS_", "GNOME_KEYRING_", "EB_LINUX_SECRET_", "EB_SECRET_FIXTURE_")):
             del environment[name]
-    for name, leaf in (("XDG_DATA_HOME", "data"), ("XDG_CONFIG_HOME", "config"), ("XDG_RUNTIME_DIR", "runtime")):
+    for name, leaf in (("XDG_DATA_HOME", "data"), ("XDG_CONFIG_HOME", "config"), ("XDG_RUNTIME_DIR", "runtime"), ("XDG_CACHE_HOME", "cache")):
         directory = scope / leaf
         directory.mkdir(mode=0o700)
         environment[name] = str(directory)
@@ -65,12 +66,13 @@ def run():
         environment.update(DBUS_SESSION_BUS_ADDRESS=address, EB_LINUX_SECRET_FIXTURE="1",
                            EB_LINUX_SECRET_FIXTURE_OWNER=owner,
                            EB_SECRET_FIXTURE_COORDINATION=str(scope / "coordination"))
-        child = subprocess.Popen([sys.executable, str(ROOT / "scripts/check-linux-secrets.py"),
+        child = subprocess.Popen(command or [sys.executable, str(ROOT / "scripts/check-linux-secrets.py"),
                                   "--allow-isolated-linux-secret-service"],
                                  env=environment, start_new_session=True)
-        code = child.wait(timeout=450)
+        code = child.wait(timeout=1200 if command else 450)
         if bus.poll() is not None:
             raise RuntimeError("Owned session bus stopped before fixture completion")
+        completed = code == 0
         return code
     finally:
         try:
@@ -84,10 +86,21 @@ def run():
             raise RuntimeError("Owned credential directory identity changed; cleanup refused")
         if marker.exists() and (marker.is_symlink() or json.loads(marker.read_text()) != identity):
             raise RuntimeError("Owned credential marker changed; cleanup refused")
-        shutil.rmtree(scope)
-        if scope.exists():
-            raise RuntimeError("Owned credential directory remains")
-        print("Owned synthetic credential session directory absent", flush=True)
+        if command and child is not None and not completed:
+            # A failed packaged cleanup may leave an independently grouped
+            # database process. Keep its files until native absence is verified.
+            receipts = ROOT / ".local/database-baseline"
+            receipts.mkdir(parents=True, exist_ok=True)
+            with (receipts / ("retained-linux-session-" + owner + ".json")).open("x") as output:
+                json.dump({"scope": str(scope), "identity": identity, "nativeCleanupRequired": True}, output)
+                output.flush()
+                os.fsync(output.fileno())
+            print("Owned packaged session retained for verified native cleanup", flush=True)
+        else:
+            shutil.rmtree(scope)
+            if scope.exists():
+                raise RuntimeError("Owned credential directory remains")
+            print("Owned synthetic credential session directory absent", flush=True)
 
 
 if __name__ == "__main__":

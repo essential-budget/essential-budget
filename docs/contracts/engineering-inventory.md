@@ -1646,3 +1646,29 @@ metrics. Effectful operations have actual ARM64/x64 integration evidence rather
 than unit-only coverage claims. See the [credential evidence](../plans/migration/evidence/03.3-linux-credentials.md)
 for failure history, repeated runs, worker cancellation and cleanup. Packaged
 application, minimum GUI, fallback UX and durability remain separate obligations.
+
+## Linux packaged application composition
+
+Linux application wiring supplies the existing `LocalRuntime` with the native
+credential implementation and shared shutdown signal. The database lease owns
+a private `database` child of the OS application data directory, keeping WebKit's
+own entries separate; credential coordination uses a sibling owned directory.
+The shared command, progress, resource validation and exit paths are reused.
+This adds effectful composition, not a second business-logic implementation or
+a new pure policy. The 22-file pure native coverage scope remains unchanged.
+
+`scripts/check-linux-packaged-lifecycle.py` reuses the shared lifecycle scenario
+and substitutes Linux package extraction, process identity and actual native
+credential operations. Its owned session bus/keyring/display are explicit opt-in
+fixtures; they never use the ordinary desktop keyring. The shared fixture now
+dispatches credential effects through its existing fixture instance. The browser
+probe has a scheduled initialization regression under desktop CSP. Source
+classification covers both new fixture/test files.
+
+The isolated session wrapper preserves failed package scopes pending verified
+native cleanup. Its actual thirteen-method credential suite checks that retention
+and successful-command removal. Container package validation requires a reaping
+init; an intentionally unreaped process is preserved as failed evidence rather
+than weakening immediate recovery assertions. See the
+[packaged Linux evidence](../plans/migration/evidence/03.3-linux-packaged-lifecycle.md)
+for exact source, executed results and remaining platform gates.
