@@ -89,17 +89,23 @@ and five independent 720-file artifact reviews pass. Native absence, typed
 completion and all five cloud absence checks pass; the controller exits zero in
 60.448 minutes. D378 removes the unnecessary AC-only admission rule, and the
 completed workflow includes observed battery operation without interruption.
-The next ordinary runtime reaches the shared UI but fails its held-startup
-progress assertion and WebView fixture cleanup; D379–D381 preserve these failures
-and a separate SSH collection refusal. All cloud resources are independently
-absent after the 32.489-minute failed scope. Two later diagnostic scopes also
-fail progress but pass complete cleanup. The latest native reply is valid in
-8.1 milliseconds; local browser evidence identifies an injected-probe CSP mismatch.
-Its scheduled-initialization correction passes 29 browser cases and 23 fixture
-controls; corrected actual Windows evidence remains required. Earlier failed
-attempts, D369/D370's
-remaining evidence and D375's transport uncertainty are preserved. Follow the
-[checkpoint](checkpoint.md); no phase dependency or product acceptance row advances.
+The scheduled shared-probe correction now passes both actual Windows build modes
+for held startup, progress, cancellation and native admission, resolving D380
+within that scope. The independently archived debug lifecycle passes in 180.427
+seconds. Release fails after its second owned postmaster crash: the next bootstrap
+returns `retry_later` again instead of the committed identity (D392). Its case ends
+after 93.195 seconds; four initializer controls remain unexecuted. The 42-file
+terminal archive precedes account cleanup, and the 44-file final archive preserves
+all case bytes. Native, account, network and cloud cleanup pass.
+
+The active bounded replay adds focused native diagnostics and permits independent
+cases only after positive prior cleanup. All 140 predecessor queries, nineteen
+payload hashes and early operation controls pass; its native/runtime results and
+cleanup remain pending. D395 preserves the earlier command-length refusal.
+D379/D381, D386/D387, D338 and the earlier build/control findings retain their
+recorded unresolved scope; original failures remain in the linked evidence.
+Follow the [checkpoint](checkpoint.md). Complete Windows long-path and Linux 03.3
+work before 03.4/03.5; no product acceptance row advances.
 
 The Windows supervisor and shared worker backend are verified after `d44cdd8`.
 All twelve supervisor/worker methods, fifteen adoption methods, sixty ownership
