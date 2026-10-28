@@ -5653,3 +5653,80 @@ amd64 and its ordinary runtime user. No private registry account is loaded.
 Evidence: `.local/linux-gui-x64-toolchain-corrected-20261028/`.
 The image is local only and has not been pushed; glibc 2.35 remains outside the
 minimum GUI proof. Application execution is still a separate required check.
+
+## D423: nested verification keyring fails to start its native helper
+
+Found 2026-10-28 during read-only minimum-runtime source verification. The first
+public-key import exits 2; its exception is retained but the captured stderr was
+not saved. Repeating an import into that already populated keyring exits zero,
+which does not establish that the first setup succeeded.
+
+A fresh controlled comparison imports the same verified public key into two
+owned keyrings. The nested repository location exits 2 with an explicit helper
+startup/connection error; the short temporary location exits zero. The exact
+underlying OS error is not established. Preserve both original outcomes and
+`key-import-path-controls.json` under
+`.local/linux-minimum-runtime-research-20261028/`.
+
+Resolved within this preparation scope by using a fresh short-lived native
+temporary directory, validating both published key fingerprints, and verifying
+the WebKitGTK 2.54.2 detached signature and published SHA-256. The owned helper
+and temporary keyring are removed independently. No source execution, application
+change, minimum-runtime acceptance or explanation of the missing original stderr
+is inferred.
+
+## D422: x64 package CLI refuses the toolchain target after native analysis passes
+
+Found 2026-10-28 in the first x64 Linux package matrix. Frozen dependency install,
+frontend build and warning-denying native analysis pass; analysis takes 445.272
+seconds. The package CLI then reports that `x86_64-unknown-linux-gnu` does not
+exist and suggests inspecting installed targets. No package is built or launched,
+and release remains unexecuted. Both credential scopes and all owned native
+paths are absent; retained session collection and independent container removal
+pass. Source inputs remain unchanged.
+
+Preserve the original build log and exact toolchain/source receipts in
+`.local/linux-packaged-x64-matrix-20261028/`. Inspect actual compiler/toolchain
+and CLI target discovery before correcting the fixture environment. Do not
+remove the explicit package target or infer x64 execution from analysis.
+
+Both images contain the pinned compiler and their real target standard library.
+A minimal Rust subprocess observation finds the relevant difference: the native
+ARM64 environment reports a missing `rustup` command as `NotFound`; the emulated
+x64 environment instead returns a completed process with exit 127 and empty
+output. The CLI's versioned implementation treats any completed target-list
+process as a valid list without checking its exit status, producing the false
+missing-target error. A second nonexistent-command control reproduces the same
+architecture-dependent observation. All four diagnostic containers are absent.
+Evidence: `.local/linux-target-discovery-20261028/`.
+
+The correction in preparation installs the actual checksum-pinned Rust toolchain
+manager with the unchanged Rust 1.91.1 compiler and components. Do not fake a
+target list, remove the explicit target, or weaken the CLI requirement. Actual
+corrected target discovery and package execution remain required. The upstream
+source is inspected at the exact CLI release tag; no dependency code is patched.
+
+Resolved for target discovery by the real checksum-pinned toolchain manager.
+Compiler, Cargo and analysis binary bytes match the earlier verified toolchain.
+The fresh x64 scope compiles both modes, builds and audits the 703-file debug
+package, then launches its actual WebView. D426 separately retains the later
+initializer-observation failure; native cleanup and independent container absence
+pass. Release packaging remains unexecuted. Evidence:
+`.local/linux-packaged-x64-target-matrix-20261028/`.
+
+## D424: offline relocation fixture starts without its locked dependency cache
+
+Found 2026-10-28 in the first Linux resource-relocation observation. The fixture
+fails in class setup while compiling its native supervisor probe, before running
+any method. Its captured compiler stderr is not retained by the existing runner.
+The failed receipt and zero-method result remain in
+`.local/linux-resource-relocation-observation-20261028/`; its container is absent.
+
+A fresh scope preserves explicit compiler output before dependency preparation.
+The unchanged offline invocation reports a missing locked `serde_json` index
+entry. Fetching the exact lockfile, compiling offline and disconnecting networking
+then permits the actual native method to execute. The new runtime failure is
+separate D425. Compiler output, unchanged source bindings and independent cleanup
+are verified in `.local/linux-resource-relocation-prerequisite-20261028/`.
+Resolved within prerequisite preparation; the first missing stderr remains a
+historical evidence limitation and no passing runtime is inferred from compilation.
