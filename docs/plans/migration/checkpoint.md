@@ -4,7 +4,7 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Bounded payload checks pass; the current Windows host is preparing diagnostics
+## Independent Windows package cases are running; diagnostics failed before startup
 
 Continue on `feature/windows-database-resources` after `88da55c`. The existing
 workflow `.local/windows-packaged-bounded-replay-20261028/` is active. Observe its
@@ -13,8 +13,20 @@ queries establish 28 predecessor scopes absent. The absolute 75-minute deletion
 deadline and exact remote source binding are verified. Nineteen transfers and all
 five bounded verification commands pass; command lengths are 3,450, 2,866, 2,886,
 2,822 and 2,566 characters. The early actual operation controls also pass and their
-original receipt bytes are retained. Native/tool preparation is running; no
-diagnostic or six-case runtime result is claimed yet.
+original receipt bytes are retained. The preparation and runtime findings below
+remain separate; the six-case matrix has no observed terminal result yet.
+
+Preparation subsequently passes native analysis, all 97 policy tests in 1.87
+seconds, the frozen dependency install and all 2,160 package file hashes. The
+diagnostic run then fails before initialization in both modes at credential reads
+(D396). Each mode runs three methods with six failing location subtests; no crash
+occurs. Its `cleanupVerified` field checks only filesystem removal and overstates
+credential evidence. Preserve that field without accepting it. The original
+bundle is already retained by guarded setup collection. Setup and isolation both
+exit zero; the six ordinary cases are running independently. Read observations
+4–9 time out. The separate native observer is refused SSH authentication; do not
+replay any mutation. Wait for verified network restoration before another bounded
+read. Complete source-copy byte review remains pending.
 
 Keep all 671 source inputs frozen through independent cleanup. The source map is
 `f59af23b56ec84ca26c717e93b3afe16f26c5372b2fe98c861155c9ca6354eb5`; the remote map is
@@ -30,7 +42,7 @@ Finish native diagnostics, all six ordinary cases, terminal retrieval and full
 native/account/network/cloud cleanup before the application composition commit.
 Then continue Windows long-path and Linux 03.3 work before 03.4/03.5. Additional
 long-path fixture design is `.local/windows-long-path-preparation-20261028/fixture-design.json`.
-No product acceptance row advances. Next unused ID: D396.
+No product acceptance row advances. Next unused ID: D397.
 
 ## Payload-verification command correction is preparing a fresh replay
 

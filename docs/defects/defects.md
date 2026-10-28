@@ -1,5 +1,30 @@
 # Open defects
 
+## D396: native diagnostic preparation fails credential reads and overstates cleanup
+
+Found 2026-10-28 in the bounded Windows replay's diagnostic source copy. Both
+debug and release run three repetitions of the existing crash-recovery method;
+each reports six failing location subtests before the first successful bootstrap.
+Static traces identify the initial supervisor credential read. No deliberate
+database crash occurs, so this does not reproduce or explain D392. The exact
+credential unavailability cause is not established. These diagnostics run in the
+preparation session, before the ordinary interactive account workload.
+
+Credential cleanup also reports unavailable. The native runner correctly retains
+both failed outcomes, but the private parent incorrectly sets `cleanupVerified`
+after checking only original/fallback filesystem removal. That field does not
+prove credential absence and must not be accepted as complete cleanup. The
+diagnostic parent completes in 225.282 seconds; original source hashes remain
+unchanged. The guarded setup collection preserves the original diagnostic bundle
+in `.local/windows-packaged-bounded-replay-20261028/`. Its full semantic gate still
+requires passing diagnostics and therefore cannot pass these results.
+
+Separate ordinary-account package cases continue in their owned scope. Future
+diagnostics must use a verified credential-capable interactive context, retain
+the unchanged recovery assertions, and require explicit credential cleanup as
+well as filesystem absence. Preserve the original failed methods and misleading
+summary field. Do not reinterpret this as a product recovery pass.
+
 ## D395: complete payload verification exceeds the Windows command-line bound
 
 Found 2026-10-28 in the fresh crash-diagnostic replay after 135 complete queries
@@ -120,6 +145,13 @@ then requires fresh target/source guards and a successful separate collection
 before completion. Nine effect controls reject active isolation, changed source,
 wrong operation, expired time, failed ownership and malformed zero-exit output.
 The original cause remains unestablished; a passing retry does not erase it.
+
+The bounded diagnostic replay repeats public-key/keyboard-interactive refusal on
+its separate read-only native-evidence request during isolation. The original
+failure streams remain preserved. The earlier guarded setup collection already
+retains the diagnostic bundle; a second source-copy read requires verified network
+restoration, fresh ownership/source guards and its existing deadline. No mutation
+is replayed and no authentication cause is inferred.
 
 ## D381: packaged fixture cleanup cannot remove a WebView metrics file
 
