@@ -18,11 +18,28 @@ ROOT = Path(__file__).resolve().parents[1]
 class LocalKeychainTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if sys.platform != "darwin" and os.name != "nt":
+        if sys.platform not in ("darwin", "linux") and os.name != "nt":
             raise RuntimeError("This credential fixture requires a supported OS credential store")
+        if sys.platform == "linux":
+            if os.environ.get("EB_LINUX_SECRET_FIXTURE") != "1":
+                raise RuntimeError("Linux credential checks require an isolated native fixture")
+            coordination = Path(os.environ["EB_SECRET_FIXTURE_COORDINATION"])
+            marker = coordination.parent / "owned-session.json"
+            identity = json.loads(marker.read_text())
+            if (not coordination.is_absolute() or marker.is_symlink() or
+                    marker.stat().st_uid != os.getuid() or marker.stat().st_mode & 0o777 != 0o600 or
+                    identity != {"owner": os.environ["EB_LINUX_SECRET_FIXTURE_OWNER"],
+                                 "bus": os.environ["DBUS_SESSION_BUS_ADDRESS"]}):
+                raise RuntimeError("Isolated native credential ownership is unavailable")
+            for name, leaf in [("XDG_DATA_HOME", "data"), ("XDG_CONFIG_HOME", "config"), ("XDG_RUNTIME_DIR", "runtime")]:
+                directory = Path(os.environ[name])
+                if (directory != coordination.parent / leaf or directory.is_symlink() or
+                        directory.stat().st_uid != os.getuid() or directory.stat().st_mode & 0o777 != 0o700):
+                    raise RuntimeError("Isolated native keyring storage is unavailable")
         build = subprocess.run([
             "cargo", "build", "--manifest-path", str(ROOT / "apps/desktop/src-tauri/Cargo.toml"),
-            "--locked", "--offline", "--no-default-features", "--features", "runtime-probe",
+            "--locked", "--offline", "--no-default-features", "--features",
+            "runtime-probe,local-baseline" if sys.platform == "linux" else "runtime-probe",
             "--bin", "essential-budget-secret-probe", "--message-format=json",
         ], cwd=ROOT, capture_output=True, text=True, check=True, timeout=300)
         binaries = [Path(item["executable"]) for item in map(json.loads, build.stdout.splitlines())

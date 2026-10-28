@@ -4,6 +4,28 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Linux credential prerequisite verified in its isolated checkout
+
+Continue the Windows strand on `feature/windows-database-resources`. Its 671-input
+draft remains unchanged, no cloud host/source freeze is active, and the latest
+authentication check still requires interactive reauthentication. Battery power
+is permitted. Keep the original cloud scope/deletion restrictions.
+
+The isolated `feature/linux-database-credentials` checkout now passes actual
+ARM64/x64 credentials and worker cancellation at glibc 2.34. Two final runs per
+architecture each pass all twelve methods, preserve earlier evidence and verify
+twelve credential scopes absent; all containers are independently absent.
+See [the current evidence](evidence/03.3-linux-credentials.md). Native policy has
+98 unit cases and 22 pure files at per-file 100% across four LLVM metrics.
+D407/D409–D413 preserve their original failures and scoped corrections.
+
+The five-task native graph, twenty-task static graph, fourteen foundation
+controls and final diff/privacy review pass. Continue application composition
+and actual packaged Linux checks from this verified local credential slice.
+Keep Windows long-path and release-crash work, D216 minimum GUI proof, and all
+03.3 dependencies before 03.4/03.5. Do not infer a packaged pass from native
+credential tests. Next unused defect ID: D414.
+
 ## Linux credential implementation proceeds in an isolated local checkout
 
 Continue on `feature/windows-database-resources` after `04e2544`. Cloud login

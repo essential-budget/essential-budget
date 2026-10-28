@@ -28,7 +28,7 @@ export function sourceFiles(directory = "."): string[] {
           ? []
           : sourceFiles(path);
       return path.startsWith(".githooks/") ||
-        /\.(?:[cm]?[jt]sx?|rs|py|swift|sh|ps1|sql)$/.test(entry.name)
+        /\.(?:[cm]?[jt]sx?|c|rs|py|swift|sh|ps1|sql)$/.test(entry.name)
         ? [path]
         : [];
     })

@@ -465,6 +465,15 @@
         "EB_DATABASE_MANIFEST_SHA256"
       ],
       "dependsOn": ["check:windows-ownership"]
+    },
+    "check:linux-credentials": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_HOME",
+        "CARGO_BUILD_JOBS",
+        "PKG_CONFIG_PATH"
+      ]
     }
   },
   "globalPassThroughEnv": [

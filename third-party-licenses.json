@@ -995,6 +995,14 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "gio",
+      "version": "0.21.5",
+      "integrity": "sha256-c5ff48bf600c68b476e61dc6b7c762f2f4eb91deef66583ba8bb815c30b5811a",
+      "declaredLicense": "MIT",
+      "source": "cargo-manifest"
+    },
+    {
+      "ecosystem": "cargo",
       "name": "glib-macros",
       "version": "0.18.5",
       "integrity": "sha256-0bb0228f477c0900c880fd78c8759b95c7636dbd7842707f49e132378aa2acdc",
@@ -1534,6 +1542,22 @@
       "name": "libredox",
       "version": "0.1.25",
       "integrity": "sha256-61ff90caf6077a803a240f62fdbe88645a890bbca49ef8174c3cb0404362171d",
+      "declaredLicense": "MIT",
+      "source": "cargo-manifest"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "libsecret-sys",
+      "version": "0.8.0",
+      "integrity": "sha256-8ed69ddd340207df082a020ed4bd27f5478591a47489bf4bb02f2f648d0c2d8e",
+      "declaredLicense": "MIT",
+      "source": "cargo-manifest"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "libsecret",
+      "version": "0.8.0",
+      "integrity": "sha256-c162ba1511e2ebf4a545a6991ed8632fa5f34736d6ec40e2d0aa3336ae7bee36",
       "declaredLicense": "MIT",
       "source": "cargo-manifest"
     },

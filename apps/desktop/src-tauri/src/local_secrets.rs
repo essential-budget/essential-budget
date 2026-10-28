@@ -23,6 +23,28 @@ pub trait DatabaseSecretStore {
     ) -> Result<(), essential_budget_native::LocalSecretFailure>;
 }
 
+#[cfg(all(target_os = "linux", feature = "linux-secrets"))]
+impl DatabaseSecretStore for crate::linux_credentials::LinuxDatabaseSecrets {
+    fn read(
+        &self,
+        installation: &str,
+        purpose: essential_budget_native::DatabaseSecretPurpose,
+    ) -> Result<
+        Option<essential_budget_native::DatabaseSecret>,
+        essential_budget_native::LocalSecretFailure,
+    > {
+        self.read(installation, purpose)
+    }
+    fn create(
+        &self,
+        installation: &str,
+        purpose: essential_budget_native::DatabaseSecretPurpose,
+        value: &essential_budget_native::DatabaseSecret,
+    ) -> Result<(), essential_budget_native::LocalSecretFailure> {
+        self.create(installation, purpose, value)
+    }
+}
+
 #[cfg(target_os = "macos")]
 impl DatabaseSecretStore for crate::local_keychain::MacDatabaseSecrets {
     fn read(

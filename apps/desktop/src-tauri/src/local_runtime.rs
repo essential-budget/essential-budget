@@ -52,6 +52,21 @@ impl LocalRuntime {
         environment: LocalEnvironment,
         secrets: impl Fn() -> Result<S, &'static str> + Send + 'static,
     ) -> Result<Self, &'static str> {
+        Self::with_locations(
+            config,
+            environment,
+            move |_| secrets(),
+            RuntimeLocations::acquire,
+        )
+    }
+
+    /// Supply the worker's shutdown signal to native calls that support cancellation.
+    #[cfg(target_os = "linux")]
+    pub fn new_cancellable<S: DatabaseSecretStore + 'static>(
+        config: LocalRuntimeConfig,
+        environment: LocalEnvironment,
+        secrets: impl Fn(Arc<AtomicBool>) -> Result<S, &'static str> + Send + 'static,
+    ) -> Result<Self, &'static str> {
         Self::with_locations(config, environment, secrets, RuntimeLocations::acquire)
     }
 
@@ -62,15 +77,18 @@ impl LocalRuntime {
         secrets: impl Fn() -> Result<S, &'static str> + Send + 'static,
         fallback_parent: PathBuf,
     ) -> Result<Self, &'static str> {
-        Self::with_locations(config, environment, secrets, move |original| {
-            RuntimeLocations::fixture_acquire(original, &fallback_parent)
-        })
+        Self::with_locations(
+            config,
+            environment,
+            move |_| secrets(),
+            move |original| RuntimeLocations::fixture_acquire(original, &fallback_parent),
+        )
     }
 
     fn with_locations<S: DatabaseSecretStore + 'static>(
         config: LocalRuntimeConfig,
         environment: LocalEnvironment,
-        secrets: impl Fn() -> Result<S, &'static str> + Send + 'static,
+        secrets: impl Fn(Arc<AtomicBool>) -> Result<S, &'static str> + Send + 'static,
         locations: impl Fn(&std::path::Path) -> Result<RuntimeLocations, &'static str> + Send + 'static,
     ) -> Result<Self, &'static str> {
         let (sender, receiver) = mpsc::sync_channel(4);
@@ -84,7 +102,7 @@ impl LocalRuntime {
                 run(
                     config,
                     environment,
-                    secrets,
+                    || secrets(Arc::clone(&worker_cancelled)),
                     locations,
                     receiver,
                     &worker_cancelled,

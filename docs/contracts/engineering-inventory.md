@@ -1620,3 +1620,29 @@ localization, hygiene and license checks pass. The intervening actual debug case
 still fails with classified `retry_later`, while complete fixture/account/cloud
 cleanup passes. Native transport settlement diagnostics and the D382 bounded
 collector await the next actual run. No complete runtime acceptance is inferred.
+
+## Linux database credential prerequisite
+
+The isolated Linux implementation adds three effect owners: `linux_credentials.rs`
+for serialized native operations, `linux_secret_call.rs` for cancellable work and
+joined thread ownership, and `linux_secret_items.rs` for owned native attributes
+and values. The existing `DatabaseSecretStore`, Unix storage lease, scoped
+credential representation and pure error policy are reused. `LocalRuntime` gains
+a cancellation-aware store factory; existing callers retain their API.
+
+Native fixtures cover actual Secret Service operations, an isolated C fault
+service, worker shutdown, private session orchestration and portable entry
+refusals/completeness. All new source files are classified; source discovery
+includes C and the foundation gate rejects an unclassified C fixture.
+`verify:linux-credentials` dispatches an uncached opt-in task; default checks run
+portable controls without accessing a keyring.
+
+New target-only dependencies are libsecret/libsecret-sys 0.8.0 and gio 0.21.5,
+with existing glib 0.21.5 reused. Exact MIT license entries cover all 1,271 locked
+versions. Native libsecret development headers are included in Linux toolchains.
+Rust 1.91.1 and glibc 2.34 remain unchanged. The expanded policy passes 98 unit
+tests, and all 22 pure native files retain per-file 100% across all four LLVM
+metrics. Effectful operations have actual ARM64/x64 integration evidence rather
+than unit-only coverage claims. See the [credential evidence](../plans/migration/evidence/03.3-linux-credentials.md)
+for failure history, repeated runs, worker cancellation and cleanup. Packaged
+application, minimum GUI, fallback UX and durability remain separate obligations.

@@ -2158,5 +2158,37 @@
   "scripts/check-windows-supervisor-controls.py": {
     "kind": "test",
     "reason": "Portable actual-child exit ordering, closed native stdin, confirmed failure preservation and unrelated-error refusal controls for the Windows supervisor fixture"
+  },
+  "apps/desktop/src-tauri/src/linux_credentials.rs": {
+    "kind": "effect",
+    "reason": "Secret Service and owned cross-process credential orchestration; representation and native error policy remain in the measured native library"
+  },
+  "apps/desktop/src-tauri/src/linux_secret_call.rs": {
+    "kind": "effect",
+    "reason": "Cancellable native-call lifetime, actual deadlines and joined observer ownership"
+  },
+  "apps/desktop/src-tauri/src/linux_secret_items.rs": {
+    "kind": "effect",
+    "reason": "Synchronous native ABI calls and explicit allocation ownership; stored values use the measured shared credential validator"
+  },
+  "scripts/check-linux-secrets.py": {
+    "kind": "fixture",
+    "reason": "Opt-in isolated Linux Secret Service integration, owned native faults and complete result accounting"
+  },
+  "packages/native-probe/linux-secret-service.c": {
+    "kind": "fixture",
+    "reason": "Disposable native D-Bus failure fixture with no host keyring or stored secret"
+  },
+  "scripts/run-linux-secrets.py": {
+    "kind": "fixture",
+    "reason": "Opt-in owned Linux session bus, synthetic keyring isolation, bounded native fixture execution and guarded cleanup"
+  },
+  "scripts/check-linux-secrets-controls.py": {
+    "kind": "test",
+    "reason": "Portable controls execute unchanged Linux fixture entry points to reject missing authorization and incomplete outcomes while preserving earlier receipts"
+  },
+  "apps/desktop/src-tauri/probes/linux-runtime-secrets.rs": {
+    "kind": "fixture",
+    "reason": "Actual Linux worker shutdown cancels a deliberately stalled native credential operation and joins its worker and caller without starting PostgreSQL"
   }
 }

@@ -1,6 +1,12 @@
 pub mod database_resources;
 #[cfg(feature = "local-baseline")]
 pub const LOCAL_BASELINE_SQL: &str = include_str!(concat!(env!("OUT_DIR"), "/local-baseline.sql"));
+#[cfg(all(target_os = "linux", feature = "linux-secrets"))]
+pub mod linux_credentials;
+#[cfg(all(target_os = "linux", feature = "linux-secrets"))]
+mod linux_secret_call;
+#[cfg(all(target_os = "linux", feature = "linux-secrets"))]
+mod linux_secret_items;
 #[cfg(any(unix, windows))]
 pub mod local_environment;
 #[cfg(any(unix, windows))]

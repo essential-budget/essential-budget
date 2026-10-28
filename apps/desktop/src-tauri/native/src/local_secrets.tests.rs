@@ -1,6 +1,28 @@
 use super::*;
 
 #[test]
+fn linux_native_failures_never_masquerade_as_absent_credentials() {
+    for (domain, code, expected) in [
+        (21, 2, LocalSecretFailure::InteractionRequired),
+        (21, 4, LocalSecretFailure::AlreadyExists),
+        (21, 3, LocalSecretFailure::Unavailable),
+        (21, 14, LocalSecretFailure::Unavailable),
+        (42, 14, LocalSecretFailure::Denied),
+        (42, 19, LocalSecretFailure::Denied),
+        (42, 1, LocalSecretFailure::Unavailable),
+        (42, 2, LocalSecretFailure::Unavailable),
+        (63, 9, LocalSecretFailure::Denied),
+        (63, 10, LocalSecretFailure::Denied),
+        (63, 4, LocalSecretFailure::Unavailable),
+        (63, 19, LocalSecretFailure::Unavailable),
+        (84, 2, LocalSecretFailure::Unavailable),
+        (84, 14, LocalSecretFailure::Unavailable),
+    ] {
+        assert_eq!(linux_secret_failure(domain, code, 21, 42, 63), expected);
+    }
+}
+
+#[test]
 fn scopes_keys_to_a_canonical_non_nil_installation_and_distinct_purposes() {
     let id = "019eea3b-04f0-7000-8000-000000000001";
     assert_eq!(

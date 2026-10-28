@@ -1,5 +1,132 @@
 # Resolved defects
 
+## D413: source discovery omits the new native C fixture
+
+Found 2026-10-28 in the first source gate for the Linux credential implementation.
+The C fault service has an explicit fixture inventory entry, but source discovery
+does not recognize `.c`; the gate rejects the entry as stale. Preserve
+`.local/linux-secret-public-runner-20261028/source-check.log`.
+
+Extend source discovery to include C files and add a missing-classification
+negative control. Keep the native fixture classified and compiled with warnings
+as errors; do not delete its inventory entry to silence the gate. This does not
+add production C policy or claim unit coverage from fixture execution.
+
+Source discovery now includes C files. All 548 source files classify correctly,
+and the complete fourteen-control foundation run rejects a fresh unclassified
+C file alongside all existing coverage, boundary and localization controls.
+Both actual Linux architectures compile and execute the C fault service with
+`-Wall -Wextra -Werror`; its fixture classification remains explicit. The
+corrected source/hygiene/license gate passes without removing the original failure.
+
+## D411: isolated Linux checkout lacks installed workspace dependencies
+
+Found 2026-10-28 when running the normal native task graph in the independent
+Linux implementation checkout. Its prerequisite core build fails with `TS2307`
+for date and money libraries before native tasks execute. Dependencies were not
+installed in that checkout; the parent checkout's workspace links do not supply
+this isolated package graph. Preserve the original failed task output in
+`.local/linux-secret-public-runner-20261028/local-native-gate.log`.
+
+Install the unchanged frozen Bun lockfile in the isolated checkout, then rerun
+the graph and retain both outcomes. Do not remove build prerequisites or alter
+imports to make the gate pass.
+
+The isolated checkout installs 1,334 packages from the unchanged frozen lockfile.
+The corrected normal native graph passes all five tasks uncached in 79.15 seconds,
+including application builds, native analysis/tests and the new portable controls.
+The original failure and corrected output remain separate files in the same
+private evidence scope. No dependency version or prerequisite was weakened.
+
+## D412: portable Linux receipt controls import a Unix-only module
+
+Found 2026-10-28 when reviewing the new default native controls for Windows
+compatibility. Importing the Linux fixture immediately imports `fcntl`, so the
+portable result controls fail before running where that module is unavailable.
+An isolated unavailable-module replay confirms `ModuleNotFoundError`; original
+source and failure are retained in
+`.local/linux-secret-public-runner-20261028/`. The admission control also assumes
+`os.getuid` already exists when replacing it for the Linux-only test scenario.
+
+Defer `fcntl` loading to the actual Linux lock test and supply the explicitly
+synthetic user-ID function even on platforms without it. Recheck unchanged entry
+completion/refusal controls with the Unix module unavailable. This does not
+substitute for actual Windows application evidence.
+
+The Unix lock import now occurs only inside the actual Linux lock method.
+Synthetic user-ID replacements explicitly support platforms without that API.
+All three portable controls pass with `fcntl` forced unavailable, retaining
+opt-in refusal and all complete/incomplete receipt observations. The original
+module-import failure remains preserved. Actual Windows application evidence
+is still a separate obligation.
+
+## D407: Linux credential draft calls a Windows-only storage constructor
+
+Found 2026-10-28 during the first actual ARM64 Linux warning-denying compilation
+of the credential adapter draft. The coordination lease calls `acquire_nested`,
+which exists only in the Windows storage implementation. Compilation fails with
+`E0599`; no Rust credential scenario runs. The earlier macOS check cannot compile
+Linux-only modules and does not establish this boundary. Preserve the complete
+source receipt and failed output in `.local/linux-secret-rust-check-20261028/`;
+its owned compiler container is independently absent.
+
+Use the existing Unix `acquire` contract with its already-owned OS parent rather
+than adding an unnecessary constructor or weakening ancestor/owner checks. Rerun
+actual Linux analysis and credential scenarios before resolving this finding.
+
+Actual ARM64 Linux Clippy now passes using the existing Unix `acquire` API.
+The corrected adapter passes all twelve native credential methods, including
+unsafe-directory and busy-lock refusals. Production-only analysis also passes.
+The failed source remains preserved. This resolves the constructor mismatch;
+application composition and packaged acceptance remain separate requirements.
+
+## D409: credential fixture assumes the keyring preserves requested content type
+
+Found 2026-10-28 in the first actual Rust credential integration run on Linux
+ARM64. Warning-denying analysis and compilation pass. Twelve methods execute;
+eleven pass and the alternate-content-type assertion fails. GNOME Keyring
+returns a valid credential where the fixture expected an invalid native type.
+All twelve exact owned credential scopes, the session directory and the compiler
+container are independently absent; original source hashes and failed evidence
+remain in `.local/linux-secret-rust-integration-20261028/`.
+
+The pinned keyring source discards the incoming content type and returns
+`text/plain`. The fixture therefore does not establish the invalid state it
+claims. Retain production type validation. Correctly observe provider
+normalization and exercise wrong-type rejection with an actual libsecret native
+value that retains that type. Preserve the original failed assertion and run the
+complete integration suite again. The default keyring API pass is not a pass for
+an invalid native value.
+[Versioned provider implementation](https://gitlab.gnome.org/GNOME/gnome-keyring/-/blob/40.0/daemon/dbus/gkd-secret-secret.c).
+
+The corrected full ARM64 suite passes twelve methods. It observes the provider's
+actual `text/plain` normalization and separately passes five invalid native-value
+refusals, including a wrong content type, through the unchanged production decoder.
+A valid native value is accepted. All twelve credential scopes, the synthetic
+session directory and container are independently absent. The original failure
+and source review remain preserved; corrected evidence is in
+`.local/linux-secret-rust-corrected-20261028/`.
+
+## D410: Linux credential fixture reuses receipt and daemon-log names
+
+Found 2026-10-28 during review before adding the reusable Linux validation
+command. The draft always writes `linux-secrets-result.json` and exclusively
+creates `linux-keyring-001.log`. Repeating it in the same checkout can overwrite
+the preceding result and then fail when opening the retained daemon log. Earlier
+runs used fresh isolated source directories, so they did not exercise this reuse.
+
+Use a fresh identity for every receipt and daemon-log series, retain exclusive
+creation, and verify two complete runs in the same checkout without changing or
+removing the first run's evidence. Existing failed scopes remain preserved.
+
+Two complete runs through the public isolation wrapper now pass twelve methods
+each in the same source checkout. Every result and daemon-log series has a fresh
+identity with exclusive creation. A hash comparison confirms that the second run
+changes none of the first run's evidence. Both runs independently verify twelve
+credential scopes absent; the container is independently absent. Portable entry
+controls also preserve all earlier receipts across successful and failed results.
+Evidence: `.local/linux-secret-public-runner-20261028/`.
+
 ## D402: final preparation retains the prior payload uniqueness count
 
 Found 2026-10-28 before host admission. Adding the receipt helper makes the fresh

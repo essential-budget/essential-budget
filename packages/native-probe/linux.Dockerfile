@@ -13,7 +13,7 @@ RUN case "$(uname -m)" in aarch64|x86_64) ;; *) exit 2 ;; esac \
        test "$PROBE_DATABASE_RESOURCES_ONLY" = true \
        && dnf --enablerepo=crb -y --setopt=install_weak_deps=False install \
        gcc gcc-c++ make bison flex perl curl-minimal ca-certificates gzip bzip2 xz unzip tar \
-       python3.12 pkgconf-pkg-config file binutils zlib-devel shadow-utils \
+       python3.12 pkgconf-pkg-config file binutils zlib-devel shadow-utils libsecret-devel \
        && ln -s /usr/bin/python3.12 /usr/local/bin/python3 \
        && test "$(getconf GNU_LIBC_VERSION)" = 'glibc 2.34' \
        && dnf clean all; \
@@ -21,7 +21,7 @@ RUN case "$(uname -m)" in aarch64|x86_64) ;; *) exit 2 ;; esac \
        apt-get update \
        && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
        build-essential bison flex perl curl ca-certificates bzip2 xz-utils unzip \
-       python3 pkg-config patchelf file binutils zlib1g-dev libssl-dev \
+       python3 pkg-config patchelf file binutils zlib1g-dev libssl-dev libsecret-1-dev \
        libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev \
        xvfb xauth dbus-x11 fonts-dejavu-core \
        && rm -rf /var/lib/apt/lists/*; \
@@ -32,7 +32,7 @@ RUN case "$(uname -m)" in aarch64|x86_64) ;; *) exit 2 ;; esac \
        && zypper --non-interactive --gpg-auto-import-keys refresh \
        && zypper --non-interactive install --no-recommends \
           gcc gcc-c++ make bison flex perl curl ca-certificates gzip bzip2 xz unzip tar \
-          python311 pkg-config patchelf file binutils zlib-devel libopenssl-devel \
+          python311 pkg-config patchelf file binutils zlib-devel libopenssl-devel libsecret-devel \
           webkit2gtk3-devel gtk3-devel libayatana-appindicator3-devel librsvg-devel \
           xvfb-run xorg-x11-server-Xvfb xauth which dbus-1-x11 dejavu-fonts dpkg shadow \
        && ln -s /usr/bin/python3.11 /usr/local/bin/python3 \

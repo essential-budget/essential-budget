@@ -48,6 +48,9 @@ try:
     fixture('packages/core/src/unclassified-control.ts', 'export const unchecked = 1;\n')
     reject('unclassified-source', ['bun', 'scripts/check-source.ts'], 'unclassified-control.ts')
     restore()
+    fixture('packages/native-probe/unclassified-control.c', 'int fixture_control(void) { return 0; }\n')
+    reject('unclassified-native-c', ['bun', 'scripts/check-source.ts'], 'unclassified-control.c')
+    restore()
     fixture('apps/web/src/private-control.ts', 'export {runtimeSchema} from "../../../packages/core/src/runtime.js";\n')
     reject('private-package-import', ['bun', 'scripts/check-boundaries.ts'], 'Private cross-workspace import')
     restore()
@@ -86,4 +89,4 @@ try:
         package.write_bytes(original)
 finally:
     restore()
-print('All thirteen foundation rejection controls passed')
+print('All fourteen foundation rejection controls passed')
