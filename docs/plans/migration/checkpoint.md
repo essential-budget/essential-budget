@@ -4,6 +4,46 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## x64 debug lifecycle verified; continue resource handover
+
+Continue root after `f10288f`; the isolated Linux branch now has verified local
+commit `2614abe` for the explicit initializer correction. Nine actual
+ARM64 and ten emulated x64 controls pass. The exact failed debug package passes
+the complete original lifecycle in 123.264 seconds, with native prerequisite
+analysis, exact cleanup, all 673 source bindings and independent container absence
+verified. D426/D427 are resolved in their recorded scopes. The source gate passes
+552 classifications, boundaries, localization, 793-file hygiene and 1,271 licenses.
+No pure production policy or UI version changes; no active Linux container remains.
+
+Continue directly to D425's authenticated resource-location handover. The actual
+native query proof verifies that the builtin configuration view identifies the
+old binary/library/share locations even when modules cannot load. Keep physical
+and installation authorization, exact version/schema compatibility, committed
+identity and original refusal/recovery assertions. Production-package audit
+preparation remains private. Fresh x64 release packages, minimum GUI D216, actual
+AppImage mounts and the remaining 03.3 cases remain before 03.4/03.5. The latest
+cloud token check still requires the pending reauthentication; no Windows host or
+root source freeze is active, and battery operation remains permitted.
+Next unused defect ID: D428.
+
+## Explicit initializer controls pass; exact-package replay is active
+
+Continue after root `f10288f` and isolated Linux `f8de9cf`. The Linux fixture
+changes are uncommitted. D427 preserves two failed self-executable comparisons;
+the corrected explicitly enabled kernel check passes nine actual ARM64 and ten
+x64 ownership controls, including matching-argv impersonation refusal.
+`.local/linux-x64-initializer-package-replay-20261028/` is active with the exact
+failed package and unchanged production source/assertions. Follow its existing
+receipt through collection and independent cleanup; do not launch a duplicate.
+Keep the 673-input Linux source copy unchanged until that review completes.
+
+A separate read-only native query proof is active in
+`.local/linux-resource-location-query-20261028/`. It checks whether PostgreSQL's
+builtin configuration view safely identifies the old resource location before
+module loading. D425's handover remains unimplemented. The production-package
+audit draft remains private and syntax checked only. Preserve the prior notes,
+Windows authentication dependency and phase order below. Next unused ID: D428.
+
 ## x64 package failure isolated; resource relocation needs safe handover
 
 Continue root after `0ca180d` and the isolated Linux branch after `696a753`.

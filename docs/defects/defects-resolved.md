@@ -5730,3 +5730,63 @@ separate D425. Compiler output, unchanged source bindings and independent cleanu
 are verified in `.local/linux-resource-relocation-prerequisite-20261028/`.
 Resolved within prerequisite preparation; the first missing stderr remains a
 historical evidence limitation and no passing runtime is inferred from compilation.
+
+## D427: emulation fixture mistakes its virtualized self executable for the host runtime
+
+Found 2026-10-28 while preparing D426's explicit initializer ownership check.
+Nine actual ARM64 controls pass, but the first x64 control cannot establish
+identity. A fresh numeric-self-path attempt fails the same way. Both failures,
+exact helper source and independent container cleanup remain in
+`.local/linux-initializer-controls-20261028/` and
+`.local/linux-initializer-numeric-controls-20261028/`.
+
+Actual header/device/inode observations show that both self forms expose the
+fixture's x64 guest Python executable, while another process's kernel link exposes
+the ARM64 translation runtime. Comparing those files cannot establish interpreter
+identity. Preserve the separate header and numeric-path observations; this is a
+fixture compatibility finding, not an application process-ownership relaxation.
+
+Resolved for the helper by checking the observed translation runtime's exact
+kernel link, root ownership, non-writable group/other permissions and ARM64 ELF
+identity, then requiring matching parent/private process group, exact guest argv,
+x64 ELF identity and executable kernel mappings of the verified resource's
+path/device/inode. Explicit emulation opt-in is required. Nine actual ARM64 and
+ten x64 controls pass, including refusal of an unrelated executable with matching
+argv. Child scopes and all containers are absent. Evidence:
+`.local/linux-initializer-kernel-controls-20261028/`. Complete packaged lifecycle
+remains the separate D426 requirement; no physical x64 proof is inferred.
+
+## D426: emulated x64 initializer cannot match the native executable-link check
+
+Found 2026-10-28 after corrected target discovery builds the x64 debug package.
+Both compiler modes and the 703-file package audits pass. The actual WebView
+scenario then fails in 185.161 seconds because slow-start observation does not
+recognize an owned initializer. Native cleanup verifies both credential scopes,
+process/socket/data paths and system paths absent; retained-session collection,
+unchanged source bindings and independent container removal pass. The release
+package scenario is unexecuted. Preserve
+`.local/linux-packaged-x64-target-matrix-20261028/` without relaxing the scenario.
+
+An actual held-initializer comparison finds that both architectures have the
+expected parent and private process group. ARM64's kernel executable link names
+`initdb`; emulated x64's link names the native translation runtime. The x64 kernel
+memory map nevertheless identifies executable pages from the exact initdb file,
+including device/inode identity. Both child scopes and containers are absent.
+The translation runtime's reported host path is unavailable inside the container;
+that failed follow-up read and its cleanup are also preserved. Evidence:
+`.local/linux-initializer-identity-observation-20261028/`.
+
+Use an explicitly scoped emulation check with kernel-backed executable identity
+and refusal controls before any signal. Do not accept argv alone, remove process
+ownership checks, extend deadlines or claim physical x64 evidence. Reuse the exact
+failed package for diagnosis, then run fresh complete package checks as required.
+
+Resolved for initializer ownership by the explicitly enabled kernel-backed
+translation check and actual native/emulated refusal controls. The exact failed
+x64 package now passes the complete original WebView lifecycle in 123.264 seconds,
+including held initialization, progress/cancellation/admission, offline relaunch,
+surviving-process adoption and immediate postmaster recovery. Native cleanup,
+failed-session absence, all 673 source bindings and independent container absence
+are verified. Evidence: `.local/linux-x64-initializer-package-replay-20261028/`.
+Production bytes and every original lifecycle assertion remain unchanged.
+Release packaging and physical/minimum-runtime acceptance remain pending.
