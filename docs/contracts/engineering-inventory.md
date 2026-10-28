@@ -1612,3 +1612,11 @@ cached tasks, 514 unit cases, 17 component cases and both existing per-file
 four-metric coverage gates. The new actual runtime remains pending. D367's shared
 active-stream reader now has successful running-task observations; its original
 failure remains preserved.
+
+The subsequent transport-boundary diagnostics bring those controls to 22 passing
+cases while retaining the same three effectful fixture files and unchanged pure
+inputs. All five native tasks pass uncached in 25.721 seconds; source, boundary,
+localization, hygiene and license checks pass. The intervening actual debug case
+still fails with classified `retry_later`, while complete fixture/account/cloud
+cleanup passes. Native transport settlement diagnostics and the D382 bounded
+collector await the next actual run. No complete runtime acceptance is inferred.

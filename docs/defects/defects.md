@@ -1,5 +1,19 @@
 # Open defects
 
+## D382: draft collection embeds an oversized source map in its command line
+
+Found 2026-10-28 during review of deferred diagnostic collection. The first draft
+embeds all 670 source hashes in an encoded command, producing 269,498 characters.
+The conservative 30,000-character admission control rejects it before remote
+execution. The original helper and failing size receipt remain under
+`.local/windows-packaged-progress-runtime-20261028/`.
+
+The correction pins the already transferred matrix by its exact SHA-256, then
+reads its source map and checks every remote source file. This retains the complete
+source guard while reducing the command to 3,882 characters. Controls verify the
+argument bound, exact matrix binding and local map-mismatch refusal. The actual
+deferred read and independent review remain required; no runtime pass is claimed.
+
 ## D379: ordinary runtime evidence collection loses SSH authentication
 
 Found 2026-10-27 in the corrected package runtime scope. The isolation payload
@@ -9,6 +23,15 @@ collection succeeds and independently verifies the archive. No failed mutation
 is replayed. The exact authentication cause remains unestablished; preserve the
 failed streams and bound any retry to read-only collection with the same target,
 source and workload deadline guards.
+
+The subsequent diagnostic scope repeats the first collection's authentication
+failure and succeeds on its one guarded read-only retry. It then collects all
+27 archive files and verifies native/account/network/cloud cleanup. The next
+workflow defers this read until the network watch proves terminal restoration,
+then requires fresh target/source guards and a successful separate collection
+before completion. Nine effect controls reject active isolation, changed source,
+wrong operation, expired time, failed ownership and malformed zero-exit output.
+The original cause remains unestablished; a passing retry does not erase it.
 
 ## D380: packaged Windows progress assertion fails during occupied startup
 
@@ -20,6 +43,14 @@ request deadlines and checking cancellation/admission, progress differs from
 the returned stage or classified error, so the cause is not established. Preserve
 the assertion, record bounded progress observations, and verify the actual runtime
 before resolving. The other five cases are unexecuted.
+
+A fresh diagnostic replay fails the same first debug assertion after 79.679
+seconds. Its bounded observation records recognized error `retry_later`; it does
+not distinguish native refusal, response validation or transport timeout. The
+full archived case remains failed and five later cases are unexecuted. Fixture,
+ordinary account/profile, network and cloud cleanup all pass in this replay.
+The next diagnostic records timing, native settlement and sanitized correlation
+metadata without changing the original invocation result or assertion.
 
 ## D381: packaged fixture cleanup cannot remove a WebView metrics file
 
@@ -37,6 +68,13 @@ cloud resource types are independently absent. Native-path and ordinary account/
 profile cleanup have no successful receipt in that archive. Evidence remains in
 `.local/windows-packaged-correction-runtime-20261027/`; the source freeze and
 owned idle-sleep assertion have ended. Never revive the finished host.
+
+The next replay's fixture cleanup passes without a deletion retry or permission
+change. This does not establish the original failure's cause. The next diagnostic
+reuses the bounded file-user observer only for an owned regular failure path,
+retaining the original removal error even if that observation fails. No process
+is signaled by this observer; an empty file-user result does not prove absence of
+all references. D381 remains open.
 
 ## D375: native validation loses transport during local maintenance sleep
 

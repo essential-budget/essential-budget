@@ -4,24 +4,40 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Fresh diagnostic runtime is preparing Windows
+## Fresh progress-transport replay is preparing Windows
 
-The wrapper for `.local/windows-packaged-diagnostic-runtime-20261028/` has passed
-all 105 complete predecessor-absence queries and started its fresh host. The
-absolute deletion deadline is independently verified. Observe its existing
-process and run pointer; never launch a duplicate. Eighteen diagnostic controls, five bounded
-read-only collection controls, all five native tasks and all 23 static/component/
-coverage tasks pass. The exact three-file fixture delta leaves compiled package
-inputs unchanged. The frozen 670-input source map is
-`a002f79f64f2b5bf66f9ac0e064e5f6d3cb7a0ec4367910c37cfd771e004e8b6`.
-Keep product/test source unchanged through independently verified cleanup.
+Continue on `feature/windows-database-resources` after documentation commit
+`e788de6`. The wrapper for `.local/windows-packaged-progress-runtime-20261028/`
+has passed all 110 complete queries over 22 predecessor scopes. Its fresh host
+is running with an independently verified absolute deletion deadline. Observe
+its existing process and run pointer; never launch a duplicate. Twenty-two portable
+diagnostic/cleanup controls, nine deferred-collection controls, the argument-size
+controls and all five native tasks pass. Source/privacy/license checks pass.
+The exact three-file diagnostic delta leaves all compiled inputs unchanged.
+The frozen 670-input source map is
+`794b1e9a31019d412444fec0738c1585aa659103835b5c8e683d7eef18d03672`.
+Keep product/test source unchanged until independent cloud cleanup ends the freeze.
 
-The next actual matrix must preserve the first returned progress observation and
-cleanup attributes while keeping all assertions unchanged. If a case fails,
-collect and review the diagnostics, establish its cause and continue the fix in
-a fresh scope. Six successful cases and complete native/account/cloud absence
-remain required before claiming the runtime or committing the application wiring.
-Next unused defect ID: D382. The following section records the completed failure.
+This run must record native progress invocation timing and settlement, retaining
+original results and assertions. Failure cleanup also observes bounded file users
+without retrying removal or signaling them. Isolation collection waits for verified
+network restoration, then requires a fresh target/source guard and successful
+read before runtime review. D382 retains the rejected oversized draft and its
+bounded matrix-hash correction; actual corrected collection is still required.
+Next unused defect ID: D383.
+
+The preceding diagnostic scope is finished and must never be revived. Its first
+actual debug case fails after 79.679 seconds with recognized progress error
+`retry_later`, leaving five cases unexecuted. The guarded read-only collection
+retry succeeds after its first authentication refusal. The 27-file archive,
+fixture native/credential cleanup, ordinary account/profile/task cleanup, network
+restoration and all five cloud absence checks independently pass. The controller
+exits -2 after 25.605 minutes, and the source freeze and idle assertion end.
+Evidence is `.local/windows-packaged-diagnostic-runtime-20261028/`, including
+`independent-failure-review.json`. D380's exact cause and D381's original deletion
+failure remain unproved. Complete the six actual cases and all cleanup before
+committing the application composition, then continue 03.3 before 03.4/03.5.
+AC remains telemetry; no acceptance row advances.
 
 ## Failed ordinary runtime is cleaned up; diagnostics continue
 
