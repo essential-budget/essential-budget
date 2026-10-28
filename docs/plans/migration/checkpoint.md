@@ -35,7 +35,22 @@ a duplicate. Otherwise complete the preparation review and launch its
 queries. Keep source frozen through independently verified cleanup. Finish all
 six actual cases before committing application composition, then continue 03.3
 before 03.4/03.5. AC remains telemetry; no acceptance row advances.
-Next unused defect ID: D384.
+The wrapper has passed all 115 predecessor queries and started the fresh Windows
+controller with its absolute deadline verified. Preparation is ready and the six
+ordinary cases are running under network isolation. Observe its existing process;
+do not launch another. Read-only observations 4–8 time out and remain failed.
+All 671 source hashes remain frozen through independently verified cloud cleanup.
+
+A separate regression of the shared fixture passes all four retained macOS test
+packages, with complete native/keychain cleanup and unchanged package/source bytes.
+ARM debug/release take 54.015/43.018 seconds; Intel debug/release 95.377/55.035 seconds.
+D384 preserves three ARM release startup timeouts and the sample establishing an
+AppKit restoration dialog. Process-only state isolation for the synthetic test
+application resolves that workflow, with its temporary state removed. No persistent
+preference or product behavior changes. D385 preserves the partial console-count
+error; `macos-independent-review.json` requires all four actual cases and retains
+all failed attempts. These regressions do not claim new product builds.
+Next unused defect ID: D386.
 
 ## Fresh progress-transport replay is preparing Windows
 

@@ -1,5 +1,53 @@
 # Resolved defects
 
+## D384: retained macOS release package times out before driver readiness
+
+Found 2026-10-28 during a focused regression of the corrected shared probe fixture.
+The retained verified ARM debug package passes its complete lifecycle in 54.015
+seconds. The retained ARM release package then times out waiting for driver
+readiness, before probe injection or financial initialization. Its case fails
+after 31.519 seconds. Cleanup verifies both synthetic keychain targets, database,
+socket and all owned system paths absent. The expected unreserved refusal is
+present in its diagnostic log; no additional startup cause is established.
+
+Original evidence is preserved in
+`.local/windows-packaged-csp-runtime-20261028/macos-probe-regression.log` and its
+per-case receipts. A fresh bounded diagnostic must retain driver status/error
+classification and exact owned-process/listener observations on failure. Do not
+extend the timeout, change product source or erase the original failure. Other
+macOS variants and the independent Windows replay can proceed.
+
+Resolved 2026-10-28 for the retained-package regression workflow. Two additional
+ordinary launches fail after 30.158 and 34.038 seconds with complete cleanup.
+The final exact-process sample shows AppKit waiting in
+`promptToIgnorePersistentStateWithCrashHistory` and `NSAlert runModal`, before
+application setup. Its loopback test driver is already listening. The sampled
+failure and both earlier timeouts remain preserved.
+
+The retained identifier has crash history; the other three architecture/mode
+variants pass. A fresh package identity was considered, but its release build
+cache is absent. Apple's documented `ApplePersistenceIgnoreState` default is
+intended for automated tests and redirects restorable state to a temporary
+location. The private regression applies it only through the exact synthetic
+process's launch arguments, without a persistent preference write. The expected
+temporary scope must first be absent and is included in owned cleanup. The same
+retained ARM release package then passes its full lifecycle in 43.018 seconds,
+including held progress, cancellation, recovery and exact cleanup. Package bytes
+and all frozen repository inputs remain unchanged. This corrects the test workflow;
+no production window-restoration or database behavior changes. See
+[Apple's AppKit notes](https://developer.apple.com/library/archive/releasenotes/AppKit/RN-AppKitOlderNotes/).
+
+## D385: copied macOS follow-up label overstates its executed case count
+
+Found 2026-10-28 during independent regression review. A private follow-up runs
+exactly the two Intel variants, but its copied final console sentence says three.
+The typed receipt correctly contains two cases. Preserve that console output and
+do not use its label as matrix evidence. The independent final review requires
+exactly four distinct architecture/mode pairs, verifies each actual successful
+case and cleanup, and separately retains all three failed ARM release attempts.
+The later single-case runner has its exact label. Resolved for this evidence
+classification; no unexecuted case is counted or test result changed.
+
 ## D382: draft collection embeds an oversized source map in its command line
 
 Found 2026-10-28 during review of deferred diagnostic collection. The first draft
