@@ -1,5 +1,24 @@
 # Open defects
 
+## D390: terminal snapshot helper fails the private payload filename policy
+
+Found 2026-10-28 after all 120 predecessor queries pass and the fresh controller
+verifies its absolute deletion deadline. Payloads 1–15 upload, then payload 16,
+`terminal_snapshot.py`, is rejected by the existing filename policy because it
+contains an underscore. No Windows preparation tests or ordinary runtime start.
+The controller exits 1 after 6.424 minutes. All five cloud resource types are
+independently absent; source freeze and owned power assertions end.
+
+The complete failure review remains in
+`.local/windows-packaged-terminal-runtime-20261028/independent-preparation-failure-review.json`.
+Never revive that scope. The fresh workflow uses `terminal-snapshot.py` and loads
+it by its verified exact path. Both launch entry points now validate the complete
+payload set before any external operation. Fifteen controls pass, including 28
+invalid admissions with zero external effects. A first synthetic control fails
+because its temporary root used a noncanonical system alias; that failed draft is
+preserved, and the fixture now uses its canonical owned root. Filename restrictions
+remain unchanged. Actual complete payload transfer and preparation remain required.
+
 ## D386: initializer controls retain immediate shared-probe injection
 
 Found 2026-10-28 after the corrected Windows replay reports both lifecycle cases

@@ -435,6 +435,13 @@ The application consumer, Windows ACLs, keychain credentials and authenticated
 database initialization/adoption/shutdown remain pending. No complete 03.3 pass
 is claimed; financial entry remains recovery-required.
 
+The [Linux integration preparation](evidence/03.3-linux-integration-preparation.md)
+records the remaining production credential boundary and packaged application
+work. Existing resource/supervisor regressions use synthetic credential stores;
+they do not establish Secret Service persistence or packaged Linux lifecycle.
+Complete the current Windows source freeze before implementing this prerequisite.
+The fallback UX and durability requirements remain in 03.4 and 03.5 respectively.
+
 Use OS app-data storage, checksums, safe write durability settings, bundled locale/timezone data, and authenticated local connections. Use private Unix sockets where supported and verified loopback/password configuration on Windows.
 
 Take a cross-process lock before accessing the data directory. Handle second launches, stale PID files, crash recovery, and a surviving database safely. Show recovery progress without an unsafe short timeout. Stop through the supported database control path; updater/uninstaller hooks must not replace live Windows binaries. AppImage mount changes require special shutdown/adoption rules.

@@ -4,6 +4,29 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Terminal snapshot filename corrected; fresh replay preparation continues
+
+Continue on `feature/windows-database-resources`. The scope
+`.local/windows-packaged-terminal-runtime-20261028/` is finished and independently
+absent. D390 records payload 16's filename refusal before any Windows preparation
+test or ordinary runtime starts. The controller exits 1 after 6.424 minutes;
+source freeze and idle assertions end. Never revive the finished host.
+
+The fresh workflow is `.local/windows-packaged-terminal-replay-20261028/`.
+It uses a policy-conforming snapshot filename and validates every payload before
+external effects. Fifteen payload controls include 28 rejected admissions through
+both launch entry points; 12 snapshot, 21 retrieval, 15 operation-identity and
+nine deferred-read controls also pass. Complete final source/payload binding and
+review, then launch its bounded wrapper. Preflight requires 25 predecessors absent
+in 125 complete queries. Keep all 671 inputs frozen through independent cleanup.
+The complete actual six-case matrix remains required before committing application
+composition. D386/D387 retain their uncertainty; D390 requires actual transfer.
+
+The [Linux prerequisite review](evidence/03.3-linux-integration-preparation.md)
+records subsequent credential/application work without claiming implementation.
+03.3 still precedes 03.4/03.5; financial entry remains recovery-required and frontend
+remains `0.0.66`. No acceptance row advances. Next unused ID: D391.
+
 ## Fresh terminal-evidence replay is in preflight
 
 Continue on `feature/windows-database-resources` after `33fe32d`. The workflow
@@ -23,7 +46,7 @@ controls, complete native/account cleanup and independent cloud absence remain
 mandatory. D388 preserves the rejected first preparation review and eight passing
 missing/failed-control rejection cases. D386/D387 remain open pending actual
 results and retain their original uncertainty. AC remains telemetry; no product
-acceptance row advances. Next unused ID: D389.
+acceptance row advances. Next unused ID: D390.
 
 ## Windows partial runtime is absent; initializer and evidence corrections continue
 

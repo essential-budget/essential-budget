@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D389: manual documentation scan misclassifies existing calculation wording
+
+Found 2026-10-28 after the repository hygiene and license checks pass. An additional
+broad manual expression matches existing text describing values produced by a
+shared utility, then exits with an assertion. The command sequence still creates
+the documentation commit. The new changed lines contain no such match.
+
+Dismissed 2026-10-28 as a privacy finding after inspecting the exact historical
+context. It contains neither personal identity nor development provenance. The
+repository privacy gate passed before the commit. Preserve the failed supplemental
+scan and review in `manual-documentation-scan-review.json` within the terminal
+runtime scope. Future sequential shell verification must stop on a failed check;
+no repository rule or artifact content is weakened.
+
 ## D388: preparation review reads the wrong terminal-control result field
 
 Found 2026-10-28 before a fresh Windows host is admitted. The first preparation
