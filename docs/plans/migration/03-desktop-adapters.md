@@ -80,6 +80,15 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The current Linux resource-handover correction additionally passes both native
+architectures, all twenty macOS regression methods and both ARM64 packaged
+lifecycles, with refusal checks and independent cleanup. Fresh x64 and AppImage scopes
+fail during filesystem I/O; D434 retains pending Docker recovery and unavailable
+terminal collection/cleanup. D425 remains open pending remaining evidence; D429/D430/D433
+preserve AppImage packaging and mount-lifetime findings. Minimum GUI D216 and
+03.3 dependencies remain unchanged. See the
+[dated handover evidence](evidence/03.3-linux-packaged-lifecycle.md#authenticated-resource-handover-verification-2026-10-28).
+
 The [Linux packaged continuation](evidence/03.3-linux-packaged-lifecycle.md)
 composes the verified credential worker with the shared native commands and
 private database storage. Fresh ARM64 debug/release packages pass the complete

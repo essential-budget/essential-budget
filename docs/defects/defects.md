@@ -955,3 +955,97 @@ server's unavailable modules. Preserve exact physical/installation authorization
 committed identity, data and credentials. Add refusal and restart regression
 coverage. Renamed directories demonstrate the native failure but do not establish
 actual AppImage mount/unmount acceptance; that packaged case remains required.
+
+The current correction uses builtin configuration metadata before
+module loading, preserves physical/installation authentication and requires the
+exact expected server version. A single supported handover keeps the installation
+lease across restart. All 23 ARM64 native cases pass, including successful
+relocation, foreign-identity refusal and damaged-resource refusal. Independent
+cleanup and unchanged production-source review pass. Subsequent API-version,
+x64 and actual package verification continue; the finding remains open until
+the correction's required evidence and review are complete.
+
+Verified local commit `ad0c541` retains the reviewed handover. Both native
+architectures, the later API controls, all twenty macOS regressions and both
+ARM64 packaged modes pass with independent cleanup. Fresh x64 packaging and
+further AppImage lifecycle evidence are interrupted by D434 filesystem I/O;
+those failed scopes and incomplete cleanup remain explicit.
+
+## D429: AppImage assembly modifies integrity-bound database resources
+
+Found 2026-10-28 while assembling an ARM64 AppImage from the verified handover
+debug package. The bundler exits zero, but independent manifest verification
+finds 39 modified PostgreSQL executables/libraries among 699 resource entries.
+The original manifest remains unchanged. File sizes increase, and the pinned
+bundler source schedules ELF runtime-path rewriting during dependency deployment.
+This artifact fails the resource gate; assembly success is not acceptance.
+The original artifact, complete AppDir, inputs, audit and independent container
+absence remain in `.local/linux-appimage-arm-bundle-20261028/`.
+
+Preserve the verified resource bytes through packaging and verify the final
+mounted image before application lifecycle acceptance. Do not regenerate the
+manifest around modified resources, relax compiled trust or skip native audits.
+A separate packaging correction may restore the independently verified resource
+tree after dependency staging and use the standard image output tool without
+reprocessing those files. That approach remains unverified.
+
+## D430: rebundled AppImage lacks updater bundle-type metadata
+
+Found 2026-10-28 during the same source-bound AppImage assembly. The bundler warns
+that its bundle-type symbol is absent from the compiled debug executable and
+that the updater may be unable to update the package. Preserve the warning in
+`.local/linux-appimage-arm-bundle-20261028/bundle.log`. This does not establish an
+application lifecycle failure, but updater compatibility is unproven. Inspect
+the pinned runtime/CLI and verify corrected release metadata before phase 13
+update acceptance. No updater or publication gate is advanced.
+
+## D433: AppImage fixture assumes application exit immediately removes its mount
+
+Found 2026-10-28 after actual AppImage admission, UI rendering and committed
+database initialization pass. Killing the verified native application ends its
+launcher, but the original FUSE mount remains while the database survives. The
+fixture's immediate mount-absence assertion fails in the 14.719-second case.
+Supported database cleanup then leaves no credential, database/socket/system
+path or FUSE mount; independent container absence passes. Preserve the original
+assertion, logs and failed result in
+`.local/linux-appimage-prerequisite-corrected-20261028/`.
+
+Measure ordinary surviving-mount handover on the next launch, including removal
+after supported database shutdown. Separately test positively owned forced FUSE
+detachment with a surviving server to establish the unavailable-path case. Keep
+committed identity, exact resource verification, immediate bootstrap assertions
+and independent cleanup; do not label fixture detachment as automatic runtime
+behavior or count this failed case as passing.
+
+## D434: local filesystem exhaustion interrupts two scopes and prevents Docker cleanup
+
+Found 2026-10-28 during the fresh x64 package matrix and actual AppImage mount
+lifecycle. Local free space becomes critically low. The x64 release compiler
+cannot write an object file and exits 101 after 795.005 seconds; analysis and
+debug compilation previously pass. Both package cases are unexecuted. The
+AppImage scope passes its native prerequisite, then fails after 6.514 seconds
+with filesystem I/O errors while recording a bootstrap/driver error. The original
+application response and complete native state cannot be reconstructed from the
+failed collection. Neither case passes.
+
+The host-side failures, controller inputs and partial receipts remain in
+`.local/linux-packaged-handover-x64-matrix-20261028/` and
+`.local/linux-appimage-mount-lifecycle-20261028/`. Docker refuses in-container
+execution, archive collection and container removal with filesystem/metadata
+I/O errors. Both positively identified owned containers are reported dead but
+remain present. Native cleanup and independent container absence are unavailable.
+Do not interpret a dead state or the controller's exception as successful cleanup.
+
+Verified copy-on-write deduplication preserves duplicate archive contents. A
+per-entry-verified compressed archive preserves the rejected AppDir before only
+its expanded copy is removed. Selected inactive compiler intermediates are also
+removed while executables and reports remain. Reattempted owned process
+observation, numeric-account execution, stop and guarded removal still fail
+after space recovery. Evidence: `.local/linux-docker-io-recovery-20261028/`.
+
+Docker Desktop recovery is required before further container work. A restart
+affects a pre-existing unrelated Redis container, so approval is pending for
+that broader interruption. After recovery, attempt remaining collection, remove
+only the two recorded owned containers and independently verify absence. Preserve
+any unavailable native evidence and use fresh source-bound scopes, with build
+modes serialized and sufficient local capacity; never revive these failed runs.

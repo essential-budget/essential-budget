@@ -4,6 +4,86 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Verified handover retained; Docker recovery needs the pending approval
+
+Continue the verified Linux handover at local commit `ad0c541` on
+`feature/linux-database-credentials`. Root Windows implementation source remains
+unchanged after `49db422`; this root checkpoint commits documentation only.
+Both native architectures pass 23 methods plus the later one-method API control;
+all twenty macOS regressions pass. ARM64 debug/release packages pass the complete
+lifecycle and renamed-resource handover in 252.293/290.887 seconds. Both
+703-file packages and all 673 source inputs are independently verified. Static
+and native graphs pass all twenty/five tasks uncached. All 22 pure native files
+are unchanged from their verified four-metric coverage. D428 preserves corrected
+invocation failures. These completed scopes and their cleanup remain passing.
+
+The two subsequent scopes are finished and failed; never revive them:
+
+- `.local/linux-packaged-handover-x64-matrix-20261028/`: analysis and debug
+  compilation pass, release compilation fails with I/O errors after 795.005
+  seconds, and both package cases are unexecuted.
+- `.local/linux-appimage-mount-lifecycle-20261028/`: native prerequisites pass,
+  then filesystem I/O interrupts the application scenario and diagnostics.
+
+D434 preserves unavailable terminal collection/native cleanup. Both owned
+containers remain present in Docker's dead state; independent absence fails.
+Guarded collection, execution, stop and removal still fail after local capacity
+recovery. The pending approval is to restart Docker Desktop because it also
+affects a pre-existing unrelated Redis container. Do not restart it without that
+approval. After recovery, attempt collection, remove only the two receipt-bound
+containers, verify absence and start fresh scopes. No cloud host is active.
+
+All evidence is preserved. Duplicate archives use verified independent
+copy-on-write files. The rejected AppDir is retained in a per-entry-verified
+compressed archive beside the original AppImage. Only its redundant expanded
+copy and selected inactive compiler intermediates were removed; executables,
+reports and failed logs remain. A six-second compiler pause during archival did
+not extend its original deadline.
+
+AppImage mounted verification passes all 699 restored resource entries. D429
+retains the original bundler's 39 modified files; its packaging correction is
+private and needs production integration. D430 retains updater metadata. D431
+and D432 are resolved for preparation and missing locked dependencies. D433
+retains the failed immediate-unmount assumption after actual UI/identity proof.
+Normal surviving-mount and forced-detach application cases remain incomplete.
+
+Continue production package auditing, minimum GUI D216, full AppImage behavior
+and remaining Windows 03.3 cases before 03.4/03.5. The latest cloud token check
+still needs the pending reauthentication. Battery operation remains permitted.
+No product row advances. Next unused defect ID: D435.
+
+## Resource handover implementation is under native and packaged verification
+
+Continue root after `49db422` and isolated Linux after `2614abe`. The Linux
+handover draft is uncommitted: builtin authenticated configuration reads identify
+resource relocation and refuse a different exact server version. After physical
+and installation authorization, one supported stop/start retains the installation
+lease. Committed identity, metadata, credentials and schema refusal remain intact.
+No root Windows implementation source changes.
+
+The complete ARM64 native run passes all 23 original/new methods in 150.447
+seconds, with analysis, native cleanup and independent container absence. Its
+production inputs are unchanged; a subsequent test-only native API control adds
+explicit version-incompatibility coverage. The existing active scopes are:
+
+- `.local/linux-resource-handover-x64-20261028/`: complete 23-method x64 native
+  regression on the same production draft.
+- `.local/linux-resource-version-control-arm-20261028/`: focused actual API
+  version/path control using the later test-only probe inputs.
+- `.local/linux-packaged-handover-arm-matrix-20261028/`: fresh debug/release
+  packages, original lifecycle, initializer refusal controls and renamed-package
+  relaunch with original metadata and identity. Real AppImage mounts remain separate.
+
+Follow the existing receipts through terminal collection and independent cleanup;
+do not duplicate scopes. The full package scope binds 673 source inputs. Preserve
+all original failures, the D425 finding and exact current source maps. The new
+API control and packaged cases are not yet claimed passing. Mac native regression,
+final gates/review, current x64 debug/release packages and production-package audit
+remain. Minimum GUI D216, actual AppImage behavior and the Windows authentication
+and remaining native cases retain their dependencies before 03.4/03.5. Battery
+operation is permitted; no cloud host or root source freeze is active.
+Next unused defect ID: D428.
+
 ## x64 debug lifecycle verified; continue resource handover
 
 Continue root after `f10288f`; the isolated Linux branch now has verified local
