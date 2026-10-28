@@ -4,9 +4,37 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Terminal snapshot filename corrected; fresh replay preparation continues
+## Durable operation publication corrected; fresh preparation continues
 
-Continue on `feature/windows-database-resources`. The scope
+Continue on `feature/windows-database-resources`. The completed scope
+`.local/windows-packaged-terminal-replay-20261028/` is independently absent and must
+never be revived. All 125 predecessor queries, seventeen payload transfers and
+checksums, native analysis and 97 policy cases pass. D391 then fails the first
+operation control at receipt replacement. No ordinary account or actual runtime
+starts. The controller exits 1 after 18.934 minutes; all cloud resources, source
+freeze and owned idle assertions are cleared. The independent failed-preparation
+review preserves unavailable synthetic-path cleanup evidence.
+
+The fresh draft is `.local/windows-packaged-operation-runtime-20261028/`.
+Publication now uses an explicit fresh backup path and retains the original running
+receipt. Actual controls must reproduce the original null-argument refusal and
+verify corrected execution, failure, replay refusal and cleanup before tool
+installation. All 72 portable cases pass across identity, payload, snapshot,
+retrieval and deferred reads. The read-only collection command is 4,038 characters
+and still rejects changed source maps. Complete documentation/source binding and
+preparation review, then launch the bounded wrapper. Preflight requires 26 prior
+scopes absent in 130 complete queries. No host is currently active.
+
+Keep the 671 source inputs frozen during the new workflow. Its complete six-case
+matrix, native/account cleanup and independent cloud absence are required before
+committing application composition. D390's transfer correction is now observed;
+full preparation is still pending. D386/D387/D391 retain their required evidence.
+Continue remaining Windows long-path and Linux 03.3 requirements before 03.4/03.5.
+No acceptance row advances; frontend remains `0.0.66`. Next unused ID: D392.
+
+## Corrected terminal-evidence replay is preparing Windows
+
+Continue on `feature/windows-database-resources` after `f129762`. The scope
 `.local/windows-packaged-terminal-runtime-20261028/` is finished and independently
 absent. D390 records payload 16's filename refusal before any Windows preparation
 test or ordinary runtime starts. The controller exits 1 after 6.424 minutes;
@@ -16,9 +44,12 @@ The fresh workflow is `.local/windows-packaged-terminal-replay-20261028/`.
 It uses a policy-conforming snapshot filename and validates every payload before
 external effects. Fifteen payload controls include 28 rejected admissions through
 both launch entry points; 12 snapshot, 21 retrieval, 15 operation-identity and
-nine deferred-read controls also pass. Complete final source/payload binding and
-review, then launch its bounded wrapper. Preflight requires 25 predecessors absent
-in 125 complete queries. Keep all 671 inputs frozen through independent cleanup.
+nine deferred-read controls also pass. The final preparation review passes, with
+ten rejected missing/false control results. Its existing wrapper has passed all
+125 predecessor queries and started Windows with an independently verified
+absolute deadline. Observe the existing pointer and sequence; never launch a
+duplicate. Keep all 671 inputs frozen through independent cleanup. The source map
+is `f59af23b56ec84ca26c717e93b3afe16f26c5372b2fe98c861155c9ca6354eb5`.
 The complete actual six-case matrix remains required before committing application
 composition. D386/D387 retain their uncertainty; D390 requires actual transfer.
 

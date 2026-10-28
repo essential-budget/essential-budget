@@ -1,5 +1,30 @@
 # Open defects
 
+## D391: Windows operation receipt replacement rejects the null backup argument
+
+Found 2026-10-28 in the first operation-effect control. The complete seventeen-file
+payload transfer and checksum verification pass. Native analysis and 97 policy
+cases pass, followed by dependency and database-resource preparation. The first
+operation reaches receipt publication, where `File.Replace` rejects its call with
+an illegal-path `ArgumentException`. The third argument is `$null`; a successful
+terminal operation receipt is not published. The control fails and no ordinary
+account or six-case runtime is started.
+
+The controller exits 1 after 18.934 minutes. All five cloud resource types are
+independently absent, all 671 source hashes remain unchanged, and source freeze
+and owned idle assertions end. Synthetic operation-path cleanup has no independent
+successful receipt. Preserve the original streams and
+`independent-operation-failure-review.json` in
+`.local/windows-packaged-terminal-replay-20261028/`; never revive that scope.
+
+The fresh draft replaces the null backup argument with a fresh owned path that
+retains the original running receipt. It must reproduce the original refusal
+without changing either control file, then prove successful and failed child
+results, exclusive replay refusal, retained running evidence and complete cleanup.
+These actual controls now precede tool installation. Portable identity, payload,
+snapshot, retrieval and deferred-read controls pass; the actual Windows correction
+and complete runtime matrix remain required. No uncertain mutation is replayed.
+
 ## D390: terminal snapshot helper fails the private payload filename policy
 
 Found 2026-10-28 after all 120 predecessor queries pass and the fresh controller
