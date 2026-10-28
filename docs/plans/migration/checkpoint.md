@@ -4,6 +4,37 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## x64 package failure isolated; resource relocation needs safe handover
+
+Continue root after `0ca180d` and the isolated Linux branch after `696a753`.
+The corrected x64 matrix is finished and independently absent; never revive it.
+Both compiler modes and the debug package audits pass, resolving D422. Its actual
+WebView fails slow-start initializer observation (D426); release packaging is
+unexecuted. The exact failed package, native cleanup and all 671 input bindings
+are verified. A native comparison identifies the emulated executable-link
+mismatch while preserving kernel-mapped file identity. Continue an explicitly
+scoped ownership check and refusal controls, then the complete package scenario.
+
+Independent ARM64 relocation at glibc 2.34 reproduces D425: the surviving server
+cannot load extension/language modules after its resource path disappears.
+Authenticated failure stops it; a subsequent supported start preserves identity
+and restores extension execution. Implement safe handover and regressions before
+claiming actual AppImage mount-change proof. D423/D424 preserve corrected
+preparation failures. The Linux production-package audit draft is private in
+`.local/linux-production-package-preparation-20261028/`; it is syntax checked
+only and has not changed production source.
+
+D216's maintained minimum GUI source-build investigation continues. Current
+Amazon Linux lacks WebKitGTK; current SUSE supplies it but exceeds the approved
+glibc floor. The upstream source signature/hash are verified, with no source
+execution or disabled feature. Selected inactive compiler/build caches have been
+removed with scope checks; original evidence and package bytes are retained.
+No cloud host or root source freeze is active; battery operation is permitted.
+The pending cloud reauthentication request and original 75-minute Windows limit
+remain. Keep D421's corrected collection helper for the next fresh authenticated
+scope. All 03.3 dependencies remain before 03.4/03.5; no product row advances.
+Next unused defect ID: D427.
+
 ## Linux application committed; corrected x64 matrix continues
 
 Continue root `feature/windows-database-resources` after `75ea034`. The isolated

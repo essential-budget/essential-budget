@@ -701,6 +701,18 @@ executes both ARM and x64 database tools at glibc 2.34 with signed distribution
 packages. Both runs pass and their owned containers are independently absent. This does not replace the historical full
 UI minimum-runtime fixture; its maintained GUI build/replay remains pending.
 
+Current environment research on 2026-10-28 confirms that Rocky Linux 9 and
+Amazon Linux 2023 retain glibc 2.34 but their queried maintained repositories
+supply no WebKitGTK 4.1 development provider. The current SUSE 15 SP7 container
+supplies WebKitGTK 2.54.1 through signed repository metadata but runs glibc 2.38,
+so it also cannot prove the approved floor. All query containers are independently
+absent. The upstream WebKitGTK 2.54.2 source archive now has verified published
+hash and detached signature; it has not been compiled or executed. Amazon Linux's
+ICU 67.1 is below that source's required 70.1, and several default feature
+libraries are also absent. A compatible maintained source build remains under
+investigation; no signature check, feature requirement or runtime floor changes.
+D423 preserves the failed isolated key-import preparation and its correction.
+
 ## D189: first managed search proof loses its connection before credential operations
 
 Found 2026-10-18 during the first combined search/personal-secret proof. Project
@@ -920,33 +932,51 @@ regenerate payload/source bindings and run actual Windows collection before
 closing the finding. No remote or packaged acceptance follows from these local
 controls; larger aggregate diagnostics remain a deliberate bounded refusal.
 
-## D422: x64 package CLI refuses the toolchain target after native analysis passes
+## D425: surviving Linux database retains an unavailable resource location
 
-Found 2026-10-28 in the first x64 Linux package matrix. Frozen dependency install,
-frontend build and warning-denying native analysis pass; analysis takes 445.272
-seconds. The package CLI then reports that `x86_64-unknown-linux-gnu` does not
-exist and suggests inspecting installed targets. No package is built or launched,
-and release remains unexecuted. Both credential scopes and all owned native
-paths are absent; retained session collection and independent container removal
-pass. Source inputs remain unchanged.
+Found 2026-10-28 during actual ARM64 native relocation at glibc 2.34. After a
+verified database starts, its supervisor is killed and the original resource
+location is renamed while an identical verified resource tree exists at the next
+location. Fresh supervision fails with `Local database unavailable` instead of
+returning the committed identity. The original failure, unchanged source and
+independent container absence remain in
+`.local/linux-resource-relocation-prerequisite-20261028/`.
 
-Preserve the original build log and exact toolchain/source receipts in
-`.local/linux-packaged-x64-matrix-20261028/`. Inspect actual compiler/toolchain
-and CLI target discovery before correcting the fixture environment. Do not
-remove the explicit package target or infer x64 execution from analysis.
+A fresh diagnostic preserves the same production source and lifecycle. A builtin
+SQL query still succeeds, while new extension and bootstrap sessions fail because
+`$libdir/pg_trgm` and `$libdir/plpgsql` cannot be found. Failed authenticated
+adoption stops the old server through the supported path; a subsequent fresh
+start returns the original identity and restores extension execution. All native
+scopes and the container are absent. Evidence:
+`.local/linux-resource-relocation-diagnostic-20261028/`.
 
-Both images contain the pinned compiler and their real target standard library.
-A minimal Rust subprocess observation finds the relevant difference: the native
-ARM64 environment reports a missing `rustup` command as `NotFound`; the emulated
-x64 environment instead returns a completed process with exit 127 and empty
-output. The CLI's versioned implementation treats any completed target-list
-process as a valid list without checking its exit status, producing the false
-missing-target error. A second nonexistent-command control reproduces the same
-architecture-dependent observation. All four diagnostic containers are absent.
-Evidence: `.local/linux-target-discovery-20261028/`.
+Implement authenticated resource-location handover before using a surviving
+server's unavailable modules. Preserve exact physical/installation authorization,
+committed identity, data and credentials. Add refusal and restart regression
+coverage. Renamed directories demonstrate the native failure but do not establish
+actual AppImage mount/unmount acceptance; that packaged case remains required.
 
-The correction in preparation installs the actual checksum-pinned Rust toolchain
-manager with the unchanged Rust 1.91.1 compiler and components. Do not fake a
-target list, remove the explicit target, or weaken the CLI requirement. Actual
-corrected target discovery and package execution remain required. The upstream
-source is inspected at the exact CLI release tag; no dependency code is patched.
+## D426: emulated x64 initializer cannot match the native executable-link check
+
+Found 2026-10-28 after corrected target discovery builds the x64 debug package.
+Both compiler modes and the 703-file package audits pass. The actual WebView
+scenario then fails in 185.161 seconds because slow-start observation does not
+recognize an owned initializer. Native cleanup verifies both credential scopes,
+process/socket/data paths and system paths absent; retained-session collection,
+unchanged source bindings and independent container removal pass. The release
+package scenario is unexecuted. Preserve
+`.local/linux-packaged-x64-target-matrix-20261028/` without relaxing the scenario.
+
+An actual held-initializer comparison finds that both architectures have the
+expected parent and private process group. ARM64's kernel executable link names
+`initdb`; emulated x64's link names the native translation runtime. The x64 kernel
+memory map nevertheless identifies executable pages from the exact initdb file,
+including device/inode identity. Both child scopes and containers are absent.
+The translation runtime's reported host path is unavailable inside the container;
+that failed follow-up read and its cleanup are also preserved. Evidence:
+`.local/linux-initializer-identity-observation-20261028/`.
+
+Use an explicitly scoped emulation check with kernel-backed executable identity
+and refusal controls before any signal. Do not accept argv alone, remove process
+ownership checks, extend deadlines or claim physical x64 evidence. Reuse the exact
+failed package for diagnosis, then run fresh complete package checks as required.
