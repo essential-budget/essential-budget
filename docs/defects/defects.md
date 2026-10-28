@@ -1,19 +1,5 @@
 # Open defects
 
-## D382: draft collection embeds an oversized source map in its command line
-
-Found 2026-10-28 during review of deferred diagnostic collection. The first draft
-embeds all 670 source hashes in an encoded command, producing 269,498 characters.
-The conservative 30,000-character admission control rejects it before remote
-execution. The original helper and failing size receipt remain under
-`.local/windows-packaged-progress-runtime-20261028/`.
-
-The correction pins the already transferred matrix by its exact SHA-256, then
-reads its source map and checks every remote source file. This retains the complete
-source guard while reducing the command to 3,882 characters. Controls verify the
-argument bound, exact matrix binding and local map-mismatch refusal. The actual
-deferred read and independent review remain required; no runtime pass is claimed.
-
 ## D379: ordinary runtime evidence collection loses SSH authentication
 
 Found 2026-10-27 in the corrected package runtime scope. The isolation payload
@@ -51,6 +37,22 @@ full archived case remains failed and five later cases are unexecuted. Fixture,
 ordinary account/profile, network and cloud cleanup all pass in this replay.
 The next diagnostic records timing, native settlement and sanitized correlation
 metadata without changing the original invocation result or assertion.
+
+The progress-transport replay fails after 98.663 seconds. Native progress returns
+a correlated protocol-valid `initializing` reply in 8.1 milliseconds while four
+data calls remain pending. The shared reader reports `retry_later` after 17
+milliseconds. This excludes native admission refusal and a transport timeout for
+that observation. All fixture/account/network/cloud cleanup passes; the controller
+exits -2 after 30.096 minutes. Five cases remain unexecuted.
+
+A local Chromium replay of the exact archived bundle reproduces an asynchronous
+`EvalError` only when immediate driver injection is combined with the desktop
+content-security policy. Normally loaded and scheduled initialization both pass.
+The fixture now initializes its unchanged bundled probe on an ordinary event turn,
+so validation detects the actual page policy. Five browser controls cover the
+original failure, four held calls, cancellation, invalid stage/correlation,
+unchanged policy enforcement and initialization-failure reporting. Actual Windows
+verification of this correction is still required before resolving D380.
 
 ## D381: packaged fixture cleanup cannot remove a WebView metrics file
 

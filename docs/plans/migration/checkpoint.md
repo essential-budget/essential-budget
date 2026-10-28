@@ -4,6 +4,39 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Probe initialization corrected locally; fresh Windows replay prepared
+
+Continue on `feature/windows-database-resources`. The completed progress-transport
+scope is independently absent and must never be revived. It records a valid native
+`initializing` reply in 8.1 milliseconds while four data requests remain pending,
+followed by the shared reader's `retry_later`. The first case fails after 98.663
+seconds; five remain unexecuted. All fixture/account/network/cloud cleanup passes,
+the controller exits -2 after 30.096 minutes, and source freeze and power assertions
+end. Independent failure review is preserved in
+`.local/windows-packaged-progress-runtime-20261028/`.
+
+Local Chromium evidence reproduces a CSP mismatch caused by immediate probe
+injection. Scheduling probe initialization on a normal event turn corrects it
+without changing product code, policy, validation or assertions. Five focused
+regressions, all 29 browser cases, 22 static/browser tasks and five native tasks
+pass; native fixture controls total 23. D383 preserves an overlapping build-graph
+failure and verified sequential retry. D382 resolves only the bounded diagnostic
+collection command after its actual deferred read and independent cleanup review.
+D380 remains open until corrected actual Windows evidence passes; D379 and D381
+retain their original unresolved causes.
+
+The fresh prepared workflow is `.local/windows-packaged-csp-runtime-20261028/`.
+Its 671-input map is
+`3784a637d60ca69ee4e62d32a74ecc9e4e3f7903aec853701fe5edb30d257177`.
+The five-file fixture/test/inventory delta leaves every compiled input unchanged.
+If its run pointer exists, observe the existing wrapper and sequence; never launch
+a duplicate. Otherwise complete the preparation review and launch its
+`run-awake-session.py`. Preflight requires 23 predecessors absent in 115 complete
+queries. Keep source frozen through independently verified cleanup. Finish all
+six actual cases before committing application composition, then continue 03.3
+before 03.4/03.5. AC remains telemetry; no acceptance row advances.
+Next unused defect ID: D384.
+
 ## Fresh progress-transport replay is preparing Windows
 
 Continue on `feature/windows-database-resources` after documentation commit

@@ -1,5 +1,44 @@
 # Resolved defects
 
+## D382: draft collection embeds an oversized source map in its command line
+
+Found 2026-10-28 during review of deferred diagnostic collection. The first draft
+embeds all 670 source hashes in an encoded command, producing 269,498 characters.
+The conservative 30,000-character admission control rejects it before remote
+execution. The original helper and failing size receipt remain under
+`.local/windows-packaged-progress-runtime-20261028/`.
+
+The correction pins the already transferred matrix by its exact SHA-256, then
+reads its source map and checks every remote source file. This retains the complete
+source guard while reducing the command to 3,882 characters. Controls verify the
+argument bound, exact matrix binding and local map-mismatch refusal. The actual
+deferred read and independent review remain required; no runtime pass is claimed.
+
+Resolved 2026-10-28 for the bounded collection command. The fresh actual scope
+executes deferred read-only collection successfully on its first attempt after
+verified terminal network restoration. Independent review confirms exact source
+and target binding, immutable deferred execution receipt, all 27 archive files
+and complete native/account/network/cloud cleanup. No mutation is replayed. The
+original oversized draft remains rejected and preserved. D379's earlier SSH
+failure cause and D380's failed lifecycle remain unresolved.
+
+## D383: overlapping verification graphs race on generated library declarations
+
+Found 2026-10-28 while native and static/browser graphs run concurrently in the
+same checkout. Both invoke the library build, which removes and recreates its
+`dist` output. The native graph observes missing/partial core declarations and
+fails its platform dependency build. Its original log remains in
+`.local/windows-packaged-progress-runtime-20261028/probe-native-gate.log`.
+
+Resolved for this verification invocation by running the shared-output graphs
+sequentially. The static/browser graph passes all 22 tasks uncached, including
+29 browser cases. After it exits, the native graph passes all five tasks with four
+cached dependencies and 23 fixture controls. No product source or test expectation
+changes. Do not launch independent task graphs concurrently when they write the
+same generated outputs. The initial focused browser command also ran outside its
+owning workspace and could not find the installed binary; the unchanged workspace
+invocation passes all five cases. Both failed attempts remain recorded.
+
 ## D367: optional task diagnostics refuse an actively written Windows stream
 
 Found 2026-10-27 during actual ordinary-session observation. Adding console

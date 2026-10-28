@@ -28,8 +28,12 @@ completed workflow includes observed battery operation without interruption.
 The next ordinary runtime reaches the shared UI but fails its held-startup
 progress assertion and WebView fixture cleanup; D379–D381 preserve these failures
 and a separate SSH collection refusal. All cloud resources are independently
-absent after the 32.489-minute failed scope. Narrow diagnostic controls now pass;
-the full actual matrix remains required. Earlier failed attempts, D369/D370's
+absent after the 32.489-minute failed scope. Two later diagnostic scopes also
+fail progress but pass complete cleanup. The latest native reply is valid in
+8.1 milliseconds; local browser evidence identifies an injected-probe CSP mismatch.
+Its scheduled-initialization correction passes 29 browser cases and 23 fixture
+controls; corrected actual Windows evidence remains required. Earlier failed
+attempts, D369/D370's
 remaining evidence and D375's transport uncertainty are preserved. Follow the
 [checkpoint](checkpoint.md); no phase dependency or product acceptance row advances.
 
