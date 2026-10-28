@@ -87,10 +87,13 @@ and five independent 720-file artifact reviews pass. Native absence, typed
 completion and all five cloud absence checks pass; the controller exits zero in
 60.448 minutes. D378 removes the unnecessary AC-only admission rule, and the
 completed workflow includes observed battery operation without interruption.
-The full ordinary-account runtime matrix remains next. Earlier failed attempts,
-D369/D370's remaining runtime evidence and D375's transport uncertainty are
-preserved. Follow the [checkpoint](checkpoint.md); no phase dependency or product
-acceptance row advances.
+The next ordinary runtime reaches the shared UI but fails its held-startup
+progress assertion and WebView fixture cleanup; D379–D381 preserve these failures
+and a separate SSH collection refusal. All cloud resources are independently
+absent after the 32.489-minute failed scope. Narrow diagnostic controls now pass;
+the full actual matrix remains required. Earlier failed attempts, D369/D370's
+remaining evidence and D375's transport uncertainty are preserved. Follow the
+[checkpoint](checkpoint.md); no phase dependency or product acceptance row advances.
 
 The Windows supervisor and shared worker backend are verified after `d44cdd8`.
 All twelve supervisor/worker methods, fifteen adoption methods, sixty ownership

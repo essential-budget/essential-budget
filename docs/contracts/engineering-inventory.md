@@ -1602,3 +1602,13 @@ pass in a 60.448-minute scope. D378 corrects the private validation power admiss
 observed battery operation does not interrupt the run. Product source and pure
 coverage inputs remain unchanged. Actual ordinary-account lifecycle and refusal
 controls are still required before the application composition is committed.
+
+The corrected runtime reaches the actual shared UI but fails progress and fixture
+cleanup (D380/D381), with a separate collection authentication failure (D379).
+Three bounded diagnostic controls bring the portable cleanup/reservation suite to
+18 passing cases without changing product or pure-function inputs. Five native
+tasks pass uncached; the 23-task static/component/coverage graph passes with three
+cached tasks, 514 unit cases, 17 component cases and both existing per-file
+four-metric coverage gates. The new actual runtime remains pending. D367's shared
+active-stream reader now has successful running-task observations; its original
+failure remains preserved.

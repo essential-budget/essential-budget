@@ -1,8 +1,54 @@
 # Migration session checkpoint
 
-Updated 2026-10-27 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
+
+## Fresh diagnostic runtime is preparing Windows
+
+The wrapper for `.local/windows-packaged-diagnostic-runtime-20261028/` has passed
+all 105 complete predecessor-absence queries and started its fresh host. The
+absolute deletion deadline is independently verified. Observe its existing
+process and run pointer; never launch a duplicate. Eighteen diagnostic controls, five bounded
+read-only collection controls, all five native tasks and all 23 static/component/
+coverage tasks pass. The exact three-file fixture delta leaves compiled package
+inputs unchanged. The frozen 670-input source map is
+`a002f79f64f2b5bf66f9ac0e064e5f6d3cb7a0ec4367910c37cfd771e004e8b6`.
+Keep product/test source unchanged through independently verified cleanup.
+
+The next actual matrix must preserve the first returned progress observation and
+cleanup attributes while keeping all assertions unchanged. If a case fails,
+collect and review the diagnostics, establish its cause and continue the fix in
+a fresh scope. Six successful cases and complete native/account/cloud absence
+remain required before claiming the runtime or committing the application wiring.
+Next unused defect ID: D382. The following section records the completed failure.
+
+## Failed ordinary runtime is cleaned up; diagnostics continue
+
+The failed scope used `e07f88f` on `feature/windows-database-resources`. The corrected
+build and D378 evidence are committed. The runtime scope
+`.local/windows-packaged-correction-runtime-20261027/` is finished and must never
+be revived. Preparation passes 97 native policy tests and reconstructs the three
+verified packages. The first actual debug lifecycle fails after 97.336 seconds
+at startup progress (D380); fixture removal also fails on a WebView metrics file
+(D381). Five later cases are unexecuted. A separate SSH collection authentication
+failure is D379; the next collection recovers the diagnostic archive successfully.
+
+The controller exits -2 after 32.489 minutes. Independent complete queries confirm
+all five cloud resource types absent. The source freeze and owned idle-sleep
+assertion have ended. No successful native-path or ordinary account/profile
+cleanup receipt exists in the recovered archive; cloud removal does not replace
+those assertions. The unchanged 670-input source map is
+`d614cdcce3b4039d7e5b2fd8cadc2922e62dcf766d8f16de63833e9f147771e4`.
+
+Continue by preserving bounded progress results and cleanup file attributes,
+reviewing the source, and using a fresh bounded scope to establish the actual
+causes. Keep assertions, ownership checks and deadlines unchanged. Existing
+compiled packages may be reused only with verified unchanged compiled inputs and
+an explicit reviewed fixture delta. AC remains telemetry, with bounded owned idle
+sleep prevention on either source. Complete all six ordinary cases, then commit
+the application composition and continue 03.3 before 03.4/03.5. Next unused defect
+ID: D382. No product acceptance row advances.
 
 ## Rebuilt Windows packages verified; ordinary runtime is next
 

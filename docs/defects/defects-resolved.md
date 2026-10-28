@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D367: optional task diagnostics refuse an actively written Windows stream
+
+Found 2026-10-27 during actual ordinary-session observation. Adding console
+diagnostics through `ReadAllText` fails because its sharing mode conflicts with
+the running task's open output stream. Observation 5 remains failed with both
+streams and its terminal receipt preserved; this does not establish a workload
+failure. The exact reader is retained under the private runtime directory.
+
+Use an explicitly shared, bounded read for active diagnostics and require a new
+actual observation. Do not erase the failed read or infer a desktop result from
+successful account setup.
+
+Resolved 2026-10-28 for the active-stream observation boundary. The corrected
+reader opens each stream with explicit read/write sharing, bounds both its initial
+size and actual read, and closes the reader and stream independently. Fresh actual
+observations 5 and 6 in the corrected runtime both exit zero while the ordinary
+task is running. Both diagnostic stream fields are present and empty; observation
+6 sees the controller waiting for isolation. This proves compatible active-stream
+reads for those observations, not a successful application lifecycle. Observation
+4's separate timeout remains failed. The original sharing violation and streams
+remain preserved in the preceding runtime scope.
+
 ## D378: validation admission unnecessarily requires AC power
 
 Found 2026-10-27 during review of the interrupted parent-build workflow. The

@@ -1,5 +1,43 @@
 # Open defects
 
+## D379: ordinary runtime evidence collection loses SSH authentication
+
+Found 2026-10-27 in the corrected package runtime scope. The isolation payload
+exits zero after 33.066 seconds, but its subsequent read-only collection exits
+one after SSH reports public-key authentication refusal. A later diagnostic
+collection succeeds and independently verifies the archive. No failed mutation
+is replayed. The exact authentication cause remains unestablished; preserve the
+failed streams and bound any retry to read-only collection with the same target,
+source and workload deadline guards.
+
+## D380: packaged Windows progress assertion fails during occupied startup
+
+Found 2026-10-27 in that scope's first actual debug lifecycle. The application
+passes its expected unreserved-fixture refusal, renders the shared UI and reaches
+the slow-bootstrap check. After holding initialization beyond the ordinary
+request deadlines and checking cancellation/admission, progress differs from
+`initializing`. The case fails after 97.336 seconds. Its fixture does not record
+the returned stage or classified error, so the cause is not established. Preserve
+the assertion, record bounded progress observations, and verify the actual runtime
+before resolving. The other five cases are unexecuted.
+
+## D381: packaged fixture cleanup cannot remove a WebView metrics file
+
+Found 2026-10-27 during cleanup of D380. After exact application cleanup, removal
+of the owned synthetic application directory raises Windows access-denied error
+5 for a file beneath `EBWebView/BrowserMetrics`. The fixture records neither file
+attributes nor the file-owning process. A read-only attribute, retained mapping
+or other cause is not established. Do not broaden process termination or count
+profile/host deletion as successful fixture cleanup.
+
+The failed result records both scenario and cleanup as incomplete. A separate
+collection recovers 24 diagnostic files with verified archive integrity. The
+controller exits with interruption status after 32.489 minutes, and all five
+cloud resource types are independently absent. Native-path and ordinary account/
+profile cleanup have no successful receipt in that archive. Evidence remains in
+`.local/windows-packaged-correction-runtime-20261027/`; the source freeze and
+owned idle-sleep assertion have ended. Never revive the finished host.
+
 ## D375: native validation loses transport during local maintenance sleep
 
 Found 2026-10-27 in the fresh rebuild scope after D374. Preparation passes all
@@ -116,18 +154,6 @@ isolation over its already owned rule or count this failed attempt as passing.
 Use terminating PowerShell errors and an explicit successful script exit. Require
 native controls for unset and stale native-command status, independent inspection
 of the existing admission proof and complete actual matrix/network cleanup.
-
-## D367: optional task diagnostics refuse an actively written Windows stream
-
-Found 2026-10-27 during actual ordinary-session observation. Adding console
-diagnostics through `ReadAllText` fails because its sharing mode conflicts with
-the running task's open output stream. Observation 5 remains failed with both
-streams and its terminal receipt preserved; this does not establish a workload
-failure. The exact reader is retained under the private runtime directory.
-
-Use an explicitly shared, bounded read for active diagnostics and require a new
-actual observation. Do not erase the failed read or infer a desktop result from
-successful account setup.
 
 ## D366: interrupted private runtime observations can overwrite failed evidence
 
