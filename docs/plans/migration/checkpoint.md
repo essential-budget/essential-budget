@@ -4,6 +4,30 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Payload-verification command correction is preparing a fresh replay
+
+Continue on `feature/windows-database-resources` after `b9dc1d0`. The scope
+`.local/windows-packaged-crash-replay-20261028/` is finished and independently
+absent. D395 preserves its 8,750-character payload-verification refusal after all
+nineteen transfers. The exact remote source/workload binding is verified; no
+native diagnostic or ordinary test starts. The controller exits 1 after 5.948
+minutes. All five cloud types are absent, the source freeze ends and owned idle
+assertions are removed. Never revive the finished host.
+
+The fresh draft is `.local/windows-packaged-bounded-replay-20261028/`. It divides
+payload verification into groups of four, with a 6,000-character bound and
+complete file coverage checked at both launch entry points before effects.
+Thirteen local controls pass; actual Windows execution remains pending. Complete
+preparation review before starting its existing bounded workflow. It must verify
+28 predecessor scopes in 140 complete queries and retain the absolute 75-minute
+deletion deadline. Preserve the unchanged 671-input source map and original
+packages, every D392 assertion, the native diagnostics and all six ordinary cases.
+No host or source freeze is active in this draft yet. Next unused ID: D396.
+
+Continue remaining Windows long-path and Linux 03.3 work before 03.4/03.5. The
+Linux preparation document now records credential observation and cancellation
+requirements, without selecting a dependency or claiming implementation.
+
 ## Focused recovery diagnostics and independent controls are prepared
 
 Continue on `feature/windows-database-resources` after `ebe0dbb`. D392 remains

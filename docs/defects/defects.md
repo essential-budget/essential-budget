@@ -1,5 +1,25 @@
 # Open defects
 
+## D395: complete payload verification exceeds the Windows command-line bound
+
+Found 2026-10-28 in the fresh crash-diagnostic replay after 135 complete queries
+verify all 27 predecessor scopes absent. Its exact source map and absolute deletion
+deadline pass, and all nineteen payload transfers complete. The combined hash
+verification command is 8,750 characters and Windows rejects it as too long.
+Transferred contents are not accepted without their hashes. No tool preparation,
+native diagnostic or ordinary runtime test starts.
+
+The controller exits 1 after 5.948 minutes. All five cloud resource types are
+independently absent, source freeze ends and the owned idle assertion is removed.
+Preserve `.local/windows-packaged-crash-replay-20261028/`, including original
+streams and `independent-payload-failure-review.json`; never revive that host.
+
+The fresh draft divides verification into groups of at most four exact files,
+checks every resulting command against a conservative 6,000-character bound before
+external effects, and requires every group receipt before preparation. Thirteen
+local controls cover exact file coverage, maximum names/counts and invalid inputs.
+Actual Windows verification and the complete runtime/cleanup proof remain pending.
+
 ## D392: release packaged worker does not recover on the next bootstrap after its second crash
 
 Found 2026-10-28 in the independently archived ordinary Windows matrix. Debug
