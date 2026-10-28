@@ -4,9 +4,38 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Durable operation publication corrected; fresh preparation continues
+## Archived release crash-recovery failure; native investigation is next
 
-Continue on `feature/windows-database-resources`. The completed scope
+Continue on `feature/windows-database-resources` after `76acd9a`. The scope
+`.local/windows-packaged-operation-runtime-20261028/` is finished and independently
+absent; never revive it. Debug passes its full lifecycle in 180.427 seconds.
+Release passes startup/progress, relaunch, adoption and its first owned database
+crash, then fails its next-bootstrap assertion after the second crash in 93.195
+seconds (D392). Four initializer controls are unexecuted. Keep that assertion
+unchanged and investigate the native retirement/restart path; the cause is not yet
+established. No host or source freeze remains active.
+
+The 42-file terminal archive is retrieved before cleanup; the 44-file final archive
+preserves every terminal case byte. Both fixture cleanups, account/profile/task,
+network and independent cloud cleanup pass. All four operations have verified
+terminal records. The controller exits -2 after 28.625 minutes, and idle assertions
+end. `independent-failure-review.json` verifies the failed matrix without passing it.
+Its 671-input source map remains
+`f59af23b56ec84ca26c717e93b3afe16f26c5372b2fe98c861155c9ca6354eb5`.
+
+D380 resolves the probe progress correction; D390/D391 resolve payload admission
+and operation publication within their verified scopes. D386 remains pending
+actual initializer controls. D387's evidence protection is verified, but its
+original IAP cause remains open; D379/D381/D338 retain historical uncertainty.
+Continue focused native crash reproduction and independent initializer controls
+with verified cleanup. Complete all six cases before committing application
+composition, then remaining Windows long-path and Linux 03.3 work before 03.4/03.5.
+Long-path preparation is `.local/windows-long-path-preparation-20261028/continuation.json`.
+No acceptance row advances; frontend is `0.0.66`. Next unused ID: D393.
+
+## Corrected operation-publication replay is preparing Windows
+
+Continue on `feature/windows-database-resources` after `76acd9a`. The completed scope
 `.local/windows-packaged-terminal-replay-20261028/` is independently absent and must
 never be revived. All 125 predecessor queries, seventeen payload transfers and
 checksums, native analysis and 97 policy cases pass. D391 then fails the first
@@ -21,9 +50,21 @@ receipt. Actual controls must reproduce the original null-argument refusal and
 verify corrected execution, failure, replay refusal and cleanup before tool
 installation. All 72 portable cases pass across identity, payload, snapshot,
 retrieval and deferred reads. The read-only collection command is 4,038 characters
-and still rejects changed source maps. Complete documentation/source binding and
-preparation review, then launch the bounded wrapper. Preflight requires 26 prior
-scopes absent in 130 complete queries. No host is currently active.
+and still rejects changed source maps. Complete source/payload review passes,
+including ten missing/false control rejections. The existing bounded wrapper passes
+all 130 predecessor queries and has started Windows with its independent absolute
+deletion deadline verified. Observe its existing pointer and sequence; never
+launch another host. All 671 source inputs are frozen through independent cleanup.
+The source map is `f59af23b56ec84ca26c717e93b3afe16f26c5372b2fe98c861155c9ca6354eb5`.
+
+The early actual operation controls pass. A guarded read preserves the original
+receipt bytes and verifies null-argument refusal, corrected successful/failed
+children, replay refusal, retained running evidence and exact synthetic cleanup.
+Fresh native analysis and all 97 policy cases pass in 2.29 seconds; three packages
+reconstruct with 2,160 verified hashes. Ordinary setup and its durable operation
+receipt pass. Observation 1 fails with SSH exit 255; reads 2/3 pass. Isolation starts
+and observations 4–6 time out. The six-case matrix is active; no terminal result
+has been observed. Preserve every failed read and do not replay setup or isolation.
 
 Keep the 671 source inputs frozen during the new workflow. Its complete six-case
 matrix, native/account cleanup and independent cloud absence are required before

@@ -1,5 +1,109 @@
 # Resolved defects
 
+## D391: Windows operation receipt replacement rejects the null backup argument
+
+Found 2026-10-28 in the first operation-effect control. The complete seventeen-file
+payload transfer and checksum verification pass. Native analysis and 97 policy
+cases pass, followed by dependency and database-resource preparation. The first
+operation reaches receipt publication, where `File.Replace` rejects its call with
+an illegal-path `ArgumentException`. The third argument is `$null`; a successful
+terminal operation receipt is not published. The control fails and no ordinary
+account or six-case runtime is started.
+
+The controller exits 1 after 18.934 minutes. All five cloud resource types are
+independently absent, all 671 source hashes remain unchanged, and source freeze
+and owned idle assertions end. Synthetic operation-path cleanup has no independent
+successful receipt. Preserve the original streams and
+`independent-operation-failure-review.json` in
+`.local/windows-packaged-terminal-replay-20261028/`; never revive that scope.
+
+The fresh draft replaces the null backup argument with a fresh owned path that
+retains the original running receipt. It must reproduce the original refusal
+without changing either control file, then prove successful and failed child
+results, exclusive replay refusal, retained running evidence and complete cleanup.
+These actual controls now precede tool installation. Portable identity, payload,
+snapshot, retrieval and deferred-read controls pass; the actual Windows correction
+and complete runtime matrix remain required. No uncertain mutation is replayed.
+
+Resolved 2026-10-28 for durable operation publication. The actual Windows control
+reproduces the original null-argument refusal without changing either input file,
+then verifies explicit-backup replacement, retained running evidence, successful
+and failed child results, exclusive replay refusal and exact synthetic cleanup.
+A guarded early read retains the receipt bytes; the final archive is byte-identical.
+All four real setup/isolation/cleanup/collection operations also complete with
+verified terminal records. Full independent native/account/network/cloud cleanup
+passes. D392 keeps the overall runtime failed and four cases remain unexecuted.
+
+## D390: terminal snapshot helper fails the private payload filename policy
+
+Found 2026-10-28 after all 120 predecessor queries pass and the fresh controller
+verifies its absolute deletion deadline. Payloads 1–15 upload, then payload 16,
+`terminal_snapshot.py`, is rejected by the existing filename policy because it
+contains an underscore. No Windows preparation tests or ordinary runtime start.
+The controller exits 1 after 6.424 minutes. All five cloud resource types are
+independently absent; source freeze and owned power assertions end.
+
+The complete failure review remains in
+`.local/windows-packaged-terminal-runtime-20261028/independent-preparation-failure-review.json`.
+Never revive that scope. The fresh workflow uses `terminal-snapshot.py` and loads
+it by its verified exact path. Both launch entry points now validate the complete
+payload set before any external operation. Fifteen controls pass, including 28
+invalid admissions with zero external effects. A first synthetic control fails
+because its temporary root used a noncanonical system alias; that failed draft is
+preserved, and the fixture now uses its canonical owned root. Filename restrictions
+remain unchanged. Actual complete payload transfer and preparation remain required.
+
+Resolved 2026-10-28 after the corrected operation runtime transfers and verifies
+all seventeen payloads, completes native preparation and reconstructs all three
+packages with 2,160 verified hashes. Both entry points reject invalid payloads
+before external operations. Independent failure review verifies complete native,
+account/network and cloud cleanup; the later release lifecycle failure is D392.
+The original filename refusal and failed synthetic control draft remain preserved.
+
+## D380: packaged Windows progress assertion fails during occupied startup
+
+Found 2026-10-27 in that scope's first actual debug lifecycle. The application
+passes its expected unreserved-fixture refusal, renders the shared UI and reaches
+the slow-bootstrap check. After holding initialization beyond the ordinary
+request deadlines and checking cancellation/admission, progress differs from
+`initializing`. The case fails after 97.336 seconds. Its fixture does not record
+the returned stage or classified error, so the cause is not established. Preserve
+the assertion, record bounded progress observations, and verify the actual runtime
+before resolving. The other five cases are unexecuted.
+
+A fresh diagnostic replay fails the same first debug assertion after 79.679
+seconds. Its bounded observation records recognized error `retry_later`; it does
+not distinguish native refusal, response validation or transport timeout. The
+full archived case remains failed and five later cases are unexecuted. Fixture,
+ordinary account/profile, network and cloud cleanup all pass in this replay.
+The next diagnostic records timing, native settlement and sanitized correlation
+metadata without changing the original invocation result or assertion.
+
+The progress-transport replay fails after 98.663 seconds. Native progress returns
+a correlated protocol-valid `initializing` reply in 8.1 milliseconds while four
+data calls remain pending. The shared reader reports `retry_later` after 17
+milliseconds. This excludes native admission refusal and a transport timeout for
+that observation. All fixture/account/network/cloud cleanup passes; the controller
+exits -2 after 30.096 minutes. Five cases remain unexecuted.
+
+A local Chromium replay of the exact archived bundle reproduces an asynchronous
+`EvalError` only when immediate driver injection is combined with the desktop
+content-security policy. Normally loaded and scheduled initialization both pass.
+The fixture now initializes its unchanged bundled probe on an ordinary event turn,
+so validation detects the actual page policy. Five browser controls cover the
+original failure, four held calls, cancellation, invalid stage/correlation,
+unchanged policy enforcement and initialization-failure reporting. Actual Windows
+verification of this correction is still required before resolving D380.
+
+Resolved 2026-10-28 for shared-probe startup progress after the complete failed-runtime
+archive review. Both actual Windows modes now pass the unchanged held-startup,
+cancellation, admission and connection-isolated progress assertions. Their four
+progress stages are `initializing`, `waiting`, `initializing`, then
+`recovery-required`. Debug completes its full lifecycle; release later fails at a
+separate second-crash recovery assertion, preserved as D392. Both fixture cleanups,
+ordinary account/network cleanup and independent cloud absence pass. The original
+failed runs remain failed; full six-case acceptance is not claimed.
+
 ## D389: manual documentation scan misclassifies existing calculation wording
 
 Found 2026-10-28 after the repository hygiene and license checks pass. An additional

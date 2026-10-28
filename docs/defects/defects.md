@@ -1,48 +1,28 @@
 # Open defects
 
-## D391: Windows operation receipt replacement rejects the null backup argument
+## D392: release packaged worker does not recover on the next bootstrap after its second crash
 
-Found 2026-10-28 in the first operation-effect control. The complete seventeen-file
-payload transfer and checksum verification pass. Native analysis and 97 policy
-cases pass, followed by dependency and database-resource preparation. The first
-operation reaches receipt publication, where `File.Replace` rejects its call with
-an illegal-path `ArgumentException`. The third argument is `$null`; a successful
-terminal operation receipt is not published. The control fails and no ordinary
-account or six-case runtime is started.
+Found 2026-10-28 in the independently archived ordinary Windows matrix. Debug
+completes its lifecycle in 180.427 seconds. Release passes held startup, progress,
+relaunch, authenticated server adoption and its first deliberate postmaster crash.
+After the second exactly owned postmaster crash, the first bootstrap correctly
+returns `retry_later`, but the next bootstrap also returns `retry_later` instead of
+the committed identity. The unchanged recovery assertion fails after 93.195 seconds.
+Four initializer controls remain unexecuted. The exact native cause is not established.
 
-The controller exits 1 after 18.934 minutes. All five cloud resource types are
-independently absent, all 671 source hashes remain unchanged, and source freeze
-and owned idle assertions end. Synthetic operation-path cleanup has no independent
-successful receipt. Preserve the original streams and
-`independent-operation-failure-review.json` in
-`.local/windows-packaged-terminal-replay-20261028/`; never revive that scope.
+Both case fixtures verify credential and native-path cleanup. The terminal archive
+contains 42 files and is retrieved before account cleanup; the final archive contains
+44 files with byte-identical terminal case evidence. All account/profile/task,
+network and cloud cleanup passes. The controller exits -2 after 28.625 minutes;
+source freeze and owned idle assertions end. Never revive the finished scope.
 
-The fresh draft replaces the null backup argument with a fresh owned path that
-retains the original running receipt. It must reproduce the original refusal
-without changing either control file, then prove successful and failed child
-results, exclusive replay refusal, retained running evidence and complete cleanup.
-These actual controls now precede tool installation. Portable identity, payload,
-snapshot, retrieval and deferred-read controls pass; the actual Windows correction
-and complete runtime matrix remain required. No uncertain mutation is replayed.
-
-## D390: terminal snapshot helper fails the private payload filename policy
-
-Found 2026-10-28 after all 120 predecessor queries pass and the fresh controller
-verifies its absolute deletion deadline. Payloads 1–15 upload, then payload 16,
-`terminal_snapshot.py`, is rejected by the existing filename policy because it
-contains an underscore. No Windows preparation tests or ordinary runtime start.
-The controller exits 1 after 6.424 minutes. All five cloud resource types are
-independently absent; source freeze and owned power assertions end.
-
-The complete failure review remains in
-`.local/windows-packaged-terminal-runtime-20261028/independent-preparation-failure-review.json`.
-Never revive that scope. The fresh workflow uses `terminal-snapshot.py` and loads
-it by its verified exact path. Both launch entry points now validate the complete
-payload set before any external operation. Fifteen controls pass, including 28
-invalid admissions with zero external effects. A first synthetic control fails
-because its temporary root used a noncanonical system alias; that failed draft is
-preserved, and the fixture now uses its canonical owned root. Filename restrictions
-remain unchanged. Actual complete payload transfer and preparation remain required.
+Evidence is `.local/windows-packaged-operation-runtime-20261028/`, including
+`independent-failure-review.json` and both original archives. Preserve the exact
+failed response sequence and investigate worker retirement/restart with bounded
+native diagnostics and focused crash reproductions. Do not insert arbitrary
+sleeps, add successful retries to this assertion, or relabel the failed case.
+Independent initializer-control work may proceed when prior case cleanup is
+positively verified; the complete six-case gate must still fail if any case fails.
 
 ## D386: initializer controls retain immediate shared-probe injection
 
@@ -86,7 +66,11 @@ operation that never started. Do not automatically replay uncertain cleanup.
 Local preparation now passes twelve terminal-snapshot, 21 archive-retrieval,
 nine deferred-read and fifteen operation-identity controls. Actual Windows
 operation effects and the full archived matrix remain required. The original
-transport cause remains unestablished.
+transport cause remains unestablished. The next operation runtime verifies both
+terminal capture and its 42-file retrieval before cleanup, followed by a 44-file
+final archive and complete account/network/cloud cleanup. Original terminal case
+bytes are unchanged. This verifies the protection against losing case evidence;
+it does not identify the original IAP failure's cause.
 
 ## D379: ordinary runtime evidence collection loses SSH authentication
 
@@ -106,41 +90,6 @@ then requires fresh target/source guards and a successful separate collection
 before completion. Nine effect controls reject active isolation, changed source,
 wrong operation, expired time, failed ownership and malformed zero-exit output.
 The original cause remains unestablished; a passing retry does not erase it.
-
-## D380: packaged Windows progress assertion fails during occupied startup
-
-Found 2026-10-27 in that scope's first actual debug lifecycle. The application
-passes its expected unreserved-fixture refusal, renders the shared UI and reaches
-the slow-bootstrap check. After holding initialization beyond the ordinary
-request deadlines and checking cancellation/admission, progress differs from
-`initializing`. The case fails after 97.336 seconds. Its fixture does not record
-the returned stage or classified error, so the cause is not established. Preserve
-the assertion, record bounded progress observations, and verify the actual runtime
-before resolving. The other five cases are unexecuted.
-
-A fresh diagnostic replay fails the same first debug assertion after 79.679
-seconds. Its bounded observation records recognized error `retry_later`; it does
-not distinguish native refusal, response validation or transport timeout. The
-full archived case remains failed and five later cases are unexecuted. Fixture,
-ordinary account/profile, network and cloud cleanup all pass in this replay.
-The next diagnostic records timing, native settlement and sanitized correlation
-metadata without changing the original invocation result or assertion.
-
-The progress-transport replay fails after 98.663 seconds. Native progress returns
-a correlated protocol-valid `initializing` reply in 8.1 milliseconds while four
-data calls remain pending. The shared reader reports `retry_later` after 17
-milliseconds. This excludes native admission refusal and a transport timeout for
-that observation. All fixture/account/network/cloud cleanup passes; the controller
-exits -2 after 30.096 minutes. Five cases remain unexecuted.
-
-A local Chromium replay of the exact archived bundle reproduces an asynchronous
-`EvalError` only when immediate driver injection is combined with the desktop
-content-security policy. Normally loaded and scheduled initialization both pass.
-The fixture now initializes its unchanged bundled probe on an ordinary event turn,
-so validation detects the actual page policy. Five browser controls cover the
-original failure, four held calls, cancellation, invalid stage/correlation,
-unchanged policy enforcement and initialization-failure reporting. Actual Windows
-verification of this correction is still required before resolving D380.
 
 ## D381: packaged fixture cleanup cannot remove a WebView metrics file
 
