@@ -4,6 +4,32 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Linux credential prerequisite committed; application integration continues
+
+Continue on `feature/windows-database-resources` after `70bd6af`. The independent
+Linux checkout, `.local/linux-credential-worktree/`, has verified local commit
+`375d999` on `feature/linux-database-credentials`. Keep its source isolated while
+the unchanged 671-input Windows draft awaits renewed cloud authentication.
+No cloud host or source freeze is active. Battery operation is permitted.
+
+The Linux credential prerequisite passes native ARM64/x64 tests at glibc 2.34,
+including actual worker shutdown of a stalled credential call. Two final runs
+per architecture each pass twelve methods and five fault modes, preserve prior
+evidence and independently verify twelve credential scopes absent. All containers
+are independently absent. The local native/static graphs pass five/twenty tasks
+uncached, fourteen foundation controls pass, and 22 pure native files retain
+100% across all four LLVM metrics with 98 policy tests. See the
+[credential evidence](evidence/03.3-linux-credentials.md). D407/D409–D413 preserve
+the original failed evidence and scoped corrections.
+
+Continue Linux application composition and actual packaged lifecycle proof from
+`375d999`. The minimum GUI issue D216, Windows release crash/long paths, and all
+03.3 dependencies remain before 03.4/03.5. Do not integrate the separate Linux
+source into a Windows artifact receipt without a fresh reviewed source binding.
+The latest cloud token check still reports reauthentication required; the pending
+login request remains necessary only for Windows hosted validation.
+Next unused defect ID: D414.
+
 ## Linux credential implementation proceeds in an isolated local checkout
 
 Continue on `feature/windows-database-resources` after `04e2544`. Cloud login

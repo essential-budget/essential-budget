@@ -899,17 +899,3 @@ D039 follow-up: the noninteractive exit failure was isolated with bare-window co
 ## D054: project restore did not reach healthy state within the probe deadline
 
 Found 2026-10-15 during hosted attempt 7. Earlier disposable restore runs passed, but this attempt exhausted all 60 healthy-state polls. The original health logger records HTTP status only, so the intermediate project states are unknown. Later runs must preserve recognized lifecycle states and bounded elapsed observations. This failed attempt is not replaced by earlier successes. Attempts 8, 10, and 11 subsequently reached healthy within the unchanged bound; attempt 10 recorded COMING_UP and RESTORING before ACTIVE_HEALTHY after 39 polls (211.942 seconds). Attempt 11 restored after 38 polls (197.157 seconds) and passed the complete scenario. Retain the failed attempt and evaluate production retry/recovery behavior in phase 07; the original intermediate states cannot be reconstructed.
-
-## D407: Linux credential draft calls a Windows-only storage constructor
-
-Found 2026-10-28 during the first actual ARM64 Linux warning-denying compilation
-of the credential adapter draft. The coordination lease calls `acquire_nested`,
-which exists only in the Windows storage implementation. Compilation fails with
-`E0599`; no Rust credential scenario runs. The earlier macOS check cannot compile
-Linux-only modules and does not establish this boundary. Preserve the complete
-source receipt and failed output in `.local/linux-secret-rust-check-20261028/`;
-its owned compiler container is independently absent.
-
-Use the existing Unix `acquire` contract with its already-owned OS parent rather
-than adding an unnecessary constructor or weakening ancestor/owner checks. Rerun
-actual Linux analysis and credential scenarios before resolving this finding.
