@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D388: preparation review reads the wrong terminal-control result field
+
+Found 2026-10-28 before a fresh Windows host is admitted. The first preparation
+review assumes every control receipt uses `passed`; terminal-snapshot controls use
+`controlPassed`. The review fails with `KeyError`, creates no passing receipt and
+launches no host. The failed review is preserved as
+`.local/windows-packaged-terminal-runtime-20261028/preparation-first-review-failure.json`.
+
+Resolved 2026-10-28 in the private preparation reviewer. Each receipt family now
+requires its exact field and expected case count. Eight negative controls reject
+a missing or false result across all four families. The corrected complete
+source/payload/gate review passes. This changes no runtime assertion and supplies
+no actual Windows result.
+
 ## D384: retained macOS release package times out before driver readiness
 
 Found 2026-10-28 during a focused regression of the corrected shared probe fixture.

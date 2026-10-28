@@ -4,6 +4,27 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Fresh terminal-evidence replay is in preflight
+
+Continue on `feature/windows-database-resources` after `33fe32d`. The workflow
+`.local/windows-packaged-terminal-runtime-20261028/` has completed local preparation
+review and its bounded wrapper is checking 24 predecessor scopes in 120 complete
+queries. Observe its existing wrapper; do not launch another. If the run pointer
+exists, its host is active and all 671 source inputs must remain frozen through
+independent cleanup. The source map is
+`f59af23b56ec84ca26c717e93b3afe16f26c5372b2fe98c861155c9ca6354eb5`.
+Seventeen payloads include three unchanged verified package archives. The seven-file
+fixture/test/inventory delta leaves compiled inputs unchanged.
+
+The terminal snapshot precedes account cleanup and requires exact archived bytes.
+Durable operation records distinguish attempted execution from transport results;
+uncertain cleanup is never replayed. All six actual cases, operation effect
+controls, complete native/account cleanup and independent cloud absence remain
+mandatory. D388 preserves the rejected first preparation review and eight passing
+missing/failed-control rejection cases. D386/D387 remain open pending actual
+results and retain their original uncertainty. AC remains telemetry; no product
+acceptance row advances. Next unused ID: D389.
+
 ## Windows partial runtime is absent; initializer and evidence corrections continue
 
 Continue on `feature/windows-database-resources` after `84bbc94`. The scope
