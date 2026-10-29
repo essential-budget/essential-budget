@@ -122,6 +122,12 @@ remaining Windows cases and all 03.3 dependencies remain before 03.4/03.5.
 No product row advances. D421 retains a separate Windows collection-bound
 preparation finding with local controls and pending actual Windows evidence.
 
+The [Linux credential prerequisite](evidence/03.3-linux-credentials.md) now has
+actual ARM64/x64 Secret Service and worker-cancellation evidence at glibc 2.34.
+Both final twelve-method runs per architecture pass with independent credential
+and container absence. Application composition, packaged lifecycle and D216
+remain pending; 03.4/03.5 and all product acceptance rows retain their dependencies.
+
 The [packaged Windows continuation](evidence/03.3-windows-packaged-lifecycle.md)
 now verifies all five rebuilt MSI variants after storage commit `4cb78d5`.
 All twenty native location methods, five owner controls, both full initializations

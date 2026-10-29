@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D454: documentation synchronization replaces branch-specific historical context
+
+Found 2026-10-29 during post-commit review of the Windows failure documentation.
+Copying whole documents between isolated branches also replaces historical Linux
+checkpoint wording and a few branch-specific evidence paragraphs. Original
+content remains in local history; implementation files and test artifacts do not
+change. The affected documentation commit is `e4f121b`.
+
+Reconcile the new Windows documentation as a three-way change against each
+branch's prior version. The correction restores the Linux historical context
+while retaining every new failure and resolution. No history is rewritten.
+Future synchronization must transfer the intended change rather than whole
+files whose historical content differs.
+
 ## D453: independent failure review selects a receipt file as the output directory
 
 Found 2026-10-29 while reviewing D452. A broad `ordinary-packaged-*` glob selects
@@ -5716,8 +5730,8 @@ underlying OS error is not established. Preserve both original outcomes and
 
 Resolved within this preparation scope by using a fresh short-lived native
 temporary directory, validating both published key fingerprints, and verifying
-the WebKitGTK 2.54.2 detached signature and published SHA-256. The verification requests bounded helper shutdown and independently confirms
-the temporary keyring is removed. No source execution, application
+the WebKitGTK 2.54.2 detached signature and published SHA-256. The owned helper
+and temporary keyring are removed independently. No source execution, application
 change, minimum-runtime acceptance or explanation of the missing original stderr
 is inferred.
 
@@ -5986,12 +6000,6 @@ relocation, foreign-identity refusal and damaged-resource refusal. Independent
 cleanup and unchanged production-source review pass. Subsequent API-version,
 x64 and actual package verification continue; the finding remains open until
 the correction's required evidence and review are complete.
-
-Verified local commit `ad0c541` retains the reviewed handover. Both native
-architectures, the later API controls, all twenty macOS regressions and both
-ARM64 packaged modes pass with independent cleanup. Fresh x64 packaging and
-further AppImage lifecycle evidence are interrupted by D434 filesystem I/O;
-those failed scopes and incomplete cleanup remain explicit.
 
 Resolved 2026-10-29 for authenticated resource-location handover at verified
 commit `ad0c541`. Both native architectures, API-version controls, all twenty
