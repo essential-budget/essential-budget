@@ -80,26 +80,24 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
-Independent review verifies all six original Windows packaged cases, five actual
-file-user controls and complete native/credential/account/profile/task cleanup.
-D381/D386/D463 resolve within those correction scopes. The workflow still fails
-at post-cleanup read-only collection (D467); a later verified archive recovers all
-proof, but typed completion was not published. Cloud absence and ended freeze
-verify. D392's native cause remains unknown. The separate traced-MSI/corrected
-collection workflow has started after the explicitly approved removal of fourteen
-unused images restored about 20.7 GiB of available space. All containers, volumes
-and unapproved images are preserved. The first diagnostic scope fails before
-compilation because its source map was not transferred (D472); complete cleanup
-verifies. A fresh twenty-payload scope with seventeen new transfer controls is
-active. Actual diagnostic/workflow proof remains pending. See the
-[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#complete-case-and-account-proof-with-failed-transport-closure-2026-10-29).
+The completed three-case traced Windows diagnostic verifies all original release
+assertions, complete native/account cleanup, both archives, typed completion and
+independent absence of all five cloud resource types. D467 and D472 resolve within
+their corrected workflow/preparation scopes. All 671 inputs match and the source
+freeze and temporary idle assertion end. The earlier six-case proof and all failed
+workflows remain preserved. D392 does not reproduce; D487 records a separate
+readiness-transition timing candidate requiring a controlled diagnostic. No
+production correction or complete 03.3 acceptance is claimed. See the
+[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#completed-traced-diagnostic-workflow-2026-10-29).
 
-The shared production-builder macOS regression now verifies the debug app,
-all 704 package files, 699 database files and 676 unchanged inputs. The resumed
-x64 GTK build retains both LTO failures (D469). The recovered minimum-environment
-GTK library passes export/dependency/resource/privacy and actual glibc 2.34
-loading checks; D470/D471 resolve within their review scope. Remaining x64
-production and complete minimum-GUI evidence are pending.
+The shared production-builder macOS regression passes. The recovered x64 GTK
+library passes its complete component review despite the preserved vendor-build
+timeout. The x64 production debug Debian artifact passes; AppImage tooling fails
+(D488) and is under isolated investigation. Eleven minimum-runtime components and
+35 ELF loading checks pass on glibc 2.34. WebKit configuration retains its missing
+Perl/Expat failures and continues with those prerequisites supplied. Complete
+minimum GUI D216, remaining production packages and all phase dependencies remain
+required. No product acceptance advances.
 
 The verified Linux resource handover passes both native architectures,
 all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,

@@ -4,6 +4,66 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Windows cases and Linux dependency closure verified (2026-10-29)
+
+The current Windows diagnostic passes all three original release lifecycle cases
+in 142.850, 115.712 and 113.820 seconds. Full native, credential and ordinary-account
+cleanup verifies; isolation and cleanup each execute once and their exact deferred
+operation receipts verify. Terminal/final archives and semantic review pass.
+Typed completion, controller exit zero, independent absence of all five cloud
+resource types, all 671 unchanged inputs, ended freeze and released idle assertion
+now verify. The workflow is complete; never revive it. D467 resolves. Thirty-six
+prior scopes require 180 complete queries before another host. The original D392 failure does
+not reproduce: trace logs show only the expected dead-process refusals, with no
+startup-state diagnostic. Do not claim a production correction or six-case gate.
+
+The additional read-only nested-log collector passes on the current Windows host
+with fourteen files and all hashes verified, after preserving its first transport
+failure. Seven local controls pass. D478 still requires primary failure-path
+integration before another fresh workflow uses it.
+
+Minimum-runtime Vala, libmanette and default bindings now build/install. Correct
+metadata queries and complete ELF/Python-extension runtime checks pass on glibc
+2.34. The later bundled unifdef compilation fails under an incorrect strict-C99
+command (D485); the complete failed archive and container absence verify. Fresh
+`.local/linux-minimum-webkit-prerequisites-arm64-20261029/` recovers eleven
+components, corrects the helper command to upstream GNU C99 behavior, tests it,
+and passes all three helper controls. WebKit configuration then fails on two
+missing Perl modules (D486); evidence and cleanup verify. Fresh
+`.local/linux-minimum-webkit-perl-arm64-20261029/` supplies both exact prerequisites
+and passes the exact Perl checks, then configuration refuses missing Expat for
+default SVG support (D489). Evidence and cleanup verify. Fresh
+`.local/linux-minimum-webkit-expat-build-arm64-20261029/` supplies Expat. Full default
+configuration passes. Its temporary idle assertion follows the exact controller
+PID, with no AC-only admission or persistent power change. The build fails at step 2,441
+on missing Perl bigint (D491); its full archive, container absence and released
+assertion verify. Fresh `.local/linux-minimum-webkit-perl-core-build-arm64-20261029/`
+recovers 49,755 source/build/prefix entries after eleven ownership-bound recovery
+controls and supplies complete core Perl modules. This continuation is active. All earlier
+failures remain preserved.
+D473/D474/D476/D477/D481/D483/D484 resolve only within their verified correction
+scopes. No complete minimum-GUI pass is claimed.
+
+The x64 production debug Debian artifact passes its complete review; AppImage
+bundling fails when linuxdeploy cannot launch (D488). The failed aggregate, both
+archives, all 676 unchanged inputs and container absence verify. Tool launch is
+reproduced as an execution-format refusal in the owned-tools scope. A separate
+three-padding-byte diagnostic confirms the host binary-format mismatch while
+all pinned originals stay unchanged. D490 resolves its diagnostic ownership
+setup. `.local/linux-x64-system-image-20261029/` has verified the dated Ubuntu
+image signature, checksum and standalone qcow2 format for an isolated full x64
+guest; no guest has booted. Use unchanged original
+tools for actual production proof. Do not modify host-wide binary-format rules
+or treat patched diagnostic copies as production evidence.
+D482's documentation sequencing defect resolves after complete independent
+checks and exact content-bound local commits. Both implementation drafts remain
+unchanged; all 03.3 dependencies and recovery-required financial entry remain in
+force. D487 records the startup-readiness timing candidate for a controlled diagnostic;
+its cause is not established for D392. D492 preserves the failed documentation source-map selection and resolves after
+the original map digest and all 671/676 source inputs independently verify.
+No commit follows the failed check; subsequent commits bind exact reviewed hashes.
+Next unused defect ID: D493.
+
 ## Compiled x64 library verified; dependency continuation active (2026-10-29)
 
 The serial x64 GTK aggregate times out while building auxiliary vendor programs
@@ -35,8 +95,13 @@ setuptools and verifies imports, then reproduces the failure. The generated
 scanner uses `env python3`, so the Meson environment shadows its configured Python
 ABI. Fresh `.local/linux-minimum-introspection-path-arm64-20261029/` exposes only
 Meson on the build PATH and verifies the scanner interpreter/modules explicitly.
-All failed archives and cleanup receipts remain preserved. Minimum GUI proof
-remains pending.
+That interpreter correction passes through introspection build/install.
+Libmanette then fails when the older Vala generator rejects the new GIR metadata
+(D483). Fresh `.local/linux-minimum-vala-webkit-arm64-20261029/` recovers nine
+installed components and adds verified Vala 0.56.19 before the complete remaining
+checks. D484 preserves a static Python-extension runtime-review candidate and
+requires loading through the configured interpreter. All failed archives and
+cleanup receipts remain preserved. Minimum GUI proof remains pending.
 
 The current Windows scope remains active with unchanged bounds and 671 inputs.
 Corrected source transfer and traced MSI preparation pass; independent local
@@ -47,7 +112,7 @@ observer preserves nested build logs because the generic pre-readiness failure
 collector omits them (D478). Follow the existing scope to its terminal outcome,
 cleanup, complete cloud absence and ended freeze. Do not extend its bounds or
 relabel partial log snapshots as a complete final archive. Next unused defect ID:
-D483. D482 preserves the failed documentation-check sequencing and requires
+D485. D482 preserves the failed documentation-check sequencing and requires
 independent successful verification before further commits. Preserve both implementation drafts and all phase dependencies.
 
 ## Approved capacity recovery; validation resumed (2026-10-29)
