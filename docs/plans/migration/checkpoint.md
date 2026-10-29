@@ -4,6 +4,46 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## ARM64 release verified; Windows native diagnostics active (2026-10-29)
+
+ARM64 production debug/release DEB and AppImage checks now pass. The release
+scope `.local/linux-production-release-arm-memory-admitted-20261029/` verifies
+all 676 source inputs, both artifacts, complete archive readback and independent
+container absence. Its actual mounted release proof passes in
+`.local/linux-production-release-mounted-mode-arm-20261029/`, including all 1,262
+entries, 699 database resources, corrected GTK icons and complete mount/runtime/
+container absence. D451 preserves and resolves the first fixture extraction-mode
+failure. Actual corrected-GTK GUI handover remains separately verified by the
+previous debug scope; no minimum-runtime result is inferred.
+
+The Windows scope `.local/windows-native-publication-replay-20261029/` remains
+active. Administrative and ordinary-account held-reader publication controls pass;
+the ordinary task reaches waiting-for-isolation and the guarded offline operation
+executes. Native diagnostics and subsequent collection/cleanup are being observed.
+Initial read-only transport failures remain preserved; never infer a result from
+them or replay the isolation effect. Follow the existing controller through both
+native modes, terminal/final archive review and independent cloud absence before
+ending its source freeze. Its 75-minute absolute deletion remains unchanged.
+
+Local free capacity is about 11.6 GiB before small mount-working-copy overhead,
+below the unchanged 12 GiB admission threshold for another heavy build. The
+next prepared local scopes are
+`.local/linux-macos-builder-regression-20261029/` and
+`.local/linux-gtk-privacy-build-x64-owned-20261029/`. Neither is started. They
+retain the 8 GiB execution floor, complete evidence collection and owned cleanup.
+The developer has been asked to free about 20–30 GB or attach a drive with at
+least 30 GB available while independent Windows work continues. No external disk
+is currently observed. Do not lower capacity bounds or remove unrelated Docker
+images, containers or volumes. Two inactive baseline binaries are additionally
+readback-compressed with a restoration map; the debug production working-image
+copy is removed only after verifying the complete canonical archive.
+
+x64 production, macOS builder regression, minimum GUI D216 and Windows findings
+still precede 03.4/03.5. Financial entry remains recovery-required until phase 05.
+Latest committed documentation is root `4823ea5` / Linux `5c1fe12`. The separate
+nineteen-file Windows draft and Linux packaging implementation remain uncommitted.
+Next unused defect ID: D452.
+
 ## Fresh Windows publication and clean-GTK GUI scopes (2026-10-29)
 
 The Windows scope `.local/windows-native-publication-replay-20261029/` is active.

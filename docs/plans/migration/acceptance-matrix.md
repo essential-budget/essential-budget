@@ -87,11 +87,12 @@ all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,
 and actual ARM64 AppImage ordinary/forced-detach handover. D425 and D433 are
 resolved for those scopes. D434 recovery and fresh capacity-bound execution pass;
 original failed workloads and unavailable native cleanup remain preserved.
-Production debug DEB and AppImage verification now pass. The final AppImage
+ARM64 production debug/release DEB and AppImage verification now pass. The final AppImage
 also passes an actual FUSE mount review of all 1,262 entries and 699 database
 files, plus the corrected GTK component. Four actual GUI launches with that
-component and ordinary/forced-detach handover also pass. Release/x64 evidence
-remains required under D439/D429. D437/D438 resolve checksum-runtime and extraction-mode
+component and ordinary/forced-detach handover also pass. The release artifact
+also passes actual mounted verification. x64 evidence remains required under
+D439/D429. D437/D438 resolve checksum-runtime and extraction-mode
 compatibility with actual evidence. The same GTK distribution source compiles
 with only six non-rendering metadata attributes removed; all six icon renders
 are byte-identical. D429/D430, minimum GUI D216 and remaining Windows evidence

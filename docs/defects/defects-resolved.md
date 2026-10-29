@@ -6325,3 +6325,19 @@ map the corrected bundled GTK library. Ordinary and forced-detach handovers,
 offline relaunch, native/session cleanup and independent container absence pass.
 All 676 source inputs remain unchanged. Release/x64 and minimum-runtime
 obligations remain separate.
+
+## D451: local release mount extraction omits the archive executable mode
+
+Found 2026-10-29 in
+`.local/linux-production-release-mounted-arm-20261029/`. The canonical release
+AppImage has mode 0755, but the local fixture writes its verified bytes without
+copying that mode. The resulting 0644 working copy is refused before starting a
+mount. The original exception and receipt remain; evidence collection and
+independent container absence pass. The production package remains verified.
+
+Resolved by extracting the exact artifact into a fresh scope and preserving its
+verified archive mode as well as its bytes. All 1,262 mounted inventory entries,
+699 database resources, the GTK version and six embedded icons pass. Runtime,
+mount and container absence verify. Evidence is in
+`.local/linux-production-release-mounted-mode-arm-20261029/`. This is actual
+mounted release proof, separate from application GUI and minimum-runtime proof.
