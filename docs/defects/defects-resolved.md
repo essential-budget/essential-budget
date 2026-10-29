@@ -1,5 +1,62 @@
 # Resolved defects
 
+## D472: traced Windows package preparation omits its required source-map transfer
+
+Found 2026-10-29 in `.local/windows-packaged-startup-trace-20261029/`.
+All 170 predecessor queries, automatic deletion, nineteen payload checks,
+97 native tests and 2,160 retained package hashes verify. The diagnostic helper
+then raises `FileNotFoundError` for its required source-input map because that
+file was omitted from the transfer manifest. No traced MSI or ordinary lifecycle
+runs. The workflow fails before readiness. Build output is retained; all five
+cloud resource types are independently absent, all 671 source inputs match,
+the source freeze ends and the owned idle assertion is absent.
+
+The fresh scope adds that exact map as the twentieth payload. Both cloud entry
+points require its presence, unique name, location, digest and exact agreement
+with the transferred repository map before effects. Seventeen controls pass,
+including rejection of the actual failed manifest; thirteen bounded transfer
+controls also pass. Actual corrected Windows preparation and runtime proof remain
+pending. Preserve the original failed workflow and D392/D467 requirements.
+
+Resolved 2026-10-29 by actual twenty-payload transfer and traced MSI preparation
+in `.local/windows-packaged-trace-inputs-20261029/`. Independent local review
+verifies the full traced archive and all four exact diagnostic source changes.
+No runtime correction or complete workflow pass follows from this preparation.
+
+## D475: dependency recovery collides with a newly root-owned package inventory
+
+Found 2026-10-29 in
+`.local/linux-minimum-webkit-configure-arm64-20261029/`. The new runtime installs
+its complete package set and Vala prerequisite. Recovery then refuses to overwrite
+the runtime package-inventory file: setup created that file as root, while the
+ordinary recovery account must restore the prior inventory at the same name.
+No libmanette or WebKit continuation executes. Collected evidence verifies and
+the owned container is absent.
+
+The fresh scope gives the new inventory a distinct name, preserving both runtime
+inventories and ordinary-account extraction. It retains the same recovery digest,
+compiled libraries, source archives and complete checks. Actual corrected recovery
+and the dependency/WebKit continuation remain required; preserve this failed scope.
+
+Resolved 2026-10-29 by actual ordinary-account recovery in the subsequent
+owned-recovery, HIDAPI and introspection scopes. Distinct inventories preserve
+both original and current package evidence; later dependency failures remain
+separately open.
+
+## D480: independent x64 review assumes the other GTK version's resource count
+
+Found 2026-10-29 after the successful compiled-library review in
+`.local/linux-gtk-compiled-review-x64-20261029/`. A second archive review uses an
+unsupported threshold of more than 500 embedded resources; GTK 3.24.33 actually
+contains 423. The original version-specific ABI, dependency, six-icon rendering,
+privacy and library-load review already passes. The failed extra assertion is
+preserved separately. Corrected independent review verifies every archive entry,
+all original results and the exact stripped library digest, without changing any
+required component check. No complete GUI or production-package pass is inferred.
+
+Resolved 2026-10-29 within the independent archive-review scope. The original
+required library review remains unchanged and all retained bytes verify.
+
 ## D470: minimum GTK reviewer also selects a generated symbols manifest
 
 Found 2026-10-29 in
