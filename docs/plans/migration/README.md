@@ -347,15 +347,16 @@ visual and functional checks pass; full feature ports and packaged visual
 acceptance remain pending. Apply the [UI preservation standard](../../architecture/STANDARDS.md#required-shared-utilities-and-product-conventions)
 before further product UI work.
 
-The controlled Windows timing diagnostic now reproduces D487 in all three
-original release cases. The failed matrix, complete archives and all cleanup
-remain verified and preserved; no failure is relabeled. D478 resolves after the
-primary nested collector executes successfully. The four-file retry correction
-passes local native tests, four-metric pure coverage and both Windows compiler
-targets; fresh controlled packaged replay is in preflight. All 03.3 requirements
-and the complete corrected package gate remain required before 03.4/03.5.
-See the [current checkpoint](checkpoint.md) and
-[controlled evidence](evidence/03.3-windows-packaged-lifecycle.md#controlled-transition-reproduced-and-correction-prepared-2026-10-29).
+The controlled Windows retry correction passes all three original release
+lifecycles, with two real starting-to-ready transitions observed in each case.
+Complete terminal/final archives, native/account cleanup, typed completion,
+independent cloud absence, all 671 inputs and released idle assertions verify.
+The preceding three-case failure remains preserved. D499 records a further
+predecessor-PID review candidate before the draft correction can be finalized;
+D500 preserves and resolves the independent review's strict banner mismatch.
+The complete corrected package gate and all 03.3 requirements remain required
+before 03.4/03.5. See the [current checkpoint](checkpoint.md) and
+[corrected controlled evidence](evidence/03.3-windows-packaged-lifecycle.md#corrected-controlled-replay-completed-2026-10-29).
 
 ## Confirmed planning decisions
 

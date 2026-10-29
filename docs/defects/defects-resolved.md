@@ -1,5 +1,46 @@
 # Resolved defects
 
+## D500: independent Windows review rejects the command runner's exact banner
+
+Found 2026-10-29 after the corrected Windows workflow and all cleanup finish
+successfully. The extra independent review assumes the cloud-absence guard's
+stderr is empty. Each of the five guards instead contains only the same command
+runner banner; all query and guard exit codes are zero, query diagnostics are
+empty and all guarded results report absence. The first review script and failed
+receipt remain in `.local/windows-startup-corrected-replay-20261029/`.
+
+Resolved after a separate review accepts only that exact banner while continuing
+to reject any other guard stderr, query diagnostics or unsuccessful exit. All
+five guards, both complete archives, every terminal byte, all three controlled
+lifecycles, native/account/cloud cleanup, all 671 inputs and released idle
+assertion independently verify. Neither the original review failure nor the
+preceding failed native workflow is relabeled as passing.
+
+## D498: ARM toolchain preparation assumes the x64 installation layout
+
+Found 2026-10-29 in `.local/linux-minimum-gui-preparation-20261029/`.
+The private toolchain-copy preflight assumes the retained ARM image uses the
+x64 image's versioned toolchain layout. Its exact path assertion fails before
+copying an archive or executing the application. The original controller,
+empty output streams, failed receipt and verified container absence remain
+preserved under `toolbox/`.
+
+Resolved after a separate read-only inspection identifies the verified standalone
+Rust 1.91.1 installation. The fresh preparation checks the observed layout and
+copies only its Rust components and Bun 1.3.13. All seventy-six archive entries,
+metadata and hashes verify independently; the failed, discovery and successful
+containers are absent. No application source changes or GUI acceptance follow
+from this toolchain preparation.
+
+The subsequent reader copy also assumes an unavailable prefix and fails before
+application execution. Its first receipt incorrectly retains `running`, and its
+stderr was not retained; the supplemental failure review records both limitations
+without replacing the original receipt. Fresh read-only discovery verifies the
+actual reader location and container absence. That older reader is preserved as
+inspection evidence only. The minimum-GUI preparation instead fetches the existing
+pinned 0.19.2 release and verifies its original archive checksum; actual minimum
+runtime execution is still required. No production tool pin changes.
+
 ## D497: two upstream evidence URLs lack their required exact hygiene reviews
 
 Found 2026-10-29 when the current source gate rejects two previously documented
