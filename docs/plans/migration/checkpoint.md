@@ -4,6 +4,37 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Packaged file-user workflow active; minimum inputs extended (2026-10-29)
+
+Fresh `.local/windows-packaged-file-user-wait-20261029/` is active. All 160
+complete queries confirm thirty-two earlier scopes absent. Automatic 75-minute
+deletion verifies. The freeze binds 671 source inputs at base `b1a2498`, map
+`2ef651dee33c2a0dce59c84771fe7434658f4c3d96e75363c454ff9c372f953e`.
+All nineteen payloads verify, administrative publication controls pass, 97 native
+build tests pass and all 2,160 compiled package artifact hashes rehydrate exactly.
+Ordinary interactive setup is running. Follow the actual file-user controls and
+all six packaged cases through terminal/final archive review, positive native/account
+cleanup, complete cloud absence and ended source freeze. Never replay isolation,
+revive a finished scope or extend its bounds. D381/D392 remain open.
+
+The forty-one portable cleanup methods, current source checks, 240 workflow
+controls, six encoding controls and thirty missing/failed-control refusals pass.
+Both previously verified native diagnostic modes remain valid with all 669 inputs
+outside the two changed packaged fixture files unchanged. No native diagnostic
+rerun or production correction is claimed.
+
+Minimum Linux preparation now has ten verified source roots, 2,909 Git source
+files and 81 available package names. Libbacktrace and the exact libyuv revision
+pinned by libavif verify; the latter preserves the default conversion-library
+requirement. The GTK distribution source signature, blob digest and source-package
+flag verify after the preserved D461/D462 failures. All six original/corrected
+icon pairs match earlier actual rendering proof. The input index is
+`.local/linux-minimum-runtime-dependency-closure-20261029/minimum-runtime-input-index-with-gtk.json`.
+No minimum-runtime source is compiled. D458's expired-key candidate stays excluded.
+Heavy Linux/macOS work remains below the unchanged storage admission threshold;
+the earlier storage questions remain pending. No acceptance or phase dependency
+advances. Next unused defect ID: D463.
+
 ## WebView file-user wait prepared; actual Windows validation next (2026-10-29)
 
 The D381 fixture correction observes users of owned WebView metrics files and
