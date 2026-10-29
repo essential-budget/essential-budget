@@ -31,7 +31,11 @@ package names in D473 are corrected in this fresh scope. Default features remain
 enabled. That introspection scope fails on a missing Python distutils module
 after configuration and native scanner compilation (D481); evidence and cleanup
 verify. Fresh `.local/linux-minimum-introspection-python-arm64-20261029/` adds
-setuptools and verifies imports before the same continuation. Minimum GUI proof
+setuptools and verifies imports, then reproduces the failure. The generated
+scanner uses `env python3`, so the Meson environment shadows its configured Python
+ABI. Fresh `.local/linux-minimum-introspection-path-arm64-20261029/` exposes only
+Meson on the build PATH and verifies the scanner interpreter/modules explicitly.
+All failed archives and cleanup receipts remain preserved. Minimum GUI proof
 remains pending.
 
 The current Windows scope remains active with unchanged bounds and 671 inputs.
@@ -43,7 +47,8 @@ observer preserves nested build logs because the generic pre-readiness failure
 collector omits them (D478). Follow the existing scope to its terminal outcome,
 cleanup, complete cloud absence and ended freeze. Do not extend its bounds or
 relabel partial log snapshots as a complete final archive. Next unused defect ID:
-D482. Preserve both implementation drafts and all phase dependencies.
+D483. D482 preserves the failed documentation-check sequencing and requires
+independent successful verification before further commits. Preserve both implementation drafts and all phase dependencies.
 
 ## Approved capacity recovery; validation resumed (2026-10-29)
 
