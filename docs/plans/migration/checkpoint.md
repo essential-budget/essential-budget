@@ -4,6 +4,46 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Next-session handoff and execution focus (2026-10-29)
+
+The developer plans to start a new session and run `gcloud auth login` for the
+authorized migration account. This is an intended action, not verified renewed
+access. At resumption, read this checkpoint and the required standards, then check
+the current account through the existing complete-list guard before requesting
+another login. Never print credentials or account/project identifiers. Follow the
+private hosted handoff as required by `AGENTS.md`.
+
+Current work remains phase 03, slice 03.3: supervisor and durable initialization.
+Phase 03.4 secrets/native UX and 03.5 durability/packaged smoke follow its remaining
+dependencies. Budgeting features remain in later phases. The documentation bases
+for this handoff are `a89d9d6` on the Windows branch and `325e2ca` on the Linux
+branch; preserve the existing implementation drafts and all failed evidence.
+
+The schedule review identifies substantial native-platform work, plus avoidable
+time spent repairing validation infrastructure and repeating capacity-constrained
+builds. Keep the remaining acceptance checklist finite and grounded in the current
+phase plan. Before another expensive retry, identify its corrected precondition
+or reviewed change and the specific missing evidence it will establish. Reuse
+verified artifacts and prepared workflows. Add auxiliary tooling only for a concrete
+acceptance gap; retain every required test, coverage threshold and dependency.
+
+After authentication succeeds, refresh the prepared Windows scope's base revision
+and private-input review, perform all 190 predecessor absence queries, and continue
+its five package variants, thirteen-method native suite and six-case runtime matrix.
+Proceed with any independently admitted work if the other platform remains blocked.
+Before restarting Linux compilation, establish enough measured storage headroom
+for the remaining complete build, collection and recovery, retaining the twelve-GiB
+admission and eight-GiB execution floors. Resume from the latest nine-header cache
+and saved compilation progress, then complete the minimum GUI and x64 evidence.
+
+The planned login does not authorize the two additional Docker-image removals.
+Their approval and verified recoverable archives remain pending. Existing limits
+on paid usage, pushes, publication and production actions remain in force. Continue
+across verified slices and commits until authorized work is complete or a concrete
+blocker remains after reasonable alternatives and independent work are exhausted.
+No completion date or shortened acceptance requirement is established by this
+schedule correction. The detailed evidence and exact blockers follow below.
+
 ## Current capacity and authentication blockers (2026-10-29)
 
 Latest verified documentation commits before this update are `b7348fe` on the
