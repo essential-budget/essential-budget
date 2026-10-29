@@ -1,5 +1,26 @@
 # Open defects
 
+## D452: ordinary native fixture assumes short-name paths use original storage
+
+Found 2026-10-29 in
+`.local/windows-native-publication-replay-20261029/`. The ordinary Windows
+profile supplies a temporary directory through an 8.3 alias containing `~`.
+The product correctly selects fallback under its unchanged conservative path
+policy, but the fixture selects its expected directory using only path length.
+All three Unicode debug subtests bootstrap successfully and then fail to read
+`installation.json` at that incorrectly expected original location. All three
+long-path subtests recover both deliberate postmaster crashes.
+
+The native runner reports three errors. Original/fallback directory absence
+passes for all six scopes, but the diagnostic wrapper captures only three
+installation records and six of the twelve required credential-absence checks.
+It correctly refuses complete cleanup; release mode does not run. Account/profile
+cleanup is therefore unverified. Both terminal and final archives are retained,
+and all five cloud resource types are independently absent. Preserve the original
+errors and incomplete cleanup; the six recovered long-path crashes do not resolve
+D392. Normalize the owned fixture's temporary-directory alias and verify the same
+physical directory before rerunning both modes with all original assertions.
+
 ## D398: observation expiry leaves insufficient time for the failure archive
 
 Found 2026-10-28 after D397 leaves the controller receipt nonterminal. The private
@@ -988,28 +1009,3 @@ detach recovery in 36.967 seconds. All 1,261 unrelated entries and 699 database
 resources match; full privacy and complete cleanup pass. Evidence is in
 `.local/linux-clean-gtk-appimage-owned-tools-arm-20261029/`. Release/x64 production
 verification remains required; no artifact-privacy exception is introduced.
-
-## D447: actual Windows receipt replacement fails with a delete-sharing reader
-
-Found 2026-10-29 in
-`.local/windows-native-interactive-authenticated-20261029/`. Both diagnostic
-build modes prepare successfully and the ordinary interactive task starts, but
-its first actual publication control raises Windows access-denied error 5 while
-replacing a receipt held by a delete-sharing reader. The controller publishes a
-failed result; no native crash scenario or network-isolation step executes.
-The initial-state observer waits for successful isolation admission until its
-bound rather than reacting immediately to this independently failed task.
-
-The guarded failure collection preserves eighteen files in a verified archive,
-including the original traceback and all preparation files. The controller exits
--2; all five cloud resource types are independently absent, all 671 source inputs
-match, and the source freeze and temporary idle-sleep assertion end. Native/account
-cleanup remains unavailable. A private early-rescue preflight refuses its parent
-process identity and a subsequent nonexistent script before remote execution;
-those read-only observations do not alter the failed task.
-
-Investigate the file-replacement API's open-handle semantics, preserving actual
-held-reader success, refusal, bounded failure and ownership controls. Correct the
-initial failed-task observation before a fresh workflow. Do not delete and recreate
-the receipt, loosen ACLs, relax bounds or mark this as native recovery evidence.
-D392/D396–D398 and the complete packaged matrix remain required.

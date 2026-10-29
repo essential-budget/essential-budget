@@ -4,6 +4,36 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Windows native failure preserved; owned temporary-path correction next (2026-10-29)
+
+The Windows workflow `.local/windows-native-publication-replay-20261029/` is
+finished failed. D447's actual administrative and ordinary held-reader controls
+pass. D452 identifies the fixture's short-name temporary-path assumption: three
+Unicode debug subtests fail reading metadata after successful bootstrap, while
+all six long-path crashes recover. Only six of twelve independent credential
+checks are captured, so complete native/account cleanup remains unverified and
+release execution does not start. Both full archives, all original failures and
+D453's review correction are preserved. All five cloud resource types are
+independently absent; all 671 source inputs match, source freeze ends and the
+owned idle-sleep assertion is absent. No cloud workload remains active.
+
+Prepare a fresh combined native and six-case packaged matrix from
+`.local/windows-combined-matrix-preparation-20261029/`, which is currently partial
+only. Normalize the owned temporary directory's alias while proving the same
+physical directory; preserve the conservative product path policy and every
+original recovery assertion. Require thirty-one complete predecessor audits
+(155 queries), fresh payload/source bindings and the unchanged 75-minute deletion.
+Do not revive a finished scope or infer D392 resolution from partial debug proof.
+
+ARM64 production debug/release DEB/AppImage and corrected-GTK debug GUI evidence
+remain verified. The prepared macOS shared-builder regression and x64 GTK build
+remain unstarted below the 12 GiB heavy-build admission threshold; keep the 8 GiB
+execution floor. Additional local capacity or an external drive has been requested
+while independent Windows preparation continues. D216 minimum GUI and remaining
+03.3 dependencies stay required before 03.4/03.5. Financial entry remains
+recovery-required until 05. The nineteen-file Windows draft and separate Linux
+packaging draft remain uncommitted. Next unused defect ID: D454.
+
 ## ARM64 release verified; Windows native diagnostics active (2026-10-29)
 
 ARM64 production debug/release DEB and AppImage checks now pass. The release
@@ -356,8 +386,9 @@ new paid usage retain their restrictions. Next unused defect ID: D435.
 
 ## Verified handover and filesystem recovery status before restart
 
-This checkpoint accompanies the verified Linux handover increment after
-`2614abe`; root Windows implementation source remains unchanged after `49db422`.
+Continue the verified Linux handover at local commit `ad0c541` on
+`feature/linux-database-credentials`. Root Windows implementation source remains
+unchanged after `49db422`; this root checkpoint commits documentation only.
 Both native architectures pass 23 methods plus the later one-method API control;
 all twenty macOS regressions pass. ARM64 debug/release packages pass the complete
 lifecycle and renamed-resource handover in 252.293/290.887 seconds. Both
@@ -435,8 +466,8 @@ Next unused defect ID: D428.
 
 ## x64 debug lifecycle verified; continue resource handover
 
-Continue root after `f10288f` and isolated Linux after `f8de9cf`. The explicit
-initializer correction is verified and ready for its local commit. Nine actual
+Continue root after `f10288f`; the isolated Linux branch now has verified local
+commit `2614abe` for the explicit initializer correction. Nine actual
 ARM64 and ten emulated x64 controls pass. The exact failed debug package passes
 the complete original lifecycle in 123.264 seconds, with native prerequisite
 analysis, exact cleanup, all 673 source bindings and independent container absence
@@ -504,61 +535,63 @@ remain. Keep D421's corrected collection helper for the next fresh authenticated
 scope. All 03.3 dependencies remain before 03.4/03.5; no product row advances.
 Next unused defect ID: D427.
 
-## Linux ARM64 application verified; x64 package matrix continues
+## Linux application committed; corrected x64 matrix continues
 
-Continue the isolated `feature/linux-database-credentials` checkout after
-`375d999`. Fresh public ARM64 debug/release packages pass in 224.997/297.767
-seconds, with exact native cleanup, two 703-file artifact reviews and all 671
-source inputs unchanged. The container is independently absent. See the
+Continue root `feature/windows-database-resources` after `75ea034`. The isolated
+Linux checkout has verified local commit `696a753` on
+`feature/linux-database-credentials`. Its ARM64 debug/release packages pass the
+complete lifecycle and exact native cleanup in 224.997/297.767 seconds; both
+703-file artifacts and all 671 Linux inputs are independently verified. The
+root Windows 671-input map remains unchanged. See the
 [Linux package evidence](evidence/03.3-linux-packaged-lifecycle.md).
 
-The first x64 public matrix, `.local/linux-packaged-x64-matrix-20261028/`,
-is finished and independently absent. Analysis passes in 445.272 seconds, but
-the package CLI refuses the installed target before building. Native cleanup
-passes. D422 retains the original error; inspect toolchain target discovery
-before a fresh run. No x64 application result is claimed.
-The corrected toolchain image now has a real pinned toolchain manager. Fresh
-`.local/linux-packaged-x64-target-matrix-20261028/` is active; follow that receipt
-without duplicating it. Compiler warmup is separately bounded; native runtime
-assertions and deadlines remain unchanged. No cloud host or
-root Windows freeze is active. Battery operation remains permitted. A fresh
-cloud token check still requires reauthentication; retain the pending login
-request and unchanged 75-minute cloud scope.
+The first x64 matrix is finished and independently absent. D422 preserves its
+CLI target-discovery failure after passing analysis; native cleanup passes.
+The corrected toolchain supplies actual target discovery with compiler, Cargo
+and Clippy bytes unchanged. Fresh
+`.local/linux-packaged-x64-target-matrix-20261028/` is active. Follow its existing
+receipt through collection and independent cleanup; do not launch a duplicate.
+Compiler warmup is separately bounded from unchanged native runtime assertions.
 
-D414–D420 preserve failures and scoped corrections. Reaping init resolves the
-controlled Linux zombie-process failure with unchanged package bytes and
-assertions. The failed negative scope retains its diagnostic database files.
-D421 preserves a Windows preparation encoding mismatch: six local controls pass
-for the helper in `.local/windows-preparation-collection-bound-20261028/`, but a
-fresh authenticated workflow must integrate it and regenerate every binding.
-Never revive the failed no-host preflight.
+D414–D420 preserve resolved scoped findings and original failed evidence.
+D421 retains the Windows preparation encoding mismatch and six local correction
+controls in `.local/windows-preparation-collection-bound-20261028/`; integrate
+that helper and regenerate bindings only in a fresh authenticated workflow.
+The latest cloud token check still requires reauthentication. No cloud host or
+root source freeze is active; battery operation is permitted. Keep the pending
+login request and existing 75-minute cloud scope. Never revive a failed workflow.
 
-Continue x64, minimum GUI/production package and AppImage work, then remaining
-03.3 cases before 03.4/03.5. Glibc 2.35 evidence does not pass D216's 2.34 GUI
-ceiling. Windows release recovery/long paths remain required. Financial entry
-is recovery-required until 05; no product row advances. Next unused ID: D423.
+Continue x64, minimum GUI/production packages, AppImage behavior and remaining
+03.3 cases before 03.4/03.5. D216's glibc 2.34 GUI requirement is not satisfied
+by Ubuntu's 2.35 runtime. Windows release recovery/long paths remain required.
+Financial entry stays recovery-required until 05. No product row advances.
+Next unused defect ID: D423.
 
-## Linux credential prerequisite verified in its isolated checkout
+## Linux credential prerequisite committed; application integration continues
 
-Continue the Windows strand on `feature/windows-database-resources`. Its 671-input
-draft remains unchanged, no cloud host/source freeze is active, and the latest
-authentication check still requires interactive reauthentication. Battery power
-is permitted. Keep the original cloud scope/deletion restrictions.
+Continue on `feature/windows-database-resources` after `70bd6af`. The independent
+Linux checkout, `.local/linux-credential-worktree/`, has verified local commit
+`375d999` on `feature/linux-database-credentials`. Keep its source isolated while
+the unchanged 671-input Windows draft awaits renewed cloud authentication.
+No cloud host or source freeze is active. Battery operation is permitted.
 
-The isolated `feature/linux-database-credentials` checkout now passes actual
-ARM64/x64 credentials and worker cancellation at glibc 2.34. Two final runs per
-architecture each pass all twelve methods, preserve earlier evidence and verify
-twelve credential scopes absent; all containers are independently absent.
-See [the current evidence](evidence/03.3-linux-credentials.md). Native policy has
-98 unit cases and 22 pure files at per-file 100% across four LLVM metrics.
-D407/D409–D413 preserve their original failures and scoped corrections.
+The Linux credential prerequisite passes native ARM64/x64 tests at glibc 2.34,
+including actual worker shutdown of a stalled credential call. Two final runs
+per architecture each pass twelve methods and five fault modes, preserve prior
+evidence and independently verify twelve credential scopes absent. All containers
+are independently absent. The local native/static graphs pass five/twenty tasks
+uncached, fourteen foundation controls pass, and 22 pure native files retain
+100% across all four LLVM metrics with 98 policy tests. See the
+[credential evidence](evidence/03.3-linux-credentials.md). D407/D409–D413 preserve
+the original failed evidence and scoped corrections.
 
-The five-task native graph, twenty-task static graph, fourteen foundation
-controls and final diff/privacy review pass. Continue application composition
-and actual packaged Linux checks from this verified local credential slice.
-Keep Windows long-path and release-crash work, D216 minimum GUI proof, and all
-03.3 dependencies before 03.4/03.5. Do not infer a packaged pass from native
-credential tests. Next unused defect ID: D414.
+Continue Linux application composition and actual packaged lifecycle proof from
+`375d999`. The minimum GUI issue D216, Windows release crash/long paths, and all
+03.3 dependencies remain before 03.4/03.5. Do not integrate the separate Linux
+source into a Windows artifact receipt without a fresh reviewed source binding.
+The latest cloud token check still reports reauthentication required; the pending
+login request remains necessary only for Windows hosted validation.
+Next unused defect ID: D414.
 
 ## Linux credential implementation proceeds in an isolated local checkout
 

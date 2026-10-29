@@ -82,6 +82,14 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+Actual Windows receipt publication now passes administrative and ordinary-account
+held-reader controls (D447 resolved). Native debug diagnostics retain three
+Unicode fixture-path errors and six recovered long-path crashes; release and
+complete native/account cleanup are unavailable (D452). Both full archives and
+independent cloud absence verify. The fixture correction and complete matrix
+remain required; D392 and phase dependencies do not advance. See the
+[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#actual-publication-proof-and-native-temporary-path-failure-2026-10-29).
+
 The verified Linux resource handover passes both native architectures,
 all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,
 and actual ARM64 AppImage ordinary/forced-detach handover. D425 and D433 are
@@ -113,12 +121,6 @@ Glibc 2.35 supplies no D216 minimum-GUI acceptance. Production AppImage packagin
 remaining Windows cases and all 03.3 dependencies remain before 03.4/03.5.
 No product row advances. D421 retains a separate Windows collection-bound
 preparation finding with local controls and pending actual Windows evidence.
-
-The [Linux credential prerequisite](evidence/03.3-linux-credentials.md) now has
-actual ARM64/x64 Secret Service and worker-cancellation evidence at glibc 2.34.
-Both final twelve-method runs per architecture pass with independent credential
-and container absence. Application composition, packaged lifecycle and D216
-remain pending; 03.4/03.5 and all product acceptance rows retain their dependencies.
 
 The [packaged Windows continuation](evidence/03.3-windows-packaged-lifecycle.md)
 now verifies all five rebuilt MSI variants after storage commit `4cb78d5`.

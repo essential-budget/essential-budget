@@ -1,5 +1,51 @@
 # Resolved defects
 
+## D453: independent failure review selects a receipt file as the output directory
+
+Found 2026-10-29 while reviewing D452. A broad `ordinary-packaged-*` glob selects
+a JSON receipt before the owned directory. The directory assertion fails before
+publishing a review. The original archives and tests are unchanged. Preserve
+`review-selection-failure.json` in
+`.local/windows-native-publication-replay-20261029/`.
+
+The corrected review resolves only the exact output directory from the archived
+identity and checks its token against the current plan. Independent readback
+verifies both complete archives, all terminal bytes, the original failed native
+outcome, unchanged sources and cloud absence. The failed first review remains
+recorded separately; no failed workload becomes passing.
+
+## D447: actual Windows receipt replacement fails with a delete-sharing reader
+
+Found 2026-10-29 in
+`.local/windows-native-interactive-authenticated-20261029/`. Both diagnostic
+build modes prepare successfully and the ordinary interactive task starts, but
+its first actual publication control raises Windows access-denied error 5 while
+replacing a receipt held by a delete-sharing reader. The controller publishes a
+failed result; no native crash scenario or network-isolation step executes.
+The initial-state observer waits for successful isolation admission until its
+bound rather than reacting immediately to this independently failed task.
+
+The guarded failure collection preserves eighteen files in a verified archive,
+including the original traceback and all preparation files. The controller exits
+-2; all five cloud resource types are independently absent, all 671 source inputs
+match, and the source freeze and temporary idle-sleep assertion end. Native/account
+cleanup remains unavailable. A private early-rescue preflight refuses its parent
+process identity and a subsequent nonexistent script before remote execution;
+those read-only observations do not alter the failed task.
+
+Investigate the file-replacement API's open-handle semantics, preserving actual
+held-reader success, refusal, bounded failure and ownership controls. Correct the
+initial failed-task observation before a fresh workflow. Do not delete and recreate
+the receipt, loosen ACLs, relax bounds or mark this as native recovery evidence.
+D392/D396–D398 and the complete packaged matrix remain required.
+
+The fresh publication replay passes all four original controls in both actual
+administrative and ordinary accounts. `FileRenameInfoEx` replacement pins source
+and destination handles and preserves both reader generations, nonsharing refusal,
+bounded failure and complete handle cleanup. The actual failed native task is
+observed promptly, networking restores and both full archives verify before cloud
+deletion. D452 and all native/package recovery obligations remain separate.
+
 ## D413: source discovery omits the new native C fixture
 
 Found 2026-10-28 in the first source gate for the Linux credential implementation.
@@ -5670,8 +5716,8 @@ underlying OS error is not established. Preserve both original outcomes and
 
 Resolved within this preparation scope by using a fresh short-lived native
 temporary directory, validating both published key fingerprints, and verifying
-the WebKitGTK 2.54.2 detached signature and published SHA-256. The owned helper
-and temporary keyring are removed independently. No source execution, application
+the WebKitGTK 2.54.2 detached signature and published SHA-256. The verification requests bounded helper shutdown and independently confirms
+the temporary keyring is removed. No source execution, application
 change, minimum-runtime acceptance or explanation of the missing original stderr
 is inferred.
 
@@ -5940,6 +5986,12 @@ relocation, foreign-identity refusal and damaged-resource refusal. Independent
 cleanup and unchanged production-source review pass. Subsequent API-version,
 x64 and actual package verification continue; the finding remains open until
 the correction's required evidence and review are complete.
+
+Verified local commit `ad0c541` retains the reviewed handover. Both native
+architectures, the later API controls, all twenty macOS regressions and both
+ARM64 packaged modes pass with independent cleanup. Fresh x64 packaging and
+further AppImage lifecycle evidence are interrupted by D434 filesystem I/O;
+those failed scopes and incomplete cleanup remain explicit.
 
 Resolved 2026-10-29 for authenticated resource-location handover at verified
 commit `ad0c541`. Both native architectures, API-version controls, all twenty
