@@ -4,6 +4,49 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Recovery collision and collection correction (2026-10-29)
+
+The compressed-cache scope ends failed before compilation: D504 records an
+existing environment-report collision, and D505 records the collector's stat-mode
+comparison. Independent supplemental readback verifies the complete 11,754-entry
+partial workspace/cache archive against the stopped container and exact inputs.
+The owned container is now absent; original failed receipts remain unchanged.
+
+Fresh `.local/linux-minimum-webkit-pch-recovery-arm64-20261029/` has separate
+new evidence names, pre-extraction collision refusal, corrected serialized-mode
+comparison and retained exception traces. Twenty refusal controls, an actual tar
+permission round trip, all cache hashes/timestamps and original archive integrity
+pass. This scope is active under its original bounds. It reuses only the exact verified
+read-only cache and original full recovery archive. Preserve all prior scopes.
+Next unused defect ID: D506.
+
+## Capacity-preserving continuation and reviewed Windows draft (2026-10-29)
+
+Latest verified documentation commits are `f3d0f8d` on the Windows branch and
+`a0e4885` on the Linux branch. The seven-input Windows predecessor correction
+remains locally verified and uncommitted. D499 requires the actual thirteen-method
+native suite and complete corrected packaged matrix; the successful earlier
+three-case controlled replay retains its original inputs. No Windows host is
+active. A fresh host must verify thirty-eight predecessors with 190 complete
+absence queries. Do not revive any completed scope.
+
+The minimum WebKit continuation ended at its eight-GiB capacity floor after step
+6,040 of 6,534. D502 preserves the failure, complete 62,330-entry archive and
+independent cleanup. D503 preserves the first failed large-file compression
+preparation. Fresh `.local/linux-minimum-webkit-pch-cache-arm64-20261029/` now
+runs with nine byte-identical compressed precompiled headers mounted read-only,
+alongside the exact read-only recovery archive. The cache occupies 687,509,504
+bytes for 4,725,707,669 logical bytes. Eighteen refusal controls pass. Retain the
+original admission/execution/memory/deadline bounds and review actual cache use,
+complete build, archive readback and cleanup before claiming success.
+
+The full x64 guest remains prepared; avoid competing disk growth while this
+minimum build runs. The minimum-GUI draft still requires a completed WebKit prefix,
+exact execution bindings and final review. Additional Docker-image removal is
+still awaiting approval. Both implementation drafts, earlier failures and all
+03.3 dependencies remain intact. Continue independently with fresh Windows
+preparation and remaining minimum-runtime work. Next unused defect ID: D504.
+
 ## Corrected Windows controlled replay complete (2026-10-29)
 
 Verified documentation bases are `c0f1d55` on the Windows branch and `092fd40`
@@ -16,7 +59,7 @@ all 671 inputs, ended freeze and released idle assertion independently verify.
 D500 preserves the failed extra banner assertion and its strict correction.
 Thirty-eight predecessors now require 190 complete absence queries.
 
-The four-file Windows correction remains uncommitted. D499's source-review
+The Windows correction and supporting fixtures remain uncommitted. D499's source-review
 candidate concerns predecessor PID reuse in the preliminary observation; investigate
 it before finalizing the correction and running the full corrected package gate.
 D487's original failure and D392's unexplained historical failure remain preserved.
@@ -31,7 +74,17 @@ The corrected x64 guest remains prepared pending the twelve-GiB admission floor.
 The two additional Docker-image removals still await approval. All implementation
 drafts, failed evidence and phase dependencies remain preserved. Continue D499,
 the bounded build, remaining preparation and any admitted validation directly.
-Next unused defect ID: D501.
+The next Windows draft now changes seven inputs relative to the completed scope:
+five runtime/policy files, the existing server probe and the supervisor fixture.
+The predecessor record is captured before creation and consumed once; ninety-nine
+policy cases, twenty-two-file coverage, both feature combinations on MSVC/GNU,
+controls and the full source gate pass. D501 preserves the initial reduced-feature
+probe-loop failure and resolves after the meaningful repeated-observation command
+compiles in both configurations. The new thirteen-method native suite and full
+corrected package matrix still require actual Windows execution. Evidence is in
+`.local/windows-predecessor-record-review-20261029/`. Latest verified documentation
+commits are `f3d0f8d` and `a0e4885`; these newer changes are not committed.
+Next unused defect ID: D502.
 
 ## Reproduced Windows transition and correction draft (2026-10-29)
 

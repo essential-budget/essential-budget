@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D501: the server probe's reduced feature set leaves a non-repeating loop
+
+Found 2026-10-29 while cross-checking the predecessor-record correction with
+and without `local-baseline`. The first feature set passes; the reduced Windows
+server-probe build fails warning-denying Clippy because every available command
+exits its loop. The optional initialization command was the only repeating case.
+The failed aggregate and exact compiler output remain in
+`.local/windows-predecessor-record-review-20261029/`.
+
+Resolved after the new required predecessor-observation fixture command supports
+repeated reads in both feature sets. It reports a fingerprint once and then an
+empty observation, allowing the native fixture to verify consumption. Both MSVC
+and GNU Windows targets pass warning-denying checks for all binaries with and
+without `local-baseline`; no warning is suppressed. All ninety-nine policy tests,
+twenty-two-file four-metric coverage and rejection controls, supervisor controls,
+native-result controls and the complete source gate pass. Actual execution of the
+new thirteenth native supervisor method remains required under D499.
+
 ## D500: independent Windows review rejects the command runner's exact banner
 
 Found 2026-10-29 after the corrected Windows workflow and all cleanup finish
