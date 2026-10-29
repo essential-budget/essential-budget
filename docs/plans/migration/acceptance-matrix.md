@@ -88,8 +88,9 @@ D381/D386/D463 resolve within those correction scopes. The workflow still fails
 at post-cleanup read-only collection (D467); a later verified archive recovers all
 proof, but typed completion was not published. Cloud absence and ended freeze
 verify. D392's native cause remains unknown. The separate traced-MSI/corrected
-collection draft is prepared locally, but actual admission is blocked below
-10 GiB. See the
+collection workflow has started after the explicitly approved removal of fourteen
+unused images restored about 20.7 GiB of available space. All containers, volumes
+and unapproved images are preserved. Actual diagnostic/workflow proof is pending. See the
 [Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#complete-case-and-account-proof-with-failed-transport-closure-2026-10-29).
 
 The verified Linux resource handover passes both native architectures,

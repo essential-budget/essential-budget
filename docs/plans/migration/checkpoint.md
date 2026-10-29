@@ -4,6 +4,41 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Approved capacity recovery; validation resumed (2026-10-29)
+
+The developer explicitly approved the exact fourteen-image cleanup proposal.
+All fourteen reviewed unused images were removed without force or parent-image
+pruning after fresh checks against every existing container. Independent before/
+after inventories verify that all containers, volumes and unapproved images are
+unchanged. The subsequent official free-block reclaim passes and its temporary
+helper is absent. Available space is about 20.7 GiB. The original proposal,
+execution receipt and reclaim inventories remain in
+`.local/docker-unused-image-review-20261029/`,
+`.local/docker-approved-image-removal-20261029/` and
+`.local/docker-approved-image-reclaim-20261029/`. The prior capacity refusal and
+all retained failed migration evidence remain intact.
+
+The prepared Windows diagnostic workflow has started in
+`.local/windows-packaged-startup-trace-20261029/`. Preparation verifies all
+671 unchanged source inputs, nineteen payloads and the recorded controls.
+The base binding advances to `52f0e0a` through documentation-only changes; the
+original binding is retained. Admission must independently complete all 170
+predecessor queries before creating a host. The unchanged 75-minute cloud bound
+and temporary idle-sleep assertion apply on either power source. Follow this
+scope through the traced package review, three original release lifecycle cases,
+complete native/account cleanup, both archives, independent cloud absence and
+ended freeze. D392 and D467 remain open until their actual evidence warrants a
+change. Never revive a finished scope or replay an uncertain mutation.
+
+The prepared shared production-builder macOS regression has also started in
+`.local/linux-macos-builder-regression-20261029/`, binding all 676 Linux-worktree
+inputs. Its 12 GiB admission and 8 GiB execution floor remain unchanged. Collect
+and verify its artifacts before removing owned compiler intermediates, then
+continue the prepared x64 GTK build and minimum-runtime dependency work as
+capacity permits. Neither newly started workload is a passing result. Preserve
+both implementation drafts; 03.3 remains before 03.4/03.5 and financial entry
+remains recovery-required until phase 05. Next unused defect ID: D469.
+
 ## Capacity blocker; packaged cases and cleanup verified (2026-10-29)
 
 No validation host remains active. The completed scope
