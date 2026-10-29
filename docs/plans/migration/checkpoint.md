@@ -6,10 +6,11 @@ plan. The [execution guide](README.md) and approved contracts govern the work.
 
 ## Controlled Windows timing and full x64 guest continuation (2026-10-29)
 
-Verified documentation commits are `b59cda9` on the Windows branch and `0439f0f`
+Verified documentation commits are `f35a24f` on the Windows branch and `411fadb`
 on the Linux branch. Both implementation drafts remain unchanged. Fresh
 `.local/windows-startup-transition-20261029/` passes all 180 complete absence
-queries for thirty-six predecessors and is preparing its isolated Windows host.
+queries for thirty-six predecessors. Its isolated host passes all 97 native tests
+and all 2,160 retained package hashes; the diagnostic MSI is building.
 The private timing diagnostic requires an actual failed connection observed while
 the same initialized server is starting, then waits at most three seconds for
 that exact process to become ready before the original record read. All original
@@ -26,12 +27,27 @@ x64 guest in `.local/linux-x64-guest-tools-20261029/`. Independent review verifi
 all original hashes, signed base-image preservation and absence of the guest and
 its temporary idle assertion. D488 remains a host-emulation failure; no product
 package or minimum-runtime gate follows from tool launch alone. Fresh
-`.local/linux-x64-guest-rebundle-20261029/` is active. It uses the exact previously
-verified Debian executable with Tauri's supported bundle command, then executes
-the unchanged production package verifier. It explicitly records compiled-byte
-reuse and does not claim a new full application build. Its separate synthetic
-guest uses the original tools and retained verified toolchain under unchanged
-capacity guards. No new paid scope or host-wide emulation setting is introduced.
+`.local/linux-x64-guest-rebundle-20261029/` finishes failed before bundling: its
+private checksum helper repeats the unsupported Python API from D437 (D493).
+The complete failed guest disk and original stderr are retained; guest absence,
+idle-assertion release and base preservation independently verify. Fresh
+`.local/linux-x64-guest-checksum-20261029/` corrects the helper using the shared
+streaming algorithm and preserves early setup failures. Four actual Python 3.10
+checksum controls and guest syntax pass; their isolated container is absent.
+The full guest is prepared, not started. It must distinguish reuse of the exact
+verified Debian executable from a new full build and retain all original package checks. No new paid scope or
+host-wide emulation setting is introduced.
+
+Available space remains below the twelve-GiB new-guest admission floor. All 508
+copy-on-write file replacements and 71 reviewed archives retain their exact
+logical hashes and paths; transparent compression and another verified Docker
+free-block trim do not establish substantial host-space recovery. D494 preserves
+the corrected discovery failures. Every evidence path remains present. Existing
+containers, volumes and unapproved images remain unchanged. A concrete proposal for two additional unused images is in
+`.local/docker-additional-two-image-review-20261029/proposal.json`; approval is
+pending because the earlier permission covered only fourteen other images.
+The running Windows scope and minimum build continue independently. Do not lower
+admission or execution floors.
 
 The minimum glibc 2.34 build remains active in
 `.local/linux-minimum-webkit-perl-core-build-arm64-20261029/`. It resumes compiled
@@ -39,7 +55,7 @@ state and has progressed beyond the missing bigint failure into JavaScriptCore
 compilation. Keep its original 9,000-second workload limit, six-GiB memory limit,
 eight-GiB execution floor and complete evidence collection. The controller-bound
 idle assertion is temporary and allows battery operation. No complete WebKit or
-minimum-GUI result exists. Next unused defect ID: D493.
+minimum-GUI result exists. Next unused defect ID: D495.
 
 ## Windows cases and Linux dependency closure verified (2026-10-29)
 

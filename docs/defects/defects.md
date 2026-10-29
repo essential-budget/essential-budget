@@ -1,5 +1,24 @@
 # Open defects
 
+## D493: fresh guest preparation repeats the unsupported checksum API
+
+Found 2026-10-29 in `.local/linux-x64-guest-rebundle-20261029/`. All original
+AppImage tool launches pass in the full x64 guest, then the private input verifier
+calls `hashlib.file_digest` under Ubuntu's Python 3.10 and fails before dependency
+installation or bundling. The following archive retrieval also fails because
+setup never reaches its archive-producing block. Host-side stderr and the complete
+guest disk remain preserved. Independent review verifies guest and idle-assertion
+absence and unchanged signed base. No package pass is claimed.
+
+This repeats D437's already corrected compatibility class in a private helper;
+the shared production checksum remains correct. The fresh checksum continuation
+uses the same bounded streaming algorithm and places input checks within the
+retained evidence block. It records the original workload exit before collection.
+Four actual Python 3.10 checksum controls and complete guest-script syntax pass
+in a small isolated scope; its owned container is absent. Corrected full guest
+execution is pending the unchanged twelve-GiB admission floor. All earlier
+failures and their original inputs remain preserved.
+
 ## D491: WebKit's generated hash tables require another core Perl module
 
 Found 2026-10-29 in `.local/linux-minimum-webkit-expat-build-arm64-20261029/`.
@@ -49,8 +68,10 @@ The full x64 guest now boots and executes the original linuxdeploy, plugin
 runtime and standalone runtime successfully, with every original tool hash
 verified. Independent review verifies signed base preservation, guest absence
 and idle-assertion release. A separate bounded guest reuses the verified Debian
-executable for actual bundling and unchanged package checks. That workflow is
-active; tool execution alone does not establish an AppImage or minimum-GUI pass.
+executable for actual bundling and unchanged package checks. That first workflow fails before
+bundling on the private checksum API (D493); its corrected continuation is
+prepared pending capacity. Tool execution alone does not establish an AppImage
+or minimum-GUI pass.
 
 ## D487: startup connection failure can race the postmaster readiness transition
 
