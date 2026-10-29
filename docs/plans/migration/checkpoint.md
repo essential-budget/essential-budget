@@ -4,6 +4,30 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## WebView file-user wait prepared; actual Windows validation next (2026-10-29)
+
+The D381 fixture correction observes users of owned WebView metrics files and
+waits on creation-checked handles with query/synchronize rights only. It retains
+a common sixty-second bound, refuses incomplete observations and performs only
+one subsequent removal attempt. It never signals the observed process, changes
+permissions or treats an empty file-user list as proof of no remaining references.
+All forty-one portable cleanup methods pass. D460 preserves the initial malformed
+Boolean proof failure and its strict-parser correction. Current source inventory,
+boundaries, localization, hygiene and license checks also pass.
+
+Fresh `.local/windows-packaged-file-user-wait-20261029/` preparation is underway;
+no new host exists yet. It will exercise a real held-file process, then all six
+ordinary packaged cases. The prior native debug/release proof remains valid:
+all 669 inputs outside the two changed packaged fixture files match, and the
+independent terminal archive digest verifies. No compiled package input changes.
+Finish payload/source bindings and preparation review, audit all thirty-two
+predecessors with 160 complete queries, then execute under the unchanged
+75-minute deletion. Complete native/account cleanup, terminal/final archives,
+cloud absence and source-freeze closure remain required. D381/D392 stay open.
+Linux heavy builds remain unstarted below the unchanged capacity threshold;
+continue independent dependency preparation while storage input is pending.
+No acceptance row or phase dependency advances. Next unused defect ID: D461.
+
 ## Native diagnostics verified; packaged cleanup correction next (2026-10-29)
 
 The combined Windows scope `.local/windows-combined-temporary-path-20261029/`
