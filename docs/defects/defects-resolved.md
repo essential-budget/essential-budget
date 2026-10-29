@@ -1,5 +1,126 @@
 # Resolved defects
 
+## D468: Docker-size inspection rejects scientific byte notation
+
+Found 2026-10-29 during a read-only storage review. The initial numeric parser
+accepts only ordinary positive decimal sizes and rejects `-1.357e+08B` in Docker's
+reported unique-size field. The parser and failure remain in
+`.local/docker-unused-image-review-20261029/`. No image, container or volume is
+removed by either inspection.
+
+The corrected parser supports signed scientific notation and excludes negative
+reported unique sizes from the proposal. Two such inconsistent rows are excluded;
+no physical-space estimate is inferred from them. Independent image/container
+inspection identifies fourteen unused application/test images from other projects,
+with 13.45 GB of reported unique data. That estimate is not guaranteed reclaim.
+The exact image IDs are retained for explicit developer review and authorization;
+migration/base-service images, every container and all volumes are excluded.
+
+## D466: diagnostic workflow insertion expects an outdated error string
+
+Found 2026-10-29 while assembling the fresh private traced-workflow draft. The
+preparation helper searches for a rehydration block with a different error-message
+literal, and its exact-match assertion stops generation before source binding or
+external effects. The incomplete draft and failure receipt remain in
+`.local/windows-packaged-startup-trace-20261029/`.
+
+The correction inserts the traced build immediately before the unique readiness
+marker, verifies that ordering and parses all private Python sources. The full
+preparation review subsequently passes before later capacity loss and cleanup-read
+hardening. Current actual admission remains blocked; no traced native compile or
+runtime result is claimed. This resolves only the draft insertion mismatch.
+
+## D463: file-user absence control leaves no enumeration reserve
+
+Found 2026-10-29 in the actual ordinary Windows file-user control. Creation
+mismatch refusal, held timeout and creation-checked exit pass, then independent
+absence fails with `Owned file-user observation deadline expired`. The fixture
+supplies exactly thirty seconds, while the helper requires thirty seconds still
+remaining before a bounded enumeration. Earlier native observation overhead
+consumes part of that time. The product caller already supplies sixty seconds.
+
+The control's owned paths and two credential targets clean up successfully; all
+six independent packaged cases subsequently pass. The aggregate remains failed.
+Preserve the original source and both archives in
+`.local/windows-packaged-file-user-wait-20261029/`. Use the existing sixty-second
+production deadline in the fresh absence subcase without lowering enumeration
+reserve or changing production behavior. Actual corrected proof remains pending.
+
+The fresh absence-reserve scope verifies all five actual controls with the
+existing sixty-second production deadline, including independently enumerated
+process absence. All six packaged cases and every native/account cleanup also
+verify in the retained 92/94-file archives. The original thirty-second failure
+remains failed. This fixes the fixture deadline only; D467 separately preserves
+the later transport/typed-completion failure.
+
+## D386: initializer controls retain immediate shared-probe injection
+
+Found 2026-10-28 after the corrected Windows replay reports both lifecycle cases
+successful, then fails the `foreign-thread` case after 81.445 seconds. The final
+archive is unavailable because of D387, so that case's original exception and
+cleanup result are not established. Three later cases remain unexecuted.
+
+Source review finds `NativeControl.start` still injecting the adapter immediately,
+using the same pattern that the local browser control rejects under CSP. The
+lifecycle correction had not reached this second entry point. Use one shared
+probe-initialization method for both lifecycle and initializer controls, retaining
+all native refusal assertions. Twenty-five portable controls pass after that
+correction, including initialization failure before data bootstrap. Actual
+corrected controls and complete archived cleanup remain required. Do not infer
+that this source finding alone establishes the original case's exact exception.
+
+The shared initialization correction now passes all four actual initializer
+controls twice with original refusal assertions intact. The fresh absence-reserve
+scope independently verifies all six case results, native/credential cleanup and
+complete account cleanup in both archives. The source defect and its regression
+are resolved. The unavailable original exception is still not reconstructed;
+D467 preserves the later workflow transport failure separately.
+
+## D381: packaged fixture cleanup cannot remove a WebView metrics file
+
+Found 2026-10-27 during cleanup of D380. After exact application cleanup, removal
+of the owned synthetic application directory raises Windows access-denied error
+5 for a file beneath `EBWebView/BrowserMetrics`. The fixture records neither file
+attributes nor the file-owning process. A read-only attribute, retained mapping
+or other cause is not established. Do not broaden process termination or count
+profile/host deletion as successful fixture cleanup.
+
+The failed result records both scenario and cleanup as incomplete. A separate
+collection recovers 24 diagnostic files with verified archive integrity. The
+controller exits with interruption status after 32.489 minutes, and all five
+cloud resource types are independently absent. Native-path and ordinary account/
+profile cleanup have no successful receipt in that archive. Evidence remains in
+`.local/windows-packaged-correction-runtime-20261027/`; the source freeze and
+owned idle-sleep assertion have ended. Never revive the finished host.
+
+The next replay's fixture cleanup passes without a deletion retry or permission
+change. This does not establish the original failure's cause. The next diagnostic
+reuses the bounded file-user observer only for an owned regular failure path,
+retaining the original removal error even if that observation fails. No process
+is signaled by this observer; an empty file-user result does not prove absence of
+all references. D381 remains open.
+
+The combined 2026-10-29 replay reproduces removal failure after the debug scenario
+completes. The metrics file is neither read-only nor a reparse point; one file
+user is positively observed. Its exact image/role is unverified because the
+additional read-only connection fails. The terminal archive preserves all failure
+bytes; final retrieval and complete account cleanup remain unavailable. Source
+review identifies the missing bounded wait for profile users before removal.
+Add that wait with creation-bound observation handles and no broader signaling,
+then prove it on a fresh packaged matrix. Native crash diagnostics separately pass
+both modes; they do not resolve this cleanup finding or D392.
+
+The bounded file-user wait now passes forty-one portable methods and five actual
+Windows controls, including creation-mismatch refusal, held-process timeout,
+creation-checked exit and independent absence. It uses query/synchronize rights
+only, keeps the sixty-second bound and performs one subsequent removal attempt.
+Both fresh six-case matrices verify every owned fixture cleanup; the latest also
+verifies complete account cleanup and byte-identical terminal/final case evidence.
+The correction is verified without permission changes or broader signaling.
+The exact role of the earlier observed file user remains unknown, and empty user
+lists are never represented as proof of no references. Original failed removal
+bytes remain preserved. D467 separately retains the later collection failure.
+
 ## D465: diagnostic state insertion runs after its matching text is rewritten
 
 Found 2026-10-29 while preparing a private traced packaged build for D392. The

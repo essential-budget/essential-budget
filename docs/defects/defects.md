@@ -1,5 +1,28 @@
 # Open defects
 
+## D467: post-cleanup receipt reads fail despite successful cleanup execution
+
+Found 2026-10-29 in `.local/windows-packaged-absence-reserve-20261029/`.
+All six packaged cases and five actual file-user controls pass. The account-cleanup
+operation exits zero, but both following read-only collection connections exit
+255 with IAP error 4010, `destination read failed`. The original receipts and
+transport errors remain preserved. Cleanup is not replayed.
+
+A later separately guarded collection succeeds. Independent review verifies all
+94 final archive files, complete account/profile/task cleanup and the original
+cleanup operation's exact identity and exit zero. All 92 terminal files remain
+unchanged. Cloud absence, source freeze closure and idle-assertion release pass.
+The workflow still exits failed and never publishes typed completion. The precise
+cause of the IAP destination-read failures is not established by the later success.
+
+The fresh diagnostic draft separates cleanup execution from receipt retrieval.
+It requires bounded positive account/network observations and then a source-bound
+read-only collection that verifies the original remote operation. Invoked or
+uncertain mutations are never replayed. Forty-four observation, thirteen deferred
+collection and twenty sequencing controls pass locally; actual corrected Windows
+workflow verification remains blocked by capacity. Do not relabel this failed
+workflow or lower admission thresholds to obtain that proof.
+
 ## D464: account-cleanup upload fails before remote invocation
 
 Found 2026-10-29 after all six packaged cases independently verify fixture
@@ -15,22 +38,6 @@ the failed upload receipt, unchanged source/script identity and sufficient time
 within the original absolute deletion. Never retry an uncertain or invoked
 operation. Test these refusal boundaries before a fresh scope; do not revive the
 finished scope or relabel its incomplete cleanup.
-
-## D463: file-user absence control leaves no enumeration reserve
-
-Found 2026-10-29 in the actual ordinary Windows file-user control. Creation
-mismatch refusal, held timeout and creation-checked exit pass, then independent
-absence fails with `Owned file-user observation deadline expired`. The fixture
-supplies exactly thirty seconds, while the helper requires thirty seconds still
-remaining before a bounded enumeration. Earlier native observation overhead
-consumes part of that time. The product caller already supplies sixty seconds.
-
-The control's owned paths and two credential targets clean up successfully; all
-six independent packaged cases subsequently pass. The aggregate remains failed.
-Preserve the original source and both archives in
-`.local/windows-packaged-file-user-wait-20261029/`. Use the existing sixty-second
-production deadline in the fresh absence subcase without lowering enumeration
-reserve or changing production behavior. Actual corrected proof remains pending.
 
 ## D458: candidate media-library signature uses an expired release key
 
@@ -159,22 +166,6 @@ credential recovery in 17.152 seconds. These macOS checks do not reproduce or
 resolve the Windows failure. A private diagnostic source copy passes Windows
 cross-compilation after D393; actual diagnostic execution remains pending.
 
-## D386: initializer controls retain immediate shared-probe injection
-
-Found 2026-10-28 after the corrected Windows replay reports both lifecycle cases
-successful, then fails the `foreign-thread` case after 81.445 seconds. The final
-archive is unavailable because of D387, so that case's original exception and
-cleanup result are not established. Three later cases remain unexecuted.
-
-Source review finds `NativeControl.start` still injecting the adapter immediately,
-using the same pattern that the local browser control rejects under CSP. The
-lifecycle correction had not reached this second entry point. Use one shared
-probe-initialization method for both lifecycle and initializer controls, retaining
-all native refusal assertions. Twenty-five portable controls pass after that
-correction, including initialization failure before data bootstrap. Actual
-corrected controls and complete archived cleanup remain required. Do not infer
-that this source finding alone establishes the original case's exact exception.
-
 ## D387: transport loss leaves account cleanup and the runtime archive unverified
 
 Found 2026-10-28 after the ordinary Windows matrix becomes terminal. Read-only
@@ -241,40 +232,6 @@ setup during isolation. This establishes current guest metadata unavailability,
 not the complete cause of every historical authentication failure or the ordinary
 task outcome. Preserve `independent-transport-observation.json` and all original
 streams. No workload or cleanup mutation is replayed.
-
-## D381: packaged fixture cleanup cannot remove a WebView metrics file
-
-Found 2026-10-27 during cleanup of D380. After exact application cleanup, removal
-of the owned synthetic application directory raises Windows access-denied error
-5 for a file beneath `EBWebView/BrowserMetrics`. The fixture records neither file
-attributes nor the file-owning process. A read-only attribute, retained mapping
-or other cause is not established. Do not broaden process termination or count
-profile/host deletion as successful fixture cleanup.
-
-The failed result records both scenario and cleanup as incomplete. A separate
-collection recovers 24 diagnostic files with verified archive integrity. The
-controller exits with interruption status after 32.489 minutes, and all five
-cloud resource types are independently absent. Native-path and ordinary account/
-profile cleanup have no successful receipt in that archive. Evidence remains in
-`.local/windows-packaged-correction-runtime-20261027/`; the source freeze and
-owned idle-sleep assertion have ended. Never revive the finished host.
-
-The next replay's fixture cleanup passes without a deletion retry or permission
-change. This does not establish the original failure's cause. The next diagnostic
-reuses the bounded file-user observer only for an owned regular failure path,
-retaining the original removal error even if that observation fails. No process
-is signaled by this observer; an empty file-user result does not prove absence of
-all references. D381 remains open.
-
-The combined 2026-10-29 replay reproduces removal failure after the debug scenario
-completes. The metrics file is neither read-only nor a reparse point; one file
-user is positively observed. Its exact image/role is unverified because the
-additional read-only connection fails. The terminal archive preserves all failure
-bytes; final retrieval and complete account cleanup remain unavailable. Source
-review identifies the missing bounded wait for profile users before removal.
-Add that wait with creation-bound observation handles and no broader signaling,
-then prove it on a fresh packaged matrix. Native crash diagnostics separately pass
-both modes; they do not resolve this cleanup finding or D392.
 
 ## D375: native validation loses transport during local maintenance sleep
 
