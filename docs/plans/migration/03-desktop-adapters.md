@@ -80,14 +80,15 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
-Independent review now verifies all six ordinary packaged cases and their native/
-credential cleanup, including both crash recoveries in each lifecycle mode.
-The aggregate remains failed: the separate file-user absence control has a
-fixture deadline error (D463), and account-cleanup upload fails before execution
-(D464). Both archives, network restoration, complete cloud absence and ended
-source freeze verify. The earlier native diagnostics remain valid. D381/D386 and
-the unexplained D392 remain open. See the
-[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#six-passing-packaged-cases-with-failed-aggregate-2026-10-29).
+Independent review verifies all six original Windows packaged cases, five actual
+file-user controls and complete native/credential/account/profile/task cleanup.
+D381/D386/D463 resolve within those correction scopes. The workflow still fails
+at post-cleanup read-only collection (D467); a later verified archive recovers all
+proof, but typed completion was not published. Cloud absence and ended freeze
+verify. D392's native cause remains unknown. The separate traced-MSI/corrected
+collection draft is prepared locally, but actual admission is blocked below
+10 GiB. See the
+[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#complete-case-and-account-proof-with-failed-transport-closure-2026-10-29).
 
 The verified Linux resource handover passes both native architectures,
 all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,

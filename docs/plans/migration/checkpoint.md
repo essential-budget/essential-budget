@@ -4,6 +4,75 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Capacity blocker; packaged cases and cleanup verified (2026-10-29)
+
+No validation host remains active. The completed scope
+`.local/windows-packaged-absence-reserve-20261029/` passes all six original
+packaged cases, all five actual file-user controls, complete native/credential
+cleanup and complete ordinary account/profile/task cleanup. Independent review
+also verifies the cleanup operation's exact remote identity and exit zero.
+D381, D386 and D463 resolve within those verified correction scopes; their
+original failures and remaining historical uncertainty are preserved.
+
+The workflow itself remains failed. Both immediate read-only collections after
+cleanup exit 255 with IAP destination-read failures (D467). The later final
+collection recovers all evidence without replaying cleanup. Terminal/final
+archives verify 92/94 files with original terminal bytes unchanged. All five
+cloud resource types are independently absent, all 671 source inputs match,
+the freeze ends and the owned idle assertion is absent. Typed workflow completion
+was not published. Never revive this finished scope. Thirty-four predecessors
+now require 170 complete queries before another host.
+
+The next diagnostic draft is
+`.local/windows-packaged-startup-trace-20261029/`. It preserves the original
+release assertions in three fresh lifecycles of a separate traced MSI and
+requires its complete archive/source review before ordinary execution. No traced
+MSI has compiled or run. Static observations can be removed to recover all four
+original Rust sources exactly. D466 retains the corrected draft insertion failure.
+The latest continuation defers account-cleanup receipt collection until positive
+account/network observations, then verifies the exact remote operation through a
+read-only collection. It never replays an invoked or uncertain mutation. Existing
+240 workflow/six encoding/thirty failed-or-missing-control checks and new
+38 upload-policy, twenty orchestration, forty-four cleanup-observation and thirteen
+deferred-cleanup controls pass. Actual corrected workflow proof remains pending.
+
+Admission is concretely blocked at about 9.9 GiB available: the next Windows
+scope requires at least 10 GiB; the prepared macOS regression and Linux builds
+require 12 GiB, with the unchanged 8 GiB execution floor. The latest Windows
+preparation refuses specifically at that capacity assertion before provisioning.
+The official Docker free-block reclaim completes again after the query containers
+are removed, with image/volume/running-container inventories unchanged and no
+meaningful capacity gain. Large remaining migration files are retained archives,
+source packages or verified artifacts; no further disposable compiler cache was
+identified. The earlier owned cleanup/compression/recovery maps remain intact.
+Unused other-project images and all database volumes remain untouched.
+
+A concrete optional cleanup proposal now identifies fourteen unused application/
+test images from other projects, with 13.45 GB of reported unique data; actual
+reclaim is not guaranteed. Exact IDs and zero container references are recorded
+in `.local/docker-unused-image-review-20261029/reviewed-unused-images.json`.
+Removing them requires explicit authorization because they are outside this
+migration's owned cleanup scope and may require rebuilding. The proposal excludes
+migration/base-service images, all containers and every volume. No deletion has
+run. D468 preserves the initial size-parser failure and corrected inspection.
+
+Developer input needed: free additional space, supply an external volume with
+sufficient capacity, or explicitly authorize removal of reviewed unused Docker
+images belonging to other projects. Prefer 20–30 GB of additional working space.
+Once available, recheck capacity and all current source/private workflow bindings,
+complete the diagnostic preparation review, audit all 170 predecessor queries,
+and run the corrected three-case diagnostic under the unchanged 75-minute bound.
+Preserve original D392 assertions and all failures. Continue independent prepared
+macOS/Linux builds with their existing admission/floor checks. The minimum Linux
+index retains ten verified roots, 2,909 Git files, 88 package names and four GTK
+capability providers. No minimum-GUI build/runtime proof exists yet.
+
+Keep the nineteen-file Windows implementation draft and separate Linux draft
+uncommitted until their remaining evidence requirements are satisfied. D392's
+native cause, D467's corrected actual workflow, D216 minimum GUI and remaining
+03.3 dependencies stay before 03.4/03.5. No product acceptance advances; financial
+entry stays recovery-required until phase 05. Next unused defect ID: D469.
+
 ## Corrected reserve workflow active; diagnostic and Linux preparation retained (2026-10-29)
 
 Fresh `.local/windows-packaged-absence-reserve-20261029/` is active. All 165
