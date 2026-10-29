@@ -1,5 +1,45 @@
 # Resolved defects
 
+## D517: image ancestry review repeats uniform metadata assumptions
+
+Found 2026-10-29 during the read-only refresh of the two-image capacity proposal.
+One attempt requires `RootFS.Layers`; the next requires `RootFS.Type`. Both fail
+on metadata records that do not describe a runnable filesystem, repeating D494's
+previously identified class. The failed observations remain in
+`.local/docker-additional-two-image-review-20261029/`; neither changes any image,
+container or volume.
+
+Resolved for read-only review by distinguishing explicit OCI index descriptors
+from runnable layer chains, while still requiring complete layers for each proposed
+target. Both exact images remain present with no container references or retained
+runnable descendants. Any later removal must recheck identities and references,
+use neither force nor parent pruning, and honor Docker's remaining reference checks.
+Removal still needs approval. Separate recoverable image archives have not yet
+been verified; do not confuse image-store sizes or validation archives with backups.
+
+## D516: recovery transition assumes an unchanged cache and only relative outputs
+
+Found 2026-10-29 while preparing recovery from the latest capacity-stopped build.
+The first draft expects seventeen separately handled cache entries, but the archive
+has eighteen because NetworkProcess now has a successfully compiled regular output.
+Construction fails; subsequent isolated subset checks do not qualify its incomplete
+transition. No runtime starts. Preserve
+`.local/linux-minimum-webkit-capacity-resume-arm64-20261029/` as failed preparation.
+
+A fresh draft then assumes every new Ninja output is a relative materialized path.
+Its guard refuses absolute aliases and two zero-timestamp records for an intentionally
+unmaterialized forwarding-header marker. This second refusal remains in
+`.local/linux-minimum-webkit-nine-header-resume-arm64-20261029/`.
+
+Resolved for preparation after exact path normalization, explicit zero-timestamp
+classification and a completed-header cache derived from successful build records.
+The final review binds all 62,386 ordinary workspace entries, nine completed headers,
+all fifty-five new output records and forty-six distinct materialized output paths.
+The original interrupted header and both complete failed archives remain unchanged.
+Three output-path refusal controls, five header-plan controls and all existing
+recovery/configuration controls pass. Actual resumed execution still requires its
+unchanged capacity admission and complete build/cleanup evidence.
+
 ## D513: retained-file sharing uses an unavailable metadata API
 
 Found 2026-10-29 in `.local/disk-clone-preservation-20261029/`. The first
