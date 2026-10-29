@@ -1,8 +1,37 @@
 # Migration session checkpoint
 
-Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
+
+## Docker capacity recovery after restart (2026-10-29)
+
+The developer has restarted the computer. Docker starts successfully, and the
+running unrelated service is healthy. Both D434 containers are now independently
+absent. Before removal, their stopped source trees, remaining native evidence,
+temporary state and selected compiled artifacts were retained in compressed
+archives with per-entry readback hashes. All 673 source bindings match in each
+scope; original failed receipts remain unchanged. The recovered AppImage logs
+and native prerequisite executable include empty files, so the missing original
+response and native cleanup remain unavailable. Do not convert either failed
+workflow into passing evidence or revive its workloads.
+
+Recovery evidence is in `.local/docker-capacity-recovery-20261028/`. Docker's
+allocated disk footprint falls from 75.84 GiB to approximately 69.16 GiB, with
+approximately 20 GiB host space available after recovery. The supported Docker
+trim operation exits zero and its helper is independently absent; it provides
+no material additional saving. All original images and all 38 volumes remain.
+No unrelated service, volume or project image is removed. D435 preserves the
+first collector's missing-directory failure and its corrected archival review.
+
+Continue **03.3** with fresh source-bound scopes for x64 debug/release packaging
+and actual AppImage ordinary/forced-detach handover. Serialize heavy work, check
+free space before admission and monitor it throughout; keep at least 8 GiB free
+by stopping the owned scope before filesystem exhaustion. The 19 Windows draft
+files and both branch implementations remain unchanged. D425/D429/D430/D433,
+minimum GUI D216, Windows authentication and remaining phase dependencies remain
+open as recorded below. Do not reduce Docker's disk-size slider or globally
+prune resources as a capacity workaround. Next unused defect ID: D436.
 
 ## Computer restart handoff (2026-10-28)
 

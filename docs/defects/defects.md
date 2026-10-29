@@ -1050,3 +1050,16 @@ attempt remaining collection, remove only the two recorded owned containers and
 independently verify absence. Preserve
 any unavailable native evidence and use fresh source-bound scopes, with build
 modes serialized and sufficient local capacity; never revive these failed runs.
+
+Post-restart recovery on 2026-10-29 succeeds. Both stopped containers are bound
+to their original IDs, owner labels and images, with no host mounts. Complete
+source/temporary-state archives preserve all readable evidence, and both sets
+of 673 source hashes match. Both containers are removed and independently
+absent. The recovered AppImage evidence includes empty diagnostic files and an
+empty native prerequisite executable; the original response/native cleanup
+remain unavailable. Original failed receipts are unchanged. Docker's allocated
+footprint falls by approximately 6.68 GiB; all original images, 38 volumes and
+the unrelated running service are retained. The supported trim operation passes.
+See `.local/docker-capacity-recovery-20261028/` and D435. Fresh serialized,
+capacity-monitored application/package evidence remains required before this
+finding is fully resolved.

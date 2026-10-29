@@ -5851,3 +5851,21 @@ reaches the actual AppImage UI and initializes its committed identity, then fail
 a separate mount-lifetime assertion (D433). Both credential scopes, data/socket/
 system paths, mounts and containers are absent. This resolves missing build
 prerequisites, not the application lifecycle gate.
+
+## D435: stopped-container collector assumes an unexecuted evidence directory exists
+
+Found 2026-10-29 during authorized post-restart recovery. The first collector
+requests the x64 scope's `.local` evidence directory, but release compilation
+failed before package cases created that directory. Docker reports the missing
+path and collection stops before any container removal. The original script,
+failed receipt and error remain in
+`.local/docker-capacity-recovery-20261028/`.
+
+Resolved by retaining the complete stopped source tree and temporary state in
+compressed archives, then reading every archived regular file to record its
+hash without extracting it. Both source trees match all 673 expected inputs.
+The same collection preserves available native evidence and selected compiled
+artifacts, including empty files left by the original filesystem failure.
+Ownership/image/no-mount checks precede removal; both exact containers are
+independently absent. This establishes archival recovery and container absence,
+not successful native cleanup or a passing original application scenario.
