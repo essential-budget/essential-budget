@@ -1,5 +1,37 @@
 # Open defects
 
+## D464: account-cleanup upload fails before remote invocation
+
+Found 2026-10-29 after all six packaged cases independently verify fixture
+cleanup. The cleanup operation's upload exits 1; its receipt records upload stage
+and `executionAttempted: false`. The cleanup script is never invoked. A separate
+final collection succeeds and verifies 93 files, but no account-cleanup receipt
+exists. Complete cloud absence subsequently verifies. The exact transport cause
+is unknown; cloud deletion does not substitute for account/profile cleanup.
+
+Preserve `.local/windows-packaged-file-user-wait-20261029/` as failed. A future
+workflow may make at most one fresh upload attempt only after positively verifying
+the failed upload receipt, unchanged source/script identity and sufficient time
+within the original absolute deletion. Never retry an uncertain or invoked
+operation. Test these refusal boundaries before a fresh scope; do not revive the
+finished scope or relabel its incomplete cleanup.
+
+## D463: file-user absence control leaves no enumeration reserve
+
+Found 2026-10-29 in the actual ordinary Windows file-user control. Creation
+mismatch refusal, held timeout and creation-checked exit pass, then independent
+absence fails with `Owned file-user observation deadline expired`. The fixture
+supplies exactly thirty seconds, while the helper requires thirty seconds still
+remaining before a bounded enumeration. Earlier native observation overhead
+consumes part of that time. The product caller already supplies sixty seconds.
+
+The control's owned paths and two credential targets clean up successfully; all
+six independent packaged cases subsequently pass. The aggregate remains failed.
+Preserve the original source and both archives in
+`.local/windows-packaged-file-user-wait-20261029/`. Use the existing sixty-second
+production deadline in the fresh absence subcase without lowering enumeration
+reserve or changing production behavior. Actual corrected proof remains pending.
+
 ## D458: candidate media-library signature uses an expired release key
 
 Found 2026-10-29 while preparing dav1d 1.5.4 as a possible dependency for the

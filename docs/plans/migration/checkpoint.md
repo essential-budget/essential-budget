@@ -4,6 +4,33 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Six packaged cases verified; separate control and account cleanup failed (2026-10-29)
+
+The scope `.local/windows-packaged-file-user-wait-20261029/` is finished failed.
+Independent semantic review verifies all original assertions in both lifecycle
+cases and all four initializer controls, including every fixture's credential and
+native-path cleanup. The actual file-user control proves creation mismatch
+refusal, held-process timeout and creation-checked exit without signaling.
+Its independent-absence subcase fails because it supplies only thirty seconds
+to a helper reserving thirty seconds for enumeration (D463). The production
+sixty-second deadline is unchanged; the corrected fixture still needs actual proof.
+
+Terminal and final archives verify all 92 and 93 files respectively, with original
+terminal case bytes unchanged. Account cleanup never executes: its upload fails
+before invocation (D464). No account-cleanup pass is claimed. Network restoration,
+complete independent absence of all five cloud resource types, all 671 unchanged
+inputs, ended source freeze and released idle assertion verify. Never revive this
+finished scope. Thirty-three predecessor scopes now require 165 complete queries.
+
+Continue with a fresh corrected file-user control and complete ordinary cleanup.
+A bounded upload retry is permitted only with positive proof that execution was
+never invoked; uncertain execution must not be replayed. Preserve the current
+failed aggregate and D381/D386/D392 uncertainties. D392's release recovery passes
+this time, but its original native cause remains unknown. Investigate with focused
+packaged diagnostics without extra successful retries or weakened assertions.
+Heavy Linux/macOS work still awaits storage capacity; independent preparation may
+continue. No acceptance or phase dependency advances. Next unused defect ID: D465.
+
 ## Packaged file-user workflow active; minimum inputs extended (2026-10-29)
 
 Fresh `.local/windows-packaged-file-user-wait-20261029/` is active. All 160
