@@ -1,5 +1,25 @@
 # Resolved defects
 
+## D494: capacity discovery assumes unavailable APIs and uniform receipt schemas
+
+Found 2026-10-29 during read-only capacity investigation. The private discovery
+first assumes this host's Python exposes `os.listxattr`, then assumes every
+historical receipt is an object. A follow-up failure recorder omits its JSON
+import. The separate image review also assumes every image metadata record has
+filesystem layers, including non-runnable records. These attempts fail without
+removing an image or changing retained evidence. Private failure records remain
+under `.local/capacity-duplicate-evidence-review-20261029/` and
+`.local/docker-additional-two-image-review-20261029/`.
+
+Resolved for discovery after native no-follow attribute inspection, explicit
+object receipt selection and optional image-layer handling complete successfully.
+Subsequent copy-on-write controls verify independent writes and matching metadata;
+508 retained files keep every original logical hash and path. Transparent
+filesystem compression preserves all 71 reviewed archive hashes, with 64 archives
+compressed. Independent readback passes. Measured host capacity does not establish
+substantial recovery, so admission limits remain unchanged. The separate exact
+two-image proposal remains subject to developer approval; no removal is inferred.
+
 ## D492: documentation review compares repository source against the transferred diagnostic map
 
 Found 2026-10-29 in the private documentation verification scope. The check uses
