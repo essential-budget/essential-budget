@@ -6138,3 +6138,127 @@ Resolved by invoking the existing diagnostic cleanup and build-record scripts
 by their actual names, followed by the six D421 encoding controls. All three
 remaining groups pass. No source assertion, control count or admission gate is
 removed; complete final preparation review remains required.
+
+## D444: private capacity inspection assumes uniform host metadata shapes
+
+Found 2026-10-29 during read-only capacity inspection. An initial cache traversal
+assumes a non-null parent list; a later historical receipt scan assumes every
+receipt is an object. Both reject before removal. A filesystem-clone preparation
+then finds the host Python lacks the selected extended-attribute API. Its
+portable attempt conservatively skips all attributed files and fails while
+summarizing an empty selection. No historical evidence is replaced by these
+failed attempts. Original recipes and observations remain in
+`.local/migration-build-capacity-recovery-20261029/`.
+
+Resolved with explicit nullable/object checks, the host's attribute inspection
+command and initialized empty-selection accounting. A scratch control verifies
+independent copy-on-write behavior. The corrected historical Linux pass verifies
+268 exact duplicate replacements, including byte digests, ownership, modes,
+modification times, extended attributes, absence of custom ACLs and independent
+inodes. Every original path and content remains readable; subsequent writes to
+a copy remain independent. The complete review is `linux-evidence-clone-review.json`
+in the same evidence directory. This is storage recovery, not product acceptance.
+
+## D421: diagnostic preparation encoding can exceed its collector limit
+
+Found 2026-10-28 in read-only review of the pending Windows diagnostic workflow.
+The producer accepts eight MiB of raw preparation evidence, encodes every byte
+as hexadecimal and adds JSON. An admitted maximum input therefore exceeds the
+collector's unchanged sixteen-MiB aggregate limit before other diagnostics are
+included. An actual local boundary control reproduces this mismatch. No cloud
+host is created and the failed no-host workflow is not revived.
+
+A separate prepared helper uses base64, retains the eight-MiB raw bound and
+checks the complete encoded output against twelve MiB. Six local controls pass,
+including original rejection, exact maximum binary round trip, multiple/empty
+files, Unicode names and both oversized input/encoding refusals. Original and
+corrected helper hashes, complete source and results are retained in
+`.local/windows-preparation-collection-bound-20261028/`. The sixteen-MiB collector
+limit remains unchanged. Integrate this reviewed helper into a fresh workflow,
+regenerate payload/source bindings and run actual Windows collection before
+closing the finding. No remote or packaged acceptance follows from these local
+controls; larger aggregate diagnostics remain a deliberate bounded refusal.
+
+Resolved for bounded preparation collection after the fresh actual Windows run
+encodes 476,500 raw bytes from eight preparation files into 635,521 bytes. The
+complete output remains below both unchanged bounds, and every decoded byte
+matches the independently verified final archive. Evidence is in
+`.local/windows-native-interactive-authenticated-20261029/independent-failure-review.json`.
+The subsequent ordinary publication failure is separate D447; no native crash
+scenario or packaged acceptance is inferred.
+
+## D443: clean-GTK AppImage build reaches the local capacity floor
+
+Found 2026-10-29 in the fresh debug-only production scope
+`.local/linux-production-packages-arm-clean-gtk-debug-20261029/`. The production
+DEB passes in 146.977 seconds, then the AppImage step reaches the unchanged
+8 GiB free-space floor. The controller stops only its positively owned container.
+All 676 source inputs remain unchanged, source/evidence and available artifacts
+are readback-verified in compressed archives, and independent container absence
+passes. The overall scope remains failed; no AppImage result is inferred.
+
+Recovery is in `.local/migration-build-capacity-recovery-20261029/`. Two inactive
+native compiler trees are archived with per-entry verification before removal.
+The GTK distribution source and patches are likewise archived before removing
+the owned source-preparation image and its thirteen exact, unshared cache records.
+The verified runtime image and compiled-library archives remain. A supported trim
+passes without material savings. Further capacity recovery and a fresh admitted
+AppImage scope are required; do not lower admission or execution floors.
+
+Resolved for bounded package execution after the fresh admitted scope
+`.local/linux-production-appimage-arm-memory-admitted-20261029/` passes the full
+production debug AppImage verifier in 320.007 seconds. Disposable dependency
+caches use bounded memory filesystems; artifacts and evidence remain persistent.
+The lowest observed free capacity is 10,545,377,280 bytes, above the unchanged
+8 GiB floor. No memory-limit or out-of-memory event occurs. All 676 inputs,
+archival readback and independent container absence verify. Release and actual
+GUI requirements remain separate; ongoing local capacity remains limited.
+
+## D445: memory-cache preparation attempts runtime ownership changes without capabilities
+
+Found 2026-10-29 in
+`.local/linux-production-appimage-arm-memory-cache-20261029/`. The disposable
+scope drops all capabilities, so its attempted parent-directory ownership change
+is correctly denied. It fails before copying product source. The original
+collector then cannot find the uncreated source tree and retains the stopped
+container. Recovery archives the empty directories and injected init placeholder,
+verifies all changed paths and independently removes the owned container. Earlier
+recovery guards reject an unarchived init placeholder and unordered diff output;
+those observations remain preserved.
+
+A first image-preparation recipe treats a local content identifier as a registry
+name and fails before building. Its recipe/log remain in
+`.local/linux-gtk-runtime-arm-memory-preparation-20261029/`. The corrected recipe
+binds the existing local tag to its exact image, creates ordinary-owned parents
+at build time and retains all base layers. It passes in
+`.local/linux-gtk-runtime-arm-memory-parents-20261029/`. No runtime capability is
+added. An intermediate replay refuses below the unchanged admission floor before
+creating resources. Fresh actual production proof is in
+`.local/linux-production-appimage-arm-memory-admitted-20261029/`; follow its
+receipt through collection and independent cleanup before closing this finding.
+Only disposable dependency caches use bounded memory filesystems. Product
+artifacts, logs and source evidence remain on persistent container storage.
+
+Resolved for memory-cache preparation after the fresh ordinary-account image
+and exact cache-mount ownership checks pass, followed by full production debug
+AppImage verification, persistent evidence collection and independent container
+absence. All capabilities remain dropped and container swap remains disabled.
+Both failed preparation attempts and the pre-resource admission refusal stay
+preserved; no full release matrix or GUI pass is inferred.
+
+## D446: mounted-image teardown failure prevents a complete verification receipt
+
+Found 2026-10-29 in the first actual production AppImage mount review. Its direct
+unmount command returns nonzero during finalization, before the result is written.
+The log retains the teardown exception but cannot establish the preceding full
+verification result. The scope remains failed; available streams are collected
+and the container is independently absent. Preserve
+`.local/linux-production-appimage-mounted-arm-20261029/`.
+
+Resolved in a fresh exact-artifact scope that retains the primary result before
+teardown and signals the owned mount runtime to exit. All 1,262 entries, 699
+manifest-bound database files, the GTK version and six corrected embedded icons
+verify. The mount and runtime process are independently absent, followed by
+container absence. No fallback unmount is needed. Evidence is in
+`.local/linux-production-appimage-mounted-signal-arm-20261029/`. Actual application
+GUI behavior and minimum-runtime proof remain separate obligations.

@@ -912,26 +912,6 @@ D039 follow-up: the noninteractive exit failure was isolated with bare-window co
 
 Found 2026-10-15 during hosted attempt 7. Earlier disposable restore runs passed, but this attempt exhausted all 60 healthy-state polls. The original health logger records HTTP status only, so the intermediate project states are unknown. Later runs must preserve recognized lifecycle states and bounded elapsed observations. This failed attempt is not replaced by earlier successes. Attempts 8, 10, and 11 subsequently reached healthy within the unchanged bound; attempt 10 recorded COMING_UP and RESTORING before ACTIVE_HEALTHY after 39 polls (211.942 seconds). Attempt 11 restored after 38 polls (197.157 seconds) and passed the complete scenario. Retain the failed attempt and evaluate production retry/recovery behavior in phase 07; the original intermediate states cannot be reconstructed.
 
-## D421: diagnostic preparation encoding can exceed its collector limit
-
-Found 2026-10-28 in read-only review of the pending Windows diagnostic workflow.
-The producer accepts eight MiB of raw preparation evidence, encodes every byte
-as hexadecimal and adds JSON. An admitted maximum input therefore exceeds the
-collector's unchanged sixteen-MiB aggregate limit before other diagnostics are
-included. An actual local boundary control reproduces this mismatch. No cloud
-host is created and the failed no-host workflow is not revived.
-
-A separate prepared helper uses base64, retains the eight-MiB raw bound and
-checks the complete encoded output against twelve MiB. Six local controls pass,
-including original rejection, exact maximum binary round trip, multiple/empty
-files, Unicode names and both oversized input/encoding refusals. Original and
-corrected helper hashes, complete source and results are retained in
-`.local/windows-preparation-collection-bound-20261028/`. The sixteen-MiB collector
-limit remains unchanged. Integrate this reviewed helper into a fresh workflow,
-regenerate payload/source bindings and run actual Windows collection before
-closing the finding. No remote or packaged acceptance follows from these local
-controls; larger aggregate diagnostics remain a deliberate bounded refusal.
-
 ## D429: AppImage assembly modifies integrity-bound database resources
 
 Found 2026-10-28 while assembling an ARM64 AppImage from the verified handover
@@ -1000,3 +980,28 @@ unchanged privacy audit. The ordinary-account runtime image preserves its base
 layers. Production package and actual GUI proof remain required. Evidence is in
 `.local/linux-gtk-library-review-arm-20261029/` and
 `.local/linux-gtk-runtime-arm-20261029/`.
+
+## D447: actual Windows receipt replacement fails with a delete-sharing reader
+
+Found 2026-10-29 in
+`.local/windows-native-interactive-authenticated-20261029/`. Both diagnostic
+build modes prepare successfully and the ordinary interactive task starts, but
+its first actual publication control raises Windows access-denied error 5 while
+replacing a receipt held by a delete-sharing reader. The controller publishes a
+failed result; no native crash scenario or network-isolation step executes.
+The initial-state observer waits for successful isolation admission until its
+bound rather than reacting immediately to this independently failed task.
+
+The guarded failure collection preserves eighteen files in a verified archive,
+including the original traceback and all preparation files. The controller exits
+-2; all five cloud resource types are independently absent, all 671 source inputs
+match, and the source freeze and temporary idle-sleep assertion end. Native/account
+cleanup remains unavailable. A private early-rescue preflight refuses its parent
+process identity and a subsequent nonexistent script before remote execution;
+those read-only observations do not alter the failed task.
+
+Investigate the file-replacement API's open-handle semantics, preserving actual
+held-reader success, refusal, bounded failure and ownership controls. Correct the
+initial failed-task observation before a fresh workflow. Do not delete and recreate
+the receipt, loosen ACLs, relax bounds or mark this as native recovery evidence.
+D392/D396–D398 and the complete packaged matrix remain required.
