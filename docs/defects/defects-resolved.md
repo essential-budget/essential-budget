@@ -5869,3 +5869,41 @@ artifacts, including empty files left by the original filesystem failure.
 Ownership/image/no-mount checks precede removal; both exact containers are
 independently absent. This establishes archival recovery and container absence,
 not successful native cleanup or a passing original application scenario.
+
+## D433: AppImage fixture assumes application exit immediately removes its mount
+
+Found 2026-10-28 after actual AppImage admission, UI rendering and committed
+database initialization pass. Killing the verified native application ends its
+launcher, but the original FUSE mount remains while the database survives. The
+fixture's immediate mount-absence assertion fails in the 14.719-second case.
+Supported database cleanup then leaves no credential, database/socket/system
+path or FUSE mount; independent container absence passes. Preserve the original
+assertion, logs and failed result in
+`.local/linux-appimage-prerequisite-corrected-20261028/`.
+
+Measure ordinary surviving-mount handover on the next launch, including removal
+after supported database shutdown. Separately test positively owned forced FUSE
+detachment with a surviving server to establish the unavailable-path case. Keep
+committed identity, exact resource verification, immediate bootstrap assertions
+and independent cleanup; do not label fixture detachment as automatic runtime
+behavior or count this failed case as passing.
+
+The capacity-monitored replay on 2026-10-29 passes both handovers, then fails a
+second immediate mount-absence assertion after supported application quit.
+Native cleanup and independent container absence pass; all original source
+inputs match. Preserve that failure in
+`.local/linux-appimage-capacity-replay-20261029/`.
+
+Resolved for the observed mount lifecycle by awaiting actual FUSE teardown with
+the existing ten-second bound after supported quit. The fresh case in
+`.local/linux-appimage-unmount-replay-20261029/` passes in 36.247 seconds after a
+29.201-second native prerequisite. Four actual AppImage mounts cover ordinary
+surviving-mount handover, an explicitly fixture-detached mount with the old server
+still alive, immediate committed-identity bootstrap, supported shutdown and
+offline relaunch. Both handovers change the authenticated server PID while
+preserving identity and metadata. All 699 resource entries are checked on each
+launch. Both credentials, data/socket/system paths, FUSE mounts and the session
+are absent; all 673 source inputs match and the container is independently absent.
+No bootstrap retry or arbitrary delay is added. This is ARM64 debug artifact
+proof at glibc 2.35, not minimum-runtime, updater, production packaging or the
+complete slow-start matrix. D429/D430 and their owning work remain open.

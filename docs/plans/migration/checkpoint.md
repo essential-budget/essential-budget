@@ -4,6 +4,31 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Actual AppImage handover verified; x64 matrix active (2026-10-29)
+
+The fresh bounded AppImage case passes in 36.247 seconds with four real FUSE
+mounts, ordinary surviving-server handover, explicitly forced-detach handover,
+unchanged identity/metadata, offline relaunch and complete native/session/mount
+cleanup. All 673 source inputs match and independent container absence passes.
+D433 is resolved for its mount-lifecycle scope; its two failed assumptions and
+D434's interrupted original run remain preserved. Evidence:
+`.local/linux-appimage-unmount-replay-20261029/`. Production AppImage preservation
+D429, updater D430, minimum GUI D216 and broader packaging acceptance remain.
+
+A fresh x64 scope is active in
+`.local/linux-packaged-capacity-x64-20261029/`, with sequential analysis, debug
+build/package/lifecycle, then release build/package/lifecycle. Follow its current
+receipt through terminal collection and independent cleanup; do not duplicate
+it or change the isolated checkout's 673 non-documentation inputs. Capacity is
+checked at admission and throughout execution. No other heavy native build is
+running. Production-packaging drafts may be prepared privately while it runs.
+
+Cloud authentication was rechecked after restart and still requires
+reauthentication; no token is retained, account changed or Windows host created.
+Record: `.local/cloud-auth-after-restart-20261029/status.json`. Keep the original
+75-minute Windows deletion limit and D421's corrected collection helper. All
+03.3 dependencies remain before 03.4/03.5. Next unused defect ID: D436.
+
 ## Docker capacity recovery after restart (2026-10-29)
 
 The developer has restarted the computer. Docker starts successfully, and the
