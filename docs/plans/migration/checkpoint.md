@@ -4,6 +4,36 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Windows native failure preserved; owned temporary-path correction next (2026-10-29)
+
+The Windows workflow `.local/windows-native-publication-replay-20261029/` is
+finished failed. D447's actual administrative and ordinary held-reader controls
+pass. D452 identifies the fixture's short-name temporary-path assumption: three
+Unicode debug subtests fail reading metadata after successful bootstrap, while
+all six long-path crashes recover. Only six of twelve independent credential
+checks are captured, so complete native/account cleanup remains unverified and
+release execution does not start. Both full archives, all original failures and
+D453's review correction are preserved. All five cloud resource types are
+independently absent; all 671 source inputs match, source freeze ends and the
+owned idle-sleep assertion is absent. No cloud workload remains active.
+
+Prepare a fresh combined native and six-case packaged matrix from
+`.local/windows-combined-matrix-preparation-20261029/`, which is currently partial
+only. Normalize the owned temporary directory's alias while proving the same
+physical directory; preserve the conservative product path policy and every
+original recovery assertion. Require thirty-one complete predecessor audits
+(155 queries), fresh payload/source bindings and the unchanged 75-minute deletion.
+Do not revive a finished scope or infer D392 resolution from partial debug proof.
+
+ARM64 production debug/release DEB/AppImage and corrected-GTK debug GUI evidence
+remain verified. The prepared macOS shared-builder regression and x64 GTK build
+remain unstarted below the 12 GiB heavy-build admission threshold; keep the 8 GiB
+execution floor. Additional local capacity or an external drive has been requested
+while independent Windows preparation continues. D216 minimum GUI and remaining
+03.3 dependencies stay required before 03.4/03.5. Financial entry remains
+recovery-required until 05. The nineteen-file Windows draft and separate Linux
+packaging draft remain uncommitted. Next unused defect ID: D454.
+
 ## ARM64 release verified; Windows native diagnostics active (2026-10-29)
 
 ARM64 production debug/release DEB and AppImage checks now pass. The release

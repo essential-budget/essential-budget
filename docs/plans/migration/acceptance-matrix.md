@@ -82,6 +82,14 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+Actual Windows receipt publication now passes administrative and ordinary-account
+held-reader controls (D447 resolved). Native debug diagnostics retain three
+Unicode fixture-path errors and six recovered long-path crashes; release and
+complete native/account cleanup are unavailable (D452). Both full archives and
+independent cloud absence verify. The fixture correction and complete matrix
+remain required; D392 and phase dependencies do not advance. See the
+[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#actual-publication-proof-and-native-temporary-path-failure-2026-10-29).
+
 The verified Linux resource handover passes both native architectures,
 all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,
 and actual ARM64 AppImage ordinary/forced-detach handover. D425 and D433 are
