@@ -959,3 +959,36 @@ that the updater may be unable to update the package. Preserve the warning in
 application lifecycle failure, but updater compatibility is unproven. Inspect
 the pinned runtime/CLI and verify corrected release metadata before phase 13
 update acceptance. No updater or publication gate is advanced.
+
+## D439: bundled GTK icon metadata contains upstream home-directory paths
+
+Found 2026-10-29 after the corrected AppImage metadata verifier passes all
+1,262 staged/extracted entries: 1,061 regular files, 33 contained links and 168
+directories. The following complete artifact privacy audit rejects six path
+occurrences in the bundled GTK library. The production AppImage step fails after
+78.531 seconds; the preceding debug DEB passes in 142.190 seconds. Release modes
+do not execute. Source binding, readback-verified archival collection and
+independent container absence pass. Preserve
+`.local/linux-production-packages-arm-metadata-20261029/` as failed evidence.
+
+Bounded byte inspection identifies six embedded SVG export-filename metadata
+attributes, rather than a path from this repository's build. The source component
+is the distribution's GTK 3.24.33-1ubuntu2.2. These are upstream home-directory
+paths and remain excluded from tracked evidence. A first diagnostic selected an
+unbounded context; its original bytes are retained in a readback-verified compressed
+archive, and the corrected bounded review records only portable context.
+
+Do not relax artifact privacy, ignore the library or strip rendering data.
+Prepare the same maintained distribution source with only the SVG export-path
+metadata removed before resource compilation; verify the exact source/build,
+resulting library and actual packaged GUI behavior. No correction or AppImage
+production pass is established yet. Existing D429/D430 and minimum GUI D216
+obligations remain separate.
+
+D439 preparation update: signed distribution source acquisition and all three
+archive digests verify. The first preparation's broad SVG traversal refuses an
+unrelated demo asset before compilation; its failed build is retained. The fresh
+preparation binds exactly six packaged source icons by digest. All six PNG renders
+are identical, and parsed XML differs only by the removed export metadata.
+Compilation is active in `.local/linux-gtk-privacy-build-arm-scoped-20261029/`;
+no rebuilt-library or new package result is yet claimed.

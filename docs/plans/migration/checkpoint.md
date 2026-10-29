@@ -4,6 +4,64 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## AppImage metadata verified; bundled GTK privacy correction required (2026-10-29)
+
+The fresh production scope in
+`.local/linux-production-packages-arm-metadata-20261029/` finishes failed and
+is independently absent. Debug DEB passes in 142.190 seconds. AppImage staged
+and extracted inventories match all 1,262 entries, resolving D438, then the
+unchanged privacy audit rejects six upstream home-directory paths embedded in
+GTK SVG export metadata (D439). No production AppImage or release mode passes.
+All 676 inputs match, and failed evidence/readback-verified archives remain.
+
+The same GTK 3.24.33-1ubuntu2.2 distribution source is verified in
+`.local/linux-gtk-source-preparation-20261029/`. The first preparation refuses an
+unrelated demo SVG; preserve `.local/linux-gtk-privacy-build-arm-20261029/` as
+failed. The six exact packaged source icons now pass unchanged-rendering and
+XML-equivalence controls. Their corrected compilation is active in
+`.local/linux-gtk-privacy-build-arm-scoped-20261029/` with distribution hardening
+and platform features retained. Follow its build result, verify the rebuilt
+library, prepare the owned runtime image and resume fresh production/GUI scopes.
+Keep all original failed receipts. No artifact-privacy exception is authorized
+or introduced.
+The x64 AppImage toolchain derivative is verified in
+`.local/linux-appimage-x64-toolchain-preparation-20261029/`; it retains the
+approved base layers and ordinary account. No package workload is active.
+All five local native tasks pass uncached in 78.156 seconds; the earlier static
+and coverage graph passes all 22 tasks uncached with 515 unit cases. The source
+and privacy gates pass after documentation updates. The configured cloud account
+still requires reauthentication on its fresh read-only check. All 03.3 and
+minimum GUI obligations remain before 03.4/03.5. Next unused defect ID: D440.
+
+## AppImage permission-preserving verification replay (2026-10-29)
+
+D437 checksum compatibility is resolved: all three controls pass on actual
+Python 3.10.12 and the production debug DEB passes in 143.026 seconds. The
+AppImage step then fails at directory-mode comparison (D438); all 699 database
+files still match. The failed scope's source/evidence archive and independent
+container absence pass. Exact-artifact diagnostics establish that the runtime
+extractor creates 0700 directories while image metadata retains 0755.
+
+The working helper now uses the standard filesystem extractor at the validated
+AppImage offset and preserves every mode/hash/link assertion. Thirteen local
+filesystem controls pass. All five local native tasks pass uncached in 78.156 seconds. A fresh
+serialized production scope is active in
+`.local/linux-production-packages-arm-metadata-20261029/`. Follow its receipt
+through terminal collection and cleanup. The source count remains 676. No product row advances; earlier phase dependencies and cloud authentication
+remain unchanged. Next unused defect ID: D439.
+
+## Production checksum compatibility replay (2026-10-29)
+
+The first production scope in `.local/linux-production-packages-arm-20261029/`
+fails after 151.588 seconds because the worker's Python lacks `hashlib.file_digest`
+(D437). Its complete source/evidence and debug artifact are readback-verified;
+all 676 inputs match and the container is independently absent. No production
+package is accepted. The checksum correction and three local filesystem controls
+pass; fresh validation is in
+`.local/linux-production-packages-arm-checksum-20261029/`. Follow that receipt
+through collection and cleanup; do not revive the original failed scope. The
+source count remains 676 with fresh hashes. Next unused defect ID: D438.
+
 ## Fresh x64 matrix verified; production packaging validation active (2026-10-29)
 
 The x64 debug/release matrix in `.local/linux-packaged-capacity-x64-20261029/`
