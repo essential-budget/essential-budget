@@ -4,10 +4,39 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Corrected Windows controlled replay complete (2026-10-29)
+
+Verified documentation bases are `c0f1d55` on the Windows branch and `092fd40`
+on the Linux branch. The corrected Windows scope has completed successfully;
+never revive `.local/windows-startup-corrected-replay-20261029/`. All three
+original release cases pass in 106.066, 89.273 and 100.816 seconds, with two real
+controlled readiness transitions per case. Complete archives, exact native and
+account cleanup, typed completion, independent absence of all five cloud kinds,
+all 671 inputs, ended freeze and released idle assertion independently verify.
+D500 preserves the failed extra banner assertion and its strict correction.
+Thirty-eight predecessors now require 190 complete absence queries.
+
+The four-file Windows correction remains uncommitted. D499's source-review
+candidate concerns predecessor PID reuse in the preliminary observation; investigate
+it before finalizing the correction and running the full corrected package gate.
+D487's original failure and D392's unexplained historical failure remain preserved.
+The active minimum WebKit build continues under its original bounds. Minimum-GUI
+preparation now includes both retained packages, verified toolchain and pinned
+reader inputs, 676 source inputs and a draft full-lifecycle controller in
+`.local/linux-minimum-gui-preparation-20261029/`. That controller is not executable
+until completed WebKit evidence, prefix bindings and final preparation review exist.
+Do not confuse this preparation with an actual minimum GUI pass.
+
+The corrected x64 guest remains prepared pending the twelve-GiB admission floor.
+The two additional Docker-image removals still await approval. All implementation
+drafts, failed evidence and phase dependencies remain preserved. Continue D499,
+the bounded build, remaining preparation and any admitted validation directly.
+Next unused defect ID: D501.
+
 ## Reproduced Windows transition and correction draft (2026-10-29)
 
-Latest verified documentation commits before this continuation are `698f38f`
-on the Windows branch and `57eaeaa` on the Linux branch. The completed controlled
+Latest verified documentation commits before this continuation are `c0f1d55`
+on the Windows branch and `092fd40` on the Linux branch. The completed controlled
 scope `.local/windows-startup-transition-20261029/` reproduces D487 in all three
 release cases. Each case remains failed. Terminal/final archives, unchanged case
 bytes, native/account cleanup, independent five-kind cloud absence, all 671 inputs,
@@ -41,7 +70,20 @@ D497 resolves after both complete source gates and twelve exact-review rejection
 controls per worktree pass. No detection rule changes. The prepared x64 guest
 retains its original verified 676-input snapshot; only hygiene review metadata
 differs in the current Linux worktree, with all other 675 inputs unchanged.
-Next unused defect ID: D498.
+Independent minimum-GUI preparation in
+`.local/linux-minimum-gui-preparation-20261029/` binds both retained 703-file
+instrumented Debian packages to unchanged application source. Both executables
+require at most glibc 2.34; the verified GTK library requires at most 2.33. Eight
+package-path controls pass, and the prepared fixture inherits the complete
+original lifecycle and cleanup assertions. D498 preserves the rejected toolchain
+layout assumption and resolves after the standalone ARM toolchain archive and
+all three container absences independently verify. Actual minimum GUI execution,
+the new native credential probe build and completed WebKit remain required.
+The Windows corrected host has passed its 98 native policy tests; packaged
+execution and all terminal cleanup remain active requirements. No phase gate
+advances. D499 records a further source-review candidate in the preliminary
+Windows predecessor observation. Investigate PID reuse before finalizing the
+draft correction; do not mutate the active scope. Next unused defect ID: D500.
 
 ## Controlled Windows timing and full x64 guest continuation (2026-10-29)
 

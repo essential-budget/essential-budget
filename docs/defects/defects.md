@@ -1,5 +1,25 @@
 # Open defects
 
+## D499: preliminary startup observation can confuse a reused predecessor PID
+
+Candidate found by source review on 2026-10-29 in the uncommitted Windows retry
+correction. `WindowsServerProcess::restart_with` verifies the old postmaster PID
+is absent before creating a replacement. The new `startup_phase` independently
+queries that PID again before connecting. If the identifier is reused between
+those operations, the old record can be refused even though the new held server
+and its authenticated endpoint remain valid. If the replacement receives the same
+PID, the old record's port or ready phase can be mistaken for the replacement's
+state. The original implementation attempted the authenticated connection before
+this preliminary observation.
+
+No actual PID-reuse reproduction or historical failure cause is established.
+The completed controlled Windows replay preserves its frozen inputs and original
+assertions; all three cases and cleanup pass. Keep its result separate and investigate this draft regression
+before finalizing the correction. Any adjustment must retain the positive
+predecessor-absence check before creation, held process identity, physical path,
+endpoint ownership, post-failure record checks and immediate refusal of a failed
+connection that was already observed ready.
+
 ## D496: Unix startup retry observes readiness only after a failed connection
 
 Candidate found by source review on 2026-10-29 while correcting Windows D487.
@@ -127,6 +147,14 @@ strict. Earlier draft checks are retained; revised runtime and exact diagnostic
 compilation pass. Fresh controlled packaged replay has entered preflight in
 `.local/windows-startup-corrected-replay-20261029/`; actual corrected Windows
 acceptance remains pending.
+
+The corrected controlled replay now passes all three original release lifecycles
+and all cleanup. Each case observes two real starting-to-ready failed-connection
+transitions and completes both required worker recoveries. Terminal/final archive
+integrity, all 671 inputs, typed completion, independent cloud absence and ended
+freeze independently verify. The original failed scope is preserved. D499's
+additional predecessor-observation candidate and the complete corrected native/
+package gate remain required before finalizing the production correction.
 
 ## D469: x64 GTK link-time optimizer fails through parallel-job descriptors
 
