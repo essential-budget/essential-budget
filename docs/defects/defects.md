@@ -1,5 +1,77 @@
 # Open defects
 
+## D474: libmanette's default Vala bindings lack their build generator
+
+Found 2026-10-29 in `.local/linux-minimum-dependencies-arm64-20261029/`.
+The offline glibc 2.34 scope builds and installs ICU, libaom, libyuv, libavif,
+Hyphen, Flite and libbacktrace. Libmanette configuration then stops because
+`vapigen` is unavailable. Its default Vala bindings remain enabled. The actual
+aggregate fails after 335.043 seconds; all source/build/prefix evidence verifies
+and the owned container is absent. D473's later metadata query never executes.
+
+Continue from the hash-verified installed outputs and original libmanette source
+with the missing build prerequisite supplied. Preserve all default product
+features and the failed configuration. Review the completed libraries and actual
+metadata independently before claiming dependency readiness. No complete minimum
+GUI or WebKit runtime proof exists.
+
+## D473: dependency version query names a different Hyphen package
+
+Found by source inspection on 2026-10-29 while the isolated minimum-dependency
+build is active. The verified upstream Makefile installs `hyphen.pc`, but the
+private final version query names `hyphen-2`. The actual metadata query has not
+yet run. A guard refuses an attempted pre-upload correction because the script
+has already transferred; the active workload remains unchanged.
+
+Preserve the bound script and candidate record in
+`.local/linux-minimum-dependencies-arm64-20261029/`. Review the actual aggregate
+outcome and any completed component artifacts. If the final query fails, retain
+that failure and review the existing libraries with the correct package name in
+a fresh owned scope. Do not rebuild verified libraries merely to change metadata
+inspection or claim that this static candidate is an executed test result.
+
+## D472: traced Windows package preparation omits its required source-map transfer
+
+Found 2026-10-29 in `.local/windows-packaged-startup-trace-20261029/`.
+All 170 predecessor queries, automatic deletion, nineteen payload checks,
+97 native tests and 2,160 retained package hashes verify. The diagnostic helper
+then raises `FileNotFoundError` for its required source-input map because that
+file was omitted from the transfer manifest. No traced MSI or ordinary lifecycle
+runs. The workflow fails before readiness. Build output is retained; all five
+cloud resource types are independently absent, all 671 source inputs match,
+the source freeze ends and the owned idle assertion is absent.
+
+The fresh scope adds that exact map as the twentieth payload. Both cloud entry
+points require its presence, unique name, location, digest and exact agreement
+with the transferred repository map before effects. Seventeen controls pass,
+including rejection of the actual failed manifest; thirteen bounded transfer
+controls also pass. Actual corrected Windows preparation and runtime proof remain
+pending. Preserve the original failed workflow and D392/D467 requirements.
+
+## D469: x64 GTK link-time optimizer fails through parallel-job descriptors
+
+Found 2026-10-29 in
+`.local/linux-gtk-privacy-build-x64-owned-20261029/`. The emulated x64
+GTK build reaches GDK linking, then recursive make reports `write jobserver:
+Bad file descriptor`; the LTO wrapper exits 2 and the linker fails. The full
+source/build/evidence archive is verified and the owned container is absent.
+The archived generated Makefile confirms distribution `-flto=auto` flags.
+The exact reason those descriptors became unusable is not yet established.
+
+A fresh bounded build selects one LTO worker with `-flto=1`, preserving LTO,
+all other distribution/hardening flags, the six-attribute privacy correction,
+and every export/dependency/rendering check. A recorded comparison requires
+that only LTO concurrency changed. [GCC documents the worker-count option and
+automatic jobserver selection](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
+The `-flto=1` replay reproduces the same bad-descriptor failure. Its archived
+Makefile verifies the changed LTO flags and all other flags; evidence collection
+and container absence pass. Both failed workflows remain preserved. A fresh
+scope recovers every prior build output with verified hashes, then runs the
+specific failed GDK link and complete build with serial make as well. It never
+disables LTO. Actual corrected compilation and library review remain pending.
+This build issue does not alter product features or permit minimum-GUI
+acceptance from a glibc 2.35 runtime.
+
 ## D467: post-cleanup receipt reads fail despite successful cleanup execution
 
 Found 2026-10-29 in `.local/windows-packaged-absence-reserve-20261029/`.
@@ -20,7 +92,7 @@ It requires bounded positive account/network observations and then a source-boun
 read-only collection that verifies the original remote operation. Invoked or
 uncertain mutations are never replayed. Forty-four observation, thirteen deferred
 collection and twenty sequencing controls pass locally; actual corrected Windows
-workflow verification remains blocked by capacity. Do not relabel this failed
+workflow verification is running after approved capacity recovery. Do not relabel this failed
 workflow or lower admission thresholds to obtain that proof.
 
 ## D464: account-cleanup upload fails before remote invocation

@@ -18,14 +18,14 @@ without blocking internal work. Client/minimum-version, authenticated-server and
 packaged application gates remain pending. No acquisition choice or support floor
 has changed.
 
-The [current Windows replay](evidence/03.3-windows-packaged-lifecycle.md#native-diagnostics-pass-and-webview-cleanup-recurrence-2026-10-29)
-verifies both ordinary native modes, twenty-four crashes and complete native
-credential cleanup after the owned temporary-path correction (D452 resolved).
-The debug packaged scenario completes, then WebView profile cleanup reproduces
-D381. The terminal archive verifies, but complete packaged/account cleanup and
-final retrieval remain unavailable. All cloud resources are independently absent.
-Continue the bounded file-user cleanup correction and remaining packaged matrix;
-D392 and all phase dependencies remain required.
+The [latest completed Windows runtime](evidence/03.3-windows-packaged-lifecycle.md#complete-case-and-account-proof-with-failed-transport-closure-2026-10-29)
+verifies all six original packaged cases, five actual file-user controls and
+complete native/credential/account cleanup. D381/D386/D463 resolve within those
+correction scopes. Immediate post-cleanup collection fails (D467); the later
+archive recovers the evidence, but the workflow remains failed. All cloud
+resources are absent. After explicitly approved capacity recovery, a separate
+traced-MSI diagnostic and corrected collection workflow are active. Follow the
+checkpoint; D392, D467 and every phase dependency retain their required evidence.
 
 The [packaged Windows continuation](evidence/03.3-windows-packaged-lifecycle.md)
 now verifies all five rebuilt MSI variants after storage commit `4cb78d5`.
