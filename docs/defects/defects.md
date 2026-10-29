@@ -992,3 +992,11 @@ preparation binds exactly six packaged source icons by digest. All six PNG rende
 are identical, and parsed XML differs only by the removed export metadata.
 Compilation is active in `.local/linux-gtk-privacy-build-arm-scoped-20261029/`;
 no rebuilt-library or new package result is yet claimed.
+
+D439 component update: the separate full source build completes in 337.094
+seconds. Independent review verifies version 3.24.33, all 4,574 exports, all
+23 direct dependencies, 423 embedded resources, six source-bound icons and the
+unchanged privacy audit. The ordinary-account runtime image preserves its base
+layers. Production package and actual GUI proof remain required. Evidence is in
+`.local/linux-gtk-library-review-arm-20261029/` and
+`.local/linux-gtk-runtime-arm-20261029/`.

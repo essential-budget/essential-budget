@@ -6085,3 +6085,56 @@ directory modes, 33 links and all 699 database files. The standard extractor
 preserves the actual image metadata, and the new directory-mode control passes.
 The subsequent artifact-privacy refusal is separate D439; no full AppImage
 production or release-matrix pass is inferred.
+
+## D440: GTK source preparation builds generated test resources in the source tree
+
+Found 2026-10-29 during the same-version GTK privacy correction. All six
+source-icon render checks pass and the library compiles, but the aggregate build
+fails after 206.680 seconds when a test resource rule attempts to create a
+symbolic link over an existing generated source file. Preserve the failed
+recipe and full log in `.local/linux-gtk-privacy-build-arm-scoped-20261029/`.
+No completed library/toolchain or product package is accepted from that build.
+
+The distribution's build rules use a separate build directory. The fresh private
+recipe follows that layout, retaining all features, hardening flags and test
+build targets; no assertion or target is removed. Its source and recipe bindings
+are in `.local/linux-gtk-privacy-build-arm-separate-20261029/`. Full compilation
+and subsequent actual package/GUI verification remain required.
+
+Resolved for source-build layout after the fresh separate-directory build
+completes all enabled targets in 337.094 seconds. Vendor test targets compile;
+the vendor tests are not executed. Independent library review and a verified
+runtime image pass. Actual product GUI proof remains under D439. The original
+failed in-source build remains preserved.
+
+## D441: exact build-cache cleanup initially leaves the selected record
+
+Found 2026-10-29 after preserving the completed GTK libraries in readback-verified
+archives and preparing a separate runtime image. Removing the positively owned
+compilation image succeeds. The first cache cleanup, restricted to its exact
+record and an additional private filter, reports zero bytes and leaves that
+record present. The independent absence assertion correctly fails. Preserve
+`compiled-cache-removal.log` and the original observation under
+`.local/linux-gtk-library-review-arm-20261029/`.
+
+Resolved after a fresh ownership review verifies the same immutable record is
+reclaimable and unshared. Cleanup targets only that exact identifier, succeeds,
+and a new complete cache inventory proves its absence. The compilation image is
+also absent. Compiled and stripped library bytes, source inputs, recipes, logs,
+source-parent image and replacement runtime image remain available. No broad
+pruning or unrelated resource deletion occurs. The corrected receipt is
+`compiled-intermediate-recovery.json` in the same evidence directory.
+
+## D442: local preparation wrapper assumes a nonexistent control filename
+
+Found 2026-10-29 before cloud admission. The fresh Windows control wrapper
+successfully runs nine groups, then exits 2 because it assumes the diagnostic
+cleanup script has a `-controls` suffix. The existing script is
+`check-diagnostic-cleanup.py`. The original failure log and partial review remain
+in `.local/windows-native-interactive-authenticated-20261029/`; no cloud host
+or remote workload is created by the failed local invocation.
+
+Resolved by invoking the existing diagnostic cleanup and build-record scripts
+by their actual names, followed by the six D421 encoding controls. All three
+remaining groups pass. No source assertion, control count or admission gate is
+removed; complete final preparation review remains required.

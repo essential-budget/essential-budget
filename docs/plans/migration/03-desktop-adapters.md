@@ -88,9 +88,10 @@ original failed workloads and unavailable native cleanup remain preserved.
 Production DEB verification now passes. The integrated AppImage correction matches
 all 1,262 staged/extracted entries, then fails its unchanged privacy gate on GTK
 icon metadata (D439). D437/D438 resolve checksum-runtime and extraction-mode
-compatibility with actual evidence. The same GTK distribution source is rebuilding
-with only six non-rendering metadata attributes removed; all six icon renders
-are byte-identical. D429/D430, minimum GUI D216 and remaining Windows evidence
+compatibility with actual evidence. The same GTK distribution source now compiles with only six non-rendering
+metadata attributes removed. All six icon renders are byte-identical, and
+independent library privacy, export and dependency checks pass. Actual package
+and GUI replay remain required. D429/D430, minimum GUI D216 and remaining Windows evidence
 stay open. No product row or phase dependency advances. See the
 [current package evidence](evidence/03.3-linux-packaged-lifecycle.md#production-verifier-failures-and-corrections-2026-10-29).
 
