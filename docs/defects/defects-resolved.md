@@ -1,5 +1,63 @@
 # Resolved defects
 
+## D470: minimum GTK reviewer also selects a generated symbols manifest
+
+Found 2026-10-29 in
+`.local/linux-minimum-gtk-build-arm64-20261029/`. The distribution GTK build
+completes in 259.891 seconds on glibc 2.34. The reviewer then refuses its broad
+`libgtk-3.so.0.*` search because both the compiled library and its generated
+`.symbols` manifest match. No library or minimum-GUI review pass is claimed.
+The complete source/build/evidence archive verifies and the owned container is
+absent.
+
+The correction requires an exact numeric library suffix and ELF signature,
+then retains every original export, dependency, embedded-resource, privacy,
+version and glibc check. Eight inputs, including the existing compiled library
+and six corrected SVGs, are recovered with hashes checked against the preserved
+archive. A fresh runtime will review those exact bytes without recompilation;
+actual corrected review remains pending. This fixture correction does not
+establish complete minimum-GUI acceptance.
+
+Resolved within the private review scope on 2026-10-29. The complete-tools
+runtime reviews the exact original compiled bytes without recompilation.
+All 4,571 exports, the complete dependency set, 534 embedded resources and six
+byte-identical icon renders verify. Privacy, version 3.24.43 and actual library
+loading on glibc 2.34 pass; required GLIBC symbols reach at most 2.33. Evidence
+readback and independent owned-container absence pass. The reviewed stripped
+library SHA-256 is
+`feaeef7dee865e4c7dd5e5a045281c773a842df2e5105d3abb42f574f18579b7`.
+Proof is in `.local/linux-minimum-gtk-review-complete-tools-arm64-20261029/`.
+All earlier failed scopes remain failed and preserved. This supplies component
+proof, not a complete minimum-version GUI or application lifecycle result.
+
+## D471: minimal GTK review runtime omits the archive extraction utility
+
+Found 2026-10-29 in
+`.local/linux-minimum-gtk-review-arm64-20261029/`. Runtime dependency installation
+passes, but recovery cannot launch `tar` because the minimal image does not
+include it. The compiled library is neither rebuilt nor reviewed in this failed
+scope. Its collected evidence verifies and the owned container is absent.
+
+The next recovery scope installs `tar` and verifies all eight recovered inputs,
+then stops because `gresource` is also absent. Its evidence and cleanup verify.
+The fresh complete-tools scope adds the package providing that utility and
+explicitly checks every reviewer executable before recovery. Both failed scopes
+remain preserved. The same compiled bytes, corrected selector and all original
+checks remain required; actual complete library review is pending. Neither
+prerequisite failure changes D470's original finding or the successful compilation.
+
+Resolved within the private review scope on 2026-10-29. The complete-tools
+runtime reviews the exact original compiled bytes without recompilation.
+All 4,571 exports, the complete dependency set, 534 embedded resources and six
+byte-identical icon renders verify. Privacy, version 3.24.43 and actual library
+loading on glibc 2.34 pass; required GLIBC symbols reach at most 2.33. Evidence
+readback and independent owned-container absence pass. The reviewed stripped
+library SHA-256 is
+`feaeef7dee865e4c7dd5e5a045281c773a842df2e5105d3abb42f574f18579b7`.
+Proof is in `.local/linux-minimum-gtk-review-complete-tools-arm64-20261029/`.
+All earlier failed scopes remain failed and preserved. This supplies component
+proof, not a complete minimum-version GUI or application lifecycle result.
+
 ## D468: Docker-size inspection rejects scientific byte notation
 
 Found 2026-10-29 during a read-only storage review. The initial numeric parser

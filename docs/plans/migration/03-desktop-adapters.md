@@ -88,8 +88,18 @@ proof, but typed completion was not published. Cloud absence and ended freeze
 verify. D392's native cause remains unknown. The separate traced-MSI/corrected
 collection workflow has started after the explicitly approved removal of fourteen
 unused images restored about 20.7 GiB of available space. All containers, volumes
-and unapproved images are preserved. Actual diagnostic/workflow proof is pending. See the
+and unapproved images are preserved. The first diagnostic scope fails before
+compilation because its source map was not transferred (D472); complete cleanup
+verifies. A fresh twenty-payload scope with seventeen new transfer controls is
+active. Actual diagnostic/workflow proof remains pending. See the
 [Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#complete-case-and-account-proof-with-failed-transport-closure-2026-10-29).
+
+The shared production-builder macOS regression now verifies the debug app,
+all 704 package files, 699 database files and 676 unchanged inputs. The resumed
+x64 GTK build retains both LTO failures (D469). The recovered minimum-environment
+GTK library passes export/dependency/resource/privacy and actual glibc 2.34
+loading checks; D470/D471 resolve within their review scope. Remaining x64
+production and complete minimum-GUI evidence are pending.
 
 The verified Linux resource handover passes both native architectures,
 all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,

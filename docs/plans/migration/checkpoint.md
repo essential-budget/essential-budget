@@ -18,26 +18,60 @@ execution receipt and reclaim inventories remain in
 `.local/docker-approved-image-reclaim-20261029/`. The prior capacity refusal and
 all retained failed migration evidence remain intact.
 
-The prepared Windows diagnostic workflow has started in
-`.local/windows-packaged-startup-trace-20261029/`. Preparation verifies all
-671 unchanged source inputs, nineteen payloads and the recorded controls.
-The base binding advances to `52f0e0a` through documentation-only changes; the
-original binding is retained. Admission must independently complete all 170
-predecessor queries before creating a host. The unchanged 75-minute cloud bound
-and temporary idle-sleep assertion apply on either power source. Follow this
-scope through the traced package review, three original release lifecycle cases,
-complete native/account cleanup, both archives, independent cloud absence and
-ended freeze. D392 and D467 remain open until their actual evidence warrants a
-change. Never revive a finished scope or replay an uncertain mutation.
+The first traced Windows scope
+`.local/windows-packaged-startup-trace-20261029/` is finished failed. Its native
+97 tests and all 2,160 retained package hashes pass, then preparation fails
+because the required diagnostic source map is absent from the transfer manifest
+(D472). No traced MSI or ordinary runtime executes. All five cloud resource types
+are independently absent; all 671 source inputs match, the source freeze ends
+and the idle assertion is released. Never revive this finished scope.
 
-The prepared shared production-builder macOS regression has also started in
-`.local/linux-macos-builder-regression-20261029/`, binding all 676 Linux-worktree
-inputs. Its 12 GiB admission and 8 GiB execution floor remain unchanged. Collect
-and verify its artifacts before removing owned compiler intermediates, then
-continue the prepared x64 GTK build and minimum-runtime dependency work as
-capacity permits. Neither newly started workload is a passing result. Preserve
-both implementation drafts; 03.3 remains before 03.4/03.5 and financial entry
-remains recovery-required until phase 05. Next unused defect ID: D469.
+Fresh `.local/windows-packaged-trace-inputs-20261029/` has started. Preparation
+verifies twenty payloads, all unchanged source inputs and seventeen new map-
+transfer controls, including refusal of the actual omitted-map manifest. Both
+cloud entry points enforce the map contract before effects. The source base is
+`32c076b`; the map remains
+`2ef651dee33c2a0dce59c84771fe7434658f4c3d96e75363c454ff9c372f953e`.
+All thirty-five predecessors require 175 complete queries before a host. Follow
+this new scope through the traced package, three original release cases, complete
+native/account cleanup, both archives, independent cloud absence and ended
+freeze. The 75-minute cloud bound and temporary idle assertion are unchanged.
+D392, D467 and D472 remain open pending their actual required proof.
+
+The shared production-builder macOS regression passes in
+`.local/linux-macos-builder-regression-20261029/`: the frontend and production
+debug app build pass; all 704 package files, 699 database files and production
+driver absence verify. Independent archive review checks 2,853 retained entries
+and all 676 unchanged Linux-worktree inputs. Owned compiler intermediates are
+removed only after verified collection. The native build takes 222.561 seconds.
+
+The x64 GTK build fails in LTO parallel-job coordination (D469). Its full archive
+verifies and the owned container is absent. The one-LTO-worker replay also fails,
+with actual flags and full evidence preserved. Fresh `.local/linux-gtk-privacy-build-x64-serial-make-20261029/`
+recovers all prior build bytes and uses serial make as well, preserving LTO and
+every library review requirement. The dependent production
+preparation is `.local/linux-production-x64-preparation-20261029/prepare.py`;
+run it only after actual GTK review passes, then execute its separate debug and
+release controllers. Their unchanged capacity guards apply.
+
+Minimum-environment GTK compiles in 259.891 seconds on glibc 2.34. Its original
+selector failure (D470) and two missing-tool recovery failures (D471) remain
+preserved. The complete-tools recovery now reviews the exact original compiled
+bytes successfully: 4,571 exports, complete dependencies, 534 embedded resources,
+six unchanged icon renders, privacy and actual library loading verify. Both
+review defects resolve within that scope. Its archive verifies and container
+absence passes. No complete minimum-GUI proof is claimed.
+`.local/linux-minimum-gtk-review-complete-tools-arm64-20261029/` holds this result.
+Six normalized archives in `.local/linux-minimum-source-archives-20261029/`
+verify all 2,909 Git blobs and file modes. The eight-component offline build is
+finished failed in `.local/linux-minimum-dependencies-arm64-20261029/`: seven
+components build/install, then libmanette's default Vala bindings lack `vapigen`
+(D474). All evidence verifies and its container is absent. D473's static final
+metadata-query candidate never executes. Continue from verified existing outputs
+with the missing prerequisite, preserving all features and prior failures, then
+review the libraries and continue WebKit/minimum-GUI work.
+Preserve both implementation drafts; 03.3 remains before 03.4/03.5 and financial
+entry remains recovery-required until phase 05. Next unused defect ID: D475.
 
 ## Capacity blocker; packaged cases and cleanup verified (2026-10-29)
 
