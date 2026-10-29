@@ -32,7 +32,7 @@ execution floor. Additional local capacity or an external drive has been request
 while independent Windows preparation continues. D216 minimum GUI and remaining
 03.3 dependencies stay required before 03.4/03.5. Financial entry remains
 recovery-required until 05. The nineteen-file Windows draft and separate Linux
-packaging draft remain uncommitted. Next unused defect ID: D454.
+packaging draft remain uncommitted. Next unused defect ID: D455.
 
 ## ARM64 release verified; Windows native diagnostics active (2026-10-29)
 

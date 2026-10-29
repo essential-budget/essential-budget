@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D454: documentation synchronization replaces branch-specific historical context
+
+Found 2026-10-29 during post-commit review of the Windows failure documentation.
+Copying whole documents between isolated branches also replaces historical Linux
+checkpoint wording and a few branch-specific evidence paragraphs. Original
+content remains in local history; implementation files and test artifacts do not
+change. The affected documentation commit is `e4f121b`.
+
+Reconcile the new Windows documentation as a three-way change against each
+branch's prior version. The correction restores the Linux historical context
+while retaining every new failure and resolution. No history is rewritten.
+Future synchronization must transfer the intended change rather than whole
+files whose historical content differs.
+
 ## D453: independent failure review selects a receipt file as the output directory
 
 Found 2026-10-29 while reviewing D452. A broad `ordinary-packaged-*` glob selects
