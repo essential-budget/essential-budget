@@ -82,13 +82,16 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
-Actual Windows receipt publication now passes administrative and ordinary-account
-held-reader controls (D447 resolved). Native debug diagnostics retain three
-Unicode fixture-path errors and six recovered long-path crashes; release and
-complete native/account cleanup are unavailable (D452). Both full archives and
-independent cloud absence verify. The fixture correction and complete matrix
-remain required; D392 and phase dependencies do not advance. See the
-[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#actual-publication-proof-and-native-temporary-path-failure-2026-10-29).
+Actual Windows native diagnostics now pass both modes, all twenty-four deliberate
+postmaster crashes, twelve installations and twenty-four credential-absence checks.
+The owned temporary-path correction resolves D452 without changing product policy.
+The packaged debug scenario also completes, then cleanup reproduces D381 at a
+WebView metrics file with one observed file user. Its exact image/role remains
+unverified. Five later packaged cases, complete account cleanup and the final
+archive remain unavailable; the independently verified terminal archive retains
+all fifty-seven files. Complete cloud absence and ended source freeze verify.
+D392 remains open. See the
+[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#native-diagnostics-pass-and-webview-cleanup-recurrence-2026-10-29).
 
 The verified Linux resource handover passes both native architectures,
 all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,

@@ -1,5 +1,80 @@
 # Resolved defects
 
+## D459: failure review expects a later watch receipt inside its terminal archive
+
+Found 2026-10-29 during independent review of the combined Windows failure. The
+review successfully checks all terminal bytes and native diagnostics, then raises
+`FileNotFoundError` for the final network-watch receipt. That receipt is written
+after the terminal archive whose digest it records, so it cannot be inside that
+archive. The initial review and exact failure remain in
+`.local/windows-combined-temporary-path-20261029/`.
+
+The corrected review reads the already successful guarded terminal observation
+and verifies its controller/archive digests against the independent archive.
+All fifty-seven archive files, native proof, original cleanup failure, unavailable
+final retrieval, source freeze and cloud absence verify within their stated
+scopes. No failed workload or missing cleanup result becomes a passing gate.
+
+## D452: ordinary native fixture assumes short-name paths use original storage
+
+Found 2026-10-29 in
+`.local/windows-native-publication-replay-20261029/`. The ordinary Windows
+profile supplies a temporary directory through an 8.3 alias containing `~`.
+The product correctly selects fallback under its unchanged conservative path
+policy, but the fixture selects its expected directory using only path length.
+All three Unicode debug subtests bootstrap successfully and then fail to read
+`installation.json` at that incorrectly expected original location. All three
+long-path subtests recover both deliberate postmaster crashes.
+
+The native runner reports three errors. Original/fallback directory absence
+passes for all six scopes, but the diagnostic wrapper captures only three
+installation records and six of the twelve required credential-absence checks.
+It correctly refuses complete cleanup; release mode does not run. Account/profile
+cleanup is therefore unverified. Both terminal and final archives are retained,
+and all five cloud resource types are independently absent. Preserve the original
+errors and incomplete cleanup; the six recovered long-path crashes do not resolve
+D392. Normalize the owned fixture's temporary-directory alias and verify the same
+physical directory before rerunning both modes with all original assertions.
+
+The fresh combined replay verifies canonical temporary-directory identity and
+passes both ordinary native modes, all twenty-four crashes and all twenty-four
+independent credential-absence checks over twelve unique installations. Original
+scopes, fallback scopes and coordination storage are absent. Product path policy
+and every original recovery assertion are unchanged. The fifty-seven-file terminal
+archive and source-bound independent review verify this correction. The separate
+packaged cleanup failure remains D381; no D392 resolution is inferred.
+
+## D457: source checksum review rejects the published binary-mode marker
+
+Found 2026-10-29 during private minimum-runtime source preparation. The first
+dav1d 1.5.4 checksum review compares the filename literally and rejects the GNU
+binary-mode `*` prefix. The original checksum file, source archive and assertion
+failure remain in
+`.local/linux-minimum-runtime-dependency-closure-20261029/dav1d-1.5.4/`.
+
+The corrected review accepts only one exact pinned GNU checksum record and
+matches the archive SHA-256. Three positive and nine negative format/tamper
+controls pass. Duplicate records, other filenames, invalid digests, extra markers,
+path traversal and changed content digests are refused. This resolves checksum
+parsing only; the separate signing-key expiry observation remains D458. No source
+compilation or minimum-runtime acceptance is claimed.
+
+## D456: package review reads an unfinished log as a final empty result
+
+Found 2026-10-29 during minimum-GUI dependency preparation. A log read runs
+concurrently with the wait for its query process. The partial log contains only
+platform identity, and the review incorrectly describes the completed lookup as
+empty. The actual final original log contains all twenty-five package rows.
+The later refreshed lookup returns exactly the same rows; there is no established
+repository lookup failure. The incorrect conclusion is withdrawn.
+
+The corrected review waits for completion before comparing final logs and requires
+known positive packages. All three disposable query containers are independently
+absent. `query-review.json` and every original/follow-up log remain in
+`.local/linux-minimum-runtime-dependency-closure-20261029/`. Twenty-five of
+twenty-nine requested names are available; flite, hyphen, libbacktrace and unifdef
+remain unresolved under those names. No package is installed or compiled.
+
 ## D455: Docker reclamation review compares unstable listing order
 
 Found 2026-10-29 after the official disk-reclamation helper completes. The first

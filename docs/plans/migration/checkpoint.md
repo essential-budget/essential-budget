@@ -4,6 +4,44 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Native diagnostics verified; packaged cleanup correction next (2026-10-29)
+
+The combined Windows scope `.local/windows-combined-temporary-path-20261029/`
+is finished failed. Both ordinary native modes pass all twenty-four crashes,
+twelve installations and twenty-four independent credential-absence checks.
+Canonical temporary-path identity is verified; D452 resolves with product policy
+unchanged. The debug packaged scenario completes both crash recoveries, then
+owned profile removal reproduces D381. The failed regular metrics file is neither
+read-only nor a reparse point; one native file user is observed. An additional
+identity read fails, so that user's exact process image and role remain unknown.
+The original removal error and subsequent missing cleanup receipt stay failed.
+
+All fifty-seven terminal archive files verify independently, SHA-256
+`03599eb5bfe8996a25d0f269251a8acfc5d6201239f935c8232a6e3cfb9a1328`.
+The account-cleanup execution connection fails; both bounded final-archive reads
+also fail. No complete packaged/account cleanup or final archive is claimed.
+Network restoration, complete independent absence of all five cloud resource
+types, all 671 unchanged inputs, ended source freeze and released idle assertion
+verify. D459 preserves the corrected review of the later network-watch receipt.
+Never revive this finished scope; thirty-two actual predecessor scopes now exist.
+
+Continue D381 with a bounded wait for positively observed users of owned WebView
+files before removal. Preserve original failures, process creation checks and
+all recovery assertions; do not broaden termination, change permissions or add
+arbitrary sleeps. Verify local refusal controls, then prepare a fresh six-case
+packaged workflow with 160 complete predecessor queries and the unchanged
+75-minute deletion. The successful native diagnostic evidence can be retained
+while its relevant native inputs remain unchanged. D392 and the complete package
+gate remain open. No product acceptance or phase dependency advances.
+
+Local free space remains about 11 GiB, below the 12 GiB heavy-build admission;
+the 8 GiB execution floor is unchanged. macOS builder regression and x64 GTK
+remain prepared and unstarted. Docker reclamation is exhausted without meaningful
+additional capacity; the storage/unused-image permission questions remain pending.
+Independent minimum-GUI source preparation is retained below. D216 and remaining
+03.3 work precede 03.4/03.5; financial entry stays recovery-required until 05.
+Next unused defect ID: D460.
+
 ## Combined Windows replay active; local capacity admission pending (2026-10-29)
 
 Fresh `.local/windows-combined-temporary-path-20261029/` is active. All 155
@@ -11,7 +49,9 @@ complete queries confirm thirty-one actual predecessor scopes absent. Automatic
 75-minute cloud deletion is independently verified. Source freeze binds 671
 unchanged inputs at base `d3f29b5`, map
 `f59af23b56ec84ca26c717e93b3afe16f26c5372b2fe98c861155c9ca6354eb5`.
-All twenty payloads transfer and verify; compiler preparation is underway.
+All twenty payloads transfer and verify; compilation and 97 native tests pass.
+The ordinary interactive session is in its guarded offline sequence. Read-only
+transport failures remain recorded; terminal collection and cleanup are pending.
 The 240 local controls, six encoding controls and thirty missing/failed-control
 refusals pass. The ordinary diagnostic environment resolves its temporary path
 and verifies the same physical directory; product path policy and all original
@@ -43,10 +83,17 @@ Independent minimum-GUI preparation in
 read-only package query and its container absence, plus official libmanette source
 SHA-256. The verified WebKitGTK 2.54.2 GTK configuration selects the existing 4.1
 API through GTK3; the inspected GTK/common files do not declare the earlier WPE
-legacy dependencies. Additional source libraries and actual complete build/runtime
-proof remain required. D216 and all remaining 03.3 dependencies still precede
+legacy dependencies. Two completed additional package queries agree on twenty-five
+available names, including the maintained Ruby/compiler and hidapi prerequisites;
+D456 preserves a corrected premature log interpretation. Official dav1d source
+matches its checksum after the binary-marker parser correction (D457), but its
+expired signing key leaves that candidate's acquisition review incomplete (D458).
+Verified libaom, libavif, hyphen and flite snapshots provide 2,650 source files;
+libavif supports the independent libaom codec path. The WebKit archive contains
+its unifdef helper. Libbacktrace acquisition remains pending. No candidate source
+is compiled; actual complete build/runtime proof remains required. D216 and all remaining 03.3 dependencies still precede
 03.4/03.5. Financial entry remains recovery-required until 05. Next unused defect
-ID: D456.
+ID: D459.
 
 ## Windows native failure preserved; owned temporary-path correction next (2026-10-29)
 

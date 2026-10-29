@@ -1,25 +1,23 @@
 # Open defects
 
-## D452: ordinary native fixture assumes short-name paths use original storage
+## D458: candidate media-library signature uses an expired release key
 
-Found 2026-10-29 in
-`.local/windows-native-publication-replay-20261029/`. The ordinary Windows
-profile supplies a temporary directory through an 8.3 alias containing `~`.
-The product correctly selects fallback under its unchanged conservative path
-policy, but the fixture selects its expected directory using only path length.
-All three Unicode debug subtests bootstrap successfully and then fail to read
-`installation.json` at that incorrectly expected original location. All three
-long-path subtests recover both deliberate postmaster crashes.
+Found 2026-10-29 while preparing dav1d 1.5.4 as a possible dependency for the
+minimum Linux GUI environment. The official source matches its published SHA-256.
+Signature verification reports a cryptographically valid signature dated
+2026-07-14 but also `KEYEXPIRED` and `EXPKEYSIG`; its signing key expired afterward.
+The signature uses SHA-1. The current official key file is byte-identical to the
+previously published key. The strict current-time review refuses acceptance,
+despite the signature command returning zero. No source executes or compiles.
 
-The native runner reports three errors. Original/fallback directory absence
-passes for all six scopes, but the diagnostic wrapper captures only three
-installation records and six of the twelve required credential-absence checks.
-It correctly refuses complete cleanup; release mode does not run. Account/profile
-cleanup is therefore unverified. Both terminal and final archives are retained,
-and all five cloud resource types are independently absent. Preserve the original
-errors and incomplete cleanup; the six recovered long-path crashes do not resolve
-D392. Normalize the owned fixture's temporary-directory alias and verify the same
-physical directory before rerunning both modes with all original assertions.
+Preserve the exact source/checksum/signature, both official key files, signature
+status output and failed review in
+`.local/linux-minimum-runtime-dependency-closure-20261029/dav1d-1.5.4/`.
+Determine the required codec dependency closure and an independently verified
+source acquisition before using this candidate. Its matching checksum does not
+establish an unexpired signing key, and this candidate alone does not establish
+that all alternative maintained AV1 dependencies are blocked. D216 still requires
+an actual minimum-GUI build and runtime proof.
 
 ## D398: observation expiry leaves insufficient time for the failure archive
 
@@ -235,6 +233,16 @@ reuses the bounded file-user observer only for an owned regular failure path,
 retaining the original removal error even if that observation fails. No process
 is signaled by this observer; an empty file-user result does not prove absence of
 all references. D381 remains open.
+
+The combined 2026-10-29 replay reproduces removal failure after the debug scenario
+completes. The metrics file is neither read-only nor a reparse point; one file
+user is positively observed. Its exact image/role is unverified because the
+additional read-only connection fails. The terminal archive preserves all failure
+bytes; final retrieval and complete account cleanup remain unavailable. Source
+review identifies the missing bounded wait for profile users before removal.
+Add that wait with creation-bound observation handles and no broader signaling,
+then prove it on a fresh packaged matrix. Native crash diagnostics separately pass
+both modes; they do not resolve this cleanup finding or D392.
 
 ## D375: native validation loses transport during local maintenance sleep
 
