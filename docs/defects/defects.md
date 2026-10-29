@@ -1,33 +1,58 @@
 # Open defects
 
-## D504: resumed workspace evidence collides with a new root-owned report
+## D509: cached-account access review trusts an exit-zero partial listing
 
-Found 2026-10-29 in `.local/linux-minimum-webkit-pch-cache-arm64-20261029/`.
-All recovery input hashes verify, but extraction reaches the root-owned new
-`perl-core-environment-packages.txt`, whose name also exists in the saved workspace.
-The ordinary user correctly refuses replacement. Compilation never starts.
-The original recipe, streams, failed result and complete partial workspace remain
-preserved; the later supplemental archive and cleanup review pass.
+Found 2026-10-29 during fresh Windows package preparation. The configured account
+reports reauthentication required. An alternative cached account has a working
+token, but the preliminary access check treats an exit-zero instance listing as
+project access without checking its diagnostic stream. The mandatory complete-list
+guard then rejects the permission warning accompanying the empty result. Neither
+preflight creates a controller or cloud host. Both source maps and released idle
+assertions independently verify; the original mistaken assessment remains retained.
 
-Fresh `.local/linux-minimum-webkit-pch-recovery-arm64-20261029/` assigns a distinct
-name to new environment evidence and checks all non-directory destinations for
-collisions before any extraction. Actual file and symlink collision controls
-preserve the existing bytes; complete resumed execution remains required.
+Evidence is in `.local/windows-predecessor-packages-20261029/` and
+`.local/windows-predecessor-build-20261029/`. The supplemental assessment correctly
+records that no cached account supplies both usable authentication and required
+complete listing permission. A fresh login for the authorized migration account
+is requested while independent Linux work continues. Future account qualification
+must use the same complete-list guard, including exit status, diagnostics and
+pagination, before claiming project access. Do not reuse either failed scope or
+skip the thirty-eight-predecessor, 190-query requirement.
 
-## D505: archive review compares stat file-type bits with serialized permissions
+## D506: recovered CMake generator state requires regeneration and exact review
 
-Found 2026-10-29 in the D504 scope. The collector preserves all stopped-container
-workspace entries and nine cache files, then compares `gettarinfo`'s full stat
-mode against the permission bits serialized by tar. Its explicit assertion fails,
-and the owned container remains stopped for evidence recovery. The original
-failed collection receipt and archive remain unchanged.
+Found 2026-10-29 in `.local/linux-minimum-webkit-pch-recovery-arm64-20261029/`.
+Complete source/output recovery and all nine read-only compressed headers pass.
+Ninja then requests CMake regeneration, so the explicit pre-build guard refuses
+compilation. The full 62,347-entry archive independently verifies, including all
+62,321 original non-header entries unchanged; the container and idle assertion
+are absent. D504/D505's recovery and collection corrections pass in this scope.
 
-Independent streaming readback verifies every archive hash and metadata field
-against the stopped container and exact cache. Supplemental cleanup then removes
-only that verified container and confirms its absence and released idle assertion.
-The fresh collector compares serialized permission bits and retains full exception
-traces. An actual tar round trip proves the representation difference and corrected
-comparison. Corrected full-workflow collection is still pending.
+Fresh `.local/linux-minimum-webkit-regeneration-arm64-20261029/` executes the
+original generator rule without changing options. CMake succeeds, but the strict
+cache comparison refuses one changed internal value: `prefix_result:INTERNAL`
+changes from `/usr/lib64` to `//usr/share/wayland-protocols`. All 29,535,330 bytes of
+compiler and generator commands remain identical. The original failed aggregate,
+complete archive and before/after configuration are retained.
+
+[Upstream FindPkgConfig](https://gitlab.kitware.com/cmake/cmake/-/blob/v3.22.2/Modules/FindPkgConfig.cmake)
+uses that internal key for its most recent variable query. The fresh reviewed
+regeneration scope admits only this exact observed transition while requiring all
+other cache entries and every compiler/generator command to remain unchanged.
+Ten configuration refusal controls and the existing recovery/ownership controls
+pass. Actual retained-header use, completed compilation and minimum GUI proof
+remain required; no feature or compiler requirement changes.
+
+The reviewed-regeneration scope subsequently verifies that exact configuration
+but still fails before compilation because ordinary Ninja dry-run output stops at
+the always-checked glob/regeneration rules. Its 62,359-entry archive and all 1,026
+prior prefix files independently verify, followed by container and idle-assertion
+absence. A separate actual Ninja fixture now proves that a byte-identical manifest
+snapshot exposes pending compilation and still detects changed or missing headers.
+Fresh `.local/linux-minimum-webkit-graph-review-arm64-20261029/` uses that snapshot
+only for diagnostics; actual compilation retains the original manifest and rules.
+Before and after compilation, verify all retained header bytes and timestamps,
+unchanged graph and zero remaining work. Actual continuation remains pending.
 
 ## D502: minimum WebKit compilation reaches the host capacity floor
 
@@ -48,22 +73,6 @@ retains the original compiler settings, and refuses unexpected header rebuilds.
 Its twelve-GiB admission, eight-GiB execution, six-GiB memory and single-job bounds
 remain unchanged. Actual recovery, build completion and minimum GUI proof remain
 required. No original failed artifact is removed.
-
-## D503: large compiler-cache preparation does not establish compression
-
-Found 2026-10-29 in
-`.local/linux-minimum-webkit-compressed-pch-arm64-20261029/`. The first
-744,541,031-byte header copy retains its logical bytes and metadata, but `ditto`
-does not set the compressed flag or reduce allocation. The explicit guard fails;
-no build is admitted from that preparation. Its original recipe, failed receipt,
-log and destination remain preserved. A newly extracted duplicate is removed
-only after verifying the retained destination has the exact archive hash.
-
-A fresh scope uses the checksum-verified standalone compression utility on new
-copies. All nine logical hashes, sizes and timestamps match; compression flags
-and lower allocation verify independently. The utility is private validation
-infrastructure, not an application dependency. Actual read-only container access
-and unchanged compiler-cache use remain pending before resolving this finding.
 
 ## D499: preliminary startup observation can confuse a reused predecessor PID
 

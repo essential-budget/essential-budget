@@ -1,5 +1,148 @@
 # Resolved defects
 
+## D513: retained-file sharing uses an unavailable metadata API
+
+Found 2026-10-29 in `.local/disk-clone-preservation-20261029/`. The first
+copy-on-write sharing controller calls a Python extended-attribute API unavailable
+on the host platform. It fails before modifying any original file. The script,
+failed receipt and complete exception remain retained.
+
+Resolved in `.local/disk-clone-native-metadata-20261029/` using the native metadata
+reader and exact attribute comparison. Independent review verifies all 124 files
+in thirty-one duplicate groups: every logical hash, mode, owner, timestamp and
+non-compression attribute remains unchanged. Ninety-three copies now share storage
+blocks while retaining distinct inodes and independent write behavior. Every path
+and failed artifact remains available. No Docker image or volume is removed.
+
+## D512: continuation preparation omits its original cache fixture
+
+Found 2026-10-29 while checking
+`.local/linux-minimum-webkit-graph-review-arm64-20261029/`. The copied configuration
+control lacks `original-CMakeCache.txt`, so it raises `FileNotFoundError` before any
+controller starts. The failed preparation receipt and exact check script remain.
+
+Resolved by supplying the byte-identical original fixture and binding every input
+in the final preparation review. All ten configuration refusal controls, twenty
+ownership/recovery refusal controls, actual tar permission round trip and nine
+compressed header checks pass. This establishes preparation, not completed build
+or GUI execution.
+
+## D511: Ninja control setup omits tooling and prior build history
+
+Found 2026-10-29 during isolated build-graph review. The retained toolbox lacks
+Ninja. A fresh package installation exits 137 under its 512-MiB bound; missing
+memory telemetry prevents assigning that exit to a confirmed cause. A separate
+one-GiB scope installs Ninja but fails the synthetic retained-header assertion.
+That fixture had never recorded a successful header compilation, so Ninja has no
+matching command history. Its cgroup records no memory-pressure events. All three
+original failures and container-absence evidence remain retained.
+
+Resolved in `.local/linux-ninja-recorded-manifest-controls-20261029/`. The fixture
+first establishes actual Ninja build history, then independently checks pending
+compilation, changed and missing header inputs, and real original-manifest
+regeneration. The diagnostic manifest is byte-identical to the original graph.
+All checks pass under Ninja 1.10.2 and the container is independently absent.
+Product compilation still uses its original manifest and regeneration rules;
+actual WebKit cache use remains required under D506.
+
+## D510: a new upstream citation lacks repository-account hygiene review
+
+Found 2026-10-29 while verifying the regeneration documentation. Formatting and
+diff checks pass, but repository hygiene rejects the newly introduced GitHub
+repository URL. The failed check and original document bytes remain retained in
+`.local/linux-minimum-webkit-reviewed-regeneration-arm64-20261029/`; no commit
+follows that failure.
+
+Resolved by citing and verifying the same module at its official upstream host,
+pinned to the actually installed CMake 3.22.2 source. The internal scratch-result
+assignment is verified from those exact bytes. No privacy rule, account exception
+or detection pattern is weakened. Both documentation gates must pass before the
+next local commit.
+
+## D508: compression candidate discovery includes paths outside its declared scope
+
+Found 2026-10-29 in `.local/disk-compression-large-artifacts-20261029/`. Discovery
+includes repository build outputs, while the first executor admits only private
+validation paths. It compresses thirteen exact private artifacts, then refuses
+the first out-of-scope candidate before modifying it. The aggregate remains failed;
+all thirteen changed files independently retain their logical hashes, sizes and
+metadata, and the refused paths remain unchanged.
+
+The fresh `.local/disk-compression-repository-artifacts-20261029/` explicitly binds
+owned regular artifacts within the repository, retaining no-link, hash, metadata,
+capacity and atomic-replacement checks. All 139 selected artifacts verify; 118 use less allocated storage. Independent
+logical readback passes. No evidence path or logical content is removed,
+and no Docker image or volume is deleted. Further metadata compression retains its
+own manifest and verification; allocated-byte reductions do not imply equal host
+free-space gains where earlier copies share storage.
+
+## D507: build preparation invokes a runtime-only orchestration control
+
+Found 2026-10-29 while preparing fresh Windows packages. Eight applicable control
+scripts pass, then a copied runtime-retry control attempts to open the absent
+`run-runtime-sequence.py`. The build scope uses `run-sequence.py` and has no
+automatic operation replay. Its original failed control and log remain preserved
+in `.local/windows-predecessor-packages-20261029/`.
+
+Resolved by checking the actual build orchestration: successful invocation, failed
+exit, transport exit and timeout each invoke the operation once. Failures propagate
+into guarded cleanup; cloud absence precedes freeze closure. Existing transfer,
+source, publication, operation and nested-collection controls remain intact.
+The collector additionally covers the fresh package scope's native build streams.
+No runtime assertion or retry policy is removed; actual Windows builds remain
+pending independently.
+
+## D503: large compiler-cache preparation does not establish compression
+
+Found 2026-10-29 in
+`.local/linux-minimum-webkit-compressed-pch-arm64-20261029/`. The first
+744,541,031-byte header copy retains its logical bytes and metadata, but `ditto`
+does not set the compressed flag or reduce allocation. The explicit guard fails;
+no build is admitted from that preparation. Its original recipe, failed receipt,
+log and destination remain preserved. A newly extracted duplicate is removed
+only after verifying the retained destination has the exact archive hash.
+
+A fresh scope uses the checksum-verified standalone compression utility on new
+copies. All nine logical hashes, sizes and timestamps match; compression flags
+and lower allocation verify independently. The utility is private validation
+infrastructure, not an application dependency. Actual read-only container access
+and unchanged compiler-cache use remain pending before resolving this finding.
+
+The later actual recovery verifies all nine compressed files through exact read-only mounts, preserving every logical hash and timestamp. This resolves the compression-preparation scope; compilation remains pending under D506.
+
+## D504: resumed workspace evidence collides with a new root-owned report
+
+Found 2026-10-29 in `.local/linux-minimum-webkit-pch-cache-arm64-20261029/`.
+All recovery input hashes verify, but extraction reaches the root-owned new
+`perl-core-environment-packages.txt`, whose name also exists in the saved workspace.
+The ordinary user correctly refuses replacement. Compilation never starts.
+The original recipe, streams, failed result and complete partial workspace remain
+preserved; the later supplemental archive and cleanup review pass.
+
+Fresh `.local/linux-minimum-webkit-pch-recovery-arm64-20261029/` assigns a distinct
+name to new environment evidence and checks all non-directory destinations for
+collisions before any extraction. Actual file and symlink collision controls
+preserve the existing bytes; complete resumed execution remains required.
+
+Resolved by actual complete recovery of all 62,321 original non-header entries with no collision or overwrite, followed by independent complete archive verification. The later configuration refusal remains separately preserved under D506.
+
+## D505: archive review compares stat file-type bits with serialized permissions
+
+Found 2026-10-29 in the D504 scope. The collector preserves all stopped-container
+workspace entries and nine cache files, then compares `gettarinfo`'s full stat
+mode against the permission bits serialized by tar. Its explicit assertion fails,
+and the owned container remains stopped for evidence recovery. The original
+failed collection receipt and archive remain unchanged.
+
+Independent streaming readback verifies every archive hash and metadata field
+against the stopped container and exact cache. Supplemental cleanup then removes
+only that verified container and confirms its absence and released idle assertion.
+The fresh collector compares serialized permission bits and retains full exception
+traces. An actual tar round trip proves the representation difference and corrected
+comparison. Corrected full-workflow collection is still pending.
+
+Resolved by the next complete workflow collection and independent verification of all 62,347 archive entries, followed by exact container and idle-assertion absence. The original failed collector receipt remains unchanged.
+
 ## D501: the server probe's reduced feature set leaves a non-repeating loop
 
 Found 2026-10-29 while cross-checking the predecessor-record correction with
