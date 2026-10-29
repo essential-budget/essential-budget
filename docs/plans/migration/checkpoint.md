@@ -4,6 +4,39 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Cloud login restored; clean GTK package replay active (2026-10-29)
+
+The configured migration account now obtains a token and the authorized project
+accepts a complete read-only instance query with no instances present. No account
+selection changes or credentials are retained. Evidence is in
+`.local/cloud-auth-after-restart-20261029/`. The fresh Windows preparation is
+`.local/windows-native-interactive-authenticated-20261029/`; it integrates D421's
+reviewed bounded collector and regenerates current source/payload bindings. Finish
+its controls and unchanged admission checks, then follow its new ownership pointer
+through the absolute 75-minute deletion limit and independent cleanup. Never
+revive the prior failed workflow. Battery operation remains permitted.
+
+The GTK separate-directory build completes in 337.094 seconds, resolving D440's
+build-layout scope. Independent library review verifies privacy, the unchanged
+version and all exports/dependencies. Six corrected icons render identically.
+Vendor tests compile but are not executed. The new ordinary-account image is
+verified in `.local/linux-gtk-runtime-arm-20261029/`; D439 still requires actual
+production and GUI proof. Compiled-library archives are readback-verified before
+removing the owned compilation intermediates. D441 preserves the first zero-byte
+cache cleanup and resolves after exact-record cleanup and independent absence.
+No unrelated Docker resource is removed.
+
+The fresh debug-only production scope is
+`.local/linux-production-packages-arm-clean-gtk-debug-20261029/`. Follow its
+receipt through collection and independent cleanup. Release remains a separate
+required scope to limit local disk use. Admission requires 12 GiB and execution
+retains the 8 GiB stop floor. Do not modify its 676 non-documentation inputs.
+Checksum compatibility is committed at Linux `c70250b`; other production package
+edits remain uncommitted. Preserve all original failed receipts. Minimum GUI
+D216, D429/D430, remaining Windows evidence and 03.3 dependencies remain before
+03.4/03.5. Financial entry stays recovery-required until 05. No product row
+advances. Next unused defect ID: D443.
+
 ## AppImage metadata verified; bundled GTK privacy correction required (2026-10-29)
 
 The fresh production scope in
