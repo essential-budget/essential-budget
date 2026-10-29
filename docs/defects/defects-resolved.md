@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D460: cleanup absence parser accepts an integer as a Boolean proof
+
+Found 2026-10-29 while adding D381 cleanup controls. Python dictionary equality
+accepts the integer `1` as equivalent to `true`, so a malformed process-absence
+response passes the initial draft. The original forty-method run retains its
+one failure in `.local/windows-file-user-controls-initial-20261029.log`.
+
+The parser now requires exactly one `absent` field whose value is the Boolean
+`true`. All forty-one portable methods pass, including malformed/null/list/extra
+fields, changed process creation, unavailable rights, bounded waits, combined
+observation/cleanup failures and wait-before-removal ordering. The corrected log
+is `.local/windows-file-user-controls-corrected-20261029.log`. Actual Windows
+file-user and complete packaged cleanup evidence remain required under D381.
+
 ## D459: failure review expects a later watch receipt inside its terminal archive
 
 Found 2026-10-29 during independent review of the combined Windows failure. The
