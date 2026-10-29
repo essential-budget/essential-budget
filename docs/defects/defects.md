@@ -45,6 +45,13 @@ Diagnostic copies are not production tools or package acceptance. An isolated
 full x64 guest is being prepared to execute the unchanged original tool bytes;
 no host-wide binary-format setting or product requirement is changed.
 
+The full x64 guest now boots and executes the original linuxdeploy, plugin
+runtime and standalone runtime successfully, with every original tool hash
+verified. Independent review verifies signed base preservation, guest absence
+and idle-assertion release. A separate bounded guest reuses the verified Debian
+executable for actual bundling and unchanged package checks. That workflow is
+active; tool execution alone does not establish an AppImage or minimum-GUI pass.
+
 ## D487: startup connection failure can race the postmaster readiness transition
 
 Candidate found by source review on 2026-10-29 in
@@ -60,6 +67,13 @@ Prepare a bounded timing diagnostic around a real failed startup connection,
 preserving the exact held process, PID, port, data-directory and credential checks
 and every original recovery assertion. Do not add general successful retries,
 arbitrary sleeps or a production change without targeted evidence.
+
+The private scheduling diagnostic and original-source preservation pass ten
+focused controls and warning-denying Windows-target compilation. The fresh
+controlled scope requires a real failed connection from an observed starting
+server, retains all process/path/port/cancellation checks and waits at most three
+seconds for readiness before the unchanged original read. Actual Windows
+reproduction remains pending; production code is unchanged.
 
 ## D478: Windows failure collection omits nested diagnostic preparation logs
 
@@ -80,6 +94,9 @@ collection preserves its first IAP 4010 transport failure, then succeeds after
 network restoration: fourteen files, 424,126 bytes and all per-file digests verify,
 with all 671 source inputs unchanged. This proves the collector on the actual host;
 primary failure-path integration remains pending for the next fresh workflow.
+The fresh controlled-timing scope now integrates this collector and preserves the
+Application event stream. Ten additional integration/receipt controls and all
+seven collector controls pass; actual primary-path execution remains pending.
 
 ## D469: x64 GTK link-time optimizer fails through parallel-job descriptors
 
