@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D465: diagnostic state insertion runs after its matching text is rewritten
+
+Found 2026-10-29 while preparing a private traced packaged build for D392. The
+helper first rewrites return expressions, then looks for the original return
+statement when inserting a bounded Boolean startup-state observation. That text
+no longer matches, so the source-preview assertion rejects the missing marker.
+The original helper, generated previews and failure receipt remain preserved in
+`.local/windows-packaged-trace-preparation-20261029/`.
+
+The corrected helper identifies the original statement before rewriting it.
+All four source previews parse with the pinned Rust formatter, and exactly one
+startup-state marker is present. This resolves only the source-insertion defect;
+actual native compilation and packaged diagnostics remain pending. No product
+logic or original recovery assertion changes, and D392 remains open.
+
 ## D462: source-RPM review confuses build architecture with package type
 
 Found 2026-10-29 after the GTK distribution signature verifies. The source RPM

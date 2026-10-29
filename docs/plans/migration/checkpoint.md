@@ -4,6 +4,43 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Corrected reserve workflow active; diagnostic and Linux preparation retained (2026-10-29)
+
+Fresh `.local/windows-packaged-absence-reserve-20261029/` is active. All 165
+complete queries confirm thirty-three predecessor scopes absent; automatic
+75-minute deletion verifies. Source freeze binds 671 unchanged inputs at base
+`b91a15b`, map
+`2ef651dee33c2a0dce59c84771fe7434658f4c3d96e75363c454ff9c372f953e`.
+All nineteen payloads verify and Windows build/setup is running. Follow this
+existing scope through actual controls, six cases, both archives, native/account
+cleanup, complete cloud absence and ended freeze. Never replay uncertain effects,
+revive a finished scope or extend its bounds. D463/D464 remain open.
+
+The absence fixture now uses the existing production sixty-second deadline.
+The 240 workflow controls, six encoding controls and thirty missing/failed-control
+refusals pass. Another thirty-eight upload-admission/refusal and ten sequential
+orchestration controls verify at most one fresh cleanup upload only when prior
+execution is positively excluded; original failed receipts remain unchanged.
+The prior native debug/release proof still binds all 669 relevant inputs.
+
+D392's original cause remains unknown. Private preparation in
+`.local/windows-packaged-trace-preparation-20261029/` preserves every original
+assertion and adds static error locations plus Boolean startup observations to a
+separate source copy. Four source previews parse; no new native compile or traced
+MSI/runtime result exists. D465 preserves the initial missing-marker failure and
+corrected insertion order. Consider unchanged stale records and readiness changes
+only as hypotheses until actual evidence distinguishes them.
+
+The minimum Linux input index now includes 88 available package names and four
+individually verified GTK capability providers. Both latest query containers are
+independently absent. Retain the earlier empty combined-filter query without
+inferring missing packages. The current index is
+`.local/linux-minimum-runtime-dependency-closure-20261029/minimum-runtime-input-index-with-providers.json`.
+Ten source roots and 2,909 Git files remain verified; no minimum-runtime build or
+GUI proof is claimed. Heavy Linux/macOS work remains below the unchanged storage
+admission threshold. No acceptance or phase dependency advances. Next unused
+defect ID: D466.
+
 ## Six packaged cases verified; separate control and account cleanup failed (2026-10-29)
 
 The scope `.local/windows-packaged-file-user-wait-20261029/` is finished failed.
