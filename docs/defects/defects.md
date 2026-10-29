@@ -932,39 +932,6 @@ regenerate payload/source bindings and run actual Windows collection before
 closing the finding. No remote or packaged acceptance follows from these local
 controls; larger aggregate diagnostics remain a deliberate bounded refusal.
 
-## D425: surviving Linux database retains an unavailable resource location
-
-Found 2026-10-28 during actual ARM64 native relocation at glibc 2.34. After a
-verified database starts, its supervisor is killed and the original resource
-location is renamed while an identical verified resource tree exists at the next
-location. Fresh supervision fails with `Local database unavailable` instead of
-returning the committed identity. The original failure, unchanged source and
-independent container absence remain in
-`.local/linux-resource-relocation-prerequisite-20261028/`.
-
-A fresh diagnostic preserves the same production source and lifecycle. A builtin
-SQL query still succeeds, while new extension and bootstrap sessions fail because
-`$libdir/pg_trgm` and `$libdir/plpgsql` cannot be found. Failed authenticated
-adoption stops the old server through the supported path; a subsequent fresh
-start returns the original identity and restores extension execution. All native
-scopes and the container are absent. Evidence:
-`.local/linux-resource-relocation-diagnostic-20261028/`.
-
-Implement authenticated resource-location handover before using a surviving
-server's unavailable modules. Preserve exact physical/installation authorization,
-committed identity, data and credentials. Add refusal and restart regression
-coverage. Renamed directories demonstrate the native failure but do not establish
-actual AppImage mount/unmount acceptance; that packaged case remains required.
-
-The current correction uses builtin configuration metadata before
-module loading, preserves physical/installation authentication and requires the
-exact expected server version. A single supported handover keeps the installation
-lease across restart. All 23 ARM64 native cases pass, including successful
-relocation, foreign-identity refusal and damaged-resource refusal. Independent
-cleanup and unchanged production-source review pass. Subsequent API-version,
-x64 and actual package verification continue; the finding remains open until
-the correction's required evidence and review are complete.
-
 ## D429: AppImage assembly modifies integrity-bound database resources
 
 Found 2026-10-28 while assembling an ARM64 AppImage from the verified handover
@@ -992,50 +959,3 @@ that the updater may be unable to update the package. Preserve the warning in
 application lifecycle failure, but updater compatibility is unproven. Inspect
 the pinned runtime/CLI and verify corrected release metadata before phase 13
 update acceptance. No updater or publication gate is advanced.
-
-## D434: local filesystem exhaustion interrupts two scopes and prevents Docker cleanup
-
-Found 2026-10-28 during the fresh x64 package matrix and actual AppImage mount
-lifecycle. Local free space becomes critically low. The x64 release compiler
-cannot write an object file and exits 101 after 795.005 seconds; analysis and
-debug compilation previously pass. Both package cases are unexecuted. The
-AppImage scope passes its native prerequisite, then fails after 6.514 seconds
-with filesystem I/O errors while recording a bootstrap/driver error. The original
-application response and complete native state cannot be reconstructed from the
-failed collection. Neither case passes.
-
-The host-side failures, controller inputs and partial receipts remain in
-`.local/linux-packaged-handover-x64-matrix-20261028/` and
-`.local/linux-appimage-mount-lifecycle-20261028/`. Docker refuses in-container
-execution, archive collection and container removal with filesystem/metadata
-I/O errors. Both positively identified owned containers are reported dead but
-remain present. Native cleanup and independent container absence are unavailable.
-Do not interpret a dead state or the controller's exception as successful cleanup.
-
-Verified copy-on-write deduplication preserves duplicate archive contents. A
-per-entry-verified compressed archive preserves the rejected AppDir before only
-its expanded copy is removed. Selected inactive compiler intermediates are also
-removed while executables and reports remain. Reattempted owned process
-observation, numeric-account execution, stop and guarded removal still fail
-after space recovery. Evidence: `.local/linux-docker-io-recovery-20261028/`.
-
-Docker Desktop recovery is required before further container work. The developer
-has chosen to restart the computer, superseding the earlier Docker restart
-approval question. The restart has not yet been verified. After recovery,
-attempt remaining collection, remove only the two recorded owned containers and
-independently verify absence. Preserve
-any unavailable native evidence and use fresh source-bound scopes, with build
-modes serialized and sufficient local capacity; never revive these failed runs.
-
-Post-restart recovery on 2026-10-29 succeeds. Both stopped containers are bound
-to their original IDs, owner labels and images, with no host mounts. Complete
-source/temporary-state archives preserve all readable evidence, and both sets
-of 673 source hashes match. Both containers are removed and independently
-absent. The recovered AppImage evidence includes empty diagnostic files and an
-empty native prerequisite executable; the original response/native cleanup
-remain unavailable. Original failed receipts are unchanged. Docker's allocated
-footprint falls by approximately 6.68 GiB; all original images, 38 volumes and
-the unrelated running service are retained. The supported trim operation passes.
-See `.local/docker-capacity-recovery-20261028/` and D435. Fresh serialized,
-capacity-monitored application/package evidence remains required before this
-finding is fully resolved.

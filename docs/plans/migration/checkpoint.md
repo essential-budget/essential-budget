@@ -4,6 +4,40 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Fresh x64 matrix verified; production packaging validation active (2026-10-29)
+
+The x64 debug/release matrix in `.local/linux-packaged-capacity-x64-20261029/`
+finishes successfully. Both complete original lifecycles and renamed-package
+handovers pass in 206.963/176.553 seconds. Independent review verifies both
+703-file packages, all 699 resource entries, ten initializer controls per mode,
+all 673 unchanged source inputs, native/session cleanup and container absence.
+The runtime is glibc 2.35 with explicitly emulated x64 initialization, not minimum
+GUI or physical x64 proof. Together with the prior native, macOS, ARM64 package
+and actual mount evidence, this resolves D425. Fresh serialized cases and
+capacity recovery resolve D434 while preserving every original failed receipt
+and the unavailable original native cleanup.
+
+Continue 03.3 production package validation in
+`.local/linux-production-packages-arm-20261029/`. Its controller binds 676
+non-documentation inputs from the isolated Linux checkout and serializes debug
+DEB, debug AppImage, release DEB and release AppImage. Follow the receipt through
+terminal collection and independent absence before starting another heavy build.
+The uncommitted draft extends the existing production verifier, pins upstream
+AppImage tools, restores only the verified PostgreSQL tree after dependency
+staging, and verifies the repacked image plus all unchanged unrelated entries.
+Twelve actual filesystem controls pass; D436 preserves and resolves the initial
+four hygiene rejections with exact reviewed URL exceptions. Production artifacts
+are not yet verified. Do not change the frozen source inputs during this scope.
+
+The root's 19 Windows implementation files remain separate. Cloud authentication
+still needs the migration-project account to reauthenticate; the other cached
+account's token works but project access is denied. The developer has been asked
+to run `gcloud auth login`. No Windows host is active. Preserve D421's corrected
+collector, fresh workflow/source bindings and the 75-minute absolute deletion
+limit when access is restored. Minimum GUI D216, D429/D430, remaining Windows
+03.3 evidence and 03.4/03.5 dependencies are unchanged. Financial entry remains
+recovery-required until phase 05. Next unused defect ID: D437.
+
 ## Actual AppImage handover verified; x64 matrix active (2026-10-29)
 
 The fresh bounded AppImage case passes in 36.247 seconds with four real FUSE

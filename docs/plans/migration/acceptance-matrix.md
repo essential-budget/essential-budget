@@ -82,16 +82,17 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
-The current Linux resource-handover correction additionally passes both native
-architectures, all twenty macOS regression methods and both ARM64 packaged
-lifecycles, with refusal checks and independent cleanup. Fresh x64 and AppImage scopes
-fail during filesystem I/O. Post-restart archival recovery and independent
-container absence now pass; D434 retains unavailable original native cleanup
-and the need for fresh capacity-monitored package cases. D425 remains open pending remaining evidence; D429/D430 retain production
-AppImage packaging and updater findings. Fresh actual mount handover and cleanup
-now pass, resolving D433 within that scope; the x64 package matrix is active. Minimum GUI D216 and
-03.3 dependencies remain unchanged. See the
-[dated handover evidence](evidence/03.3-linux-packaged-lifecycle.md#authenticated-resource-handover-verification-2026-10-28).
+The verified Linux resource handover now passes both native architectures,
+all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,
+and actual ARM64 AppImage ordinary/forced-detach handover. D425 is resolved for
+that correction. D434 is resolved for archival recovery and fresh capacity-bound
+execution; its original failed workloads and unavailable native cleanup remain
+preserved. D433's actual mount-lifecycle proof also passes. Production AppImage
+preservation D429, updater D430, minimum GUI D216 and remaining Windows evidence
+remain open. The production packaging draft has twelve passing filesystem
+controls and reviewed exact upstream URL exceptions (D436); real production
+package verification is running separately. No product row or phase dependency
+advances. See the [current package evidence](evidence/03.3-linux-packaged-lifecycle.md#fresh-x64-capacity-bound-package-matrix-2026-10-29).
 
 The [Linux packaged continuation](evidence/03.3-linux-packaged-lifecycle.md)
 composes the verified credential worker with the shared native commands and
@@ -101,10 +102,9 @@ source inputs remain unchanged and the container is independently absent.
 The comparison with a non-reaping container preserves its original failed
 postmaster recovery; D414–D420 retain scoped findings and corrections. Corrected x64 target discovery now builds and audits the debug package (D422
 resolved). Explicit kernel-backed initializer controls and exact-package replay
-now pass the full debug lifecycle (D426/D427 resolved); release packaging remains
-pending. Native cleanup and container absence pass. Actual resource relocation
-also exposes the surviving-server module-path failure D425; handover remains
-required. Glibc 2.35 supplies no D216 minimum-GUI acceptance. AppImage behavior,
+pass the earlier debug replay (D426/D427 resolved); the fresh debug/release
+matrix and actual mount handover above complete D425's correction evidence.
+Glibc 2.35 supplies no D216 minimum-GUI acceptance. Production AppImage packaging,
 remaining Windows cases and all 03.3 dependencies remain before 03.4/03.5.
 No product row advances. D421 retains a separate Windows collection-bound
 preparation finding with local controls and pending actual Windows evidence.
