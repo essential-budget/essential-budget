@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D462: source-RPM review confuses build architecture with package type
+
+Found 2026-10-29 after the GTK distribution signature verifies. The source RPM
+header reports `x86_64`; the initial helper incorrectly requires the architecture
+field to equal `src`. Its assertion failure and incomplete terminal receipt remain
+preserved. No successful acquisition gate was inferred from that receipt.
+
+A fresh read-only verification checks the explicit source-package flag `1`, exact
+package identity, repository blob SHA-256 and RSA/SHA-512 distribution signature.
+All pass, and both owned verification containers are independently absent. The
+corrected verifier preserves failed terminal status on errors. No binary package
+is installed and no source is compiled. Evidence remains in
+`.local/linux-minimum-runtime-dependency-closure-20261029/`.
+
+## D461: source acquisition sends an unnormalized repository URL
+
+Found 2026-10-29 while acquiring the GTK distribution source. The initial HTTP
+request uses the published repository URL's parent-directory segments literally
+and receives 403. The original script and error remain preserved in
+`.local/linux-minimum-runtime-dependency-closure-20261029/`.
+
+Canonicalizing only the URL path on the same official host retrieves the source
+RPM. Its complete bytes match the repository blob digest, and a fresh isolated
+verification confirms the distribution signature and source-package identity.
+The server's exact reason for its first response remains unknown; no download or
+signature requirement is relaxed. D462 separately retains the initial package-type
+review failure. Actual minimum-runtime compilation and GUI evidence remain pending.
+
 ## D460: cleanup absence parser accepts an integer as a Boolean proof
 
 Found 2026-10-29 while adding D381 cleanup controls. Python dictionary equality
