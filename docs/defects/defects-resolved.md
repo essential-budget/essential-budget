@@ -1,5 +1,297 @@
 # Resolved defects
 
+## D492: documentation review compares repository source against the transferred diagnostic map
+
+Found 2026-10-29 in the private documentation verification scope. The check uses
+Windows diagnostic transfer hashes, which deliberately replace the native probe
+entry, to verify the original repository files. It reports source drift for that
+entry even though the completed workflow binds the original and transferred maps
+separately. The failed verifier and receipt are preserved; no commit follows it.
+Use the completed scope's original repository map and verify its recorded digest
+before comparing all 671 inputs. Keep the separate diagnostic map unchanged.
+
+Resolved 2026-10-29 by independently verifying the original map digest and all
+671 repository inputs, alongside all 676 Linux inputs and both complete document
+checks. The failed transfer-map comparison remains preserved. Commits require
+a fresh successful receipt and exact content hashes in a separate invocation.
+
+## D479: production preparation selects the ARM tool directory for x64 tools
+
+Found 2026-10-29 in `.local/linux-production-x64-preparation-20261029/`.
+The corrected-library image builds successfully, then preparation fails because
+its x64 tool lookup uses the older ARM preparation directory. No production
+controller or package runs. The failed preparation and completed owned image are
+preserved. Fresh `.local/linux-production-x64-tool-paths-20261029/` recovers that
+image after validating its base layers and library binding, and requires every
+configured x64 tool's exact size and digest from its actual retained directory.
+The production controllers must use that same verified directory.
+
+Resolved 2026-10-29 by verified lookup, staging and actual production invocation
+of all configured x64 tools from their correct retained directory. D488 separately
+preserves the original tool execution-format failure. No complete AppImage pass
+is inferred from corrected tool staging.
+
+## D486: minimum WebKit configuration lacks two core Perl modules
+
+Found 2026-10-29 in
+`.local/linux-minimum-webkit-prerequisites-arm64-20261029/`. All eleven recovered
+components and runtime checks pass. The bundled unifdef compiles and its three
+behavior/refusal controls pass. WebKit configuration then fails because the
+minimal distribution lacks `English` and `FindBin`; `JSON::PP` is already supplied.
+The exact upstream required module list is retained. The failed configuration,
+complete archive and container absence verify. Fresh
+`.local/linux-minimum-webkit-perl-arm64-20261029/` supplies both distribution
+packages and imports all three required modules before the unchanged default
+configuration. No WebKit build or minimum GUI pass is claimed.
+
+Resolved 2026-10-29 by actual imports of all three required modules and complete
+WebKit configuration after the independently recorded Expat prerequisite.
+The original failed configuration and its archive remain preserved.
+
+## D489: default WebKit SVG support requires the Expat development package
+
+Found 2026-10-29 in `.local/linux-minimum-webkit-perl-arm64-20261029/`.
+All required Perl modules load and configuration finds the preserved dependency
+closure, then Skia refuses missing Expat headers/library for its default OpenType
+SVG support. The complete failed archive verifies and the container is absent.
+Fresh `.local/linux-minimum-webkit-expat-build-arm64-20261029/` supplies Expat and
+retains default SVG and all other product features. After configuration it builds
+serially, installs and reviews the complete runtime on glibc 2.34 under unchanged
+memory and disk guards. Actual compilation and minimum GUI proof remain pending.
+
+Resolved 2026-10-29 by actual complete default WebKit configuration with Expat
+supplied. The subsequent serial native build fails at step 2,441 on missing bigint
+(D491); its complete archive and cleanup verify. The fresh continuation resumes
+compiled state. Complete WebKit and minimum GUI proof remain pending.
+
+## D490: copied diagnostic tools remain root-owned
+
+Found 2026-10-29 in `.local/linux-x64-appimage-tool-diagnostic-20261029/`.
+The first pinned tool hash matches, but the ordinary diagnostic account cannot set
+executable mode on files copied into the container as root. No packaging tool
+executes. The failed diagnostic archive verifies and its owned container is
+absent. Fresh `.local/linux-x64-appimage-owned-tools-20261029/` assigns only the
+owned tools directory to the ordinary account before the same hash/mode checks.
+The production staging implementation already creates ordinary-owned copies and
+is unchanged; this is a diagnostic setup defect.
+
+Resolved 2026-10-29 by actual ordinary-account ownership, all four pinned tool
+hashes and executable modes in the fresh diagnostic. The resulting original
+linuxdeploy execution-format failure remains part of D488.
+
+## D485: standalone unifdef compilation selects strict C99 instead of upstream GNU C99
+
+Found 2026-10-29 in `.local/linux-minimum-vala-webkit-arm64-20261029/`.
+Vala, libmanette and default bindings build/install, exact package-version queries
+pass, and all dependency runtime checks pass on glibc 2.34. The subsequent bundled
+unifdef compilation fails because strict `-std=c99` hides required POSIX function
+prototypes. Upstream sets C standard 99 without disabling C extensions; the
+standalone helper command did not preserve that behavior. No WebKit configuration
+executes. The full failed archive verifies and its owned container is absent.
+
+Fresh `.local/linux-minimum-webkit-prerequisites-arm64-20261029/` recovers all eleven
+installed components by hash and uses GNU C99 for that unchanged bundled source.
+It requires both conditional preprocessing branches and malformed-input refusal
+before WebKit configuration. No feature, compiler diagnostic or runtime check is
+disabled. Actual corrected configuration and minimum GUI proof remain pending.
+
+Resolved 2026-10-29 by the actual bundled helper build and all three behavior/
+refusal controls using upstream GNU C99 semantics. WebKit reaches configuration
+and fails separately on missing Perl modules (D486); no complete WebKit or GUI
+proof is inferred.
+
+## D467: post-cleanup receipt reads fail despite successful cleanup execution
+
+Found 2026-10-29 in `.local/windows-packaged-absence-reserve-20261029/`.
+All six packaged cases and five actual file-user controls pass. The account-cleanup
+operation exits zero, but both following read-only collection connections exit
+255 with IAP error 4010, `destination read failed`. The original receipts and
+transport errors remain preserved. Cleanup is not replayed.
+
+A later separately guarded collection succeeds. Independent review verifies all
+94 final archive files, complete account/profile/task cleanup and the original
+cleanup operation's exact identity and exit zero. All 92 terminal files remain
+unchanged. Cloud absence, source freeze closure and idle-assertion release pass.
+The workflow still exits failed and never publishes typed completion. The precise
+cause of the IAP destination-read failures is not established by the later success.
+
+The fresh diagnostic draft separates cleanup execution from receipt retrieval.
+It requires bounded positive account/network observations and then a source-bound
+read-only collection that verifies the original remote operation. Invoked or
+uncertain mutations are never replayed. Forty-four observation, thirteen deferred
+collection and twenty sequencing controls pass locally; actual corrected Windows
+workflow verification is running after approved capacity recovery. Do not relabel this failed
+workflow or lower admission thresholds to obtain that proof.
+
+Resolved 2026-10-29 by actual deferred cleanup receipt collection after positive
+account/network observations in the traced diagnostic workflow. Cleanup executes
+once, its exact operation identity and exit zero verify, both archives pass and
+typed completion plus complete cloud absence finish successfully. The original
+failed transport workflow remains failed and preserved.
+
+## D482: documentation command commits after a verification subprocess fails
+
+Found 2026-10-29 while recording migration evidence. A broad attribution regex
+incorrectly flags the historical phrase describing values generated by a shared
+ordering utility. The shell command then continues to its local commit despite
+the Python verification exiting unsuccessfully. The commit is preserved without
+rewriting history; this is a command sequencing defect, not evidence of prohibited
+attribution in the documentation. Review the complete committed diff and rerun
+privacy, permanent-ID, formatting and unchanged-input checks with an explicit
+success barrier before any subsequent commit. Keep checks and mutations in
+separate invocations so a failed check cannot fall through to a commit.
+
+Resolved 2026-10-29 after independent complete documentation privacy, permanent
+ID, formatting and diff review succeeds for both worktrees, with all 671/676
+implementation inputs unchanged. The next commits verify exact document hashes
+against that successful receipt and execute checked mutations only afterward.
+The earlier commit and original failed check are preserved without history edits.
+
+## D473: dependency version query uses incorrect upstream package names
+
+Found by source inspection on 2026-10-29 while the isolated minimum-dependency
+build is active. The verified upstream Makefile installs `hyphen.pc`, but the
+private final version query names `hyphen-2`. The actual metadata query has not
+yet run. Later inspection also finds `libmanette-0.2` where the actual upstream
+export is `manette-0.2`. Both names are corrected only in a fresh scope; neither
+failed query is described as executed. A guard refuses an attempted pre-upload correction because the script
+has already transferred; the active workload remains unchanged.
+
+Preserve the bound script and candidate record in
+`.local/linux-minimum-dependencies-arm64-20261029/`. Review the actual aggregate
+outcome and any completed component artifacts. If the final query fails, retain
+that failure and review the existing libraries with the correct package name in
+a fresh owned scope. Do not rebuild verified libraries merely to change metadata
+inspection or claim that this static candidate is an executed test result.
+
+Resolved 2026-10-29 by actual version queries using both upstream package names,
+followed by complete dependency loading review in the Vala continuation. The
+original static candidate and refused attempt to alter active inputs remain
+preserved and are never described as executed query failures.
+
+## D474: libmanette's default Vala bindings lack their build generator
+
+Found 2026-10-29 in `.local/linux-minimum-dependencies-arm64-20261029/`.
+The offline glibc 2.34 scope builds and installs ICU, libaom, libyuv, libavif,
+Hyphen, Flite and libbacktrace. Libmanette configuration then stops because
+`vapigen` is unavailable. Its default Vala bindings remain enabled. The actual
+aggregate fails after 335.043 seconds; all source/build/prefix evidence verifies
+and the owned container is absent. D473's later metadata query never executes.
+
+Continue from the hash-verified installed outputs and original libmanette source
+with the missing build prerequisite supplied. Preserve all default product
+features and the failed configuration. Review the completed libraries and actual
+metadata independently before claiming dependency readiness. No complete minimum
+GUI or WebKit runtime proof exists.
+
+Resolved 2026-10-29 after the maintained Vala generator builds and produces
+libmanette default bindings successfully. The missing-generator failure and all
+subsequent prerequisite failures remain preserved.
+
+## D476: distribution HIDAPI lacks APIs required by current libmanette
+
+Found 2026-10-29 in
+`.local/linux-minimum-webkit-owned-recovery-arm64-20261029/`. Ordinary-account
+recovery passes and libmanette configures with its default Vala bindings, then
+compilation fails against HIDAPI 0.10.1: required device-information and bus-type
+APIs are absent. The aggregate remains failed; all evidence is archived and its
+owned container is absent. WebKit configuration and the final version query do
+not execute.
+
+The maintained upstream HIDAPI 0.15.0 release is pinned to commit
+`d6b2a974608dec3b76fb1e36c189f22b9cf3650c`. Its complete Git integrity and
+192 source blobs/modes verify; the required header APIs are present. The
+[official release source](https://github.com/libusb/hidapi/releases/tag/hidapi-0.15.0)
+retains both default Linux backends. A fresh offline continuation builds it before
+libmanette, preserving all default features and the seven existing compiled
+dependencies. Actual corrected compilation/runtime review remains pending.
+
+Resolved 2026-10-29 by actual HIDAPI 0.15.0 with both Linux backends, complete
+libmanette build/install and dependency runtime review on glibc 2.34. The original
+old-API failure remains preserved; complete minimum GUI proof is separate.
+
+## D477: distribution introspection scanner rejects libmanette's documentation option
+
+Found 2026-10-29 in `.local/linux-minimum-hidapi-webkit-arm64-20261029/`.
+Both default HIDAPI backends build and install; libmanette compiles and links its
+shared library, then g-ir-scanner 1.82 rejects `--doc-format`. Default introspection
+and Vala bindings remain enabled. The aggregate fails before final metadata,
+runtime review or WebKit configuration. Its full archive verifies and the owned
+container is absent.
+
+Fresh `.local/linux-minimum-introspection-webkit-arm64-20261029/` recovers the
+eight previously installed components by hash. GObject Introspection 1.86.0 is
+verified against its official release checksum and supplies the required option;
+Meson 1.12.1 is pinned to the official package-index wheel digest and installed
+offline with required hashes. The required Python headers, documentation modules
+and libffi are explicit prerequisites. All default features and complete runtime
+checks remain required. Actual corrected build and minimum-GUI proof are pending.
+
+Resolved 2026-10-29 by actual introspection 1.86.0 generation, complete
+libmanette build/install and runtime review. All default bindings remain enabled.
+The original rejected option and later interpreter/Vala failures are preserved.
+
+## D483: distribution Vala generator cannot parse the new GIR documentation metadata
+
+Found 2026-10-29 in `.local/linux-minimum-introspection-path-arm64-20261029/`.
+The explicit scanner interpreter check, introspection build/install and version
+check pass. Libmanette then produces its GIR and typelib, but the distribution
+Vala generator rejects the GIR's `doc:format` element. The aggregate remains failed;
+all evidence verifies and its owned container is absent. Default Vala bindings
+remain enabled.
+
+The maintained Vala 0.56.19 release archive verifies against its official checksum,
+and both its Vala and generated C parsers contain support for this element. Fresh
+`.local/linux-minimum-vala-webkit-arm64-20261029/` recovers nine installed components
+by hash, adds Vala with its default documentation prerequisite, then continues
+libmanette, exact metadata inspection, complete runtime review and WebKit
+configuration. No corrected final build or minimum-GUI pass is claimed yet.
+
+Resolved 2026-10-29 by the verified Vala 0.56.19 build/install and actual
+libmanette GIR, typelib and Vala binding generation. Complete library loading
+also passes. The later unrelated unifdef failure remains D485.
+
+## D484: dependency runtime review would load a Python extension with the wrong ABI
+
+Found by source inspection on 2026-10-29 before the final dependency runtime
+review executes. Its generic ctypes loader would also open the recovered scanner
+extension, which was compiled for Python 3.9, inside the review's Python 3.12
+process. The actual final runtime review has not reached this path. Preserve the
+candidate without claiming an executed failure. The fresh Vala continuation keeps
+architecture, GLIBC and dependency checks for every ELF and imports the scanner
+extension using its configured system Python interpreter. Other libraries retain
+the original ctypes loading check; no missing library is ignored.
+
+Resolved 2026-10-29 by actual complete dependency runtime review in the Vala
+continuation. The scanner extension imports under its configured Python ABI;
+all other ELF architecture, GLIBC, dependency and loading checks remain intact.
+
+## D481: introspection generation lacks the Python distutils module
+
+Found 2026-10-29 in `.local/linux-minimum-introspection-webkit-arm64-20261029/`.
+Pinned offline Meson installation and introspection configuration pass. The C
+library and scanner extension compile, then default GIR generation fails while
+importing `distutils.cygwinccompiler`. Python headers and documentation modules
+alone did not supply this scanner runtime dependency. Libmanette and WebKit
+continuation do not run. The full failed archive verifies and the container is
+absent. Fresh `.local/linux-minimum-introspection-python-arm64-20261029/` adds the
+distribution setuptools package and requires actual scanner/documentation module
+imports before building. All eight previously installed components remain bound
+by their original hashes; default introspection and bindings stay enabled.
+
+The setuptools-only continuation reproduces the failure; its archive and cleanup
+verify. Inspection identifies interpreter shadowing: the generated scanner uses
+`env python3`, while the Meson environment puts Python 3.12 ahead of the configured
+system Python 3.9 and its compiled scanner extension. Fresh
+`.local/linux-minimum-introspection-path-arm64-20261029/` exposes only Meson's
+executable through a dedicated directory, preserving the scanner's configured
+Python ABI and explicit module imports. No vendor source or feature is disabled.
+
+Resolved 2026-10-29 by actual introspection build/install after exposing only
+Meson through its dedicated build directory. The scanner uses its configured
+Python 3.9 ABI; later Vala and dependency runtime checks also pass. Both original
+failed scopes and their exact logs remain preserved.
+
 ## D472: traced Windows package preparation omits its required source-map transfer
 
 Found 2026-10-29 in `.local/windows-packaged-startup-trace-20261029/`.
