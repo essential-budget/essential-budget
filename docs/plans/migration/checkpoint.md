@@ -4,6 +4,47 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Compiled x64 library verified; dependency continuation active (2026-10-29)
+
+The serial x64 GTK aggregate times out while building auxiliary vendor programs
+and remains failed. Its compiled library is recovered without recompilation in
+`.local/linux-gtk-compiled-review-x64-20261029/`; all original ABI, dependency,
+rendering, privacy and loading checks pass. The complete archive is independently
+verified and its owned container is absent. D469 preserves both earlier linker
+failures, the aggregate timeout and the narrower successful component proof.
+D480 preserves a failed extra resource-count assertion and corrected archive review.
+
+Production preparation creates its reviewed derivative image, then fails on an
+incorrect tool-directory lookup (D479). Fresh `.local/linux-production-x64-tool-paths-20261029/prepare.py` passes,
+recovering the completed image and binding all retained x64 tool hashes.
+`.local/linux-production-debug-x64-20261029/` is active; continue its actual DEB
+and AppImage builds/reviews, then the prepared release controller. No production
+package pass is claimed yet.
+
+The minimum HIDAPI continuation is finished failed: both HIDAPI backends install,
+but libmanette's introspection step rejects `--doc-format` (D477). Its evidence
+verifies and the container is absent. Fresh
+`.local/linux-minimum-introspection-webkit-arm64-20261029/` recovers eight installed
+components and builds pinned introspection tooling before libmanette, metadata
+review, dependency loading and WebKit configuration. Both incorrect metadata
+package names in D473 are corrected in this fresh scope. Default features remain
+enabled. That introspection scope fails on a missing Python distutils module
+after configuration and native scanner compilation (D481); evidence and cleanup
+verify. Fresh `.local/linux-minimum-introspection-python-arm64-20261029/` adds
+setuptools and verifies imports before the same continuation. Minimum GUI proof
+remains pending.
+
+The current Windows scope remains active with unchanged bounds and 671 inputs.
+Corrected source transfer and traced MSI preparation pass; independent local
+review verifies the complete archive and all four diagnostic source changes.
+D472 resolves within that preparation scope. The three-case ordinary session is
+now active; D392/D467 remain open. A guarded read-only
+observer preserves nested build logs because the generic pre-readiness failure
+collector omits them (D478). Follow the existing scope to its terminal outcome,
+cleanup, complete cloud absence and ended freeze. Do not extend its bounds or
+relabel partial log snapshots as a complete final archive. Next unused defect ID:
+D482. Preserve both implementation drafts and all phase dependencies.
+
 ## Approved capacity recovery; validation resumed (2026-10-29)
 
 The developer explicitly approved the exact fourteen-image cleanup proposal.
@@ -70,8 +111,17 @@ components build/install, then libmanette's default Vala bindings lack `vapigen`
 metadata-query candidate never executes. Continue from verified existing outputs
 with the missing prerequisite, preserving all features and prior failures, then
 review the libraries and continue WebKit/minimum-GUI work.
+The first recovery collides with a new root-owned inventory (D475); its evidence
+and cleanup verify. Fresh
+`.local/linux-minimum-webkit-owned-recovery-arm64-20261029/` preserves distinct
+inventories and verifies recovery, then fails libmanette compilation against the
+old HIDAPI API (D476). Its evidence and cleanup pass. Fresh
+`.local/linux-minimum-hidapi-webkit-arm64-20261029/` adds the exact verified
+HIDAPI 0.15.0 source before libmanette, then retains complete dependency/runtime
+reviews and WebKit configuration. Both Linux backends and all default features
+remain enabled.
 Preserve both implementation drafts; 03.3 remains before 03.4/03.5 and financial
-entry remains recovery-required until phase 05. Next unused defect ID: D475.
+entry remains recovery-required until phase 05. Next unused defect ID: D481.
 
 ## Capacity blocker; packaged cases and cleanup verified (2026-10-29)
 

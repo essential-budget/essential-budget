@@ -1,5 +1,77 @@
 # Open defects
 
+## D481: introspection generation lacks the Python distutils module
+
+Found 2026-10-29 in `.local/linux-minimum-introspection-webkit-arm64-20261029/`.
+Pinned offline Meson installation and introspection configuration pass. The C
+library and scanner extension compile, then default GIR generation fails while
+importing `distutils.cygwinccompiler`. Python headers and documentation modules
+alone did not supply this scanner runtime dependency. Libmanette and WebKit
+continuation do not run. The full failed archive verifies and the container is
+absent. Fresh `.local/linux-minimum-introspection-python-arm64-20261029/` adds the
+distribution setuptools package and requires actual scanner/documentation module
+imports before building. All eight previously installed components remain bound
+by their original hashes; default introspection and bindings stay enabled.
+
+## D479: production preparation selects the ARM tool directory for x64 tools
+
+Found 2026-10-29 in `.local/linux-production-x64-preparation-20261029/`.
+The corrected-library image builds successfully, then preparation fails because
+its x64 tool lookup uses the older ARM preparation directory. No production
+controller or package runs. The failed preparation and completed owned image are
+preserved. Fresh `.local/linux-production-x64-tool-paths-20261029/` recovers that
+image after validating its base layers and library binding, and requires every
+configured x64 tool's exact size and digest from its actual retained directory.
+The production controllers must use that same verified directory.
+
+## D478: Windows failure collection omits nested diagnostic preparation logs
+
+Found by source review on 2026-10-29 during
+`.local/windows-packaged-trace-inputs-20261029/`. The generic pre-readiness failure
+collector reads root command logs but omits the traced source copy's nested logs
+and diagnostic preparation directory. The complete ordinary-runtime collector
+covers these paths only after its ownership context exists. A guarded read-only
+observer now retains changing nested logs with per-file hashes and bounded
+snapshots; these observations are not a complete terminal archive or acceptance
+proof. Active transferred inputs remain unchanged. A fresh workflow must include
+tested bounded failure collection for these paths before relying on it for a
+complete diagnostic failure handoff.
+
+## D477: distribution introspection scanner rejects libmanette's documentation option
+
+Found 2026-10-29 in `.local/linux-minimum-hidapi-webkit-arm64-20261029/`.
+Both default HIDAPI backends build and install; libmanette compiles and links its
+shared library, then g-ir-scanner 1.82 rejects `--doc-format`. Default introspection
+and Vala bindings remain enabled. The aggregate fails before final metadata,
+runtime review or WebKit configuration. Its full archive verifies and the owned
+container is absent.
+
+Fresh `.local/linux-minimum-introspection-webkit-arm64-20261029/` recovers the
+eight previously installed components by hash. GObject Introspection 1.86.0 is
+verified against its official release checksum and supplies the required option;
+Meson 1.12.1 is pinned to the official package-index wheel digest and installed
+offline with required hashes. The required Python headers, documentation modules
+and libffi are explicit prerequisites. All default features and complete runtime
+checks remain required. Actual corrected build and minimum-GUI proof are pending.
+
+## D476: distribution HIDAPI lacks APIs required by current libmanette
+
+Found 2026-10-29 in
+`.local/linux-minimum-webkit-owned-recovery-arm64-20261029/`. Ordinary-account
+recovery passes and libmanette configures with its default Vala bindings, then
+compilation fails against HIDAPI 0.10.1: required device-information and bus-type
+APIs are absent. The aggregate remains failed; all evidence is archived and its
+owned container is absent. WebKit configuration and the final version query do
+not execute.
+
+The maintained upstream HIDAPI 0.15.0 release is pinned to commit
+`d6b2a974608dec3b76fb1e36c189f22b9cf3650c`. Its complete Git integrity and
+192 source blobs/modes verify; the required header APIs are present. The
+[official release source](https://github.com/libusb/hidapi/releases/tag/hidapi-0.15.0)
+retains both default Linux backends. A fresh offline continuation builds it before
+libmanette, preserving all default features and the seven existing compiled
+dependencies. Actual corrected compilation/runtime review remains pending.
+
 ## D474: libmanette's default Vala bindings lack their build generator
 
 Found 2026-10-29 in `.local/linux-minimum-dependencies-arm64-20261029/`.
@@ -15,12 +87,14 @@ features and the failed configuration. Review the completed libraries and actual
 metadata independently before claiming dependency readiness. No complete minimum
 GUI or WebKit runtime proof exists.
 
-## D473: dependency version query names a different Hyphen package
+## D473: dependency version query uses incorrect upstream package names
 
 Found by source inspection on 2026-10-29 while the isolated minimum-dependency
 build is active. The verified upstream Makefile installs `hyphen.pc`, but the
 private final version query names `hyphen-2`. The actual metadata query has not
-yet run. A guard refuses an attempted pre-upload correction because the script
+yet run. Later inspection also finds `libmanette-0.2` where the actual upstream
+export is `manette-0.2`. Both names are corrected only in a fresh scope; neither
+failed query is described as executed. A guard refuses an attempted pre-upload correction because the script
 has already transferred; the active workload remains unchanged.
 
 Preserve the bound script and candidate record in
@@ -29,24 +103,6 @@ outcome and any completed component artifacts. If the final query fails, retain
 that failure and review the existing libraries with the correct package name in
 a fresh owned scope. Do not rebuild verified libraries merely to change metadata
 inspection or claim that this static candidate is an executed test result.
-
-## D472: traced Windows package preparation omits its required source-map transfer
-
-Found 2026-10-29 in `.local/windows-packaged-startup-trace-20261029/`.
-All 170 predecessor queries, automatic deletion, nineteen payload checks,
-97 native tests and 2,160 retained package hashes verify. The diagnostic helper
-then raises `FileNotFoundError` for its required source-input map because that
-file was omitted from the transfer manifest. No traced MSI or ordinary lifecycle
-runs. The workflow fails before readiness. Build output is retained; all five
-cloud resource types are independently absent, all 671 source inputs match,
-the source freeze ends and the owned idle assertion is absent.
-
-The fresh scope adds that exact map as the twentieth payload. Both cloud entry
-points require its presence, unique name, location, digest and exact agreement
-with the transferred repository map before effects. Seventeen controls pass,
-including rejection of the actual failed manifest; thirteen bounded transfer
-controls also pass. Actual corrected Windows preparation and runtime proof remain
-pending. Preserve the original failed workflow and D392/D467 requirements.
 
 ## D469: x64 GTK link-time optimizer fails through parallel-job descriptors
 
@@ -68,7 +124,14 @@ Makefile verifies the changed LTO flags and all other flags; evidence collection
 and container absence pass. Both failed workflows remain preserved. A fresh
 scope recovers every prior build output with verified hashes, then runs the
 specific failed GDK link and complete build with serial make as well. It never
-disables LTO. Actual corrected compilation and library review remain pending.
+disables LTO. The GDK and GTK libraries link successfully; the broader vendor
+build then reaches its unchanged 2,400-second limit while compiling auxiliary
+test programs. That full build remains failed, its archive verifies and its
+container is absent. A fresh review recovers the exact compiled library without
+recompilation and passes all 4,574 exports, complete dependencies, 423 embedded
+resources, six unchanged icon renders, privacy and actual library loading. Its
+archive and cleanup verify. The original bad-descriptor cause remains unknown;
+serial make is a verified component-build mitigation, not a full vendor-test pass.
 This build issue does not alter product features or permit minimum-GUI
 acceptance from a glibc 2.35 runtime.
 
