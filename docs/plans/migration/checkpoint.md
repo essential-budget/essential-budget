@@ -4,6 +4,46 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Combined Windows replay active; local capacity admission pending (2026-10-29)
+
+Fresh `.local/windows-combined-temporary-path-20261029/` is active. All 155
+complete queries confirm thirty-one actual predecessor scopes absent. Automatic
+75-minute cloud deletion is independently verified. Source freeze binds 671
+unchanged inputs at base `d3f29b5`, map
+`f59af23b56ec84ca26c717e93b3afe16f26c5372b2fe98c861155c9ca6354eb5`.
+All twenty payloads transfer and verify; compiler preparation is underway.
+The 240 local controls, six encoding controls and thirty missing/failed-control
+refusals pass. The ordinary diagnostic environment resolves its temporary path
+and verifies the same physical directory; product path policy and all original
+assertions are unchanged. Both diagnostic modes and all six packaged cases remain
+required. A failed but positively cleaned native scenario may retain its failure
+while independent packaged cases proceed. The final aggregate must still fail.
+Follow this existing scope through terminal evidence, guarded cleanup, complete
+cloud absence and ended source freeze. Never replay isolation or extend bounds.
+
+Local free space remains about 11 GiB, below the unchanged 12 GiB heavy-build
+admission threshold. macOS shared-builder regression and x64 GTK preparation are
+still unstarted; retain the 8 GiB execution floor. The developer has been asked
+for additional capacity or explicit permission to remove unused images belonging
+to other projects. Database volumes and the unrelated running container remain
+untouched. Verified release working-image copies are removed only after canonical
+archive comparison. Historical mobile validation is losslessly archived with a
+complete entry/mode/timestamp map. Clean-clone compression did not recover space
+because filesystem blocks were shared; its full original tree is restored,
+verified and partly recloned, and the superseded compressed copy is removed.
+All recovery receipts remain in
+`.local/migration-build-capacity-recovery-20261029/`.
+
+Independent minimum-GUI preparation in
+`.local/linux-minimum-runtime-dependency-closure-20261029/` verifies another
+read-only package query and its container absence, plus official libmanette source
+SHA-256. The verified WebKitGTK 2.54.2 GTK configuration selects the existing 4.1
+API through GTK3; the inspected GTK/common files do not declare the earlier WPE
+legacy dependencies. Additional source libraries and actual complete build/runtime
+proof remain required. D216 and all remaining 03.3 dependencies still precede
+03.4/03.5. Financial entry remains recovery-required until 05. Next unused defect
+ID: D455.
+
 ## Windows native failure preserved; owned temporary-path correction next (2026-10-29)
 
 The Windows workflow `.local/windows-native-publication-replay-20261029/` is
