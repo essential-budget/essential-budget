@@ -4,53 +4,71 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Current completed-header continuation (2026-10-29)
+## Current capacity and authentication blockers (2026-10-29)
 
-Latest verified documentation commits are `d49440c` on the Windows branch and
-`3f2a8ec` on the Linux branch. Implementation drafts and phase dependencies remain
-unchanged. The preceding graph-review build is failed and fully collected: all
-62,362 archive entries, 1,026 prior prefix files, container absence and released
-idle assertion independently verify. Never revive that scope.
+Latest verified documentation commits before this update are `b7348fe` on the
+Windows branch and `92c7ebc` on the Linux branch. All 671 Windows and 676 Linux
+implementation inputs remain unchanged. Both implementation drafts and all phase
+dependencies remain intact. No validation host, test container or temporary idle
+assertion remains active; the unrelated running database cache is untouched.
 
-D514 identifies a cached header without a successful compilation record. The
-original capacity interruption left a 411,897,856-byte NetworkProcess output;
-only eight of the nine cached files have successful Ninja history. The incomplete
-file remains preserved. Actual Ninja controls verify rebuilding unrecorded and
-missing outputs while reusing completed headers. The corrected preparation also
-passes five plan-refusal controls and all earlier ownership, recovery and
-configuration checks. D515 retains a separate twenty-second observation timeout
-whose cause is unestablished; complete primary collection and cleanup still pass.
+The completed-header Linux continuation stops at its unchanged eight-GiB execution
+floor after step 45 of 500. Its failed status is preserved. All 62,404 archive
+entries, the unchanged 1,026 prior prefix files, actual build graph, container
+absence and idle-assertion release independently verify. It preserves fifty-five
+new successful output records, including the completed 736,519,336-byte
+NetworkProcess header. D502 remains the capacity blocker. The archive is
+`.local/linux-minimum-webkit-completed-cache-arm64-20261029/source-build-and-evidence.tar.gz`,
+SHA-256 `b26f0fd4b660200df6efcc9d84eb1c7c38fc113f425b8e42ec02cae3b1a84dd9`.
 
-Fresh `.local/linux-minimum-webkit-completed-cache-arm64-20261029/` is active after
-verified twelve-GiB admission. Reuse only the eight completed read-only headers;
-allow exactly the two expected new header outputs. Verify original cache bytes,
-successful new output records, unchanged graph and no remaining work afterward.
-Retain the six-GiB memory, single-job, eight-GiB execution and deadline bounds.
-Complete build, archive readback, cleanup and actual minimum GUI execution remain
-required. Temporary idle prevention permits battery use.
+The latest compressed cache independently verifies all nine successfully compiled
+headers in 737,337,344 allocated bytes. The earlier interrupted 411,897,856-byte
+header remains preserved separately. D516 retains both failed recovery preparations.
+Fresh `.local/linux-minimum-webkit-nine-header-resume-arm64-20261029/` is fully
+prepared but has never started. It binds all 62,386 ordinary workspace entries,
+the nine completed headers and all fifty-five new output records. Only the injected-
+bundle header remains to be built. Ten configuration, twenty ownership/recovery,
+five header-plan and three output-path refusal controls pass. Admission still
+requires twelve GiB free; observed capacity is about 11.1 GiB. Do not lower the
+floor or revive an ended scope. Retain six-GiB memory, single-job, execution and
+deadline bounds. Complete build, collection and actual minimum GUI proof remain.
 
-Further capacity review verifies all 3,184 compression candidates, with 3,182
-using fewer blocks. A separate review verifies 1,594 files in 372 duplicate groups,
-with 1,222 copies sharing blocks while retaining distinct inodes. Every original
-path, logical hash, mode, owner and timestamp remains preserved. Duplicate-file
-review also verifies all non-compression attributes. Admission observes about 12.3 GiB free. Docker images and volumes are
-unchanged; additional image removal still awaits approval.
+Capacity alternatives already completed include transparent file compression,
+verified copy-on-write sharing and Docker free-block reclamation. All retained
+logical bytes and paths remain available. The latest compression review verifies
+3,184 candidates; the later sharing review verifies 1,594 files in 372 groups.
+The earlier fourteen-image cleanup is complete and must not be repeated. A fresh
+read-only review still finds the two additional proposed images unused, without
+retained runnable descendants. D517 preserves its metadata-review failures and
+correction. Their removal remains outside the earlier approved cleanup. If approved,
+first create and verify recoverable image archives, recheck exact identities and
+references, then remove only those images without force or parent pruning and
+verify reclamation. Separate image backups are not yet verified. Preserve all
+volumes, unrelated images and the running cache container.
 
-Windows still needs a fresh login for the authorized migration account. All three
-cached accounts were checked; no account combines usable authentication and the
-required complete Compute listing permission. D509 preserves the misleading
-exit-zero preliminary result and mandatory guard refusal. Both preflights stop
-before host creation, preserve all 671 inputs and release idle assertions. After
-authentication, create a fresh scope and perform all 190 complete queries for
-thirty-eight predecessors. Five fresh package variants precede the thirteen-method
-native suite and complete six-case runtime matrix. Do not reuse a failed scope.
+Windows remains blocked before host creation because the configured migration
+account needs fresh authentication. All three cached accounts were checked; the
+only working alternative token lacks required complete Compute listing permission.
+D509 preserves the preliminary exit-zero false positive and mandatory refusal.
+A fresh read-only check after the interruption again reports reauthentication
+required before any host creation; its complete-list guard refuses the observation.
+The result is retained in `.local/windows-current-auth-observation-20261029/`.
+Fresh `.local/windows-predecessor-login-ready-20261029/` passes all nine applicable
+preparation controls and binds all 671 inputs, fourteen small payloads and five
+package variants. No old package is transferred. After an authorized login, refresh
+its documentation-base revision and exact private-input review, then perform all
+190 complete absence queries for thirty-eight predecessors before provisioning.
+The thirteen-method native suite and full six-case runtime matrix follow fresh
+packages. Do not reuse either failed authentication scope or stale account override.
 
-The minimum-GUI session review now verifies both exact 703-file packages and the
-unchanged inherited lifecycle/cleanup. Its controller passes six ownership refusal
-controls. Completed WebKit bindings and final execution review remain prerequisites.
-The full x64 guest remains prepared behind the unchanged twelve-GiB floor; do not
-run competing heavy work. Continue independent preparation and collect the active
-build. No phase or product acceptance advances. Next unused defect ID: D516.
+Minimum-GUI preparation verifies both exact 703-file packages, inherited original
+lifecycle/cleanup, six ownership controls, eight link controls and seventy-one
+prior installed links. Its payload producer and controller now require successful,
+independently reviewed completion of the nine-header recovery scope. No GUI run
+or completed prefix is claimed. The full x64 guest remains prepared behind the
+same twelve-GiB floor. These dependencies prevent advancing 03.4/03.5 or later
+feature work. D506/D514 and all other unresolved findings remain open. Next unused
+defect ID: D518.
 
 ## Recovery collision and collection correction (2026-10-29)
 

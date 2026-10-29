@@ -110,6 +110,15 @@ Its twelve-GiB admission, eight-GiB execution, six-GiB memory and single-job bou
 remain unchanged. Actual recovery, build completion and minimum GUI proof remain
 required. No original failed artifact is removed.
 
+The later completed-header continuation again reaches the unchanged execution
+floor after step 45 of 500. Its complete 62,404-entry archive independently
+verifies, including 1,026 prior prefix files and fifty-five new successful output
+records. The completed NetworkProcess header now has a verified build record and
+736,519,336 bytes. Container absence and idle-assertion release pass. Fresh recovery
+preserves that progress and verifies nine completed compressed headers, but host
+capacity remains below the twelve-GiB admission floor. Further image removal still
+requires approval; full compilation and minimum GUI proof remain pending.
+
 ## D499: preliminary startup observation can confuse a reused predecessor PID
 
 Candidate found by source review on 2026-10-29 in the uncommitted Windows retry
