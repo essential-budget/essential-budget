@@ -81,6 +81,18 @@
       "path": "packages/feasibility/probes/prepare-age.py",
       "lineSha256": "c34a015ca530c7d187f9117885dc4a46314528919b1e8221d783e89e2cdf04ab",
       "reason": "Canonical upstream age release-download URL is an external protocol identifier; no developer account is named."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "docs/defects/defects.md",
+      "lineSha256": "11f408f940b0236bbf69648404593790615a186d0511b8a0c35ec61ef76b2eb8",
+      "reason": "Exact upstream organization issue documents the observed AppImage binary-format incompatibility; no developer account is identified."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "docs/defects/defects-resolved.md",
+      "lineSha256": "5de4ca9cc2a1f85049cdd8830883dbc77ab9ae8daa23adbe8a60fcfbd37ba2e0",
+      "reason": "Exact upstream organization release identifies the verified HIDAPI dependency source; no developer account is identified."
     }
   ],
   "reviewedBinaries": [

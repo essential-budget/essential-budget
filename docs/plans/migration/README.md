@@ -347,6 +347,16 @@ visual and functional checks pass; full feature ports and packaged visual
 acceptance remain pending. Apply the [UI preservation standard](../../architecture/STANDARDS.md#required-shared-utilities-and-product-conventions)
 before further product UI work.
 
+The controlled Windows timing diagnostic now reproduces D487 in all three
+original release cases. The failed matrix, complete archives and all cleanup
+remain verified and preserved; no failure is relabeled. D478 resolves after the
+primary nested collector executes successfully. The four-file retry correction
+passes local native tests, four-metric pure coverage and both Windows compiler
+targets; fresh controlled packaged replay is in preflight. All 03.3 requirements
+and the complete corrected package gate remain required before 03.4/03.5.
+See the [current checkpoint](checkpoint.md) and
+[controlled evidence](evidence/03.3-windows-packaged-lifecycle.md#controlled-transition-reproduced-and-correction-prepared-2026-10-29).
+
 ## Confirmed planning decisions
 
 - Use Turborepo over Bun workspaces, Vite for the shared frontend, and Vitest for TypeScript unit/component tests. Preserve the established technology and utility baseline except for explicit migration replacements. Apply SOLID design, prefer pure domain functions, and enforce 100% unit coverage of handwritten pure functions as defined in the standards.

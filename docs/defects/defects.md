@@ -1,5 +1,15 @@
 # Open defects
 
+## D496: Unix startup retry observes readiness only after a failed connection
+
+Candidate found by source review on 2026-10-29 while correcting Windows D487.
+`apps/desktop/src-tauri/src/local_supervisor.rs` also reads the postmaster phase
+only after a failed connection and refuses a phase other than `Starting`.
+A legitimate readiness transition may overlap those operations. No targeted
+Unix reproduction or historical failure cause is established. Preserve the
+candidate for its owning migration scope; the Windows correction does not alter
+Unix behavior or establish a Unix fix.
+
 ## D493: fresh guest preparation repeats the unsupported checksum API
 
 Found 2026-10-29 in `.local/linux-x64-guest-rebundle-20261029/`. All original
@@ -96,28 +106,27 @@ server, retains all process/path/port/cancellation checks and waits at most thre
 seconds for readiness before the unchanged original read. Actual Windows
 reproduction remains pending; production code is unchanged.
 
-## D478: Windows failure collection omits nested diagnostic preparation logs
+The completed controlled Windows diagnostic now reproduces this transition in
+all three original release cases: 93.980, 78.785 and 82.750 seconds, each failed.
+Exact held PID, port and data path match; a real failed connection from `Starting`
+precedes `Ready` and the unchanged original refusal. Both archives verify, terminal
+case bytes remain unchanged, native/account cleanup passes, all five cloud types
+are independently absent and the source freeze and idle assertion end. This
+establishes D487, not the historical cause of D392. The failed workflow stays failed.
 
-Found by source review on 2026-10-29 during
-`.local/windows-packaged-trace-inputs-20261029/`. The generic pre-readiness failure
-collector reads root command logs but omits the traced source copy's nested logs
-and diagnostic preparation directory. The complete ordinary-runtime collector
-covers these paths only after its ownership context exists. A guarded read-only
-observer now retains changing nested logs with per-file hashes and bounded
-snapshots; these observations are not a complete terminal archive or acceptance
-proof. Active transferred inputs remain unchanged. A fresh workflow must include
-tested bounded failure collection for these paths before relying on it for a
-complete diagnostic failure handoff.
-
-Seven focused local controls pass for original/nested paths, file and byte bounds,
-empty inputs and redirected-path refusals. A fresh guarded read-only Windows
-collection preserves its first IAP 4010 transport failure, then succeeds after
-network restoration: fourteen files, 424,126 bytes and all per-file digests verify,
-with all 671 source inputs unchanged. This proves the collector on the actual host;
-primary failure-path integration remains pending for the next fresh workflow.
-The fresh controlled-timing scope now integrates this collector and preserves the
-Application event stream. Ten additional integration/receipt controls and all
-seven collector controls pass; actual primary-path execution remains pending.
+The four-file correction draft observes the verified phase before and after each
+failed connection. It permits the readiness transition and refuses retries after
+an already-ready observation or a stopping state. All process/path/port,
+cancellation, credentials and committed identity checks remain. Ninety-eight
+native policy tests, all twenty-two pure files at per-file 100% across four LLVM
+metrics, all coverage rejection controls and both warning-denying Windows compiler
+targets pass. Review also finds that a preliminary read can encounter the dead predecessor
+record before PostgreSQL replaces it. The revised draft requires positive absence
+for that preliminary observation and keeps the post-failure ownership check
+strict. Earlier draft checks are retained; revised runtime and exact diagnostic
+compilation pass. Fresh controlled packaged replay has entered preflight in
+`.local/windows-startup-corrected-replay-20261029/`; actual corrected Windows
+acceptance remains pending.
 
 ## D469: x64 GTK link-time optimizer fails through parallel-job descriptors
 

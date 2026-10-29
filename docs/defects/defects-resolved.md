@@ -1,5 +1,75 @@
 # Resolved defects
 
+## D497: two upstream evidence URLs lack their required exact hygiene reviews
+
+Found 2026-10-29 when the current source gate rejects two previously documented
+upstream organization links, for AppImage issue 965 and the pinned HIDAPI release.
+Classification, boundaries and localization pass; hygiene reports two account-URL
+findings, so the aggregate fails. The original source-gate log is retained in
+`.local/windows-startup-correction-20261029/`. Neither link identifies the
+developer-authorized GitHub account.
+
+The exact upstream sources have been reviewed. Two path-and-line-bound exceptions
+are being verified without changing any detection rule or admitting developer
+identity. The Windows and Linux worktrees retain separate policy drafts; corrected
+source gates and complete exception rejection controls are required before this
+finding can resolve. No failed aggregate is relabeled as passing.
+
+Resolved after both complete source gates pass with the two exact path-and-line
+exceptions. Each worktree passes twelve controls covering exact acceptance,
+other-path and changed-line refusal, substituted account URLs, duplicate reviews
+and stale reviews. No detection rule changes. Linux's four unrelated packaging
+exceptions remain separate draft work. All 675 other Linux source inputs match;
+the prepared guest retains its earlier complete 676-input snapshot, including its
+original metadata. Original failed source-gate evidence remains preserved.
+
+## D495: corrected replay preparation retains prior-scope payload locations
+
+Found 2026-10-29 before any host admission in
+`.local/windows-startup-corrected-replay-20261029/`. The private preparation
+compares a relative payload parent with an absolute scope, leaving seventeen
+inputs pointed at the completed predecessor. The existing exact source-map
+transfer control refuses the mismatch. The failed manifest, preparation source,
+control log and execution receipt remain under `first-preparation-failure/`.
+No cloud resource starts and no prior evidence changes.
+
+Resolved after repository-root normalization rebinds exactly those seventeen
+private inputs while retaining the three independently verified baseline archives.
+All twenty payloads retain exact digest checks and the source-map control passes;
+all twenty-four preparation control scripts pass, including seventeen transfer
+controls and the original omitted-manifest rejection. This is preparation proof,
+not corrected native execution or package acceptance.
+
+## D478: Windows failure collection omits nested diagnostic preparation logs
+
+Found by source review on 2026-10-29 during
+`.local/windows-packaged-trace-inputs-20261029/`. The generic pre-readiness failure
+collector reads root command logs but omits the traced source copy's nested logs
+and diagnostic preparation directory. The complete ordinary-runtime collector
+covers these paths only after its ownership context exists. A guarded read-only
+observer now retains changing nested logs with per-file hashes and bounded
+snapshots; these observations are not a complete terminal archive or acceptance
+proof. Active transferred inputs remain unchanged. A fresh workflow must include
+tested bounded failure collection for these paths before relying on it for a
+complete diagnostic failure handoff.
+
+Seven focused local controls pass for original/nested paths, file and byte bounds,
+empty inputs and redirected-path refusals. A fresh guarded read-only Windows
+collection preserves its first IAP 4010 transport failure, then succeeds after
+network restoration: fourteen files, 424,126 bytes and all per-file digests verify,
+with all 671 source inputs unchanged. This proves the collector on the actual host;
+primary failure-path integration remains pending for the next fresh workflow.
+The fresh controlled-timing scope now integrates this collector and preserves the
+Application event stream. Ten additional integration/receipt controls and all
+seven collector controls pass; actual primary-path execution remains pending.
+
+Resolved after actual primary failure-path execution in
+`.local/windows-startup-transition-20261029/`. All fifteen files, 424,514 bytes,
+the nested preparation logs and Application events pass independent hash review;
+all 671 source inputs remain unchanged at closure. The complete failed runtime
+archives and native/account/cloud cleanup also verify. This resolves collection
+coverage only; D487 and the failed runtime matrix retain their distinct outcomes.
+
 ## D494: capacity discovery assumes unavailable APIs and uniform receipt schemas
 
 Found 2026-10-29 during read-only capacity investigation. The private discovery

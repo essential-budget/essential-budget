@@ -82,6 +82,16 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The controlled Windows timing diagnostic now reproduces D487 in all three
+original release cases. The failed matrix, complete archives and all cleanup
+remain verified and preserved; no failure is relabeled. D478 resolves after the
+primary nested collector executes successfully. The four-file retry correction
+passes local native tests, four-metric pure coverage and both Windows compiler
+targets; fresh controlled packaged replay is in preflight. All 03.3 requirements
+and the complete corrected package gate remain required before 03.4/03.5.
+See the [current checkpoint](checkpoint.md) and
+[controlled evidence](evidence/03.3-windows-packaged-lifecycle.md#controlled-transition-reproduced-and-correction-prepared-2026-10-29).
+
 The completed three-case traced Windows diagnostic verifies all original release
 assertions, complete native/account cleanup, both archives, typed completion and
 independent absence of all five cloud resource types. D467 and D472 resolve within
