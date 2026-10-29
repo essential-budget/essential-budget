@@ -4,7 +4,74 @@ Updated 2026-10-28 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Verified handover retained; Docker recovery needs the pending approval
+## Computer restart handoff (2026-10-28)
+
+The developer will restart the computer. Stop migration execution after saving
+this handoff; no further restart approval is requested in this session. Do not
+initiate a computer or Docker restart on the developer's behalf. The earlier
+Docker restart question is superseded by this developer-managed restart.
+
+Current plan position is **03.3, supervisor and durable initialization**.
+Verified Linux resource handover is committed as `ad0c541` on
+`feature/linux-database-credentials` in `.local/linux-credential-worktree/`.
+The root branch is `feature/windows-database-resources`; documentation commit
+`383274f` precedes this handoff. Keep the two implementation branches separate
+until their source bindings and combined integration are reviewed. Slices 03.4
+and 03.5 remain dependent on 03.3; financial entry remains recovery-required
+until phase 05. No product acceptance row advances.
+
+The root's 19 uncommitted/untracked Windows implementation files remain in place.
+Their byte-verified additional copy, working-draft patch and manifest are in
+`.local/migration-restart-handoff-20261028/`. This is a recovery copy of the
+working draft, not a verified Windows implementation commit. The 671-input
+Windows source binding and 673-input verified Linux source binding are unchanged.
+Do not reset, clean, overwrite or automatically restore this draft on resumption.
+All test artifacts and unresolved failures remain preserved locally.
+
+Resume in this order after the developer returns:
+
+1. Read the current `AGENTS.md`, standards, execution guide, product contract,
+   acceptance matrix, phase 03 plan and this checkpoint. Inspect both branches
+   and their working trees. Preserve any further developer changes.
+2. Recheck host free space and Docker health. A restart alone does not prove
+   either is adequate. Do not start new builds or test containers until recovery
+   and cleanup are verified. D434 remains open.
+3. Use the two failed workflow receipts listed below and the preserved inspections
+   in `.local/linux-docker-io-recovery-20261028/` to identify the exact owned
+   container IDs, labels and images. Attempt collection of remaining readable
+   evidence, then remove only those two owned containers and independently check
+   absence. Do not rerun their workloads or touch the unrelated Redis container.
+   If restart already removed a container, record fresh absence and unavailable
+   native evidence separately; absence does not turn failed native cleanup into
+   a passing result. Preserve original receipts and write new recovery evidence.
+4. Continue fresh x64 debug/release Debian package verification and the actual
+   AppImage handover cases. Keep the original lifecycle/refusal assertions and
+   source bindings. Serialize heavy builds and package modes, check capacity
+   before admission, and monitor it while running. Do not overlap the previous
+   large x64 compiler matrix with another GUI/native build.
+5. Complete AppImage resource preservation in the production packaging path
+   (D429), both ordinary surviving-mount and explicitly forced-detach lifecycle
+   evidence (D433), production package auditing, and minimum GUI D216. The private
+   production audit draft is in
+   `.local/linux-production-package-preparation-20261028/`; it has not been
+   applied or verified. D430's updater warning remains recorded for its owning
+   release work. D425 retains the remaining handover evidence obligation.
+6. Recheck cloud authentication and the original authorized account's project
+   access before any Windows host. The last check required reauthentication; do
+   not assume a reboot changes that result. Read the local hosted-validation
+   handoff as required. Use a fresh workflow, the corrected D421 collection
+   helper, new payload/source bindings and the unchanged 75-minute absolute
+   deletion limit. Windows release recovery, long paths and remaining 03.3
+   evidence are still required before 03.4/03.5.
+
+The status section below records passing checks, failed scopes and artifact
+locations. Both failed controllers have terminated. At the last inspection,
+their two Docker records were dead but still present; native cleanup, terminal
+collection and independent absence remain incomplete. No cloud host is active.
+Battery operation is permitted. Pushes, publication, production actions and
+new paid usage retain their restrictions. Next unused defect ID: D435.
+
+## Verified handover and filesystem recovery status before restart
 
 Continue the verified Linux handover at local commit `ad0c541` on
 `feature/linux-database-credentials`. Root Windows implementation source remains
@@ -28,10 +95,10 @@ The two subsequent scopes are finished and failed; never revive them:
 D434 preserves unavailable terminal collection/native cleanup. Both owned
 containers remain present in Docker's dead state; independent absence fails.
 Guarded collection, execution, stop and removal still fail after local capacity
-recovery. The pending approval is to restart Docker Desktop because it also
-affects a pre-existing unrelated Redis container. Do not restart it without that
-approval. After recovery, attempt collection, remove only the two receipt-bound
-containers, verify absence and start fresh scopes. No cloud host is active.
+recovery. The developer will restart the computer, superseding the earlier
+Docker restart question. After recovery, attempt collection, remove only the two
+receipt-bound containers, verify absence and start fresh scopes. No cloud host
+is active.
 
 All evidence is preserved. Duplicate archives use verified independent
 copy-on-write files. The rejected AppDir is retained in a per-entry-verified

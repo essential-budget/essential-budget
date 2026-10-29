@@ -1043,9 +1043,10 @@ removed while executables and reports remain. Reattempted owned process
 observation, numeric-account execution, stop and guarded removal still fail
 after space recovery. Evidence: `.local/linux-docker-io-recovery-20261028/`.
 
-Docker Desktop recovery is required before further container work. A restart
-affects a pre-existing unrelated Redis container, so approval is pending for
-that broader interruption. After recovery, attempt remaining collection, remove
-only the two recorded owned containers and independently verify absence. Preserve
+Docker Desktop recovery is required before further container work. The developer
+has chosen to restart the computer, superseding the earlier Docker restart
+approval question. The restart has not yet been verified. After recovery,
+attempt remaining collection, remove only the two recorded owned containers and
+independently verify absence. Preserve
 any unavailable native evidence and use fresh source-bound scopes, with build
 modes serialized and sufficient local capacity; never revive these failed runs.
