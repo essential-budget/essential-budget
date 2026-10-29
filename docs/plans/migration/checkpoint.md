@@ -33,6 +33,10 @@ because filesystem blocks were shared; its full original tree is restored,
 verified and partly recloned, and the superseded compressed copy is removed.
 All recovery receipts remain in
 `.local/migration-build-capacity-recovery-20261029/`.
+The official Docker reclamation helper also completes with independently
+unchanged image/volume/running-container inventories and no meaningful additional
+capacity. D455 retains its corrected listing-order review failure. Actual Docker
+disk allocation remains about 69 GiB; no global prune or disk-size reduction runs.
 
 Independent minimum-GUI preparation in
 `.local/linux-minimum-runtime-dependency-closure-20261029/` verifies another
@@ -42,7 +46,7 @@ API through GTK3; the inspected GTK/common files do not declare the earlier WPE
 legacy dependencies. Additional source libraries and actual complete build/runtime
 proof remain required. D216 and all remaining 03.3 dependencies still precede
 03.4/03.5. Financial entry remains recovery-required until 05. Next unused defect
-ID: D455.
+ID: D456.
 
 ## Windows native failure preserved; owned temporary-path correction next (2026-10-29)
 
