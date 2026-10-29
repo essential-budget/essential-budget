@@ -6029,3 +6029,59 @@ filesystem controls pass; the source gate passes 554 classifications, 796 files,
 five exact exceptions and 1,271 dependency licenses. This correction exists in
 the isolated Linux checkout; it does not modify the root Windows draft's policy.
 Actual production packaging remains unverified under D429.
+
+## D437: production package checksum uses a newer Python-only API
+
+Found 2026-10-29 in the fresh ARM64 production DEB run. The final artifact
+checksum raises `AttributeError` because the worker's Python does not provide
+`hashlib.file_digest`. The debug DEB step fails after 151.588 seconds; no
+production result is accepted and subsequent modes do not execute. All 676
+source inputs match. Source, package and diagnostic archives pass readback
+verification; owned container cleanup and independent absence pass. Preserve
+`.local/linux-production-packages-arm-20261029/` as failed evidence.
+
+The Linux working correction streams SHA-256 in bounded blocks using the
+existing shared checksum helper. Three actual filesystem controls verify an
+empty file, a multiple-block file including its final partial block, same-size
+tampering and missing-file failure. They pass locally. Fresh worker-runtime
+execution and the full production package matrix remain required; no resource
+trust, manifest or integrity assertion changes.
+
+Resolved for checksum compatibility after all three controls pass under the
+actual Python 3.10.12 worker and the production debug DEB passes every package
+verification step in 143.026 seconds. All 699 resources and test-driver absence
+verify. The following AppImage inventory failure is separate D438. Preserve
+the original D437 failed run; this does not claim complete production packaging.
+
+## D438: AppImage verification observes extractor-created directory modes
+
+Found 2026-10-29 after the production debug DEB passes in 143.026 seconds. The
+next AppImage step fails after 68.475 seconds because its extracted inventory
+differs from staging. All 699 database files retain their expected hashes,
+sizes and modes. The original failed image, extracted tree and 676-input source
+archive are verified and retained in
+`.local/linux-production-packages-arm-checksum-20261029/`; native container
+cleanup and independent absence pass. Release does not execute.
+
+An exact-artifact diagnostic in
+`.local/linux-appimage-mode-confirmation-20261029/` confirms that the image's
+SquashFS metadata stores directory mode 0755 while the runtime convenience
+extractor creates mode 0700. Direct `unsquashfs` extraction preserves mode 0755.
+The first diagnostic stops at the version-reporting command's exit status 1;
+that failed preparation and complete container cleanup remain in
+`.local/linux-appimage-mode-diagnostic-20261029/`. The fresh diagnostic passes
+and its container is independently absent.
+
+The working verifier now reads the filesystem at its validated image offset
+with `unsquashfs`, retaining exact directory/file modes, link targets and byte
+hash checks. It records both inventories before comparison. Thirteen actual
+filesystem controls pass, including a new control that distinguishes directory
+mode changes. Full production package replay remains required. Do not ignore
+permissions or normalize away a real packaged difference.
+
+Resolved for permission-preserving verification after the fresh production run
+independently matches all 1,262 staged/extracted entries, including all file and
+directory modes, 33 links and all 699 database files. The standard extractor
+preserves the actual image metadata, and the new directory-mode control passes.
+The subsequent artifact-privacy refusal is separate D439; no full AppImage
+production or release-matrix pass is inferred.

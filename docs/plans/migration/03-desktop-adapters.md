@@ -80,17 +80,19 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
-The verified Linux resource handover now passes both native architectures,
+The verified Linux resource handover passes both native architectures,
 all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,
-and actual ARM64 AppImage ordinary/forced-detach handover. D425 is resolved for
-that correction. D434 is resolved for archival recovery and fresh capacity-bound
-execution; its original failed workloads and unavailable native cleanup remain
-preserved. D433's actual mount-lifecycle proof also passes. Production AppImage
-preservation D429, updater D430, minimum GUI D216 and remaining Windows evidence
-remain open. The production packaging draft has twelve passing filesystem
-controls and reviewed exact upstream URL exceptions (D436); real production
-package verification is running separately. No product row or phase dependency
-advances. See the [current package evidence](evidence/03.3-linux-packaged-lifecycle.md#fresh-x64-capacity-bound-package-matrix-2026-10-29).
+and actual ARM64 AppImage ordinary/forced-detach handover. D425 and D433 are
+resolved for those scopes. D434 recovery and fresh capacity-bound execution pass;
+original failed workloads and unavailable native cleanup remain preserved.
+Production DEB verification now passes. The integrated AppImage correction matches
+all 1,262 staged/extracted entries, then fails its unchanged privacy gate on GTK
+icon metadata (D439). D437/D438 resolve checksum-runtime and extraction-mode
+compatibility with actual evidence. The same GTK distribution source is rebuilding
+with only six non-rendering metadata attributes removed; all six icon renders
+are byte-identical. D429/D430, minimum GUI D216 and remaining Windows evidence
+stay open. No product row or phase dependency advances. See the
+[current package evidence](evidence/03.3-linux-packaged-lifecycle.md#production-verifier-failures-and-corrections-2026-10-29).
 
 The [Linux packaged continuation](evidence/03.3-linux-packaged-lifecycle.md)
 composes the verified credential worker with the shared native commands and

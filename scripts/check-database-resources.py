@@ -2,6 +2,7 @@
 
 import importlib.util
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,31 @@ spec.loader.exec_module(resources)
 
 
 class PublicationTests(unittest.TestCase):
+    def test_checksum_reads_empty_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "empty"
+            path.write_bytes(b"")
+            self.assertEqual(resources.checksum(path),
+                             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+
+    def test_checksum_streams_complete_file_and_detects_same_size_tampering(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "synthetic resource"
+            contents = bytes(range(256)) * 8193 + b"final partial block"
+            path.write_bytes(contents)
+            expected = hashlib.sha256(contents).hexdigest()
+            self.assertEqual(resources.checksum(path), expected)
+            with path.open("r+b") as changed:
+                changed.seek(-1, os.SEEK_END)
+                changed.write(b"X")
+            self.assertEqual(path.stat().st_size, len(contents))
+            self.assertNotEqual(resources.checksum(path), expected)
+
+    def test_checksum_missing_resource_is_an_error(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            with self.assertRaises(FileNotFoundError):
+                resources.checksum(Path(temporary) / "missing")
+
     def test_status_output_preserves_bytes_while_text_protocols_reject_invalid_utf8(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

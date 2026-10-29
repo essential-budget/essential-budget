@@ -71,8 +71,11 @@ def resource_tool():
 
 
 def checksum(path):
+    digest = hashlib.sha256()
     with path.open("rb") as content:
-        return hashlib.file_digest(content, "sha256").hexdigest()
+        for block in iter(lambda: content.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def publish(source, destination):
