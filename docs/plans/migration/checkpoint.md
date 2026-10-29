@@ -4,6 +4,45 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Reproduced Windows transition and correction draft (2026-10-29)
+
+Latest verified documentation commits before this continuation are `698f38f`
+on the Windows branch and `57eaeaa` on the Linux branch. The completed controlled
+scope `.local/windows-startup-transition-20261029/` reproduces D487 in all three
+release cases. Each case remains failed. Terminal/final archives, unchanged case
+bytes, native/account cleanup, independent five-kind cloud absence, all 671 inputs,
+ended source freeze and released idle assertion independently verify. Never revive
+that scope. Thirty-seven predecessors now require 185 complete absence queries.
+D478 resolves after the primary failure collector verifies fifteen files and
+Application events. D392's historical cause remains unestablished.
+
+Four production files now contain the reviewed Windows retry correction. It
+observes state before and after a failed connection, retaining held process,
+PID/port/path, cancellation, credentials and committed identity checks. The
+ninety-eight native tests, twenty-two-file four-metric coverage, coverage rejection
+controls and both warning-denying Windows compiler targets pass. Actual corrected
+packaged execution remains required. Fresh
+`.local/windows-startup-corrected-replay-20261029/` has started preflight for a
+controlled replay with all original assertions. D495 preserves and resolves its rejected stale
+payload preparation. Review adds positive predecessor absence to the preliminary
+state read; revised runtime and exact diagnostic compilation pass. The new scope
+explicitly binds the four production changes;
+old compiled packages are baseline evidence only. Do not reuse the old native
+proof as evidence for these changed inputs. D496 separately records the Unix
+source-review candidate without changing that implementation.
+
+The minimum WebKit continuation remains active under its original workload,
+memory and capacity bounds. The corrected x64 guest is still prepared pending
+twelve-GiB admission. The proposal to remove two additional unused Docker images
+remains pending; no additional removal is authorized by elapsed time. Both failed
+guest evidence and all earlier failed build scopes remain preserved. All 03.3
+requirements still precede 03.4/03.5; no full phase or product acceptance advances.
+D497 resolves after both complete source gates and twelve exact-review rejection
+controls per worktree pass. No detection rule changes. The prepared x64 guest
+retains its original verified 676-input snapshot; only hygiene review metadata
+differs in the current Linux worktree, with all other 675 inputs unchanged.
+Next unused defect ID: D498.
+
 ## Controlled Windows timing and full x64 guest continuation (2026-10-29)
 
 Verified documentation commits are `f35a24f` on the Windows branch and `411fadb`
