@@ -4,38 +4,60 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Cloud login restored; clean GTK package replay active (2026-10-29)
+## Production debug AppImage verified; Windows publication correction next (2026-10-29)
 
-The configured migration account now obtains a token and the authorized project
-accepts a complete read-only instance query with no instances present. No account
-selection changes or credentials are retained. Evidence is in
-`.local/cloud-auth-after-restart-20261029/`. The fresh Windows preparation is
-`.local/windows-native-interactive-authenticated-20261029/`; it integrates D421's
-reviewed bounded collector and regenerates current source/payload bindings. Finish
-its controls and unchanged admission checks, then follow its new ownership pointer
-through the absolute 75-minute deletion limit and independent cleanup. Never
-revive the prior failed workflow. Battery operation remains permitted.
+The Linux scope `.local/linux-production-appimage-arm-memory-admitted-20261029/`
+passes full production debug AppImage verification in 320.007 seconds. All 676
+source inputs, all 1,262 inventory entries, 699 database resources, test-driver
+absence, privacy, compiled trust and archive readback verify. The exact artifact
+SHA-256 is `29ddafa16ba706a373d585244d51764881304979aaf672eafca6f853dc449d9a`.
+No memory-limit event occurs; the observed free-space minimum remains above
+8 GiB. Its container is independently absent. D443/D445 resolve those scoped
+capacity/preparation failures while preserving their original evidence.
 
-The GTK separate-directory build completes in 337.094 seconds, resolving D440's
-build-layout scope. Independent library review verifies privacy, the unchanged
-version and all exports/dependencies. Six corrected icons render identically.
-Vendor tests compile but are not executed. The new ordinary-account image is
-verified in `.local/linux-gtk-runtime-arm-20261029/`; D439 still requires actual
-production and GUI proof. Compiled-library archives are readback-verified before
-removing the owned compilation intermediates. D441 preserves the first zero-byte
-cache cleanup and resolves after exact-record cleanup and independent absence.
-No unrelated Docker resource is removed.
+The exact artifact also passes actual FUSE-mounted inventory, database and GTK
+icon/version checks in
+`.local/linux-production-appimage-mounted-signal-arm-20261029/`. Mount, runtime
+process and container absence all pass. D446 preserves the first failed teardown
+and resolves with the fresh signal-based runtime shutdown. D439 still requires
+actual GUI behavior; D429 retains release/x64 production and mounted-image work.
+Continue with the corrected GTK application lifecycle, production release/x64,
+macOS builder regression and minimum GUI D216 before 03.4/03.5.
 
-The fresh debug-only production scope is
-`.local/linux-production-packages-arm-clean-gtk-debug-20261029/`. Follow its
-receipt through collection and independent cleanup. Release remains a separate
-required scope to limit local disk use. Admission requires 12 GiB and execution
-retains the 8 GiB stop floor. Do not modify its 676 non-documentation inputs.
-Checksum compatibility is committed at Linux `c70250b`; other production package
-edits remain uncommitted. Preserve all original failed receipts. Minimum GUI
-D216, D429/D430, remaining Windows evidence and 03.3 dependencies remain before
-03.4/03.5. Financial entry stays recovery-required until 05. No product row
-advances. Next unused defect ID: D443.
+The Windows workflow `.local/windows-native-interactive-authenticated-20261029/`
+is finished failed and independently absent. Its ordinary publication control
+raises Windows access denied while replacing a receipt held by a delete-sharing
+reader (D447). No native crash scenario or network isolation executes. The
+verified final archive retains eighteen files and all original failure evidence.
+Native/account cleanup is unavailable. The independent cloud audit, unchanged
+671-input map, ended source freeze and removed idle assertion verify. D421's
+actual bounded preparation collection passes and is resolved. Never revive this
+scope. Prepare an API-correct publication fixture, actual held-reader controls
+and immediate observation of an initially failed task in a fresh bounded workflow.
+There are now thirty actual predecessor cloud scopes; retain all complete absence
+queries, fresh source/payload bindings and the unchanged 75-minute deletion limit.
+Battery operation remains permitted; the configured cloud login is valid.
+
+No native workload or cloud host is active. Latest committed documentation is
+root `4e4521e` / Linux `148032f`; checksum compatibility is Linux `c70250b`.
+Other Linux production packaging edits and the separate nineteen-file Windows
+draft remain uncommitted. Both completed native/static gates remain valid for
+unchanged source. Financial entry stays recovery-required until 05; no product
+row or phase dependency advances.
+
+Local storage remains tight. Recovery and all failed preparation observations
+are in `.local/migration-build-capacity-recovery-20261029/`. Compiler executables
+and non-intermediate outputs remain in `*-retained-artifacts.tar.gz`; complete
+entry/digest inventories record the discarded regenerable intermediates.
+The GTK distribution source is readback-archived before its preparation image
+and thirteen exact cache records are removed. The verified clean-GTK runtime and
+memory-cache-parent image remain. Historical diagnostics are losslessly compressed
+with restoration maps; verified filesystem clones preserve original evidence paths
+and bytes. Baseline metadata refusals keep their originals. No unrelated Docker
+resource is removed. Keep heavy-build admission at 12 GiB and execution at 8 GiB;
+only disposable dependency caches use bounded RAM. An optional external-drive
+availability question is pending while independent work continues.
+Next unused defect ID: D448.
 
 ## AppImage metadata verified; bundled GTK privacy correction required (2026-10-29)
 
