@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D455: Docker reclamation review compares unstable listing order
+
+Found 2026-10-29 after the official disk-reclamation helper completes. The first
+review compares raw image-list output and fails its postcondition assertion;
+its pre-operation lists were not persisted. Fresh read-only observations produce
+five different raw image orders with identical sorted entries. This establishes
+an ordering defect in the comparison, while the exact first mismatch remains
+unavailable. Preserve `post-release-trim.log` and
+`post-release-trim-review-failure.json` in
+`.local/migration-build-capacity-recovery-20261029/`.
+
+The corrected review persists complete inventories before and after the bounded
+helper and compares sorted image identities/tags, volume names and running
+container identities. The helper exits zero, its container is independently
+absent and all three inventories match. No image, volume or running container
+is removed. Physical disk reclamation is negligible, so local build admission
+remains pending. The original failed review is not reclassified as passing.
+
 ## D454: documentation synchronization replaces branch-specific historical context
 
 Found 2026-10-29 during post-commit review of the Windows failure documentation.
