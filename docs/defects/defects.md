@@ -999,24 +999,6 @@ application lifecycle failure, but updater compatibility is unproven. Inspect
 the pinned runtime/CLI and verify corrected release metadata before phase 13
 update acceptance. No updater or publication gate is advanced.
 
-## D433: AppImage fixture assumes application exit immediately removes its mount
-
-Found 2026-10-28 after actual AppImage admission, UI rendering and committed
-database initialization pass. Killing the verified native application ends its
-launcher, but the original FUSE mount remains while the database survives. The
-fixture's immediate mount-absence assertion fails in the 14.719-second case.
-Supported database cleanup then leaves no credential, database/socket/system
-path or FUSE mount; independent container absence passes. Preserve the original
-assertion, logs and failed result in
-`.local/linux-appimage-prerequisite-corrected-20261028/`.
-
-Measure ordinary surviving-mount handover on the next launch, including removal
-after supported database shutdown. Separately test positively owned forced FUSE
-detachment with a surviving server to establish the unavailable-path case. Keep
-committed identity, exact resource verification, immediate bootstrap assertions
-and independent cleanup; do not label fixture detachment as automatic runtime
-behavior or count this failed case as passing.
-
 ## D434: local filesystem exhaustion interrupts two scopes and prevents Docker cleanup
 
 Found 2026-10-28 during the fresh x64 package matrix and actual AppImage mount

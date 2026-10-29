@@ -87,8 +87,9 @@ architectures, all twenty macOS regression methods and both ARM64 packaged
 lifecycles, with refusal checks and independent cleanup. Fresh x64 and AppImage scopes
 fail during filesystem I/O. Post-restart archival recovery and independent
 container absence now pass; D434 retains unavailable original native cleanup
-and the need for fresh capacity-monitored package cases. D425 remains open pending remaining evidence; D429/D430/D433
-preserve AppImage packaging and mount-lifetime findings. Minimum GUI D216 and
+and the need for fresh capacity-monitored package cases. D425 remains open pending remaining evidence; D429/D430 retain production
+AppImage packaging and updater findings. Fresh actual mount handover and cleanup
+now pass, resolving D433 within that scope; the x64 package matrix is active. Minimum GUI D216 and
 03.3 dependencies remain unchanged. See the
 [dated handover evidence](evidence/03.3-linux-packaged-lifecycle.md#authenticated-resource-handover-verification-2026-10-28).
 
