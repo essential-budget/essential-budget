@@ -4,52 +4,53 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Current graph-review continuation and preserved capacity (2026-10-29)
+## Current completed-header continuation (2026-10-29)
 
-Latest verified documentation commits are `c068020` on the Windows branch and
-`7c2a96a` on the Linux branch. Implementation drafts and phase dependencies remain
-unchanged. D503–D505 now have actual compression, recovery and complete collection
-evidence; all original failures remain retained.
+Latest verified documentation commits are `d49440c` on the Windows branch and
+`3f2a8ec` on the Linux branch. Implementation drafts and phase dependencies remain
+unchanged. The preceding graph-review build is failed and fully collected: all
+62,362 archive entries, 1,026 prior prefix files, container absence and released
+idle assertion independently verify. Never revive that scope.
 
-The latest reviewed-regeneration Linux scope is failed, not active. Its exact
-configuration and all 29,535,330 compiler/generator command bytes verify, but the
-ordinary Ninja dry run stops at its glob/regeneration rules. Its complete
-62,359-entry archive, all 1,026 prior prefix files, container absence and released
-idle assertion independently verify. D506 remains open. Actual Ninja controls now
-establish a byte-identical graph snapshot for inspecting pending compilation,
-while the actual build retains the original manifest and every regeneration rule.
-D511 preserves the three failed control preparations; D512 preserves an omitted
-cache fixture before the corrected final preparation passes.
+D514 identifies a cached header without a successful compilation record. The
+original capacity interruption left a 411,897,856-byte NetworkProcess output;
+only eight of the nine cached files have successful Ninja history. The incomplete
+file remains preserved. Actual Ninja controls verify rebuilding unrecorded and
+missing outputs while reusing completed headers. The corrected preparation also
+passes five plan-refusal controls and all earlier ownership, recovery and
+configuration checks. D515 retains a separate twenty-second observation timeout
+whose cause is unestablished; complete primary collection and cleanup still pass.
 
-Fresh `.local/linux-minimum-webkit-graph-review-arm64-20261029/` is active after
-verified twelve-GiB admission. It preserves the six-GiB memory, single-job,
-eight-GiB execution and original deadline bounds. Both before and after compilation,
-verify all nine exact read-only headers and the unchanged graph. Complete build,
-archive readback, cleanup and actual minimum GUI execution remain required.
-Temporary idle prevention permits battery use and changes no persistent setting.
+Fresh `.local/linux-minimum-webkit-completed-cache-arm64-20261029/` is active after
+verified twelve-GiB admission. Reuse only the eight completed read-only headers;
+allow exactly the two expected new header outputs. Verify original cache bytes,
+successful new output records, unchanged graph and no remaining work afterward.
+Retain the six-GiB memory, single-job, eight-GiB execution and deadline bounds.
+Complete build, archive readback, cleanup and actual minimum GUI execution remain
+required. Temporary idle prevention permits battery use.
 
-Windows remains blocked before host creation: the configured account requires a
-fresh login, and the only other usable cached token lacks complete Compute listing
-permission. D509 preserves the exit-zero preliminary false positive and mandatory
-guard refusal. All three cached accounts were checked. Both failed preflights
-preserve all 671 inputs and released idle assertions; neither scope may be revived.
-After authentication, prepare a fresh scope and perform all 190 complete queries
-for thirty-eight predecessors before provisioning. Five fresh package variants
-precede the thirteen-method native suite and complete six-case runtime matrix.
-D507 preserves the corrected build orchestration control; D510 preserves the
-rejected citation and verified official upstream replacement.
+Further capacity review verifies all 3,184 compression candidates, with 3,182
+using fewer blocks. A separate review verifies 1,594 files in 372 duplicate groups,
+with 1,222 copies sharing blocks while retaining distinct inodes. Every original
+path, logical hash, mode, owner and timestamp remains preserved. Duplicate-file
+review also verifies all non-compression attributes. Admission observes about 12.3 GiB free. Docker images and volumes are
+unchanged; additional image removal still awaits approval.
 
-Capacity work preserves every retained path and logical byte. The 139-file review
-verifies 118 compressed artifacts; all 195 metadata files and 271 smaller binaries
-also verify. Docker free-block reclaim leaves images, volumes and running containers
-unchanged but recovers no meaningful space. D513 preserves the first metadata API
-failure; native metadata review then verifies 124 exact duplicate files with
-ninety-three copies sharing blocks. Admission observes about 12.5 GiB free.
-Additional image removal still awaits approval. The full x64 guest remains prepared
-behind the same twelve-GiB floor; do not run competing heavy work. Minimum-GUI
-preparation still requires completed WebKit bindings and final execution review.
-Continue authorized independent work and collect the active build. No phase or
-product acceptance advances. Next unused defect ID: D514.
+Windows still needs a fresh login for the authorized migration account. All three
+cached accounts were checked; no account combines usable authentication and the
+required complete Compute listing permission. D509 preserves the misleading
+exit-zero preliminary result and mandatory guard refusal. Both preflights stop
+before host creation, preserve all 671 inputs and release idle assertions. After
+authentication, create a fresh scope and perform all 190 complete queries for
+thirty-eight predecessors. Five fresh package variants precede the thirteen-method
+native suite and complete six-case runtime matrix. Do not reuse a failed scope.
+
+The minimum-GUI session review now verifies both exact 703-file packages and the
+unchanged inherited lifecycle/cleanup. Its controller passes six ownership refusal
+controls. Completed WebKit bindings and final execution review remain prerequisites.
+The full x64 guest remains prepared behind the unchanged twelve-GiB floor; do not
+run competing heavy work. Continue independent preparation and collect the active
+build. No phase or product acceptance advances. Next unused defect ID: D516.
 
 ## Recovery collision and collection correction (2026-10-29)
 

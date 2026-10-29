@@ -1,5 +1,41 @@
 # Open defects
 
+## D515: an independent container observation times out during collection
+
+Found 2026-10-29 while the failed graph-review scope is archiving its stopped
+container. A separate read-only `docker inspect` exceeds its twenty-second bound.
+The cause is unestablished. The primary collector subsequently completes, verifies
+all archive entries and removes only its owned container; independent absence
+also passes. Preserve the failed observation in
+`.local/linux-minimum-webkit-graph-diagnostic-20261029/inspection-timeout-review.json`.
+This isolated observation failure does not establish a product defect or explain
+any prior native failure. Keep the timeout and ownership checks unchanged.
+
+## D514: recovered header cache includes an output without successful build history
+
+Found 2026-10-29 in `.local/linux-minimum-webkit-graph-review-arm64-20261029/`.
+The exact graph diagnostic exposes 500 pending steps, including NetworkProcess
+and injected-bundle precompiled headers. The pre-compilation guard refuses the
+plan. The failed aggregate, complete 62,362-entry archive, unchanged 1,026 prior
+prefix files, container absence and idle-assertion release independently verify.
+
+The original retained Ninja log records successful compilation for eight cached
+headers but none for the 411,897,856-byte NetworkProcess output. Its creation
+coincides with the earlier capacity interruption; the file's existence and digest
+do not establish successful compilation. Preserve those exact original bytes.
+A separate actual Ninja control proves that an existing output without command
+history must rebuild, while a completed header is reused. Changed and missing
+inputs still require recompilation.
+
+Fresh `.local/linux-minimum-webkit-completed-cache-arm64-20261029/` reuses only the
+eight recorded successful headers. It leaves the unfinished destination absent,
+retains the original interrupted bytes separately and permits exactly the two
+expected new header builds. Five plan-refusal controls, actual Ninja behavior,
+all original bytes and existing recovery/configuration controls pass. The original
+compiler, options, graph, capacity, memory and deadline bounds remain unchanged.
+Actual completion, successful new-header records, unchanged reused headers and
+minimum GUI execution remain required.
+
 ## D509: cached-account access review trusts an exit-zero partial listing
 
 Found 2026-10-29 during fresh Windows package preparation. The configured account
