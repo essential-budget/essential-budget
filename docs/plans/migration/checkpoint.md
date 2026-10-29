@@ -4,6 +4,43 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Controlled Windows timing and full x64 guest continuation (2026-10-29)
+
+Verified documentation commits are `b59cda9` on the Windows branch and `0439f0f`
+on the Linux branch. Both implementation drafts remain unchanged. Fresh
+`.local/windows-startup-transition-20261029/` passes all 180 complete absence
+queries for thirty-six predecessors and is preparing its isolated Windows host.
+The private timing diagnostic requires an actual failed connection observed while
+the same initialized server is starting, then waits at most three seconds for
+that exact process to become ready before the original record read. All original
+connection, identity, cancellation and recovery assertions remain intact; no
+production correction is made. Ten new controls, seven nested collection controls,
+the twenty-two existing control scripts and warning-denying Windows-target
+compilation pass. The primary failure path now integrates the bounded nested
+collector and preserves Application events; actual integration proof is pending.
+Follow this scope through terminal evidence, guarded cleanup, independent cloud
+absence and freeze closure, including any deliberately exposed original refusal.
+
+The original pinned AppImage executables all launch successfully inside the full
+x64 guest in `.local/linux-x64-guest-tools-20261029/`. Independent review verifies
+all original hashes, signed base-image preservation and absence of the guest and
+its temporary idle assertion. D488 remains a host-emulation failure; no product
+package or minimum-runtime gate follows from tool launch alone. Fresh
+`.local/linux-x64-guest-rebundle-20261029/` is active. It uses the exact previously
+verified Debian executable with Tauri's supported bundle command, then executes
+the unchanged production package verifier. It explicitly records compiled-byte
+reuse and does not claim a new full application build. Its separate synthetic
+guest uses the original tools and retained verified toolchain under unchanged
+capacity guards. No new paid scope or host-wide emulation setting is introduced.
+
+The minimum glibc 2.34 build remains active in
+`.local/linux-minimum-webkit-perl-core-build-arm64-20261029/`. It resumes compiled
+state and has progressed beyond the missing bigint failure into JavaScriptCore
+compilation. Keep its original 9,000-second workload limit, six-GiB memory limit,
+eight-GiB execution floor and complete evidence collection. The controller-bound
+idle assertion is temporary and allows battery operation. No complete WebKit or
+minimum-GUI result exists. Next unused defect ID: D493.
+
 ## Windows cases and Linux dependency closure verified (2026-10-29)
 
 The current Windows diagnostic passes all three original release lifecycle cases
