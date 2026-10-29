@@ -1,5 +1,70 @@
 # Open defects
 
+## D504: resumed workspace evidence collides with a new root-owned report
+
+Found 2026-10-29 in `.local/linux-minimum-webkit-pch-cache-arm64-20261029/`.
+All recovery input hashes verify, but extraction reaches the root-owned new
+`perl-core-environment-packages.txt`, whose name also exists in the saved workspace.
+The ordinary user correctly refuses replacement. Compilation never starts.
+The original recipe, streams, failed result and complete partial workspace remain
+preserved; the later supplemental archive and cleanup review pass.
+
+Fresh `.local/linux-minimum-webkit-pch-recovery-arm64-20261029/` assigns a distinct
+name to new environment evidence and checks all non-directory destinations for
+collisions before any extraction. Actual file and symlink collision controls
+preserve the existing bytes; complete resumed execution remains required.
+
+## D505: archive review compares stat file-type bits with serialized permissions
+
+Found 2026-10-29 in the D504 scope. The collector preserves all stopped-container
+workspace entries and nine cache files, then compares `gettarinfo`'s full stat
+mode against the permission bits serialized by tar. Its explicit assertion fails,
+and the owned container remains stopped for evidence recovery. The original
+failed collection receipt and archive remain unchanged.
+
+Independent streaming readback verifies every archive hash and metadata field
+against the stopped container and exact cache. Supplemental cleanup then removes
+only that verified container and confirms its absence and released idle assertion.
+The fresh collector compares serialized permission bits and retains full exception
+traces. An actual tar round trip proves the representation difference and corrected
+comparison. Corrected full-workflow collection is still pending.
+
+## D502: minimum WebKit compilation reaches the host capacity floor
+
+Found 2026-10-29 in `.local/linux-minimum-webkit-perl-core-build-arm64-20261029/`.
+The serial continuation reaches step 6,040 of 6,534, then observes 8,310,181,888
+free bytes and stops at its existing eight-GiB execution floor. This is a capacity
+failure, not a passing build or an out-of-memory termination. The complete
+1,060,645,756-byte archive and all 62,330 entries independently verify; the prior
+1,026 installed prefix files remain unchanged. The owned container and temporary
+idle assertion are absent. Original logs, inputs and failed status remain retained.
+
+Nine precompiled headers account for 4,725,707,669 logical bytes. Fresh
+`.local/linux-minimum-webkit-pch-cache-arm64-20261029/` preserves their exact
+hashes and timestamps in transparently compressed copies occupying 687,509,504
+allocated bytes. Eighteen ownership/recovery refusal controls pass. The bounded
+continuation mounts only this cache and the verified recovery archive read-only,
+retains the original compiler settings, and refuses unexpected header rebuilds.
+Its twelve-GiB admission, eight-GiB execution, six-GiB memory and single-job bounds
+remain unchanged. Actual recovery, build completion and minimum GUI proof remain
+required. No original failed artifact is removed.
+
+## D503: large compiler-cache preparation does not establish compression
+
+Found 2026-10-29 in
+`.local/linux-minimum-webkit-compressed-pch-arm64-20261029/`. The first
+744,541,031-byte header copy retains its logical bytes and metadata, but `ditto`
+does not set the compressed flag or reduce allocation. The explicit guard fails;
+no build is admitted from that preparation. Its original recipe, failed receipt,
+log and destination remain preserved. A newly extracted duplicate is removed
+only after verifying the retained destination has the exact archive hash.
+
+A fresh scope uses the checksum-verified standalone compression utility on new
+copies. All nine logical hashes, sizes and timestamps match; compression flags
+and lower allocation verify independently. The utility is private validation
+infrastructure, not an application dependency. Actual read-only container access
+and unchanged compiler-cache use remain pending before resolving this finding.
+
 ## D499: preliminary startup observation can confuse a reused predecessor PID
 
 Candidate found by source review on 2026-10-29 in the uncommitted Windows retry
@@ -19,6 +84,17 @@ before finalizing the correction. Any adjustment must retain the positive
 predecessor-absence check before creation, held process identity, physical path,
 endpoint ownership, post-failure record checks and immediate refusal of a failed
 connection that was already observed ready.
+
+The reviewed draft now retains the exact record verified before creating the new
+server and consumes it only for the first preliminary observation. It no longer
+re-queries the dead predecessor's numeric PID after creation. Physical path,
+held process, endpoint identity and all post-failure checks remain intact. Pure
+policy cases include replacement/foreign PID reuse and subsequent ready-failure
+refusal. The new native method must verify the actual constructor preserves exact
+predecessor bytes and yields them only once. All ninety-nine policy tests,
+four-metric coverage and both feature sets on both Windows compiler targets pass;
+the complete thirteen-method native suite and corrected packaged matrix remain
+pending. The earlier three-case controlled proof retains its prior inputs.
 
 ## D496: Unix startup retry observes readiness only after a failed connection
 
