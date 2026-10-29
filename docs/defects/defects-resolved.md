@@ -6262,3 +6262,60 @@ verify. The mount and runtime process are independently absent, followed by
 container absence. No fallback unmount is needed. Evidence is in
 `.local/linux-production-appimage-mounted-signal-arm-20261029/`. Actual application
 GUI behavior and minimum-runtime proof remain separate obligations.
+
+## D448: inactive native artifact archive assumes a remaining compiler fingerprint directory
+
+Found 2026-10-29 during bounded local capacity recovery. The first archive recipe
+requires a debug compiler fingerprint directory, but this previously cleaned
+output tree retains packaged products and executables without that directory.
+The guard refuses before writing an archive or changing any source output.
+The original recipe and refusal receipt remain in
+`.local/migration-build-capacity-recovery-20261029/`.
+
+Resolved by positively identifying the disposable output tree with its standard
+cache signature and expected compiled application. The corrected recipe records
+all 15,835 entries, archives and reads back all 9,167 retained entries, and records
+6,668 regenerable intermediate entries before removing the inactive tree. Every
+executable and non-intermediate output remains recoverable from
+`root-native-target-retained-artifacts.tar.gz`; all entry hashes remain recorded.
+No tracked source or unrelated resource changes.
+
+## D450: isolated signature verification exceeds the local socket path limit
+
+Found 2026-10-29 while verifying the official ICU 79.1 source required for the
+maintained minimum-GUI environment. All downloaded asset hashes match official
+release metadata, but the public-key importer tries to contact its credential
+daemon using an overlong private-directory socket path. The initial import fails.
+A second attempt disables daemon startup but still fails the socket-path check.
+Neither failure establishes signature verification. Both recipes and complete
+streams remain in `.local/linux-minimum-runtime-source-preparation-20261029/`.
+
+Resolved with a fresh short, private temporary verification keyring, automatic
+credential-daemon startup disabled and no default keyring access. The release
+archive and checksum signatures verify; the source matches the signed SHA-512.
+The temporary directory is independently absent after its public keyring is
+archived. Source compilation and actual minimum-runtime GUI proof remain pending;
+D216 is unchanged. The passing receipt is
+`icu-79.1-short-keyring-verification/review.json` in the same evidence directory.
+
+## D449: ordinary GUI preparation cannot change the mode of a copied tool owned by root
+
+Found 2026-10-29 in
+`.local/linux-clean-gtk-appimage-lifecycle-arm-20261029/`. Docker copies the pinned
+packaging tool as root-owned, and the ordinary preparation process is correctly
+denied when changing its mode. The scope fails before repackaging or native tests.
+All 676 source inputs remain unchanged, available evidence is collected, and the
+owned container is independently absent. The original failure stays preserved.
+
+A fresh scope in `.local/linux-clean-gtk-appimage-owned-tools-arm-20261029/`
+verifies the input digest, makes an ordinary-owned copy, verifies that digest
+again and then marks that copy executable. No capability or ownership policy is
+relaxed. Follow the fresh result through package review, actual GUI lifecycle,
+evidence collection and independent container absence before resolving.
+
+Resolved after the fresh owned-tool scope passes full package privacy, all 1,262
+inventory entries and the actual GUI lifecycle in 36.967 seconds. Four launches
+map the corrected bundled GTK library. Ordinary and forced-detach handovers,
+offline relaunch, native/session cleanup and independent container absence pass.
+All 676 source inputs remain unchanged. Release/x64 and minimum-runtime
+obligations remain separate.
