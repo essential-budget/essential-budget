@@ -87,12 +87,13 @@ resolved for those scopes. D434 recovery and fresh capacity-bound execution pass
 original failed workloads and unavailable native cleanup remain preserved.
 Production debug DEB and AppImage verification now pass. The final AppImage
 also passes an actual FUSE mount review of all 1,262 entries and 699 database
-files, plus the corrected GTK component. Actual GUI and release/x64 evidence
-remain required under D439/D429. D437/D438 resolve checksum-runtime and extraction-mode
+files, plus the corrected GTK component. Four actual GUI launches with that
+component and ordinary/forced-detach handover also pass. Release/x64 evidence
+remains required under D439/D429. D437/D438 resolve checksum-runtime and extraction-mode
 compatibility with actual evidence. The same GTK distribution source now compiles with only six non-rendering
 metadata attributes removed. All six icon renders are byte-identical, and
-independent library privacy, export and dependency checks pass. Actual package
-and GUI replay remain required. D429/D430, minimum GUI D216 and remaining Windows evidence
+independent library privacy, export and dependency checks pass. Remaining
+architecture and release results stay required. D429/D430, minimum GUI D216 and remaining Windows evidence
 stay open. No product row or phase dependency advances. See the
 [current package evidence](evidence/03.3-linux-packaged-lifecycle.md#production-verifier-failures-and-corrections-2026-10-29).
 

@@ -4,6 +4,48 @@ Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Fresh Windows publication and clean-GTK GUI scopes (2026-10-29)
+
+The Windows scope `.local/windows-native-publication-replay-20261029/` is active.
+All 150 complete queries confirm thirty actual predecessor scopes absent. Its
+75-minute absolute cloud deletion is independently verified; battery operation
+remains permitted. Preparation binds 671 unchanged source inputs and twenty
+payloads. All 207 local controls, six bounded-encoding controls and twenty-six
+missing/failed-result refusals pass. The early actual Windows publication check
+passes all four held-reader/refusal controls before compiler setup. Its account
+is administrative; ordinary-account publication and all original native crash
+assertions remain required. Follow terminal collection,
+cleanup, independent cloud absence and source-freeze completion. Never revive a
+completed scope. D447 and original native-recovery findings remain open.
+
+The fresh clean-GTK GUI scope is
+`.local/linux-clean-gtk-appimage-owned-tools-arm-20261029/`. Its GTK-only repack
+passes full privacy and exact inventory comparison: one changed library, 1,261
+unchanged entries and all 699 database resources. The compiled application and
+its source inputs are unchanged. Four actual GUI launches map the corrected library, and the full handover/offline
+lifecycle passes in 36.967 seconds. Native/session/mount cleanup, all 676 source
+inputs and independent container absence verify. D449 resolves; its original
+denied tool-mode attempt stays failed. The next serialized production scope,
+`.local/linux-production-release-arm-memory-admitted-20261029/`, is active for
+release DEB and AppImage. Follow collection, archive readback and independent
+cleanup before any further heavy build.
+Heavy build admission remains 12 GiB and execution remains bounded at 8 GiB.
+
+Additional storage recovery retains 597 historical coverage files as individually
+readback-verified gzip archives, with complete restoration maps. The inactive
+root native output tree is archived with every executable and non-intermediate
+output retained; D448 records its initial pre-effect refusal. Evidence is in
+`.local/migration-build-capacity-recovery-20261029/`. An optional external-drive
+availability question remains pending; independent work continues.
+
+Official ICU 79.1 source, release signatures and signed SHA-512 now verify in
+`.local/linux-minimum-runtime-source-preparation-20261029/icu-79.1-short-keyring-verification/`.
+D450 retains two failed long-socket-path imports. No minimum-GUI compilation or
+runtime pass is inferred. Release/x64 production, macOS builder regression,
+D216 and the remaining 03.3 dependencies still precede 03.4/03.5. Financial entry
+remains recovery-required until 05. Latest committed documentation is root
+`ab83a9c` / Linux `46cf5c0`. Next unused defect ID: D451.
+
 ## Production debug AppImage verified; Windows publication correction next (2026-10-29)
 
 The Linux scope `.local/linux-production-appimage-arm-memory-admitted-20261029/`

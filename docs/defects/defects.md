@@ -981,6 +981,14 @@ layers. Production package and actual GUI proof remain required. Evidence is in
 `.local/linux-gtk-library-review-arm-20261029/` and
 `.local/linux-gtk-runtime-arm-20261029/`.
 
+D439 actual ARM64 debug update: the production image and actual mounted-resource
+review pass. A separate unchanged compiled application, with only that verified
+GTK library replaced, passes four actual mounted GUI launches and ordinary/forced
+detach recovery in 36.967 seconds. All 1,261 unrelated entries and 699 database
+resources match; full privacy and complete cleanup pass. Evidence is in
+`.local/linux-clean-gtk-appimage-owned-tools-arm-20261029/`. Release/x64 production
+verification remains required; no artifact-privacy exception is introduced.
+
 ## D447: actual Windows receipt replacement fails with a delete-sharing reader
 
 Found 2026-10-29 in
