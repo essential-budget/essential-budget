@@ -1,5 +1,46 @@
 # Resolved defects
 
+## D530: fresh preparation omits the original CMake cache text input
+
+Found 2026-10-30 in the unlaunched admitted-glob draft. Copying the preparation
+script's script/JSON inventory omits `original-CMakeCache.txt`; the configuration
+control raises `FileNotFoundError`. The following control successes do not make
+that batch successful. Preserve `initial-configuration-control-failure.json`.
+
+Resolved by restoring the exact previously bound cache bytes and running the
+configuration control separately with a checked exit. All ten configuration
+refusal cases pass. Final input review must include the text file as well as
+scripts and JSON records; runtime execution remains pending.
+
+## D520: build collection incorrectly requires an ordinary runtime matrix
+
+Found 2026-10-29 in `.local/windows-predecessor-login-ready-20261029/`. The complete
+twenty-method location task exits zero, then collection asserts that
+`ordinary-packaged-matrix.json` exists. This build-only scope has no such matrix.
+No package build begins. The workflow remains failed with its original attempt
+receipt, exception and source bindings preserved.
+
+The primary failure collector retains fifteen verified diagnostic files, including
+the successful native receipt and location cleanup. Independent complete queries
+verify all five cloud resource kinds absent, all 671 implementation inputs unchanged
+and the temporary idle assertion released. The passing native task does not convert
+this failed workflow into a complete build result.
+
+Fresh `.local/windows-build-map-collection-20261029/` binds build collection to the
+exact source map already transferred before execution. It retains remote source,
+target, operation-receipt, size and deadline checks. Eight focused controls reproduce
+the original failure, accept valid build collection without a runtime matrix and
+refuse changed, missing, redirected or malformed maps. All nine prior preparation
+groups also pass. Actual corrected collection, all five package variants and final
+cleanup remain required.
+
+Resolved for collection on 2026-10-30. The fresh corrected scope successfully
+collects the twenty-method location result and four package results. Independent
+review verifies all 2,880 archived package files and the exact 671 source inputs,
+with all five cloud resource kinds absent and the idle assertion released. D526
+retains the later time-reserve refusal before ordinary release; the failed workflow
+remains failed and does not satisfy complete five-variant acceptance.
+
 ## D525: progress observation treats query receipts as resource arrays
 
 Found and corrected on 2026-10-30 during an independent progress read for the

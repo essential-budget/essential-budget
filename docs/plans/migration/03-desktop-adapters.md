@@ -80,20 +80,19 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
-The 2026-10-29 resumption verifies renewed complete-list access, all 190 predecessor
-queries, ninety-nine native policy tests and twenty location methods. The build
-workflow fails during collection before any package variant starts (D520), with
-native cleanup, retained diagnostics and independent cloud absence verified.
-Its fresh correction passes nine preparation groups and eight collection controls;
-actual package collection remains pending. The fresh build now passes all 195
-predecessor queries and has independently verified automatic host termination.
-After explicitly approved image cleanup, Linux completes all 462 compilation
-steps but fails a final dry-run assumption (D523). All 66,519 archive entries and
-cleanup independently verify. The exact residual header generator passes repeated
-output-preservation and changed/missing-header controls; a fresh installation and
-runtime continuation remains required. D522/D524 retain dependency warnings.
-The thirteen-method supervisor suite, six-case runtime matrix, minimum GUI and
-x64 guest evidence remain required. See the [current checkpoint](checkpoint.md).
+The 2026-10-30 continuation verifies twenty Windows location methods and four
+complete artifacts, with 2,880 archived files and all 671 inputs independently
+checked. D520 is resolved; D526 retains the later time-reserve refusal before
+ordinary release. A fresh bounded completion scope passes 200 predecessor queries
+and ninety-nine native policies and must finish the remaining variant and cleanup.
+Linux completes the prior 462 compilation steps and twenty recovery steps, but
+final history review fails on normal glob verification (D527). All 66,550 archive
+entries and cleanup verify; installation/runtime remain pending. D528/D529 retain
+a separately interrupted admission failure. Its fresh correction passes controls
+but still lacks measured capacity headroom. No deadline, storage floor or test
+requirement is relaxed. The thirteen-method supervisor suite, six-case runtime
+matrix, minimum GUI and x64 guest evidence remain required. D522/D524 retain
+unconfirmed dependency warnings. See the [current checkpoint](checkpoint.md).
 
 The controlled Windows retry correction passes all three original release
 lifecycles, with two real starting-to-ready transitions observed in each case.

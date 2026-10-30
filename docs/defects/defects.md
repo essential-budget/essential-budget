@@ -1,5 +1,73 @@
 # Open defects
 
+## D529: an interrupted validation receipt retains its running status
+
+Found 2026-10-30 while stopping the unadmitted Linux glob-completion scope
+recorded in D528. `KeyboardInterrupt` bypasses the controller's `Exception`
+handler. Its `finally` block verifies collection, removes its owned container
+and releases its idle assertion, but the original receipt still says `running`.
+The process actually exits 130. Preserve that contradictory original receipt.
+
+Independent review records an interrupted failure, one verified archive entry,
+no recovery or build execution, and actual container/idle-assertion absence.
+A future controller must record interruption as failed before cleanup while
+preserving the original exception and exit. No ended scope may be revived.
+
+## D528: a shell continues after the stricter capacity admission fails
+
+Found 2026-10-30 while launching
+`.local/linux-minimum-webkit-glob-completion-arm64-20261030/`. The measured-growth
+check refuses an estimated 8,395,382,784 bytes remaining, below the unchanged
+eight-GiB execution floor. The shell nevertheless starts the following controller
+because the separate commands are not chained to successful admission. The
+controller only repeats its twelve-GiB initial floor and creates a test container.
+
+The exact controller is interrupted during dependency setup, before recovery,
+compilation or installation. Its archive and owned cleanup independently verify.
+The original failure and interruption are retained. Require the reviewed input
+manifest and measured-growth admission inside the controller before creating any
+resource; use a checked invocation rather than an unchecked subsequent shell line.
+The stricter capacity estimate, floor and all remaining acceptance checks remain
+requirements for a fresh scope. D529 records its separate stale status defect.
+
+## D527: the completion history guard rejects normal CMake glob verification
+
+Found 2026-10-30 in
+`.local/linux-minimum-webkit-forwarding-completion-arm64-20261030/`. All twenty
+recovery build steps complete. The full repeated build runs only normal glob
+verification and the original forwarding-header generator, and its complete
+source/prefix/product inventory remains unchanged. The final history guard
+nonetheless rejects the updated `cmake.verify_globs` record because its allowlist
+contains only forwarding-header records. Installation and runtime checks do not run.
+
+Independent review verifies all 66,550 archived entries, all ten immutable cached
+headers, original configuration/compiler commands, prior source/prefix evidence,
+and actual container/idle-assertion absence. The fresh correction binds the exact
+glob rule, edge, output path, missing-stamp state and unchanged command hash, while
+retaining all other history and byte comparisons. Twenty-five refusal controls
+pass, including the original failure. Actual corrected completion remains pending;
+the next scope's separate D528 admission failure supplies no build result.
+
+## D526: five-variant Windows sequence exhausts its task-admission reserve
+
+Found 2026-10-30 in `.local/windows-build-map-collection-20261029/`. The twenty
+location methods and four package variants pass and collect successfully. Before
+ordinary release starts, the existing guard refuses its 900-second task plus
+420-second cleanup reserve within the unchanged seventy-five-minute workload.
+The sequence exits one and interrupts its owned controller for guarded cleanup.
+No sixth attempt or typed completion is published. Preserve the failed workflow.
+
+Independent review verifies all 2,880 files in the four artifacts, all 671 source
+inputs, complete absence of all five cloud resource kinds and the released idle
+assertion. A fresh remaining-variant scope is prepared in
+`.local/windows-release-completion-20261030/`. It binds 222 prior evidence files,
+retains the four exact artifacts, repeats the complete twenty-method location
+suite and requires ordinary release, native absence, typed completion and fresh
+cloud absence. Fourteen refusal controls reject incomplete or changed evidence,
+source mismatches and relabeling of the failed scope. The original deadline and
+reserve remain unchanged. Actual continuation and all five required variants
+remain pending; no previous scope is revived.
+
 ## D524: WebKit link reports two ICU major versions
 
 Candidate observed on 2026-10-30 in the retained nine-header minimum-runtime
@@ -45,28 +113,6 @@ Keep this upstream candidate separate from application code and the ongoing
 build result. The pinned source, optimization and warning settings remain
 unchanged; investigating or modifying this unrelated dependency requires
 direction. Minimum-runtime GUI evidence is still required independently.
-
-## D520: build collection incorrectly requires an ordinary runtime matrix
-
-Found 2026-10-29 in `.local/windows-predecessor-login-ready-20261029/`. The complete
-twenty-method location task exits zero, then collection asserts that
-`ordinary-packaged-matrix.json` exists. This build-only scope has no such matrix.
-No package build begins. The workflow remains failed with its original attempt
-receipt, exception and source bindings preserved.
-
-The primary failure collector retains fifteen verified diagnostic files, including
-the successful native receipt and location cleanup. Independent complete queries
-verify all five cloud resource kinds absent, all 671 implementation inputs unchanged
-and the temporary idle assertion released. The passing native task does not convert
-this failed workflow into a complete build result.
-
-Fresh `.local/windows-build-map-collection-20261029/` binds build collection to the
-exact source map already transferred before execution. It retains remote source,
-target, operation-receipt, size and deadline checks. Eight focused controls reproduce
-the original failure, accept valid build collection without a runtime matrix and
-refuse changed, missing, redirected or malformed maps. All nine prior preparation
-groups also pass. Actual corrected collection, all five package variants and final
-cleanup remain required.
 
 ## D519: runtime draft selects the six-method server entry for a thirteen-method gate
 
@@ -1236,6 +1282,13 @@ Found 2026-10-16 during slice 00.5. The production protocol-info and developer-g
 ## D091: existing local commit metadata requires publication privacy review
 
 Found 2026-10-16 during final slice 00.4 privacy review. Earlier local commits use author/committer metadata containing a developer-identifying account label and retired-product email domain. No values are reproduced here. The same configured identity would affect new commits unless explicitly overridden. New commits must use a project-neutral identity under the repository privacy contract. Existing history remains untouched because history rewriting is prohibited. Resolve historical publication treatment with the developer before the phase 14 source-publication gate; no remote or publication exists, and this does not require interrupting authorized local implementation.
+
+A 2026-10-30 resumption also confirms non-neutral author and committer metadata
+in the recent local documentation commits `11220ac` and `b9c0e19`. No identifying
+values are reproduced. Preserve those commits and include them in the existing
+publication privacy review. Subsequent commits must explicitly set both neutral
+author and committer identities; matching the configured prior identity is not
+sufficient verification. No history is rewritten or published.
 
 ## D090: Apple pressure setup can permit a complete near-1 GB archive
 

@@ -82,18 +82,19 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
-The 2026-10-29 resumption verifies renewed complete-list access, 190 predecessor
-queries, ninety-nine native policy tests and twenty location methods. D520 preserves
-the subsequent build-collection failure before any package starts; native cleanup,
-diagnostic bytes and independent cloud absence verify. The corrected workflow is
-active after 195 new complete predecessor queries and verified host termination.
-Approved image cleanup lets Linux finish all 462 compilation steps; its final
-dry-run assumption fails (D523), with all 66,519 archive entries and cleanup
-independently verified. Installation and runtime loading remain pending. The
-exact residual generator passes repeated output-preservation controls. D522/D524
-retain unconfirmed dependency warnings. Package, supervisor, full runtime, minimum-GUI
-and x64 evidence retain their owners. No acceptance status changes from this partial
-evidence. See the [current checkpoint](checkpoint.md).
+The 2026-10-30 continuation verifies twenty Windows location methods and four
+complete artifacts, with 2,880 archived files and all 671 inputs independently
+checked. D520 is resolved; D526 retains the later time-reserve refusal before
+ordinary release. A fresh bounded completion scope passes 200 predecessor queries
+and ninety-nine native policies and must finish the remaining variant and cleanup.
+Linux completes the prior 462 compilation steps and twenty recovery steps, but
+final history review fails on normal glob verification (D527). All 66,550 archive
+entries and cleanup verify; installation/runtime remain pending. D528/D529 retain
+a separately interrupted admission failure. Its fresh correction passes controls
+but still lacks measured capacity headroom. No deadline, storage floor or test
+requirement is relaxed. The thirteen-method supervisor suite, six-case runtime
+matrix, minimum GUI and x64 guest evidence remain required. D522/D524 retain
+unconfirmed dependency warnings. See the [current checkpoint](checkpoint.md).
 
 The controlled Windows retry correction passes all three original release
 lifecycles, with two real starting-to-ready transitions observed in each case.
