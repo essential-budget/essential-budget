@@ -1,5 +1,51 @@
 # Open defects
 
+## D524: WebKit link reports two ICU major versions
+
+Candidate observed on 2026-10-30 in the retained nine-header minimum-runtime
+build log. The WebKit helper processes and MiniBrowser link successfully, but
+the linker warns that distribution `libharfbuzz-icu` requires ICU 67 while the
+WebKit source build uses ICU 79. Both library versions remain in the preserved
+environment. No runtime conflict or confirmed incompatibility is established.
+
+Preserve the original warning and dependency identities. Installation, complete
+library loading and the actual minimum-runtime GUI scenario have not executed
+in this scope. Do not suppress the warning, replace a dependency, or infer a
+passing runtime from successful linking.
+
+## D523: completed WebKit build fails a zero-command dry-run assumption
+
+Found 2026-10-30 in
+`.local/linux-minimum-webkit-nine-header-resume-arm64-20261029/`. All 462 actual
+build steps complete, including the WebKit library, helper processes, WebDriver
+and MiniBrowser. The next `final-cache-review` fails because its dry-run check
+requires zero commands. Ninja lists exactly one forwarding-header generation
+command. No compiler or linker command remains in that observation.
+
+The workflow remains failed. Installation and runtime loading have not run.
+Independent review verifies all 66,519 archive entries, unchanged source and
+compiler settings, the actual build graph and successful output history. Owned
+container absence and idle-assertion release pass. The exact archived generator
+preserves all 85 headers across two local repetitions, including timestamps;
+changed and missing header controls restore the expected bytes. Its original
+rule creates no output stamp. Preserve the original failed verifier and require
+complete build, installation and runtime evidence in a fresh bounded scope.
+
+## D522: WebKit build emits checked-pointer uninitialized-value warnings
+
+Candidate observed on 2026-10-30 during the unchanged GCC 14 minimum-runtime
+build in `.local/linux-minimum-webkit-nine-header-resume-arm64-20261029/`.
+The compiler reports `-Wuninitialized` in `WTF::SingleThreadIntegralWrapper`
+while inlining checked-pointer deletion for `WebKit::WebGamepad`. Compilation
+continues beyond the diagnostic. The original build-log snapshot and warning
+observation are retained beside the eventual complete archive.
+
+No runtime defect, security impact or compiler false positive is established.
+Keep this upstream candidate separate from application code and the ongoing
+build result. The pinned source, optimization and warning settings remain
+unchanged; investigating or modifying this unrelated dependency requires
+direction. Minimum-runtime GUI evidence is still required independently.
+
 ## D520: build collection incorrectly requires an ordinary runtime matrix
 
 Found 2026-10-29 in `.local/windows-predecessor-login-ready-20261029/`. The complete

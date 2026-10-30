@@ -85,8 +85,13 @@ queries, ninety-nine native policy tests and twenty location methods. The build
 workflow fails during collection before any package variant starts (D520), with
 native cleanup, retained diagnostics and independent cloud absence verified.
 Its fresh correction passes nine preparation groups and eight collection controls;
-actual package collection remains pending. After explicitly approved image cleanup,
-Linux's nine-header continuation is active under its unchanged execution bounds.
+actual package collection remains pending. The fresh build now passes all 195
+predecessor queries and has independently verified automatic host termination.
+After explicitly approved image cleanup, Linux completes all 462 compilation
+steps but fails a final dry-run assumption (D523). All 66,519 archive entries and
+cleanup independently verify. The exact residual header generator passes repeated
+output-preservation and changed/missing-header controls; a fresh installation and
+runtime continuation remains required. D522/D524 retain dependency warnings.
 The thirteen-method supervisor suite, six-case runtime matrix, minimum GUI and
 x64 guest evidence remain required. See the [current checkpoint](checkpoint.md).
 

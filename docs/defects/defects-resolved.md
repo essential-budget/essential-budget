@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D525: progress observation treats query receipts as resource arrays
+
+Found and corrected on 2026-10-30 during an independent progress read for the
+corrected Windows build. The first observation incorrectly compares each query
+receipt to an empty resource array. The receipt instead records query exit,
+guard exit and diagnostic completeness; the guarded query owns resource parsing.
+The first assertion failure is retained in
+`.local/windows-build-map-collection-20261029/progress-observer-first-failure.json`.
+
+The corrected observation verifies the exact receipt schema and both successful
+exit codes with empty diagnostics. It confirms 162 completed queries at that
+observation. The remaining queries are still required. Neither observation changes
+the admission guard, replays a cloud operation or supplies premature host approval.
+
 ## D521: supplemental review assumes a nonexistent location-receipt status field
 
 Found 2026-10-29 during independent review of the failed Windows build workflow.

@@ -4,6 +4,48 @@ Updated 2026-10-30 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Completed compilation, failed final review and fresh Windows host (2026-10-30)
+
+The nine-header Linux scope has ended failed and must not be revived. All 462
+actual build steps finish, including the WebKit library, helper processes,
+WebDriver and MiniBrowser. D523 records the next verifier's incorrect assumption
+that a complete build must have zero dry-run commands. The only remaining command
+is the original forwarding-header generator. Installation and library loading
+have not run. Independent review verifies all 66,519 archive entries, 45,928
+unchanged source/prefix/prior-evidence entries, all original compiler commands,
+the actual build graph and all ten completed headers. Container absence and
+idle-assertion release pass. The archive SHA-256 is
+`4a1706ded319fcd4bfb9ab69006e1c55626b770cf107f971f98ba1ef0537cbed`.
+
+`.local/linux-forwarding-header-review-20261030/` verifies the exact archived
+generator against 4,506 unchanged source files. Two repetitions preserve all
+85 original headers, including modes and timestamps. Changed/missing-header
+controls restore the expected bytes. The original rule creates no output stamp.
+A fresh completion scope must retain complete build, installation and runtime
+checks while requiring this exact generator and unchanged outputs; preparation
+is in progress. The completed ten-header cache occupies 845,332,480 allocated
+bytes, preserving the new header and all prior failures. D522/D524 retain upstream
+checked-pointer and mixed-ICU warnings without claiming a runtime defect or a
+clean dependency result.
+
+The corrected Windows build scope is now active in
+`.local/windows-build-map-collection-20261029/`. Its documentation base is
+`11220ac`, all 671 implementation inputs remain unchanged, and all ten preparation
+control scripts pass. All 195 complete queries establish absence of thirty-nine
+predecessors; fresh host admission independently verifies automatic termination.
+Follow its existing controller through twenty location methods, five package
+variants, corrected collection, typed completion and cloud absence. Do not change
+frozen implementation inputs. The final prelaunch binding is
+`final-launch-preparation-review.json`. D525 preserves and resolves a separate
+progress-observer schema assumption; it never changes admission.
+
+The runtime draft's payload-refusal controls now pass after capacity recovery.
+Its thirteen-method supervisor suite and six packaged cases still depend on the
+new successful package scope. Minimum GUI and x64 guest work retain their original
+dependencies. Preserve storage for the active Windows artifacts before admitting
+another Linux container. No phase or product acceptance status advances. Next
+unused defect ID: D526.
+
 ## Approved capacity recovery and corrected build collection (2026-10-30)
 
 The developer explicitly approved the two additional image removals. Both exact
@@ -42,7 +84,9 @@ Collection retains its separate two-GiB floor. Follow the current controller thr
 complete compilation, installation, runtime dependency checks, archive readback
 and owned cleanup; success is not yet claimed. Keep competing Windows artifact
 growth deferred until this scope closes. Minimum GUI and x64 guest evidence still
-follow their original dependencies. Next unused defect ID: D522.
+follow their original dependencies. D522 retains upstream checked-pointer compiler
+warnings as an unconfirmed runtime candidate; source and compiler settings remain
+unchanged. Next unused defect ID: D526.
 
 ## Renewed access and fresh Windows package execution (2026-10-29)
 

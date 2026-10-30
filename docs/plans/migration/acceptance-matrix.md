@@ -86,8 +86,12 @@ The 2026-10-29 resumption verifies renewed complete-list access, 190 predecessor
 queries, ninety-nine native policy tests and twenty location methods. D520 preserves
 the subsequent build-collection failure before any package starts; native cleanup,
 diagnostic bytes and independent cloud absence verify. The corrected workflow is
-prepared. Approved image cleanup admits Linux's nine-header continuation, whose
-actual completion remains pending. Package, supervisor, full runtime, minimum-GUI
+active after 195 new complete predecessor queries and verified host termination.
+Approved image cleanup lets Linux finish all 462 compilation steps; its final
+dry-run assumption fails (D523), with all 66,519 archive entries and cleanup
+independently verified. Installation and runtime loading remain pending. The
+exact residual generator passes repeated output-preservation controls. D522/D524
+retain unconfirmed dependency warnings. Package, supervisor, full runtime, minimum-GUI
 and x64 evidence retain their owners. No acceptance status changes from this partial
 evidence. See the [current checkpoint](checkpoint.md).
 
