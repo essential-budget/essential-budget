@@ -1,5 +1,172 @@
 # Resolved defects
 
+## D532: the verifier mistakes a zero Ninja record time for an absent glob stamp
+
+Found 2026-10-30 in
+`.local/linux-minimum-webkit-admitted-glob-arm64-20261030/`. All twenty recovery
+build commands finish, then the next verifier asserts that the CMake glob stamp
+is absent. The actual archive contains a normal 77-byte `cmake.verify_globs` file;
+Ninja's zero recorded time does not establish filesystem absence. The full repeated
+build, installation and runtime checks do not start in this scope.
+
+Independent review verifies all 66,537 archive entries, original compiler settings,
+all prior source/prefix evidence, the complete external cache recovery set and
+owned cleanup. The 416,843,112-byte archive remains preserved. A fresh glob-stamp
+scope tests the actual verifier startup against this archived filesystem state,
+reproduces the original failure and refuses missing/redirected glob files or an
+unexpected forwarding output. It also verifies the actual successful history
+transition and all 85 forwarding headers before launch. Actual corrected completion
+remains required; no prior failed scope is revived.
+
+Resolved on 2026-10-30 by the fresh glob-stamp scope's actual complete build,
+full repetition, installation and thirty-eight library loads. Independent review
+verifies 70,772 archive entries, original compiler settings, all 85 forwarding
+headers, unchanged source/products, the complete cache recovery set and owned
+cleanup. The exact generator and normal glob-history transition are accepted;
+zero compiler/linker commands remain. The earlier failed scope and its original
+finding remain preserved. Minimum-runtime GUI acceptance remains separate.
+
+## D527: the completion history guard rejects normal CMake glob verification
+
+Found 2026-10-30 in
+`.local/linux-minimum-webkit-forwarding-completion-arm64-20261030/`. All twenty
+recovery build steps complete. The full repeated build runs only normal glob
+verification and the original forwarding-header generator, and its complete
+source/prefix/product inventory remains unchanged. The final history guard
+nonetheless rejects the updated `cmake.verify_globs` record because its allowlist
+contains only forwarding-header records. Installation and runtime checks do not run.
+
+Independent review verifies all 66,550 archived entries, all ten immutable cached
+headers, original configuration/compiler commands, prior source/prefix evidence,
+and actual container/idle-assertion absence. The fresh correction binds the exact
+glob rule, edge, output path, missing-stamp state and unchanged command hash, while
+retaining all other history and byte comparisons. Twenty-five refusal controls
+pass, including the original failure. Actual corrected completion remains pending;
+the next scope's separate D528 admission failure supplies no build result.
+
+Resolved on 2026-10-30 by the fresh glob-stamp scope's actual complete build,
+full repetition, installation and thirty-eight library loads. Independent review
+verifies 70,772 archive entries, original compiler settings, all 85 forwarding
+headers, unchanged source/products, the complete cache recovery set and owned
+cleanup. The exact generator and normal glob-history transition are accepted;
+zero compiler/linker commands remain. The earlier failed scope and its original
+finding remain preserved. Minimum-runtime GUI acceptance remains separate.
+
+## D523: completed WebKit build fails a zero-command dry-run assumption
+
+Found 2026-10-30 in
+`.local/linux-minimum-webkit-nine-header-resume-arm64-20261029/`. All 462 actual
+build steps complete, including the WebKit library, helper processes, WebDriver
+and MiniBrowser. The next `final-cache-review` fails because its dry-run check
+requires zero commands. Ninja lists exactly one forwarding-header generation
+command. No compiler or linker command remains in that observation.
+
+The workflow remains failed. Installation and runtime loading have not run.
+Independent review verifies all 66,519 archive entries, unchanged source and
+compiler settings, the actual build graph and successful output history. Owned
+container absence and idle-assertion release pass. The exact archived generator
+preserves all 85 headers across two local repetitions, including timestamps;
+changed and missing header controls restore the expected bytes. Its original
+rule creates no output stamp. Preserve the original failed verifier and require
+complete build, installation and runtime evidence in a fresh bounded scope.
+
+Resolved on 2026-10-30 by the fresh glob-stamp scope's actual complete build,
+full repetition, installation and thirty-eight library loads. Independent review
+verifies 70,772 archive entries, original compiler settings, all 85 forwarding
+headers, unchanged source/products, the complete cache recovery set and owned
+cleanup. The exact generator and normal glob-history transition are accepted;
+zero compiler/linker commands remain. The earlier failed scope and its original
+finding remain preserved. Minimum-runtime GUI acceptance remains separate.
+
+## D531: runtime preparation still expects the previous build-scope path
+
+Found 2026-10-30 after finalizing the runtime inputs. The draft-review control still
+requires the old build-directory literal, although finalization correctly requires
+the successful remaining-variant scope and the original three artifact identities.
+The control raises before runtime admission; its failed log and original script
+are preserved. No runtime resource is created by that failed check.
+
+Resolved by checking both exact scope roles, the four-plus-one combined result,
+the original failed scope's unchanged failure status, all thirteen native methods,
+all six packaged cases and zero compiled-source delta. The corrected review and
+all twenty-one preparation groups pass. Diagnostic transfer and bounded-collection
+controls also pass with the finalized artifact/source bindings.
+
+## D529: an interrupted validation receipt retains its running status
+
+Found 2026-10-30 while stopping the unadmitted Linux glob-completion scope
+recorded in D528. `KeyboardInterrupt` bypasses the controller's `Exception`
+handler. Its `finally` block verifies collection, removes its owned container
+and releases its idle assertion, but the original receipt still says `running`.
+The process actually exits 130. Preserve that contradictory original receipt.
+
+Independent review records an interrupted failure, one verified archive entry,
+no recovery or build execution, and actual container/idle-assertion absence.
+A future controller must record interruption as failed before cleanup while
+preserving the original exception and exit. No ended scope may be revived.
+
+Resolved in the fresh admitted-glob controller on 2026-10-30. The handler catches
+`BaseException`, records the original type and failed status, retains its traceback,
+and reraises the same exception after guarded collection and cleanup. Three controls
+exercise assertion failure, interruption and explicit exit. The subsequent actual
+verifier failure records `failed` and preserves its original exception; independent
+archive, container and idle-assertion checks pass. The original exit-130 scope and
+its stale receipt remain unchanged.
+
+## D528: a shell continues after the stricter capacity admission fails
+
+Found 2026-10-30 while launching
+`.local/linux-minimum-webkit-glob-completion-arm64-20261030/`. The measured-growth
+check refuses an estimated 8,395,382,784 bytes remaining, below the unchanged
+eight-GiB execution floor. The shell nevertheless starts the following controller
+because the separate commands are not chained to successful admission. The
+controller only repeats its twelve-GiB initial floor and creates a test container.
+
+The exact controller is interrupted during dependency setup, before recovery,
+compilation or installation. Its archive and owned cleanup independently verify.
+The original failure and interruption are retained. Require the reviewed input
+manifest and measured-growth admission inside the controller before creating any
+resource; use a checked invocation rather than an unchecked subsequent shell line.
+The stricter capacity estimate, floor and all remaining acceptance checks remain
+requirements for a fresh scope. D529 records its separate stale status defect.
+
+Resolved by enforcing the complete reviewed-input manifest and measured-growth
+reserve inside the resource-owning controller before any Docker command. Eight
+controls reproduce the original refusal and reject missing, changed or redirected
+inputs. Subsequent insufficient-capacity observations create no controller or
+container. Fresh admitted execution retains the original floor and both reserves;
+its separate verifier failure and cleanup are recorded under D532. No unchecked
+subsequent shell command can bypass this in-controller admission.
+
+## D526: five-variant Windows sequence exhausts its task-admission reserve
+
+Found 2026-10-30 in `.local/windows-build-map-collection-20261029/`. The twenty
+location methods and four package variants pass and collect successfully. Before
+ordinary release starts, the existing guard refuses its 900-second task plus
+420-second cleanup reserve within the unchanged seventy-five-minute workload.
+The sequence exits one and interrupts its owned controller for guarded cleanup.
+No sixth attempt or typed completion is published. Preserve the failed workflow.
+
+Independent review verifies all 2,880 files in the four artifacts, all 671 source
+inputs, complete absence of all five cloud resource kinds and the released idle
+assertion. A fresh remaining-variant scope is prepared in
+`.local/windows-release-completion-20261030/`. It binds 222 prior evidence files,
+retains the four exact artifacts, repeats the complete twenty-method location
+suite and requires ordinary release, native absence, typed completion and fresh
+cloud absence. Fourteen refusal controls reject incomplete or changed evidence,
+source mismatches and relabeling of the failed scope. The original deadline and
+reserve remain unchanged. Actual continuation and all five required variants
+remain pending; no previous scope is revived.
+
+Resolved for the required build evidence on 2026-10-30. The fresh bounded scope
+passes all 200 predecessor queries, ninety-nine native policies, twenty location
+methods, ordinary release, native absence, typed completion and independent cloud
+absence. Ordinary release takes 940.454 seconds under the existing per-task
+1,500-second ceiling. Its 720 files combine with the four prior exact artifacts;
+all five variants share the same 671-input source map. All 103 private launch
+inputs remain unchanged and the idle assertion is released. The previous failed
+scope remains failed, and the thirteen-method/six-case runtime gate is separate.
+
 ## D530: fresh preparation omits the original CMake cache text input
 
 Found 2026-10-30 in the unlaunched admitted-glob draft. Copying the preparation

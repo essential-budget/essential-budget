@@ -80,19 +80,19 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
-The 2026-10-30 continuation verifies twenty Windows location methods and four
-complete artifacts, with 2,880 archived files and all 671 inputs independently
-checked. D520 is resolved; D526 retains the later time-reserve refusal before
-ordinary release. A fresh bounded completion scope passes 200 predecessor queries
-and ninety-nine native policies and must finish the remaining variant and cleanup.
-Linux completes the prior 462 compilation steps and twenty recovery steps, but
-final history review fails on normal glob verification (D527). All 66,550 archive
-entries and cleanup verify; installation/runtime remain pending. D528/D529 retain
-a separately interrupted admission failure. Its fresh correction passes controls
-but still lacks measured capacity headroom. No deadline, storage floor or test
-requirement is relaxed. The thirteen-method supervisor suite, six-case runtime
-matrix, minimum GUI and x64 guest evidence remain required. D522/D524 retain
-unconfirmed dependency warnings. See the [current checkpoint](checkpoint.md).
+The 2026-10-30 continuation completes the internal Windows five-variant build
+contract: twenty location methods, all five exact source-matched artifacts, native
+absence, typed completion and independent cloud/idle cleanup pass. The original
+four-variant scope remains failed; D520/D526 are resolved for collection and build
+completion. A fresh runtime scope passes all 205 predecessor queries and must still
+execute thirteen supervisor methods and six packaged cases. Linux's fresh glob-stamp
+scope passes complete build repetition, installation and thirty-eight library loads
+on glibc 2.34. Independent review verifies all 70,772 archive entries, original
+compiler settings, unchanged source/products and owned cleanup. D523/D527/D532
+resolve for verifier corrections while all earlier failed scopes remain preserved.
+Minimum-GUI payloads are ready; both GUI modes and x64 evidence remain required.
+D522/D524 retain dependency warnings.
+No phase or product acceptance status advances. See the [current checkpoint](checkpoint.md).
 
 The controlled Windows retry correction passes all three original release
 lifecycles, with two real starting-to-ready transitions observed in each case.

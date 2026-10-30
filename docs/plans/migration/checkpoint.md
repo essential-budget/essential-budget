@@ -4,71 +4,98 @@ Updated 2026-10-30 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Remaining Windows package and guarded Linux admission (2026-10-30)
+## Windows build and Linux dependency gates complete; runtime validation continues (2026-10-30)
 
-The corrected Windows build scope ended failed and must not be revived. Twenty
-location methods and four package variants pass. Independent review verifies
-all 2,880 artifact files and 671 source inputs, fresh complete cloud absence and
-idle-assertion release. D520 is resolved for actual corrected collection. D526
-preserves the guard refusal before ordinary release: its task and cleanup reserve
-no longer fit the original seventy-five-minute deadline. No complete five-variant
-acceptance follows from that failed scope.
+The latest documentation commit before this update is `c7ca867`. Its author and
+committer identities are explicitly neutral. D091 now also records the recent
+non-neutral documentation commits `11220ac` and `b9c0e19`; preserve history and
+include them in the existing publication privacy review. Every subsequent commit
+must explicitly use the neutral author and committer, rather than the configured
+local identity. No history is rewritten, pushed or published.
 
-Fresh `.local/windows-release-completion-20261030/` is active. It binds 222 prior
-evidence files and the four exact artifacts. All ten existing preparation groups,
-fourteen continuation refusal cases and 200 complete queries for forty predecessors
-pass. Automatic termination independently verifies; ninety-nine native policy
-tests pass. Follow the existing controller through the complete twenty-method
-location suite, ordinary release, native absence, typed completion and fresh
-cloud absence. Its final review must combine all five variants without relabeling
-the prior failed scope. All original bounds remain intact. Runtime finalization
-now requires that successful combined review and the three exact instrumented
-artifacts from the prior scope; its admission requires forty-one predecessors and
-205 complete queries. Its thirteen methods and six packaged cases remain required.
+The Windows five-variant build gate is complete for internal validation. Fresh
+`.local/windows-release-completion-20261030/` passes all 200 predecessor queries,
+ninety-nine native policies, twenty location methods, ordinary release, native
+absence, typed completion and all five independent cloud absence queries. Its
+idle assertion is released and all 103 private inputs plus 671 implementation
+inputs remain unchanged. Ordinary release has 720 verified files and takes
+940.454 seconds. The combined result retains the four exact earlier artifacts
+without relabeling `.local/windows-build-map-collection-20261029/`, which remains
+failed. D520/D526 are resolved for collection and completed build evidence.
+The independent result is `independent-completion-review.json` in the fresh scope.
 
-The Linux forwarding-completion scope ended failed at history review (D527).
-All twenty recovery build steps finish; the repeated original build changes no
-source, prefix or product bytes. The guard rejects the routine CMake glob record.
-All 66,550 archived entries and owned cleanup independently verify. The archive
-SHA-256 is `b5467f023766903312ee380f41cdbf103d839e2920d6f1ea4fdd95fd4ffa5cc1`.
-Installation and runtime loading do not execute. Preserve both that archive and
-the earlier complete nine-header build archive.
+`.local/windows-predecessor-runtime-20261029/` is now active, using that complete
+five-variant review and the original three instrumented artifact identities. Its
+174 private inputs bind twenty payloads, thirteen native supervisor methods and
+all six original packaged cases. All twenty-one preparation groups, seventeen
+source-map transfer controls, bounded collection and seven applicable failure-
+collection methods pass. Three retired timing-instrumentation methods remain
+explicitly inapplicable; no native method or packaged case is removed. D531
+preserves the stale build-path control failure and corrected scope-role review.
+All 205 complete queries establish absence of forty-one predecessors; automatic
+host termination independently verifies. Follow the existing controller through
+native preparation, ordinary-account runtime, terminal and final collection,
+account/profile cleanup, typed completion and cloud absence. No runtime pass is
+claimed yet. Keep all 671 implementation inputs and 174 private inputs unchanged.
+The workload remains seventy-five minutes with its original observation reserves.
 
-The next glob-completion scope also ended interrupted and must not be revived.
-D528 preserves an unchecked shell continuation after stricter capacity admission
-failed. Its controller was stopped during dependency setup, before recovery or
-build. D529 preserves the original receipt's stale `running` status despite exit
-130; independent evidence verifies its interrupted failure and actual container/
-idle-assertion absence. No runtime result follows from that attempt.
+The Linux admitted-glob scope ended failed and must not be revived. All twenty
+recovery build commands complete, but D532 records a false assumption that Ninja's
+zero recorded time means the glob-stamp file is absent. The actual file is a
+regular 77-byte file. Independent review verifies all 66,537 entries in the
+416,843,112-byte archive, original compiler settings, prior source/prefix evidence,
+the separate complete cache recovery set, container absence and idle release.
+Full build repetition, installation and library loading do not execute in that
+scope. The previous forwarding-completion history failure D527 remains preserved.
+D528/D529 are resolved for in-controller admission and failure/interruption status;
+their original interrupted scope and contradictory receipt remain unchanged.
 
-Fresh `.local/linux-minimum-webkit-admitted-glob-arm64-20261030/` is unlaunched.
-Admission is now inside the controller before any Docker operation and requires
-the exact final input manifest, twelve-GiB floor, prior measured growth, four-hundred-
-MiB installation reserve and eighty-MiB Windows artifact reserve above the unchanged
-eight-GiB execution floor. Eight refusal and three interruption-status controls pass.
-Twenty ownership/recovery, twenty-five completion, thirteen cache-set, ten
-configuration and six cache-plan controls pass. D530 retains the missing cache-text
-input preparation failure and its corrected verification. Final review binds all 48 inputs. Direct admission observation still refuses
-the measured-growth reserve before any controller or container starts.
+Fresh `.local/linux-minimum-webkit-glob-stamp-arm64-20261030/` has passed its
+complete workload and independent final review. All twenty recovery build commands,
+full original build repetition, installation and thirty-eight actual library loads
+pass. WebKitGTK and JavaScriptCoreGTK report 2.54.2 on AArch64 with glibc 2.34.
+The only residual command is the exact original forwarding-header generator;
+zero compiler/linker commands remain. All 85 forwarding headers, original compiler
+settings and source/product bytes remain unchanged. Normal CMake glob verification
+is bound to its exact rule, edge and history identity. D523/D527/D532 are resolved
+for these verifier corrections; all original failed scopes remain failed.
 
-The fresh archive design retains all ten immutable read-only compiler headers in
-the already independently verified forwarding-completion archive, binds their
-exact entries and verifies the complete set before admission and cleanup. It
-avoids another duplicate cache copy; no original archive or cache is removed.
-Minimum-GUI helpers now name the fresh admitted-glob scope and retain their
-successful-receipt and independent-review requirements before preparation.
+Independent review verifies all 70,772 entries in the 498,307,474-byte archive,
+45,952 unchanged prior source/prefix/evidence entries and 1,026 unchanged prior
+prefix files. Its SHA-256 is
+`45f4dd625d5b8ca05bc0e89e19982c179550c19d77e34ad00c1424ab365da56a`.
+The complete cache recovery set, container absence and idle-assertion release pass.
+All 63 private inputs and the twelve/eight-GiB floors, six-GiB memory, serial build
+and original deadlines remain unchanged. The actual workload takes 94.419 seconds
+and records a minimum 9,254,551,552 free bytes. Eight linker warnings remain retained;
+D522/D524 are not dismissed by library loading.
 
-Transparent compression of three inactive guest disks and seven more reports
-recovers 416,722,944 allocated bytes with independent byte/mode/timestamp readback.
-Original guest format checks pass. The prior eleven-report compression remains
-verified separately. A fresh Docker free-block reclamation passes with unchanged
-images, volumes and running containers but recovers no useful capacity. No extra
-image, volume, archive or compiler cache is removed. The fresh measured-growth
-admission still needs roughly 200 MB more headroom. A directory on another disk
-has been requested for retaining verified private archives; no relocation is
-approved or performed yet. Continue independent Windows work meanwhile.
+Minimum-GUI preparation now consumes this successful receipt and independent review.
+All thirty payloads are ready, totaling 460,520,610 bytes. The prefix contains 5,374
+entries and 388,070,368 logical bytes; the retained toolchain has 76 verified entries.
+Both exact Debian packages and all 676 Linux implementation inputs remain bound.
+The GUI controller is unlaunched: first review dependency and storage requirements,
+then execute both original debug/release lifecycle scenarios with the exact mapped
+minimum-runtime libraries, complete collection and owned cleanup. Minimum GUI and
+x64 guest evidence remain required. No product acceptance follows from library loads.
 
-Next unused defect ID: D531. Phase 03.3 and all later dependencies remain pending.
+All ten immutable compiler headers remain in the complete, independently verified
+forwarding-completion archive and the unchanged read-only cache. Fresh archives
+bind that existing base instead of duplicating cache bytes; all source/build rows
+and new evidence remain collected. No retained archive is removed.
+
+Additional capacity recovery preserves every retained artifact byte, mode and
+timestamp: 6,666 inactive Git-metadata files save 79,810,560 bytes; 18,837 inactive
+validation text files save 217,747,456 bytes; later review-report compression saves
+165,498,880 bytes. Removing duplicate loose Git objects already present in a
+verified pack saves 69,693,440 bytes while preserving all 5,425 objects, refs,
+reflogs and the index. Only reproducible Cargo output and task-archive caches are
+cleared; task metadata/manifests/run logs and all validation scopes remain intact.
+No further Docker image or volume is removed. The earlier external-disk question
+is no longer needed for the current admitted run; no relocation was performed.
+
+Next unused defect ID: D533. Phase 03.3, minimum GUI, x64 guest evidence and all
+later dependencies remain pending. Do not restart deferred observations.
 
 ## Completed compilation, failed final review and fresh Windows host (2026-10-30)
 

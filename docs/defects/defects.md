@@ -1,73 +1,5 @@
 # Open defects
 
-## D529: an interrupted validation receipt retains its running status
-
-Found 2026-10-30 while stopping the unadmitted Linux glob-completion scope
-recorded in D528. `KeyboardInterrupt` bypasses the controller's `Exception`
-handler. Its `finally` block verifies collection, removes its owned container
-and releases its idle assertion, but the original receipt still says `running`.
-The process actually exits 130. Preserve that contradictory original receipt.
-
-Independent review records an interrupted failure, one verified archive entry,
-no recovery or build execution, and actual container/idle-assertion absence.
-A future controller must record interruption as failed before cleanup while
-preserving the original exception and exit. No ended scope may be revived.
-
-## D528: a shell continues after the stricter capacity admission fails
-
-Found 2026-10-30 while launching
-`.local/linux-minimum-webkit-glob-completion-arm64-20261030/`. The measured-growth
-check refuses an estimated 8,395,382,784 bytes remaining, below the unchanged
-eight-GiB execution floor. The shell nevertheless starts the following controller
-because the separate commands are not chained to successful admission. The
-controller only repeats its twelve-GiB initial floor and creates a test container.
-
-The exact controller is interrupted during dependency setup, before recovery,
-compilation or installation. Its archive and owned cleanup independently verify.
-The original failure and interruption are retained. Require the reviewed input
-manifest and measured-growth admission inside the controller before creating any
-resource; use a checked invocation rather than an unchecked subsequent shell line.
-The stricter capacity estimate, floor and all remaining acceptance checks remain
-requirements for a fresh scope. D529 records its separate stale status defect.
-
-## D527: the completion history guard rejects normal CMake glob verification
-
-Found 2026-10-30 in
-`.local/linux-minimum-webkit-forwarding-completion-arm64-20261030/`. All twenty
-recovery build steps complete. The full repeated build runs only normal glob
-verification and the original forwarding-header generator, and its complete
-source/prefix/product inventory remains unchanged. The final history guard
-nonetheless rejects the updated `cmake.verify_globs` record because its allowlist
-contains only forwarding-header records. Installation and runtime checks do not run.
-
-Independent review verifies all 66,550 archived entries, all ten immutable cached
-headers, original configuration/compiler commands, prior source/prefix evidence,
-and actual container/idle-assertion absence. The fresh correction binds the exact
-glob rule, edge, output path, missing-stamp state and unchanged command hash, while
-retaining all other history and byte comparisons. Twenty-five refusal controls
-pass, including the original failure. Actual corrected completion remains pending;
-the next scope's separate D528 admission failure supplies no build result.
-
-## D526: five-variant Windows sequence exhausts its task-admission reserve
-
-Found 2026-10-30 in `.local/windows-build-map-collection-20261029/`. The twenty
-location methods and four package variants pass and collect successfully. Before
-ordinary release starts, the existing guard refuses its 900-second task plus
-420-second cleanup reserve within the unchanged seventy-five-minute workload.
-The sequence exits one and interrupts its owned controller for guarded cleanup.
-No sixth attempt or typed completion is published. Preserve the failed workflow.
-
-Independent review verifies all 2,880 files in the four artifacts, all 671 source
-inputs, complete absence of all five cloud resource kinds and the released idle
-assertion. A fresh remaining-variant scope is prepared in
-`.local/windows-release-completion-20261030/`. It binds 222 prior evidence files,
-retains the four exact artifacts, repeats the complete twenty-method location
-suite and requires ordinary release, native absence, typed completion and fresh
-cloud absence. Fourteen refusal controls reject incomplete or changed evidence,
-source mismatches and relabeling of the failed scope. The original deadline and
-reserve remain unchanged. Actual continuation and all five required variants
-remain pending; no previous scope is revived.
-
 ## D524: WebKit link reports two ICU major versions
 
 Candidate observed on 2026-10-30 in the retained nine-header minimum-runtime
@@ -80,24 +12,6 @@ Preserve the original warning and dependency identities. Installation, complete
 library loading and the actual minimum-runtime GUI scenario have not executed
 in this scope. Do not suppress the warning, replace a dependency, or infer a
 passing runtime from successful linking.
-
-## D523: completed WebKit build fails a zero-command dry-run assumption
-
-Found 2026-10-30 in
-`.local/linux-minimum-webkit-nine-header-resume-arm64-20261029/`. All 462 actual
-build steps complete, including the WebKit library, helper processes, WebDriver
-and MiniBrowser. The next `final-cache-review` fails because its dry-run check
-requires zero commands. Ninja lists exactly one forwarding-header generation
-command. No compiler or linker command remains in that observation.
-
-The workflow remains failed. Installation and runtime loading have not run.
-Independent review verifies all 66,519 archive entries, unchanged source and
-compiler settings, the actual build graph and successful output history. Owned
-container absence and idle-assertion release pass. The exact archived generator
-preserves all 85 headers across two local repetitions, including timestamps;
-changed and missing header controls restore the expected bytes. Its original
-rule creates no output stamp. Preserve the original failed verifier and require
-complete build, installation and runtime evidence in a fresh bounded scope.
 
 ## D522: WebKit build emits checked-pointer uninitialized-value warnings
 
