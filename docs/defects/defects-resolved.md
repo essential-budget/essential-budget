@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D535: independent cleanup review expects unrelated cloud resources to be absent
+
+Found 2026-10-30 while independently reviewing D534. The first review requires
+all raw complete-query lists to be empty. The instance and disk lists are empty,
+but the shared account also contains unrelated firewall, subnet and network rows.
+The original exact-token guards already establish absence of every owned resource.
+The review fails; its original script and log remain preserved. No resource is
+created, deleted or otherwise changed by this review.
+
+Resolved by replaying the existing complete-query semantic guard against each
+retained raw response and the exact workload token, then verifying its scoped
+empty result. All five guards pass, as do four-file diagnostic readback, unchanged
+174/671 inputs and actual idle-assertion absence. This establishes failed-workflow
+cleanup only; it does not supply missing native-suite or packaged-runtime evidence.
+
 ## D532: the verifier mistakes a zero Ninja record time for an absent glob stamp
 
 Found 2026-10-30 in
@@ -757,6 +772,24 @@ ID, formatting and diff review succeeds for both worktrees, with all 671/676
 implementation inputs unchanged. The next commits verify exact document hashes
 against that successful receipt and execute checked mutations only afterward.
 The earlier commit and original failed check are preserved without history edits.
+
+The same sequencing defect recurs on 2026-10-30 before documentation commit
+`fe2364b`: an overly broad check flags an official dependency release link and
+historical prose, then a later successful command masks its exit. The local commit
+uses the required neutral identity and remains preserved. Complete privacy,
+permanent-ID, formatting, diff and both source-map verification must pass again;
+subsequent documentation commits must require an exact successful document-hash
+receipt in the committing process. No identity or prohibited attribution finding
+is established by this false-positive check. A subsequent complete-ID check also
+mistakes three historical em-dash headings for missing IDs; their original entries
+are intact. The corrected parser accepts both established heading forms while
+requiring every permanent ID exactly once. The failed check remains preserved.
+
+The complete documentation gate is repeated with both heading forms and an exact
+535-ID inventory. Its committing process requires unchanged document hashes from
+that successful receipt before staging, permits only those documents in the index,
+and supplies neutral author/committer identities explicitly. All 671 Windows and
+676 Linux implementation inputs remain bound to their original validation maps.
 
 ## D473: dependency version query uses incorrect upstream package names
 

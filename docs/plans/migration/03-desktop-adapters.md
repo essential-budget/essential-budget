@@ -84,14 +84,16 @@ The 2026-10-30 continuation completes the internal Windows five-variant build
 contract: twenty location methods, all five exact source-matched artifacts, native
 absence, typed completion and independent cloud/idle cleanup pass. The original
 four-variant scope remains failed; D520/D526 are resolved for collection and build
-completion. A fresh runtime scope passes all 205 predecessor queries and must still
-execute thirteen supervisor methods and six packaged cases. Linux's fresh glob-stamp
-scope passes complete build repetition, installation and thirty-eight library loads
-on glibc 2.34. Independent review verifies all 70,772 archive entries, original
-compiler settings, unchanged source/products and owned cleanup. D523/D527/D532
-resolve for verifier corrections while all earlier failed scopes remain preserved.
-Minimum-GUI payloads are ready; both GUI modes and x64 evidence remain required.
-D522/D524 retain dependency warnings.
+completion. The runtime scope passes all 205 predecessor queries but expires at its original
+preparation deadline before supervisor completion or any packaged case (D534).
+Four diagnostic files, unchanged 174/671 inputs and complete cloud/idle cleanup
+verify; native completion and account cleanup remain unverified. Linux's fresh
+glob-stamp scope passes complete build repetition, installation and thirty-eight
+library loads on glibc 2.34; all 70,772 archive entries and cleanup independently
+verify. D523/D527/D532 resolve for verifier corrections. The subsequent minimum-GUI
+run stops at its execution storage floor during Cargo fetching (D533), before either
+mode runs; its complete archives and cleanup verify. Both GUI modes and x64 evidence
+remain required. All earlier failures and D522/D524 dependency warnings are retained.
 No phase or product acceptance status advances. See the [current checkpoint](checkpoint.md).
 
 The controlled Windows retry correction passes all three original release

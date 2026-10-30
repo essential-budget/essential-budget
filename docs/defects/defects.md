@@ -1,5 +1,48 @@
 # Open defects
 
+## D534: runtime preparation expires without a native-suite completion or partial trace
+
+Found 2026-10-30 in `.local/windows-predecessor-runtime-20261029/`. The original
+thirty-eight-minute preparation guard expires before the runtime-ready marker.
+Ninety-nine native policies and rehydration of 2,160 package files pass, but the
+thirteen-method supervisor completion marker is absent. The six packaged cases
+never start. The exact slow or stalled operation is not established.
+
+The primary collector retains four verified files totaling 1,072 bytes, including
+successful administrative publication controls. It has no native-suite completion,
+per-method progress or account/profile cleanup proof. Source review finds that the
+ordinary worker buffers test output until completion; the parent copies workspace
+logs only after its wait succeeds. The failed workflow's native cleanup and complete
+archive remain unverified, despite independently verified absence of all five cloud
+resource kinds and release of the idle assertion. All 174 private and 671 source
+inputs remain unchanged. Do not revive the ended scope or extend its bounds.
+
+Before another runtime scope, preserve bounded ordinary-worker progress and failure
+logs while the worker runs, and collect them before deleting its workspace. Verify
+ownership, concurrent reads, interruption, missing receipts and unchanged test
+selection. Retain all thirteen methods, all six packaged cases, exact artifact
+bindings and original time limits. Diagnose the actual failed operation before
+claiming a product correction or rerunning the complete gate.
+
+## D533: minimum-GUI dependency fetching reaches the execution storage floor
+
+Found 2026-10-30 in `.local/linux-minimum-gui-preparation-20261029/`. Admission
+passes at 12,900,601,856 free bytes. System dependencies, verified toolchain/prefix/
+source recovery and the locked package install complete. During locked Cargo
+fetching, free space reaches 8,500,936,704 bytes, below the original eight-GiB
+execution floor, and the controller stops its owned container. Neither runtime
+prerequisites nor either GUI lifecycle executes. No minimum-GUI pass is claimed.
+
+Independent review verifies all 52,121 entries in the 299,060,476-byte work archive
+and the separate one-entry temporary archive, all 676 source and 36 private inputs,
+actual container absence and idle-assertion release. The original failed scope is
+complete and must not be revived. Preserve both archives and all earlier evidence.
+A fresh scope needs measured headroom for dependency fetching, both original GUI
+scenarios and final collection; do not lower the twelve/eight-GiB floors. Review
+which installation/fetch steps the retained-package scenario actually needs before
+admission, while retaining every native and packaged assertion. External artifact
+storage remains a possible capacity remedy, pending a developer-supplied location.
+
 ## D524: WebKit link reports two ICU major versions
 
 Candidate observed on 2026-10-30 in the retained nine-header minimum-runtime

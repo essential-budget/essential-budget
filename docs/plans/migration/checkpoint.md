@@ -4,14 +4,16 @@ Updated 2026-10-30 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
-## Windows build and Linux dependency gates complete; runtime validation continues (2026-10-30)
+## Verified builds retained; runtime failures closed with precise next steps (2026-10-30)
 
-The latest documentation commit before this update is `c7ca867`. Its author and
-committer identities are explicitly neutral. D091 now also records the recent
-non-neutral documentation commits `11220ac` and `b9c0e19`; preserve history and
-include them in the existing publication privacy review. Every subsequent commit
-must explicitly use the neutral author and committer, rather than the configured
-local identity. No history is rewritten, pushed or published.
+The latest documentation commit before this update is `fe2364b`, with explicit
+neutral author and committer identities. No validation scope remains active.
+D091 retains the earlier non-neutral documentation commits `11220ac` and `b9c0e19`
+for the existing publication privacy review; no history is rewritten or published.
+D482 records recurrence of a documentation check/commit sequencing defect before
+`fe2364b`. Future commits must verify their exact document hashes against a successful
+privacy, permanent-ID, formatting, diff and source-map receipt in the committing
+process, using explicit neutral author and committer overrides.
 
 The Windows five-variant build gate is complete for internal validation. Fresh
 `.local/windows-release-completion-20261030/` passes all 200 predecessor queries,
@@ -21,81 +23,95 @@ idle assertion is released and all 103 private inputs plus 671 implementation
 inputs remain unchanged. Ordinary release has 720 verified files and takes
 940.454 seconds. The combined result retains the four exact earlier artifacts
 without relabeling `.local/windows-build-map-collection-20261029/`, which remains
-failed. D520/D526 are resolved for collection and completed build evidence.
-The independent result is `independent-completion-review.json` in the fresh scope.
+failed. D520/D526 resolve for collection and completed build evidence.
 
-`.local/windows-predecessor-runtime-20261029/` is now active, using that complete
-five-variant review and the original three instrumented artifact identities. Its
-174 private inputs bind twenty payloads, thirteen native supervisor methods and
-all six original packaged cases. All twenty-one preparation groups, seventeen
-source-map transfer controls, bounded collection and seven applicable failure-
-collection methods pass. Three retired timing-instrumentation methods remain
-explicitly inapplicable; no native method or packaged case is removed. D531
-preserves the stale build-path control failure and corrected scope-role review.
-All 205 complete queries establish absence of forty-one predecessors; automatic
-host termination independently verifies. Follow the existing controller through
-native preparation, ordinary-account runtime, terminal and final collection,
-account/profile cleanup, typed completion and cloud absence. No runtime pass is
-claimed yet. Keep all 671 implementation inputs and 174 private inputs unchanged.
-The workload remains seventy-five minutes with its original observation reserves.
+The subsequent `.local/windows-predecessor-runtime-20261029/` has ended failed
+and must not be revived. All 205 queries establish absence of forty-one predecessors,
+and automatic termination independently verifies. Ninety-nine native policies and
+2,160 rehydrated package files pass. The original thirty-eight-minute preparation
+guard expires before the thirteen-method supervisor completion/runtime-ready marker;
+none of the six packaged cases starts (D534). The actual slow or stalled operation
+is unestablished. Four retained diagnostic files totaling 1,072 bytes verify, including
+successful administrative publication controls. Native-suite completion, account/
+profile cleanup and the complete workflow archive are unverified. All five cloud
+resource kinds are independently absent; the idle assertion is released and all
+174 private plus 671 implementation inputs remain unchanged. D535 preserves the
+initial review's incorrect global-empty-list assumption and its corrected scoped
+semantic review. See `independent-failure-review.json` in the runtime scope.
 
-The Linux admitted-glob scope ended failed and must not be revived. All twenty
-recovery build commands complete, but D532 records a false assumption that Ninja's
-zero recorded time means the glob-stamp file is absent. The actual file is a
-regular 77-byte file. Independent review verifies all 66,537 entries in the
-416,843,112-byte archive, original compiler settings, prior source/prefix evidence,
-the separate complete cache recovery set, container absence and idle release.
-Full build repetition, installation and library loading do not execute in that
-scope. The previous forwarding-completion history failure D527 remains preserved.
-D528/D529 are resolved for in-controller admission and failure/interruption status;
-their original interrupted scope and contradictory receipt remain unchanged.
+Before another Windows runtime admission, correct the private diagnostic workflow:
+the ordinary worker currently buffers test output until completion, and its parent
+copies workspace logs only after a successful wait. Add bounded progress and
+failure collection during execution, with ownership and concurrent-read controls,
+while retaining all thirteen methods, all six packaged cases, artifact identities
+and original time limits. Diagnose the actual operation before claiming a production
+correction. A fresh scope must include this ended runtime among its predecessors.
+The root source freeze has ended, but the implementation drafts remain uncommitted
+until their required verification is complete.
 
-Fresh `.local/linux-minimum-webkit-glob-stamp-arm64-20261030/` has passed its
-complete workload and independent final review. All twenty recovery build commands,
-full original build repetition, installation and thirty-eight actual library loads
-pass. WebKitGTK and JavaScriptCoreGTK report 2.54.2 on AArch64 with glibc 2.34.
-The only residual command is the exact original forwarding-header generator;
-zero compiler/linker commands remain. All 85 forwarding headers, original compiler
-settings and source/product bytes remain unchanged. Normal CMake glob verification
-is bound to its exact rule, edge and history identity. D523/D527/D532 are resolved
-for these verifier corrections; all original failed scopes remain failed.
+Linux `.local/linux-minimum-webkit-glob-stamp-arm64-20261030/` passes its complete
+workload and independent review. All twenty recovery build commands, the full
+original repetition, installation and thirty-eight actual library loads pass.
+WebKitGTK and JavaScriptCoreGTK report 2.54.2 on AArch64 with glibc 2.34. Only the
+exact original forwarding-header generator remains; zero compiler/linker commands
+remain. All 85 forwarding headers, original compiler settings and source/product
+bytes remain unchanged. D523/D527/D532 resolve for these verifier corrections;
+every original failed scope remains failed and preserved.
 
 Independent review verifies all 70,772 entries in the 498,307,474-byte archive,
-45,952 unchanged prior source/prefix/evidence entries and 1,026 unchanged prior
-prefix files. Its SHA-256 is
+45,952 prior source/prefix/evidence entries and 1,026 prior prefix files unchanged.
+Its SHA-256 is
 `45f4dd625d5b8ca05bc0e89e19982c179550c19d77e34ad00c1424ab365da56a`.
-The complete cache recovery set, container absence and idle-assertion release pass.
-All 63 private inputs and the twelve/eight-GiB floors, six-GiB memory, serial build
-and original deadlines remain unchanged. The actual workload takes 94.419 seconds
-and records a minimum 9,254,551,552 free bytes. Eight linker warnings remain retained;
-D522/D524 are not dismissed by library loading.
+The complete cache recovery set, container absence and idle release pass. All ten
+immutable headers remain bound to the independently verified forwarding-completion
+archive and unchanged read-only cache; no retained archive is removed. The original
+bounds remain unchanged. Eight linker warnings remain preserved; D522/D524 are not
+dismissed by successful library loading.
 
-Minimum-GUI preparation now consumes this successful receipt and independent review.
-All thirty payloads are ready, totaling 460,520,610 bytes. The prefix contains 5,374
-entries and 388,070,368 logical bytes; the retained toolchain has 76 verified entries.
-Both exact Debian packages and all 676 Linux implementation inputs remain bound.
-The GUI controller is unlaunched: first review dependency and storage requirements,
-then execute both original debug/release lifecycle scenarios with the exact mapped
-minimum-runtime libraries, complete collection and owned cleanup. Minimum GUI and
-x64 guest evidence remain required. No product acceptance follows from library loads.
+The minimum-GUI scope `.local/linux-minimum-gui-preparation-20261029/` is now an
+ended failed run, not an unlaunched draft. Its thirty exact payloads include both
+original Debian packages, the verified 5,374-entry prefix and 76-entry toolchain.
+The reviewed installer removes 35 WebKit source-build prerequisites while retaining
+runtime libraries, native credential/probe requirements and all original scenarios.
+No retained application or WebKit binary is rebuilt. Admission passes at
+12,900,601,856 free bytes, but locked Cargo fetching reaches 8,500,936,704 bytes and
+the unchanged eight-GiB execution guard stops the container (D533). Neither GUI mode
+runs. Independent review verifies all 52,121 entries in the 299,060,476-byte work
+archive, the one-entry temporary archive, all 36 private/676 source inputs, container
+absence and idle release. Its work-archive SHA-256 is
+`42527fe19b3d0fc95c133ee01616a263ba8023b64d825febc94bc240397decf9`.
+Do not relaunch this ended scope. Its `review-completion.py` is only an unexecuted
+success-review draft; `independent-failure-review.json` records the actual result.
 
-All ten immutable compiler headers remain in the complete, independently verified
-forwarding-completion archive and the unchanged read-only cache. Fresh archives
-bind that existing base instead of duplicating cache bytes; all source/build rows
-and new evidence remain collected. No retained archive is removed.
+Lossless compression of 14,042 installed dependency files and 3,053 inactive
+source/evidence files saves 171,008,000 and 83,869,696 bytes, with independent byte,
+mode and timestamp readback. Earlier recovery preserves every artifact, all 5,425
+Git objects, refs, reflogs and the index. Only reproducible Cargo/task archive caches
+were cleared; task metadata/manifests/run logs remain. The two explicitly approved
+Docker image removals are complete and their verified backups remain. No further
+image or volume is removed. No external archive relocation was performed.
 
-Additional capacity recovery preserves every retained artifact byte, mode and
-timestamp: 6,666 inactive Git-metadata files save 79,810,560 bytes; 18,837 inactive
-validation text files save 217,747,456 bytes; later review-report compression saves
-165,498,880 bytes. Removing duplicate loose Git objects already present in a
-verified pack saves 69,693,440 bytes while preserving all 5,425 objects, refs,
-reflogs and the index. Only reproducible Cargo output and task-archive caches are
-cleared; task metadata/manifests/run logs and all validation scopes remain intact.
-No further Docker image or volume is removed. The earlier external-disk question
-is no longer needed for the current admitted run; no relocation was performed.
+Next steps, in dependency order:
 
-Next unused defect ID: D533. Phase 03.3, minimum GUI, x64 guest evidence and all
-later dependencies remain pending. Do not restart deferred observations.
+1. Obtain adequate local capacity or a developer-supplied external artifact directory.
+   Review the actual installation/fetch dependencies for the retained-package GUI
+   scenario, then prepare a fresh scope with measured recovery/build/collection
+   headroom. Preserve twelve/eight-GiB floors, original scenarios and all failed archives.
+2. Preserve bounded Windows native progress before repeating the runtime gate, keeping
+   thirteen supervisor methods and all six original packaged cases. Do not infer a
+   native or product cause from the missing readiness marker alone.
+3. Complete both minimum-GUI modes and their mapped-library/cleanup reviews, then the
+   separately prepared x64 guest continuation. The x64 scope retains its original
+   twelve/eight-GiB floors and full-system-emulation requirement; it is unlaunched.
+
+Final handoff checks pass: `bun run check:source` covers 550 classified sources,
+workspace boundaries, localization, 791 hygiene files and 1,268 locked license
+entries. Formatting, diff, documentation privacy and the complete 535-ID inventory
+pass; all 671 Windows and 676 Linux implementation inputs remain unchanged. These
+checks do not replace the missing packaged-runtime, minimum-GUI or x64 evidence.
+
+Next unused defect ID: D536. Phase 03.3, D216, x64 evidence and all later dependencies
+remain pending. Do not restart deferred observations or mark planned checks passed.
 
 ## Completed compilation, failed final review and fresh Windows host (2026-10-30)
 
