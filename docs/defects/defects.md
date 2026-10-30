@@ -1,5 +1,45 @@
 # Open defects
 
+## D520: build collection incorrectly requires an ordinary runtime matrix
+
+Found 2026-10-29 in `.local/windows-predecessor-login-ready-20261029/`. The complete
+twenty-method location task exits zero, then collection asserts that
+`ordinary-packaged-matrix.json` exists. This build-only scope has no such matrix.
+No package build begins. The workflow remains failed with its original attempt
+receipt, exception and source bindings preserved.
+
+The primary failure collector retains fifteen verified diagnostic files, including
+the successful native receipt and location cleanup. Independent complete queries
+verify all five cloud resource kinds absent, all 671 implementation inputs unchanged
+and the temporary idle assertion released. The passing native task does not convert
+this failed workflow into a complete build result.
+
+Fresh `.local/windows-build-map-collection-20261029/` binds build collection to the
+exact source map already transferred before execution. It retains remote source,
+target, operation-receipt, size and deadline checks. Eight focused controls reproduce
+the original failure, accept valid build collection without a runtime matrix and
+refuse changed, missing, redirected or malformed maps. All nine prior preparation
+groups also pass. Actual corrected collection, all five package variants and final
+cleanup remain required.
+
+## D519: runtime draft selects the six-method server entry for a thirteen-method gate
+
+Found by source review on 2026-10-29 while preparing
+`.local/windows-predecessor-runtime-20261029/`. The initial private workload
+selects `scripts/check-windows-server.py` but requires thirteen methods in its
+receipt. That entry contains six methods; the new predecessor-record case belongs
+to the thirteen-method `scripts/check-windows-supervisor.py` suite. The draft
+would fail its count check without executing the intended regression. No runtime
+host has started, and the original workload is preserved locally.
+
+The corrected draft selects the supervisor suite with its required feature set
+through the previously verified authenticated ordinary-account wrapper. It collects
+the full receipt and requires thirteen successful methods, native cleanup
+and the exact predecessor-byte, single-consumption and committed-identity proof.
+Static review verifies the complete method inventory. Actual execution and the
+complete six-case packaged workflow remain pending; do not infer their success
+from preparation controls.
+
 ## D515: an independent container observation times out during collection
 
 Found 2026-10-29 while the failed graph-review scope is archiving its stopped
@@ -35,25 +75,6 @@ all original bytes and existing recovery/configuration controls pass. The origin
 compiler, options, graph, capacity, memory and deadline bounds remain unchanged.
 Actual completion, successful new-header records, unchanged reused headers and
 minimum GUI execution remain required.
-
-## D509: cached-account access review trusts an exit-zero partial listing
-
-Found 2026-10-29 during fresh Windows package preparation. The configured account
-reports reauthentication required. An alternative cached account has a working
-token, but the preliminary access check treats an exit-zero instance listing as
-project access without checking its diagnostic stream. The mandatory complete-list
-guard then rejects the permission warning accompanying the empty result. Neither
-preflight creates a controller or cloud host. Both source maps and released idle
-assertions independently verify; the original mistaken assessment remains retained.
-
-Evidence is in `.local/windows-predecessor-packages-20261029/` and
-`.local/windows-predecessor-build-20261029/`. The supplemental assessment correctly
-records that no cached account supplies both usable authentication and required
-complete listing permission. A fresh login for the authorized migration account
-is requested while independent Linux work continues. Future account qualification
-must use the same complete-list guard, including exit status, diagnostics and
-pagination, before claiming project access. Do not reuse either failed scope or
-skip the thirty-eight-predecessor, 190-query requirement.
 
 ## D506: recovered CMake generator state requires regeneration and exact review
 

@@ -1,8 +1,89 @@
 # Migration session checkpoint
 
-Updated 2026-10-29 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-30 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
+
+## Approved capacity recovery and corrected build collection (2026-10-30)
+
+The developer explicitly approved the two additional image removals. Both exact
+images were removed without force or parent pruning after complete archive and
+actual Docker-load verification. Independent inventory comparison preserves every
+other image, container and volume, including the running cache. The backups remain
+in `.local/docker-additional-image-backups-20261029T232646Z/`. Free space increased
+from about 8.75 to 14.31 GiB; this approval covers only those two images.
+
+The Windows login-ready scope has ended failed and must not be revived. All
+ninety-nine native policy tests and the twenty-method location task pass, but
+D520 records a build collector that incorrectly requires an ordinary runtime
+matrix. No package variant starts. The primary failure collector retains fifteen
+files, including the complete native receipt and successful location cleanup.
+Independent review verifies those bytes, all 671 inputs, fresh complete absence
+of all five cloud resource kinds and release of the idle assertion. D521 preserves
+and resolves the first supplemental review's incorrect receipt-schema assumption.
+
+Fresh `.local/windows-build-map-collection-20261029/` uses the already transferred,
+exact source map for build collection. All nine existing preparation control groups
+and eight new collection controls pass, including the original failure and a valid
+build without a runtime matrix. Actual collection remains pending. Before launch,
+refresh its documentation base and exact private-input review, then perform 195
+complete absence queries for thirty-nine predecessors. Five new package variants
+remain required. The runtime draft now depends on this corrected build scope;
+after it closes, runtime admission requires forty predecessors and 200 queries.
+
+The nine-header Linux continuation is now active in
+`.local/linux-minimum-webkit-nine-header-resume-arm64-20261029/`. All twenty-four
+preparation inputs, nine completed headers and the original recovery archive
+verify unchanged. Admission records the measured 3,472,904,192-byte prior setup/
+recovery growth plus an estimated 2.5-GiB remaining-build reserve, with about
+600 MB additional margin above the eight-GiB execution floor. The twelve-GiB
+admission, six-GiB memory, single-job and original deadline bounds remain intact.
+Collection retains its separate two-GiB floor. Follow the current controller through
+complete compilation, installation, runtime dependency checks, archive readback
+and owned cleanup; success is not yet claimed. Keep competing Windows artifact
+growth deferred until this scope closes. Minimum GUI and x64 guest evidence still
+follow their original dependencies. Next unused defect ID: D522.
+
+## Renewed access and fresh Windows package execution (2026-10-29)
+
+The configured migration account now passes the existing complete-list guard.
+Fresh read-only evidence is in `.local/migration-resume-preflight-20261029T232420Z/`.
+The prepared Windows scope verifies all prior private inputs, refreshes only its
+documentation base to `976e7a5`, and passes all nine preparation control groups.
+All 671 implementation inputs and both source maps remain unchanged. All 190
+complete queries establish absence of the thirty-eight preceding scopes.
+
+`.local/windows-predecessor-login-ready-20261029/` is now active under its
+original seventy-five-minute limit, independently verified cloud termination,
+owned cleanup and temporary idle assertion. Follow its existing controller and
+sequence through the twenty-method location suite, five package variants,
+artifact review, typed completion and independent cloud absence. Do not launch
+a competing Windows host or change frozen implementation inputs. The subsequent
+thirteen-method supervisor suite and complete six-case runtime matrix remain pending.
+No package result or phase completion is claimed from successful admission.
+
+Linux remains below the unchanged twelve-GiB admission floor. The nine-header
+continuation has not started. Both additional proposed Docker images now have
+complete verified archives in
+`.local/docker-additional-image-backups-20261029T232646Z/`: every OCI blob,
+uncompressed layer and configuration verifies, and actual Docker loading restores
+the exact identities and configurations. The two archives total 1,454,630,350
+bytes. Fresh review finds neither container references nor retained runnable
+descendants. Removal approval is pending; no image or volume has been removed.
+D518 preserves the initial archive-verifier parsing failure and its correction.
+D509 is resolved for renewed complete-list access, with both earlier failed
+authentication scopes preserved.
+
+Fresh `.local/windows-predecessor-runtime-20261029/` prepares the original six
+packaged cases with the latest verified collection and deferred-cleanup workflow.
+D519 preserves its initial wrong native-entry selection; the correction selects
+the actual thirteen-method supervisor suite and requires its predecessor proof
+in the final archive and semantic review. Twenty draft control scripts pass.
+The payload-refusal script stops at the unchanged ten-GiB storage guard, before
+its controls execute; its failed log remains preserved. Final package/source
+binding, remaining controls, fresh capacity admission and execution are pending.
+After the build scope closes, runtime admission requires thirty-nine predecessors
+absent through 195 complete queries. Next unused defect ID: D520.
 
 ## Next-session handoff and execution focus (2026-10-29)
 

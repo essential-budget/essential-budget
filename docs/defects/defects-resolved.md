@@ -1,5 +1,62 @@
 # Resolved defects
 
+## D521: supplemental review assumes a nonexistent location-receipt status field
+
+Found 2026-10-29 during independent review of the failed Windows build workflow.
+The first review requires a `status` field that the established location receipt
+does not emit. It raises `KeyError` before writing a review or performing fresh
+cloud observations. Its failure receipt remains in
+`.local/windows-predecessor-login-ready-20261029/independent-review-first-failure.json`.
+
+Resolved by reviewing the existing exact test-count and cleanup schema. The
+corrected review verifies twenty expected and executed methods with zero failures,
+errors, skips, expected failures or unexpected successes, all location cleanup,
+fifteen collected files and unchanged source. Five fresh complete cloud queries
+and the released idle assertion also verify. The underlying D520 workflow remains
+failed; no package result is inferred.
+
+## D518: archive verification treats runtime configuration as an OCI descriptor
+
+Found 2026-10-29 while verifying the two proposed image backups in
+`.local/docker-additional-image-backups-20261029T232646Z/`. The first visitor
+follows a configuration object's runtime `config` field as though it were an
+image descriptor and raises `KeyError` for a missing digest. Its original script
+and failure receipt remain preserved. Neither image is removed.
+
+Resolved by traversing only explicit OCI/Docker manifest and index media types.
+Every archived blob, descriptor size, image identity, uncompressed layer and
+configuration independently verifies. Both archives also pass actual Docker
+loading with the original identities, configurations and layers unchanged.
+Both images were subsequently removed under explicit developer approval. The
+verified archives remain, and every other image, container and volume is unchanged.
+
+## D509: cached-account access review trusts an exit-zero partial listing
+
+Found 2026-10-29 during fresh Windows package preparation. The configured account
+reports reauthentication required. An alternative cached account has a working
+token, but the preliminary access check treats an exit-zero instance listing as
+project access without checking its diagnostic stream. The mandatory complete-list
+guard then rejects the permission warning accompanying the empty result. Neither
+preflight creates a controller or cloud host. Both source maps and released idle
+assertions independently verify; the original mistaken assessment remains retained.
+
+Evidence is in `.local/windows-predecessor-packages-20261029/` and
+`.local/windows-predecessor-build-20261029/`. The supplemental assessment correctly
+records that no cached account supplies both usable authentication and required
+complete listing permission. A fresh login for the authorized migration account
+is requested while independent Linux work continues. Future account qualification
+must use the same complete-list guard, including exit status, diagnostics and
+pagination, before claiming project access. Do not reuse either failed scope or
+skip the thirty-eight-predecessor, 190-query requirement.
+
+Resolved for renewed access on 2026-10-29. The configured migration account
+passes the existing complete-list guard, then all 190 complete predecessor
+queries pass before the fresh Windows controller starts. Neither failed scope
+is reused, and no cached alternative account overrides the configured selection.
+Evidence is in `.local/migration-resume-preflight-20261029T232420Z/` and
+`.local/windows-predecessor-login-ready-20261029/`. Original failures remain
+preserved; runtime acceptance does not follow from renewed authentication.
+
 ## D517: image ancestry review repeats uniform metadata assumptions
 
 Found 2026-10-29 during the read-only refresh of the two-image capacity proposal.

@@ -80,6 +80,16 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The 2026-10-29 resumption verifies renewed complete-list access, all 190 predecessor
+queries, ninety-nine native policy tests and twenty location methods. The build
+workflow fails during collection before any package variant starts (D520), with
+native cleanup, retained diagnostics and independent cloud absence verified.
+Its fresh correction passes nine preparation groups and eight collection controls;
+actual package collection remains pending. After explicitly approved image cleanup,
+Linux's nine-header continuation is active under its unchanged execution bounds.
+The thirteen-method supervisor suite, six-case runtime matrix, minimum GUI and
+x64 guest evidence remain required. See the [current checkpoint](checkpoint.md).
+
 The controlled Windows retry correction passes all three original release
 lifecycles, with two real starting-to-ready transitions observed in each case.
 Complete terminal/final archives, native/account cleanup, typed completion,

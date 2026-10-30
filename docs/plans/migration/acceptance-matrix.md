@@ -82,6 +82,15 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The 2026-10-29 resumption verifies renewed complete-list access, 190 predecessor
+queries, ninety-nine native policy tests and twenty location methods. D520 preserves
+the subsequent build-collection failure before any package starts; native cleanup,
+diagnostic bytes and independent cloud absence verify. The corrected workflow is
+prepared. Approved image cleanup admits Linux's nine-header continuation, whose
+actual completion remains pending. Package, supervisor, full runtime, minimum-GUI
+and x64 evidence retain their owners. No acceptance status changes from this partial
+evidence. See the [current checkpoint](checkpoint.md).
+
 The controlled Windows retry correction passes all three original release
 lifecycles, with two real starting-to-ready transitions observed in each case.
 Complete terminal/final archives, native/account cleanup, typed completion,
