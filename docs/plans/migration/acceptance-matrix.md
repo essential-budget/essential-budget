@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [04.4 SQL worker increment](evidence/04.4-sql-worker.md) adds R6/R9/G2 evidence
+for atomic claims, bounded retries, fencing, cancellation and execution-time
+resource authorization around a real reindex consumer. All 45 focused worker cases
+and 24 catalog/privilege cases pass, with all eight browser/SQL smoke cases.
+The complete SQL regression passes 750 cases with independent cleanup. Public job
+capability, hosted dispatcher,
+maintenance, external effects and deferred native execution remain required;
+no whole acceptance row becomes Passed from this increment.
+
 The [04.3 browser realtime increment](evidence/04.3-browser-realtime.md) adds local
 R3/R4/R7/R8 and G7 evidence for private identifier publication, authorized budget
 reconciliation, silent event loss and cooperative revocation. Eight real-SQL browser

@@ -1,5 +1,49 @@
 # Resolved defects
 
+## D573: the new worker routines were absent from the raw SQL type catalogs
+
+The fourth worker/catalog/privilege run passes all 40 worker cases and 22 other
+checks. The two exact catalog assertions reject the three newly implemented
+routines because catalog regeneration had not yet run. Preserve
+`.local/jobs-database-fourth.log`. Regenerate both catalogs from disposable actual
+schemas and replay the unchanged exact assertions; no catalog comparison is waived.
+
+Resolved 2026-10-31: Both catalogs were regenerated from real disposable local/hosted schemas. The unchanged exact catalog and complete privilege tests pass together with all worker cases: 69 tests across three files in .local/jobs-database-reviewed.log.
+
+## D572: the supersession test assumed enqueue order within one timestamp
+
+The third worker SQL run passes 39 cases but observes the newer queued generation
+being claimed before the superseded job is retired. Both jobs share a transaction
+next-run timestamp, and UUID tie ordering does not promise insertion order.
+Exercise both bounded claim calls and assert that only the current generation can
+run; retain exact priority ordering and supersession checks. Preserve
+`.local/jobs-database-third.log`. No worker ordering defect is established.
+
+Resolved 2026-10-31: The queued supersession case now executes both bounded claims, allowing either documented UUID tie order while requiring the superseded generation to become cancelled/conflict without document changes. Priority and future-work checks remain. All 45 worker cases pass.
+
+## D571: the local worker fixture assumed hosted identity-removal semantics
+
+The second SQL regression passes all 55 existing reindex cases and 20 hosted
+worker cases. Local setup fails its expected last-administrator error, so its
+20 cases do not execute. Local identity removal instead requires complete erase,
+regardless of another administrator. D570's initial common-cause diagnosis was
+therefore incomplete. Preserve `.local/jobs-database-second.log`. Assert the exact
+local refusal and unchanged identity, then exercise its worker; retain both hosted
+disablement cases and cross-mode membership/budget revocation checks.
+
+Resolved 2026-10-31: Both local cases assert EB_LOCAL_IDENTITY_REQUIRES_ERASE and then verify the unchanged identity can execute its job. Hosted cases retain real disablement and worker denial. Membership and budget-ownership revocation execute in both modes. All 45 worker cases pass without skipped cases.
+
+## D570: the worker revocation fixture tried to disable the sole administrator
+
+The first durable-worker SQL run passes 30 cases and fails four identity-disable
+cases because the fixture contains only the protected first administrator.
+The existing last-administrator invariant must remain enforced. Assert its exact
+refusal, add an independent synthetic administrator, and replay queued/running
+revocation without changing the production policy. Preserve
+`.local/jobs-database-first.log`; no passing revocation result is claimed yet.
+
+Resolved 2026-10-31: The corrected fixture first verifies the protected-identity refusal, then supplies an independent synthetic administrator. Both hosted queued/running disablement cases pass. The initial diagnosis was incomplete for local mode; D571 preserves that separate correction. The final 45 worker cases and 24 catalog/privilege cases all pass.
+
 ## D569: the expiry probe trusted configuration readback without checking token timing
 
 The second isolated hosted run passed private/public/anonymous/unrelated/personal/

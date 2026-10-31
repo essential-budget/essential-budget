@@ -1,6 +1,6 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: In progress for the website/PWA track, through the initial 04.3 browser consumer. Requires the
+Status: In progress for the website/PWA track, through the initial 04.4 SQL worker. Requires the
 implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
 By developer direction on 2026-10-31, unfinished native phase 03 verification is
 deferred until the PWA works completely and does not block this browser track.
@@ -63,6 +63,14 @@ Define collection revisions or an equivalent durable change/tombstone mechanism 
 Handle revocation events promptly in cooperative clients, invalidate state, and enforce server-side access on every read. Test an uncooperative subscriber through token expiry. Configure the hosted private-only setting and verify public/forged joins fail.
 
 ### 04.4 Durable claim and execution protocol
+
+The [SQL worker increment](evidence/04.4-sql-worker.md) implements atomic bounded
+claims, leases, fencing, attempt outcomes and execution-time authorization for the
+existing reindex consumer. All 45 worker cases and 24 catalog/privilege cases pass;
+the complete regression also passes all 750 SQL cases and eight browser/SQL smoke
+cases with independent cleanup. Public status/cancellation, hosted
+dispatch/cron, outbox maintenance, external-effect reconciliation and deferred
+native execution remain required. This does not complete the slice.
 
 Implement jobs with explicit states, requesting identity/resource, attempts, next-run time, priority, claim expiry, claim token, heartbeat where needed, and terminal errors. Claim atomically using row locks; fence every completion/progress write so an expired worker cannot overwrite a newer attempt.
 

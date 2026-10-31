@@ -16,6 +16,35 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Initial durable worker verified locally; continue status and dispatch (2026-10-31)
+
+Continue in the PWA checkout. Managed realtime proof is committed as `fab5d7d`;
+its document-only mirror is `a3072f4`, preserving all 671 desktop implementation
+files and the existing staged implementation diff.
+
+The [SQL worker increment](evidence/04.4-sql-worker.md) adds atomic claims,
+leases/fencing, attempt history, bounded retry and execution-time authorization
+around the real reindex batch. The final focused run passes 45 worker cases plus
+24 exact catalog/privilege cases. All 554 unit cases pass; all 76 pure files meet
+per-file 100% across four metrics. Source/import/localization/license, unused code,
+types, lint and builds pass. All eight actual browser/PostgreSQL mutation and
+recovery smoke cases pass. The complete SQL regression passes all 750 cases across
+39 files in 483.82 seconds. Independent Docker inventory is empty, and all eleven
+changed implementation files retain their tested digests. Frontend stays `0.0.72`;
+no UI change is included.
+
+D570–D573 are resolved with their original failed evidence retained. Next permanent
+ID is D574. Public job status/cancellation, hosted dispatcher/cron and durable
+outbox maintenance remain required. Unknown kinds and uncertain jobs never replay.
+Native execution and full retained feature/PWA acceptance remain deferred/open.
+
+Next: commit this verified increment and mirror only its documents. Then implement
+current-authority job read/cancel and reindex enqueue through the existing platform
+boundary, with strict receipt replay and scoped cleanup. Private working drafts
+are `.local/jobs-status-next.md` and `.local/job-status-draft.sql`; they are not
+implemented migrations or passing evidence. Continue immediately through the
+next dependency. No GCP, desktop validation or additional permission is needed.
+
 ## Managed realtime verified; continue durable jobs (2026-10-31)
 
 The local browser increment is committed as `5ba9cd6`; its documentation mirror

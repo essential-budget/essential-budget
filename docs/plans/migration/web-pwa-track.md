@@ -62,7 +62,11 @@ subscription/convergence consumers are verified locally. The
 [04.3 evidence](evidence/04.3-browser-realtime.md) records bounded lost-event recovery,
 cooperative revocation and actual browser/PostgreSQL cases. The
 [managed proof](evidence/04.3-hosted-realtime.md) passes isolated Supabase authorization,
-publication, token expiry and independent cleanup. Continue 04.4 durable execution, then the next
+publication, token expiry and independent cleanup. The
+[initial 04.4 SQL worker](evidence/04.4-sql-worker.md) passes focused claims, fencing,
+attempt and authorization checks; all 750 SQL and eight browser/SQL smoke cases
+also pass with independent cleanup. Continue public job
+status/cancellation, hosted dispatch and maintenance, then the next
 dependencies above. Keep moving through verified commits and context compaction
 without stopping. Historical GCP login and desktop capacity requests do not block
 this track.
