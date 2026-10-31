@@ -1458,6 +1458,18 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_changes_prune: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_changes_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flow_mutate: {
         Args: {
           request: DatabaseJson | null;

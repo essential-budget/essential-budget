@@ -860,6 +860,16 @@
       "name": "public.fn_change_delivery_finish",
       "test": "scripts/tests/change-delivery.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_changes_prune",
+      "test": "scripts/tests/change-retention.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_changes_read",
+      "test": "scripts/tests/change-retention.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -43,6 +43,10 @@
     "./change-delivery": {
       "types": "./dist/change-delivery.d.ts",
       "default": "./dist/change-delivery.js"
+    },
+    "./change-cursor": {
+      "types": "./dist/change-cursor.d.ts",
+      "default": "./dist/change-cursor.js"
     }
   },
   "scripts": {

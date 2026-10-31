@@ -16,6 +16,45 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Retention SQL/core verified; continue browser cursor and cleanup composition (2026-10-31)
+
+HTTP delivery is committed as `2441007`, with document-only mirror `cb2066e`.
+All 671 original implementation files and staged changes remain preserved.
+Continue in the PWA checkout through this commit and any context boundary.
+
+Migration `0048_change_retention` implements old acknowledged-prefix cleanup,
+bounded to one scope, 100 revisions and 1,000 hints per call. Cursor-floor updates
+and deletions are atomic, including partial large revisions. Pending/recent
+revisions and mutation receipts survive. Strict current-authority reads return
+bounded complete identifier windows or explicit full-resync reasons. Both raw
+catalogs and all inventories are updated. No UI change; version stays `0.0.72`.
+
+The full SQL regression records 965 passes and one synthetic local identity setup
+failure across 44 files in 537.83 seconds. A separate diagnostic confirms the
+existing local lifecycle guard caused that setup rejection. Only the fixture
+changes afterward; all 120 final focused SQL cases pass in 38.89 seconds. Do not
+represent this as an entirely passing 966-case replay. All 579 unit cases across
+68 files and 82 pure files pass four-metric 100%; all 239 integration cases,
+eight browser/SQL smoke cases, builds/types/lint/source/unused and 34-artifact
+privacy checks pass. Independent disposable inventory is empty. D592–D594 are
+resolved with all failed evidence preserved; next unused defect ID is D595.
+See [retention evidence](evidence/04.4-change-retention.md).
+
+Record and mirror this verified increment, then integrate the private preparation
+in `.local/cursor-consumer-draft/`. Read `next.md`, `cursor-recovery-design.md`,
+`source-preparation.md` and `service-composition.md` first. The drafts are untested;
+do not overwrite newer reviewed source. Expose the correlated cursor read through
+the adapter, preserve periodic full authorized snapshot reads and uncertain-write
+journals, and bound any automatic fresh-bootstrap recovery. Add one bounded
+cleanup call after delivery under the existing worker deadline and concurrency
+limit. Advance the frontend cache version for browser behavior changes. Verify
+all new source, failure boundaries and actual browser behavior before committing.
+
+Then combine isolated free-plan Supabase proof of jobs, private acknowledgement,
+leases, retention, scheduler headers and synthetic redirect controls, followed by
+retained website/PWA features. D585 remains open before cron activation. No GCP,
+desktop work, public deployment or new authorization is required for continuation.
+
 ## HTTP delivery verified; continue retention and cursor recovery (2026-10-31)
 
 The delivery SQL/core is committed as `7e59e0e`, with document-only mirror

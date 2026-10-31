@@ -1,5 +1,41 @@
 # Resolved defects
 
+## D594: unauthenticated cursor fixture tries to disable the protected local identity
+
+Found 2026-10-31 in the second retention SQL aggregate: 119 cases pass and one
+local authorization fixture fails before invoking the cursor RPC. The local
+identity lifecycle correctly rejects disabling its owner with
+`23514:EB_LOCAL_IDENTITY_REQUIRES_ERASE`. A separate guarded disposable diagnostic
+confirms that exact cause in `.local/change-retention-local-identity-diagnostic.log`.
+The earlier JSON fixture failure prevented that local setup from running far
+enough to expose this independent problem. Preserve the second aggregate and
+full regression started against its unchanged source. Use the valid uninitialized
+local identity state for the unauthenticated control; retain the hosted disabled
+identity control and both current-membership checks. No lifecycle guard should
+be bypassed or relaxed. Verification is pending.
+
+Resolution, 2026-10-31: The local unauthenticated control now clears the local identity pointer inside its disposable rollback transaction, representing valid uninitialized state. The hosted control still disables its user. Both exact unauthenticated and membership refusals pass in the final 120-case focused aggregate. The complete earlier regression preserves 965 passes and this one fixture failure; its cause is not hidden by the focused correction.
+
+## D593: retention migration omitted from explicit source classification
+
+Found 2026-10-31 in the first retention static aggregate. Source classification
+correctly refuses the new SQL migration because its inventory entry is absent.
+The aggregate stops before root checks and coverage can establish a pass.
+Preserve `.local/change-retention-static-first.log`. Classify the migration as a
+database effect; retain the complete-source requirement. Verification is pending.
+
+Resolution, 2026-10-31: The SQL migration is explicitly classified as an effect. All seven root static/coverage tasks and the final nine-task static/artifact graph pass with 634 classified sources; complete-source enforcement is unchanged.
+
+## D592: SQL refusal controls emit native booleans to a JSON parser
+
+Found 2026-10-31 in the first retention SQL aggregate: 112 cases pass and eight
+fail. Four refusal-control cases in each schema successfully reach their trailing
+assertion but emit PostgreSQL `t`, which the shared JSON parser rejects. Preserve
+`.local/change-retention-sql-first.log`. Emit `to_jsonb(true)` from these fixtures
+without changing the exact SQLSTATE/message checks. Verification is pending.
+
+Resolution, 2026-10-31: Refusal fixtures emit to_jsonb(true). All exact SQLSTATE/message controls remain in place and the final 120-case aggregate passes. The first eight JSON-parser failures and the independent later local lifecycle fixture failure remain preserved.
+
 ## D591: delivery time-bound fixture loses its tuple shape
 
 Found 2026-10-31 in the first HTTP-delivery package aggregate. All 239 integration

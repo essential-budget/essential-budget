@@ -283,6 +283,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0047_hosted_change_messages.sql",
       "sha256": "0ccbc0fa5419e7af31c0ccc83d18f9f0aa6fdc04be40016978bc890ca1fc491f"
+    },
+    {
+      "id": "0048_change_retention",
+      "scope": "shared",
+      "file": "supabase/migrations/0048_change_retention.sql",
+      "sha256": "8e3c1dce109fc651652f694c46b892178db2d6f5d5d285709c0b9b27c0851d2f"
     }
   ]
 }

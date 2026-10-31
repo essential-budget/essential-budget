@@ -1404,6 +1404,24 @@
       "name": "public.fn_change_delivery_finish",
       "presentIn": ["local", "hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_changes_prune",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_changes_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
     }
   ]
 }

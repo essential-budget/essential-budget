@@ -2518,5 +2518,21 @@
   "packages/platform/tests/hosted-delivery-transport.integration.test.ts": {
     "kind": "test",
     "reason": "Private delivery wire, bounded invocation, acknowledgement, concurrency and failure-boundary verification with synthetic data."
+  },
+  "packages/core/src/change-cursor.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded cursor windows and acknowledged-history maintenance schemas"
+  },
+  "packages/core/tests/change-cursor.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pure cursor ordering, continuity, retention and maintenance boundary controls"
+  },
+  "scripts/tests/change-retention.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL retention, authorization, rollback, cursor and concurrent maintenance controls"
+  },
+  "supabase/migrations/0048_change_retention.sql": {
+    "kind": "effect",
+    "reason": "Transactional acknowledged-history cleanup and current-authority cursor reads"
   }
 }
