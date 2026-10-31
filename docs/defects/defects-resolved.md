@@ -1,5 +1,53 @@
 # Resolved defects
 
+## D569: the expiry probe trusted configuration readback without checking token timing
+
+The second isolated hosted run passed private/public/anonymous/unrelated/personal/
+instance admission controls, actual committed identifier delivery in 141 ms, denied
+client publication and revoked read/new-join checks. It then rejected the viewer
+token at the expiry-test bound before observation began. The cause is not yet
+established: configuration readback alone does not establish issued-token timing.
+Measure only safe lifetime/clock deltas, require the configured lifetime on the
+actual issued token, and bound any propagation wait. Do not extend the expiry
+observation bound to hide the mismatch. Both cleanup and independent target absence
+pass. Preserve `.local/realtime-hosted-attempt2.log` and its cleanup receipt.
+
+Resolved 2026-10-31: The actual issued viewer token initially retained a 3,600-second lifetime; after one five-second propagation retry it had the configured 180-second lifetime with zero measured clock delta. The controller now requires that issued lifetime within six bounded attempts. Attempt three passes the unchanged expiry bound, every preceding managed scenario, guarded deletion and independent target absence. Application token defaults are unchanged.
+
+## D568: the managed Realtime configuration endpoint now returns 204
+
+The first isolated hosted run on 2026-10-31 received HTTP 204 from the private-only
+configuration update, while the new probe expected 200. The current official
+Management API contract specifies 204. Require that response and independently
+read back `private_only=true`; retain all negative admission tests. The attempt
+failed before migration, and both controller cleanup and independent target absence
+passed. Preserve `.local/realtime-hosted-attempt1.log` and its cleanup receipt.
+Verification of the corrected endpoint contract is in progress.
+
+Resolved 2026-10-31: The controller requires HTTP 204 and independently reads back private-only mode. The full third managed run passes public/anonymous/unrelated/personal/instance admission controls, authenticated publication, revocation and expiry. All three isolated targets have independently verified cleanup.
+
+## D567: buffered pipe reads could stall the hosted revocation handshake
+
+Found during the 04.3 hosted-controller review before execution on 2026-10-31.
+Combining selector readiness with a text-buffered `readline` can leave a second
+control message in the Python buffer while the runtime waits for its reply.
+Use bounded raw reads and explicit line framing. A synthetic subprocess must
+verify multiple messages in one write, partial lines, diagnostic suppression and
+malformed/incomplete protocol refusal before hosted execution.
+
+Resolved 2026-10-31: Bounded binary pipe reads with explicit newline framing pass nine real local subprocess controls, including combined/partial messages, secret-bearing diagnostic suppression, malformed fields, duplicate revocation and timeout. The actual hosted revocation handshake also passes.
+
+## D566: runtime-probe WebSocket error callbacks differed from the SDK type
+
+Found by the opt-in probe type check on 2026-10-31 before any hosted resource was
+created. The server-runtime WebSocket declaration narrows error events compared
+with the SDK constructor contract. Preserve `.local/hosted-realtime-probe-static.log`.
+The fixture must expose a compatible event callback without an unchecked cast or
+replacing the native event-handler setter. Browser production composition is
+unaffected. Verification of the fixture adaptation is in progress.
+
+Resolved 2026-10-31: An erased compatible onerror declaration preserves the native WebSocket setter without an unchecked cast. Platform build/types/lint pass, and the actual production adapter joins managed private budget, personal and instance channels in the full third run.
+
 ## D565: the browser test imported a fixture across a private workspace boundary
 
 The initial 04.3 source gate rejected the new browser test fixture import from

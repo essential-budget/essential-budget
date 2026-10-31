@@ -51,9 +51,10 @@ remain required; no whole-phase or mixed-platform acceptance pass is claimed.
 The [browser realtime increment](evidence/04.3-browser-realtime.md) implements
 private scoped subscriptions, deferred transactional identifier publication and
 bounded authorized budget reconciliation. Local SDK, SQL and browser checks cover
-ordering, silent loss, revocation and cleanup. Actual hosted private-only admission
-and token expiry, durable outbox maintenance, complete feature consumers and native
-parity remain open. This checkpoint is a continuation point, not phase completion.
+ordering, silent loss, revocation and cleanup. The subsequent
+[managed proof](evidence/04.3-hosted-realtime.md) passes actual private-only admission,
+130 ms committed delivery, revocation and uncooperative token expiry. Durable outbox
+maintenance, complete feature consumers and native parity remain open. This checkpoint is a continuation point, not phase completion.
 
 Implement private budget and personal channels with database-triggered minimal payloads. Use safe text comparison for topics and no client broadcast privilege. Authorize user-owned events separately from budget events. Batch changed IDs by type and fetch through the same mapped read path as initial load.
 

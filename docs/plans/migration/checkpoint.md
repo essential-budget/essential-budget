@@ -16,6 +16,27 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Managed realtime verified; continue durable jobs (2026-10-31)
+
+The local browser increment is committed as `5ba9cd6`; its documentation mirror
+is `cf2bcb6`. Independent comparison preserved all 671 non-document files and the
+existing staged implementation diff in the original desktop checkout.
+
+The [managed proof](evidence/04.3-hosted-realtime.md) passes private-only admission,
+actual SDK identifier publication in 130 ms, client-publication controls, revoked
+reads/new joins and an uncooperative subscriber through actual token expiry.
+All 136 source inputs remain unchanged. The isolated free-plan project is deleted;
+a separate complete listing confirms its absence and preserves the seed project.
+Both earlier failed attempts and cleanup receipts remain recorded. D566–D569 are
+resolved; the next permanent defect ID is D570. Frontend stays `0.0.72`.
+
+Next: finish the verified probe/evidence commit and mirror only its documents,
+then implement 04.4 immediately. Reuse the existing private `search.reindex` enqueue
+and bounded SQL batch. Add atomic claims, lease/fencing, coherent attempt outcomes,
+execution/commit authorization, cancellation and bounded retries before composing
+the hosted runner and durable outbox maintenance. No GCP or deferred desktop work
+blocks this path. Continue through commits and context compaction.
+
 ## Browser realtime verified locally; continue managed validation and jobs (2026-10-31)
 
 Continue automatically in the PWA checkout. Private scoped SDK subscriptions,

@@ -1703,3 +1703,11 @@ unit cases, all 75 pure files at 100%, 183 integration cases, 21 component cases
 The synthetic transport
 is explicitly distinct from managed-service proof. Source classification covers
 new effect, pure, fixture, test and migration owners.
+
+The subsequent [managed proof](../plans/migration/evidence/04.3-hosted-realtime.md)
+uses the actual adapter/SDK against the full managed baseline. Three additional
+source entries classify the opt-in Python controller, nine subprocess controls and
+TypeScript protocol fixture; total classification is 594 files. No dependency or
+production pure source changes. Actual authorization, 130 ms identifier publication,
+revocation, token expiry, source binding and independent cleanup pass. Private
+credentials and ownership receipts are excluded from default tests and artifacts.
