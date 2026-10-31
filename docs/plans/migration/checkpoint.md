@@ -16,6 +16,40 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Fenced delivery SQL/core verified; continue HTTP composition (2026-10-31)
+
+The scheduler is committed as `73c927c`, with document-only mirror `17edd3e`.
+All 671 original implementation files and their staged changes remain unchanged.
+Continue in the PWA checkout without stopping at a commit or context boundary.
+
+Shared `0046_change_delivery` implements bounded leased claims and fenced
+acknowledgements; hosted `0047_hosted_change_messages` makes initial Broadcast
+reuse the shared minimal message builder. Strict core schemas correlate private
+topics, scopes, revisions and duplicate references. Initial hints remain
+unacknowledged. Local application execution remains denied until native dispatch.
+
+All 90 focused SQL/Realtime/catalog/privilege cases pass, including 52 delivery
+cases across both schemas and both concurrency isolation levels. All 568 unit
+cases and 79 pure files pass four-metric 100%; all 213 integration cases and
+package/root build/type/lint/source/unused gates pass. The full SQL regression
+passes 922 cases across 43 files in 518.35 seconds, with independent cleanup
+and unchanged implementation against the 12-file binding in
+`.local/change-delivery-tested-implementation.json`. All eight browser/SQL smoke
+cases pass in 46.9 seconds. Final types/lint/source/unused and all 34 web/Edge
+artifact privacy checks pass. Frontend remains `0.0.72`. D589/D590 are resolved with original
+findings and failed fixtures preserved. Next permanent defect ID is D591.
+
+Record and mirror the verified increment, then immediately integrate the
+unverified runtime preparation in `.local/delivery-runtime-draft/`. Read its
+`next.md` before copying source. It extracts the existing fixed-destination POST
+lifecycle, adds bounded private Broadcast and composes delivery with jobs under
+the same invocation deadline. Drafts are not passing runtime evidence. Require
+exact HTTP acknowledgement before requesting accepted SQL settlement. Preserve
+independent job execution during a Realtime outage. Retention/full resync and
+actual combined managed proof remain required; D585 stays open until synthetic
+redirect controls pass before cron activation. No GCP, desktop work, paid resource
+or new authorization is needed for this continuation.
+
 ## Private scheduler verified locally; continue acknowledged delivery (2026-10-31)
 
 The dispatcher is committed as `dab4174`, with document-only mirror `23723fa`.

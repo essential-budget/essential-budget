@@ -845,6 +845,21 @@
       "name": "eb_private.fn_hosted_dispatch_tick",
       "test": "scripts/tests/hosted-dispatch.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_change_message",
+      "test": "scripts/tests/change-delivery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_change_delivery_claim",
+      "test": "scripts/tests/change-delivery.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_change_delivery_finish",
+      "test": "scripts/tests/change-delivery.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

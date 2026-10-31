@@ -540,3 +540,24 @@ network extension must pass synthetic cross-origin credential controls before
 activation. Source review and SQL queue peers do not establish redirect safety.
 D585 retains this pending transport obligation. Acknowledged outbox publication,
 retention and combined hosted runtime proof remain required.
+
+## Fenced change-delivery protocol
+
+Shared `fn_change_delivery_claim` selects at most four due, unacknowledged revisions
+and assigns each a token, monotonic fence and 60-second lease. Hosted services
+receive only minimal private messages and claim references. The local application
+and all user roles remain denied. Initial hosted Broadcast uses the same message
+builder and does not mark delivery acknowledged.
+
+`fn_change_delivery_finish` requires exact live scope/revision/token/fence values.
+An explicit acceptance marks delivery; retry leaves it pending with bounded
+backoff. A stale or duplicate finish cannot settle a replacement claim. Batch
+references are canonicalized and sorted before writes, and a persistence failure
+rolls back every acknowledgement. Unknown claim/finish responses recover through
+durable state without replaying a financial mutation.
+
+Strict core schemas correlate topics, scopes and revisions, bound messages and
+reject duplicate references or additional fields. The SQL protocol alone does not
+establish external receipt. The HTTP publisher must validate the exact Realtime
+acknowledgement before requesting accepted settlement; managed publication,
+retention and cursor/full-resync composition remain required.

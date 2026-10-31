@@ -125,6 +125,14 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_change_message: {
+        Args: {
+          kind: string | null;
+          target: string | null;
+          revision_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_current_actor: {
         Args: Record<string, never>;
         Returns: string | null;
@@ -643,6 +651,9 @@ export type Database = {
         next_attempt_at: string;
         delivered_at: string | null;
         last_error_code: string | null;
+        claim_token: string | null;
+        claim_fence: string;
+        lease_expires_at: string | null;
       };
       currencies: {
         code: string;
@@ -1430,6 +1441,18 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_category_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_change_delivery_claim: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_change_delivery_finish: {
         Args: {
           request: DatabaseJson | null;
         };

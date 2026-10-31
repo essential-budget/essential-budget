@@ -271,6 +271,18 @@
       "scope": "hosted",
       "file": "supabase/migrations/0045_hosted_dispatch.sql",
       "sha256": "2c33bd05c1cca0c3a18a7d08d2d7a47dddd22f499798e80d300887f44dfcf9a0"
+    },
+    {
+      "id": "0046_change_delivery",
+      "scope": "shared",
+      "file": "supabase/migrations/0046_change_delivery.sql",
+      "sha256": "9789d67f786e8a2a81e0914a0f7889ec43211d2adc39d44c4bb3c1d016756485"
+    },
+    {
+      "id": "0047_hosted_change_messages",
+      "scope": "hosted",
+      "file": "supabase/migrations/0047_hosted_change_messages.sql",
+      "sha256": "0ccbc0fa5419e7af31c0ccc83d18f9f0aa6fdc04be40016978bc890ca1fc491f"
     }
   ]
 }

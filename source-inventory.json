@@ -2458,5 +2458,25 @@
   "scripts/tests/hosted-dispatch-fixture.sql": {
     "kind": "test",
     "reason": "Synthetic cron and asynchronous network queue peers for SQL tests; no actual HTTP, scheduling, encryption or hosted gateway proof."
+  },
+  "supabase/migrations/0046_change_delivery.sql": {
+    "kind": "effect",
+    "reason": "Fenced bounded outbox claims and exact acknowledged settlement preserve minimal messages and retry state in shared SQL."
+  },
+  "supabase/migrations/0047_hosted_change_messages.sql": {
+    "kind": "effect",
+    "reason": "Initial hosted Broadcast reuses the shared minimal message builder and remains unacknowledged until explicit delivery settlement."
+  },
+  "packages/core/src/change-delivery.ts": {
+    "kind": "pure",
+    "reason": "Strict private delivery claims, correlated scoped messages, duplicate references and bounded acknowledgement counts."
+  },
+  "packages/core/tests/change-delivery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Delivery schema correlation, privacy, bounds, duplication and acknowledgement-count controls."
+  },
+  "scripts/tests/change-delivery.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL claims, fencing, expiry, retry, atomic acknowledgement, message privacy, grants and concurrent delivery controls."
   }
 }

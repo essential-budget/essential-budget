@@ -39,6 +39,10 @@
     "./job-execution": {
       "types": "./dist/job-execution.d.ts",
       "default": "./dist/job-execution.js"
+    },
+    "./change-delivery": {
+      "types": "./dist/change-delivery.d.ts",
+      "default": "./dist/change-delivery.js"
     }
   },
   "scripts": {

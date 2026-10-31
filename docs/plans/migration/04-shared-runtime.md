@@ -1,6 +1,6 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: In progress for the website/PWA track, through locally verified 04.4 private hosted scheduling.
+Status: In progress for the website/PWA track, through locally verified 04.4 fenced change-delivery SQL/core.
 Requires the implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
 By developer direction on 2026-10-31, unfinished native phase 03 verification is
 deferred until the PWA works completely and does not block this browser track.
@@ -63,6 +63,12 @@ Define collection revisions or an equivalent durable change/tombstone mechanism 
 Handle revocation events promptly in cooperative clients, invalidate state, and enforce server-side access on every read. Test an uncooperative subscriber through token expiry. Configure the hosted private-only setting and verify public/forged joins fail.
 
 ### 04.4 Durable claim and execution protocol
+
+The [fenced delivery increment](evidence/04.4-change-delivery.md) implements leased
+outbox claims, exact acknowledgements, bounded retries and shared minimal message
+construction. All 922 SQL cases pass, alongside strict core coverage and platform
+regressions. HTTP publication, retention/full resync and actual managed execution
+remain required. Continue directly into the prepared bounded HTTP composition.
 
 The [private scheduler increment](evidence/04.4-hosted-scheduler.md) implements
 owner-only Vault configuration, owned cron activation/deactivation, bounded
