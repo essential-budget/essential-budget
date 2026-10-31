@@ -1,5 +1,21 @@
 # Migration execution guide
 
+## Active priority: complete the website and PWA first
+
+Developer direction, 2026-10-31: finish the website and installable PWA before
+resuming desktop implementation or validation. GCP is not a dependency for browser
+implementation, testing, or completion. Desktop VM, packaging, native recovery and
+minimum-OS work are explicitly deferred, with their drafts and evidence preserved.
+The active branch is `feature/pwa-runtime` in the isolated `.local/pwa-worktree`
+checkout; desktop drafts remain in their existing checkout.
+
+Follow the [website/PWA execution track](web-pwa-track.md). Applicable shared,
+database, authorization, recovery and feature dependencies remain required.
+Unfinished native gates do not block the hosted browser path. Default verification
+uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
+covers actual managed behavior. No product row becomes Passed from this change in
+priority, and source publication and production deployment remain developer-controlled.
+
 Status: phase 00 in progress. Slices 00.1–00.4 are complete. Slice 00.5 has dated external contracts and verified capability fixtures. By developer direction, both ten-day keep-alive observations are deferred until migration implementation is complete. The disposable self-ping project was deleted with absence verified; the original validation project remains healthy and the spare slot is available for migration tests. Phase 01 is complete for its local foundation gate: slices 01.1–01.5 and the clean-clone full aggregate pass. Phase 02.1 is complete for the structural database baseline; 02.2 identity/bootstrap is complete for its database/hosted boundary. 02.3 is complete for the implemented database/hosted privilege and invariant boundary. The scoped 02.4 file/secret and 02.5 search/error implementations have verified local and hosted evidence; D157 remains a preproduction image blocker. Phase 03.1 now implements the shared data boundary and concrete hosted transport from the established minimum schema/identity prerequisite. Native commands and the remaining adapter capabilities are still required. No product acceptance gate has passed. See the [session checkpoint](checkpoint.md) and [00.5 evidence](evidence/00.5-external-capabilities.md).
 
 This is the execution entry point for Essential Budget. The [product contract](product-contract.md) records decisions L1-L48. The [acceptance matrix](acceptance-matrix.md) assigns requirements R1-R38, evidence G1-G8, and research X1-X15 to concrete phases. Decisions are preserved unless the developer explicitly changes them.
@@ -368,23 +384,23 @@ before 03.4/03.5. See the [current checkpoint](checkpoint.md) and
 
 ## Plans and dependency order
 
-| Phase | Plan                                                                 | Requires                                                   | Status      |
-| ----- | -------------------------------------------------------------------- | ---------------------------------------------------------- | ----------- |
-| 00    | [Feasibility and test harness](00-feasibility.md)                    | None                                                       | In progress |
-| 01    | [Foundation and contracts](01-foundation.md)                         | 00 initial proof                                           | Complete    |
-| 02    | [Database, identity, and security](02-database-security.md)          | 01                                                         | In progress |
-| 03    | [Desktop runtime and adapters](03-desktop-adapters.md)               | 00, 01, 02 minimal schema                                  | In progress |
-| 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02, 03                                                     | Planned     |
-| 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | Planned     |
-| 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | Planned     |
-| 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | Planned     |
-| 08    | [Provider integrations](08-ai-integrations.md)                       | 01-04; settings shell in 06                                | Planned     |
-| 09    | [Bank imports and matching](09-banking.md)                           | 04, 06                                                     | Planned     |
-| 10    | [Receipts, shopping, and recipes](10-receipts-shopping.md)           | 05, 06, 08, 09 matching contract                           | Planned     |
-| 11    | [Themes, icons, and fonts](11-themes-icons.md)                       | 05, 06, 08                                                 | Planned     |
-| 12    | [Notifications and account lifecycle](12-notifications-lifecycle.md) | 04, 06, 07, 10                                             | Planned     |
-| 13    | [Updates, packaging, and web hosting](13-distribution.md)            | 00 proofs, 03, 05, 07; all shipped features for final gate | Planned     |
-| 14    | [Documentation and release readiness](14-public-release.md)          | All earlier phases                                         | Planned     |
+| Phase | Plan                                                                 | Requires                                                   | Status                           |
+| ----- | -------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------- |
+| 00    | [Feasibility and test harness](00-feasibility.md)                    | None                                                       | In progress                      |
+| 01    | [Foundation and contracts](01-foundation.md)                         | 00 initial proof                                           | Complete                         |
+| 02    | [Database, identity, and security](02-database-security.md)          | 01                                                         | In progress                      |
+| 03    | [Desktop runtime and adapters](03-desktop-adapters.md)               | 00, 01, 02 minimal schema                                  | Explicitly deferred by developer |
+| 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02; 03.1 shared/hosted boundary                            | In progress                      |
+| 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | Planned                          |
+| 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | Planned                          |
+| 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | Planned                          |
+| 08    | [Provider integrations](08-ai-integrations.md)                       | 01-04; settings shell in 06                                | Planned                          |
+| 09    | [Bank imports and matching](09-banking.md)                           | 04, 06                                                     | Planned                          |
+| 10    | [Receipts, shopping, and recipes](10-receipts-shopping.md)           | 05, 06, 08, 09 matching contract                           | Planned                          |
+| 11    | [Themes, icons, and fonts](11-themes-icons.md)                       | 05, 06, 08                                                 | Planned                          |
+| 12    | [Notifications and account lifecycle](12-notifications-lifecycle.md) | 04, 06, 07, 10                                             | Planned                          |
+| 13    | [Updates, packaging, and web hosting](13-distribution.md)            | 00 proofs, 03, 05, 07; all shipped features for final gate | Planned                          |
+| 14    | [Documentation and release readiness](14-public-release.md)          | All earlier phases                                         | Planned                          |
 
 Work in the numbered slices inside each plan. Phase 00 is a set of small proofs, not an attempt to implement the whole application. Hosted probes continue when the relevant feature exists; they do not replace local contract tests. Developer direction on 2026-10-16 defers the ten-day keep-alive experiments until migration implementation is complete so they do not occupy capacity needed for migration tests. They remain pending evidence without blocking work whose listed prerequisites are already established; in particular, phase 01 requires the initial harness/platform decisions rather than elapsed keep-alive results.
 

@@ -1,5 +1,31 @@
 # Resolved defects
 
+## D547: browser-only test configuration blocks static import analysis
+
+Found 2026-10-31 during the first `check:web` aggregate. The new browser-only
+Playwright configuration throws unless its execution environment variable is set.
+The unused-code checker imports that configuration to inspect the project, so it
+fails before browser execution. The preceding build/static stage, 130 integration
+cases and 17 component cases pass; the interrupted coverage and database stages
+supply no completed result. The failed run is preserved in the PWA checkout under
+`.local/pwa-initial-verification/`.
+
+Keep configuration importable by analysis while retaining the explicit browser
+runtime selection in the execution command. Run stateful database checks only
+after the independent static tasks complete. The interruption also reproduces
+D121: one container created during the failed run remains. Its exact disposable
+image, identity, network isolation and tmpfs/mount policy are verified before
+removal; independent inventory comparison confirms absence and preserves every
+other container. This cleanup does not resolve D121's general signal-handling gap.
+
+Resolved by keeping the configuration importable and selecting browser targets
+through the existing execution script. Stateful database execution now follows the
+static task group. The corrected `check:web` completes all static/build checks,
+518 unit cases, 130 integration cases, 17 component cases, 682 database cases and
+18 browser cases. All 68 pure TypeScript files meet per-file 100% across four
+metrics. No disposable database container remains. D121 stays open for general
+interruption handling; no desktop or full-PWA acceptance is inferred.
+
 ## D546: progress module transfer name violates the existing filename policy
 
 Found 2026-10-31 after correcting the inherited payload count bounds. The exact

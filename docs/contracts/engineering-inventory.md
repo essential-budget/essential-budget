@@ -1620,3 +1620,26 @@ localization, hygiene and license checks pass. The intervening actual debug case
 still fails with classified `retry_later`, while complete fixture/account/cloud
 cleanup passes. Native transport settlement diagnostics and the D382 bounded
 collector await the next actual run. No complete runtime acceptance is inferred.
+
+## Phase 04.1 browser session bootstrap and web verification
+
+Developer direction on 2026-10-31 prioritizes complete website/PWA behavior and
+defers native implementation/validation. `build:web` and `check:web` resolve only
+browser/shared build tasks; `verify:web` additionally retains the still-pending real
+mutation smoke. The default aggregate needs local Chromium and disposable
+PostgreSQL, never GCP, hosted credentials, Rust or a packaged desktop executable.
+The original combined/native commands and desktop browser cases remain available
+for their deferred owners. The browser-only command excludes the desktop shell
+variants and native startup-progress fixture; it does not skip a browser feature.
+
+`packages/platform/src/bootstrap-snapshot.ts` owns pure copied/frozen hydration
+validation and is included in the per-file four-metric unit gate. The effectful
+`session-bootstrap.ts` owns asynchronous admission, cache lifetime, EventTarget
+subscriptions, caller cancellation, scope invalidation and explicit retry. It reuses
+existing schemas, adapter scope, interruptible waits, errors and bounded data
+operations. No dependency or duplicate domain calculation is introduced.
+
+Synthetic fixtures, snapshot unit tests and adapter integration tests cover these
+boundaries. Browser Auth and navigation composition remain required before the
+whole 04.1 slice passes. Native coverage/evidence is unchanged by this portable
+increment; refer to the current slice evidence for actual measured results.

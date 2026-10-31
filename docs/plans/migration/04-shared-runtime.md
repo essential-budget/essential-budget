@@ -1,6 +1,10 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: Planned. Requires phases 02-03.
+Status: In progress for the website/PWA track, starting at 04.1. Requires the
+implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
+By developer direction on 2026-10-31, unfinished native phase 03 verification is
+deferred until the PWA works completely and does not block this browser track.
+Native execution remains required when desktop work resumes.
 
 Decisions: L2-L4, L37, L39-L42. Evidence: R4, R6-R9, R22, R26; G2, G7; X3-X4.
 
@@ -11,6 +15,13 @@ All features use one reliable mutation/state contract and one durable job mechan
 ## Incremental slices
 
 ### 04.1 Session and state lifecycle
+
+The [browser bootstrap increment](evidence/04.1-browser-session.md) implements a
+shared session owner with immutable hydration, deduplicated reads, separate required
+and error states, explicit retries and scope-bound cancellation. The complete
+browser foundation check passes without desktop/GCP tasks. Browser Auth and
+navigation composition, feature caches/queues/subscriptions and the real mutation
+smoke remain required; this increment does not complete the whole slice.
 
 Hydrate shared prerequisites once, deduplicate concurrent callers, and reset on sign-out, account changes, and group changes. Namespace caches, mutation queues, optimistic operations, and subscriptions by instance/user/resource. Invalidate responses from earlier generations.
 

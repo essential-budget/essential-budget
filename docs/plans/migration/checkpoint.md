@@ -1,5 +1,57 @@
 # Migration session checkpoint
 
+## Active priority: complete the website and PWA first
+
+Developer direction, 2026-10-31: finish the website and installable PWA before
+resuming desktop implementation or validation. GCP is not a dependency for browser
+implementation, testing, or completion. Desktop VM, packaging, native recovery and
+minimum-OS work are explicitly deferred, with their drafts and evidence preserved.
+The active branch is `feature/pwa-runtime` in the isolated `.local/pwa-worktree`
+checkout; desktop drafts remain in their existing checkout.
+
+Follow the [website/PWA execution track](web-pwa-track.md). Applicable shared,
+database, authorization, recovery and feature dependencies remain required.
+Unfinished native gates do not block the hosted browser path. Default verification
+uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
+covers actual managed behavior. No product row becomes Passed from this change in
+priority, and source publication and production deployment remain developer-controlled.
+
+## Website/PWA runtime foundation verified (2026-10-31)
+
+Continue on `feature/pwa-runtime` in `.local/pwa-worktree`. Desktop/GCP work is
+explicitly deferred until the PWA works completely; the older access/capacity
+requests below are historical desktop checkpoints, not active browser blockers.
+The shared UI remains a foundation shell, with financial features still pending.
+
+The browser bootstrap owner now shares one read across concurrent/reentrant
+callers, consumes already-hydrated prerequisites, preserves immutable snapshots,
+distinguishes required/error/signed-out states, and invalidates old work on sign-out,
+group changes and disposal. Caller cancellation does not cancel shared bootstrap.
+Hosted deadlines and explicit retry remain bounded by the existing adapter.
+
+`bun run check:web` passes 518 unit, 130 integration, 17 component, 682 database
+and 18 browser cases, plus formatting, lint/styles, types, source/boundary/license,
+network and built-artifact checks. All 68 pure TypeScript files meet per-file 100%
+statements/branches/functions/lines. The strengthened group-switch test also passes
+in the final focused thirteen-case replay. Frontend version is `0.0.68`.
+Task-graph review confirms no desktop/native-probe tasks or GCP commands. All
+owned disposable database containers are absent. D547 preserves and resolves the
+first aggregate's configuration-import failure; its interrupted-container cleanup
+is recorded without resolving D121's general interruption gap.
+
+`verify:web` retains the deliberately failing real-mutation smoke. The failure is
+verified and remains pending until the actual browser/RPC create/rename/delete
+journey exists. This is an implemented 04.1 prerequisite, not completion of 04.1,
+the PWA or a product acceptance row. See the
+[session evidence](evidence/04.1-browser-session.md).
+
+Next: compose browser Auth, selected-instance identity and retained navigation
+with the shared bootstrap owner; complete the 04.1 browser lifecycle before 04.2
+mutation reconciliation and the real mutation smoke. Follow the
+[website/PWA track](web-pwa-track.md) through hosted recovery and all retained
+features. Use local fixtures and opt-in Supabase validation; no GCP prerequisite.
+Next unused defect ID: D548.
+
 Updated 2026-10-31 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
