@@ -2158,5 +2158,29 @@
   "scripts/check-windows-supervisor-controls.py": {
     "kind": "test",
     "reason": "Portable actual-child exit ordering, closed native stdin, confirmed failure preservation and unrelated-error refusal controls for the Windows supervisor fixture"
+  },
+  "apps/web/playwright.web.config.ts": {
+    "kind": "wiring",
+    "reason": "Dedicated browser test configuration uses development/web servers and explicitly defers native startup scenarios"
+  },
+  "packages/platform/src/bootstrap-snapshot.ts": {
+    "kind": "pure",
+    "reason": "Copied and immutable validated bootstrap snapshots; all pure branches measured by unit-only per-file coverage"
+  },
+  "packages/platform/src/session-bootstrap.ts": {
+    "kind": "effect",
+    "reason": "Owns asynchronous bootstrap, adapter lifetime, subscriptions, caller cancellation and explicit retries; validation snapshot policy is separately measured"
+  },
+  "packages/platform/tests/bootstrap-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic bootstrap identities and budget prerequisites for portable session tests"
+  },
+  "packages/platform/tests/bootstrap-snapshot.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit validation, copying and immutability checks for every bootstrap snapshot branch"
+  },
+  "packages/platform/tests/session-bootstrap.integration.test.ts": {
+    "kind": "test",
+    "reason": "Shared adapter session hydration, cancellation, timeout, sign-out and group-switch race checks"
   }
 }

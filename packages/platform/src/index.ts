@@ -191,3 +191,9 @@ export {
 } from "@essential-budget/core";
 export { createNativeStartupProgress } from "./native-startup-progress.js";
 export type { LocalStartupProgressCapability } from "./capability-contracts.js";
+
+export {
+  createSessionBootstrap,
+  type SessionBootstrap,
+  type SessionBootstrapState,
+} from "./session-bootstrap.js";

@@ -15,7 +15,8 @@
     "type-check": "tsc --project tsconfig.json",
     "test:component": "vitest run --config vitest.component.config.ts",
     "test:e2e": "playwright test",
-    "prepare:browser": "playwright install chromium"
+    "prepare:browser": "playwright install chromium",
+    "test:e2e:web": "EB_BROWSER_RUNTIME=web playwright test --config playwright.web.config.ts"
   },
   "dependencies": {
     "@essential-budget/platform": "workspace:*",

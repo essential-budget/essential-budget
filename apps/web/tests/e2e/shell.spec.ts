@@ -1,9 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { browserTestOrigins } from "./servers.js";
-for (const [runtime, origin] of [
-  ["web", browserTestOrigins.web],
-  ["desktop", browserTestOrigins.desktop],
-] as const) {
+import { browserTestTargets } from "./servers.js";
+for (const [runtime, origin] of browserTestTargets) {
   test(`built ${runtime} shell uses the shared UI without external requests`, async ({
     page,
   }) => {

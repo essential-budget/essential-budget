@@ -1,0 +1,65 @@
+# Website and PWA execution track
+
+Status: active by developer direction on 2026-10-31. Complete the website and PWA
+before returning to desktop. GCP is not required for this track. This changes
+execution order; it does not mark incomplete features or verification as passing.
+
+## Scope and dependencies
+
+Keep the approved shared Ionic/React/SASS UI, Vite PWA, portable core, platform
+boundary and Supabase architecture. Port retained screens from the approved
+reference and preserve their appearance and behavior. No replacement application
+server, local browser database substitute, or new hosting service is introduced.
+
+The implemented phase 02 database/identity boundary and phase 03.1 hosted adapter
+allow browser work to continue. Native-only prerequisites and proofs are deferred;
+applicable security, data integrity, shared runtime and recovery prerequisites
+remain required before dependent features can pass. Browser completion must not
+depend on installing an unfinished desktop executable.
+
+| Order | Work                                                 | Required result                                                                                                                                                  |
+| ----- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | 04.1–04.3 shared browser runtime                     | One scoped bootstrap, safe sign-out/group changes, committed mutations, conflicts, private realtime and convergence.                                             |
+| 2     | 04.4–04.5 hosted jobs; browser prerequisites from 07 | Fenced jobs, authentication, invite/join and instance selection; secure browser setup without a desktop prerequisite.                                            |
+| 3     | Applicable 05 slices                                 | Owner key setup, consistent hosted generations, encrypted browser download, atomic restore and replacement-browser recovery. Defer 05.3 native physical backups. |
+| 4     | 06 and 07 browser features                           | Complete budgeting, schedules, history, reports, dashboard, settings, sharing, administration and end-to-end online onboarding.                                  |
+| 5     | 08–12 applicable slices                              | Providers, bank imports, personal receipts/shopping/recipes, themes/icons/fonts, notifications and account lifecycle with their original dependencies.           |
+| 6     | Browser portions of 13–14                            | Installability, updates, responsive accessibility, complete translations, security, performance, recovery, documentation and actual hosted acceptance.           |
+| 7     | Deferred desktop continuation                        | Resume preserved phase 03 drafts and native requirements against the working shared application, then finish native distribution/release checks.                 |
+
+Browser identity and instance setup may be brought forward where they are an
+actual prerequisite. Phase 07's native token storage and setup UI do not establish
+browser support: validate the browser-compatible Management API/Edge path and its
+secret handling before claiming that workflow. Preserve user-owned Supabase
+instances, invite-only access and the no-application-server contract.
+
+## Verification
+
+Use local browser/component/unit/integration checks and positively identified
+disposable PostgreSQL for default work. These checks must need no hosted account,
+GCP login, VM, native app package or paid test service. Keep the real mutation
+round-trip smoke requirement; a pending smoke must remain visibly pending.
+Use the existing opt-in Supabase path for managed Auth, SQL/RLS, Storage,
+Realtime and Edge behavior that local tests cannot establish. Do not restart the
+deferred long keep-alive observations during feature implementation.
+
+Enforce full source classification and per-file pure TypeScript coverage, preserve
+cache-busting versions, review the actual UI in browsers, and retain all original
+security and failure boundaries. Native metrics remain attached to their existing
+evidence; browser results cannot establish unexecuted native coverage.
+
+Completion means all retained browser features and relevant acceptance scenarios
+work end to end, including installation/update behavior and recoverable financial
+data. An empty shell, browser mocks, or merely building a service worker is not
+completion. Mixed-platform acceptance rows stay open for their deferred native
+requirements. Publishing source and deploying production remain developer-controlled.
+
+## Current checkpoint
+
+Work on `feature/pwa-runtime` in `.local/pwa-worktree`, isolated from the preserved
+desktop drafts. The browser-only check command and shared 04.1 bootstrap owner now
+pass their scoped checks; see the [session evidence](evidence/04.1-browser-session.md).
+Continue browser Auth, selected-instance identity and retained navigation composition
+before mutation reconciliation. Record actual command results and the next slice
+in the main checkpoint as each increment closes. The previous GCP login and desktop
+storage requests are not prerequisites for this active track.

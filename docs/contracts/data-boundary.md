@@ -396,3 +396,28 @@ it does not claim to stop initialization. Unmount and generation changes discard
 late results and release timers/listeners. Progress announcing
 `recovery-required` is displayed as finishing startup until the owner's validated
 bootstrap resolves. Full mode-entry/bootstrap composition remains phase 06.1.
+
+## Session-owned browser bootstrap
+
+`packages/platform/src/session-bootstrap.ts` provides `createSessionBootstrap` for
+one selected adapter connection. Composition owns this instance; feature consumers
+share `ensure`, `getSnapshot` and `subscribe`. The state distinguishes unknown,
+checking, ready, required, error and signed-out. A ready snapshot includes the
+validated instance/user context and bootstrap prerequisites. Required membership
+or local setup is not an error or authorization grant.
+
+Concurrent callers share one bootstrap request. A cancelled caller stops only its
+own wait; bootstrap belongs to the session. Hosted deadlines remain owned by the
+data adapter. Errors are retained without automatic retries; `retry` starts another
+request only for a retryable failure. Clearing or changing the adapter scope, or
+disposing this owner, clears retained data, aborts pending work, releases listeners
+and rejects late results. Authentication loss clears the selected scope. A new
+connection needs a new owner even when restored instance/entity identifiers repeat.
+
+`hydrate` accepts prerequisites already obtained through the same selected data
+adapter before feature mounts. It is not a persistence, authentication or permission
+shortcut. It accepts only unknown state, copies and validates the result, and
+freezes retained nested objects. It cannot replace an in-flight or established
+session. Later feature reads, mutation reconciliation and invalidation of loaded
+collections remain phase 04.2/04.3 responsibilities. Browser Auth composition and
+navigation consumers must use this owner before 04.1 is complete.

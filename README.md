@@ -8,11 +8,21 @@ Use Bun 1.3.13 and Node.js 22.22.3. Bun owns the workspaces and lockfile; Vite a
 
 ```sh
 bun install --frozen-lockfile
-bun run build
+bun run build:web
 bun run dev
 ```
 
 The web development server binds to loopback. `apps/web` owns the shared UI; `apps/desktop` builds it for Tauri. Applications consume `packages/platform`; portable schemas and domain utilities belong in `packages/core`. The current shell has English/Spanish preferences, regional formatting and appearance settings. It does not yet accept financial data. Web manifest/service-worker artifacts are built, but registration and update UX remain later work.
+
+The active priority is completing the website/PWA before resuming desktop work.
+GCP is not required. `bun run check:web` builds only the browser and shared packages,
+then runs static analysis, complete pure TypeScript coverage, platform integration,
+components, disposable PostgreSQL and browser checks. Prepare Chromium and the pinned
+PostgreSQL image below; this command does not need Rust, Tauri or a native package.
+`bun run verify:web` adds the required mutation smoke, which remains deliberately
+failing until its real browser/RPC journey is implemented. A passing foundation
+check is not a completed feature or release gate. See the
+[website/PWA track](docs/plans/migration/web-pwa-track.md).
 
 The full local gate also requires Python 3.11 or newer, Docker, the [Tauri system prerequisites](https://v2.tauri.app/start/prerequisites/), Rust 1.91.1 with Clippy/rustfmt, and the pinned LLVM coverage toolchain. Prepare test dependencies explicitly:
 

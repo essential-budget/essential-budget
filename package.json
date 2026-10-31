@@ -80,7 +80,12 @@
     "verify:windows-server": "node scripts/run-local.mjs check:windows-server --filter=@essential-budget/desktop",
     "verify:windows-adoption": "node scripts/run-local.mjs check:windows-adoption --filter=@essential-budget/desktop",
     "verify:windows-ownership": "node scripts/run-local.mjs check:windows-ownership --filter=@essential-budget/desktop",
-    "verify:windows-supervisor": "node scripts/run-local.mjs check:windows-supervisor --filter=@essential-budget/desktop"
+    "verify:windows-supervisor": "node scripts/run-local.mjs check:windows-supervisor --filter=@essential-budget/desktop",
+    "check:web": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build lint lint:styles type-check test:component test:integration --filter=@essential-budget/web --filter=@essential-budget/platform --filter=@essential-budget/core && node scripts/run-local.mjs check:lint check:types check:source check:unused check:coverage check:network check:web-artifacts && node scripts/run-local.mjs check:database && bun run test:e2e:web",
+    "verify:web": "bun run check:web && bun run test:e2e:smoke",
+    "test:e2e:web": "node scripts/run-local.mjs test:e2e:web --filter=@essential-budget/web",
+    "check:web-artifacts": "bun scripts/check-hygiene.ts apps/web/dist packages/platform/edge/dist",
+    "build:web": "bun run version:advance && node scripts/run-local.mjs build --filter=@essential-budget/web"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

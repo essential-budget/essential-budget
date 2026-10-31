@@ -10,3 +10,15 @@ export const browserTestOrigins = {
   desktop: `http://127.0.0.1:${browserTestPorts.desktop}`,
   development: `http://127.0.0.1:${browserTestPorts.development}`,
 } as const;
+
+// The dedicated browser command never starts or requires a desktop build.
+const selection = process.env.EB_BROWSER_RUNTIME;
+if (selection !== undefined && selection !== "web")
+  throw new Error("Unknown browser runtime selection");
+export const browserTestTargets =
+  selection === "web"
+    ? [["web", browserTestOrigins.web] as const]
+    : [
+        ["web", browserTestOrigins.web] as const,
+        ["desktop", browserTestOrigins.desktop] as const,
+      ];

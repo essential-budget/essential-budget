@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Locator } from "@playwright/test";
-import { browserTestOrigins } from "./servers.js";
+import { browserTestOrigins, browserTestTargets } from "./servers.js";
 
 async function openModal(page: Page, trigger: Locator) {
   const presented = page.evaluate(
@@ -27,7 +27,7 @@ async function openSettings(page: Page) {
   ).toBeVisible();
 }
 
-for (const origin of [browserTestOrigins.web, browserTestOrigins.desktop]) {
+for (const [, origin] of browserTestTargets) {
   test(`preferences persist separate language and formats in built shell ${origin}`, async ({
     page,
   }) => {

@@ -1,6 +1,8 @@
 # Phase 03: Native desktop runtime and platform adapters
 
-Status: In progress on `feature/windows-database-resources` after `d44cdd8`.
+Status: Remaining native implementation and verification explicitly deferred by
+developer on 2026-10-31 until website/PWA completion. Prior work remains on
+`feature/windows-database-resources` after `d44cdd8`.
 Windows installation, persistent server, supervisor and shared worker ownership
 are verified; packaged application composition remains in progress.
 Windows preparation and its full actual Windows scenario pass. D279 and D281

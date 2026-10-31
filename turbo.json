@@ -465,6 +465,17 @@
         "EB_DATABASE_MANIFEST_SHA256"
       ],
       "dependsOn": ["check:windows-ownership"]
+    },
+    "test:e2e:web": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
+    "//#check:web-artifacts": {
+      "dependsOn": [
+        "@essential-budget/web#build",
+        "@essential-budget/platform#build:image-services"
+      ],
+      "cache": false
     }
   },
   "globalPassThroughEnv": [
