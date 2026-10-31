@@ -85,7 +85,8 @@ def run(args):
         checks += 1
         # Deliberately matching argv and parent/group must not authorize a
         # different executable, including when both use the same interpreter.
-        impostor = subprocess.Popen([str(executable), "30"], executable="/usr/bin/sleep",
+        # Multicall system utilities can rewrite argv before the observation.
+        impostor = subprocess.Popen([str(executable), "-c", "import time; time.sleep(30)"], executable=sys.executable,
                                     start_new_session=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         children.append(impostor)
         observe_arguments(impostor)
