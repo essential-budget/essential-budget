@@ -1,5 +1,21 @@
 # Open defects
 
+## D576: bounded hosted execution needs a successful continuation boundary
+
+Found while composing the next hosted dispatcher after the verified SQL-worker
+increment. Ending each bounded invocation by abandoning its lease would count
+ordinary progress as a failed attempt. A sufficiently large legitimate reindex
+would then exhaust the default attempt allowance despite successful pages.
+No hosted dispatcher has been deployed and no actual workload failure is claimed.
+
+Add an explicit fenced, progress-verified yield that preserves the cursor and
+attempt history without spending the failure budget. Require positive progress
+since claim, current authority and a live token/fence; a stale or zero-progress
+worker cannot extend retries. Verify more successful continuations than the initial
+attempt allowance, bounded genuine failures, duplicate/lost yield responses and
+cancel/revocation races before enabling hosted dispatch. Preserve the existing
+exhaustion and uncertain-outcome safeguards.
+
 ## D543: isolated GTK portal activation reports a missing display during passing GUI tests
 
 Observed 2026-10-31 in the minimum-runtime GUI logs. The session bus attempts to

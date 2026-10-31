@@ -240,5 +240,23 @@ it("reports the deferred native collection read as unavailable before invoking I
   await expect(state.adapter.listBudgets(session)).rejects.toMatchObject({
     code: "capability_unavailable",
   });
+  await expect(
+    state.adapter.jobs.read(session, { jobId: id }),
+  ).rejects.toMatchObject({ code: "capability_unavailable" });
+  await expect(
+    state.adapter.jobs.cancel(session, {
+      jobId: id,
+      requestId: id,
+      expectedVersion: 1,
+    }),
+  ).rejects.toMatchObject({ code: "capability_unavailable" });
+  await expect(
+    state.adapter.requestReindex(session, {
+      requestId: id,
+      scope: { kind: "personal" },
+      resource: "user_themes",
+      language: "es",
+    }),
+  ).rejects.toMatchObject({ code: "capability_unavailable" });
   expect(state.effects.invoke).toHaveBeenCalledTimes(1);
 });

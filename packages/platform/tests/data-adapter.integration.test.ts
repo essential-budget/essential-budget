@@ -322,3 +322,137 @@ describe("shared data adapter orchestration", () => {
     }
   });
 });
+
+const jobStatus = {
+  id,
+  scope: { kind: "personal", id },
+  kind: "search.reindex",
+  state: "queued",
+  attempts: 0,
+  maxAttempts: 5,
+  nextRunAt: "2026-10-31T00:00:00.000Z",
+  progressDone: 0,
+  progressTotal: null,
+  cancelRequestedAt: null,
+  finishedAt: null,
+  error: null,
+  createdAt: "2026-10-31T00:00:00.000Z",
+  updatedAt: "2026-10-31T00:00:00.000Z",
+  version: 1,
+};
+const jobCancellation = {
+  requestId: id,
+  job: {
+    ...jobStatus,
+    state: "cancelled",
+    cancelRequestedAt: "2026-10-31T00:00:01.000Z",
+    finishedAt: "2026-10-31T00:00:01.000Z",
+    version: 2,
+  },
+};
+const cancellationRequest = { jobId: id, requestId: id, expectedVersion: 1 };
+
+describe("scoped user job capability", () => {
+  it("validates mapped reads, cancellation receipts and authorized enqueue results", async () => {
+    const receipt = {
+      requestId: id,
+      jobId: other,
+      generation: 1,
+      resource: "user_themes",
+      language: "spanish",
+    };
+    const state = setup(async (call) => {
+      call.dispatched();
+      if (call.operation === "job.read") return jobStatus;
+      if (call.operation === "job.mutate") return jobCancellation;
+      return receipt;
+    });
+    await expect(
+      state.adapter.jobs.read(state.session, { jobId: id }),
+    ).resolves.toEqual(jobStatus);
+    await expect(
+      state.adapter.jobs.cancel(state.session, cancellationRequest),
+    ).resolves.toEqual(jobCancellation);
+    await expect(
+      state.adapter.requestReindex(state.session, {
+        requestId: id,
+        scope: { kind: "personal" },
+        resource: "user_themes",
+        language: "es",
+      }),
+    ).resolves.toEqual(receipt);
+    expect(
+      state.transport.execute.mock.calls.map(([call]) => call.operation),
+    ).toEqual(["job.read", "job.mutate", "search.mutate"]);
+    state.scope.clear();
+  });
+  it("refuses malformed read requests before dispatch", async () => {
+    const state = setup();
+    await expect(
+      state.adapter.jobs.read(state.session, { jobId: "invalid" }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    state.scope.clear();
+  });
+  it("rejects another job's well-formed response and an uncorrelated cancellation receipt", async () => {
+    for (const mutation of [false, true]) {
+      const state = setup(async (call) => {
+        call.dispatched();
+        return mutation
+          ? { ...jobCancellation, job: { ...jobCancellation.job, id: other } }
+          : { ...jobStatus, id: other };
+      });
+      await expect(
+        mutation
+          ? state.adapter.jobs.cancel(state.session, cancellationRequest)
+          : state.adapter.jobs.read(state.session, { jobId: id }),
+      ).rejects.toMatchObject({
+        code: mutation ? "transport_outcome_unknown" : "retry_later",
+      });
+      state.scope.clear();
+    }
+    const state = setup(async (call) => {
+      call.dispatched();
+      return { ...jobCancellation, requestId: other };
+    });
+    await expect(
+      state.adapter.jobs.cancel(state.session, cancellationRequest),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+    state.scope.clear();
+  });
+  it("does not confirm a cancelled scope from a late read or mutation response", async () => {
+    for (const mutation of [false, true]) {
+      const pending = deferred();
+      const state = setup((call) => {
+        call.dispatched();
+        return pending.promise;
+      });
+      const result = mutation
+        ? state.adapter.jobs.cancel(state.session, cancellationRequest)
+        : state.adapter.jobs.read(state.session, { jobId: id });
+      const refused = expect(result).rejects.toMatchObject({
+        code: mutation ? "transport_outcome_unknown" : "cancelled",
+      });
+      state.scope.clear();
+      pending.resolve(mutation ? jobCancellation : jobStatus);
+      await refused;
+    }
+  });
+  it("preserves an uncertain cancellation's request ID without automatic replay", async () => {
+    const state = setup(async (call) => {
+      call.dispatched();
+      throw new TypeError("Synthetic lost response");
+    });
+    await expect(
+      state.adapter.jobs.cancel(state.session, cancellationRequest),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+    expect(state.transport.execute).toHaveBeenCalledTimes(1);
+    state.scope.clear();
+  });
+});

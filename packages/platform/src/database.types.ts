@@ -202,6 +202,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_job_json: {
+        Args: {
+          target_job_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_job_settle: {
         Args: {
           target_job_id: string | null;
@@ -210,6 +216,13 @@ export type Database = {
           next_state: string | null;
           failure_code: string | null;
           expired: boolean | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_job_visible: {
+        Args: {
+          target_job_id: string | null;
+          actor: string | null;
         };
         Returns: boolean | null;
       };
@@ -307,6 +320,12 @@ export type Database = {
           target_position: string | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_publish_job_change: {
+        Args: {
+          target_job_id: string | null;
+        };
+        Returns: string | null;
       };
       fn_record_budget_change: {
         Args: {
@@ -1483,7 +1502,19 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string | null;
       };
+      fn_job_cancel: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_job_claim: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_job_read: {
         Args: {
           request: DatabaseJson | null;
         };
@@ -1508,6 +1539,12 @@ export type Database = {
         Returns: string | null;
       };
       fn_resolution_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_search_reindex: {
         Args: {
           request: DatabaseJson | null;
         };

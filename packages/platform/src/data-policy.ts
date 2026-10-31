@@ -35,3 +35,22 @@ export function matchesDataReceipt(
   const parsed = correlationSchema.safeParse(result);
   return parsed.success && parsed.data.requestId === requestId;
 }
+
+/** A valid response for another job cannot satisfy this caller's request. */
+export function matchesJobResponse(
+  operation: "job.read" | "job.mutate",
+  request: unknown,
+  result: unknown,
+): boolean {
+  const target = z.object({ jobId: uuidSchema }).safeParse(request);
+  const received = (
+    operation === "job.read"
+      ? z.object({ id: uuidSchema }).transform((value) => value.id)
+      : z
+          .object({ job: z.object({ id: uuidSchema }) })
+          .transform((value) => value.job.id)
+  ).safeParse(result);
+  return (
+    target.success && received.success && target.data.jobId === received.data
+  );
+}

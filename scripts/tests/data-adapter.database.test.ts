@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { z } from "zod";
+import { isDataMutation } from "../../packages/core/src/data-operations.js";
 import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
 import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
 import { databaseFailure } from "../../packages/platform/src/database-errors.js";
@@ -45,6 +46,9 @@ it("runs every shared data method against actual committed SQL and independent f
           "transaction.mutate": "fn_transaction_mutate",
           "occurrence.mutate": "fn_occurrence_mutate",
           "resolution.mutate": "fn_resolution_mutate",
+          "job.read": "fn_job_read",
+          "job.mutate": "fn_job_cancel",
+          "search.mutate": "fn_search_reindex",
         };
         call.dispatched();
         const output = await database.sql(`\\set QUIET on
@@ -69,7 +73,7 @@ it("runs every shared data method against actual committed SQL and independent f
         if (!reply.ok)
           throw databaseFailure(reply.error, {
             authority: "user",
-            operation: call.operation === "bootstrap" ? "read" : "mutation",
+            operation: isDataMutation(call.operation) ? "mutation" : "read",
           });
         return reply.value;
       },
@@ -78,6 +82,28 @@ it("runs every shared data method against actual committed SQL and independent f
   const session = scope.bind(connection, await adapter.bootstrap(connection));
   const result = await dataConformance(adapter, session);
   expect(result.mutationFamilies).toBe(7);
+  const queued = await adapter.requestReindex(session, {
+    requestId: id(9901),
+    scope: { kind: "personal" },
+    resource: "user_themes",
+    language: "es",
+  });
+  const job = await adapter.jobs.read(session, { jobId: queued.jobId });
+  expect(job).toMatchObject({ state: "queued", version: 1 });
+  const cancellation = {
+    jobId: job.id,
+    requestId: id(9902),
+    expectedVersion: job.version,
+  };
+  const cancelled = await adapter.jobs.cancel(session, cancellation);
+  expect(cancelled.job).toMatchObject({ state: "cancelled", version: 2 });
+  await expect(adapter.jobs.cancel(session, cancellation)).resolves.toEqual(
+    cancelled,
+  );
+  await expect(adapter.jobs.read(session, { jobId: job.id })).resolves.toEqual(
+    cancelled.job,
+  );
+
   const readback = await database.sql(`\\set QUIET on
     SELECT jsonb_build_object(
       'balance',(SELECT balance FROM public.accounts WHERE id=(${json(result.accountId)}#>>'{}')::uuid),

@@ -4,6 +4,12 @@ import {
   budgetCommandSchema,
   budgetMutationResultSchema,
   budgetListResultSchema,
+  jobReadRequestSchema,
+  jobStatusSchema,
+  jobCancelRequestSchema,
+  jobCancellationResultSchema,
+  searchReindexRequestSchema,
+  searchReindexReceiptSchema,
   isDataMutation,
   matchesBudgetReceipt,
   accountCommandSchema,
@@ -35,9 +41,13 @@ import {
   dataRequestTimeout,
   dataTimeout,
   matchesDataReceipt,
+  matchesJobResponse,
 } from "./data-policy.js";
 import type { AdapterScope } from "./adapter-scope.js";
-import type { CapabilityOptions as OperationOptions } from "./capability-contracts.js";
+import type {
+  CapabilityOptions as OperationOptions,
+  JobCapability,
+} from "./capability-contracts.js";
 
 export interface DataTransport {
   execute(call: {
@@ -139,6 +149,14 @@ export function createDataAdapter(input: {
         !matchesBudgetReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
+      if (
+        (operation === "job.read" || operation === "job.mutate") &&
+        !matchesJobResponse(operation, request, result.data)
+      ) {
+        throw platformError(
+          mutation ? "transport_outcome_unknown" : "retry_later",
+        );
+      }
       if (requestId !== undefined) {
         if (!matchesDataReceipt(result.data, requestId))
           throw platformError("transport_outcome_unknown");
@@ -175,7 +193,7 @@ export function createDataAdapter(input: {
     Input extends { requestId: string },
     Output extends { requestId: string },
   >(
-    operation: Exclude<DataOperation, "bootstrap" | "budget.list">,
+    operation: Extract<DataOperation, `${string}.mutate`>,
     requestSchema: z.ZodType<Input>,
     resultSchema: z.ZodType<Output>,
   ) {
@@ -197,7 +215,26 @@ export function createDataAdapter(input: {
       );
     };
   }
+  const jobs: JobCapability = {
+    read(context, request, options = {}) {
+      const parsed = jobReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(context, "job.read", parsed.data, jobStatusSchema, options);
+    },
+    cancel: mutation(
+      "job.mutate",
+      jobCancelRequestSchema,
+      jobCancellationResultSchema,
+    ),
+  };
   return {
+    jobs,
+    requestReindex: mutation(
+      "search.mutate",
+      searchReindexRequestSchema,
+      searchReindexReceiptSchema,
+    ),
     bootstrap: (context: ConnectionContext, options: OperationOptions = {}) =>
       run(context, "bootstrap", undefined, bootstrapSchema, options),
     listBudgets: (context: SessionContext, options: OperationOptions = {}) =>

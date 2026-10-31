@@ -4,6 +4,7 @@ import {
   dataTimeout,
   dataRequestTimeout,
   matchesDataReceipt,
+  matchesJobResponse,
   nextDataSlotCount,
 } from "../src/data-policy.js";
 
@@ -56,4 +57,16 @@ describe("shared data request policies", () => {
     ])
       expect(matchesDataReceipt(value, id)).toBe(false);
   });
+});
+
+it("correlates read and cancellation results to the exact requested job", () => {
+  for (const operation of ["job.read", "job.mutate"] as const) {
+    const result = operation === "job.read" ? { id } : { job: { id } };
+    expect(matchesJobResponse(operation, { jobId: id }, result)).toBe(true);
+    expect(matchesJobResponse(operation, { jobId: other }, result)).toBe(false);
+    expect(matchesJobResponse(operation, { jobId: "invalid" }, result)).toBe(
+      false,
+    );
+    expect(matchesJobResponse(operation, { jobId: id }, {})).toBe(false);
+  }
 });

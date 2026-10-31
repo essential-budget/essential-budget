@@ -331,10 +331,11 @@ UUIDs, safe positive generation, resource and canonical language. Claims stay
 private; results distinguish progress/completion, lost leases, cancellation,
 denied authority and supersession without returning a token or raw error text.
 
-These schemas do not add a feature-facing client RPC. Migration `0039` supplies
-the database operation that future settings commands and the phase 04 worker
-must call atomically. Both adapters must preserve those validated results and
-the [search contract](search.md), including generation and committed progress.
+The original `0039` increment supplied the private database operation. Migration
+`0043` now wraps it in the authorized feature-facing command described under
+[user job capability](#user-job-capability), preserving canonicalization, generation
+and committed progress. Both adapters must preserve the validated results and the
+[search contract](search.md); native execution remains deferred.
 
 ## Shared data adapter increment
 
@@ -459,3 +460,19 @@ damaged storage is preserved and blocks new writes until recovery. The shared
 committed RPC responses replace transport event confirmation. See the
 [mutation evidence](../plans/migration/evidence/04.2-browser-mutations.md) for
 actual checks and remaining feature/native/managed-service obligations.
+
+## User job capability
+
+`DataAdapter.jobs` implements the existing `JobCapability` read/cancel contract;
+`requestReindex` exposes the validated reindex request/receipt. Hosted operations
+map to `fn_job_read`, `fn_job_cancel` and `fn_search_reindex`. The first is a read;
+the latter two use the shared committed-request correlation and uncertain-outcome
+boundary. Worker claim/run capabilities remain service-only and separate.
+
+The current requesting actor owns visibility, with personal ownership, current
+budget access or actual instance administration as appropriate. Status excludes
+worker credentials, parameters and diagnostics. Cancel is versioned and uses common
+receipt replay after current authorization; wrong-job replies and stale scopes
+cannot confirm it. Reindex still delegates canonicalization/generation to the
+existing private command and retains local recovery gating. See
+[executed capability evidence](../plans/migration/evidence/04.4-job-capability.md).

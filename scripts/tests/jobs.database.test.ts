@@ -61,14 +61,14 @@ describe("durable execution and revision metadata", () => {
 
   it("keeps actor/request identity and tombstones durable without financial event payloads", async () => {
     await database.sql(`BEGIN; ${fixture}
-      UPDATE public.scope_revisions SET revision = 1;
+      UPDATE public.scope_revisions SET revision = 2;
       INSERT INTO public.mutation_receipts (actor_id, request_id, scope_kind, scope_id, command, input_sha256, result, committed_revision) VALUES
-        ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000030', 'personal', '00000000-0000-4000-8000-000000000001', 'synthetic-delete', repeat('a',64), '{"entities":[],"deleted":[]}', 1);
+        ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000030', 'personal', '00000000-0000-4000-8000-000000000001', 'synthetic-delete', repeat('a',64), '{"entities":[],"deleted":[]}', 2);
       ${reject("INSERT INTO public.mutation_receipts SELECT * FROM public.mutation_receipts", "unique_violation")}
       ${reject("UPDATE public.mutation_receipts SET result = '[]'", "check_violation")}
-      ${reject("UPDATE public.scope_revisions SET minimum_retained_revision = 2", "check_violation")}
+      ${reject("UPDATE public.scope_revisions SET minimum_retained_revision = 3", "check_violation")}
       INSERT INTO public.scope_changes (scope_kind, scope_id, revision, ordinal, entity_kind, entity_id, entity_version, operation) VALUES
-        ('personal', '00000000-0000-4000-8000-000000000001', 1, 1, 'synthetic-asset', '00000000-0000-4000-8000-000000000040', 2, 'delete');
+        ('personal', '00000000-0000-4000-8000-000000000001', 2, 1, 'synthetic-asset', '00000000-0000-4000-8000-000000000040', 2, 'delete');
       ${reject("INSERT INTO public.scope_changes SELECT * FROM public.scope_changes", "unique_violation")}
       ${reject("UPDATE public.scope_changes SET operation = 'financial-payload'", "check_violation")}
       ${reject("DELETE FROM public.scope_revisions", "foreign_key_violation")}

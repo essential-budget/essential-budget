@@ -1726,3 +1726,18 @@ covers 598 files; no new dependency or UI copy is introduced. See
 and remaining public capability/dispatcher/maintenance work. The complete aggregate
 passes 750 SQL cases and eight real browser/SQL smoke cases with independent
 container absence and unchanged implementation digests.
+
+## Phase 04.4 user job capability
+
+Migration `0043` owns status/resource authorization, versioned cancellation, public
+reindex receipt wrapping and personal identifier publication. The SQL remains an
+effect with actual local/hosted-schema tests. Seven routines enter the complete
+resource/access inventories and both raw catalogs. Source classification is 600.
+The existing pure data policy adds exact job-response identity; all 76 pure files
+meet per-file 100% across four metrics in 557 unit cases. Existing adapter/transport
+lifetimes expose JobCapability without another request engine. No dependency or
+UI copy is added. The [capability evidence](../plans/migration/evidence/04.4-job-capability.md)
+records 105 focused SQL and 188 integration cases, followed by the complete 782-case
+SQL regression and eight browser/SQL smoke cases with independent cleanup.
+Progress-safe continuation and hosted dispatch remain required. Native operations
+remain explicitly unavailable before IPC.

@@ -773,6 +773,41 @@
       "name": "public.fn_job_run",
       "test": "scripts/tests/job-execution.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_job_visible",
+      "test": "scripts/tests/job-capability.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_job_json",
+      "test": "scripts/tests/job-capability.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_publish_job_change",
+      "test": "scripts/tests/job-capability.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_record_job_change",
+      "test": "scripts/tests/job-capability.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_job_read",
+      "test": "scripts/tests/job-capability.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_job_cancel",
+      "test": "scripts/tests/job-capability.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_search_reindex",
+      "test": "scripts/tests/job-capability.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

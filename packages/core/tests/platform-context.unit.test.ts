@@ -128,3 +128,10 @@ it("separates read outcomes from uncertain mutation outcomes", () => {
   expect(isDataMutation("budget.list")).toBe(false);
   expect(isDataMutation("budget.mutate")).toBe(true);
 });
+
+it("classifies job reads separately from cancellable/replayable mutations", () => {
+  expect(dataOperationSchema.parse("job.read")).toBe("job.read");
+  expect(isDataMutation("job.read")).toBe(false);
+  expect(isDataMutation("job.mutate")).toBe(true);
+  expect(isDataMutation("search.mutate")).toBe(true);
+});

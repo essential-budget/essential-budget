@@ -77,6 +77,7 @@ const applicationCodes = new Map<string, DomainErrorCode>([
   ["42501:EB_WRONG_IDENTITY_MODE", "capability_unavailable"],
   ["55000:EB_AUTH_RECONCILIATION_REQUIRED", "capability_unavailable"],
   ["55000:EB_HOSTED_AUTH_REQUIRED", "capability_unavailable"],
+  ["55000:EB_JOB_KIND_UNAVAILABLE", "capability_unavailable"],
   ["55000:EB_RECOVERY_REQUIRED", "recovery_required"],
   ["55000:EB_SECRET_LOGGING_UNSAFE", "capability_unavailable"],
   ["55000:EB_SECRET_UNAVAILABLE", "capability_unavailable"],

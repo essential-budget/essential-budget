@@ -37,6 +37,9 @@ const rpcNames = {
   "transaction.mutate": "fn_transaction_mutate",
   "occurrence.mutate": "fn_occurrence_mutate",
   "resolution.mutate": "fn_resolution_mutate",
+  "job.read": "fn_job_read",
+  "job.mutate": "fn_job_cancel",
+  "search.mutate": "fn_search_reindex",
 } satisfies Record<DataOperation, string>;
 export function hostedDataDestination(
   reference: string,

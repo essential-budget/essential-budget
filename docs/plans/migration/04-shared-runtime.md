@@ -64,11 +64,18 @@ Handle revocation events promptly in cooperative clients, invalidate state, and 
 
 ### 04.4 Durable claim and execution protocol
 
+The subsequent [user job capability](evidence/04.4-job-capability.md) adds authorized
+read/cancel, common request replay, reindex enqueue and personal job events through
+the scoped platform adapter. Focused SQL, integration, unit/coverage and static
+checks pass; the complete regression passes 782 SQL and eight browser/SQL smoke
+cases with independent cleanup. Progress-safe continuation, hosted dispatch/cron, maintenance,
+retained UI consumers, external effects and native execution remain required.
+
 The [SQL worker increment](evidence/04.4-sql-worker.md) implements atomic bounded
 claims, leases, fencing, attempt outcomes and execution-time authorization for the
 existing reindex consumer. All 45 worker cases and 24 catalog/privilege cases pass;
 the complete regression also passes all 750 SQL cases and eight browser/SQL smoke
-cases with independent cleanup. Public status/cancellation, hosted
+cases with independent cleanup. Public status/cancellation is covered by the subsequent increment above. Hosted
 dispatch/cron, outbox maintenance, external-effect reconciliation and deferred
 native execution remain required. This does not complete the slice.
 

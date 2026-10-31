@@ -253,6 +253,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0042_job_execution.sql",
       "sha256": "b30cccee20653a9db05ad564a0859f04abf7d0e118ac9f68fbf1a0539d74ceac"
+    },
+    {
+      "id": "0043_job_capability",
+      "scope": "shared",
+      "file": "supabase/migrations/0043_job_capability.sql",
+      "sha256": "8b90c0990af8d20e6c919b66061eaa7bc18ff8073be1bb50f16fa9089837a8fe"
     }
   ]
 }

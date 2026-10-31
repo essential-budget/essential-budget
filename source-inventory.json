@@ -2390,5 +2390,13 @@
   "packages/core/tests/job-execution.unit.test.ts": {
     "kind": "test",
     "reason": "Private job protocol success, untrusted input and safe bounded outcome contracts."
+  },
+  "supabase/migrations/0043_job_capability.sql": {
+    "kind": "effect",
+    "reason": "Authorized SQL job reads, versioned cancellation, reindex command receipts and personal identifier publication."
+  },
+  "scripts/tests/job-capability.database.test.ts": {
+    "kind": "test",
+    "reason": "Real database ownership, cancellation/replay, event privacy and concurrent worker/user command checks."
   }
 }

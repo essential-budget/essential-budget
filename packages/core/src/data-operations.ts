@@ -11,6 +11,9 @@ export const dataOperationSchema = z.enum([
   "transaction.mutate",
   "occurrence.mutate",
   "resolution.mutate",
+  "job.read",
+  "job.mutate",
+  "search.mutate",
 ]);
 export type DataOperation = z.infer<typeof dataOperationSchema>;
 
