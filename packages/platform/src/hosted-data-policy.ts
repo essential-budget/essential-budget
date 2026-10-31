@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   dataOperationSchema,
+  isDataMutation,
   type DataOperation,
 } from "@essential-budget/core";
 import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
@@ -28,6 +29,7 @@ export function hostedDataConfiguration(
 }
 const rpcNames = {
   bootstrap: "fn_session_bootstrap",
+  "budget.list": "fn_budgets_read",
   "budget.mutate": "fn_budget_mutate",
   "account.mutate": "fn_account_mutate",
   "category.mutate": "fn_category_mutate",
@@ -58,10 +60,10 @@ export function dataHttpFailure(
   if (sqlFailureSchema.safeParse(body).success)
     return databaseFailure(body, {
       authority: "user",
-      operation: operation === "bootstrap" ? "read" : "mutation",
+      operation: isDataMutation(operation) ? "mutation" : "read",
     });
   if (status === 403) return platformError("denied");
   return platformError(
-    operation === "bootstrap" ? "retry_later" : "transport_outcome_unknown",
+    isDataMutation(operation) ? "transport_outcome_unknown" : "retry_later",
   );
 }

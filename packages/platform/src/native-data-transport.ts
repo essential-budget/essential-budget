@@ -1,3 +1,4 @@
+import { platformError } from "@essential-budget/core/errors";
 import type { DataTransport } from "./data-adapter.js";
 import {
   encodeNativeDataRequest,
@@ -14,6 +15,9 @@ export function createNativeDataTransport(effects: {
 }): DataTransport {
   return {
     async execute(call) {
+      // The browser read is not yet part of the deferred native command protocol.
+      if (call.operation === "budget.list")
+        throw platformError("capability_unavailable");
       const callId = effects.callId();
       const payload = encodeNativeDataRequest({
         protocolVersion: 1,

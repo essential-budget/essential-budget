@@ -9,7 +9,7 @@ import {
 } from "./primitives.js";
 
 const mode = z.enum(["local", "hosted"]);
-const budget = z.strictObject({
+export const budgetSummarySchema = z.strictObject({
   id: uuidSchema,
   name: z.string().min(1),
   currency: currencySchema,
@@ -32,7 +32,7 @@ const ready = z
     selectedBudgetId: uuidSchema.nullable(),
     localRecoveryRequired: z.boolean(),
     scopeRevision: countSchema,
-    budgets: z.array(budget),
+    budgets: z.array(budgetSummarySchema),
   })
   .refine(
     (value) =>
@@ -62,3 +62,5 @@ export const bootstrapSchema = z.discriminatedUnion("state", [
   ready,
 ]);
 export type Bootstrap = z.infer<typeof bootstrapSchema>;
+
+export type BudgetSummary = z.infer<typeof budgetSummarySchema>;

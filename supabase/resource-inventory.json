@@ -743,6 +743,11 @@
       "name": "eb_private.fn_search_reindex_batch",
       "test": "scripts/tests/search-reindex.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_budgets_read",
+      "test": "scripts/tests/budget-reads.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

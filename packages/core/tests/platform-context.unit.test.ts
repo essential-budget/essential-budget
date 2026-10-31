@@ -1,6 +1,6 @@
 import { hostedPreferenceScope } from "../src/platform-context.js";
 import { describe, expect, it } from "vitest";
-import { dataOperationSchema } from "../src/data-operations.js";
+import { dataOperationSchema, isDataMutation } from "../src/data-operations.js";
 import {
   connectionContextSchema,
   connectionSelectionSchema,
@@ -19,6 +19,7 @@ describe("selected connection and established session contexts", () => {
   it("allowlists existing portable operations without accepting RPC or SQL names", () => {
     for (const name of [
       "bootstrap",
+      "budget.list",
       "budget.mutate",
       "account.mutate",
       "category.mutate",
@@ -120,4 +121,10 @@ it("isolates preferences for cloned instance and user IDs in different projects"
   expect(() =>
     hostedPreferenceScope("a".repeat(20), { ...context, mode: "local" }),
   ).toThrow("capability_unavailable");
+});
+
+it("separates read outcomes from uncertain mutation outcomes", () => {
+  expect(isDataMutation("bootstrap")).toBe(false);
+  expect(isDataMutation("budget.list")).toBe(false);
+  expect(isDataMutation("budget.mutate")).toBe(true);
 });

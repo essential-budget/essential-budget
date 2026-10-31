@@ -3,6 +3,9 @@ import {
   bootstrapSchema,
   budgetCommandSchema,
   budgetMutationResultSchema,
+  budgetListResultSchema,
+  isDataMutation,
+  matchesBudgetReceipt,
   accountCommandSchema,
   accountMutationResultSchema,
   categoryCommandSchema,
@@ -69,7 +72,8 @@ export function createDataAdapter(input: {
     options: OperationOptions,
     requestId?: string,
   ): Promise<Output> {
-    const mutation = operation !== "bootstrap";
+    const mutation = isDataMutation(operation);
+    const sessionRequired = operation !== "bootstrap";
     let dispatched = false;
     let timedOut = false;
     const controller = new AbortController();
@@ -78,13 +82,13 @@ export function createDataAdapter(input: {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let admission: { release(): void } | undefined;
     try {
-      const parsedContext = mutation
+      const parsedContext = sessionRequired
         ? sessionContextSchema.safeParse(expected)
         : connectionContextSchema.safeParse(expected);
       if (!parsedContext.success) throw platformError("invalid_input");
       const context = Object.freeze(parsedContext.data);
       if (!sameConnection(bound, context)) throw platformError("cancelled");
-      const lease = mutation
+      const lease = sessionRequired
         ? scope.captureSession(sessionContextSchema.parse(context))
         : scope.captureConnection(context);
       signals.push(lease.signal);
@@ -117,15 +121,24 @@ export function createDataAdapter(input: {
         controller.signal,
       );
       if (controller.signal.aborted) throw platformError("cancelled");
-      if (mutation) scope.captureSession(sessionContextSchema.parse(context));
+      if (sessionRequired)
+        scope.captureSession(sessionContextSchema.parse(context));
       else scope.captureConnection(context);
       const result = schema.safeParse(raw);
       if (!result.success)
         throw platformError(
           mutation ? "transport_outcome_unknown" : "retry_later",
         );
-      if (!mutation && bootstrapSchema.parse(result.data).mode !== bound.mode)
+      if (
+        operation === "bootstrap" &&
+        bootstrapSchema.parse(result.data).mode !== bound.mode
+      )
         throw platformError("capability_unavailable");
+      if (
+        operation === "budget.mutate" &&
+        !matchesBudgetReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
       if (requestId !== undefined) {
         if (!matchesDataReceipt(result.data, requestId))
           throw platformError("transport_outcome_unknown");
@@ -162,7 +175,7 @@ export function createDataAdapter(input: {
     Input extends { requestId: string },
     Output extends { requestId: string },
   >(
-    operation: Exclude<DataOperation, "bootstrap">,
+    operation: Exclude<DataOperation, "bootstrap" | "budget.list">,
     requestSchema: z.ZodType<Input>,
     resultSchema: z.ZodType<Output>,
   ) {
@@ -187,6 +200,8 @@ export function createDataAdapter(input: {
   return {
     bootstrap: (context: ConnectionContext, options: OperationOptions = {}) =>
       run(context, "bootstrap", undefined, bootstrapSchema, options),
+    listBudgets: (context: SessionContext, options: OperationOptions = {}) =>
+      run(context, "budget.list", {}, budgetListResultSchema, options),
     mutateBudget: mutation(
       "budget.mutate",
       budgetCommandSchema,

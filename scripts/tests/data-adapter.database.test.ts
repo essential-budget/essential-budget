@@ -38,6 +38,7 @@ it("runs every shared data method against actual committed SQL and independent f
         const names = {
           bootstrap: "fn_session_bootstrap",
           "budget.mutate": "fn_budget_mutate",
+          "budget.list": "fn_budgets_read",
           "account.mutate": "fn_account_mutate",
           "category.mutate": "fn_category_mutate",
           "flow.mutate": "fn_flow_mutate",

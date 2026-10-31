@@ -1662,3 +1662,21 @@ records 528 unit, 145 integration, 17 component and 25 browser cases, all 70 pur
 TypeScript files at per-file 100%, and static/build checks. These are browser
 identity results; financial mutations, complete provisioning and managed-service
 acceptance remain separate requirements.
+
+## Phase 04.2 browser mutation consumer
+
+Core owns `budget-reconciliation.ts`, `budget-optimism.ts`, strict collection reads
+and receipt binding. Platform owns mutation policy/pipeline, budget collection and
+journal effects, with the session as their lifetime owner. `useApiRequest` and the
+initial manual budget page consume this boundary. New pure modules are enumerated
+in `source-inventory.json`; all 73 pure TypeScript files meet per-file 100% across
+four metrics in 541 unit cases. There are 167 platform integration, 21 component,
+25 existing browser and four additional real SQL browser smoke cases.
+
+The smoke lives in `scripts/browser/mutations.spec.ts` with a dedicated loopback
+configuration and positively identified disposable PostgreSQL. It adds the root
+declaration of the already pinned Playwright dependency, without a new version or
+production service. The former failing placeholder is removed; local/full/web
+validation now executes real mutation round trips. Full retained grid and feature
+ports, native read protocol and actual managed realtime remain pending. See the
+[04.2 evidence](../plans/migration/evidence/04.2-browser-mutations.md).

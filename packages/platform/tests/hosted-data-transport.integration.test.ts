@@ -476,3 +476,58 @@ describe("hosted data transport boundary", () => {
     }
   });
 });
+
+it("reads the authorized budget collection without replacing the bootstrap transport identity", async () => {
+  const snapshot = { scopeRevision: 5, budgets: [] };
+  const state = harness(json(ready), json(snapshot), json(receipt));
+  const session = await state.initialize();
+  await expect(state.adapter.listBudgets(session)).resolves.toEqual(snapshot);
+  expect(state.fetch.mock.calls[1]?.[0]).toBe(
+    origin + "/rest/v1/rpc/fn_budgets_read",
+  );
+  expect(state.fetch.mock.calls[1]?.[1].body).toBe(
+    JSON.stringify({ request: {} }),
+  );
+  await expect(state.adapter.mutateBudget(session, command)).resolves.toEqual(
+    receipt,
+  );
+  expect(state.fetch).toHaveBeenCalledTimes(3);
+});
+it("keeps malformed and failed list responses retryable without uncertain-write classification", async () => {
+  const state = harness(
+    json(ready),
+    json({ scopeRevision: -1, budgets: [] }),
+    json(null, 502),
+  );
+  const session = await state.initialize();
+  await expect(state.adapter.listBudgets(session)).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  await expect(state.adapter.listBudgets(session)).rejects.toMatchObject({
+    code: "retry_later",
+  });
+});
+it("requires a bound session for list reads and cancels old-group reads", async () => {
+  const late = deferred<Response>();
+  const state = harness(json(ready), () => late.promise);
+  const unbound = { ...state.connection, instanceId: id, userId: id };
+  await expect(state.adapter.listBudgets(unbound)).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  expect(state.fetch).not.toHaveBeenCalled();
+  const session = await state.initialize();
+  const pending = state.adapter.listBudgets(session);
+  const cancelled = expect(pending).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  await vi.waitFor(() => expect(state.fetch).toHaveBeenCalledTimes(2));
+  state.scope.clear();
+  await cancelled;
+  late.resolve(
+    responseAt(
+      origin + "/rest/v1/rpc/fn_budgets_read",
+      JSON.stringify({ scopeRevision: 1, budgets: [] }),
+      { headers: { "content-type": "application/json" } },
+    ),
+  );
+});

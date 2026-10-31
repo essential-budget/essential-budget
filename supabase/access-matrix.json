@@ -1248,6 +1248,19 @@
       "name": "eb_private.fn_search_reindex_batch",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_budgets_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
     }
   ]
 }

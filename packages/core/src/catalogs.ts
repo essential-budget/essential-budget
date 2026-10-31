@@ -2,6 +2,26 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  createBudget: "Create Budget",
+  renameBudget: "Rename Budget",
+  deleteBudget: "Delete Budget",
+  refreshBudgets: "Refresh budgets",
+  budgetName: "Budget name",
+  budgetCurrency: "Currency code",
+  budgetAccess: "Access",
+  budgetOwner: "Owner",
+  budgetEditor: "Can edit",
+  budgetViewer: "Can view",
+  budgetRowStatus: "{{currency}} · {{status}}",
+  budgetPending: "Unconfirmed",
+  deleteBudgetConfirm: "Delete “{{name}}”? This cannot be undone.",
+  budgetUnconfirmed:
+    "The result of this change is not confirmed. Retry to check it safely before making another change.",
+  budgetRecoveryError:
+    "Pending changes could not be recovered. Check that browser storage is available and retry.",
+  budgetConflictHelp:
+    "This budget changed elsewhere. Close this dialog, review the updated budget, and try again.",
+
   groups: "Groups",
   chooseGroup: "Choose a group",
   groupLink: "Group connection link",
@@ -91,6 +111,27 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  createBudget: "Crear presupuesto",
+  renameBudget: "Renombrar presupuesto",
+  deleteBudget: "Eliminar presupuesto",
+  refreshBudgets: "Actualizar presupuestos",
+  budgetName: "Nombre del presupuesto",
+  budgetCurrency: "Código de moneda",
+  budgetAccess: "Acceso",
+  budgetOwner: "Propietario",
+  budgetEditor: "Puede editar",
+  budgetViewer: "Puede ver",
+  budgetRowStatus: "{{currency}} · {{status}}",
+  budgetPending: "Sin confirmar",
+  deleteBudgetConfirm:
+    "¿Eliminar «{{name}}»? Esta acción no se puede deshacer.",
+  budgetUnconfirmed:
+    "El resultado de este cambio no está confirmado. Reintenta para comprobarlo de forma segura antes de hacer otro cambio.",
+  budgetRecoveryError:
+    "No se pudieron recuperar los cambios pendientes. Comprueba que el almacenamiento del navegador esté disponible y reintenta.",
+  budgetConflictHelp:
+    "Este presupuesto cambió en otro lugar. Cierra este diálogo, revisa el presupuesto actualizado y vuelve a intentarlo.",
+
   groups: "Grupos",
   chooseGroup: "Elige un grupo",
   groupLink: "Enlace de conexión al grupo",

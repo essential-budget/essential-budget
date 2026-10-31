@@ -1,5 +1,6 @@
 import {
   hostedConnectionSchema,
+  hostedPreferenceScope,
   type HostedConnection,
 } from "@essential-budget/core";
 import {
@@ -14,7 +15,12 @@ import {
   type BrowserAuthEffects,
   type HostedAuth,
 } from "./hosted-auth.js";
+import { createBrowserBudgetJournal } from "./budget-journal.js";
 import type { AuthIdentity } from "./hosted-auth-policy.js";
+import {
+  createBudgetCollection,
+  type BudgetCollection,
+} from "./budget-collection.js";
 import {
   createSessionBootstrap,
   type SessionBootstrapState,
@@ -29,7 +35,9 @@ export type BrowserSessionState = Readonly<
 >;
 
 /** Composition owns Auth, adapter scope and bootstrap as one selected-group lifetime. */
-export function createBrowserSession(effects: BrowserAuthEffects) {
+export function createBrowserSession(
+  effects: BrowserAuthEffects & { mutationStorage?: Storage },
+) {
   const scope = createAdapterScope();
   const events = new EventTarget();
   const listeners = new Set<() => void>();
@@ -38,6 +46,7 @@ export function createBrowserSession(effects: BrowserAuthEffects) {
   let auth: HostedAuth | undefined;
   let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
   let data: DataAdapter | undefined;
+  let budgets: BudgetCollection | undefined;
   let identity: AuthIdentity | null = null;
   let unsubscribeAuth = () => {};
   let unsubscribeBootstrap = () => {};
@@ -50,6 +59,8 @@ export function createBrowserSession(effects: BrowserAuthEffects) {
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    budgets?.dispose();
+    budgets = undefined;
     unsubscribeBootstrap();
     unsubscribeBootstrap = () => {};
     bootstrap?.dispose();
@@ -134,6 +145,26 @@ export function createBrowserSession(effects: BrowserAuthEffects) {
       const update = () => {
         if (bootstrap !== currentBootstrap || closed) return;
         const snapshot = currentBootstrap.getSnapshot();
+        if (snapshot.status === "ready" && !budgets && data) {
+          budgets = createBudgetCollection({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+            initial: snapshot.bootstrap.budgets,
+            scopeRevision: snapshot.bootstrap.scopeRevision,
+            ...(effects.mutationStorage
+              ? {
+                  journal: createBrowserBudgetJournal(
+                    effects.mutationStorage,
+                    hostedPreferenceScope(
+                      connection.projectReference,
+                      snapshot.context,
+                    ),
+                  ),
+                }
+              : {}),
+          });
+        }
         publish({ ...snapshot, connection, identity: selectedIdentity });
       };
       unsubscribeBootstrap = currentBootstrap.subscribe(update);
@@ -218,10 +249,15 @@ export function createBrowserSession(effects: BrowserAuthEffects) {
       if (selection) select(selection);
     },
     ready() {
-      if (closed || !data || state.status !== "ready")
+      if (closed || !data || !budgets || state.status !== "ready")
         throw platformError("unauthenticated");
       scope.captureSession(state.context);
-      return { data, context: state.context, bootstrap: state.bootstrap };
+      return {
+        data,
+        budgets,
+        context: state.context,
+        bootstrap: state.bootstrap,
+      };
     },
     dispose() {
       if (closed) return;

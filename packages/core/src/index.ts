@@ -134,3 +134,23 @@ export {
 } from "./hosted-connection.js";
 
 export { hostedPreferenceScope } from "./platform-context.js";
+
+export { budgetListResultSchema, type BudgetListResult } from "./budgets.js";
+export { isDataMutation } from "./data-operations.js";
+
+export { budgetSummarySchema, type BudgetSummary } from "./bootstrap.js";
+
+export {
+  initialBudgetRecords,
+  applyBudgetReceipt,
+  applyBudgetRead,
+  type BudgetRecords,
+} from "./budget-reconciliation.js";
+export { matchesBudgetReceipt } from "./budgets.js";
+
+export {
+  optimisticBudgetRows,
+  budgetMutationResource,
+  type BudgetPending,
+  type BudgetViewRow,
+} from "./budget-optimism.js";

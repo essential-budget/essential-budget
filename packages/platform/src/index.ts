@@ -225,3 +225,18 @@ export { bootstrapPreferences } from "./bootstrap-snapshot.js";
 export { hostedFileOrigin as hostedProjectOrigin } from "@essential-budget/core/file-access";
 
 export { hostedPreferenceScope } from "@essential-budget/core";
+
+export {
+  budgetListResultSchema,
+  type BudgetListResult,
+} from "@essential-budget/core";
+
+export {
+  createMutationPipeline,
+  type MutationPipeline,
+  type MutationOptions,
+} from "./mutation-pipeline.js";
+export { type BudgetCollection } from "./budget-collection.js";
+export { type BudgetViewRow, type BudgetSummary } from "@essential-budget/core";
+
+export { platformError } from "@essential-budget/core/errors";

@@ -61,6 +61,7 @@ const storage = {
 const browser =
   runtime === "web"
     ? createBrowserSession({
+        mutationStorage: localStorage,
         storage,
         fetch: (url, init) => fetch(url, init),
         storageChanges: (listener) => {

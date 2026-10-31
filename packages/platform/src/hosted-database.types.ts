@@ -1430,6 +1430,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budgets_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_category_mutate: {
         Args: {
           request: DatabaseJson | null;

@@ -40,8 +40,8 @@ jobs:
           bun run --cwd apps/web prepare:browser --with-deps
           rustup toolchain install nightly-2026-10-14 --profile minimal --component llvm-tools-preview
           docker pull postgres@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826
-      # Same full gate as local development. Real mutation smoke joins verify
-      # when phases 02/04 supply the database/platform mutation contract.
+      # Same full gate as local development, including browser mutation smoke
+      # against disposable PostgreSQL with no hosted credentials.
       - run: bun run verify:foundation
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

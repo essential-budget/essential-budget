@@ -230,3 +230,15 @@ describe("native invocation orchestration with an injected IPC effect", () => {
     expect(state.effects.invoke).not.toHaveBeenCalled();
   });
 });
+
+it("reports the deferred native collection read as unavailable before invoking IPC", async () => {
+  const state = harness(async () => reply(ready));
+  const session = state.scope.bind(
+    state.connection,
+    await state.adapter.bootstrap(state.connection),
+  );
+  await expect(state.adapter.listBudgets(session)).rejects.toMatchObject({
+    code: "capability_unavailable",
+  });
+  expect(state.effects.invoke).toHaveBeenCalledTimes(1);
+});

@@ -17,7 +17,7 @@
     "test:unit": "node scripts/run-local.mjs check:unit",
     "test:coverage": "node scripts/run-local.mjs check:source check:coverage probe:coverage && bun run report:coverage",
     "test:integration": "node scripts/run-local.mjs test:integration",
-    "verify": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused check:coverage probe:coverage test:component check:hygiene-artifacts check:network check:native && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run report:coverage",
+    "verify": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused check:coverage probe:coverage test:component check:hygiene-artifacts check:network check:native && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run test:e2e:smoke && bun run report:coverage",
     "build:probe": "turbo run build:probe",
     "probe:native": "turbo run probe:native",
     "probe:restricted-network": "turbo run probe:restricted-network",
@@ -42,7 +42,7 @@
     "check:controls": "python3 scripts/gate-controls.py",
     "check:cache": "python3 scripts/cache-controls.py",
     "check:network": "node scripts/network-control.mjs",
-    "check:smoke-readiness": "node scripts/smoke-readiness.mjs",
+    "check:smoke-readiness": "playwright test --config playwright.smoke.config.ts",
     "test:component": "node scripts/run-local.mjs test:component",
     "test:e2e": "node scripts/run-local.mjs test:e2e",
     "test:e2e:smoke": "node scripts/run-local.mjs check:smoke-readiness",
@@ -100,7 +100,8 @@
     "zod": "4.6.7",
     "stylelint": "17.16.0",
     "stylelint-config-standard-scss": "17.0.0",
-    "knip": "6.41.0"
+    "knip": "6.41.0",
+    "@playwright/test": "1.64.1"
   },
   "type": "module",
   "license": "MIT"

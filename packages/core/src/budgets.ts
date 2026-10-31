@@ -2,6 +2,7 @@ import { z } from "zod";
 import { entityNameSchema, storedEntityNameSchema } from "./entity-fields.js";
 import {
   currencySchema,
+  countSchema,
   instantSchema,
   positionSchema,
   uuidSchema,
@@ -83,3 +84,46 @@ export const budgetMutationResultSchema = z
 export type BudgetEntity = z.infer<typeof budgetEntitySchema>;
 export type BudgetCommand = z.infer<typeof budgetCommandSchema>;
 export type BudgetMutationResult = z.infer<typeof budgetMutationResultSchema>;
+
+/** Full authorized collection at one personal-scope revision. */
+export const budgetListResultSchema = z.strictObject({
+  scopeRevision: countSchema,
+  budgets: z
+    .array(budgetEntitySchema)
+    .refine(
+      (values) =>
+        new Set(values.map((value) => value.id)).size === values.length,
+    ),
+});
+export type BudgetListResult = z.infer<typeof budgetListResultSchema>;
+
+/** Bind a committed response to the requested action, target and next version. */
+export function matchesBudgetReceipt(
+  commandInput: unknown,
+  resultInput: unknown,
+): boolean {
+  const command = budgetCommandSchema.safeParse(commandInput);
+  const result = budgetMutationResultSchema.safeParse(resultInput);
+  if (
+    !command.success ||
+    !result.success ||
+    command.data.requestId !== result.data.requestId
+  )
+    return false;
+  if (command.data.command === "budget.create")
+    return (
+      result.data.entities[0]?.entity.version === 1 &&
+      result.data.entities[0].entity.permission === "owner"
+    );
+  if (command.data.expectedVersion === Number.MAX_SAFE_INTEGER) return false;
+  const version = command.data.expectedVersion + 1;
+  if (command.data.command === "budget.delete")
+    return (
+      result.data.deleted[0]?.id === command.data.budgetId &&
+      result.data.deleted[0].version === version
+    );
+  return (
+    result.data.entities[0]?.entity.id === command.data.budgetId &&
+    result.data.entities[0].entity.version === version
+  );
+}

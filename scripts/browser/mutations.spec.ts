@@ -1,0 +1,333 @@
+import { readFileSync } from "node:fs";
+import { test, expect, type Page } from "@playwright/test";
+import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
+import { readMigrations } from "../database-inputs.js";
+import { migrationTransaction } from "../policy/migrations.js";
+import {
+  budgetCommandSchema,
+  budgetMutationResultSchema,
+  bootstrapSchema,
+} from "../../packages/core/src/index.js";
+import {
+  id,
+  budget,
+  json,
+  fixture,
+  claims,
+} from "../tests/mutation-fixture.js";
+
+const connection = {
+  id: id(900),
+  name: "Synthetic group",
+  projectReference: "a".repeat(20),
+  publishableKey: "sb_publishable_" + "p".repeat(32),
+};
+const origin = `https://${connection.projectReference}.supabase.co`;
+let database: DisposableDatabase;
+test.beforeAll(async () => {
+  test.setTimeout(120000);
+  database = await DisposableDatabase.create();
+  await database.sql(
+    readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
+  );
+  const { manifest, sources } = readMigrations(process.cwd());
+  await database.sql(migrationTransaction(manifest, "hosted", sources));
+  await database.sql(fixture);
+});
+test.afterAll(async () => {
+  if (database) await database.dispose();
+});
+async function rpc(
+  name: "fn_session_bootstrap" | "fn_budgets_read" | "fn_budget_mutate",
+  request: unknown = {},
+  actor = 1,
+) {
+  const argument = name === "fn_session_bootstrap" ? "" : json(request);
+  const output = await database.sql(`BEGIN;
+ CREATE TEMP TABLE rpc_response(value jsonb) ON COMMIT DROP;
+ GRANT INSERT,SELECT ON rpc_response TO authenticated;
+ ${claims(actor)}
+ DO $boundary$ BEGIN
+ INSERT INTO rpc_response VALUES(jsonb_build_object('ok',true,'result',public.${name}(${argument})));
+ EXCEPTION WHEN OTHERS THEN
+ INSERT INTO rpc_response VALUES(jsonb_build_object('ok',false,'error',jsonb_build_object('code',SQLSTATE,'message',SQLERRM)));
+ END $boundary$;
+ SELECT value FROM rpc_response;
+ COMMIT;`);
+  const value: unknown = JSON.parse(output.split("\n").at(-2) ?? "");
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    !("ok" in value) ||
+    typeof value.ok !== "boolean"
+  )
+    throw new Error("Invalid synthetic RPC response");
+  if (value.ok && "result" in value)
+    return { ok: true as const, result: value.result };
+  if ("error" in value) return { ok: false as const, error: value.error };
+  throw new Error("Missing synthetic RPC result");
+}
+function authSession(actor: number) {
+  return {
+    access_token:
+      "e30." +
+      Buffer.from(
+        JSON.stringify({
+          sub: id(actor),
+          session_id: id(100 + actor),
+          role: "authenticated",
+          aud: "authenticated",
+          iss: origin + "/auth/v1",
+          exp: 4102444800,
+        }),
+      ).toString("base64url") +
+      ".synthetic",
+    refresh_token: "synthetic-refresh",
+    token_type: "bearer",
+    expires_in: 3600,
+    expires_at: 4102444800,
+    user: {
+      id: id(actor),
+      email: "member@example.invalid",
+      aud: "authenticated",
+      role: "authenticated",
+      app_metadata: {},
+      user_metadata: {},
+      created_at: "2026-01-01T00:00:00.000Z",
+    },
+  };
+}
+async function connect(page: Page, actor = 1) {
+  const session = authSession(actor);
+  await page.addInitScript(
+    ({ connection, session }) => {
+      localStorage.setItem(
+        "essential-budget:connections:v1",
+        JSON.stringify({
+          selectedId: connection.id,
+          connections: [connection],
+        }),
+      );
+      localStorage.setItem(
+        `essential-budget:auth:${connection.projectReference}`,
+        JSON.stringify(session),
+      );
+    },
+    { connection, session },
+  );
+  const mutations: unknown[] = [];
+  const unexpected: string[] = [];
+  let drop = false;
+  await page.route("**/*", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin === "http://127.0.0.1:18476") {
+      await route.continue();
+      return;
+    }
+    if (url.origin !== origin) {
+      unexpected.push(url.origin);
+      await route.abort();
+      return;
+    }
+    const name = url.pathname.slice("/rest/v1/rpc/".length);
+    if (
+      !["fn_session_bootstrap", "fn_budgets_read", "fn_budget_mutate"].includes(
+        name,
+      ) ||
+      !url.pathname.startsWith("/rest/v1/rpc/")
+    ) {
+      unexpected.push(url.pathname);
+      await route.abort();
+      return;
+    }
+    expect(route.request().headers()["authorization"]).toBe(
+      "Bearer " + session.access_token,
+    );
+    expect(route.request().headers()["apikey"]).toBe(connection.publishableKey);
+    const body: unknown = route.request().postDataJSON();
+    if (typeof body !== "object" || body === null || Array.isArray(body))
+      throw new Error("Invalid RPC request body");
+    const request = "request" in body ? body.request : {};
+    if (name === "fn_budget_mutate")
+      mutations.push(budgetCommandSchema.parse(request));
+    const result = await rpc(
+      name as "fn_session_bootstrap" | "fn_budgets_read" | "fn_budget_mutate",
+      request,
+      actor,
+    );
+    if (name === "fn_budget_mutate" && result.ok && drop) {
+      drop = false;
+      await route.abort("failed");
+      return;
+    }
+    await route.fulfill({
+      status: result.ok ? 200 : 400,
+      contentType: "application/json",
+      body: JSON.stringify(result.ok ? result.result : result.error),
+    });
+  });
+  await page.goto("/budgets");
+  await expect(page.getByRole("table", { name: "Budgets" })).toBeVisible();
+  expect(unexpected).toEqual([]);
+  return {
+    mutations,
+    unexpected,
+    dropNext: () => {
+      drop = true;
+    },
+  };
+}
+function row(page: Page, name: string) {
+  return page.locator(".budgets-grid tbody tr").filter({ hasText: name });
+}
+async function create(page: Page, name: string) {
+  await page
+    .getByRole("button", { name: "Create Budget", exact: true })
+    .click();
+  const modal = page.locator("ion-modal.show-modal");
+  await modal.getByLabel("Budget name", { exact: true }).fill(name);
+  await modal.getByLabel("Currency code", { exact: true }).fill("USD");
+  await modal.getByRole("button", { name: "Save", exact: true }).click();
+  return modal;
+}
+test("@mutation-smoke create, rename and delete round trip through the browser and committed PostgreSQL", async ({
+  page,
+}) => {
+  const service = await connect(page);
+  const modal = await create(page, "Browser journey");
+  await expect(modal).not.toBeVisible();
+  await expect(row(page, "Browser journey")).toBeVisible();
+  const created = await database.sql(
+    "SELECT name || ':' || version::text FROM public.budgets WHERE name='Browser journey';",
+  );
+  expect(created).toBe("Browser journey:1");
+  await row(page, "Browser journey").getByRole("button").click();
+  await page
+    .getByRole("button", { name: "Rename Budget", exact: true })
+    .click();
+  const edit = page.locator("ion-modal.show-modal");
+  await edit.getByLabel("Budget name", { exact: true }).fill("Browser renamed");
+  await edit.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(edit).not.toBeVisible();
+  await expect(row(page, "Browser renamed")).toBeVisible();
+  expect(
+    await database.sql(
+      "SELECT name || ':' || version::text FROM public.budgets WHERE name='Browser renamed';",
+    ),
+  ).toBe("Browser renamed:2");
+  await page.reload();
+  await row(page, "Browser renamed").getByRole("button").click();
+  await page
+    .getByRole("button", { name: "Delete Budget", exact: true })
+    .click();
+  const deletion = page.locator("ion-modal.show-modal");
+  await expect(deletion).toContainText("This cannot be undone");
+  await deletion.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(deletion).not.toBeVisible();
+  await expect(row(page, "Browser renamed")).toHaveCount(0);
+  expect(
+    await database.sql(
+      "SELECT count(*) FROM public.budgets WHERE name IN ('Browser journey','Browser renamed');",
+    ),
+  ).toBe("0");
+  await page.screenshot({ path: ".local/budgets-desktop.png", fullPage: true });
+  expect(service.mutations).toHaveLength(3);
+  expect(service.unexpected).toEqual([]);
+});
+test("@mutation-smoke a committed response lost before reload retries the original request without a duplicate create", async ({
+  page,
+}) => {
+  const service = await connect(page);
+  service.dropNext();
+  const modal = await create(page, "Recovered journey");
+  await expect(modal.getByRole("status")).toContainText("not confirmed");
+  expect(
+    await database.sql(
+      "SELECT count(*) FROM public.budgets WHERE name='Recovered journey';",
+    ),
+  ).toBe("1");
+  await page.reload();
+  await expect(page.getByRole("status")).toContainText("not confirmed");
+  await expect(row(page, "Recovered journey")).toHaveCount(1);
+  await page.getByRole("button", { name: "Try again", exact: true }).click();
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          Object.keys(localStorage).filter((key) =>
+            key.startsWith("essential-budget:budget-mutation:"),
+          ).length,
+      ),
+    )
+    .toBe(0);
+  expect(
+    await database.sql(
+      "SELECT count(*) FROM public.budgets WHERE name='Recovered journey';",
+    ),
+  ).toBe("1");
+  expect(service.mutations).toHaveLength(2);
+  expect(service.mutations[0]).toEqual(service.mutations[1]);
+  expect(
+    await page.evaluate(
+      () =>
+        Object.keys(localStorage).filter((key) =>
+          key.startsWith("essential-budget:budget-mutation:"),
+        ).length,
+    ),
+  ).toBe(0);
+  expect(service.unexpected).toEqual([]);
+});
+test("@mutation-smoke two writers preserve the winning edit and leave the stale modal open for review", async ({
+  page,
+}) => {
+  await connect(page);
+  await row(page, "Synthetic original").getByRole("button").click();
+  await page
+    .getByRole("button", { name: "Rename Budget", exact: true })
+    .click();
+  const modal = page.locator("ion-modal.show-modal");
+  await modal.getByLabel("Budget name", { exact: true }).fill("Stale edit");
+  const outcome = await rpc(
+    "fn_budget_mutate",
+    {
+      command: "budget.update",
+      requestId: id(901),
+      budgetId: budget,
+      expectedVersion: 1,
+      patch: { name: "Other writer" },
+    },
+    4,
+  );
+  expect(outcome.ok).toBe(true);
+  if (outcome.ok) budgetMutationResultSchema.parse(outcome.result);
+  await modal.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(modal.getByRole("status")).toContainText("changed elsewhere");
+  await expect(modal.getByRole("alert")).toBeVisible();
+  await expect(row(page, "Other writer")).toBeVisible();
+  expect(
+    await database.sql(`SELECT name FROM public.budgets WHERE id='${budget}';`),
+  ).toBe("Other writer");
+});
+test("@mutation-smoke viewer rights disable budget mutations on a narrow screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await connect(page, 6);
+  const result = await rpc("fn_session_bootstrap", {}, 6);
+  expect(result.ok).toBe(true);
+  if (result.ok) bootstrapSchema.parse(result.result);
+  await page
+    .locator(".budgets-grid tbody tr")
+    .first()
+    .getByRole("button")
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Rename Budget", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Delete Budget", exact: true }),
+  ).toBeDisabled();
+  await expect(page.getByRole("table")).toContainText("Can view");
+  await page.screenshot({ path: ".local/budgets-phone.png", fullPage: true });
+});

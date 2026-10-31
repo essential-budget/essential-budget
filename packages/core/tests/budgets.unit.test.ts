@@ -3,6 +3,7 @@ import {
   budgetCommandSchema,
   budgetEntitySchema,
   budgetMutationResultSchema,
+  budgetListResultSchema,
   budgetNameSchema,
 } from "../src/budgets.js";
 
@@ -186,4 +187,21 @@ describe("strict budget commands and committed results", () => {
         budgetEntitySchema.safeParse({ ...entity, ...patch }).success,
       ).toBe(false);
   });
+});
+
+it("validates authorized collection snapshots and rejects duplicate or malformed entities", () => {
+  expect(
+    budgetListResultSchema.parse({ scopeRevision: 0, budgets: [] }).budgets,
+  ).toEqual([]);
+  expect(
+    budgetListResultSchema.parse({ scopeRevision: 5, budgets: [entity] })
+      .budgets,
+  ).toEqual([entity]);
+  for (const input of [
+    { scopeRevision: -1, budgets: [] },
+    { scopeRevision: 0, budgets: [entity, entity] },
+    { scopeRevision: 0, budgets: [{ ...entity, permission: "administrator" }] },
+    { scopeRevision: 0, budgets: [], secret: true },
+  ])
+    expect(budgetListResultSchema.safeParse(input).success).toBe(false);
 });

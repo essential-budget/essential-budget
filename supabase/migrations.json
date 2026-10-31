@@ -235,6 +235,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0039_search_reindex.sql",
       "sha256": "64f653025c3e833d68042f2f2a9de879b0401e60d1ef4111533fc11332d78b2d"
+    },
+    {
+      "id": "0040_budget_reads",
+      "scope": "shared",
+      "file": "supabase/migrations/0040_budget_reads.sql",
+      "sha256": "225038bd2192a34c946633eeeb8ec1d5a8ccf13d754b46810c869bbe459418c8"
     }
   ]
 }

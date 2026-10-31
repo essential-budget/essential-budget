@@ -551,10 +551,6 @@
     "kind": "effect",
     "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
   },
-  "scripts/smoke-readiness.mjs": {
-    "kind": "effect",
-    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
-  },
   "scripts/source-files.ts": {
     "kind": "effect",
     "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
@@ -2246,5 +2242,81 @@
   "apps/web/tests/e2e/browser-auth.spec.ts": {
     "kind": "test",
     "reason": "Built browser group confirmation, real Auth client, reload and sign-out against synthetic service responses."
+  },
+  "scripts/tests/budget-reads.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual disposable PostgreSQL budget collection permissions, personal revision, hostile inputs and function privileges."
+  },
+  "supabase/migrations/0040_budget_reads.sql": {
+    "kind": "effect",
+    "reason": "Authorized budget collection snapshot, personal revision and narrowly scoped function execution; verified against disposable PostgreSQL."
+  },
+  "packages/core/src/budget-reconciliation.ts": {
+    "kind": "pure",
+    "reason": "Immutable confirmed budget versions, deletion tombstones and authorized read reconciliation; measured per-file unit coverage."
+  },
+  "packages/core/tests/budget-reconciliation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Out-of-order committed responses, deletion protection, permission changes and request-bound receipt contracts."
+  },
+  "packages/platform/src/mutation-policy.ts": {
+    "kind": "pure",
+    "reason": "Mutation resource identity, bounded admission and sanitized outcome policy."
+  },
+  "packages/platform/src/mutation-pipeline.ts": {
+    "kind": "effect",
+    "reason": "Scoped FIFO effect orchestration, optimistic callbacks, cancellation and guaranteed settled cleanup."
+  },
+  "packages/platform/tests/mutation-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Mutation key isolation, operational bounds and failure classification."
+  },
+  "packages/platform/tests/mutation-pipeline.integration.test.ts": {
+    "kind": "test",
+    "reason": "Mutation callback ordering, per-resource serialization, failures, cancellation and cleanup."
+  },
+  "packages/core/src/budget-optimism.ts": {
+    "kind": "pure",
+    "reason": "Deterministic optimistic presentation and resource identity; committed versions remain separate."
+  },
+  "packages/platform/src/budget-collection.ts": {
+    "kind": "effect",
+    "reason": "Session-scoped mutation and read coordination, cancellation, subscriptions and optimistic lifetime."
+  },
+  "packages/core/tests/budget-optimism.unit.test.ts": {
+    "kind": "test",
+    "reason": "Behavioral regression coverage for optimistic presentation and scoped mutation/read lifetimes."
+  },
+  "packages/platform/tests/budget-collection.integration.test.ts": {
+    "kind": "test",
+    "reason": "Behavioral regression coverage for optimistic presentation and scoped mutation/read lifetimes."
+  },
+  "apps/web/src/useApiRequest.ts": {
+    "kind": "effect",
+    "reason": "React request lifecycle, cancellation and notification orchestration."
+  },
+  "apps/web/tests/useApiRequest.component.test.tsx": {
+    "kind": "test",
+    "reason": "Shared request callback, offline, conflict and unmount behavior."
+  },
+  "packages/platform/src/budget-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser storage of unconfirmed commands, with atomic per-request keys and trust-boundary validation."
+  },
+  "packages/platform/tests/budget-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Concurrent journal updates, isolation and corrupt-storage behavior."
+  },
+  "apps/web/src/BudgetsPage.tsx": {
+    "kind": "component",
+    "reason": "Scoped budget list and manual create, rename and delete modal interactions."
+  },
+  "playwright.smoke.config.ts": {
+    "kind": "wiring",
+    "reason": "Isolated loopback browser mutation smoke configuration."
+  },
+  "scripts/browser/mutations.spec.ts": {
+    "kind": "test",
+    "reason": "Real browser-to-PostgreSQL mutation journeys through an intercepted synthetic HTTP boundary and independent committed readback."
   }
 }

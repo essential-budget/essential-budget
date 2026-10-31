@@ -1,5 +1,55 @@
 # Resolved defects
 
+## D560: the new budget read routine was missing from complete SQL inventories
+
+The first full 04.2 SQL run exercised 691 cases and failed twelve assertions in
+the baseline and privilege matrix because `public.fn_budgets_read` was absent
+from `supabase/resource-inventory.json` and `supabase/access-matrix.json`. The
+new routine's focused security checks passed; the complete inventory correctly
+rejected an omitted routine. All 679 other cases passed. Explicit authenticated
+and local-app execution entries now identify the same narrow grants and SQL test
+owner. The affected baseline, matrix and focused read suites are being replayed;
+do not mark the original full aggregate as passing.
+
+Resolved after the complete affected baseline, privilege-matrix and focused-read
+replay passes all 33 cases. SQL and grants are unchanged. The correction adds the
+explicit reviewed inventory entries; no assertion or resource policy is weakened.
+The first aggregate and targeted replay remain separately recorded in
+`.local/budget-database-full.log` and `.local/budget-database-inventory-replay.log`.
+
+## D559: a second lost recovery response restored an obsolete optimistic layer
+
+Found in 04.2 review on 2026-10-31. A recovered command correctly suppressed its
+old optimistic presentation, but another unknown retry outcome discarded that
+flag. It could overlay an older proposed name on newer confirmed bootstrap data.
+The uncertain entry now retains its presentation policy. The integration regression
+keeps version-three confirmed state through a lost retry and a version-two replay.
+
+## D558: recovery smoke searched for an incorrect English button label
+
+The first real SQL smoke timed out after successful journal recovery because its
+locator expected “Retry”; the existing English catalog says “Try again”. The
+original run remains in `.local/budget-smoke-first.log`. The corrected locator
+uses the product label and waits for durable journal cleanup before asserting the
+same-ID retry. All four browser/SQL cases pass in the corrected run.
+
+## D557: an unconfirmed browser command could lose its request ID on reload
+
+Found during 04.2 implementation on 2026-10-31. Keeping unknown commands only in
+the live collection did not preserve retry identity across a browser reload after
+the server committed. Recreating the operation could duplicate a create. Separate
+scoped journal keys now persist commands before dispatch and restore them without
+automatic replay. Real browser/SQL fault injection confirms one row after a lost
+committed response, reload and explicit retry of the exact original command.
+
+## D556: caller cancellation released a resource queue before its effect settled
+
+Found in 04.2 queue review on 2026-10-31. The initial finally block removed the
+resource tail as soon as an interrupted caller returned, allowing a later edit to
+start while the prior dispatched effect remained unresolved. Tail removal now
+follows actual effect settlement; caller cleanup remains immediate. The regression
+interrupts a running effect, queues another edit and proves it cannot start early.
+
 ## D555: retained login-card minimum height exceeded the setup window
 
 Found and resolved 2026-10-31 during the browser Auth increment. The first synthetic 1280-by-720 screenshot showed the retained desktop card extending below the window. Its minimum height now respects the available viewport and inputs have explicit field boundaries. Phone and desktop browser checks retain reachable controls; refreshed screenshots are reviewed locally.

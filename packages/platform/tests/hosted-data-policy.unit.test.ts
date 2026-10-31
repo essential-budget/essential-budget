@@ -42,6 +42,7 @@ describe("hosted data destination, identity and failure policies", () => {
       );
     for (const [operation, rpc] of [
       ["bootstrap", "fn_session_bootstrap"],
+      ["budget.list", "fn_budgets_read"],
       ["budget.mutate", "fn_budget_mutate"],
       ["account.mutate", "fn_account_mutate"],
       ["category.mutate", "fn_category_mutate"],
@@ -172,4 +173,12 @@ describe("hosted data destination, identity and failure policies", () => {
       retryable: false,
     });
   });
+});
+
+it("treats list transport and SQL failures as read outcomes", () => {
+  expect(dataHttpFailure(502, null, "budget.list").code).toBe("retry_later");
+  expect(
+    dataHttpFailure(400, { code: "42501", message: "EB_DENIED" }, "budget.list")
+      .code,
+  ).toBe("denied");
 });

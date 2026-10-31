@@ -1,8 +1,9 @@
 import { z } from "zod";
 
-/** Native and hosted transports implement only these existing data operations. */
+/** Native and hosted transports implement only these named data operations. */
 export const dataOperationSchema = z.enum([
   "bootstrap",
+  "budget.list",
   "budget.mutate",
   "account.mutate",
   "category.mutate",
@@ -12,3 +13,7 @@ export const dataOperationSchema = z.enum([
   "resolution.mutate",
 ]);
 export type DataOperation = z.infer<typeof dataOperationSchema>;
+
+export function isDataMutation(operation: DataOperation): boolean {
+  return operation.endsWith(".mutate");
+}

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { IonButton, IonCard, IonInput } from "@ionic/react";
 import { useTranslation } from "react-i18next";
 import { walletOutline } from "ionicons/icons";
 import {
   errorTranslationKey,
   type BrowserSession,
+  type BudgetCollection,
 } from "@essential-budget/platform";
 import { useBrowserSnapshot } from "./BrowserSessionProvider.js";
 import { useNavigation } from "./useNavigation.js";
@@ -146,25 +147,34 @@ export function SessionHome({ controller }: { controller: BrowserSession }) {
         <p role="status">{t("groupMembershipRequired")}</p>
       )}
       {state.status === "ready" && (
-        <HomeCard
-          title={t("budgets")}
-          icon={walletOutline}
-          count={state.bootstrap.budgets.length}
-          items={state.bootstrap.budgets.map((budget) => ({
-            id: budget.id,
-            label: budget.name,
-            sublabel: budget.currency,
-          }))}
-          emptyTitle={t("noBudgets")}
-          emptyMessage={t("noBudgetsHelp")}
-          ariaLabel={t("budgets")}
-          onHeaderClick={() => navigate("/budgets")}
-          onItemClick={() => navigate("/budgets")}
-        />
+        <BudgetHome store={controller.ready().budgets} />
       )}
       <IonButton fill="clear" onClick={() => navigate("/groups")}>
         {t("switchGroup")}
       </IonButton>
     </section>
+  );
+}
+
+function BudgetHome({ store }: { store: BudgetCollection }) {
+  const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
+  const { t } = useTranslation();
+  const { navigate } = useNavigation();
+  return (
+    <HomeCard
+      title={t("budgets")}
+      icon={walletOutline}
+      count={state.rows.length}
+      items={state.rows.map((budget) => ({
+        id: budget.id,
+        label: budget.name,
+        sublabel: budget.currency,
+      }))}
+      emptyTitle={t("noBudgets")}
+      emptyMessage={t("noBudgetsHelp")}
+      ariaLabel={t("budgets")}
+      onHeaderClick={() => navigate("/budgets")}
+      onItemClick={() => navigate("/budgets")}
+    />
   );
 }

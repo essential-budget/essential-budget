@@ -3,6 +3,7 @@
   "include": [
     "scripts/**/*.ts",
     "vitest.unit.config.ts",
-    "vitest.database.config.ts"
+    "vitest.database.config.ts",
+    "playwright.smoke.config.ts"
   ]
 }
