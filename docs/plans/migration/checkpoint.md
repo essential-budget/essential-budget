@@ -16,6 +16,34 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Progress-safe continuation verified; hosted runner prepared (2026-10-31)
+
+Public job capability is committed as `4525749`; its document-only mirror is
+`455fd69`, preserving all 671 original implementation files and staged changes.
+Continue in the PWA checkout, without stopping at a commit or context boundary.
+
+Migration `0044_job_continuation` and strict internal schemas implement fenced,
+progress-verified continuation while retaining the genuine failure budget. See
+[continuation evidence](evidence/04.4-job-continuation.md). The initial 123 SQL
+cases, 558 unit cases, all 76 pure files at four-metric 100%, builds, types, lint,
+source/privacy checks and eight browser/SQL smoke cases pass. Complete SQL passes
+824 cases across 41 files in 510.83 seconds; independent
+container inventory is empty. All 42 continuation cases pass, including overlapping
+yields. Ten implementation file digests remain unchanged and are bound in
+`.local/job-continuation-tested-implementation.json`.
+
+D576 is resolved within the tested SQL scope. D577 records an existing
+image-service header compatibility candidate; no image transport change is part
+of this increment. Next permanent defect ID: D578. Frontend stays `0.0.72`.
+
+Next: record/mirror this verified increment, then integrate the
+prepared `.local/job-dispatch-draft/` files, review and test them. These private
+files are unverified preparation, not passing implementation. They add bounded
+service-only dispatch, fixed RPC destinations, strict service credentials, abort
+cleanup and sanitized summaries. Continue through cron, acknowledged outbox and
+maintenance, with combined isolated Supabase proof after composition. Desktop and
+GCP remain outside this web/PWA dependency path.
+
 ## User job capability verified; continue progress-safe dispatch (2026-10-31)
 
 Worker implementation is committed as `89f66ae`; its document-only mirror is

@@ -1,5 +1,31 @@
 # Resolved defects
 
+## D576: bounded hosted execution needs a successful continuation boundary
+
+Found while composing the next hosted dispatcher after the verified SQL-worker
+increment. Ending each bounded invocation by abandoning its lease would count
+ordinary progress as a failed attempt. A sufficiently large legitimate reindex
+would then exhaust the default attempt allowance despite successful pages.
+No hosted dispatcher has been deployed and no actual workload failure is claimed.
+
+Add an explicit fenced, progress-verified yield that preserves the cursor and
+attempt history without spending the failure budget. Require positive progress
+since claim, current authority and a live token/fence; a stale or zero-progress
+worker cannot extend retries. Verify more successful continuations than the initial
+attempt allowance, bounded genuine failures, duplicate/lost yield responses and
+cancel/revocation races before enabling hosted dispatch. Preserve the existing
+exhaustion and uncertain-outcome safeguards.
+
+Resolution, 2026-10-31: `0044_job_continuation` adds a server-owned progress snapshot
+and service-only fenced yield. Each successful continuation closes its attempt and
+increases the current attempt ceiling once; five genuine failures still exhaust the
+remaining allowance. Forty-two actual local/hosted continuation cases pass,
+including simultaneous yields, both-isolation cancellation/revocation, stale and
+expired claims, zero progress, migration initialization, event rollback and grants.
+All 824 SQL cases and eight browser/PostgreSQL smoke cases pass with independent
+cleanup. The bounded hosted dispatcher remains the next increment; this resolves
+the required SQL continuation boundary without claiming deployed runtime evidence.
+
 ## D575: the real-SQL adapter fixture omitted new operation mappings
 
 The first job-capability static run fails its exhaustive operation lookup after

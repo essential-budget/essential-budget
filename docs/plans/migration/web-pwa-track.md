@@ -68,8 +68,13 @@ attempt and authorization checks; all 750 SQL and eight browser/SQL smoke cases
 also pass with independent cleanup. The
 [user job capability](evidence/04.4-job-capability.md) passes focused status,
 cancellation, enqueue, replay and adapter checks; all 782 SQL and eight browser/SQL
-smoke cases also pass with independent cleanup. Continue progress-safe yield, hosted
-dispatch and maintenance, then the next
+smoke cases also pass with independent cleanup. Continue hosted dispatch and maintenance, then the next
 dependencies above. Keep moving through verified commits and context compaction
 without stopping. Historical GCP login and desktop capacity requests do not block
 this track.
+
+The [progress-safe continuation increment](evidence/04.4-job-continuation.md) is
+implemented with passing focused SQL, unit/coverage, static/build and browser
+smoke checks. All 824 SQL cases also pass with independent cleanup. Continue
+directly into the prepared hosted dispatcher, cron and acknowledged outbox/maintenance path;
+checkpoint commits and compaction are continuation points.

@@ -1,10 +1,14 @@
 # Acceptance and evidence matrix
 
+The [04.4 continuation increment](evidence/04.4-job-continuation.md) adds progress-safe
+fenced yield. Focused SQL, unit/coverage, static/build and browser smoke checks pass;
+all 824 SQL cases pass with independent cleanup. No whole acceptance row advances.
+
 The [04.4 user job capability](evidence/04.4-job-capability.md) adds current-authority
 status/cancellation, receipt replay and reindex enqueue through the scoped platform
 boundary. Focused checks pass 105 SQL, 188 integration and 557 unit cases; the full
 aggregate passes 782 SQL and eight browser/SQL smoke cases with independent cleanup.
-Progress-safe continuation, hosted dispatch, maintenance, retained UI consumers and
+Hosted dispatch, maintenance, retained UI consumers and
 external/native execution remain open. No whole acceptance row becomes Passed.
 
 The [04.4 SQL worker increment](evidence/04.4-sql-worker.md) adds R6/R9/G2 evidence
