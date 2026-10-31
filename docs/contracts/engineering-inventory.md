@@ -1752,3 +1752,17 @@ Initial SQL, pure coverage, static/build and browser smoke checks pass, as do
 all 824 SQL cases with independent cleanup. See [continuation evidence](../plans/migration/evidence/04.4-job-continuation.md)
 for exact executed counts and pending scope. Hosted dispatcher/cron, outbox
 maintenance and actual combined hosted verification remain required.
+
+## Phase 04.4 bounded hosted dispatcher
+
+The existing single-owner Edge task emits `job-dispatch.js` alongside both image
+services. `supabase/config.toml` binds `eb-job-dispatch` to that artifact with strict
+application service-key authorization. Shared service policy contains trusted
+configuration and credential parsing; job policy, bounded transport, orchestration
+and handler have separate pure/effect classifications. Browser imports stay denied.
+No dependency or frontend-version change is introduced. Source classification is
+612 files, including 78 pure files. All 212 platform integration and 562 unit cases
+pass, with per-file 100% across all four pure metrics. See
+[dispatcher evidence](../plans/migration/evidence/04.4-hosted-dispatch.md) for
+builds, bounded failure cases, preserved failures and actual managed scope still
+pending. Do not overlap task graphs that rebuild the same library directories.

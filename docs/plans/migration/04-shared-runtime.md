@@ -1,6 +1,6 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: In progress for the website/PWA track, through verified 04.4 SQL continuation.
+Status: In progress for the website/PWA track, through locally verified 04.4 hosted dispatch.
 Requires the implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
 By developer direction on 2026-10-31, unfinished native phase 03 verification is
 deferred until the PWA works completely and does not block this browser track.
@@ -64,11 +64,17 @@ Handle revocation events promptly in cooperative clients, invalidate state, and 
 
 ### 04.4 Durable claim and execution protocol
 
+The [hosted dispatcher increment](evidence/04.4-hosted-dispatch.md) adds bounded
+service-authorized execution, strict fixed RPCs and progress-safe yield. All 212
+platform integration and 562 unit cases pass, with complete pure coverage and
+build/type/lint checks. Cron wiring, acknowledged delivery/retention and combined
+actual managed execution remain required. This is a continuation checkpoint.
+
 The [continuation increment](evidence/04.4-job-continuation.md) adds service-only
 fenced yield with authoritative progress snapshots, preserved cursors and bounded
 failure allowance. Focused SQL, unit/coverage, static/build and browser smoke pass;
 its complete regression passes 824 SQL cases with independent cleanup. Hosted
-dispatch and actual runtime proof remain required.
+cron composition and actual runtime proof remain required.
 
 The subsequent [user job capability](evidence/04.4-job-capability.md) adds authorized
 read/cancel, common request replay, reindex enqueue and personal job events through

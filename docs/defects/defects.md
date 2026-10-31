@@ -1,5 +1,24 @@
 # Open defects
 
+## D579: overlapping library builds leave the first dispatcher bundle failure unexplained
+
+The first dispatcher verification launches two task graphs that both rebuild the
+same core/platform output directories. The library builder removes its output
+before compilation. The Edge bundle exits unsuccessfully while those graphs
+overlap, but its wrapper retains no child diagnostic, so the original exact
+bundler cause is unproved. Three isolated diagnostic builds immediately pass.
+
+Preserve `.local/job-dispatch-platform-first.log`,
+`.local/job-dispatch-static-first.log` and the three private bundle diagnostic logs.
+Run graphs that own the same build directories sequentially. Require a complete
+serialized replay before accepting this increment; do not relabel the interrupted
+integration/coverage tasks as passing or assert a proven original error cause.
+
+The final serialized platform graph passes all eight tasks and 212 integration
+cases, and the separate static/unit graph passes. No current bundle failure is
+reproduced. Retain this entry solely for the original lost-diagnostic uncertainty;
+it does not establish an active dispatcher defect.
+
 ## D577: existing image service transport duplicates modern keys in a bearer header
 
 Found during shared service-policy review on 2026-10-31.

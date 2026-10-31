@@ -499,3 +499,20 @@ must make new progress before yielding. Attempt snapshots stay private. The job
 version, personal identifier and pending delivery row commit with the yield;
 heartbeat-only and rejected yield calls produce no version event. Actual local
 and hosted SQL schema checks do not establish hosted dispatcher acceptance.
+
+## Hosted worker invocation
+
+The `eb-job-dispatch` service accepts an empty JSON request and authenticates the
+trusted default service key before any SQL work. It calls only `fn_job_claim`,
+`fn_job_run` and `fn_job_yield` on the configured canonical project origin. These
+privileges never enter browser capabilities. A claim selects work in SQL; the
+caller cannot provide a kind, actor, job, SQL name or batch size.
+
+Each invocation claims at most one job, executes at most eight 200-row pages and
+uses progress-safe yield. Request-body time shares the 60-second absolute deadline
+and the 40-second work threshold that reserves time for yield. Each HTTP call is
+bounded to ten seconds with a 16 KiB response limit, and redirects are refused.
+Unknown replies stop the invocation without replay; durable SQL leases/cursors
+control later recovery. Responses contain disposition and bounded counts only.
+The endpoint has no browser CORS policy and never returns claims, inputs or private
+diagnostics. Actual hosted scheduling, delivery and budget proof remain required.

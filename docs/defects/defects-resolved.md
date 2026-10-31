@@ -1,5 +1,86 @@
 # Resolved defects
 
+## D584: dispatcher yield reservation excludes request-body time
+
+Review finds that the 60-second absolute handler deadline starts before input
+intake while the 40-second work/yield threshold starts afterward. With a valid
+nine-second body and nine-second RPCs, the dispatcher starts an extra page and
+reaches its absolute deadline during yield. The focused regression reproduces a
+503 interrupted result where a timely yield should return 200; nine other cases
+are intentionally not selected. Preserve `.local/job-dispatch-body-budget-first.log`.
+No managed deployment or actual provider-time measurement is claimed.
+
+Pass the invocation start into the runner and use that common start for its work
+budget. Keep the separate absolute abort deadline. Require the delayed-body
+regression to yield after three pages and clean every timer, alongside all earlier
+time/page, unknown-response and cancellation cases.
+
+Resolution, 2026-10-31: The handler now passes its invocation start into the dispatcher. The delayed-body regression yields after three pages within the absolute deadline; the full 212-case platform integration suite and all eight platform build/type/lint tasks pass. The original failing timer-controlled scenario remains preserved; actual hosted budgets still require managed measurement.
+
+## D583: service-policy extraction leaves an unused type alias
+
+The first post-build dispatcher static replay fails unused-code checking on the
+old `HostedFileConfiguration` type alias. Its only consumer moved with environment
+parsing into the shared service policy. Coverage is interrupted by that failure,
+so `.local/job-dispatch-static-reviewed.log` is not a complete unit/coverage pass.
+
+Remove the unused compatibility type export and keep the actual shared inferred
+type local to its defining policy. Existing runtime function aliases and callers
+remain. Rerun unused-code and full pure coverage without an ignore exception.
+
+Resolution, 2026-10-31: The unused compatibility type export is removed, and the shared inferred configuration type remains local. Unused-code checking passes without exclusions. All 562 unit cases pass; all 78 pure files meet per-file 100% across four metrics. The original interrupted coverage run remains failed.
+
+## D582: a transport fixture assumes a DOM-only global body type
+
+The fourth platform replay passes all 211 integration cases but fails test type
+checking because the platform runtime declarations do not expose global `BodyInit`.
+Preserve `.local/job-dispatch-platform-fourth.log`. Use the existing repository
+pattern `ConstructorParameters<typeof Response>[0]` for the response helper,
+without broadening runtime library declarations or weakening strict checks.
+
+Resolution, 2026-10-31: The helper now derives its body type from the actual Response constructor, matching existing fixtures. The complete platform type/build/lint graph and 212 integration cases pass without changing runtime library declarations.
+
+## D581: dispatcher fixture counts an invalid zero-progress page as completed
+
+The third dispatcher platform run passes 210 integration cases and fails one
+assertion: its zero-progress fixture expects one completed batch, but the existing
+shared result schema correctly rejects a `progress` response with zero processed
+rows before the counter advances. The implementation returns interrupted with zero
+completed batches and sends no yield. Preserve
+`.local/job-dispatch-platform-third.log`.
+
+Keep the existing schema refusal, correct the expected completed count, and remove
+the redundant post-parse zero-progress branch. Retain interruption, no-yield and
+authoritative-yield-rejection assertions in the complete replay.
+
+Resolution, 2026-10-31: The fixture now requires zero completed batches for the schema-rejected zero-progress reply, retains no-yield and stop assertions, and verifies all authoritative yield outcomes. The unreachable post-parse check is removed. All 212 platform integration cases pass; the original 210-pass/one-failure result remains retained.
+
+## D580: dispatcher test fetch callbacks contain unused typed arguments
+
+The second dispatcher platform aggregate reaches integration tests but fails lint
+on two unused `_init` callback parameters. The underscore does not exempt unused
+arguments under the repository lint contract. Preserve
+`.local/job-dispatch-platform-second.log`; its interrupted aggregate is not passing.
+
+Declare the complete mock function signature on the typed mock and give its
+implementation only the argument it uses. Retain exact captured request assertions
+and rerun the complete platform build/type/lint/integration graph.
+
+Resolution, 2026-10-31: Typed mocks declare their complete fetch signature separately from implementations that consume only the URL. Exact header/body/signal assertions remain. The full platform lint/type/build graph and all 212 integration cases pass; the interrupted second run remains failed.
+
+## D578: dispatcher response cleanup prevents strict compilation
+
+The first dispatcher static build fails because assigning a generic awaited result
+directly into an optional cleanup holder widens its inferred result to include
+`undefined`. Response URL, status, MIME and bounded-body access then fail strict
+TypeScript checks. No passing dispatcher build or integration result is claimed.
+
+Use a definite local response and assign its reference separately for cleanup,
+following the existing transport pattern. Preserve the original static log and
+verify strict build, integration behavior and late-response/body cleanup.
+
+Resolution, 2026-10-31: The transport uses a definite response local and a separate optional cleanup holder. Strict compilation, three Edge bundles and 212 platform integration cases pass, including late bodies, timeout, redirect refusal and abort cleanup. The original compiler failures remain retained.
+
 ## D576: bounded hosted execution needs a successful continuation boundary
 
 Found while composing the next hosted dispatcher after the verified SQL-worker
