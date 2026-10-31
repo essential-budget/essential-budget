@@ -82,6 +82,16 @@ Do not commit raw private schemas, database contents, credentials, or reference-
 
 ## Evidence rules
 
+The 2026-10-31 continuation passes both original AArch64 minimum-runtime GUI
+modes on glibc 2.34 with WebKitGTK 2.54.2. Debug/release and all nine initializer
+controls pass; complete archives, 676 source inputs, native/container cleanup and
+idle release independently verify. Fixture commit `623e4d1` preserves impostor
+arguments without weakening identity checks. D533 and D536–D542 resolve within their
+recorded scopes; D543 retains portal warnings for native UX. Windows diagnostics
+pass twenty-six preparation scripts, but hosted reauthentication is required.
+The x64 guest remains unlaunched pending storage headroom. No phase or product
+acceptance row advances; follow the [current checkpoint](checkpoint.md).
+
 The 2026-10-30 continuation completes the internal Windows five-variant build
 contract: twenty location methods, all five exact source-matched artifacts, native
 absence, typed completion and independent cloud/idle cleanup pass. The original

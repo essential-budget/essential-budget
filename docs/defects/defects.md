@@ -1,5 +1,19 @@
 # Open defects
 
+## D543: isolated GTK portal activation reports a missing display during passing GUI tests
+
+Observed 2026-10-31 in the minimum-runtime GUI logs. The session bus attempts to
+activate GTK desktop-portal services without a display value; the portal reports
+failed proxy creation before registering its desktop service. Both original
+packaged GUI lifecycle modes still pass, including the shared UI, database,
+credential and resource-handover assertions. No application failure is established.
+
+Preserve the original logs in `.local/linux-minimum-gui-argv-preservation-20261031/`.
+Native file-dialog and related portal acceptance belong to phase 03.4 and must be
+exercised under the actual isolated display/session arrangement. Do not infer that
+those UX paths pass from the existing lifecycle result, or change unrelated portal
+behavior to silence the warning.
+
 ## D534: runtime preparation expires without a native-suite completion or partial trace
 
 Found 2026-10-30 in `.local/windows-predecessor-runtime-20261029/`. The original
@@ -23,25 +37,6 @@ ownership, concurrent reads, interruption, missing receipts and unchanged test
 selection. Retain all thirteen methods, all six packaged cases, exact artifact
 bindings and original time limits. Diagnose the actual failed operation before
 claiming a product correction or rerunning the complete gate.
-
-## D533: minimum-GUI dependency fetching reaches the execution storage floor
-
-Found 2026-10-30 in `.local/linux-minimum-gui-preparation-20261029/`. Admission
-passes at 12,900,601,856 free bytes. System dependencies, verified toolchain/prefix/
-source recovery and the locked package install complete. During locked Cargo
-fetching, free space reaches 8,500,936,704 bytes, below the original eight-GiB
-execution floor, and the controller stops its owned container. Neither runtime
-prerequisites nor either GUI lifecycle executes. No minimum-GUI pass is claimed.
-
-Independent review verifies all 52,121 entries in the 299,060,476-byte work archive
-and the separate one-entry temporary archive, all 676 source and 36 private inputs,
-actual container absence and idle-assertion release. The original failed scope is
-complete and must not be revived. Preserve both archives and all earlier evidence.
-A fresh scope needs measured headroom for dependency fetching, both original GUI
-scenarios and final collection; do not lower the twelve/eight-GiB floors. Review
-which installation/fetch steps the retained-package scenario actually needs before
-admission, while retaining every native and packaged assertion. External artifact
-storage remains a possible capacity remedy, pending a developer-supplied location.
 
 ## D524: WebKit link reports two ICU major versions
 

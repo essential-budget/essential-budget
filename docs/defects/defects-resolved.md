@@ -1,5 +1,164 @@
 # Resolved defects
 
+## D542: multicall sleep rewrites the initializer impostor's argument list
+
+Found 2026-10-31 after the missing process utilities are supplied. The initializer
+control starts an unrelated `sleep` with the verified initializer's
+argument zero, then requires that argument before testing executable-identity
+refusal. On the minimum distribution, the utility invokes the multicall coreutils
+binary and rewrites its arguments. The expected argument never appears, although
+the unrelated child remains alive. The GUI scenario does not start.
+
+A separate bounded diagnostic on the exact base image confirms the rewritten
+sleep arguments and preserved arguments when the existing Python interpreter
+runs the unrelated child. Both children are reaped and the owned container is
+independently absent. Its first named-account admission failed before workload
+execution; the preserved retry uses the intended numeric ordinary-user identity.
+
+The fixture now uses its existing interpreter for the unrelated child. The exact
+argument, parent/group, live executable/inode and retired-process assertions remain.
+Only `scripts/check-linux-initializer-controls.py` changes in the isolated Linux
+checkout; all 675 other inputs and both retained package identities are unchanged.
+The fresh argv-preservation scope must pass the complete actual control and both
+GUI modes before this correction is accepted. All earlier failed scopes remain.
+
+Resolved on the reported AArch64 minimum-runtime target by actual debug and release
+runs. Each passes all nine original initializer controls and the complete GUI
+lifecycle. Both packages retain their original bytes; all archives, 676 source
+inputs, 62 private inputs, native/container cleanup and idle release independently
+verify. Fixture commit `623e4d1` contains the two-line correction. The broader x64,
+Windows and phase acceptance gates remain separate.
+
+## D533: minimum-GUI dependency fetching reaches the execution storage floor
+
+Found 2026-10-30 in `.local/linux-minimum-gui-preparation-20261029/`. Admission
+passes at 12,900,601,856 free bytes. System dependencies, verified toolchain/prefix/
+source recovery and the locked package install complete. During locked Cargo
+fetching, free space reaches 8,500,936,704 bytes, below the original eight-GiB
+execution floor, and the controller stops its owned container. Neither runtime
+prerequisites nor either GUI lifecycle executes. No minimum-GUI pass is claimed.
+
+Independent review verifies all 52,121 entries in the 299,060,476-byte work archive
+and the separate one-entry temporary archive, all 676 source and 36 private inputs,
+actual container absence and idle-assertion release. The original failed scope is
+complete and must not be revived. Preserve both archives and all earlier evidence.
+A fresh scope needs measured headroom for dependency fetching, both original GUI
+scenarios and final collection; do not lower the twelve/eight-GiB floors. Review
+which installation/fetch steps the retained-package scenario actually needs before
+admission, while retaining every native and packaged assertion. External artifact
+storage remains a possible capacity remedy, pending a developer-supplied location.
+
+Resolved for this minimum-GUI workload on 2026-10-31. The verified minimal build
+dependency recovery, original complete locked fetch, native compilation and both
+original GUI modes pass under unchanged execution bounds. Measured free space
+stays at or above 11,288,477,696 bytes, above the original eight-GiB floor.
+Both complete archives and owned cleanup independently verify. No failed archive
+is removed or relabeled. Capacity for the separate x64 guest remains pending.
+
+## D541: minimum-runtime initializer ownership control cannot establish its child identity
+
+Found 2026-10-31 after corrected dependency acquisition in
+`.local/linux-minimum-gui-complete-fetch-20261031/`. The original offline credential
+helper compiles, and minimum-runtime library, package-integrity and privacy checks
+pass. The initializer refusal controls then fail to establish their owned child's
+identity, before the packaged GUI scenario starts. Release mode does not run.
+The initial child output is not retained by this existing control.
+
+The original initializer matcher requires `ps`; later lifecycle checks also use
+`pgrep`. The minimal environment's installer does not explicitly request their
+package. This is a prerequisite candidate, not an established application cause.
+The fresh process-tool scope observes availability before and after installing the
+required utilities, preserves the exact original ownership implementation, and
+retains bounded child output. Both original GUI modes, complete cleanup and final
+independent review remain required. Do not weaken process identity checks or treat
+the existing failure as a passing runtime result.
+
+Resolved for the initial identity refusal by the fresh process-tool scope. It
+observes `ps`, `pgrep` and `pkill` absent before installing `procps-ng` 3.3.17 and
+present afterward. The unchanged control then establishes its owned initializer
+and passes its parent, inode, invalid-identifier and process-group checks. A later
+impostor-argument precondition fails separately as D542. Complete archives,
+unchanged inputs, native cleanup and container/idle absence independently verify.
+No GUI pass or application correction is claimed.
+
+## D539: target-specific fetching does not satisfy the original offline native build
+
+Found 2026-10-31 in the fresh minimum-GUI compiler diagnostic. The target-filtered
+locked fetch succeeds, but the unchanged offline native credential build panics
+while requesting `core-foundation` 0.10.1, which the filtered fetch did not acquire.
+The explicit build log establishes this failure; neither GUI mode starts.
+The prior exception-only scope remains failed, and no application defect is inferred.
+
+Both scopes and their complete archives remain preserved. A fresh scope restores
+the original complete locked fetch and retains the exact offline build arguments,
+its explicit diagnostic output, all GUI assertions and original time limits. The
+separately verified minimal JavaScript dependency recovery remains applicable.
+Corrected compilation and actual GUI execution are still required.
+
+Resolved for dependency acquisition by the fresh complete-fetch scope. The original
+complete locked fetch and exact offline credential build pass; compilation finishes
+in 28.90 seconds. Runtime-library, package-integrity and privacy checks also pass.
+The following initializer-identity failure is recorded separately as D541. Both
+prior failed scopes remain unchanged, and no GUI acceptance is inferred.
+
+## D540: diagnostic review expects the wrapper exit code from a direct compiler command
+
+Found 2026-10-31 while reviewing the failed minimum-GUI compiler diagnostic. The
+first review expects exit 1, matching the earlier Python wrapper failure. The new
+scope invokes Cargo directly and records its actual exit 101. The review rejects
+the mismatch; its original script and failed log remain preserved.
+
+Resolved by requiring the actual direct-command exit 101 while retaining every
+archive, source-input, native-collection, container and idle-cleanup check. The
+corrected independent review passes. This resolves the review mismatch only;
+D539 and minimum-GUI acceptance retain their separate requirements.
+
+## D538: minimum-GUI credential probe fails before compilation diagnostics are retained
+
+Found 2026-10-31 in `.local/linux-minimum-gui-targeted-fetch-20261031/`. The
+reviewed dependency recovery, exact SQL comparison, target-specific locked Cargo
+fetch, network isolation and minimum-runtime library checks pass. The debug
+lifecycle then exits before creating its application fixture because the native
+credential helper's offline build returns 101. Its captured compiler output is
+not included in the propagated exception. No GUI mode passes, and the cause is
+not yet established.
+
+The original failure remains preserved. Full archive readback, unchanged inputs,
+retained native-scope collection, container absence and idle-assertion release
+pass. The fresh compiler diagnostic records the exact original build output under its
+original timeout. It reproduces exit 101 and identifies the unfetched dependency
+recorded in D539. Its complete archives, unchanged inputs and container/idle cleanup
+independently verify. Resolved for diagnostic availability; the original GUI failure
+remains failed and D539 owns the acquisition correction.
+
+## D537: dependency archive retains original PAX path metadata after relocation
+
+Found 2026-10-31 while preparing the minimum-GUI dependency recovery. Renaming
+an archive member leaves its original PAX `path` field intact. Readback rejects
+the first affected long path before any dependency is installed or container
+starts. The original archive and producer remain in
+`.local/linux-minimum-gui-targeted-fetch-20261031/`.
+
+Resolved by removing only the obsolete PAX path override when constructing the
+relocated archive. All 870 entries then match their independently verified source
+bytes and metadata. The isolated SQL generator with the retained locked dependency
+produces exactly the same output as the complete dependency installation. The
+subsequent actual Linux dependency recovery and SQL comparison also pass. This
+establishes dependency preparation only; GUI acceptance remains pending.
+
+## D536: progress control references an incorrect sequence filename
+
+Found 2026-10-31 in the fresh Windows progress preparation. Thirteen portable
+controls pass, but the separate workflow-preservation check refers to a nonexistent
+sequence filename and fails with a missing-file error. The original failed log
+is retained in `.local/windows-native-progress-runtime-20261031/`; no host starts.
+
+Resolved by checking the actual `run-runtime-sequence.py` entry, including its
+unchanged time limits and the additional ended predecessor. The binding control
+and all thirteen portable progress controls pass. The complete twenty-six-script
+preparation replay also passes. Actual Windows progress and packaged-runtime
+execution remain required; this correction does not resolve D534.
+
 ## D535: independent cleanup review expects unrelated cloud resources to be absent
 
 Found 2026-10-30 while independently reviewing D534. The first review requires

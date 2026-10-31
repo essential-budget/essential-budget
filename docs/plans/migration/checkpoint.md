@@ -1,8 +1,58 @@
 # Migration session checkpoint
 
-Updated 2026-10-30 UTC. Start here in a fresh session, then read `AGENTS.md`,
+Updated 2026-10-31 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
+
+## Minimum Linux GUI passed; Windows access and x64 capacity pending (2026-10-31)
+
+No validation scope remains active. The minimum AArch64 GUI scope
+`.local/linux-minimum-gui-argv-preservation-20261031/` passes both complete original
+modes on glibc 2.34 with WebKitGTK/JavaScriptCoreGTK 2.54.2. Debug takes 89.200 seconds
+and release 54.779 seconds; both pass all nine initializer controls. Shared UI,
+offline bootstrap, credentials, recovery, relaunch and resource handover pass.
+Independent review verifies all 9,358 work-archive entries and the one-entry
+temporary archive, 676 source inputs, 62 private inputs, native/container absence
+and released idle assertion. The work archive is 265,353,410 bytes with SHA-256
+`0ce49b3ee83a626e33a9e54be92f8a4b635736a3494340e8d457ee1128b8a9d0`.
+
+Fixture commit `623e4d1` on `feature/linux-database-credentials` preserves the
+impostor's argument list using the existing interpreter. All 675 other source
+inputs and retained application bytes are unchanged. D533 and D536–D542 are resolved
+within their recorded preparation, diagnostic and AArch64 scopes; every original
+failed scope remains failed and preserved. D543 records portal/display warnings
+for phase 03.4, without claiming an application failure. D216 still requires x64
+minimum-runtime evidence; no complete phase or product acceptance row advances.
+
+Fresh `.local/windows-native-progress-runtime-20261031/` streams bounded ordinary
+worker progress and collects during execution and before cleanup. Thirteen portable
+progress controls, the workflow-binding control and all twenty-six preparation
+scripts pass. All 671 implementation inputs and twenty-two payloads verify.
+The complete-query access preflight requires interactive reauthentication, and no
+Windows host starts. The pending user action is `gcloud auth login` for the
+authorized migration account. Keep account identifiers and credentials private.
+
+After access is renewed, refresh the documentation base and exact private-input
+review, verify all forty-two predecessors with 210 complete queries, and run the
+existing guarded launcher/runtime sequence. Preserve thirteen supervisor methods,
+six packaged cases, package identities and the original 38/20/75-minute preparation,
+worker and workflow limits. Actual Windows progress behavior and D534 remain
+unverified; portable controls do not replace that gate.
+
+The prepared x64 guest scope `.local/linux-x64-guest-checksum-20261029/` remains
+unlaunched. All eleven pinned inputs, totaling 333,863,643 bytes, verify. Available
+local capacity is about 14.5 GiB; its configured guest disk can allocate eight GiB,
+which would cross the original eight-GiB free-space floor before collection.
+Provide additional local headroom or a developer-supplied external artifact
+directory before admission. Preserve its original twelve/eight-GiB floors,
+full-system-emulation requirement, complete checks and all prior artifacts.
+No additional images, volumes or retained archives were removed.
+
+Final source gates pass: root 550 classified/791 hygiene files and 1,268 locked
+license entries; Linux 554 classified/796 hygiene files and 1,271 locked entries.
+The pure production coverage scope is unchanged. Windows, x64, phase 03.4/03.5 and
+later migration dependencies retain their explicit remaining requirements.
+Next unused defect ID: D544.
 
 ## Verified builds retained; runtime failures closed with precise next steps (2026-10-30)
 
