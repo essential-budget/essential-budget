@@ -40,6 +40,7 @@ it("runs every shared data method against actual committed SQL and independent f
           bootstrap: "fn_session_bootstrap",
           "budget.mutate": "fn_budget_mutate",
           "budget.list": "fn_budgets_read",
+          "changes.read": "fn_changes_read",
           "account.mutate": "fn_account_mutate",
           "category.mutate": "fn_category_mutate",
           "flow.mutate": "fn_flow_mutate",
@@ -103,6 +104,29 @@ it("runs every shared data method against actual committed SQL and independent f
   await expect(adapter.jobs.read(session, { jobId: job.id })).resolves.toEqual(
     cancelled.job,
   );
+
+  const cursor = await adapter.readChanges(session, {
+    scope: { kind: "personal", id: session.userId },
+    afterRevision: 0,
+  });
+  expect(cursor.state).toBe("changes");
+  if (cursor.state !== "changes")
+    throw new Error("Expected a complete synthetic cursor");
+  expect(
+    cursor.changes.some(
+      (change) => change.entityKind === "job" && change.entityId === job.id,
+    ),
+  ).toBe(true);
+  expect(
+    await adapter.readChanges(session, {
+      scope: cursor.scope,
+      afterRevision: cursor.scopeRevision,
+    }),
+  ).toMatchObject({
+    state: "changes",
+    changes: [],
+    scopeRevision: cursor.scopeRevision,
+  });
 
   const readback = await database.sql(`\\set QUIET on
     SELECT jsonb_build_object(

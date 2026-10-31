@@ -30,6 +30,7 @@ export function hostedDataConfiguration(
 const rpcNames = {
   bootstrap: "fn_session_bootstrap",
   "budget.list": "fn_budgets_read",
+  "changes.read": "fn_changes_read",
   "budget.mutate": "fn_budget_mutate",
   "account.mutate": "fn_account_mutate",
   "category.mutate": "fn_category_mutate",

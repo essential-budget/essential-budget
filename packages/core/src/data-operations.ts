@@ -4,6 +4,7 @@ import { z } from "zod";
 export const dataOperationSchema = z.enum([
   "bootstrap",
   "budget.list",
+  "changes.read",
   "budget.mutate",
   "account.mutate",
   "category.mutate",

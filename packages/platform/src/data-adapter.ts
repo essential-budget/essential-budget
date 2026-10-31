@@ -1,3 +1,8 @@
+import {
+  changeReadRequestSchema,
+  changeReadResultSchema,
+} from "@essential-budget/core/change-cursor";
+import { matchesChangeRead } from "./change-read-policy.js";
 import type { z } from "zod";
 import {
   bootstrapSchema,
@@ -157,6 +162,11 @@ export function createDataAdapter(input: {
           mutation ? "transport_outcome_unknown" : "retry_later",
         );
       }
+      if (
+        operation === "changes.read" &&
+        !matchesChangeRead(request, result.data)
+      )
+        throw platformError("retry_later");
       if (requestId !== undefined) {
         if (!matchesDataReceipt(result.data, requestId))
           throw platformError("transport_outcome_unknown");
@@ -237,6 +247,22 @@ export function createDataAdapter(input: {
     ),
     bootstrap: (context: ConnectionContext, options: OperationOptions = {}) =>
       run(context, "bootstrap", undefined, bootstrapSchema, options),
+    readChanges(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = changeReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "changes.read",
+        parsed.data,
+        changeReadResultSchema,
+        options,
+      );
+    },
     listBudgets: (context: SessionContext, options: OperationOptions = {}) =>
       run(context, "budget.list", {}, budgetListResultSchema, options),
     mutateBudget: mutation(

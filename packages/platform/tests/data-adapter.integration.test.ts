@@ -456,3 +456,68 @@ describe("scoped user job capability", () => {
     state.scope.clear();
   });
 });
+
+describe("authorized cursor adapter", () => {
+  const request = { scope: { kind: "personal", id }, afterRevision: 0 };
+  const window = {
+    ...request,
+    state: "changes",
+    scopeRevision: 0,
+    minimumRetainedRevision: 0,
+    changes: [],
+  };
+  it("maps a strict scoped cursor and rejects caller identity before dispatch", async () => {
+    const f = setup(async () => window);
+    expect(await f.adapter.readChanges(f.session, request)).toEqual(window);
+    expect(f.transport.execute).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "changes.read",
+        context: f.session,
+        request,
+      }),
+    );
+    await expect(
+      f.adapter.readChanges(f.session, { ...request, actorId: other }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(f.transport.execute).toHaveBeenCalledTimes(1);
+    f.scope.clear();
+  });
+  it("refuses a valid response for another scope or cursor without replay", async () => {
+    for (const response of [
+      { ...window, scope: { kind: "budget", id } },
+      { ...window, scope: { kind: "personal", id: other } },
+      { ...window, afterRevision: 1, scopeRevision: 1 },
+    ]) {
+      const f = setup(async () => response);
+      await expect(
+        f.adapter.readChanges(f.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+      expect(f.transport.execute).toHaveBeenCalledTimes(1);
+      f.scope.clear();
+    }
+  });
+  it("invalidates an uncooperative cursor read after a group change", async () => {
+    const held = deferred();
+    const f = setup(async () => held.promise);
+    const pending = expect(
+      f.adapter.readChanges(f.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    f.scope.clear();
+    await pending;
+    held.resolve(window);
+    expect(f.transport.execute).toHaveBeenCalledTimes(1);
+  });
+  it("times out a stalled cursor without leaving timers or consuming data capacity", async () => {
+    vi.useFakeTimers();
+    const f = setup(async () => new Promise(() => {}));
+    const pending = expect(
+      f.adapter.readChanges(f.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await pending;
+    expect(vi.getTimerCount()).toBe(0);
+    f.transport.execute.mockResolvedValue(window);
+    expect(await f.adapter.readChanges(f.session, request)).toEqual(window);
+    f.scope.clear();
+  });
+});

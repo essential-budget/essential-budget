@@ -1,6 +1,6 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: In progress for the website/PWA track, through locally verified 04.4 retention and cursor SQL/core.
+Status: In progress for the website/PWA track, through locally verified 04.4 browser cursor and worker cleanup composition.
 Requires the implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
 By developer direction on 2026-10-31, unfinished native phase 03 verification is
 deferred until the PWA works completely and does not block this browser track.
@@ -63,6 +63,14 @@ Define collection revisions or an equivalent durable change/tombstone mechanism 
 Handle revocation events promptly in cooperative clients, invalidate state, and enforce server-side access on every read. Test an uncooperative subscriber through token expiry. Configure the hosted private-only setting and verify public/forged joins fail.
 
 ### 04.4 Durable claim and execution protocol
+
+The [browser cursor and worker cleanup increment](evidence/04.4-cursor-runtime.md)
+now consumes authorized cursors, recovers from pruned history through full reads,
+and bounds fresh-session recovery without losing uncertain writes. The worker
+performs one bounded cleanup after delivery under its existing deadline. All 28
+browser cases, nine browser/SQL smoke cases, 45 focused SQL cases, 249 integration
+cases and 583 unit cases pass; all 84 pure files meet four-metric 100%. Combined
+actual managed proof remains next; no whole acceptance row advances.
 
 The [acknowledged retention/cursor increment](evidence/04.4-change-retention.md)
 implements bounded old-hint cleanup and current-authority cursor/full-resync reads.

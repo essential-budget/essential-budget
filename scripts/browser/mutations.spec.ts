@@ -1,3 +1,7 @@
+import {
+  changeReadResultSchema,
+  type ChangeReadResult,
+} from "../../packages/core/src/change-cursor.js";
 import { routeSyntheticRealtime } from "../../apps/web/tests/e2e/realtime-fixture.js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
@@ -44,7 +48,11 @@ test.afterAll(async () => {
   );
 });
 async function rpc(
-  name: "fn_session_bootstrap" | "fn_budgets_read" | "fn_budget_mutate",
+  name:
+    | "fn_session_bootstrap"
+    | "fn_budgets_read"
+    | "fn_budget_mutate"
+    | "fn_changes_read",
   request: unknown = {},
   actor = 1,
 ) {
@@ -123,6 +131,7 @@ async function connect(page: Page, actor = 1) {
     { connection, session },
   );
   const mutations: unknown[] = [];
+  const cursors: ChangeReadResult[] = [];
   const unexpected: string[] = [];
   let drop = false;
   let reads = 0;
@@ -139,9 +148,12 @@ async function connect(page: Page, actor = 1) {
     }
     const name = url.pathname.slice("/rest/v1/rpc/".length);
     if (
-      !["fn_session_bootstrap", "fn_budgets_read", "fn_budget_mutate"].includes(
-        name,
-      ) ||
+      ![
+        "fn_session_bootstrap",
+        "fn_budgets_read",
+        "fn_budget_mutate",
+        "fn_changes_read",
+      ].includes(name) ||
       !url.pathname.startsWith("/rest/v1/rpc/")
     ) {
       unexpected.push(url.pathname);
@@ -159,10 +171,16 @@ async function connect(page: Page, actor = 1) {
     if (name === "fn_budget_mutate")
       mutations.push(budgetCommandSchema.parse(request));
     const result = await rpc(
-      name as "fn_session_bootstrap" | "fn_budgets_read" | "fn_budget_mutate",
+      name as
+        | "fn_session_bootstrap"
+        | "fn_budgets_read"
+        | "fn_budget_mutate"
+        | "fn_changes_read",
       request,
       actor,
     );
+    if (name === "fn_changes_read" && result.ok)
+      cursors.push(changeReadResultSchema.parse(result.result));
     if (name === "fn_budget_mutate" && result.ok && drop) {
       drop = false;
       await route.abort("failed");
@@ -181,6 +199,7 @@ async function connect(page: Page, actor = 1) {
   return {
     realtime,
     reads: () => reads,
+    cursors,
     mutations,
     unexpected,
     dropNext: () => {
@@ -450,4 +469,38 @@ test("@mutation-smoke revoked instance membership clears financial state and dis
   await expect(page.getByRole("alert")).toBeVisible();
   await expect.poll(service.realtime.count).toBe(0);
   expect(service.mutations).toEqual([]);
+});
+
+test("@mutation-smoke a pruned cursor requests and applies a complete authorized snapshot", async ({
+  page,
+}) => {
+  const service = await connect(page);
+  await expect.poll(service.realtime.count).toBe(1);
+  await expect.poll(service.reads).toBeGreaterThan(0);
+  const outcome = await rpc("fn_budget_mutate", {
+    command: "budget.create",
+    requestId: id(952),
+    input: { name: "Recovered after retention", currency: "USD" },
+  });
+  expect(outcome.ok).toBe(true);
+  // Synthetic acknowledged history, exclusively inside this owned disposable DB.
+  // The browser remains an ordinary authenticated caller throughout recovery.
+  await database.sql(`UPDATE public.change_delivery SET delivered_at=clock_timestamp()-interval '8 days'
+    WHERE scope_kind='personal' AND scope_id='${id(1)}'; SELECT public.fn_changes_prune('{}');`);
+  service.realtime.broadcast(`eb:v1:personal:${id(1)}`, "reconcile", {
+    protocolVersion: 1,
+    scope: { kind: "personal", id: id(1) },
+    reason: "queue-overflow",
+  });
+  await expect(row(page, "Recovered after retention")).toBeVisible({
+    timeout: 3000,
+  });
+  expect(
+    service.cursors.some(
+      (cursor) =>
+        cursor.state === "resync" && cursor.reason === "history-pruned",
+    ),
+  ).toBe(true);
+  expect(service.mutations).toEqual([]);
+  expect(service.unexpected).toEqual([]);
 });

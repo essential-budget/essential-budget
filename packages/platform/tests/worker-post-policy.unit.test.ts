@@ -6,6 +6,22 @@ const base = `https://${reference}.supabase.co`;
 const id = "00000000-0000-4000-8000-000000000001";
 const job = { jobId: id, claimToken: id, claimFence: 1 };
 describe("fixed privileged worker destinations", () => {
+  it("pins one bounded maintenance RPC and rejects caller-selected retention settings", () => {
+    expect(workerPostRequest(reference, "change-prune", {})).toEqual({
+      url: base + "/rest/v1/rpc/fn_changes_prune",
+      body: '{"request":{}}',
+      status: 200,
+      responseBytes: 16384,
+      format: "json",
+    });
+    expect(() =>
+      workerPostRequest(reference, "change-prune", { before: "tomorrow" }),
+    ).toThrow();
+    expect(() =>
+      workerPostRequest(reference, "change-prune", { limit: 100000 }),
+    ).toThrow();
+  });
+
   it("preserves the three exact job RPC contracts", () => {
     for (const [operation, input, name] of [
       ["job-claim", {}, "claim"],

@@ -67,11 +67,12 @@ describe("bounded delivery decisions", () => {
       ).toEqual({ state, batches: 8, accepted: 32 });
     expect(
       workerSummarySchema.parse({
-        protocolVersion: 1,
+        protocolVersion: 2,
         job: { state: "idle", batches: 0, processed: 0 },
         delivery: { state: "idle", batches: 0, accepted: 0 },
+        maintenance: { state: "complete", revisions: 0, changes: 0 },
       }).protocolVersion,
-    ).toBe(1);
+    ).toBe(2);
     for (const value of [
       { state: "idle", batches: 9, accepted: 0 },
       { state: "idle", batches: 1, accepted: 33 },

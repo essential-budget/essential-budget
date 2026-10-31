@@ -2534,5 +2534,29 @@
   "supabase/migrations/0048_change_retention.sql": {
     "kind": "effect",
     "reason": "Transactional acknowledged-history cleanup and current-authority cursor reads"
+  },
+  "packages/platform/src/change-read-policy.ts": {
+    "kind": "pure",
+    "reason": "Validated cursor scope and request/response correlation"
+  },
+  "packages/platform/src/server/maintenance-policy.ts": {
+    "kind": "pure",
+    "reason": "Cleanup time reservation and bounded sanitized summaries"
+  },
+  "packages/platform/src/server/maintenance.ts": {
+    "kind": "effect",
+    "reason": "One bounded cleanup RPC with abort and unknown-outcome handling"
+  },
+  "packages/platform/tests/change-read-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Cursor correlation boundary unit cases"
+  },
+  "packages/platform/tests/maintenance-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Cleanup deadline and summary unit boundaries"
+  },
+  "packages/platform/tests/maintenance.integration.test.ts": {
+    "kind": "test",
+    "reason": "Cleanup effects, cancellation, bounded results and no replay"
   }
 }

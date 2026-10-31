@@ -1,3 +1,4 @@
+import { maintenanceSummarySchema } from "./maintenance-policy.js";
 import { z } from "zod";
 import { DomainError } from "@essential-budget/core/primitives";
 import { deliveryFinishResultSchema } from "@essential-budget/core/change-delivery";
@@ -33,7 +34,8 @@ export const deliverySummarySchema = z.strictObject({
   accepted: z.number().int().min(0).max(32),
 });
 export const workerSummarySchema = z.strictObject({
-  protocolVersion: z.literal(1),
+  protocolVersion: z.literal(2),
   job: dispatchSummarySchema,
   delivery: deliverySummarySchema,
+  maintenance: maintenanceSummarySchema,
 });

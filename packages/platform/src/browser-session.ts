@@ -101,6 +101,9 @@ export function createBrowserSession(
     return auth;
   }
   function select(input: unknown) {
+    selectConnection(input, false);
+  }
+  function selectConnection(input: unknown, automaticResetUsed: boolean) {
     if (closed) throw platformError("cancelled");
     const parsed = hostedConnectionSchema.safeParse(input);
     if (!parsed.success) throw platformError("invalid_input");
@@ -187,9 +190,11 @@ export function createBrowserSession(
           snapshot.status === "ready" &&
           budgets &&
           effects.realtime &&
-          !convergence
+          !convergence &&
+          data
         ) {
           const collection = budgets;
+          const activeData = data;
           const lifetime = scope.captureSession(snapshot.context).signal;
           subscriptions = createHostedSubscriptions({
             configuration: {
@@ -211,6 +216,36 @@ export function createBrowserSession(
             revision: snapshot.bootstrap.scopeRevision,
             subscriptions,
             refresh: async () => {
+              const cursor = await activeData.readChanges(
+                snapshot.context,
+                {
+                  scope: { kind: "personal", id: snapshot.context.userId },
+                  afterRevision: collection.getSnapshot().scopeRevision,
+                },
+                { signal: lifetime },
+              );
+              if (closed || bootstrap !== currentBootstrap)
+                throw platformError("cancelled");
+              if (
+                cursor.state === "resync" &&
+                cursor.reason === "revision-ahead"
+              ) {
+                // An older server generation needs a fresh bootstrap baseline.
+                // Permit one automatic reset; recurring inconsistency requires
+                // an explicit bounded retry. The persistent write journal stays.
+                if (automaticResetUsed) {
+                  clearData();
+                  publish({
+                    status: "auth-error",
+                    connection,
+                    error: platformError("retry_later"),
+                  });
+                } else selectConnection(connection, true);
+                throw platformError("cancelled");
+              }
+              // Hints contain no financial rows. Always use the existing mapped
+              // snapshot read, including empty windows, to recheck revocation and
+              // reconcile uncertain optimistic state without retiring its journal.
               await collection.refresh();
               return collection.getSnapshot().scopeRevision;
             },

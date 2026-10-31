@@ -1,3 +1,5 @@
+import { createHostedWorkerPost } from "./hosted-worker-post.js";
+import { maintainChanges } from "./maintenance.js";
 import { DomainError } from "@essential-budget/core/primitives";
 import { boundedBody } from "../response-body.js";
 import {
@@ -79,16 +81,25 @@ export function createJobDispatchHandler(
         now: () => effects.now(),
         signal: controller.signal,
       };
-      const [jobResult, deliveryResult] = await Promise.all([
+      const post = createHostedWorkerPost(config, effects, controller.signal);
+      const [jobResult, background] = await Promise.all([
         dispatchJob(transport, invocation),
-        dispatchDelivery(delivery, invocation),
+        (async () => {
+          const deliveryResult = await dispatchDelivery(delivery, invocation);
+          const maintenanceResult = await maintainChanges(
+            () => post("change-prune", {}),
+            invocation,
+          );
+          return { deliveryResult, maintenanceResult };
+        })(),
       ]);
       // Delivery has its own durable lease/backoff. A Realtime outage must not
       // impose the scheduler's transport backoff on otherwise healthy job work.
       const result = workerSummarySchema.parse({
-        protocolVersion: 1,
+        protocolVersion: 2,
         job: jobResult,
-        delivery: deliveryResult,
+        delivery: background.deliveryResult,
+        maintenance: background.maintenanceResult,
       });
       return Response.json(result, {
         status: jobResult.state === "interrupted" ? 503 : 200,

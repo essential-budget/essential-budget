@@ -16,6 +16,48 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Cursor consumer and cleanup verified; continue combined managed proof (2026-10-31)
+
+Retention SQL/core is committed as `16f3531`, with document-only mirror `7d8802d`.
+All 671 original non-document files and their staged changes remain preserved.
+Continue in the PWA checkout through commits and context compaction.
+
+The platform now exposes correlated `changes.read`; browser convergence checks
+its cursor and always refreshes the full authorized budget collection, including
+empty windows. Pruned history recovers automatically. A future cursor rebuilds the
+session once with a new generation; a repeated inconsistency clears scoped state
+and exposes explicit retry. Unknown-write journals survive without automatic
+financial replay. The worker runs one bounded maintenance RPC after delivery,
+parallel with jobs, keeping at most two outbound requests under its original
+60-second deadline. Protocol version 2 adds sanitized maintenance results.
+Frontend advances to `0.0.73`; existing English/Spanish retry copy is reused.
+
+All 249 integration cases across 25 files, 21 component cases, 583 unit cases
+across 70 files and 84 pure-file four-metric 100% gates pass. All 28 browser cases
+pass in 21.8 seconds. All nine real browser/PostgreSQL smoke cases pass in 49.1
+seconds, including actual pruned-history full resync. Measured forwarded delivery
+is 896 ms and silent recovery 29,786 ms. All 45 focused SQL cases pass in 18.64
+seconds, including the real adapter's cursor read. SQL implementation is unchanged
+from the preceding verified checkpoint; no new complete SQL replay is claimed.
+D595–D597 preserve corrected fixture/import/map failures; next unused ID is D598.
+See [cursor runtime evidence](evidence/04.4-cursor-runtime.md).
+
+Final formatting, web types/lint and all nine static/artifact tasks pass, including
+all 34 web/Edge artifacts. All 23 implementation digests remain unchanged and the
+independent disposable inventory is empty. Record and mirror this increment,
+then continue the combined isolated free-plan Supabase proof. The
+actual source supersedes `.local/cursor-consumer-draft/`; never copy old drafts
+back. Current private receipts/logs and exact next action are in
+`.local/cursor-runtime-next.md`. No GCP or desktop work is required.
+
+Read the existing local-only hosted handoff before opt-in validation. Use the
+established credential-store retrieval, owned-run lock, isolated resource ledger,
+logging preflight and independent cleanup checks. Validate the actual scheduler
+header pair and synthetic redirect boundaries before cron activation (D585),
+then jobs, leases, private HTTP acknowledgement, retention and ten-year runtime
+budgets. No public launch, paid resource, customer data or new authorization is
+implied. Continue into the next retained website/PWA dependencies afterward.
+
 ## Retention SQL/core verified; continue browser cursor and cleanup composition (2026-10-31)
 
 HTTP delivery is committed as `2441007`, with document-only mirror `cb2066e`.

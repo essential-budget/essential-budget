@@ -1,3 +1,4 @@
+import { changePruneRequestSchema } from "@essential-budget/core/change-cursor";
 import { z } from "zod";
 import { DomainError } from "@essential-budget/core/primitives";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
@@ -18,6 +19,7 @@ const operationSchema = z.enum([
   "delivery-claim",
   "delivery-finish",
   "broadcast",
+  "change-prune",
 ]);
 export type WorkerPostOperation = z.infer<typeof operationSchema>;
 const jobs = {
@@ -45,6 +47,14 @@ export function workerPostRequest(
     };
   }
   const origin = hostedFileOrigin(reference);
+  if (selected === "change-prune")
+    return {
+      url: origin + "/rest/v1/rpc/fn_changes_prune",
+      body: JSON.stringify({ request: changePruneRequestSchema.parse(input) }),
+      status: 200,
+      responseBytes: 16384,
+      format: "json" as const,
+    };
   if (selected === "broadcast") {
     const batch = deliveryClaimResultSchema.parse(input);
     if (batch.state !== "claimed") throw new DomainError("invalid_input");
