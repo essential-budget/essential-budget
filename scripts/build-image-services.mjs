@@ -12,7 +12,7 @@ if (!/^\d+\.\d+\.\d+$/.test(version))
   throw new Error("Pinned decoder required");
 const directory = join(root, "packages/platform/edge/dist");
 mkdirSync(directory, { recursive: true });
-for (const name of ["images", "image-cleanup"]) {
+for (const name of ["images", "image-cleanup", "job-dispatch"]) {
   const build = spawnSync(
     "bun",
     [
@@ -28,7 +28,7 @@ for (const name of ["images", "image-cleanup"]) {
     { cwd: root, encoding: "utf8", maxBuffer: 8 * 1024 * 1024 },
   );
   if (build.error) throw build.error;
-  if (build.status !== 0) throw new Error("Image service bundle failed");
+  if (build.status !== 0) throw new Error("Hosted service bundle failed");
   const source = build.stdout
     .replaceAll(
       '"@imagemagick/magick-wasm"',
@@ -44,5 +44,5 @@ for (const name of ["images", "image-cleanup"]) {
   )
     throw new Error("Missing trusted decoder resource");
   writeFileSync(join(directory, `${name}.js`), source);
-  console.log(`Built hosted image service: ${name}`);
+  console.log(`Built hosted service: ${name}`);
 }

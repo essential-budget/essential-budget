@@ -1,5 +1,10 @@
 # Acceptance and evidence matrix
 
+The [04.4 hosted dispatcher](evidence/04.4-hosted-dispatch.md) passes local service
+integration, strict builds/types, pure coverage and browser regression. Service
+credentials remain outside browser capabilities. Actual Edge/cron execution and
+runtime-budget measurements remain pending; no whole acceptance row advances.
+
 The [04.4 continuation increment](evidence/04.4-job-continuation.md) adds progress-safe
 fenced yield. Focused SQL, unit/coverage, static/build and browser smoke checks pass;
 all 824 SQL cases pass with independent cleanup. No whole acceptance row advances.

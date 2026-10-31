@@ -5,26 +5,8 @@ import { hostedFileOrigin } from "@essential-budget/core/file-access";
 import { responseLengthAllowed } from "../response-policy.js";
 export { hostedUserToken } from "../hosted-user.js";
 
-const configurationSchema = z.strictObject({
-  projectReference: z.string().regex(/^[a-z]{20}$/),
-  publishableKey: z
-    .string()
-    .max(512)
-    .regex(/^sb_publishable_[A-Za-z0-9_-]{20,}$/),
-  secretKey: z
-    .string()
-    .max(512)
-    .regex(/^sb_secret_[A-Za-z0-9_-]{20,}$/),
-  timeoutMs: z.number().int().min(1).max(10000).default(10000),
-});
-export type HostedFileConfiguration = z.infer<typeof configurationSchema>;
-export function hostedFileConfiguration(
-  input: unknown,
-): HostedFileConfiguration {
-  const parsed = configurationSchema.safeParse(input);
-  if (!parsed.success) throw new DomainError("invalid_input");
-  return parsed.data;
-}
+export { hostedServiceConfiguration as hostedFileConfiguration } from "./hosted-service-policy.js";
+
 const authUserSchema = z.object({
   id: uuidSchema,
   role: z.literal("authenticated"),

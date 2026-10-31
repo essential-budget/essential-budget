@@ -1,0 +1,98 @@
+import { DomainError } from "@essential-budget/core/primitives";
+import { boundedBody } from "../response-body.js";
+import {
+  hostedServiceConfiguration,
+  requireServiceJson,
+  requireServiceKey,
+} from "./hosted-service-policy.js";
+import {
+  createHostedJobTransport,
+  type JobHttpEffects,
+} from "./hosted-job-transport.js";
+import { dispatchJob } from "./job-dispatch.js";
+import {
+  jobDispatchRequest,
+  jobServiceFailure,
+} from "./job-dispatch-policy.js";
+
+const headers = { "Cache-Control": "no-store" };
+async function readRequest(
+  request: Request,
+  controller: AbortController,
+  timeoutMs: number,
+): Promise<void> {
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    requireServiceJson(request.headers.get("content-type"));
+    const bytes = await boundedBody(request, 2048, controller.signal);
+    jobDispatchRequest(
+      "claim",
+      JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)),
+    );
+  } catch {
+    throw new DomainError(
+      controller.signal.aborted ? "retry_later" : "invalid_input",
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+}
+export function createJobDispatchHandler(
+  input: unknown,
+  effects: JobHttpEffects,
+) {
+  const config = hostedServiceConfiguration(input);
+  return async (request: Request): Promise<Response> => {
+    const startedAt = effects.now();
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    request.signal.addEventListener("abort", abort, { once: true });
+    if (request.signal.aborted) abort();
+    const timer = setTimeout(abort, 60000);
+    try {
+      if (request.method !== "POST")
+        return Response.json(
+          { error: "invalid_input" },
+          { status: 405, headers },
+        );
+      requireServiceKey(request.headers.get("apikey"), config.secretKey);
+      await readRequest(request, controller, config.timeoutMs);
+      const transport = createHostedJobTransport(
+        config,
+        effects,
+        controller.signal,
+      );
+      const result = await dispatchJob(transport, {
+        startedAt,
+        now: () => effects.now(),
+        signal: controller.signal,
+      });
+      return Response.json(result, {
+        status: result.state === "interrupted" ? 503 : 200,
+        headers,
+      });
+    } catch (error) {
+      const failure = jobServiceFailure(error);
+      return Response.json(failure.body, { status: failure.status, headers });
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
+      request.signal.removeEventListener("abort", abort);
+      if (request.body && !request.body.locked)
+        void request.body.cancel().catch(() => {});
+    }
+  };
+}
+export async function unavailableJobHandler(
+  request: Request,
+): Promise<Response> {
+  try {
+    return Response.json(
+      { error: "capability_unavailable" },
+      { status: 503, headers },
+    );
+  } finally {
+    if (request.body && !request.body.locked)
+      void request.body.cancel().catch(() => {});
+  }
+}

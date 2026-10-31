@@ -1249,7 +1249,7 @@
   },
   "packages/platform/src/server/image-handler-policy.ts": {
     "kind": "pure",
-    "reason": "Explicit environment, caller credential and inbound protocol policy; per-file unit coverage required"
+    "reason": "Image-specific user authorization and empty cleanup request validation with shared service-policy aliases; per-file unit coverage required"
   },
   "packages/platform/tests/image-handler-policy.unit.test.ts": {
     "kind": "test",
@@ -2406,5 +2406,45 @@
   "scripts/tests/job-continuation.database.test.ts": {
     "kind": "test",
     "reason": "Real local and hosted database continuation, failure exhaustion, atomic events, migration initialization, hostile claims and concurrent cancellation/revocation."
+  },
+  "packages/platform/src/server/hosted-service-policy.ts": {
+    "kind": "pure",
+    "reason": "Shared strict hosted service configuration, default-key environment parsing, constant-time service authentication and JSON MIME policy."
+  },
+  "packages/platform/src/server/job-dispatch-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed internal worker RPC destinations, strict wire inputs, bounded invocation decisions and sanitized summaries/errors."
+  },
+  "packages/platform/src/server/job-dispatch.ts": {
+    "kind": "effect",
+    "reason": "One bounded durable claim and page loop with progress-safe yield, cancellation and no replay of unknown outcomes."
+  },
+  "packages/platform/src/server/hosted-job-transport.ts": {
+    "kind": "effect",
+    "reason": "Service-only fixed-destination job RPC fetches with bounded bodies, deadlines, redirect refusal and guaranteed abort cleanup."
+  },
+  "packages/platform/src/server/job-service-handler.ts": {
+    "kind": "effect",
+    "reason": "Authenticated private Edge dispatcher endpoint with bounded empty JSON input, absolute deadline and sanitized summary response."
+  },
+  "packages/platform/src/server/edge/job-dispatch.ts": {
+    "kind": "effect",
+    "reason": "Hosted dispatcher runtime entry reads trusted default service configuration and fails closed before serving work."
+  },
+  "packages/platform/tests/job-dispatch-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Invocation, fixed destination, strict input and sanitized result policy success and failure boundaries."
+  },
+  "packages/platform/tests/job-dispatch.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual bounded worker orchestration with success, progress, time/page ceilings, cancellation and unknown reply controls."
+  },
+  "packages/platform/tests/hosted-job-transport.integration.test.ts": {
+    "kind": "test",
+    "reason": "Worker HTTP credentials, fixed URL, request/body deadlines, redirects, late response cleanup and no-replay controls."
+  },
+  "packages/platform/tests/job-service-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual private HTTP dispatcher authentication, method/body limits, absolute deadline and safe endpoint replies."
   }
 }

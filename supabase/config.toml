@@ -7,3 +7,7 @@ entrypoint = "../packages/platform/edge/dist/images.js"
 [functions.eb-image-cleanup]
 verify_jwt = false
 entrypoint = "../packages/platform/edge/dist/image-cleanup.js"
+
+[functions.eb-job-dispatch]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/job-dispatch.js"

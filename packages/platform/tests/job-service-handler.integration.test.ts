@@ -1,0 +1,276 @@
+import { describe, expect, it, vi } from "vitest";
+import {
+  createJobDispatchHandler,
+  unavailableJobHandler,
+} from "../src/server/job-service-handler.js";
+const config = {
+  projectReference: "a".repeat(20),
+  publishableKey: "sb_publishable_" + "p".repeat(32),
+  secretKey: "sb_secret_" + "s".repeat(32),
+  timeoutMs: 10,
+};
+const id = "00000000-0000-4000-8000-000000000001";
+const claimed = {
+  state: "claimed",
+  kind: "search.reindex",
+  jobId: id,
+  claimToken: id,
+  claimFence: 1,
+  leaseExpiresAt: "2026-10-31T00:00:30.000Z",
+};
+function request(
+  body: unknown = {},
+  headers: Record<string, string> = { apikey: config.secretKey },
+) {
+  return new Request("https://example.invalid/functions/v1/job-dispatch", {
+    method: "POST",
+    headers: { "content-type": "application/json", ...headers },
+    body: JSON.stringify(body),
+  });
+}
+function effects(...values: unknown[]) {
+  const fetch = vi
+    .fn<(url: string, init: RequestInit) => Promise<Response>>()
+    .mockImplementation(async (url) => {
+      if (!values.length) throw new Error("No synthetic response");
+      const response = Response.json(values.shift());
+      Object.defineProperty(response, "url", { value: url });
+      return response;
+    });
+  return { fetch, now: () => 0 };
+}
+describe("private authenticated job dispatcher endpoint", () => {
+  it("returns only bounded counts and disposition with no CORS or cached result", async () => {
+    const io = effects(claimed, { state: "complete", processed: 2, done: 2 });
+    const result = await createJobDispatchHandler(config, io)(request());
+    expect(result.status).toBe(200);
+    expect(await result.json()).toEqual({
+      state: "complete",
+      batches: 1,
+      processed: 2,
+    });
+    expect(result.headers.get("cache-control")).toBe("no-store");
+    expect(result.headers.has("access-control-allow-origin")).toBe(false);
+    expect(io.fetch).toHaveBeenCalledTimes(2);
+  });
+  it("rejects browser/user/forged credentials before dispatching", async () => {
+    const io = effects();
+    const handler = createJobDispatchHandler(config, io);
+    for (const headers of [
+      {},
+      { apikey: config.publishableKey },
+      { authorization: "Bearer user.token.signature" },
+      { authorization: `Bearer ${config.secretKey}` },
+      { apikey: config.secretKey.slice(0, -1) + "x" },
+    ]) {
+      const response = await handler(request({}, headers));
+      expect(response.status).toBe(401);
+      expect(await response.json()).toEqual({ error: "unauthenticated" });
+    }
+    expect(io.fetch).not.toHaveBeenCalled();
+  });
+  it("refuses every non-POST method and releases its unused body", async () => {
+    const io = effects();
+    const handler = createJobDispatchHandler(config, io);
+    for (const method of ["OPTIONS", "PUT"]) {
+      const cancel = vi.fn();
+      const input = new Request("https://example.invalid/", {
+        method,
+        body: new ReadableStream<Uint8Array>({ cancel }),
+        duplex: "half",
+      });
+      const response = await handler(input);
+      expect(response.status).toBe(405);
+      expect(cancel).toHaveBeenCalledTimes(1);
+    }
+    expect(io.fetch).not.toHaveBeenCalled();
+  });
+  it("requires an empty bounded JSON request", async () => {
+    const io = effects();
+    const handler = createJobDispatchHandler(config, io);
+    for (const input of [
+      request({ jobId: id }),
+      request([]),
+      request(null),
+      request({ padding: "x".repeat(2049) }),
+      request({}, { apikey: config.secretKey, "content-type": "text/html" }),
+      new Request("https://example.invalid/", {
+        method: "POST",
+        headers: {
+          apikey: config.secretKey,
+          "content-type": "application/json",
+        },
+        body: "invalid JSON",
+      }),
+    ]) {
+      const response = await handler(input);
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: "invalid_input" });
+    }
+    expect(io.fetch).not.toHaveBeenCalled();
+  });
+  it("bounds stalled authenticated request bodies without invoking SQL", async () => {
+    const cancel = vi.fn();
+    const io = effects();
+    const input = new Request("https://example.invalid/", {
+      method: "POST",
+      headers: { apikey: config.secretKey, "content-type": "application/json" },
+      body: new ReadableStream<Uint8Array>({ cancel }),
+      duplex: "half",
+    });
+    const result = await createJobDispatchHandler(config, io)(input);
+    expect(result.status).toBe(503);
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(io.fetch).not.toHaveBeenCalled();
+  });
+  it("reports an unknown page outcome without repeating it or publishing private details", async () => {
+    const io = effects(claimed, {
+      state: "failed",
+      diagnostic: config.secretKey,
+    });
+    const result = await createJobDispatchHandler(config, io)(request());
+    expect(result.status).toBe(503);
+    expect(await result.json()).toEqual({
+      state: "interrupted",
+      batches: 0,
+      processed: 0,
+    });
+    expect(io.fetch).toHaveBeenCalledTimes(2);
+  });
+  it("aborts an active request and cleans up its deadline", async () => {
+    vi.useFakeTimers();
+    try {
+      const controller = new AbortController();
+      const input = new Request("https://example.invalid/", {
+        method: "POST",
+        headers: {
+          apikey: config.secretKey,
+          "content-type": "application/json",
+        },
+        body: "{}",
+        signal: controller.signal,
+      });
+      let started: () => void = () => {};
+      const reached = new Promise<void>((resolve) => {
+        started = resolve;
+      });
+      const fetch = vi.fn(() => {
+        started();
+        return new Promise<Response>(() => {});
+      });
+      const pending = createJobDispatchHandler(config, { fetch, now: () => 0 })(
+        input,
+      );
+      await reached;
+      controller.abort();
+      const response = await pending;
+      expect(response.status).toBe(503);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("includes request intake in the yield reservation", async () => {
+    vi.useFakeTimers();
+    try {
+      const input = new Request("https://example.invalid/", {
+        method: "POST",
+        headers: {
+          apikey: config.secretKey,
+          "content-type": "application/json",
+        },
+        duplex: "half",
+        body: new ReadableStream<Uint8Array>({
+          start(controller) {
+            setTimeout(() => {
+              controller.enqueue(new TextEncoder().encode("{}"));
+              controller.close();
+            }, 9000);
+          },
+        }),
+      });
+      const fetch = vi.fn(
+        (url: string) =>
+          new Promise<Response>((resolve) => {
+            const value = url.endsWith("fn_job_claim")
+              ? claimed
+              : url.endsWith("fn_job_yield")
+                ? { state: "yielded" }
+                : { state: "progress", processed: 200, done: 200 };
+            setTimeout(() => {
+              const response = Response.json(value);
+              Object.defineProperty(response, "url", { value: url });
+              resolve(response);
+            }, 9000);
+          }),
+      );
+      const pending = createJobDispatchHandler(
+        { ...config, timeoutMs: 10000 },
+        { fetch, now: () => Date.now() },
+      )(input);
+      await vi.advanceTimersByTimeAsync(65000);
+      const response = await pending;
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({
+        state: "yielded",
+        batches: 3,
+        processed: 600,
+      });
+      expect(fetch.mock.calls.at(-1)?.[0]).toMatch(/fn_job_yield$/);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("enforces an absolute invocation deadline even if the injected clock stops", async () => {
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      const fetch = vi.fn(
+        (url: string) =>
+          new Promise<Response>((resolve) => {
+            const value =
+              calls++ === 0
+                ? claimed
+                : { state: "progress", processed: 200, done: 200 };
+            setTimeout(() => {
+              const response = Response.json(value);
+              Object.defineProperty(response, "url", { value: url });
+              resolve(response);
+            }, 9000);
+          }),
+      );
+      const pending = createJobDispatchHandler(
+        { ...config, timeoutMs: 10000 },
+        { fetch, now: () => 0 },
+      )(request());
+      await vi.advanceTimersByTimeAsync(60000);
+      const response = await pending;
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({
+        state: "interrupted",
+        batches: 5,
+        processed: 1000,
+      });
+      const dispatched = fetch.mock.calls.length;
+      await vi.advanceTimersByTimeAsync(10000);
+      expect(fetch).toHaveBeenCalledTimes(dispatched);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("fails closed when runtime configuration is unavailable and releases the input", async () => {
+    const cancel = vi.fn();
+    const input = new Request("https://example.invalid/", {
+      method: "POST",
+      body: new ReadableStream<Uint8Array>({ cancel }),
+      duplex: "half",
+    });
+    const response = await unavailableJobHandler(input);
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "capability_unavailable" });
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+});

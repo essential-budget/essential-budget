@@ -16,6 +16,39 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Hosted dispatcher verified locally; continue cron and delivery (2026-10-31)
+
+Progress-safe continuation is committed as `e22148d`; its document-only mirror is
+`cd8472a`. All 671 original implementation files and their staged diff remain
+unchanged. Continue implementing in the PWA checkout without a checkpoint stop.
+
+The [hosted dispatcher](evidence/04.4-hosted-dispatch.md) is integrated into actual
+service modules and the single-owner Edge build. It accepts only authenticated
+empty requests, claims once, runs bounded SQL pages and yields committed progress.
+Fixed destinations, strict responses, cancellation and deadlines prevent unbounded
+or blind replay. Request intake shares the invocation budget; the reproduced late
+yield failure is corrected. No actual hosted dispatcher acceptance is inferred.
+
+All eight platform build/type/lint/integration tasks pass with 212 integration
+cases. All 562 unit cases and 78 pure files at four-metric 100% pass. Root static
+checks and all eight browser/SQL smoke cases pass. Seventeen implementation files
+are bound in `.local/job-dispatch-tested-implementation.json`. The older private
+`.local/job-dispatch-draft/` copies are superseded by implementation; never copy
+them back over reviewed source. Frontend stays `0.0.72`.
+
+D578/D580–D584 are resolved with original failed evidence preserved. D577 remains
+an existing image-header compatibility candidate. D579 retains original lost
+bundle-diagnostic uncertainty; current serialized bundles pass. Next defect ID:
+D585. Execute graphs that own the same build directories sequentially.
+
+Next: finish final artifact/privacy review, commit and mirror this increment, then
+implement secure cron configuration and acknowledged outbox delivery/maintenance.
+Use `.local/job-cron-next.md` as preparation, not passing evidence. Keep service
+credentials out of stored cron commands and logs, preserve current Vault security,
+and prove actual managed dispatch only after composition in an isolated free-plan
+project. No GCP, desktop work, paid resource or new permission is needed. Complete
+retained feature and PWA acceptance remains open.
+
 ## Progress-safe continuation verified; hosted runner prepared (2026-10-31)
 
 Public job capability is committed as `4525749`; its document-only mirror is
