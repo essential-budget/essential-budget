@@ -3,6 +3,7 @@ import {
   createJobDispatchHandler,
   unavailableJobHandler,
 } from "../src/server/job-service-handler.js";
+import { deliveryFixture } from "./delivery-fixture.js";
 const config = {
   projectReference: "a".repeat(20),
   publishableKey: "sb_publishable_" + "p".repeat(32),
@@ -32,6 +33,11 @@ function effects(...values: unknown[]) {
   const fetch = vi
     .fn<(url: string, init: RequestInit) => Promise<Response>>()
     .mockImplementation(async (url) => {
+      if (url.endsWith("fn_change_delivery_claim")) {
+        const response = Response.json({ state: "idle" });
+        Object.defineProperty(response, "url", { value: url });
+        return response;
+      }
       if (!values.length) throw new Error("No synthetic response");
       const response = Response.json(values.shift());
       Object.defineProperty(response, "url", { value: url });
@@ -45,13 +51,13 @@ describe("private authenticated job dispatcher endpoint", () => {
     const result = await createJobDispatchHandler(config, io)(request());
     expect(result.status).toBe(200);
     expect(await result.json()).toEqual({
-      state: "complete",
-      batches: 1,
-      processed: 2,
+      protocolVersion: 1,
+      job: { state: "complete", batches: 1, processed: 2 },
+      delivery: { state: "idle", batches: 0, accepted: 0 },
     });
     expect(result.headers.get("cache-control")).toBe("no-store");
     expect(result.headers.has("access-control-allow-origin")).toBe(false);
-    expect(io.fetch).toHaveBeenCalledTimes(2);
+    expect(io.fetch).toHaveBeenCalledTimes(3);
   });
   it("authenticates the scheduler's public key and protected service bearer pair", async () => {
     const io = effects({ state: "idle" });
@@ -69,11 +75,11 @@ describe("private authenticated job dispatcher endpoint", () => {
     );
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      state: "idle",
-      batches: 0,
-      processed: 0,
+      protocolVersion: 1,
+      job: { state: "idle", batches: 0, processed: 0 },
+      delivery: { state: "idle", batches: 0, accepted: 0 },
     });
-    expect(io.fetch).toHaveBeenCalledTimes(1);
+    expect(io.fetch).toHaveBeenCalledTimes(2);
   });
   it("rejects browser/user/forged credentials before dispatching", async () => {
     const io = effects();
@@ -153,11 +159,11 @@ describe("private authenticated job dispatcher endpoint", () => {
     const result = await createJobDispatchHandler(config, io)(request());
     expect(result.status).toBe(503);
     expect(await result.json()).toEqual({
-      state: "interrupted",
-      batches: 0,
-      processed: 0,
+      protocolVersion: 1,
+      job: { state: "interrupted", batches: 0, processed: 0 },
+      delivery: { state: "idle", batches: 0, accepted: 0 },
     });
-    expect(io.fetch).toHaveBeenCalledTimes(2);
+    expect(io.fetch).toHaveBeenCalledTimes(3);
   });
   it("aborts an active request and cleans up its deadline", async () => {
     vi.useFakeTimers();
@@ -187,7 +193,7 @@ describe("private authenticated job dispatcher endpoint", () => {
       controller.abort();
       const response = await pending;
       expect(response.status).toBe(503);
-      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(fetch).toHaveBeenCalledTimes(2);
       expect(vi.getTimerCount()).toBe(0);
     } finally {
       vi.useRealTimers();
@@ -217,9 +223,11 @@ describe("private authenticated job dispatcher endpoint", () => {
           new Promise<Response>((resolve) => {
             const value = url.endsWith("fn_job_claim")
               ? claimed
-              : url.endsWith("fn_job_yield")
-                ? { state: "yielded" }
-                : { state: "progress", processed: 200, done: 200 };
+              : url.endsWith("fn_change_delivery_claim")
+                ? { state: "idle" }
+                : url.endsWith("fn_job_yield")
+                  ? { state: "yielded" }
+                  : { state: "progress", processed: 200, done: 200 };
             setTimeout(() => {
               const response = Response.json(value);
               Object.defineProperty(response, "url", { value: url });
@@ -235,9 +243,9 @@ describe("private authenticated job dispatcher endpoint", () => {
       const response = await pending;
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual({
-        state: "yielded",
-        batches: 3,
-        processed: 600,
+        protocolVersion: 1,
+        job: { state: "yielded", batches: 3, processed: 600 },
+        delivery: { state: "idle", batches: 0, accepted: 0 },
       });
       expect(fetch.mock.calls.at(-1)?.[0]).toMatch(/fn_job_yield$/);
       expect(vi.getTimerCount()).toBe(0);
@@ -248,12 +256,12 @@ describe("private authenticated job dispatcher endpoint", () => {
   it("enforces an absolute invocation deadline even if the injected clock stops", async () => {
     vi.useFakeTimers();
     try {
-      let calls = 0;
       const fetch = vi.fn(
         (url: string) =>
           new Promise<Response>((resolve) => {
-            const value =
-              calls++ === 0
+            const value = url.endsWith("fn_change_delivery_claim")
+              ? { state: "idle" }
+              : url.endsWith("fn_job_claim")
                 ? claimed
                 : { state: "progress", processed: 200, done: 200 };
             setTimeout(() => {
@@ -271,9 +279,9 @@ describe("private authenticated job dispatcher endpoint", () => {
       const response = await pending;
       expect(response.status).toBe(503);
       expect(await response.json()).toEqual({
-        state: "interrupted",
-        batches: 5,
-        processed: 1000,
+        protocolVersion: 1,
+        job: { state: "interrupted", batches: 5, processed: 1000 },
+        delivery: { state: "idle", batches: 0, accepted: 0 },
       });
       const dispatched = fetch.mock.calls.length;
       await vi.advanceTimersByTimeAsync(10000);
@@ -294,5 +302,96 @@ describe("private authenticated job dispatcher endpoint", () => {
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: "capability_unavailable" });
     expect(cancel).toHaveBeenCalledTimes(1);
+  });
+  it("runs jobs and delivery independently with at most two concurrent requests", async () => {
+    vi.useFakeTimers();
+    try {
+      let active = 0;
+      let maximum = 0;
+      let deliveryClaims = 0;
+      const fetch = vi.fn(
+        (url: string) =>
+          new Promise<Response>((resolve) => {
+            active++;
+            maximum = Math.max(maximum, active);
+            const broadcast = url.endsWith("/api/broadcast");
+            const value = url.endsWith("fn_job_claim")
+              ? claimed
+              : url.endsWith("fn_job_run")
+                ? { state: "complete", processed: 2, done: 2 }
+                : url.endsWith("fn_change_delivery_claim")
+                  ? deliveryClaims++ === 0
+                    ? deliveryFixture()
+                    : { state: "idle" }
+                  : { accepted: 1, retrying: 0, leaseLost: 0 };
+            setTimeout(() => {
+              active--;
+              const response = broadcast
+                ? new Response(null, { status: 202 })
+                : Response.json(value);
+              Object.defineProperty(response, "url", { value: url });
+              resolve(response);
+            }, 1);
+          }),
+      );
+      const pending = createJobDispatchHandler(config, {
+        fetch,
+        now: () => Date.now(),
+      })(request());
+      await vi.advanceTimersByTimeAsync(100);
+      const response = await pending;
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({
+        protocolVersion: 1,
+        job: { state: "complete", batches: 1, processed: 2 },
+        delivery: { state: "idle", batches: 1, accepted: 1 },
+      });
+      expect(maximum).toBe(2);
+      expect(active).toBe(0);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps job execution successful while a Realtime outage requests a durable delivery retry", async () => {
+    const fetch = vi
+      .fn<(url: string, init: RequestInit) => Promise<Response>>()
+      .mockImplementation(async (url) => {
+        const value = url.endsWith("fn_job_claim")
+          ? claimed
+          : url.endsWith("fn_job_run")
+            ? { state: "complete", processed: 2, done: 2 }
+            : url.endsWith("fn_change_delivery_claim")
+              ? deliveryFixture()
+              : { accepted: 0, retrying: 1, leaseLost: 0 };
+        const response = url.endsWith("/api/broadcast")
+          ? new Response(null, { status: 503 })
+          : Response.json(value);
+        Object.defineProperty(response, "url", { value: url });
+        return response;
+      });
+    const response = await createJobDispatchHandler(config, {
+      fetch,
+      now: () => 0,
+    })(request());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      protocolVersion: 1,
+      job: { state: "complete", batches: 1, processed: 2 },
+      delivery: { state: "retrying", batches: 1, accepted: 0 },
+    });
+    const finish = fetch.mock.calls.find(([url]) =>
+      url.endsWith("fn_change_delivery_finish"),
+    );
+    expect(JSON.parse(String(finish?.[1].body))).toMatchObject({
+      request: { outcome: "retry" },
+    });
+    expect(
+      fetch.mock.calls.filter(([url]) => url.endsWith("fn_job_run")),
+    ).toHaveLength(1);
+    expect(
+      fetch.mock.calls.filter(([url]) => url.endsWith("/api/broadcast")),
+    ).toHaveLength(1);
   });
 });

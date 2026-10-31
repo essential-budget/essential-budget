@@ -2478,5 +2478,45 @@
   "scripts/tests/change-delivery.database.test.ts": {
     "kind": "test",
     "reason": "Actual SQL claims, fencing, expiry, retry, atomic acknowledgement, message privacy, grants and concurrent delivery controls."
+  },
+  "packages/platform/src/server/worker-post-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed privileged job/delivery RPC and private Broadcast destinations, strict payloads and exact acknowledgement contracts."
+  },
+  "packages/platform/src/server/hosted-worker-post.ts": {
+    "kind": "effect",
+    "reason": "Shared service POST lifecycle with fixed destinations, bounded bodies, deadlines, redirect refusal and guaranteed cleanup."
+  },
+  "packages/platform/src/server/delivery-dispatch-policy.ts": {
+    "kind": "pure",
+    "reason": "Bounded delivery iterations, correlated finish counts and versioned sanitized worker summaries."
+  },
+  "packages/platform/src/server/delivery-dispatch.ts": {
+    "kind": "effect",
+    "reason": "Bounded leased identifier publication and fenced acknowledgement with safe retries and no replay of unknown claims or settlement."
+  },
+  "packages/platform/src/server/hosted-delivery-transport.ts": {
+    "kind": "effect",
+    "reason": "Narrow delivery claim, private Broadcast and fenced finish ports over the guarded shared HTTP lifecycle."
+  },
+  "packages/platform/tests/delivery-fixture.ts": {
+    "kind": "test",
+    "reason": "Private delivery wire, bounded invocation, acknowledgement, concurrency and failure-boundary verification with synthetic data."
+  },
+  "packages/platform/tests/worker-post-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Private delivery wire, bounded invocation, acknowledgement, concurrency and failure-boundary verification with synthetic data."
+  },
+  "packages/platform/tests/delivery-dispatch-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Private delivery wire, bounded invocation, acknowledgement, concurrency and failure-boundary verification with synthetic data."
+  },
+  "packages/platform/tests/delivery-dispatch.integration.test.ts": {
+    "kind": "test",
+    "reason": "Private delivery wire, bounded invocation, acknowledgement, concurrency and failure-boundary verification with synthetic data."
+  },
+  "packages/platform/tests/hosted-delivery-transport.integration.test.ts": {
+    "kind": "test",
+    "reason": "Private delivery wire, bounded invocation, acknowledgement, concurrency and failure-boundary verification with synthetic data."
   }
 }

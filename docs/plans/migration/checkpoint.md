@@ -16,6 +16,35 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## HTTP delivery verified; continue retention and cursor recovery (2026-10-31)
+
+The delivery SQL/core is committed as `7e59e0e`, with document-only mirror
+`9d4fc26`; all 671 original implementation files and staged changes are preserved.
+The runtime now shares one guarded POST transport across fixed job/delivery RPCs
+and private Broadcast. Exact empty HTTP 202 acceptance precedes fenced settlement.
+Delivery is bounded to eight four-revision batches, starts no batch after 25
+seconds and shares the handler's absolute 60-second deadline with independent jobs.
+
+All 239 integration cases across 24 files and 575 unit cases across 67 files pass.
+All 81 pure files meet four-metric 100% coverage. Package builds, Edge bundling,
+strict types/lint, root types/lint/source/unused and coverage pass. Final formatting
+and all 34 web/Edge artifact privacy checks pass; all 14 bound implementation files
+are unchanged. D591 is resolved
+with the original failed strict-type aggregate preserved. Next unused defect ID:
+D592. Frontend remains `0.0.72`; this increment changes only server composition and
+its tests. SQL and browser code are unchanged from the 922-case/eight-smoke proof
+in the preceding checkpoint; those checks were not rerun for this increment.
+See [runtime evidence](evidence/04.4-delivery-runtime.md).
+
+Continue immediately with bounded acknowledged-history retention, authorized
+cursor/full-resync reads and their browser consumer. Preserve pending delivery,
+mutation receipts and the 30-second recovery path. Then combine actual isolated
+free-plan Supabase proof of scheduler headers/redirects, jobs, acknowledged
+Broadcast, leases, retention and runtime budgets. D585 still requires synthetic
+redirect controls before activating cron. The integrated source supersedes
+`.local/delivery-runtime-draft/`; never copy old drafts back. No desktop/GCP work
+or new authorization is required. Continue through commits and compaction.
+
 ## Fenced delivery SQL/core verified; continue HTTP composition (2026-10-31)
 
 The scheduler is committed as `73c927c`, with document-only mirror `17edd3e`.

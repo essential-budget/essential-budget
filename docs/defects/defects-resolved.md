@@ -1,5 +1,17 @@
 # Resolved defects
 
+## D591: delivery time-bound fixture loses its tuple shape
+
+Found 2026-10-31 in the first HTTP-delivery package aggregate. All 239 integration
+cases pass and seven tasks succeed, but strict test type checking rejects the
+policy fixture's destructured `number | undefined` values. The array of boundary
+pairs is inferred as arbitrary arrays instead of fixed pairs. Preserve
+`.local/delivery-runtime-platform-first.log`; the eight-task aggregate is failed.
+Keep literal tuple shapes with a const assertion and retain strict unchecked-index
+checking. Verification is pending.
+
+Resolution, 2026-10-31: A const assertion preserves the boundary pairs as tuples. The second package aggregate passes all eight tasks, including strict type checking and all 239 integration cases. All 575 unit cases and all 81 pure-file coverage gates pass. No compiler option or test assertion is weakened.
+
 ## D590: outbox SQL tests misassemble claims and observe a pre-settlement snapshot
 
 Found 2026-10-31 in the first delivery SQL aggregate: 50 cases pass and 14 fail.

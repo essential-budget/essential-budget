@@ -9,6 +9,9 @@ import {
   type JobHttpEffects,
 } from "./hosted-job-transport.js";
 import { dispatchJob } from "./job-dispatch.js";
+import { dispatchDelivery } from "./delivery-dispatch.js";
+import { createHostedDeliveryTransport } from "./hosted-delivery-transport.js";
+import { workerSummarySchema } from "./delivery-dispatch-policy.js";
 import {
   jobDispatchRequest,
   jobServiceFailure,
@@ -66,13 +69,29 @@ export function createJobDispatchHandler(
         effects,
         controller.signal,
       );
-      const result = await dispatchJob(transport, {
+      const delivery = createHostedDeliveryTransport(
+        config,
+        effects,
+        controller.signal,
+      );
+      const invocation = {
         startedAt,
         now: () => effects.now(),
         signal: controller.signal,
+      };
+      const [jobResult, deliveryResult] = await Promise.all([
+        dispatchJob(transport, invocation),
+        dispatchDelivery(delivery, invocation),
+      ]);
+      // Delivery has its own durable lease/backoff. A Realtime outage must not
+      // impose the scheduler's transport backoff on otherwise healthy job work.
+      const result = workerSummarySchema.parse({
+        protocolVersion: 1,
+        job: jobResult,
+        delivery: deliveryResult,
       });
       return Response.json(result, {
-        status: result.state === "interrupted" ? 503 : 200,
+        status: jobResult.state === "interrupted" ? 503 : 200,
         headers,
       });
     } catch (error) {
