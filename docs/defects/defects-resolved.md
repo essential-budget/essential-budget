@@ -1,5 +1,72 @@
 # Resolved defects
 
+## D546: progress module transfer name violates the existing filename policy
+
+Found 2026-10-31 after correcting the inherited payload count bounds. The exact
+twenty-two-file manifest then fails the unchanged filename policy because it names
+`native_progress.py`. The underscore is intentionally rejected by existing
+regression controls. The failed exact-manifest replay is preserved in
+`.local/windows-native-progress-capacity-20261031/`; no external action occurs.
+
+Use an allowed transfer filename and bind both the supervisor and progress controls
+to that exact file. Preserve underscore rejection, module bytes, all thirteen
+progress methods, required runtime cases and private source-map verification.
+
+Resolved for preparation by transferring the identical module bytes as
+`native-progress.py` and loading that exact file in the supervisor and all progress
+controls, including the interrupted child. The embedded wrapper, remote fixture
+map and diagnostic payload hashes are rebound and reviewed. Only filename references
+change in the supervisor. All thirteen progress methods and all 28 preparation
+scripts pass; the real manifest passes both validators while underscore rejection
+remains enforced. Actual Windows execution remains pending.
+
+## D545: progress payload additions exceed both inherited transfer count bounds
+
+Found 2026-10-31 while reviewing the exact prepared Windows transfer manifest.
+The progress workflow requires twenty-two payloads, but both `validate_payloads`
+and `verification_batches` retain an earlier twenty-payload maximum. Direct
+read-only calls with the actual manifest reproduce both refusals before external
+operations. The generic preparation controls pass without exercising this complete
+manifest. The original result is retained as `original-payload-count-failure.json`
+in `.local/windows-native-progress-capacity-20261031/`; no host starts.
+
+Align both bounds with the required twenty-two inputs, verify the exact prepared
+manifest, and reject twenty-three distinct inputs. Preserve all per-file identity
+checks, four-entry verification batches, the 6,000-character command bound,
+native/package requirements and runtime deadlines.
+
+Resolved for preparation by changing both maximum counts to twenty-two. The
+exact prepared transfer manifest now passes all four pre-effect validators in six
+batches, with four files per batch and the existing 6,000-character ceiling. Both
+validators reject twenty-three distinct inputs; all prior identity controls remain.
+All 28 preparation scripts pass. Review confirms the two validators change only
+their upper counts. The intermediate filename refusal is separately preserved as
+D546; no actual transfer or native runtime pass is inferred.
+
+## D544: payload rejection controls depend on available host disk space
+
+Found 2026-10-31 during an isolated replay of the Windows preparation controls.
+With approximately 7.9 GiB free, the launcher's unchanged ten-GiB admission guard
+raises before the payload rejection controls reach payload validation. Twelve
+preceding control scripts pass; the thirteenth fails. No external operation or
+validation host starts. The original prepared scope and implementation inputs
+remain unchanged, and the failed replay is preserved in
+`.local/windows-progress-resumption-review-20261031/`.
+
+Isolate the payload controls from host capacity using a synthetic sufficient-space
+observation. Independently test insufficient-space refusal and the exact admission
+boundary before any external operation. Preserve the real launcher, its threshold,
+all payload rejection cases, and the original runtime requirements.
+
+Resolved for the portable preparation controls in the fresh
+`.local/windows-native-progress-capacity-20261031/` scope. All 27 scripts pass,
+including all original payload rejection cases and separate below-floor/exact-floor
+launcher checks. Three deliberately lowered, raised or removed guard controls fail
+as required. The actual launcher, ten-GiB floor, all 671 implementation inputs and
+all 128 bound inputs of the original preparation scope remain unchanged. No native
+runtime result is inferred; cloud reauthentication and sufficient capacity remain
+required before admission.
+
 ## D542: multicall sleep rewrites the initializer impostor's argument list
 
 Found 2026-10-31 after the missing process utilities are supplied. The initializer

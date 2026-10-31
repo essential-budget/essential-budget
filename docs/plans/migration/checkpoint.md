@@ -4,6 +4,39 @@ Updated 2026-10-31 UTC. Start here in a fresh session, then read `AGENTS.md`,
 the engineering standards, product contract, acceptance matrix and active phase
 plan. The [execution guide](README.md) and approved contracts govern the work.
 
+## Capacity-independent Windows preparation verified; execution prerequisites pending (2026-10-31)
+
+No validation host starts during this continuation. Fresh complete-query access
+preflight still requires interactive reauthentication. Available local space is
+approximately 7.9 GiB, below the original ten-GiB Windows and twelve-GiB Linux
+admission floors. The x64 guest's eleven pinned inputs, totaling 333,863,643 bytes,
+verify unchanged; it remains unlaunched. Preserve its eight-GiB execution floor,
+eight-GiB guest allocation and collection reserve. Restore roughly twenty GiB of
+available capacity, or supply a suitable external artifact directory, before
+reassessing admission. Renew access with `gcloud auth login` for the authorized
+migration account; keep credentials and account identifiers private.
+
+D544 records a payload-control replay that stopped at the real disk-space guard
+before testing payload rejection. The failed replay remains preserved. Fresh
+`.local/windows-native-progress-capacity-20261031/` isolates that control's capacity
+observation and passes all 28 preparation scripts. Separate exact-boundary checks
+and three changed-guard rejection controls preserve the actual launch threshold.
+Exact-manifest review also reproduces and resolves two preflight defects: inherited
+twenty-payload limits (D545) and an unsupported progress-module filename (D546).
+Both validators now admit the required twenty-two files and reject twenty-three;
+module bytes and filename rejection remain protected. The exact manifest passes all
+four pre-effect validators in six bounded batches. All 671 implementation inputs,
+original 128 bound private inputs, thirteen native methods, six packaged cases,
+package identities and original deadlines remain unchanged. Actual native progress
+and D534 remain unverified.
+
+After access and capacity are restored, use the fresh capacity-isolated scope,
+refresh its documentation base and exact private-input review, and verify all
+forty-two predecessors with 210 complete queries before the guarded launcher and
+runtime sequence. The source gate passes 550 classified files, 791 hygiene files
+and 1,268 locked license entries. No production coverage scope, phase status or
+product acceptance row advances. Next unused defect ID: D547.
+
 ## Minimum Linux GUI passed; Windows access and x64 capacity pending (2026-10-31)
 
 No validation scope remains active. The minimum AArch64 GUI scope

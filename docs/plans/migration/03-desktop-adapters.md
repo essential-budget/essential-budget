@@ -80,6 +80,16 @@ Audit load paths and binary dependencies before and after packaging. Ad-hoc sign
 
 ### 03.3 Supervisor and durable initialization
 
+The 2026-10-31 resumption verifies all 28 Windows preparation scripts after
+isolating payload controls from host disk capacity (D544), correcting inherited
+payload count bounds (D545), and using an allowed progress filename (D546).
+Exact-manifest, boundary and changed-guard controls pass; all implementation inputs
+and original runtime requirements remain unchanged.
+Cloud access still requires interactive reauthentication, and approximately
+7.9 GiB free is below both native admission floors. The x64 guest's eleven pinned
+inputs verify unchanged. Neither validation host starts, and no acceptance row
+advances. Resume from the [current checkpoint](checkpoint.md).
+
 The 2026-10-31 continuation passes both original AArch64 minimum-runtime GUI
 modes on glibc 2.34 with WebKitGTK 2.54.2. Debug/release and all nine initializer
 controls pass; complete archives, 676 source inputs, native/container cleanup and
