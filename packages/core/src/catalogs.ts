@@ -2,6 +2,33 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  groups: "Groups",
+  chooseGroup: "Choose a group",
+  groupLink: "Group connection link",
+  groupLinkHelp: "Paste the connection link shared by your group owner.",
+  groupLinkInvalid:
+    "This group link is invalid. Ask your group owner for a new link.",
+  openGroup: "Open a group",
+  groupConfirm: "Sign in to this group using your existing email and password.",
+  groupsLoadFailed:
+    "Saved groups could not be loaded. Check that browser storage is available.",
+  groupsSaveFailed:
+    "This group could not be saved. Check that browser storage is available and try again.",
+  continue: "Continue",
+  signIn: "Sign in",
+  signingIn: "Signing in…",
+  signInToGroup: "Sign in to {{name}}",
+  signOut: "Sign out",
+  email: "Email",
+  password: "Password",
+  openGroupHelp: "Open your group to access your budgets.",
+  switchGroup: "Switch group",
+  groupMembershipRequired:
+    "Your account does not have access to this group. Ask the group owner for an invitation.",
+  budgets: "Budgets",
+  noBudgets: "No budgets yet",
+  noBudgetsHelp: "Create a budget or ask an owner to share one with you.",
+
   local_startup_waiting: "Waiting for local startup…",
   local_startup_preparing: "Preparing local storage…",
   local_startup_credentials: "Opening local credentials…",
@@ -64,6 +91,35 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  groups: "Grupos",
+  chooseGroup: "Elige un grupo",
+  groupLink: "Enlace de conexión al grupo",
+  groupLinkHelp:
+    "Pega el enlace de conexión que compartió la persona propietaria del grupo.",
+  groupLinkInvalid:
+    "Este enlace de grupo no es válido. Solicita un enlace nuevo a la persona propietaria del grupo.",
+  openGroup: "Abrir un grupo",
+  groupConfirm:
+    "Inicia sesión en este grupo con tu correo electrónico y contraseña actuales.",
+  groupsLoadFailed:
+    "No se pudieron cargar los grupos guardados. Comprueba que el almacenamiento del navegador esté disponible.",
+  groupsSaveFailed:
+    "No se pudo guardar este grupo. Comprueba que el almacenamiento del navegador esté disponible e inténtalo de nuevo.",
+  continue: "Continuar",
+  signIn: "Iniciar sesión",
+  signingIn: "Iniciando sesión…",
+  signInToGroup: "Iniciar sesión en {{name}}",
+  signOut: "Cerrar sesión",
+  email: "Correo electrónico",
+  password: "Contraseña",
+  openGroupHelp: "Abre tu grupo para acceder a tus presupuestos.",
+  switchGroup: "Cambiar de grupo",
+  groupMembershipRequired:
+    "Tu cuenta no tiene acceso a este grupo. Solicita una invitación a la persona propietaria del grupo.",
+  budgets: "Presupuestos",
+  noBudgets: "Aún no hay presupuestos",
+  noBudgetsHelp: "Crea un presupuesto o pide que compartan uno contigo.",
+
   local_startup_waiting: "Esperando el inicio local…",
   local_startup_preparing: "Preparando el almacenamiento local…",
   local_startup_credentials: "Abriendo las credenciales locales…",

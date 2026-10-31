@@ -23,6 +23,12 @@ browser foundation check passes without desktop/GCP tasks. Browser Auth and
 navigation composition, feature caches/queues/subscriptions and the real mutation
 smoke remain required; this increment does not complete the whole slice.
 
+The [browser Auth increment](evidence/04.1-browser-auth.md) now composes selected
+project identity, Auth persistence/refresh, account-scoped navigation/preferences
+and bootstrap. Browser sign-in, reload, group transitions and cross-tab sign-out
+are verified locally with the real SDK. Collection queues/reconciliation, realtime
+subscriptions and the real mutation smoke remain required before completing 04.1.
+
 Hydrate shared prerequisites once, deduplicate concurrent callers, and reset on sign-out, account changes, and group changes. Namespace caches, mutation queues, optimistic operations, and subscriptions by instance/user/resource. Invalidate responses from earlier generations.
 
 Test hydrated state with no fallback request; concurrent fallback callers; sign-out/group-switch races; explicit unknown/checking/ready/required/error states; bounded timeout/retry; public signed-out behavior; and owner/non-owner paths. Inspect a request trace to verify independent reads are concurrent.

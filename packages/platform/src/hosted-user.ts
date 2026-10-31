@@ -27,11 +27,11 @@ const claimsSchema = z.object({
 });
 
 /** A scope-mismatch check only. The hosted gateway and SQL verify authenticity. */
-export function hostedUserCredential(
+export function hostedUserSession(
   input: unknown,
   expectedUserId: string,
   reference: string,
-): string {
+): { userId: string; accessToken: string; sessionId: string } {
   try {
     const credential = credentialSchema.parse(input);
     if (credential.userId !== uuidSchema.parse(expectedUserId))
@@ -53,8 +53,16 @@ export function hostedUserCredential(
       claims.iss !== hostedFileOrigin(reference) + "/auth/v1"
     )
       throw new Error("scope");
-    return token;
+    return { ...credential, sessionId: claims.session_id };
   } catch {
     throw new DomainError("unauthenticated");
   }
+}
+
+export function hostedUserCredential(
+  input: unknown,
+  expectedUserId: string,
+  reference: string,
+): string {
+  return hostedUserSession(input, expectedUserId, reference).accessToken;
 }

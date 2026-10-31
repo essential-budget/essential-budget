@@ -3,9 +3,12 @@ import { createRoot } from "react-dom/client";
 import { setupIonicReact } from "@ionic/react";
 import {
   createPreferenceStore,
+  createBrowserSession,
+  createBrowserConnections,
   previewLocale,
   runtimeSchema,
 } from "@essential-budget/platform";
+import { BrowserApplication } from "./BrowserApplication.js";
 import { App } from "./App.js";
 import { createLocaleSession } from "./localization.js";
 import "@ionic/react/css/core.css";
@@ -50,9 +53,60 @@ const session = await createLocaleSession({
     console.warn("Missing translation", namespace, key);
   },
 });
+const storage = {
+  getItem: (key: string) => localStorage.getItem(key),
+  setItem: (key: string, value: string) => localStorage.setItem(key, value),
+  removeItem: (key: string) => localStorage.removeItem(key),
+};
+const browser =
+  runtime === "web"
+    ? createBrowserSession({
+        storage,
+        fetch: (url, init) => fetch(url, init),
+        storageChanges: (listener) => {
+          const changed = (event: StorageEvent) => {
+            if (event.storageArea === localStorage) listener(event.key);
+          };
+          window.addEventListener("storage", changed);
+          return () => window.removeEventListener("storage", changed);
+        },
+      })
+    : null;
+const connections = createBrowserConnections(storage);
+let incomingLink: string | null = null;
+if (browser) {
+  if (location.hash.startsWith("#connect=")) {
+    incomingLink = location.href;
+    history.replaceState(null, "", "/groups");
+  } else {
+    try {
+      const remembered = connections.read();
+      const selected = remembered.connections.find(
+        (entry) => entry.id === remembered.selectedId,
+      );
+      if (selected) browser.select(selected);
+    } catch {
+      // The group screen exposes corrupt or inaccessible browser storage.
+    }
+  }
+}
 createRoot(container).render(
   <StrictMode>
-    <App runtime={runtime} session={session} />
+    {browser ? (
+      <BrowserApplication
+        controller={browser}
+        connections={connections}
+        storage={storage}
+        guestSession={session}
+        incomingLink={incomingLink}
+      />
+    ) : (
+      <App runtime={runtime} session={session} />
+    )}
   </StrictMode>,
 );
-if (import.meta.hot) import.meta.hot.dispose(() => session.dispose());
+if (import.meta.hot)
+  import.meta.hot.dispose(() => {
+    browser?.dispose();
+    session.dispose();
+  });

@@ -16,9 +16,21 @@ export class UiError extends Error {
 
 export const languageSchema = z.enum(["en", "es"]);
 export type Language = z.infer<typeof languageSchema>;
+export const formatLocaleSchema = z
+  .string()
+  .min(1)
+  .refine((value) => {
+    try {
+      new Intl.NumberFormat(value);
+      return true;
+    } catch {
+      return false;
+    }
+  });
+
 export const preferencesSchema = z.strictObject({
   language: languageSchema,
-  formatLocale: z.enum(["en-US", "es-ES"]),
+  formatLocale: formatLocaleSchema,
   theme: z.enum(["system", "light", "dark"]),
   fontScale: z.number().min(0.75).max(2).optional(),
 });

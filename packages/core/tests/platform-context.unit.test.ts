@@ -1,3 +1,4 @@
+import { hostedPreferenceScope } from "../src/platform-context.js";
 import { describe, expect, it } from "vitest";
 import { dataOperationSchema } from "../src/data-operations.js";
 import {
@@ -100,4 +101,23 @@ describe("selected connection and established session contexts", () => {
     ])
       expect(sameSession(session, changed)).toBe(false);
   });
+});
+
+it("isolates preferences for cloned instance and user IDs in different projects", () => {
+  const context = {
+    connectionId: "00000000-0000-4000-8000-000000000001",
+    generation: 1,
+    mode: "hosted" as const,
+    instanceId: "00000000-0000-4000-8000-000000000002",
+    userId: "00000000-0000-4000-8000-000000000003",
+  };
+  const first = hostedPreferenceScope("a".repeat(20), context);
+  expect(first).toEqual({
+    instance: "https://aaaaaaaaaaaaaaaaaaaa.supabase.co:" + context.instanceId,
+    user: context.userId,
+  });
+  expect(hostedPreferenceScope("b".repeat(20), context)).not.toEqual(first);
+  expect(() =>
+    hostedPreferenceScope("a".repeat(20), { ...context, mode: "local" }),
+  ).toThrow("capability_unavailable");
 });

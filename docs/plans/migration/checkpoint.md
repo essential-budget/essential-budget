@@ -16,6 +16,26 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Browser Auth increment verified; continue into mutations (2026-10-31)
+
+Continue automatically in the PWA checkout. `AGENTS.md` preserves the instruction
+to keep implementing across commits, checkpoints and context compaction.
+
+Group confirmation, password authentication, SDK refresh/persistence, scoped
+bootstrap/preferences and cross-tab sign-out are implemented. Targeted checks pass
+145 integration cases, 17 component cases, 25 browser cases and 528 unit cases;
+all 70 pure TypeScript files meet all four per-file 100% coverage metrics.
+Builds, types, lint/styles, source/boundary/localization/license, unused-code,
+network and web/Edge artifact checks pass. Version is `0.0.69`. See the
+[browser Auth evidence](evidence/04.1-browser-auth.md). D548–D555 are resolved;
+next unused defect ID is D556. No new SQL, native or hosted acceptance is claimed.
+
+Next: implement 04.2 retained mutation APIs, budget collection reconciliation,
+create/rename/delete screens and the real SQL-backed browser smoke. The current
+budget navigation destination is part of that next implementation. The failing
+mutation smoke remains required. Continue into subsequent website/PWA slices;
+do not stop after committing this increment. No GCP dependency is introduced.
+
 ## Website/PWA runtime foundation verified (2026-10-31)
 
 Continue on `feature/pwa-runtime` in `.local/pwa-worktree`. Desktop/GCP work is

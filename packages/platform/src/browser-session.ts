@@ -1,0 +1,239 @@
+import {
+  hostedConnectionSchema,
+  type HostedConnection,
+} from "@essential-budget/core";
+import {
+  platformError,
+  type PlatformError,
+} from "@essential-budget/core/errors";
+import { createAdapterScope } from "./adapter-scope.js";
+import { createDataAdapter, type DataAdapter } from "./data-adapter.js";
+import { createHostedDataTransport } from "./hosted-data-transport.js";
+import {
+  createHostedAuth,
+  type BrowserAuthEffects,
+  type HostedAuth,
+} from "./hosted-auth.js";
+import type { AuthIdentity } from "./hosted-auth-policy.js";
+import {
+  createSessionBootstrap,
+  type SessionBootstrapState,
+} from "./session-bootstrap.js";
+
+type SelectedState = Readonly<{ connection: Readonly<HostedConnection> }>;
+export type BrowserSessionState = Readonly<
+  | { status: "unselected" }
+  | (SelectedState & { status: "checking-auth" | "signed-out" })
+  | (SelectedState & { status: "auth-error"; error: PlatformError })
+  | (SelectedState & { identity: AuthIdentity } & SessionBootstrapState)
+>;
+
+/** Composition owns Auth, adapter scope and bootstrap as one selected-group lifetime. */
+export function createBrowserSession(effects: BrowserAuthEffects) {
+  const scope = createAdapterScope();
+  const events = new EventTarget();
+  const listeners = new Set<() => void>();
+  let state: BrowserSessionState = Object.freeze({ status: "unselected" });
+  let selection: Readonly<HostedConnection> | null = null;
+  let auth: HostedAuth | undefined;
+  let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
+  let data: DataAdapter | undefined;
+  let identity: AuthIdentity | null = null;
+  let unsubscribeAuth = () => {};
+  let unsubscribeBootstrap = () => {};
+  let closed = false;
+  let signingOut: Promise<void> | undefined;
+
+  function publish(next: BrowserSessionState) {
+    if (closed) return;
+    state = Object.freeze(next);
+    events.dispatchEvent(new Event("change"));
+  }
+  function clearData() {
+    unsubscribeBootstrap();
+    unsubscribeBootstrap = () => {};
+    bootstrap?.dispose();
+    bootstrap = undefined;
+    data = undefined;
+    identity = null;
+    scope.clear();
+  }
+  function clearSelection() {
+    unsubscribeAuth();
+    unsubscribeAuth = () => {};
+    auth?.dispose();
+    auth = undefined;
+    clearData();
+    selection = null;
+    signingOut = undefined;
+  }
+  function activeAuth(): HostedAuth {
+    if (closed || !auth || signingOut) throw platformError("cancelled");
+    return auth;
+  }
+  function select(input: unknown) {
+    if (closed) throw platformError("cancelled");
+    const parsed = hostedConnectionSchema.safeParse(input);
+    if (!parsed.success) throw platformError("invalid_input");
+    const connection = Object.freeze(parsed.data);
+    clearSelection();
+    selection = connection;
+    publish({ status: "checking-auth", connection });
+    const currentAuth = createHostedAuth(connection, effects);
+    auth = currentAuth;
+    const changed = () => {
+      if (closed || auth !== currentAuth || selection !== connection) return;
+      const next = currentAuth.getSnapshot();
+      if (next.status !== "authenticated") {
+        clearData();
+        publish(
+          next.status === "error"
+            ? { status: "auth-error", connection, error: next.error }
+            : {
+                status:
+                  next.status === "checking" ? "checking-auth" : "signed-out",
+                connection,
+              },
+        );
+        return;
+      }
+      // Repeated SIGNED_IN and token refresh events do not reload prerequisites.
+      if (
+        identity?.sessionId === next.identity.sessionId &&
+        identity.userId === next.identity.userId
+      )
+        return;
+      clearData();
+      identity = next.identity;
+      const selectedIdentity = identity;
+      const context = scope.select({
+        connectionId: connection.id,
+        mode: "hosted",
+      });
+      data = createDataAdapter({
+        connection: context,
+        scope,
+        transport: createHostedDataTransport(
+          {
+            projectReference: connection.projectReference,
+            publishableKey: connection.publishableKey,
+            userId: identity.userId,
+          },
+          {
+            fetch: effects.fetch,
+            credentials: (signal) => currentAuth.credentials(signal),
+          },
+        ),
+      });
+      const currentBootstrap = createSessionBootstrap({
+        connection: context,
+        scope,
+        data,
+      });
+      bootstrap = currentBootstrap;
+      const update = () => {
+        if (bootstrap !== currentBootstrap || closed) return;
+        const snapshot = currentBootstrap.getSnapshot();
+        publish({ ...snapshot, connection, identity: selectedIdentity });
+      };
+      unsubscribeBootstrap = currentBootstrap.subscribe(update);
+      update();
+      void currentBootstrap.ensure().catch(() => {});
+    };
+    unsubscribeAuth = currentAuth.subscribe(changed);
+    changed();
+  }
+  function signOut(): Promise<void> {
+    if (signingOut) return signingOut;
+    let currentAuth: HostedAuth;
+    try {
+      currentAuth = activeAuth();
+    } catch (error) {
+      return Promise.reject(error);
+    }
+    const connection = selection;
+    clearData();
+    let resolve!: () => void;
+    let reject!: (error: unknown) => void;
+    const settled = new Promise<void>((yes, no) => {
+      resolve = yes;
+      reject = no;
+    });
+    const operation = settled.finally(() => {
+      if (!closed && auth === currentAuth && selection === connection)
+        select(connection);
+      if (signingOut === operation) signingOut = undefined;
+    });
+    signingOut = operation;
+    // Start synchronous credential deletion before notifying reentrant consumers.
+    void currentAuth.signOut().then(resolve, reject);
+    if (connection && auth === currentAuth)
+      publish({ status: "signed-out", connection });
+    return operation;
+  }
+
+  const stopStorage = effects.storageChanges?.((key) => {
+    if (!selection || !auth || signingOut || closed) return;
+    const selectedKey = `essential-budget:auth:${selection.projectReference}`;
+    if (key !== null && key !== selectedKey) return;
+    try {
+      if (effects.storage.getItem(selectedKey) === null)
+        void signOut().catch(() => {});
+    } catch {
+      clearData();
+      publish({
+        status: "auth-error",
+        connection: selection,
+        error: platformError("retry_later"),
+      });
+    }
+  });
+  return {
+    getSnapshot: () => state,
+    subscribe(listener: () => void) {
+      if (closed) return () => {};
+      listeners.add(listener);
+      events.addEventListener("change", listener);
+      return () => {
+        listeners.delete(listener);
+        events.removeEventListener("change", listener);
+      };
+    },
+    select,
+    disconnect() {
+      if (closed) return;
+      clearSelection();
+      publish({ status: "unselected" });
+    },
+    async signIn(input: unknown) {
+      await activeAuth().signIn(input);
+    },
+    signOut,
+    async retry() {
+      if (closed) throw platformError("cancelled");
+      if (bootstrap) {
+        await bootstrap.retry();
+        return;
+      }
+      if (selection) select(selection);
+    },
+    ready() {
+      if (closed || !data || state.status !== "ready")
+        throw platformError("unauthenticated");
+      scope.captureSession(state.context);
+      return { data, context: state.context, bootstrap: state.bootstrap };
+    },
+    dispose() {
+      if (closed) return;
+      closed = true;
+      clearSelection();
+      state = Object.freeze({ status: "unselected" });
+      events.dispatchEvent(new Event("change"));
+      stopStorage?.();
+      for (const listener of listeners)
+        events.removeEventListener("change", listener);
+      listeners.clear();
+    },
+  };
+}
+export type BrowserSession = ReturnType<typeof createBrowserSession>;

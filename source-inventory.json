@@ -2182,5 +2182,69 @@
   "packages/platform/tests/session-bootstrap.integration.test.ts": {
     "kind": "test",
     "reason": "Shared adapter session hydration, cancellation, timeout, sign-out and group-switch race checks"
+  },
+  "packages/core/src/hosted-connection.ts": {
+    "kind": "pure",
+    "reason": "Browser connection and authentication boundary validation; included in unit-only per-file coverage."
+  },
+  "packages/platform/src/hosted-auth-policy.ts": {
+    "kind": "pure",
+    "reason": "Browser connection and authentication boundary validation; included in unit-only per-file coverage."
+  },
+  "packages/platform/src/hosted-auth.ts": {
+    "kind": "effect",
+    "reason": "Browser authentication, storage and session lifecycle orchestration; portable validation is isolated in measured pure modules."
+  },
+  "packages/platform/src/browser-session.ts": {
+    "kind": "effect",
+    "reason": "Browser authentication, storage and session lifecycle orchestration; portable validation is isolated in measured pure modules."
+  },
+  "packages/platform/src/browser-connections.ts": {
+    "kind": "effect",
+    "reason": "Browser authentication, storage and session lifecycle orchestration; portable validation is isolated in measured pure modules."
+  },
+  "apps/web/src/BrowserApplication.tsx": {
+    "kind": "component",
+    "reason": "Ionic and React browser identity, navigation and input lifecycle; verified by component and browser journeys."
+  },
+  "apps/web/src/BrowserSessionProvider.tsx": {
+    "kind": "component",
+    "reason": "Ionic and React browser identity, navigation and input lifecycle; verified by component and browser journeys."
+  },
+  "apps/web/src/GroupPage.tsx": {
+    "kind": "component",
+    "reason": "Ionic and React browser identity, navigation and input lifecycle; verified by component and browser journeys."
+  },
+  "apps/web/src/SessionHome.tsx": {
+    "kind": "component",
+    "reason": "Ionic and React browser identity, navigation and input lifecycle; verified by component and browser journeys."
+  },
+  "packages/core/tests/hosted-connection.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic browser identity and group isolation regression cases."
+  },
+  "packages/platform/tests/hosted-auth-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic browser identity and group isolation regression cases."
+  },
+  "packages/platform/tests/browser-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic browser identity and group isolation regression cases."
+  },
+  "packages/platform/tests/browser-auth-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic authentication responses and in-memory storage; contains no real credentials."
+  },
+  "apps/web/src/BrowserMenuItems.tsx": {
+    "kind": "component",
+    "reason": "Scoped browser navigation and sign-out interaction."
+  },
+  "packages/platform/tests/browser-connections.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonsecret browser connection persistence and damaged-storage preservation."
+  },
+  "apps/web/tests/e2e/browser-auth.spec.ts": {
+    "kind": "test",
+    "reason": "Built browser group confirmation, real Auth client, reload and sign-out against synthetic service responses."
   }
 }

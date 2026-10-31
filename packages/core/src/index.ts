@@ -119,3 +119,18 @@ export {
 } from "./backups.js";
 
 export * from "./local-startup.js";
+
+export {
+  hostedConnectionSchema,
+  passwordSignInSchema,
+  type HostedConnection,
+} from "./hosted-connection.js";
+
+export {
+  rememberedConnectionsSchema,
+  parseConnectionLink,
+  connectionLink,
+  type RememberedConnections,
+} from "./hosted-connection.js";
+
+export { hostedPreferenceScope } from "./platform-context.js";

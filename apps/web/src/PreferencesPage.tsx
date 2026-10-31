@@ -333,10 +333,15 @@ export function PreferencesPage() {
                   >
                     <IonLabel>{t("formatLocale", { ns: "settings" })}</IonLabel>
                     <IonNote slot="end">
-                      {t(
-                        preferences.formatLocale === "en-US" ? "enUS" : "esES",
-                        { ns: "settings" },
-                      )}
+                      {preferences.formatLocale === "en-US" ||
+                      preferences.formatLocale === "es-ES"
+                        ? t(
+                            preferences.formatLocale === "en-US"
+                              ? "enUS"
+                              : "esES",
+                            { ns: "settings" },
+                          )
+                        : preferences.formatLocale}
                     </IonNote>
                   </IonItem>
                 </IonList>

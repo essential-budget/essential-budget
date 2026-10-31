@@ -8,10 +8,14 @@ import { LocaleProvider, useLocaleSession } from "./LocaleProvider.js";
 import { AppHeader } from "./components/AppHeader.js";
 import { PreferencesPage } from "./PreferencesPage.js";
 import "./home/HomePage.scss";
+import { useBrowserSession } from "./BrowserSessionProvider.js";
+import { SessionHome } from "./SessionHome.js";
+import { GroupPage } from "./GroupPage.js";
 
 function HomePage() {
   const { t } = useTranslation();
   const { session } = useLocaleSession();
+  const browser = useBrowserSession();
   return (
     <IonPage>
       <AppHeader contextName={t("dashboard")} />
@@ -20,7 +24,9 @@ function HomePage() {
           {session.readFailed && (
             <p role="alert">{t("preferences_load", { ns: "errors" })}</p>
           )}
-          <div className="home-cards-grid" />
+          <div className="home-cards-grid">
+            {browser && <SessionHome controller={browser.controller} />}
+          </div>
         </div>
       </IonContent>
     </IonPage>
@@ -40,6 +46,7 @@ export function App({
         <IonReactRouter>
           <IonRouterOutlet>
             <Route exact path="/" component={HomePage} />
+            <Route exact path="/groups" component={GroupPage} />
             <Route exact path="/preferences" component={PreferencesPage} />
             <Route exact path="/user/settings" component={PreferencesPage} />
             <Redirect to="/" />

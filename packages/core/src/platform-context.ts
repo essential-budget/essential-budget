@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hostedFileOrigin } from "./file-access.js";
 import {
   countSchema,
   DomainError,
@@ -52,4 +53,18 @@ export function sameSession(
     expected.instanceId === current.instanceId &&
     expected.userId === current.userId
   );
+}
+
+/** Cloned database identifiers cannot share browser preference storage across projects. */
+export function hostedPreferenceScope(
+  reference: string,
+  input: SessionContext,
+) {
+  const context = sessionContextSchema.parse(input);
+  if (context.mode !== "hosted")
+    throw new DomainError("capability_unavailable");
+  return {
+    instance: `${hostedFileOrigin(reference)}:${context.instanceId}`,
+    user: context.userId,
+  };
 }

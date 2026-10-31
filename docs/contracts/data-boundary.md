@@ -421,3 +421,18 @@ freezes retained nested objects. It cannot replace an in-flight or established
 session. Later feature reads, mutation reconciliation and invalidation of loaded
 collections remain phase 04.2/04.3 responsibilities. Browser Auth composition and
 navigation consumers must use this owner before 04.1 is complete.
+
+## Browser identity composition within 04.1
+
+`createBrowserSession` owns the selected project, Auth client, adapter scope and
+shared bootstrap owner. Only public connection metadata and nonsecret identity
+snapshots reach feature consumers. Auth tokens remain behind `packages/platform`;
+persisted credentials are checked against the selected project before refresh.
+Gateway and database verification establish authorization, not client JWT decoding.
+
+Sign-out clears scoped data immediately, removes persisted credentials before
+remote logout settles and invalidates other tabs through both Auth events and
+storage changes. Group selection and disposal cancel old adapter work. Preferences
+include canonical project origin alongside instance/user IDs to isolate restored
+clones. See [actual browser evidence](../plans/migration/evidence/04.1-browser-auth.md).
+Financial collections and mutation reconciliation remain phase 04.2 work.

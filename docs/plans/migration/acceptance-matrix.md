@@ -2,6 +2,13 @@
 
 Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by developer. Every row starts Planned. A mandatory release row cannot become Passed through a mock, skipped test, unavailable device, or merely the presence of a file. Record actual evidence and the tested revision when it exists.
 
+The [04.1 browser identity increment](evidence/04.1-browser-auth.md) verifies
+selected-group authentication, scoped bootstrap/preferences and cross-tab sign-out
+through local SDK and built-browser scenarios. It adds evidence to R16, R26, R32,
+R36 and R37 without completing their full product scope. Provisioning, invitations,
+financial mutation UI, real mutation smoke and managed-service acceptance remain
+required; no row becomes Passed from this increment.
+
 ## Product acceptance
 
 | ID  | Observable acceptance                                                                                                                                                                                                                       | Primary plan                | Status                           |

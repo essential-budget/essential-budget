@@ -197,3 +197,31 @@ export {
   type SessionBootstrap,
   type SessionBootstrapState,
 } from "./session-bootstrap.js";
+
+export {
+  hostedConnectionSchema,
+  passwordSignInSchema,
+  type HostedConnection,
+} from "@essential-budget/core";
+export {
+  createBrowserSession,
+  type BrowserSession,
+  type BrowserSessionState,
+} from "./browser-session.js";
+export { type BrowserStorage } from "./hosted-auth.js";
+
+export {
+  parseConnectionLink,
+  connectionLink,
+  type RememberedConnections,
+} from "@essential-budget/core";
+export {
+  createBrowserConnections,
+  type BrowserConnections,
+} from "./browser-connections.js";
+
+export { bootstrapPreferences } from "./bootstrap-snapshot.js";
+
+export { hostedFileOrigin as hostedProjectOrigin } from "@essential-budget/core/file-access";
+
+export { hostedPreferenceScope } from "@essential-budget/core";

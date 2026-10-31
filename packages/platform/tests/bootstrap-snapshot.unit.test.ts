@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { bootstrapSnapshot } from "../src/bootstrap-snapshot.js";
+import {
+  bootstrapSnapshot,
+  bootstrapPreferences,
+} from "../src/bootstrap-snapshot.js";
 import { readyBootstrap, sessionUser } from "./bootstrap-fixture.js";
 
 describe("shared bootstrap snapshots", () => {
@@ -53,4 +56,16 @@ describe("shared bootstrap snapshots", () => {
     ).toThrow();
     expect(() => bootstrapSnapshot({ state: "ready" })).toThrow();
   });
+});
+
+it("maps hosted appearance preferences without requesting or changing bootstrap", () => {
+  const value = readyBootstrap();
+  if (value.state !== "ready") throw new Error("Fixture state");
+  expect(bootstrapPreferences(value)).toEqual({
+    language: "en",
+    formatLocale: "en-US",
+    theme: "system",
+  });
+  value.preferences.appearance = "dark";
+  expect(bootstrapPreferences(value).theme).toBe("dark");
 });

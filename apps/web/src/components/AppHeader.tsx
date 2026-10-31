@@ -15,6 +15,8 @@ import { StandardModalLayout } from "../StandardModalLayout.js";
 import { Toolbar } from "./Toolbar.js";
 import { Icon } from "./Icon.js";
 import { IconButton } from "./IconButton.js";
+import { BrowserMenuItems } from "../BrowserMenuItems.js";
+import { useBrowserSession } from "../BrowserSessionProvider.js";
 import "./AppHeader.scss";
 import "./MainMenu.scss";
 
@@ -26,6 +28,7 @@ export function AppHeader({
   contextName?: string;
 }) {
   const { t } = useTranslation();
+  const browser = useBrowserSession();
   const { session, preferences } = useLocaleSession();
   const { navigate } = useNavigation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -182,6 +185,9 @@ export function AppHeader({
         className="main-menu-modal"
       >
         <IonList className="popover-menu-content">
+          {browser && (
+            <BrowserMenuItems controller={browser.controller} open={open} />
+          )}
           <IonItemDivider>
             <IonLabel>{t("app")}</IonLabel>
           </IonItemDivider>

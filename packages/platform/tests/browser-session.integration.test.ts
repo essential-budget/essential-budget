@@ -1,0 +1,334 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  createBrowserSession,
+  type BrowserSession,
+} from "../src/browser-session.js";
+import { createHostedAuth } from "../src/hosted-auth.js";
+import { readyBootstrap, sessionUser } from "./bootstrap-fixture.js";
+import {
+  authResponse,
+  authSession,
+  browserConnection,
+  browserOrigin,
+  deferredAuth,
+  memoryBrowserStorage,
+} from "./browser-auth-fixture.js";
+const cleanups: Array<() => void> = [];
+afterEach(() => {
+  for (const close of cleanups.splice(0)) close();
+  vi.useRealTimers();
+});
+const password = {
+  email: "member@example.invalid",
+  password: "synthetic-password",
+};
+const key = `essential-budget:auth:${browserConnection.projectReference}`;
+async function signedOut(controller: BrowserSession) {
+  await expect.poll(() => controller.getSnapshot().status).toBe("signed-out");
+}
+function fixture(
+  responder?: (url: string, init: RequestInit) => Response | Promise<Response>,
+) {
+  const storage = memoryBrowserStorage();
+  const fetch = vi.fn(async (url: string, init: RequestInit) =>
+    responder
+      ? responder(url, init)
+      : authResponse(
+          url,
+          url.includes("/token?")
+            ? authSession()
+            : url.includes("/logout?")
+              ? null
+              : readyBootstrap(),
+          url.includes("/logout?") ? 204 : 200,
+        ),
+  );
+  const controller = createBrowserSession({ storage, fetch });
+  cleanups.push(controller.dispose);
+  return { controller, storage, fetch };
+}
+describe("real Auth client and browser session composition", () => {
+  it("starts without a request, signs in, hydrates once, and never exposes credentials", async () => {
+    const { controller, fetch, storage } = fixture();
+    expect(controller.getSnapshot().status).toBe("unselected");
+    controller.select(browserConnection);
+    await signedOut(controller);
+    expect(fetch).not.toHaveBeenCalled();
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      browserOrigin + "/auth/v1/token?grant_type=password",
+      browserOrigin + "/rest/v1/rpc/fn_session_bootstrap",
+    ]);
+    expect(JSON.stringify(controller.getSnapshot())).not.toContain(
+      "synthetic-refresh-token",
+    );
+    expect(JSON.stringify(controller.getSnapshot())).not.toContain(
+      "access_token",
+    );
+    expect(controller.ready().context.userId).toBe(sessionUser);
+    expect(storage.getItem(key)).toContain("synthetic-refresh-token");
+    for (const [, init] of fetch.mock.calls)
+      expect(init).toMatchObject({
+        redirect: "error",
+        credentials: "omit",
+        cache: "no-store",
+      });
+  });
+  it("restores a remembered Auth session without password submission or duplicate bootstrap", async () => {
+    const { controller, storage, fetch } = fixture();
+    storage.setItem(key, JSON.stringify(authSession()));
+    controller.select(browserConnection);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await controller.retry();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+  it("clears financial state immediately and stored credentials before a slow logout settles", async () => {
+    const logout = deferredAuth<Response>();
+    const { controller, storage, fetch } = fixture((url) =>
+      url.includes("/logout?")
+        ? logout.promise
+        : authResponse(
+            url,
+            url.includes("/token?") ? authSession() : readyBootstrap(),
+          ),
+    );
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const operation = controller.signOut();
+    expect(controller.signOut()).toBe(operation);
+    expect(controller.getSnapshot().status).toBe("signed-out");
+    expect(() => controller.ready()).toThrow();
+    await expect.poll(() => fetch.mock.calls.length).toBe(3);
+    expect(storage.getItem(key)).toBeNull();
+    logout.resolve(
+      authResponse(browserOrigin + "/auth/v1/logout?scope=local", null, 204),
+    );
+    await operation;
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  });
+  it("rejects late old-group bootstrap and keeps the next group's identity", async () => {
+    const delayed = deferredAuth<Response>();
+    const next = {
+      ...browserConnection,
+      id: "00000000-0000-4000-8000-000000000011",
+      projectReference: "b".repeat(20),
+    };
+    const { controller, storage, fetch } = fixture((url) =>
+      url.startsWith(browserOrigin)
+        ? delayed.promise
+        : authResponse(url, {
+            ...readyBootstrap(),
+            instanceId: next.id,
+            budgets: [],
+            selectedBudgetId: null,
+          }),
+    );
+    storage.setItem(key, JSON.stringify(authSession()));
+    storage.setItem(
+      `essential-budget:auth:${next.projectReference}`,
+      JSON.stringify(authSession(next.projectReference)),
+    );
+    controller.select(browserConnection);
+    await expect.poll(() => fetch.mock.calls.length).toBe(1);
+    const signal = fetch.mock.calls[0]?.[1].signal;
+    controller.select(next);
+    expect(signal?.aborted).toBe(true);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    delayed.resolve(
+      authResponse(
+        browserOrigin + "/rest/v1/rpc/fn_session_bootstrap",
+        readyBootstrap(),
+      ),
+    );
+    await Promise.resolve();
+    expect(controller.ready().context.instanceId).toBe(next.id);
+    expect(controller.ready().bootstrap.budgets).toEqual([]);
+  });
+  it("does not persist a late password response after disconnect or publish to old subscribers", async () => {
+    const delayed = deferredAuth<Response>();
+    const { controller, storage, fetch } = fixture(() => delayed.promise);
+    const changed = vi.fn();
+    const unsubscribe = controller.subscribe(changed);
+    controller.select(browserConnection);
+    await signedOut(controller);
+    const operation = controller.signIn(password);
+    const rejection = expect(operation).rejects.toMatchObject({
+      code: "cancelled",
+    });
+    await expect.poll(() => fetch.mock.calls.length).toBe(1);
+    controller.disconnect();
+    unsubscribe();
+    const calls = changed.mock.calls.length;
+    delayed.resolve(
+      authResponse(
+        browserOrigin + "/auth/v1/token?grant_type=password",
+        authSession(),
+      ),
+    );
+    await rejection;
+    expect(controller.getSnapshot().status).toBe("unselected");
+    expect(storage.getItem(key)).toBeNull();
+    expect(changed).toHaveBeenCalledTimes(calls);
+  });
+  it("keeps membership-required distinct from authentication and transport failures", async () => {
+    const { controller, storage } = fixture((url) =>
+      authResponse(url, {
+        state: "membership-required",
+        mode: "hosted",
+        instanceId: browserConnection.id,
+        userId: sessionUser,
+      }),
+    );
+    storage.setItem(key, JSON.stringify(authSession()));
+    controller.select(browserConnection);
+    await expect.poll(() => controller.getSnapshot().status).toBe("required");
+    expect(() => controller.ready()).toThrow();
+  });
+  it("sanitizes a failed password and allows a deliberate retry", async () => {
+    let success = false;
+    const { controller, fetch } = fixture((url) =>
+      url.includes("/token?")
+        ? authResponse(
+            url,
+            success
+              ? authSession()
+              : { code: "invalid_credentials", msg: "private detail" },
+            success ? 200 : 400,
+          )
+        : authResponse(url, readyBootstrap()),
+    );
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await expect(
+      controller.signIn({ ...password, email: "invalid" }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(fetch).not.toHaveBeenCalled();
+    await expect(controller.signIn(password)).rejects.toEqual({
+      code: "unauthenticated",
+      parameters: {},
+      retryable: false,
+    });
+    await signedOut(controller);
+    success = true;
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  });
+  it("refuses stored sessions from another project before any data request", async () => {
+    const { controller, storage, fetch } = fixture();
+    storage.setItem(
+      key,
+      JSON.stringify({ ...authSession("b".repeat(20)), expires_at: 1 }),
+    );
+    controller.select(browserConnection);
+    await expect.poll(() => controller.getSnapshot().status).toBe("auth-error");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it("refreshes expired sessions through the pinned project before bootstrap", async () => {
+    const { controller, storage, fetch } = fixture();
+    storage.setItem(key, JSON.stringify({ ...authSession(), expires_at: 1 }));
+    controller.select(browserConnection);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      browserOrigin + "/auth/v1/token?grant_type=refresh_token",
+      browserOrigin + "/rest/v1/rpc/fn_session_bootstrap",
+    ]);
+  });
+  it("times out password transport and prevents a late successful response from logging in", async () => {
+    const delayed = deferredAuth<Response>();
+    const storage = memoryBrowserStorage();
+    const fetch = vi.fn(() => delayed.promise);
+    const auth = createHostedAuth(browserConnection, { storage, fetch });
+    cleanups.push(auth.dispose);
+    await expect.poll(() => auth.getSnapshot().status).toBe("signed-out");
+    vi.useFakeTimers();
+    const operation = auth.signIn(password);
+    const rejection = expect(operation).rejects.toMatchObject({
+      code: "retry_later",
+    });
+    await vi.advanceTimersByTimeAsync(10_001);
+    await rejection;
+    delayed.resolve(
+      authResponse(
+        browserOrigin + "/auth/v1/token?grant_type=password",
+        authSession(),
+      ),
+    );
+    await vi.advanceTimersByTimeAsync(1);
+    expect(auth.getSnapshot().status).toBe("signed-out");
+    expect(storage.getItem(key)).toBeNull();
+  });
+});
+
+it("cancels pending password work when another tab removes the selected session", async () => {
+  const storage = memoryBrowserStorage();
+  const delayed = deferredAuth<Response>();
+  const fetch = vi.fn(() => delayed.promise);
+  let notify: (key: string | null) => void = () => {};
+  const stop = vi.fn();
+  const controller = createBrowserSession({
+    storage,
+    fetch,
+    storageChanges: (listener) => {
+      notify = listener;
+      return stop;
+    },
+  });
+  cleanups.push(controller.dispose);
+  controller.select(browserConnection);
+  await signedOut(controller);
+  const pending = controller.signIn(password);
+  const rejected = expect(pending).rejects.toMatchObject({ code: "cancelled" });
+  await expect.poll(() => fetch.mock.calls.length).toBe(1);
+  notify(key);
+  await rejected;
+  delayed.resolve(
+    authResponse(
+      browserOrigin + "/auth/v1/token?grant_type=password",
+      authSession(),
+    ),
+  );
+  await signedOut(controller);
+  expect(storage.getItem(key)).toBeNull();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  controller.dispose();
+  expect(stop).toHaveBeenCalledTimes(1);
+});
+
+it("closes before notifying disposal observers so they cannot reopen the lifetime", async () => {
+  const storage = memoryBrowserStorage();
+  const fetch = vi.fn();
+  const controller = createBrowserSession({ storage, fetch });
+  cleanups.push(controller.dispose);
+  controller.select(browserConnection);
+  await signedOut(controller);
+  const changed = vi.fn(() => {
+    expect(() => controller.select(browserConnection)).toThrow(
+      expect.objectContaining({ code: "cancelled" }),
+    );
+  });
+  controller.subscribe(changed);
+  controller.dispose();
+  expect(changed).toHaveBeenCalledTimes(1);
+  expect(controller.getSnapshot().status).toBe("unselected");
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it("returns rejected promises for inactive sign-in/sign-out and sanitizes invalid selection", async () => {
+  const { controller, fetch } = fixture();
+  await expect(controller.signIn(password)).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  await expect(controller.signOut()).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  expect(() =>
+    controller.select({ secret: "synthetic-private-value" }),
+  ).toThrow(expect.objectContaining({ code: "invalid_input" }));
+  expect(fetch).not.toHaveBeenCalled();
+});

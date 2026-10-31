@@ -8,6 +8,18 @@ Work through the phase dependencies and their numbered slices. A slice ends with
 
 An approved reference implementation may be inspected read-only when supplied by the developer outside this repository. Use it to establish user behavior, data contracts, and relevant regression coverage. Do not copy its documentation or history, or record its identifying names, paths, customer data, or credentials in this repository. Write product documentation from the new implementation.
 
+## Continuous implementation
+
+The developer has directed continuous implementation through the website/PWA
+track before returning to desktop work. A passing checkpoint, completed slice,
+commit, or context compaction is a continuation point, not a reason to stop.
+Proceed directly to the next authorized dependency or numbered slice, preserving
+quality gates and accurate evidence. Keep progress updates concise and current.
+Stop only for an explicit developer stop or a concrete blocker that requires
+information or authorization not already provided. Do not ask again for existing
+authorization. Preserve this priority and the exact next action across sessions.
+GCP and deferred desktop validation are not blockers for website/PWA completion.
+
 ## Privacy
 
 Do not record developer identity, a specific GitHub username, or machine-local absolute paths in project artifacts. Use repository-relative paths and `developer-authorized GitHub account` where an account must be described.

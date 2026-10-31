@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { languageSchema } from "./localization.js";
+import { languageSchema, formatLocaleSchema } from "./localization.js";
 import { timeZoneSchema } from "./dates.js";
 import {
   countSchema,
@@ -9,17 +9,6 @@ import {
 } from "./primitives.js";
 
 const mode = z.enum(["local", "hosted"]);
-const locale = z
-  .string()
-  .min(1)
-  .refine((value) => {
-    try {
-      new Intl.NumberFormat(value);
-      return true;
-    } catch {
-      return false;
-    }
-  });
 const budget = z.strictObject({
   id: uuidSchema,
   name: z.string().min(1),
@@ -36,7 +25,7 @@ const ready = z
     instanceRole: z.enum(["member", "administrator"]),
     preferences: z.strictObject({
       language: languageSchema,
-      formatLocale: locale,
+      formatLocale: formatLocaleSchema,
       appearance: z.enum(["device", "light", "dark"]),
     }),
     timezone: timeZoneSchema,
