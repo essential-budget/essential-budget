@@ -1,5 +1,10 @@
 # Acceptance and evidence matrix
 
+The [04.4 fenced delivery increment](evidence/04.4-change-delivery.md) passes all
+922 SQL cases, strict core coverage and platform regressions. Initial hints remain
+unacknowledged until explicit fenced settlement. HTTP publication, retention/full
+resync and actual managed runtime proof remain required; no whole row advances.
+
 The [04.4 private scheduler](evidence/04.4-hosted-scheduler.md) passes its
 867-case SQL regression and subsequent 70-case recovery/catalog/privilege checks.
 Configuration remains owner-only and initially disabled. Actual managed cron,

@@ -90,3 +90,9 @@ protected configuration, owned scheduling, bounded retries and failure recovery.
 Continue acknowledged outbox publication, retention/full resync and combined
 managed proof. Its local SQL success does not authorize unsafe activation: prove
 synthetic cross-origin credential controls before enabling the actual schedule.
+
+The [fenced delivery increment](evidence/04.4-change-delivery.md) passes all 922 SQL
+cases and local core/platform checks. Continue bounded HTTP publication and exact
+acknowledgement, then retention/full resync and combined managed proof. The SQL
+protocol does not establish external delivery. Keep moving through these verified
+checkpoints into complete retained website/PWA consumers.

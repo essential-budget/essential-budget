@@ -1,5 +1,32 @@
 # Resolved defects
 
+## D590: outbox SQL tests misassemble claims and observe a pre-settlement snapshot
+
+Found 2026-10-31 in the first delivery SQL aggregate: 50 cases pass and 14 fail.
+Stale-claim and mixed numeric-spelling fixtures combine JSON dereference and key
+removal without separating the extracted object. The expiry fixture also reads
+its row in the same SELECT that calls the volatile finish functions; PostgreSQL
+can evaluate that independent subquery before settlement. Preserve
+`.local/change-delivery-sql-first.log`. Parenthesize the extracted JSON object and
+capture finish results before reading committed transaction state in the next
+statement. Keep exact rejection, fence, expiry and stored-state assertions.
+Verification is pending; no runtime acknowledgement relaxation is proposed.
+
+Resolution, 2026-10-31: The extracted JSON object is parenthesized before key removal, and finish results are captured before a separate stored-state read. The corrected 64-case aggregate passes; the final 90-case aggregate also includes numeric-spelling and bounded fresh-snapshot concurrency controls. Original 14-failure evidence remains preserved, and no runtime boundary is relaxed.
+
+## D589: delivery draft compares numeric identities by JSON spelling
+
+Found 2026-10-31 while reviewing the private acknowledged-delivery draft before
+integration. Duplicate detection compares revision text, so `1` and `1.0` can
+represent the same database revision while appearing distinct. Direct text-to-
+bigint conversion also rejects an otherwise valid integral JSON decimal before
+the intended domain refusal. Canonicalize validated revision values through the
+JSON numeric conversion for duplicate checks, ordering and settlement. Require a
+regression proving mixed-spelling duplicates fail atomically with the domain
+input error. No deployed or committed outbox uses the draft. Verification is pending.
+
+Resolution, 2026-10-31: The integrated SQL converts validated revisions/fences directly from JSON numeric values and compares typed revision identities. All 52 delivery cases pass across local and hosted schemas, including mixed-spelling duplicate rejection and positive integral-decimal settlement. The complete 90-case focused delivery/Realtime/catalog/privilege aggregate passes.
+
 ## D588: scheduler deactivation depends on healthy networking
 
 Found 2026-10-31 during review while the scheduler's complete SQL regression is

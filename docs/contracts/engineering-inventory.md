@@ -1779,3 +1779,16 @@ columns, arguments or arrays. Source classification covers 615 files and remains
 See [scheduler evidence](../plans/migration/evidence/04.4-hosted-scheduler.md) for
 complete executed checks and managed activation obligations. No dependency or
 frontend-version change is introduced.
+
+## Phase 04.4 fenced change delivery
+
+Shared migration `0046` adds leased outbox claims and fenced acknowledgements;
+hosted migration `0047` reuses the minimal message builder for initial Broadcast.
+The private core delivery contract and four unit cases enforce correlation,
+duplication, privacy and bounds. Three routines and both raw catalogs enter the
+exact resource/access inventory. Source classification covers 620 files, including
+79 pure files with per-file four-metric 100% in all 568 unit cases. All 90 focused
+SQL and 213 platform integration cases pass. Full regression and runtime scope
+are recorded in [delivery evidence](../plans/migration/evidence/04.4-change-delivery.md).
+No dependency or frontend-version change is introduced. HTTP publication,
+retention, managed execution and deferred native dispatch remain required.
