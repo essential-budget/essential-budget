@@ -106,3 +106,14 @@ retention/full resync and runtime budgets remain pending; no whole row advances.
 
 Continue bounded acknowledged retention and the authorized cursor/full-resync
 consumer, then the combined isolated managed proof and retained features.
+
+The [acknowledged retention/cursor increment](evidence/04.4-change-retention.md)
+implements bounded old-hint cleanup and current-authority cursor/full-resync reads.
+All 120 final focused SQL cases, 579 unit cases, 239 integration cases and eight
+browser/SQL smoke cases pass. The earlier full regression records 965 passes and
+one subsequently corrected fixture failure. All 82 pure files meet four-metric
+100%. Automatic maintenance, browser cursor composition and actual managed proof
+remain next; no whole acceptance row advances.
+
+Continue directly into the prepared platform/browser cursor consumer and bounded
+worker cleanup, then combined isolated managed validation and retained features.

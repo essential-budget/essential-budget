@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [acknowledged retention/cursor increment](evidence/04.4-change-retention.md)
+implements bounded old-hint cleanup and current-authority cursor/full-resync reads.
+All 120 final focused SQL cases, 579 unit cases, 239 integration cases and eight
+browser/SQL smoke cases pass. The earlier full regression records 965 passes and
+one subsequently corrected fixture failure. All 82 pure files meet four-metric
+100%. Automatic maintenance, browser cursor composition and actual managed proof
+remain next; no whole acceptance row advances.
+
 The [bounded HTTP delivery increment](evidence/04.4-delivery-runtime.md) now
 publishes private identifier batches, requires the exact empty HTTP 202 response,
 and settles only the claimed fences. Jobs and delivery run independently under
