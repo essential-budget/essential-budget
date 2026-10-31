@@ -16,6 +16,39 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Private scheduler verified locally; continue acknowledged delivery (2026-10-31)
+
+The dispatcher is committed as `dab4174`, with document-only mirror `23723fa`.
+Continue in the PWA checkout without stopping at a checkpoint or commit.
+
+Migration `0045_hosted_dispatch` and the scheduler header pair are implemented.
+Owner-only Vault setup, owned cron controls, one outstanding request, sanitized
+HTTP status, bounded backoff and history cleanup pass actual SQL tests using
+explicitly synthetic cron/network peers. The complete replay passes 867 SQL cases
+across 42 files in 513.87 seconds. A subsequent narrow deactivation fix passes
+all 70 scheduler/catalog/privilege cases, including its three reproduced failures.
+All 564 unit cases and all 78 pure files pass four-metric 100%. Final package
+build/type/lint and all 213 integration cases across 22 files pass. All eight browser/PostgreSQL smoke cases pass in 48.2 seconds. Final source and
+34-artifact privacy checks pass, with independent disposable-container absence
+and unchanged final implementation digests. Frontend stays `0.0.72`.
+
+See [scheduler evidence](evidence/04.4-hosted-scheduler.md). Fourteen final
+implementation digests are bound in `.local/job-cron-tested-implementation.json`;
+the preceding complete regression's binding is separately preserved in
+`.local/job-cron-before-deactivation-tested-implementation.json`. D586–D588 are
+resolved with failed evidence preserved. D585 remains open: prove the installed
+network extension's standard Authorization redirect behavior with synthetic
+credentials before activation. Next permanent defect ID is D589.
+
+Record the verified local commit and documentation mirror, then immediately
+integrate acknowledged delivery. Read `.local/change-delivery-next.md` and the
+unverified SQL/core preparation in `.local/change-delivery-draft/`; these are draft
+inputs, not passing implementation. Add fenced claims/acknowledgements, shared
+minimal payload construction, bounded Edge delivery and retention/full resync.
+Combine actual isolated free-plan Supabase proof after composition. No GCP,
+desktop work, paid resource or additional permission is needed. The existing
+private hosted handoff and owned cleanup controls remain mandatory.
+
 ## Hosted dispatcher verified locally; continue cron and delivery (2026-10-31)
 
 Progress-safe continuation is committed as `e22148d`; its document-only mirror is

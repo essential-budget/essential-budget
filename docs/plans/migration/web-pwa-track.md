@@ -84,3 +84,9 @@ local integration/build/type/lint and pure-coverage checks. Continue secure cron
 wiring, acknowledged outbox publication, retention/full resync and combined actual
 Supabase verification, then retained feature/PWA consumers. No desktop gate blocks
 this work.
+
+The [private scheduler increment](evidence/04.4-hosted-scheduler.md) now implements
+protected configuration, owned scheduling, bounded retries and failure recovery.
+Continue acknowledged outbox publication, retention/full resync and combined
+managed proof. Its local SQL success does not authorize unsafe activation: prove
+synthetic cross-origin credential controls before enabling the actual schedule.

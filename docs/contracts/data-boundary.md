@@ -516,3 +516,27 @@ Unknown replies stop the invocation without replay; durable SQL leases/cursors
 control later recovery. Responses contain disposition and bounded counts only.
 The endpoint has no browser CORS policy and never returns claims, inputs or private
 diagnostics. Actual hosted scheduling, delivery and budget proof remain required.
+
+## Private hosted scheduling
+
+Hosted-only `0045_hosted_dispatch` introduces owner-only operational controls and
+no initial configuration. Safe logging is checked before credentials are accepted.
+The caller must preflight before parameter transport. Vault creation uses a
+nonsecret placeholder, followed by the encrypted update helper. Rotation retains
+the same binding and disables the owned schedule. No application role receives
+configuration access or scheduler execution privileges.
+
+The owned cron entry contains only the fixed tick command. Existing job identity,
+execution user/database, command and interval must match before modification.
+One asynchronous request is tracked until an observed response or 75-second expiry;
+its HTTP timeout is 65 seconds. Failures back off up to five minutes. Stored status
+contains only bounded counters, a recognized outcome and an HTTP status. An HTTP
+200 is invocation acceptance, not financial completion or change-delivery receipt.
+Only the owned queue request and at most 100 old owned history records are cleaned.
+
+Scheduled calls use a public API key and the service secret in standard
+Authorization; direct secret-API-key callers remain supported. The actual managed
+network extension must pass synthetic cross-origin credential controls before
+activation. Source review and SQL queue peers do not establish redirect safety.
+D585 retains this pending transport obligation. Acknowledged outbox publication,
+retention and combined hosted runtime proof remain required.

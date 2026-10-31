@@ -1,6 +1,6 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: In progress for the website/PWA track, through locally verified 04.4 hosted dispatch.
+Status: In progress for the website/PWA track, through locally verified 04.4 private hosted scheduling.
 Requires the implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
 By developer direction on 2026-10-31, unfinished native phase 03 verification is
 deferred until the PWA works completely and does not block this browser track.
@@ -63,6 +63,13 @@ Define collection revisions or an equivalent durable change/tombstone mechanism 
 Handle revocation events promptly in cooperative clients, invalidate state, and enforce server-side access on every read. Test an uncooperative subscriber through token expiry. Configure the hosted private-only setting and verify public/forged joins fail.
 
 ### 04.4 Durable claim and execution protocol
+
+The [private scheduler increment](evidence/04.4-hosted-scheduler.md) implements
+owner-only Vault configuration, owned cron activation/deactivation, bounded
+asynchronous requests and sanitized transport recovery. Its complete SQL replay
+passes 867 cases; the final deactivation repair passes all 70 focused scheduler,
+catalog and privilege cases. Actual managed transport validation and activation
+remain required before cron acceptance. Continue acknowledged outbox delivery.
 
 The [hosted dispatcher increment](evidence/04.4-hosted-dispatch.md) adds bounded
 service-authorized execution, strict fixed RPCs and progress-safe yield. All 212
