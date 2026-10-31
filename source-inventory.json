@@ -2362,5 +2362,17 @@
   "apps/web/tests/e2e/realtime-fixture.ts": {
     "kind": "fixture",
     "reason": "Hermetic Playwright WebSocket peer for the actual browser SDK; no external service access."
+  },
+  "packages/platform/probes/hosted-realtime.ts": {
+    "kind": "fixture",
+    "reason": "Opt-in managed private-channel proof with actual production adapters, hostile protocol controls and bounded expiry observation; credentials remain in memory."
+  },
+  "packages/feasibility/probes/hosted-realtime.py": {
+    "kind": "fixture",
+    "reason": "Explicit opt-in free-plan project orchestration, strict runtime control messages, source binding and guarded cleanup for managed Realtime evidence."
+  },
+  "packages/feasibility/probes/realtime-controls.py": {
+    "kind": "test",
+    "reason": "Local real-child-process controls for framing, bounded output, timeout, diagnostics and revocation handshake; no hosted account loaded."
   }
 }

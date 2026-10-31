@@ -70,6 +70,8 @@ establish managed-service latency or an operating-system background timer guaran
 
 Unknown writes keep their durable operation IDs during reconciliation. Revoked rows
 are removed and membership invalidation clears the session's financial state.
-Actual managed admission/expiry, durable outbox maintenance, full event-family
-consumers and native delivery remain pending. Best-effort `realtime.send` does not
+The [managed proof](../plans/migration/evidence/04.3-hosted-realtime.md) passes actual
+private-only admission, 130 ms identifier publication, revoked reads/new joins and
+uncooperative expiry, with independent cleanup. Durable outbox maintenance, full
+event-family consumers and native delivery remain pending. Best-effort `realtime.send` does not
 acknowledge delivery and cannot retire outbox rows.

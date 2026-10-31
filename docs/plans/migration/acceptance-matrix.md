@@ -4,8 +4,9 @@ The [04.3 browser realtime increment](evidence/04.3-browser-realtime.md) adds lo
 R3/R4/R7/R8 and G7 evidence for private identifier publication, authorized budget
 reconciliation, silent event loss and cooperative revocation. Eight real-SQL browser
 cases pass; measured forwarded delivery is 389 ms and silent recovery is 30,026 ms.
-Actual managed-service authorization/expiry and the complete retained event matrix
-remain required. No acceptance row becomes Passed from this increment.
+The [managed proof](evidence/04.3-hosted-realtime.md) also passes actual authorization,
+130 ms committed publication, revocation and token expiry with independent cleanup.
+The complete retained event matrix, durable maintenance and native parity remain required. No acceptance row becomes Passed from this increment.
 
 The [04.2 browser mutation increment](evidence/04.2-browser-mutations.md) now
 verifies real create/rename/delete round trips, two-writer conflict behavior and

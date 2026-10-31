@@ -60,8 +60,9 @@ Work on `feature/pwa-runtime` in `.local/pwa-worktree`, isolated from the preser
 desktop drafts. Shared bootstrap, browser Auth, budget mutations and initial private
 subscription/convergence consumers are verified locally. The
 [04.3 evidence](evidence/04.3-browser-realtime.md) records bounded lost-event recovery,
-cooperative revocation and actual browser/PostgreSQL cases. Continue actual isolated
-Supabase authorization/expiry proof and 04.4 durable execution, then the next
+cooperative revocation and actual browser/PostgreSQL cases. The
+[managed proof](evidence/04.3-hosted-realtime.md) passes isolated Supabase authorization,
+publication, token expiry and independent cleanup. Continue 04.4 durable execution, then the next
 dependencies above. Keep moving through verified commits and context compaction
 without stopping. Historical GCP login and desktop capacity requests do not block
 this track.
