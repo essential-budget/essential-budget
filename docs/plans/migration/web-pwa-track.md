@@ -96,3 +96,13 @@ cases and local core/platform checks. Continue bounded HTTP publication and exac
 acknowledgement, then retention/full resync and combined managed proof. The SQL
 protocol does not establish external delivery. Keep moving through these verified
 checkpoints into complete retained website/PWA consumers.
+
+The [bounded HTTP delivery increment](evidence/04.4-delivery-runtime.md) now
+publishes private identifier batches, requires the exact empty HTTP 202 response,
+and settles only the claimed fences. Jobs and delivery run independently under
+one absolute deadline. All 239 integration cases and 575 unit cases pass; all 81
+pure files meet four-metric 100% coverage. Actual managed acknowledgement,
+retention/full resync and runtime budgets remain pending; no whole row advances.
+
+Continue bounded acknowledged retention and the authorized cursor/full-resync
+consumer, then the combined isolated managed proof and retained features.
