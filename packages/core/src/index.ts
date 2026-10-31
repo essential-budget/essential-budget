@@ -154,3 +154,11 @@ export {
   type BudgetPending,
   type BudgetViewRow,
 } from "./budget-optimism.js";
+
+export {
+  initialReconciliation,
+  privateChangeTopic,
+  queueReconciliation,
+  advanceReconciliation,
+  type ReconciliationState,
+} from "./reconciliation.js";

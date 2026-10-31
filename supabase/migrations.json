@@ -241,6 +241,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0040_budget_reads.sql",
       "sha256": "225038bd2192a34c946633eeeb8ec1d5a8ccf13d754b46810c869bbe459418c8"
+    },
+    {
+      "id": "0041_hosted_realtime",
+      "scope": "hosted",
+      "file": "supabase/migrations/0041_hosted_realtime.sql",
+      "sha256": "1eebf8a9bf65b1b3a57dfceee472e1fa450e4f386862d186653b07b6f84785c7"
     }
   ]
 }

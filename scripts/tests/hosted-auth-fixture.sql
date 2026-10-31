@@ -75,3 +75,32 @@ REVOKE ALL ON ALL FUNCTIONS IN SCHEMA vault FROM PUBLIC,anon,authenticated;
 GRANT USAGE ON SCHEMA vault TO service_role;
 GRANT SELECT ON vault.secrets,vault.decrypted_secrets TO service_role;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA vault TO service_role;
+
+-- Synthetic Realtime managed schema for SQL policy/transaction tests. This does
+-- not prove WebSocket admission, service settings, replication or token expiry.
+CREATE SCHEMA realtime;
+CREATE TABLE realtime.messages (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  topic text NOT NULL,
+  extension text NOT NULL,
+  payload jsonb NOT NULL,
+  event text NOT NULL,
+  private boolean NOT NULL DEFAULT false
+);
+ALTER TABLE realtime.messages ENABLE ROW LEVEL SECURITY;
+GRANT USAGE ON SCHEMA realtime TO anon,authenticated,service_role;
+GRANT SELECT,INSERT,UPDATE,DELETE ON realtime.messages TO anon,authenticated;
+GRANT USAGE,SELECT ON SEQUENCE realtime.messages_id_seq TO anon,authenticated;
+CREATE FUNCTION realtime.topic() RETURNS text LANGUAGE sql STABLE AS $fixture$
+  SELECT current_setting('realtime.topic',true);
+$fixture$;
+CREATE FUNCTION realtime.send(payload jsonb,event text,topic text,private boolean DEFAULT true)
+RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog AS $fixture$
+BEGIN
+  PERFORM set_config('realtime.topic',topic,true);
+  INSERT INTO realtime.messages(topic,extension,payload,event,private)
+  VALUES(topic,'broadcast',CASE WHEN payload ? 'id' THEN payload ELSE payload || jsonb_build_object('id',gen_random_uuid()) END,event,private);
+EXCEPTION WHEN OTHERS THEN
+  RAISE WARNING 'Synthetic Broadcast could not be submitted';
+END;
+$fixture$;

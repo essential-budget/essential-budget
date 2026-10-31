@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { IonButton, IonContent, IonInput, IonPage } from "@ionic/react";
 import {
   addOutline,
@@ -15,6 +15,7 @@ import {
   type BudgetCommand,
   type BudgetViewRow,
   type BrowserSession,
+  type CollectionConvergence,
 } from "@essential-budget/platform";
 import {
   useBrowserSession,
@@ -153,12 +154,44 @@ function BudgetDialog({
     </StandardModalLayout>
   );
 }
-function BudgetList({ store }: { store: BudgetCollection }) {
+function ConvergenceNotice({
+  convergence,
+}: {
+  convergence: CollectionConvergence;
+}) {
+  const state = useSyncExternalStore(
+    convergence.subscribe,
+    convergence.getSnapshot,
+  );
+  const { t } = useTranslation();
+  return state.error ? (
+    <div role="status" className="budget-notice">
+      <p>{t("liveUpdatesInterrupted")}</p>
+      <IonButton onClick={convergence.retry}>{t("retry")}</IonButton>
+    </div>
+  ) : null;
+}
+function BudgetList({
+  store,
+  convergence,
+}: {
+  store: BudgetCollection;
+  convergence: CollectionConvergence | undefined;
+}) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const { t } = useTranslation();
   const { request } = useApiRequest();
   const [selected, setSelected] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
+  const lastRead = useRef(state.readGeneration);
+  useEffect(() => {
+    if (lastRead.current === state.readGeneration) return;
+    lastRead.current = state.readGeneration;
+    if (!dialog || dialog.mode === "create") return;
+    if (state.pending.some((entry) => entry.status === "saving")) return;
+    const current = state.rows.find((value) => value.id === dialog.row.id);
+    if (!current || current.permission !== "owner") setDialog(null);
+  }, [dialog, state.rows, state.pending, state.readGeneration]);
   const row = state.rows.find((value) => value.id === selected);
   const blocked = state.recoveryError || state.pending.length > 0;
   const editable = row?.permission === "owner" && !row.pending && !blocked;
@@ -171,7 +204,10 @@ function BudgetList({ store }: { store: BudgetCollection }) {
             <IconButton
               ionIcon={refreshOutline}
               ariaLabel={t("refreshBudgets")}
-              disabled={state.refreshing || state.pending.length > 0}
+              disabled={
+                state.refreshing ||
+                state.pending.some((entry) => entry.status === "saving")
+              }
               onClick={() => {
                 void request(store.refresh, { context: t("refreshBudgets") });
               }}
@@ -202,6 +238,7 @@ function BudgetList({ store }: { store: BudgetCollection }) {
         }
       />
       <IonContent role="main">
+        {convergence && <ConvergenceNotice convergence={convergence} />}
         {state.recoveryError && (
           <div role="alert" className="budget-notice">
             <p>{t("budgetRecoveryError")}</p>
@@ -300,7 +337,10 @@ function BudgetList({ store }: { store: BudgetCollection }) {
 function BudgetSession({ controller }: { controller: BrowserSession }) {
   const state = useBrowserSnapshot(controller);
   return state.status === "ready" ? (
-    <BudgetList store={controller.ready().budgets} />
+    <BudgetList
+      store={controller.ready().budgets}
+      convergence={controller.ready().convergence}
+    />
   ) : (
     <IonContent role="main">
       <SessionHome controller={controller} />

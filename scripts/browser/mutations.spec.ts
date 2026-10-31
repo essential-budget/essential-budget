@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { routeSyntheticRealtime } from "../../apps/web/tests/e2e/realtime-fixture.js";
+import { readFileSync, writeFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
@@ -24,6 +25,7 @@ const connection = {
 };
 const origin = `https://${connection.projectReference}.supabase.co`;
 let database: DisposableDatabase;
+const measurements: Record<string, number> = {};
 test.beforeAll(async () => {
   test.setTimeout(120000);
   database = await DisposableDatabase.create();
@@ -36,6 +38,10 @@ test.beforeAll(async () => {
 });
 test.afterAll(async () => {
   if (database) await database.dispose();
+  writeFileSync(
+    ".local/realtime-browser-measurements.json",
+    JSON.stringify(measurements, null, 2),
+  );
 });
 async function rpc(
   name: "fn_session_bootstrap" | "fn_budgets_read" | "fn_budget_mutate",
@@ -98,6 +104,7 @@ function authSession(actor: number) {
   };
 }
 async function connect(page: Page, actor = 1) {
+  const realtime = await routeSyntheticRealtime(page);
   const session = authSession(actor);
   await page.addInitScript(
     ({ connection, session }) => {
@@ -118,6 +125,7 @@ async function connect(page: Page, actor = 1) {
   const mutations: unknown[] = [];
   const unexpected: string[] = [];
   let drop = false;
+  let reads = 0;
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin === "http://127.0.0.1:18476") {
@@ -165,11 +173,14 @@ async function connect(page: Page, actor = 1) {
       contentType: "application/json",
       body: JSON.stringify(result.ok ? result.result : result.error),
     });
+    if (name === "fn_budgets_read") reads += 1;
   });
   await page.goto("/budgets");
   await expect(page.getByRole("table", { name: "Budgets" })).toBeVisible();
   expect(unexpected).toEqual([]);
   return {
+    realtime,
+    reads: () => reads,
     mutations,
     unexpected,
     dropNext: () => {
@@ -330,4 +341,113 @@ test("@mutation-smoke viewer rights disable budget mutations on a narrow screen"
   ).toBeDisabled();
   await expect(page.getByRole("table")).toContainText("Can view");
   await page.screenshot({ path: ".local/budgets-phone.png", fullPage: true });
+});
+
+async function publishLatest(
+  service: Awaited<ReturnType<typeof connect>>,
+  actor = 1,
+) {
+  const raw = await database.sql(
+    `SELECT jsonb_build_object('topic',topic,'event',event,'payload',payload) FROM realtime.messages WHERE topic='eb:v1:personal:${id(actor)}' ORDER BY id DESC LIMIT 1;`,
+  );
+  const value: unknown = JSON.parse(raw);
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    !("topic" in value) ||
+    typeof value.topic !== "string" ||
+    !("event" in value) ||
+    (value.event !== "change" && value.event !== "reconcile") ||
+    !("payload" in value)
+  )
+    throw new Error("Missing committed notification");
+  service.realtime.broadcast(value.topic, value.event, value.payload);
+}
+test("@mutation-smoke committed identifiers reconcile another writer's new budget within three seconds", async ({
+  page,
+}) => {
+  const service = await connect(page);
+  await expect.poll(service.realtime.count).toBe(1);
+  await expect.poll(service.reads).toBeGreaterThan(0);
+  const outcome = await rpc("fn_budget_mutate", {
+    command: "budget.create",
+    requestId: id(950),
+    input: { name: "Live convergence", currency: "USD" },
+  });
+  expect(outcome.ok).toBe(true);
+  const started = Date.now();
+  await publishLatest(service);
+  await expect(row(page, "Live convergence")).toBeVisible({ timeout: 3000 });
+  measurements.identifierDeliveryMs = Date.now() - started;
+  expect(measurements.identifierDeliveryMs).toBeLessThan(3000);
+  expect(service.mutations).toEqual([]);
+  expect(service.unexpected).toEqual([]);
+});
+test("@mutation-smoke a silent event loss recovers with the socket still connected", async ({
+  page,
+}) => {
+  const service = await connect(page);
+  await expect.poll(service.realtime.count).toBe(1);
+  await expect.poll(service.reads).toBeGreaterThan(0);
+  const outcome = await rpc("fn_budget_mutate", {
+    command: "budget.create",
+    requestId: id(951),
+    input: { name: "Recovered silent event", currency: "USD" },
+  });
+  expect(outcome.ok).toBe(true);
+  const started = Date.now();
+  await expect(row(page, "Recovered silent event")).toBeVisible({
+    timeout: 41000,
+  });
+  measurements.silentRecoveryMs = Date.now() - started;
+  expect(measurements.silentRecoveryMs).toBeLessThan(41000);
+  expect(service.realtime.count()).toBe(1);
+  expect(
+    service.realtime.frames.filter((frame) => frame.event === "phx_join"),
+  ).toHaveLength(1);
+  expect(service.unexpected).toEqual([]);
+});
+test("@mutation-smoke an authorized refresh removes revoked budget access and closes its edit dialog", async ({
+  page,
+}) => {
+  const service = await connect(page);
+  await expect.poll(service.realtime.count).toBe(1);
+  await expect.poll(service.reads).toBeGreaterThan(0);
+  await row(page, "Other writer").getByRole("button").click();
+  await page
+    .getByRole("button", { name: "Rename Budget", exact: true })
+    .click();
+  const modal = page.locator("ion-modal.show-modal");
+  await expect(modal).toBeVisible();
+  // A privileged fixture transition models access removal; the application still reads as actor 1.
+  await database.sql(
+    `DELETE FROM public.budget_access WHERE budget_id='${budget}' AND user_id='${id(1)}';`,
+  );
+  service.realtime.broadcast(`eb:v1:personal:${id(1)}`, "reconcile", {
+    protocolVersion: 1,
+    scope: { kind: "personal", id: id(1) },
+    reason: "queue-overflow",
+  });
+  await expect(row(page, "Other writer")).toHaveCount(0);
+  await expect(modal).not.toBeVisible();
+  expect(service.mutations).toEqual([]);
+});
+test("@mutation-smoke revoked instance membership clears financial state and disposes the private channel", async ({
+  page,
+}) => {
+  const service = await connect(page, 6);
+  await expect.poll(service.realtime.count).toBe(1);
+  await expect.poll(service.reads).toBeGreaterThan(0);
+  await database.sql(
+    `DELETE FROM public.instance_members WHERE user_id='${id(6)}';`,
+  );
+  service.realtime.broadcast(`eb:v1:personal:${id(6)}`, "reconcile", {
+    protocolVersion: 1,
+    scope: { kind: "personal", id: id(6) },
+    reason: "queue-overflow",
+  });
+  await expect(page.getByRole("table", { name: "Budgets" })).toHaveCount(0);
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect.poll(service.realtime.count).toBe(0);
+  expect(service.mutations).toEqual([]);
 });

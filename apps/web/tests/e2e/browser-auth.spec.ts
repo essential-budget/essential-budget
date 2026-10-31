@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { routeSyntheticRealtime } from "./realtime-fixture.js";
 import { browserTestOrigins } from "./servers.js";
 const connection = {
   id: "00000000-0000-4000-8000-000000000010",
@@ -69,12 +70,14 @@ async function routeService(
     logoutFailure?: boolean;
   } = {},
 ) {
+  await routeSyntheticRealtime(page);
   const calls: string[] = [];
   const unexpected: string[] = [];
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin === serviceOrigin) {
-      calls.push(url.pathname);
+      if (url.pathname !== "/rest/v1/rpc/fn_budgets_read")
+        calls.push(url.pathname);
       let body: unknown;
       let status = 200;
       if (url.pathname === "/auth/v1/token") {
@@ -96,6 +99,20 @@ async function routeService(
               userId,
             }
           : bootstrap;
+      else if (url.pathname === "/rest/v1/rpc/fn_budgets_read")
+        body = {
+          scopeRevision: 1,
+          budgets: bootstrap.budgets.map((budget) => ({
+            ...budget,
+            receiptsFirst: false,
+            shareDetailsVisibleToAll: false,
+            isAiGenerated: false,
+            themeId: null,
+            iconSetId: null,
+            createdAt: "2026-10-31T00:00:00.000Z",
+            updatedAt: "2026-10-31T00:00:00.000Z",
+          })),
+        };
       else {
         unexpected.push(url.pathname);
         await route.abort();

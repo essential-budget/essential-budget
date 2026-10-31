@@ -1,3 +1,4 @@
+import type { WebSocketLikeConstructor } from "@supabase/realtime-js";
 import {
   hostedConnectionSchema,
   hostedPreferenceScope,
@@ -15,6 +16,11 @@ import {
   type BrowserAuthEffects,
   type HostedAuth,
 } from "./hosted-auth.js";
+import { createHostedSubscriptions } from "./hosted-subscriptions.js";
+import {
+  createCollectionConvergence,
+  type CollectionConvergence,
+} from "./collection-convergence.js";
 import { createBrowserBudgetJournal } from "./budget-journal.js";
 import type { AuthIdentity } from "./hosted-auth-policy.js";
 import {
@@ -36,7 +42,13 @@ export type BrowserSessionState = Readonly<
 
 /** Composition owns Auth, adapter scope and bootstrap as one selected-group lifetime. */
 export function createBrowserSession(
-  effects: BrowserAuthEffects & { mutationStorage?: Storage },
+  effects: BrowserAuthEffects & {
+    mutationStorage?: Storage;
+    realtime?: {
+      transport: WebSocketLikeConstructor;
+      foreground?(listener: () => void): () => void;
+    };
+  },
 ) {
   const scope = createAdapterScope();
   const events = new EventTarget();
@@ -47,6 +59,8 @@ export function createBrowserSession(
   let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
   let data: DataAdapter | undefined;
   let budgets: BudgetCollection | undefined;
+  let convergence: CollectionConvergence | undefined;
+  let subscriptions: ReturnType<typeof createHostedSubscriptions> | undefined;
   let identity: AuthIdentity | null = null;
   let unsubscribeAuth = () => {};
   let unsubscribeBootstrap = () => {};
@@ -59,6 +73,10 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    convergence?.dispose();
+    convergence = undefined;
+    subscriptions?.dispose();
+    subscriptions = undefined;
     budgets?.dispose();
     budgets = undefined;
     unsubscribeBootstrap();
@@ -165,6 +183,47 @@ export function createBrowserSession(
               : {}),
           });
         }
+        if (
+          snapshot.status === "ready" &&
+          budgets &&
+          effects.realtime &&
+          !convergence
+        ) {
+          const collection = budgets;
+          const lifetime = scope.captureSession(snapshot.context).signal;
+          subscriptions = createHostedSubscriptions({
+            configuration: {
+              projectReference: connection.projectReference,
+              publishableKey: connection.publishableKey,
+              userId: snapshot.context.userId,
+            },
+            context: snapshot.context,
+            scope,
+            effects: {
+              transport: effects.realtime.transport,
+              credentials: (signal) => currentAuth.credentials(signal),
+            },
+          });
+          convergence = createCollectionConvergence({
+            context: snapshot.context,
+            lifetime,
+            scope: { kind: "personal", id: snapshot.context.userId },
+            revision: snapshot.bootstrap.scopeRevision,
+            subscriptions,
+            refresh: async () => {
+              await collection.refresh();
+              return collection.getSnapshot().scopeRevision;
+            },
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            ...(effects.realtime.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
         publish({ ...snapshot, connection, identity: selectedIdentity });
       };
       unsubscribeBootstrap = currentBootstrap.subscribe(update);
@@ -255,6 +314,7 @@ export function createBrowserSession(
       return {
         data,
         budgets,
+        convergence,
         context: state.context,
         bootstrap: state.bootstrap,
       };

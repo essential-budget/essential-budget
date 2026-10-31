@@ -42,6 +42,7 @@ export function createBudgetCollection(input: {
   const pending = new Map<string, Pending>();
   let confirmed = initialBudgetRecords(input.initial);
   let revision = input.scopeRevision;
+  let readGeneration = 0;
   let epoch = Symbol();
   let reading: Promise<void> | undefined;
   let error: PlatformError | null = null;
@@ -64,6 +65,8 @@ export function createBudgetCollection(input: {
           }),
         ),
       ),
+      scopeRevision: revision,
+      readGeneration,
       refreshing: reading !== undefined,
       error,
       recoveryError,
@@ -123,7 +126,8 @@ export function createBudgetCollection(input: {
       return Promise.reject(error);
     }
     if (reading) return reading;
-    if (pending.size) return Promise.reject(platformError("retry_later"));
+    if ([...pending.values()].some((value) => value.status === "saving"))
+      return Promise.reject(platformError("retry_later"));
     const captured = epoch;
     const operation = Promise.resolve()
       .then(async () => {
@@ -136,12 +140,16 @@ export function createBudgetCollection(input: {
         const result = budgetListResultSchema.parse(raw);
         if (
           captured !== epoch ||
-          pending.size ||
+          [...pending.values()].some((value) => value.status === "saving") ||
           result.scopeRevision < revision
         )
           return;
         confirmed = applyBudgetRead(confirmed, result);
         revision = result.scopeRevision;
+        readGeneration += 1;
+        // A read may remove revoked rows while the original write remains uncertain.
+        // Only a matching committed receipt can retire its recovery journal entry.
+        for (const entry of pending.values()) entry.optimistic = false;
         error = null;
       })
       .catch((failure: unknown) => {

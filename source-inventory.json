@@ -2318,5 +2318,49 @@
   "scripts/browser/mutations.spec.ts": {
     "kind": "test",
     "reason": "Real browser-to-PostgreSQL mutation journeys through an intercepted synthetic HTTP boundary and independent committed readback."
+  },
+  "packages/core/src/reconciliation.ts": {
+    "kind": "pure",
+    "reason": "Bounded identifier-only hint reconciliation, private topic naming and authoritative cursor advancement."
+  },
+  "packages/core/tests/reconciliation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Reordered, duplicate, deletion, overflow, malformed and authoritative-cursor cases."
+  },
+  "packages/platform/src/realtime-policy.ts": {
+    "kind": "pure",
+    "reason": "Canonical WebSocket destination, scoped subscription and bounded wire-frame policy."
+  },
+  "packages/platform/tests/realtime-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Realtime scope, URL exfiltration and hostile frame boundaries."
+  },
+  "supabase/migrations/0041_hosted_realtime.sql": {
+    "kind": "effect",
+    "reason": "Hosted private Broadcast policy and bounded transactional identifier publication."
+  },
+  "scripts/tests/realtime.database.test.ts": {
+    "kind": "test",
+    "reason": "Private topic permissions, restrictive managed-message policies, minimal transactional publication, rollback, overflow and publisher failure."
+  },
+  "packages/platform/src/hosted-subscriptions.ts": {
+    "kind": "effect",
+    "reason": "Scoped SDK connection and private-channel ownership, credentials, callbacks and bounded lifecycle."
+  },
+  "packages/platform/tests/hosted-subscriptions.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual Realtime SDK with synthetic WebSocket frames verifies scoped shared channels, credentials, abort, deadlines and malformed messages."
+  },
+  "packages/platform/src/collection-convergence.ts": {
+    "kind": "effect",
+    "reason": "Session-owned private subscription lifecycle, bounded reconciliation timers and authorized collection reads."
+  },
+  "packages/platform/tests/collection-convergence.integration.test.ts": {
+    "kind": "test",
+    "reason": "Deterministic lifecycle and timing evidence for lost events, scoped reads, retry limits and invalidation."
+  },
+  "apps/web/tests/e2e/realtime-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Hermetic Playwright WebSocket peer for the actual browser SDK; no external service access."
   }
 }

@@ -1261,6 +1261,23 @@
         "instance-administrator",
         "local-app"
       ]
+    },
+    {
+      "name": "public.fn_can_receive_changes",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_broadcast_committed_changes",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

@@ -240,3 +240,6 @@ export { type BudgetCollection } from "./budget-collection.js";
 export { type BudgetViewRow, type BudgetSummary } from "@essential-budget/core";
 
 export { platformError } from "@essential-budget/core/errors";
+
+export { createHostedSubscriptions } from "./hosted-subscriptions.js";
+export { type CollectionConvergence } from "./collection-convergence.js";

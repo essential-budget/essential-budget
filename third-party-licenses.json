@@ -5939,6 +5939,22 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@supabase/phoenix",
+      "version": "0.4.5",
+      "integrity": "sha512-aAn9H9ovVyeApKy11OWOrrOGq8DV68yWeH4ud2lN9fzn4aO8Zb5GLL9m1pUg9nLqIcT+ZDfAcsZe0E/nqdv2lw==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@supabase/realtime-js",
+      "version": "2.118.0",
+      "integrity": "sha512-pzCIEWjqD5/xqEZQerpt+q9rsgYkcrkgCJgf0W2ULqC4fYUeB/p9CFa3t9vn+IVh6dMN9r4ZCE262lZvUC+Bfw==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@tauri-apps/api",
       "version": "2.12.3",
       "integrity": "sha512-9s0PKw0p4r3kFq92jhpivYSp+cSht15o0gXpZxuQd0+dV9KCexEVkNaLELVoLdJWyoH4KlfQo5h3W2LIM8siJg==",

@@ -40,6 +40,7 @@
     "@essential-budget/core": "workspace:*",
     "@imagemagick/magick-wasm": "0.0.44",
     "@supabase/auth-js": "2.118.0",
+    "@supabase/realtime-js": "2.118.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

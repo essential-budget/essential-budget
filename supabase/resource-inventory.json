@@ -748,6 +748,16 @@
       "name": "public.fn_budgets_read",
       "test": "scripts/tests/budget-reads.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_can_receive_changes",
+      "test": "scripts/tests/realtime.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_broadcast_committed_changes",
+      "test": "scripts/tests/realtime.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

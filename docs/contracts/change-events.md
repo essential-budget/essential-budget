@@ -50,3 +50,26 @@ Tombstones carry kind, ID, deletion version and scope revision. Their retention 
 All caches, queues, fetches, subscriptions, pending mutations and jobs are namespaced by instance, user and generation. Sign-out or group switch advances the generation, aborts work where possible and ignores late replies. Same entity IDs restored into another group cannot collide. Resume/reconnect starts independent prerequisites concurrently and distinguishes denied, setup-required and failed reads with bounded retry.
 
 Required tests: real private-channel unauthorized denial; commit/rollback publication; duplicate/out-of-order/lost events; two-session conflicts; stale delete/refetch; reconnect gap and expired cursor; hidden/visible lifecycle; burst overflow; permission revocation during queued fetch/job/mutation; group switch with identical IDs; caller confirmation when no event arrives. Both adapters run the same behavioral scenarios. Actual hosted Broadcast and packaged local evidence remain separate from mocked component and pure reducer coverage.
+
+## Implemented browser budget convergence (04.3)
+
+The [browser realtime increment](../plans/migration/evidence/04.3-browser-realtime.md)
+implements private scoped subscriptions and the first collection consumer. Topics
+are `eb:v1:<scope-kind>:<scope-id>`. Publication is deferred until transaction end;
+minimal identifiers are bounded at 200 per envelope. An oversized revision produces
+a scoped reconciliation control. Managed delivery UUID metadata is validated before
+being removed from the strict domain envelope.
+
+Budget consumers batch at 100 ms and serialize authorized complete-list reads.
+The applied personal cursor advances only after read application; it never adopts
+a budget mutation receipt's separate revision. Thirty-second polling repairs silent
+loss, with a ten-second read deadline and a foreground recovery request after
+suspension. Local real-SQL browser measurements are 389 ms for a forwarded committed
+notification and 30,026 ms for silent loss on a still-connected socket. These do not
+establish managed-service latency or an operating-system background timer guarantee.
+
+Unknown writes keep their durable operation IDs during reconciliation. Revoked rows
+are removed and membership invalidation clears the session's financial state.
+Actual managed admission/expiry, durable outbox maintenance, full event-family
+consumers and native delivery remain pending. Best-effort `realtime.send` does not
+acknowledge delivery and cannot retire outbox rows.

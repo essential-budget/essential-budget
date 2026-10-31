@@ -62,6 +62,22 @@ const browser =
   runtime === "web"
     ? createBrowserSession({
         mutationStorage: localStorage,
+        realtime: {
+          transport: WebSocket,
+          foreground: (listener) => {
+            const visible = () => {
+              if (document.visibilityState === "visible") listener();
+            };
+            document.addEventListener("visibilitychange", visible);
+            window.addEventListener("online", visible);
+            window.addEventListener("pageshow", visible);
+            return () => {
+              document.removeEventListener("visibilitychange", visible);
+              window.removeEventListener("online", visible);
+              window.removeEventListener("pageshow", visible);
+            };
+          },
+        },
         storage,
         fetch: (url, init) => fetch(url, init),
         storageChanges: (listener) => {

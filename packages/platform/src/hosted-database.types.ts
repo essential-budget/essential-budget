@@ -1436,6 +1436,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_can_receive_changes: {
+        Args: {
+          topic: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_category_mutate: {
         Args: {
           request: DatabaseJson | null;

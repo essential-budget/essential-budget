@@ -2,6 +2,8 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  liveUpdatesInterrupted:
+    "Live updates are interrupted. You can retry the connection.",
   createBudget: "Create Budget",
   renameBudget: "Rename Budget",
   deleteBudget: "Delete Budget",
@@ -111,6 +113,8 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  liveUpdatesInterrupted:
+    "Las actualizaciones en vivo se interrumpieron. Puedes reintentar la conexión.",
   createBudget: "Crear presupuesto",
   renameBudget: "Renombrar presupuesto",
   deleteBudget: "Eliminar presupuesto",

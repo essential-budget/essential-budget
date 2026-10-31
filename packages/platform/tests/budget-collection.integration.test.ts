@@ -151,9 +151,10 @@ describe("scoped budget collection", () => {
       name: "Renamed",
       pending: "uncertain",
     });
-    await expect(store.refresh()).rejects.toMatchObject({
-      code: "retry_later",
-    });
+    data.listBudgets.mockResolvedValue({ scopeRevision: 5, budgets: [] });
+    await store.refresh();
+    expect(store.getSnapshot()).toMatchObject({ rows: [], scopeRevision: 5 });
+    expect(store.getSnapshot().pending[0]?.status).toBe("uncertain");
     await expect(store.mutate(rename)).rejects.toMatchObject({
       code: "transport_outcome_unknown",
     });
