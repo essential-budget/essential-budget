@@ -436,3 +436,26 @@ storage changes. Group selection and disposal cancel old adapter work. Preferenc
 include canonical project origin alongside instance/user IDs to isolate restored
 clones. See [actual browser evidence](../plans/migration/evidence/04.1-browser-auth.md).
 Financial collections and mutation reconciliation remain phase 04.2 work.
+
+## Browser budget collections and mutation recovery
+
+Migration `0040` exposes `fn_budgets_read({})` through `DataAdapter.listBudgets`.
+The strict result contains full authorized budget entities and a personal
+`scopeRevision`; an empty list is a valid authorized result. No client actor or
+budget filter is accepted. Missing session/membership remains an explicit error.
+This is distinct from a budget mutation receipt's budget-scope revision.
+
+`BudgetCollection` hydrates bootstrap summaries, owns coalesced reads and layers
+pending presentation over immutable confirmed records. Committed receipts must
+match request ID, action, target and expected next version. Tombstones, local
+mutation epochs and personal revision ordering reject stale effects. Session
+invalidation clears every live row, queue and subscription callback.
+
+The browser journal persists each command before dispatch in a canonical
+project/instance/user namespace. Unknown outcomes require explicit same-command,
+same-request-ID retry, including after reload. Stored commands are validated;
+damaged storage is preserved and blocks new writes until recovery. The shared
+`request`/`requestOrThrow` UI API keeps modal failures and settled cleanup while
+committed RPC responses replace transport event confirmation. See the
+[mutation evidence](../plans/migration/evidence/04.2-browser-mutations.md) for
+actual checks and remaining feature/native/managed-service obligations.

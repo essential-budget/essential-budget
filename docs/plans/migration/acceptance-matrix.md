@@ -1,5 +1,11 @@
 # Acceptance and evidence matrix
 
+The [04.2 browser mutation increment](evidence/04.2-browser-mutations.md) now
+verifies real create/rename/delete round trips, two-writer conflict behavior and
+same-ID recovery after a lost committed response and reload. It adds no acceptance
+row marked Passed: realtime, complete feature ports, managed-service validation and
+deferred native obligations remain open.
+
 Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by developer. Every row starts Planned. A mandatory release row cannot become Passed through a mock, skipped test, unavailable device, or merely the presence of a file. Record actual evidence and the tested revision when it exists.
 
 The [04.1 browser identity increment](evidence/04.1-browser-auth.md) verifies

@@ -1,6 +1,6 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: In progress for the website/PWA track, starting at 04.1. Requires the
+Status: In progress for the website/PWA track, through the initial 04.2 browser consumer. Requires the
 implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
 By developer direction on 2026-10-31, unfinished native phase 03 verification is
 deferred until the PWA works completely and does not block this browser track.
@@ -38,6 +38,13 @@ Test hydrated state with no fallback request; concurrent fallback callers; sign-
 Preserve the developer-facing request API, optimistic creates/deletes and updates, conflict resolution, modal error propagation, and guaranteed settled cleanup. Use operation IDs and committed RPC responses; define uncertain outcomes after a dropped response and retries without duplicate financial writes.
 
 Reuse pure state/reconciliation responsibilities while removing transport-specific dependencies. Ensure stale reads cannot resurrect deletes or overwrite newer revisions. Test two writers, duplicate submissions, responses/events in every order, cancellation, and rollback after genuine rejection.
+
+The [browser mutation increment](evidence/04.2-browser-mutations.md) implements
+shared request/pipeline lifetimes, authorized budget reads, confirmed reconciliation,
+manual budget dialogs and durable recovery of unknown browser writes. Four real
+browser/PostgreSQL smoke cases pass alongside the existing 25 browser cases.
+Complete retained feature consumers, realtime ordering and deferred native parity
+remain required; no whole-phase or mixed-platform acceptance pass is claimed.
 
 ### 04.3 Realtime and convergence
 

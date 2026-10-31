@@ -16,6 +16,33 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Browser mutations verified; continue into realtime (2026-10-31)
+
+Continue automatically in the PWA checkout. Manual create/rename/delete, shared
+request and queue lifetimes, scoped confirmed budget state, authorized list reads
+and durable same-ID recovery of unconfirmed browser commands are implemented.
+The real mutation smoke replaces the failing placeholder and remains in the local,
+full and web validation paths. No GCP or desktop dependency is introduced.
+
+Verification: 541 unit cases with all 73 pure TypeScript files at per-file 100%
+across four metrics; 167 platform integration, 21 component, 25 existing browser
+and four real browser/PostgreSQL mutation cases pass. Builds, types, lint/styles,
+source/import/localization/license, unused, network, artifact hygiene and formatting
+pass. The full SQL run has 679 passing cases and twelve inventory failures; after
+the explicit new-routine inventory entries, all 33 affected-suite cases pass. Do
+not describe the original full aggregate as passing. Version is `0.0.70`.
+See [04.2 evidence](evidence/04.2-browser-mutations.md). D556–D560 are resolved;
+next unused defect ID is D561. Managed/private realtime and native proofs remain
+open, as do full retained budgeting screens and later PWA features.
+
+Next: 04.3 private subscriptions and bounded missed-event reconciliation. Initial
+pure policy and tests are already present as the next uncommitted increment in
+`packages/core/src/reconciliation.ts` and its unit test; their separate run passes
+546 unit cases and all 74 pure files at 100%. They are not part of the 04.2 evidence
+above. Finish scoped subscriptions, transactional minimal Broadcast, full-refetch
+recovery, access invalidation and actual managed verification. Keep implementing
+through subsequent checkpoints; committing this increment is not a stopping point.
+
 ## Browser Auth increment verified; continue into mutations (2026-10-31)
 
 Continue automatically in the PWA checkout. `AGENTS.md` preserves the instruction
