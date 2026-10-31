@@ -26,6 +26,7 @@ export * from "./file-service.js";
 export * from "./personal-secrets.js";
 export * from "./errors.js";
 export * from "./search.js";
+export * from "./job-execution.js";
 export * from "./platform-context.js";
 export * from "./data-operations.js";
 

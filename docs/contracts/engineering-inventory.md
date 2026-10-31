@@ -1711,3 +1711,18 @@ TypeScript protocol fixture; total classification is 594 files. No dependency or
 production pure source changes. Actual authorization, 130 ms identifier publication,
 revocation, token expiry, source binding and independent cleanup pass. Private
 credentials and ownership receipts are excluded from default tests and artifacts.
+
+## Phase 04.4 initial durable SQL worker
+
+Core `job-execution.ts` owns strict inferred internal claim/run contracts and reuses
+the existing reindex result schema. It is pure; all 76 pure files pass per-file
+100% across four metrics in 554 unit cases. Migration `0042` owns transactional
+claims, leases, attempts and fenced settlement around the existing reindex handler.
+Its effect classification is verified by real local/hosted-schema SQL, including
+both isolation levels. Two narrow hosted worker grants and the private settlement
+routine appear in both inventories and actual raw catalogs. Source classification
+covers 598 files; no new dependency or UI copy is introduced. See
+[worker evidence](../plans/migration/evidence/04.4-sql-worker.md) for executed checks
+and remaining public capability/dispatcher/maintenance work. The complete aggregate
+passes 750 SQL cases and eight real browser/SQL smoke cases with independent
+container absence and unchanged implementation digests.

@@ -216,6 +216,17 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_job_settle: {
+        Args: {
+          target_job_id: string | null;
+          claim_token: string | null;
+          claim_fence: string | null;
+          next_state: string | null;
+          failure_code: string | null;
+          expired: boolean | null;
+        };
+        Returns: boolean | null;
+      };
       fn_json_budget_name: {
         Args: {
           input: DatabaseJson | null;
@@ -1519,6 +1530,18 @@ export type Database = {
       fn_initialize_local_identity: {
         Args: Record<string, never>;
         Returns: string | null;
+      };
+      fn_job_claim: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_job_run: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_occurrence_mutate: {
         Args: {

@@ -247,6 +247,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0041_hosted_realtime.sql",
       "sha256": "1eebf8a9bf65b1b3a57dfceee472e1fa450e4f386862d186653b07b6f84785c7"
+    },
+    {
+      "id": "0042_job_execution",
+      "scope": "shared",
+      "file": "supabase/migrations/0042_job_execution.sql",
+      "sha256": "b30cccee20653a9db05ad564a0859f04abf7d0e118ac9f68fbf1a0539d74ceac"
     }
   ]
 }

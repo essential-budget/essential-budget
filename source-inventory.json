@@ -2374,5 +2374,21 @@
   "packages/feasibility/probes/realtime-controls.py": {
     "kind": "test",
     "reason": "Local real-child-process controls for framing, bounded output, timeout, diagnostics and revocation handshake; no hosted account loaded."
+  },
+  "supabase/migrations/0042_job_execution.sql": {
+    "kind": "effect",
+    "reason": "Atomic SQL worker claims, lease renewal and fenced transitions invoke the existing bounded reindex consumer; verified with actual disposable PostgreSQL."
+  },
+  "scripts/tests/job-execution.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL job admission, concurrency, expiry, cancellation, permission and attempt-boundary regressions."
+  },
+  "packages/core/src/job-execution.ts": {
+    "kind": "pure",
+    "reason": "Strict internal SQL worker request, claim and disposition schemas inferred from shared validated primitives."
+  },
+  "packages/core/tests/job-execution.unit.test.ts": {
+    "kind": "test",
+    "reason": "Private job protocol success, untrusted input and safe bounded outcome contracts."
   }
 }

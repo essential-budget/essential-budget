@@ -758,6 +758,21 @@
       "name": "eb_private.fn_broadcast_committed_changes",
       "test": "scripts/tests/realtime.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_job_settle",
+      "test": "scripts/tests/job-execution.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_job_claim",
+      "test": "scripts/tests/job-execution.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_job_run",
+      "test": "scripts/tests/job-execution.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

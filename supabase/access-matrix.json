@@ -1278,6 +1278,21 @@
       "name": "eb_private.fn_broadcast_committed_changes",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_job_settle",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_job_claim",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_job_run",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
     }
   ]
 }
