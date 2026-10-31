@@ -1,5 +1,53 @@
 # Resolved defects
 
+## D555: retained login-card minimum height exceeded the setup window
+
+Found and resolved 2026-10-31 during the browser Auth increment. The first synthetic 1280-by-720 screenshot showed the retained desktop card extending below the window. Its minimum height now respects the available viewport and inputs have explicit field boundaries. Phone and desktop browser checks retain reachable controls; refreshed screenshots are reviewed locally.
+
+Evidence: [browser identity verification](../plans/migration/evidence/04.1-browser-auth.md).
+
+## D554: disposal observers could reopen the browser session lifetime
+
+Found and resolved 2026-10-31 during the browser Auth increment. Review found that publishing disposal before closing admission allowed a reentrant subscriber to select another group. Disposal now closes admission before notifying listeners. The integration regression proves selection is rejected, state is unselected and no request starts.
+
+Evidence: [browser identity verification](../plans/migration/evidence/04.1-browser-auth.md).
+
+## D553: failed remote logout could leave another tab showing financial state
+
+Found and resolved 2026-10-31 during the browser Auth increment. SDK logout failure can precede its sign-out broadcast. The platform now also observes selected credential removal in browser storage, invalidates the other tab and cancels pending password work. The browser case forces remote logout failure and verifies the other tab returns to sign-in without another bootstrap.
+
+Evidence: [browser identity verification](../plans/migration/evidence/04.1-browser-auth.md).
+
+## D552: group confirmation left an overlay or stale route over sign-in
+
+Found and resolved 2026-10-31 during the browser Auth increment. The first browser journey navigated while its confirmation remained open. Waiting for modal dismissal exposed a second failure: replacing an existing Ionic home entry changed the URL while leaving the group view visible. Confirmation now dismisses through the shared layout and uses the established forward navigation path. The built browser verifies both the resulting URL and visible sign-in screen.
+
+Evidence: [browser identity verification](../plans/migration/evidence/04.1-browser-auth.md).
+
+## D551: cloned instance and user identifiers could share browser preferences
+
+Found and resolved 2026-10-31 during the browser Auth increment. Review found that using only instance and user UUIDs omitted the selected project from persistent display settings. The preference scope now includes the canonical project origin. A pure regression case keeps identical restored UUIDs isolated across projects.
+
+Evidence: [browser identity verification](../plans/migration/evidence/04.1-browser-auth.md).
+
+## D550: hydrated format locales could silently fall back to browser defaults
+
+Found and resolved 2026-10-31 during the browser Auth increment. Bootstrap accepts valid international format locales, while the earlier preference schema accepted only two presets. The shared validated locale schema now covers both boundaries, and settings display a nonpreset locale truthfully. Unit coverage retains malformed-locale rejection and bootstrap appearance conversion.
+
+Evidence: [browser identity verification](../plans/migration/evidence/04.1-browser-auth.md).
+
+## D549: a stored foreign-project refresh credential could reach SDK initialization
+
+Found and resolved 2026-10-31 during the browser Auth increment. Review found that checking identity only after the SDK emitted a session was too late for expired persisted credentials. Storage now validates subject, issuer and bounded session data before the SDK can refresh. Throwing the policy error directly into SDK initialization also produced an unhandled rejection; the wrapper now retains the error and presents it without forwarding credentials or corrupting storage. The expired foreign-project integration case verifies zero network calls.
+
+Evidence: [browser identity verification](../plans/migration/evidence/04.1-browser-auth.md).
+
+## D548: Auth fixture headers did not reproduce the SDK error contract
+
+Found and resolved 2026-10-31 during the browser Auth increment. The first password-failure replay returned capability-unavailable because the synthetic response omitted the API version header. Browser fixtures also omitted its CORS exposure. Correct version/exposure headers now exercise the SDK’s real error mapping; the browser renders the sanitized sign-in error and clears the password.
+
+Evidence: [browser identity verification](../plans/migration/evidence/04.1-browser-auth.md).
+
 ## D547: browser-only test configuration blocks static import analysis
 
 Found 2026-10-31 during the first `check:web` aggregate. The new browser-only

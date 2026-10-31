@@ -1643,3 +1643,22 @@ Synthetic fixtures, snapshot unit tests and adapter integration tests cover thes
 boundaries. Browser Auth and navigation composition remain required before the
 whole 04.1 slice passes. Native coverage/evidence is unchanged by this portable
 increment; refer to the current slice evidence for actual measured results.
+
+## Phase 04.1 browser Auth composition
+
+`packages/core/src/hosted-connection.ts` owns public connection, remembered-group,
+password-input and fragment-link validation. `hosted-auth-policy.ts` owns pure
+credential/response/destination policy. Both enter the per-file unit gate; shared
+locale, context, credential and bootstrap modules retain their coverage obligations.
+
+Platform effect owners are `hosted-auth.ts`, `browser-connections.ts` and
+`browser-session.ts`. They isolate the pinned MIT `@supabase/auth-js` 2.118.0 SDK,
+storage, HTTP, cancellation and listener lifecycle. React consumes those owners
+through `BrowserApplication`, `BrowserSessionProvider`, `GroupPage`, `SessionHome`
+and `BrowserMenuItems`; the retained login-card SASS remains shared frontend code.
+
+The [Auth increment evidence](../plans/migration/evidence/04.1-browser-auth.md)
+records 528 unit, 145 integration, 17 component and 25 browser cases, all 70 pure
+TypeScript files at per-file 100%, and static/build checks. These are browser
+identity results; financial mutations, complete provisioning and managed-service
+acceptance remain separate requirements.
