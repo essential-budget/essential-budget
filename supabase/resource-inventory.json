@@ -808,6 +808,11 @@
       "name": "public.fn_search_reindex",
       "test": "scripts/tests/job-capability.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_job_yield",
+      "test": "scripts/tests/job-continuation.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: In progress for the website/PWA track, through the initial 04.4 SQL worker. Requires the
-implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
+Status: In progress for the website/PWA track, through verified 04.4 SQL continuation.
+Requires the implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
 By developer direction on 2026-10-31, unfinished native phase 03 verification is
 deferred until the PWA works completely and does not block this browser track.
 Native execution remains required when desktop work resumes.
@@ -64,11 +64,17 @@ Handle revocation events promptly in cooperative clients, invalidate state, and 
 
 ### 04.4 Durable claim and execution protocol
 
+The [continuation increment](evidence/04.4-job-continuation.md) adds service-only
+fenced yield with authoritative progress snapshots, preserved cursors and bounded
+failure allowance. Focused SQL, unit/coverage, static/build and browser smoke pass;
+its complete regression passes 824 SQL cases with independent cleanup. Hosted
+dispatch and actual runtime proof remain required.
+
 The subsequent [user job capability](evidence/04.4-job-capability.md) adds authorized
 read/cancel, common request replay, reindex enqueue and personal job events through
 the scoped platform adapter. Focused SQL, integration, unit/coverage and static
 checks pass; the complete regression passes 782 SQL and eight browser/SQL smoke
-cases with independent cleanup. Progress-safe continuation, hosted dispatch/cron, maintenance,
+cases with independent cleanup. Hosted dispatch/cron, maintenance,
 retained UI consumers, external effects and native execution remain required.
 
 The [SQL worker increment](evidence/04.4-sql-worker.md) implements atomic bounded

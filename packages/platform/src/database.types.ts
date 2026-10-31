@@ -794,6 +794,7 @@ export type Database = {
         error_code: string | null;
         started_at: string;
         finished_at: string | null;
+        progress_at_start: string;
       };
       job_schedules: {
         id: string;
@@ -1521,6 +1522,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_job_run: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_job_yield: {
         Args: {
           request: DatabaseJson | null;
         };

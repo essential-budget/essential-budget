@@ -29,3 +29,18 @@ export const jobRunResultSchema = z.union([
   z.strictObject({ state: z.enum(["retry-wait", "failed"]) }),
 ]);
 export type JobRunResult = z.infer<typeof jobRunResultSchema>;
+
+export const jobYieldRequestSchema = jobRunRequestSchema.omit({
+  batchSize: true,
+});
+export type JobYieldRequest = z.infer<typeof jobYieldRequestSchema>;
+export const jobYieldResultSchema = z.strictObject({
+  state: z.enum([
+    "yielded",
+    "lease-lost",
+    "no-progress",
+    "cancelled",
+    "failed",
+  ]),
+});
+export type JobYieldResult = z.infer<typeof jobYieldResultSchema>;

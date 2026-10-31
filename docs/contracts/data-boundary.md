@@ -476,3 +476,26 @@ receipt replay after current authorization; wrong-job replies and stale scopes
 cannot confirm it. Reindex still delegates canonicalization/generation to the
 existing private command and retains local recovery gating. See
 [executed capability evidence](../plans/migration/evidence/04.4-job-capability.md).
+
+## Progress-safe job continuation
+
+The internal service-only `fn_job_yield` accepts only the current job ID, claim
+token and fence. The transaction holds the established identity/job lock order,
+rechecks current resource authority, cancellation and reindex generation, and
+requires a live lease and authoritative progress beyond the attempt's starting
+snapshot. It cannot dispatch another kind or trust caller-reported progress.
+
+A successful yield closes the worker attempt as `succeeded`, retains the committed
+cursor, clears the lease and queues the job for continuation. It increments the
+current total-attempt ceiling (`maxAttempts`) by exactly one. This field includes
+successful continuations; it is not a fixed data-size quota. Attempts/fences remain
+monotonic and real failures retain their original bounded allowance. A lost or
+duplicate yield reply cannot grant an additional continuation. Zero-progress,
+stale and expired claims cannot extend the ceiling. Revocation, cancellation and
+supersession settle the job instead. Safe integer overflow fails atomically.
+
+Existing live attempts initialize their starting snapshot to current progress and
+must make new progress before yielding. Attempt snapshots stay private. The job
+version, personal identifier and pending delivery row commit with the yield;
+heartbeat-only and rejected yield calls produce no version event. Actual local
+and hosted SQL schema checks do not establish hosted dispatcher acceptance.

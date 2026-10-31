@@ -1741,3 +1741,14 @@ records 105 focused SQL and 188 integration cases, followed by the complete 782-
 SQL regression and eight browser/SQL smoke cases with independent cleanup.
 Progress-safe continuation and hosted dispatch remain required. Native operations
 remain explicitly unavailable before IPC.
+
+## Phase 04.4 progress-safe worker continuation
+
+`0044_job_continuation` adds a private attempt progress snapshot and a narrow
+service-only yield RPC. `job-execution.ts` supplies the strict request/result
+schemas. No dependency or UI change is included. Source classification grows to
+602 files; both raw catalogs and exact resource/access inventories are updated.
+Initial SQL, pure coverage, static/build and browser smoke checks pass, as do
+all 824 SQL cases with independent cleanup. See [continuation evidence](../plans/migration/evidence/04.4-job-continuation.md)
+for exact executed counts and pending scope. Hosted dispatcher/cron, outbox
+maintenance and actual combined hosted verification remain required.

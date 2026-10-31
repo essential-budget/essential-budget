@@ -1352,6 +1352,11 @@
         "instance-administrator",
         "local-app"
       ]
+    },
+    {
+      "name": "public.fn_job_yield",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
     }
   ]
 }

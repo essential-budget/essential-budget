@@ -1,20 +1,19 @@
 # Open defects
 
-## D576: bounded hosted execution needs a successful continuation boundary
+## D577: existing image service transport duplicates modern keys in a bearer header
 
-Found while composing the next hosted dispatcher after the verified SQL-worker
-increment. Ending each bounded invocation by abandoning its lease would count
-ordinary progress as a failed attempt. A sufficiently large legitimate reindex
-would then exhaust the default attempt allowance despite successful pages.
-No hosted dispatcher has been deployed and no actual workload failure is claimed.
+Found during shared service-policy review on 2026-10-31.
+`packages/platform/src/server/hosted-image-transport.ts` sends the modern secret
+key in both `apikey` and `Authorization: Bearer` for privileged requests. Current
+[API-key guidance](https://supabase.com/docs/guides/getting-started/api-keys)
+specifies `apikey` for these non-JWT keys and warns that JWT verification cannot
+authenticate them. Earlier managed image checks passed, so this is a compatibility
+candidate, not an established production failure.
 
-Add an explicit fenced, progress-verified yield that preserves the cursor and
-attempt history without spending the failure budget. Require positive progress
-since claim, current authority and a live token/fence; a stale or zero-progress
-worker cannot extend retries. Verify more successful continuations than the initial
-attempt allowance, bounded genuine failures, duplicate/lost yield responses and
-cancel/revocation races before enabling hosted dispatch. Preserve the existing
-exhaustion and uncertain-outcome safeguards.
+The new job transport should use the documented API-key header. Preserve existing
+image behavior during policy extraction; assess its exact outbound headers in the
+next relevant managed image regression before making a separate correction. Do not
+weaken service authentication or change caller scope based on a transport response.
 
 ## D543: isolated GTK portal activation reports a missing display during passing GUI tests
 

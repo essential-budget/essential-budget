@@ -4,6 +4,8 @@ import {
   jobClaimResultSchema,
   jobRunRequestSchema,
   jobRunResultSchema,
+  jobYieldRequestSchema,
+  jobYieldResultSchema,
 } from "../src/job-execution.js";
 const id = "00000000-0000-4000-8000-000000000001";
 const claimed = {
@@ -83,5 +85,33 @@ describe("private durable worker contracts", () => {
       { state: "uncertain" },
     ])
       expect(jobRunResultSchema.safeParse(value).success).toBe(false);
+  });
+});
+
+describe("progress-safe continuation contracts", () => {
+  const request = { jobId: id, claimToken: id, claimFence: 1 };
+  it("admits only fenced server-owned continuation decisions", () => {
+    expect(jobYieldRequestSchema.parse(request)).toEqual(request);
+    for (const state of [
+      "yielded",
+      "lease-lost",
+      "no-progress",
+      "cancelled",
+      "failed",
+    ])
+      expect(jobYieldResultSchema.parse({ state })).toEqual({ state });
+    for (const value of [
+      { ...request, claimFence: 0 },
+      { ...request, claimToken: "forged" },
+      { ...request, progress: 1 },
+      { ...request, maxAttempts: 9 },
+      { ...request, batchSize: 1 },
+    ])
+      expect(jobYieldRequestSchema.safeParse(value).success).toBe(false);
+    for (const value of [
+      { state: "uncertain" },
+      { state: "yielded", claimToken: id },
+    ])
+      expect(jobYieldResultSchema.safeParse(value).success).toBe(false);
   });
 });

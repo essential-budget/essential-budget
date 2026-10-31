@@ -2398,5 +2398,13 @@
   "scripts/tests/job-capability.database.test.ts": {
     "kind": "test",
     "reason": "Real database ownership, cancellation/replay, event privacy and concurrent worker/user command checks."
+  },
+  "supabase/migrations/0044_job_continuation.sql": {
+    "kind": "effect",
+    "reason": "Fenced SQL continuation preserves committed progress and the genuine failure allowance; actual database regression covers scope, leases, concurrency and grants."
+  },
+  "scripts/tests/job-continuation.database.test.ts": {
+    "kind": "test",
+    "reason": "Real local and hosted database continuation, failure exhaustion, atomic events, migration initialization, hostile claims and concurrent cancellation/revocation."
   }
 }
