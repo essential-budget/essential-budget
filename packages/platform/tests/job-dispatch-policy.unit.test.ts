@@ -6,11 +6,49 @@ import {
   dispatchShouldYield,
   dispatchSummarySchema,
   jobServiceFailure,
+  requireJobServiceAuthorization,
 } from "../src/server/job-dispatch-policy.js";
 const reference = "a".repeat(20);
 const id = "00000000-0000-4000-8000-000000000001";
 const held = { jobId: id, claimToken: id, claimFence: 1 };
 describe("bounded job dispatch policy", () => {
+  it("keeps direct service-key calls and a strictly paired scheduler credential", () => {
+    const configuration = {
+      publishableKey: "sb_publishable_" + "p".repeat(32),
+      secretKey: "sb_secret_" + "s".repeat(32),
+    };
+    expect(
+      requireJobServiceAuthorization(
+        configuration.secretKey,
+        null,
+        configuration,
+      ),
+    ).toBeUndefined();
+    expect(
+      requireJobServiceAuthorization(
+        configuration.publishableKey,
+        "Bearer " + configuration.secretKey,
+        configuration,
+      ),
+    ).toBeUndefined();
+    for (const [key, authorization] of [
+      [null, null],
+      [null, "Bearer " + configuration.secretKey],
+      ["wrong", "Bearer " + configuration.secretKey],
+      [configuration.publishableKey, null],
+      [configuration.publishableKey, "Basic " + configuration.secretKey],
+      [configuration.publishableKey, "Bearer user.token.signature"],
+      [configuration.publishableKey, "Bearer " + configuration.publishableKey],
+    ])
+      expect(() =>
+        requireJobServiceAuthorization(
+          key ?? null,
+          authorization ?? null,
+          configuration,
+        ),
+      ).toThrow(/^unauthenticated$/);
+  });
+
   it("permits only fixed internal destinations and strict fenced inputs", () => {
     for (const operation of ["claim", "run", "yield"] as const)
       expect(jobDispatchDestination(reference, operation)).toBe(

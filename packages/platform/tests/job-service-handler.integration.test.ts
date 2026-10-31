@@ -53,6 +53,28 @@ describe("private authenticated job dispatcher endpoint", () => {
     expect(result.headers.has("access-control-allow-origin")).toBe(false);
     expect(io.fetch).toHaveBeenCalledTimes(2);
   });
+  it("authenticates the scheduler's public key and protected service bearer pair", async () => {
+    const io = effects({ state: "idle" });
+    const response = await createJobDispatchHandler(
+      config,
+      io,
+    )(
+      request(
+        {},
+        {
+          apikey: config.publishableKey,
+          authorization: "Bearer " + config.secretKey,
+        },
+      ),
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      state: "idle",
+      batches: 0,
+      processed: 0,
+    });
+    expect(io.fetch).toHaveBeenCalledTimes(1);
+  });
   it("rejects browser/user/forged credentials before dispatching", async () => {
     const io = effects();
     const handler = createJobDispatchHandler(config, io);

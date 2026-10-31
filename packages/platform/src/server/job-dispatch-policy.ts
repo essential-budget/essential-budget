@@ -7,6 +7,8 @@ import {
   jobYieldRequestSchema,
 } from "@essential-budget/core/job-execution";
 
+import { requireServiceKey } from "./hosted-service-policy.js";
+
 const operationSchema = z.enum(["claim", "run", "yield"]);
 export type JobDispatchOperation = z.infer<typeof operationSchema>;
 export function jobDispatchDestination(
@@ -68,4 +70,19 @@ export function jobServiceFailure(error: unknown): {
   if (code === "unauthenticated") return { status: 401, body: { error: code } };
   if (code === "invalid_input") return { status: 400, body: { error: code } };
   return { status: 503, body: { error: "capability_unavailable" } };
+}
+
+/** Direct callers use the secret API key; scheduled callers use a protected standard header. */
+export function requireJobServiceAuthorization(
+  apiKey: string | null,
+  authorization: string | null,
+  configuration: { publishableKey: string; secretKey: string },
+): void {
+  const candidate =
+    apiKey === configuration.publishableKey
+      ? authorization?.startsWith("Bearer ")
+        ? authorization.slice(7)
+        : null
+      : apiKey;
+  requireServiceKey(candidate, configuration.secretKey);
 }

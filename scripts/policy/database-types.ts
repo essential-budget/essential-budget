@@ -17,6 +17,10 @@ const scalar = z.enum([
   "tsvector",
 ]);
 const type = z.strictObject({ scalar, array: z.boolean() });
+const resultType = z.union([
+  type,
+  z.strictObject({ scalar: z.literal("void"), array: z.literal(false) }),
+]);
 const column = type.extend({
   name,
   nullable: z.boolean(),
@@ -35,14 +39,14 @@ const databaseCatalogSchema = z.strictObject({
       schema: z.enum(["public", "eb_private"]),
       name,
       args: z.array(type.extend({ name })),
-      returns: type,
+      returns: resultType,
       returnsSet: z.boolean(),
     }),
   ),
 });
 
-function scalarType(input: z.infer<typeof type>): string {
-  const values: Record<z.infer<typeof scalar>, string> = {
+function scalarType(input: z.infer<typeof resultType>): string {
+  const values: Record<z.infer<typeof resultType>["scalar"], string> = {
     bool: "boolean",
     int2: "number",
     int4: "number",
@@ -56,6 +60,7 @@ function scalarType(input: z.infer<typeof type>): string {
     timestamptz: "string",
     jsonb: "DatabaseJson",
     tsvector: "string",
+    void: "undefined",
   };
   return input.array
     ? `(${values[input.scalar]} | null)[]`

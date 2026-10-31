@@ -2446,5 +2446,17 @@
   "packages/platform/tests/job-service-handler.integration.test.ts": {
     "kind": "test",
     "reason": "Actual private HTTP dispatcher authentication, method/body limits, absolute deadline and safe endpoint replies."
+  },
+  "supabase/migrations/0045_hosted_dispatch.sql": {
+    "kind": "effect",
+    "reason": "Owner-only hosted scheduler configuration, credential rotation, bounded asynchronous dispatch and sanitized response bookkeeping."
+  },
+  "scripts/tests/hosted-dispatch.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL scheduler ownership, grants, credential rotation, overlap, rollback, bounded backoff and history cleanup using synthetic cron/network peers."
+  },
+  "scripts/tests/hosted-dispatch-fixture.sql": {
+    "kind": "test",
+    "reason": "Synthetic cron and asynchronous network queue peers for SQL tests; no actual HTTP, scheduling, encryption or hosted gateway proof."
   }
 }

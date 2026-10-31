@@ -186,6 +186,13 @@
       "scopeRule": "recorded-actor-and-resource-owner",
       "test": "scripts/tests/search-reindex.database.test.ts",
       "tables": ["search_reindex_targets"]
+    },
+    {
+      "family": "hosted-dispatch",
+      "schema": "eb_private",
+      "scopeRule": "trusted-hosted-owner-only",
+      "test": "scripts/tests/hosted-dispatch.database.test.ts",
+      "tables": ["hosted_dispatch"]
     }
   ],
   "functions": [
@@ -813,6 +820,31 @@
       "name": "public.fn_job_yield",
       "test": "scripts/tests/job-continuation.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_runtime",
+      "test": "scripts/tests/hosted-dispatch.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_owned",
+      "test": "scripts/tests/hosted-dispatch.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_configure",
+      "test": "scripts/tests/hosted-dispatch.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_schedule",
+      "test": "scripts/tests/hosted-dispatch.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_tick",
+      "test": "scripts/tests/hosted-dispatch.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

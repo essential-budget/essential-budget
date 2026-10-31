@@ -1766,3 +1766,16 @@ pass, with per-file 100% across all four pure metrics. See
 [dispatcher evidence](../plans/migration/evidence/04.4-hosted-dispatch.md) for
 builds, bounded failure cases, preserved failures and actual managed scope still
 pending. Do not overlap task graphs that rebuild the same library directories.
+
+## Phase 04.4 private hosted scheduling
+
+Hosted migration `0045` owns private Vault configuration, safe activation, one
+outstanding asynchronous request, bounded transport backoff and owned cron-history
+cleanup. Five routines and one table enter the exact resource/access inventories;
+raw hosted types include them. Cron/network peers are explicitly synthetic tests.
+The raw catalog renderer now models no-value SQL results without accepting void
+columns, arguments or arrays. Source classification covers 615 files and remains
+78 pure files. All 564 unit cases pass at per-file 100% across all four metrics.
+See [scheduler evidence](../plans/migration/evidence/04.4-hosted-scheduler.md) for
+complete executed checks and managed activation obligations. No dependency or
+frontend-version change is introduced.

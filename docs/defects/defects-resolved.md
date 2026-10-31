@@ -1,5 +1,43 @@
 # Resolved defects
 
+## D588: scheduler deactivation depends on healthy networking
+
+Found 2026-10-31 during review while the scheduler's complete SQL regression is
+running against frozen source. The schedule control invokes the full networking
+readiness and queue-grant checks for both activation and deactivation. If the
+network helper disappears or queue grants become unsafe, the owner cannot use
+that control to stop its still-recurring cron task before repairing the runtime.
+Tick refuses unsafe dispatch, but administrative recovery is unnecessarily coupled
+to the failed dependency. Preserve ownership checks and require full networking
+readiness only when activating. Test deactivation after both kinds of failure.
+No deployed scheduler is affected; implementation and verification are pending.
+
+Resolution, 2026-10-31: All three focused recovery cases first fail, preserving `.local/job-cron-deactivation-red.log`. Deactivation now bypasses networking readiness while retaining owned-job checks; an unscheduled configuration stays disabled without creating a cron entry or requiring extensions. All 46 scheduler cases and 24 catalog/privilege cases pass on the final source. The preceding full 867-case SQL regression is separately preserved; it predates this narrow recovery correction.
+
+## D587: scheduler synthetic credentials fail the source privacy gate
+
+Found 2026-10-31 during the first scheduler static aggregate. The source gate
+rejects two credential-shaped literals in the new synthetic SQL test inputs.
+They are invented values, but the production credential detector correctly
+refuses literal tokens. The aggregate stops; its interrupted coverage is not a
+passing result. Use the established runtime construction of synthetic keys and
+keep the detector and exception policy unchanged. Verification is pending.
+Original failure: `.local/job-cron-static-first.log`.
+
+Resolution, 2026-10-31: Synthetic credentials now use the existing runtime-construction pattern. Source/privacy, unused-code, types/lint and all 564 unit cases pass without detector changes or new exceptions. The interrupted first static aggregate remains failed.
+
+## D586: raw catalog generation rejects no-value SQL routines
+
+Found 2026-10-31 after all 43 focused scheduler SQL cases pass. The hosted catalog
+contains four owner-only routines returning PostgreSQL `void`; the raw type
+renderer accepts only value-bearing scalars and rejects those results. Local
+catalog generation succeeds, but hosted generation fails. Support no-value
+results explicitly while continuing to reject `void` columns, arguments and
+arrays. Add meaningful schema/renderer controls and regenerate the actual catalog.
+Verification is pending. Original failure: `.local/job-cron-catalog.log`.
+
+Resolution, 2026-10-31: Both raw catalogs regenerate, and the complete unit/coverage gate passes 564 cases with all 78 pure files at four-metric 100%. The renderer accepts void only for a non-array routine result and maps it to an absent value; new controls reject columns, arguments and arrays. The first failed catalog log remains preserved.
+
 ## D584: dispatcher yield reservation excludes request-body time
 
 Review finds that the 60-second absolute handler deadline starts before input

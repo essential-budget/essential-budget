@@ -125,4 +125,36 @@ describe("raw database type contract", () => {
       }),
     ).toThrow();
   });
+  it("represents no-value routine results without allowing void columns, arguments or arrays", () => {
+    const routine = {
+      schema: "eb_private",
+      name: "fn_configure",
+      args: [],
+      returns: { scalar: "void", array: false },
+      returnsSet: false,
+    };
+    expect(renderDatabaseTypes({ tables: [], functions: [routine] })).toContain(
+      "Returns: undefined | null;",
+    );
+    for (const catalog of [
+      {
+        tables: [{ ...table, columns: [{ ...column, scalar: "void" }] }],
+        functions: [],
+      },
+      {
+        tables: [],
+        functions: [
+          {
+            ...routine,
+            args: [{ name: "value", scalar: "void", array: false }],
+          },
+        ],
+      },
+      {
+        tables: [],
+        functions: [{ ...routine, returns: { scalar: "void", array: true } }],
+      },
+    ])
+      expect(() => renderDatabaseTypes(catalog)).toThrow();
+  });
 });

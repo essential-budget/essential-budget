@@ -3,7 +3,6 @@ import { boundedBody } from "../response-body.js";
 import {
   hostedServiceConfiguration,
   requireServiceJson,
-  requireServiceKey,
 } from "./hosted-service-policy.js";
 import {
   createHostedJobTransport,
@@ -13,6 +12,7 @@ import { dispatchJob } from "./job-dispatch.js";
 import {
   jobDispatchRequest,
   jobServiceFailure,
+  requireJobServiceAuthorization,
 } from "./job-dispatch-policy.js";
 
 const headers = { "Cache-Control": "no-store" };
@@ -55,7 +55,11 @@ export function createJobDispatchHandler(
           { error: "invalid_input" },
           { status: 405, headers },
         );
-      requireServiceKey(request.headers.get("apikey"), config.secretKey);
+      requireJobServiceAuthorization(
+        request.headers.get("apikey"),
+        request.headers.get("authorization"),
+        config,
+      );
       await readRequest(request, controller, config.timeoutMs);
       const transport = createHostedJobTransport(
         config,

@@ -1,5 +1,11 @@
 # Acceptance and evidence matrix
 
+The [04.4 private scheduler](evidence/04.4-hosted-scheduler.md) passes its
+867-case SQL regression and subsequent 70-case recovery/catalog/privilege checks.
+Configuration remains owner-only and initially disabled. Actual managed cron,
+redirect safety, acknowledged outbox delivery and runtime budgets remain pending;
+no whole acceptance row advances.
+
 The [04.4 hosted dispatcher](evidence/04.4-hosted-dispatch.md) passes local service
 integration, strict builds/types, pure coverage and browser regression. Service
 credentials remain outside browser capabilities. Actual Edge/cron execution and

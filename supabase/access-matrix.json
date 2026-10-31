@@ -566,6 +566,13 @@
       "directRead": [],
       "directWrite": [],
       "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.hosted_dispatch",
+      "resourcePolicy": "trusted-hosted-owner-only",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1357,6 +1364,31 @@
       "name": "public.fn_job_yield",
       "presentIn": ["local", "hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_runtime",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_owned",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_configure",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_schedule",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_tick",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

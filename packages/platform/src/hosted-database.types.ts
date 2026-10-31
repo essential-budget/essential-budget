@@ -15,6 +15,20 @@ export type Database = {
         lock_revision: string;
         currency_locked: boolean;
       };
+      hosted_dispatch: {
+        singleton: boolean;
+        project_reference: string;
+        publishable_key: string;
+        vault_id: string;
+        cron_job_id: string | null;
+        enabled: boolean;
+        pending_request_id: string | null;
+        pending_since: string | null;
+        next_run_at: string;
+        failures: number;
+        last_outcome: string;
+        last_status: number | null;
+      };
       identity_state: {
         singleton: boolean;
         instance_id: string;
@@ -197,6 +211,34 @@ export type Database = {
           kind: string | null;
         };
         Returns: boolean | null;
+      };
+      fn_hosted_dispatch_configure: {
+        Args: {
+          reference: string | null;
+          publishable: string | null;
+          credential: string | null;
+        };
+        Returns: undefined | null;
+      };
+      fn_hosted_dispatch_owned: {
+        Args: {
+          target: string | null;
+        };
+        Returns: undefined | null;
+      };
+      fn_hosted_dispatch_runtime: {
+        Args: Record<string, never>;
+        Returns: undefined | null;
+      };
+      fn_hosted_dispatch_schedule: {
+        Args: {
+          activate: boolean | null;
+        };
+        Returns: undefined | null;
+      };
+      fn_hosted_dispatch_tick: {
+        Args: Record<string, never>;
+        Returns: string | null;
       };
       fn_identity_active: {
         Args: {
