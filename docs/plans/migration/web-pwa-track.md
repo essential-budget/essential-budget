@@ -117,3 +117,14 @@ remain next; no whole acceptance row advances.
 
 Continue directly into the prepared platform/browser cursor consumer and bounded
 worker cleanup, then combined isolated managed validation and retained features.
+
+The [browser cursor and worker cleanup increment](evidence/04.4-cursor-runtime.md)
+now consumes authorized cursors, recovers from pruned history through full reads,
+and bounds fresh-session recovery without losing uncertain writes. The worker
+performs one bounded cleanup after delivery under its existing deadline. All 28
+browser cases, nine browser/SQL smoke cases, 45 focused SQL cases, 249 integration
+cases and 583 unit cases pass; all 84 pure files meet four-metric 100%. Combined
+actual managed proof remains next; no whole acceptance row advances.
+
+Continue combined isolated managed validation, then retained features and PWA
+completion. Local success does not establish managed cron or runtime budgets.

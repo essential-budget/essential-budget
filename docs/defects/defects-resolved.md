@@ -1,5 +1,41 @@
 # Resolved defects
 
+## D597: cursor recovery browser assertion expects the wrong translated button label
+
+Found 2026-10-31 in the first cursor browser aggregate: 27 cases pass and one
+fails. The repeated-future-cursor scenario reaches its intended visible error
+state, but the test looks for a button named `Retry`; the existing English catalog
+renders `Try again`. Preserve `.local/cursor-runtime-browser-first.log` and its
+private error context. Use the actual exact accessible label in the assertion and
+click. Keep the two-bootstrap limit, zero active subscriptions, no background
+budget reads and successful explicit recovery assertions. Verification is pending.
+
+Resolution, 2026-10-31: The browser assertion and click use the existing exact accessible label, Try again. All 28 browser cases pass, including the original two-bootstrap limit, zero old subscriptions and successful explicit recovery. No product copy or recovery bound changed.
+
+## D596: real database adapter fixture omits the new cursor operation
+
+Found 2026-10-31 in the first cursor root static aggregate after the web package
+passes. Strict indexing rejects the SQL fixture's exhaustive RPC map because
+`changes.read` has no entry. Preserve `.local/cursor-runtime-static-first.log`;
+coverage started but the aggregate failed and does not establish a coverage pass.
+Add the fixed cursor RPC and exercise the adapter against its actual SQL result
+and a subsequent empty window. Keep exhaustive typing and existing financial
+readback assertions. Verification is pending.
+
+Resolution, 2026-10-31: The exhaustive test transport maps changes.read to fn_changes_read and executes it through the real shared adapter after committed job changes. Its complete window and subsequent empty cursor pass with the existing independent financial readback. All 45 focused SQL cases and the seven-task root static/coverage aggregate pass.
+
+## D595: browser cursor fixtures bypass the declared platform package boundary
+
+Found 2026-10-31 in the first cursor web aggregate. All 249 platform integration
+cases already pass, but web type checking rejects direct imports from the core
+package, which is intentionally not a web dependency. Preserve
+`.local/cursor-runtime-web-first.log`; the seven-task web aggregate did not pass
+and the subsequent root static graph did not start. Import the existing preference
+utility and shared subscription-request schema through the platform facade.
+Do not add a dependency or weaken workspace direction rules. Verification is pending.
+
+Resolution, 2026-10-31: The fixture imports preferenceKey and subscriptionRequestSchema through the existing platform facade. The seven-task web aggregate passes, including strict types and all 21 component cases. All 28 browser cases also pass. No dependency or workspace rule changed.
+
 ## D594: unauthenticated cursor fixture tries to disable the protected local identity
 
 Found 2026-10-31 in the second retention SQL aggregate: 119 cases pass and one
