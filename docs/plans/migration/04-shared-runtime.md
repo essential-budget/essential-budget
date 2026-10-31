@@ -1,6 +1,6 @@
 # Phase 04: Mutations, realtime, bootstrap, and durable jobs
 
-Status: In progress for the website/PWA track, through the initial 04.2 browser consumer. Requires the
+Status: In progress for the website/PWA track, through the initial 04.3 browser consumer. Requires the
 implemented phase 02 database/identity boundary and phase 03.1 shared/hosted adapter.
 By developer direction on 2026-10-31, unfinished native phase 03 verification is
 deferred until the PWA works completely and does not block this browser track.
@@ -47,6 +47,13 @@ Complete retained feature consumers, realtime ordering and deferred native parit
 remain required; no whole-phase or mixed-platform acceptance pass is claimed.
 
 ### 04.3 Realtime and convergence
+
+The [browser realtime increment](evidence/04.3-browser-realtime.md) implements
+private scoped subscriptions, deferred transactional identifier publication and
+bounded authorized budget reconciliation. Local SDK, SQL and browser checks cover
+ordering, silent loss, revocation and cleanup. Actual hosted private-only admission
+and token expiry, durable outbox maintenance, complete feature consumers and native
+parity remain open. This checkpoint is a continuation point, not phase completion.
 
 Implement private budget and personal channels with database-triggered minimal payloads. Use safe text comparison for topics and no client broadcast privilege. Authorize user-owned events separately from budget events. Batch changed IDs by type and fetch through the same mapped read path as initial load.
 

@@ -1,5 +1,58 @@
 # Resolved defects
 
+## D565: the browser test imported a fixture across a private workspace boundary
+
+The initial 04.3 source gate rejected the new browser test fixture import from
+root scripts. Move the reusable fixture into the browser test workspace and let
+the root smoke orchestration consume it. Keep the existing import boundary rule.
+Preserve `.local/realtime-static-first.log` as failed evidence.
+
+Resolved 2026-10-31: The reusable WebSocket peer now belongs to the browser test workspace; root smoke orchestration imports it. The unchanged source/import rule passes in `.local/realtime-static-reviewed.log`.
+
+## D564: the synthetic Broadcast producer omitted managed transport metadata
+
+Found during upstream contract review on 2026-10-31. The managed send function
+adds a UUID `id` to JSON payloads and runs with invoker privileges, while the
+fixture omitted that metadata and used a restricted definer helper. Strict core
+envelopes would consequently reject every real change as unknown protocol.
+Normalize only validated transport metadata before core validation, and model the
+actual invoker/RLS boundary in the fixture. Both changes require regression checks.
+
+Resolved 2026-10-31: Only a valid optional managed delivery UUID is removed before strict core validation. The invoker fixture permits function invocation but restrictive RLS prevents client publication. Actual-SDK integration, 551 unit cases with full per-file coverage, and all 38 affected SQL cases pass. This correction does not substitute for managed-service verification.
+
+## D563: a fast socket could join before asynchronous credentials were validated
+
+Found in the actual SDK integration suite on 2026-10-31 after the endpoint fix.
+The SDK starts connection and credential loading concurrently. An immediate
+connection sent a private join without the user token, and a later credential
+rejection could race admission. The wrapper now awaits validated SDK
+authentication before subscribing. Valid-token admission and mismatched-token
+refusal remain required regressions. Preserve `.local/realtime-sdk-third.log`.
+
+Resolved 2026-10-31: Admission waits for authentication and preserves the original sanitized failure even though the SDK catches callback failures. Wrong credentials never join; heartbeat failure closes admitted sockets. The 183-case platform integration run passes, including channel rejoin and scope cancellation.
+
+## D562: the realtime endpoint used an HTTPS scheme rejected by its socket boundary
+
+Found by the actual SDK integration suite on 2026-10-31. The SDK preserves the
+endpoint scheme when constructing the WebSocket URL, while the transport
+correctly accepts only WSS. All five initial admission cases failed before
+joining. The endpoint now supplies WSS explicitly; regression verification is
+in progress. Preserve `.local/realtime-sdk-second.log` as failed evidence.
+
+Resolved 2026-10-31: The WSS endpoint is exercised through the actual SDK and production browser. All 183 platform integration cases pass in `.local/realtime-reviewed-integration.log`; browser smoke admission also passes.
+
+## D561: immediate Broadcast could omit changes added later in the transaction
+
+Found during 04.3 producer review on 2026-10-31. The initial publication trigger
+ran when a delivery row was inserted, but a budget delete can append a settings
+invalidation to the same personal revision afterward. Immediate publication could
+omit that final change. Publication now uses a deferred constraint trigger so it
+reads the complete revision at transaction completion. The new regression appends
+a second change after delivery insertion; verification is in progress. Rollback
+must still remove every notification and financial mutation together.
+
+Resolved 2026-10-31: The deferred constraint trigger passes the late-ordinal, actual commit, rollback and duplicate-replay cases in the 38-case affected SQL run (`.local/realtime-contract-database.log`).
+
 ## D560: the new budget read routine was missing from complete SQL inventories
 
 The first full 04.2 SQL run exercised 691 cases and failed twelve assertions in

@@ -57,10 +57,11 @@ requirements. Publishing source and deploying production remain developer-contro
 ## Current checkpoint
 
 Work on `feature/pwa-runtime` in `.local/pwa-worktree`, isolated from the preserved
-desktop drafts. Shared bootstrap, browser Auth and the first budget mutation
-consumer are verified. The [mutation evidence](evidence/04.2-browser-mutations.md)
-records the real browser/PostgreSQL smoke, durable unknown-write recovery and the
-full SQL run's inventory correction/replay. Continue 04.3 private subscriptions
-and bounded convergence, then the next dependencies above. Keep moving through
-verified commits and context compaction without stopping. Historical GCP login
-and desktop capacity requests do not block this track.
+desktop drafts. Shared bootstrap, browser Auth, budget mutations and initial private
+subscription/convergence consumers are verified locally. The
+[04.3 evidence](evidence/04.3-browser-realtime.md) records bounded lost-event recovery,
+cooperative revocation and actual browser/PostgreSQL cases. Continue actual isolated
+Supabase authorization/expiry proof and 04.4 durable execution, then the next
+dependencies above. Keep moving through verified commits and context compaction
+without stopping. Historical GCP login and desktop capacity requests do not block
+this track.

@@ -1680,3 +1680,26 @@ production service. The former failing placeholder is removed; local/full/web
 validation now executes real mutation round trips. Full retained grid and feature
 ports, native read protocol and actual managed realtime remain pending. See the
 [04.2 evidence](../plans/migration/evidence/04.2-browser-mutations.md).
+
+## Phase 04.3 browser subscriptions and convergence
+
+Core `reconciliation.ts` owns pure revision/gap/coalescing policy. Platform
+`realtime-policy.ts` owns subscription, destination, frame and managed metadata
+validation; both join the per-file 100% unit gate. `hosted-subscriptions.ts` and
+`collection-convergence.ts` own socket/auth/cancellation, bounded retries and read
+timers. Browser session composition owns their lifetime. The feature consumes a
+platform convergence snapshot and typed English/Spanish retry copy.
+
+The actual consumer adds pinned MIT `@supabase/realtime-js` 2.118.0 and its MIT
+`@supabase/phoenix` 0.4.5 dependency. The tested runtime meets the SDK's Node 22+
+requirement; browser production uses native WebSocket. Existing Auth owns credentials,
+so no second authentication or application-server implementation is introduced.
+The lockfile/license inventory contains 1,271 entries. The browser bundle still
+reports a large application chunk; splitting remains a later retained-screen concern.
+
+The [04.3 evidence](../plans/migration/evidence/04.3-browser-realtime.md) records 551
+unit cases, all 75 pure files at 100%, 183 integration cases, 21 component cases,
+25 existing browser cases, eight real-SQL browser cases and all 705 database cases.
+The synthetic transport
+is explicitly distinct from managed-service proof. Source classification covers
+new effect, pure, fixture, test and migration owners.

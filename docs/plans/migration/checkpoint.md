@@ -16,32 +16,35 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
-## Browser mutations verified; continue into realtime (2026-10-31)
+## Browser realtime verified locally; continue managed validation and jobs (2026-10-31)
 
-Continue automatically in the PWA checkout. Manual create/rename/delete, shared
-request and queue lifetimes, scoped confirmed budget state, authorized list reads
-and durable same-ID recovery of unconfirmed browser commands are implemented.
-The real mutation smoke replaces the failing placeholder and remains in the local,
-full and web validation paths. No GCP or desktop dependency is introduced.
+Continue automatically in the PWA checkout. Private scoped SDK subscriptions,
+deferred SQL identifiers, strict payload/credential boundaries and the first
+bounded collection reconciliation consumer are implemented. Unknown writes retain
+their recovery journal while fresh authorization can remove revoked rows. Session
+revocation clears financial state and connections. No GCP/native prerequisite is
+introduced.
 
-Verification: 541 unit cases with all 73 pure TypeScript files at per-file 100%
-across four metrics; 167 platform integration, 21 component, 25 existing browser
-and four real browser/PostgreSQL mutation cases pass. Builds, types, lint/styles,
-source/import/localization/license, unused, network, artifact hygiene and formatting
-pass. The full SQL run has 679 passing cases and twelve inventory failures; after
-the explicit new-routine inventory entries, all 33 affected-suite cases pass. Do
-not describe the original full aggregate as passing. Version is `0.0.70`.
-See [04.2 evidence](evidence/04.2-browser-mutations.md). D556–D560 are resolved;
-next unused defect ID is D561. Managed/private realtime and native proofs remain
-open, as do full retained budgeting screens and later PWA features.
+Verification: 551 unit cases, all 75 pure TypeScript files at per-file 100% across
+four metrics, 183 platform integration cases, 21 component cases, 25 existing
+browser cases and eight browser/PostgreSQL smoke cases pass. The affected SQL
+suites pass 38 cases; the complete SQL regression passes all 705 cases across 38
+files in 457.66 seconds, with independent disposable-container absence verified. Builds, types, lint/styles, source/import/localization,
+licenses, unused source, network and built-artifact hygiene pass. Frontend version
+is `0.0.72`. See [04.3 evidence](evidence/04.3-browser-realtime.md).
 
-Next: 04.3 private subscriptions and bounded missed-event reconciliation. Initial
-pure policy and tests are already present as the next uncommitted increment in
-`packages/core/src/reconciliation.ts` and its unit test; their separate run passes
-546 unit cases and all 74 pure files at 100%. They are not part of the 04.2 evidence
-above. Finish scoped subscriptions, transactional minimal Broadcast, full-refetch
-recovery, access invalidation and actual managed verification. Keep implementing
-through subsequent checkpoints; committing this increment is not a stopping point.
+D561–D565 are resolved, preserving original failed evidence. Next unused defect ID
+is D566. Managed/private-only admission and token expiry remain open, as do durable
+outbox maintenance, the full event matrix, retained budgeting screens and later PWA
+features. The active worktree has no hosted credential handoff; the original
+checkout's private Git metadata contains the authorized OS credential-store pointer.
+Do not copy it or its identifiers into tracked files. Default tests never read it.
+
+Next: commit the verified local increment and mirror only planning documents into
+the original checkout, then continue guarded free-plan Supabase validation and
+04.4. The authorized read-only preflight confirms a free plan and isolated project
+capacity; no hosted project has been changed. Preserve existing
+desktop drafts byte-for-byte. A commit or compaction is not a stopping point.
 
 ## Browser Auth increment verified; continue into mutations (2026-10-31)
 

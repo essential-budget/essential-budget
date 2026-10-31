@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [04.3 browser realtime increment](evidence/04.3-browser-realtime.md) adds local
+R3/R4/R7/R8 and G7 evidence for private identifier publication, authorized budget
+reconciliation, silent event loss and cooperative revocation. Eight real-SQL browser
+cases pass; measured forwarded delivery is 389 ms and silent recovery is 30,026 ms.
+Actual managed-service authorization/expiry and the complete retained event matrix
+remain required. No acceptance row becomes Passed from this increment.
+
 The [04.2 browser mutation increment](evidence/04.2-browser-mutations.md) now
 verifies real create/rename/delete round trips, two-writer conflict behavior and
 same-ID recovery after a lost committed response and reload. It adds no acceptance
