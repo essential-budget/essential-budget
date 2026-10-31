@@ -75,3 +75,15 @@ private-only admission, 130 ms identifier publication, revoked reads/new joins a
 uncooperative expiry, with independent cleanup. Durable outbox maintenance, full
 event-family consumers and native delivery remain pending. Best-effort `realtime.send` does not
 acknowledge delivery and cannot retire outbox rows.
+
+## Personal job identifiers (04.4)
+
+Migration `0043` publishes `job` identifiers on the requesting actor's personal
+scope when public job versions change. Enqueue, claim, progress and terminal state
+changes share transactional revisions/outbox rows. Heartbeats alone emit nothing.
+Payloads contain no claim, parameters, diagnostics or progress details; authorized
+`JobCapability.read` supplies the strict status after current resource checks.
+Cancellation receipts remain the source of write confirmation. Current tests verify
+local/hosted SQL schemas, strict core envelopes and the scoped adapter. Actual
+managed job dispatch and retained job UI consumers remain required in
+[capability evidence](../plans/migration/evidence/04.4-job-capability.md).

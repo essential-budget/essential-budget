@@ -1,5 +1,28 @@
 # Resolved defects
 
+## D575: the real-SQL adapter fixture omitted new operation mappings
+
+The first job-capability static run fails its exhaustive operation lookup after
+`job.read`, `job.mutate` and `search.mutate` enter the shared operation contract.
+Production hosted mapping and all 188 platform integration cases pass. Preserve
+`.local/job-capability-static-first.log`; its interrupted coverage task is not a
+complete coverage result. Extend the existing SQL transport's fixed map and
+exercise job enqueue/read/cancel/replay through that actual adapter. Keep the
+exhaustive type check and read-versus-mutation error classification.
+
+Resolved 2026-10-31: The fixed SQL transport covers all three new operations and uses the shared mutation classifier for failure mapping. The actual adapter now enqueues, reads, cancels and replays a job against committed PostgreSQL. All 105 focused SQL cases, script types/lint/source checks, 557 unit cases with full per-file coverage, and 188 platform integration cases pass. The interrupted first aggregate remains failed.
+
+## D574: job status used a presentation-only fallback outside the domain error contract
+
+The first user-job SQL run passes 70 cases and fails the two public-status mapping
+cases. The new mapper returned `unexpected` for private worker diagnostics, but
+that value belongs to presentation errors and is absent from the strict domain
+envelope. Preserve `.local/job-capability-database-first.log`. Map unsupported
+private codes to the established `capability_unavailable` boundary without exposing
+diagnostics or extending the public error allowlist; replay both actual SQL schemas.
+
+Resolved 2026-10-31: The SQL mapper now converts unknown private diagnostics to capability_unavailable and internal conflict to version_conflict, preserving the existing strict domain envelope. Both actual local/hosted status cases pass in the 105-case reviewed run; no raw diagnostic or new public error code is introduced.
+
 ## D573: the new worker routines were absent from the raw SQL type catalogs
 
 The fourth worker/catalog/privilege run passes all 40 worker cases and 22 other

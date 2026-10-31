@@ -16,6 +16,37 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## User job capability verified; continue progress-safe dispatch (2026-10-31)
+
+Worker implementation is committed as `89f66ae`; its document-only mirror is
+`0103f63`. All 671 original desktop implementation files and the staged diff were
+preserved. Continue in the PWA checkout without pausing at commits or compaction.
+
+The [user job capability](evidence/04.4-job-capability.md) implements current-authority
+status/cancellation, common receipt replay, authorized reindex enqueue and personal
+job identifiers. The shared adapter validates exact job/request correlation and
+scoped cleanup. New native operations fail before IPC; desktop execution stays deferred.
+
+Focused results: 105 SQL cases, 188 platform integration cases and 557 unit cases
+pass. All 76 pure files meet per-file 100% across four metrics; builds, types,
+lint/source/import/localization/license/privacy and unused-source checks pass.
+D574/D575 are resolved with original failures retained. D576 records the required
+progress-safe continuation boundary before bounded hosted dispatch; next permanent
+ID is D577.
+Frontend remains `0.0.72`. Complete SQL passes 782 cases across 40 files in 485.85
+seconds; all eight browser/PostgreSQL smoke cases pass. Independent container
+inventory is empty. All 23 changed implementation files retain their tested digests
+in `.local/job-capability-tested-implementation.json`. Final logs use the
+`.local/job-capability-` prefix.
+
+Next: commit and mirror only documents, then implement the progress-safe yield in
+`.local/job-continuation-next.md` immediately. D576 must be resolved before bounded
+hosted dispatch. Then compose the authenticated runner, cron and durable outbox
+maintenance. No GCP,
+production deployment, paid resource or further permission is needed. Existing
+`.local/job-status-draft.sql` is superseded by migration `0043`; never execute it as
+a migration. Full retained feature/PWA acceptance remains open.
+
 ## Initial durable worker verified locally; continue status and dispatch (2026-10-31)
 
 Continue in the PWA checkout. Managed realtime proof is committed as `fab5d7d`;
