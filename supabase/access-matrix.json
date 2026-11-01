@@ -1724,6 +1724,26 @@
       "name": "public.fn_backup_discard",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_job_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_job_progress",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_registered_job_preflight",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_job",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
     }
   ]
 }

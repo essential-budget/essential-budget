@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## Internal backup job boundary verified; continue scheduler composition (2026-11-01)
+
+Terminal discard is committed as `a53200e`, with documentation-only mirror `6468569`;
+all 671 original non-document files and staged drafts remain preserved. The
+[job execution increment](evidence/05.4-backup-job-execution.md) adds service-only
+next/fail with durable phase selection, authoritative progress, atomic publication
+and job settlement, meaningful errors and original-deadline rollback.
+
+All 699 units, 379 integrations, 21 components, 184 focused SQL and eighteen browser
+smoke cases pass. All 114 pure files retain four-metric 100%: 2,414 statements,
+1,835 branches, 573 functions and 2,206 lines. The corrected SQL run spans eight
+suites in 99.20 seconds (99.451-second graph). The final artifact graph passes six
+tasks, three cached, in 4.463 seconds: 1,069 inputs, 35 artifacts and 1,271 licenses.
+Source classification covers 782 files; tables/columns remain 88/926. Hosted raw
+types add 25 lines and local types remain unchanged. UI remains 0.0.74.
+D693–D696 are resolved with original findings retained. D697 records a corrected privacy-preflight false positive. Next unused defect: D698.
+No hosted resource/controller is active. This increment claims focused relevant SQL,
+not a new full-repository run or actual Edge execution.
+
+Next: commit the fourteen-file implementation binding and mirror documents only.
+Continue progress-safe scheduler claim/yield/cancel registration and production
+composition using the private design and drafts. Public creation stays closed until
+runtime execution, automatic housekeeping and actual isolated Edge proof are complete.
+Then continue streamed exports, dependency codecs and atomic restore. Keep implementing
+across commits and compaction; website/PWA first, desktop/GCP deferred.
+
 ## Terminal discard verified; continue backup jobs (2026-11-01)
 
 Retirement is committed as `82bba7f`, with documentation-only mirror `159d870`;

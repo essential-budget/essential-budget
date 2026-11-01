@@ -325,6 +325,19 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_job_allowed: {
+        Args: {
+          actor: string | null;
+          target_budget: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_backup_job_progress: {
+        Args: {
+          target_job: string | null;
+        };
+        Returns: string | null;
+      };
       fn_backup_publication_authorize: {
         Args: {
           target_job: string | null;
@@ -753,6 +766,12 @@ export type Database = {
           target: string | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_registered_job_preflight: {
+        Args: {
+          target_job: string | null;
+        };
+        Returns: string | null;
       };
       fn_require_mutation_actor: {
         Args: Record<string, never>;
@@ -1848,6 +1867,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_backup_download_expire: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_job: {
         Args: {
           request: DatabaseJson | null;
         };

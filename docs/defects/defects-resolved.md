@@ -1,5 +1,56 @@
 # Resolved defects
 
+## D697: ad hoc privacy preflight mistakes a relative home component path for a machine path
+
+Found 2026-11-01 in the final internal job review. An overbroad path substring
+matcher rejects an unchanged repository-relative HomeCard source-inventory key.
+Independent comparison confirms the exact line exists in the prior commit and is
+relative. No machine-local path was added. Resolved by recognizing absolute path
+boundaries while retaining full-document privacy checks and added-content checks.
+The corrected privacy and link preflight passes.
+
+## D696: backup-job overflow fixture updates a nonexistent progress record
+
+Found 2026-11-01 in the first focused job execution SQL run: 182 cases pass and
+one fails across eight suites in 99.15 seconds (99.407-second graph). Reading
+upload context does not create a progress record, so the fixture updates no row
+and never reaches the intended overflow guard. Insert the exact synthetic progress
+record before asserting the overflow SQLSTATE; preserve the regression guard and
+all original assertions. Preserve `.local/backup-job-sql-first.log`. Corrected
+verification remains pending.
+
+Resolved: The fixture inserts the exact synthetic progress record. Both the overflow SQLSTATE and unchanged-claim regression assertions pass in the corrected seventeen-case suite and all 184 focused SQL cases.
+
+## D695: backup-job transport fixture retains an unused request argument
+
+Found 2026-11-01 in the first job execution package graph. Platform lint refuses
+an unused request argument in the new transport fixture; five tasks pass before
+the graph fails in 7.806 seconds, interrupting integration execution. Use the
+argument to assert the expected POST method without changing lint rules. Preserve
+`.local/backup-job-packages-first.log`; no complete integration pass is claimed.
+
+Resolved: The request argument now asserts POST. All twelve package tasks, including lint, 379 integrations and 21 components, pass.
+
+## D694: backup-job policy fixture assumes JSON property order
+
+Found 2026-11-01 in the first job execution static graph: 698 unit cases pass
+and one fails; six of seven tasks pass in 11.73 seconds. The policy correctly
+serializes its strict parsed request, but the new fixture compares source property
+order as a string. Compare the complete parsed request object while preserving
+all destination, method, header and reply-bound assertions. Preserve
+`.local/backup-job-static-first.log`; corrected verification is pending.
+
+Resolved: The fixture compares the entire parsed JSON request while retaining all transport assertions. All 699 units and the seven-task static graph pass.
+
+## D693: backup-job regression fixture returns a raw boolean to its JSON reader
+
+Found 2026-11-01 during pre-run review of the new job execution fixture. Its
+progress-regression assertion returns a raw SQL boolean to a JSON-only reader.
+Convert the predicate with `to_jsonb` and preserve its exact true assertion.
+No failing run is claimed; verification remains pending.
+
+Resolved: The predicate is converted with to_jsonb. The exact true assertion passes in the corrected seventeen-case suite and all 184 focused SQL cases.
+
 ## D692: discard routine entries are missing from the hosted resource inventory
 
 Found 2026-11-01 in the first actual managed discard run. The access matrix and

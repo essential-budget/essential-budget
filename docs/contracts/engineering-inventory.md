@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 774 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 782 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Durable internal backup job execution in 05.4
+
+SQL selects phases from committed receipts and settles publication in one transaction.
+Strict service contracts preserve fencing, original deadlines and meaningful errors.
+All 699 unit cases and 114 pure files pass four-metric 100%; all 184 relevant SQL,
+379 integration, 21 component and 18 browser/database smoke cases pass. The database
+remains at 88 tables/926 columns. The final artifact audit covers 1,069 inputs and
+35 artifacts. Public scheduler registration and actual Edge composition remain
+pending. See [execution evidence](../plans/migration/evidence/05.4-backup-job-execution.md).
 
 ## Terminal unsuccessful-generation cleanup in 05.4
 

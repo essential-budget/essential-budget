@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [05.4 internal backup job increment](evidence/05.4-backup-job-execution.md)
+adds SQL-selected durable phases, verified-byte progress and atomic publication/job
+settlement, with original-deadline rollback. All 699 units, 379 integrations,
+21 components, 184 focused SQL and 18 browser/database smoke cases pass; 114 pure
+files retain four-metric 100%. Final artifacts pass. Public creation, scheduler
+registration, automatic housekeeping, actual Edge execution and complete browser
+recovery remain unfinished. Continue those dependencies without desktop or GCP.
+
 The [05.4 unsuccessful-generation cleanup increment](evidence/05.4-terminal-discard.md)
 adds bounded discard for failed or cancelled unpublished work. Current/prior recovery
 sets, live images and active holds remain protected; opaque cleanup identities survive

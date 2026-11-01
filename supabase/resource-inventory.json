@@ -1130,6 +1130,26 @@
       "name": "public.fn_backup_discard",
       "test": "scripts/tests/backup-discard.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_backup_job_allowed",
+      "test": "scripts/tests/backup-job.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_job_progress",
+      "test": "scripts/tests/backup-job.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_registered_job_preflight",
+      "test": "scripts/tests/backup-job.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_job",
+      "test": "scripts/tests/backup-job.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

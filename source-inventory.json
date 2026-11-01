@@ -3094,5 +3094,37 @@
   "supabase/migrations/0063_backup_discard.sql": {
     "kind": "effect",
     "reason": "Transactional bounded discard of failed or cancelled snapshots with shared guarded unlink phases"
+  },
+  "packages/core/src/backup-job.ts": {
+    "kind": "pure",
+    "reason": "Strict portable backup job request, progress and identity policy"
+  },
+  "packages/core/tests/backup-job.unit.test.ts": {
+    "kind": "test",
+    "reason": "Backup job boundary regression coverage"
+  },
+  "packages/platform/src/server/backup-job-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict portable backup job request, progress and identity policy"
+  },
+  "packages/platform/src/server/hosted-backup-job.ts": {
+    "kind": "effect",
+    "reason": "Fenced backup scheduler transactions or fixed service transport"
+  },
+  "packages/platform/tests/backup-job-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Backup job boundary regression coverage"
+  },
+  "packages/platform/tests/backup-job.integration.test.ts": {
+    "kind": "test",
+    "reason": "Backup job boundary regression coverage"
+  },
+  "scripts/tests/backup-job.database.test.ts": {
+    "kind": "test",
+    "reason": "Backup job boundary regression coverage"
+  },
+  "supabase/migrations/0064_backup_job_execution.sql": {
+    "kind": "effect",
+    "reason": "Fenced backup scheduler transactions or fixed service transport"
   }
 }
