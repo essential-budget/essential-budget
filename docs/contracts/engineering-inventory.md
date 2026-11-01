@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 693 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 697 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Durable upload receipts in 05.4
+
+The pure descriptor contract binds exact preparation to an opaque object ID,
+source range, byte sizes and digests. All 93 pure files meet four-metric 100% in
+631 unit cases. Private SQL independently reconstructs source bytes, serializes
+reservations, fences verification and preserves abandoned receipts. Both privilege
+inventories and the portable inventory cover the two operational tables: 80 total
+tables and 883 columns. All 1,079 SQL cases across 50 suites pass, including actual encrypted
+preparation, replay, late expiry, oversized records and competing reservations.
+See [upload evidence](../plans/migration/evidence/05.4-upload-receipts.md).
 
 ## Bounded encrypted preparation in 05.4
 

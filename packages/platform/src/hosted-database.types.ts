@@ -31,6 +31,23 @@ export type Database = {
         image_count: string;
         captured_at: string;
       };
+      backup_upload_parts: {
+        id: string;
+        generation_id: string;
+        position: string;
+        descriptor: DatabaseJson;
+        state: string;
+        created_at: string;
+        verified_at: string | null;
+      };
+      backup_upload_progress: {
+        generation_id: string;
+        cursor_row: string | null;
+        cursor_byte: string | null;
+        part_count: string;
+        completed_rows: string;
+        completed_bytes: string;
+      };
       budget_guards: {
         budget_id: string;
         lock_revision: string;
@@ -173,6 +190,57 @@ export type Database = {
       fn_backup_snapshot_schema_valid: {
         Args: Record<string, never>;
         Returns: boolean | null;
+      };
+      fn_backup_upload_abandon: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+          part_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_upload_authorize: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_upload_context: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_upload_descriptor_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_backup_upload_reserve: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_upload_verify: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+          part_id: string | null;
+          actual_bytes: string | null;
+          actual_sha256: string | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_budget_command_input: {
         Args: {

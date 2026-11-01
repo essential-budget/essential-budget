@@ -313,6 +313,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0052_hosted_backup_snapshot_reads.sql",
       "sha256": "d11533ec43e46036d2da2cc7c385c406fab49782a33568f5468e9ffc59efd966"
+    },
+    {
+      "id": "0053_hosted_backup_uploads",
+      "scope": "hosted",
+      "file": "supabase/migrations/0053_hosted_backup_uploads.sql",
+      "sha256": "4d4325d97406f1f0bc941f343dbdb02be1d009a89a4c7ac66c653c7e11312b80"
     }
   ]
 }

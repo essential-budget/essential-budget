@@ -37,6 +37,35 @@
     },
     {
       "schema": "eb_private",
+      "table": "backup_upload_parts",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "id": "uuid",
+        "generation_id": "uuid",
+        "position": "int8",
+        "descriptor": "jsonb",
+        "state": "text",
+        "created_at": "timestamptz",
+        "verified_at": "timestamptz?"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "backup_upload_progress",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "generation_id": "uuid",
+        "cursor_row": "int8?",
+        "cursor_byte": "int8?",
+        "part_count": "int8",
+        "completed_rows": "int8",
+        "completed_bytes": "int8"
+      }
+    },
+    {
+      "schema": "eb_private",
       "table": "budget_guards",
       "scope": "budget",
       "columns": {

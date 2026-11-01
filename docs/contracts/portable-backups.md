@@ -75,6 +75,28 @@ are distinct from portable catalogs, whose image descriptors require actual
 ciphertext sizes and digests produced during download encryption. Keep immutable
 live-image pins instead of duplicating encrypted images in hosted generations.
 
+## Durable hosted upload receipts
+
+Private context reads return the captured key, source metadata, fixed per-kind
+counts, committed offsets, durable cursor and at most one pending reservation.
+They recheck current authority and lease expiry; no public worker route is enabled.
+
+A reservation binds one opaque immutable ID to exact source start/end, entity
+position, completed rows and plaintext/ciphertext sizes and digests. SQL rereads
+at most eight bounded fragments and verifies the actual captured plaintext before
+recording it. Replaying the same descriptor returns its durable state. Changing
+ciphertext under the same ID is refused; an existing pending reservation must be
+reconciled before another one is accepted.
+
+Only exact trusted storage-verification metadata advances the source cursor and
+counts, once. The Storage transport that obtains and validates those actual bytes
+is still pending. Verification is not a claim of complete recoverability. Abandoning
+an uncertain object retains its receipt for cleanup, permits a new opaque ID and
+prevents a late old receipt from advancing progress. Late expiry rolls back fresh
+writes; replay also checks expiry before returning metadata. Current publication
+and previous good generations remain untouched. See
+[upload evidence](../plans/migration/evidence/05.4-upload-receipts.md).
+
 ## Container and encrypted inventory
 
 A version-one set has binary `key.age`, encrypted `manifest.age` and opaque

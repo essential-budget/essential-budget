@@ -594,6 +594,20 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_upload_progress",
+      "resourcePolicy": "fenced-budget-owner-upload",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_upload_parts",
+      "resourcePolicy": "fenced-budget-owner-upload",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1490,6 +1504,36 @@
     },
     {
       "name": "eb_private.fn_backup_snapshot_read",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_authorize",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_descriptor_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_context",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_reserve",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_verify",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_abandon",
       "presentIn": ["hosted"],
       "execute": []
     }

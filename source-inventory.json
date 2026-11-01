@@ -2770,5 +2770,21 @@
   "packages/platform/tests/backup-part-preparation.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction effect boundary controls with actual digest validation and encryption"
+  },
+  "packages/core/src/backup-upload.ts": {
+    "kind": "pure",
+    "reason": "Immutable upload descriptor validation and binding to bounded encrypted preparation"
+  },
+  "packages/core/tests/backup-upload.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction upload descriptor boundary and exact-source binding controls"
+  },
+  "scripts/tests/backup-upload.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable actual SQL upload reservation, verification, replay, authorization and expiry controls"
+  },
+  "supabase/migrations/0053_hosted_backup_uploads.sql": {
+    "kind": "effect",
+    "reason": "Hosted transactional upload reservations, current authority checks and durable verification receipts"
   }
 }

@@ -75,6 +75,10 @@
     "./backup-part": {
       "types": "./dist/backup-part.d.ts",
       "default": "./dist/backup-part.js"
+    },
+    "./backup-upload": {
+      "types": "./dist/backup-upload.d.ts",
+      "default": "./dist/backup-upload.js"
     }
   },
   "scripts": {

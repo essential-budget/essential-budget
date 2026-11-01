@@ -207,6 +207,13 @@
       "scopeRule": "fenced-budget-owner",
       "test": "scripts/tests/backup-snapshot.database.test.ts",
       "tables": ["backup_snapshots", "backup_snapshot_rows"]
+    },
+    {
+      "family": "backup-upload-staging",
+      "schema": "eb_private",
+      "scopeRule": "fenced-budget-owner",
+      "test": "scripts/tests/backup-upload.database.test.ts",
+      "tables": ["backup_upload_progress", "backup_upload_parts"]
     }
   ],
   "functions": [
@@ -918,6 +925,36 @@
     {
       "name": "eb_private.fn_backup_snapshot_read",
       "test": "scripts/tests/backup-snapshot-read.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_authorize",
+      "test": "scripts/tests/backup-upload.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_descriptor_valid",
+      "test": "scripts/tests/backup-upload.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_context",
+      "test": "scripts/tests/backup-upload.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_reserve",
+      "test": "scripts/tests/backup-upload.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_verify",
+      "test": "scripts/tests/backup-upload.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_abandon",
+      "test": "scripts/tests/backup-upload.database.test.ts",
       "hostedExecute": []
     }
   ]
