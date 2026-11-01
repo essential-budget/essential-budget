@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [05.4 automatic housekeeping increment](evidence/05.4-backup-housekeeping.md)
+adds bounded scheduled staging purge, retirement, terminal discard and independently
+verified ciphertext deletion. All 706 units, 401 integrations, 21 components,
+153 relevant SQL cases across eleven suites and 18 browser/database smoke cases pass;
+114 pure files retain four-metric 100%. Actual free Supabase cron preserves an active
+download, retires the oldest generation, deletes eight ciphertext objects and a late
+arrival, then independently recovers all sixteen objects in the retained pair.
+Temporary-project absence is independently verified. Public creation/discovery and
+complete browser export/restore remain unfinished; continue without desktop or GCP.
+No whole acceptance row advances.
+
 The [05.4 backup scheduler increment](evidence/05.4-backup-scheduler.md) registers
 bounded backup execution with durable progress, earned continuation and atomic success
 reconciliation. All 701 units, 389 integrations, 21 components, 215 focused SQL and

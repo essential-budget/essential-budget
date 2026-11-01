@@ -4,7 +4,8 @@ Status: versioned manifest, catalog, progress and archive-entry contracts are
 implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification, atomic internal publication, bounded staging cleanup and abandoned-object deletion are verified.
 Current-owner download holds, bounded expiry and guarded retirement are verified
 locally and against isolated managed RPC/Storage.
-Untrusted row codecs, archive IO, automatic housekeeping and complete restore
+Automatic bounded scheduler housekeeping is verified against actual cron and Storage.
+Untrusted row codecs, archive IO and complete restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
@@ -21,9 +22,21 @@ one data/catalog/image unit per invocation. Verified progress earns continuation
 the initial failure allowance; five real stalls still exhaust it. Claim, yield and
 cancel reconcile durable publication. Status remains actor-private and current-owner
 scoped. Actual isolated Edge execution and independent ciphertext recovery pass.
-Public creation remains closed until automatic housekeeping and recovery interfaces
-are complete. See [scheduler evidence](../plans/migration/evidence/05.4-backup-scheduler.md) and
+Public creation/discovery and complete recovery interfaces remain unfinished. See [scheduler evidence](../plans/migration/evidence/05.4-backup-scheduler.md) and
 [job execution evidence](../plans/migration/evidence/05.4-backup-job-execution.md).
+
+## Automatic hosted housekeeping
+
+The existing protected scheduler expires bounded holds and selects one eligible purge,
+retirement and terminal discard before one independently verified ciphertext-cleanup
+unit. Eligibility filtering prevents held older work from starving later eligible work.
+The existing current/prior, download, root and live-image protections remain. Metadata
+sweeps are atomic; partial confirmed progress survives Storage interruption. Unknown
+acknowledgments are not replayed or described as rollback. Cleanup failure retains its
+own durable retry and does not fail a healthy job. The private version-three summary
+reports counts and disposition without internal identifiers. Actual cron deletion,
+late-upload removal and independent retained recovery pass. See
+[housekeeping evidence](../plans/migration/evidence/05.4-backup-housekeeping.md).
 
 ## Encrypted work units
 
