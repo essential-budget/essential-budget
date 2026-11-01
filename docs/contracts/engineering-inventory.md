@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 827 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 832 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Transactional browser archive staging in 05.5
+
+The native IndexedDB adapter stores only strict technical job ownership and opaque
+entry names. Unique reservations and ownership checks share one transaction; success
+waits for commit. Cleanup deletes at most 256 matching names per transaction and
+metadata pages contain at most 64 jobs. Actual Chromium/WebKit controls cover abort
+after request success, concurrent uniqueness, lost commit delivery, cancellation,
+version changes, blocked upgrades and foreign-job preservation. All 746 units, 500
+integrations, 21 components, 32 browser storage/index cases and eighteen browser/
+database smoke cases pass; 120 pure files retain per-file four-metric 100%. No SQL,
+dependency or UI change is introduced. See
+[index evidence](../plans/migration/evidence/05.5-browser-archive-index.md).
 
 ## Browser archive storage in 05.5
 

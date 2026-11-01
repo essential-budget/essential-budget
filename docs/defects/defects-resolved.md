@@ -10444,3 +10444,36 @@ close controls pass. Both wrong-passphrase smoke assertions require the complete
 new localized message, preserving secret clearing and subsequent successful retry.
 Original failed/interrupted graphs remain recorded; no deadline, threshold or
 production safety check is weakened. Final runtime inputs retain frozen hashes.
+
+## D741 — Draft browser index exposes caller-validation exceptions directly
+
+Review of the unshipped index finds direct schema parse exceptions in its public
+methods. Invalid identifiers, technical job metadata and entry names must return
+sanitized invalid_input errors. The input boundary now maps those failures before
+opening a transaction; a missing previously owned job produces cancelled. Actual
+IndexedDB controls and the complete pure gate remain pending.
+
+## D742 — Index policy extraction leaves an unused import and incomplete fixture control
+
+The first index root graph stops in the platform build after 3.82 seconds because
+DomainError remains imported after error classification moved into measured core
+policy. Review also finds that the new lost-completion fixture fields were omitted
+from its initial control object. Remove the unused import and initialize both
+controls explicitly. No browser or unit pass is claimed from the interrupted graph;
+complete verification remains pending.
+
+## D743 — Browser index ports unnecessarily export their internal cursor type
+
+The second index root graph fails the unused-export gate after 4.99 seconds.
+ArchiveIndexCursor is used by the port signatures but has no direct public consumer.
+Keep it internal instead of weakening the unused-export check. The interrupted
+browser run passes only three cases; its fourth case is interrupted and 28 cases
+do not run. No complete browser or coverage pass is claimed from that graph.
+
+Resolution for D741–D743: all 746 units, 500 integrations, 21 components, 32 actual
+Chromium/WebKit storage/index cases and eighteen browser/database smoke cases pass.
+All 120 pure files retain per-file 100% across all four metrics. Native controls
+verify sanitized invalid inputs, stale ownership, transaction commit/abort, bounded
+cleanup and failure recovery. Internal-only cursor types remain private; no lint,
+coverage, transaction deadline or failure assertion is relaxed. Original interrupted
+graphs remain recorded and are not counted as successful browser or unit runs.

@@ -250,6 +250,15 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [transactional browser index](evidence/05.5-browser-archive-index.md) adds
+committed technical job ownership, atomic name uniqueness and bounded cleanup.
+All 746 units, 500 integrations, 21 components, 32 actual Chromium/WebKit storage/index
+cases and eighteen browser/database smoke cases pass; 120 pure files retain
+per-file four-metric 100%. Actual abort-after-request-success and lost-commit-delivery
+controls distinguish committed state from provisional requests. Owned OPFS job
+composition, complete encrypted archives and atomic restore remain pending. Continue
+implementation without a checkpoint pause or GCP dependency.
+
 The [browser storage foundation](evidence/05.5-browser-archive-storage.md) adds
 bounded checked native writes and an exclusive read lease, fixing an actual Chromium
 File mutation finding. All 741 units, 500 integrations, 21 components, fourteen real
