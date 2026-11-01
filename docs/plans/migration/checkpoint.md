@@ -16,6 +16,46 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Owner enrollment verified; continue setup UI (2026-10-31)
+
+The preceding key/Worker increment is committed as `df2dd50`, with document-only
+mirror `e4e2368`. All 671 original non-document files and staged desktop changes
+remain preserved. Continue in the PWA checkout through this checkpoint and commit.
+
+The [05.1 owner-enrollment increment](evidence/05.1-recovery-enrollment.md)
+adds transactional owner-only key storage, current-authority replay, immutable
+first enrollment and scoped platform reads/writes. All 1,012 SQL, 591 unit,
+266 integration, 21 component, 31 browser and nine real browser/SQL smoke cases
+pass. All 86 pure files meet four-metric 100%. Localized setup UI is next;
+complete backups/restore and phase 05 remain pending. No whole acceptance row
+advances. Continue website/PWA implementation without desktop or GCP work.
+
+Migration 0050 and the shared platform capability reject nonowners, raw access,
+replacement and stale authority. Receipts expose public metadata only; personal
+identifier events target current owners. Canonical encoding/digest checks do not
+claim cryptographic authentication. Complete backups and restore remain pending.
+Frontend stays `0.0.73` until the setup UI ships. No new dependency is added.
+
+Actual final results: full SQL 1,012 cases/46 suites in 556.01 seconds; focused SQL
+139 cases; seven static tasks in 13.264 seconds with 591 units and 86 pure files
+at four-metric 100%; eleven package tasks in 11.797 seconds with 266 integration
+and 21 component cases; 31 browser cases in 23.7 seconds; nine browser/SQL smoke
+cases in 50.2 seconds. Six source/artifact tasks pass in 4.37 seconds, including
+928 source inputs and 34 artifacts. Formatting passes and independent Docker
+inventory is empty. All nineteen implementation hashes match the tested binding.
+No hosted resources or credentials are used. D617/D618 retain failed initial
+checks and corrected full static results; next unused ID is D619.
+
+Record the verified local commit with a document-only mirror, then implement the
+actual owner setup screen using the retained StandardModalLayout and complete
+English/Spanish catalogs. Compose one session-scoped Worker capability. Existing
+keys lead to verification; uncertain saves retain an exact encrypted-only retry.
+Clear transient inputs on submission, settlement, scope changes and disposal.
+Provide independent retrieval confirmation and an intentional recovery sheet.
+Do not claim key setup creates a complete backup. Proceed through hosted
+generations/download/restore afterward. The private setup drafts are untested
+continuation aids, not verified implementation. Current checked-in source wins.
+
 ## Browser recovery keys verified; continue owner enrollment (2026-10-31)
 
 The managed worker is committed as `b8f0cbe`, with document-only mirror `88953a1`.

@@ -1,6 +1,23 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 659 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 664 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Hosted recovery enrollment in 05.1
+
+`packages/core/src/recovery-enrollment.ts` adds strict inferred read, absent-key
+creation and public receipt contracts with exact response correlation. It joins
+all 86 pure files at per-file four-metric 100% in 591 unit cases. Platform owns
+scoped effect orchestration and fixed hosted RPC routing. The new hosted SQL
+migration remains an effect with real database security, replay, atomicity and
+concurrency tests; no SQL coverage percentage is claimed. Complete source
+classification covers 664 handwritten files.
+
+No dependency is added. Hosted raw types and complete access/resource inventories
+include the private key table and four routines. Local raw types remain unchanged.
+The identifier-only protocol adds owner-personal recovery hints and matching
+cursor/Broadcast handling. See [enrollment evidence](../plans/migration/evidence/05.1-recovery-enrollment.md)
+and the [recovery contract](recovery-keys.md). UI, complete archive generations and
+restore remain pending consumers.
 
 ## Portable recovery keys in 05.1
 
