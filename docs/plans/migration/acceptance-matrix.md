@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [05.4 upload-receipt increment](evidence/05.4-upload-receipts.md) adds private
+captured-context reads, immutable reservations, exact source verification,
+idempotent progress and abandonment without replacing the current generation.
+All 1,079 SQL cases, 631 units, 294 integration and 18 browser/database smoke
+cases pass; 93 pure files meet four-metric 100%. Real Storage transport, catalogs,
+publication and complete restore remain pending. Continue through these dependencies.
+
 The [05.4 part-preparation increment](evidence/05.4-part-preparation.md) joins
 validated same-entity reads into one bounded encrypted part, preserves lookahead
 cursors and cancels without exposing partial output. All 628 units, 294 integration

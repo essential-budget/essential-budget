@@ -16,6 +16,50 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Durable receipts verified; continue Storage integration (2026-10-31)
+
+The preparation increment is committed as `6d131a2`, with document-only mirror
+`2edb240`. All 671 original non-document files and staged desktop drafts remain
+preserved. Continue after verification, local commit and any context boundary.
+
+The [05.4 upload-receipt increment](evidence/05.4-upload-receipts.md) adds private
+captured-context reads, immutable reservations, exact source verification,
+idempotent progress and abandonment without replacing the current generation.
+All 1,079 SQL cases, 631 units, 294 integration and 18 browser/database smoke
+cases pass; 93 pure files meet four-metric 100%. Real Storage transport, catalogs,
+publication and complete restore remain pending. Continue through these dependencies.
+
+Migration 0053 adds private upload progress and immutable reservation records,
+with shared current authority, captured context, source verification, idempotent
+commit and abandonment routines. All application/service roles remain denied.
+No public backup job or Storage transport is registered. Raw hosted types and
+both privilege inventories are updated; 80 tables and 883 columns are classified.
+Actual preparation and receipt verification reach terminal progress for 502
+records in three encrypted parts. Additional SQL controls retain all 2,050 records
+across the eight-read bound and split a legal 5 MiB record into a zero-completion
+4 MiB receipt and continuation. Current publication is unchanged.
+
+All 91 final focused SQL cases pass in 63.57 seconds. Final package/static graphs
+and all 18 browser/database smoke cases pass. D641–D646 preserve the refinement,
+classification, fixture and replay-expiry findings and their verified corrections.
+The complete database regression passes all 1,079 cases across 50 suites in
+607.94 seconds. All six source/artifact tasks pass and all twelve frozen
+implementation hashes remain unchanged. Independent disposable cleanup is empty.
+Final full formatting passes. Frontend
+remains 0.0.74. No managed credentials, GCP or desktop runtime are used.
+
+Next: commit and mirror the verified documents, then implement owned bounded
+Storage uploads/download verification, using the existing hardened transport
+primitives. Reconcile a pending immutable receipt before preparing another part.
+Use the modern secret key only in the API-key header, exact own-project URLs,
+redirect refusal and bounded deadlines. Recognize exact missing-object evidence;
+never treat arbitrary HTTP failures as absence or upload status as verification.
+Keep abandoned objects addressable for late-write cleanup. Complete private worker
+composition, hosted catalogs, atomic publication preserving the previous generation,
+image/download pins, streamed portable archives and atomic restore. The hosted and
+portable image catalogs remain distinct. D577 already tracks the unrelated image
+transport header candidate. Next unused defect: D647.
+
 ## Encrypted preparation verified; continue durable reservations (2026-10-31)
 
 The reader increment is committed as `7ad8a2b`, with document-only mirror

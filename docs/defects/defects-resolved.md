@@ -1,5 +1,68 @@
 # Resolved defects
 
+## D646: eight-batch upload fixture computes fractional ciphertext size from a numeric aggregate
+
+Found 2026-10-31 in the reviewed six-suite SQL run: 90 cases pass and the new
+eight-batch case fails. PostgreSQL `sum(bigint)` returns numeric, so the fixture
+uses numeric division in its integer chunk-size formula and constructs an invalid
+receipt. Cast the bounded aggregate to bigint before the calculation; retain the
+strict production descriptor validation and all 2,050 source records.
+
+Resolution: The bounded aggregate is cast to bigint before integer sizing. All 2,050 records remain in the fixture; one reservation verifies eight full reader batches and leaves the remaining records resumable. All 91 focused SQL cases pass. See
+[upload evidence](../plans/migration/evidence/05.4-upload-receipts.md).
+
+## D645: upload replay returns metadata without a final lease-expiry check
+
+Found 2026-10-31 during upload review. Fresh writes and context reads recheck
+expiry after work, but reservation and completed-receipt replay return after
+metadata lookup without the same check. Add expiry checks before those early
+returns and test delayed authorization handoff against replay and missing-part
+paths. Preserve the distinction between idempotent replay and fresh mutation.
+
+Resolution: Final expiry checks precede receipt, pending and missing-part replies. Delayed authorization handoff controls exercise all six replay/missing paths and return only lease-lost; late write rollback controls also pass. See
+[upload evidence](../plans/migration/evidence/05.4-upload-receipts.md).
+
+## D644: portable catalog regression retains the pre-upload table count
+
+Found 2026-10-31 in the first four-suite upload SQL run: the post-cleanup catalog
+assertion expects 78 tables after two reviewed operational tables are added. The
+exact schema comparison passes. Update the expected count to 80 while retaining
+the unclassified-table refusal; preserve the failed run.
+
+Resolution: The expected table count is 80. Exact table/column comparison and added-table refusal remain enforced; all final catalog cases pass. See
+[upload evidence](../plans/migration/evidence/05.4-upload-receipts.md).
+
+## D643: expired upload test lease violates the heartbeat ordering invariant
+
+Found 2026-10-31 in the first upload SQL run. The expired-lease fixture changes
+only expiry, placing it before the fresh heartbeat and triggering the existing
+lease constraint before authorization executes. Add an exact constraint control
+and move both timestamps into the past, retaining expiry after heartbeat. The
+first focused run records 36 passes and two failures, including D644.
+
+Resolution: An exact `ck_jobs_lease` control reproduces the invalid ordering. The corrected fixture moves heartbeat and expiry into the past in valid order; all authority/expiry checks pass in the final 91-case run. See
+[upload evidence](../plans/migration/evidence/05.4-upload-receipts.md).
+
+## D642: first upload static graph omits the new migration from source classification
+
+Found 2026-10-31: `check:source` correctly refuses migration 0053 because its
+source-inventory entry is missing. No task in that graph completes. Classify the
+transactional migration and rerun the complete graph; retain the failed attempt.
+
+Resolution: The migration is explicitly classified as a transactional effect. The final complete static graph passes with all 697 source files classified. See
+[upload evidence](../plans/migration/evidence/05.4-upload-receipts.md).
+
+## D641: upload descriptor size refinement can throw before returning validation failure
+
+Found 2026-10-31 during review of the upload descriptor contract. Its refinement
+calls the checked ciphertext-size helper after nonfatal numeric bound issues;
+zero or oversized plaintext could escape `safeParse` as an exception. Guard the
+helper input inside the refinement and retain explicit zero/oversize controls.
+Require the full pure coverage and static gates before resolving.
+
+Resolution: The refinement now guards the helper input. Zero, fractional and oversized values return validation failure; all 631 units pass and all 93 pure files meet four-metric 100%. See
+[upload evidence](../plans/migration/evidence/05.4-upload-receipts.md).
+
 ## D640: encryption cancellation fixture uses the wrong overloaded return type
 
 Found 2026-10-31 in the first preparation package graph. The delayed encryption
