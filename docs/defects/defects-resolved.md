@@ -1,5 +1,50 @@
 # Resolved defects
 
+## D631: personal-manifest fixture retained an unused destructuring binding
+
+Found 2026-10-31 by the portable-format package graph. The fixture removes the
+budget-only currency field using a destructured binding that is never read. Core
+lint rejects it and interrupts the package integration run; this is not a passing
+package graph. Preserve `.local/portable-format-packages.log`. Remove the fixture
+property directly and rerun types, lint and the interrupted checks.
+
+Resolution, 2026-10-31: The test removes its budget-only property directly without an unused binding. All twelve package tasks, 280 integration cases, 21 component cases and final static/unit checks pass.
+
+## D630: initial catalog links do not bind each encrypted page checksum
+
+Found 2026-10-31 during portable format review. The initial root and next-page
+links carry only opaque IDs. Generation/position checks reject mismatched pages,
+but the links do not declare each encrypted page size and digest. Bind all three
+in a strict page-link contract and carry that contract through bounded progress.
+Consumers must verify actual ciphertext before accepting the linked page. This
+is format preparation; no published recovery set uses the draft format.
+
+Resolution, 2026-10-31: Strict catalog links bind opaque ID, ciphertext size and SHA-256 from the root through every next-page reference. Invalid/missing link metadata fails, and progress retains copied links. Actual reader digest verification remains a required consumer rather than a claimed implementation.
+
+## D629: row-partition fixture omitted the continuation byte offset
+
+Found 2026-10-31 in the first fragment-aware static graph. The seeded partition
+fixture starts its second transaction part at zero after the first part already
+consumed 100 bytes. The new continuity guard correctly rejects it; 604 cases pass
+and one fails. Preserve `.local/portable-fragments-static-first.log`. Give the
+second part its actual offset and add explicit gaps/overlaps and a large-record
+continuation scenario before accepting the corrected graph.
+
+Resolution, 2026-10-31: The second fixture part starts at its actual 100-byte offset. Seed 10503 passes all 100 partitions; explicit gaps, overlaps and large-record continuation are tested. All 606 unit cases and four-metric pure coverage pass.
+
+## D628: initial portable part descriptors imply a per-record size limit
+
+Found 2026-10-31 during format review after the first 605-case unit gate passed.
+Requiring every bounded data part to complete at least one row and limiting data
+parts to total rows cannot represent a record spanning multiple parts. Some
+retained database text fields are not bounded by the part size. Do not silently
+drop such rows or add a commercial data quota. Allow zero completed rows in a
+fragment, carry an exact per-entity byte offset, and require continuous offsets
+plus exact final row totals. Actual streamed parsing must reject partial trailing
+records; schema checks alone do not establish a complete archive.
+
+Resolution, 2026-10-31: The descriptor accepts zero completed rows and exact byte offsets, with per-entity continuity across bounded pages and a large-record fragment regression. Final counts remain exact. The format fix passes all 606 unit cases; actual row parsing and recovery remain required consumers.
+
 ## D627: owner revocation leaves the underlying toolbar inaccessible after form removal
 
 Found 2026-10-31 by the expanded recovery browser run. Revocation closes the

@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 670 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 674 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Portable format and progress in 05.2
+
+Two new pure core modules and their unit suites bring classification to 674 files.
+All 88 pure files meet per-file 100% statements, branches, functions and lines in
+606 unit cases. Strict inferred schemas cover complete scoped counts, permanent
+currency state, captured keys, size/hash-bound catalog links, data/image parts and
+safe stored ZIP metadata. Bounded immutable progress tracks exact byte positions
+and final counts; persistent global uniqueness and actual byte/row validation
+remain reader/staging responsibilities. No algorithm is classified away from the
+pure gate. No dependency, SQL or frontend-version change is introduced.
+
+See [format evidence](../plans/migration/evidence/05.2-portable-format.md) and the
+[portable contract](portable-backups.md). Snapshot/codec/ownership enforcement and
+actual archive recovery remain pending; this format boundary is not a backup claim.
 
 ## Browser recovery setup in 05.1
 

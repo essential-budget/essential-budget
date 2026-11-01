@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -34,6 +34,14 @@ A fresh installation offers restore before creating unrelated backup keys. Missi
 Use streaming binary age files. Run passphrase derivation in a Worker with the agreed work factor, measured memory behavior, cancellation, and a clear low-memory error rather than silently weakening encryption. Test compatibility with the standalone age CLI using a passphrase-encrypted identity.
 
 ### 05.2 Portable format and ownership
+
+The [05.2 portable format increment](evidence/05.2-portable-format.md) implements
+strict scoped content inventories, permanent currency-lock metadata, checksum-bound
+catalog links, safe archive entry contracts and bounded progress with fragment
+continuity and exact totals. All 606 unit cases pass; all 88 pure files meet
+four-metric 100%. This is a format boundary, not a complete backup: row codecs,
+coherent snapshots, archive IO and atomic restore remain pending. Continue directly
+into the hosted snapshot proof; desktop and GCP remain deferred.
 
 Specify versioned manifests, schema compatibility, entity coverage, safe sizes, checksums, immutable image IDs, and required files. Include the recovery-critical `eb_private.budget_guards.currency_locked` value introduced in 02.3; remaining financial rows cannot reconstruct this permanent decision after those rows are deleted. Explicitly map source identities to destination ownership without importing passwords, sessions, tokens, or automatic grants to unrelated users. Decide which attribution survives as data and which access relationships require fresh invitations.
 

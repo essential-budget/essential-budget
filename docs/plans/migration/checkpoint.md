@@ -16,6 +16,46 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Portable format verified; continue coherent snapshots (2026-10-31)
+
+Browser setup is committed as `eae0194`, with document-only mirror `f831d2c`.
+All 671 original non-document files and original staged desktop changes remain
+preserved. The active implementation stays in the isolated PWA checkout.
+
+The [05.2 portable format increment](evidence/05.2-portable-format.md) implements
+strict scoped content inventories, permanent currency-lock metadata, checksum-bound
+catalog links, safe archive entry contracts and bounded progress with fragment
+continuity and exact totals. All 606 unit cases pass; all 88 pure files meet
+four-metric 100%. This is a format boundary, not a complete backup: row codecs,
+coherent snapshots, archive IO and atomic restore remain pending. Continue directly
+into the hosted snapshot proof; desktop and GCP remain deferred.
+
+`portable-manifest.ts` and `portable-progress.ts` are pure core subpaths. The
+format requires all 39 budget or 13 personal content-kind counts, explicit zero
+counts, one budget/permanent guard or personal settings record, strict own-format
+versions and captured key metadata. Pages bind ciphertext size/hash and allow at
+most 256 descriptors; parts process at most 4 MiB plaintext. Row fragments can
+complete zero records and must maintain exact per-entity byte positions. Complete
+totals do not replace global unique-ID, actual-byte, row-schema or crypto proof.
+
+No SQL, frontend behavior, version or dependency changes occur. UI stays 0.0.74.
+The [format evidence](evidence/05.2-portable-format.md) records actual checks and
+D628–D631, including the failed missing-offset fixture and interrupted lint graph.
+The next unused defect ID is D632. Existing UI/browser/SQL results remain evidence
+of their preceding unchanged implementation, not newly run acceptance here.
+
+Next: implement and prove a materialized hosted snapshot in one coherent SQL
+statement/transaction, with current owner authorization, captured immutable key,
+all retained scoped rows, permanent currency lock and image pins. Inventory every
+exported/excluded column explicitly; new columns must not silently enter an archive
+or disappear from coverage. Use fixed serializers, never generic export of future
+secret-bearing columns. Prove concurrent edits/deletes and failure rollback, then
+measure realistic capture sizes against transaction/runtime limits before chunking.
+Follow with bounded encrypted parts, current/previous generation publication,
+streamed complete downloads and isolated atomic restore. Apply the documented
+fresh-ID/owner and inert-attribution rules in SQL. Continue through checkpoints,
+commits and compaction without stopping or returning to desktop/GCP work.
+
 ## Browser setup verified; continue portable backups (2026-10-31)
 
 The preceding enrollment increment is committed as `dea0c04`, with document-only
