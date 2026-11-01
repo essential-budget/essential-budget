@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [bounded ZIP increment](evidence/05.5-bounded-zip.md) adds exact stored-ZIP64
+framing and a bounded one-entry writer using the approved library. All 730 units,
+463 integrations, 21 components and eighteen browser smoke cases pass; 117 pure
+files retain per-file four-metric 100%. Complete synthetic containers cross 4 GiB
+and 65,535 entries with independent CRC validation. D730 preserves an interrupted
+diagnostic controller; fresh bounded validation completes. Production range reading,
+disk staging, complete encrypted archives and atomic restore remain pending.
+
 The [captured-image increment](evidence/05.5-captured-images.md) adds exact held-image
 authorization and verified byte copies through the bounded noncacheable endpoint.
 All 722 units, 457 integrations, 21 components, 104 scoped SQL and eighteen browser

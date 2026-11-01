@@ -10248,3 +10248,88 @@ four-metric 100%. All 116 relevant SQL cases across nine suites pass in 186.80
 seconds, including all twelve new metadata cases. The retained import fixture
 produces the expected 4 MiB zero-row fragment and exact completed row/byte totals.
 The original review finding and failed root log remain preserved.
+
+## D724 — Sparse archive prototype contains forbidden prepended data
+
+The three-entry private stored-ZIP64 composition prototype passes strict library
+CRC/readback and system unzip validation. Its subsequent large-offset fixture places
+one entry after a synthetic 4 GiB gap. The strict library reader correctly rejects
+that gap as ambiguous prepended data. Preserve
+`.local/bounded-zip-composition-large-offset.log`; do not relax strictness or claim
+a valid large-archive pass. This is a prototype-fixture finding, not a captured-image
+production failure.
+
+Continue bounded archive work by verifying the encoded 64-bit offset and rebasing
+one bounded per-entry view for strict library readback. Actual complete large-offset
+and large-entry-count archives still require their own verification. The production
+archive path is not implemented yet.
+
+## D725 — Draft central-record minimum excludes the shortest canonical name
+
+Review of the unexecuted bounded ZIP codec finds a minimum record length of 74
+bytes. A ZIP64 `key.age` central record is 73 bytes. Correct the boundary and retain
+an independent library-produced shortest-name fixture before claiming coverage.
+No production archive was emitted by the draft.
+
+## D726 — ZIP fixture default narrows the buffer type
+
+The first combined ZIP package graph fails after 6.505 seconds because the test
+tail helper infers an owned-buffer parameter from its default fixture, while a
+mutation helper declares a general byte view. Preserve
+`.local/portable-zip-package-first.log`. Explicitly accept the intended byte-view
+parameter and rerun the complete checks; the interrupted graph is not a pass.
+
+## D727 — Writer default uses split-disk sentinel markers
+
+Inspection of the installed library during the interrupted package check finds
+that its ZIP64 close defaults to split-disk sentinel markers even for one disk.
+The new closed single-disk profile requires actual zero disk fields. Set the
+public `supportZip64SplitFile: false` option explicitly; retain strict parsing
+and verify emitted archives with the actual library and independent unzip.
+
+## D728 — Archive integration fixture exceeds the TypeScript baseline
+
+The second package graph fails after 10.457 seconds because the new test helper
+calls file extraction without narrowing the library's directory union and uses
+`Promise.withResolvers` outside the ES2023 baseline. Preserve
+`.local/portable-zip-package-second.log`. Narrow the actual entry and use the
+existing Promise constructor pattern. Keep the baseline and failure assertions;
+rerun the complete package graph before claiming this increment verified.
+
+## D729 — Multi-megabyte assertion exhausts the integration deadline
+
+The third package graph passes 462 cases but the maximum-part test exceeds its
+unchanged five-second deadline while comparing two 4,198,400-byte arrays through
+the assertion renderer. Preserve `.local/portable-zip-package-third.log`. The
+separate actual writer/readback diagnostic passes: 21.625 ms write, 10.566 ms
+strict CRC readback and 3.839 ms independent SHA-256 comparison. Keep the deadline
+and the full maximum-size payload; compare exact length and the complete byte
+hash instead of expanding millions of assertion elements. Require the complete
+corrected package graph before resolving the finding.
+
+Resolution for D724–D729: retain the original invalid prepended-data fixture as a
+strict rejection. Actual public-offset writing and canonical bounded rebased CRC
+readback pass. Independent shortest-name fixtures cover the corrected 73-byte
+record. The writer explicitly selects single-disk output. Corrected fixtures retain
+ES2023 and the original five-second deadline; the maximum payload remains 4,198,400
+bytes and its complete SHA-256 matches after actual strict CRC extraction.
+The final package graph passes twelve tasks, three cached, in 11.873 seconds:
+463 integration cases across 47 files and 21 components. All 730 unit cases pass;
+117 pure files retain per-file four-metric 100%. All eighteen browser/database smoke
+cases pass. Every original failed log remains preserved. D730 separately records
+the interrupted scale controller; fresh bounded structure and independent unzip
+validation pass for all 65,536 entries without erasing that observation.
+
+## D731 — Pure snapshot fixture mutates the pre-copy buffer
+
+Final review finds that the pure snapshot case passes a copied subview but mutates
+its original source instead of that actual input. The real maximum-size integration
+already mutates the passed buffer and verifies exact recovered bytes. Strengthen the
+pure case to mutate the actual submitted subview, preserving both the coverage gate
+and all production behavior. Rerun unit coverage and type checking; production scale
+proof remains tied to unchanged runtime code and dependency inputs.
+
+Resolution: the pure case now mutates the actual submitted subview. All 730 unit
+cases and the 117-file per-file four-metric coverage gate pass again in a five-task
+11.756-second graph. The explicit core type check passes in 3.152 seconds. Runtime
+code and dependency hashes remain unchanged, preserving the actual container proof.

@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## ZIP framing and entry writer verified; continue range reading (2026-11-01)
+
+Captured-image access is committed as `e72104d` with documentation-only mirror
+`535bc19`; all 671 original non-document files and staged drafts are preserved.
+The next bounded ZIP framing/writer increment passes all 730 units, 463 integrations,
+21 components and eighteen browser/database smoke cases. All 117 pure files retain
+per-file four-metric 100%: 2,658 statements, 2,060 branches, 608 functions, 2,440 lines.
+Package checks pass twelve tasks, three cached, in 11.873 seconds; root checks pass
+eight tasks, two cached, in 10.443 seconds. Smoke passes in 75.142 seconds. Eight
+implementation files remain frozen. Source inventory covers 812 files; UI stays
+0.0.74 and tables/columns stay 88/926. No SQL or hosted replay is introduced.
+
+A complete 4,299,388,344-byte synthetic container passes strict directory inspection
+and independent CRC checks. All 65,536 entries of a separate count archive pass
+fresh bounded range/header/name validation and independent CRC checks. D724–D729
+are resolved with original findings/logs preserved. D730 remains an unexplained
+interrupted diagnostic controller; its later independent proof does not erase it.
+All temporary scale files and that controller are absent. D731 strengthens the pure snapshot fixture; unit coverage and core types pass
+again. Runtime/dependency hashes remain unchanged. Next unused defect: D732.
+See [ZIP evidence](evidence/05.5-bounded-zip.md).
+
+Final artifacts, formatting, privacy/links and local disposable absence pass.
+Commit and mirror documents only.
+Continue immediately with bounded central traversal and per-entry range extraction,
+then owned indexed uniqueness and OPFS directory spooling. The private continuation
+design is `.local/bounded-portable-zip-reader-design.md`. Complete encrypted archive
+composition, exhaustive row/dependency validation, atomic restore, storage headroom
+and replacement-device recovery remain required. Keep implementing through checkpoints
+and compaction; website/PWA first, desktop deferred, no GCP dependency.
+
 ## Captured-image checks complete; continue bounded archives (2026-11-01)
 
 The captured-image increment is ready for its local verified commit and

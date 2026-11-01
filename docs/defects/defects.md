@@ -1457,17 +1457,21 @@ resources match; full privacy and complete cleanup pass. Evidence is in
 `.local/linux-clean-gtk-appimage-owned-tools-arm-20261029/`. Release/x64 production
 verification remains required; no artifact-privacy exception is introduced.
 
-## D724 — Sparse archive prototype contains forbidden prepended data
+## D730 — Large-count diagnostic controller stalls before its final receipt
 
-The three-entry private stored-ZIP64 composition prototype passes strict library
-CRC/readback and system unzip validation. Its subsequent large-offset fixture places
-one entry after a synthetic 4 GiB gap. The strict library reader correctly rejects
-that gap as ambiguous prepended data. Preserve
-`.local/bounded-zip-composition-large-offset.log`; do not relax strictness or claim
-a valid large-archive pass. This is a prototype-fixture finding, not a captured-image
-production failure.
+The private scale run records a complete 4,299,388,344-byte archive pass, then
+writes all 65,536 entries and obtains complete independent unzip success output.
+Its controller remains CPU-bound before recording the final result, with sampled
+physical footprint about 1.9 GB. Preserve `.local/portable-zip-scale.log`, the
+ignored sample and the original script; do not call the interrupted controller a
+pass or infer its root cause from the sample. It is terminated after ownership
+verification. The owned synthetic count archive remains for fresh bounded
+structural inspection and independent CRC validation under a timed controller.
+Whole-directory library reading is diagnostic-only and stays out of the planned
+production range reader. No archive or recovery acceptance advances from this run.
 
-Continue bounded archive work by verifying the encoded 64-bit offset and rebasing
-one bounded per-entry view for strict library readback. Actual complete large-offset
-and large-entry-count archives still require their own verification. The production
-archive path is not implemented yet.
+D730 follow-up: a fresh timed controller independently validates all 65,536 exact
+names, contiguous local/central ranges, headers and descriptors, then obtains a
+fresh successful CRC check of every entry. The complete check takes 1,318.799 ms
+and removes its owned fixture. Original controller absence is confirmed; the
+interrupted run and uncertain cause remain recorded.
