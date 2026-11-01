@@ -155,3 +155,49 @@ test("a live worker excludes cleanup and termination permits reclamation", async
     .poll(() => run(page, "reclaim", runId), { timeout: 10000 })
     .toEqual({ state: "ok", absent: true });
 });
+
+for (const [operation, expected] of [
+  [
+    "index-basic",
+    { duplicatesRefused: true, ownerPreserved: true, invalidRefused: true },
+  ],
+  [
+    "index-rollback",
+    { successBeforeAbort: true, rollback: true, quotaRetry: true },
+  ],
+  ["index-concurrency", { winners: 1 }],
+  [
+    "index-deadline",
+    {
+      commitObserved: true,
+      deadlineRefused: true,
+      committedDataPreserved: true,
+    },
+  ],
+  [
+    "index-cleanup",
+    {
+      batches: [256, 1],
+      ownedAbsent: true,
+      foreignPreserved: true,
+      emptyRemoved: true,
+    },
+  ],
+  ["index-pagination", { pages: [64, 1], unique: 65 }],
+  ["index-lifetime", { cancelled: true, durable: true }],
+  [
+    "index-version",
+    {
+      versionChangeClosed: true,
+      laterVersionRefused: true,
+      cancelledOpenClosed: true,
+    },
+  ],
+  ["index-blocked", { blockedRefused: true, lateUpgradeAborted: true }],
+] as const)
+  test(
+    operation + " uses committed actual IndexedDB state",
+    async ({ page }) => {
+      expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
+    },
+  );

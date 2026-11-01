@@ -1,3 +1,4 @@
+import { executeArchiveIndexProbe } from "./archive-index-fixture.js";
 import { z } from "zod";
 import { uuidSchema } from "@essential-budget/core/primitives";
 import { platformErrorSchema } from "@essential-budget/core/errors";
@@ -59,6 +60,15 @@ const requestSchema = z.strictObject({
     "quota",
     "hold",
     "reclaim",
+    "index-basic",
+    "index-rollback",
+    "index-concurrency",
+    "index-cleanup",
+    "index-pagination",
+    "index-lifetime",
+    "index-version",
+    "index-blocked",
+    "index-deadline",
   ]),
 });
 const digest = async (bytes: Uint8Array) =>
@@ -90,6 +100,10 @@ let phase = "request";
 async function execute(value: unknown) {
   const request = requestSchema.parse(value),
     storage = self.navigator.storage;
+  if (request.operation.startsWith("index-")) {
+    phase = request.operation;
+    return executeArchiveIndexProbe(request.operation, request.runId);
+  }
   if (!storage || typeof storage.getDirectory !== "function")
     return { state: "unavailable" };
   phase = "origin-directory";
@@ -363,13 +377,14 @@ self.addEventListener(
               : "unknown",
           reason:
             error instanceof Error &&
-            [
-              "Mutable File snapshot accepted",
-              "Fresh File mismatch",
-              "Owned browser fixture remains",
-              "Browser archive readback mismatch",
-              "Partial write mismatch",
-            ].includes(error.message)
+            (error.message.startsWith("Index fixture: ") ||
+              [
+                "Mutable File snapshot accepted",
+                "Fresh File mismatch",
+                "Owned browser fixture remains",
+                "Browser archive readback mismatch",
+                "Partial write mismatch",
+              ].includes(error.message))
               ? error.message
               : undefined,
         }),

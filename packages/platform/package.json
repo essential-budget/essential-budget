@@ -55,6 +55,10 @@
     "./browser-archive-access": {
       "types": "./dist/browser-archive-access.d.ts",
       "default": "./dist/browser-archive-access.js"
+    },
+    "./browser-archive-index": {
+      "types": "./dist/browser-archive-index.d.ts",
+      "default": "./dist/browser-archive-index.js"
     }
   },
   "scripts": {

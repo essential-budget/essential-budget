@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Browser index verified; continue owned job composition (2026-11-01)
+
+The storage foundation is committed as `d72ded4`, with documentation-only mirror
+`17a12e2`; all 671 original non-document files and staged drafts are preserved.
+The current transactional index passes all 746 units, 500 integrations, 21 components,
+32 actual Chromium/WebKit storage/index cases and eighteen browser/database smoke
+cases. All 120 pure files retain per-file four-metric 100%: 2,751 statements,
+2,123 branches, 624 functions and 2,525 lines. The package graph passes twelve tasks,
+one cached, in 13.141 seconds. The root graph passes nine tasks, one cached, in
+50.406 seconds; all 32 browser cases pass in 47.6 seconds. Full smoke passes four
+uncached tasks in 80.089 seconds. Focused actual cleanup controls additionally prove
+empty-job removal and preservation of another job's identical entry name. D741–D743
+retain original findings and interrupted graphs; next unused defect: D744. Source
+inventory covers 832 files; UI remains 0.0.75 and tables/columns remain 88/926.
+
+The index resolves successful writes only on transaction completion. Actual request
+success followed by abort rolls back; a lost completion notification after real
+commit returns a bounded failure while committed data remains. Do not interpret a
+timeout as rollback or blindly replay failed archive name reservations. Cleanup
+moves jobs to cleanup, prevents new names, removes at most 256 names per transaction
+and deletes metadata only after the name index is empty. Listing uses 64-job pages.
+The coordinator must hold exclusive Web Locks and remove owned files before metadata.
+See [index evidence](evidence/05.5-browser-archive-index.md).
+
+The frozen implementation binding is `.local/archive-index-tested-implementation.json`.
+Final platform lint/types pass three uncached tasks in 6.203 seconds; artifact/root
+review passes eight tasks, one cached, in 10.179 seconds: 1,130 inputs, 36 artifacts
+and 1,271 exact locked licenses. Both engines additionally prove cancellation during
+native opening closes the late connection. Formatting, privacy, links, ten frozen
+digests, zero owned browser profiles and disposable database absence pass.
+Commit the verified slice and mirror documents only, then continue immediately with the Worker-side owned job
+coordinator. Prepared design: `.local/browser-archive-job-design.md`. Compose scoped
+OPFS UUID directories, bounded ownership markers, exclusive native handles, Web
+Locks, index metadata and directory spooling. Verify abandoned-worker reclamation,
+foreign-file preservation and marker/index asymmetry. Complete encrypted export,
+selected-file staging, authenticated readback, row/dependency validation and atomic
+restore remain required. Keep implementing through checkpoints and compaction;
+website/PWA first, desktop deferred, no GCP dependency.
+
 ## Browser storage verified; continue indexed job staging (2026-11-01)
 
 The reader increment is committed as `80c8c06`, with documentation-only mirror

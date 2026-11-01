@@ -151,6 +151,10 @@
     "./archive-storage": {
       "types": "./dist/archive-storage.d.ts",
       "default": "./dist/archive-storage.js"
+    },
+    "./archive-staging": {
+      "types": "./dist/archive-staging.d.ts",
+      "default": "./dist/archive-staging.js"
     }
   },
   "scripts": {

@@ -3306,5 +3306,25 @@
   "scripts/browser/archive-storage.spec.ts": {
     "kind": "test",
     "reason": "Actual browser storage lifecycle and failure-boundary tests"
+  },
+  "packages/core/src/archive-staging.ts": {
+    "kind": "pure",
+    "reason": "Strict technical archive job ownership, lifecycle and canonical reservation policy"
+  },
+  "packages/core/tests/archive-staging.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pure staging ownership and lifecycle failure-boundary controls"
+  },
+  "packages/platform/src/browser-archive-index-ports.ts": {
+    "kind": "wiring",
+    "reason": "Type-only native IndexedDB effect ports; no executable policy"
+  },
+  "packages/platform/src/browser-archive-index.ts": {
+    "kind": "effect",
+    "reason": "Native IndexedDB transaction, ownership-scoped mutation, bounded cursor and cancellation lifecycle orchestration"
+  },
+  "packages/platform/probes/archive-index-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual native IndexedDB transaction abort, uniqueness, lifecycle and bounded cleanup controls in isolated browser profiles"
   }
 }
