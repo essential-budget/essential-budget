@@ -1456,3 +1456,18 @@ detach recovery in 36.967 seconds. All 1,261 unrelated entries and 699 database
 resources match; full privacy and complete cleanup pass. Evidence is in
 `.local/linux-clean-gtk-appimage-owned-tools-arm-20261029/`. Release/x64 production
 verification remains required; no artifact-privacy exception is introduced.
+
+## D724 — Sparse archive prototype contains forbidden prepended data
+
+The three-entry private stored-ZIP64 composition prototype passes strict library
+CRC/readback and system unzip validation. Its subsequent large-offset fixture places
+one entry after a synthetic 4 GiB gap. The strict library reader correctly rejects
+that gap as ambiguous prepended data. Preserve
+`.local/bounded-zip-composition-large-offset.log`; do not relax strictness or claim
+a valid large-archive pass. This is a prototype-fixture finding, not a captured-image
+production failure.
+
+Continue bounded archive work by verifying the encoded 64-bit offset and rebasing
+one bounded per-entry view for strict library readback. Actual complete large-offset
+and large-entry-count archives still require their own verification. The production
+archive path is not implemented yet.

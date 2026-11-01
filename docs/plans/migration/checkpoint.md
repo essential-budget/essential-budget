@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Captured-image checks complete; continue bounded archives (2026-11-01)
+
+The captured-image increment is ready for its local verified commit and
+documentation-only mirror. All 722 units, 457 integrations, 21 components,
+104 scoped SQL and eighteen browser smoke cases pass. All 116 pure files retain
+per-file four-metric 100%: 2,564 statements, 2,013 branches, 592 functions and
+2,346 lines. Service/artifact checks pass; fifteen implementation files and 182
+managed inputs retain their frozen digests. See
+[image evidence](evidence/05.5-captured-images.md).
+
+The combined actual managed metadata/image replay passes. Four reverse metadata
+pages match independently decrypted catalogs after plaintext snapshot purge.
+Production image copy, local encryption, independent decryption and real automatic
+hold renewal/release pass. No-hold, co-owner, forged, anonymous, expired, released
+and revoked reads are denied. Eleven download-worker shutdowns peak at 127 ms CPU
+and 15,063,983 bytes memory; four job-worker shutdowns peak at 1,153 ms and
+65,494,967 bytes. All have normal EarlyDrop. Guarded deletion returns 200 and an
+independent complete listing at 2026-11-01T21:06:32.408108+00:00 confirms temporary
+absence and original-project presence. No managed controller/resource or local
+disposable database remains.
+
+Commit with documents mirrored only, preserving all 671 original non-document
+files and staged desktop drafts. Continue immediately into bounded portable archive
+assembly. The approved library's public offset option supports bounded per-entry
+writers; a small three-entry composition passes strict CRC/readback and system
+unzip. D724 preserves the large-offset sparse fixture's forbidden prepended-data
+rejection. Keep strict validation; verify the encoded 64-bit offset and bounded
+rebased readback next. Actual complete large-offset/count archives, production
+spooling, row/dependency validation, atomic restore, storage headroom and fresh
+installation recovery remain required. Next unused defect: D725. Website/PWA first,
+desktop deferred, no GCP needed. Keep implementing through checkpoints and compaction.
+
 ## Export metadata locally verified; continue captured-image access (2026-11-01)
 
 Automatic renewal is committed as `5146287`, with documentation-only mirror
