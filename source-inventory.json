@@ -2558,5 +2558,33 @@
   "packages/platform/tests/maintenance.integration.test.ts": {
     "kind": "test",
     "reason": "Cleanup effects, cancellation, bounded results and no replay"
+  },
+  "packages/feasibility/probes/hosted-worker.py": {
+    "kind": "fixture",
+    "reason": "Opt-in disposable managed worker, scheduler, redirect, retention and runtime-budget validation; credentials arrive only on stdin"
+  },
+  "packages/feasibility/probes/worker-controls.py": {
+    "kind": "test",
+    "reason": "Credential-free positive and rejection controls for managed worker proof orchestration"
+  },
+  "packages/feasibility/probes/worker-history.sql": {
+    "kind": "fixture",
+    "reason": "Synthetic ten-year retained financial snapshots for isolated local and managed worker validation"
+  },
+  "scripts/tests/hosted-worker-fixture.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual database constraints and search-document verification for the ten-year worker dataset"
+  },
+  "supabase/migrations/0049_hosted_dispatch_authorization.sql": {
+    "kind": "effect",
+    "reason": "Owner-only hosted scheduler configuration, credential rotation, bounded asynchronous dispatch and sanitized response bookkeeping."
+  },
+  "supabase/hosted-dispatch-setup.sql": {
+    "kind": "effect",
+    "reason": "Trusted automated setup pins public-only Data API exposure before scheduler credentials or activation; managed networking grants remain unchanged"
+  },
+  "packages/feasibility/probes/worker-expire-job.sql": {
+    "kind": "fixture",
+    "reason": "Bounded owned-claim interruption fixture shared by actual local and managed worker validation"
   }
 }

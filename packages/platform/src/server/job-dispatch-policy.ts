@@ -78,11 +78,20 @@ export function requireJobServiceAuthorization(
   authorization: string | null,
   configuration: { publishableKey: string; secretKey: string },
 ): void {
-  const candidate =
-    apiKey === configuration.publishableKey
-      ? authorization?.startsWith("Bearer ")
-        ? authorization.slice(7)
-        : null
-      : apiKey;
+  let candidate = apiKey;
+  if (apiKey === configuration.publishableKey) {
+    candidate = null;
+    if (authorization?.startsWith("Basic ") && authorization.length <= 1024) {
+      const encoded = authorization.slice(6);
+      try {
+        const decoded = atob(encoded);
+        const prefix = "eb-job-dispatch:";
+        if (decoded.startsWith(prefix) && btoa(decoded) === encoded)
+          candidate = decoded.slice(prefix.length);
+      } catch {
+        // Invalid encodings remain unauthenticated, with no decoder diagnostic.
+      }
+    }
+  }
   requireServiceKey(candidate, configuration.secretKey);
 }

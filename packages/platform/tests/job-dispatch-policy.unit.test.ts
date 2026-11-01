@@ -27,7 +27,7 @@ describe("bounded job dispatch policy", () => {
     expect(
       requireJobServiceAuthorization(
         configuration.publishableKey,
-        "Bearer " + configuration.secretKey,
+        "Basic " + btoa("eb-job-dispatch:" + configuration.secretKey),
         configuration,
       ),
     ).toBeUndefined();
@@ -37,6 +37,17 @@ describe("bounded job dispatch policy", () => {
       ["wrong", "Bearer " + configuration.secretKey],
       [configuration.publishableKey, null],
       [configuration.publishableKey, "Basic " + configuration.secretKey],
+      [configuration.publishableKey, "Basic " + "x".repeat(1024)],
+      [
+        configuration.publishableKey,
+        "Basic " + btoa("wrong:" + configuration.secretKey),
+      ],
+      [
+        configuration.publishableKey,
+        "Basic " + btoa("eb-job-dispatch:" + configuration.secretKey) + "\n",
+      ],
+      [configuration.publishableKey, "Basic " + btoa("eb-job-dispatch:wrong")],
+      [configuration.publishableKey, "Bearer " + configuration.secretKey],
       [configuration.publishableKey, "Bearer user.token.signature"],
       [configuration.publishableKey, "Bearer " + configuration.publishableKey],
     ])
@@ -47,6 +58,17 @@ describe("bounded job dispatch policy", () => {
           configuration,
         ),
       ).toThrow(/^unauthenticated$/);
+    const longest = {
+      ...configuration,
+      secretKey: "sb_secret_" + "s".repeat(502),
+    };
+    expect(
+      requireJobServiceAuthorization(
+        longest.publishableKey,
+        "Basic " + btoa("eb-job-dispatch:" + longest.secretKey),
+        longest,
+      ),
+    ).toBeUndefined();
   });
 
   it("permits only fixed internal destinations and strict fenced inputs", () => {

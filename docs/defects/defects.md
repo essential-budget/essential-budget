@@ -1,25 +1,22 @@
 # Open defects
 
-## D585: scheduled networking forwards a privileged custom API-key header across redirects
+## D600: browser provisioning cannot call the Management API directly from the static app origin
 
-The next cron transport review finds that `pg_net` enables automatic redirects.
-The supported `http` extension also follows redirects for POST and does not expose
-a redirect-disable option through its reviewed SQL surface. Sending a privileged
-key as a custom `apikey` header would therefore fail the outbound credential
-boundary. No scheduled dispatcher has been deployed or actual key exposed.
+Found 2026-10-31 while preparing the next browser setup dependency. Credential-free
+OPTIONS requests to the documented Management API projects endpoint return HTTP
+204 and allow the requested authorization header, but omit Access-Control-Allow-Origin
+for a synthetic application HTTPS origin and both inspected local development
+origins. The Supabase dashboard HTTPS origin is the positive control: the same
+endpoint explicitly allows it. Preserve
+`.local/browser-management-cors-preflight.json`. These are actual HTTP preflight
+observations, not a complete authenticated browser provisioning proof.
 
-Keep the canonical HTTPS destination fixed. Evaluate a protected standard
-Authorization header for this service-only scheduler, with only the public key on
-apikey, because libcurl strips Authorization outside the original origin by
-default. Preserve current direct service-key callers and strict endpoint
-authorization. Require actual redirect controls with synthetic credentials before
-enabling cron, including host, scheme and port changes; do not infer managed
-behavior from mocked SQL networking or source review alone. If that boundary
-cannot be verified, use a transport with explicit redirect refusal.
-
-Primary behavior references: [libcurl redirects](https://curl.se/libcurl/c/CURLOPT_FOLLOWLOCATION.html)
-and [credential forwarding](https://curl.se/libcurl/c/CURLOPT_UNRESTRICTED_AUTH.html).
-The original pg_net design notes are preparation, not passing evidence.
+The earlier native Management API measurements do not establish a browser setup
+path. Phase 07 must resolve initial owner provisioning within the approved static
+PWA, user-owned Supabase and narrowly scoped Edge Function architecture. Do not
+claim direct browser provisioning works, reintroduce a desktop prerequisite,
+forward tokens through an unapproved proxy, or add an application server silently.
+Continue independent web/PWA work while preparing a concrete setup solution.
 
 ## D579: overlapping library builds leave the first dispatcher bundle failure unexplained
 

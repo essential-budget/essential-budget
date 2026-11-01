@@ -16,6 +16,54 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Managed worker verified; continue browser backup keys (2026-10-31)
+
+The previous cursor increment is committed as `5163519`, with document-only mirror
+`04914d7`; all original desktop implementation and staged work remains preserved.
+Continue in the PWA checkout through this checkpoint, commits and compaction.
+
+The [managed worker increment](evidence/04.4-managed-worker.md) now passes actual
+isolated Supabase scheduling, interrupted ten-year job recovery, stale fences,
+revocation, acknowledged HTTP publication, retention and redirect/header controls.
+All 993 SQL cases, nine browser/SQL smoke cases and 32 controller controls pass;
+all 84 pure TypeScript files retain four-metric 100% coverage. Eight observed normal
+shutdowns report at most 217 ms CPU and 15,257,911 bytes memory. Source/bundle hashes
+remain unchanged; independent inventories confirm cleanup. Continue directly into
+05.1 hosted backup-key setup and browser recovery, then retained website/PWA
+features. D600 browser owner provisioning remains open. No whole acceptance row
+advances; desktop/GCP work stays deferred.
+
+Migration `0049_hosted_dispatch_authorization` uses canonical Basic credentials,
+managed public-only Data API controls, exact installer logging settings and
+supported cron operations with transactional ownership postconditions. Actual
+managed verification passes the exact built worker. No UI change is made; frontend
+remains `0.0.73`. D585 and D598–D611 findings retain their failed evidence and scoped
+resolutions, except the still-open D600 browser Management API CORS boundary.
+Next unused defect ID is D612.
+
+The complete SQL regression passes 993 cases across 45 files in 546.40 seconds.
+Final focused SQL passes 73 cases; real browser/SQL smoke passes nine in 50.2
+seconds. The unchanged TypeScript has 249 passing integration and 583 unit cases;
+84 pure files are 100% statements/branches/functions/lines. All six final static
+tasks pass. Thirty-four web/Edge artifact checks pass within the documented build
+scope. Independent Docker inventory is empty; all 17 audited owned hosted targets
+are absent, their cleanup receipts are complete and the protected seed remains.
+Eight observed normal shutdowns report CPU 46–217 ms and memory
+14,161,239–15,257,911 bytes. No per-request correlation beyond those observations
+is claimed. Current evidence is [managed worker](evidence/04.4-managed-worker.md).
+
+Record the verified local commit and document-only mirror, then immediately
+implement the phase 05.1 hosted backup-key contract and actual dedicated browser
+crypto Worker. `.local/next-web-dependency.md` contains preparation and exact
+existing library/fixture references. Require passphrase-encrypted portable X25519
+identity, fixed scrypt work factor 18, bounded untrusted parsing, cancellation,
+scoped lifetimes and sanitized memory failure. No plaintext key or passphrase may
+enter network calls, logs or persistent browser state. Add owner-only transactional
+enrollment and shared localized setup UI as the boundary becomes usable.
+
+No desktop/GCP execution, public launch, paid usage or additional authorization is
+needed. D600 does not block independent recovery and retained browser features.
+
 ## Cursor consumer and cleanup verified; continue combined managed proof (2026-10-31)
 
 Retention SQL/core is committed as `16f3531`, with document-only mirror `7d8802d`.

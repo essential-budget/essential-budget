@@ -1,5 +1,324 @@
 # Resolved defects
 
+## D611: worker runtime-metric request fails before measurements are returned
+
+Found 2026-10-31 in the ninth combined managed replay. Actual cron activation and
+scheduled completion of all 3,653 history rows pass, then the metrics endpoint
+returns HTTP 400. No CPU/memory result is claimed. The controller differs from the
+previously proven resource probe by sending offset/microsecond timestamps instead
+of second-precision UTC Z timestamps. Verify the exact request-validation cause
+and reuse the proven query contract; do not infer a runtime-budget pass from job
+success. Preserve `.local/managed-worker-hosted-ninth.log`. Deactivation, project
+deletion and complete absence verification pass.
+
+Resolution, 2026-10-31: an isolated four-way comparison confirms both raw and
+aggregate queries reject offset timestamps with date validation and accept
+second-precision UTC-Z timestamps. The final controller uses that supported
+format and adds seventeen metric controls, for thirty-two local controls total.
+The tenth combined managed replay passes actual cron and returns eight normal
+EarlyDrop shutdown measurements: 46–217 ms CPU and 14,161,239–15,257,911 bytes
+memory. Missing, malformed, truncated, over-limit and abnormal-shutdown evidence
+remain failures. These are the observed shutdowns, not a claim that every request
+has an independently correlated metric. The controller verifies unchanged source
+and bundle hashes; deactivation, deletion and complete absence checks pass.
+
+## D609: managed scheduler activation rejects its cron catalog lock
+
+Found 2026-10-31 in the eighth combined managed replay. Safe write-connection
+logging and actual Vault credential configuration now pass. Activation then fails
+with a permission denial; the existing function takes a SHARE ROW EXCLUSIVE lock
+on cron.job before scheduling. The exact denied operation remains to be confirmed
+with credential-free capability observations. The existing owner-controlled local
+fixture does not establish managed catalog privileges. Preserve
+`.local/managed-worker-hosted-eighth.log`. The finally path disables the unscheduled
+configuration, deletes the isolated project and verifies complete absence. No
+actual scheduled-worker success is claimed. Retain ownership/collision/race
+protections while implementing the supported managed scheduling boundary.
+
+The owned capability observation confirms cron.job grants the administrator only
+SELECT, while cron.job_run_details grants the required cleanup privileges. This
+explains why the strong catalog lock is unavailable. The first helper's additional
+creation check fails without a retained exact error; its synthetic one-hour
+interval is outside pg_cron's supported interval syntax. That incomplete helper
+is not a passing scheduler proof. Preserve `.local/managed-worker-cron-capability.log`
+and its verified cleanup.
+
+The correction uses pg_cron's unnamed overload, which always inserts a fresh row
+instead of upserting a colliding name. The existing application advisory mutex
+serializes setup and ticks. Supported cron updates retain their row lock through
+a post-update ownership check, so changed metadata rolls the entire transaction
+back. Keep unrelated named schedules untouched and test a caller with only catalog
+SELECT, update-time metadata corruption, and concurrent activation at both tested
+isolation levels. Actual managed execution remains required.
+
+Resolution, 2026-10-31: use the extension's supported unnamed schedule creation
+and update functions, preserving the application advisory mutex and post-update
+ownership validation inside the update transaction. Catalog-SELECT-only local
+execution, unrelated named-job preservation, metadata-race rollback and both
+isolation-level concurrency cases pass in the 73-case focused replay. The ninth
+actual managed replay activates the schedule, observes successful cron history,
+completes all 3,653 queued history rows and deactivates it. Its subsequent runtime
+metrics request fails separately under D611; no resource-budget pass is inferred.
+The isolated project is deleted and complete absence verified.
+
+## D607: managed administrator query-plan logging blocks scheduler credential setup
+
+Found 2026-10-31 in the third private Data API diagnostic. The actual write
+connection has auto_explain.log_min_duration=10s, so the existing secret-logging
+guard returns false before any scheduler key is sent. Pin the trusted cron role
+to disabled automatic plans and zero error parameters, then verify the actual
+configuration connection separately. Existing pooled sessions must not be assumed
+to inherit new defaults. No key configuration or schedule was attempted. Preserve
+`.local/managed-worker-data-api-boundary-third.log`.
+
+The seventh combined run proves the new network boundary and every redirect
+control, but the actual configuration connection still reports auto_explain at
+10 seconds after persisted role defaults change. The guard correctly stops before
+key submission. Investigate pooled-session handling with synthetic-only parameter
+queries and a fresh credential-free cron connection. Preserve
+`.local/managed-worker-hosted-seventh.log`; the project is deleted and complete
+absence verified. No schedule or configuration pass is claimed.
+
+The synthetic logging diagnostic finds no persisted automatic-plan setting for
+the intended administrator after ALTER ROLE CURRENT_USER, and a fresh cron
+connection is also unsafe. Thus the observed failure cannot be attributed merely
+to pooled connections. A second diagnostic resolves and quotes the role name
+before the managed utility hook runs. Its actual connection now reports disabled
+plans from the user setting, and a fresh credential-free cron invocation reports
+the complete logging profile safe. Multiple parameterized commands are rejected,
+and direct transaction-local changes lack permission; neither workaround is used.
+Preserve both logging diagnostic receipts and their independently verified cleanup.
+Apply the explicit-name migration with a persisted-setting assertion, then replay
+real credential configuration and scheduled execution.
+
+Resolution: the final explicit-name migration asserts both settings on the actual
+installation role. The eighth combined managed run passes separate actual logging
+preflight and real Vault credential configuration. The independent fresh-cron
+logging diagnostic also passes. The subsequent scheduler activation failure is a
+distinct cron catalog privilege issue tracked as D609. Final local focused checks
+include the real fresh-connection profile; no transaction-local workaround or
+logging-guard bypass is used. All completed projects are deleted and their full
+organization-list absence verified.
+
+## D610: restricted scheduler fixture omits managed networking schema usage
+
+Found 2026-10-31 in the supported-cron focused run: 72 cases pass and the new
+restricted-role case fails. A separate owned-database diagnostic captures exact
+SQLSTATE 42501 and permission denied for schema net. The fixture granted only
+private/cron schema usage, while the managed administrator also has net usage.
+Add that schema usage without granting any cron catalog write privilege. Preserve
+`.local/managed-worker-cron-boundary-sql.log`; the corrected replay passes all
+73 focused cases in 15.45 seconds. The test still proves no cron catalog write
+privilege is present.
+
+## D585: scheduled networking forwards a privileged custom API-key header across redirects
+
+The next cron transport review finds that `pg_net` enables automatic redirects.
+The supported `http` extension also follows redirects for POST and does not expose
+a redirect-disable option through its reviewed SQL surface. Sending a privileged
+key as a custom `apikey` header would therefore fail the outbound credential
+boundary. No scheduled dispatcher has been deployed or actual key exposed.
+
+Keep the canonical HTTPS destination fixed. Evaluate a protected standard
+Authorization header for this service-only scheduler, with only the public key on
+apikey, because libcurl strips Authorization outside the original origin by
+default. Preserve current direct service-key callers and strict endpoint
+authorization. Require actual redirect controls with synthetic credentials before
+enabling cron, including host, scheme and port changes; do not infer managed
+behavior from mocked SQL networking or source review alone. If that boundary
+cannot be verified, use a transport with explicit redirect refusal.
+
+Primary behavior references: [libcurl redirects](https://curl.se/libcurl/c/CURLOPT_FOLLOWLOCATION.html)
+and [credential forwarding](https://curl.se/libcurl/c/CURLOPT_UNRESTRICTED_AUTH.html).
+The original pg_net design notes are preparation, not passing evidence.
+
+Managed validation, 2026-10-31: the third isolated worker run deploys the exact
+production bundle. Direct secret-key invocation returns HTTP 200 with the strict
+protocol-2 idle summary, but public apikey plus the service key in Bearer returns
+HTTP 401. Preserve `.local/managed-worker-hosted-third.log`. The project was
+deleted and complete organization-list absence verified; no schedule was enabled.
+The proposed bearer form is incompatible with the actual gateway. Inspect safe
+standard Authorization encodings with boolean-only diagnostic responses, then
+prove the chosen form through the real worker and synthetic redirect controls.
+
+The second Data API diagnostic passes actual pg_net direct and redirected
+same-origin/default-port positives. Its cross-host redirected request fails before
+header comparison; the original observation omitted sanitized transport metadata.
+This is incomplete redirect evidence, not a credential leak or a passing denial.
+The next diagnostic records only status/timeout/error booleans and exercises all
+remaining controls without sending real credentials. Cron remains disabled.
+
+Resolution: The seventh combined managed run passes the exact production worker with public apikey plus canonical Basic authorization. All eight actual pg_net echo controls pass: direct destinations and same-origin/default-port redirects retain the synthetic credential; changed host and combined HTTPS:443 to HTTP:80 redirects remove it while preserving the synthetic public-header positive. No real credential enters echo tests. The transport boundary is verified; actual cron activation remains separately pending D607 and is not inferred from this resolution.
+
+## D602: managed networking defaults require explicit hardening before scheduler setup
+
+Found 2026-10-31 in the isolated transport diagnostic: both Basic and a custom
+Authorization scheme arrive unchanged with the matching public key, while the
+modern Bearer pair returns HTTP 401. After extension installation, the scheduler
+runtime preflight returns HTTP 400. Preserve `.local/managed-worker-transport.log`;
+the project is deleted and complete organization-list absence verified.
+
+The diagnostic did not preserve the exact preflight error. Upstream pg_net SQL
+grants PUBLIC all table/sequence privileges; the existing runtime guard correctly
+requires private queues. Add actual capability/grant observations and a trusted
+setup script that revokes table and explicit column grants, routine execution and
+sequence/schema access from browser principals. Retain refusal before credentials
+or activation, including newly exposed routines. Prove the installed managed
+cause and corrected setup; do not label this diagnostic a passing scheduler.
+
+Primary reference: [pg_net SQL](https://raw.githubusercontent.com/supabase/pg_net/master/sql/pg_net.sql).
+
+The sixth combined run confirms all required networking signatures/tables exist
+and both browser roles have effective table and column privileges on both raw
+queues. The unchanged preflight correctly refuses those grants. The new setup
+script still ends with EB_DISPATCH_GRANTS_UNAVAILABLE, so its transaction rolls
+back and cron remains unconfigured. Actual grantor/ownership diagnostics are next;
+do not infer the managed cause from the passing owner-controlled local fixture.
+The same run passes the full job, delivery-acknowledgement and retention scenarios.
+
+The next diagnostic creation times out; owned-name reconciliation finds and
+deletes its uncertain project, with complete absence verified. A fresh diagnostic
+then confirms net objects and their surviving PUBLIC grants are owned by
+supabase_admin. Project-level REVOKE does not remove those grants. Both diagnostic
+projects are deleted. The primary [managed pg_net permission guidance](https://supabase.com/kb/troubleshooting/revoking-access-to-pg_net-objects-has-no-effect)
+confirms this ownership limitation and the supported Data API/NOLOGIN boundary.
+Inspect persisted REST configuration and prove hostile HTTP denials before
+replacing the unsupported raw-ACL requirement; do not weaken access protection or
+claim the attempted revocations succeeded.
+
+The first Data API diagnostic uses an incorrect Management API route and receives
+HTTP 404, then deletes its project. The corrected route returns the restricted
+public-only configuration. Actual anonymous and signed-in requests to both queue
+tables and both networking routines each fail with HTTP 406/PGRST106. Those
+settings do not appear in the database role catalog, so a separate role-setting
+proof remains required before replacing the runtime guard. Preserve
+`.local/managed-worker-data-api-boundary.log` and
+`.local/managed-worker-data-api-boundary-second.log`; cleanup passes for both.
+
+The third diagnostic proves the supported authenticator role settings persist
+and actual private-schema HTTP denials still pass. Raw PUBLIC privileges remain;
+the implementation must not claim otherwise. Explicit public-only schemas, fixed
+extra search path, empty pre-configuration hook and non-login application roles
+replace the unsupported raw-grant assumption. Database/management administrators
+remain trusted. Runtime checks must reject missing settings, schema exposure,
+database-specific overrides and role escalation before queuing credentials.
+
+Resolution: The seventh combined managed run passes the exact replacement runtime preflight and all eight anonymous/authenticated private-schema refusals after trusted setup. The PUBLIC grants remain as documented. All 66 focused SQL cases pass, including unsafe API overrides, non-login role enforcement and rechecking enabled ticks. No scheduler credential was submitted because the independent logging guard later refused the pooled connection (D607). Cleanup and complete project absence pass.
+
+## D606: synthetic cross-host redirect fixture uses a forbidden destination
+
+Found 2026-10-31 after the second and third private Data API diagnostics. The
+redirect source returns HTTP 403 before following the requested cross-host URL.
+The third run records this status, no timeout and no transport error. A direct
+no-follow request confirms the source permits only its documented destination
+allowlist. An allowed distinct host returns HTTP 307 with the expected Location,
+and its direct echo preserves both synthetic headers. Replace the invalid fixture
+with that same host-change boundary; actual pg_net replay remains required. No
+real credential is used in echo tests and no failed redirect counts as passing.
+
+Resolution: The seventh combined managed run passes all eight actual pg_net direct/redirect controls with the corrected allowed cross-host destination. Each successful echo returns HTTP 200 without timeout/error and preserves the public marker. The different-host and combined scheme/port redirects remove Authorization, while direct and same-origin positives retain it. The failed fixture evidence remains above. The owned project is deleted and complete absence verified.
+
+## D608: hosted logging migration assumes the managed administrator role name
+
+Found 2026-10-31 in the first API-boundary SQL run. Migration setup fails in both
+selected suites before scheduler cases execute. The disposable database uses its
+own trusted installation role. A separate owned-database diagnostic confirms the
+exact undefined-object error for the hard-coded managed role and verifies that
+role is absent. Use CURRENT_USER so the logging defaults apply to the actual
+trusted installer and cron owner on either supported test environment. Preserve
+`.local/managed-worker-api-boundary-sql.log`; the corrected focused replay passes all 66 cases across both files in 13.30
+seconds, including the complete ten-year fixture.
+
+## D604: managed interruption fixture expires a lease without preserving heartbeat order
+
+Found 2026-10-31 in the fifth managed run after authentication, the 3,653-row
+financial dataset, enqueue and claim all pass. The owned lease-expiry UPDATE
+returns HTTP 400. Review finds it can set expiry before the unchanged heartbeat,
+violating the running-state invariant. Preserve
+`.local/managed-worker-hosted-fifth.log`; the project is deleted and complete
+organization-list absence verified. No cron was configured.
+
+Share the existing valid interruption pattern through a fixture that advances
+both heartbeat and lease for the exact job/token. Extend the actual local fixture
+test through settlement, a new fence, stale completion rejection and all 3,653
+reindexed rows with unchanged financial amounts. Do not weaken the invariant or
+claim the original provider error was preserved. Revalidation remains pending.
+
+Resolution, 2026-10-31: the shared interruption fixture preserves heartbeat-before-expiry and scopes the update to the exact job/token. The expanded local SQL recovery passes; the sixth managed run settles the expired claim, rejects its stale completion and completes all 3,653 rows through bounded 1,600/1,600/453-row invocations. The database invariant remains unchanged.
+
+## D605: expanded local worker fixture duplicates the Auth-managed application user
+
+Found 2026-10-31 in the first expanded local recovery fixture run, which fails
+with the sanitized disposable database command error. Source review finds an
+explicit public.users insert after auth.users creation, despite the hosted Auth
+bridge already creating that row. Existing fixtures correctly use ON CONFLICT
+DO NOTHING. Preserve `.local/managed-worker-recovery-fixture-sql.log`; no raw SQL
+error was retained. Correct the duplicate fixture insert and rerun the complete
+local dataset/expiry/fencing/recovery sequence. Verification remains pending.
+
+Resolution, 2026-10-31: the explicit application-user fixture insert is idempotent, matching the established Auth bridge contract. The complete local fixture now passes in 4.13 seconds, including all 3,653 reindexed rows, newer claim fencing, stale completion rejection and unchanged -365,300 minor units.
+
+## D603: setup refusal test expects raw SQL detail across the disposable process boundary
+
+Found 2026-10-31 in the first setup SQL aggregate: 55 cases pass, while the new
+active-dispatcher setup refusal assertion fails because the disposable process
+wrapper intentionally reports a sanitized command failure. Preserve
+`.local/managed-worker-setup-sql.log`. Assert exact SQLSTATE and error message
+inside PostgreSQL, then verify that the configured dispatcher and cron entry
+remain active and unchanged. Do not relax the expected refusal or expose raw
+database diagnostics. Corrected verification remains pending.
+
+Resolution, 2026-10-31: the test checks SQLSTATE 55000 and the exact setup error inside a PostgreSQL exception block, then verifies both configuration and cron remain active. All 56 focused SQL cases pass across three files in 16.54 seconds. The sanitized process boundary remains unchanged.
+
+## D601: worker fixture method collides with the protected seed-project attribute
+
+Found 2026-10-31 in the fourth isolated worker run after both valid authentication
+forms and all denial/body/method checks pass. The controller raises TypeError
+before dataset creation: its seed method collides with the inherited seed-project
+reference string. Preserve `.local/managed-worker-hosted-fourth.log`; guarded
+delete and complete organization-list absence pass. No schedule was configured.
+Rename the fixture operation, preserve the inherited protected reference, add a
+local orchestration control that includes that attribute, and retain portable
+failure locations without raw exception data. Managed revalidation is pending.
+
+Resolution, 2026-10-31: rename the operation seed_history and add the inherited protected seed string to the local orchestration control. The fifth managed run creates and independently counts all 3,653 rows, enqueues and claims its job. Portable relative failure locations are now retained without raw exception text. The later lease fixture failure is tracked separately in D604.
+
+## D599: managed worker denial test applies the worker body contract to an invalid gateway key
+
+Found 2026-10-31 in the first isolated worker run: anonymous, publishable-only and
+user requests return their expected HTTP 401 worker errors. An invalid public key
+paired with the real service bearer also returns HTTP 401, but its response does
+not match the worker error body, so the assertion fails. Preserve
+`.local/managed-worker-hosted-first.log`. The disposable project was deleted and
+organization-list absence verified; no schedule was configured or activated.
+
+Check the invalid public key at the gateway HTTP boundary and retain strict
+worker error validation for a valid public key with an invalid bearer. Keep the
+required HTTP 401 statuses and all positive authentication controls. Verification
+of the corrected harness remains pending.
+
+The second isolated run preserves the same finding for an invalid modern bearer:
+HTTP 401 succeeds, but requiring the worker body fails before positive controls.
+Preserve `.local/managed-worker-hosted-second.log`; guarded deletion and complete
+organization-list absence pass again. Both invalid modern-key cases belong to
+the gateway error-body contract. Keep exact HTTP 401 checks, the strict worker
+contract for actual handler responses, and run both positive key forms first.
+
+Resolution, 2026-10-31: the fourth and fifth managed runs pass both valid authentication forms and all anonymous, user, invalid-key, invalid-Basic, body and method controls. Invalid modern credentials retain exact HTTP 401 checks at the gateway boundary. Actual handler responses retain their strict contract. These authentication results do not claim the later combined job/scheduler proof passed.
+
+## D598: managed worker history draft omits complete retained snapshots
+
+Found 2026-10-31 during review before any hosted fixture execution: the new
+ten-year history draft supplies empty account, category and schedule objects,
+which violate the existing complete-snapshot constraints. Do not relax the
+financial constraints or treat this draft as a passing dataset.
+
+Resolution, 2026-10-31: use one shared synthetic SQL fixture with complete
+independent snapshots and matching retained schedule identities. Its actual
+disposable PostgreSQL test passes with every constraint enabled: 3,653 rows,
+2016-01-01 through 2025-12-31, 3,653 distinct schedules, populated search vectors
+and exactly -365,300 integer minor units. No invalid fixture was sent to hosting.
+
 ## D597: cursor recovery browser assertion expects the wrong translated button label
 
 Found 2026-10-31 in the first cursor browser aggregate: 27 cases pass and one

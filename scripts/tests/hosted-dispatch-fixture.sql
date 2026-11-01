@@ -3,7 +3,7 @@
 CREATE SCHEMA cron;
 CREATE TABLE cron.job (
   jobid bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  jobname text NOT NULL,
+  jobname text,
   schedule text NOT NULL,
   command text NOT NULL,
   database text NOT NULL DEFAULT current_database(),
@@ -25,11 +25,30 @@ BEGIN
     RETURNING jobid INTO target;
   RETURN target;
 END $fixture$;
+-- Definer peers model the extension's internal catalog write privilege while
+-- keeping the installation caller's identity explicit. These are test-only.
+CREATE FUNCTION cron.synthetic_schedule(actor text,schedule text,command text) RETURNS bigint
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fixture$
+DECLARE target bigint;
+BEGIN
+  INSERT INTO cron.job(schedule,command,username) VALUES(schedule,command,actor) RETURNING jobid INTO target;
+  RETURN target;
+END $fixture$;
+CREATE FUNCTION cron.schedule(schedule text,command text) RETURNS bigint
+LANGUAGE sql SET search_path=pg_catalog AS $fixture$
+  SELECT cron.synthetic_schedule(current_user::text,$1,$2);
+$fixture$;
+CREATE FUNCTION cron.synthetic_alter(actor text,job_id bigint,schedule text,command text,
+  database text,username text,active boolean) RETURNS void
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $fixture$
+  UPDATE cron.job j SET schedule=COALESCE($3,j.schedule),command=COALESCE($4,j.command),
+    database=COALESCE($5,j.database),username=COALESCE($6,j.username),active=COALESCE($7,j.active)
+    WHERE jobid=$2 AND j.username=$1;
+$fixture$;
 CREATE FUNCTION cron.alter_job(job_id bigint,schedule text DEFAULT NULL,command text DEFAULT NULL,
   database text DEFAULT NULL,username text DEFAULT NULL,active boolean DEFAULT NULL) RETURNS void
 LANGUAGE sql SET search_path=pg_catalog AS $fixture$
-  UPDATE cron.job j SET schedule=COALESCE($2,j.schedule),command=COALESCE($3,j.command),
-    database=COALESCE($4,j.database),username=COALESCE($5,j.username),active=COALESCE($6,j.active) WHERE jobid=$1;
+  SELECT cron.synthetic_alter(current_user::text,$1,$2,$3,$4,$5,$6);
 $fixture$;
 CREATE SCHEMA net;
 CREATE TABLE net.http_request_queue (

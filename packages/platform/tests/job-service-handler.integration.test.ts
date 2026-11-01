@@ -65,7 +65,7 @@ describe("private authenticated job dispatcher endpoint", () => {
     expect(result.headers.has("access-control-allow-origin")).toBe(false);
     expect(io.fetch).toHaveBeenCalledTimes(4);
   });
-  it("authenticates the scheduler's public key and protected service bearer pair", async () => {
+  it("authenticates the scheduler's public key and protected Basic credential", async () => {
     const io = effects({ state: "idle" });
     const response = await createJobDispatchHandler(
       config,
@@ -75,7 +75,7 @@ describe("private authenticated job dispatcher endpoint", () => {
         {},
         {
           apikey: config.publishableKey,
-          authorization: "Bearer " + config.secretKey,
+          authorization: "Basic " + btoa("eb-job-dispatch:" + config.secretKey),
         },
       ),
     );
