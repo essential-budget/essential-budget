@@ -1,0 +1,229 @@
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import {
+  decodeRecoveryIdentity,
+  encodeRecoveryIdentity,
+  isRecoveryIdentityFile,
+  recoveryIdentitySha256,
+  recoveryKeyMaterialSchema,
+  recoveryEnrollmentInputSchema,
+  recoveryVerificationInputSchema,
+  recoveryCryptoRequestSchema,
+  recoveryCryptoReplySchema,
+  matchesRecoveryReply,
+} from "../src/recovery-keys.js";
+
+const id = "00000000-0000-4000-8000-000000000001";
+const other = "00000000-0000-4000-8000-000000000002";
+const recipient = "age1" + "q".repeat(58);
+const header = `age-encryption.org/v1\n-> scrypt ${"A".repeat(22)} 18\n${"A".repeat(43)}\n--- ${"A".repeat(43)}\n`;
+const bytes = new Uint8Array([
+  ...new TextEncoder().encode(header),
+  ...new Uint8Array(107),
+]);
+const encoded = btoa(String.fromCharCode(...bytes));
+const material = {
+  format: "essential-budget-recovery-key-v1",
+  keyId: id,
+  recipient,
+  encryptedIdentity: encoded,
+  identitySha256: "a".repeat(64),
+};
+const enrollment = {
+  passphrase: " synthetic creek moon maple lantern ",
+  confirmation: " synthetic creek moon maple lantern ",
+  independentRecoveryConfirmed: true,
+};
+
+describe("portable encrypted recovery identity boundary", () => {
+  it("accepts only one canonical cost-18 scrypt stanza before a bounded binary payload", () => {
+    expect(isRecoveryIdentityFile(bytes)).toBe(true);
+    const longest = new Uint8Array(4096);
+    longest.set(bytes);
+    expect(isRecoveryIdentityFile(longest)).toBe(true);
+    for (const value of [
+      new Uint8Array(),
+      new Uint8Array(4097),
+      bytes.subarray(0, header.length + 32),
+      new TextEncoder().encode(header),
+      new TextEncoder().encode(
+        header.replace(" 18\n", " 17\n") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace(" 18\n", " 20\n") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace(" 18\n", " 018\n") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace(" 18\n", " 999999999\n") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace("scrypt", "X25519") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace("A 18", "B 18") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace("A 18", "A= 18") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace("A\n---", "B\n---") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace("--- ", "-> scrypt extra 18\n--- ") + "x".repeat(107),
+      ),
+      new TextEncoder().encode(
+        header.replace("v1\n", "v1\r\n") + "x".repeat(107),
+      ),
+    ])
+      expect(isRecoveryIdentityFile(value)).toBe(false);
+    // Syntax acceptance is deliberately not a cryptographic-authentication claim.
+    expect(isRecoveryIdentityFile(bytes.slice(0, header.length + 33))).toBe(
+      true,
+    );
+  });
+
+  it("round trips binary without aliases, mutation or raw decoder errors", async () => {
+    const before = bytes.slice();
+    expect(encodeRecoveryIdentity(bytes)).toBe(encoded);
+    expect(decodeRecoveryIdentity(encoded)).toEqual(bytes);
+    expect(await recoveryIdentitySha256(bytes)).toBe(
+      createHash("sha256").update(bytes).digest("hex"),
+    );
+    expect(bytes).toEqual(before);
+    const invalid = [
+      "private secret",
+      "!",
+      encoded + "\n",
+      encoded.slice(0, -1),
+      "a".repeat(5465),
+      btoa("not an age identity"),
+    ];
+    for (const value of invalid)
+      expect(() => decodeRecoveryIdentity(value)).toThrow(/^invalid_input$/);
+    expect(() => encodeRecoveryIdentity(new Uint8Array())).toThrow(
+      /^invalid_input$/,
+    );
+    await expect(recoveryIdentitySha256(new Uint8Array())).rejects.toThrow(
+      /^invalid_input$/,
+    );
+  });
+
+  it("keeps persistent material strict and excludes plaintext identity and passphrases", () => {
+    expect(recoveryKeyMaterialSchema.parse(material)).toEqual(material);
+    for (const patch of [
+      { format: "unknown" },
+      { keyId: "invalid" },
+      { recipient: "age1pq1" + "q".repeat(58) },
+      { recipient: recipient.toUpperCase() },
+      { encryptedIdentity: "invalid" },
+      { encryptedIdentity: "x".repeat(5465) },
+      { identitySha256: "A".repeat(64) },
+      { identity: "private" },
+      { passphrase: "private" },
+      { workFactor: 17 },
+    ])
+      expect(
+        recoveryKeyMaterialSchema.safeParse({ ...material, ...patch }).success,
+      ).toBe(false);
+  });
+
+  it("preserves exact secret text while distinguishing enrollment and existing recovery", () => {
+    expect(recoveryEnrollmentInputSchema.parse(enrollment)).toEqual(enrollment);
+    for (const patch of [
+      { passphrase: "x".repeat(4097), confirmation: "x".repeat(4097) },
+      { passphrase: "short", confirmation: "short" },
+      { passphrase: " ".repeat(25), confirmation: " ".repeat(25) },
+      { passphrase: "x".repeat(25), confirmation: "x".repeat(25) },
+      { confirmation: enrollment.passphrase.trim() },
+      {
+        passphrase: enrollment.passphrase + "\n",
+        confirmation: enrollment.passphrase + "\n",
+      },
+      {
+        passphrase: enrollment.passphrase + "\u007f",
+        confirmation: enrollment.passphrase + "\u007f",
+      },
+      { independentRecoveryConfirmed: false },
+      { skipVerification: true },
+    ])
+      expect(
+        recoveryEnrollmentInputSchema.safeParse({ ...enrollment, ...patch })
+          .success,
+      ).toBe(false);
+    expect(
+      recoveryVerificationInputSchema.parse({ material, passphrase: "x" })
+        .passphrase,
+    ).toBe("x");
+    for (const passphrase of ["", "x".repeat(4097)])
+      expect(
+        recoveryVerificationInputSchema.safeParse({ material, passphrase })
+          .success,
+      ).toBe(false);
+  });
+
+  it("correlates operation, request and recovered key without accepting extra output", () => {
+    const prepare = recoveryCryptoRequestSchema.parse({
+      requestId: id,
+      operation: "prepare",
+      input: enrollment,
+    });
+    const verify = recoveryCryptoRequestSchema.parse({
+      requestId: id,
+      operation: "verify",
+      input: { material, passphrase: "x" },
+    });
+    const prepared = recoveryCryptoReplySchema.parse({
+      requestId: id,
+      state: "prepared",
+      material,
+    });
+    const verified = recoveryCryptoReplySchema.parse({
+      requestId: id,
+      state: "verified",
+      keyId: id,
+      recipient,
+    });
+    if (verified.state !== "verified")
+      throw new Error("Expected verified fixture");
+    expect(matchesRecoveryReply(prepare, prepared)).toBe(true);
+    expect(matchesRecoveryReply(verify, verified)).toBe(true);
+    expect(matchesRecoveryReply(prepare, verified)).toBe(false);
+    expect(matchesRecoveryReply(verify, prepared)).toBe(false);
+    expect(
+      matchesRecoveryReply(prepare, { ...prepared, requestId: other }),
+    ).toBe(false);
+    expect(matchesRecoveryReply(verify, { ...verified, keyId: other })).toBe(
+      false,
+    );
+    expect(
+      matchesRecoveryReply(verify, {
+        ...verified,
+        recipient: "age1" + "p".repeat(58),
+      }),
+    ).toBe(false);
+    for (const code of [
+      "invalid_input",
+      "recovery_invalid",
+      "recovery_memory",
+      "recovery_failed",
+    ])
+      expect(
+        matchesRecoveryReply(
+          prepare,
+          recoveryCryptoReplySchema.parse({
+            requestId: id,
+            state: "failed",
+            code,
+          }),
+        ),
+      ).toBe(true);
+    for (const input of [
+      { ...verified, identity: "private" },
+      { ...verified, passphrase: "private" },
+      { state: "ready" },
+    ])
+      expect(recoveryCryptoReplySchema.safeParse(input).success).toBe(false);
+  });
+});

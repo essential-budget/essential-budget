@@ -2586,5 +2586,53 @@
   "packages/feasibility/probes/worker-expire-job.sql": {
     "kind": "fixture",
     "reason": "Bounded owned-claim interruption fixture shared by actual local and managed worker validation"
+  },
+  "packages/core/src/recovery-keys.ts": {
+    "kind": "pure",
+    "reason": "Bounded recovery key format, ephemeral protocol and deterministic identity checksum; unit-only per-file coverage."
+  },
+  "packages/core/tests/recovery-keys.unit.test.ts": {
+    "kind": "test",
+    "reason": "Recovery envelope and protocol failure-boundary unit tests."
+  },
+  "packages/platform/src/recovery-crypto.ts": {
+    "kind": "effect",
+    "reason": "Dedicated Worker crypto orchestration, random identity generation and sanitized allocation/crypto failures; portable parsing remains in core."
+  },
+  "packages/platform/src/browser/recovery.worker.ts": {
+    "kind": "effect",
+    "reason": "Single-operation browser Worker message and close lifecycle; crypto effects and pure protocol are separate."
+  },
+  "packages/platform/tests/recovery-crypto.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real age encryption/recovery, tampering, preflight and sanitized effect-failure integration scenarios."
+  },
+  "packages/platform/src/browser-recovery-crypto.ts": {
+    "kind": "effect",
+    "reason": "Scoped Worker lifecycle, concurrency admission, cancellation, timeout and cleanup; protocol/correlation policy lives in measured core."
+  },
+  "packages/platform/tests/browser-recovery-crypto.integration.test.ts": {
+    "kind": "test",
+    "reason": "Scoped Worker cancellation, stale replies, admission, timeout and cleanup integration tests."
+  },
+  "apps/web/tests/recovery-harness.ts": {
+    "kind": "fixture",
+    "reason": "Local browser harness exercises actual production recovery Worker, main-thread responsiveness, cancellation and no secret persistence."
+  },
+  "apps/web/tests/e2e/recovery-crypto.spec.ts": {
+    "kind": "test",
+    "reason": "Actual browser Worker recovery, incorrect passphrase, cancellation, group change and retry scenarios."
+  },
+  "packages/platform/tests/recovery-crypto.recovery.test.ts": {
+    "kind": "test",
+    "reason": "Opt-in standalone age interoperability using production encrypted identity and independently recovered synthetic ciphertext."
+  },
+  "packages/platform/vitest.recovery.config.ts": {
+    "kind": "wiring",
+    "reason": "Explicit opt-in standalone recovery test configuration."
+  },
+  "apps/web/src/recovery.worker.ts": {
+    "kind": "wiring",
+    "reason": "Vite Worker asset entry delegates all crypto and message lifecycle to the public platform boundary."
   }
 }

@@ -47,6 +47,10 @@
     "./change-cursor": {
       "types": "./dist/change-cursor.d.ts",
       "default": "./dist/change-cursor.js"
+    },
+    "./recovery-keys": {
+      "types": "./dist/recovery-keys.d.ts",
+      "default": "./dist/recovery-keys.js"
     }
   },
   "scripts": {

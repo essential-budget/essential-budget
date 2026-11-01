@@ -85,7 +85,8 @@
     "verify:web": "bun run check:web && bun run test:e2e:smoke",
     "test:e2e:web": "node scripts/run-local.mjs test:e2e:web --filter=@essential-budget/web",
     "check:web-artifacts": "bun scripts/check-hygiene.ts apps/web/dist packages/platform/edge/dist",
-    "build:web": "bun run version:advance && node scripts/run-local.mjs build --filter=@essential-budget/web"
+    "build:web": "bun run version:advance && node scripts/run-local.mjs build --filter=@essential-budget/web",
+    "test:recovery-keys": "python3 packages/feasibility/probes/prepare-age.py && node scripts/run-local.mjs test:recovery --filter=@essential-budget/platform"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

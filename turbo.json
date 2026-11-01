@@ -477,6 +477,10 @@
         "@essential-budget/platform#build:image-services"
       ],
       "cache": false
+    },
+    "@essential-budget/platform#test:recovery": {
+      "dependsOn": ["^build"],
+      "cache": false
     }
   },
   "globalPassThroughEnv": [

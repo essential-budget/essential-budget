@@ -27,6 +27,14 @@
     "./server/image-service-handlers": {
       "types": "./dist/server/image-service-handlers.d.ts",
       "default": "./dist/server/image-service-handlers.js"
+    },
+    "./browser/recovery.worker": {
+      "types": "./dist/browser/recovery.worker.d.ts",
+      "default": "./dist/browser/recovery.worker.js"
+    },
+    "./browser-recovery-crypto": {
+      "types": "./dist/browser-recovery-crypto.d.ts",
+      "default": "./dist/browser-recovery-crypto.js"
     }
   },
   "scripts": {
@@ -34,14 +42,16 @@
     "lint": "eslint .",
     "type-check": "tsc --project tsconfig.json && tsc --project tsconfig.tests.json",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "build:image-services": "node ../../scripts/build-image-services.mjs"
+    "build:image-services": "node ../../scripts/build-image-services.mjs",
+    "test:recovery": "vitest run --config vitest.recovery.config.ts"
   },
   "dependencies": {
     "@essential-budget/core": "workspace:*",
     "@imagemagick/magick-wasm": "0.0.44",
     "@supabase/auth-js": "2.118.0",
     "@supabase/realtime-js": "2.118.0",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "age-encryption": "0.3.1"
   },
   "devDependencies": {
     "vitest": "5.0.4"

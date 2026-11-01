@@ -18,6 +18,9 @@ export function frontendConfig(runtime: Runtime, outDir: string): UserConfig {
     throw new Error("Missing frontend version");
   return {
     root: fileURLToPath(new URL(".", import.meta.url)),
+    // The recovery dependency is first loaded by a Worker. Discover it before
+    // an operation starts, so cold development optimization cannot reload it.
+    optimizeDeps: { include: ["@essential-budget/platform > age-encryption"] },
     plugins: [
       react(),
       ...(runtime === "web"

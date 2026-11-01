@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 338 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 659 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Portable recovery keys in 05.1
+
+Core owns strict own-format key material, ephemeral Worker protocol, bounded
+untrusted-header parsing, checksum and reply correlation. It is included in the
+85-file unit-only four-metric 100% gate. Platform owns random identity generation,
+actual age crypto and disposable Worker/session effects; the application owns
+only its Vite asset entry. Fixtures and integration/browser/CLI tests remain
+separately classified. The source inventory now covers 659 handwritten files.
+
+The existing age-encryption 0.3.1 BSD-3-Clause dependency is now also declared by
+platform. Its exact locked version and transitive graph are unchanged. Reviewed
+source supplies explicit X25519 generation and binary age encryption at cost 18;
+synchronous derivation stays in a Worker. The existing license inventory covers
+all 1,271 locked packages. Current audit findings in unrelated build/lint
+transitives remain D613, rather than a clean-audit claim. See
+[recovery evidence](../plans/migration/evidence/05.1-recovery-keys.md) and the
+[implemented contract](recovery-keys.md) for actual scope and remaining consumers.
 
 ## Reindex database operations in 02.5
 
