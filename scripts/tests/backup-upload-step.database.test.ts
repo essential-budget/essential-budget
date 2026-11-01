@@ -1,3 +1,5 @@
+import { createHostedBackupRetention } from "../../packages/platform/src/server/hosted-backup-retention.js";
+import { backupRetirementRequestSchema } from "../../packages/core/src/backup-retirement.js";
 import { createHostedBackupObjectCleanup } from "../../packages/platform/src/server/hosted-backup-object-cleanup.js";
 import { runBackupObjectCleanup } from "../../packages/platform/src/server/backup-object-cleanup-step.js";
 import { backupCleanupRequestSchema } from "../../packages/core/src/backup-object-cleanup.js";
@@ -76,15 +78,14 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
         recipient=${json(crypto.material)}->>'recipient',encrypted_identity=${json(crypto.material)}->>'encryptedIdentity'; COMMIT;`);
   });
   afterEach(async () => {
-    await sql(`DELETE FROM public.object_pins WHERE kind='download'; DELETE FROM eb_private.backup_downloads; DELETE FROM public.backup_current; DELETE FROM public.backup_generations; DELETE FROM eb_private.backup_object_cleanup; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
+    await sql(`DELETE FROM public.object_pins WHERE kind='download'; DELETE FROM eb_private.backup_downloads; DELETE FROM eb_private.backup_retirements; DELETE FROM public.backup_current; DELETE FROM public.backup_generations; DELETE FROM eb_private.backup_object_cleanup; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
       DELETE FROM eb_private.budget_recovery_keys; DELETE FROM public.file_objects; DELETE FROM public.import_batches; DELETE FROM public.accounts;
       UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(1)}';`);
   });
   afterAll(async () => {
     if (database) await database.dispose();
   });
-  function harness() {
-    const saved = new Map<string, Uint8Array>();
+  function harness(lease = claim, saved = new Map<string, Uint8Array>()) {
     const images = new Map<
       string,
       { bytes: Uint8Array<ArrayBuffer>; mimeType: string }
@@ -247,14 +248,14 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       lostReplies,
       cleanupMethods,
       cleanup: () => runBackupObjectCleanup(cleanupPorts, controller.signal),
-      image: () => runBackupImageStep(claim, ports.images, controller.signal),
-      run: () => runSnapshotUploadStep(claim, ports, controller.signal),
+      image: () => runBackupImageStep(lease, ports.images, controller.signal),
+      run: () => runSnapshotUploadStep(lease, ports, controller.signal),
       catalog: () =>
-        runCatalogUploadStep(claim, ports.catalog, controller.signal),
+        runCatalogUploadStep(lease, ports.catalog, controller.signal),
     };
   }
-  const completeData = async (h: ReturnType<typeof harness>) => {
-    expect(await h.ports.capture(claim)).toMatchObject({
+  const completeData = async (h: ReturnType<typeof harness>, lease = claim) => {
+    expect(await h.ports.capture(lease)).toMatchObject({
       state: "snapshot-ready",
     });
     for (let n = 0; n < 10; n++) {
@@ -913,5 +914,212 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       "GET",
       "POST",
     ]);
+  });
+  it("retires only the oldest encrypted generation and cleans later arrivals while two recovery sets still decrypt", async () => {
+    const picture = await validateImageBytes(
+      new Uint8Array(
+        readFileSync(
+          new URL(
+            "../../packages/platform/tests/fixtures/images/rgb.png",
+            import.meta.url,
+          ),
+        ),
+      ),
+      "image/png",
+    );
+    const imageId = id(94),
+      meta = picture.metadata;
+    await sql(
+      `INSERT INTO public.file_objects(id,budget_id,kind,state,mime_type,sha256,byte_size,width,height,confirmed_at) VALUES('${imageId}','${budget}','image','confirmed',${json(meta)}->>'mimeType',${json(meta)}->>'sha256',(${json(meta)}->>'byteSize')::bigint,(${json(meta)}->>'width')::integer,(${json(meta)}->>'height')::integer,clock_timestamp());`,
+    );
+    const saved = new Map<string, Uint8Array>();
+    const generations: {
+      generationId: string;
+      worker: ReturnType<typeof harness>;
+    }[] = [];
+    for (let n = 0; n < 3; n++) {
+      const lease =
+        n === 0
+          ? claim
+          : {
+              jobId: id(160 + n * 2),
+              claimToken: id(161 + n * 2),
+              claimFence: 1,
+            };
+      if (n > 0)
+        await sql(
+          `INSERT INTO public.jobs(id,actor_id,scope_kind,scope_id,kind,idempotency_key,input_revision,state,attempts,fence,lease_token,heartbeat_at,lease_expires_at) SELECT '${lease.jobId}',actor_id,scope_kind,scope_id,kind,'synthetic-encrypted-retirement-${n}',input_revision,'running',1,1,'${lease.claimToken}',clock_timestamp(),clock_timestamp()+interval '3 minutes' FROM public.jobs WHERE id='${job}';INSERT INTO public.job_attempts(job_id,attempt,fence) VALUES('${lease.jobId}',1,1);`,
+        );
+      const h = harness(lease, saved);
+      h.images.set(imageId, { bytes: picture.bytes, mimeType: meta.mimeType });
+      await completeData(h, lease);
+      let generationId: string | undefined;
+      for (let step = 0; step < 3; step++) {
+        const result = catalogResultSchema.parse(await h.catalog());
+        if (result.state === "catalog-complete") {
+          generationId = result.generationId;
+          break;
+        }
+        expect(result.state).toBe("catalog-verified");
+      }
+      if (!generationId)
+        throw new Error("Expected complete encrypted generation");
+      expect((await h.image()).state).toBe("image-verified");
+      expect((await h.image()).state).toBe("images-complete");
+      expect(await h.ports.publish(lease)).toMatchObject({
+        state: "generation-published",
+        generationId,
+      });
+      expect(
+        await value(
+          `SELECT to_jsonb(eb_private.fn_job_settle('${lease.jobId}','${lease.claimToken}',1,'succeeded',NULL,false));`,
+        ),
+      ).toBe(true);
+      generations.push({ generationId, worker: h });
+    }
+    const oldest = generations[0];
+    if (!oldest) throw new Error("Expected oldest encrypted generation");
+    const receipts = z
+      .array(
+        z.strictObject({
+          id: z.uuid(),
+          generationId: z.uuid(),
+          plaintextBytes: z.number(),
+          plaintextSha256: z.string(),
+        }),
+      )
+      .parse(
+        await value(`SELECT jsonb_agg(value) FROM (
+   SELECT jsonb_build_object('id',id,'generationId',generation_id,'plaintextBytes',descriptor->'plaintextBytes','plaintextSha256',descriptor->'plaintextSha256') AS value FROM eb_private.backup_upload_parts WHERE state='verified'
+   UNION ALL SELECT jsonb_build_object('id',id,'generationId',generation_id,'plaintextBytes',plaintext_bytes,'plaintextSha256',plaintext_sha256) FROM eb_private.backup_catalog_objects WHERE state='verified') q;`),
+      );
+    expect(receipts).toHaveLength(15);
+    expect(saved.size).toBe(15);
+    const lateEntry = [...saved.entries()].find(([key]) =>
+      key.startsWith(oldest.generationId + "/"),
+    );
+    if (!lateEntry) throw new Error("Expected retained late-upload fixture");
+    const [lateKey, lateBytes] = lateEntry;
+    expect(
+      await value(
+        `BEGIN;SET LOCAL ROLE service_role;SELECT public.fn_backup_maintenance(${json({ operation: "purge-snapshot", generationId: oldest.generationId, limitRows: 256 })});COMMIT;`,
+      ),
+    ).toMatchObject({ state: "snapshot-purged", complete: true });
+    const begin = {
+      operation: "begin",
+      requestId: id(170),
+      budgetId: budget,
+      generationId: oldest.generationId,
+    };
+    const lease = requireBackupDownloadLease(
+      begin,
+      await value(
+        `BEGIN;${claims()}SELECT public.fn_backup_download(${json(begin)});COMMIT;`,
+      ),
+    );
+    if (lease.state !== "download-ready")
+      throw new Error("Expected protected generation");
+    let loseRetirementReply = false;
+    const retention = createHostedBackupRetention(
+      {
+        projectReference: "a".repeat(20),
+        publishableKey: "sb_publishable_" + "p".repeat(32),
+        secretKey: "sb_secret_" + "s".repeat(32),
+        timeoutMs: 5000,
+      },
+      {
+        now: () => 0,
+        async fetch(url, input) {
+          expect(url).toBe(
+            `https://${"a".repeat(20)}.supabase.co/rest/v1/rpc/fn_backup_retire`,
+          );
+          expect(input.method).toBe("POST");
+          if (typeof input.body !== "string")
+            throw new Error("Expected JSON retirement request");
+          const request = z
+            .strictObject({ request: backupRetirementRequestSchema })
+            .parse(JSON.parse(input.body)).request;
+          const result = await value(
+            `BEGIN;SET LOCAL ROLE service_role;SELECT public.fn_backup_retire(${json(request)});COMMIT;`,
+          );
+          if (loseRetirementReply) {
+            loseRetirementReply = false;
+            throw new Error("Synthetic lost committed retirement reply");
+          }
+          const response = new Response(JSON.stringify(result), {
+            headers: { "content-type": "application/json" },
+          });
+          Object.defineProperty(response, "url", { value: url });
+          return response;
+        },
+      },
+      new AbortController().signal,
+    );
+    const retirement = { generationId: oldest.generationId, limitRows: 256 };
+    expect(await retention.retire(retirement)).toEqual({
+      state: "retirement-blocked",
+    });
+    await value(
+      `BEGIN;${claims()}SELECT public.fn_backup_download(${json({ operation: "release", downloadId: lease.downloadId })});COMMIT;`,
+    );
+    loseRetirementReply = true;
+    await expect(retention.retire(retirement)).rejects.toThrow(
+      "transport_outcome_unknown",
+    );
+    let complete = false;
+    for (let step = 0; step < 5; step++) {
+      const result = await retention.retire(retirement);
+      if (result.state === "generation-unlinked") {
+        complete = true;
+        break;
+      }
+      expect(result.state).toBe("retirement-progress");
+    }
+    expect(complete).toBe(true);
+    expect(await retention.retire(retirement)).toEqual({
+      state: "generation-unlinked",
+      generationId: oldest.generationId,
+    });
+    for (let n = 0; n < 5; n++)
+      expect((await oldest.worker.cleanup()).state).toBe("cleanup-recorded");
+    expect(await oldest.worker.cleanup()).toEqual({ state: "cleanup-idle" });
+    expect(saved.size).toBe(10);
+    expect(
+      [...saved.keys()].some((key) =>
+        key.startsWith(oldest.generationId + "/"),
+      ),
+    ).toBe(false);
+    const surviving = receipts.filter(
+      (receipt) => receipt.generationId !== oldest.generationId,
+    );
+    expect(surviving).toHaveLength(10);
+    for (const receipt of surviving) {
+      const bytes = saved.get(`${receipt.generationId}/${receipt.id}.age`);
+      if (!bytes) throw new Error("Missing retained ciphertext");
+      expect(await crypto.recoverSummary(bytes)).toEqual({
+        bytes: receipt.plaintextBytes,
+        sha256: receipt.plaintextSha256,
+      });
+    }
+    saved.set(lateKey, lateBytes);
+    await sql(
+      `UPDATE eb_private.backup_object_cleanup SET next_run_at=clock_timestamp()-interval '1 second' WHERE generation_id='${oldest.generationId}' AND object_id='${lateKey.split("/")[1]!.slice(0, -4)}';`,
+    );
+    expect((await oldest.worker.cleanup()).state).toBe("cleanup-recorded");
+    expect(saved.size).toBe(10);
+    for (const receipt of surviving) {
+      const bytes = saved.get(`${receipt.generationId}/${receipt.id}.age`);
+      if (!bytes)
+        throw new Error("Missing retained ciphertext after late arrival");
+      expect(await crypto.recoverSummary(bytes)).toEqual({
+        bytes: receipt.plaintextBytes,
+        sha256: receipt.plaintextSha256,
+      });
+    }
+    expect(
+      await value(
+        `SELECT jsonb_build_object('generations',(SELECT count(*) FROM public.backup_generations),'pins',(SELECT count(*) FROM public.object_pins),'images',(SELECT count(*) FROM public.file_objects WHERE kind='image'),'cleanup',(SELECT count(*) FROM eb_private.backup_object_cleanup),'completed',(SELECT count(*) FROM eb_private.backup_retirements WHERE completed_at IS NOT NULL));`,
+      ),
+    ).toEqual({ generations: 2, pins: 2, images: 1, cleanup: 5, completed: 1 });
   });
 });

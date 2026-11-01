@@ -657,6 +657,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_retirements",
+      "resourcePolicy": "service-verified-generation-retirement",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1695,6 +1702,16 @@
     },
     {
       "name": "public.fn_backup_download_expire",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_retirement_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_retire",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
     }

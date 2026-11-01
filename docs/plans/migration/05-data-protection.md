@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds and bounded expiry.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry and guarded whole-generation retirement.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,16 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 retirement increment](evidence/05.4-generation-retirement.md) adds
+bounded service retirement while retaining the current/prior recovery generations,
+active download holds and permanent late-upload cleanup identities. Scoped local
+checks and actual isolated free Supabase validation pass: three encrypted generations,
+real owner download controls, oldest-generation removal and repeated independent
+decryption of both retained sets. The temporary project is independently absent.
+All 1,215 full SQL cases across sixty suites and the final artifact audit pass.
+Public backup jobs, complete downloads and atomic restore remain unfinished. Continue
+website/PWA implementation without a desktop or GCP dependency.
 
 The [05.4 download-lease increment](evidence/05.4-download-leases.md) adds current-owner
 holds, exact request replay, atomic renewal/release and bounded expiry that retains

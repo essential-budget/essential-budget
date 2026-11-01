@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Retirement verified locally and against managed services; continue jobs (2026-11-01)
+
+Download leases are committed as `a9c588c`, with document-only mirror `d288ca1`.
+All 671 original non-document files and staged desktop drafts remain preserved.
+The [retirement increment](evidence/05.4-generation-retirement.md) has seventeen
+frozen implementation files. All 691 units, 371 integrations, 21 components and
+18 browser/database smoke cases pass. All 111 pure files retain four-metric 100%.
+All 1,215 full SQL cases across sixty suites pass in 900.03 seconds
+(900.256-second graph). The six-task artifact graph passes in 4.627 seconds, three
+tasks cached, with 1,055 inputs, 35 artifacts and 1,271 exact locked licenses.
+All seventeen frozen hashes, formatting, privacy/links, whitespace and independent
+empty disposable-container checks pass.
+UI remains 0.0.74. Source classification covers 770 files and 88 tables/926 columns.
+
+Actual isolated free Supabase validation passes three published generations,
+real owner download/expiry controls, bounded retirement with a lost committed reply,
+eight exact deletions, repeated late arrival and independent decryption of all
+sixteen retained ciphertext objects. The controller exits successfully after guarded
+deletion. A fresh complete organization listing at 2026-11-01 13:56:47 UTC confirms
+temporary-project absence and the original project's presence. No resource or
+controller remains. D687 preserves original timing and bootstrap-cleanup uncertainty;
+D684/D686/D688 are resolved by passing local and managed evidence. Next unused
+defect: D689.
+
+Next: commit the verified slice with `.local/commit-web-checkpoint.py` and mirror
+only documents. Continue directly into public backup job execution using
+`.local/backup-jobs-design.md`. Include bounded cleanup of unsuccessful generations
+before exposing creation; the published-only retirement contract cannot collect
+unpublished failed work. Then complete streamed exports, remaining content/dependency
+codecs and atomic restore. Do not stop at
+commits or compaction. Website/PWA first; desktop and GCP remain deferred.
+
 ## Download holds verified locally; continue retirement (2026-11-01)
 
 Abandoned-object cleanup is committed as `ec80e96`, with document-only mirror

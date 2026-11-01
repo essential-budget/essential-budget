@@ -1,15 +1,25 @@
 # Open defects
 
-## D684: retirement draft could remove a publication receipt before its job settles
+## D687: retirement SQL validation encounters long timeouts and leaves a disposable container
 
-Found 2026-11-01 during preparation of the next retirement increment, before its
-promotion or testing. A published older generation can still have a running, queued,
-retrying or uncertain producing job. Removing its header and publication receipt
-could prevent that job from reconciling completion. Require a terminal producing
-job before any retirement marker or batch, preserving existing active-download and
-current/prior checks. Add explicit refusal tests for every nonterminal state. This
-concerns the unpromoted retirement draft; the download-lease implementation is
-unchanged. Retirement verification remains pending.
+Found 2026-11-01 in the first retirement SQL run: nine cases fail, 42 pass and
+16 privilege cases are skipped. A setup hook and one case exceed their 60-second
+bounds; an existing encryption case reports an unknown transport outcome after
+918 seconds, and another reports a lost lease. The complete run takes 2,574.39
+seconds (2,574.629-second graph). These are failures, not passing regression evidence.
+Power-event review records sleep/wake transitions during the run, but does not
+establish a unique cause for every failure. Preserve
+`.local/backup-retirement-sql-first.log` and the bounded private power-event receipt.
+
+The first cleanup guard refuses because initialization never created its database
+identity marker. A subsequent guard verifies the exact isolated container profile, creation window,
+database name/user, absence of all application tables and zero other active queries.
+Only that empty bootstrap container is removed; independent absence passes. Preserve
+`.local/backup-retirement-disposable-recovery-first.json` and
+`.local/backup-retirement-disposable-recovery.json`. Rerun with a temporary idle-sleep
+assertion scoped to the test process, without lengthening tests or production
+leases. No hosted project was created. Generic setup-timeout lifecycle changes are
+outside this increment. The corrected focused run completes in 181.27 seconds, with only the separate D688 fixture failure. The full run then passes all 1,215 cases across sixty suites in 900.03 seconds under an idle-sleep assertion, and independent disposable-container absence passes. These results verify the current source without proving the unique cause of each original timing failure; retain this historical finding.
 
 ## D613: current dependency audit reports eight existing tooling advisories
 

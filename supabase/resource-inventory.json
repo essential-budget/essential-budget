@@ -256,6 +256,13 @@
       "scopeRule": "current-budget-owner-download-hold",
       "test": "scripts/tests/backup-downloads.database.test.ts",
       "tables": ["backup_downloads"]
+    },
+    {
+      "family": "backup-retirements",
+      "schema": "eb_private",
+      "scopeRule": "service-verified-generation-retirement",
+      "test": "scripts/tests/backup-retirement.database.test.ts",
+      "tables": ["backup_retirements"]
     }
   ],
   "functions": [
@@ -1102,6 +1109,16 @@
     {
       "name": "public.fn_backup_download_expire",
       "test": "scripts/tests/backup-downloads.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_backup_retirement_allowed",
+      "test": "scripts/tests/backup-retirement.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_retire",
+      "test": "scripts/tests/backup-retirement.database.test.ts",
       "hostedExecute": ["service_role"]
     }
   ]

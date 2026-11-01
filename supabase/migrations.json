@@ -367,6 +367,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0061_backup_download_leases.sql",
       "sha256": "461ba613553ba0417c3b2536308d9f08fc6c27bf9c63e327ca56ea24a143f92c"
+    },
+    {
+      "id": "0062_backup_retirement",
+      "scope": "hosted",
+      "file": "supabase/migrations/0062_backup_retirement.sql",
+      "sha256": "15997edc07318b168391cd5cb4e3a035ac5cf4f3e1f2bb62c6821e4a36b0acaa"
     }
   ]
 }

@@ -3046,5 +3046,37 @@
   "scripts/tests/backup-downloads.database.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral verification of current authorization and recovery retention"
+  },
+  "supabase/migrations/0062_backup_retirement.sql": {
+    "kind": "effect",
+    "reason": "Private transactional retirement preserving retained generations and downloads"
+  },
+  "packages/core/src/backup-retirement.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded generation retirement receipts"
+  },
+  "packages/core/tests/backup-retirement.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavior and security verification of bounded recovery retirement"
+  },
+  "scripts/tests/backup-retirement.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavior and security verification of bounded recovery retirement"
+  },
+  "packages/platform/src/server/backup-retention-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded generation retirement receipts"
+  },
+  "packages/platform/src/server/hosted-backup-retention.ts": {
+    "kind": "effect",
+    "reason": "Private transactional retirement preserving retained generations and downloads"
+  },
+  "packages/platform/tests/backup-retention-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavior and security verification of bounded recovery retirement"
+  },
+  "packages/platform/tests/backup-retention.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavior and security verification of bounded recovery retirement"
   }
 }

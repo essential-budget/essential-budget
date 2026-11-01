@@ -58,6 +58,12 @@ export type Database = {
         generation_id: string;
         previous_generation_id: string | null;
       };
+      backup_retirements: {
+        generation_id: string;
+        budget_id: string;
+        created_at: string;
+        completed_at: string | null;
+      };
       backup_snapshot_purges: {
         generation_id: string;
         purged_rows: string;
@@ -334,6 +340,12 @@ export type Database = {
           fence_value: string | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_backup_retirement_allowed: {
+        Args: {
+          target_generation: string | null;
+        };
+        Returns: boolean | null;
       };
       fn_backup_snapshot_capture: {
         Args: {
@@ -1835,6 +1847,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_backup_object_cleanup: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_retire: {
         Args: {
           request: DatabaseJson | null;
         };

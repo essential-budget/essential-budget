@@ -119,6 +119,10 @@
     "./backup-download-lease": {
       "types": "./dist/backup-download-lease.d.ts",
       "default": "./dist/backup-download-lease.js"
+    },
+    "./backup-retirement": {
+      "types": "./dist/backup-retirement.d.ts",
+      "default": "./dist/backup-retirement.js"
     }
   },
   "scripts": {

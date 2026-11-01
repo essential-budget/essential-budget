@@ -2,8 +2,9 @@
 
 Status: versioned manifest, catalog, progress and archive-entry contracts are
 implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification, atomic internal publication, bounded staging cleanup and abandoned-object deletion are verified.
-Current-owner download holds and bounded expiry are locally verified.
-Untrusted row codecs, archive IO, complete worker composition, whole-generation retirement and restore
+Current-owner download holds, bounded expiry and guarded retirement are verified
+locally and against isolated managed RPC/Storage.
+Untrusted row codecs, archive IO, complete worker composition and restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
@@ -113,8 +114,8 @@ files, image pins and current/prior generation metadata remain intact. This limi
 housekeeping does not depend on the original actor retaining ownership or an active
 job lease. It exposes no captured plaintext. Actual encrypted objects still decrypt
 after staging is gone. See [cleanup evidence](../plans/migration/evidence/05.4-snapshot-purge.md).
-Whole-generation retirement remains separate work and must preserve active
-download holds, late-upload identities and recoverable generations.
+Whole-generation retirement is described below; it preserves active download
+holds, late-upload identities and two verified recovery generations.
 
 ## Abandoned ciphertext and late arrivals
 
@@ -130,8 +131,8 @@ the record remains and schedules another check because a timed-out upload can ar
 later. Actual managed validation exercises repeated arrivals and independent recovery
 of all published ciphertext afterward. See
 [abandoned-object evidence](../plans/migration/evidence/05.4-abandoned-objects.md).
-This does not yet implement whole-generation retirement or scheduled public job
-composition; those must preserve the retained recovery set and active downloads.
+Whole-generation retirement reuses these retained cleanup identities. Scheduled
+public job composition remains pending.
 
 ## Active downloads
 
@@ -147,10 +148,30 @@ Final projection expiry withholds material and late writes roll back. Inspection
 renewal recheck ownership; the same active person can release after budget revocation.
 Release or expiry retains request identity permanently, preventing revival. Bounded
 service expiry releases at most 256 held generations without changing active holds,
-current/prior metadata or backup image pins. Future generation retirement must honor
+current/prior metadata or backup image pins. Generation retirement honors
 the holds before deleting any object or pin. This is retention control, with per-object
 access, complete archive streaming and public download jobs still pending. See
 [download evidence](../plans/migration/evidence/05.4-download-leases.md).
+
+## Bounded retirement
+
+Service-only retirement requires complete staging purge, a terminal producing job
+and intact publication/root/archive evidence for the target and two newer retained
+generations. Current/prior generations, descendants, shared roots, unresolved
+reservations and every unreleased download hold block removal. Expiry alone does
+not release a hold.
+
+A durable marker closes new downloads before any constituent removal. Separate
+transactions remove at most 256 data receipts, nonroot catalogs or image pins,
+recording permanent cleanup identities before deleting receipts. Once those sets
+are empty, final metadata and the exact root registration are unlinked atomically.
+Persistence failures roll back. The marker survives the generation for stable
+completion replay; a lost reply can resume safely.
+
+Metadata unlinking never proves physical absence. Existing cleanup independently
+removes old ciphertext and repeated late arrivals. Live images and both retained
+recovery sets remain intact and independently decrypt in local and actual managed
+verification. See [retirement evidence](../plans/migration/evidence/05.4-generation-retirement.md).
 
 ## Service-only worker RPC
 

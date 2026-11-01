@@ -88,6 +88,18 @@
     },
     {
       "schema": "eb_private",
+      "table": "backup_retirements",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "generation_id": "uuid",
+        "budget_id": "uuid",
+        "created_at": "timestamptz",
+        "completed_at": "timestamptz?"
+      }
+    },
+    {
+      "schema": "eb_private",
       "table": "backup_snapshot_purges",
       "scope": "excluded",
       "reason": "operational-state",
