@@ -143,7 +143,7 @@ const partFields = {
   ciphertextBytes: cipherBytes,
   ciphertextSha256: digestSchema,
 };
-const dataPart = z
+export const portableDataPartSchema = z
   .strictObject({
     ...partFields,
     kind: z.literal("data"),
@@ -165,7 +165,7 @@ const imagePart = z
       value.plaintextSha256 === value.metadata.sha256,
   );
 export const portablePartSchema = z
-  .discriminatedUnion("kind", [dataPart, imagePart])
+  .discriminatedUnion("kind", [portableDataPartSchema, imagePart])
   .refine((value) => value.ciphertextBytes > value.plaintextBytes);
 export type PortablePart = z.infer<typeof portablePartSchema>;
 

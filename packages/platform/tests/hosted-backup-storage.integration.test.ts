@@ -1,3 +1,4 @@
+import { encodeHostedCatalog } from "@essential-budget/core/backup-catalog";
 import {
   Decrypter,
   generateX25519Identity,
@@ -67,6 +68,64 @@ function harness(timeoutMs = 1000) {
   return { fetch, controller, storage };
 }
 describe("bounded immutable hosted backup Storage transport", () => {
+  it("stores and independently decrypts catalog ciphertext with live-image references", async () => {
+    const page = {
+      format: "essential-budget-hosted-page-v1",
+      generationId,
+      id,
+      position: 1,
+      nextPage: null,
+      entries: [
+        {
+          kind: "image-reference",
+          objectId: generationId,
+          metadata: {
+            mimeType: "image/png",
+            byteSize: 100,
+            sha256: "a".repeat(64),
+            width: 5,
+            height: 5,
+          },
+        },
+      ],
+    };
+    const plaintext = encodeHostedCatalog(page);
+    const encrypted = await encryptPortableBytes({ recipient, plaintext });
+    const reference = {
+      id,
+      generationId,
+      ciphertextBytes: encrypted.ciphertextBytes,
+      ciphertextSha256: encrypted.ciphertextSha256,
+    };
+    const h = harness();
+    let saved: Uint8Array | undefined;
+    h.fetch.mockImplementation(async (url, init) => {
+      if (init.method === "POST") {
+        expect(init.body).toBeInstanceOf(ArrayBuffer);
+        saved = new Uint8Array(init.body as ArrayBuffer);
+        return json(url, {
+          Key: `eb-backups/${generationId}/${id}.age`,
+          Id: id,
+        });
+      }
+      return binary(url, saved!);
+    });
+    await h.storage.upload(reference, encrypted.ciphertext);
+    expect(await h.storage.inspect(reference)).toEqual({
+      state: "verified",
+      ciphertextBytes: reference.ciphertextBytes,
+      ciphertextSha256: reference.ciphertextSha256,
+    });
+    const reader = new Decrypter();
+    reader.addIdentity(identity);
+    expect(JSON.parse(await reader.decrypt(saved!, "text"))).toEqual(page);
+    saved![saved!.length - 1]! ^= 1;
+    expect(await h.storage.inspect(reference)).toEqual({ state: "corrupt" });
+    await expect(reader.decrypt(saved!)).rejects.toThrow();
+    expect(
+      h.fetch.mock.calls.filter(([, request]) => request.method === "POST"),
+    ).toHaveLength(1);
+  });
   it("uploads owned actual ciphertext to the exact opaque path and verifies downloaded bytes independently", async () => {
     const h = harness(),
       input = await fixture(4194304),

@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [05.4 hosted catalog increment](evidence/05.4-hosted-catalog-format.md) adds
+strict bounded encrypted metadata and captured live-image references, with generic
+immutable ciphertext transport. All 659 units, 326 integration cases and four
+actual SQL upload-coordinator cases pass; all 100 pure files meet four-metric 100%.
+Durable catalog construction, publication and complete restore remain pending.
+Continue directly through these dependencies without a checkpoint pause.
+
 The [05.4 service RPC increment](evidence/05.4-backup-rpc.md) composes six strictly
 validated service-only operations with bounded own-project transport and an outer
 lease check that rolls back late writes. All 652 units, 325 integration cases,

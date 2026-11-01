@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { validateSnapshotObject } from "../src/backup-object.js";
+import { validateBackupObject } from "../src/backup-object.js";
 const id = "00000000-0000-4000-8000-000000000001";
 const header = new TextEncoder().encode(
   `age-encryption.org/v1\n-> X25519 ${"A".repeat(43)}\n${"A".repeat(43)}\n--- ${"A".repeat(43)}\n`,
@@ -32,20 +32,41 @@ describe("actual immutable object byte validation", () => {
       [4194304, 4195512],
     ] as const) {
       const input = fixture(plain, cipher);
-      const checked = await validateSnapshotObject(
-        input.descriptor,
-        input.bytes,
-      );
+      const checked = await validateBackupObject(input.descriptor, input.bytes);
       expect(
         Buffer.from(checked.ciphertext).equals(Buffer.from(input.bytes)),
       ).toBe(true);
       expect(checked.descriptor).toEqual(input.descriptor);
     }
   });
+  it("validates catalog ciphertext using strict object metadata without fabricated entity fields", async () => {
+    const input = fixture();
+    const { id, generationId, ciphertextBytes, ciphertextSha256 } =
+      input.descriptor;
+    const reference = { id, generationId, ciphertextBytes, ciphertextSha256 };
+    expect(
+      (await validateBackupObject(reference, input.bytes)).descriptor,
+    ).toEqual(reference);
+    for (const invalid of [
+      { ...reference, ciphertextBytes: 200 },
+      { ...reference, ciphertextBytes: 4195513 },
+      { ...reference, ciphertextSha256: "invalid" },
+      { ...reference, entity: "account" },
+      { ...input.descriptor, entity: "unknown" },
+      { ...reference, url: "https://example.invalid" },
+    ])
+      await expect(validateBackupObject(invalid, input.bytes)).rejects.toThrow(
+        "invalid_input",
+      );
+    const before = structuredClone(reference);
+    const pending = validateBackupObject(reference, input.bytes);
+    reference.id = "00000000-0000-4000-8000-000000000009";
+    expect((await pending).descriptor).toEqual(before);
+  });
   it("owns both bytes and metadata before awaiting the digest", async () => {
     const input = fixture();
     const before = structuredClone(input);
-    const pending = validateSnapshotObject(input.descriptor, input.bytes);
+    const pending = validateBackupObject(input.descriptor, input.bytes);
     input.bytes.fill(0);
     input.descriptor.id = "00000000-0000-4000-8000-000000000002";
     const result = await pending;
@@ -67,20 +88,20 @@ describe("actual immutable object byte validation", () => {
       detached,
     ])
       await expect(
-        validateSnapshotObject(input.descriptor, bytes),
+        validateBackupObject(input.descriptor, bytes),
       ).rejects.toThrow("invalid_input");
-    await expect(validateSnapshotObject(null, input.bytes)).rejects.toThrow(
+    await expect(validateBackupObject(null, input.bytes)).rejects.toThrow(
       "invalid_input",
     );
     const changed = input.bytes.slice();
     changed[200] = 1;
     await expect(
-      validateSnapshotObject(input.descriptor, changed),
+      validateBackupObject(input.descriptor, changed),
     ).rejects.toThrow("invalid_input");
     const malformed = input.bytes.slice();
     malformed[0] = 0;
     await expect(
-      validateSnapshotObject(input.descriptor, malformed),
+      validateBackupObject(input.descriptor, malformed),
     ).rejects.toThrow("invalid_input");
   });
 });

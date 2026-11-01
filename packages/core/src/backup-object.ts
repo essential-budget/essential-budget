@@ -1,16 +1,29 @@
-import { DomainError } from "./primitives.js";
+import { z } from "zod";
+import { DomainError, countSchema, uuidSchema } from "./primitives.js";
 import { snapshotUploadDescriptorSchema } from "./backup-upload.js";
 import {
   inspectPortableCiphertext,
   portableBytesSha256,
 } from "./portable-cipher.js";
 
+/** Metadata for catalog ciphertext, without pretending it is an entity-data part. */
+export const backupCipherReferenceSchema = z.strictObject({
+  id: uuidSchema,
+  generationId: uuidSchema,
+  ciphertextBytes: countSchema.min(201).max(4195512),
+  ciphertextSha256: z.string().regex(/^[a-f0-9]{64}$/),
+});
+export const backupObjectDescriptorSchema = z.union([
+  snapshotUploadDescriptorSchema,
+  backupCipherReferenceSchema,
+]);
+
 /** Validate actual owned ciphertext against an immutable reservation; never infer recovery from metadata alone. */
-export async function validateSnapshotObject(
+export async function validateBackupObject(
   descriptor: unknown,
   input: unknown,
 ) {
-  const parsed = snapshotUploadDescriptorSchema.safeParse(descriptor);
+  const parsed = backupObjectDescriptorSchema.safeParse(descriptor);
   if (
     !parsed.success ||
     !(input instanceof Uint8Array) ||

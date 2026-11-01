@@ -91,6 +91,10 @@
     "./backup-worker": {
       "types": "./dist/backup-worker.d.ts",
       "default": "./dist/backup-worker.js"
+    },
+    "./backup-catalog": {
+      "types": "./dist/backup-catalog.d.ts",
+      "default": "./dist/backup-catalog.js"
     }
   },
   "scripts": {

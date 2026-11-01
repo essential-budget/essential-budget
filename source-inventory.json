@@ -2882,5 +2882,13 @@
   "supabase/migrations/0055_hosted_backup_worker.sql": {
     "kind": "effect",
     "reason": "Service-only fixed backup operation dispatch with private current authority and transactional final handoff"
+  },
+  "packages/core/src/backup-catalog.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded hosted catalog metadata, explicit pinned-image references and verified descriptor projection"
+  },
+  "packages/core/tests/backup-catalog.unit.test.ts": {
+    "kind": "test",
+    "reason": "Hosted catalog scope, exact counts, bounded pages, identity collisions and deterministic encoding controls"
   }
 }

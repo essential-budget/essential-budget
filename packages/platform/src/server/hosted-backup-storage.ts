@@ -1,6 +1,8 @@
 import { DomainError } from "@essential-budget/core/primitives";
-import { snapshotUploadDescriptorSchema } from "@essential-budget/core/backup-upload";
-import { validateSnapshotObject } from "@essential-budget/core/backup-object";
+import {
+  backupObjectDescriptorSchema,
+  validateBackupObject,
+} from "@essential-budget/core/backup-object";
 import { interruptible } from "../async-request.js";
 import {
   createHostedServiceExchange,
@@ -22,10 +24,10 @@ export function createHostedBackupStorage(
   return {
     async upload(descriptor: unknown, bytes: unknown): Promise<void> {
       if (signal.aborted) throw new DomainError("transport_outcome_unknown");
-      let checked: Awaited<ReturnType<typeof validateSnapshotObject>>;
+      let checked: Awaited<ReturnType<typeof validateBackupObject>>;
       try {
         checked = await interruptible(
-          validateSnapshotObject(descriptor, bytes),
+          validateBackupObject(descriptor, bytes),
           signal,
         );
       } catch (error) {
@@ -57,7 +59,7 @@ export function createHostedBackupStorage(
       requireBackupUploadReply(object, reply.body);
     },
     async inspect(input: unknown) {
-      const parsed = snapshotUploadDescriptorSchema.safeParse(input);
+      const parsed = backupObjectDescriptorSchema.safeParse(input);
       if (!parsed.success) throw new DomainError("invalid_input");
       const descriptor = parsed.data;
       const request = backupStorageRequest(exchange.projectReference, "read", {
@@ -73,7 +75,7 @@ export function createHostedBackupStorage(
       }
       try {
         const checked = await interruptible(
-          validateSnapshotObject(descriptor, reply.body),
+          validateBackupObject(descriptor, reply.body),
           signal,
         );
         if (signal.aborted) throw new DomainError("transport_outcome_unknown");
