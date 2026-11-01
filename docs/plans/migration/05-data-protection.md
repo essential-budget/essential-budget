@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture and bounded encryption.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,14 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 encrypted-part increment](evidence/05.4-portable-encryption.md) adds
+bounded canonical X25519 preflight and actual independent public-key encryption
+with exact sizes and digests. All 616 unit, 285 integration and three standalone
+CLI cases pass; all 90 pure files meet four-metric 100%. The CLI recovers a full
+4 MiB production part and rejects corruption. Complete generation, download and
+restore remain pending. Continue bounded snapshot reads and durable publication;
+no desktop/GCP dependency or whole-row acceptance change is introduced.
 
 The [05.4 snapshot increment](evidence/05.4-hosted-snapshot.md) adds private fenced
 owner capture, 38 fixed serializers, permanent currency state, captured encrypted

@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 679 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 683 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Portable encrypted work units in 05.4
+
+One additional pure core module covers byte-input contracts, exact canonical
+STREAM sizing, header preflight and deterministic bounded digests. All 90 pure
+files meet four-metric 100% in 616 unit cases; classification covers 683 files.
+The platform isolates actual random public-key encryption and sanitizes failures.
+All 285 integration and three independent CLI cases pass, including exact 4 MiB
+recovery and corruption refusal. D638 preserves the initial structural-comparison
+timeout and corrected exact byte assertion. See [encryption evidence](../plans/migration/evidence/05.4-portable-encryption.md).
 
 ## Private hosted snapshot and column inventory in 05.4
 

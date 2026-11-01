@@ -5,6 +5,21 @@ implemented. Private hosted snapshot capture is implemented and locally verified
 pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
+## Encrypted work units
+
+The implemented `portable-encryption` platform subpath encrypts one owned plaintext
+buffer up to 4 MiB using only its public recipient. It returns actual plaintext
+and ciphertext sizes and SHA-256 digests. Input is copied before asynchronous
+work; shared, detached, empty and oversized buffers are rejected. Independent
+calls use fresh randomness. Neither a passphrase nor a private identity is needed.
+
+Own-format preflight accepts one canonical X25519 stanza and exact STREAM chunk
+sizes. Maximum output for 4 MiB plaintext is 4,195,512 bytes. Preflight and digests
+do not replace authenticated decryption. The independent CLI recovers production
+parts using the saved encrypted identity and exact passphrase; altered ciphertext
+fails. Archive assembly, metadata binding, scoped browser decryption and atomic
+restore remain separate requirements. See [encryption evidence](../plans/migration/evidence/05.4-portable-encryption.md).
+
 ## Private hosted capture
 
 The hosted capture primitive materializes one coherent budget into private ordered
