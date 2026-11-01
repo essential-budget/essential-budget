@@ -37,6 +37,21 @@ receipts. Zero-completed-row fragments still advance verified bytes; completed
 source data is distinct from a published or recoverable generation. Catalogs and publication remain pending. See
 [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
 
+## Hosted catalog format
+
+Strict hosted root/page contracts preserve captured metadata, exhaustive counts,
+verified data descriptors and pinned immutable live-image references. Pages hold
+at most 256 entries with canonical ciphertext links. Data descriptors retain the
+producer's 2,048-row and 4 MiB bounds; image references carry validated plaintext
+metadata without fabricated encrypted descriptors. Portable exports encrypt image
+bytes separately. Root totals, local identity collisions and direct cycles are
+checked; durable cross-page uniqueness and publication remain required.
+
+The immutable Storage adapter accepts complete data descriptors or strict catalog
+ciphertext references. Both require actual owned-byte envelope, size and digest
+verification. Unknown fields cannot turn a malformed data descriptor into a generic
+object. See [catalog evidence](../plans/migration/evidence/05.4-hosted-catalog-format.md).
+
 ## Service-only worker RPC
 
 The hosted worker composes capture, context, read, reserve, verify and abandon

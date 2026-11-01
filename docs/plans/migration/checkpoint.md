@@ -16,6 +16,36 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Hosted catalog format verified; continue durable construction (2026-11-01)
+
+The RPC and actual managed proof are committed as `ff012d9`, with document-only
+mirror `91a2af8`. All 671 original non-document files and staged desktop drafts
+remain preserved. Continue immediately after this local checkpoint.
+
+The [05.4 hosted catalog increment](evidence/05.4-hosted-catalog-format.md) adds
+strict bounded root/page contracts, exact verified-data projection and captured
+live-image references. Generic catalog ciphertext uses the same immutable Storage
+validation without invented source rows. Pages hold at most 256 entries; metadata
+cannot import credentials, personal-only entities or invalid producer counts.
+
+All 659 units, 326 integrations, 21 components and four actual SQL upload-coordinator
+cases pass. All 100 pure files meet four-metric 100%, including unimported source.
+Final static, package and artifact graphs pass in 10.875, 10.718 and 4.313 seconds.
+The artifact check covers 1,000 inputs, 35 artifacts and 1,271 exact locked licenses;
+all nine implementation files match their frozen binding. D659–D660 preserve the
+failed padding-size assumption and subsequent strict-bound review corrections.
+Disposable local containers are absent. No migration or frontend change; UI 0.0.74.
+
+Next: commit and mirror only documents, then build authoritative durable catalogs
+from verified part receipts and immutable captured image metadata. Construct pages
+from the last toward the first, then the root; preserve randomized ciphertext
+reservations and reconcile unknown replies before advancing. Finish atomic
+publication, previous-generation preservation, guarded cleanup, image/download pins,
+progress-safe jobs, streamed exports and atomic restore. Cross-page uniqueness and
+actual linked-byte checks remain required. No new hosted proof is claimed for this
+format increment; the preceding actual five-part proof remains historical. Continue
+without stopping at commits or context boundaries. Next unused defect: D661.
+
 ## Service backup RPC and actual managed storage verified (2026-11-01)
 
 The upload coordinator is committed as `78b1131`, with document-only mirror

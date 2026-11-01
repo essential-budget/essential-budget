@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D660: hosted catalog draft inherits overly broad portable descriptor limits
+
+Review finds that the initial hosted catalog draft accepts more completed rows
+than the producer's eight-read work bound or the plaintext byte count, and inherits
+portable page-link size bounds instead of the canonical hosted age envelope.
+Require at most 2,048 rows, no more rows than plaintext bytes, and 201–4,195,512-byte
+links. These are per-work-unit constraints, not total content quotas. Add hostile
+boundary controls and rerun the complete applicable checks before promotion.
+
+Resolved 2026-11-01: Hosted entries now enforce the producer row bound, row-to-byte relation and canonical ciphertext links. The upload-to-catalog projection applies those same checks. Hostile boundaries and the full final static, package and relevant SQL checks pass. See [catalog evidence](../plans/migration/evidence/05.4-hosted-catalog-format.md).
+
+## D659: maximum catalog-page test assumes an unjustified minimum encoded size
+
+The first catalog static run records 658 passing unit cases and one failure in
+7.33 seconds (six of seven tasks pass; graph 10.972 seconds). The maximum 256-entry
+page encodes to 89,783 bytes, below the fixture's arbitrary 100,000-byte minimum.
+The real contract is a bounded complete page, not minimum padding. Assert all 256
+entries survive encoding and retain the 256 KiB upper bound and strict maximum
+entry-count controls. Preserve the failed run and repeat the complete unit gate.
+
+Resolved 2026-11-01: The maximum page retains all 256 entries below the 256 KiB upper bound. The incorrect padding expectation is removed, while oversized pages and invalid metadata remain rejected. All 659 unit cases pass with all 100 pure files at four-metric 100%. See [catalog evidence](../plans/migration/evidence/05.4-hosted-catalog-format.md).
+
 ## D658: actual hosted backup production proof returns invalid input
 
 The second managed run successfully seeds the complete synthetic job and verifies
