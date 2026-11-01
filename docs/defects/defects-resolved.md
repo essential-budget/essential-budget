@@ -1,5 +1,34 @@
 # Resolved defects
 
+## D649: Storage policy exports an unused object type
+
+Found 2026-10-31 in the first complete Storage-policy static graph. The unused
+export gate rejects an object type with no consumer. Keep the runtime schema
+private to its validated key builder and remove the unused type export. Preserve
+the failed graph and rerun all required checks.
+
+Resolved 2026-11-01: the unused type export is removed and the runtime key schema is private. The reviewed seven-task static graph passes in 11.432 seconds, including the unused-export gate. Preserve the preceding three-of-seven failure in 5.081 seconds. See [Storage evidence](../plans/migration/evidence/05.4-backup-storage.md).
+
+## D648: ciphertext corruption fixture can accidentally retain a random byte
+
+Found 2026-10-31 during review after all 304 integration cases passed. One input
+refusal case writes a constant byte into random ciphertext; that byte can already
+have the same value, making the corruption control intermittent. Flip a bit
+instead so every run changes the exact ciphertext, without changing assertions.
+Require the corrected complete package replay.
+
+Resolved 2026-11-01: the fixture flips a bit, guaranteeing an altered ciphertext byte. The corrected complete package graph passes all twelve tasks and 304 integration cases in 10.939 seconds. The preceding 11.078-second passing run remains evidence of the original fixture limitation, not a substitute for this replay. See [Storage evidence](../plans/migration/evidence/05.4-backup-storage.md).
+
+## D647: shared exchange exposes widened worker response status typing
+
+Found 2026-10-31 in the first Storage static graph. The new bounded response
+contract accepts only 200 or 202, while existing fixed worker request plans infer
+their status constants as generic numbers. Platform build fails after two tasks.
+Retain literal types on those existing constants; do not loosen the response
+contract or change runtime status behavior. Rerun static and transport regressions.
+
+Resolved 2026-11-01: fixed worker response statuses retain literal types. No runtime status behavior or validation limit changes. The preliminary correction passes seven static tasks in 10.176 seconds; the final reviewed static graph passes in 11.432 seconds and complete package transport regressions pass. Preserve the original two-task platform build failure in 3.381 seconds. See [Storage evidence](../plans/migration/evidence/05.4-backup-storage.md).
+
 ## D646: eight-batch upload fixture computes fractional ciphertext size from a numeric aggregate
 
 Found 2026-10-31 in the reviewed six-suite SQL run: 90 cases pass and the new

@@ -16,6 +16,46 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Private Storage verified; continue bounded worker composition (2026-11-01)
+
+The durable receipt increment is committed as `3eac982`, with document-only mirror
+`c4e851d`. All 671 original non-document files and staged desktop drafts remain
+preserved. Continue after verification, local commit and any context boundary.
+
+The [05.4 Storage increment](evidence/05.4-backup-storage.md) adds private immutable
+ciphertext uploads and bounded readback that verifies actual bytes. Lost replies
+reconcile without repeating uploads; browser roles cannot access the backup bucket.
+All 642 units and 304 integration cases pass; 96 pure files meet four-metric 100%.
+All 1,086 SQL cases across 51 suites, 46 focused SQL and 18 browser/database smoke
+cases pass. Private worker composition, catalogs, publication and
+complete restore remain pending; continue through these dependencies.
+
+Migration 0054 adds the private binary backup bucket and four restrictive client
+policies. Shared HTTP lifecycle handling preserves job/delivery behavior while
+supporting bounded binary readback. Modern server keys use the API-key header only.
+Owned ciphertext validation precedes immutable uploads; exact readback precedes
+verification. Missing buckets, authorization errors and arbitrary failures never
+count as missing objects. No public backup job or client bucket access is enabled.
+Application tables/types and the 80-table, 883-column portable inventory are unchanged.
+
+The final package graph passes twelve tasks in 10.939 seconds. The static graph
+passes seven tasks in 11.432 seconds; 708 sources are classified. All 46 focused
+SQL cases pass in 20.24 seconds and all 18 browser/database smoke cases pass in
+72.52 seconds. D647–D649 retain the literal-status typing, corruption fixture and
+unused-export failures and corrections. The complete SQL regression passes all
+1,086 cases across 51 suites in 603.91 seconds (604.167-second graph). Independent
+disposable cleanup is empty. All six source/artifact tasks pass in 4.343 seconds,
+covering 983 source inputs, 35 artifacts and 1,271 exact locked license entries.
+All sixteen frozen implementation hashes match. Final full formatting passes. Frontend stays 0.0.74.
+No managed credentials, GCP or desktop runtime validation are used.
+
+Next: commit with document-only mirror, then promote the bounded worker composition drafted privately while tests
+run. Strictly validate captured context and correlate receipts; reconcile a pending
+object before new encryption. Keep uncertainty durable, retain abandoned IDs for
+late-write cleanup, and handle zero-completed-row fragments. Continue service-only
+fenced wrappers, catalogs, atomic publication, image/download pin lifetimes,
+streamed portable downloads and atomic restore. Next unused defect: D650.
+
 ## Durable receipts verified; continue Storage integration (2026-10-31)
 
 The preparation increment is committed as `6d131a2`, with document-only mirror
