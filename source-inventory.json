@@ -2962,5 +2962,37 @@
   "packages/platform/tests/backup-image-step.integration.test.ts": {
     "kind": "test",
     "reason": "Actual image decoder and service transport composition with interruption and authority controls"
+  },
+  "packages/core/src/backup-maintenance.ts": {
+    "kind": "pure",
+    "reason": "Strict portable validation and pure boundary policy"
+  },
+  "packages/core/tests/backup-maintenance.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "packages/platform/src/server/backup-maintenance-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict portable validation and pure boundary policy"
+  },
+  "packages/platform/src/server/hosted-backup-maintenance.ts": {
+    "kind": "effect",
+    "reason": "Bounded service orchestration or private transactional database effects"
+  },
+  "supabase/migrations/0059_backup_snapshot_purge.sql": {
+    "kind": "effect",
+    "reason": "Bounded service orchestration or private transactional database effects"
+  },
+  "packages/platform/tests/backup-maintenance-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "packages/platform/tests/backup-maintenance.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "scripts/tests/backup-maintenance.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
   }
 }

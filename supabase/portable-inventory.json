@@ -55,6 +55,17 @@
     },
     {
       "schema": "eb_private",
+      "table": "backup_snapshot_purges",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "generation_id": "uuid",
+        "purged_rows": "int8",
+        "complete": "bool"
+      }
+    },
+    {
+      "schema": "eb_private",
       "table": "backup_snapshot_rows",
       "scope": "excluded",
       "columns": {

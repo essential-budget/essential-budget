@@ -107,6 +107,10 @@
     "./backup-publication": {
       "types": "./dist/backup-publication.d.ts",
       "default": "./dist/backup-publication.js"
+    },
+    "./backup-maintenance": {
+      "types": "./dist/backup-maintenance.d.ts",
+      "default": "./dist/backup-maintenance.js"
     }
   },
   "scripts": {

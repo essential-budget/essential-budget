@@ -16,6 +16,39 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Bounded staging cleanup verified; continue abandoned-object cleanup (2026-11-01)
+
+Publication is committed as `ea2b89c`, with document-only mirror `8b260ae`.
+All 671 original non-document files and staged desktop drafts remain preserved.
+Continue immediately without a checkpoint pause.
+
+The [05.4 cleanup increment](evidence/05.4-snapshot-purge.md) removes at most 256
+staging rows per service-only transaction after verified publication. Exact counts,
+rollback, current/prior generation protection and retry behavior pass. Captured
+headers, encrypted objects, files, image pins and publication metadata remain intact;
+all five production ciphertext objects independently decrypt after staging is gone.
+A lost committed purge reply resumes safely. No public backup job is registered.
+
+All 677 units, 355 integrations, 21 components, 60 focused SQL cases and 18
+browser/database smoke cases pass. All 106 pure files retain four-metric 100%:
+2,319 statements, 1,749 branches, 559 functions and 2,121 lines. Final static,
+package, focused SQL and smoke graphs take 11.036, 11.782, 87.934 and 75.343 seconds.
+Inventories and raw types agree with 85 tables/905 columns; hosted types add 18
+lines and local types remain unchanged. Source classification covers 749 files.
+All 1,163 full SQL cases across 57 suites pass in 723.49 seconds
+(723.757-second uncached graph). The six-task artifact graph passes in 4.31 seconds
+with three cached tasks, 1,031 source inputs, 35 artifacts and 1,271 exact locked
+licenses. All seventeen frozen source hashes match. Full formatting, privacy/links,
+whitespace and independent empty disposable-container checks pass. UI remains 0.0.74.
+D674–D676 preserve fixture review and failed package/SQL evidence with passing
+corrections. No hosted resource or controller is active.
+
+Next: commit and mirror only documents. Continue the prepared abandoned-object cleanup with
+retained tombstones, fenced deletion/readback and scheduled resweeps for late uploads.
+Then complete download pins, progress-safe public jobs, streamed export, content and
+dependency codecs, and atomic restore. Next unused defect: D677. Continue through
+commits and context boundaries; desktop and GCP remain deferred.
+
 ## Images and publication verified; continue bounded cleanup (2026-11-01)
 
 The catalog worker is committed as `444f022`, with document-only mirror `9a68c6e`.

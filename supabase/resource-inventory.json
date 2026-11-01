@@ -235,6 +235,13 @@
       "scopeRule": "fenced-budget-owner",
       "test": "scripts/tests/backup-publication.database.test.ts",
       "tables": ["backup_publications"]
+    },
+    {
+      "family": "backup-maintenance",
+      "schema": "eb_private",
+      "scopeRule": "verified-publication-housekeeping",
+      "test": "scripts/tests/backup-maintenance.database.test.ts",
+      "tables": ["backup_snapshot_purges"]
     }
   ],
   "functions": [
@@ -1032,6 +1039,16 @@
       "name": "eb_private.fn_backup_publish",
       "test": "scripts/tests/backup-publication.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_purge",
+      "test": "scripts/tests/backup-maintenance.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_maintenance",
+      "test": "scripts/tests/backup-maintenance.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

@@ -1,3 +1,5 @@
+import { createHostedBackupMaintenance } from "../../packages/platform/src/server/hosted-backup-maintenance.js";
+import { backupMaintenanceRequestSchema } from "../../packages/core/src/backup-maintenance.js";
 import { createRequire } from "node:module";
 import {
   initializeImageValidator,
@@ -596,6 +598,100 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       pins: 1,
       receipts: 1,
       rows: 3,
+    });
+    const recoveryState = `jsonb_build_object('header',(SELECT to_jsonb(s) FROM eb_private.backup_snapshots s),'generation',(SELECT to_jsonb(g) FROM public.backup_generations g),'current',(SELECT to_jsonb(c) FROM public.backup_current c),'files',(SELECT jsonb_agg(to_jsonb(f) ORDER BY id) FROM public.file_objects f),'pins',(SELECT jsonb_agg(to_jsonb(p) ORDER BY object_id) FROM public.object_pins p),'parts',(SELECT jsonb_agg(to_jsonb(p) ORDER BY id) FROM eb_private.backup_upload_parts p),'catalogs',(SELECT jsonb_agg(to_jsonb(c) ORDER BY id) FROM eb_private.backup_catalog_objects c),'publication',(SELECT to_jsonb(p) FROM eb_private.backup_publications p))`;
+    const beforePurge = await value(`SELECT ${recoveryState};`);
+    let losePurgeReply = true;
+    const maintenance = createHostedBackupMaintenance(
+      {
+        projectReference: "a".repeat(20),
+        publishableKey: "sb_publishable_" + "p".repeat(32),
+        secretKey: "sb_secret_" + "s".repeat(32),
+        timeoutMs: 5000,
+      },
+      {
+        now: () => 0,
+        async fetch(url, input) {
+          expect(url).toBe(
+            `https://${"a".repeat(20)}.supabase.co/rest/v1/rpc/fn_backup_maintenance`,
+          );
+          if (typeof input.body !== "string")
+            throw new Error("Expected JSON housekeeping request");
+          const body = z
+            .strictObject({ request: backupMaintenanceRequestSchema })
+            .parse(JSON.parse(input.body));
+          const result = await value(
+            `BEGIN;SET LOCAL ROLE service_role;SELECT public.fn_backup_maintenance(${json(body.request)});COMMIT;`,
+          );
+          if (losePurgeReply) {
+            losePurgeReply = false;
+            throw new Error("Synthetic lost committed cleanup reply");
+          }
+          const response = new Response(JSON.stringify(result), {
+            headers: { "content-type": "application/json" },
+          });
+          Object.defineProperty(response, "url", { value: url });
+          return response;
+        },
+      },
+      new AbortController().signal,
+    );
+    const purge = {
+      operation: "purge-snapshot",
+      generationId: complete.generationId,
+      limitRows: 1,
+    };
+    await expect(maintenance.purge(purge)).rejects.toThrow(
+      "transport_outcome_unknown",
+    );
+    expect(
+      await value(
+        "SELECT count(*)::integer FROM eb_private.backup_snapshot_rows;",
+      ),
+    ).toBe(2);
+    expect(await maintenance.purge(purge)).toEqual({
+      state: "snapshot-purged",
+      generationId: complete.generationId,
+      deletedRows: 1,
+      purgedRows: 2,
+      rowCount: 3,
+      complete: false,
+    });
+    expect(await maintenance.purge(purge)).toEqual({
+      state: "snapshot-purged",
+      generationId: complete.generationId,
+      deletedRows: 1,
+      purgedRows: 3,
+      rowCount: 3,
+      complete: true,
+    });
+    expect(await maintenance.purge(purge)).toEqual({
+      state: "snapshot-purged",
+      generationId: complete.generationId,
+      deletedRows: 0,
+      purgedRows: 3,
+      rowCount: 3,
+      complete: true,
+    });
+    expect(
+      await value(
+        "SELECT count(*)::integer FROM eb_private.backup_snapshot_rows;",
+      ),
+    ).toBe(0);
+    expect(await value(`SELECT ${recoveryState};`)).toEqual(beforePurge);
+    for (const receipt of receipts)
+      expect(
+        await crypto.recoverSummary(
+          h.saved.get(`${receipt.generationId}/${receipt.id}.age`)!,
+        ),
+      ).toEqual({
+        bytes: receipt.plaintextBytes,
+        sha256: receipt.plaintextSha256,
+      });
+    expect(await h.ports.publish(claim)).toMatchObject({
+      state: "generation-published",
+      generationId: complete.generationId,
+      root: complete.root,
     });
   });
 });

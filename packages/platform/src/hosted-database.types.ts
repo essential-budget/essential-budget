@@ -37,6 +37,11 @@ export type Database = {
         generation_id: string;
         previous_generation_id: string | null;
       };
+      backup_snapshot_purges: {
+        generation_id: string;
+        purged_rows: string;
+        complete: boolean;
+      };
       backup_snapshot_rows: {
         generation_id: string;
         ordinal: string;
@@ -287,6 +292,13 @@ export type Database = {
           target_job: string | null;
           token: string | null;
           fence_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_snapshot_purge: {
+        Args: {
+          target_generation: string | null;
+          row_limit: number | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -1751,6 +1763,12 @@ export type Database = {
     };
     Functions: {
       fn_account_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_maintenance: {
         Args: {
           request: DatabaseJson | null;
         };

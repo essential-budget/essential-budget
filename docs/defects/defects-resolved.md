@@ -1,5 +1,53 @@
 # Resolved defects
 
+## D676: cleanup revocation fixture uses an unsupported role name
+
+Found 2026-11-01 in the first focused SQL run: 43 cases pass and one fails across
+five suites in 80.24 seconds (80.496-second graph). The revocation setup uses
+`viewer`, but the established database role is `view`. Correct the synthetic
+setup without changing the cleanup permission policy. Preserve
+`.local/backup-maintenance-sql-first.log`. Its requested privilege-suite filename
+also does not exist, so that run provides no complete privilege-matrix evidence;
+the corrected invocation explicitly includes `policies.database.test.ts` and
+checks all supplied paths before execution. Corrected verification is pending.
+
+Resolved by the corrected twelve-task uncached package graph and all 60 focused
+SQL cases, including current-owner changes, corruption refusals and complete
+privileges. All 18 browser/database smoke cases also pass. Original findings and
+failed-run logs remain preserved; full SQL regression is recorded separately.
+
+## D675: package lint discovers a private proof bundle and an unused fixture parameter
+
+Found 2026-11-01 in the first maintenance package graph, which fails in 11.37
+seconds and cancels remaining tasks. The prior managed proof left its compiled
+JavaScript inside a package-local scratch directory, where package lint scans it.
+The new integration fixture also declares an unused request parameter. Preserve
+`.local/backup-maintenance-packages-first.log`. The compiled private proof is now
+preserved in a byte-verified compressed archive outside package inputs; its source
+and managed receipts remain. The fixture now verifies the actual HTTP method.
+No lint suppression or exclusion changes. Corrected package verification is pending.
+
+Resolved by the corrected twelve-task uncached package graph and all 60 focused
+SQL cases, including current-owner changes, corruption refusals and complete
+privileges. All 18 browser/database smoke cases also pass. Original findings and
+failed-run logs remain preserved; full SQL regression is recorded separately.
+
+## D674: corrupt-publication fixture must isolate existing database constraints
+
+Found 2026-11-01 during review of the bounded cleanup tests, before their first
+SQL run. The draft attempts to clear verification/publication timestamps while
+leaving a published generation, but existing database constraints reject those
+states before the new housekeeping guard can run. That would test fixture setup
+instead of the intended refusal boundary. Each synthetic corruption control now
+removes only its corresponding constraint inside a transaction that is rolled
+back, preserving normal invariants and production enforcement. Corrected SQL
+verification is pending.
+
+Resolved by the corrected twelve-task uncached package graph and all 60 focused
+SQL cases, including current-owner changes, corruption refusals and complete
+privileges. All 18 browser/database smoke cases also pass. Original findings and
+failed-run logs remain preserved; full SQL regression is recorded separately.
+
 ## D673: opt-in publication probe mixes source and package error identities
 
 Pre-launch review of the separate managed publication probe finds an `instanceof`
