@@ -16,6 +16,38 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Service backup RPC and actual managed storage verified (2026-11-01)
+
+The upload coordinator is committed as `78b1131`, with document-only mirror
+`15b8b80`. All 671 original non-document files and staged desktop drafts remain
+preserved. Continue immediately after this verified checkpoint and local commit.
+
+The [05.4 service RPC increment](evidence/05.4-backup-rpc.md) adds strict capture,
+context, read, reserve, verify and abandon operations with service-only grants,
+bounded own-project transport and outer current-owner/lease rollback. The public
+backup job remains unregistered; no current pointer is published.
+
+All 652 units, 325 integration cases, 21 components, 79 focused SQL cases,
+1,102 full SQL cases across 53 suites and 18 browser/database smoke cases pass.
+All 99 pure files meet four-metric 100%. The final artifact graph covers 997 inputs,
+35 artifacts and 1,271 exact locked licenses. All 15 implementation hashes match.
+The UI remains 0.0.74; no local schema change is introduced.
+
+Actual isolated free Supabase validation passes five immutable stored parts,
+503 rows, 5,440,577 plaintext bytes and a full 4 MiB fragment. Both lost replies
+reconcile. Independent decryption recovers every stored part and rejects tampering.
+SQL confirms exact verified totals with one pending generation and no current
+pointer; browser owners cannot list its objects. D656–D658 preserve three fixture
+corrections and every failed run. All four temporary projects are deleted and
+independently confirmed absent. Disposable local containers are absent too.
+
+Next: commit this increment and mirror only documents, then implement bounded
+encrypted hosted catalog pages/root over verified data and pinned live image
+references. Keep portable encrypted image descriptors separate. Continue atomic
+publication, previous-generation preservation, guarded cleanup, active download
+pins, progress-safe jobs, streamed exports and atomic restore. No desktop/GCP
+work or checkpoint pause. Next unused defect: D659.
+
 ## Bounded upload coordinator; continue service composition (2026-11-01)
 
 The Storage increment is committed as `382ff2a`, with document-only mirror

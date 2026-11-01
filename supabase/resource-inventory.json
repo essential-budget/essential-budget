@@ -956,6 +956,11 @@
       "name": "eb_private.fn_backup_upload_abandon",
       "test": "scripts/tests/backup-upload.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_worker",
+      "test": "scripts/tests/backup-worker.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [05.4 service RPC increment](evidence/05.4-backup-rpc.md) composes six strictly
+validated service-only operations with bounded own-project transport and an outer
+lease check that rolls back late writes. All 652 units, 325 integration cases,
+1,102 SQL cases across 53 suites and 18 browser/database smoke cases pass; all 99
+pure files meet four-metric 100%. Actual managed uploads, independent decryption, tamper rejection, lost replies
+and complete cleanup also pass.
+Catalogs, publication and complete restore remain pending; continue directly.
+
 The [05.4 upload-coordinator increment](evidence/05.4-upload-coordinator.md) connects
 captured-context validation, bounded encryption, immutable reservations, actual
 Storage readback and fenced receipt transitions. All 647 units and 319 integration

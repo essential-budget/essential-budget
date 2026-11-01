@@ -1642,6 +1642,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_worker: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budget_mutate: {
         Args: {
           request: DatabaseJson | null;

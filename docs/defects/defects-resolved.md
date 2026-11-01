@@ -1,5 +1,47 @@
 # Resolved defects
 
+## D658: actual hosted backup production proof returns invalid input
+
+The second managed run successfully seeds the complete synthetic job and verifies
+anonymous and signed-in browser RPC denial, but the production child returns
+`invalid_input`. The initial sanitized result does not identify its failing stage.
+Cleanup and independent complete organization absence checks pass. Add bounded,
+nonsecret stage/operation diagnostics, establish the exact cause, and retain the
+failed run before correcting implementation or fixture behavior.
+
+The third run diagnoses the failure after all five real uploads, readbacks and
+SQL verifications, including both lost replies. The proof's independent download
+passes the full data descriptor to a deliberately strict two-field object-path
+contract. Select only its generation and object IDs; retain the strict production
+contract. Cleanup and independent absence pass again. Full independent decryption
+and tamper rejection still require the corrected complete rerun.
+
+Resolved 2026-11-01: The independent reader supplies only the two allowed object-path fields. The fourth complete managed run decrypts all five real stored objects, verifies 503 records and rejects tampered ciphertext. Both lost replies reconcile. No production input contract changes. See [RPC evidence](../plans/migration/evidence/05.4-backup-rpc.md).
+
+## D657: hosted backup proof omits the synthetic job scope revision
+
+The first isolated managed run applies all migrations and seeds synthetic content,
+but its manually inserted backup job is rejected before any upload operation.
+Review finds that the fixture creates the budget directly without creating the
+scope revision required by the job foreign key. The disposable project is deleted;
+an independent complete organization listing confirms absence. The first failed
+run remains preserved privately. Add the missing fixture scope and rerun the same
+production proof; no application constraint is relaxed.
+
+Resolved 2026-11-01: Adding the synthetic scope revision satisfies the unchanged job foreign key. The complete managed fixture and all production operations pass; cleanup and independent absence are verified. See [RPC evidence](../plans/migration/evidence/05.4-backup-rpc.md).
+
+## D656: private hosted proof starts outside its dependency-owning workspace
+
+Found 2026-11-01 before credentials or hosted resources were accessed. The ignored
+root-scope proof cannot resolve the pinned encryption dependency owned by the
+platform package. Its empty output then fails the preparation-result parser. Keep
+the private proof inside the platform workspace's ignored directory; do not add
+a root dependency or change the lockfile. Capture subprocess output in memory and
+parse only a successful run. Preserve the failed private preflight and require
+the corrected preparation and actual hosted proof.
+
+Resolved 2026-11-01: The private proof runs in its dependency-owning platform workspace. Preparation and the complete managed proof pass without adding dependencies or changing the lockfile. See [RPC evidence](../plans/migration/evidence/05.4-backup-rpc.md).
+
 ## D655: full-size snapshot fixture exceeds its disposable SQL output pipe
 
 Found 2026-11-01 in the first coordinator SQL run: 65 cases pass and two fail.

@@ -87,6 +87,10 @@
     "./backup-upload-context": {
       "types": "./dist/backup-upload-context.d.ts",
       "default": "./dist/backup-upload-context.js"
+    },
+    "./backup-worker": {
+      "types": "./dist/backup-worker.d.ts",
+      "default": "./dist/backup-worker.js"
     }
   },
   "scripts": {

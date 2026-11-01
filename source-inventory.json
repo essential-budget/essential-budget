@@ -2850,5 +2850,37 @@
   "scripts/tests/backup-upload-step.database.test.ts": {
     "kind": "test",
     "reason": "Behavior verification; not production code"
+  },
+  "packages/core/src/backup-worker.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded service-only backup request and capture result contracts"
+  },
+  "packages/core/tests/backup-worker.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict operation, claim, cursor and ciphertext request boundary cases"
+  },
+  "packages/platform/src/server/backup-rpc-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed own-project backup endpoint, strict request allowlist and bounded response plans"
+  },
+  "packages/platform/src/server/hosted-backup-worker.ts": {
+    "kind": "effect",
+    "reason": "Composes bounded credential-bearing RPC and Storage effects behind explicit upload capabilities"
+  },
+  "packages/platform/tests/backup-rpc-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Fixed RPC destination, request validation and independent response limits"
+  },
+  "packages/platform/tests/hosted-backup-worker.integration.test.ts": {
+    "kind": "test",
+    "reason": "Production RPC composition, full-size decoded fragments, credential and response lifecycle controls"
+  },
+  "scripts/tests/backup-worker.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual service-only worker grants, strict requests, current fences and outer-handoff rollback"
+  },
+  "supabase/migrations/0055_hosted_backup_worker.sql": {
+    "kind": "effect",
+    "reason": "Service-only fixed backup operation dispatch with private current authority and transactional final handoff"
   }
 }

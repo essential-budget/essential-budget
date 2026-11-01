@@ -15,13 +15,11 @@ import { DisposableDatabase } from "../../packages/feasibility/src/disposable-da
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { budget, fixture, id, json } from "./mutation-fixture.js";
-import { seed, job, token, capture } from "./backup-snapshot-fixture.js";
+import { seed, job, token } from "./backup-snapshot-fixture.js";
 import { createPortableCryptoFixture } from "../../packages/platform/tests/portable-crypto-fixture.js";
-import { createHostedBackupStorage } from "../../packages/platform/src/server/hosted-backup-storage.js";
-import {
-  runSnapshotUploadStep,
-  type SnapshotUploadPorts,
-} from "../../packages/platform/src/server/backup-upload-step.js";
+import { createHostedBackupWorker } from "../../packages/platform/src/server/hosted-backup-worker.js";
+import { backupWorkerRequestSchema } from "../../packages/core/src/backup-worker.js";
+import { runSnapshotUploadStep } from "../../packages/platform/src/server/backup-upload-step.js";
 import { decodeSnapshotUploadContext } from "../../packages/core/src/backup-upload-context.js";
 import { platformError } from "../../packages/core/src/errors.js";
 const claim = { jobId: job, claimToken: token, claimFence: 1 };
@@ -64,16 +62,33 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
     const saved = new Map<string, Uint8Array>();
     const methods: string[] = [];
     const controller = new AbortController();
-    const storage = createHostedBackupStorage(
+    const ports = createHostedBackupWorker(
       {
         projectReference: "a".repeat(20),
         publishableKey: "sb_publishable_" + "p".repeat(32),
         secretKey: "sb_secret_" + "s".repeat(32),
-        timeoutMs: 1000,
+        timeoutMs: 5000,
       },
       {
         now: () => 0,
+        newId: randomUUID,
         async fetch(url, request) {
+          if (url.endsWith("/rest/v1/rpc/fn_backup_worker")) {
+            expect(request.method).toBe("POST");
+            if (typeof request.body !== "string")
+              throw new Error("Expected JSON worker request");
+            const body = z
+              .strictObject({ request: backupWorkerRequestSchema })
+              .parse(JSON.parse(request.body));
+            const result = await value(
+              `BEGIN; SET LOCAL ROLE service_role; SELECT public.fn_backup_worker(${json(body.request)}); COMMIT;`,
+            );
+            const response = new Response(JSON.stringify(result), {
+              headers: { "content-type": "application/json" },
+            });
+            Object.defineProperty(response, "url", { value: url });
+            return response;
+          }
           methods.push(request.method!);
           const key = url.slice(url.indexOf("eb-backups/") + 11);
           let body: ConstructorParameters<typeof Response>[0];
@@ -105,30 +120,14 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       },
       controller.signal,
     );
-    const ports: SnapshotUploadPorts = {
-      context: () =>
-        value(`SELECT eb_private.fn_backup_upload_context(${args});`),
-      // The disposable SQL pipe has a 1 MiB output ceiling. Smaller source reads
-      // preserve that bound while the real coordinator still assembles 4 MiB parts.
-      read: (request) =>
-        value(
-          `SELECT eb_private.fn_backup_snapshot_read(${args},${request.cursor.row},${request.cursor.byte},${Math.min(request.limitBytes, 512 * 1024)});`,
-        ),
-      reserve: (_, descriptor) =>
-        value(
-          `SELECT eb_private.fn_backup_upload_reserve(${args},${json(descriptor)});`,
-        ),
-      verify: (_, descriptor) =>
-        value(
-          `SELECT eb_private.fn_backup_upload_verify(${args},'${descriptor.id}',${descriptor.ciphertextBytes},'${descriptor.ciphertextSha256}');`,
-        ),
-      abandon: (_, descriptor) =>
-        value(
-          `SELECT eb_private.fn_backup_upload_abandon(${args},'${descriptor.id}');`,
-        ),
-      storage,
-      newId: randomUUID,
-    };
+    // Bound each fixture SQL reply below its 1 MiB pipe ceiling while the
+    // production coordinator still assembles and encrypts full 4 MiB parts.
+    const read = ports.read;
+    ports.read = (request) =>
+      read({
+        ...request,
+        limitBytes: Math.min(request.limitBytes, 512 * 1024),
+      });
     return {
       ports,
       saved,
@@ -138,8 +137,13 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
   }
   it("recovers 502 immutable records with lost upload and committed verification replies", async () => {
     await sql(`INSERT INTO public.accounts(budget_id,name,balance,type) SELECT '${budget}','Synthetic coordinated '||n,n,'checking' FROM generate_series(1,500) n;
-      SELECT ${capture()}; UPDATE public.accounts SET name='Changed after capture '||id;`);
+      `);
     const h = harness();
+    expect(await h.ports.capture(claim)).toMatchObject({
+      state: "snapshot-ready",
+      rowCount: 502,
+    });
+    await sql("UPDATE public.accounts SET name='Changed after capture '||id;");
     const upload = h.ports.storage.upload;
     h.ports.storage.upload = async (...args) => {
       await upload(...args);
@@ -210,8 +214,12 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
   });
   it("uploads and independently decrypts a full 4 MiB zero-completion fragment before continuation", async () => {
     await sql(`INSERT INTO public.import_batches(budget_id,source_account_key,source_kind,currency,options)
-      VALUES('${budget}','synthetic-coordinator-large','manual','JPY',jsonb_build_object('value',repeat('x',5*1024*1024))); SELECT ${capture()};`);
+      VALUES('${budget}','synthetic-coordinator-large','manual','JPY',jsonb_build_object('value',repeat('x',5*1024*1024)));`);
     const h = harness();
+    expect(await h.ports.capture(claim)).toMatchObject({
+      state: "snapshot-ready",
+      rowCount: 3,
+    });
     let parts = 0,
       fragment = false;
     for (;;) {
@@ -245,8 +253,11 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
     });
   });
   it("retains an uncertain reservation, abandons absent bytes and preserves the old opaque identity", async () => {
-    await sql(`SELECT ${capture()};`);
     const h = harness();
+    expect(await h.ports.capture(claim)).toMatchObject({
+      state: "snapshot-ready",
+      rowCount: 2,
+    });
     const reserve = h.ports.reserve;
     let first = true;
     h.ports.reserve = async (...args) => {
@@ -271,8 +282,11 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
     expect(h.methods).toEqual(["GET", "POST", "GET"]);
   });
   it("refuses verification after current ownership is revoked during upload", async () => {
-    await sql(`SELECT ${capture()};`);
     const h = harness();
+    expect(await h.ports.capture(claim)).toMatchObject({
+      state: "snapshot-ready",
+      rowCount: 2,
+    });
     const upload = h.ports.storage.upload;
     h.ports.storage.upload = async (...args) => {
       await upload(...args);

@@ -1536,6 +1536,11 @@
       "name": "eb_private.fn_backup_upload_abandon",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_backup_worker",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
     }
   ]
 }
