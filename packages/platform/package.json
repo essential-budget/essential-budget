@@ -39,6 +39,10 @@
     "./portable-encryption": {
       "types": "./dist/portable-encryption.d.ts",
       "default": "./dist/portable-encryption.js"
+    },
+    "./portable-zip": {
+      "types": "./dist/portable-zip.d.ts",
+      "default": "./dist/portable-zip.js"
     }
   },
   "scripts": {
@@ -55,7 +59,8 @@
     "@supabase/auth-js": "2.118.0",
     "@supabase/realtime-js": "2.118.0",
     "zod": "4.6.7",
-    "age-encryption": "0.3.1"
+    "age-encryption": "0.3.1",
+    "@zip.js/zip.js": "2.23.0"
   },
   "devDependencies": {
     "vitest": "5.0.4"

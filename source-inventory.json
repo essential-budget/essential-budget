@@ -3230,5 +3230,21 @@
   "supabase/migrations/0070_backup_image_download.sql": {
     "kind": "effect",
     "reason": "Personal generation holds authorize only captured published images with exact confirmed metadata"
+  },
+  "packages/core/src/portable-zip.ts": {
+    "kind": "pure",
+    "reason": "Bounded stored-ZIP64 structure, exact header correlation and safe offsets; unit-only per-file coverage"
+  },
+  "packages/core/tests/portable-zip.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction structural corruption, overflow and immutable view boundary cases"
+  },
+  "packages/platform/src/portable-zip.ts": {
+    "kind": "effect",
+    "reason": "One approved-library entry writer streams bounded owned chunks with cancellation; structural policy is in the measured core codec"
+  },
+  "packages/platform/tests/portable-zip.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real ZIP library composition, CRC corruption, cancellation and IO failure boundaries"
   }
 }

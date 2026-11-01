@@ -139,6 +139,10 @@
     "./backup-export-image": {
       "types": "./dist/backup-export-image.d.ts",
       "default": "./dist/backup-export-image.js"
+    },
+    "./portable-zip": {
+      "types": "./dist/portable-zip.d.ts",
+      "default": "./dist/portable-zip.js"
     }
   },
   "scripts": {

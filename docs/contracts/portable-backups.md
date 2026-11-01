@@ -9,6 +9,19 @@ Untrusted row codecs, archive IO and complete restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
+## Bounded stored container primitives
+
+The approved ZIP library writes one bounded stored entry at its public global
+offset. The platform emits its local bytes and returns a central record of at most
+114 bytes; a pure codec emits the final 98-byte single-disk ZIP64 records. The own
+profile rejects compression, ZIP encryption, links, comments and extra disks. CRC
+and extraction stay with the library. Safe integer arithmetic covers offsets and
+counts without a total archive quota. The caller must stage unique opaque names
+and directory records on disk, discard partial destinations after failure, then
+validate complete ranges and encrypted manifest content before accepting recovery.
+Production bounded reading and complete archive composition remain pending. See
+[ZIP evidence](../plans/migration/evidence/05.5-bounded-zip.md).
+
 ## Durable internal job execution
 
 The service-only next/fail boundary derives phase and progress from committed backup
