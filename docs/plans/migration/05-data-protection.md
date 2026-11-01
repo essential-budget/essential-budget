@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption and durable upload receipts.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts and private Storage transport.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,14 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 Storage increment](evidence/05.4-backup-storage.md) adds private immutable
+ciphertext uploads and bounded readback that verifies actual bytes. Lost replies
+reconcile without repeating uploads; browser roles cannot access the backup bucket.
+All 642 units and 304 integration cases pass; 96 pure files meet four-metric 100%.
+All 1,086 SQL cases across 51 suites, 46 focused SQL and 18 browser/database smoke
+cases pass. Private worker composition, catalogs, publication and
+complete restore remain pending; continue through these dependencies.
 
 The [05.4 upload-receipt increment](evidence/05.4-upload-receipts.md) adds private
 captured-context reads, immutable reservations, exact source verification,

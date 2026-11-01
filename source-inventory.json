@@ -2786,5 +2786,49 @@
   "supabase/migrations/0053_hosted_backup_uploads.sql": {
     "kind": "effect",
     "reason": "Hosted transactional upload reservations, current authority checks and durable verification receipts"
+  },
+  "packages/core/src/backup-object.ts": {
+    "kind": "pure",
+    "reason": "Owned bounded ciphertext validation against an immutable source-bound descriptor"
+  },
+  "packages/core/tests/backup-object.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction actual digest, ciphertext shape and caller-mutation controls"
+  },
+  "packages/platform/src/server/service-exchange-policy.ts": {
+    "kind": "pure",
+    "reason": "Canonical own-project destinations and exact bounded worker or Storage response policy"
+  },
+  "packages/platform/src/server/hosted-service-exchange.ts": {
+    "kind": "effect",
+    "reason": "Shared privileged HTTP credentials, cancellation, timers and bounded response-body lifecycle"
+  },
+  "packages/platform/tests/service-exchange-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction destination, MIME, status and response-bound controls"
+  },
+  "packages/platform/src/server/backup-storage-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed private object paths, exact upload acknowledgements and specific missing-object evidence"
+  },
+  "packages/platform/src/server/hosted-backup-storage.ts": {
+    "kind": "effect",
+    "reason": "Owned ciphertext upload and bounded actual object inspection through the shared privileged HTTP lifecycle"
+  },
+  "packages/platform/tests/backup-storage-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction immutable object destination, acknowledgement and absence refusal controls"
+  },
+  "packages/platform/tests/hosted-backup-storage.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction actual encryption and controlled Storage transport, cancellation and corruption controls"
+  },
+  "supabase/migrations/0054_hosted_backup_storage.sql": {
+    "kind": "effect",
+    "reason": "Managed private binary backup bucket and restrictive client object policies"
+  },
+  "scripts/tests/backup-storage.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable actual backup bucket policy checks under hostile broad grants and current user roles"
   }
 }

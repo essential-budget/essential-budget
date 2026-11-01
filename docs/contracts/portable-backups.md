@@ -20,6 +20,23 @@ parts using the saved encrypted identity and exact passphrase; altered ciphertex
 fails. Archive assembly, metadata binding, scoped browser decryption and atomic
 restore remain separate requirements. See [encryption evidence](../plans/migration/evidence/05.4-portable-encryption.md).
 
+## Private immutable object transport
+
+The private `eb-backups` bucket accepts bounded binary objects up to 4,195,512
+bytes. Generation and part UUIDs determine each opaque path. Browser roles cannot
+read, insert, update or delete these objects, including when another permissive
+Storage policy exists. Server credentials travel only to the exact configured
+project HTTPS origin with redirects refused and bounded deadlines.
+
+Uploads copy and validate ciphertext before asynchronous work and never overwrite
+an existing object. A successful upload response does not verify a backup. Readback
+checks actual bounded bytes against the canonical envelope and reserved size and
+SHA-256. Exact missing-object evidence differs from corrupt bytes and uncertain
+transport responses. A lost upload reply is reconciled by readback, without another
+upload. Durable progress still requires current fenced SQL authority. This transport
+increment does not yet compose the worker or publish a generation. See
+[Storage evidence](../plans/migration/evidence/05.4-backup-storage.md).
+
 ## Private hosted capture
 
 The hosted capture primitive materializes one coherent budget into private ordered

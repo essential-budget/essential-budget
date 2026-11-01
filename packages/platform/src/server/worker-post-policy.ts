@@ -41,7 +41,7 @@ export function workerPostRequest(
     return {
       url: jobDispatchDestination(reference, jobs[selected]),
       body: JSON.stringify(jobDispatchRequest(jobs[selected], input)),
-      status: 200,
+      status: 200 as const,
       responseBytes: 16384,
       format: "json" as const,
     };
@@ -51,7 +51,7 @@ export function workerPostRequest(
     return {
       url: origin + "/rest/v1/rpc/fn_changes_prune",
       body: JSON.stringify({ request: changePruneRequestSchema.parse(input) }),
-      status: 200,
+      status: 200 as const,
       responseBytes: 16384,
       format: "json" as const,
     };
@@ -65,7 +65,7 @@ export function workerPostRequest(
     return {
       url: origin + "/realtime/v1/api/broadcast",
       body,
-      status: 202,
+      status: 202 as const,
       responseBytes: 0,
       format: "empty" as const,
     };
@@ -80,7 +80,7 @@ export function workerPostRequest(
       "/rest/v1/rpc/fn_change_delivery_" +
       (claim ? "claim" : "finish"),
     body: JSON.stringify({ request }),
-    status: 200,
+    status: 200 as const,
     responseBytes: claim ? 262144 : 16384,
     format: "json" as const,
   };

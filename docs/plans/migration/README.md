@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [05.4 Storage increment](evidence/05.4-backup-storage.md) adds private immutable
+ciphertext uploads and bounded readback that verifies actual bytes. Lost replies
+reconcile without repeating uploads; browser roles cannot access the backup bucket.
+All 642 units and 304 integration cases pass; 96 pure files meet four-metric 100%.
+All 1,086 SQL cases across 51 suites, 46 focused SQL and 18 browser/database smoke
+cases pass. Private worker composition, catalogs, publication and
+complete restore remain pending; continue through these dependencies.
+
 The [05.4 upload-receipt increment](evidence/05.4-upload-receipts.md) adds private
 captured-context reads, immutable reservations, exact source verification,
 idempotent progress and abandonment without replacing the current generation.

@@ -1,0 +1,75 @@
+import { z } from "zod";
+import { DomainError } from "@essential-budget/core/primitives";
+import { hostedFileOrigin } from "@essential-budget/core/file-access";
+import { requireServiceJson } from "./hosted-service-policy.js";
+
+export const serviceResponsePolicySchema = z.discriminatedUnion("kind", [
+  z.strictObject({
+    kind: z.literal("worker"),
+    status: z.union([z.literal(200), z.literal(202)]),
+    format: z.enum(["json", "empty"]),
+    maximum: z
+      .number()
+      .int()
+      .min(0)
+      .max(6 * 1024 * 1024),
+  }),
+  z.strictObject({
+    kind: z.literal("storage-read"),
+    maximum: z.number().int().min(201).max(4195512),
+  }),
+  z.strictObject({ kind: z.literal("storage-write") }),
+]);
+export type ServiceResponsePolicy = z.infer<typeof serviceResponsePolicySchema>;
+
+/** Every privileged request stays on the configured project's canonical HTTPS origin. */
+export function requireServiceDestination(
+  reference: string,
+  input: string,
+): string {
+  const origin = hostedFileOrigin(reference);
+  let url: URL;
+  try {
+    url = new URL(input);
+  } catch {
+    throw new DomainError("invalid_input");
+  }
+  if (
+    url.origin !== origin ||
+    url.href !== input ||
+    url.username !== "" ||
+    url.password !== "" ||
+    url.search !== "" ||
+    url.hash !== ""
+  )
+    throw new DomainError("invalid_input");
+  return input;
+}
+export function serviceResponsePlan(
+  policy: ServiceResponsePolicy,
+  status: number,
+  contentType: string | null,
+) {
+  if (policy.kind === "worker") {
+    if (status !== policy.status)
+      throw new DomainError("transport_outcome_unknown");
+    if (policy.format === "json") requireServiceJson(contentType);
+    return { maximum: policy.maximum, format: policy.format };
+  }
+  if (policy.kind === "storage-read" && status === 200) {
+    if (
+      contentType === null ||
+      !/^application\/octet-stream$/i.test(contentType)
+    )
+      throw new DomainError("transport_outcome_unknown");
+    return { maximum: policy.maximum, format: "bytes" as const };
+  }
+  if (
+    (policy.kind === "storage-read" && (status === 400 || status === 404)) ||
+    (policy.kind === "storage-write" && status === 200)
+  ) {
+    requireServiceJson(contentType);
+    return { maximum: 16384, format: "json" as const };
+  }
+  throw new DomainError("transport_outcome_unknown");
+}

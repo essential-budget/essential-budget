@@ -79,6 +79,10 @@
     "./backup-upload": {
       "types": "./dist/backup-upload.d.ts",
       "default": "./dist/backup-upload.js"
+    },
+    "./backup-object": {
+      "types": "./dist/backup-object.d.ts",
+      "default": "./dist/backup-object.js"
     }
   },
   "scripts": {
