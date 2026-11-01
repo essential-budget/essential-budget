@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 812 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 816 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Bounded archive range reading in 05.5
+
+The pure range/cursor module and central-prefix inspection enforce safe bounded
+reads and complete contiguous local/directory regions. The platform reserves names
+through caller-owned staging and admits one strict library extraction at a time.
+All 735 units, 473 integrations, 21 components and eighteen browser smoke cases pass;
+118 pure files retain per-file four-metric 100%. Actual complete large-count/offset
+containers recover through the production reader and pass independent CRC checks.
+No dependency, SQL or UI choice changes. See
+[reader evidence](../plans/migration/evidence/05.5-bounded-zip-reader.md).
 
 ## Bounded ZIP framing and entry writing in 05.5
 

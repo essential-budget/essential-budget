@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Bounded reader verified; continue persistent browser staging (2026-11-01)
+
+The framing/writer increment is committed as `c89429c`, with documentation-only
+mirror `82b377b`; all 671 original non-document files and staged drafts are preserved.
+The current reader passes all 735 units, 473 integrations, 21 components and eighteen
+browser/database smoke cases. All 118 pure files retain per-file four-metric 100%:
+2,696 statements, 2,082 branches, 615 functions and 2,478 lines. Package checks pass
+twelve tasks, four cached, in 10.372 seconds; root checks pass eight uncached tasks
+in 11.477 seconds. Focused cleanup assertions, core types and platform lint/types
+also pass. Smoke takes 75.214 seconds. D732/D733 are resolved with original failures
+preserved; next unused defect: D734. Source inventory covers 816 files, UI remains
+0.0.74 and tables/columns remain 88/926.
+
+The production reader recovers every entry in complete 65,536-entry and over-4-GiB
+synthetic archives. Structural ranges never exceed 114 bytes; extraction ranges
+never exceed 262,144 bytes. Independent unzip checks all CRCs. The timed controller
+exits zero; all nine implementation and four compiled-runtime hashes match. Owned
+fixture absence is independently verified. Receipt:
+`.local/portable-zip-reader-scale-receipt.json`; binding:
+`.local/portable-zip-read-tested-implementation.json`. No hosted resource is used.
+See [reader evidence](evidence/05.5-bounded-zip-reader.md).
+
+Final artifact/privacy/link review and local disposable absence pass. Commit and
+mirror documents only, then
+continue immediately into persistent browser staging. Prepared design:
+`.local/browser-archive-staging-design.md`. Implement scoped owned OPFS files,
+transactional indexed name uniqueness, immutable File sources, partial-write and
+quota handling, advisory storage headroom and safe abandoned-job cleanup. Verify
+actual browser APIs and concurrent-worker cleanup; no Node substitute establishes
+that browser evidence. Complete encrypted archive composition, untrusted row/dependency
+validation and atomic restore remain required. Keep implementing through checkpoints
+and compaction; website/PWA first, desktop deferred, no GCP dependency.
+
 ## ZIP framing and entry writer verified; continue range reading (2026-11-01)
 
 Captured-image access is committed as `e72104d` with documentation-only mirror

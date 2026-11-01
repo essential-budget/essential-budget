@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [bounded reader increment](evidence/05.5-bounded-zip-reader.md) adds contiguous
+archive traversal and strict per-entry CRC extraction through bounded range IO.
+All 735 units, 473 integrations, 21 components and eighteen browser smoke cases
+pass; 118 pure files retain per-file four-metric 100%. The production reader recovers
+every entry in complete 65,536-entry and over-4-GiB synthetic archives, with independent
+CRC validation and cleanup. Browser storage staging, complete encrypted archive
+composition and atomic restore remain pending; no whole acceptance row advances.
+
 The [bounded ZIP increment](evidence/05.5-bounded-zip.md) adds exact stored-ZIP64
 framing and a bounded one-entry writer using the approved library. All 730 units,
 463 integrations, 21 components and eighteen browser smoke cases pass; 117 pure

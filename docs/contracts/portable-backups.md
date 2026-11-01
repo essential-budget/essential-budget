@@ -5,7 +5,7 @@ implemented. Private hosted snapshot capture and bounded reads are implemented a
 Current-owner download holds, bounded expiry and guarded retirement are verified
 locally and against isolated managed RPC/Storage.
 Automatic bounded scheduler housekeeping is verified against actual cron and Storage.
-Untrusted row codecs, archive IO and complete restore
+Untrusted row codecs, complete archive IO and complete restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
@@ -19,8 +19,22 @@ and extraction stay with the library. Safe integer arithmetic covers offsets and
 counts without a total archive quota. The caller must stage unique opaque names
 and directory records on disk, discard partial destinations after failure, then
 validate complete ranges and encrypted manifest content before accepting recovery.
-Production bounded reading and complete archive composition remain pending. See
+Bounded reading is implemented as described below; complete archive composition
+remains pending. See
 [ZIP evidence](../plans/migration/evidence/05.5-bounded-zip.md).
+
+## Bounded archive range reader
+
+The platform scans a caller-owned immutable source with an atomic staged-name
+reservation. It reads only the fixed end, one central prefix/record and exact local
+header/descriptor ranges. Contiguous cursors must cover all local bytes and the
+complete directory with exact counts. Entries are provisional until the scan and
+encrypted manifest/content validation finish. Early return discards staging.
+Each extraction rechecks local metadata, rebases one bounded entry for the approved
+library and verifies its CRC. One extraction is admitted at a time. Exact reply
+lengths, copied buffers, cancellation and late-response invalidation preserve the
+range boundary. The browser source/staging adapters remain next. See
+[reader evidence](../plans/migration/evidence/05.5-bounded-zip-reader.md).
 
 ## Durable internal job execution
 
@@ -50,8 +64,8 @@ rejects mismatched budgets, ordering, duplicates and cursors at the adapter boun
 Sign-out invalidates pending responses, and uncertain creation preserves the original
 request identity. No Storage paths, service credentials or passphrases enter these RPCs.
 
-Automatic browser hold renewal, archive IO, row validation and atomic restore remain
-required. Storage headroom preflight remains an explicit obligation before complete
+Automatic browser hold renewal is implemented. Complete archive IO, row validation
+and atomic restore remain required. Storage headroom preflight remains an explicit obligation before complete
 backup UI acceptance. See
 [management evidence](../plans/migration/evidence/05.4-backup-management.md).
 

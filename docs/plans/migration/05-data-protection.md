@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [bounded reader increment](evidence/05.5-bounded-zip-reader.md) adds contiguous
+archive traversal and strict per-entry CRC extraction through bounded range IO.
+All 735 units, 473 integrations, 21 components and eighteen browser smoke cases
+pass; 118 pure files retain per-file four-metric 100%. The production reader recovers
+every entry in complete 65,536-entry and over-4-GiB synthetic archives, with independent
+CRC validation and cleanup. Browser storage staging, complete encrypted archive
+composition and atomic restore remain pending; no whole acceptance row advances.
+
 The [bounded ZIP increment](evidence/05.5-bounded-zip.md) adds exact stored-ZIP64
 framing and a bounded one-entry writer using the approved library. All 730 units,
 463 integrations, 21 components and eighteen browser smoke cases pass; 117 pure
@@ -302,5 +310,6 @@ The [retained export metadata increment](evidence/05.5-export-metadata.md) adds
 current-owner held context and bounded reverse descriptor pages after plaintext
 snapshot cleanup. All 719 units, 450 integrations and 21 components pass; 115 pure
 files retain per-file four-metric 100%. All 116 relevant SQL cases across nine suites pass.
-All eighteen browser/database smoke cases pass. Final artifact review passes; actual managed composition remains pending. No acceptance row
+All eighteen browser/database smoke cases pass. Final artifact review passes; the subsequent captured-image replay verifies actual
+managed metadata composition. No acceptance row
 advances; continue captured-image access, streamed archives and atomic restore.
