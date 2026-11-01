@@ -7,10 +7,11 @@ const config = {
   timeoutMs: 1000,
 };
 const generationId = "00000000-0000-4000-8000-000000000001";
-const operations = ["retire", "expire"] as const;
+const operations = ["retire", "expire", "discard"] as const;
 const request = {
   retire: { generationId, limitRows: 1 },
   expire: { limitRows: 1 },
+  discard: { generationId, limitRows: 1 },
 };
 const receipt = {
   retire: {
@@ -20,6 +21,12 @@ const receipt = {
     removedCount: 1,
   },
   expire: { state: "downloads-expired", releasedCount: 1 },
+  discard: {
+    state: "discard-progress",
+    generationId,
+    phase: "staging",
+    removedCount: 1,
+  },
 };
 function response(url: string, value: unknown, status = 200) {
   const result = new Response(JSON.stringify(value), {
@@ -54,7 +61,7 @@ describe("bounded service retirement and download-expiry transport", () => {
       );
       const [url, input] = h.fetch.mock.calls[0]!;
       expect(url).toBe(
-        `https://${config.projectReference}.supabase.co/rest/v1/rpc/${operation === "retire" ? "fn_backup_retire" : "fn_backup_download_expire"}`,
+        `https://${config.projectReference}.supabase.co/rest/v1/rpc/${{ retire: "fn_backup_retire", expire: "fn_backup_download_expire", discard: "fn_backup_discard" }[operation]}`,
       );
       expect(input.redirect).toBe("error");
       expect(JSON.parse(String(input.body))).toEqual({
@@ -73,9 +80,9 @@ describe("bounded service retirement and download-expiry transport", () => {
       for (const reply of [
         null,
         { ...receipt[operation], unexpected: true },
-        operation === "retire"
+        operation !== "expire"
           ? {
-              ...receipt.retire,
+              ...receipt[operation],
               generationId: "00000000-0000-4000-8000-000000000002",
             }
           : { ...receipt.expire, releasedCount: 2 },

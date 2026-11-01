@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [05.4 unsuccessful-generation cleanup increment](evidence/05.4-terminal-discard.md)
+adds bounded discard for failed or cancelled unpublished work. Current/prior recovery
+sets, live images and active holds remain protected; opaque cleanup identities survive
+for late arrivals. All 694 units, 374 integrations, 81 focused SQL and 18 browser
+smoke cases pass, with four-metric 100% across 112 pure files. Actual isolated free
+Supabase validation passes uncertain-upload cleanup and repeated decryption of sixteen
+retained objects, with independent temporary-project absence. All 1,229 full SQL
+cases across 61 suites and the final artifact audit pass. Continue public backup job execution
+and complete browser export/restore without desktop or GCP prerequisites.
+
 The [05.4 retirement increment](evidence/05.4-generation-retirement.md) adds
 bounded service retirement while retaining the current/prior recovery generations,
 active download holds and permanent late-upload cleanup identities. Scoped local

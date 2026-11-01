@@ -123,6 +123,10 @@
     "./backup-retirement": {
       "types": "./dist/backup-retirement.d.ts",
       "default": "./dist/backup-retirement.js"
+    },
+    "./backup-discard": {
+      "types": "./dist/backup-discard.d.ts",
+      "default": "./dist/backup-discard.js"
     }
   },
   "scripts": {

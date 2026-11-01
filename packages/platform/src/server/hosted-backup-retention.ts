@@ -1,4 +1,8 @@
 import {
+  backupDiscardRequestSchema,
+  requireBackupDiscard,
+} from "@essential-budget/core/backup-discard";
+import {
   backupRetirementRequestSchema,
   requireBackupRetirement,
 } from "@essential-budget/core/backup-retirement";
@@ -32,6 +36,19 @@ export function createHostedBackupRetention(
       );
       if (signal.aborted) throw new DomainError("transport_outcome_unknown");
       return requireBackupRetirement(parsed.data, response.body);
+    },
+    async discard(request: unknown) {
+      const parsed = backupDiscardRequestSchema.safeParse(request);
+      if (!parsed.success) throw new DomainError("invalid_input");
+      const response = await exchange.send(
+        backupRetentionRequest(
+          exchange.projectReference,
+          "discard",
+          parsed.data,
+        ),
+      );
+      if (signal.aborted) throw new DomainError("transport_outcome_unknown");
+      return requireBackupDiscard(parsed.data, response.body);
     },
     async expire(request: unknown) {
       const parsed = backupDownloadExpiryRequestSchema.safeParse(request);

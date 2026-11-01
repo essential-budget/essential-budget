@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 770 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 774 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Terminal unsuccessful-generation cleanup in 05.4
+
+A shared private unlink routine preserves separate verified-retirement and
+failed/cancelled-discard eligibility. All 112 pure files retain four-metric 100% in
+694 units. Scoped SQL, package, browser and actual isolated free managed verification
+pass, as do all 1,229 full SQL cases across 61 suites and the final artifact audit. The database remains
+at 88 tables/926 columns. Both function privilege inventories explicitly classify
+the new helper and service RPC. See
+[discard evidence](../plans/migration/evidence/05.4-terminal-discard.md).
 
 ## Bounded generation retirement in 05.4
 

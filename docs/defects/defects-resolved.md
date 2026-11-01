@@ -1,5 +1,63 @@
 # Resolved defects
 
+## D692: discard routine entries are missing from the hosted resource inventory
+
+Found 2026-11-01 in the first actual managed discard run. The access matrix and
+local privilege tests include the new functions, but the separate resource
+inventory omits the private shared unlink helper and service-only discard RPC.
+The managed migration preflight refuses its exact routine-grant comparison before
+any backup scenario runs. Preserve `.local/backup-discard-managed-first.log` and
+the source-bound private receipt. Guarded deletion succeeds, and a fresh complete
+organization listing at 14:31:30 UTC confirms temporary-project absence and the
+original project's presence.
+
+The already-active full local run is deliberately interrupted after 285.708 seconds
+with exit 130 rather than accepted against a known incomplete inventory. Its exact
+inactive disposable container is removed only after isolated-profile, creation-window,
+database identity and zero-active-query checks; independent absence passes.
+Preserve `.local/backup-discard-database-full.log`,
+`.local/backup-discard-full-interruption.json` and
+`.local/backup-discard-interruption-cleanup.json`. Add both exact inventory entries
+without changing SQL grants. Corrected full and managed verification remain pending.
+
+Resolved: Both exact resource entries now match installed grants. Corrected source enforcement, actual isolated managed validation and all 1,229 full SQL cases across 61 suites pass. Both managed projects and the interrupted local test resource are independently absent.
+
+## D691: failed-upload fixture reads descriptor fields from the pending wrapper
+
+Found 2026-11-01 in the second discard static graph. The new production regression
+reads ciphertext metadata from the pending wrapper, whose actual shape is a
+position plus descriptor. Type checking rejects five accesses; five tasks pass
+before the graph fails in 9.311 seconds. Preserve
+`.local/backup-discard-static-reviewed.log`. Use the validated nested descriptor
+without assertions or suppressions; corrected verification is pending.
+
+Resolved: The fixture reads the validated nested descriptor without assertions or suppressions. All 694 unit cases, static types, focused production encryption checks and all 1,229 full SQL cases pass.
+
+## D690: discard migration is missing from source classification
+
+Found 2026-11-01 in the first discard static graph. Source enforcement correctly
+rejects the new migration as unclassified before the remaining tasks complete;
+the graph fails in 190 milliseconds. Preserve `.local/backup-discard-static-first.log`.
+Classify the transactional migration explicitly without excluding SQL or relaxing
+the inventory gate. Corrected verification is pending.
+
+Resolved: The migration is explicitly classified as effectful SQL. Corrected source enforcement, the complete artifact audit and all 1,229 full SQL cases pass without excluding any source.
+
+## D689: discard fixtures assume raw SQL diagnostics and two repeatable-read commits
+
+Found 2026-11-01 in source review before the first discard test run. New privilege
+assertions inspect a process error string even though the disposable boundary hides
+raw database diagnostics. A duplicate-batch race also assumes both repeatable-read
+transactions commit, although a serialization refusal is legitimate. Preserve the
+unexecuted draft in `.local/backup-discard-first-review.ts`.
+
+Use in-database SQLSTATE assertions and explicit serialization handling with a
+bounded retry. Require exactly two committed one-row deletions and an unchanged
+one-row remainder, without accepting unknown failures. Verification is pending;
+no failed run is claimed for this review finding.
+
+Resolved: In-database SQLSTATE assertions and bounded serialization retry preserve exact committed-count checks. All thirteen discard cases and all 1,229 full SQL cases pass.
+
 ## D688: retirement cleanup predicate fixture returns a raw SQL boolean to a JSON reader
 
 Found 2026-11-01 in the second focused retirement run: 66 cases pass and one fails

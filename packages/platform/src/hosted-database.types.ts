@@ -377,6 +377,13 @@ export type Database = {
         Args: Record<string, never>;
         Returns: boolean | null;
       };
+      fn_backup_unlink_batch: {
+        Args: {
+          target: string | null;
+          limit_value: number | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_backup_upload_abandon: {
         Args: {
           target_job: string | null;
@@ -1823,6 +1830,12 @@ export type Database = {
     };
     Functions: {
       fn_account_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_discard: {
         Args: {
           request: DatabaseJson | null;
         };

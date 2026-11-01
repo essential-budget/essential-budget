@@ -1,3 +1,4 @@
+import { backupDiscardRequestSchema } from "../../packages/core/src/backup-discard.js";
 import { createHostedBackupRetention } from "../../packages/platform/src/server/hosted-backup-retention.js";
 import { backupRetirementRequestSchema } from "../../packages/core/src/backup-retirement.js";
 import { createHostedBackupObjectCleanup } from "../../packages/platform/src/server/hosted-backup-object-cleanup.js";
@@ -1121,5 +1122,206 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
         `SELECT jsonb_build_object('generations',(SELECT count(*) FROM public.backup_generations),'pins',(SELECT count(*) FROM public.object_pins),'images',(SELECT count(*) FROM public.file_objects WHERE kind='image'),'cleanup',(SELECT count(*) FROM eb_private.backup_object_cleanup),'completed',(SELECT count(*) FROM eb_private.backup_retirements WHERE completed_at IS NOT NULL));`,
       ),
     ).toEqual({ generations: 2, pins: 2, images: 1, cleanup: 5, completed: 1 });
+  });
+  it("discards a failed actual encrypted reservation and late arrival while both published recovery sets still decrypt", async () => {
+    const picture = await validateImageBytes(
+      new Uint8Array(
+        readFileSync(
+          new URL(
+            "../../packages/platform/tests/fixtures/images/rgb.png",
+            import.meta.url,
+          ),
+        ),
+      ),
+      "image/png",
+    );
+    const imageId = id(94),
+      meta = picture.metadata;
+    await sql(
+      `INSERT INTO public.file_objects(id,budget_id,kind,state,mime_type,sha256,byte_size,width,height,confirmed_at) VALUES('${imageId}','${budget}','image','confirmed',${json(meta)}->>'mimeType',${json(meta)}->>'sha256',(${json(meta)}->>'byteSize')::bigint,(${json(meta)}->>'width')::integer,(${json(meta)}->>'height')::integer,clock_timestamp());`,
+    );
+    const saved = new Map<string, Uint8Array>();
+    const generations: {
+      generationId: string;
+      worker: ReturnType<typeof harness>;
+    }[] = [];
+    for (let n = 0; n < 2; n++) {
+      const lease =
+        n === 0
+          ? claim
+          : {
+              jobId: id(160 + n * 2),
+              claimToken: id(161 + n * 2),
+              claimFence: 1,
+            };
+      if (n > 0)
+        await sql(
+          `INSERT INTO public.jobs(id,actor_id,scope_kind,scope_id,kind,idempotency_key,input_revision,state,attempts,fence,lease_token,heartbeat_at,lease_expires_at) SELECT '${lease.jobId}',actor_id,scope_kind,scope_id,kind,'synthetic-retained-before-discard-${n}',input_revision,'running',1,1,'${lease.claimToken}',clock_timestamp(),clock_timestamp()+interval '3 minutes' FROM public.jobs WHERE id='${job}';INSERT INTO public.job_attempts(job_id,attempt,fence) VALUES('${lease.jobId}',1,1);`,
+        );
+      const h = harness(lease, saved);
+      h.images.set(imageId, { bytes: picture.bytes, mimeType: meta.mimeType });
+      await completeData(h, lease);
+      let generationId: string | undefined;
+      for (let step = 0; step < 3; step++) {
+        const result = catalogResultSchema.parse(await h.catalog());
+        if (result.state === "catalog-complete") {
+          generationId = result.generationId;
+          break;
+        }
+        expect(result.state).toBe("catalog-verified");
+      }
+      if (!generationId)
+        throw new Error("Expected complete encrypted generation");
+      expect((await h.image()).state).toBe("image-verified");
+      expect((await h.image()).state).toBe("images-complete");
+      expect(await h.ports.publish(lease)).toMatchObject({
+        state: "generation-published",
+        generationId,
+      });
+      expect(
+        await value(
+          `SELECT to_jsonb(eb_private.fn_job_settle('${lease.jobId}','${lease.claimToken}',1,'succeeded',NULL,false));`,
+        ),
+      ).toBe(true);
+      generations.push({ generationId, worker: h });
+    }
+
+    const failedClaim = { jobId: id(180), claimToken: id(181), claimFence: 1 };
+    await sql(
+      `INSERT INTO public.jobs(id,actor_id,scope_kind,scope_id,kind,idempotency_key,input_revision,state,attempts,fence,lease_token,heartbeat_at,lease_expires_at) SELECT '${failedClaim.jobId}',actor_id,scope_kind,scope_id,kind,'synthetic-failed-encryption',input_revision,'running',1,1,'${failedClaim.claimToken}',clock_timestamp(),clock_timestamp()+interval '3 minutes' FROM public.jobs WHERE id='${job}';INSERT INTO public.job_attempts(job_id,attempt,fence) VALUES('${failedClaim.jobId}',1,1);`,
+    );
+    const failed = harness(failedClaim, saved);
+    await failed.ports.capture(failedClaim);
+    failed.ports.verify = async () => {
+      throw platformError("transport_outcome_unknown");
+    };
+    await expect(failed.run()).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    const context = await decodeSnapshotUploadContext(
+      await failed.ports.context(failedClaim),
+    );
+    if (context.state !== "upload-context" || context.pending === null)
+      throw new Error("Expected unresolved actual encrypted reservation");
+    const pending = context.pending.descriptor;
+    const lateKey = `${pending.generationId}/${pending.id}.age`,
+      lateBytes = saved.get(lateKey);
+    if (!lateBytes) throw new Error("Expected actual pending ciphertext");
+    expect(await crypto.recoverSummary(lateBytes)).toEqual({
+      bytes: pending.plaintextBytes,
+      sha256: pending.plaintextSha256,
+    });
+    expect(
+      await value(
+        `SELECT to_jsonb(eb_private.fn_job_settle('${failedClaim.jobId}','${failedClaim.claimToken}',1,'failed','unexpected',false));`,
+      ),
+    ).toBe(true);
+    const survivors = z
+      .array(
+        z.strictObject({
+          id: z.uuid(),
+          generationId: z.uuid(),
+          plaintextBytes: z.number(),
+          plaintextSha256: z.string(),
+        }),
+      )
+      .parse(
+        await value(`SELECT jsonb_agg(value) FROM (
+      SELECT jsonb_build_object('id',id,'generationId',generation_id,'plaintextBytes',descriptor->'plaintextBytes','plaintextSha256',descriptor->'plaintextSha256') AS value FROM eb_private.backup_upload_parts WHERE state='verified'
+      UNION ALL SELECT jsonb_build_object('id',id,'generationId',generation_id,'plaintextBytes',plaintext_bytes,'plaintextSha256',plaintext_sha256) FROM eb_private.backup_catalog_objects WHERE state='verified') q;`),
+      );
+    expect(survivors).toHaveLength(10);
+    expect(saved.size).toBe(11);
+    let lost = false;
+    const retention = createHostedBackupRetention(
+      {
+        projectReference: "a".repeat(20),
+        publishableKey: "sb_publishable_" + "p".repeat(32),
+        secretKey: "sb_secret_" + "s".repeat(32),
+        timeoutMs: 5000,
+      },
+      {
+        now: () => 0,
+        async fetch(url, input) {
+          expect(url).toBe(
+            `https://${"a".repeat(20)}.supabase.co/rest/v1/rpc/fn_backup_discard`,
+          );
+          expect(input.method).toBe("POST");
+          const request = z
+            .strictObject({ request: backupDiscardRequestSchema })
+            .parse(JSON.parse(String(input.body))).request;
+          const result = await value(
+            `BEGIN;SET LOCAL ROLE service_role;SELECT public.fn_backup_discard(${json(request)});COMMIT;`,
+          );
+          if (!lost) {
+            lost = true;
+            throw new Error("Synthetic lost committed discard reply");
+          }
+          const response = new Response(JSON.stringify(result), {
+            headers: { "content-type": "application/json" },
+          });
+          Object.defineProperty(response, "url", { value: url });
+          return response;
+        },
+      },
+      new AbortController().signal,
+    );
+    const request = { generationId: context.generationId, limitRows: 256 };
+    await expect(retention.discard(request)).rejects.toThrow(
+      "transport_outcome_unknown",
+    );
+    let complete = false;
+    for (let n = 0; n < 4; n++) {
+      const result = await retention.discard(request);
+      if (result.state === "generation-unlinked") {
+        complete = true;
+        break;
+      }
+      expect(result.state).toBe("discard-progress");
+    }
+    expect(complete).toBe(true);
+    expect(await retention.discard(request)).toEqual({
+      state: "generation-unlinked",
+      generationId: context.generationId,
+    });
+    expect((await failed.cleanup()).state).toBe("cleanup-recorded");
+    expect(saved.size).toBe(10);
+    expect(saved.has(lateKey)).toBe(false);
+    for (const receipt of survivors) {
+      const bytes = saved.get(`${receipt.generationId}/${receipt.id}.age`);
+      if (!bytes) throw new Error("Missing protected ciphertext");
+      expect(await crypto.recoverSummary(bytes)).toEqual({
+        bytes: receipt.plaintextBytes,
+        sha256: receipt.plaintextSha256,
+      });
+    }
+    saved.set(lateKey, lateBytes);
+    await sql(
+      `UPDATE eb_private.backup_object_cleanup SET next_run_at=clock_timestamp()-interval '1 second' WHERE generation_id='${context.generationId}' AND object_id='${pending.id}';`,
+    );
+    expect((await failed.cleanup()).state).toBe("cleanup-recorded");
+    expect(saved.size).toBe(10);
+    expect(saved.has(lateKey)).toBe(false);
+    for (const receipt of survivors) {
+      const bytes = saved.get(`${receipt.generationId}/${receipt.id}.age`);
+      if (!bytes)
+        throw new Error("Missing protected ciphertext after late arrival");
+      expect(await crypto.recoverSummary(bytes)).toEqual({
+        bytes: receipt.plaintextBytes,
+        sha256: receipt.plaintextSha256,
+      });
+    }
+    expect(
+      await value(
+        `SELECT jsonb_build_object('current',(SELECT generation_id FROM public.backup_current),'generations',(SELECT count(*) FROM public.backup_generations),'pins',(SELECT count(*) FROM public.object_pins),'images',(SELECT count(*) FROM public.file_objects WHERE kind='image'),'cleanup',(SELECT count(*) FROM eb_private.backup_object_cleanup),'completed',(SELECT count(*) FROM eb_private.backup_retirements WHERE completed_at IS NOT NULL));`,
+      ),
+    ).toEqual({
+      current: generations[1]!.generationId,
+      generations: 2,
+      pins: 2,
+      images: 1,
+      cleanup: 1,
+      completed: 1,
+    });
   });
 });

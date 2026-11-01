@@ -1120,6 +1120,16 @@
       "name": "public.fn_backup_retire",
       "test": "scripts/tests/backup-retirement.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_backup_unlink_batch",
+      "test": "scripts/tests/backup-discard.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_discard",
+      "test": "scripts/tests/backup-discard.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

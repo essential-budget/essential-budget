@@ -3078,5 +3078,21 @@
   "packages/platform/tests/backup-retention.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavior and security verification of bounded recovery retirement"
+  },
+  "packages/core/src/backup-discard.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded terminal-generation discard contracts and identity correlation"
+  },
+  "packages/core/tests/backup-discard.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction discard schema and bound verification"
+  },
+  "scripts/tests/backup-discard.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable SQL verification of bounded terminal generation cleanup and rollback"
+  },
+  "supabase/migrations/0063_backup_discard.sql": {
+    "kind": "effect",
+    "reason": "Transactional bounded discard of failed or cancelled snapshots with shared guarded unlink phases"
   }
 }

@@ -1714,6 +1714,16 @@
       "name": "public.fn_backup_retire",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_unlink_batch",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_discard",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
     }
   ]
 }

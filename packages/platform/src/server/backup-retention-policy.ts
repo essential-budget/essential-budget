@@ -1,3 +1,4 @@
+import { backupDiscardRequestSchema } from "@essential-budget/core/backup-discard";
 import { z } from "zod";
 import { backupRetirementRequestSchema } from "@essential-budget/core/backup-retirement";
 import { backupDownloadExpiryRequestSchema } from "@essential-budget/core/backup-download-lease";
@@ -9,16 +10,22 @@ export function backupRetentionRequest(
   operation: unknown,
   input: unknown,
 ) {
-  const selected = z.enum(["retire", "expire"]).safeParse(operation);
+  const selected = z.enum(["retire", "expire", "discard"]).safeParse(operation);
   if (!selected.success) throw new DomainError("invalid_input");
-  const parsed = (
-    selected.data === "retire"
-      ? backupRetirementRequestSchema
-      : backupDownloadExpiryRequestSchema
-  ).safeParse(input);
+  const schemas = {
+    retire: backupRetirementRequestSchema,
+    expire: backupDownloadExpiryRequestSchema,
+    discard: backupDiscardRequestSchema,
+  };
+  const destinations = {
+    retire: "fn_backup_retire",
+    expire: "fn_backup_download_expire",
+    discard: "fn_backup_discard",
+  };
+  const parsed = schemas[selected.data].safeParse(input);
   if (!parsed.success) throw new DomainError("invalid_input");
   return {
-    url: `${hostedFileOrigin(reference)}/rest/v1/rpc/${selected.data === "retire" ? "fn_backup_retire" : "fn_backup_download_expire"}`,
+    url: `${hostedFileOrigin(reference)}/rest/v1/rpc/${destinations[selected.data]}`,
     method: "POST" as const,
     contentType: "application/json" as const,
     body: JSON.stringify({ request: parsed.data }),

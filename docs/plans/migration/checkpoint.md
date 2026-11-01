@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## Terminal discard verified; continue backup jobs (2026-11-01)
+
+Retirement is committed as `82bba7f`, with documentation-only mirror `159d870`;
+all 671 original non-document files and staged drafts remain preserved. The
+[discard increment](evidence/05.4-terminal-discard.md) adds failed/cancelled-only
+unpublished cleanup and shares bounded removal with verified retirement.
+All 694 units, 374 integrations, 21 components, 81 focused SQL and 18 browser
+smoke cases pass. All 112 pure files retain four-metric 100%: 2,400 statements,
+1,824 branches, 571 functions and 2,193 lines. Source classification covers 774
+files; tables/columns remain 88/926 and UI remains 0.0.74.
+
+All 1,229 full SQL cases across 61 suites pass in 912.31 seconds
+(912.593-second uncached graph). The final artifact graph passes six uncached
+tasks in 10.221 seconds, with 1,060 inputs, 35 artifacts and 1,271 exact locked
+licenses. Its tested binding contains fifteen implementation files.
+
+Actual isolated free managed validation passes a failed encrypted reservation,
+lost discard reply, bounded removal, late arrival and independent decryption of
+all sixteen retained ciphertext objects. Guarded deletion and a fresh complete
+organization listing at 2026-11-01 14:37:18 UTC confirm temporary-project absence
+and original-project presence. No managed resource/controller remains.
+D689–D692 are resolved, preserving the original findings and failed/interrupted
+runs. D687 retains historical timing/bootstrap uncertainty. Next unused defect: D693.
+
+Next: commit the verified slice through `.local/commit-web-checkpoint.py` and
+mirror only documents. Continue backup job execution using
+`.local/backup-jobs-design.md`, then streamed export and atomic restore dependencies.
+Public creation stays unavailable until scheduler composition and automatic
+housekeeping are complete. Keep implementing across checkpoints and compaction;
+website/PWA first, with desktop and GCP deferred.
+
 ## Retirement verified locally and against managed services; continue jobs (2026-11-01)
 
 Download leases are committed as `a9c588c`, with document-only mirror `d288ca1`.

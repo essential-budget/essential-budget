@@ -7,6 +7,7 @@ describe("fixed hosted retention destinations", () => {
     for (const [operation, rpc, request] of [
       ["retire", "fn_backup_retire", { generationId, limitRows: 256 }],
       ["expire", "fn_backup_download_expire", { limitRows: 1 }],
+      ["discard", "fn_backup_discard", { generationId, limitRows: 256 }],
     ] as const)
       expect(backupRetentionRequest(reference, operation, request)).toEqual({
         url: `https://${reference}.supabase.co/rest/v1/rpc/${rpc}`,
@@ -26,7 +27,7 @@ describe("fixed hosted retention destinations", () => {
       expect(() => backupRetentionRequest(reference, operation, {})).toThrow(
         "invalid_input",
       );
-    for (const operation of ["retire", "expire"])
+    for (const operation of ["retire", "expire", "discard"])
       for (const input of [
         null,
         {},

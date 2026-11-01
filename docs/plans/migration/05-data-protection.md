@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry and guarded whole-generation retirement.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry, guarded whole-generation retirement and bounded failed/cancelled generation cleanup.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,16 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 unsuccessful-generation cleanup increment](evidence/05.4-terminal-discard.md)
+adds bounded discard for failed or cancelled unpublished work. Current/prior recovery
+sets, live images and active holds remain protected; opaque cleanup identities survive
+for late arrivals. All 694 units, 374 integrations, 81 focused SQL and 18 browser
+smoke cases pass, with four-metric 100% across 112 pure files. Actual isolated free
+Supabase validation passes uncertain-upload cleanup and repeated decryption of sixteen
+retained objects, with independent temporary-project absence. All 1,229 full SQL
+cases across 61 suites and the final artifact audit pass. Continue public backup job execution
+and complete browser export/restore without desktop or GCP prerequisites.
 
 The [05.4 retirement increment](evidence/05.4-generation-retirement.md) adds
 bounded service retirement while retaining the current/prior recovery generations,
