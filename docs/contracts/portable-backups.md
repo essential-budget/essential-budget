@@ -8,6 +8,18 @@ Untrusted row codecs, archive IO, complete worker composition and restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
+## Durable internal job execution
+
+The service-only next/fail boundary derives phase and progress from committed backup
+receipts under an exact running claim. Verified bytes count even before a source row
+completes. Publication and job settlement commit together; existing publication wins
+over later cancellation or ownership changes. Superseded work cannot replace a newer
+good pointer. Every step keeps its original lease deadline, including rollback of a
+late heartbeat, capture or publication. Strict replies correlate job identity and
+retain ambiguous external outcomes. Public creation and scheduler registration remain
+closed until runtime composition and automatic housekeeping are complete. See
+[job execution evidence](../plans/migration/evidence/05.4-backup-job-execution.md).
+
 ## Encrypted work units
 
 The implemented `portable-encryption` platform subpath encrypts one owned plaintext
