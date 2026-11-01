@@ -1,5 +1,57 @@
 # Resolved defects
 
+## D673: opt-in publication probe mixes source and package error identities
+
+Pre-launch review of the separate managed publication probe finds an `instanceof`
+check against a directly imported error class while production transport imports
+its compiled package counterpart. These are distinct runtime constructors. The
+publication retry must compare the validated stable error code, as the other
+lost-reply controls already do. Corrected before creating any hosted resource;
+no failed live run is claimed. Actual managed replay evidence follows.
+
+## D672: image verification target parameter conflicts with the pin column
+
+The first publication SQL graph records 42 passes and three failures in 40.70
+seconds (40.952-second graph). Valid image verification reaches a pin query whose
+unqualified `object_id` parameter conflicts with the joined table column. An
+isolated guarded diagnostic confirms SQLSTATE 42702 and the ambiguous-column
+message. Preserve `.local/backup-publication-sql-first.log` and the synthetic
+`.local/backup-publication-diagnose.log`. Rename the parameter to `target_object`,
+retain the exact captured-image and pin checks, regenerate raw types, and rerun
+positive, missing-pin, expiry and actual production image coordination cases.
+
+## D671: image SQL replay fixture emits PostgreSQL boolean text instead of JSON
+
+The first publication SQL run's preparation-replay assertion passes PostgreSQL's
+`t` output to a JSON parser and fails with an incomplete JSON value. Both replay
+comparisons must emit `to_jsonb(...)`, preserving the same equality assertions.
+This fixture correction does not establish the separate valid-verification path;
+D672 records that independent production defect. Preserve the original failed run.
+
+## D670: new image integration fixture has an unterminated state object
+
+The first publication formatting pass rejects the new image coordinator fixture
+because its nested publication value is missing the outer object closing brace.
+Preserve `.local/backup-publication-format-first.log`. The separate seven-task
+static graph passes in 11.558 seconds, but does not establish package integration
+parsing or execution. Close the fixture object and run the complete scoped package
+graph before recording a composed pass.
+
+D670–D672 resolution: the corrected full scoped package graph passes 351 integration
+cases and 21 components; the strengthened static graph passes 673 unit cases with
+all 104 pure modules at four-metric 100%. All 79 focused SQL cases across seven
+suites pass in 95.71 seconds. The production SQL coordinator verifies actual image
+bytes and recovers all encrypted data/catalog objects, including lost image and
+publication replies. No assertion, pin requirement or authorization check is removed.
+
+D673 resolution: the isolated free managed run passes all five lost-reply controls,
+including committed publication. Six actual data objects and two catalog objects
+independently decrypt, and one real pinned image is decoded and verified. Independent
+SQL confirms one published generation, no pending generation, eight backup objects,
+one live image, one pin and one publication receipt. The controller exits successfully;
+a fresh complete organization listing independently confirms its temporary project
+absent and the single original project retained. No failed live run is claimed.
+
 ## D669: catalog integration fixture imports a type-only schema as a runtime value
 
 The first composed package graph fails its platform lint task because the new
