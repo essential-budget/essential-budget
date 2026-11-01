@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [retained export metadata increment](evidence/05.5-export-metadata.md) adds
+current-owner held context and bounded reverse descriptor pages after plaintext
+snapshot cleanup. All 719 units, 450 integrations and 21 components pass; 115 pure
+files retain per-file four-metric 100%. All 116 relevant SQL cases across nine suites pass.
+All eighteen browser/database smoke cases pass. Final artifact review passes; actual managed composition remains pending. No acceptance row
+advances; continue captured-image access, streamed archives and atomic restore.
+
 The [automatic download lifecycle](evidence/05.5-download-renewal.md) adds immediate
 renewal after begin replay, periodic renewal, conservative suspension-aware deadlines
 and bounded cleanup with explicit confirmation. All 713 units, 446 integrations and

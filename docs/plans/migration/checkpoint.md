@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## Export metadata locally verified; continue captured-image access (2026-11-01)
+
+Automatic renewal is committed as `5146287`, with documentation-only mirror
+`afd7f63`; all 671 original non-document files and staged desktop drafts remain
+preserved. The [metadata increment](evidence/05.5-export-metadata.md) adds one
+authenticated context/page RPC, two private helpers, reverse keyset index, strict
+pure correlation and scoped adapter access. Raw local/hosted catalog types are
+regenerated; local types remain unchanged. Source classification covers 805 files,
+tables/columns remain 88/926 and UI remains 0.0.74.
+
+Package checks pass twelve uncached tasks in 13.848 seconds: 450 integrations
+across 46 files and 21 components. Corrected root checks pass seven uncached tasks
+in 12.007 seconds: 719 units across 101 files and 115 pure files at per-file
+four-metric 100% (2,554 statements, 2,005 branches, 591 functions, 2,336 lines).
+D722 and D723 are resolved with the original draft import-column finding and
+failed root tuple-inference log preserved. Next unused defect: D724. All 116
+relevant SQL cases across nine suites pass in 186.80 seconds (187.056-second
+uncached graph), including twelve new metadata cases. Nineteen implementation
+files retain frozen digests. All eighteen browser/database smoke cases pass in
+75.16 seconds (four tasks, two cached). Final artifact review passes six tasks, four
+cached, in 4.648 seconds: 1,098 inputs, 36 artifacts and 1,271 exact licenses.
+Formatting, privacy/links, frozen hashes and independent local disposable absence
+pass. Actual managed metadata composition remains pending. No hosted resource/controller is active.
+
+Commit and mirror documents
+only. Continue noncacheable captured-image access, streamed portable archives,
+exhaustive row/dependency validation and atomic restore. Storage headroom remains
+explicit before complete backup UI acceptance. Keep implementing across checkpoints
+and compaction; website/PWA first, desktop deferred, no GCP needed.
+
 ## Automatic renewal verified; continue immutable export metadata (2026-11-01)
 
 Download access is committed as `3ecb54d`, with documentation-only mirror `18bbb57`;
