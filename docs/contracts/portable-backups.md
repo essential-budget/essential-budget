@@ -2,7 +2,8 @@
 
 Status: versioned manifest, catalog, progress and archive-entry contracts are
 implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification, atomic internal publication, bounded staging cleanup and abandoned-object deletion are verified.
-Untrusted row codecs, archive IO, complete worker composition, download/retirement lifecycle and restore
+Current-owner download holds and bounded expiry are locally verified.
+Untrusted row codecs, archive IO, complete worker composition, whole-generation retirement and restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
@@ -112,8 +113,8 @@ files, image pins and current/prior generation metadata remain intact. This limi
 housekeeping does not depend on the original actor retaining ownership or an active
 job lease. It exposes no captured plaintext. Actual encrypted objects still decrypt
 after staging is gone. See [cleanup evidence](../plans/migration/evidence/05.4-snapshot-purge.md).
-Active downloads and whole-generation retirement remain separate work and must
-preserve late-upload identities and recoverable generations.
+Whole-generation retirement remains separate work and must preserve active
+download holds, late-upload identities and recoverable generations.
 
 ## Abandoned ciphertext and late arrivals
 
@@ -129,8 +130,27 @@ the record remains and schedules another check because a timed-out upload can ar
 later. Actual managed validation exercises repeated arrivals and independent recovery
 of all published ciphertext afterward. See
 [abandoned-object evidence](../plans/migration/evidence/05.4-abandoned-objects.md).
-This does not yet implement whole-generation retirement, download leases or scheduled
-public job composition; those must preserve the retained recovery set.
+This does not yet implement whole-generation retirement or scheduled public job
+composition; those must preserve the retained recovery set and active downloads.
+
+## Active downloads
+
+An authenticated begin operation derives the active actor, checks current instance
+membership and budget ownership, and atomically holds a published generation and
+pins its verified root. Request identity is personal and bound to the exact budget
+and generation. Replay never extends a lease; another owner cannot reuse the hold.
+The result contains captured metadata, passphrase-encrypted identity and the exact
+root ciphertext reference, including after source staging is purged.
+
+Renewal updates the two-minute lease and pin together before the previous deadline.
+Final projection expiry withholds material and late writes roll back. Inspection and
+renewal recheck ownership; the same active person can release after budget revocation.
+Release or expiry retains request identity permanently, preventing revival. Bounded
+service expiry releases at most 256 held generations without changing active holds,
+current/prior metadata or backup image pins. Future generation retirement must honor
+the holds before deleting any object or pin. This is retention control, with per-object
+access, complete archive streaming and public download jobs still pending. See
+[download evidence](../plans/migration/evidence/05.4-download-leases.md).
 
 ## Service-only worker RPC
 

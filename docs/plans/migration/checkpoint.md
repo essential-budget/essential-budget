@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Download holds verified locally; continue retirement (2026-11-01)
+
+Abandoned-object cleanup is committed as `ec80e96`, with document-only mirror
+`748ca25`. All 671 original non-document files and staged desktop drafts remain
+preserved. Continue immediately without a checkpoint pause.
+
+The [download-lease increment](evidence/05.4-download-leases.md) implements current
+owner/Auth/member checks, personal request identity, generation/root holds, exact
+replay, atomic two-minute renewal and irreversible release/expiry. Service expiry
+releases at most 256 holds while retaining request identity. Actual production
+ciphertext/root recovery succeeds after all staging rows are purged. Public backup
+jobs and complete streamed downloads are still pending.
+
+All 686 units, 363 integrations, 21 components and 88 focused SQL cases pass.
+All 109 pure files meet four-metric 100%: 2,373 statements, 1,800 branches,
+568 functions and 2,170 lines. Corrected static, package and focused SQL graphs
+take 11.619, 11.975 and 153.405 seconds. The twenty new SQL cases include current
+and prior generation preservation, precise foreign-key protection, revocation,
+rollback, deadline projection, malformed inputs and both supported isolation levels.
+Inventories classify 87 tables/922 columns and 762 source files; hosted raw types
+add 28 lines and local types remain unchanged. UI remains 0.0.74.
+
+All 18 browser/database smoke cases pass in 75.115 seconds (four tasks, two cached).
+All 1,199 full SQL cases across 59 suites pass in 794.25 seconds
+(794.509-second uncached graph). The six-task artifact graph passes in 4.476 seconds
+with three cached tasks, 1,046 source inputs, 35 artifacts and 1,271 exact locked
+licenses. All thirteen frozen implementation hashes match; full formatting,
+privacy/links, whitespace and independent empty disposable-container checks pass.
+D678–D683 preserve the original draft/fixture failures and their verified
+corrections. No managed project/controller is active, and no separate managed run
+of these new lease RPCs is claimed.
+
+Next: commit and mirror documentation only. Continue guarded
+bounded retirement using `.local/backup-retirement-design.md`, then public backup
+jobs, streamed export, content/dependency codecs and atomic restore. Next unused
+defect: D686. D685 records the corrected historical-link preflight; D684 records the unpromoted retirement draft's producing-job guard;
+its verification remains pending. Keep implementing across commits and context
+boundaries; website/PWA
+completion remains first and desktop/GCP remain deferred.
+
 ## Active priority: complete the website and PWA first
 
 Developer direction, 2026-10-31: finish the website and installable PWA before
