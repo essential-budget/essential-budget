@@ -242,6 +242,13 @@
       "scopeRule": "verified-publication-housekeeping",
       "test": "scripts/tests/backup-maintenance.database.test.ts",
       "tables": ["backup_snapshot_purges"]
+    },
+    {
+      "family": "backup-object-cleanup",
+      "schema": "eb_private",
+      "scopeRule": "abandoned-object-tombstone",
+      "test": "scripts/tests/backup-object-cleanup.database.test.ts",
+      "tables": ["backup_object_cleanup"]
     }
   ],
   "functions": [
@@ -1048,6 +1055,31 @@
     {
       "name": "public.fn_backup_maintenance",
       "test": "scripts/tests/backup-maintenance.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_track",
+      "test": "scripts/tests/backup-object-cleanup.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_allowed",
+      "test": "scripts/tests/backup-object-cleanup.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_claim",
+      "test": "scripts/tests/backup-object-cleanup.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_finish",
+      "test": "scripts/tests/backup-object-cleanup.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_object_cleanup",
+      "test": "scripts/tests/backup-object-cleanup.database.test.ts",
       "hostedExecute": ["service_role"]
     }
   ]

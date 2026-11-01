@@ -643,6 +643,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_object_cleanup",
+      "resourcePolicy": "abandoned-object-tombstone",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1634,6 +1641,31 @@
     },
     {
       "name": "public.fn_backup_maintenance",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_track",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_claim",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_finish",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_object_cleanup",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
     }

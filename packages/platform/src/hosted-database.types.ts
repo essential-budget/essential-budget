@@ -33,6 +33,17 @@ export type Database = {
         generation_id: string;
         verified_count: string;
       };
+      backup_object_cleanup: {
+        generation_id: string;
+        object_id: string;
+        created_at: string;
+        next_run_at: string;
+        claim_token: string | null;
+        claim_fence: string;
+        lease_expires_at: string | null;
+        failures: number;
+        absence_observed_at: string | null;
+      };
       backup_publications: {
         generation_id: string;
         previous_generation_id: string | null;
@@ -242,6 +253,27 @@ export type Database = {
           object_id: string | null;
           actual_bytes: string | null;
           actual_sha256: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_cleanup_allowed: {
+        Args: {
+          target_generation: string | null;
+          target_object: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_backup_cleanup_claim: {
+        Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_cleanup_finish: {
+        Args: {
+          target_generation: string | null;
+          target_object: string | null;
+          token: string | null;
+          fence_value: string | null;
+          absent: boolean | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -1769,6 +1801,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_backup_maintenance: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_object_cleanup: {
         Args: {
           request: DatabaseJson | null;
         };

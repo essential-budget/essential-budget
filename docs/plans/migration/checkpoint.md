@@ -16,6 +16,45 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Abandoned-object cleanup verified; continue download protection (2026-11-01)
+
+Staging cleanup is committed as `e1d7c25`, with document-only mirror `898a366`.
+All 671 original non-document files and staged desktop drafts remain preserved.
+Continue immediately through the next checkpoint.
+
+The [05.4 abandoned-object increment](evidence/05.4-abandoned-objects.md) records
+immutable abandoned paths, claims one due object and verifies actual deletion and
+absence with fenced receipts. Cleanup identities survive parent deletion and remain
+scheduled after success to catch late uploads. Active receipts, archive registrations,
+roots and image pins remain protected. Public jobs and complete restore remain pending.
+
+All 682 units, 363 integrations, 21 components, 80 focused SQL cases and 18
+browser/database smoke cases pass. All 108 pure files retain four-metric 100%:
+2,349 statements, 1,772 branches, 565 functions and 2,148 lines. Final static,
+package, focused SQL and smoke graphs take 8.869, 9.715, 111.871 and 73.955 seconds.
+Both inventories and raw types agree with 86 tables/914 columns; hosted types add
+38 lines and local types remain unchanged. Source classification covers 758 files.
+All 1,179 full SQL cases across 58 suites pass in 751.38 seconds
+(751.639-second uncached graph). The six-task artifact graph passes in 4.337 seconds
+with three cached tasks, 1,041 inputs, 35 artifacts and 1,271 exact locked licenses.
+All nineteen frozen implementation hashes match. Full formatting, privacy/links,
+whitespace and independent empty disposable-container checks pass. UI remains 0.0.74.
+
+Actual isolated free Supabase validation passes 504 captured rows, eight published
+ciphertext objects and one pinned image. All staging rows are purged despite a lost
+reply. A delayed abandoned upload is deleted, its lost finish reply reconciles, and
+another late arrival is removed on a later sweep. All eight good objects independently
+decrypt after both cleanups. Independent SQL confirms zero staging rows, 504 purged
+rows and one retained cleanup record with fence two. Browser housekeeping is denied.
+The controller exits successfully and a fresh complete organization listing confirms
+temporary-project absence and the original project's presence. No resource/controller
+remains. D677 preserves the strengthened binary-presence fixture review.
+
+Next: commit and mirror only documents. Continue download leases and guarded whole-generation
+retirement, progress-safe public jobs, streamed exports, content/dependency codecs
+and atomic restore. Next unused defect: D678. Do not stop at local commits or context
+boundaries; desktop and GCP remain deferred.
+
 ## Bounded staging cleanup verified; continue abandoned-object cleanup (2026-11-01)
 
 Publication is committed as `ea2b89c`, with document-only mirror `8b260ae`.

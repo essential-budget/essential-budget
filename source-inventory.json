@@ -2994,5 +2994,41 @@
   "scripts/tests/backup-maintenance.database.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "packages/core/src/backup-object-cleanup.ts": {
+    "kind": "pure",
+    "reason": "Strict portable validation and pure boundary policy"
+  },
+  "packages/core/tests/backup-object-cleanup.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "packages/platform/src/server/backup-object-cleanup-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict portable validation and pure boundary policy"
+  },
+  "packages/platform/src/server/backup-object-cleanup-step.ts": {
+    "kind": "effect",
+    "reason": "Fenced service orchestration or private transactional database effects"
+  },
+  "packages/platform/src/server/hosted-backup-object-cleanup.ts": {
+    "kind": "effect",
+    "reason": "Fenced service orchestration or private transactional database effects"
+  },
+  "packages/platform/tests/backup-object-cleanup-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "packages/platform/tests/backup-object-cleanup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "scripts/tests/backup-object-cleanup.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "supabase/migrations/0060_backup_object_cleanup.sql": {
+    "kind": "effect",
+    "reason": "Fenced service orchestration or private transactional database effects"
   }
 }

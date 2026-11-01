@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [05.4 abandoned-object cleanup increment](evidence/05.4-abandoned-objects.md)
+adds retained opaque identities, fenced one-object deletion/readback and later sweeps
+for delayed uploads. Recoverable objects and pins stay protected. All 682 units,
+363 integrations, 21 components, 80 focused SQL cases and 18 browser/database smoke
+cases pass; all 108 pure modules retain four-metric 100%. Actual isolated free
+Supabase cleanup, repeated late arrival, independent recovery and resource absence
+pass. All 1,179 full SQL cases across 58 suites pass. Public jobs, download leases,
+complete export and restore remain unfinished; continue directly.
+
 The [05.4 bounded cleanup increment](evidence/05.4-snapshot-purge.md) removes at
 most 256 staging rows per transaction after verified publication, retaining all
 recovery headers, ciphertext receipts, files, pins and current/prior generations.

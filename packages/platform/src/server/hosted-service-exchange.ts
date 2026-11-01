@@ -15,7 +15,7 @@ export type HostedServiceHttpEffects = {
 };
 export type HostedServiceRequest = {
   url: string;
-  method: "GET" | "POST";
+  method: "GET" | "POST" | "DELETE";
   body?: string | Uint8Array<ArrayBuffer>;
   contentType?: "application/json" | "application/octet-stream";
   immutableUpload?: true;

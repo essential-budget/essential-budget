@@ -355,6 +355,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0059_backup_snapshot_purge.sql",
       "sha256": "4a110adea0f7f98ffb4ca941c8b5033d91f310db245743bf41b5a4861d16568b"
+    },
+    {
+      "id": "0060_backup_object_cleanup",
+      "scope": "hosted",
+      "file": "supabase/migrations/0060_backup_object_cleanup.sql",
+      "sha256": "bc526abbaaa54549720c3265487949eb509c9ab573e577d6f8c21c24355e4853"
     }
   ]
 }

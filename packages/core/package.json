@@ -111,6 +111,10 @@
     "./backup-maintenance": {
       "types": "./dist/backup-maintenance.d.ts",
       "default": "./dist/backup-maintenance.js"
+    },
+    "./backup-object-cleanup": {
+      "types": "./dist/backup-object-cleanup.d.ts",
+      "default": "./dist/backup-object-cleanup.js"
     }
   },
   "scripts": {

@@ -1,8 +1,8 @@
 # Portable recovery sets
 
 Status: versioned manifest, catalog, progress and archive-entry contracts are
-implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification, atomic internal publication and bounded staging cleanup are verified.
-Untrusted row codecs, archive IO, complete worker composition, abandoned-object cleanup and restore
+implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification, atomic internal publication, bounded staging cleanup and abandoned-object deletion are verified.
+Untrusted row codecs, archive IO, complete worker composition, download/retirement lifecycle and restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
@@ -112,8 +112,25 @@ files, image pins and current/prior generation metadata remain intact. This limi
 housekeeping does not depend on the original actor retaining ownership or an active
 job lease. It exposes no captured plaintext. Actual encrypted objects still decrypt
 after staging is gone. See [cleanup evidence](../plans/migration/evidence/05.4-snapshot-purge.md).
-Abandoned-object deletion, active downloads and whole-generation retirement remain
-separate work and must preserve late-upload identities and recoverable generations.
+Active downloads and whole-generation retirement remain separate work and must
+preserve late-upload identities and recoverable generations.
+
+## Abandoned ciphertext and late arrivals
+
+Each abandoned data/catalog identity is retained independently of its generation
+metadata. A service worker claims one due identity, refusing any active data/catalog
+receipt, archive registration or generation root. It deletes only the exact canonical
+private object path, validates the acknowledgement and independently checks absence.
+Present bytes, unknown errors and denied requests never count as absence.
+
+Exact lease tokens and fences guard outcome recording; late inner writes and outer
+handoffs roll back. Failures use bounded backoff. Even after successful absence,
+the record remains and schedules another check because a timed-out upload can arrive
+later. Actual managed validation exercises repeated arrivals and independent recovery
+of all published ciphertext afterward. See
+[abandoned-object evidence](../plans/migration/evidence/05.4-abandoned-objects.md).
+This does not yet implement whole-generation retirement, download leases or scheduled
+public job composition; those must preserve the retained recovery set.
 
 ## Service-only worker RPC
 

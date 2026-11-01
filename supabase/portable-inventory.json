@@ -45,6 +45,23 @@
     },
     {
       "schema": "eb_private",
+      "table": "backup_object_cleanup",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "generation_id": "uuid",
+        "object_id": "uuid",
+        "created_at": "timestamptz",
+        "next_run_at": "timestamptz",
+        "claim_token": "uuid?",
+        "claim_fence": "int8",
+        "lease_expires_at": "timestamptz?",
+        "failures": "int4",
+        "absence_observed_at": "timestamptz?"
+      }
+    },
+    {
+      "schema": "eb_private",
       "table": "backup_publications",
       "scope": "excluded",
       "reason": "operational-state",

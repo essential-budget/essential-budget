@@ -1,3 +1,6 @@
+import { createHostedBackupObjectCleanup } from "../../packages/platform/src/server/hosted-backup-object-cleanup.js";
+import { runBackupObjectCleanup } from "../../packages/platform/src/server/backup-object-cleanup-step.js";
+import { backupCleanupRequestSchema } from "../../packages/core/src/backup-object-cleanup.js";
 import { createHostedBackupMaintenance } from "../../packages/platform/src/server/hosted-backup-maintenance.js";
 import { backupMaintenanceRequestSchema } from "../../packages/core/src/backup-maintenance.js";
 import { createRequire } from "node:module";
@@ -72,7 +75,7 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
         recipient=${json(crypto.material)}->>'recipient',encrypted_identity=${json(crypto.material)}->>'encryptedIdentity'; COMMIT;`);
   });
   afterEach(async () => {
-    await sql(`DELETE FROM public.backup_current; DELETE FROM public.backup_generations; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
+    await sql(`DELETE FROM public.backup_current; DELETE FROM public.backup_generations; DELETE FROM eb_private.backup_object_cleanup; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
       DELETE FROM eb_private.budget_recovery_keys; DELETE FROM public.file_objects; DELETE FROM public.import_batches; DELETE FROM public.accounts;
       UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(1)}';`);
   });
@@ -164,6 +167,68 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       },
       controller.signal,
     );
+    const cleanupMethods: string[] = [];
+    const cleanupPorts = createHostedBackupObjectCleanup(
+      {
+        projectReference: "a".repeat(20),
+        publishableKey: "sb_publishable_" + "p".repeat(32),
+        secretKey: "sb_secret_" + "s".repeat(32),
+        timeoutMs: 5000,
+      },
+      {
+        now: () => 0,
+        async fetch(url, input) {
+          cleanupMethods.push(input.method!);
+          let body: ConstructorParameters<typeof Response>[0];
+          let status = 200;
+          let mime = "application/json";
+          if (url.endsWith("/rest/v1/rpc/fn_backup_object_cleanup")) {
+            if (typeof input.body !== "string")
+              throw new Error("Expected JSON cleanup request");
+            const request = z
+              .strictObject({ request: backupCleanupRequestSchema })
+              .parse(JSON.parse(input.body)).request;
+            const result = await value(
+              `BEGIN;SET LOCAL ROLE service_role;SELECT public.fn_backup_object_cleanup(${json(request)});COMMIT;`,
+            );
+            if (lostReplies.delete("cleanup-" + request.operation))
+              throw new Error("Synthetic lost committed cleanup reply");
+            body = JSON.stringify(result);
+          } else if (input.method === "DELETE") {
+            expect(url).toBe(
+              `https://${"a".repeat(20)}.supabase.co/storage/v1/object/eb-backups`,
+            );
+            const request = z
+              .strictObject({ prefixes: z.array(z.string()).length(1) })
+              .parse(JSON.parse(String(input.body)));
+            const key = request.prefixes[0]!;
+            saved.delete(key);
+            if (lostReplies.delete("cleanup-delete"))
+              throw new Error("Synthetic lost committed backup deletion");
+            body = JSON.stringify([{ name: key, bucket_id: "eb-backups" }]);
+          } else {
+            expect(input.method).toBe("GET");
+            const prefix = `https://${"a".repeat(20)}.supabase.co/storage/v1/object/authenticated/eb-backups/`;
+            expect(url.startsWith(prefix)).toBe(true);
+            const bytes = saved.get(url.slice(prefix.length));
+            if (bytes) {
+              body = bytes.slice().buffer;
+              mime = "application/octet-stream";
+            } else {
+              body = JSON.stringify({ code: "NoSuchKey" });
+              status = 404;
+            }
+          }
+          const response = new Response(body, {
+            status,
+            headers: { "content-type": mime },
+          });
+          Object.defineProperty(response, "url", { value: url });
+          return response;
+        },
+      },
+      controller.signal,
+    );
     // Bound each fixture SQL reply below its 1 MiB pipe ceiling while the
     // production coordinator still assembles and encrypts full 4 MiB parts.
     const read = ports.read;
@@ -179,6 +244,8 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       images,
       imageReads,
       lostReplies,
+      cleanupMethods,
+      cleanup: () => runBackupObjectCleanup(cleanupPorts, controller.signal),
       image: () => runBackupImageStep(claim, ports.images, controller.signal),
       run: () => runSnapshotUploadStep(claim, ports, controller.signal),
       catalog: () =>
@@ -693,5 +760,106 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       generationId: complete.generationId,
       root: complete.root,
     });
+  });
+  it("removes abandoned ciphertext and later arrivals without changing a published recovery set", async () => {
+    const h = harness();
+    await h.ports.capture(claim);
+    const upload = h.ports.storage.upload;
+    h.ports.storage.upload = async (...args) => {
+      await upload(...args);
+      const descriptor = args[0];
+      const bytes = h.saved.get(
+        `${descriptor.generationId}/${descriptor.id}.age`,
+      )!;
+      bytes[bytes.length - 1] = bytes[bytes.length - 1]! ^ 1;
+    };
+    const abandoned = await h.run();
+    if (abandoned.state !== "upload-abandoned")
+      throw new Error("Expected corrupt uploaded object to be abandoned");
+    h.ports.storage.upload = upload;
+    const key = `${abandoned.descriptor.generationId}/${abandoned.descriptor.id}.age`,
+      late = h.saved.get(key)!.slice();
+    await completeData(h);
+    for (let n = 0; n < 3; n++) {
+      const result = await h.catalog();
+      if (result.state === "catalog-complete") break;
+      expect(result.state).toBe("catalog-verified");
+    }
+    expect(await h.image()).toMatchObject({
+      state: "images-complete",
+      imageCount: 0,
+    });
+    expect(await h.ports.publish(claim)).toMatchObject({
+      state: "generation-published",
+    });
+    expect(h.saved.size).toBe(5);
+    const protectedState = `jsonb_build_object('header',(SELECT to_jsonb(s) FROM eb_private.backup_snapshots s),'generation',(SELECT to_jsonb(g) FROM public.backup_generations g),'current',(SELECT to_jsonb(c) FROM public.backup_current c),'files',(SELECT jsonb_agg(to_jsonb(f) ORDER BY id) FROM public.file_objects f),'pins',(SELECT jsonb_agg(to_jsonb(p) ORDER BY object_id) FROM public.object_pins p),'parts',(SELECT jsonb_agg(to_jsonb(p) ORDER BY id) FROM eb_private.backup_upload_parts p),'catalogs',(SELECT jsonb_agg(to_jsonb(c) ORDER BY id) FROM eb_private.backup_catalog_objects c),'publication',(SELECT to_jsonb(p) FROM eb_private.backup_publications p))`;
+    const before = await value(`SELECT ${protectedState};`);
+    h.lostReplies.add("cleanup-delete");
+    expect(await h.cleanup()).toMatchObject({ state: "cleanup-retry" });
+    expect(h.saved.has(key)).toBe(false);
+    h.saved.set(key, late.slice());
+    await sql(
+      "UPDATE eb_private.backup_object_cleanup SET next_run_at=clock_timestamp()-interval '1 second';",
+    );
+    h.lostReplies.add("cleanup-finish");
+    expect(await h.cleanup()).toEqual({ state: "interrupted" });
+    expect(h.saved.has(key)).toBe(false);
+    expect(await h.cleanup()).toEqual({ state: "cleanup-idle" });
+    h.saved.set(key, late.slice());
+    await sql(
+      "UPDATE eb_private.backup_object_cleanup SET next_run_at=clock_timestamp()-interval '1 second';",
+    );
+    expect(await h.cleanup()).toMatchObject({
+      state: "cleanup-recorded",
+      generationId: abandoned.descriptor.generationId,
+      objectId: abandoned.descriptor.id,
+    });
+    expect(h.saved.has(key)).toBe(false);
+    expect(h.saved.size).toBe(4);
+    expect(await value(`SELECT ${protectedState};`)).toEqual(before);
+    expect(
+      await value(
+        "SELECT jsonb_build_object('retained',count(*) OVER(),'fence',claim_fence,'observed',absence_observed_at IS NOT NULL,'released',claim_token IS NULL) FROM eb_private.backup_object_cleanup;",
+      ),
+    ).toEqual({ retained: 1, fence: 3, observed: true, released: true });
+    const receipts = z
+      .array(
+        z.strictObject({
+          id: z.uuid(),
+          generationId: z.uuid(),
+          plaintextBytes: z.number(),
+          plaintextSha256: z.string(),
+        }),
+      )
+      .parse(
+        await value(
+          `SELECT jsonb_agg(value) FROM (SELECT jsonb_build_object('id',id,'generationId',generation_id,'plaintextBytes',descriptor->'plaintextBytes','plaintextSha256',descriptor->'plaintextSha256') AS value FROM eb_private.backup_upload_parts WHERE state='verified' UNION ALL SELECT jsonb_build_object('id',id,'generationId',generation_id,'plaintextBytes',plaintext_bytes,'plaintextSha256',plaintext_sha256) FROM eb_private.backup_catalog_objects WHERE state='verified') q;`,
+        ),
+      );
+    expect(receipts).toHaveLength(4);
+    for (const receipt of receipts)
+      expect(
+        await crypto.recoverSummary(
+          h.saved.get(`${receipt.generationId}/${receipt.id}.age`)!,
+        ),
+      ).toEqual({
+        bytes: receipt.plaintextBytes,
+        sha256: receipt.plaintextSha256,
+      });
+    expect(h.cleanupMethods).toEqual([
+      "POST",
+      "DELETE",
+      "POST",
+      "POST",
+      "DELETE",
+      "GET",
+      "POST",
+      "POST",
+      "POST",
+      "DELETE",
+      "GET",
+      "POST",
+    ]);
   });
 });
