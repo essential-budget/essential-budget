@@ -10,6 +10,25 @@ type DatabaseJson =
 export type Database = {
   eb_private: {
     Tables: {
+      backup_catalog_objects: {
+        id: string;
+        generation_id: string;
+        position: string;
+        state: string;
+        plaintext: string | null;
+        plaintext_bytes: string;
+        plaintext_sha256: string;
+        ciphertext_bytes: string | null;
+        ciphertext_sha256: string | null;
+        created_at: string;
+        verified_at: string | null;
+      };
+      backup_catalog_progress: {
+        generation_id: string;
+        page_count: string;
+        next_position: string | null;
+        next_link: DatabaseJson | null;
+      };
       backup_snapshot_rows: {
         generation_id: string;
         ordinal: string;
@@ -167,6 +186,51 @@ export type Database = {
           target_user_id: string | null;
         };
         Returns: boolean | null;
+      };
+      fn_backup_catalog_abandon: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+          object_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_catalog_prepare: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_catalog_reply: {
+        Args: {
+          object_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_catalog_reserve: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+          object_id: string | null;
+          cipher_bytes: string | null;
+          cipher_sha256: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_catalog_verify: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+          object_id: string | null;
+          actual_bytes: string | null;
+          actual_sha256: string | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_backup_snapshot_capture: {
         Args: {

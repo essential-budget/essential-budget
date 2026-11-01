@@ -608,6 +608,20 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_catalog_progress",
+      "resourcePolicy": "fenced-budget-owner-catalog",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_catalog_objects",
+      "resourcePolicy": "fenced-budget-owner-catalog",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1541,6 +1555,31 @@
       "name": "public.fn_backup_worker",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_reply",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_prepare",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_reserve",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_verify",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_abandon",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

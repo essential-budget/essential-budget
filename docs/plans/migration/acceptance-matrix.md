@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [05.4 durable catalog increment](evidence/05.4-durable-catalogs.md) prepares
+bounded immutable pages from verified data and captured images, links pages from
+last to first, and records exact ciphertext reservations and verification. All 48
+focused SQL cases, 659 units, 326 integrations and 18 browser/database smoke cases
+pass; all 100 pure files retain four-metric 100%. All 1,118 full SQL cases across
+54 suites also pass. Catalog worker composition, publication and complete restore
+remain pending; continue.
+
 The [05.4 hosted catalog increment](evidence/05.4-hosted-catalog-format.md) adds
 strict bounded encrypted metadata and captured live-image references, with generic
 immutable ciphertext transport. All 659 units, 326 integration cases and four

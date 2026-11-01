@@ -214,6 +214,13 @@
       "scopeRule": "fenced-budget-owner",
       "test": "scripts/tests/backup-upload.database.test.ts",
       "tables": ["backup_upload_progress", "backup_upload_parts"]
+    },
+    {
+      "family": "backup-catalog-staging",
+      "schema": "eb_private",
+      "scopeRule": "fenced-budget-owner",
+      "test": "scripts/tests/backup-catalog.database.test.ts",
+      "tables": ["backup_catalog_progress", "backup_catalog_objects"]
     }
   ],
   "functions": [
@@ -961,6 +968,31 @@
       "name": "public.fn_backup_worker",
       "test": "scripts/tests/backup-worker.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_reply",
+      "test": "scripts/tests/backup-catalog.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_prepare",
+      "test": "scripts/tests/backup-catalog.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_reserve",
+      "test": "scripts/tests/backup-catalog.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_verify",
+      "test": "scripts/tests/backup-catalog.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_abandon",
+      "test": "scripts/tests/backup-catalog.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

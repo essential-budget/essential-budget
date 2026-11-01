@@ -4,6 +4,37 @@
   "tables": [
     {
       "schema": "eb_private",
+      "table": "backup_catalog_objects",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "id": "uuid",
+        "generation_id": "uuid",
+        "position": "int8",
+        "state": "text",
+        "plaintext": "text?",
+        "plaintext_bytes": "int8",
+        "plaintext_sha256": "text",
+        "ciphertext_bytes": "int8?",
+        "ciphertext_sha256": "text?",
+        "created_at": "timestamptz",
+        "verified_at": "timestamptz?"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "backup_catalog_progress",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "generation_id": "uuid",
+        "page_count": "int8",
+        "next_position": "int8?",
+        "next_link": "jsonb?"
+      }
+    },
+    {
+      "schema": "eb_private",
       "table": "backup_snapshot_rows",
       "scope": "excluded",
       "columns": {

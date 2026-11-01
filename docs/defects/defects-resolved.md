@@ -1,5 +1,78 @@
 # Resolved defects
 
+## D667: catalog early refusals omit a post-authorization lease check
+
+Review finds that incomplete-data and missing-object paths can return their result
+after an authorization helper has outlived its lease. Successful object responses
+already check the final lease and roll back writes. Add the same clock check after
+the initial locked read and before early refusals. Prove all four operations with
+an authorization delay; preserve late-write rollback and normal missing states.
+
+Resolved 2026-11-01: All four operations recheck the clock after their initial locked read. Delayed authorization returns lease-lost before incomplete-data or missing-object replies; all existing final-write rollback controls also pass. The corrected five-suite replay passes all 48 cases. See [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
+
+## D666: catalog revocation fixture demotes every budget owner
+
+After correcting D664's role name, the focused SQL run still rejects fixture setup:
+its budget-wide update removes both owners, correctly hitting the last-owner guard.
+Restrict the revocation to the recorded job actor while preserving the independent
+owner. Retain all operation denial assertions and the production last-owner rule.
+The run records 41 passes and two failures across five suites in 48.05 seconds
+(48.31-second graph); D665 is the other failure. Strengthened D663 expiry controls
+all pass within the transaction before fixture cleanup.
+
+Resolved 2026-11-01: Revocation updates only the recorded actor, leaving the independent owner intact. All four operations deny the revoked actor while the last-owner invariant remains enabled. The corrected five-suite replay passes all 48 cases. See [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
+
+## D665: portable schema negative-control cleanup retains the old table count
+
+The five-suite catalog replay classifies all new columns and passes its unclassified
+field/table rejection controls, but the final cleaned-up catalog still expects 80
+tables. The two newly classified private operational tables bring the count to 82.
+Update that exact expected total, preserving both negative controls and every column
+disposition. The first broader run records 41 passes and two failures in 48.05 seconds.
+
+Resolved 2026-11-01: The exact cleaned-up catalog count is 82. All 898 columns are classified; unclassified-field and unclassified-table negative controls still fail as required before cleanup. The corrected five-suite replay passes all 48 cases. See [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
+
+## D664: catalog authority fixture uses an unsupported budget role
+
+The first real SQL catalog run records ten passes and one failure in 18.19 seconds
+(graph 18.452 seconds). The owner-revocation fixture assigns `reader`, while the
+approved role is `view`; the existing constraint rejects setup before the denial
+assertion. Use the actual role without changing constraints, preserve all four
+operation denial checks and rerun the complete focused suites.
+
+Resolved 2026-11-01: The fixture uses the approved view role. D666 separately preserves and corrects its later all-owner update error. The complete current-authority case now passes. The corrected five-suite replay passes all 48 cases. See [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
+
+## D663: catalog expiry controls inspect state after fixture rollback
+
+Review finds that the initial expiry controls compare stored state only after an
+outer fixture rollback. That cannot prove the production function rolled back its
+own earlier writes. Inspect every object and progress field inside the transaction
+after the function returns and before fixture cleanup, then compare against the
+prior state. Preserve all four delayed-write controls, including new staging,
+reservation, verified links and abandonment. Initial passes do not settle this gate.
+
+Resolved 2026-11-01: All four delayed-write cases inspect every object and progress field after the production refusal and before the outer fixture rollback. State matches the prior snapshot, proving no inner write survives. The corrected five-suite replay passes all 48 cases. See [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
+
+## D662: catalog SQL proof assumes a nonexistent crypto-fixture method
+
+The first staging static graph stops after five of seven tasks in 6.755 seconds:
+two assertions call `decrypt`, while the existing scoped fixture exposes
+`recoverSummary`. Use its actual independent authenticated decryption and compare
+exact recovered byte counts and independently computed plaintext SHA-256. Preserve
+real encryption and source-payload parsing; do not expose private identities or
+add a second fixture implementation. Interrupted unit coverage is not a pass.
+
+Resolved 2026-11-01: The proof uses the existing authenticated recoverSummary operation and independently hashes the original SQL bytes. Page and root encryption recover the exact byte counts and hashes without exposing a private identity. The corrected five-suite replay passes all 48 cases. See [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
+
+## D661: durable catalog draft calls an unavailable digest extension
+
+Pre-test review finds the draft catalog preparation calls `extensions.digest`,
+although the approved database baseline uses built-in PostgreSQL SHA-256. Reuse
+`sha256(bytea)` and exact UTF-8 conversion; do not add an extension or dependency.
+Require real SQL preparation and independent digest/readback checks before closing.
+
+Resolved 2026-11-01: Catalog preparation uses built-in sha256 on exact UTF-8 bytes. Real SQL page/root preparation and independent encryption/decryption checks pass without adding an extension. The corrected five-suite replay passes all 48 cases. See [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
+
 ## D660: hosted catalog draft inherits overly broad portable descriptor limits
 
 Review finds that the initial hosted catalog draft accepts more completed rows

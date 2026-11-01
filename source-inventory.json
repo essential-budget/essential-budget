@@ -2890,5 +2890,13 @@
   "packages/core/tests/backup-catalog.unit.test.ts": {
     "kind": "test",
     "reason": "Hosted catalog scope, exact counts, bounded pages, identity collisions and deterministic encoding controls"
+  },
+  "supabase/migrations/0056_hosted_backup_catalogs.sql": {
+    "kind": "effect",
+    "reason": "Private current-owner catalog staging, immutable tail-first preparation, ciphertext reservations and transactional verification"
+  },
+  "scripts/tests/backup-catalog.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL catalog source equality, bounded pages, exact replay, cleanup identities, current authority and late expiry"
   }
 }

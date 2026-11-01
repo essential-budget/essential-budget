@@ -16,6 +16,43 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Durable catalogs verified; continue worker composition (2026-11-01)
+
+The hosted catalog format is committed as `7d30fa3`, with document-only mirror
+`c4f0507`. All 671 original non-document files and staged desktop drafts remain
+preserved. Continue immediately after this verified local checkpoint.
+
+The [05.4 durable catalog increment](evidence/05.4-durable-catalogs.md) adds private
+bounded preparation, immutable ciphertext reservation, exact verification and
+abandonment. Pages link from the last toward the first, then the root. Captured
+image metadata and keys remain immutable; verified/abandoned attempts remove staged
+plaintext but retain object identity. No generation is published and no public
+backup job is registered.
+
+All 48 focused SQL cases and all 1,118 full SQL cases across 54 suites pass. The
+complete regression takes 646.01 seconds (646.258-second graph). Actual encryption
+and independent recovery match SQL-prepared page/root bytes; 260 images span two
+catalog pages without duplicates. Both isolation levels prove competing preparation,
+reservation, verification and abandonment. Four delayed-write controls inspect
+rollback before fixture cleanup, and all four delayed-authorization refusals pass.
+
+All 659 units, 326 integrations, 21 components and 18 browser/database smoke cases
+pass; all 100 pure files retain four-metric 100%. Final static, package, smoke and
+artifact graphs take 11.223, 11.391, 73.058 and 4.362 seconds. Artifacts cover 1,004
+inputs, 35 artifacts and 1,271 exact locked licenses. All nine implementation hashes
+match. The inventories classify 82 tables/898 columns; hosted raw types agree and
+local types are unchanged. D661–D667 preserve every failure and review correction.
+Independent disposable cleanup is empty. The frontend remains 0.0.74.
+
+Next: commit and mirror only documents, then implement strict exact-byte catalog
+work decoding and a bounded service worker using the prepared primitives. Add only
+service-authorized RPC operations, immutable upload/readback and exact uncertain
+reply reconciliation. Continue verified image handling, atomic publication retaining
+the prior good generation, guarded cleanup/download pins, progress-safe jobs,
+streamed portable exports and atomic restore. No managed catalog-publication or
+complete restore claim is established yet. Continue through commits and context
+boundaries; desktop/GCP work stays deferred. Next unused defect: D668.
+
 ## Hosted catalog format verified; continue durable construction (2026-11-01)
 
 The RPC and actual managed proof are committed as `ff012d9`, with document-only
