@@ -1,5 +1,224 @@
 # Resolved defects
 
+## D720: final receipt inspection assumes an optional empty failure list exists
+
+Found 2026-11-01 after the successful managed run and independent deletion proof:
+an ad hoc verification raises `KeyError` when the successful private ledger omits its
+optional `failures` member. No source or resource mutation follows that inspection.
+The corrected read treats absence as an empty list while still requiring completed
+cleanup, unchanged source hashes and independent resource absence. All checks pass;
+no local disposable database remains. Preserve
+`.local/backup-download-edge-final-receipt-check.json`.
+
+## D715: actual authenticated backup download fails after successful publication
+
+Found 2026-11-01 during the first isolated managed download-access proof. Public
+creation, nine Edge units, publication and independent decryption succeed, but the
+production authenticated download child fails. Its coarse diagnostic does not yet
+identify the failing substep; no download pass is claimed. Preserve the first
+controller log, immutable source receipts and diagnostic ledger. Guarded deletion
+succeeds and a fresh complete organization listing confirms temporary-project absence
+and original-project presence at 2026-11-01T19:53:34.350975+00:00. Add bounded sanitized
+substep diagnostics and rerun the same complete scope without weakening assertions.
+The second run repeats the failure at the first ciphertext GET: no-hold and active-hold
+reads both return HTTP 400, while bootstrap, begin, exact replay and cleanup release
+return HTTP 200. The production reader correctly reports unavailable bytes. Independent
+absence is confirmed again at 2026-11-01T19:56:12.020244+00:00. A third isolated run
+adds restrictive-only request-context diagnostics to distinguish the role, operation
+filter and current-actor helper; no production authorization is broadened.
+The third complete replay still fails; its transactional diagnostic rolls back with
+the refused read. Independent absence passes at 2026-11-01T19:59:40.097470+00:00.
+The fourth replay preserves Boolean observations across rollback: current role,
+actor and held-object authorization all pass, but the exact operation comparison
+fails despite a nonempty operation. Independent absence passes at
+2026-11-01T20:03:20.402370+00:00. A separate narrow diagnostic captures the actual
+operation `object.get_authenticated_info` for the external authenticated GET; it
+does not claim complete download success. That disposable is independently absent
+at 2026-11-01T20:04:26.741179+00:00.
+
+Correction in progress: admit that exact managed info operation under the same
+current-owner and personal-hold predicate, consistent with the provider's documented
+[read policy](https://supabase.com/docs/guides/storage/security/access-control).
+Listing, signing, unrelated metadata routes and writes remain denied. The SQL fixture
+now preserves the provider's optional operation prefix normalization. Positive and
+negative cases cover both permitted read operations and prefixed names. Complete
+corrected local and actual managed checks remain pending.
+
+Resolution: the complete final noncacheable Edge replay exits zero with the original
+functional assertions intact. All eight ciphertext objects verify; no-hold, post-release,
+expired, co-owner and revoked reads are denied, while direct Storage stays closed.
+Eight download-worker shutdown observations peak at 100 milliseconds CPU and 14,876,751
+bytes memory. Guarded deletion and a fresh complete listing at 2026-11-01T20:29:19.860555+00:00
+confirm temporary-project absence and original-project presence. Frozen source hashes
+remain unchanged. The earlier failed runs remain preserved.
+
+## D716: managed Storage serves cached ciphertext after a confirmed hold release
+
+Found 2026-11-01 in the corrected actual download replay. The two-operation policy
+permits all eight ciphertext objects and the production reader verifies their exact
+bytes and digests. Renewal and release return HTTP 200, but rereading the previously
+fetched first object also returns HTTP 200 after release. The client's `cache: no-store`
+setting does not establish current server authorization through this managed path.
+The post-release denial assertion fails and is retained. Preserve the corrected-run
+controller log and immutable source receipt. Guarded deletion succeeds; a fresh
+complete organization listing confirms disposable absence and original-project presence
+at 2026-11-01T20:10:35.793293+00:00.
+
+Correction: keep the bucket closed to direct user reads and use a narrowly scoped
+Supabase Edge POST endpoint. It must validate bounded object input, check the existing
+current-user SQL hold predicate before and after fetching and verifying one ciphertext
+part, return noncacheable bytes and never expose service credentials or signed URLs.
+Retain the identical post-release, expiry, co-owner and revocation denial checks.
+This follows the approved narrowly scoped Edge boundary; no application server or GCP
+resource is introduced. Implementation and complete verification remain pending.
+
+Resolution: the complete final noncacheable Edge replay exits zero with the original
+functional assertions intact. All eight ciphertext objects verify; no-hold, post-release,
+expired, co-owner and revoked reads are denied, while direct Storage stays closed.
+Eight download-worker shutdown observations peak at 100 milliseconds CPU and 14,876,751
+bytes memory. Guarded deletion and a fresh complete listing at 2026-11-01T20:29:19.860555+00:00
+confirm temporary-project absence and original-project presence. Frozen source hashes
+remain unchanged. The earlier failed runs remain preserved.
+
+## D719: download runtime observation reaches the provider analytics rate limit
+
+Found 2026-11-01 after the actual Edge download replay passes all functional assertions:
+eight verified ciphertext objects, no-hold and post-release denial, exact replay,
+renewal, expiry, co-owner isolation, direct Storage closure and ownership revocation.
+Three job-worker shutdown observations pass their CPU/memory bounds. The new download
+endpoint has not yet emitted a shutdown observation when five-second analytics polling
+receives HTTP 429; the diagnostic retry is also rate-limited. The controller exits 1
+and is not reported as a complete pass. Guarded deletion succeeds. Preserve
+`.local/hosted-download-edge-controller.log` and its immutable source receipt.
+
+Use a bounded delayed shutdown observation and slower polling for the unchanged download
+bundle. Keep the same CPU/memory limits and complete functional assertions. No paid
+resource or production timeout is introduced; corrected actual verification is pending.
+
+Resolution: the complete final noncacheable Edge replay exits zero with the original
+functional assertions intact. All eight ciphertext objects verify; no-hold, post-release,
+expired, co-owner and revoked reads are denied, while direct Storage stays closed.
+Eight download-worker shutdown observations peak at 100 milliseconds CPU and 14,876,751
+bytes memory. Guarded deletion and a fresh complete listing at 2026-11-01T20:29:19.860555+00:00
+confirm temporary-project absence and original-project presence. Frozen source hashes
+remain unchanged. The earlier failed runs remain preserved.
+
+## D717: new download endpoint fixture uses a DOM-only header alias
+
+Found 2026-11-01 in the first Edge-correction package run: platform test type checking
+rejects `HeadersInit`, which is absent from the Node test configuration. Seven of ten
+graph tasks complete in 12.813 seconds before failure interrupts the integration run.
+Use the supported `RequestInit` header property type and rerun complete package checks.
+Preserve `.local/backup-download-edge-packages-first.log`; no complete pass is claimed.
+
+Resolution: the supported Node header type and complete synthetic response contract
+are in place. The corrected complete package graph passes twelve uncached tasks in
+14.268 seconds, including all 427 integrations across 45 files, 21 components, builds,
+lint, styles and type checking. No production assertion is relaxed.
+
+## D718: stalled download fixture omits the required noncacheable response header
+
+Found in the same first Edge-correction run: the caller-cancellation case returns an
+explicit synthetic binary stream without `Cache-Control: no-store`. The client rejects
+it before the intended stalled-body cancellation, producing a failed case and an
+asynchronously handled rejection warning. Add the actual endpoint response header to
+that fixture and retain explicit rejection coverage for a missing cache directive.
+Rerun the complete integration suite; do not weaken the production header requirement.
+
+Resolution: the supported Node header type and complete synthetic response contract
+are in place. The corrected complete package graph passes twelve uncached tasks in
+14.268 seconds, including all 427 integrations across 45 files, 21 components, builds,
+lint, styles and type checking. No production assertion is relaxed.
+
+## D714: anonymous Storage policy invokes an authenticated-only helper
+
+Found 2026-11-01 in `.local/backup-download-access-sql-first.log`: the existing
+anonymous/broad-policy test fails despite a false authenticated-role guard. An
+independent disposable diagnostic reports SQLSTATE 42501 and permission denied for
+`fn_backup_object_read_allowed`. Preserve
+`.local/backup-download-access-anon-diagnose.log`. PostgreSQL checks function
+permissions even when the Boolean role branch cannot allow the row. Separate the
+anonymous restrictive policy from the authenticated helper policy, keeping helper
+execution authenticated-only and all write/list/sign restrictions intact. Update
+the exact restrictive-policy count and rerun both full Storage/download suites.
+
+Resolved with distinct anonymous and authenticated restrictive SELECT policies.
+The helper retains authenticated-only execution. All 47 download, Storage and
+privilege cases pass in 66.11 seconds (66.369-second graph), including the original
+anonymous broad-policy guard. No read/list/sign/write restriction is weakened.
+
+## D713: object-permission fixture parses PostgreSQL boolean text as JSON
+
+Found 2026-11-01 in `.local/backup-download-access-sql-first.log`: the malformed
+identity case parses raw PostgreSQL boolean output through a JSON reader. The run
+records two failures and 67 passes across five suites in 92.34 seconds
+(92.608-second graph). Encode the Boolean as JSON in the fixture query and rerun
+the complete download suite. Preserve the failed result.
+
+Resolved by encoding the Boolean with to_jsonb before the fixture JSON reader.
+All 24 download cases pass in the corrected complete three-suite SQL run.
+
+## D712: download fixture assigns potentially shared crypto bytes to owned-buffer storage
+
+Found 2026-11-01 in `.local/backup-download-access-packages-second.log`. Test
+type checking rejects assigning the crypto library byte result, typed with an
+ArrayBufferLike backing, to the fixture owned ArrayBuffer declaration. The graph
+fails after seven successful tasks in 11.103 seconds and interrupts integrations.
+Copy the small encrypted fixture into owned bytes; do not cast away the backing
+buffer distinction. Rerun package type checking and integration tests.
+
+Resolved by copying the encrypted fixture into owned bytes. The complete package
+graph passes, including 419 integration and 21 component cases; no cast bypasses
+the backing-buffer contract.
+
+## D711: new download HTTP test declares an unused request parameter
+
+Found 2026-11-01 in `.local/backup-download-access-packages-first.log`. Platform
+lint rejects the unused request argument and interrupts integration execution.
+The graph fails after five successful tasks in 9.371 seconds. Type the mock
+function signature separately from its body, preserving recorded request assertions.
+No complete integration or package pass is claimed from this interrupted run.
+
+Resolved by typing the mock call signature separately from its used URL argument.
+Platform lint and the complete twelve-task package graph pass.
+
+## D710: malformed lease replies are classified as invalid caller input
+
+Found 2026-11-01 in `.local/backup-download-access-packages-first.log`. The
+lease adapter correlation test rejects a wrong-request response with invalid
+input instead of preserving the uncertain dispatched mutation. Its core validator
+throws a domain validation error accepted by the general portable-error parser.
+Explicitly translate response-correlation failures to an unknown transport outcome,
+retaining the begin request identity; rerun the full adapter suite.
+
+Resolved by translating failed response correlation to an uncertain transport
+outcome before the general error classifier. All eleven management/lease adapter
+cases and all 419 integrations pass, including retained request identity.
+
+## D709: moved opaque-key helper lacks direct source unit coverage
+
+Found 2026-11-01 in `.local/backup-download-access-static-second.log`: all 710
+units pass, but the shared core object file fails the four-metric 100% gate.
+Service tests execute the compiled re-export, leaving its moved source helper
+uncovered. The graph fails after six successful tasks in 10.182 seconds. Add
+direct canonical/invalid identity tests in the core owner and retain the existing
+service route checks; do not weaken the all-source coverage gate.
+
+Resolved with direct canonical and malformed identity cases in the owning core
+unit suite. All 711 units pass and all 114 pure files retain four-metric 100%.
+
+## D708: authenticated backup reader omits the shared cache request type extension
+
+Found 2026-11-01 in `.local/backup-download-access-static-first.log`. The
+platform build rejects the no-store request field under its supported Node HTTP
+types and reports subsequent optional-response diagnostics. The graph fails after
+two successful tasks in 3.56 seconds; no unit or complete static pass is claimed.
+Use the existing explicit `RequestInit` cache extension and separate the required
+received response from the optional cleanup reference, then rerun the gate.
+
+Resolved with the existing explicit cache request type and a separate required
+response binding. The corrected static graph and all package type checks pass.
+
 ## D707: prior backup worker tests require the public creation RPC to remain absent
 
 Found 2026-11-01 in `.local/backup-management-sql-regression.log`: 171 cases
