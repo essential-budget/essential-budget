@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 683 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 689 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Bounded snapshot reads in 05.4
+
+The core decoder validates exact bytes, digest, captured generation and recipient,
+entity offset and record cursor without requiring whole rows. All 91 pure files
+meet four-metric 100% in 623 unit cases across 77 files. Classification covers 689
+files. All 1,057 SQL cases across 49 suites and 18 browser/database smoke cases
+pass, including actual encryption/recovery of immutable snapshot chunks. D639
+preserves the initial type-only alias lint failure and final correction. See
+[reader evidence](../plans/migration/evidence/05.4-snapshot-reader.md).
 
 ## Portable encrypted work units in 05.4
 

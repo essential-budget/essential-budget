@@ -16,6 +16,42 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Snapshot reads verified; continue durable parts and publication (2026-10-31)
+
+The preceding encryption increment is committed as `8010a9c`, with document-only
+mirror `568c9b1`. All 671 original non-document files and staged desktop drafts
+remain preserved. Continue directly after this checkpoint and local commit.
+
+The [05.4 bounded-reader increment](evidence/05.4-snapshot-reader.md) validates
+immutable byte ranges, exact digests, entity offsets and continuation cursors,
+including oversized records and split UTF-8. All 1,057 SQL cases across 49 suites,
+18 browser/database smoke cases and 623 units pass; 91 pure files meet four-metric
+100%. Publication, complete downloads and restore remain pending. Continue into
+durable encrypted parts and catalogs; website/PWA work needs no desktop or GCP gate.
+
+Migration 0052 adds indexed same-entity reads with a 256-record work bound and
+4 MiB byte bound. The private SQL routine checks current owner, identity,
+membership, cancellation, fence, attempt, captured scope and late lease expiry.
+The core decoder verifies actual bytes, SHA-256, offsets and record continuation.
+Actual SQL controls include a 5 MiB record, UTF-8 splits, immutable reconstruction,
+production encryption/decryption and READ COMMITTED/REPEATABLE READ revocation.
+Both resource and access inventories are updated; raw hosted types are regenerated.
+The new full SQL replay passes all 1,057 cases in 580.02 seconds. Earlier snapshot
+matrix failures remain in their historical evidence. All 285 integration and 21
+component cases pass; source classification is 689. Frontend stays 0.0.74.
+
+Next: accumulate validated same-entity chunks into one bounded encrypted part,
+then persist opaque immutable upload identities, exact source-range receipts and
+catalog metadata. Reconcile uncertain uploads/commits before advancing durable
+cursors; randomized encryption cannot reproduce a previous ciphertext digest.
+Use captured generation metadata and keys, current fences and bounded cancellation.
+Publish only after all required parts/manifest/images are verified, preserving the
+prior good generation. Follow with resumable cleanup, streamed archives and atomic
+restore. Hosted image references and portable encrypted image descriptors require
+distinct internal/export catalogs. Do not duplicate live images or weaken the
+portable format. Private preparation is `.local/hosted-generation-next.md`; actual
+source is authoritative. No public backup job is registered. Next defect: D640.
+
 ## Encrypted work units verified; continue bounded snapshot reads (2026-10-31)
 
 The preceding snapshot increment is committed as `a100805`, with document-only

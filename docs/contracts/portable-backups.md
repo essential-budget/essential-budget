@@ -1,7 +1,7 @@
 # Portable recovery sets
 
 Status: versioned manifest, catalog, progress and archive-entry contracts are
-implemented. Private hosted snapshot capture is implemented and locally verified. Untrusted row codecs, archive IO, publication and restore remain
+implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Untrusted row codecs, archive IO, publication and restore remain
 pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
@@ -44,8 +44,28 @@ later key changes. Confirmed scoped images remain protected by generation pins.
 The primitive creates a pending generation and leaves the current pointer alone.
 It is inaccessible to application and service roles and is not yet a registered
 public backup job. No API returns these private plaintext records to a browser.
-Bounded reads, encryption, verified publication, abandoned-capture cleanup,
+Verified publication, abandoned-capture cleanup,
 personal exports and required dependency codecs remain part of the pipeline.
+
+## Bounded immutable reads
+
+The private reader checks current ownership, identity, membership and the exact
+active job fence, attempt and lease on every call. It reads at most 256 candidate
+record metadata entries and returns at most 4 MiB from one entity. It rechecks
+expiry before exposing bytes. Reads never advance a durable cursor or alter the
+snapshot. Captured key material remains fixed despite later key changes.
+
+The core decoder verifies canonical base64, exact byte count and SHA-256,
+generation/recipient binding, per-entity offsets, completed newline counts and
+continuation/terminal cursors. Large records and UTF-8 characters may span chunks;
+row decoding and schema validation remain separate obligations. The private
+reader is unavailable to application and service roles until the complete worker
+pipeline is implemented. See [reader evidence](../plans/migration/evidence/05.4-snapshot-reader.md).
+
+Hosted catalogs retain captured image references and plaintext metadata. They
+are distinct from portable catalogs, whose image descriptors require actual
+ciphertext sizes and digests produced during download encryption. Keep immutable
+live-image pins instead of duplicating encrypted images in hosted generations.
 
 ## Container and encrypted inventory
 
