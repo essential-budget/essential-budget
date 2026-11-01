@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { beforeAll, afterEach, describe, expect, it, vi } from "vitest";
 import { generateX25519Identity, identityToRecipient } from "age-encryption";
 import { createAdapterScope } from "../src/adapter-scope.js";
@@ -270,5 +271,84 @@ describe("scoped authenticated backup ciphertext reads", () => {
     active.abort();
     await check;
     await vi.waitFor(() => expect(cancel).toHaveBeenCalled());
+  });
+});
+
+const capturedImage = new Uint8Array(
+  readFileSync(new URL("./fixtures/images/rgb.png", import.meta.url)),
+);
+const capturedReference = {
+  operation: "image",
+  generationId: id,
+  objectId: other,
+  metadata: {
+    mimeType: "image/png",
+    byteSize: 77,
+    sha256: "c3d0dfce5462e113b7caef52a39edfd53de96910ceb76c8a02c43081fbb06036",
+    width: 3,
+    height: 2,
+  },
+};
+
+describe("scoped captured image download copies", () => {
+  it("verifies an owned exact image copy through the same noncacheable scoped endpoint", async () => {
+    const h = setup();
+    h.fetch.mockImplementation(async (url) => response(url, capturedImage));
+    const actual = await h.reader.read(h.session, capturedReference);
+    expect(actual).toEqual(capturedImage);
+    expect(actual).not.toBe(capturedImage);
+    expect(JSON.parse(String(h.fetch.mock.calls[0]![1].body))).toEqual(
+      capturedReference,
+    );
+    expect(h.fetch.mock.calls[0]![1]).toMatchObject({
+      cache: "no-store",
+      method: "POST",
+      credentials: "omit",
+      redirect: "error",
+    });
+  });
+  it("rejects corrupt bytes, changed size and missing noncacheable response metadata", async () => {
+    const h = setup();
+    for (const bytes of [
+      new Uint8Array(77),
+      capturedImage.subarray(1),
+      new Uint8Array(78),
+    ]) {
+      h.fetch.mockImplementation(async (url) => response(url, bytes));
+      await expect(
+        h.reader.read(h.session, capturedReference),
+      ).rejects.toMatchObject({ code: "file_unavailable" });
+    }
+    h.fetch.mockImplementation(async (url) => {
+      const reply = response(url, capturedImage);
+      reply.headers.delete("cache-control");
+      return reply;
+    });
+    await expect(
+      h.reader.read(h.session, capturedReference),
+    ).rejects.toMatchObject({ code: "file_unavailable" });
+  });
+  it("refuses unsafe image metadata and paths before asking for credentials", async () => {
+    const h = setup();
+    for (const reference of [
+      { ...capturedReference, path: "arbitrary" },
+      {
+        ...capturedReference,
+        metadata: { ...capturedReference.metadata, byteSize: 2097153 },
+      },
+      {
+        ...capturedReference,
+        metadata: {
+          ...capturedReference.metadata,
+          width: 16384,
+          height: 16384,
+        },
+      },
+    ])
+      await expect(h.reader.read(h.session, reference)).rejects.toMatchObject({
+        code: "invalid_input",
+      });
+    expect(h.fetch).not.toHaveBeenCalled();
+    expect(h.credentials).not.toHaveBeenCalled();
   });
 });

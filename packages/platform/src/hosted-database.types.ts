@@ -1953,6 +1953,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_image_read_allowed: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_backup_job: {
         Args: {
           request: DatabaseJson | null;

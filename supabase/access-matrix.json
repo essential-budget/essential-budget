@@ -1866,6 +1866,18 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "public.fn_backup_image_read_allowed",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

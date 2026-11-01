@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { generateX25519Identity, identityToRecipient } from "age-encryption";
 import {
@@ -255,5 +256,125 @@ describe("noncacheable authorized backup byte endpoint", () => {
         )
       ).status,
     ).toBe(204);
+  });
+});
+
+const capturedImage = new Uint8Array(
+  readFileSync(new URL("./fixtures/images/rgb.png", import.meta.url)),
+);
+const capturedReference = {
+  operation: "image",
+  generationId: id,
+  objectId: other,
+  metadata: {
+    mimeType: "image/png",
+    byteSize: 77,
+    sha256: "c3d0dfce5462e113b7caef52a39edfd53de96910ceb76c8a02c43081fbb06036",
+    width: 3,
+    height: 2,
+  },
+};
+
+const imageAuthorizationUrl =
+  origin + "/rest/v1/rpc/fn_backup_image_read_allowed";
+const imageObjectUrl =
+  origin + `/storage/v1/object/authenticated/eb-images/${other}`;
+function imageSetup() {
+  let held = true;
+  const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
+    async (url) => {
+      if (url === imageAuthorizationUrl) return reply(url, held);
+      const response = reply(url, capturedImage);
+      response.headers.set("content-type", "image/png");
+      return response;
+    },
+  );
+  return {
+    fetch,
+    handler: createBackupDownloadHandler(config, { fetch, now: Date.now }),
+    revoke: () => {
+      held = false;
+    },
+  };
+}
+describe("noncacheable captured image copies", () => {
+  it("returns exact confirmed pixels with double user authorization and private Storage credentials", async () => {
+    const h = imageSetup(),
+      response = await h.handler(request(capturedReference));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(capturedImage);
+    expect(h.fetch.mock.calls.map((call) => call[0])).toEqual([
+      imageAuthorizationUrl,
+      imageObjectUrl,
+      imageAuthorizationUrl,
+    ]);
+    for (const index of [0, 2]) {
+      const init = h.fetch.mock.calls[index]![1];
+      expect(init.headers).toMatchObject({
+        apikey: config.publishableKey,
+        Authorization: `Bearer ${token}`,
+      });
+      expect(JSON.parse(String(init.body))).toEqual({
+        request: capturedReference,
+      });
+    }
+    expect(h.fetch.mock.calls[1]![1].headers).toMatchObject({
+      apikey: config.secretKey,
+    });
+  });
+  it("denies a repeated image fetch after release without using a cached byte response", async () => {
+    const h = imageSetup();
+    expect((await h.handler(request(capturedReference))).status).toBe(200);
+    h.revoke();
+    const result = await h.handler(request(capturedReference));
+    expect(result.status).toBe(403);
+    expect(result.headers.get("cache-control")).toBe("no-store");
+    expect(h.fetch.mock.calls).toHaveLength(4);
+  });
+  it("withholds already-fetched image bytes when authority changes during IO", async () => {
+    const h = imageSetup();
+    h.fetch.mockImplementation(async (url) => {
+      if (url === imageObjectUrl) {
+        h.revoke();
+        const response = reply(url, capturedImage);
+        response.headers.set("content-type", "image/png");
+        return response;
+      }
+      return reply(url, h.fetch.mock.calls.length === 1);
+    });
+    const result = await h.handler(request(capturedReference));
+    expect(result.status).toBe(403);
+    expect(await result.json()).toMatchObject({ code: "denied" });
+  });
+  it("rejects incorrect MIME, truncated bytes, corrupt containers and changed digests", async () => {
+    for (const [bytes, mime, status, code] of [
+      [
+        capturedImage,
+        "application/octet-stream",
+        503,
+        "transport_outcome_unknown",
+      ],
+      [capturedImage.subarray(1), "image/png", 400, "invalid_image"],
+      [new Uint8Array(77), "image/png", 400, "invalid_image"],
+      [
+        capturedImage.map((byte, index) => (index === 45 ? byte ^ 1 : byte)),
+        "image/png",
+        400,
+        "invalid_image",
+      ],
+    ] as const) {
+      const h = imageSetup();
+      h.fetch.mockImplementation(async (url) => {
+        if (url === imageAuthorizationUrl) return reply(url, true);
+        const response = reply(url, bytes);
+        response.headers.set("content-type", mime);
+        return response;
+      });
+      const result = await h.handler(request(capturedReference));
+      expect(result.status).toBe(status);
+      expect(await result.json()).toMatchObject({ code });
+      expect(h.fetch.mock.calls).toHaveLength(2);
+    }
   });
 });

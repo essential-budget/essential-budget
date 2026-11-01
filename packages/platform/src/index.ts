@@ -287,3 +287,8 @@ export {
   type BackupExportResult,
   type BackupExportCursor,
 } from "@essential-budget/core/backup-export-metadata";
+
+export {
+  backupImageReferenceSchema,
+  type BackupImageReference,
+} from "@essential-budget/core/backup-export-image";

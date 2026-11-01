@@ -42,6 +42,18 @@ required. Storage headroom preflight remains an explicit obligation before compl
 backup UI acceptance. See
 [management evidence](../plans/migration/evidence/05.4-backup-management.md).
 
+## Captured image copies
+
+A strict captured-image descriptor is bound to immutable confirmed metadata,
+completed publication and the current owner's own live generation hold. The
+noncacheable endpoint checks authorization before and after private image IO. The
+endpoint and scoped client verify exact size, container signature and SHA-256 before
+returning owned bytes. These copies preserve previously decoded images; they do not
+confirm new untrusted images. Local public-key encryption includes each image in the
+portable archive without exposing a passphrase to the endpoint. Actual copy,
+re-encryption and independent decryption pass; complete archive assembly remains
+pending. See [image evidence](../plans/migration/evidence/05.5-captured-images.md).
+
 ## Authenticated ciphertext download access
 
 The shared adapter exposes begin, inspect, renew and release with exact correlation and

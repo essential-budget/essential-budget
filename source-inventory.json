@@ -3218,5 +3218,17 @@
   "scripts/tests/backup-export-metadata.database.test.ts": {
     "kind": "test",
     "reason": "Retained metadata after purge, bounded cursor traversal, access revocation and final deadline checks"
+  },
+  "packages/core/src/backup-export-image.ts": {
+    "kind": "pure",
+    "reason": "Strict captured image references and bounded verified-copy digest/signature validation"
+  },
+  "packages/core/tests/backup-export-image.unit.test.ts": {
+    "kind": "test",
+    "reason": "Confirmed image copy integrity, immutable snapshots and malformed reference or byte rejection"
+  },
+  "supabase/migrations/0070_backup_image_download.sql": {
+    "kind": "effect",
+    "reason": "Personal generation holds authorize only captured published images with exact confirmed metadata"
   }
 }

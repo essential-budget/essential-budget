@@ -354,4 +354,118 @@ describe("retained owner-held export metadata and bounded reverse pages", () => 
     );
     expect(result).toEqual([false, false, true, false, false]);
   });
+  const imageReference = (held: BackupDownloadReady) => ({
+    operation: "image",
+    generationId: held.generationId,
+    objectId: id(82),
+    metadata: {
+      mimeType: "image/png",
+      byteSize: 100,
+      sha256: "a".repeat(64),
+      width: 5,
+      height: 5,
+    },
+  });
+  const imageAllowed = (request: unknown, actor = 1, before = "") =>
+    value(
+      `BEGIN;${before}${claims(actor)}SELECT to_jsonb(public.fn_backup_image_read_allowed(${json(request)}));ROLLBACK;`,
+    );
+  it("authorizes only the current actor's held published captured image with exact metadata", async () => {
+    await sql(imageSeed);
+    const held = await ready(),
+      reference = imageReference(held);
+    expect(await imageAllowed(reference)).toBe(true);
+    for (const actor of [2, 3, 4, 5, 6])
+      expect(await imageAllowed(reference, actor)).toBe(false);
+    await sql(imageSeed.replaceAll(id(82), id(85)));
+    expect(await imageAllowed({ ...reference, objectId: id(85) })).toBe(false);
+    expect(await imageAllowed({ ...reference, generationId: id(99) })).toBe(
+      false,
+    );
+    expect(await imageAllowed({ ...reference, objectId: held.root.id })).toBe(
+      false,
+    );
+  });
+  it("binds the image predicate to current holds, membership, sessions and publication verification", async () => {
+    await sql(imageSeed);
+    const held = await ready(),
+      reference = imageReference(held);
+    for (const change of [
+      "DELETE FROM public.object_pins WHERE kind='download';",
+      "DELETE FROM public.object_pins WHERE kind='backup';",
+      "UPDATE eb_private.backup_downloads SET held_generation_id=NULL;",
+      "UPDATE eb_private.backup_downloads SET created_at=clock_timestamp()-interval '2 minutes',expires_at=clock_timestamp()-interval '1 second';",
+      "DELETE FROM eb_private.backup_publications;",
+      "UPDATE eb_private.backup_image_progress SET verified_count=0;",
+      `UPDATE public.budget_access SET role='view' WHERE user_id='${id(1)}' AND budget_id='${budget}';`,
+      `DELETE FROM public.instance_members WHERE user_id='${id(1)}';`,
+      `DELETE FROM auth.sessions WHERE id='${id(101)}';`,
+      `UPDATE auth.users SET banned_until=clock_timestamp()+interval '1 hour' WHERE id='${id(1)}';`,
+    ])
+      expect(await imageAllowed(reference, 1, change)).toBe(false);
+  });
+  it("refuses forged dimensions, MIME, size, digest and malformed image requests", async () => {
+    await sql(imageSeed);
+    const held = await ready(),
+      reference = imageReference(held);
+    for (const change of [
+      { mimeType: "image/jpeg" },
+      { byteSize: 101 },
+      { sha256: "b".repeat(64) },
+      { width: 4 },
+      { height: 4 },
+      { width: 16384, height: 16384 },
+      { byteSize: 2097153 },
+      { width: 0 },
+      { extra: true },
+    ])
+      expect(
+        await imageAllowed({
+          ...reference,
+          metadata: { ...reference.metadata, ...change },
+        }),
+      ).toBe(false);
+    for (const request of [
+      null,
+      {},
+      { ...reference, operation: "read" },
+      { ...reference, generationId: "bad" },
+      { ...reference, objectId: null },
+      { ...reference, metadata: null },
+      { ...reference, actorId: id(1) },
+    ])
+      expect(await imageAllowed(request)).toBe(false);
+  });
+  it("requires an independent co-owner hold and revokes its image reads after release", async () => {
+    await sql(imageSeed);
+    const held = await ready(),
+      reference = imageReference(held);
+    const request = {
+      operation: "begin",
+      requestId: id(91),
+      budgetId: budget,
+      generationId: held.generationId,
+    };
+    const other = requireBackupDownloadLease(
+      request,
+      await value(
+        `BEGIN;${claims(4)}SELECT public.fn_backup_download(${json(request)});COMMIT;`,
+      ),
+    );
+    if (other.state !== "download-ready")
+      throw new Error("Expected independent hold");
+    expect(await imageAllowed(reference, 4)).toBe(true);
+    await sql(
+      `BEGIN;${claims(4)}SELECT public.fn_backup_download(${json({ operation: "release", downloadId: other.downloadId })});COMMIT;`,
+    );
+    expect(await imageAllowed(reference, 4)).toBe(false);
+    expect(await imageAllowed(reference, 1)).toBe(true);
+  });
+  it("keeps anonymous and service image authorization execution closed", async () => {
+    expect(
+      await value(
+        "SELECT jsonb_build_array(has_function_privilege('anon','public.fn_backup_image_read_allowed(jsonb)','EXECUTE'),has_function_privilege('service_role','public.fn_backup_image_read_allowed(jsonb)','EXECUTE'),has_function_privilege('authenticated','public.fn_backup_image_read_allowed(jsonb)','EXECUTE'));",
+      ),
+    ).toEqual([false, false, true]);
+  });
 });

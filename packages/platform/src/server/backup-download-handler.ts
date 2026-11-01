@@ -1,10 +1,13 @@
+import {
+  backupDownloadReferenceSchema,
+  validateCapturedBackupImage,
+  type BackupDownloadReference,
+} from "@essential-budget/core/backup-export-image";
 import { DomainError } from "@essential-budget/core/primitives";
 import { fileServiceFailure } from "@essential-budget/core/file-service";
 import {
-  backupCipherReferenceSchema,
   backupCipherObjectKey,
   validateBackupObject,
-  type BackupCipherReference,
 } from "@essential-budget/core/backup-object";
 import { boundedBody } from "../response-body.js";
 import { interruptible } from "../async-request.js";
@@ -53,10 +56,10 @@ export function createBackupDownloadHandler(
         request.headers.get("authorization"),
       );
       requireServiceJson(request.headers.get("content-type"));
-      let descriptor: BackupCipherReference;
+      let descriptor: BackupDownloadReference;
       try {
         const bytes = await boundedBody(request, 2048, controller.signal);
-        descriptor = backupCipherReferenceSchema.parse(
+        descriptor = backupDownloadReferenceSchema.parse(
           JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)),
         );
       } catch {
@@ -69,20 +72,29 @@ export function createBackupDownloadHandler(
         effects,
         controller.signal,
       );
-      const identity = {
-        generationId: descriptor.generationId,
-        id: descriptor.id,
-      };
-      const key = backupCipherObjectKey(identity);
+      const image = "operation" in descriptor;
+      const key =
+        "operation" in descriptor
+          ? null
+          : backupCipherObjectKey({
+              generationId: descriptor.generationId,
+              id: descriptor.id,
+            });
+      const authorizationFunction = image
+        ? "fn_backup_image_read_allowed"
+        : "fn_backup_object_read_allowed";
       async function authorize(): Promise<void> {
         const reply = await exchange.send({
           url:
             hostedFileOrigin(configuration.projectReference) +
-            "/rest/v1/rpc/fn_backup_object_read_allowed",
+            "/rest/v1/rpc/" +
+            authorizationFunction,
           method: "POST",
           contentType: "application/json",
           userToken: token,
-          body: JSON.stringify({ object_name: key }),
+          body: JSON.stringify(
+            image ? { request: descriptor } : { object_name: key },
+          ),
           response: { kind: "user-authorization" },
         });
         if (reply.status !== 200)
@@ -92,16 +104,41 @@ export function createBackupDownloadHandler(
       }
       await authorize();
       const reply = await exchange.send(
-        backupStorageRequest(configuration.projectReference, "read", identity),
+        "operation" in descriptor
+          ? {
+              url:
+                hostedFileOrigin(configuration.projectReference) +
+                "/storage/v1/object/authenticated/eb-images/" +
+                descriptor.objectId,
+              method: "GET",
+              response: {
+                kind: "image-read",
+                mimeType: descriptor.metadata.mimeType,
+              },
+            }
+          : backupStorageRequest(configuration.projectReference, "read", {
+              generationId: descriptor.generationId,
+              id: descriptor.id,
+            }),
       );
       if (reply.status !== 200) throw new DomainError("file_unavailable");
-      const verified = await interruptible(
-        validateBackupObject(descriptor, reply.body),
-        controller.signal,
-      );
+      const verified =
+        "operation" in descriptor
+          ? (
+              await interruptible(
+                validateCapturedBackupImage(descriptor, reply.body),
+                controller.signal,
+              )
+            ).bytes
+          : (
+              await interruptible(
+                validateBackupObject(descriptor, reply.body),
+                controller.signal,
+              )
+            ).ciphertext;
       await authorize();
       if (controller.signal.aborted) throw new DomainError("retry_later");
-      return new Response(verified.ciphertext, {
+      return new Response(verified, {
         headers: { ...headers, "Content-Type": "application/octet-stream" },
       });
     } catch (error) {

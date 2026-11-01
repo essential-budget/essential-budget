@@ -1230,6 +1230,11 @@
       "name": "public.fn_backup_download_metadata",
       "test": "scripts/tests/backup-export-metadata.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_backup_image_read_allowed",
+      "test": "scripts/tests/backup-export-metadata.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

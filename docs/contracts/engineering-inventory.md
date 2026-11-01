@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 805 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 808 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Captured-image download copies in 05.5
+
+One authenticated predicate binds every image field to a confirmed captured file,
+verified publication and the actor's own live hold. The bounded endpoint/client
+verify identical bytes before returning a private copy. All 722 units, 457
+integrations, 21 components, 104 relevant SQL and eighteen browser smoke cases pass;
+116 pure files retain per-file four-metric 100%. Actual managed metadata/image
+composition, runtime observations and independent cleanup pass. Tables/columns
+remain 88/926 and UI remains 0.0.74. See
+[image evidence](../plans/migration/evidence/05.5-captured-images.md).
 
 ## Retained export metadata in 05.5
 
@@ -10,7 +21,8 @@ include all three; local types remain unchanged. A partial generation/image inde
 supports keyset traversal. The new pure metadata contract retains per-file 100%
 across four metrics with all 115 pure files in 719 units. All 450 integrations and
 21 components pass. All 116 relevant SQL cases across nine suites and eighteen browser/database smoke
-cases pass. Final artifact review passes; actual managed composition remains pending.
+cases pass. Final artifact review passes; the subsequent captured-image replay verifies actual
+managed metadata composition.
 See [metadata evidence](../plans/migration/evidence/05.5-export-metadata.md).
 
 ## Automatic browser download lifecycle in 05.5

@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [captured-image increment](evidence/05.5-captured-images.md) adds exact held-image
+authorization and verified byte copies through the bounded noncacheable endpoint.
+All 722 units, 457 integrations, 21 components, 104 scoped SQL and eighteen browser
+smoke cases pass; 116 pure files retain per-file four-metric 100%. Actual managed
+metadata/image composition, renewal, denial after release/expiry/revocation, runtime
+budgets and independent disposable absence pass. Streamed archives, atomic restore
+and storage headroom remain pending; no whole acceptance row advances.
+
 The [05.5 authenticated download increment](evidence/05.5-download-access.md)
 exposes strict scoped lease controls and bounded user-token Edge reads. The endpoint
 checks current ownership and a personal hold before and after verified private IO;

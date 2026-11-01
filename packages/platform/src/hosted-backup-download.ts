@@ -1,4 +1,8 @@
 import {
+  backupDownloadReferenceSchema,
+  validateCapturedBackupImage,
+} from "@essential-budget/core/backup-export-image";
+import {
   connectionContextSchema,
   type ConnectionContext,
   type SessionContext,
@@ -9,10 +13,7 @@ import {
   platformErrorSchema,
 } from "@essential-budget/core/errors";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
-import {
-  backupCipherReferenceSchema,
-  validateBackupObject,
-} from "@essential-budget/core/backup-object";
+import { validateBackupObject } from "@essential-budget/core/backup-object";
 import type { AdapterScope } from "./adapter-scope.js";
 import type { CapabilityOptions } from "./capability-contracts.js";
 import { hostedDataConfiguration } from "./hosted-data-policy.js";
@@ -40,7 +41,7 @@ export function createHostedBackupDownload(input: {
       value: unknown,
       options: CapabilityOptions = {},
     ): Promise<Uint8Array<ArrayBuffer>> {
-      const parsed = backupCipherReferenceSchema.safeParse(value);
+      const parsed = backupDownloadReferenceSchema.safeParse(value);
       if (!parsed.success) throw platformError("invalid_input");
       if (bound.mode !== "hosted")
         throw platformError("capability_unavailable");
@@ -118,17 +119,29 @@ export function createHostedBackupDownload(input: {
           throw platformError("file_unavailable");
         const bytes = await boundedBody(
           response,
-          descriptor.ciphertextBytes,
+          "operation" in descriptor
+            ? descriptor.metadata.byteSize
+            : descriptor.ciphertextBytes,
           abort.signal,
         );
-        const checked = await interruptible(
-          validateBackupObject(descriptor, bytes),
-          abort.signal,
-        );
+        const checked =
+          "operation" in descriptor
+            ? (
+                await interruptible(
+                  validateCapturedBackupImage(descriptor, bytes),
+                  abort.signal,
+                )
+              ).bytes
+            : (
+                await interruptible(
+                  validateBackupObject(descriptor, bytes),
+                  abort.signal,
+                )
+              ).ciphertext;
         input.scope.captureConnection(bound);
         input.scope.captureSession(context);
         if (abort.signal.aborted) throw platformError("cancelled");
-        return checked.ciphertext;
+        return checked;
       } catch (error) {
         if (abort.signal.aborted)
           throw platformError(timedOut ? "retry_later" : "cancelled");

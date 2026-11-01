@@ -1,10 +1,19 @@
 # Acceptance and evidence matrix
 
+The [captured-image increment](evidence/05.5-captured-images.md) adds exact held-image
+authorization and verified byte copies through the bounded noncacheable endpoint.
+All 722 units, 457 integrations, 21 components, 104 scoped SQL and eighteen browser
+smoke cases pass; 116 pure files retain per-file four-metric 100%. Actual managed
+metadata/image composition, renewal, denial after release/expiry/revocation, runtime
+budgets and independent disposable absence pass. Streamed archives, atomic restore
+and storage headroom remain pending; no whole acceptance row advances.
+
 The [retained export metadata increment](evidence/05.5-export-metadata.md) adds
 current-owner held context and bounded reverse descriptor pages after plaintext
 snapshot cleanup. All 719 units, 450 integrations and 21 components pass; 115 pure
 files retain per-file four-metric 100%. All 116 relevant SQL cases across nine suites pass.
-All eighteen browser/database smoke cases pass. Final artifact review passes; actual managed composition remains pending. No acceptance row
+All eighteen browser/database smoke cases pass. Final artifact review passes. The subsequent captured-image replay also verifies actual
+managed metadata composition. No acceptance row
 advances; continue captured-image access, streamed archives and atomic restore.
 
 The [automatic download lifecycle](evidence/05.5-download-renewal.md) adds immediate

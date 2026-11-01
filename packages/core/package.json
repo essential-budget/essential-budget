@@ -135,6 +135,10 @@
     "./backup-export-metadata": {
       "types": "./dist/backup-export-metadata.d.ts",
       "default": "./dist/backup-export-metadata.js"
+    },
+    "./backup-export-image": {
+      "types": "./dist/backup-export-image.d.ts",
+      "default": "./dist/backup-export-image.js"
     }
   },
   "scripts": {
