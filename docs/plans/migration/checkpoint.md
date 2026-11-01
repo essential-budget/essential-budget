@@ -16,6 +16,38 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Encrypted preparation verified; continue durable reservations (2026-10-31)
+
+The reader increment is committed as `7ad8a2b`, with document-only mirror
+`0471894`. All 671 original non-document files and staged desktop drafts remain
+preserved. Continue after this checkpoint and local commit without stopping.
+
+The [05.4 part-preparation increment](evidence/05.4-part-preparation.md) joins
+validated same-entity reads into one bounded encrypted part, preserves lookahead
+cursors and cancels without exposing partial output. All 628 units, 294 integration
+cases and 17 targeted SQL cases pass; 92 pure files meet four-metric 100%. Actual
+SQL preparation recovers 502 records in three encrypted parts. Durable upload
+receipts, publication and complete restore remain pending; continue immediately.
+
+The core assembly policy and platform preparation coordinator preserve the
+original source cursor, fixed captured recipient, per-entity byte positions and
+partial records. Work stops at eight reads, the byte budget or source end.
+Next-entity lookahead is reread by the next operation. Cancellation interrupts
+uncooperative reads/encryption and observes late settlement. Only a future
+fenced durable receipt can advance progress. No public job or UI is enabled.
+Frontend remains 0.0.74; no SQL migration or dependency change in this increment.
+
+Next: migration 0053 should add private durable upload progress/reservations and
+captured-context access. Reserve opaque immutable IDs and exact source-range,
+plaintext/ciphertext sizes and digests before uploading. Reconcile uncertain
+uploads/commits; never overwrite a reserved object with newly randomized bytes.
+Guard every operation with current owner/identity/membership/lease/fence/attempt,
+verify actual source bytes, and advance only after exact storage verification.
+Retain abandoned reservations for guarded cleanup. Complete catalogs, atomic
+publication preserving the previous generation, image pins, streamed downloads
+and atomic restore. Preserve the hosted/portable catalog distinction documented
+in `.local/hosted-generation-next.md`. Next unused defect: D641.
+
 ## Snapshot reads verified; continue durable parts and publication (2026-10-31)
 
 The preceding encryption increment is committed as `8010a9c`, with document-only

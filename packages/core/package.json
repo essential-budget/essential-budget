@@ -71,6 +71,10 @@
     "./backup-snapshot": {
       "types": "./dist/backup-snapshot.d.ts",
       "default": "./dist/backup-snapshot.js"
+    },
+    "./backup-part": {
+      "types": "./dist/backup-part.d.ts",
+      "default": "./dist/backup-part.js"
     }
   },
   "scripts": {

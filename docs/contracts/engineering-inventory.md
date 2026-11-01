@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 689 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 693 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Bounded encrypted preparation in 05.4
+
+The pure assembly policy bounds bytes and read work while retaining exact source
+continuation and discarding next-entity lookahead. The platform coordinates
+interruptible reads, validation and actual encryption. All 92 pure files meet
+four-metric 100% in 628 unit cases; 294 integration cases and the 17-case SQL
+reader suite pass. D640 retains a cancellation-fixture overload failure and its
+corrected complete package graph. See [preparation evidence](../plans/migration/evidence/05.4-part-preparation.md).
 
 ## Bounded snapshot reads in 05.4
 

@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D640: encryption cancellation fixture uses the wrong overloaded return type
+
+Found 2026-10-31 in the first preparation package graph. The delayed encryption
+fixture assigns a stream-overload resolver to a byte-array callback, so package
+type checking fails after ten successful tasks. Use a late rejection to exercise
+settlement after cancellation without claiming the wrong overload. Preserve the
+failed graph and require a complete corrected package run.
+
+Resolution: the fixture now settles the interrupted encryption with a late
+rejection, preserving the cancellation and no-output assertions. All twelve
+package tasks pass, including 294 integration and 21 component cases. Final
+static and actual SQL preparation checks also pass. See
+[preparation evidence](../plans/migration/evidence/05.4-part-preparation.md).
+
 ## D639: snapshot reader fixture keeps a runtime schema alias used only as a type
 
 Found 2026-10-31 in the first reader static graph. Lint rejects the local

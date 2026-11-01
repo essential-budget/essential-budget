@@ -2754,5 +2754,21 @@
   "packages/platform/tests/portable-crypto-fixture.ts": {
     "kind": "fixture",
     "reason": "Synthetic production key preparation, public encryption and independent decryption for actual SQL snapshot handoff checks"
+  },
+  "packages/core/src/backup-part.ts": {
+    "kind": "pure",
+    "reason": "Bounded immutable snapshot assembly decisions and inferred worker input contracts"
+  },
+  "packages/core/tests/backup-part.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction bounded snapshot assembly behavior and refusal controls"
+  },
+  "packages/platform/src/server/backup-part-preparation.ts": {
+    "kind": "effect",
+    "reason": "Interruptible snapshot reads and actual random public-key encryption; pure assembly decisions live in core"
+  },
+  "packages/platform/tests/backup-part-preparation.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction effect boundary controls with actual digest validation and encryption"
   }
 }

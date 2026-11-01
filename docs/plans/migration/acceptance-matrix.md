@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [05.4 part-preparation increment](evidence/05.4-part-preparation.md) joins
+validated same-entity reads into one bounded encrypted part, preserves lookahead
+cursors and cancels without exposing partial output. All 628 units, 294 integration
+cases and 17 targeted SQL cases pass; 92 pure files meet four-metric 100%. Actual
+SQL preparation recovers 502 records in three encrypted parts. Durable upload
+receipts, publication and complete restore remain pending; continue immediately.
+
 The [05.4 bounded-reader increment](evidence/05.4-snapshot-reader.md) validates
 immutable byte ranges, exact digests, entity offsets and continuation cursors,
 including oversized records and split UTF-8. All 1,057 SQL cases across 49 suites,

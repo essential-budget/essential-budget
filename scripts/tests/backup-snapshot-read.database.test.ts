@@ -10,6 +10,7 @@ import {
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
+import { prepareSnapshotPart } from "../../packages/platform/src/server/backup-part-preparation.js";
 import { createPortableCryptoFixture } from "../../packages/platform/tests/portable-crypto-fixture.js";
 import { budget, fixture, id, json } from "./mutation-fixture.js";
 import { synchronizedSql } from "./database-race.js";
@@ -130,6 +131,55 @@ describe("bounded immutable snapshot byte reads", () => {
           bytes: sizes.get(entity),
           sha256: hashes.get(entity)?.digest("hex"),
         }).toEqual(value);
+      // The production coordinator merges same-entity reads, then rereads lookahead.
+      cursor = { row: 1, byte: 0 };
+      const offsets: Partial<Record<keyof typeof expected, number>> = {};
+      let preparedCount = 0,
+        reads = 0;
+      const signal = new AbortController().signal;
+      while (cursor !== null) {
+        const result = await prepareSnapshotPart(
+          {
+            claim: { jobId: job, claimToken: token, claimFence: 1 },
+            snapshot: {
+              generationId: generation,
+              recipient: cryptoFixture.material.recipient,
+              rowCount: 502,
+              cursor,
+              limitBytes: 4194304,
+              offsets,
+            },
+          },
+          {
+            read: async (request) => {
+              reads++;
+              return parse(
+                await sql(
+                  `SELECT ${read(request.cursor.row, request.cursor.byte, request.limitBytes, request.claimToken, request.claimFence)};`,
+                ),
+              );
+            },
+          },
+          signal,
+        );
+        if (result.state !== "prepared" || result.assembly.entity === null)
+          throw new Error("Synthetic preparation did not complete");
+        const expectedPart = expected[result.assembly.entity]!;
+        expect({
+          rows: result.assembly.rows,
+          bytes: result.encrypted.plaintextBytes,
+          sha256: result.encrypted.plaintextSha256,
+        }).toEqual(expectedPart);
+        expect(
+          await cryptoFixture.recoverSummary(result.encrypted.ciphertext),
+        ).toEqual({ bytes: expectedPart.bytes, sha256: expectedPart.sha256 });
+        offsets[result.assembly.entity] = result.assembly.bytes;
+        cursor = result.assembly.next;
+        preparedCount++;
+        expect(preparedCount).toBeLessThan(5);
+      }
+      expect(preparedCount).toBe(3);
+      expect(reads).toBe(6);
     } finally {
       await sql(
         "DELETE FROM public.backup_generations; DELETE FROM public.job_attempts; DELETE FROM public.jobs; DELETE FROM eb_private.budget_recovery_keys; DELETE FROM public.accounts;",

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { Decrypter } from "age-encryption";
 import { decodeRecoveryIdentity } from "@essential-budget/core/recovery-keys";
 import { executeRecoveryCrypto } from "../src/recovery-crypto.js";
@@ -27,6 +28,13 @@ export async function createPortableCryptoFixture() {
   reader.addIdentity(identity.trim());
   return {
     material: reply.material,
+    async recoverSummary(ciphertext: Uint8Array) {
+      const bytes = await reader.decrypt(ciphertext);
+      return {
+        bytes: bytes.byteLength,
+        sha256: createHash("sha256").update(bytes).digest("hex"),
+      };
+    },
     async encryptAndRecover(bytes: Uint8Array) {
       const encrypted = await encryptPortableBytes({
         recipient: reply.material.recipient,
