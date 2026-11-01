@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Hosted scheduler verified; continue automatic housekeeping (2026-11-01)
+
+Internal job execution is committed as `94461fa`, with documentation-only mirror
+`2a0737f`; all 671 original non-document files and staged drafts remain preserved.
+The [scheduler increment](evidence/05.4-backup-scheduler.md) registers one bounded
+backup unit per invocation, durable verified-progress continuation, five-stall retry
+exhaustion and publication reconciliation on claim, yield and cancellation.
+
+All 701 units, 389 integrations, 21 components, 215 focused SQL and eighteen browser
+smoke cases pass. All 114 pure files retain four-metric 100%: 2,428 statements,
+1,852 branches, 576 functions and 2,220 lines. Source classification covers 786 files;
+tables/columns remain 88/926 and UI remains 0.0.74. The actual service artifact graph
+passes six tasks, four cached, in 4.382 seconds, auditing 1,074 inputs, 35 artifacts
+and 1,271 exact locked licenses. Twenty-three implementation files are frozen.
+All 1,264 full SQL cases across 63 suites pass in 934.33 seconds
+(934.64-second uncached graph).
+
+Actual isolated free Supabase Edge execution passes nine work units across nine
+successful attempts, with an earned allowance of thirteen. All eight ciphertext
+objects independently decrypt, including a 4 MiB zero-row fragment, 504 captured
+rows and the verified image reference. The observed runtime shutdown reports
+1,194 milliseconds CPU and 71,044,808 bytes memory. Guarded deletion and a fresh
+complete organization listing at 2026-11-01 15:33:15 UTC confirm temporary-project
+absence and original-project presence. No managed resource/controller remains.
+D698 and D699 are resolved with their original findings retained; D699's first failed
+stale-artifact attempt remains failed evidence. Next unused defect: D700.
+
+Final source/document checks, formatting, privacy/links, unchanged frozen hashes and
+independent disposable-container absence pass. Next: create the verified local commit,
+mirroring documents only, then promote the prepared automatic-housekeeping
+increment after that frozen checkpoint: bounded SQL selection of staging purge,
+verified retirement and terminal discard, followed by one existing ciphertext cleanup
+unit in the existing protected scheduler. Test skip-before-selection, held downloads,
+expiry, rollback, races and actual scheduled cleanup. Then add public owner creation,
+discovery/status, browser export and atomic restore. Keep implementing across commits
+and compaction; website/PWA first, desktop/GCP deferred.
+
 ## Internal backup job boundary verified; continue scheduler composition (2026-11-01)
 
 Terminal discard is committed as `a53200e`, with documentation-only mirror `6468569`;

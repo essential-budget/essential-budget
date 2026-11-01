@@ -4,7 +4,7 @@ Status: versioned manifest, catalog, progress and archive-entry contracts are
 implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification, atomic internal publication, bounded staging cleanup and abandoned-object deletion are verified.
 Current-owner download holds, bounded expiry and guarded retirement are verified
 locally and against isolated managed RPC/Storage.
-Untrusted row codecs, archive IO, complete worker composition and restore
+Untrusted row codecs, archive IO, automatic housekeeping and complete restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
@@ -16,8 +16,13 @@ completes. Publication and job settlement commit together; existing publication 
 over later cancellation or ownership changes. Superseded work cannot replace a newer
 good pointer. Every step keeps its original lease deadline, including rollback of a
 late heartbeat, capture or publication. Strict replies correlate job identity and
-retain ambiguous external outcomes. Public creation and scheduler registration remain
-closed until runtime composition and automatic housekeeping are complete. See
+retain ambiguous external outcomes. The scheduler now registers backup work, executing
+one data/catalog/image unit per invocation. Verified progress earns continuation beyond
+the initial failure allowance; five real stalls still exhaust it. Claim, yield and
+cancel reconcile durable publication. Status remains actor-private and current-owner
+scoped. Actual isolated Edge execution and independent ciphertext recovery pass.
+Public creation remains closed until automatic housekeeping and recovery interfaces
+are complete. See [scheduler evidence](../plans/migration/evidence/05.4-backup-scheduler.md) and
 [job execution evidence](../plans/migration/evidence/05.4-backup-job-execution.md).
 
 ## Encrypted work units
