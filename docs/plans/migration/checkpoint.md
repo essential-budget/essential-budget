@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Automatic hosted housekeeping verified; continue public backup management (2026-11-01)
+
+The scheduler is committed as `6b1394c`, with documentation-only mirror `fd07356`;
+all 671 original non-document files and staged desktop drafts remain preserved.
+The [automatic-housekeeping increment](evidence/05.4-backup-housekeeping.md) adds one
+bounded atomic metadata sweep and one independently verified ciphertext cleanup to
+the existing protected scheduler. No new timer or credential is introduced.
+
+All 706 units, 401 integrations, 21 components, 153 relevant SQL cases across eleven
+suites and eighteen browser/database smoke cases pass. All 114 pure files retain
+four-metric 100%: 2,452 statements, 1,877 branches, 580 functions and 2,242 lines.
+The first SQL run and corrected two-suite run retain their failures; the final
+housekeeping suite passes all twelve cases, alongside sixteen corrected privilege
+cases and 125 cases from nine unchanged suites. Only fixture/persona corrections
+follow the first run; production SQL/runtime remains unchanged. D700–D704 are resolved
+with original findings retained. Next unused defect: D705. The preceding scheduler's
+1,264-case full SQL regression remains historical evidence; this increment claims
+its complete relevant scope, not a new full-repository run.
+
+Actual free Supabase cron preserves a held oldest generation, then retires it after
+owner release, deletes all eight ciphertext objects and sweeps an exact late root
+ciphertext upload. All sixteen objects in the newest pair independently decrypt.
+Twenty-five observed shutdowns remain within runtime limits, with maximum CPU
+1,129 milliseconds and maximum memory 208,554,366 bytes. Guarded deletion and a
+fresh complete organization listing at 2026-11-01 16:11:37 UTC confirm temporary-project
+absence and original-project presence. No hosted resource/controller remains.
+Source classification covers 790 files; tables/columns remain 88/926 and UI is 0.0.74.
+The successful actual service build binds 157 inputs; nineteen implementation files
+remain frozen. The final artifact graph passes six tasks, four cached, in 4.409
+seconds, auditing 1,079 inputs, 35 artifacts and 1,271 exact licenses. Formatting,
+privacy/links, whitespace, frozen hashes and independent disposable-database absence pass.
+
+Next: commit the nineteen-file implementation and mirror documents
+only. Continue the prepared public-management increment: owner-only budget/logical
+creation with exact replay, recoverable generation discovery and separate actor-private
+job discovery. Preserve scoped platform contracts and strict cursor/result correlation.
+Then implement browser export/hold renewal, untrusted row/dependency codecs and atomic
+restore. Keep implementing across commits and compaction; website/PWA first, desktop
+and GCP deferred.
+
 ## Hosted scheduler verified; continue automatic housekeeping (2026-11-01)
 
 Internal job execution is committed as `94461fa`, with documentation-only mirror

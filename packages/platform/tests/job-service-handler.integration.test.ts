@@ -10,6 +10,28 @@ const config = {
   secretKey: "sb_secret_" + "s".repeat(32),
   timeoutMs: 10,
 };
+const backupIdle = {
+  state: "housekeeping",
+  expired: { state: "downloads-expired", releasedCount: 0 },
+  purge: { state: "idle" },
+  retirement: { state: "idle" },
+  discard: { state: "idle" },
+};
+const backupSummary = {
+  state: "complete",
+  expiredDownloads: 0,
+  purgedRows: 0,
+  retiredEntries: 0,
+  discardedEntries: 0,
+  closedGenerations: 0,
+  objects: "cleanup-idle",
+};
+function housekeepingReply(url: string): unknown {
+  if (url.endsWith("fn_backup_housekeeping")) return backupIdle;
+  if (url.endsWith("fn_backup_object_cleanup"))
+    return { state: "cleanup-idle" };
+  return undefined;
+}
 const id = "00000000-0000-4000-8000-000000000001";
 const claimed = {
   state: "claimed",
@@ -33,6 +55,13 @@ function effects(...values: unknown[]) {
   const fetch = vi
     .fn<(url: string, init: RequestInit) => Promise<Response>>()
     .mockImplementation(async (url) => {
+      const housekeeping = housekeepingReply(url);
+      if (housekeeping !== undefined) {
+        const response = Response.json(housekeeping);
+        Object.defineProperty(response, "url", { value: url });
+        return response;
+      }
+
       if (url.endsWith("fn_changes_prune")) {
         const response = Response.json({ revisions: 0, changes: 0 });
         Object.defineProperty(response, "url", { value: url });
@@ -56,14 +85,15 @@ describe("private authenticated job dispatcher endpoint", () => {
     const result = await createJobDispatchHandler(config, io)(request());
     expect(result.status).toBe(200);
     expect(await result.json()).toEqual({
-      protocolVersion: 2,
+      protocolVersion: 3,
+      backupMaintenance: backupSummary,
       job: { state: "complete", batches: 1, processed: 2 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
       maintenance: { state: "complete", revisions: 0, changes: 0 },
     });
     expect(result.headers.get("cache-control")).toBe("no-store");
     expect(result.headers.has("access-control-allow-origin")).toBe(false);
-    expect(io.fetch).toHaveBeenCalledTimes(4);
+    expect(io.fetch).toHaveBeenCalledTimes(6);
   });
   it("authenticates the scheduler's public key and protected Basic credential", async () => {
     const io = effects({ state: "idle" });
@@ -81,12 +111,13 @@ describe("private authenticated job dispatcher endpoint", () => {
     );
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      protocolVersion: 2,
+      protocolVersion: 3,
+      backupMaintenance: backupSummary,
       job: { state: "idle", batches: 0, processed: 0 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
       maintenance: { state: "complete", revisions: 0, changes: 0 },
     });
-    expect(io.fetch).toHaveBeenCalledTimes(3);
+    expect(io.fetch).toHaveBeenCalledTimes(5);
   });
   it("rejects browser/user/forged credentials before dispatching", async () => {
     const io = effects();
@@ -166,12 +197,13 @@ describe("private authenticated job dispatcher endpoint", () => {
     const result = await createJobDispatchHandler(config, io)(request());
     expect(result.status).toBe(503);
     expect(await result.json()).toEqual({
-      protocolVersion: 2,
+      protocolVersion: 3,
+      backupMaintenance: backupSummary,
       job: { state: "interrupted", batches: 0, processed: 0 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
       maintenance: { state: "complete", revisions: 0, changes: 0 },
     });
-    expect(io.fetch).toHaveBeenCalledTimes(4);
+    expect(io.fetch).toHaveBeenCalledTimes(6);
   });
   it("aborts an active request and cleans up its deadline", async () => {
     vi.useFakeTimers();
@@ -229,15 +261,17 @@ describe("private authenticated job dispatcher endpoint", () => {
       const fetch = vi.fn(
         (url: string) =>
           new Promise<Response>((resolve) => {
-            const value = url.endsWith("fn_changes_prune")
-              ? { revisions: 0, changes: 0 }
-              : url.endsWith("fn_job_claim")
-                ? claimed
-                : url.endsWith("fn_change_delivery_claim")
-                  ? { state: "idle" }
-                  : url.endsWith("fn_job_yield")
-                    ? { state: "yielded" }
-                    : { state: "progress", processed: 200, done: 200 };
+            const value =
+              housekeepingReply(url) ??
+              (url.endsWith("fn_changes_prune")
+                ? { revisions: 0, changes: 0 }
+                : url.endsWith("fn_job_claim")
+                  ? claimed
+                  : url.endsWith("fn_change_delivery_claim")
+                    ? { state: "idle" }
+                    : url.endsWith("fn_job_yield")
+                      ? { state: "yielded" }
+                      : { state: "progress", processed: 200, done: 200 });
             setTimeout(() => {
               const response = Response.json(value);
               Object.defineProperty(response, "url", { value: url });
@@ -253,7 +287,8 @@ describe("private authenticated job dispatcher endpoint", () => {
       const response = await pending;
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual({
-        protocolVersion: 2,
+        protocolVersion: 3,
+        backupMaintenance: backupSummary,
         job: { state: "yielded", batches: 3, processed: 600 },
         delivery: { state: "idle", batches: 0, accepted: 0 },
         maintenance: { state: "complete", revisions: 0, changes: 0 },
@@ -270,13 +305,15 @@ describe("private authenticated job dispatcher endpoint", () => {
       const fetch = vi.fn(
         (url: string) =>
           new Promise<Response>((resolve) => {
-            const value = url.endsWith("fn_changes_prune")
-              ? { revisions: 0, changes: 0 }
-              : url.endsWith("fn_change_delivery_claim")
-                ? { state: "idle" }
-                : url.endsWith("fn_job_claim")
-                  ? claimed
-                  : { state: "progress", processed: 200, done: 200 };
+            const value =
+              housekeepingReply(url) ??
+              (url.endsWith("fn_changes_prune")
+                ? { revisions: 0, changes: 0 }
+                : url.endsWith("fn_change_delivery_claim")
+                  ? { state: "idle" }
+                  : url.endsWith("fn_job_claim")
+                    ? claimed
+                    : { state: "progress", processed: 200, done: 200 });
             setTimeout(() => {
               const response = Response.json(value);
               Object.defineProperty(response, "url", { value: url });
@@ -292,7 +329,8 @@ describe("private authenticated job dispatcher endpoint", () => {
       const response = await pending;
       expect(response.status).toBe(503);
       expect(await response.json()).toEqual({
-        protocolVersion: 2,
+        protocolVersion: 3,
+        backupMaintenance: backupSummary,
         job: { state: "interrupted", batches: 5, processed: 1000 },
         delivery: { state: "idle", batches: 0, accepted: 0 },
         maintenance: { state: "complete", revisions: 0, changes: 0 },
@@ -329,17 +367,19 @@ describe("private authenticated job dispatcher endpoint", () => {
             active++;
             maximum = Math.max(maximum, active);
             const broadcast = url.endsWith("/api/broadcast");
-            const value = url.endsWith("fn_changes_prune")
-              ? { revisions: 0, changes: 0 }
-              : url.endsWith("fn_job_claim")
-                ? claimed
-                : url.endsWith("fn_job_run")
-                  ? { state: "complete", processed: 2, done: 2 }
-                  : url.endsWith("fn_change_delivery_claim")
-                    ? deliveryClaims++ === 0
-                      ? deliveryFixture()
-                      : { state: "idle" }
-                    : { accepted: 1, retrying: 0, leaseLost: 0 };
+            const value =
+              housekeepingReply(url) ??
+              (url.endsWith("fn_changes_prune")
+                ? { revisions: 0, changes: 0 }
+                : url.endsWith("fn_job_claim")
+                  ? claimed
+                  : url.endsWith("fn_job_run")
+                    ? { state: "complete", processed: 2, done: 2 }
+                    : url.endsWith("fn_change_delivery_claim")
+                      ? deliveryClaims++ === 0
+                        ? deliveryFixture()
+                        : { state: "idle" }
+                      : { accepted: 1, retrying: 0, leaseLost: 0 });
             setTimeout(() => {
               active--;
               const response = broadcast
@@ -358,7 +398,8 @@ describe("private authenticated job dispatcher endpoint", () => {
       const response = await pending;
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual({
-        protocolVersion: 2,
+        protocolVersion: 3,
+        backupMaintenance: backupSummary,
         job: { state: "complete", batches: 1, processed: 2 },
         delivery: { state: "idle", batches: 1, accepted: 1 },
         maintenance: { state: "complete", revisions: 0, changes: 0 },
@@ -375,15 +416,17 @@ describe("private authenticated job dispatcher endpoint", () => {
     const fetch = vi
       .fn<(url: string, init: RequestInit) => Promise<Response>>()
       .mockImplementation(async (url) => {
-        const value = url.endsWith("fn_changes_prune")
-          ? { revisions: 0, changes: 0 }
-          : url.endsWith("fn_job_claim")
-            ? claimed
-            : url.endsWith("fn_job_run")
-              ? { state: "complete", processed: 2, done: 2 }
-              : url.endsWith("fn_change_delivery_claim")
-                ? deliveryFixture()
-                : { accepted: 0, retrying: 1, leaseLost: 0 };
+        const value =
+          housekeepingReply(url) ??
+          (url.endsWith("fn_changes_prune")
+            ? { revisions: 0, changes: 0 }
+            : url.endsWith("fn_job_claim")
+              ? claimed
+              : url.endsWith("fn_job_run")
+                ? { state: "complete", processed: 2, done: 2 }
+                : url.endsWith("fn_change_delivery_claim")
+                  ? deliveryFixture()
+                  : { accepted: 0, retrying: 1, leaseLost: 0 });
         const response = url.endsWith("/api/broadcast")
           ? new Response(null, { status: 503 })
           : Response.json(value);
@@ -396,7 +439,8 @@ describe("private authenticated job dispatcher endpoint", () => {
     })(request());
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      protocolVersion: 2,
+      protocolVersion: 3,
+      backupMaintenance: backupSummary,
       job: { state: "complete", batches: 1, processed: 2 },
       delivery: { state: "retrying", batches: 1, accepted: 0 },
       maintenance: { state: "complete", revisions: 0, changes: 0 },
@@ -420,7 +464,7 @@ describe("private authenticated job dispatcher endpoint", () => {
         ? new Response("Synthetic private maintenance diagnostic", {
             status: 503,
           })
-        : Response.json({ state: "idle" });
+        : Response.json(housekeepingReply(url) ?? { state: "idle" });
       Object.defineProperty(response, "url", { value: url });
       return response;
     });
@@ -430,7 +474,8 @@ describe("private authenticated job dispatcher endpoint", () => {
     })(request());
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      protocolVersion: 2,
+      protocolVersion: 3,
+      backupMaintenance: backupSummary,
       job: { state: "idle", batches: 0, processed: 0 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
       maintenance: { state: "interrupted", revisions: 0, changes: 0 },
@@ -438,5 +483,37 @@ describe("private authenticated job dispatcher endpoint", () => {
     expect(
       fetch.mock.calls.filter(([url]) => url.endsWith("fn_changes_prune")),
     ).toHaveLength(1);
+  });
+  it("keeps healthy jobs successful when automatic backup cleanup loses its response", async () => {
+    const io = effects(claimed, { state: "complete", processed: 2, done: 2 });
+    const ordinary = io.fetch.getMockImplementation()!;
+    io.fetch.mockImplementation(async (url, init) => {
+      if (url.endsWith("fn_backup_housekeeping"))
+        throw new Error("Synthetic private housekeeping diagnostic");
+      return ordinary(url, init);
+    });
+    const response = await createJobDispatchHandler(config, io)(request());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      protocolVersion: 3,
+      job: { state: "complete", batches: 1, processed: 2 },
+      delivery: { state: "idle", batches: 0, accepted: 0 },
+      maintenance: { state: "complete", revisions: 0, changes: 0 },
+      backupMaintenance: {
+        ...backupSummary,
+        state: "interrupted",
+        objects: "skipped",
+      },
+    });
+    expect(
+      io.fetch.mock.calls.filter(([url]) =>
+        url.endsWith("fn_backup_housekeeping"),
+      ),
+    ).toHaveLength(1);
+    expect(
+      io.fetch.mock.calls.filter(([url]) =>
+        url.endsWith("fn_backup_object_cleanup"),
+      ),
+    ).toHaveLength(0);
   });
 });

@@ -1,3 +1,6 @@
+import { maintainBackups } from "./backup-housekeeping.js";
+import { createHostedBackupMaintenance } from "./hosted-backup-maintenance.js";
+import { createHostedBackupObjectCleanup } from "./hosted-backup-object-cleanup.js";
 import { createHostedBackupWorker } from "./hosted-backup-worker.js";
 import { createHostedBackupJob } from "./hosted-backup-job.js";
 import { runBackupJobStep } from "./backup-job-step.js";
@@ -115,16 +118,32 @@ export function createJobDispatchHandler(
             () => post("change-prune", {}),
             invocation,
           );
-          return { deliveryResult, maintenanceResult };
+          const backupMaintenanceResult = await maintainBackups(
+            {
+              ...createHostedBackupMaintenance(
+                config,
+                effects,
+                controller.signal,
+              ),
+              cleanup: createHostedBackupObjectCleanup(
+                config,
+                effects,
+                controller.signal,
+              ),
+            },
+            invocation,
+          );
+          return { deliveryResult, maintenanceResult, backupMaintenanceResult };
         })(),
       ]);
       // Delivery has its own durable lease/backoff. A Realtime outage must not
       // impose the scheduler's transport backoff on otherwise healthy job work.
       const result = workerSummarySchema.parse({
-        protocolVersion: 2,
+        protocolVersion: 3,
         job: jobResult,
         delivery: background.deliveryResult,
         maintenance: background.maintenanceResult,
+        backupMaintenance: background.backupMaintenanceResult,
       });
       return Response.json(result, {
         status: jobResult.state === "interrupted" ? 503 : 200,

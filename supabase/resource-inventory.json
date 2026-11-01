@@ -1160,6 +1160,21 @@
       "name": "eb_private.fn_backup_job_reconcile",
       "test": "scripts/tests/backup-job-scheduler.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_discard_allowed",
+      "test": "scripts/tests/backup-housekeeping.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_purge_allowed",
+      "test": "scripts/tests/backup-housekeeping.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_housekeeping",
+      "test": "scripts/tests/backup-housekeeping.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

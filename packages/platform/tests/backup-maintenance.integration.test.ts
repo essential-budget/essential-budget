@@ -100,3 +100,56 @@ describe("bounded hosted backup housekeeping transport", () => {
     expect(await h.worker.purge(request)).toEqual(receipt);
   });
 });
+
+describe("automatic housekeeping service transport", () => {
+  const idle = {
+    state: "housekeeping",
+    expired: { state: "downloads-expired", releasedCount: 0 },
+    purge: { state: "idle" },
+    retirement: { state: "idle" },
+    discard: { state: "idle" },
+  };
+  it("sends only a bounded service request and validates its committed receipt", async () => {
+    const h = harness(idle);
+    expect(await h.worker.housekeeping({ limitRows: 1 })).toEqual(idle);
+    const [url, input] = h.fetch.mock.calls[0]!;
+    expect(url).toBe(
+      `https://${config.projectReference}.supabase.co/rest/v1/rpc/fn_backup_housekeeping`,
+    );
+    expect(input.redirect).toBe("error");
+    expect(JSON.parse(String(input.body))).toEqual({
+      request: { limitRows: 1 },
+    });
+    expect(new Headers(input.headers).get("apikey")).toBe(config.secretKey);
+  });
+  it("rejects malformed input before effects and over-bound or unknown receipts", async () => {
+    const h = harness(idle);
+    await expect(
+      h.worker.housekeeping({ limitRows: 1, actorId: generationId }),
+    ).rejects.toThrow("invalid_input");
+    expect(h.fetch).not.toHaveBeenCalled();
+    for (const reply of [
+      null,
+      { ...idle, expired: { state: "downloads-expired", releasedCount: 2 } },
+    ])
+      await expect(
+        harness(reply).worker.housekeeping({ limitRows: 1 }),
+      ).rejects.toThrow("invalid_input");
+  });
+  it("keeps lost acknowledgments unknown and prevents use after cancellation", async () => {
+    const h = harness(idle);
+    h.fetch.mockRejectedValueOnce(
+      new Error("Synthetic private lost commit response"),
+    );
+    await expect(h.worker.housekeeping({ limitRows: 1 })).rejects.toThrow(
+      "transport_outcome_unknown",
+    );
+    expect(h.fetch).toHaveBeenCalledTimes(1);
+    expect(await h.worker.housekeeping({ limitRows: 1 })).toEqual(idle);
+    h.controller.abort();
+    await expect(h.worker.housekeeping({ limitRows: 1 })).rejects.toThrow(
+      "transport_outcome_unknown",
+    );
+    expect(h.fetch).toHaveBeenCalledTimes(2);
+  });
+});

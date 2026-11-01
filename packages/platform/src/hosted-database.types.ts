@@ -293,6 +293,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_discard_allowed: {
+        Args: {
+          target_generation: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_backup_download_payload: {
         Args: {
           target_download: string | null;
@@ -383,6 +389,12 @@ export type Database = {
           row_limit: number | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_backup_snapshot_purge_allowed: {
+        Args: {
+          target_generation: string | null;
+        };
+        Returns: boolean | null;
       };
       fn_backup_snapshot_read: {
         Args: {
@@ -1885,6 +1897,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_backup_download_expire: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_housekeeping: {
         Args: {
           request: DatabaseJson | null;
         };

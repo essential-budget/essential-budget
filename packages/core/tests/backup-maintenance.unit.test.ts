@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  requireBackupHousekeeping,
   backupMaintenanceRequestSchema,
   backupMaintenanceResultSchema,
   requireBackupMaintenanceReceipt,
@@ -76,5 +77,91 @@ describe("bounded published-snapshot housekeeping", () => {
         generationId: id(1),
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("automatic housekeeping receipt bounds", () => {
+  const input = { limitRows: 100 };
+  const idle = {
+    state: "housekeeping",
+    expired: { state: "downloads-expired", releasedCount: 0 },
+    purge: { state: "idle" },
+    retirement: { state: "idle" },
+    discard: { state: "idle" },
+  };
+  it("accepts idle, all bounded progress and terminal unlink receipts", () => {
+    expect(requireBackupHousekeeping(input, idle)).toEqual(idle);
+    const progress = {
+      ...idle,
+      expired: { state: "downloads-expired", releasedCount: 100 },
+      purge: partial,
+      retirement: {
+        state: "retirement-progress",
+        generationId: id(2),
+        phase: "data",
+        removedCount: 100,
+      },
+      discard: {
+        state: "discard-progress",
+        generationId: id(3),
+        phase: "staging",
+        removedCount: 100,
+      },
+    };
+    expect(requireBackupHousekeeping(input, progress)).toEqual(progress);
+    const closed = {
+      ...idle,
+      purge: { ...partial, purgedRows: 300, complete: true },
+      retirement: { state: "generation-unlinked", generationId: id(2) },
+      discard: { state: "generation-unlinked", generationId: id(3) },
+    };
+    expect(requireBackupHousekeeping(input, closed)).toEqual(closed);
+    expect(
+      requireBackupHousekeeping(input, {
+        ...idle,
+        purge: { state: "unavailable" },
+        retirement: { state: "retirement-blocked" },
+        discard: { state: "discard-blocked" },
+      }),
+    ).toMatchObject({ state: "housekeeping" });
+  });
+  it("refuses malformed shapes, extra authority and every over-bound phase", () => {
+    for (const request of [
+      null,
+      { limitRows: 0 },
+      { limitRows: 257 },
+      { limitRows: 1.5 },
+      { limitRows: 100, actorId: id(1) },
+    ])
+      expect(() => requireBackupHousekeeping(request, idle)).toThrow(
+        "invalid_input",
+      );
+    for (const reply of [
+      null,
+      { ...idle, secret: "private" },
+      { ...idle, expired: { state: "downloads-expired", releasedCount: 101 } },
+      { ...idle, purge: { ...partial, deletedRows: 101, purgedRows: 101 } },
+      {
+        ...idle,
+        retirement: {
+          state: "retirement-progress",
+          generationId: id(2),
+          phase: "data",
+          removedCount: 101,
+        },
+      },
+      {
+        ...idle,
+        discard: {
+          state: "discard-progress",
+          generationId: id(3),
+          phase: "staging",
+          removedCount: 101,
+        },
+      },
+    ])
+      expect(() => requireBackupHousekeeping(input, reply)).toThrow(
+        "invalid_input",
+      );
   });
 });

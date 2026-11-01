@@ -1,5 +1,65 @@
 # Resolved defects
 
+## D704: concurrent housekeeping fixture expects work after both rows are already purged
+
+Found 2026-11-01 in the corrected SQL run: two cases fail and 26 pass across two
+suites in 29.23 seconds. Under READ COMMITTED, both one-row transactions can commit
+and finish the two-row snapshot, so the next automatic selector correctly returns
+idle. Bind that expectation to the preceding completion receipts and independently
+assert complete cumulative counts with no staging rows. Keep the concurrency and
+no-double-counting assertions. Preserve `.local/backup-housekeeping-sql-corrected.log`;
+corrected verification remains pending.
+
+Resolved: The final concurrency cases pass at both isolation levels, preserving exact per-transaction counts and independently checking complete totals and empty staging.
+
+## D703: held-generation fixture checks the wrong download-pin relationship
+
+Found 2026-11-01 in the corrected housekeeping SQL run. The held oldest generation
+survives and the later eligible generation is removed, but the assertion searches
+for a download pin by its backup-generation field. Download pins instead bind through
+`download_id` and the generation's root object. Assert that actual relationship,
+including the held-generation and root identities, without weakening the protection
+check. Preserve the failed log with D704; corrected verification remains pending.
+
+Resolved: The actual download/root relationship is asserted. The held oldest generation survives while the later eligible generation is fully removed in the passing twelve-case suite.
+
+## D702: housekeeping publication fixture skips the empty-image completion receipt
+
+Found 2026-11-01 in the first focused housekeeping SQL run. Seven new cases expect
+publication immediately after data/catalog completion, but SQL correctly selects
+image work until its durable zero-image completion receipt exists. Run the existing
+image-prepare boundary and assert `images-complete` before final publication; retain
+the final complete-job assertions. No production shortcut or weakened guard is needed.
+The first run has seven failed and 130 passed cases, with a separate privilege-suite
+setup failure, in 267.40 seconds. Preserve `.local/backup-housekeeping-sql-first.log`.
+Corrected verification remains pending.
+
+Resolved: The fixture obtains and asserts the zero-image completion receipt, then the complete job response. All twelve housekeeping cases pass; production execution remains unchanged.
+
+## D701: housekeeping privilege inventory uses a database role in a persona field
+
+Found 2026-11-01 in the first focused housekeeping SQL run. The access-matrix entry
+uses `service_role` instead of the established `service-provisioning` persona, so the
+strict policy fixture refuses its input before running cases. Keep the actual SQL
+and resource grants restricted to `service_role`; correct only the test-persona
+mapping. Preserve the failed log with D702. Corrected privilege verification remains
+pending; no privilege pass is claimed from that run.
+
+Resolved: The persona uses service-provisioning while SQL/resource grants remain service_role only. All sixteen installed-resource privilege cases pass.
+
+## D700: housekeeping fixtures violate existing cancellation and download-time invariants
+
+Found 2026-11-01 during pre-run fixture review. The new cancelled-job setup omits
+its required cancellation timestamp. Two expiry setups move expiry before creation
+without moving the matching download pin, so they would fail existing constraints
+before reaching housekeeping. The revoked-owner fixture also uses an unsupported
+role label instead of the existing `view` role. Use a valid terminal cancellation,
+the existing role and a coherent older
+download/pin interval. Preserve production constraints and the actual expiry/rollback
+assertions. No failed test run is claimed; corrected verification remains pending.
+
+Resolved: The fixtures use valid cancellation, download/pin time and view-role values. Failed/cancelled discard, expiry-before-retirement and full-sweep rollback pass in the final twelve-case suite.
+
 ## D699: isolated scheduler proof deploys a stale Edge bundle
 
 Found 2026-11-01 in the first actual Edge backup proof. Startup, empty-queue and

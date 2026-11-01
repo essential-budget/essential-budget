@@ -3142,5 +3142,21 @@
   "packages/platform/tests/backup-job-step.integration.test.ts": {
     "kind": "test",
     "reason": "Backup scheduler continuation, cancellation, uncertainty and production composition regression"
+  },
+  "supabase/migrations/0066_backup_housekeeping.sql": {
+    "kind": "effect",
+    "reason": "Transactional eligibility selection and bounded existing backup housekeeping"
+  },
+  "packages/platform/src/server/backup-housekeeping.ts": {
+    "kind": "effect",
+    "reason": "One metadata sweep and existing independently verified ciphertext cleanup per scheduler invocation"
+  },
+  "packages/platform/tests/backup-housekeeping.integration.test.ts": {
+    "kind": "test",
+    "reason": "Bounded housekeeping composition, cancellation, lost acknowledgments and partial progress"
+  },
+  "scripts/tests/backup-housekeeping.database.test.ts": {
+    "kind": "test",
+    "reason": "Real transactional housekeeping selection, protected recovery sets, rollback and concurrency"
   }
 }
