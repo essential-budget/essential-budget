@@ -16,6 +16,40 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Catalog worker verified; continue images and publication (2026-11-01)
+
+The durable catalog increment is committed as `b4879fe`, with document-only mirror
+`c4c307e`. All 671 original non-document files and staged desktop drafts remain
+preserved. Continue without a checkpoint pause.
+
+The [05.4 catalog worker increment](evidence/05.4-catalog-worker.md) adds exact-byte
+source decoding, interruptible encryption/upload/readback and four service-only RPC
+operations. Lost reservation, upload and verification replies reconcile from durable
+state. All ten worker operations retain browser denial and current authority; four
+outer-handoff expiry cases prove rollback before fixture cleanup. D668 and D669
+preserve the root-identity review correction and the initial type-only import lint
+failure. All corrected scoped checks pass.
+
+All 665 units, 341 integrations, 21 components, 41 focused SQL cases and 18
+browser/database smoke cases pass. All 101 pure files retain four-metric 100%:
+2,278 statements, 1,702 branches, 551 functions and 2,082 lines. Static, package,
+focused SQL and smoke graphs take 11.294, 11.554, 68.359 and 75.234 seconds.
+Both raw database catalogs regenerate unchanged; source classification covers 730
+files. All 1,127 full SQL cases across 54 suites pass in 670.43 seconds
+(670.676-second graph). Twenty-two implementation hashes remain identical.
+The final six-task artifact graph passes in 4.512 seconds with three cached tasks:
+1,010 source inputs, 35 artifacts and 1,271 exact locked licenses. Full formatting,
+privacy/links and independent empty disposable-container checks pass. The frontend
+remains 0.0.74. No publication or complete restore is claimed.
+
+Next: commit the verified worker and mirror only documents, then promote and test the
+prepared private
+image verification/publication work: inspect actual pinned images, preserve the prior
+good generation atomically, reject stale replacement and replay committed publication
+without moving the pointer backward. Continue bounded cleanup/download pins,
+progress-safe jobs, streamed exports and atomic restore. Desktop and GCP stay deferred.
+Next unused defect: D670. Continue through commits and context boundaries.
+
 ## Durable catalogs verified; continue worker composition (2026-11-01)
 
 The hosted catalog format is committed as `7d30fa3`, with document-only mirror

@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [05.4 catalog worker increment](evidence/05.4-catalog-worker.md) connects strict
+exact-byte decoding, public-key encryption, immutable reservation/upload/readback
+and fenced catalog receipts through four service-only RPC operations. All 665 units,
+341 integrations, 21 components, 41 focused SQL cases and 18 browser/database smoke
+cases pass; all 101 pure files retain four-metric 100%. All 1,127 full SQL cases
+across 54 suites and the final artifact audit also pass. Image verification, atomic
+publication, cleanup, exports and complete
+restore remain pending; continue immediately.
+
 The [05.4 durable catalog increment](evidence/05.4-durable-catalogs.md) prepares
 bounded immutable pages from verified data and captured images, links pages from
 last to first, and records exact ciphertext reservations and verification. All 48

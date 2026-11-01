@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts and private durable catalog staging.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging and bounded service catalog workers.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,15 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 catalog worker increment](evidence/05.4-catalog-worker.md) connects strict
+exact-byte decoding, public-key encryption, immutable reservation/upload/readback
+and fenced catalog receipts through four service-only RPC operations. All 665 units,
+341 integrations, 21 components, 41 focused SQL cases and 18 browser/database smoke
+cases pass; all 101 pure files retain four-metric 100%. All 1,127 full SQL cases
+across 54 suites and the final artifact audit also pass. Image verification, atomic
+publication, cleanup, exports and complete
+restore remain pending; continue immediately.
 
 The [05.4 durable catalog increment](evidence/05.4-durable-catalogs.md) prepares
 bounded immutable pages from verified data and captured images, links pages from
