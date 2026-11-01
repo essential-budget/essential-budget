@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D677: late-upload readback fixture uses JSON instead of stored binary bytes
+
+Found 2026-11-01 during review after the first abandoned-object package graph
+passes 363 integration cases. The synthetic late-arrival branch returns JSON with
+JSON MIME at an object path, so it exercises content-type refusal rather than the
+intended positive binary-presence boundary. The fixture now returns actual bytes
+with `application/octet-stream`; the operation must still record retry and never
+claim absence. Preserve the original passing scope in
+`.local/backup-object-cleanup-packages-first.log`. Strengthened verification is pending.
+
+Resolved by the strengthened 363-case integration graph, all 80 focused SQL
+cases and actual managed late-arrival cleanup with independent recovery. The
+original passing scope remains recorded; production refusal rules are unchanged.
+
 ## D676: cleanup revocation fixture uses an unsupported role name
 
 Found 2026-11-01 in the first focused SQL run: 43 cases pass and one fails across

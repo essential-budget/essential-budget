@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 749 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 758 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Guarded abandoned-object cleanup in 05.4
+
+Private retained identities and fenced service effects delete one abandoned object
+and verify absence, retaining a future sweep for late uploads. All 108 pure files
+retain four-metric 100% in 682 unit cases. Inventories classify 86 tables and 914
+columns; nine added operational columns are excluded from recovery content.
+Scoped local and actual isolated free managed checks pass, as do all 1,179 full SQL
+cases across 58 suites.
+See [abandoned-object evidence](../plans/migration/evidence/05.4-abandoned-objects.md).
 
 ## Bounded staging cleanup in 05.4
 

@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,15 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 abandoned-object cleanup increment](evidence/05.4-abandoned-objects.md)
+adds retained opaque identities, fenced one-object deletion/readback and later sweeps
+for delayed uploads. Recoverable objects and pins stay protected. All 682 units,
+363 integrations, 21 components, 80 focused SQL cases and 18 browser/database smoke
+cases pass; all 108 pure modules retain four-metric 100%. Actual isolated free
+Supabase cleanup, repeated late arrival, independent recovery and resource absence
+pass. All 1,179 full SQL cases across 58 suites pass. Public jobs, download leases,
+complete export and restore remain unfinished; continue directly.
 
 The [05.4 bounded cleanup increment](evidence/05.4-snapshot-purge.md) removes at
 most 256 staging rows per transaction after verified publication, retaining all
