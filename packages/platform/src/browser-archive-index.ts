@@ -220,6 +220,9 @@ export async function openBrowserArchiveIndex(
     );
   }
   return Object.freeze({
+    get signal(): AbortSignal {
+      return owner.signal;
+    },
     dispose,
     async register(input: unknown, signal: AbortSignal): Promise<boolean> {
       const job = captureInput(() => captureArchiveJob(input));

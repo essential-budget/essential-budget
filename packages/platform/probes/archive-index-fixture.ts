@@ -399,6 +399,7 @@ export async function executeArchiveIndexProbe(
         "cancelled transaction rolled back",
       );
       owner.abort();
+      check(index.signal.aborted, "owner invalidation signal");
       check(
         (await rejected(() => index.read(runId, signal()))) === "cancelled",
         "owner invalidated",
@@ -441,6 +442,7 @@ export async function executeArchiveIndexProbe(
       // The upgrade cannot finish if the cancelled open leaks its late connection.
       const newer = await nativeOpen(2);
       try {
+        check(index.signal.aborted, "version change invalidation signal");
         check(
           (await rejected(() => index.read(runId, signal()))) === "cancelled",
           "version change invalidated owner",

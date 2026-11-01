@@ -59,6 +59,18 @@
     "./browser-archive-index": {
       "types": "./dist/browser-archive-index.d.ts",
       "default": "./dist/browser-archive-index.js"
+    },
+    "./browser-archive-lock": {
+      "types": "./dist/browser-archive-lock.d.ts",
+      "default": "./dist/browser-archive-lock.js"
+    },
+    "./browser-archive-job-cleanup": {
+      "types": "./dist/browser-archive-job-cleanup.d.ts",
+      "default": "./dist/browser-archive-job-cleanup.js"
+    },
+    "./browser-archive-job": {
+      "types": "./dist/browser-archive-job.d.ts",
+      "default": "./dist/browser-archive-job.js"
     }
   },
   "scripts": {

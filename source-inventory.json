@@ -3326,5 +3326,45 @@
   "packages/platform/probes/archive-index-fixture.ts": {
     "kind": "fixture",
     "reason": "Actual native IndexedDB transaction abort, uniqueness, lifecycle and bounded cleanup controls in isolated browser profiles"
+  },
+  "packages/core/src/archive-job-files.ts": {
+    "kind": "pure",
+    "reason": "Bounded canonical ownership marker and opaque archive path/lock validation"
+  },
+  "packages/core/tests/archive-job-files.unit.test.ts": {
+    "kind": "test",
+    "reason": "Ownership marker corruption, scope, path and encoding controls"
+  },
+  "packages/platform/src/browser-archive-job-ports.ts": {
+    "kind": "wiring",
+    "reason": "Type-only native OPFS and Web Locks ports for dedicated archive workers"
+  },
+  "packages/platform/src/browser-archive-lock.ts": {
+    "kind": "effect",
+    "reason": "Nonwaiting native Web Lock acquisition, cancellation and explicitly retained cleanup ownership"
+  },
+  "packages/platform/src/browser-archive-resources.ts": {
+    "kind": "effect",
+    "reason": "Fixed owned-file handle registry, native operation deadlines, late acquisition tracking and bounded cleanup"
+  },
+  "packages/platform/src/browser-archive-directory.ts": {
+    "kind": "effect",
+    "reason": "Bounded native directory inspection, exclusive ownership marker reads and nonrecursive owned-file removal"
+  },
+  "packages/platform/src/browser-archive-job-cleanup.ts": {
+    "kind": "effect",
+    "reason": "Exclusive locked OPFS and IndexedDB cleanup with orphan recovery and retained uncertain state"
+  },
+  "packages/platform/src/browser-archive-job.ts": {
+    "kind": "effect",
+    "reason": "Dedicated Worker ownership of scoped OPFS archive/spool files, native leases, technical metadata and bounded cleanup"
+  },
+  "packages/platform/probes/archive-job-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual browser job ownership, on-disk ZIP spool readback, bounded cleanup, foreign preservation and Worker termination controls"
+  },
+  "packages/platform/probes/archive-job-late-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Real native file mutations with withheld acknowledgments to verify uncertain-result ownership"
   }
 }

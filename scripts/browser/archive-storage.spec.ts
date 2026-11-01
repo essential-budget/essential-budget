@@ -8,18 +8,30 @@ import {
   chromium,
   webkit,
   type Page,
+  type BrowserContext,
 } from "@playwright/test";
+interface FixtureDirectory {
+  getDirectoryHandle(name: string): Promise<FixtureDirectory>;
+  removeEntry(name: string, options: { recursive: true }): Promise<void>;
+}
+declare const navigator: {
+  storage: { getDirectory(): Promise<FixtureDirectory> };
+};
+const origins = new WeakMap<BrowserContext, string>();
+const fixtureOrigin = "http://127.0.0.1:18477";
 const test = base.extend({
   context: async ({ browserName }, use) => {
     const profile = await mkdtemp(join(tmpdir(), "eb-archive-storage-"));
+    const origin = `http://${randomUUID()}.localhost:18477`;
     try {
       const context = await (
         browserName === "webkit" ? webkit : chromium
       ).launchPersistentContext(profile, {
         headless: true,
-        baseURL: "http://127.0.0.1:18477",
+        baseURL: origin,
         serviceWorkers: "block",
       });
+      origins.set(context, origin);
       try {
         await use(context);
       } finally {
@@ -39,9 +51,18 @@ const external = new WeakMap<Page, string[]>();
 test.beforeEach(async ({ page, context }) => {
   const requests: string[] = [];
   external.set(page, requests);
+  const origin = origins.get(context);
+  if (!origin) throw new Error("Missing isolated fixture origin");
   await context.route("**/*", async (route) => {
-    if (new URL(route.request().url()).origin === "http://127.0.0.1:18477")
+    const requested = new URL(route.request().url());
+    if (requested.origin === origin && requested.protocol === "blob:")
       await route.continue();
+    else if (requested.origin === origin)
+      await route.fulfill({
+        response: await route.fetch({
+          url: fixtureOrigin + requested.pathname + requested.search,
+        }),
+      });
     else {
       requests.push(route.request().url());
       await route.abort();
@@ -49,9 +70,49 @@ test.beforeEach(async ({ page, context }) => {
   });
   await page.goto("/");
   await page.waitForFunction(() => "archiveStorageProbe" in globalThis);
+  await page.evaluate(async () => {
+    const root = await navigator.storage.getDirectory();
+    for (const name of [
+      "essential-budget-archive-staging-v1",
+      "eb-archive-storage-fixture",
+    ]) {
+      try {
+        await root.getDirectoryHandle(name);
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "NotFoundError")
+          continue;
+        throw error;
+      }
+      throw new Error("Fixture origin is not empty");
+    }
+  });
 });
 test.afterEach(async ({ page }) => {
   expect(external.get(page)).toEqual([]);
+  await page.evaluate(async () => {
+    const root = await navigator.storage.getDirectory();
+    // These names belong only to this unique synthetic fixture origin. This
+    // teardown also removes deliberately preserved foreign test contents.
+    for (const name of [
+      "essential-budget-archive-staging-v1",
+      "eb-archive-storage-fixture",
+    ]) {
+      try {
+        await root.removeEntry(name, { recursive: true });
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "NotFoundError"))
+          throw error;
+      }
+      try {
+        await root.getDirectoryHandle(name);
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "NotFoundError")
+          continue;
+        throw error;
+      }
+      throw new Error("Owned fixture namespace remains");
+    }
+  });
 });
 function run(page: Page, operation: string, runId = randomUUID()) {
   return page.evaluate(
@@ -201,3 +262,82 @@ for (const [operation, expected] of [
       expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
     },
   );
+
+test("job-roundtrip owns the archive, disk spool and exclusive readback", async ({
+  page,
+}) => {
+  expect(await run(page, "job-roundtrip")).toEqual({
+    state: "ok",
+    entries: 3,
+    archiveBytes: expect.any(Number),
+    cleanup: true,
+    readerOwnership: true,
+  });
+});
+for (const [operation, expected] of [
+  ["job-reservation", { invalidated: true, cleanup: true }],
+  ["job-paths", { foreignPathsPreserved: true, emptyRemoved: true }],
+  ["job-collision", { directoryPreserved: true, metadataPreserved: true }],
+  ["job-partial", { partialRemoved: true, missingRemoved: true }],
+  ["job-orphan", { orphanRemoved: true, unprovenPreserved: true }],
+  ["job-foreign", { foreignPreserved: true, cleanup: true }],
+  [
+    "job-ownership",
+    { replacementPreserved: true, staleRefused: true, cleanup: true },
+  ],
+  ["job-cleanup-pages", { bounded: true, cleanup: true }],
+  ["job-cancel", { invalidated: true, cleanup: true }],
+  ["job-version", { invalidated: true, preserved: true }],
+  ["job-lock-loss", { ownershipInvalidated: true }],
+] as const)
+  test(operation + " preserves actual native ownership", async ({ page }) => {
+    expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
+  });
+for (const operation of [
+  "job-hold",
+  "job-late-create",
+  "job-late-file",
+  "job-late-close",
+  "job-late-acquire",
+  "job-late-write",
+  "job-late-flush",
+  "job-late-remove",
+]) {
+  test(
+    operation +
+      " retains its lock until Worker termination and fresh reclamation",
+    async ({ page }) => {
+      const runId = randomUUID();
+      try {
+        expect(
+          await page.evaluate(
+            (input) =>
+              (
+                globalThis as unknown as { archiveStorageProbe: Probe }
+              ).archiveStorageProbe.hold(input),
+            { operation, runId },
+          ),
+        ).toEqual(
+          operation === "job-hold"
+            ? { state: "held" }
+            : { state: "held", pending: true, actualEffect: true },
+        );
+        expect(await run(page, "job-reclaim", runId)).toEqual({
+          state: "busy",
+          absent: false,
+        });
+      } finally {
+        await page.evaluate(
+          (runId) =>
+            (
+              globalThis as unknown as { archiveStorageProbe: Probe }
+            ).archiveStorageProbe.terminate(runId),
+          runId,
+        );
+      }
+      await expect
+        .poll(() => run(page, "job-reclaim", runId), { timeout: 10000 })
+        .toEqual({ state: "complete", absent: true });
+    },
+  );
+}

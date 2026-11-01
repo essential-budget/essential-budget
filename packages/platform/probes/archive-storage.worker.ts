@@ -1,3 +1,4 @@
+import { executeArchiveJobProbe } from "./archive-job-fixture.js";
 import { executeArchiveIndexProbe } from "./archive-index-fixture.js";
 import { z } from "zod";
 import { uuidSchema } from "@essential-budget/core/primitives";
@@ -60,6 +61,27 @@ const requestSchema = z.strictObject({
     "quota",
     "hold",
     "reclaim",
+    "job-reservation",
+    "job-paths",
+    "job-late-file",
+    "job-late-close",
+    "job-roundtrip",
+    "job-collision",
+    "job-partial",
+    "job-orphan",
+    "job-lock-loss",
+    "job-late-create",
+    "job-late-acquire",
+    "job-late-write",
+    "job-late-flush",
+    "job-late-remove",
+    "job-hold",
+    "job-reclaim",
+    "job-foreign",
+    "job-ownership",
+    "job-cleanup-pages",
+    "job-cancel",
+    "job-version",
     "index-basic",
     "index-rollback",
     "index-concurrency",
@@ -100,6 +122,10 @@ let phase = "request";
 async function execute(value: unknown) {
   const request = requestSchema.parse(value),
     storage = self.navigator.storage;
+  if (request.operation.startsWith("job-")) {
+    phase = request.operation;
+    return executeArchiveJobProbe(request.operation, request.runId);
+  }
   if (request.operation.startsWith("index-")) {
     phase = request.operation;
     return executeArchiveIndexProbe(request.operation, request.runId);
@@ -378,6 +404,7 @@ self.addEventListener(
           reason:
             error instanceof Error &&
             (error.message.startsWith("Index fixture: ") ||
+              error.message.startsWith("Job fixture: ") ||
               [
                 "Mutable File snapshot accepted",
                 "Fresh File mismatch",

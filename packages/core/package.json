@@ -155,6 +155,10 @@
     "./archive-staging": {
       "types": "./dist/archive-staging.d.ts",
       "default": "./dist/archive-staging.js"
+    },
+    "./archive-job-files": {
+      "types": "./dist/archive-job-files.d.ts",
+      "default": "./dist/archive-job-files.js"
     }
   },
   "scripts": {
