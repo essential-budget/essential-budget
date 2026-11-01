@@ -2678,5 +2678,21 @@
   "scripts/browser/recovery.spec.ts": {
     "kind": "test",
     "reason": "Actual browser production Worker and disposable PostgreSQL recovery enrollment, verification, loss retry, permissions and secret boundaries"
+  },
+  "packages/core/src/portable-manifest.ts": {
+    "kind": "pure",
+    "reason": "Versioned portable encrypted manifests, explicit content coverage, bounded catalog pages and safe archive entry correlation"
+  },
+  "packages/core/tests/portable-manifest.unit.test.ts": {
+    "kind": "test",
+    "reason": "Portable format versions, content completeness, page correlation, resource bounds, duplicate objects and hostile archive entries"
+  },
+  "packages/core/src/portable-progress.ts": {
+    "kind": "pure",
+    "reason": "Bounded immutable portable catalog chain and exact per-kind total validation"
+  },
+  "packages/core/tests/portable-progress.unit.test.ts": {
+    "kind": "test",
+    "reason": "Portable catalog ordering, cumulative bounds, completeness and seeded partition invariants"
   }
 }

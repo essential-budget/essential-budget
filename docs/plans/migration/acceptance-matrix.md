@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [05.2 portable format increment](evidence/05.2-portable-format.md) implements
+strict scoped content inventories, permanent currency-lock metadata, checksum-bound
+catalog links, safe archive entry contracts and bounded progress with fragment
+continuity and exact totals. All 606 unit cases pass; all 88 pure files meet
+four-metric 100%. This is a format boundary, not a complete backup: row codecs,
+coherent snapshots, archive IO and atomic restore remain pending. Continue directly
+into the hosted snapshot proof; desktop and GCP remain deferred.
+
 The [05.1 browser setup increment](evidence/05.1-recovery-setup.md) adds localized
 owner enrollment, existing-key verification, exact uncertain retries, an explicit
 recovery sheet and transient-secret cleanup with the production scoped Worker.

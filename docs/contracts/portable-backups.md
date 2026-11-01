@@ -1,0 +1,107 @@
+# Portable recovery sets
+
+Status: versioned manifest, catalog, progress and archive-entry contracts are
+implemented. Snapshot capture, row codecs, archive IO, publication and restore
+remain pending. Passing metadata checks alone never establish a verified backup.
+See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
+
+## Container and encrypted inventory
+
+A version-one set has binary `key.age`, encrypted `manifest.age` and opaque
+lowercase UUID `.age` entries. The ZIP container uses stored entries, without ZIP
+compression or encryption. Its sensitive contents are independent binary age
+streams. Reject directories, links, unknown names, noncanonical UUIDs, absolute
+paths, traversal, duplicate names and local/central header disagreement. Stored
+and uncompressed sizes must agree. CRC checks supplement authenticated decryption
+and SHA-256; none replaces actual recovery and logical-equality verification.
+
+The encrypted root declares `essential-budget-portable-v1`, content version 1,
+generation, source scope/ID, creation time, recovery key ID/recipient/identity
+digest, complete per-kind row counts, total parts/images/pages and the first
+catalog page. Each link binds an opaque ID, ciphertext size and SHA-256. Verify
+those actual bytes before decrypting/accepting a linked page. Unsupported formats
+and content versions fail explicitly. Database migration checksums do not serve
+as portable content versions.
+
+Catalog pages form an ordered chain, with generation, page ID, position, next
+link and at most 256 part descriptors. The last declared page must have no next
+link. Each descriptor binds ciphertext and plaintext size/digest. Data descriptors
+also name one permitted entity kind, its byte offset and the number of records
+completed in that fragment. Image descriptors bind immutable object ID and the
+shared validated MIME, dimension, size and digest contract.
+
+One plaintext processing part is at most 4 MiB; its ciphertext allowance is
+4 MiB plus 4 KiB. `key.age` retains its 4,096-byte bound. These bound work units,
+not total user data or row counts. A record can span parts: intermediate fragments
+may complete zero records. Entity byte offsets must be continuous, including
+across pages; gaps, overlaps and unsafe integer sums fail. The row codec must
+reject trailing/incomplete records and invalid UTF-8/schema data before any live
+commit. The metadata contract does not implement that codec yet.
+
+Progress retains only fixed per-kind totals, byte positions and the next page
+link. Completion requires every declared count and chain position to match.
+Persistent isolated staging must enforce global page/part/object uniqueness and
+actual byte/digest verification; the bounded summary is not a substitute. A
+consumer must never materialize the full archive or full entry catalog in memory.
+
+## Content and export scope
+
+Budget manifests explicitly count all 39 current budget content kinds, even when
+zero: budget and permanent currency guard; accounts/categories/flows/schedules;
+occurrence changes/history/positions/transactions/source identities; bank and
+import records; product evidence; receipts/images/lines/postings/matches/mappings/
+rules/proposals; shopping and recipes; immutable file metadata; inert attribution
+and access history. Exactly one budget and guard are required. Preserve
+`currencyLocked` even after all financial rows have been deleted.
+
+A separate personal-assets manifest explicitly counts all 13 personal kinds:
+settings and budget ordering, themes, icon sets/items/overrides, personal product
+evidence, notification preferences/kind preferences/content and immutable files.
+Exactly one settings record is required. A budget export does not imply that it
+protects the owner's complete personal settings or assets. Referenced appearance
+assets require an authorized dependency export and remapping; an unavailable
+required dependency must fail visibly, never be silently discarded. The exact
+row codecs and dependency export are still implementation obligations.
+
+Only confirmed image objects enter this first content contract; each has one
+metadata row and one encrypted image part. Unsupported referenced object kinds
+must fail visibly until their format and recovery codec are implemented. No
+existing file is deleted or last good generation replaced by that failure.
+
+## Destination ownership and references
+
+The restore coordinator must authorize the acting destination user afresh and
+allocate new destination resource IDs. Reject any occupied target ID or duplicate
+mapping; never merge into an existing same-ID budget implicitly. Multi-budget
+selection consists of explicit source recovery sets and a complete selected
+reference mapping. Unselected sets grant nothing and remain untouched.
+
+New budget ownership and personal asset ownership belong to the authorized
+restoring user. Historical actor/source IDs survive only as encrypted inert
+attribution; they do not create users, impersonate the restoring user, or populate
+live foreign-user permissions. Re-establish sharing through fresh invitations.
+Access history may survive as inert historical data, never executable grants.
+
+Never restore passwords, Auth sessions/tokens, provider/Vault credentials, push
+endpoints, invitation secrets, worker leases or operational delivery state.
+Bank connection descriptions/import evidence may survive, but credentials and
+secret references do not; require fresh authorization before any network sync.
+Settings codecs must use explicit nonsecret fields. Rebuild derived caches,
+search indexes and operational revisions. Validate financial invariants and
+logical equality after authorized ID remapping; metadata totals alone do not
+prove correct balances or complete referenced data.
+
+## Consistent generations and next implementation
+
+Choose an immutable snapshot strategy and prove it before implementing chunked
+export. The next implementation will measure a single transactional materialized
+snapshot with current owner authorization, exact key capture, all retained scoped
+rows and immutable image pins. Concurrent edits/deletes must yield one coherent
+recoverable state. If runtime/transaction limits invalidate that strategy, retain
+the previous generation and revisit the strategy; do not substitute unrelated
+paginated reads of changing live tables.
+
+Only after all encrypted parts, pages, images and recovery material verify may a
+transaction replace `backup_current`. Keep the previous good generation on every
+earlier failure. Restore writes into isolated staging and validates all entries,
+rows, identities and references before one authorized atomic live commit.

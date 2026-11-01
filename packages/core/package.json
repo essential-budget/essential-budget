@@ -55,6 +55,14 @@
     "./recovery-enrollment": {
       "types": "./dist/recovery-enrollment.d.ts",
       "default": "./dist/recovery-enrollment.js"
+    },
+    "./portable-manifest": {
+      "types": "./dist/portable-manifest.d.ts",
+      "default": "./dist/portable-manifest.js"
+    },
+    "./portable-progress": {
+      "types": "./dist/portable-progress.d.ts",
+      "default": "./dist/portable-progress.js"
     }
   },
   "scripts": {
