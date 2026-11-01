@@ -10360,3 +10360,87 @@ pass. Ten focused reader cases verify reuse after failed extraction. Both comple
 production-reader scale cases and all eighteen browser/database smoke cases pass.
 The original lint and coverage failures remain preserved; no rule or threshold is
 weakened and no interrupted graph is counted as passing.
+
+## D734 — Empty-Blob fixture omits the baseline constructor argument
+
+The first storage-foundation package graph fails TypeScript after 10.795 seconds:
+the empty-Blob cancellation fixture omits the required parts argument in the pinned
+types. Its seven runtime cases pass, but the interrupted graph is not complete.
+Preserve `.local/archive-storage-package-first.log`. Use an explicit empty parts
+array and retain the baseline, cancellation assertion and complete verification.
+
+## D735 — Draft close memoization can retain a synchronous failure
+
+Review of the unexecuted access-handle wrapper finds that a synchronously throwing
+close method can clear the pending-close field before its assignment completes,
+leaving an already-resolved unconfirmed result cached. Schedule the close attempt
+in a microtask so assignment precedes settlement. Verify that a later explicit
+disposal retries and confirms cleanup; never report the failed first close as
+confirmed. No production browser file was opened by the draft.
+
+## D736 — Recovery error copy describes only keys when archive validation also uses it
+
+Review of the browser archive boundary finds that `recovery_invalid` still tells
+users only that a key could not be unlocked, although structural archive failures
+use the same recovery error. Preserve the original finding and generalize the
+English/Spanish copy to verification of recovery material, passphrases and files.
+Also distinguish actual storage quota failures from memory allocation and generic
+IO failures with complete localized copy. Advance the frontend version for this
+shipped catalog change and verify existing recovery UI behavior.
+
+## D737 — Browser storage fixture cleanup can mask a primary failure
+
+The first package lint run after adding the actual-browser fixture rejects a throw
+inside its cleanup finally block and an unused result initialization. A failed
+close assertion could also prevent subsequent owned-directory removal. The draft
+fixture now attempts each cleanup operation, records uncertain cleanup, and checks
+the result after the protected operation without replacing its primary exception.
+Verification remains pending.
+
+## D738 — Initial browser archive capture failures lose their storage classification
+
+Review finds that a RangeError while copying append input becomes invalid_input,
+and an exception while capturing the initial File view escapes unsanitized. The
+new boundaries classify allocation failures as recovery_memory and other native
+read failures as recovery_failed, without native diagnostics. Focused failure
+controls are added; verification remains pending.
+
+## D739 — Initial actual-browser archive storage run fails snapshot and WebKit controls
+
+The first Chromium/WebKit storage graph passes six Chromium cases but fails its
+captured-File mutation case and all seven WebKit cases. The initial fixture emits
+only a generic failed state, so it does not yet establish whether these are source,
+lifecycle or browser-environment failures. Add bounded phase/error classification,
+retain the failed run, and determine the cause before accepting browser behavior.
+No storage or recovery acceptance advances.
+
+D739 investigation: bounded diagnostics identify Chromium returning replacement
+bytes through the captured File and WebKit rejecting getDirectory in an ephemeral
+profile. The reader now owns the default exclusive native access handle throughout
+all File ranges, closes on invalidation/disposal, and refuses stale use. Selected
+external files must be copied to owned staging before this reader is used. Both
+engines use isolated persistent test profiles, as required by the official
+[browser-context documentation](https://playwright.dev/docs/api/class-browsercontext).
+All fourteen actual-browser cases now pass, including blocked replacement writes,
+original-byte reads, stale-source refusal and fresh reads after disposal. Full final
+checks and review remain pending. The original failed runs are retained.
+
+## D740 — Recovery smoke still expects the previous key-only error substring
+
+The first storage-foundation browser/database smoke fails the English wrong-
+passphrase assertion: the app correctly displays the new recovery-material copy,
+but the fixture waits for the former "could not be unlocked" substring. Its Spanish
+branch also contains the old wording. The earlier full-message search did not find
+these partial assertions. Update both to the complete approved localized message,
+retain wrong-passphrase rejection, secret clearing and later successful recovery,
+and rerun the complete smoke gate without changing deadlines.
+
+Resolution for D734–D740: all 741 units, 500 integrations, 21 components, fourteen
+actual Chromium/WebKit storage cases and eighteen browser/database smoke cases
+pass. All 119 pure files retain four-metric per-file 100%. The native read lease
+prevents the observed replacement-byte failure. Persistent WebKit profiles exercise
+actual OPFS support. Allocation, quota, late acquisition, cancellation and uncertain
+close controls pass. Both wrong-passphrase smoke assertions require the complete
+new localized message, preserving secret clearing and subsequent successful retry.
+Original failed/interrupted graphs remain recorded; no deadline, threshold or
+production safety check is weakened. Final runtime inputs retain frozen hashes.

@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## Browser storage verified; continue indexed job staging (2026-11-01)
+
+The reader increment is committed as `80c8c06`, with documentation-only mirror
+`1afab19`; all 671 original non-document files and staged drafts are preserved.
+The current storage foundation passes all 741 units, 500 integrations, 21 components,
+fourteen actual Chromium/WebKit storage cases and eighteen browser/database smoke
+cases. All 119 pure files retain per-file four-metric 100%: 2,733 statements,
+2,106 branches, 621 functions and 2,508 lines. Package checks pass twelve tasks,
+three cached, in 11.8 seconds; the root graph passes nine tasks, two cached, in
+13.947 seconds. The corrected smoke graph passes four uncached tasks in 77.956
+seconds. D734–D740 retain original failures and are resolved after these checks.
+Next unused defect: D741. Source inventory covers 827 files; UI is 0.0.75 and
+tables/columns remain 88/926.
+
+Do not rely on a captured OPFS File alone: Chromium returned replacement bytes in
+the initial actual control. The production reader now holds a default exclusive
+native access handle for all ranges. Both engines verify blocked replacement,
+original-byte reads, stale-use refusal and fresh reads after disposal. Native
+partial-write checks, uncertain-close retry, cancellation, late acquisition cleanup
+and worker termination reclamation pass. WebKit requires a persistent test profile;
+each isolated profile is removed after use. No hosted resource is involved. See
+[storage evidence](evidence/05.5-browser-archive-storage.md).
+
+The frozen implementation binding is `.local/archive-storage-tested-implementation.json`.
+Final artifact/document review passes eight tasks, three cached, in 5.417 seconds:
+1,124 inputs, 36 artifacts and 1,271 exact locked licenses. Formatting, privacy,
+relative links, frozen digests and owned disposable database absence pass.
+Commit the verified slice and mirror documents only, then continue immediately with transactional IndexedDB uniqueness,
+minimal scoped job metadata and owned OPFS directory spooling/cleanup. Prepared design:
+`.local/browser-archive-index-design.md`. Resolve transactions on completion, keep
+live jobs protected by exclusive Web Locks, and remove only owned abandoned work.
+Complete encrypted export, selected-file staging, untrusted row/dependency validation
+and atomic restore remain required. Keep implementing through checkpoints and
+compaction; website/PWA first, desktop deferred, no GCP dependency.
+
 ## Bounded reader verified; continue persistent browser staging (2026-11-01)
 
 The framing/writer increment is committed as `c89429c`, with documentation-only
