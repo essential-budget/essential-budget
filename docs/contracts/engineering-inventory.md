@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 725 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 730 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Bounded catalog workers in 05.4
+
+Strict source-byte/receipt policy, shared ciphertext inspection and a bounded service
+coordinator preserve immutable encryption and unknown-outcome reconciliation. All
+101 pure files retain four-metric 100% in 665 unit cases. All 341 integrations,
+21 components, 41 focused SQL cases and 18 browser/database smoke cases pass.
+Both generated raw catalogs remain unchanged. See
+[catalog worker evidence](../plans/migration/evidence/05.4-catalog-worker.md).
 
 ## Durable private catalogs in 05.4
 

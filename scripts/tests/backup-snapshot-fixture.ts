@@ -28,3 +28,17 @@ export const imageSeed = `INSERT INTO public.file_objects(id,budget_id,kind,stat
   VALUES('${image}','${budget}','image','confirmed','image/png',repeat('a',64),100,5,5,clock_timestamp());`;
 export const accountSeed = `INSERT INTO public.accounts(id,budget_id,name,balance,type,last_modified_by,created_at)
   VALUES('${account}','${budget}','Synthetic exact',9007199254740991,'checking','${id(4)}','2026-01-02T03:04:05.123456Z');`;
+
+export const completeSnapshotData = `DO $drain$ DECLARE cursor_value jsonb:=jsonb_build_object('row',1,'byte',0); p jsonb; d jsonb; result jsonb;
+BEGIN LOOP
+  p:=eb_private.fn_backup_snapshot_read('${job}','${token}',1,(cursor_value->>'row')::bigint,(cursor_value->>'byte')::bigint,4194304);
+  IF p->>'state'<>'snapshot-part' THEN RAISE EXCEPTION 'Synthetic source read failed'; END IF;
+  d:=jsonb_build_object('id',public.fn_uuid_v7(),'generationId',p->'generationId','entity',p->'entity','offset',p->'offset',
+    'rows',p->'rows','start',cursor_value,'next',p->'next','plaintextBytes',p->'byteCount','plaintextSha256',p->'sha256',
+    'ciphertextBytes',184+(p->>'byteCount')::bigint+16*(((p->>'byteCount')::bigint+65535)/65536),'ciphertextSha256',repeat('a',64));
+  result:=eb_private.fn_backup_upload_reserve('${job}','${token}',1,d);
+  IF result->>'state'<>'upload-reserved' THEN RAISE EXCEPTION 'Synthetic source reserve failed'; END IF;
+  result:=eb_private.fn_backup_upload_verify('${job}','${token}',1,(d->>'id')::uuid,(d->>'ciphertextBytes')::bigint,d->>'ciphertextSha256');
+  IF result->>'state'<>'upload-verified' THEN RAISE EXCEPTION 'Synthetic source verify failed'; END IF;
+  EXIT WHEN p->'next'='null'::jsonb;cursor_value:=p->'next';
+END LOOP;END $drain$;`;

@@ -6,6 +6,7 @@ describe("fixed scoped backup RPC plans", () => {
   it("uses one canonical endpoint and distinct bounded response sizes", () => {
     for (const request of [
       { ...claim, operation: "context" },
+      { ...claim, operation: "catalog-prepare" },
       {
         ...claim,
         operation: "read",
@@ -27,7 +28,12 @@ describe("fixed scoped backup RPC plans", () => {
           kind: "worker",
           status: 200,
           format: "json",
-          maximum: request.operation === "read" ? 6291456 : 16384,
+          maximum:
+            request.operation === "read"
+              ? 6291456
+              : request.operation === "catalog-prepare"
+                ? 524288
+                : 16384,
         },
       });
     }

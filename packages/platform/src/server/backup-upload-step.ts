@@ -1,3 +1,4 @@
+import { requireBackupInspection } from "@essential-budget/core/backup-object";
 import { DomainError } from "@essential-budget/core/primitives";
 import {
   jobYieldRequestSchema,
@@ -12,7 +13,6 @@ import {
   snapshotUploadTransitionSchema,
   matchesUploadContext,
   requireUploadReceipt,
-  requireSnapshotInspection,
   type SnapshotUploadTransition,
 } from "@essential-budget/core/backup-upload-context";
 import {
@@ -140,7 +140,7 @@ export async function runSnapshotUploadStep(
       }
     }
     const { descriptor, position } = receipt;
-    const inspected = requireSnapshotInspection(
+    const inspected = requireBackupInspection(
       await call(() => ports.storage.inspect(structuredClone(descriptor))),
       descriptor,
     );

@@ -95,6 +95,10 @@
     "./backup-catalog": {
       "types": "./dist/backup-catalog.d.ts",
       "default": "./dist/backup-catalog.js"
+    },
+    "./backup-catalog-work": {
+      "types": "./dist/backup-catalog-work.d.ts",
+      "default": "./dist/backup-catalog-work.js"
     }
   },
   "scripts": {

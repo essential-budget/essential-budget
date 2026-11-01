@@ -1,5 +1,28 @@
 # Resolved defects
 
+## D669: catalog integration fixture imports a type-only schema as a runtime value
+
+The first composed package graph fails its platform lint task because the new
+catalog fixture uses `catalogResultSchema` only in an inferred TypeScript type.
+Preserve `.local/backup-catalog-worker-packages-first.log`; the interrupted
+integration/component run is not a pass. Mark the import as type-only and rerun
+the complete affected package graph.
+
+## D668: prepared catalog root can reuse its first page identity
+
+Review of the newly promoted work decoder finds that a root response can identify
+its own ciphertext object as the first page. Durable SQL already prevents object
+ID reuse, but this incoming metadata boundary must reject the direct cycle too.
+Bind the root's first-page ID against its distinct work-object ID and add a negative
+control while keeping exact source-byte hashes and valid page/root cases. The
+initial 665-case unit run passes before this review correction; final checks follow.
+
+Both corrections pass the final seven-task static graph in 11.294 seconds, all
+665 unit cases with per-file four-metric 100%, the complete twelve-task package
+graph in 11.554 seconds with 341 integrations and 21 components, and 41 focused
+SQL cases in 68.12 seconds. The first failed package graph remains recorded; no
+interrupted test is counted as passing.
+
 ## D667: catalog early refusals omit a post-authorization lease check
 
 Review finds that incomplete-data and missing-object paths can return their result

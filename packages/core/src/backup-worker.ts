@@ -5,7 +5,9 @@ import { snapshotReadRequestSchema } from "./backup-snapshot.js";
 import { snapshotUploadDescriptorSchema } from "./backup-upload.js";
 
 export const backupWorkerRequestSchema = z.discriminatedUnion("operation", [
-  jobYieldRequestSchema.extend({ operation: z.enum(["capture", "context"]) }),
+  jobYieldRequestSchema.extend({
+    operation: z.enum(["capture", "context", "catalog-prepare"]),
+  }),
   snapshotReadRequestSchema.extend({ operation: z.literal("read") }),
   jobYieldRequestSchema.extend({
     operation: z.literal("reserve"),
@@ -20,6 +22,16 @@ export const backupWorkerRequestSchema = z.discriminatedUnion("operation", [
   jobYieldRequestSchema.extend({
     operation: z.literal("abandon"),
     partId: uuidSchema,
+  }),
+  jobYieldRequestSchema.extend({
+    operation: z.enum(["catalog-reserve", "catalog-verify"]),
+    objectId: uuidSchema,
+    ciphertextBytes: countSchema.min(201).max(262392),
+    ciphertextSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  }),
+  jobYieldRequestSchema.extend({
+    operation: z.literal("catalog-abandon"),
+    objectId: uuidSchema,
   }),
 ]);
 export const backupCaptureResultSchema = z.discriminatedUnion("state", [

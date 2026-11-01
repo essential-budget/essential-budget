@@ -1,3 +1,4 @@
+import { decodePreparedCatalog } from "@essential-budget/core/backup-catalog-work";
 import { z } from "zod";
 import { backupWorkerRequestSchema } from "@essential-budget/core/backup-worker";
 import { createHash } from "node:crypto";
@@ -48,6 +49,88 @@ function harness(timeoutMs = 1000) {
   return { worker, fetch, newId, controller };
 }
 describe("service-only backup RPC and Storage composition", () => {
+  it("serializes four catalog operations without browser identity or client-generated object IDs", async () => {
+    const h = harness();
+    const reference = {
+      id,
+      generationId: id,
+      ciphertextBytes: 300,
+      ciphertextSha256: "a".repeat(64),
+    };
+    await h.worker.catalog.prepare(claim);
+    await h.worker.catalog.reserve(claim, reference);
+    await h.worker.catalog.verify(claim, reference);
+    await h.worker.catalog.abandon(claim, reference);
+    expect(h.fetch).toHaveBeenCalledTimes(4);
+    expect(h.newId).not.toHaveBeenCalled();
+    const operations = [];
+    for (const [url, init] of h.fetch.mock.calls) {
+      expect(url).toBe(
+        `https://${config.projectReference}.supabase.co/rest/v1/rpc/fn_backup_worker`,
+      );
+      const headers = new Headers(init.headers);
+      expect(headers.get("apikey")).toBe(config.secretKey);
+      expect(headers.has("authorization")).toBe(false);
+      const body = z
+        .strictObject({ request: backupWorkerRequestSchema })
+        .parse(JSON.parse(String(init.body)));
+      expect(body.request).not.toHaveProperty("generationId");
+      operations.push(body.request.operation);
+      if (body.request.operation !== "catalog-prepare")
+        expect(body.request).toHaveProperty("objectId", id);
+    }
+    expect(operations).toEqual([
+      "catalog-prepare",
+      "catalog-reserve",
+      "catalog-verify",
+      "catalog-abandon",
+    ]);
+  });
+  it("decodes a full metadata page above ordinary reply limits while refusing oversized catalog replies", async () => {
+    const h = harness();
+    const page = {
+      format: "essential-budget-hosted-page-v1",
+      generationId: id,
+      id,
+      position: 1,
+      nextPage: null,
+      entries: Array.from({ length: 256 }, (_, n) => ({
+        kind: "data",
+        id: `00000000-0000-4000-8000-${String(n + 100).padStart(12, "0")}`,
+        entity: "transaction",
+        offset: n * 100,
+        rows: 0,
+        plaintextBytes: 100,
+        plaintextSha256: "a".repeat(64),
+        ciphertextBytes: 300,
+        ciphertextSha256: "b".repeat(64),
+      })),
+    };
+    const bytes = Buffer.from(JSON.stringify(page));
+    expect(bytes.length).toBeGreaterThan(16384);
+    const work = {
+      state: "catalog-prepared",
+      id,
+      generationId: id,
+      position: 1,
+      recipient: "age1" + "q".repeat(58),
+      plaintextBytes: bytes.length,
+      plaintextSha256: createHash("sha256").update(bytes).digest("hex"),
+      bytes: bytes.toString("base64"),
+      ciphertextBytes: null,
+      ciphertextSha256: null,
+    };
+    h.fetch.mockImplementation(async (url) => response(url, work));
+    expect(
+      (await decodePreparedCatalog(await h.worker.catalog.prepare(claim))).body,
+    ).toEqual(page);
+    h.fetch.mockImplementation(async (url) =>
+      response(url, { payload: "x".repeat(524288) }),
+    );
+    await expect(h.worker.catalog.prepare(claim)).rejects.toThrow(
+      "transport_outcome_unknown",
+    );
+  });
   it("serializes exactly six allowed operations with own-project API-key authorization", async () => {
     const h = harness();
     await h.worker.capture(claim);

@@ -337,6 +337,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0056_hosted_backup_catalogs.sql",
       "sha256": "b46777a53fcdf16873e52aa168ea833db5b68150b7191780e47ccfefc23fbbc9"
+    },
+    {
+      "id": "0057_hosted_backup_catalog_worker",
+      "scope": "hosted",
+      "file": "supabase/migrations/0057_hosted_backup_catalog_worker.sql",
+      "sha256": "7dc55b164b2b476cea68e5ca851fc9232f1ce06b9ba221bd5e889399ad7fd318"
     }
   ]
 }

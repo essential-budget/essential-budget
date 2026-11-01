@@ -1,3 +1,4 @@
+import type { CatalogUploadPorts } from "./backup-catalog-step.js";
 import { backupCaptureResultSchema } from "@essential-budget/core/backup-worker";
 import { DomainError } from "@essential-budget/core/primitives";
 import type { JobYieldRequest } from "@essential-budget/core/job-execution";
@@ -14,7 +15,10 @@ export function createHostedBackupWorker(
   input: unknown,
   effects: HostedServiceHttpEffects & { newId(): string },
   signal: AbortSignal,
-): SnapshotUploadPorts & { capture(claim: JobYieldRequest): Promise<unknown> } {
+): SnapshotUploadPorts & {
+  capture(claim: JobYieldRequest): Promise<unknown>;
+  catalog: CatalogUploadPorts;
+} {
   const exchange = createHostedServiceExchange(input, effects, signal);
   const post = async (request: unknown) => {
     const plan = backupRpcRequest(exchange.projectReference, request);
@@ -22,6 +26,7 @@ export function createHostedBackupWorker(
     if (signal.aborted) throw new DomainError("transport_outcome_unknown");
     return response.body;
   };
+  const storage = createHostedBackupStorage(input, effects, signal);
   return {
     async capture(claim) {
       const reply = backupCaptureResultSchema.safeParse(
@@ -44,7 +49,33 @@ export function createHostedBackupWorker(
       }),
     abandon: (claim, descriptor) =>
       post({ ...claim, operation: "abandon", partId: descriptor.id }),
-    storage: createHostedBackupStorage(input, effects, signal),
+    storage,
+    catalog: {
+      prepare: (claim) => post({ ...claim, operation: "catalog-prepare" }),
+      reserve: (claim, reference) =>
+        post({
+          ...claim,
+          operation: "catalog-reserve",
+          objectId: reference.id,
+          ciphertextBytes: reference.ciphertextBytes,
+          ciphertextSha256: reference.ciphertextSha256,
+        }),
+      verify: (claim, reference) =>
+        post({
+          ...claim,
+          operation: "catalog-verify",
+          objectId: reference.id,
+          ciphertextBytes: reference.ciphertextBytes,
+          ciphertextSha256: reference.ciphertextSha256,
+        }),
+      abandon: (claim, reference) =>
+        post({
+          ...claim,
+          operation: "catalog-abandon",
+          objectId: reference.id,
+        }),
+      storage,
+    },
     newId: () => effects.newId(),
   };
 }

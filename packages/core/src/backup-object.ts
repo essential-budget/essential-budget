@@ -13,6 +13,8 @@ export const backupCipherReferenceSchema = z.strictObject({
   ciphertextBytes: countSchema.min(201).max(4195512),
   ciphertextSha256: z.string().regex(/^[a-f0-9]{64}$/),
 });
+export type BackupCipherReference = z.infer<typeof backupCipherReferenceSchema>;
+
 export const backupObjectDescriptorSchema = z.union([
   snapshotUploadDescriptorSchema,
   backupCipherReferenceSchema,
@@ -37,4 +39,28 @@ export async function validateBackupObject(
   if ((await portableBytesSha256(ciphertext)) !== parsed.data.ciphertextSha256)
     throw new DomainError("invalid_input");
   return { descriptor: parsed.data, ciphertext };
+}
+
+const inspectionSchema = z.union([
+  z.strictObject({ state: z.enum(["absent", "corrupt"]) }),
+  z.strictObject({
+    state: z.literal("verified"),
+    ciphertextBytes: countSchema.min(201).max(4195512),
+    ciphertextSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  }),
+]);
+export function requireBackupInspection(
+  input: unknown,
+  expected: Pick<BackupCipherReference, "ciphertextBytes" | "ciphertextSha256">,
+) {
+  const checked = inspectionSchema.safeParse(input);
+  if (!checked.success) throw new DomainError("invalid_input");
+  const result = checked.data;
+  if (
+    result.state === "verified" &&
+    (result.ciphertextBytes !== expected.ciphertextBytes ||
+      result.ciphertextSha256 !== expected.ciphertextSha256)
+  )
+    throw new DomainError("invalid_input");
+  return result;
 }

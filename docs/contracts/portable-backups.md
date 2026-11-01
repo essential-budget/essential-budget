@@ -34,7 +34,7 @@ opaque identity and exact source/ciphertext metadata, then uploads once and read
 back actual bytes. Lost reservation, upload or verification replies are reconciled
 from durable context. Cancellation stops further operations and retains uncertain
 receipts. Zero-completed-row fragments still advance verified bytes; completed
-source data is distinct from a published or recoverable generation. Catalogs and publication remain pending. See
+source data is distinct from a published or recoverable generation. Publication and complete recovery remain pending. See
 [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
 
 ## Hosted catalog format
@@ -63,15 +63,28 @@ Verification advances a link once and discards staged plaintext; abandonment ret
 its immutable cleanup identity. Current owner, job and lease checks apply to every
 operation, including delayed refusal and transactional rollback after late expiry.
 
-The primitives remain private; service composition, actual object/image verification,
-atomic publication and cleanup remain required. A completed catalog alone does not
+The primitives remain private behind the service-only worker RPC. Actual catalog
+upload/readback composition is implemented; pinned-image verification, atomic
+publication and cleanup remain required. A completed catalog alone does not
 publish a generation or establish full recovery. See
 [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
 
+## Bounded catalog upload worker
+
+The worker validates exact bounded base64, UTF-8, JSON and digest evidence, preserving
+SQL source spacing through encryption. It binds generation, object, position and
+public recipient; roots cannot reuse their first-page ID. One step encrypts a prepared
+page/root, reserves its randomized ciphertext, uploads once, reads actual bytes and
+submits a fenced exact receipt. Existing reservations are inspected before fresh
+encryption. Lost replies reconcile from durable state without overwriting identities;
+unknown reads retain reservations, and proven absence/corruption retains abandoned
+IDs for cleanup. Current-owner loss, cancellation or late lease expiry cannot advance
+catalog progress. See [worker evidence](../plans/migration/evidence/05.4-catalog-worker.md).
+
 ## Service-only worker RPC
 
-The hosted worker composes capture, context, read, reserve, verify and abandon
-through one fixed own-project RPC. Shared strict request schemas and independent
+The hosted worker composes capture, context, read, reserve, verify and abandon,
+plus catalog prepare/reserve/verify/abandon, through one fixed own-project RPC. Shared strict request schemas and independent
 SQL checks reject unknown operations, fields and unsafe values. Only the service
 role can execute the wrapper; private primitives remain inaccessible directly.
 The wrapper checks current owner, job attempt, cancellation and lease at the outer

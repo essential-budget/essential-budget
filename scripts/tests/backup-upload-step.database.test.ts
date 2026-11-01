@@ -1,3 +1,8 @@
+import {
+  catalogResultSchema,
+  decodePreparedCatalog,
+} from "../../packages/core/src/backup-catalog-work.js";
+import { runCatalogUploadStep } from "../../packages/platform/src/server/backup-catalog-step.js";
 import { z } from "zod";
 import { snapshotUploadDescriptorSchema } from "../../packages/core/src/backup-upload.js";
 import { readFileSync } from "node:fs";
@@ -133,8 +138,21 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       saved,
       methods,
       run: () => runSnapshotUploadStep(claim, ports, controller.signal),
+      catalog: () =>
+        runCatalogUploadStep(claim, ports.catalog, controller.signal),
     };
   }
+  const completeData = async (h: ReturnType<typeof harness>) => {
+    expect(await h.ports.capture(claim)).toMatchObject({
+      state: "snapshot-ready",
+    });
+    for (let n = 0; n < 10; n++) {
+      const reply = await h.run();
+      if (reply.state === "data-complete") return;
+      expect(reply.state).toBe("upload-verified");
+    }
+    throw new Error("Synthetic data bound exceeded");
+  };
   it("recovers 502 immutable records with lost upload and committed verification replies", async () => {
     await sql(`INSERT INTO public.accounts(budget_id,name,balance,type) SELECT '${budget}','Synthetic coordinated '||n,n,'checking' FROM generate_series(1,500) n;
       `);
@@ -307,4 +325,143 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
     ).toBe("reserved");
     expect(h.saved.size).toBe(1);
   });
+  it("completes real SQL data, page and root encryption despite lost upload and committed catalog replies", async () => {
+    await sql(
+      `INSERT INTO public.accounts(budget_id,name,balance,type) SELECT '${budget}','Synthetic catalog '||n,n,'checking' FROM generate_series(1,10) n;`,
+    );
+    const h = harness();
+    expect(await h.catalog()).toEqual({ state: "capture-required" });
+    await h.ports.capture(claim);
+    expect(await h.catalog()).toEqual({ state: "data-required" });
+    await completeData(h);
+    const page = await decodePreparedCatalog(
+      await h.ports.catalog.prepare(claim),
+    );
+    expect(page.body).toMatchObject({
+      position: 1,
+      entries: [
+        { kind: "data", entity: "account" },
+        { kind: "data", entity: "budget" },
+        { kind: "data", entity: "budget-guard" },
+      ],
+    });
+    const upload = h.ports.catalog.storage.upload;
+    h.ports.catalog.storage.upload = async (...args) => {
+      await upload(...args);
+      throw new Error("Synthetic lost catalog upload reply");
+    };
+    const verified = await h.catalog();
+    expect(verified).toMatchObject({
+      state: "catalog-verified",
+      id: page.work.id,
+      position: 1,
+    });
+    expect(
+      await crypto.recoverSummary(
+        h.saved.get(`${page.work.generationId}/${page.work.id}.age`)!,
+      ),
+    ).toEqual({
+      bytes: page.work.plaintextBytes,
+      sha256: page.work.plaintextSha256,
+    });
+    const root = await decodePreparedCatalog(
+      await h.ports.catalog.prepare(claim),
+    );
+    expect(root.body).toMatchObject({
+      rowCount: 12,
+      dataPartCount: 3,
+      imageCount: 0,
+      firstPage: { id: page.work.id },
+    });
+    const verify = h.ports.catalog.verify;
+    h.ports.catalog.verify = async (...args) => {
+      await verify(...args);
+      throw new Error("Synthetic lost committed catalog verification");
+    };
+    await expect(h.catalog()).rejects.toEqual(
+      platformError("transport_outcome_unknown"),
+    );
+    const done = catalogResultSchema.parse(await h.catalog());
+    expect(done).toMatchObject({
+      state: "catalog-complete",
+      generationId: root.work.generationId,
+      root: { id: root.work.id },
+    });
+    expect(
+      await crypto.recoverSummary(
+        h.saved.get(`${root.work.generationId}/${root.work.id}.age`)!,
+      ),
+    ).toEqual({
+      bytes: root.work.plaintextBytes,
+      sha256: root.work.plaintextSha256,
+    });
+    expect(h.methods).toEqual(
+      Array.from({ length: 5 }, () => ["POST", "GET"]).flat(),
+    );
+    expect(
+      await value(
+        `SELECT jsonb_build_object('catalogs',(SELECT count(*) FROM eb_private.backup_catalog_objects WHERE state='verified'),'plaintext',(SELECT count(*) FROM eb_private.backup_catalog_objects WHERE plaintext IS NOT NULL),'current',(SELECT count(*) FROM public.backup_current),'pending',(SELECT count(*) FROM public.backup_generations WHERE state='pending'));`,
+      ),
+    ).toEqual({ catalogs: 2, plaintext: 0, current: 0, pending: 1 });
+  });
+  it("reconciles an uncertain SQL catalog reservation with a fresh identity after proven absence", async () => {
+    const h = harness();
+    await completeData(h);
+    h.methods.length = 0;
+    const reserve = h.ports.catalog.reserve;
+    let lost = true;
+    h.ports.catalog.reserve = async (...args) => {
+      const reply = await reserve(...args);
+      if (lost) {
+        lost = false;
+        throw new Error("Synthetic lost catalog reservation");
+      }
+      return reply;
+    };
+    await expect(h.catalog()).rejects.toEqual(
+      platformError("transport_outcome_unknown"),
+    );
+    expect(h.methods).toEqual([]);
+    const abandoned = await h.catalog();
+    expect(abandoned.state).toBe("catalog-abandoned");
+    const verified = await h.catalog();
+    expect(verified.state).toBe("catalog-verified");
+    if (!("id" in abandoned) || !("id" in verified))
+      throw new Error("Expected durable catalog identities");
+    expect(verified.id).not.toBe(abandoned.id);
+    expect(h.methods).toEqual(["GET", "POST", "GET"]);
+    expect(
+      await value(
+        `SELECT jsonb_object_agg(state,n) FROM (SELECT state,count(*) AS n FROM eb_private.backup_catalog_objects GROUP BY state) q;`,
+      ),
+    ).toEqual({ abandoned: 1, verified: 1 });
+  });
+  for (const [change, state] of [
+    [
+      `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}';`,
+      "denied",
+    ],
+    [
+      "UPDATE public.jobs SET cancel_requested_at=clock_timestamp();",
+      "cancelled",
+    ],
+    ["UPDATE public.jobs SET lease_token=gen_random_uuid();", "lease-lost"],
+  ])
+    it(`leaves catalog bytes reserved when upload is followed by ${state}`, async () => {
+      const h = harness();
+      await completeData(h);
+      h.methods.length = 0;
+      const upload = h.ports.catalog.storage.upload;
+      h.ports.catalog.storage.upload = async (...args) => {
+        await upload(...args);
+        await sql(change!);
+      };
+      expect(await h.catalog()).toEqual({ state });
+      expect(
+        await value(
+          `SELECT jsonb_build_object('state',(SELECT state FROM eb_private.backup_catalog_objects),'position',(SELECT next_position FROM eb_private.backup_catalog_progress),'current',(SELECT count(*) FROM public.backup_current));`,
+        ),
+      ).toEqual({ state: "reserved", position: 1, current: 0 });
+      expect(h.methods).toEqual(["POST", "GET"]);
+    });
 });

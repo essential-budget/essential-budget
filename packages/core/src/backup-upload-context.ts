@@ -162,30 +162,6 @@ export type SnapshotUploadTransition = z.infer<
   typeof snapshotUploadTransitionSchema
 >;
 
-const inspectionSchema = z.union([
-  z.strictObject({ state: z.enum(["absent", "corrupt"]) }),
-  z.strictObject({
-    state: z.literal("verified"),
-    ciphertextBytes: countSchema.min(201).max(4195512),
-    ciphertextSha256: z.string().regex(/^[a-f0-9]{64}$/),
-  }),
-]);
-export function requireSnapshotInspection(
-  input: unknown,
-  expected: SnapshotUploadDescriptor,
-) {
-  const checked = inspectionSchema.safeParse(input);
-  if (!checked.success) throw new DomainError("invalid_input");
-  const result = checked.data;
-  if (
-    result.state === "verified" &&
-    (result.ciphertextBytes !== expected.ciphertextBytes ||
-      result.ciphertextSha256 !== expected.ciphertextSha256)
-  )
-    throw new DomainError("invalid_input");
-  return result;
-}
-
 /** Parsing normalizes object order before comparing every immutable receipt field. */
 export function requireUploadReceipt(
   input: unknown,

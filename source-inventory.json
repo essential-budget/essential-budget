@@ -2789,7 +2789,7 @@
   },
   "packages/core/src/backup-object.ts": {
     "kind": "pure",
-    "reason": "Owned bounded ciphertext validation against an immutable source-bound descriptor"
+    "reason": "Strict shared ciphertext references, owned byte validation and exact immutable Storage inspection evidence"
   },
   "packages/core/tests/backup-object.unit.test.ts": {
     "kind": "test",
@@ -2898,5 +2898,25 @@
   "scripts/tests/backup-catalog.database.test.ts": {
     "kind": "test",
     "reason": "Real SQL catalog source equality, bounded pages, exact replay, cleanup identities, current authority and late expiry"
+  },
+  "packages/core/src/backup-catalog-work.ts": {
+    "kind": "pure",
+    "reason": "Strict catalog work states, exact source decoding, byte digests and immutable transition correlation"
+  },
+  "packages/core/tests/backup-catalog-work.unit.test.ts": {
+    "kind": "test",
+    "reason": "Catalog source encoding, UTF-8, metadata scope, state distinctions and exact receipt boundaries"
+  },
+  "packages/platform/src/server/backup-catalog-step.ts": {
+    "kind": "effect",
+    "reason": "One bounded exact-byte catalog encryption, immutable reservation and Storage reconciliation operation"
+  },
+  "supabase/migrations/0057_hosted_backup_catalog_worker.sql": {
+    "kind": "effect",
+    "reason": "Strict service-only catalog RPC dispatch retaining final current authority and transactional handoff rollback"
+  },
+  "packages/platform/tests/backup-catalog-step.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual catalog encryption and Storage composition with linked root recovery, lost replies, corruption and cancellation"
   }
 }

@@ -1,3 +1,4 @@
+import { requireBackupInspection } from "../src/backup-object.js";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
@@ -6,7 +7,6 @@ import {
   decodeSnapshotUploadContext,
   matchesUploadContext,
   requireUploadReceipt,
-  requireSnapshotInspection,
   type SnapshotUploadContext,
 } from "../src/backup-upload-context.js";
 import type { SnapshotUploadDescriptor } from "../src/backup-upload.js";
@@ -76,7 +76,7 @@ describe("captured upload context and exact receipt correlation", () => {
       ciphertextSha256: "b".repeat(64),
     };
     for (const input of [{ state: "absent" }, { state: "corrupt" }, actual])
-      expect(requireSnapshotInspection(input, descriptor)).toEqual(input);
+      expect(requireBackupInspection(input, descriptor)).toEqual(input);
     for (const input of [
       null,
       { state: "unknown" },
@@ -85,7 +85,7 @@ describe("captured upload context and exact receipt correlation", () => {
       { ...actual, ciphertextSha256: "a".repeat(64) },
       { ...actual, ciphertextBytes: 4195513 },
     ])
-      expect(() => requireSnapshotInspection(input, descriptor)).toThrow(
+      expect(() => requireBackupInspection(input, descriptor)).toThrow(
         "invalid_input",
       );
   });

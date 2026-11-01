@@ -11,6 +11,7 @@ import {
   remember,
   refuse,
   counts,
+  completeSnapshotData,
 } from "./backup-snapshot-fixture.js";
 const claim = { jobId: job, claimToken: token, claimFence: 1 };
 const args = `'${job}','${token}',1`,
@@ -20,6 +21,7 @@ const rememberPart = `SELECT set_config('synthetic.rpc.part',(SELECT jsonb_build
   'entity',p->'entity','offset',p->'offset','rows',p->'rows','start',jsonb_build_object('row',1,'byte',0),'next',p->'next',
   'plaintextBytes',p->'byteCount','plaintextSha256',p->'sha256','ciphertextBytes',184+(p->>'byteCount')::bigint+16*(((p->>'byteCount')::bigint+65535)/65536),
   'ciphertextSha256',repeat('a',64)) FROM (SELECT eb_private.fn_backup_snapshot_read(${args},1,0,4194304) AS p) q)::text,true);`;
+const catalog = `COALESCE(NULLIF(current_setting('synthetic.rpc.catalog',true),'')::jsonb,${json({ id: id(92), ciphertextBytes: 201, ciphertextSha256: "b".repeat(64) })})`;
 const request = (operation: string) => {
   const base = `${json({ ...claim, operation })}`;
   if (operation === "read")
@@ -30,6 +32,10 @@ const request = (operation: string) => {
     return `${base}||jsonb_build_object('partId','${partId}','ciphertextBytes',${descriptor}->'ciphertextBytes','ciphertextSha256',${descriptor}->'ciphertextSha256')`;
   if (operation === "abandon")
     return `${base}||jsonb_build_object('partId','${partId}')`;
+  if (operation === "catalog-abandon")
+    return `${base}||jsonb_build_object('objectId',${catalog}->'id')`;
+  if (operation === "catalog-reserve" || operation === "catalog-verify")
+    return `${base}||jsonb_build_object('objectId',${catalog}->'id','ciphertextBytes',COALESCE(NULLIF(${catalog}->'ciphertextBytes','null'::jsonb),to_jsonb(184+(${catalog}->>'plaintextBytes')::bigint+16*(((${catalog}->>'plaintextBytes')::bigint+65535)/65536))),'ciphertextSha256',COALESCE(NULLIF(${catalog}->'ciphertextSha256','null'::jsonb),to_jsonb(repeat('b',64))))`;
   return base;
 };
 const rpc = (operation: string) =>
@@ -42,6 +48,13 @@ const operations = [
   "verify",
   "abandon",
 ];
+const catalogOperations = [
+  "catalog-prepare",
+  "catalog-reserve",
+  "catalog-verify",
+  "catalog-abandon",
+];
+const allOperations = [...operations, ...catalogOperations];
 const partCounts = `SELECT jsonb_build_object('progress',(SELECT count(*) FROM eb_private.backup_upload_progress),
  'parts',(SELECT count(*) FROM eb_private.backup_upload_parts),'verified',(SELECT count(*) FROM eb_private.backup_upload_parts WHERE state='verified'),
  'abandoned',(SELECT count(*) FROM eb_private.backup_upload_parts WHERE state='abandoned'));`;
@@ -99,7 +112,7 @@ describe("service-only fenced backup worker RPC", () => {
   });
   it("denies every browser role before dispatch and retains private primitive denial", async () => {
     for (const role of ["anon", "authenticated"])
-      for (const operation of operations)
+      for (const operation of allOperations)
         expect(
           await run(`SET LOCAL ROLE ${role}; DO $test$ BEGIN BEGIN PERFORM ${rpc(operation)};
           EXCEPTION WHEN insufficient_privilege THEN RETURN; END; RAISE EXCEPTION 'Expected worker denial'; END $test$; SELECT to_jsonb(true);`),
@@ -113,6 +126,47 @@ describe("service-only fenced backup worker RPC", () => {
     for (const value of [
       null,
       [],
+      ...catalogOperations.flatMap((operation) => [
+        { ...claim, operation, objectId: "bad" },
+        { ...claim, operation, actorId: id(1) },
+      ]),
+      ...["catalog-reserve", "catalog-verify"].flatMap((operation) => [
+        {
+          ...claim,
+          operation,
+          objectId: id(92),
+          ciphertextBytes: 200,
+          ciphertextSha256: "b".repeat(64),
+        },
+        {
+          ...claim,
+          operation,
+          objectId: id(92),
+          ciphertextBytes: 262393,
+          ciphertextSha256: "b".repeat(64),
+        },
+        {
+          ...claim,
+          operation,
+          objectId: id(92),
+          ciphertextBytes: 201,
+          ciphertextSha256: null,
+        },
+        {
+          ...claim,
+          operation,
+          objectId: id(92),
+          ciphertextBytes: 201,
+          ciphertextSha256: "bad",
+        },
+        {
+          ...claim,
+          operation,
+          objectId: id(92),
+          ciphertextBytes: 201.5,
+          ciphertextSha256: "b".repeat(64),
+        },
+      ]),
       { ...claim, operation: "publish" },
       { ...claim, operation: "context", actorId: id(1) },
       { ...claim, operation: "capture", claimFence: 0 },
@@ -178,7 +232,7 @@ describe("service-only fenced backup worker RPC", () => {
       ).toBe(true);
   });
   it("preserves current owner refusal, cancellation and exact lease fencing on every operation", async () => {
-    for (const operation of operations) {
+    for (const operation of allOperations) {
       for (const [change, state] of [
         [
           `UPDATE public.budget_access SET role='view' WHERE user_id='${id(1)}'`,
@@ -248,6 +302,29 @@ describe("service-only fenced backup worker RPC", () => {
         verified: 0,
         abandoned: 0,
       });
+    });
+  for (const operation of catalogOperations)
+    it(`rolls back all durable catalog state when ${operation} loses authority at the outer handoff`, async () => {
+      const remembered = `SELECT set_config('synthetic.rpc.catalog',${rpc("catalog-prepare")}::text,true);`;
+      const beforeState = `jsonb_build_object('objects',COALESCE((SELECT jsonb_agg(to_jsonb(o) ORDER BY id) FROM eb_private.backup_catalog_objects o),'[]'::jsonb),'progress',COALESCE((SELECT jsonb_agg(to_jsonb(p)) FROM eb_private.backup_catalog_progress p),'[]'::jsonb))`;
+      expect(
+        await run(`${completeSnapshotData}
+        ${operation === "catalog-prepare" ? "" : remembered}
+        ${["catalog-verify", "catalog-abandon"].includes(operation) ? `SELECT set_config('synthetic.rpc.catalog',${rpc("catalog-reserve")}::text,true);` : ""}
+        SELECT set_config('synthetic.catalog.before',${beforeState}::text,true);
+        ALTER FUNCTION eb_private.fn_backup_upload_authorize(uuid,uuid,bigint) RENAME TO synthetic_catalog_worker_authorize;
+        CREATE FUNCTION eb_private.fn_backup_upload_authorize(target_job uuid,token uuid,fence_value bigint) RETURNS jsonb
+        LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $delay$
+        DECLARE result jsonb; n integer;
+        BEGIN result:=eb_private.synthetic_catalog_worker_authorize(target_job,token,fence_value);
+          n:=COALESCE(NULLIF(current_setting('synthetic.catalog.worker.calls',true),''),'0')::integer+1;
+          PERFORM set_config('synthetic.catalog.worker.calls',n::text,true);
+          IF n=2 THEN PERFORM pg_sleep(0.4); END IF;
+          RETURN result; END $delay$;
+        UPDATE public.jobs SET lease_expires_at=clock_timestamp()+interval '200 milliseconds';
+        SET LOCAL ROLE service_role; SELECT set_config('synthetic.catalog.reply',${rpc(operation)}::text,true); RESET ROLE;
+        SELECT jsonb_build_object('reply',current_setting('synthetic.catalog.reply')::jsonb,'unchanged',current_setting('synthetic.catalog.before')::jsonb=${beforeState});`),
+      ).toEqual({ reply: { state: "lease-lost" }, unchanged: true });
     });
   it("leaves current pointers and public job registration unchanged", async () => {
     expect(

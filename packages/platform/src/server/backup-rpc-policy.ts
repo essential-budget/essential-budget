@@ -15,7 +15,12 @@ export function backupRpcRequest(reference: string, input: unknown) {
       kind: "worker" as const,
       status: 200 as const,
       format: "json" as const,
-      maximum: parsed.data.operation === "read" ? 6 * 1024 * 1024 : 16384,
+      maximum:
+        parsed.data.operation === "read"
+          ? 6 * 1024 * 1024
+          : parsed.data.operation === "catalog-prepare"
+            ? 512 * 1024
+            : 16384,
     },
   };
 }

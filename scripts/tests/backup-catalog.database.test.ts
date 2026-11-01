@@ -15,7 +15,13 @@ import { DisposableDatabase } from "../../packages/feasibility/src/disposable-da
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { budget, fixture, id, json } from "./mutation-fixture.js";
-import { seed, job, token, refuse } from "./backup-snapshot-fixture.js";
+import {
+  seed,
+  job,
+  token,
+  refuse,
+  completeSnapshotData,
+} from "./backup-snapshot-fixture.js";
 import {
   hostedCatalogPageSchema,
   hostedCatalogManifestSchema,
@@ -43,19 +49,7 @@ const workSchema = z.strictObject({
 });
 const digest = (bytes: Uint8Array) =>
   createHash("sha256").update(bytes).digest("hex");
-const drain = `DO $drain$ DECLARE cursor_value jsonb:=jsonb_build_object('row',1,'byte',0); p jsonb; d jsonb; result jsonb;
-BEGIN LOOP
-  p:=eb_private.fn_backup_snapshot_read(${args},(cursor_value->>'row')::bigint,(cursor_value->>'byte')::bigint,4194304);
-  IF p->>'state'<>'snapshot-part' THEN RAISE EXCEPTION 'Synthetic source read failed'; END IF;
-  d:=jsonb_build_object('id',public.fn_uuid_v7(),'generationId',p->'generationId','entity',p->'entity','offset',p->'offset',
-    'rows',p->'rows','start',cursor_value,'next',p->'next','plaintextBytes',p->'byteCount','plaintextSha256',p->'sha256',
-    'ciphertextBytes',184+(p->>'byteCount')::bigint+16*(((p->>'byteCount')::bigint+65535)/65536),'ciphertextSha256',repeat('a',64));
-  result:=eb_private.fn_backup_upload_reserve(${args},d);
-  IF result->>'state'<>'upload-reserved' THEN RAISE EXCEPTION 'Synthetic source reserve failed'; END IF;
-  result:=eb_private.fn_backup_upload_verify(${args},(d->>'id')::uuid,(d->>'ciphertextBytes')::bigint,d->>'ciphertextSha256');
-  IF result->>'state'<>'upload-verified' THEN RAISE EXCEPTION 'Synthetic source verify failed'; END IF;
-  EXIT WHEN p->'next'='null'::jsonb;cursor_value:=p->'next';
-END LOOP;END $drain$;`;
+
 describe("private durable hosted catalog construction", () => {
   let database: DisposableDatabase;
   let crypto: Awaited<ReturnType<typeof createPortableCryptoFixture>>;
@@ -69,7 +63,7 @@ describe("private durable hosted catalog construction", () => {
   };
   const completeData = async () => {
     await capture();
-    await sql(drain);
+    await sql(completeSnapshotData);
   };
   const reserve = (
     part: z.infer<typeof workSchema>,
