@@ -54,6 +54,8 @@ describe("hosted data destination, identity and failure policies", () => {
       ["job.read", "fn_job_read"],
       ["job.mutate", "fn_job_cancel"],
       ["search.mutate", "fn_search_reindex"],
+      ["recovery-key.read", "fn_recovery_key_read"],
+      ["recovery-key.mutate", "fn_recovery_key_enroll"],
     ])
       expect(hostedDataDestination(reference, operation)).toBe(
         origin + "/rest/v1/rpc/" + rpc,

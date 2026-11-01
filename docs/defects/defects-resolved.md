@@ -1,5 +1,32 @@
 # Resolved defects
 
+## D618: enrollment test fixtures fail strict operation and tuple typing
+
+Found 2026-10-31 in the reviewed enrollment static graph. The existing SQL adapter
+fixture has a closed RPC map without the two new recovery operations, and a new
+revocation fixture infers possibly absent tuple entries. Strict type checking
+correctly rejects both; coverage was interrupted and is not passing evidence.
+Preserve `.local/recovery-enrollment-static-reviewed.log`. Extend the fixture map
+and retain literal tuple inference, then rerun the affected graph.
+
+Resolution, 2026-10-31: The fixture RPC map includes both recovery operations and
+the revocation pairs retain literal tuple inference. The complete corrected
+static graph passes strict types and all 591 unit cases; all 86 pure files meet
+four-metric 100%. No type assertion or suppression weakens the contract.
+
+## D617: recovery enrollment migration omitted from source classification
+
+Found 2026-10-31 by the first enrollment static graph. The new SQL migration was
+registered in the migration manifest and resource/access inventories, but omitted
+from the complete source inventory. The gate correctly rejects it before the
+remaining graph can establish verification. Preserve
+`.local/recovery-enrollment-static-first.log`. Classify the SQL effect boundary
+and rerun the full affected static graph without weakening inventory enforcement.
+
+Resolution, 2026-10-31: The SQL effect boundary is explicitly classified and
+verified against disposable PostgreSQL. The complete static graph passes with
+664 classified sources, no omissions and no enforcement changes.
+
 ## D616: enrollment input allowed terminal control characters
 
 Found 2026-10-31 during recovery compatibility review. The draft enrollment

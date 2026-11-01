@@ -573,6 +573,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.budget_recovery_keys",
+      "resourcePolicy": "budget-owner-recovery",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1421,6 +1428,40 @@
         "owner",
         "instance-administrator",
         "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_recovery_identity_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_recovery_key_json",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_recovery_key_read",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_recovery_key_enroll",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
       ]
     }
   ]

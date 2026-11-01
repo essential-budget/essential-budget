@@ -1,7 +1,7 @@
 # Portable recovery-key boundary
 
-Status: core format, production crypto and scoped browser Worker implemented.
-Owner enrollment, setup UI, archive generation and restore remain later consumers.
+Status: core format, production crypto, scoped browser Worker and hosted owner
+enrollment implemented. Setup UI, archive generation and restore remain later consumers.
 This boundary alone does not protect an existing budget or establish a complete
 backup. See [05.1 evidence](../plans/migration/evidence/05.1-recovery-keys.md).
 
@@ -58,11 +58,42 @@ remain in platform/core. Development explicitly discovers the nested crypto
 dependency before a Worker operation starts, avoiding a cold optimizer page reload.
 This uses the supported [Vite dependency optimization](https://vite.dev/config/dep-optimization-options) boundary.
 
-## Required enrollment integration
+## Hosted owner enrollment
 
-The next owner-only transactional RPC must retain existing usable material,
-validate authorization and idempotency inside the write transaction, and persist
-only encrypted/public material. The setup UI must clear transient passphrase
+Migration `0050` adds private budget-scoped recovery material, owner-only read and
+enrollment RPCs, and a strict platform capability. The table has RLS and no direct
+client or service-provisioning DML/read grants. The read authorizes the active
+session, instance membership and budget owner in one statement snapshot. Instance
+administration alone does not authorize recovery access.
+
+Enrollment accepts `expectedVersion: 0` only. The identity lock serializes current
+authorization with membership changes, duplicate requests and competing owners.
+A receipt replay still checks current authority. A reused request ID with different
+canonical input fails; a new request against existing material fails with a version
+conflict. There is no replacement flag. The server independently checks the bounded
+canonical age header, exact work factor, recipient shape and ciphertext digest.
+It cannot authenticate the private identity without the passphrase; that remains
+the production crypto preparation/verification responsibility. No entropy or
+ciphertext-authentication claim is derived from SQL syntax checks.
+
+The stored digest is generated from the decoded ciphertext. Material, receipt,
+each current owner's personal revision, identifier hint and delivery record commit
+or roll back together. Receipts contain only public metadata. Minimal personal
+`recovery-key` hints contain identifiers, versions, operation and request ID, never
+key material. Cursor reads and Broadcast use the same identifier contract. Current
+owners must read through the authorized RPC to obtain encrypted material.
+
+The scoped platform read and mutation validate schemas and correlate the exact
+budget/key/recipient/digest, with existing dispatch-aware uncertainty and cleanup.
+Local-mode calls return capability-unavailable before transport; desktop recovery
+is deferred. The private key row cascades with an otherwise empty budget; complete
+backup generations retain their existing separate deletion restrictions. Complete
+recovery sets must eventually carry immutable matching key material independently
+of this current configuration row. See [enrollment evidence](../plans/migration/evidence/05.1-recovery-enrollment.md).
+
+## Required setup integration
+
+The setup UI must clear transient passphrase
 fields on settlement and group changes and use the shared modal/localization
 boundaries. Each complete recovery set must include the corresponding binary
 `key.age` and format/key metadata. Key generation alone must never be reported as

@@ -1,4 +1,12 @@
 import {
+  recoveryKeyReadRequestSchema,
+  recoveryKeyReadResultSchema,
+  recoveryKeyEnrollmentSchema,
+  recoveryKeyEnrollmentReceiptSchema,
+  matchesRecoveryKeyRead,
+  matchesRecoveryKeyEnrollment,
+} from "@essential-budget/core/recovery-enrollment";
+import {
   changeReadRequestSchema,
   changeReadResultSchema,
 } from "@essential-budget/core/change-cursor";
@@ -52,6 +60,7 @@ import type { AdapterScope } from "./adapter-scope.js";
 import type {
   CapabilityOptions as OperationOptions,
   JobCapability,
+  RecoveryKeysCapability,
 } from "./capability-contracts.js";
 
 export interface DataTransport {
@@ -113,6 +122,12 @@ export function createDataAdapter(input: {
         if (signal.aborted) controller.abort();
       }
       if (controller.signal.aborted) throw platformError("cancelled");
+      if (
+        bound.mode !== "hosted" &&
+        (operation === "recovery-key.read" ||
+          operation === "recovery-key.mutate")
+      )
+        throw platformError("capability_unavailable");
       admission = scope.acquireData(bound);
       const deadline = dataRequestTimeout(bound.mode, operation, timeoutMs);
       if (deadline !== undefined)
@@ -167,6 +182,22 @@ export function createDataAdapter(input: {
         !matchesChangeRead(request, result.data)
       )
         throw platformError("retry_later");
+      if (
+        operation === "recovery-key.read" &&
+        !matchesRecoveryKeyRead(
+          recoveryKeyReadRequestSchema.parse(request),
+          recoveryKeyReadResultSchema.parse(result.data),
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "recovery-key.mutate" &&
+        !matchesRecoveryKeyEnrollment(
+          recoveryKeyEnrollmentSchema.parse(request),
+          recoveryKeyEnrollmentReceiptSchema.parse(result.data),
+        )
+      )
+        throw platformError("transport_outcome_unknown");
       if (requestId !== undefined) {
         if (!matchesDataReceipt(result.data, requestId))
           throw platformError("transport_outcome_unknown");
@@ -238,7 +269,27 @@ export function createDataAdapter(input: {
       jobCancellationResultSchema,
     ),
   };
+  const recoveryKeys: RecoveryKeysCapability = {
+    read(context, request, options = {}) {
+      const parsed = recoveryKeyReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "recovery-key.read",
+        parsed.data,
+        recoveryKeyReadResultSchema,
+        options,
+      );
+    },
+    enroll: mutation(
+      "recovery-key.mutate",
+      recoveryKeyEnrollmentSchema,
+      recoveryKeyEnrollmentReceiptSchema,
+    ),
+  };
   return {
+    recoveryKeys,
     jobs,
     requestReindex: mutation(
       "search.mutate",

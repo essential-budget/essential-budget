@@ -2634,5 +2634,25 @@
   "apps/web/src/recovery.worker.ts": {
     "kind": "wiring",
     "reason": "Vite Worker asset entry delegates all crypto and message lifecycle to the public platform boundary."
+  },
+  "packages/core/src/recovery-enrollment.ts": {
+    "kind": "pure",
+    "reason": "Strict owner-key read/enrollment and metadata-only receipt protocol with correlation; unit-only per-file coverage."
+  },
+  "packages/core/tests/recovery-enrollment.unit.test.ts": {
+    "kind": "test",
+    "reason": "Owner-key creation-only protocol, absence/read correlation and public receipt boundaries."
+  },
+  "scripts/tests/recovery-enrollment.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable PostgreSQL enrollment authority, hostile inputs, atomicity, replay and concurrency"
+  },
+  "packages/platform/tests/recovery-enrollment.integration.test.ts": {
+    "kind": "test",
+    "reason": "Scoped recovery capability validation, correlation, dispatch uncertainty and hosted transport boundaries"
+  },
+  "supabase/migrations/0050_hosted_recovery_keys.sql": {
+    "kind": "effect",
+    "reason": "Hosted SQL storage, validation, transactional owner authority, receipts and identifier delivery; verified against real PostgreSQL"
   }
 }

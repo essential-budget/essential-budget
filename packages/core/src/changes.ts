@@ -17,6 +17,7 @@ export const changeEntityKindSchema = z.enum([
   "transaction",
   "history",
   "job",
+  "recovery-key",
 ]);
 export const changeHintSchema = z.strictObject({
   entityKind: changeEntityKindSchema,

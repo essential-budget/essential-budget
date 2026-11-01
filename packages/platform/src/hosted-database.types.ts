@@ -15,6 +15,16 @@ export type Database = {
         lock_revision: string;
         currency_locked: boolean;
       };
+      budget_recovery_keys: {
+        budget_id: string;
+        key_id: string;
+        format: string;
+        recipient: string;
+        encrypted_identity: string;
+        identity_sha256: string;
+        version: string;
+        created_at: string;
+      };
       hosted_dispatch: {
         singleton: boolean;
         project_reference: string;
@@ -426,6 +436,18 @@ export type Database = {
           request_id: string | null;
         };
         Returns: string | null;
+      };
+      fn_recovery_identity_valid: {
+        Args: {
+          value: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_recovery_key_json: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_require_mutation_actor: {
         Args: Record<string, never>;
@@ -1703,6 +1725,18 @@ export type Database = {
           target_user_id: string | null;
         };
         Returns: string | null;
+      };
+      fn_recovery_key_enroll: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_recovery_key_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_resolution_mutate: {
         Args: {

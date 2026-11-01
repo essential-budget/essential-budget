@@ -51,6 +51,10 @@
     "./recovery-keys": {
       "types": "./dist/recovery-keys.d.ts",
       "default": "./dist/recovery-keys.js"
+    },
+    "./recovery-enrollment": {
+      "types": "./dist/recovery-enrollment.d.ts",
+      "default": "./dist/recovery-enrollment.js"
     }
   },
   "scripts": {

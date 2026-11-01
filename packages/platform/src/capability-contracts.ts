@@ -1,4 +1,10 @@
 import type {
+  RecoveryKeyReadRequest,
+  RecoveryKeyReadResult,
+  RecoveryKeyEnrollment,
+  RecoveryKeyEnrollmentReceipt,
+} from "@essential-budget/core/recovery-enrollment";
+import type {
   ConnectionContext,
   LocalStartupProgress,
   PlatformInformation,
@@ -216,4 +222,18 @@ export interface LocalStartupProgressCapability {
     context: ConnectionContext,
     options?: CapabilityOptions,
   ): Promise<LocalStartupProgress>;
+}
+
+/** Hosted budget owners enroll encrypted identities; secret phrases never cross this boundary. */
+export interface RecoveryKeysCapability {
+  read(
+    context: SessionContext,
+    request: RecoveryKeyReadRequest,
+    options?: CapabilityOptions,
+  ): Promise<RecoveryKeyReadResult>;
+  enroll(
+    context: SessionContext,
+    request: RecoveryKeyEnrollment,
+    options?: CapabilityOptions,
+  ): Promise<RecoveryKeyEnrollmentReceipt>;
 }

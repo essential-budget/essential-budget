@@ -50,6 +50,8 @@ it("runs every shared data method against actual committed SQL and independent f
           "job.read": "fn_job_read",
           "job.mutate": "fn_job_cancel",
           "search.mutate": "fn_search_reindex",
+          "recovery-key.read": "fn_recovery_key_read",
+          "recovery-key.mutate": "fn_recovery_key_enroll",
         };
         call.dispatched();
         const output = await database.sql(`\\set QUIET on

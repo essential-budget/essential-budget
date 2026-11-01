@@ -193,6 +193,13 @@
       "scopeRule": "trusted-hosted-owner-only",
       "test": "scripts/tests/hosted-dispatch.database.test.ts",
       "tables": ["hosted_dispatch"]
+    },
+    {
+      "family": "budget-recovery-keys",
+      "schema": "eb_private",
+      "scopeRule": "budget-owner-recovery",
+      "test": "scripts/tests/recovery-enrollment.database.test.ts",
+      "tables": ["budget_recovery_keys"]
     }
   ],
   "functions": [
@@ -869,6 +876,26 @@
     {
       "name": "public.fn_changes_read",
       "test": "scripts/tests/change-retention.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_recovery_identity_valid",
+      "test": "scripts/tests/recovery-enrollment.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_recovery_key_json",
+      "test": "scripts/tests/recovery-enrollment.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_recovery_key_read",
+      "test": "scripts/tests/recovery-enrollment.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_recovery_key_enroll",
+      "test": "scripts/tests/recovery-enrollment.database.test.ts",
       "hostedExecute": ["authenticated"]
     }
   ]
