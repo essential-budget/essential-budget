@@ -1,4 +1,9 @@
 import {
+  backupExportRequestSchema,
+  backupExportResultSchema,
+  requireBackupExportResult,
+} from "@essential-budget/core/backup-export-metadata";
+import {
   backupDownloadLeaseRequestSchema,
   backupDownloadLeaseResultSchema,
   requireBackupDownloadLease,
@@ -76,6 +81,7 @@ import type {
   CapabilityOptions as OperationOptions,
   BackupManagementCapability,
   BackupDownloadLeaseCapability,
+  BackupExportMetadataCapability,
   JobCapability,
   RecoveryKeysCapability,
 } from "./capability-contracts.js";
@@ -225,6 +231,13 @@ export function createDataAdapter(input: {
           !matchesBackupJobPage(request, result.data))
       )
         throw platformError("retry_later");
+      if (operation === "backup.export.read") {
+        try {
+          requireBackupExportResult(request, result.data);
+        } catch {
+          throw platformError("retry_later");
+        }
+      }
       if (operation === "backup.download.mutate") {
         try {
           requireBackupDownloadLease(request, result.data);
@@ -301,6 +314,20 @@ export function createDataAdapter(input: {
       jobCancelRequestSchema,
       jobCancellationResultSchema,
     ),
+  };
+  const backupExports: BackupExportMetadataCapability = {
+    read(context, request, options = {}) {
+      const parsed = backupExportRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.export.read",
+        parsed.data,
+        backupExportResultSchema,
+        options,
+      );
+    },
   };
   const backupDownloads: BackupDownloadLeaseCapability = {
     lease(context, request, options = {}) {
@@ -381,6 +408,7 @@ export function createDataAdapter(input: {
   };
   return {
     backupDownloads,
+    backupExports,
     backups,
     recoveryKeys,
     jobs,

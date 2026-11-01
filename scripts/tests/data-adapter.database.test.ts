@@ -55,6 +55,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "backup.list": "fn_backup_list",
           "backup.jobs": "fn_backup_jobs",
           "backup.download.mutate": "fn_backup_download",
+          "backup.export.read": "fn_backup_download_metadata",
           "recovery-key.read": "fn_recovery_key_read",
           "recovery-key.mutate": "fn_recovery_key_enroll",
         };

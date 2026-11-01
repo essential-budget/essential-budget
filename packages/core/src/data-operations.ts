@@ -20,6 +20,7 @@ export const dataOperationSchema = z.enum([
   "backup.list",
   "backup.jobs",
   "backup.download.mutate",
+  "backup.export.read",
   "recovery-key.read",
   "recovery-key.mutate",
 ]);

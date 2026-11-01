@@ -1,4 +1,8 @@
 import type {
+  BackupExportRequest,
+  BackupExportResult,
+} from "@essential-budget/core/backup-export-metadata";
+import type {
   BackupDownloadLeaseRequest,
   BackupDownloadLeaseResult,
 } from "@essential-budget/core/backup-download-lease";
@@ -269,4 +273,13 @@ export interface RecoveryKeysCapability {
     request: RecoveryKeyEnrollment,
     options?: CapabilityOptions,
   ): Promise<RecoveryKeyEnrollmentReceipt>;
+}
+
+/** Read immutable captured metadata while the current user holds the generation. */
+export interface BackupExportMetadataCapability {
+  read(
+    context: SessionContext,
+    request: BackupExportRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupExportResult>;
 }

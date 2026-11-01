@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 801 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 805 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained export metadata in 05.5
+
+One authenticated RPC and two private helpers expose held immutable context and
+bounded reverse pages. The exact function inventories and generated hosted types
+include all three; local types remain unchanged. A partial generation/image index
+supports keyset traversal. The new pure metadata contract retains per-file 100%
+across four metrics with all 115 pure files in 719 units. All 450 integrations and
+21 components pass. All 116 relevant SQL cases across nine suites and eighteen browser/database smoke
+cases pass. Final artifact review passes; actual managed composition remains pending.
+See [metadata evidence](../plans/migration/evidence/05.5-export-metadata.md).
 
 ## Automatic browser download lifecycle in 05.5
 

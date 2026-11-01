@@ -1215,6 +1215,21 @@
       "name": "public.fn_backup_object_read_allowed",
       "test": "scripts/tests/backup-downloads.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_backup_export_context",
+      "test": "scripts/tests/backup-export-metadata.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_export_page",
+      "test": "scripts/tests/backup-export-metadata.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_download_metadata",
+      "test": "scripts/tests/backup-export-metadata.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -255,8 +255,7 @@ exposes strict scoped lease controls and bounded user-token Edge reads. The endp
 checks current ownership and a personal hold before and after verified private IO;
 direct Storage remains closed. All 712 units, 427 integrations, 21 components and
 84 relevant SQL cases pass; 114 pure files retain four-metric 100%. All eighteen browser/database smoke cases pass. Actual managed reads, denial after release/expiry/revocation, runtime budgets and
-independent disposable absence also pass. Final artifact and document review pass. Automatic renewal,
-complete archive/restore and headroom preflight remain unfinished; no whole acceptance
+independent disposable absence also pass. Final artifact and document review pass. Complete archive/restore and headroom preflight remain unfinished; no whole acceptance
 row advances. Continue website/PWA work without desktop or GCP.
 
 Download encrypted parts and encrypt referenced images into a streamed zip with opaque entry names and `key.age`. The zip is a container: its sensitive entries are age streams, not necessarily the outer zip itself. Use native save dialogs on desktop and measured browser save-picker/OPFS paths; never allocate the full archive in memory.
@@ -282,3 +281,10 @@ renewal after begin replay, periodic renewal, conservative suspension-aware dead
 and bounded cleanup with explicit confirmation. All 713 units, 446 integrations and
 21 components pass; 114 pure files retain per-file four-metric 100%. All eighteen browser/database smoke cases and final artifact review pass. No whole acceptance row advances.
 Continue immutable export metadata and archive/restore implementation.
+
+The [retained export metadata increment](evidence/05.5-export-metadata.md) adds
+current-owner held context and bounded reverse descriptor pages after plaintext
+snapshot cleanup. All 719 units, 450 integrations and 21 components pass; 115 pure
+files retain per-file four-metric 100%. All 116 relevant SQL cases across nine suites pass.
+All eighteen browser/database smoke cases pass. Final artifact review passes; actual managed composition remains pending. No acceptance row
+advances; continue captured-image access, streamed archives and atomic restore.

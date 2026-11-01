@@ -1,3 +1,4 @@
+import { budgetPortableKinds } from "@essential-budget/core/portable-manifest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   backupCreateRequestSchema,
@@ -429,5 +430,112 @@ describe("scoped backup download lease adapter", () => {
         downloadId: other,
       }),
     ).rejects.toMatchObject({ code: "cancelled" });
+  });
+});
+
+const exportRequest = {
+  operation: "context" as const,
+  downloadId: other,
+  generationId: id,
+};
+const exportContext = {
+  state: "export-context",
+  downloadId: other,
+  manifest: {
+    format: "essential-budget-hosted-v1",
+    contentVersion: 1,
+    scope: "budget",
+    generationId: id,
+    sourceId: id,
+    sourceRevision: 0,
+    capturedAt: now,
+    currencyLocked: true,
+    key: {
+      keyId: id,
+      recipient: downloadReady.material.recipient,
+      identitySha256: downloadReady.material.identitySha256,
+    },
+    firstPage: downloadReady.root,
+    pageCount: 1,
+    dataPartCount: 2,
+    imageCount: 0,
+    rowCount: 2,
+    byteCount: 100,
+    contents: {
+      ...Object.fromEntries(budgetPortableKinds.map((kind) => [kind, 0])),
+      budget: 1,
+      "budget-guard": 1,
+    },
+  },
+};
+describe("scoped immutable export metadata", () => {
+  it("returns captured context and terminal results through the shared read boundary", async () => {
+    const h = setup();
+    for (const reply of [
+      exportContext,
+      downloadEnded,
+      { state: "download-unavailable" },
+    ]) {
+      h.transport.execute.mockResolvedValue(reply);
+      expect(
+        await h.adapter.backupExports.read(h.session, exportRequest),
+      ).toEqual(reply);
+    }
+    expect(
+      h.transport.execute.mock.calls.every(
+        ([call]) =>
+          call.operation === "backup.export.read" && call.signal.aborted,
+      ),
+    ).toBe(true);
+  });
+  it("refuses malformed input and native export metadata before dispatch", async () => {
+    const h = setup();
+    await expect(
+      h.adapter.backupExports.read(h.session, {
+        ...exportRequest,
+        generationId: "bad",
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(h.transport.execute).not.toHaveBeenCalled();
+    const native = setup(undefined, "local");
+    await expect(
+      native.adapter.backupExports.read(native.session, exportRequest),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(native.transport.execute).not.toHaveBeenCalled();
+  });
+  it("rejects valid-looking results with wrong download or generation correlation", async () => {
+    const h = setup();
+    for (const reply of [
+      {},
+      { ...exportContext, downloadId: id },
+      {
+        ...exportContext,
+        manifest: { ...exportContext.manifest, generationId: other },
+      },
+      { ...downloadEnded, downloadId: id },
+    ]) {
+      h.transport.execute.mockResolvedValue(reply);
+      await expect(
+        h.adapter.backupExports.read(h.session, exportRequest),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+  });
+  it("rejects late metadata after scope invalidation", async () => {
+    const h = setup();
+    let resolve!: (value: unknown) => void;
+    h.transport.execute.mockImplementation(async (call) => {
+      call.dispatched();
+      return new Promise((done) => {
+        resolve = done;
+      });
+    });
+    const result = h.adapter.backupExports.read(h.session, exportRequest);
+    const rejected = expect(result).rejects.toMatchObject({
+      code: "cancelled",
+    });
+    h.scope.clear();
+    resolve(exportContext);
+    await rejected;
+    expect(h.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(true);
   });
 });

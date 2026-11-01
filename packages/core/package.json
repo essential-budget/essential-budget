@@ -131,6 +131,10 @@
     "./backup-job": {
       "types": "./dist/backup-job.d.ts",
       "default": "./dist/backup-job.js"
+    },
+    "./backup-export-metadata": {
+      "types": "./dist/backup-export-metadata.d.ts",
+      "default": "./dist/backup-export-metadata.js"
     }
   },
   "scripts": {

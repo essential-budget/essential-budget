@@ -10224,3 +10224,27 @@ tasks, two cached, in 10.17 seconds; all 713 unit cases and the complete 114-fil
 per-file four-metric pure coverage gate pass. The nineteen lifecycle cases now also
 exercise late begin/renewal responses, request-start deadlines, definite denial and
 incorrect release correlation. No failure requirement was weakened.
+
+## D722 — Export fragment fixture uses nonexistent import columns
+
+Review of the unexecuted metadata SQL draft finds its oversized import fixture
+uses `kind` and `preview` columns. The retained schema instead requires
+`source_account_key`, `source_kind`, `currency` and `options`. Reuse the established
+5 MiB import fixture shape before running the SQL suite. No test failure or
+production schema defect is claimed from this draft finding.
+
+## D723 — Metadata revocation fixture loses tuple element types
+
+The first metadata root graph fails TypeScript checking because its revocation
+case matrix infers a possibly absent error-message element. The package graph
+passes all 450 integration and 21 component cases, but root verification is
+incomplete after 6.869 seconds. Preserve `.local/backup-export-metadata-root.log`.
+Keep the case matrix as literal tuples, then rerun the complete root graph before
+SQL and browser verification.
+
+Resolution for D722 and D723: the complete corrected root graph passes seven
+uncached tasks in 12.007 seconds with 719 units and all 115 pure files at per-file
+four-metric 100%. All 116 relevant SQL cases across nine suites pass in 186.80
+seconds, including all twelve new metadata cases. The retained import fixture
+produces the expected 4 MiB zero-row fragment and exact completed row/byte totals.
+The original review finding and failed root log remain preserved.

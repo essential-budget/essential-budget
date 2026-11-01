@@ -305,6 +305,21 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_export_context: {
+        Args: {
+          generation: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_export_page: {
+        Args: {
+          generation: string | null;
+          budget: string | null;
+          cursor_value: DatabaseJson | null;
+          row_limit: number | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_backup_generation_json: {
         Args: {
           target_generation: string | null;
@@ -1921,6 +1936,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_backup_download_expire: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_download_metadata: {
         Args: {
           request: DatabaseJson | null;
         };

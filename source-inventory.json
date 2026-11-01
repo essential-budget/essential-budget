@@ -3202,5 +3202,21 @@
   "packages/platform/tests/backup-download-session.integration.test.ts": {
     "kind": "test",
     "reason": "Lease replay, uncertain outcomes, delayed timers, cancellation, stale scope and bounded cleanup"
+  },
+  "packages/core/src/backup-export-metadata.ts": {
+    "kind": "pure",
+    "reason": "Strict retained export metadata, reverse keyset correlation and captured-generation identity validation"
+  },
+  "packages/core/tests/backup-export-metadata.unit.test.ts": {
+    "kind": "test",
+    "reason": "Immutable context, reverse pagination, ordering, correlation and malformed boundary cases"
+  },
+  "supabase/migrations/0069_backup_export_metadata.sql": {
+    "kind": "effect",
+    "reason": "Current personal hold authorizes retained immutable export metadata and bounded reverse keyset pages"
+  },
+  "scripts/tests/backup-export-metadata.database.test.ts": {
+    "kind": "test",
+    "reason": "Retained metadata after purge, bounded cursor traversal, access revocation and final deadline checks"
   }
 }

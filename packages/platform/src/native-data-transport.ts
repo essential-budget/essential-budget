@@ -27,6 +27,7 @@ export function createNativeDataTransport(effects: {
           "backup.list",
           "backup.jobs",
           "backup.download.mutate",
+          "backup.export.read",
         ].includes(call.operation)
       )
         throw platformError("capability_unavailable");

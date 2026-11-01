@@ -106,6 +106,7 @@ export type {
   NotificationsCapability,
   BackupManagementCapability,
   BackupDownloadLeaseCapability,
+  BackupExportMetadataCapability,
   BackupsCapability,
 } from "./capability-contracts.js";
 export {
@@ -277,3 +278,12 @@ export {
   createBackupDownloadSession,
   type HeldBackupDownload,
 } from "./backup-download-session.js";
+
+export {
+  backupExportRequestSchema,
+  backupExportResultSchema,
+  requireBackupExportContext,
+  type BackupExportRequest,
+  type BackupExportResult,
+  type BackupExportCursor,
+} from "@essential-budget/core/backup-export-metadata";
