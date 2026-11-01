@@ -105,6 +105,7 @@ export type {
   DialogsCapability,
   NotificationsCapability,
   BackupManagementCapability,
+  BackupDownloadLeaseCapability,
   BackupsCapability,
 } from "./capability-contracts.js";
 export {
@@ -262,3 +263,12 @@ export {
   type RecoverySetup,
   type RecoverySetupState,
 } from "./recovery-setup.js";
+
+export {
+  backupDownloadLeaseRequestSchema,
+  backupDownloadLeaseResultSchema,
+  type BackupDownloadLeaseRequest,
+  type BackupDownloadLeaseResult,
+} from "@essential-budget/core/backup-download-lease";
+
+export { createHostedBackupDownload } from "./hosted-backup-download.js";

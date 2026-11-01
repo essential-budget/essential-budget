@@ -38,6 +38,7 @@ describe("privileged service exchange boundaries", () => {
       { kind: "worker", status: 202, format: "empty", maximum: 0 },
       { kind: "storage-read", maximum: 4195512 },
       { kind: "storage-write" },
+      { kind: "user-authorization" },
       { kind: "image-read", mimeType: "image/png" },
     ])
       expect(serviceResponsePolicySchema.parse(policy)).toEqual(policy);
@@ -170,5 +171,26 @@ describe("privileged service exchange boundaries", () => {
           ),
         ).toThrow("transport_outcome_unknown");
     }
+  });
+  it("bounds user authorization replies while retaining statuses for the shared error mapper", () => {
+    for (const status of [200, 400, 401, 403, 429, 500, 502, 503, 504])
+      expect(
+        serviceResponsePlan(
+          { kind: "user-authorization" },
+          status,
+          "application/json",
+        ),
+      ).toEqual({ maximum: 16384, format: "json" });
+    for (const status of [201, 204, 301, 404])
+      expect(() =>
+        serviceResponsePlan(
+          { kind: "user-authorization" },
+          status,
+          "application/json",
+        ),
+      ).toThrow("transport_outcome_unknown");
+    expect(() =>
+      serviceResponsePlan({ kind: "user-authorization" }, 200, "text/html"),
+    ).toThrow();
   });
 });

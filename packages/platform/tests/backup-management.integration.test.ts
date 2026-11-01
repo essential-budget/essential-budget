@@ -271,3 +271,163 @@ describe("scoped hosted backup management", () => {
     });
   });
 });
+
+const downloadBegin = {
+  operation: "begin" as const,
+  requestId: id,
+  budgetId: id,
+  generationId: id,
+};
+const downloadReady = {
+  state: "download-ready",
+  requestId: id,
+  downloadId: other,
+  budgetId: id,
+  generationId: id,
+  capturedAt: now,
+  expiresAt: "2026-11-01T00:02:00.000Z",
+  rowCount: 2,
+  byteCount: 100,
+  imageCount: 0,
+  material: {
+    format: "essential-budget-recovery-key-v1",
+    keyId: id,
+    recipient: "age1" + "q".repeat(58),
+    encryptedIdentity: btoa(
+      `age-encryption.org/v1\n-> scrypt ${"A".repeat(22)} 18\n${"A".repeat(43)}\n--- ${"A".repeat(43)}\n` +
+        "x".repeat(107),
+    ),
+    identitySha256: "a".repeat(64),
+  },
+  root: { id: other, ciphertextBytes: 512, ciphertextSha256: "b".repeat(64) },
+};
+const downloadEnded = {
+  state: "download-ended",
+  downloadId: other,
+  requestId: id,
+};
+describe("scoped backup download lease adapter", () => {
+  it("keeps exact begin replay and correlated inspection, renewal and release", async () => {
+    const h = setup();
+    h.transport.execute.mockResolvedValue(downloadReady);
+    expect(
+      await h.adapter.backupDownloads.lease(h.session, downloadBegin),
+    ).toEqual(downloadReady);
+    expect(
+      await h.adapter.backupDownloads.lease(h.session, downloadBegin),
+    ).toEqual(downloadReady);
+    for (const operation of ["inspect", "renew"] as const)
+      expect(
+        await h.adapter.backupDownloads.lease(h.session, {
+          operation,
+          downloadId: other,
+        }),
+      ).toEqual(downloadReady);
+    h.transport.execute.mockResolvedValue(downloadEnded);
+    expect(
+      await h.adapter.backupDownloads.lease(h.session, {
+        operation: "release",
+        downloadId: other,
+      }),
+    ).toEqual(downloadEnded);
+    h.transport.execute.mockResolvedValue({ state: "download-unavailable" });
+    expect(
+      await h.adapter.backupDownloads.lease(h.session, downloadBegin),
+    ).toEqual({ state: "download-unavailable" });
+    expect(
+      h.transport.execute.mock.calls.every(
+        ([call]) =>
+          call.operation === "backup.download.mutate" && call.signal.aborted,
+      ),
+    ).toBe(true);
+  });
+  it("rejects invalid input and deferred local operations before dispatch", async () => {
+    const h = setup();
+    await expect(
+      h.adapter.backupDownloads.lease(h.session, {
+        ...downloadBegin,
+        requestId: "bad",
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(h.transport.execute).not.toHaveBeenCalled();
+    const local = setup(undefined, "local");
+    await expect(
+      local.adapter.backupDownloads.lease(local.session, downloadBegin),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(local.transport.execute).not.toHaveBeenCalled();
+  });
+  it("retains uncertainty when a response belongs to another download, generation or request", async () => {
+    const h = setup();
+    for (const reply of [
+      { ...downloadReady, requestId: other },
+      { ...downloadReady, generationId: other },
+      { ...downloadReady, budgetId: other },
+      {},
+    ]) {
+      h.transport.execute.mockResolvedValue(reply);
+      await expect(
+        h.adapter.backupDownloads.lease(h.session, downloadBegin),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    h.transport.execute.mockResolvedValue({ ...downloadReady, downloadId: id });
+    await expect(
+      h.adapter.backupDownloads.lease(h.session, {
+        operation: "renew",
+        downloadId: other,
+      }),
+    ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
+    h.transport.execute.mockResolvedValue(downloadReady);
+    await expect(
+      h.adapter.backupDownloads.lease(h.session, {
+        operation: "release",
+        downloadId: other,
+      }),
+    ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
+  });
+  it("preserves a dispatched begin identity across timeout and exact retry", async () => {
+    vi.useFakeTimers();
+    const h = setup(async (call) => {
+      call.dispatched();
+      return new Promise(() => {});
+    });
+    const pending = h.adapter.backupDownloads.lease(h.session, downloadBegin),
+      check = expect(pending).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    await vi.advanceTimersByTimeAsync(100);
+    await check;
+    h.transport.execute.mockResolvedValue(downloadReady);
+    expect(
+      await h.adapter.backupDownloads.lease(h.session, downloadBegin),
+    ).toEqual(downloadReady);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+  it("invalidates in-flight holds on sign-out without declaring server-side release", async () => {
+    let finish: (v: unknown) => void = () => {};
+    const h = setup(async (call) => {
+      call.dispatched();
+      return new Promise((resolve) => {
+        finish = resolve;
+      });
+    });
+    const pending = h.adapter.backupDownloads.lease(h.session, downloadBegin),
+      check = expect(pending).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    h.scope.clear();
+    await check;
+    finish(downloadReady);
+    await Promise.resolve();
+    await expect(
+      h.adapter.backupDownloads.lease(h.session, {
+        operation: "release",
+        downloadId: other,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+  });
+});

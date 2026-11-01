@@ -129,11 +129,128 @@ describe("current-owner download leases and bounded abandoned hold expiry", () =
   });
   afterEach(async () => {
     await sql(
-      `DELETE FROM public.object_pins WHERE kind='download';DELETE FROM eb_private.backup_downloads;DELETE FROM public.backup_current;DELETE FROM public.backup_generations;DELETE FROM public.job_attempts;DELETE FROM public.jobs;DELETE FROM eb_private.budget_recovery_keys;DELETE FROM public.file_objects;DELETE FROM public.accounts;UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(1)}';`,
+      `DELETE FROM storage.objects WHERE bucket_id='eb-backups';DELETE FROM public.object_pins WHERE kind='download';DELETE FROM eb_private.backup_downloads;DELETE FROM public.backup_current;DELETE FROM public.backup_generations;DELETE FROM public.job_attempts;DELETE FROM public.jobs;DELETE FROM eb_private.budget_recovery_keys;DELETE FROM public.file_objects;DELETE FROM public.accounts;UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(1)}';`,
     );
   });
   afterAll(async () => {
     if (database) await database.dispose();
+  });
+  const store = async () => {
+    await sql(
+      `INSERT INTO storage.objects(bucket_id,name) SELECT 'eb-backups',generation_id::text||'/'||id::text||'.age' FROM eb_private.backup_upload_parts WHERE state='verified' UNION ALL SELECT 'eb-backups',generation_id::text||'/'||id::text||'.age' FROM eb_private.backup_catalog_objects WHERE state='verified';INSERT INTO storage.objects(bucket_id,name) VALUES('eb-backups','${id(99)}/${id(98)}.age');`,
+    );
+    return (
+      Number(
+        await sql(
+          "SELECT count(*) FROM storage.objects WHERE bucket_id='eb-backups';",
+        ),
+      ) - 1
+    );
+  };
+  const visible = (
+    actor = 1,
+    operation = "object.get_authenticated",
+    before = "",
+  ) =>
+    value(
+      `BEGIN;${before}${claims(actor)}SELECT set_config('synthetic.storage_operation','${operation}',true);SELECT count(*)::integer FROM storage.objects WHERE bucket_id='eb-backups';ROLLBACK;`,
+    );
+  const allowed = async (actor = 1, before = "") => {
+    const keys = await value(
+      "SELECT jsonb_agg(name) FROM storage.objects WHERE bucket_id='eb-backups';",
+    );
+    return value(
+      `BEGIN;${before}${claims(actor)}SELECT count(*)::integer FROM jsonb_array_elements_text(${json(keys)}) object_name WHERE public.fn_backup_object_read_allowed(object_name);ROLLBACK;`,
+    );
+  };
+  it("authorizes only held verified objects for the Edge boundary while keeping direct Storage closed", async () => {
+    const generationId = await ready(),
+      count = await store();
+    expect(await allowed()).toBe(0);
+    await open(generationId);
+    expect(await allowed()).toBe(count);
+    expect(await visible()).toBe(0);
+    for (const actor of [2, 3, 4, 5, 6]) expect(await allowed(actor)).toBe(0);
+    await open(generationId, id(91), 4);
+    expect(await allowed(4)).toBe(count);
+    await sql(
+      "CREATE POLICY synthetic_download_broad ON storage.objects TO authenticated USING(true) WITH CHECK(true);",
+    );
+    try {
+      expect(await allowed()).toBe(count);
+      expect(await visible()).toBe(0);
+      expect(await visible(2)).toBe(0);
+    } finally {
+      await sql("DROP POLICY synthetic_download_broad ON storage.objects;");
+    }
+  });
+  it("does not grant direct object reads, listing, signing, metadata routes or writes to an active downloader", async () => {
+    const generationId = await ready(),
+      count = await store();
+    await open(generationId);
+    for (const operation of [
+      "",
+      "object.get_authenticated",
+      "object.get_authenticated_info",
+      "storage.object.get_authenticated",
+      "object.list",
+      "object.list_v2",
+      "object.sign",
+      "object.head_authenticated_info",
+      "object.info_authenticated",
+      "object.get_public",
+      "object.get_signed",
+      "storage.object.sign",
+      "object",
+      "object.upload",
+      "object.delete",
+      "object.copy",
+    ])
+      expect(await visible(1, operation)).toBe(0);
+    await sql(
+      `BEGIN;${claims()}SELECT set_config('synthetic.storage_operation','object.get_authenticated',true);${denied("INSERT INTO storage.objects(bucket_id,name) VALUES('eb-backups','forbidden')")}UPDATE storage.objects SET name='changed' WHERE bucket_id='eb-backups';DELETE FROM storage.objects WHERE bucket_id='eb-backups';RESET ROLE;DO $a$ BEGIN IF (SELECT count(*) FROM storage.objects WHERE bucket_id='eb-backups')<>${count + 1} THEN RAISE EXCEPTION 'Ciphertext modified';END IF;END $a$;ROLLBACK;`,
+    );
+  });
+  it("revokes ciphertext reads after ownership, membership, session or hold expiry changes", async () => {
+    const generationId = await ready();
+    await store();
+    const hold = await open(generationId);
+    for (const change of [
+      `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}';`,
+      `DELETE FROM public.instance_members WHERE user_id='${id(1)}';`,
+      `DELETE FROM auth.sessions WHERE id='${id(101)}';`,
+      `UPDATE auth.users SET banned_until=clock_timestamp()+interval '1 hour' WHERE id='${id(1)}';`,
+      `UPDATE eb_private.backup_downloads SET created_at=clock_timestamp()-interval '10 minutes',expires_at=clock_timestamp()-interval '1 minute';UPDATE public.object_pins SET created_at=clock_timestamp()-interval '10 minutes',expires_at=(SELECT expires_at FROM eb_private.backup_downloads WHERE id=download_id) WHERE kind='download';`,
+      "DELETE FROM public.object_pins WHERE kind='download';",
+    ])
+      expect(await allowed(1, change)).toBe(0);
+    await download({ operation: "release", downloadId: hold.downloadId });
+    expect(await allowed()).toBe(0);
+    expect(await visible()).toBe(0);
+  });
+  it("rejects malformed object identities and direct anonymous or service helper execution", async () => {
+    const generationId = await ready();
+    await store();
+    const hold = await open(generationId);
+    for (const name of [
+      null,
+      "",
+      `${generationId}/${hold.root.id}.age/extra`,
+      `../${hold.root.id}.age`,
+      "AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.age",
+      `${generationId}/${id(99)}.age`,
+      `${id(99)}/${hold.root.id}.age`,
+    ]) {
+      expect(
+        await value(
+          `BEGIN;${claims()}SELECT to_jsonb(public.fn_backup_object_read_allowed(${name === null ? "NULL" : "'" + name + "'"}));ROLLBACK;`,
+        ),
+      ).toBe(false);
+    }
+    for (const role of ["anon", "service_role"])
+      await sql(
+        `SET ROLE ${role};${denied("SELECT public.fn_backup_object_read_allowed('invalid')")}`,
+      );
   });
   it("returns captured recovery material and an immutable root, replays without extending, and blocks generation deletion", async () => {
     const generationId = await ready();

@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry, guarded whole-generation retirement and bounded failed/cancelled generation cleanup, plus durable job execution, the actual hosted scheduler and automatic bounded housekeeping, followed by public owner creation and discovery.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry, guarded whole-generation retirement and bounded failed/cancelled generation cleanup, plus durable job execution, the actual hosted scheduler and automatic bounded housekeeping, followed by public owner creation and discovery and authenticated bounded download access.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -249,6 +249,15 @@ Use owner-only resumable jobs, adaptive bounded parts initially targeting about 
 Reference immutable live image objects without duplicating them in the hosted backup. Pin objects needed by backups and active downloads; deletion and replacement cannot invalidate a complete recovery set. Verify storage headroom before starting. Show meaningful failures instead of erasing the last good backup to make space.
 
 ### 05.5 Streamed download and atomic restore
+
+The [05.5 authenticated download increment](evidence/05.5-download-access.md)
+exposes strict scoped lease controls and bounded user-token Edge reads. The endpoint
+checks current ownership and a personal hold before and after verified private IO;
+direct Storage remains closed. All 712 units, 427 integrations, 21 components and
+84 relevant SQL cases pass; 114 pure files retain four-metric 100%. All eighteen browser/database smoke cases pass. Actual managed reads, denial after release/expiry/revocation, runtime budgets and
+independent disposable absence also pass. Final artifact and document review pass. Automatic renewal,
+complete archive/restore and headroom preflight remain unfinished; no whole acceptance
+row advances. Continue website/PWA work without desktop or GCP.
 
 Download encrypted parts and encrypt referenced images into a streamed zip with opaque entry names and `key.age`. The zip is a container: its sensitive entries are age streams, not necessarily the outer zip itself. Use native save dialogs on desktop and measured browser save-picker/OPFS paths; never allocate the full archive in memory.
 

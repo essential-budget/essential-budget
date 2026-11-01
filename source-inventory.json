@@ -3170,5 +3170,29 @@
   "scripts/tests/backup-management.database.test.ts": {
     "kind": "test",
     "reason": "Real authenticated backup creation, replay, rollback, discovery and authorization races"
+  },
+  "supabase/migrations/0068_backup_download_access.sql": {
+    "kind": "effect",
+    "reason": "Current owner and active generation hold authorization for authenticated ciphertext reads"
+  },
+  "packages/platform/src/hosted-backup-download.ts": {
+    "kind": "effect",
+    "reason": "Scoped user-token ciphertext fetch with bounded response and digest validation"
+  },
+  "packages/platform/tests/hosted-backup-download.integration.test.ts": {
+    "kind": "test",
+    "reason": "Authenticated ciphertext integrity, bounded reads, authority errors and session cancellation"
+  },
+  "packages/platform/src/server/backup-download-handler.ts": {
+    "kind": "effect",
+    "reason": "Bounded current-user authorization and private ciphertext IO with noncacheable responses"
+  },
+  "packages/platform/src/server/edge/backup-download.ts": {
+    "kind": "wiring",
+    "reason": "Managed runtime environment and backup download handler composition"
+  },
+  "packages/platform/tests/backup-download-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real encrypted response integrity, repeated authority checks, credentials, timeouts and noncacheable failures"
   }
 }

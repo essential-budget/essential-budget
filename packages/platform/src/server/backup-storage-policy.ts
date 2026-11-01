@@ -3,17 +3,10 @@ import { uuidSchema, DomainError } from "@essential-budget/core/primitives";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
 import { storedImageAbsent } from "./hosted-file-policy.js";
 
-const backupStorageObjectSchema = z.strictObject({
-  generationId: uuidSchema,
-  id: uuidSchema,
-});
+import { backupCipherObjectKey as backupStorageKey } from "@essential-budget/core/backup-object";
+export { backupStorageKey };
 const operationSchema = z.enum(["read", "upload"]);
 export type BackupStorageOperation = z.infer<typeof operationSchema>;
-export function backupStorageKey(input: unknown): string {
-  const parsed = backupStorageObjectSchema.safeParse(input);
-  if (!parsed.success) throw new DomainError("invalid_input");
-  return `${parsed.data.generationId}/${parsed.data.id}.age`;
-}
 export function backupStorageRequest(
   reference: string,
   operation: BackupStorageOperation,

@@ -64,3 +64,14 @@ export function requireBackupInspection(
     throw new DomainError("invalid_input");
   return result;
 }
+
+const cipherObjectIdentitySchema = z.strictObject({
+  generationId: uuidSchema,
+  id: uuidSchema,
+});
+/** Canonical opaque Storage key shared by service writes and authorized user reads. */
+export function backupCipherObjectKey(input: unknown): string {
+  const parsed = cipherObjectIdentitySchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  return `${parsed.data.generationId}/${parsed.data.id}.age`;
+}

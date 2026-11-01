@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [05.5 authenticated download increment](evidence/05.5-download-access.md)
+exposes strict scoped lease controls and bounded user-token Edge reads. The endpoint
+checks current ownership and a personal hold before and after verified private IO;
+direct Storage remains closed. All 712 units, 427 integrations, 21 components and
+84 relevant SQL cases pass; 114 pure files retain four-metric 100%. All eighteen browser/database smoke cases pass. Actual managed reads, denial after release/expiry/revocation, runtime budgets and
+independent disposable absence also pass. Final artifact and document review pass. Automatic renewal,
+complete archive/restore and headroom preflight remain unfinished; no whole acceptance
+row advances. Continue website/PWA work without desktop or GCP.
+
 The [05.4 public backup management increment](evidence/05.4-backup-management.md)
 adds authenticated owner creation with exact replay, published-generation discovery
 and separate actor-private job discovery through the shared scoped adapter. All 710

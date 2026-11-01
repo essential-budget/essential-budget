@@ -1,4 +1,8 @@
 import type {
+  BackupDownloadLeaseRequest,
+  BackupDownloadLeaseResult,
+} from "@essential-budget/core/backup-download-lease";
+import type {
   RecoveryKeyReadRequest,
   RecoveryKeyReadResult,
   RecoveryKeyEnrollment,
@@ -217,6 +221,15 @@ export interface BackupsCapability {
     request: BackupRestoreRequest,
     options?: CapabilityOptions,
   ): Promise<BackupOperationReceipt>;
+}
+
+/** A temporary generation hold; this does not itself download or verify an archive. */
+export interface BackupDownloadLeaseCapability {
+  lease(
+    context: SessionContext,
+    request: BackupDownloadLeaseRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupDownloadLeaseResult>;
 }
 
 /** Implemented hosted management; archive verification/download/restore remain separate. */

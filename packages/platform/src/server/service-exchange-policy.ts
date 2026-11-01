@@ -23,6 +23,7 @@ export const serviceResponsePolicySchema = z.discriminatedUnion("kind", [
     maximum: z.number().int().min(201).max(4195512),
   }),
   z.strictObject({ kind: z.literal("storage-write") }),
+  z.strictObject({ kind: z.literal("user-authorization") }),
   z.strictObject({ kind: z.literal("image-read"), mimeType: imageMimeSchema }),
 ]);
 export type ServiceResponsePolicy = z.infer<typeof serviceResponsePolicySchema>;
@@ -55,6 +56,12 @@ export function serviceResponsePlan(
   status: number,
   contentType: string | null,
 ) {
+  if (policy.kind === "user-authorization") {
+    if (![200, 400, 401, 403, 429, 500, 502, 503, 504].includes(status))
+      throw new DomainError("transport_outcome_unknown");
+    requireServiceJson(contentType);
+    return { maximum: 16384, format: "json" as const };
+  }
   if (policy.kind === "worker") {
     if (status !== policy.status)
       throw new DomainError("transport_outcome_unknown");

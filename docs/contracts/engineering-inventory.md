@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 793 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 799 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Authenticated hosted download access in 05.5
+
+One authenticated Boolean helper binds ciphertext access to current ownership,
+publication and the actor's own live generation hold. A bounded noncacheable Edge POST
+checks the helper before and after private Storage IO; direct bucket access stays closed.
+The shared adapter exposes lease controls and a scoped client verifies returned bytes.
+All 712 units, 427 integrations, 21 components and 84 relevant SQL cases pass;
+114 pure files retain four-metric 100%, and tables/columns remain 88/926.
+All eighteen browser/database smoke cases pass. Actual managed reads, denial after release/expiry/revocation, runtime budgets and
+independent disposable absence also pass. Final review is in progress.
+See [download access evidence](../plans/migration/evidence/05.5-download-access.md).
 
 ## Public hosted backup management in 05.4
 

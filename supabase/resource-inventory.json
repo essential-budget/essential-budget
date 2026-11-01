@@ -1210,6 +1210,11 @@
       "name": "public.fn_backup_jobs",
       "test": "scripts/tests/backup-management.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_backup_object_read_allowed",
+      "test": "scripts/tests/backup-downloads.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

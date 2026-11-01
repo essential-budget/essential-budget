@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Noncacheable download boundary verified; continue automatic renewal (2026-11-01)
+
+Public backup management is committed as `595358e`, with documentation-only mirror
+`74523dc`; all 671 original non-document files and staged desktop drafts remain
+preserved. The active [download-access increment](evidence/05.5-download-access.md)
+adds scoped lease controls, one current-user held-object authorization helper and a
+bounded noncacheable Edge POST. Direct Storage remains closed. The endpoint checks
+current owner/hold authority before and after verified private IO; the scoped browser
+client also requires and verifies the noncacheable ciphertext response.
+
+All 712 units, 427 integrations across 45 files, 21 components, 84 relevant SQL cases
+across six suites and eighteen browser/database smoke cases pass. All 114 pure files
+retain per-file four-metric 100%: 2,490 statements, 1,922 branches, 587 functions and
+2,276 lines. The package graph passes twelve uncached tasks in 14.268 seconds; root
+checks pass seven tasks, two cached, in 9.725 seconds. SQL passes in 99.82 seconds
+(100.077-second uncached graph). Current service and artifact checks pass.
+
+D715–D720 are resolved with every original finding retained. The complete final actual
+Edge replay exits zero: all eight ciphertext objects verify, and no-hold, post-release,
+expiry, co-owner and revoked reads are denied. Direct Storage stays closed. Eight download
+shutdown observations peak at 100 milliseconds CPU and 14,876,751 bytes memory; two job
+worker observations peak at 1,166 milliseconds and 71,162,152 bytes. Delayed bounded
+observation avoids the earlier analytics rate limit without changing runtime ceilings.
+Guarded deletion and a fresh complete listing at 2026-11-01T20:29:19.860555+00:00 confirm temporary-project
+absence and original-project presence. Frozen hashes and local disposable absence pass.
+No managed controller or test resource remains. Next unused defect: D721.
+No GCP resource is used.
+
+The successful build binds 161 service inputs and both runtime bundles. Thirty-one
+changed implementation files are frozen. Source classification covers 799 files;
+tables/columns remain 88/926 and UI remains 0.0.74. Final artifact review passes six
+tasks, four cached, in 4.975 seconds: 1,090 inputs, 36 artifacts and 1,271 exact
+licenses. Formatting, privacy/links and unchanged implementation hashes pass.
+Commit and mirror documents only. Immediately promote the prepared
+renewal coordinator, pure immutable-header check and meaningful failure tests. Then
+continue immutable export metadata, streamed archive IO, exhaustive row/dependency
+codecs and atomic restore. Storage headroom preflight remains explicit before complete
+backup UI acceptance. Keep implementing across checkpoints and compaction; website/PWA
+first, desktop deferred.
+
 ## Public backup management verified; continue browser export (2026-11-01)
 
 Automatic housekeeping is committed as `d6625d8`, with documentation-only mirror

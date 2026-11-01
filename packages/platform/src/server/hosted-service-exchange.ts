@@ -1,3 +1,4 @@
+import { hostedUserToken } from "../hosted-user.js";
 import { DomainError } from "@essential-budget/core/primitives";
 import { boundedBody } from "../response-body.js";
 import { interruptible } from "../async-request.js";
@@ -19,6 +20,7 @@ export type HostedServiceRequest = {
   body?: string | Uint8Array<ArrayBuffer>;
   contentType?: "application/json" | "application/octet-stream";
   immutableUpload?: true;
+  userToken?: string;
   response: ServiceResponsePolicy;
 };
 /** Shared credential, deadline and response-body lifecycle for internal worker effects. */
@@ -40,6 +42,12 @@ export function createHostedServiceExchange(
       const checked = serviceResponsePolicySchema.safeParse(request.response);
       if (!checked.success) throw new DomainError("invalid_input");
       const policy = checked.data;
+      const userToken =
+        request.userToken === undefined
+          ? undefined
+          : hostedUserToken(request.userToken);
+      if ((policy.kind === "user-authorization") !== (userToken !== undefined))
+        throw new DomainError("invalid_input");
       const body =
         request.body instanceof Uint8Array
           ? new Uint8Array(request.body).buffer
@@ -57,7 +65,13 @@ export function createHostedServiceExchange(
             .fetch(url, {
               method: request.method,
               headers: {
-                apikey: config.secretKey,
+                apikey:
+                  userToken === undefined
+                    ? config.secretKey
+                    : config.publishableKey,
+                ...(userToken === undefined
+                  ? {}
+                  : { Authorization: `Bearer ${userToken}` }),
                 ...(request.contentType === undefined
                   ? {}
                   : { "Content-Type": request.contentType }),

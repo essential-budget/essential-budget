@@ -48,6 +48,13 @@ export const backupDownloadLeaseResultSchema = z.union([
         value.capturedAt < value.expiresAt,
     ),
 ]);
+export type BackupDownloadLeaseRequest = z.infer<
+  typeof backupDownloadLeaseRequestSchema
+>;
+export type BackupDownloadLeaseResult = z.infer<
+  typeof backupDownloadLeaseResultSchema
+>;
+
 export function requireBackupDownloadLease(request: unknown, reply: unknown) {
   const input = backupDownloadLeaseRequestSchema.safeParse(request),
     result = backupDownloadLeaseResultSchema.safeParse(reply);

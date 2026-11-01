@@ -12,7 +12,12 @@ if (!/^\d+\.\d+\.\d+$/.test(version))
   throw new Error("Pinned decoder required");
 const directory = join(root, "packages/platform/edge/dist");
 mkdirSync(directory, { recursive: true });
-for (const name of ["images", "image-cleanup", "job-dispatch"]) {
+for (const name of [
+  "images",
+  "image-cleanup",
+  "job-dispatch",
+  "backup-download",
+]) {
   const build = spawnSync(
     "bun",
     [

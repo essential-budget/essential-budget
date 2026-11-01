@@ -1962,6 +1962,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_object_read_allowed: {
+        Args: {
+          object_name: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_backup_read: {
         Args: {
           request: DatabaseJson | null;

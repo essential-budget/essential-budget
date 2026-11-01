@@ -1,4 +1,9 @@
 import {
+  backupDownloadLeaseRequestSchema,
+  backupDownloadLeaseResultSchema,
+  requireBackupDownloadLease,
+} from "@essential-budget/core/backup-download-lease";
+import {
   recoveryKeyReadRequestSchema,
   recoveryKeyReadResultSchema,
   recoveryKeyEnrollmentSchema,
@@ -70,6 +75,7 @@ import type { AdapterScope } from "./adapter-scope.js";
 import type {
   CapabilityOptions as OperationOptions,
   BackupManagementCapability,
+  BackupDownloadLeaseCapability,
   JobCapability,
   RecoveryKeysCapability,
 } from "./capability-contracts.js";
@@ -219,7 +225,13 @@ export function createDataAdapter(input: {
           !matchesBackupJobPage(request, result.data))
       )
         throw platformError("retry_later");
-      if (requestId !== undefined) {
+      if (operation === "backup.download.mutate") {
+        try {
+          requireBackupDownloadLease(request, result.data);
+        } catch {
+          throw platformError("transport_outcome_unknown");
+        }
+      } else if (requestId !== undefined) {
         if (!matchesDataReceipt(result.data, requestId))
           throw platformError("transport_outcome_unknown");
       }
@@ -290,6 +302,21 @@ export function createDataAdapter(input: {
       jobCancellationResultSchema,
     ),
   };
+  const backupDownloads: BackupDownloadLeaseCapability = {
+    lease(context, request, options = {}) {
+      const parsed = backupDownloadLeaseRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.download.mutate",
+        parsed.data,
+        backupDownloadLeaseResultSchema,
+        options,
+        parsed.data.operation === "begin" ? parsed.data.requestId : undefined,
+      );
+    },
+  };
   const backups: BackupManagementCapability = {
     read(context, request, options = {}) {
       const parsed = backupReadRequestSchema.safeParse(request);
@@ -353,6 +380,7 @@ export function createDataAdapter(input: {
     ),
   };
   return {
+    backupDownloads,
     backups,
     recoveryKeys,
     jobs,

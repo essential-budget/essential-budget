@@ -403,6 +403,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0067_backup_management.sql",
       "sha256": "a6b6880fe58a822b00f9135046c738dc859bfe6b244155d1fdf6806454e4bb8e"
+    },
+    {
+      "id": "0068_backup_download_access",
+      "scope": "hosted",
+      "file": "supabase/migrations/0068_backup_download_access.sql",
+      "sha256": "e414bedb97b0d56daa9b700ea772ca81d7e4c8c1eb67a20b760ee623c8315c66"
     }
   ]
 }

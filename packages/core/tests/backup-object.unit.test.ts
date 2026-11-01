@@ -1,3 +1,4 @@
+import { backupCipherObjectKey } from "../src/backup-object.js";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { validateBackupObject } from "../src/backup-object.js";
@@ -104,4 +105,21 @@ describe("actual immutable object byte validation", () => {
       validateBackupObject(input.descriptor, malformed),
     ).rejects.toThrow("invalid_input");
   });
+});
+
+it("builds canonical backup paths only from exact opaque object identities", () => {
+  const generationId = "00000000-0000-4000-8000-000000000001",
+    id = "00000000-0000-4000-8000-000000000002";
+  expect(backupCipherObjectKey({ generationId, id })).toBe(
+    `${generationId}/${id}.age`,
+  );
+  for (const value of [
+    null,
+    {},
+    { generationId, id: "../outside" },
+    { generationId: "https://example.invalid", id },
+    { generationId, id, path: "arbitrary" },
+    { generationId, id: id.toUpperCase().replace("00000000", "AAAAAAAA") },
+  ])
+    expect(() => backupCipherObjectKey(value)).toThrow("invalid_input");
 });

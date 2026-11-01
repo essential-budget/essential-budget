@@ -37,10 +37,26 @@ rejects mismatched budgets, ordering, duplicates and cursors at the adapter boun
 Sign-out invalidates pending responses, and uncertain creation preserves the original
 request identity. No Storage paths, service credentials or passphrases enter these RPCs.
 
-Browser export holds/renewal, archive IO, row validation and atomic restore remain
+Automatic browser hold renewal, archive IO, row validation and atomic restore remain
 required. Storage headroom preflight remains an explicit obligation before complete
 backup UI acceptance. See
 [management evidence](../plans/migration/evidence/05.4-backup-management.md).
+
+## Authenticated ciphertext download access
+
+The shared adapter exposes begin, inspect, renew and release with exact correlation and
+uncertain-outcome handling. The scoped bounded reader posts one ciphertext reference to
+a narrow Edge endpoint using the selected user's current token. The endpoint verifies
+current approved membership, budget ownership, the person's own live hold, its matching
+root pin, durable publication and the verified generation object before and after private
+Storage IO. Another owner's hold grants nothing. Direct bucket reads, listing, signing
+and writes stay closed even under a broader permissive policy.
+
+Actual byte size, binary MIME, age envelope and SHA-256 are checked before owned bytes
+are returned. The POST response must be noncacheable. Redirects and browser credentials
+are disabled; cancellation, session invalidation, late replies and bounded deadlines
+release resources. Automatic renewal and archive assembly remain separate requirements.
+See [download access evidence](../plans/migration/evidence/05.5-download-access.md).
 
 ## Automatic hosted housekeeping
 
