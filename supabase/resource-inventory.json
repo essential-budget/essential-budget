@@ -1150,6 +1150,16 @@
       "name": "public.fn_backup_job",
       "test": "scripts/tests/backup-job.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_job_continue",
+      "test": "scripts/tests/backup-job-scheduler.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_job_reconcile",
+      "test": "scripts/tests/backup-job-scheduler.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

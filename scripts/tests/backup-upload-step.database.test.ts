@@ -1,3 +1,10 @@
+import {
+  backupJobRequestSchema,
+  backupJobResultSchema,
+} from "../../packages/core/src/backup-job.js";
+import { createHostedBackupJob } from "../../packages/platform/src/server/hosted-backup-job.js";
+import { runBackupJobStep } from "../../packages/platform/src/server/backup-job-step.js";
+import { dispatchJob } from "../../packages/platform/src/server/job-dispatch.js";
 import { backupDiscardRequestSchema } from "../../packages/core/src/backup-discard.js";
 import { createHostedBackupRetention } from "../../packages/platform/src/server/hosted-backup-retention.js";
 import { backupRetirementRequestSchema } from "../../packages/core/src/backup-retirement.js";
@@ -240,8 +247,45 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
         ...request,
         limitBytes: Math.min(request.limitBytes, 512 * 1024),
       });
+    const jobStep = createHostedBackupJob(
+      {
+        projectReference: "a".repeat(20),
+        publishableKey: "sb_publishable_" + "p".repeat(32),
+        secretKey: "sb_secret_" + "s".repeat(32),
+        timeoutMs: 5000,
+      },
+      {
+        now: () => 0,
+        async fetch(url, input) {
+          expect(url).toBe(
+            `https://${"a".repeat(20)}.supabase.co/rest/v1/rpc/fn_backup_job`,
+          );
+          if (typeof input.body !== "string")
+            throw new Error("Expected fenced job request");
+          const request = z
+            .strictObject({ request: backupJobRequestSchema })
+            .parse(JSON.parse(input.body)).request;
+          const result = backupJobResultSchema.parse(
+            await value(
+              `BEGIN;SET LOCAL ROLE service_role;SELECT public.fn_backup_job(${json(request)});COMMIT;`,
+            ),
+          );
+          if (
+            lostReplies.delete("job-" + result.state) ||
+            lostReplies.delete("job-" + request.operation)
+          )
+            throw new Error("Synthetic lost committed job reply");
+          const response = Response.json(result);
+          Object.defineProperty(response, "url", { value: url });
+          return response;
+        },
+      },
+      controller.signal,
+    );
     return {
       ports,
+      jobStep,
+      controller,
       saved,
       methods,
       images,
@@ -1323,5 +1367,113 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       cleanup: 1,
       completed: 1,
     });
+  });
+  it("dispatches a complete encrypted image backup across claims and reconciles lost capture and settlement replies", async () => {
+    const picture = await validateImageBytes(
+      new Uint8Array(
+        readFileSync(
+          new URL(
+            "../../packages/platform/tests/fixtures/images/rgb.png",
+            import.meta.url,
+          ),
+        ),
+      ),
+      "image/png",
+    );
+    const imageId = id(94),
+      meta = picture.metadata;
+    await sql(`INSERT INTO public.file_objects(id,budget_id,kind,state,mime_type,sha256,byte_size,width,height,confirmed_at)
+      VALUES('${imageId}','${budget}','image','confirmed',${json(meta)}->>'mimeType',${json(meta)}->>'sha256',(${json(meta)}->>'byteSize')::bigint,(${json(meta)}->>'width')::integer,(${json(meta)}->>'height')::integer,clock_timestamp());
+      DELETE FROM public.job_attempts;UPDATE public.jobs SET state='queued',attempts=0,fence=0,lease_token=NULL,heartbeat_at=NULL,lease_expires_at=NULL;`);
+    const h = harness();
+    h.images.set(imageId, { bytes: picture.bytes, mimeType: meta.mimeType });
+    const dispatch = () =>
+      dispatchJob(
+        {
+          claim: () =>
+            value(
+              "BEGIN;SET LOCAL ROLE service_role;SELECT public.fn_job_claim('{}');COMMIT;",
+            ),
+          run: async () => {
+            throw new Error("Backup dispatched as search");
+          },
+          yield: (request) =>
+            value(
+              `BEGIN;SET LOCAL ROLE service_role;SELECT public.fn_job_yield(${json(request)});COMMIT;`,
+            ),
+          backup: (request) =>
+            runBackupJobStep(
+              request,
+              { ...h.ports, job: h.jobStep },
+              h.controller.signal,
+            ),
+        },
+        { now: () => 0, startedAt: 0, signal: h.controller.signal },
+      );
+    h.lostReplies.add("job-next");
+    expect(await dispatch()).toEqual({
+      state: "interrupted",
+      batches: 0,
+      processed: 0,
+    });
+    expect(h.saved.size).toBe(0);
+    await sql(
+      `UPDATE public.jobs SET heartbeat_at=clock_timestamp()-interval '2 minutes',lease_expires_at=clock_timestamp()-interval '1 minute';`,
+    );
+    expect(await dispatch()).toEqual({
+      state: "settled",
+      batches: 0,
+      processed: 0,
+    });
+    h.lostReplies.add("job-complete");
+    let settled = false;
+    for (let n = 0; n < 10; n++) {
+      const result = await dispatch();
+      expect(result.processed).toBe(0);
+      if (result.state === "interrupted") {
+        expect(await value("SELECT to_jsonb(state) FROM public.jobs;")).toBe(
+          "succeeded",
+        );
+        settled = true;
+        break;
+      }
+      expect(result).toEqual({ state: "yielded", batches: 1, processed: 0 });
+    }
+    expect(settled).toBe(true);
+    expect(await dispatch()).toEqual({
+      state: "idle",
+      batches: 0,
+      processed: 0,
+    });
+    expect(
+      await value(`SELECT jsonb_build_array((SELECT jsonb_build_array(state,attempts,max_attempts,progress_done=progress_total) FROM public.jobs),
+      (SELECT count(*) FROM public.job_attempts WHERE outcome='succeeded'),(SELECT count(*) FROM eb_private.backup_publications),(SELECT count(*) FROM public.object_pins));`),
+    ).toEqual([["succeeded", 7, 11, true], 7, 1, 1]);
+    const receipts = z
+      .array(
+        z.strictObject({
+          generationId: z.string(),
+          id: z.string(),
+          plaintextBytes: z.number(),
+          plaintextSha256: z.string(),
+        }),
+      )
+      .parse(
+        await value(`
+      SELECT jsonb_agg(r) FROM (
+        SELECT generation_id::text AS "generationId",id::text,(descriptor->>'plaintextBytes')::bigint AS "plaintextBytes",descriptor->>'plaintextSha256' AS "plaintextSha256" FROM eb_private.backup_upload_parts WHERE state='verified'
+        UNION ALL SELECT generation_id::text,id::text,plaintext_bytes,plaintext_sha256 FROM eb_private.backup_catalog_objects WHERE state='verified') r;`),
+      );
+    expect(receipts).toHaveLength(5);
+    expect(h.saved.size).toBe(5);
+    expect(h.imageReads).toEqual([imageId]);
+    for (const receipt of receipts) {
+      const bytes = h.saved.get(`${receipt.generationId}/${receipt.id}.age`);
+      if (!bytes) throw new Error("Missing scheduled ciphertext");
+      expect(await crypto.recoverSummary(bytes)).toEqual({
+        bytes: receipt.plaintextBytes,
+        sha256: receipt.plaintextSha256,
+      });
+    }
   });
 });

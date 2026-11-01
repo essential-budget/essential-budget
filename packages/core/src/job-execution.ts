@@ -10,7 +10,7 @@ export const jobClaimResultSchema = z.discriminatedUnion("state", [
   z.strictObject({
     state: z.literal("claimed"),
     jobId: uuidSchema,
-    kind: z.literal("search.reindex"),
+    kind: z.enum(["search.reindex", "backup.generate"]),
     claimToken: uuidSchema,
     claimFence: versionSchema,
     leaseExpiresAt: instantSchema,
@@ -37,6 +37,7 @@ export type JobYieldRequest = z.infer<typeof jobYieldRequestSchema>;
 export const jobYieldResultSchema = z.strictObject({
   state: z.enum([
     "yielded",
+    "complete",
     "lease-lost",
     "no-progress",
     "cancelled",

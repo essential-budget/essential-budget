@@ -1,3 +1,4 @@
+import { requireBackupJobStep } from "@essential-budget/core/backup-job";
 import {
   jobClaimResultSchema,
   jobRunResultSchema,
@@ -16,6 +17,7 @@ export type JobDispatchPorts = {
   claim(): Promise<unknown>;
   run(request: JobRunRequest): Promise<unknown>;
   yield(request: JobYieldRequest): Promise<unknown>;
+  backup?(request: JobYieldRequest): Promise<unknown>;
 };
 
 /** SQL owns work selection and every durable outcome. The runtime only bounds one invocation. */
@@ -38,6 +40,29 @@ export async function dispatchJob(
       claimToken: claim.claimToken,
       claimFence: claim.claimFence,
     };
+    if (claim.kind === "backup.generate") {
+      if (!ports.backup || effects.signal.aborted)
+        return summary("interrupted");
+      if (dispatchShouldYield(effects.now() - effects.startedAt, 0))
+        return summary(
+          jobYieldResultSchema.parse(
+            await interruptible(ports.yield(request), effects.signal),
+          ).state,
+        );
+      const result = requireBackupJobStep(
+        request,
+        await interruptible(ports.backup(request), effects.signal),
+      );
+      if (result.state === "interrupted") return summary("interrupted");
+      batches = 1;
+      // Backup bytes and catalog units are not search rows; job status owns their progress.
+      if (result.state !== "backup-progress") return summary(result.state);
+      return summary(
+        jobYieldResultSchema.parse(
+          await interruptible(ports.yield(request), effects.signal),
+        ).state,
+      );
+    }
     for (;;) {
       if (effects.signal.aborted) return summary("interrupted");
       if (dispatchShouldYield(effects.now() - effects.startedAt, batches)) {

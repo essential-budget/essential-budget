@@ -1,5 +1,43 @@
 # Resolved defects
 
+## D699: isolated scheduler proof deploys a stale Edge bundle
+
+Found 2026-11-01 in the first actual Edge backup proof. Startup, empty-queue and
+authorization checks pass, but the first backup invocation returns HTTP 503.
+The controller had frozen an older service bundle that lacks the new backup
+handler; package library builds do not run the separate Edge build task. This
+is a failed deployment-validation attempt, not evidence that the new runtime
+executed or passed. Preserve `.local/backup-scheduler-managed-first.log` and the
+first private receipt pointer. Guarded deletion succeeds; a fresh complete
+organization listing at 15:28:58 UTC confirms temporary-project absence and
+original-project presence.
+
+Run the artifact graph, which depends on the actual Edge build, and bind its
+successful output to every source input before another isolated deployment.
+Require that receipt before provisioning so source hashes alone cannot legitimize
+a stale output. Corrected actual Edge execution remains pending.
+
+Resolved: The actual Edge artifact graph rebuilds the dispatcher. A successful
+receipt binds 156 inputs and exact output bytes before credentials or provisioning.
+The corrected isolated proof completes nine backup invocations, independently decrypts
+eight ciphertext objects and observes bounded runtime CPU/memory. Guarded deletion
+and a fresh complete listing confirm absence. No production behavior change or
+passing claim is inferred from the first attempt.
+
+## D698: scheduler cancellation fixtures read protected tables under the client role
+
+Found 2026-11-01 during pre-run review of the scheduler fixtures. The shared claims
+helper switches to the authenticated role, so a new cancellation request cannot
+derive its expected version from direct jobs DML/read privileges. Read the version
+through the existing authorized job-status RPC and restore the test administrator
+role before independent database assertions. Preserve actual client-role cancellation
+and exact replay checks. No failed run is claimed; verification remains pending.
+
+Resolved: The fixture reads the expected version through the authorized status RPC
+and resets the test role before independent table assertions. All seventeen scheduler
+cases and 215 focused SQL cases pass, including current-owner cancellation, exact
+replay and fingerprint mismatch. No privilege or production guard is weakened.
+
 ## D697: ad hoc privacy preflight mistakes a relative home component path for a machine path
 
 Found 2026-11-01 in the final internal job review. An overbroad path substring

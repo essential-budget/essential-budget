@@ -53,3 +53,47 @@ export function requireBackupJob(
     throw new DomainError("invalid_input");
   return result.data;
 }
+
+/** A service transition cannot switch generations or undo durable work. */
+export function requireBackupJobTransition(
+  before: unknown,
+  after: unknown,
+): BackupJobResult {
+  const first = backupJobResultSchema.safeParse(before),
+    second = backupJobResultSchema.safeParse(after);
+  if (
+    !first.success ||
+    !second.success ||
+    first.data.state !== "backup-work" ||
+    first.data.jobId !== second.data.jobId
+  )
+    throw new DomainError("invalid_input");
+  if (
+    "generationId" in second.data &&
+    (first.data.generationId !== second.data.generationId ||
+      second.data.progressDone < first.data.progressDone)
+  )
+    throw new DomainError("invalid_input");
+  return second.data;
+}
+export const backupJobStepResultSchema = z.union([
+  backupJobResultSchema.refine((value) => value.state !== "backup-work"),
+  z.strictObject({
+    state: z.literal("backup-progress"),
+    jobId: uuidSchema,
+    generationId: uuidSchema,
+    progressDone: countSchema.min(1),
+  }),
+  z.strictObject({ state: z.literal("interrupted") }),
+]);
+export function requireBackupJobStep(request: unknown, reply: unknown) {
+  const input = jobYieldRequestSchema.safeParse(request),
+    result = backupJobStepResultSchema.safeParse(reply);
+  if (
+    !input.success ||
+    !result.success ||
+    ("jobId" in result.data && result.data.jobId !== input.data.jobId)
+  )
+    throw new DomainError("invalid_input");
+  return result.data;
+}

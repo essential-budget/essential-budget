@@ -385,6 +385,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0064_backup_job_execution.sql",
       "sha256": "983860bb7b54047586ff2bb3a52efc93a8db1d08abafcaf69f68009595e1c543"
+    },
+    {
+      "id": "0065_backup_job_scheduler",
+      "scope": "hosted",
+      "file": "supabase/migrations/0065_backup_job_scheduler.sql",
+      "sha256": "309165126ec815d65b4fc242fffff79668f494f71137504083558686d3b15baa"
     }
   ]
 }

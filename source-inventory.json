@@ -3126,5 +3126,21 @@
   "supabase/migrations/0064_backup_job_execution.sql": {
     "kind": "effect",
     "reason": "Fenced backup scheduler transactions or fixed service transport"
+  },
+  "supabase/migrations/0065_backup_job_scheduler.sql": {
+    "kind": "effect",
+    "reason": "Transactional backup scheduler registration, durable continuation and current-owner cancellation"
+  },
+  "packages/platform/src/server/backup-job-step.ts": {
+    "kind": "effect",
+    "reason": "One bounded existing data/catalog/image work unit with SQL-owned progress and settlement"
+  },
+  "scripts/tests/backup-job-scheduler.database.test.ts": {
+    "kind": "test",
+    "reason": "Backup scheduler continuation, cancellation, uncertainty and production composition regression"
+  },
+  "packages/platform/tests/backup-job-step.integration.test.ts": {
+    "kind": "test",
+    "reason": "Backup scheduler continuation, cancellation, uncertainty and production composition regression"
   }
 }

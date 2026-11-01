@@ -23,6 +23,7 @@ describe("private durable worker contracts", () => {
       { state: "idle" },
       { state: "settled", jobId: id },
       claimed,
+      { ...claimed, kind: "backup.generate" },
     ])
       expect(jobClaimResultSchema.parse(value)).toEqual(value);
     expect(
@@ -94,6 +95,7 @@ describe("progress-safe continuation contracts", () => {
     expect(jobYieldRequestSchema.parse(request)).toEqual(request);
     for (const state of [
       "yielded",
+      "complete",
       "lease-lost",
       "no-progress",
       "cancelled",

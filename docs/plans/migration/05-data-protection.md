@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry, guarded whole-generation retirement and bounded failed/cancelled generation cleanup.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry, guarded whole-generation retirement and bounded failed/cancelled generation cleanup, plus durable job execution and the actual hosted scheduler.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,16 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 backup scheduler increment](evidence/05.4-backup-scheduler.md) registers
+bounded backup execution with durable progress, earned continuation and atomic success
+reconciliation. All 701 units, 389 integrations, 21 components, 215 focused SQL and
+18 browser/database smoke cases pass; all 114 pure files retain four-metric 100%.
+Actual isolated free Edge execution completes nine work units and independently
+recovers all eight ciphertext objects. Temporary-project absence is independently
+verified. All 1,264 full SQL cases across 63 suites pass. Public creation, automatic
+housekeeping and complete browser export/restore remain unfinished. Continue those
+dependencies without desktop or GCP; no whole acceptance row advances.
 
 The [05.4 internal backup job increment](evidence/05.4-backup-job-execution.md)
 adds SQL-selected durable phases, verified-byte progress and atomic publication/job

@@ -1744,6 +1744,16 @@
       "name": "public.fn_backup_job",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_job_continue",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_job_reconcile",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

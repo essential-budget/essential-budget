@@ -42,3 +42,14 @@ BEGIN LOOP
   IF result->>'state'<>'upload-verified' THEN RAISE EXCEPTION 'Synthetic source verify failed'; END IF;
   EXIT WHEN p->'next'='null'::jsonb;cursor_value:=p->'next';
 END LOOP;END $drain$;`;
+
+export const completeSnapshotCatalogs = `DO $catalogs$ DECLARE part jsonb; bytes bigint; result jsonb;
+BEGIN FOR i IN 1..5 LOOP
+  part:=eb_private.fn_backup_catalog_prepare('${job}','${token}',1);
+  IF part->>'state'='catalog-complete' THEN RETURN;END IF;
+  IF part->>'state'<>'catalog-prepared' THEN RAISE EXCEPTION 'Expected catalog work';END IF;
+  bytes:=184+(part->>'plaintextBytes')::bigint+16*(((part->>'plaintextBytes')::bigint+65535)/65536);
+  result:=eb_private.fn_backup_catalog_reserve('${job}','${token}',1,(part->>'id')::uuid,bytes,repeat('b',64));
+  result:=eb_private.fn_backup_catalog_verify('${job}','${token}',1,(part->>'id')::uuid,bytes,repeat('b',64));
+  IF result->>'state'<>'catalog-verified' THEN RAISE EXCEPTION 'Expected catalog verification';END IF;
+END LOOP;RAISE EXCEPTION 'Catalog work exceeded test bound';END $catalogs$;`;

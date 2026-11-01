@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [05.4 backup scheduler increment](evidence/05.4-backup-scheduler.md) registers
+bounded backup execution with durable progress, earned continuation and atomic success
+reconciliation. All 701 units, 389 integrations, 21 components, 215 focused SQL and
+18 browser/database smoke cases pass; all 114 pure files retain four-metric 100%.
+Actual isolated free Edge execution completes nine work units and independently
+recovers all eight ciphertext objects. Temporary-project absence is independently
+verified. All 1,264 full SQL cases across 63 suites pass. Public creation, automatic
+housekeeping and complete browser export/restore remain unfinished. Continue those
+dependencies without desktop or GCP; no whole acceptance row advances.
+
 The [05.4 internal backup job increment](evidence/05.4-backup-job-execution.md)
 adds SQL-selected durable phases, verified-byte progress and atomic publication/job
 settlement, with original-deadline rollback. All 699 units, 379 integrations,

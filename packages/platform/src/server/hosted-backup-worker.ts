@@ -15,7 +15,7 @@ import {
 import { createHostedBackupStorage } from "./hosted-backup-storage.js";
 import { backupRpcRequest } from "./backup-rpc-policy.js";
 
-/** Server composition only. Public backup job registration requires catalogs and publication. */
+/** Server composition only. Public creation additionally requires automatic housekeeping and recovery UI. */
 export function createHostedBackupWorker(
   input: unknown,
   effects: HostedServiceHttpEffects & { newId(): string },

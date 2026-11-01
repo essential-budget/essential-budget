@@ -15,6 +15,14 @@ const claim = {
 const progress = { state: "progress", processed: 200, done: 200 };
 function harness() {
   const ports = {
+    backup:
+      vi.fn<
+        (request: {
+          jobId: string;
+          claimToken: string;
+          claimFence: number;
+        }) => Promise<unknown>
+      >(),
     claim: vi.fn<JobDispatchPorts["claim"]>().mockResolvedValue(claim),
     run: vi.fn<JobDispatchPorts["run"]>().mockResolvedValue(progress),
     yield: vi
@@ -155,5 +163,94 @@ describe("one bounded durable job invocation", () => {
     cancelled.controller.abort();
     expect((await cancelled.run()).state).toBe("interrupted");
     expect(cancelled.ports.claim).not.toHaveBeenCalled();
+  });
+});
+
+describe("bounded backup dispatch", () => {
+  it("runs one backup work unit and yields without counting bytes as search rows", async () => {
+    const h = harness();
+    h.ports.claim.mockResolvedValue({ ...claim, kind: "backup.generate" });
+    h.ports.backup.mockResolvedValue({
+      state: "backup-progress",
+      jobId: id,
+      generationId: id,
+      progressDone: 5000000,
+    });
+    expect(await h.run()).toEqual({
+      state: "yielded",
+      batches: 1,
+      processed: 0,
+    });
+    expect(h.ports.backup).toHaveBeenCalledExactlyOnceWith({
+      jobId: id,
+      claimToken: id,
+      claimFence: 1,
+    });
+    expect(h.ports.run).not.toHaveBeenCalled();
+    expect(h.ports.yield).toHaveBeenCalledTimes(1);
+  });
+  it("accepts only correlated SQL completion and never yields completed or interrupted work", async () => {
+    for (const result of [
+      { state: "complete", jobId: id, generationId: id, progressDone: 5 },
+      { state: "failed", jobId: id },
+      { state: "interrupted" },
+    ]) {
+      const h = harness();
+      h.ports.claim.mockResolvedValue({ ...claim, kind: "backup.generate" });
+      h.ports.backup.mockResolvedValue(result);
+      expect(await h.run()).toEqual({
+        state: result.state,
+        batches: result.state === "interrupted" ? 0 : 1,
+        processed: 0,
+      });
+      expect(h.ports.yield).not.toHaveBeenCalled();
+      expect(h.ports.run).not.toHaveBeenCalled();
+    }
+    for (const result of [
+      null,
+      { state: "complete", jobId: id, generationId: id },
+      {
+        state: "backup-work",
+        jobId: id,
+        generationId: id,
+        phase: "data",
+        progressDone: 1,
+      },
+    ]) {
+      const h = harness();
+      h.ports.claim.mockResolvedValue({ ...claim, kind: "backup.generate" });
+      h.ports.backup.mockResolvedValue(result);
+      expect((await h.run()).state).toBe("interrupted");
+      expect(h.ports.yield).not.toHaveBeenCalled();
+    }
+  });
+  it("leaves missing capabilities and uncooperative effects interrupted without replay", async () => {
+    const h = harness();
+    h.ports.claim.mockResolvedValue({ ...claim, kind: "backup.generate" });
+    expect(
+      (
+        await dispatchJob(
+          { claim: h.ports.claim, run: h.ports.run, yield: h.ports.yield },
+          { now: () => 0, startedAt: 0, signal: h.controller.signal },
+        )
+      ).state,
+    ).toBe("interrupted");
+    h.ports.backup.mockImplementation(() => new Promise(() => {}));
+    const pending = h.run();
+    await vi.waitFor(() => expect(h.ports.backup).toHaveBeenCalledTimes(1));
+    h.controller.abort();
+    expect((await pending).state).toBe("interrupted");
+    expect(h.ports.yield).not.toHaveBeenCalled();
+  });
+  it("reserves remaining time for yield before starting a backup unit", async () => {
+    const h = harness();
+    h.ports.claim.mockResolvedValue({ ...claim, kind: "backup.generate" });
+    h.now.mockReturnValueOnce(0).mockReturnValue(40000);
+    expect(await h.run()).toEqual({
+      state: "yielded",
+      batches: 0,
+      processed: 0,
+    });
+    expect(h.ports.backup).not.toHaveBeenCalled();
   });
 });

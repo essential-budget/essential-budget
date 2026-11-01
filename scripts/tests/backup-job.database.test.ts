@@ -12,22 +12,14 @@ import {
   remember,
   refuse,
   completeSnapshotData,
+  completeSnapshotCatalogs as catalogs,
 } from "./backup-snapshot-fixture.js";
 import { synchronizedSql } from "./database-race.js";
 const claim = { jobId: job, claimToken: token, claimFence: 1 };
 const next = { ...claim, operation: "next" };
 const rpc = (input: unknown = next) => `public.fn_backup_job(${json(input)})`;
 const args = `'${job}','${token}',1`;
-const catalogs = `DO $catalogs$ DECLARE part jsonb; bytes bigint; result jsonb;
-BEGIN FOR i IN 1..5 LOOP
-  part:=eb_private.fn_backup_catalog_prepare(${args});
-  IF part->>'state'='catalog-complete' THEN RETURN;END IF;
-  IF part->>'state'<>'catalog-prepared' THEN RAISE EXCEPTION 'Expected catalog work';END IF;
-  bytes:=184+(part->>'plaintextBytes')::bigint+16*(((part->>'plaintextBytes')::bigint+65535)/65536);
-  result:=eb_private.fn_backup_catalog_reserve(${args},(part->>'id')::uuid,bytes,repeat('b',64));
-  result:=eb_private.fn_backup_catalog_verify(${args},(part->>'id')::uuid,bytes,repeat('b',64));
-  IF result->>'state'<>'catalog-verified' THEN RAISE EXCEPTION 'Expected catalog verification';END IF;
-END LOOP;RAISE EXCEPTION 'Catalog work exceeded test bound';END $catalogs$;`;
+
 const ready = `${remember}${completeSnapshotData}${catalogs}SELECT eb_private.fn_backup_image_prepare(${args});`;
 const current = `(SELECT generation_id FROM eb_private.backup_snapshots WHERE job_id='${job}')`;
 const parse = (output: string): unknown =>

@@ -1,3 +1,6 @@
+import { createHostedBackupWorker } from "./hosted-backup-worker.js";
+import { createHostedBackupJob } from "./hosted-backup-job.js";
+import { runBackupJobStep } from "./backup-job-step.js";
 import { createHostedWorkerPost } from "./hosted-worker-post.js";
 import { maintainChanges } from "./maintenance.js";
 import { DomainError } from "@essential-budget/core/primitives";
@@ -83,7 +86,29 @@ export function createJobDispatchHandler(
       };
       const post = createHostedWorkerPost(config, effects, controller.signal);
       const [jobResult, background] = await Promise.all([
-        dispatchJob(transport, invocation),
+        dispatchJob(
+          {
+            ...transport,
+            backup: (claim) =>
+              runBackupJobStep(
+                claim,
+                {
+                  ...createHostedBackupWorker(
+                    config,
+                    { ...effects, newId: () => crypto.randomUUID() },
+                    controller.signal,
+                  ),
+                  job: createHostedBackupJob(
+                    config,
+                    effects,
+                    controller.signal,
+                  ),
+                },
+                controller.signal,
+              ),
+          },
+          invocation,
+        ),
         (async () => {
           const deliveryResult = await dispatchDelivery(delivery, invocation);
           const maintenanceResult = await maintainChanges(

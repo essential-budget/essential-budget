@@ -39,7 +39,7 @@ for (const name of ["images", "image-cleanup", "job-dispatch"]) {
       `"npm:@imagemagick/magick-wasm@${version}/magick.wasm"`,
     );
   if (
-    name === "images" &&
+    (name === "images" || name === "job-dispatch") &&
     !source.includes(`npm:@imagemagick/magick-wasm@${version}/magick.wasm`)
   )
     throw new Error("Missing trusted decoder resource");

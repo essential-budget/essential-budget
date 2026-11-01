@@ -334,7 +334,7 @@ describe("service-only fenced backup worker RPC", () => {
         SELECT jsonb_build_object('reply',current_setting('synthetic.catalog.reply')::jsonb,'unchanged',current_setting('synthetic.catalog.before')::jsonb=${beforeState});`),
       ).toEqual({ reply: { state: "lease-lost" }, unchanged: true });
     });
-  it("leaves current pointers and public job registration unchanged", async () => {
+  it("leaves current pointers unchanged and never reclaims an active producer", async () => {
     expect(
       await run(
         `SET LOCAL ROLE service_role; SELECT ${rpc("reserve")}; SELECT ${rpc("verify")}; RESET ROLE; ${partCounts}`,

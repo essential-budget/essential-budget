@@ -338,6 +338,15 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_backup_job_reconcile: {
+        Args: {
+          target: string | null;
+          token: string | null;
+          fence_value: string | null;
+          expired: boolean | null;
+        };
+        Returns: boolean | null;
+      };
       fn_backup_publication_authorize: {
         Args: {
           target_job: string | null;
@@ -591,6 +600,15 @@ export type Database = {
       fn_image_metadata_input: {
         Args: {
           input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_job_continue: {
+        Args: {
+          target: string | null;
+          token: string | null;
+          fence_value: string | null;
+          expired: boolean | null;
         };
         Returns: DatabaseJson | null;
       };

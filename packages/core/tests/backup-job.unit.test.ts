@@ -3,6 +3,8 @@ import {
   backupJobRequestSchema,
   backupJobResultSchema,
   requireBackupJob,
+  requireBackupJobTransition,
+  requireBackupJobStep,
 } from "../src/backup-job.js";
 import { id } from "./fixtures.js";
 const request = {
@@ -86,5 +88,60 @@ describe("durable backup job contracts", () => {
     expect(() => requireBackupJob(request, { ...work, jobId: id(4) })).toThrow(
       "invalid_input",
     );
+  });
+});
+
+describe("backup job continuation correlation", () => {
+  it("accepts nondecreasing work, exact completion and terminal refusals", () => {
+    for (const after of [
+      work,
+      { ...work, phase: "catalog", progressDone: 2 },
+      { state: "complete", jobId: id(1), generationId: id(3), progressDone: 2 },
+      { state: "cancelled", jobId: id(1) },
+    ])
+      expect(requireBackupJobTransition(work, after)).toEqual(after);
+    const claim = { jobId: id(1), claimToken: id(2), claimFence: 1 };
+    for (const result of [
+      {
+        state: "backup-progress",
+        jobId: id(1),
+        generationId: id(3),
+        progressDone: 1,
+      },
+      { state: "complete", jobId: id(1), generationId: id(3), progressDone: 1 },
+      { state: "lease-lost", jobId: id(1) },
+      { state: "interrupted" },
+    ])
+      expect(requireBackupJobStep(claim, result)).toEqual(result);
+  });
+  it("refuses switches, regression, malformed transitions and private phase leakage", () => {
+    for (const [before, after] of [
+      [null, work],
+      [work, null],
+      [{ state: "cancelled", jobId: id(1) }, work],
+      [work, { ...work, jobId: id(4) }],
+      [work, { ...work, generationId: id(4) }],
+      [{ ...work, progressDone: 2 }, work],
+    ])
+      expect(() => requireBackupJobTransition(before, after)).toThrow(
+        "invalid_input",
+      );
+    const claim = { jobId: id(1), claimToken: id(2), claimFence: 1 };
+    expect(() => requireBackupJobStep(null, { state: "interrupted" })).toThrow(
+      "invalid_input",
+    );
+    for (const result of [
+      null,
+      work,
+      {
+        state: "backup-progress",
+        jobId: id(4),
+        generationId: id(3),
+        progressDone: 1,
+      },
+    ])
+      expect(() => requireBackupJobStep(claim, result)).toThrow(
+        "invalid_input",
+      );
   });
 });
