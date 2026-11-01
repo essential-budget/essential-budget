@@ -272,3 +272,8 @@ export {
 } from "@essential-budget/core/backup-download-lease";
 
 export { createHostedBackupDownload } from "./hosted-backup-download.js";
+
+export {
+  createBackupDownloadSession,
+  type HeldBackupDownload,
+} from "./backup-download-session.js";

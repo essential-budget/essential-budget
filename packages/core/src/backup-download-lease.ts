@@ -95,3 +95,29 @@ export function requireBackupDownloadExpiry(request: unknown, reply: unknown) {
     throw new DomainError("invalid_input");
   return result.data;
 }
+
+export type BackupDownloadReady = Extract<
+  BackupDownloadLeaseResult,
+  { state: "download-ready" }
+>;
+
+/** A renewal may advance only expiry; captured recovery metadata is immutable. */
+export function requireBackupDownloadRenewal(
+  previous: unknown,
+  reply: unknown,
+): BackupDownloadReady {
+  const before = backupDownloadLeaseResultSchema.safeParse(previous);
+  const after = backupDownloadLeaseResultSchema.safeParse(reply);
+  if (
+    !before.success ||
+    !after.success ||
+    before.data.state !== "download-ready" ||
+    after.data.state !== "download-ready"
+  )
+    throw new DomainError("invalid_input");
+  const { expiresAt: earlier, ...captured } = before.data;
+  const { expiresAt: later, ...renewed } = after.data;
+  if (later < earlier || JSON.stringify(captured) !== JSON.stringify(renewed))
+    throw new DomainError("invalid_input");
+  return after.data;
+}

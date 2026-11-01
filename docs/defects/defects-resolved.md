@@ -10207,3 +10207,20 @@ verified archive mode as well as its bytes. All 1,262 mounted inventory entries,
 mount and container absence verify. Evidence is in
 `.local/linux-production-release-mounted-mode-arm-20261029/`. This is actual
 mounted release proof, separate from application GUI and minimum-runtime proof.
+
+## D721 — Initial automatic-renewal lint rejection
+
+The first automatic download renewal package graph rejects the initial value of
+`cleanupResult` as an unused assignment. All fourteen new lifecycle cases pass in
+that interrupted graph, but the graph fails after 7.455 seconds and is not a
+complete verification result. Preserve `.local/backup-download-renewal-package.log`.
+Remove the redundant initializer while retaining definite assignment in bounded
+cleanup, then rerun the complete package graph and required root gates.
+
+Resolution: remove only the redundant initializer. The complete corrected package
+graph passes twelve tasks, four cached, in 12.214 seconds, including all 446
+integration cases across 46 files and 21 component cases. Root checks pass seven
+tasks, two cached, in 10.17 seconds; all 713 unit cases and the complete 114-file
+per-file four-metric pure coverage gate pass. The nineteen lifecycle cases now also
+exercise late begin/renewal responses, request-start deadlines, definite denial and
+incorrect release correlation. No failure requirement was weakened.

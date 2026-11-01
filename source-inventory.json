@@ -3194,5 +3194,13 @@
   "packages/platform/tests/backup-download-handler.integration.test.ts": {
     "kind": "test",
     "reason": "Real encrypted response integrity, repeated authority checks, credentials, timeouts and noncacheable failures"
+  },
+  "packages/platform/src/backup-download-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped download lease lifecycle with bounded renewal, cancellation, deadlines and truthful cleanup"
+  },
+  "packages/platform/tests/backup-download-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Lease replay, uncertain outcomes, delayed timers, cancellation, stale scope and bounded cleanup"
   }
 }

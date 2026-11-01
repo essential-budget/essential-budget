@@ -459,3 +459,14 @@ Only after all encrypted parts, pages, images and recovery material verify may a
 transaction replace `backup_current`. Keep the previous good generation on every
 earlier failure. Restore writes into isolated staging and validates all entries,
 rows, identities and references before one authorized atomic live commit.
+
+## Browser download lifecycle
+
+The shared platform coordinator renews a replayed begin before export, then renews
+at 45-second intervals measured from request start. A conservative 119-second local
+deadline rejects suspension and clock rollback; current SQL authorization remains
+mandatory for every byte read. Export code checks the captured hold before each
+read/write and completion. Cancellation or stale scope aborts work. A bounded fresh
+cleanup attempt reports confirmation honestly and cannot replace the original
+export failure. Unknown begin identity is retained for exact retry; expiry handles
+unconfirmed holds. See [verification](../plans/migration/evidence/05.5-download-renewal.md).

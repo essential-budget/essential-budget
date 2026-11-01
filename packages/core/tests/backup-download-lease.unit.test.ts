@@ -4,6 +4,7 @@ import {
   backupDownloadLeaseResultSchema,
   requireBackupDownloadLease,
   requireBackupDownloadExpiry,
+  requireBackupDownloadRenewal,
 } from "../src/backup-download-lease.js";
 import { id } from "./fixtures.js";
 const header = `age-encryption.org/v1\n-> scrypt ${"A".repeat(22)} 18\n${"A".repeat(43)}\n--- ${"A".repeat(43)}\n`;
@@ -139,5 +140,35 @@ describe("owner-scoped hosted download lease contracts", () => {
       expect(() =>
         requireBackupDownloadExpiry({ limitRows: 1 }, reply),
       ).toThrow("invalid_input");
+  });
+  it("renews only the expiry of an immutable captured download", () => {
+    const renewed = { ...ready, expiresAt: "2026-11-01T12:03:00.000Z" };
+    expect(requireBackupDownloadRenewal(ready, renewed)).toEqual(renewed);
+    expect(requireBackupDownloadRenewal(ready, ready)).toEqual(ready);
+    expect(() => requireBackupDownloadRenewal(null, ready)).toThrow(
+      "invalid_input",
+    );
+    expect(() => requireBackupDownloadRenewal(ended, ready)).toThrow(
+      "invalid_input",
+    );
+    for (const change of [
+      null,
+      ended,
+      { state: "download-unavailable" },
+      { ...ready, expiresAt: "2026-11-01T12:01:00.000Z" },
+      { ...ready, downloadId: id(8) },
+      { ...ready, requestId: id(8) },
+      { ...ready, budgetId: id(8) },
+      { ...ready, generationId: id(8) },
+      { ...ready, capturedAt: "2026-11-01T11:59:00.000Z" },
+      { ...ready, rowCount: 4 },
+      { ...ready, byteCount: 301 },
+      { ...ready, imageCount: 2 },
+      { ...ready, material: { ...material, keyId: id(8) } },
+      { ...ready, root: { ...ready.root, ciphertextSha256: "c".repeat(64) } },
+    ])
+      expect(() => requireBackupDownloadRenewal(ready, change)).toThrow(
+        "invalid_input",
+      );
   });
 });

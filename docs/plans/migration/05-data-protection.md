@@ -276,3 +276,9 @@ Destroy only isolated test installation state, including keychain entries and br
 ## Gate
 
 All data/image coverage, concurrent backup consistency, retention, interruption, CLI recovery, and replacement-machine tests pass. One shared backup UI is tested through both supported native and browser transports. A small-change incremental is materially smaller than a full backup. Under the developer-approved measurement decision of 2026-10-16 UTC, its non-WAL bytes must be under 5% of the full backup's non-WAL bytes for the controlled fixture. Count all files outside `pg_wal`, including manifests and metadata, on both sides. Preserve and verify every required WAL file; report full/incremental total bytes, WAL bytes, non-WAL bytes, and both ratios separately. The 5% check is not a total-archive-size guarantee. No backup claim depends only on checksums or a successful upload.
+
+The [automatic download lifecycle](evidence/05.5-download-renewal.md) adds immediate
+renewal after begin replay, periodic renewal, conservative suspension-aware deadlines
+and bounded cleanup with explicit confirmation. All 713 units, 446 integrations and
+21 components pass; 114 pure files retain per-file four-metric 100%. All eighteen browser/database smoke cases and final artifact review pass. No whole acceptance row advances.
+Continue immutable export metadata and archive/restore implementation.

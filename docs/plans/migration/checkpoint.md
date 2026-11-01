@@ -1,5 +1,30 @@
 # Migration session checkpoint
 
+## Automatic renewal verified; continue immutable export metadata (2026-11-01)
+
+Download access is committed as `3ecb54d`, with documentation-only mirror `18bbb57`;
+all 671 original non-document files and staged desktop drafts remain preserved.
+The [automatic renewal increment](evidence/05.5-download-renewal.md) adds immediate
+renewal after replay, periodic renewal, immutable metadata checks, suspension-aware
+deadlines, cancellation and honest bounded cleanup. All 713 units, 446 integrations
+across 46 files and 21 components pass. All 114 pure files retain per-file four-metric
+100%: 2,499 statements, 1,932 branches, 588 functions and 2,285 lines. Package checks
+pass twelve tasks, four cached, in 12.214 seconds; root checks pass seven tasks, two
+cached, in 10.17 seconds. D721 is resolved with its original lint failure preserved.
+Next unused defect is D722. Six implementation files are frozen. Source inventory
+covers 801 files; tables/columns remain 88/926 and UI remains 0.0.74.
+
+All eighteen browser/database smoke cases pass in a four-task graph, three cached,
+in 73.908 seconds. Final artifact review passes six tasks, three cached, in 4.867
+seconds: 1,093 inputs, 36 artifacts and 1,271 exact licenses. Formatting, privacy,
+relative links, frozen hashes and independent local disposable absence pass. No SQL
+or managed change is introduced, and no new full SQL or hosted replay is claimed.
+No managed resource/controller is active. Commit and
+mirror documents only, then immediately continue immutable export metadata,
+noncacheable captured image access, streamed archives and atomic restore. Storage
+headroom remains explicit before backup UI acceptance. Keep implementing across
+checkpoints and compaction; website/PWA first, desktop deferred and no GCP required.
+
 ## Noncacheable download boundary verified; continue automatic renewal (2026-11-01)
 
 Public backup management is committed as `595358e`, with documentation-only mirror
