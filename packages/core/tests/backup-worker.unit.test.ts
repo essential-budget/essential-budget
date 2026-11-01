@@ -52,9 +52,24 @@ const operations = [
     ciphertextSha256: "b".repeat(64),
   },
   { operation: "catalog-abandon", ...claim, objectId: id },
+  { operation: "image-prepare", ...claim },
+  { operation: "publish", ...claim },
+  {
+    operation: "image-verify",
+    ...claim,
+    objectId: id,
+    position: 1,
+    metadata: {
+      mimeType: "image/png",
+      byteSize: 100,
+      sha256: "a".repeat(64),
+      width: 5,
+      height: 5,
+    },
+  },
 ];
 describe("strict internal backup worker RPC contracts", () => {
-  it("allows exactly the ten scoped operations with owned validated requests", () => {
+  it("allows exactly the thirteen scoped operations with owned validated requests", () => {
     for (const operation of operations) {
       const result = backupWorkerRequestSchema.parse(operation);
       expect(result).toEqual(operation);
@@ -77,7 +92,7 @@ describe("strict internal backup worker RPC contracts", () => {
     for (const input of [
       null,
       [],
-      { ...claim, operation: "publish" },
+      { ...claim, operation: "restore" },
       { ...operations[2], limitBytes: 4194305 },
       { ...operations[2], cursor: { row: 0, byte: 0 } },
       { ...operations[2], cursor: { row: 1, byte: -1 } },
@@ -92,6 +107,11 @@ describe("strict internal backup worker RPC contracts", () => {
       { ...operations[8], ciphertextSha256: "bad" },
       { ...operations[9], objectId: "bad" },
       { ...operations[9], generationId: id },
+      { ...operations[10], objectId: id },
+      { ...operations[11], generationId: id },
+      { ...operations[12], position: 0 },
+      { ...operations[12], metadata: {} },
+      { ...operations[12], objectId: "bad" },
     ])
       expect(backupWorkerRequestSchema.safeParse(input).success).toBe(false);
   });

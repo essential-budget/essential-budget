@@ -221,6 +221,20 @@
       "scopeRule": "fenced-budget-owner",
       "test": "scripts/tests/backup-catalog.database.test.ts",
       "tables": ["backup_catalog_progress", "backup_catalog_objects"]
+    },
+    {
+      "family": "backup-images",
+      "schema": "eb_private",
+      "scopeRule": "fenced-budget-owner",
+      "test": "scripts/tests/backup-images.database.test.ts",
+      "tables": ["backup_image_progress"]
+    },
+    {
+      "family": "backup-publication",
+      "schema": "eb_private",
+      "scopeRule": "fenced-budget-owner",
+      "test": "scripts/tests/backup-publication.database.test.ts",
+      "tables": ["backup_publications"]
     }
   ],
   "functions": [
@@ -992,6 +1006,31 @@
     {
       "name": "eb_private.fn_backup_catalog_abandon",
       "test": "scripts/tests/backup-catalog.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_work",
+      "test": "scripts/tests/backup-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_prepare",
+      "test": "scripts/tests/backup-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_verify",
+      "test": "scripts/tests/backup-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_publication_authorize",
+      "test": "scripts/tests/backup-publication.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_publish",
+      "test": "scripts/tests/backup-publication.database.test.ts",
       "hostedExecute": []
     }
   ]

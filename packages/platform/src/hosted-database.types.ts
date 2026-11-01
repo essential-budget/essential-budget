@@ -29,6 +29,14 @@ export type Database = {
         next_position: string | null;
         next_link: DatabaseJson | null;
       };
+      backup_image_progress: {
+        generation_id: string;
+        verified_count: string;
+      };
+      backup_publications: {
+        generation_id: string;
+        previous_generation_id: string | null;
+      };
       backup_snapshot_rows: {
         generation_id: string;
         ordinal: string;
@@ -229,6 +237,48 @@ export type Database = {
           object_id: string | null;
           actual_bytes: string | null;
           actual_sha256: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_image_prepare: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_image_verify: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+          position_value: string | null;
+          target_object: string | null;
+          actual_metadata: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_image_work: {
+        Args: {
+          generation: string | null;
+          position_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_publication_authorize: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_publish: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
         };
         Returns: DatabaseJson | null;
       };

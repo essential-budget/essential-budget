@@ -1,3 +1,8 @@
+import { backupPublicationResultSchema } from "@essential-budget/core/backup-publication";
+import type { BackupImagePorts } from "./backup-image-step.js";
+import { backupImageReadRequest } from "./backup-image-policy.js";
+import { backupStorageAbsent } from "./backup-storage-policy.js";
+import { validateImageBytes } from "./image-validation.js";
 import type { CatalogUploadPorts } from "./backup-catalog-step.js";
 import { backupCaptureResultSchema } from "@essential-budget/core/backup-worker";
 import { DomainError } from "@essential-budget/core/primitives";
@@ -18,6 +23,8 @@ export function createHostedBackupWorker(
 ): SnapshotUploadPorts & {
   capture(claim: JobYieldRequest): Promise<unknown>;
   catalog: CatalogUploadPorts;
+  images: BackupImagePorts;
+  publish(claim: JobYieldRequest): Promise<unknown>;
 } {
   const exchange = createHostedServiceExchange(input, effects, signal);
   const post = async (request: unknown) => {
@@ -75,6 +82,38 @@ export function createHostedBackupWorker(
           objectId: reference.id,
         }),
       storage,
+    },
+    images: {
+      prepare: (claim) => post({ ...claim, operation: "image-prepare" }),
+      async read(work) {
+        const reply = await exchange.send(
+          backupImageReadRequest(exchange.projectReference, work),
+        );
+        if (signal.aborted) throw new DomainError("transport_outcome_unknown");
+        if (reply.status !== 200)
+          throw new DomainError(
+            backupStorageAbsent(reply.status, reply.body)
+              ? "file_unavailable"
+              : "transport_outcome_unknown",
+          );
+        return reply.body;
+      },
+      validate: validateImageBytes,
+      verify: (claim, work, metadata) =>
+        post({
+          ...claim,
+          operation: "image-verify",
+          objectId: work.objectId,
+          position: work.position,
+          metadata,
+        }),
+    },
+    async publish(claim) {
+      const reply = backupPublicationResultSchema.safeParse(
+        await post({ ...claim, operation: "publish" }),
+      );
+      if (!reply.success) throw new DomainError("invalid_input");
+      return reply.data;
     },
     newId: () => effects.newId(),
   };

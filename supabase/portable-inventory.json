@@ -35,6 +35,26 @@
     },
     {
       "schema": "eb_private",
+      "table": "backup_image_progress",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "generation_id": "uuid",
+        "verified_count": "int8"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "backup_publications",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "generation_id": "uuid",
+        "previous_generation_id": "uuid?"
+      }
+    },
+    {
+      "schema": "eb_private",
       "table": "backup_snapshot_rows",
       "scope": "excluded",
       "columns": {

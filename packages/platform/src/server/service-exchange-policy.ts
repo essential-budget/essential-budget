@@ -1,3 +1,7 @@
+import {
+  imageMimeSchema,
+  IMAGE_MAX_BYTES,
+} from "@essential-budget/core/images";
 import { z } from "zod";
 import { DomainError } from "@essential-budget/core/primitives";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
@@ -19,6 +23,7 @@ export const serviceResponsePolicySchema = z.discriminatedUnion("kind", [
     maximum: z.number().int().min(201).max(4195512),
   }),
   z.strictObject({ kind: z.literal("storage-write") }),
+  z.strictObject({ kind: z.literal("image-read"), mimeType: imageMimeSchema }),
 ]);
 export type ServiceResponsePolicy = z.infer<typeof serviceResponsePolicySchema>;
 
@@ -64,8 +69,14 @@ export function serviceResponsePlan(
       throw new DomainError("transport_outcome_unknown");
     return { maximum: policy.maximum, format: "bytes" as const };
   }
+  if (policy.kind === "image-read" && status === 200) {
+    if (contentType === null || contentType.toLowerCase() !== policy.mimeType)
+      throw new DomainError("transport_outcome_unknown");
+    return { maximum: IMAGE_MAX_BYTES, format: "bytes" as const };
+  }
   if (
-    (policy.kind === "storage-read" && (status === 400 || status === 404)) ||
+    ((policy.kind === "storage-read" || policy.kind === "image-read") &&
+      (status === 400 || status === 404)) ||
     (policy.kind === "storage-write" && status === 200)
   ) {
     requireServiceJson(contentType);

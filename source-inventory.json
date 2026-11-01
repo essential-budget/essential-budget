@@ -2918,5 +2918,49 @@
   "packages/platform/tests/backup-catalog-step.integration.test.ts": {
     "kind": "test",
     "reason": "Actual catalog encryption and Storage composition with linked root recovery, lost replies, corruption and cancellation"
+  },
+  "packages/core/src/backup-image-work.ts": {
+    "kind": "pure",
+    "reason": "Strict portable validation and pure boundary policy"
+  },
+  "packages/core/tests/backup-image-work.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "packages/core/src/backup-publication.ts": {
+    "kind": "pure",
+    "reason": "Strict portable validation and pure boundary policy"
+  },
+  "packages/core/tests/backup-publication.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "packages/platform/src/server/backup-image-step.ts": {
+    "kind": "effect",
+    "reason": "Fenced runtime orchestration or private transactional database effects"
+  },
+  "packages/platform/src/server/backup-image-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict portable validation and pure boundary policy"
+  },
+  "supabase/migrations/0058_hosted_backup_publication.sql": {
+    "kind": "effect",
+    "reason": "Fenced runtime orchestration or private transactional database effects"
+  },
+  "scripts/tests/backup-images.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "scripts/tests/backup-publication.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of authorization and recovery boundaries"
+  },
+  "packages/platform/tests/backup-image-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction owned-origin and bounded image-read policy controls"
+  },
+  "packages/platform/tests/backup-image-step.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual image decoder and service transport composition with interruption and authority controls"
   }
 }

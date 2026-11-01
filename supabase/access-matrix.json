@@ -622,6 +622,20 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_image_progress",
+      "resourcePolicy": "fenced-budget-owner-publication",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_publications",
+      "resourcePolicy": "fenced-budget-owner-publication",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1578,6 +1592,31 @@
     },
     {
       "name": "eb_private.fn_backup_catalog_abandon",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_work",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_prepare",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_verify",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_publication_authorize",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_publish",
       "presentIn": ["hosted"],
       "execute": []
     }

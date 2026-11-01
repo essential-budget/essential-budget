@@ -1,3 +1,4 @@
+import { imageMetadataSchema } from "./images.js";
 import { z } from "zod";
 import { countSchema, uuidSchema } from "./primitives.js";
 import { jobYieldRequestSchema } from "./job-execution.js";
@@ -6,7 +7,13 @@ import { snapshotUploadDescriptorSchema } from "./backup-upload.js";
 
 export const backupWorkerRequestSchema = z.discriminatedUnion("operation", [
   jobYieldRequestSchema.extend({
-    operation: z.enum(["capture", "context", "catalog-prepare"]),
+    operation: z.enum([
+      "capture",
+      "context",
+      "catalog-prepare",
+      "image-prepare",
+      "publish",
+    ]),
   }),
   snapshotReadRequestSchema.extend({ operation: z.literal("read") }),
   jobYieldRequestSchema.extend({
@@ -32,6 +39,12 @@ export const backupWorkerRequestSchema = z.discriminatedUnion("operation", [
   jobYieldRequestSchema.extend({
     operation: z.literal("catalog-abandon"),
     objectId: uuidSchema,
+  }),
+  jobYieldRequestSchema.extend({
+    operation: z.literal("image-verify"),
+    position: countSchema.positive(),
+    objectId: uuidSchema,
+    metadata: imageMetadataSchema,
   }),
 ]);
 export const backupCaptureResultSchema = z.discriminatedUnion("state", [

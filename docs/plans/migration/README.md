@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [05.4 publication increment](evidence/05.4-hosted-publication.md) verifies actual
+pinned images and atomically publishes complete internal data/catalog generations,
+retaining the previous good generation and reconciling lost replies. All 673 units,
+351 integrations, 21 components, 79 focused SQL cases and 18 browser/database smoke
+cases pass; all 104 pure files retain four-metric 100%. Actual isolated free Supabase
+publication and independent recovery/cleanup pass for 504 rows, eight ciphertext
+objects and one pinned image. All 1,153 full SQL cases across 56 suites pass. Public
+job composition, bounded
+cleanup, exports and complete restore remain pending; continue immediately.
+
 The [05.4 catalog worker increment](evidence/05.4-catalog-worker.md) connects strict
 exact-byte decoding, public-key encryption, immutable reservation/upload/readback
 and fenced catalog receipts through four service-only RPC operations. All 665 units,

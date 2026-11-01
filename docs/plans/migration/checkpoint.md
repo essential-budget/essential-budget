@@ -16,6 +16,54 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Images and publication verified; continue bounded cleanup (2026-11-01)
+
+The catalog worker is committed as `444f022`, with document-only mirror `9a68c6e`.
+All 671 original non-document files and staged desktop drafts remain preserved.
+Continue immediately through the next verified checkpoint.
+
+The [05.4 publication increment](evidence/05.4-hosted-publication.md) verifies actual
+pinned image bytes and atomically publishes internal generations. Previous good
+metadata/files/pins remain intact; stale captures cannot replace newer ones, and
+committed retries cannot move the current pointer backward. Current identity,
+owner, cancellation, attempt and lease checks apply, including outer response
+rollback. No public backup job is registered; bounded cleanup and complete restore
+remain unfinished.
+
+All 673 units, 351 integrations, 21 components, 79 focused SQL cases and 18
+browser/database smoke cases pass. All 104 pure modules meet per-file four-metric
+100%: 2,305 statements, 1,735 branches, 556 functions and 2,109 lines. Static,
+package, focused SQL and smoke graphs take 11.15, 11.31, 95.962 and 73.205 seconds.
+Both inventories and raw types agree with 84 tables/902 columns; hosted types add
+50 lines and local types remain unchanged. Source classification covers 741 files.
+All 1,153 full SQL cases across 56 suites pass in 701.52 seconds
+(701.779-second uncached graph). All twenty-six frozen implementation hashes match.
+The six-task source/artifact graph passes in 4.338 seconds with three cached tasks,
+1,022 source inputs, 35 artifacts and 1,271 exact locked licenses. Full formatting,
+privacy/links, whitespace and independent empty disposable-container checks pass.
+UI 0.0.74.
+
+Actual isolated free Supabase validation passes 504 rows, 5,440,979 plaintext bytes,
+six encrypted data objects, two catalogs and one actual pinned image. Eight POSTs,
+eight ciphertext GETs, one image GET and 44 RPCs complete the generation. All five
+injected lost replies reconcile, all eight ciphertext objects independently decrypt
+and tampering is rejected. Independent SQL confirms one published generation, zero
+pending generations and exact object/pin/publication counts. Browser owners cannot
+list private backup objects. This is not Edge CPU/memory or complete restore proof.
+
+The controller exits successfully after guarded deletion. Two fresh complete
+organization listings confirm temporary-project absence; the second explicitly
+checks that the original project remains. No hosted controller or temporary resource
+is active. D670–D673 preserve formatting, boolean-fixture, ambiguous SQL parameter
+and private-probe review corrections with their actual passing scope.
+
+Next: commit and mirror only documents. Continue the prepared bounded plaintext purge while
+retaining the captured encrypted-key header, verified objects, image pins and
+current/prior generations. Then finish guarded late-object cleanup, download pins,
+progress-safe jobs, streamed exports, content/dependency codecs and atomic restore.
+Next unused defect: D674. Do not stop at a local commit or context boundary; desktop
+and GCP remain deferred.
+
 ## Catalog worker verified; continue images and publication (2026-11-01)
 
 The durable catalog increment is committed as `b4879fe`, with document-only mirror

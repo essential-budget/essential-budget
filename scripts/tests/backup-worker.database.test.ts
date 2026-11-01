@@ -36,6 +36,8 @@ const request = (operation: string) => {
     return `${base}||jsonb_build_object('objectId',${catalog}->'id')`;
   if (operation === "catalog-reserve" || operation === "catalog-verify")
     return `${base}||jsonb_build_object('objectId',${catalog}->'id','ciphertextBytes',COALESCE(NULLIF(${catalog}->'ciphertextBytes','null'::jsonb),to_jsonb(184+(${catalog}->>'plaintextBytes')::bigint+16*(((${catalog}->>'plaintextBytes')::bigint+65535)/65536))),'ciphertextSha256',COALESCE(NULLIF(${catalog}->'ciphertextSha256','null'::jsonb),to_jsonb(repeat('b',64))))`;
+  if (operation === "image-verify")
+    return `${base}||${json({ position: 1, objectId: id(92), metadata: { mimeType: "image/png", byteSize: 100, sha256: "a".repeat(64), width: 5, height: 5 } })}`;
   return base;
 };
 const rpc = (operation: string) =>
@@ -54,7 +56,13 @@ const catalogOperations = [
   "catalog-verify",
   "catalog-abandon",
 ];
-const allOperations = [...operations, ...catalogOperations];
+const allOperations = [
+  ...operations,
+  ...catalogOperations,
+  "image-prepare",
+  "image-verify",
+  "publish",
+];
 const partCounts = `SELECT jsonb_build_object('progress',(SELECT count(*) FROM eb_private.backup_upload_progress),
  'parts',(SELECT count(*) FROM eb_private.backup_upload_parts),'verified',(SELECT count(*) FROM eb_private.backup_upload_parts WHERE state='verified'),
  'abandoned',(SELECT count(*) FROM eb_private.backup_upload_parts WHERE state='abandoned'));`;
@@ -167,7 +175,7 @@ describe("service-only fenced backup worker RPC", () => {
           ciphertextSha256: "b".repeat(64),
         },
       ]),
-      { ...claim, operation: "publish" },
+      { ...claim, operation: "restore" },
       { ...claim, operation: "context", actorId: id(1) },
       { ...claim, operation: "capture", claimFence: 0 },
       { ...claim, operation: "context", claimFence: 1.5 },

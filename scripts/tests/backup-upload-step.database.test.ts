@@ -1,3 +1,9 @@
+import { createRequire } from "node:module";
+import {
+  initializeImageValidator,
+  validateImageBytes,
+} from "../../packages/platform/src/server/image-validation.js";
+import { runBackupImageStep } from "../../packages/platform/src/server/backup-image-step.js";
 import {
   catalogResultSchema,
   decodePreparedCatalog,
@@ -49,6 +55,14 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
     await sql(migrationTransaction(manifest, "hosted", sources));
     await sql(fixture);
     crypto = await createPortableCryptoFixture();
+    const requirePlatform = createRequire(
+      new URL("../../packages/platform/package.json", import.meta.url),
+    );
+    await initializeImageValidator(
+      readFileSync(
+        requirePlatform.resolve("@imagemagick/magick-wasm/magick.wasm"),
+      ),
+    );
   });
   beforeEach(async () => {
     await sql(`BEGIN; ${seed} UPDATE public.jobs SET lease_expires_at=clock_timestamp()+interval '3 minutes';
@@ -56,8 +70,8 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
         recipient=${json(crypto.material)}->>'recipient',encrypted_identity=${json(crypto.material)}->>'encryptedIdentity'; COMMIT;`);
   });
   afterEach(async () => {
-    await sql(`DELETE FROM public.backup_generations; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
-      DELETE FROM eb_private.budget_recovery_keys; DELETE FROM public.import_batches; DELETE FROM public.accounts;
+    await sql(`DELETE FROM public.backup_current; DELETE FROM public.backup_generations; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
+      DELETE FROM eb_private.budget_recovery_keys; DELETE FROM public.file_objects; DELETE FROM public.import_batches; DELETE FROM public.accounts;
       UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(1)}';`);
   });
   afterAll(async () => {
@@ -65,6 +79,12 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
   });
   function harness() {
     const saved = new Map<string, Uint8Array>();
+    const images = new Map<
+      string,
+      { bytes: Uint8Array<ArrayBuffer>; mimeType: string }
+    >();
+    const lostReplies = new Set<string>();
+    const imageReads: string[] = [];
     const methods: string[] = [];
     const controller = new AbortController();
     const ports = createHostedBackupWorker(
@@ -88,9 +108,26 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
             const result = await value(
               `BEGIN; SET LOCAL ROLE service_role; SELECT public.fn_backup_worker(${json(body.request)}); COMMIT;`,
             );
+            if (lostReplies.delete(body.request.operation))
+              throw new Error("Synthetic lost committed worker reply");
             const response = new Response(JSON.stringify(result), {
               headers: { "content-type": "application/json" },
             });
+            Object.defineProperty(response, "url", { value: url });
+            return response;
+          }
+          if (url.includes("/eb-images/")) {
+            const objectId = url.slice(url.lastIndexOf("/") + 1);
+            imageReads.push(objectId);
+            const image = images.get(objectId);
+            const response = image
+              ? new Response(image.bytes.slice().buffer, {
+                  headers: { "content-type": image.mimeType },
+                })
+              : new Response(JSON.stringify({ code: "NoSuchKey" }), {
+                  status: 404,
+                  headers: { "content-type": "application/json" },
+                });
             Object.defineProperty(response, "url", { value: url });
             return response;
           }
@@ -137,6 +174,10 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       ports,
       saved,
       methods,
+      images,
+      imageReads,
+      lostReplies,
+      image: () => runBackupImageStep(claim, ports.images, controller.signal),
       run: () => runSnapshotUploadStep(claim, ports, controller.signal),
       catalog: () =>
         runCatalogUploadStep(claim, ports.catalog, controller.signal),
@@ -464,4 +505,97 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       ).toEqual({ state: "reserved", position: 1, current: 0 });
       expect(h.methods).toEqual(["POST", "GET"]);
     });
+  it("publishes actual encrypted data/catalogs and a decoded pinned image despite lost committed replies", async () => {
+    const picture = await validateImageBytes(
+      new Uint8Array(
+        readFileSync(
+          new URL(
+            "../../packages/platform/tests/fixtures/images/rgb.png",
+            import.meta.url,
+          ),
+        ),
+      ),
+      "image/png",
+    );
+    const imageId = id(93),
+      meta = picture.metadata;
+    await sql(
+      `INSERT INTO public.file_objects(id,budget_id,kind,state,mime_type,sha256,byte_size,width,height,confirmed_at) VALUES('${imageId}','${budget}','image','confirmed',${json(meta)}->>'mimeType',${json(meta)}->>'sha256',(${json(meta)}->>'byteSize')::bigint,(${json(meta)}->>'width')::integer,(${json(meta)}->>'height')::integer,clock_timestamp());`,
+    );
+    const h = harness();
+    h.images.set(imageId, { bytes: picture.bytes, mimeType: meta.mimeType });
+    await completeData(h);
+    let complete: ReturnType<typeof catalogResultSchema.parse> | undefined;
+    for (let step = 0; step < 3; step++) {
+      const result = catalogResultSchema.parse(await h.catalog());
+      if (result.state === "catalog-complete") {
+        complete = result;
+        break;
+      }
+      expect(result.state).toBe("catalog-verified");
+    }
+    if (complete?.state !== "catalog-complete")
+      throw new Error("Expected complete production catalog");
+    expect(await h.ports.publish(claim)).toEqual({ state: "image-required" });
+    h.lostReplies.add("image-verify");
+    await expect(h.image()).rejects.toEqual(
+      platformError("transport_outcome_unknown"),
+    );
+    expect(await h.image()).toEqual({
+      state: "images-complete",
+      generationId: complete.generationId,
+      imageCount: 1,
+    });
+    h.lostReplies.add("publish");
+    await expect(h.ports.publish(claim)).rejects.toThrow(
+      "transport_outcome_unknown",
+    );
+    expect(await h.ports.publish(claim)).toEqual({
+      state: "generation-published",
+      generationId: complete.generationId,
+      previousGenerationId: null,
+      root: complete.root,
+    });
+    const receipts = z
+      .array(
+        z.strictObject({
+          id: z.uuid(),
+          generationId: z.uuid(),
+          plaintextBytes: z.number(),
+          plaintextSha256: z.string(),
+        }),
+      )
+      .parse(
+        await value(`SELECT jsonb_agg(value) FROM (
+      SELECT jsonb_build_object('id',id,'generationId',generation_id,'plaintextBytes',descriptor->'plaintextBytes','plaintextSha256',descriptor->'plaintextSha256') AS value FROM eb_private.backup_upload_parts WHERE state='verified'
+      UNION ALL SELECT jsonb_build_object('id',id,'generationId',generation_id,'plaintextBytes',plaintext_bytes,'plaintextSha256',plaintext_sha256) FROM eb_private.backup_catalog_objects WHERE state='verified') q;`),
+      );
+    expect(receipts).toHaveLength(5);
+    for (const receipt of receipts)
+      expect(
+        await crypto.recoverSummary(
+          h.saved.get(`${receipt.generationId}/${receipt.id}.age`)!,
+        ),
+      ).toEqual({
+        bytes: receipt.plaintextBytes,
+        sha256: receipt.plaintextSha256,
+      });
+    expect(h.methods).toEqual(
+      Array.from({ length: 5 }, () => ["POST", "GET"]).flat(),
+    );
+    expect(h.imageReads).toEqual([imageId]);
+    expect(
+      await value(
+        `SELECT jsonb_build_object('state',g.state,'version',g.version,'current',c.generation_id,'images',(SELECT verified_count FROM eb_private.backup_image_progress),'pins',(SELECT count(*) FROM public.object_pins),'receipts',(SELECT count(*) FROM eb_private.backup_publications),'rows',(SELECT count(*) FROM eb_private.backup_snapshot_rows)) FROM public.backup_generations g JOIN public.backup_current c ON c.generation_id=g.id;`,
+      ),
+    ).toEqual({
+      state: "published",
+      version: 2,
+      current: complete.generationId,
+      images: 1,
+      pins: 1,
+      receipts: 1,
+      rows: 3,
+    });
+  });
 });

@@ -1,8 +1,9 @@
 # Portable recovery sets
 
 Status: versioned manifest, catalog, progress and archive-entry contracts are
-implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Untrusted row codecs, archive IO, publication and restore remain
-pending. Passing metadata checks alone never establish a verified backup.
+implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification and atomic internal publication are verified.
+Untrusted row codecs, archive IO, complete worker composition, cleanup and restore
+remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
 ## Encrypted work units
@@ -34,7 +35,7 @@ opaque identity and exact source/ciphertext metadata, then uploads once and read
 back actual bytes. Lost reservation, upload or verification replies are reconciled
 from durable context. Cancellation stops further operations and retains uncertain
 receipts. Zero-completed-row fragments still advance verified bytes; completed
-source data is distinct from a published or recoverable generation. Publication and complete recovery remain pending. See
+source data is distinct from a published or recoverable generation. Complete recovery remains pending. See
 [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
 
 ## Hosted catalog format
@@ -64,8 +65,8 @@ its immutable cleanup identity. Current owner, job and lease checks apply to eve
 operation, including delayed refusal and transactional rollback after late expiry.
 
 The primitives remain private behind the service-only worker RPC. Actual catalog
-upload/readback composition is implemented; pinned-image verification, atomic
-publication and cleanup remain required. A completed catalog alone does not
+upload/readback composition, pinned-image verification and atomic publication are
+implemented; cleanup and complete recovery remain required. A completed catalog alone does not
 publish a generation or establish full recovery. See
 [durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
 
@@ -81,10 +82,29 @@ unknown reads retain reservations, and proven absence/corruption retains abandon
 IDs for cleanup. Current-owner loss, cancellation or late lease expiry cannot advance
 catalog progress. See [worker evidence](../plans/migration/evidence/05.4-catalog-worker.md).
 
+## Pinned images and atomic publication
+
+One image operation reads at most 2 MiB from its own project, validates actual MIME,
+signatures, pixels, dimensions and digest through the existing trusted decoder, then
+compares every property to captured metadata. SQL verifies the retained immutable
+pin and current owner/attempt/lease before advancing once. A lost committed reply
+resumes from durable progress without re-reading the image. Hosted images remain live
+pinned objects; portable exports will encrypt them separately.
+
+Publication checks complete data, catalogs/root, images and pins, then registers the
+root, records publication and the previous generation, and switches the pointer in
+one transaction. The prior good generation stays intact. Older pending generations
+cannot replace newer captures. Committed replays return their original result without
+moving the pointer backward. Both inner and outer late-expiry checks protect writes;
+replay still requires current owner, job and cancellation authority. Source plaintext
+staging remains for bounded cleanup, while the captured encrypted-key header and
+verified receipts must survive. See [publication evidence](../plans/migration/evidence/05.4-hosted-publication.md).
+
 ## Service-only worker RPC
 
 The hosted worker composes capture, context, read, reserve, verify and abandon,
-plus catalog prepare/reserve/verify/abandon, through one fixed own-project RPC. Shared strict request schemas and independent
+plus catalog prepare/reserve/verify/abandon, image prepare/verify and publication,
+through one fixed own-project RPC. Shared strict request schemas and independent
 SQL checks reject unknown operations, fields and unsafe values. Only the service
 role can execute the wrapper; private primitives remain inaccessible directly.
 The wrapper checks current owner, job attempt, cancellation and lease at the outer

@@ -38,11 +38,14 @@ describe("privileged service exchange boundaries", () => {
       { kind: "worker", status: 202, format: "empty", maximum: 0 },
       { kind: "storage-read", maximum: 4195512 },
       { kind: "storage-write" },
+      { kind: "image-read", mimeType: "image/png" },
     ])
       expect(serviceResponsePolicySchema.parse(policy)).toEqual(policy);
     for (const invalid of [
       null,
       { kind: "unknown" },
+      { kind: "image-read", mimeType: "image/gif" },
+      { kind: "image-read", mimeType: "image/png", maximum: 2097153 },
       { kind: "storage-read", maximum: 4195513 },
       { kind: "storage-read", maximum: 200 },
       { kind: "worker", status: 201, format: "json", maximum: 16384 },
@@ -131,5 +134,41 @@ describe("privileged service exchange boundaries", () => {
         expect(() =>
           serviceResponsePlan(policy, status, "application/json"),
         ).toThrow("transport_outcome_unknown");
+  });
+  it("binds actual live-image MIME to the fixed two MiB read limit", () => {
+    for (const mimeType of ["image/png", "image/jpeg", "image/webp"] as const) {
+      expect(
+        serviceResponsePlan(
+          { kind: "image-read", mimeType },
+          200,
+          mimeType.toUpperCase(),
+        ),
+      ).toEqual({ maximum: 2097152, format: "bytes" });
+      for (const bad of [
+        null,
+        "text/html",
+        "application/octet-stream",
+        "image/png; charset=utf-8",
+      ])
+        expect(() =>
+          serviceResponsePlan({ kind: "image-read", mimeType }, 200, bad),
+        ).toThrow("transport_outcome_unknown");
+      for (const status of [400, 404])
+        expect(
+          serviceResponsePlan(
+            { kind: "image-read", mimeType },
+            status,
+            "application/json",
+          ),
+        ).toEqual({ maximum: 16384, format: "json" });
+      for (const status of [201, 302, 401, 403, 500])
+        expect(() =>
+          serviceResponsePlan(
+            { kind: "image-read", mimeType },
+            status,
+            "application/json",
+          ),
+        ).toThrow("transport_outcome_unknown");
+    }
   });
 });
