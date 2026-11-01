@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,16 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 snapshot increment](evidence/05.4-hosted-snapshot.md) adds private fenced
+owner capture, 38 fixed serializers, permanent currency state, captured encrypted
+keys and immutable image pins. The inventory covers 78 tables and 870 columns.
+All 52 final focused SQL cases pass after correcting the privilege inventory;
+the preceding full run records 1,031 passes and nine inventory failures, preserved
+in the evidence. All 611 units, 18 browser/SQL smoke and 32 browser cases pass;
+89 pure files meet four-metric 100%. Complete encrypted generations, archive IO
+and restore remain pending. Continue bounded reads and encryption without stopping
+at this checkpoint; desktop and GCP remain deferred. No whole acceptance row advances.
 
 Before implementing chunking, choose and prove an immutable snapshot/staging or coordinated-write strategy within hosted transaction/runtime limits. Independent paginated RPCs must not silently mix database states. Run concurrent edits/deletes during backup and assert one coherent recoverable result.
 

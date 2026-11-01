@@ -1,5 +1,76 @@
 # Resolved defects
 
+## D637: installed privilege matrix lacks the new private snapshot resources
+
+Found 2026-10-31 in the complete SQL regression. Nine policy cases fail because
+`supabase/access-matrix.json` omits both new snapshot tables and both private
+functions. The resource and portable inventories were updated, but this separate
+matrix was missed. Existing actual grant-denial and catalog checks pass; no
+permission broadening is indicated. Add explicit hosted-only entries with no
+client read, write or execute grants, then rerun the complete policy suite.
+Preserve the original full-regression result and its failed completeness checks.
+
+Resolution: both tables and both functions now have explicit hosted-only entries
+with empty read/write/execute grant lists. All 52 final capture, inventory,
+baseline and policy cases pass in 26.62 seconds. SQL is unchanged after the full
+1,031-pass/nine-failure regression; that result remains recorded rather than
+relabeled as a full passing replay. See [snapshot evidence](../plans/migration/evidence/05.4-hosted-snapshot.md).
+
+## D636: serializer inventory assertion omits field names containing digits
+
+Found 2026-10-31 in the final focused snapshot run: 35 cases pass and one fails.
+The test's field-name expression excludes digits and therefore misses `sha256`,
+although the fixed production serializer includes it. Match the catalog's actual
+identifier grammar and retain the complete column comparison. A full regression
+was started before this result was inspected; that run is interrupted and cannot
+serve as final evidence. Preserve both logs and run the corrected frozen sources.
+
+Resolution: The identifier expression now includes digits. All four actual catalog/serializer cases pass, including every retained field in all 38 serializers. The interrupted full run exits 130 and leaves one positively identified disposable container, which is removed. The subsequent full regression records 1,031 passes and nine separate access-matrix omissions (D637); all 52 final focused cases pass after that inventory correction. See [snapshot evidence](../plans/migration/evidence/05.4-hosted-snapshot.md).
+
+## D635: runtime snapshot profile overlooks empty and nonordinary relations
+
+Found 2026-10-31 during snapshot review. The initial runtime profile derives table
+identities from ordinary-table columns, so a newly introduced zero-column table,
+partitioned parent or view could be absent from the comparison. Reconcile relation
+identities separately, including nonordinary data relations, and require these
+schema additions to fail before staging. The existing application schema contains
+none of these shapes. Negative controls and final verification remain pending.
+
+Resolution: The runtime guard separately inventories ordinary, empty, partitioned, view, materialized-view and foreign relations. Actual empty-table, partition-parent and view additions all refuse before staging in the passing 24-case snapshot suite. See [snapshot evidence](../plans/migration/evidence/05.4-hosted-snapshot.md).
+
+## D634: large snapshot fixture exceeds the existing account description contract
+
+Found 2026-10-31 in the first expanded snapshot run: 32 cases pass and the large
+fixture fails through the sanitized disposable-database wrapper. Inspection finds
+that its 5 MiB account description violates `ck_accounts_description` (1,000
+characters). Use a retained import-options JSON record, which permits this size,
+for the oversized-record boundary. Preserve the original log; do not relax the
+account constraint or claim a snapshot-performance failure from this setup error.
+Final corrected execution remains pending.
+
+Resolution: The corrected legal import-options fixture captures 10,003 records and a 5,243,370-byte record. The reviewed 35-case run passes. The account limit remains unchanged; the initial 32-pass/one-failure log is retained. See [snapshot evidence](../plans/migration/evidence/05.4-hosted-snapshot.md).
+
+## D633: duplicate catalog column names can hide a missing field
+
+Found 2026-10-31 during snapshot inventory review. Equal array and object lengths
+do not establish unique catalog field names: replacing one column with a duplicate
+can preserve the count while hiding the missing column. The real SQL catalog does
+not contain duplicate names. Require uniqueness before reconciling types and add
+an independent negative control. Final verification remains pending.
+
+Resolution: Explicit actual-column uniqueness now precedes comparison. The independent replacement-with-duplicate negative control passes in the 611-case unit gate; complete pure-file coverage remains enforced. See [snapshot evidence](../plans/migration/evidence/05.4-hosted-snapshot.md).
+
+## D632: inventory ownership checks accept UUID arrays and collapse duplicate catalog tables
+
+Found 2026-10-31 during portable inventory review after its initial unit gate
+passes. Prefix matching accepts `uuid[]` as a single-user ownership/attribution
+field, and constructing a table map collapses duplicate catalog identities. The
+real database catalog currently contains neither case. Require scalar UUID types
+explicitly and reject duplicate catalog tables before reconciling the inventory;
+add negative controls without weakening exact column coverage.
+
+Resolution: The five-case inventory unit suite passes with explicit scalar UUID ownership/attribution and duplicate-table refusal. All 611 unit cases pass and all 89 pure files meet four-metric 100%. See [snapshot evidence](../plans/migration/evidence/05.4-hosted-snapshot.md).
+
 ## D631: personal-manifest fixture retained an unused destructuring binding
 
 Found 2026-10-31 by the portable-format package graph. The fixture removes the

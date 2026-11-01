@@ -56,6 +56,16 @@ requirements. Publishing source and deploying production remain developer-contro
 
 ## Current checkpoint
 
+The [05.4 snapshot increment](evidence/05.4-hosted-snapshot.md) adds private fenced
+owner capture, 38 fixed serializers, permanent currency state, captured encrypted
+keys and immutable image pins. The inventory covers 78 tables and 870 columns.
+All 52 final focused SQL cases pass after correcting the privilege inventory;
+the preceding full run records 1,031 passes and nine inventory failures, preserved
+in the evidence. All 611 units, 18 browser/SQL smoke and 32 browser cases pass;
+89 pure files meet four-metric 100%. Complete encrypted generations, archive IO
+and restore remain pending. Continue bounded reads and encryption without stopping
+at this checkpoint; desktop and GCP remain deferred. No whole acceptance row advances.
+
 The [05.2 portable format increment](evidence/05.2-portable-format.md) implements
 strict scoped content inventories, permanent currency-lock metadata, checksum-bound
 catalog links, safe archive entry contracts and bounded progress with fragment
