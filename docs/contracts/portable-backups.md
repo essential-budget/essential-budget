@@ -1,8 +1,8 @@
 # Portable recovery sets
 
 Status: versioned manifest, catalog, progress and archive-entry contracts are
-implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification and atomic internal publication are verified.
-Untrusted row codecs, archive IO, complete worker composition, cleanup and restore
+implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification, atomic internal publication and bounded staging cleanup are verified.
+Untrusted row codecs, archive IO, complete worker composition, abandoned-object cleanup and restore
 remain pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
 
@@ -96,9 +96,24 @@ root, records publication and the previous generation, and switches the pointer 
 one transaction. The prior good generation stays intact. Older pending generations
 cannot replace newer captures. Committed replays return their original result without
 moving the pointer backward. Both inner and outer late-expiry checks protect writes;
-replay still requires current owner, job and cancellation authority. Source plaintext
-staging remains for bounded cleanup, while the captured encrypted-key header and
-verified receipts must survive. See [publication evidence](../plans/migration/evidence/05.4-hosted-publication.md).
+replay still requires current owner, job and cancellation authority. Bounded cleanup removes source plaintext
+staging while preserving the captured encrypted-key header and verified receipts. See [publication evidence](../plans/migration/evidence/05.4-hosted-publication.md).
+
+## Bounded staging cleanup
+
+After verified publication, service housekeeping deletes at most 256 redundant
+captured rows per transaction. It records exact cumulative progress and rolls back
+on inconsistent counts or persistence failure. A lost committed reply can resume
+with the next bounded batch; completed replay removes zero rows. Pending, unverified
+or unreceipted generations remain untouched.
+
+The captured encrypted-key header, all verified ciphertext receipts, live rows,
+files, image pins and current/prior generation metadata remain intact. This limited
+housekeeping does not depend on the original actor retaining ownership or an active
+job lease. It exposes no captured plaintext. Actual encrypted objects still decrypt
+after staging is gone. See [cleanup evidence](../plans/migration/evidence/05.4-snapshot-purge.md).
+Abandoned-object deletion, active downloads and whole-generation retirement remain
+separate work and must preserve late-upload identities and recoverable generations.
 
 ## Service-only worker RPC
 
@@ -109,8 +124,8 @@ SQL checks reject unknown operations, fields and unsafe values. Only the service
 role can execute the wrapper; private primitives remain inaccessible directly.
 The wrapper checks current owner, job attempt, cancellation and lease at the outer
 handoff, rolling back inner writes when authority expires. Captured plaintext never
-becomes a browser-readable API. Public job registration still awaits catalogs,
-publication and cleanup. See [RPC evidence](../plans/migration/evidence/05.4-backup-rpc.md).
+becomes a browser-readable API. Public job registration still awaits lifecycle cleanup and progress-safe runtime
+composition. See [RPC evidence](../plans/migration/evidence/05.4-backup-rpc.md).
 
 ## Private immutable object transport
 
@@ -125,7 +140,7 @@ an existing object. A successful upload response does not verify a backup. Readb
 checks actual bounded bytes against the canonical envelope and reserved size and
 SHA-256. Exact missing-object evidence differs from corrupt bytes and uncertain
 transport responses. A lost upload reply is reconciled by readback, without another
-upload. Durable progress still requires current fenced SQL authority. The service worker composes this transport; publishing a generation remains pending. See
+upload. Durable progress still requires current fenced SQL authority. The service worker composes this transport and internal publication. See
 [Storage evidence](../plans/migration/evidence/05.4-backup-storage.md).
 
 ## Private hosted capture
@@ -152,8 +167,8 @@ later key changes. Confirmed scoped images remain protected by generation pins.
 The primitive creates a pending generation and leaves the current pointer alone.
 It is inaccessible to application and service roles and is not yet a registered
 public backup job. No API returns these private plaintext records to a browser.
-Verified publication, abandoned-capture cleanup,
-personal exports and required dependency codecs remain part of the pipeline.
+Abandoned-capture cleanup, personal exports and required dependency codecs remain
+unfinished parts of the pipeline.
 
 ## Bounded immutable reads
 

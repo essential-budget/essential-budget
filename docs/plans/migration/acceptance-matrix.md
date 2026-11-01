@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [05.4 bounded cleanup increment](evidence/05.4-snapshot-purge.md) removes at
+most 256 staging rows per transaction after verified publication, retaining all
+recovery headers, ciphertext receipts, files, pins and current/prior generations.
+All 677 units, 355 integrations, 21 components, 60 focused SQL cases and 18
+browser/database smoke cases pass; all 106 pure files retain four-metric 100%.
+Actual production encryption and decryption still pass after all staging rows are
+purged, including a lost committed cleanup reply. All 1,163 full SQL cases across
+57 suites pass. Abandoned ciphertext cleanup, public jobs, complete export and
+restore remain unfinished.
+
 The [05.4 publication increment](evidence/05.4-hosted-publication.md) verifies actual
 pinned images and atomically publishes complete internal data/catalog generations,
 retaining the previous good generation and reconciling lost replies. All 673 units,
