@@ -200,6 +200,8 @@ describe("bounded stored ZIP64 structure", () => {
       field(central, 28, 41, 2),
       changed(central, 30),
       central.slice(0, -1),
+      large.slice(0, -1),
+      new Uint8Array([...central, 0]),
       changed(large, 30),
       changed(central, 46),
       field(central, 57, 0),

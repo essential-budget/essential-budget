@@ -3246,5 +3246,21 @@
   "packages/platform/tests/portable-zip.integration.test.ts": {
     "kind": "test",
     "reason": "Real ZIP library composition, CRC corruption, cancellation and IO failure boundaries"
+  },
+  "packages/core/src/portable-zip-read.ts": {
+    "kind": "pure",
+    "reason": "Bounded archive range validation, contiguous traversal and virtual single-entry range planning; unit-only per-file coverage"
+  },
+  "packages/core/tests/portable-zip-read.unit.test.ts": {
+    "kind": "test",
+    "reason": "Archive gaps, overlaps, safe range arithmetic, owned buffers and complete cursor boundaries"
+  },
+  "packages/platform/src/portable-zip-read.ts": {
+    "kind": "effect",
+    "reason": "Scoped immutable range IO, indexed name reservation and approved-library CRC extraction through a bounded virtual entry"
+  },
+  "packages/platform/tests/portable-zip-read.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual bounded archive extraction, corruption, hidden ranges, duplicate staging and cancellation boundaries"
   }
 }

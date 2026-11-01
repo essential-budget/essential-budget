@@ -10333,3 +10333,30 @@ Resolution: the pure case now mutates the actual submitted subview. All 730 unit
 cases and the 117-file per-file four-metric coverage gate pass again in a five-task
 11.756-second graph. The explicit core type check passes in 3.152 seconds. Runtime
 code and dependency hashes remain unchanged, preserving the actual container proof.
+
+## D732 — Range-reader package lint includes diagnostic snapshots and unused loop bindings
+
+The first range-reader package graph fails after 7.008 seconds on two unused
+fixture iterator bindings and private completed diagnostic scripts inside the
+workspace's lint traversal. Preserve `.local/portable-zip-read-package-first.log`.
+Retain those exact diagnostic sources with a non-source snapshot suffix and make
+the production test loops explicit, including exact names in the large-directory
+case. Do not weaken lint rules or count the interrupted graph as passing.
+
+## D733 — Prefix refactoring leaves exact central-record length rejection uncovered
+
+All 735 units pass in the first range-reader root graph, but the per-file gate
+correctly rejects 99.03% statements/lines and 97.91% branches in the refactored ZIP
+codec. Preserve `.local/portable-zip-read-root-first.log`. Existing shortest-record
+truncation stops at the minimum-size guard; add a truncated large record and an
+appended small record to exercise exact prefix/body length disagreement. Keep the
+100% per-file threshold and rerun the complete gate.
+
+Resolution for D732 and D733: the corrected package graph passes all 473
+integrations and 21 components in twelve tasks, four cached, 10.372 seconds. All
+735 units and the 118-file per-file four-metric coverage gate pass in eight
+uncached tasks, 11.477 seconds. Extra core type checking and platform lint/types
+pass. Ten focused reader cases verify reuse after failed extraction. Both complete
+production-reader scale cases and all eighteen browser/database smoke cases pass.
+The original lint and coverage failures remain preserved; no rule or threshold is
+weakened and no interrupted graph is counted as passing.

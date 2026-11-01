@@ -43,6 +43,10 @@
     "./portable-zip": {
       "types": "./dist/portable-zip.d.ts",
       "default": "./dist/portable-zip.js"
+    },
+    "./portable-zip-read": {
+      "types": "./dist/portable-zip-read.d.ts",
+      "default": "./dist/portable-zip-read.js"
     }
   },
   "scripts": {

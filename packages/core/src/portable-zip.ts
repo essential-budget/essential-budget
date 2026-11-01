@@ -147,9 +147,9 @@ export function inspectPortableZipEnd(
   return directory;
 }
 
-/** Read one bounded central record from the approved writer's ZIP64 profile. */
-export function inspectPortableZipCentral(input: unknown): PortableZipEntry {
-  const view = viewOf(input, 73, portableZipCentralMaxBytes);
+/** Inspect only the fixed prefix before requesting one bounded central record. */
+export function portableZipCentralBytes(input: unknown): number {
+  const view = viewOf(input, 46, 46);
   fixed(view, [
     [0, 4, 0x02014b50],
     [4, 2, 20],
@@ -167,13 +167,24 @@ export function inspectPortableZipCentral(input: unknown): PortableZipEntry {
     extraBytes = view.getUint16(30, true);
   const storedOffset = view.getUint32(42, true),
     large = storedOffset === max32;
+  if (nameBytes < 7 || nameBytes > 40 || extraBytes !== (large ? 28 : 20))
+    throw new DomainError("recovery_invalid");
+  return 46 + nameBytes + extraBytes;
+}
+
+/** Read one bounded central record from the approved writer's ZIP64 profile. */
+export function inspectPortableZipCentral(input: unknown): PortableZipEntry {
+  const view = viewOf(input, 73, portableZipCentralMaxBytes);
   if (
-    nameBytes < 7 ||
-    nameBytes > 40 ||
-    extraBytes !== (large ? 28 : 20) ||
-    view.byteLength !== 46 + nameBytes + extraBytes
+    portableZipCentralBytes(
+      new Uint8Array(view.buffer, view.byteOffset, 46),
+    ) !== view.byteLength
   )
     throw new DomainError("recovery_invalid");
+  const nameBytes = view.getUint16(28, true),
+    extraBytes = view.getUint16(30, true);
+  const storedOffset = view.getUint32(42, true),
+    large = storedOffset === max32;
   const extra = 46 + nameBytes;
   fixed(view, [
     [extra, 2, 1],
@@ -332,4 +343,10 @@ export function completePortableZipEntry(
   )
     throw new DomainError("recovery_invalid");
   return { central, entry, localBytes: writtenBytes };
+}
+
+/** The exact local region includes the fixed ZIP64 header and signed descriptor. */
+export function portableZipLocalBytes(value: unknown): number {
+  const entry = requireEntry(value);
+  return 50 + entry.name.length + entry.bytes + portableZipDescriptorBytes;
 }
