@@ -16,6 +16,46 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Bounded upload coordinator; continue service composition (2026-11-01)
+
+The Storage increment is committed as `382ff2a`, with document-only mirror
+`91484a1`. All 671 original non-document files and staged desktop drafts remain
+preserved. Continue after verification, local commit and any context boundary.
+
+The [05.4 upload-coordinator increment](evidence/05.4-upload-coordinator.md) connects
+captured-context validation, bounded encryption, immutable reservations, actual
+Storage readback and fenced receipt transitions. All 647 units and 319 integration
+cases pass; all 97 pure files meet four-metric 100%. All 67 targeted SQL cases
+across five suites pass, including complete real-database upload coordination. Service RPC composition, catalogs, publication and complete
+restore remain pending; continue directly through these dependencies.
+
+The coordinator validates captured recovery material and exact source/progress
+metadata. It reconciles a pending object before new encryption, reserves before
+upload, sends one immutable POST and verifies actual readback through the current
+SQL fence. Unknown outcomes retain receipts. Actual absent/corrupt objects can be
+abandoned without losing their opaque cleanup identity. A completed source cursor
+does not publish a generation. The public backup job stays unregistered.
+
+The reviewed static graph passes seven tasks in 9.86 seconds with one cached task;
+713 sources are classified. All twelve package tasks pass in 10.524 seconds with
+one cached task, 319 integration cases and 21 components. The first focused SQL
+run retains 65 passes and two fixture failures in 57.85 seconds. D650–D655 preserve
+type, capability-boundary and fixture corrections. The corrected 67-case SQL
+replay passes in 62.52 seconds (62.774-second graph), including all four new
+coordinator cases. The final ten-task static/artifact graph passes uncached in 12.319 seconds,
+covering 989 source inputs, 35 artifacts and 1,271 exact locked licenses.
+Independent disposable cleanup is empty. All seven implementation hashes match;
+final full formatting and privacy checks pass. No SQL migration or frontend
+version change is introduced; the UI remains 0.0.74.
+
+Next: finish final checks, commit and mirror
+documents, then implement service-only fenced RPC wrappers and their bounded HTTP
+transport. Continue hosted catalogs, atomic publication preserving the previous
+generation, safe cleanup, image/download pin lifetimes, streamed portable exports
+and atomic restore. Keep the hosted image-reference catalog distinct from portable
+encrypted image descriptors. Job continuation must count durable work even when a
+part completes no rows. Desktop and GCP remain deferred. Next unused defect: D656.
+
 ## Private Storage verified; continue bounded worker composition (2026-11-01)
 
 The durable receipt increment is committed as `3eac982`, with document-only mirror

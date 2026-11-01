@@ -1,5 +1,72 @@
 # Resolved defects
 
+## D655: full-size snapshot fixture exceeds its disposable SQL output pipe
+
+Found 2026-11-01 in the first coordinator SQL run: 65 cases pass and two fail.
+The new large-record case asks the disposable command pipe for a 4 MiB fragment
+encoded as base64 JSON, exceeding that fixture's existing 1 MiB output ceiling.
+Preparation exposes the expected sanitized recovery failure. Bound this fixture's
+individual reads to 512 KiB, within the requested maximum, while retaining the
+production eight-read assembly, actual 4 MiB encryption, full 5 MiB record,
+independent decryption and four-part terminal assertions. Do not raise the pipe
+ceiling or reduce the tested record/part size. Preserve the 57.85-second failed run.
+
+Resolved 2026-11-01: The test port requests at most 512 KiB per SQL read while production assembly retains its eight-read and 4 MiB bounds. The full 5 MiB record, 4 MiB zero-completion fragment, independent decryption and four-part completion all pass in the corrected 67-case replay. The disposable pipe ceiling is unchanged. See [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
+
+## D654: concurrent-edit fixture gives every account the same unique name
+
+Found 2026-11-01 in the first coordinator SQL run. After capturing 500 accounts,
+the fixture renames every account identically, violating the existing per-budget
+unique-name index before orchestration begins. Keep the post-capture mutation and
+all 502 captured records; retain unique suffixes in the changed names. The run
+records 65 passes and two failures in 57.85 seconds (58.103-second graph). Require
+the corrected complete focused replay rather than discarding either control.
+
+Resolved 2026-11-01: Changed names retain their unique identifiers. The complete 502-record post-capture-mutation, lost-reply and independent-decryption case passes in the corrected 67-case SQL replay. See [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
+
+## D653: explicit upload port overstates the encryption library's buffer type
+
+Found 2026-11-01 in the reviewed coordinator static graph. The pinned encryption
+library returns a Uint8Array with the general buffer type, while the new port
+requires the narrower ArrayBuffer type. Platform build stops after two of four
+tasks in 3.308 seconds. Accept the library's byte-view type at the port; the actual
+Storage boundary still rejects shared/detached buffers and copies validated owned
+bytes. Do not cast the result or remove those runtime checks. Rerun verification.
+
+Resolved 2026-11-01: The port accepts the actual encryption-library byte-view type. Production Storage still validates owned buffers and rejects shared/detached input. Complete static verification, 319 integration cases and actual 4 MiB SQL-to-Storage decryption pass. See [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
+
+## D652: upload coordinator couples its Storage capability to a concrete adapter
+
+Found 2026-11-01 during review after the seven-task static graph passes in
+10.982 seconds. The coordinator derives its port from the concrete HTTP factory,
+instead of depending on its two required capabilities. Define that small explicit
+port and validate its untrusted inspection result through a pure contract before
+verification or abandonment. Unknown states must never become absence. Preserve
+the passing preliminary graph and require the revised complete verification.
+
+Resolved 2026-11-01: The coordinator now depends on explicit upload/inspect capabilities. Pure inspection parsing rejects malformed states and mismatched evidence before any abandonment or verification. Unit coverage remains four-metric 100%; all 319 integration and 67 targeted SQL cases pass. See [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
+
+## D651: database transport fixture uses a browser-only body type
+
+Found 2026-11-01 in the second upload-coordinator static graph. The scripts
+TypeScript environment exposes the runtime Response constructor but not the DOM
+BodyInit name, so the type gate stops the graph after five of seven tasks in
+6.885 seconds. Infer the body argument from that actual constructor, as existing
+transport fixtures do; do not add browser globals to the scripts environment.
+The interrupted coverage run is not passing evidence. Rerun the complete graph.
+
+Resolved 2026-11-01: The fixture body type is inferred from the available Response constructor. Complete static verification and all 67 targeted SQL cases pass without adding browser globals. See [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
+
+## D650: indexed entity count does not retain its TypeScript narrowing
+
+Found 2026-11-01 in the first upload-coordinator static graph. A repeated computed
+property read remains possibly undefined after its guard, so core build fails
+after one of three tasks in 1.72 seconds. Capture the entity count once and guard
+that value; retain the missing-entity refusal without a cast or relaxed schema.
+Rerun the complete static graph and coordinator verification.
+
+Resolved 2026-11-01: The entity count is captured once and narrowed without a cast. Both complete static verification and all 67 targeted SQL cases pass. See [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
+
 ## D649: Storage policy exports an unused object type
 
 Found 2026-10-31 in the first complete Storage-policy static graph. The unused

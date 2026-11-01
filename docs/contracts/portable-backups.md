@@ -20,6 +20,24 @@ parts using the saved encrypted identity and exact passphrase; altered ciphertex
 fails. Archive assembly, metadata binding, scoped browser decryption and atomic
 restore remain separate requirements. See [encryption evidence](../plans/migration/evidence/05.4-portable-encryption.md).
 
+## Bounded upload coordination
+
+The private upload step validates captured metadata, encrypted identity digest,
+source counts, verified byte offsets and cursor continuity before any new work.
+A pending reservation is inspected before another part is encrypted. Exact stored
+bytes are verified through the current fenced SQL routine. Proven absent/corrupt
+objects can be abandoned, retaining their immutable identities for later cleanup.
+Unknown inspection states and transport failures never become absence.
+
+With no pending receipt, the step prepares at most one bounded part, reserves its
+opaque identity and exact source/ciphertext metadata, then uploads once and reads
+back actual bytes. Lost reservation, upload or verification replies are reconciled
+from durable context. Cancellation stops further operations and retains uncertain
+receipts. Zero-completed-row fragments still advance verified bytes; completed
+source data is distinct from a published or recoverable generation. Service RPC
+wrappers, catalogs and publication remain pending. See
+[coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
+
 ## Private immutable object transport
 
 The private `eb-backups` bucket accepts bounded binary objects up to 4,195,512
