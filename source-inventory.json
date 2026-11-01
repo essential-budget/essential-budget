@@ -2830,5 +2830,25 @@
   "scripts/tests/backup-storage.database.test.ts": {
     "kind": "test",
     "reason": "Disposable actual backup bucket policy checks under hostile broad grants and current user roles"
+  },
+  "packages/core/src/backup-upload-context.ts": {
+    "kind": "pure",
+    "reason": "Strict captured upload context, source continuity and immutable receipt correlation"
+  },
+  "packages/core/tests/backup-upload-context.unit.test.ts": {
+    "kind": "test",
+    "reason": "Behavior verification; not production code"
+  },
+  "packages/platform/src/server/backup-upload-step.ts": {
+    "kind": "effect",
+    "reason": "Bounded orchestration of captured context, preparation, durable receipts and immutable Storage; pure validation lives in core"
+  },
+  "packages/platform/tests/backup-upload-step.integration.test.ts": {
+    "kind": "test",
+    "reason": "Behavior verification; not production code"
+  },
+  "scripts/tests/backup-upload-step.database.test.ts": {
+    "kind": "test",
+    "reason": "Behavior verification; not production code"
   }
 }

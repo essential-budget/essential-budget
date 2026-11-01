@@ -1,5 +1,12 @@
 # Migration execution guide
 
+The [05.4 upload-coordinator increment](evidence/05.4-upload-coordinator.md) connects
+captured-context validation, bounded encryption, immutable reservations, actual
+Storage readback and fenced receipt transitions. All 647 units and 319 integration
+cases pass; all 97 pure files meet four-metric 100%. All 67 targeted SQL cases
+across five suites pass, including complete real-database upload coordination. Service RPC composition, catalogs, publication and complete
+restore remain pending; continue directly through these dependencies.
+
 The [05.4 Storage increment](evidence/05.4-backup-storage.md) adds private immutable
 ciphertext uploads and bounded readback that verifies actual bytes. Lost replies
 reconcile without repeating uploads; browser roles cannot access the backup bucket.

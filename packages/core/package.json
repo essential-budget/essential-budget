@@ -83,6 +83,10 @@
     "./backup-object": {
       "types": "./dist/backup-object.d.ts",
       "default": "./dist/backup-object.js"
+    },
+    "./backup-upload-context": {
+      "types": "./dist/backup-upload-context.d.ts",
+      "default": "./dist/backup-upload-context.js"
     }
   },
   "scripts": {

@@ -1,0 +1,296 @@
+import { z } from "zod";
+import { snapshotUploadDescriptorSchema } from "../../packages/core/src/backup-upload.js";
+import { readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+} from "vitest";
+import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
+import { readMigrations } from "../database-inputs.js";
+import { migrationTransaction } from "../policy/migrations.js";
+import { budget, fixture, id, json } from "./mutation-fixture.js";
+import { seed, job, token, capture } from "./backup-snapshot-fixture.js";
+import { createPortableCryptoFixture } from "../../packages/platform/tests/portable-crypto-fixture.js";
+import { createHostedBackupStorage } from "../../packages/platform/src/server/hosted-backup-storage.js";
+import {
+  runSnapshotUploadStep,
+  type SnapshotUploadPorts,
+} from "../../packages/platform/src/server/backup-upload-step.js";
+import { decodeSnapshotUploadContext } from "../../packages/core/src/backup-upload-context.js";
+import { platformError } from "../../packages/core/src/errors.js";
+const claim = { jobId: job, claimToken: token, claimFence: 1 };
+const args = `'${job}','${token}',1`;
+const parse = (value: string): unknown =>
+  JSON.parse(value.split("\n").at(-1) ?? "");
+
+describe("production upload step with durable PostgreSQL receipts and bounded Storage", () => {
+  let database: DisposableDatabase;
+  let crypto: Awaited<ReturnType<typeof createPortableCryptoFixture>>;
+  const sql = (statement: string) =>
+    database.sql("\\set QUIET on\n" + statement);
+  const value = async (statement: string) => parse(await sql(statement));
+  const source = async () =>
+    decodeSnapshotUploadContext(
+      await value(`SELECT eb_private.fn_backup_upload_context(${args});`),
+    );
+  beforeAll(async () => {
+    database = await DisposableDatabase.create();
+    await sql(readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"));
+    const { manifest, sources } = readMigrations(process.cwd());
+    await sql(migrationTransaction(manifest, "hosted", sources));
+    await sql(fixture);
+    crypto = await createPortableCryptoFixture();
+  });
+  beforeEach(async () => {
+    await sql(`BEGIN; ${seed} UPDATE public.jobs SET lease_expires_at=clock_timestamp()+interval '3 minutes';
+      UPDATE eb_private.budget_recovery_keys SET key_id=(${json(crypto.material)}->>'keyId')::uuid,
+        recipient=${json(crypto.material)}->>'recipient',encrypted_identity=${json(crypto.material)}->>'encryptedIdentity'; COMMIT;`);
+  });
+  afterEach(async () => {
+    await sql(`DELETE FROM public.backup_generations; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
+      DELETE FROM eb_private.budget_recovery_keys; DELETE FROM public.import_batches; DELETE FROM public.accounts;
+      UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(1)}';`);
+  });
+  afterAll(async () => {
+    if (database) await database.dispose();
+  });
+  function harness() {
+    const saved = new Map<string, Uint8Array>();
+    const methods: string[] = [];
+    const controller = new AbortController();
+    const storage = createHostedBackupStorage(
+      {
+        projectReference: "a".repeat(20),
+        publishableKey: "sb_publishable_" + "p".repeat(32),
+        secretKey: "sb_secret_" + "s".repeat(32),
+        timeoutMs: 1000,
+      },
+      {
+        now: () => 0,
+        async fetch(url, request) {
+          methods.push(request.method!);
+          const key = url.slice(url.indexOf("eb-backups/") + 11);
+          let body: ConstructorParameters<typeof Response>[0];
+          let status = 200;
+          let contentType = "application/json";
+          if (request.method === "POST") {
+            if (!(request.body instanceof ArrayBuffer))
+              throw new Error("Expected binary upload");
+            expect(saved.has(key)).toBe(false);
+            saved.set(key, new Uint8Array(request.body));
+            body = JSON.stringify({ Key: "eb-backups/" + key });
+          } else {
+            const bytes = saved.get(key);
+            if (bytes) {
+              body = new Uint8Array(bytes).buffer;
+              contentType = "application/octet-stream";
+            } else {
+              body = JSON.stringify({ code: "NoSuchKey" });
+              status = 404;
+            }
+          }
+          const response = new Response(body, {
+            status,
+            headers: { "content-type": contentType },
+          });
+          Object.defineProperty(response, "url", { value: url });
+          return response;
+        },
+      },
+      controller.signal,
+    );
+    const ports: SnapshotUploadPorts = {
+      context: () =>
+        value(`SELECT eb_private.fn_backup_upload_context(${args});`),
+      // The disposable SQL pipe has a 1 MiB output ceiling. Smaller source reads
+      // preserve that bound while the real coordinator still assembles 4 MiB parts.
+      read: (request) =>
+        value(
+          `SELECT eb_private.fn_backup_snapshot_read(${args},${request.cursor.row},${request.cursor.byte},${Math.min(request.limitBytes, 512 * 1024)});`,
+        ),
+      reserve: (_, descriptor) =>
+        value(
+          `SELECT eb_private.fn_backup_upload_reserve(${args},${json(descriptor)});`,
+        ),
+      verify: (_, descriptor) =>
+        value(
+          `SELECT eb_private.fn_backup_upload_verify(${args},'${descriptor.id}',${descriptor.ciphertextBytes},'${descriptor.ciphertextSha256}');`,
+        ),
+      abandon: (_, descriptor) =>
+        value(
+          `SELECT eb_private.fn_backup_upload_abandon(${args},'${descriptor.id}');`,
+        ),
+      storage,
+      newId: randomUUID,
+    };
+    return {
+      ports,
+      saved,
+      methods,
+      run: () => runSnapshotUploadStep(claim, ports, controller.signal),
+    };
+  }
+  it("recovers 502 immutable records with lost upload and committed verification replies", async () => {
+    await sql(`INSERT INTO public.accounts(budget_id,name,balance,type) SELECT '${budget}','Synthetic coordinated '||n,n,'checking' FROM generate_series(1,500) n;
+      SELECT ${capture()}; UPDATE public.accounts SET name='Changed after capture '||id;`);
+    const h = harness();
+    const upload = h.ports.storage.upload;
+    h.ports.storage.upload = async (...args) => {
+      await upload(...args);
+      throw new Error("Synthetic lost upload reply");
+    };
+    let position = 0;
+    for (;;) {
+      const result = await h.run();
+      if (result.state === "data-complete") break;
+      expect(result.state).toBe("upload-verified");
+      if (!("descriptor" in result)) throw new Error("Expected actual receipt");
+      expect(
+        await crypto.recoverSummary(
+          h.saved.get(
+            `${result.descriptor.generationId}/${result.descriptor.id}.age`,
+          )!,
+        ),
+      ).toEqual({
+        bytes: result.descriptor.plaintextBytes,
+        sha256: result.descriptor.plaintextSha256,
+      });
+      position++;
+      expect(position).toBeLessThanOrEqual(3);
+      if (position === 2) {
+        const verify = h.ports.verify;
+        h.ports.verify = async (...args) => {
+          await verify(...args);
+          throw new Error("Synthetic lost verification reply");
+        };
+        await expect(h.run()).rejects.toEqual(
+          platformError("transport_outcome_unknown"),
+        );
+        position++;
+      }
+    }
+    expect(position).toBe(3);
+    const receipts = z
+      .array(snapshotUploadDescriptorSchema)
+      .parse(
+        await value(
+          "SELECT jsonb_agg(descriptor ORDER BY position) FROM eb_private.backup_upload_parts WHERE state='verified';",
+        ),
+      );
+    expect(receipts.reduce((sum, part) => sum + part.rows, 0)).toBe(502);
+    for (const part of receipts)
+      expect(
+        await crypto.recoverSummary(
+          h.saved.get(`${part.generationId}/${part.id}.age`)!,
+        ),
+      ).toEqual({ bytes: part.plaintextBytes, sha256: part.plaintextSha256 });
+    expect(h.methods).toEqual(["POST", "GET", "POST", "GET", "POST", "GET"]);
+    expect(await source()).toMatchObject({
+      state: "upload-context",
+      partCount: 3,
+      completedRows: 502,
+      rowCount: 502,
+      cursor: null,
+      pending: null,
+    });
+    expect(
+      await value("SELECT to_jsonb(count(*)) FROM public.backup_current;"),
+    ).toBe(0);
+    expect(
+      await value(
+        "SELECT to_jsonb(count(*)) FROM public.backup_generations WHERE state='pending';",
+      ),
+    ).toBe(1);
+  });
+  it("uploads and independently decrypts a full 4 MiB zero-completion fragment before continuation", async () => {
+    await sql(`INSERT INTO public.import_batches(budget_id,source_account_key,source_kind,currency,options)
+      VALUES('${budget}','synthetic-coordinator-large','manual','JPY',jsonb_build_object('value',repeat('x',5*1024*1024))); SELECT ${capture()};`);
+    const h = harness();
+    let parts = 0,
+      fragment = false;
+    for (;;) {
+      const result = await h.run();
+      if (result.state === "data-complete") break;
+      if (result.state !== "upload-verified")
+        throw new Error("Expected verified bounded part");
+      const descriptor = result.descriptor;
+      expect(
+        await crypto.recoverSummary(
+          h.saved.get(`${descriptor.generationId}/${descriptor.id}.age`)!,
+        ),
+      ).toEqual({
+        bytes: descriptor.plaintextBytes,
+        sha256: descriptor.plaintextSha256,
+      });
+      if (descriptor.plaintextBytes === 4194304) {
+        expect(descriptor.rows).toBe(0);
+        fragment = true;
+      }
+      parts++;
+      expect(parts).toBeLessThanOrEqual(4);
+    }
+    expect(fragment).toBe(true);
+    expect(parts).toBe(4);
+    expect(await source()).toMatchObject({
+      completedRows: 3,
+      rowCount: 3,
+      partCount: 4,
+      cursor: null,
+    });
+  });
+  it("retains an uncertain reservation, abandons absent bytes and preserves the old opaque identity", async () => {
+    await sql(`SELECT ${capture()};`);
+    const h = harness();
+    const reserve = h.ports.reserve;
+    let first = true;
+    h.ports.reserve = async (...args) => {
+      const result = await reserve(...args);
+      if (first) {
+        first = false;
+        throw new Error("Synthetic lost reservation reply");
+      }
+      return result;
+    };
+    await expect(h.run()).rejects.toEqual(
+      platformError("transport_outcome_unknown"),
+    );
+    expect(h.methods).toEqual([]);
+    expect((await h.run()).state).toBe("upload-abandoned");
+    expect((await h.run()).state).toBe("upload-verified");
+    expect(
+      await value(
+        "SELECT jsonb_object_agg(state,n) FROM (SELECT state,count(*) AS n FROM eb_private.backup_upload_parts GROUP BY state) q;",
+      ),
+    ).toEqual({ abandoned: 1, verified: 1 });
+    expect(h.methods).toEqual(["GET", "POST", "GET"]);
+  });
+  it("refuses verification after current ownership is revoked during upload", async () => {
+    await sql(`SELECT ${capture()};`);
+    const h = harness();
+    const upload = h.ports.storage.upload;
+    h.ports.storage.upload = async (...args) => {
+      await upload(...args);
+      await sql(
+        `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}';`,
+      );
+    };
+    expect(await h.run()).toEqual({ state: "denied" });
+    expect(
+      await value(
+        "SELECT jsonb_build_object('parts',part_count,'rows',completed_rows,'bytes',completed_bytes) FROM eb_private.backup_upload_progress;",
+      ),
+    ).toEqual({ parts: 0, rows: 0, bytes: 0 });
+    expect(
+      await value(
+        "SELECT to_jsonb(state) FROM eb_private.backup_upload_parts;",
+      ),
+    ).toBe("reserved");
+    expect(h.saved.size).toBe(1);
+  });
+});
