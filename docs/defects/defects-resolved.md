@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D639: snapshot reader fixture keeps a runtime schema alias used only as a type
+
+Found 2026-10-31 in the first reader static graph. Lint rejects the local
+`cursorSchema` alias because it is used only through type inference. The graph
+stops before completing unit coverage and the remaining checks. Export the
+inferred cursor type from its core schema and consume that type directly in the
+fixture. Preserve the failed log and rerun the complete static graph.
+
+Resolution: export the inferred `SnapshotCursor` type and use it directly in the
+fixture. The final seven-task static graph passes, including all 623 units and
+91 pure files at four-metric 100%. All 1,057 SQL cases and 18 browser/database
+smoke cases also pass. The initial failed graph is retained. See
+[reader evidence](../plans/migration/evidence/05.4-snapshot-reader.md).
+
 ## D638: maximum-size encryption test times out during a structural byte-array comparison
 
 Found 2026-10-31 in the first portable-encryption package run: 284 integration

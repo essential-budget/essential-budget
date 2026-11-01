@@ -159,6 +159,17 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_snapshot_read: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+          cursor_row: string | null;
+          cursor_byte: string | null;
+          limit_bytes: number | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_backup_snapshot_schema_valid: {
         Args: Record<string, never>;
         Returns: boolean | null;

@@ -2730,5 +2730,29 @@
   "packages/platform/tests/portable-encryption.integration.test.ts": {
     "kind": "test",
     "reason": "Real independent encryption round trips, input-copy lifetime, corruption, wrong keys and sanitized failures"
+  },
+  "supabase/migrations/0052_hosted_backup_snapshot_reads.sql": {
+    "kind": "effect",
+    "reason": "Fenced current-owner reads of bounded immutable entity fragments with resumable byte cursors"
+  },
+  "scripts/tests/backup-snapshot-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic recovery key, running fenced job and scoped financial/image fixtures for disposable snapshot tests"
+  },
+  "scripts/tests/backup-snapshot-read.database.test.ts": {
+    "kind": "test",
+    "reason": "Exact bounded snapshot reconstruction, oversized/UTF-8 fragments, cursor validation and current authority/fence denial"
+  },
+  "packages/core/src/backup-snapshot.ts": {
+    "kind": "pure",
+    "reason": "Bounded snapshot wire contracts and deterministic fragment correlation, byte/row/offset integrity and digest validation"
+  },
+  "packages/core/tests/backup-snapshot.unit.test.ts": {
+    "kind": "test",
+    "reason": "Hostile snapshot envelopes, canonical bytes, cursor and terminal correlation, exact hashes and partial UTF-8/row boundaries"
+  },
+  "packages/platform/tests/portable-crypto-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic production key preparation, public encryption and independent decryption for actual SQL snapshot handoff checks"
   }
 }

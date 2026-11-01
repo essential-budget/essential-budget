@@ -914,6 +914,11 @@
       "name": "eb_private.fn_backup_snapshot_capture",
       "test": "scripts/tests/backup-snapshot.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_read",
+      "test": "scripts/tests/backup-snapshot-read.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

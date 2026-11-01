@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [05.4 bounded-reader increment](evidence/05.4-snapshot-reader.md) validates
+immutable byte ranges, exact digests, entity offsets and continuation cursors,
+including oversized records and split UTF-8. All 1,057 SQL cases across 49 suites,
+18 browser/database smoke cases and 623 units pass; 91 pure files meet four-metric
+100%. Publication, complete downloads and restore remain pending. Continue into
+durable encrypted parts and catalogs; website/PWA work needs no desktop or GCP gate.
+
 The [05.4 encrypted-part increment](evidence/05.4-portable-encryption.md) adds
 bounded canonical X25519 preflight and actual independent public-key encryption
 with exact sizes and digests. All 616 unit, 285 integration and three standalone

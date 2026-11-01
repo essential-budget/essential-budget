@@ -67,6 +67,10 @@
     "./portable-cipher": {
       "types": "./dist/portable-cipher.d.ts",
       "default": "./dist/portable-cipher.js"
+    },
+    "./backup-snapshot": {
+      "types": "./dist/backup-snapshot.d.ts",
+      "default": "./dist/backup-snapshot.js"
     }
   },
   "scripts": {
