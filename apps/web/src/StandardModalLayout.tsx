@@ -22,6 +22,24 @@ interface ModalProps {
   className?: string;
 }
 
+// React can remove an open overlay before Ionic runs its dismissal lifecycle.
+// Release only the shared page lock, and only once no overlay still owns it.
+function releasePageAfterModalRemoval() {
+  requestAnimationFrame(() => {
+    if (
+      document.querySelector(
+        "ion-modal:not(.overlay-hidden), ion-alert:not(.overlay-hidden), ion-action-sheet:not(.overlay-hidden), ion-popover:not(.overlay-hidden), ion-loading:not(.overlay-hidden), ion-picker:not(.overlay-hidden)",
+      )
+    )
+      return;
+    const root = document.querySelector("ion-app") ?? document.body;
+    root
+      .querySelector("ion-router-outlet, #ion-view-container-root")
+      ?.removeAttribute("aria-hidden");
+    document.body.classList.remove("backdrop-no-scroll");
+  });
+}
+
 export function StandardModalLayout({
   isOpen,
   onClose,
@@ -49,6 +67,7 @@ export function StandardModalLayout({
       ?.setAttribute("aria-label", title);
   };
   useEffect(synchronizeLabel, [title]);
+  useEffect(() => releasePageAfterModalRemoval, []);
   useEffect(() => {
     if (isOpen) {
       dismissConfirmed.current = false;
@@ -138,14 +157,7 @@ export function StandardModalLayout({
       }}
       onDidDismiss={() => {
         dismissConfirmed.current = true;
-        requestAnimationFrame(() => {
-          if (
-            !document.querySelector(
-              "ion-modal.show-modal, ion-alert.show-alert, ion-action-sheet.show-action-sheet",
-            )
-          )
-            document.body.classList.remove("backdrop-no-scroll");
-        });
+        releasePageAfterModalRemoval();
         onClose();
       }}
       breakpoints={[0, 1]}

@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 664 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 670 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Browser recovery setup in 05.1
+
+Platform owns ephemeral authorized reads, Worker coordination, immutable-key
+verification and exact uncertain enrollment retries. The browser owns retained
+modal presentation, typed English/Spanish copy, explicit transient print DOM and
+Vite Worker construction. Six added effect/component/test classifications bring
+the inventory to 670 handwritten files. No pure calculation is hidden in these
+effects; all 86 pure files retain four-metric 100% in 591 unit cases.
+
+The shared modal also handles forced unmount without leaving underlying content
+hidden or unlocking a second overlay. Actual browser tests exercise permission
+revocation, cross-tab sign-out and overlapping modals. The expanded smoke suite
+retains all nine mutation cases and adds nine recovery cases. Frontend is 0.0.74;
+no dependency or SQL schema changes occur. See [setup evidence](../plans/migration/evidence/05.1-recovery-setup.md)
+for actual counts, failed attempts, review and complete-backup obligations.
 
 ## Hosted recovery enrollment in 05.1
 

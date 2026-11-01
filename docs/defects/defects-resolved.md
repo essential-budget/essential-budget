@@ -1,5 +1,118 @@
 # Resolved defects
 
+## D627: owner revocation leaves the underlying toolbar inaccessible after form removal
+
+Found 2026-10-31 by the expanded recovery browser run. Revocation closes the
+form and its recovery sheet, but the existing toolbar action cannot be found by
+accessible role afterward. Preserve the expanded smoke log and failure contexts.
+Inspect overlay teardown and underlying accessibility state; keep the required
+current-viewer disabled action and SQL denial assertions.
+
+The focused diagnostic reproduces `aria-hidden=true` on the router outlet and
+`backdrop-no-scroll` after the recovery modal is gone. Pinned Ionic dismissal
+releases those locks only while the overlay remains connected; direct React
+unmount skips that path. The shared layout now schedules guarded cleanup after
+removal and preserves locks while any other overlay remains. Verify revocation,
+sign-out, ordinary modal interactions and overlapping-overlay behavior.
+The first cleanup replay passes revocation but still observes the body scroll
+lock after sign-out; its microtask runs before later framework layout writes.
+Preserve that failure and perform the ownership-guarded cleanup on the next
+animation frame, consistent with the retained dismissal cleanup timing.
+
+Resolution, 2026-10-31: Next-frame guarded shared cleanup restores the router outlet and scroll state after forced removal. Real revocation and cross-tab sign-out pass; a separate browser test confirms another open modal retains its lock until dismissal. All 18 smoke and 32 browser regression cases pass. The failed initial microtask replay remains preserved.
+
+## D626: forced animation completion changes recovery modal state during screenshot capture
+
+Found 2026-10-31 by the expanded recovery browser run. Both localized flows
+time out after screenshots captured with animation disabling; the images show
+the budget page with the modal absent. The five-case run before that capture
+option passed. Preserve the failed log, contexts and images. Diagnose the
+capture interaction and assert the modal survives screenshots without forcibly
+completing the retained component animations.
+
+Resolution, 2026-10-31: Normal screenshot capture preserves the paused sheet animation and modal. Both localized flows pass with a post-capture visibility assertion; failed forced-animation images and log are retained.
+
+## D625: independent-recovery acknowledgment survived a passphrase edit
+
+Found 2026-10-31 during setup review. Editing the passphrase after confirming an
+independent copy left the acknowledgment checked and any prior sheet open. The
+copy could therefore refer to the previous secret. Reset acknowledgment and close
+the transient sheet whenever the chosen passphrase changes, and reset it after
+submission. Add actual browser assertions that editing disables enrollment until
+the current phrase is acknowledged again.
+
+Resolution, 2026-10-31: Passphrase edits close the old sheet and reset acknowledgment; submission also resets it. Both language browser flows assert editing disables enrollment until reacknowledged.
+
+## D624: recovery acknowledgment does not appear checked immediately after pointer activation
+
+Found 2026-10-31 in the first combined browser smoke run. All nine existing cases
+and the recovery denied-read/viewer cases pass; three recovery scenarios fail
+because the accessible checkbox check action reports no state change after its
+click. Preserve `.local/recovery-setup-browser-first.log` and failure contexts.
+Determine whether activation is lost or the custom element publishes its state
+asynchronously; retain a real user interaction and checked-state assertion.
+
+Diagnostic: `.local/recovery-setup-checkbox-diagnostic.log` preserves the failed
+immediate check, then observes `aria-checked` change from false to true without a
+second click. The custom element publishes its state asynchronously. Use one
+pointer click followed by the retrying checked-state assertion; full flow proof
+remains pending.
+
+Resolution, 2026-10-31: The diagnostic proves delayed ARIA publication without a second activation. Tests use one pointer click followed by a checked-state assertion; all 18 smoke cases pass.
+
+## D623: retained recovery factory followed mutable current session state
+
+Found 2026-10-31 during composition review. The initial factory reads the browser
+controller's latest session when invoked, so a retained old reference could create
+a setup operation for a newly selected session. No unauthorized SQL write is
+claimed from inspection. Capture the context, capability and lifetime when the
+session becomes ready, then reject old factories through the existing scope guard.
+Add a cross-selection factory/lifetime regression.
+
+Resolution, 2026-10-31: The factory captures context, keys, crypto and lifetime at readiness and rejects stale scope references. Cross-selection integration and actual sign-out tests pass.
+
+## D622: recovery browser fixture referenced a DOM global in the script type scope
+
+Found 2026-10-31 by the first setup static graph. The popup opener assertion uses
+a browser-only `window` name in the Node-typed test callback. Strict script types
+reject it before browser execution. Preserve `.local/recovery-setup-static-first.log`.
+Use a fixed browser evaluation expression for this assertion and rerun the graph.
+
+Resolution, 2026-10-31: The assertion uses a fixed browser evaluation expression. Strict script types and actual browser checks pass.
+
+## D621: setup draft replaces a loading modal with a second modal instance
+
+Found 2026-10-31 during lifecycle review before browser validation. The draft
+mounts a fallback modal while synchronously creating its controller, then replaces
+it with a separate form/modal component. This risks overlapping Ionic presentation
+and dismissal callbacks. No browser failure is claimed from inspection alone.
+Create the controller before presenting the single form modal; its own loading
+state covers the asynchronous read. Verify the actual browser lifecycle.
+
+Resolution, 2026-10-31: One retained form/modal owns the asynchronous loading state. Both language flows and cancellation, sign-out and revocation tests pass.
+
+## D620: setup composition added an unused convergence-notice prop
+
+Found 2026-10-31 by the reviewed setup package graph. The budget-screen wiring
+edit also added a recovery factory binding to the separate convergence notice,
+which does not use it. Lint correctly rejects the unused binding. Preserve
+`.local/recovery-setup-packages-reviewed.log`; remove the unrelated binding and
+rerun the package graph before claiming build or integration completion.
+
+Resolution, 2026-10-31: The unrelated unused prop is removed. Corrected types, lint and package graphs pass.
+
+## D619: setup controller used crypto-only failures without the translated error boundary
+
+Found 2026-10-31 by the first setup package graph. The controller routes Worker
+failure codes through the shared platform error schema before those codes exist
+in its domain/catalog contract. Strict types reject the mismatch and two failure
+scenarios fail at runtime. The same check flags a redundant, unreachable loading
+branch. Preserve `.local/recovery-setup-packages-first.log`; this interrupted graph
+is not passing evidence. Add the three product recovery errors with complete
+English/Spanish copy and remove the unreachable branch, then rerun the graph.
+
+Resolution, 2026-10-31: The shared domain and complete English/Spanish catalogs now include the three recovery failures; the unreachable branch is removed. Corrected static and 280 integration cases pass.
+
 ## D618: enrollment test fixtures fail strict operation and tuple typing
 
 Found 2026-10-31 in the reviewed enrollment static graph. The existing SQL adapter

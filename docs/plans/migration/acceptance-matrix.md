@@ -1,12 +1,13 @@
 # Acceptance and evidence matrix
 
-The [05.1 owner-enrollment increment](evidence/05.1-recovery-enrollment.md)
-adds transactional owner-only key storage, current-authority replay, immutable
-first enrollment and scoped platform reads/writes. All 1,012 SQL, 591 unit,
-266 integration, 21 component, 31 browser and nine real browser/SQL smoke cases
-pass. All 86 pure files meet four-metric 100%. Localized setup UI is next;
-complete backups/restore and phase 05 remain pending. No whole acceptance row
-advances. Continue website/PWA implementation without desktop or GCP work.
+The [05.1 browser setup increment](evidence/05.1-recovery-setup.md) adds localized
+owner enrollment, existing-key verification, exact uncertain retries, an explicit
+recovery sheet and transient-secret cleanup with the production scoped Worker.
+All 18 browser/PostgreSQL smoke and 32 browser regression cases pass, including
+sign-out, permission loss and shared modal accessibility cleanup. All 86 pure
+files retain four-metric 100%. Complete backups/restore and phase 05 remain
+pending; no whole acceptance row advances. Continue directly into portable
+content and coherent hosted generations without desktop or GCP work.
 
 The [managed worker increment](evidence/04.4-managed-worker.md) now passes actual
 isolated Supabase scheduling, interrupted ten-year job recovery, stale fences,

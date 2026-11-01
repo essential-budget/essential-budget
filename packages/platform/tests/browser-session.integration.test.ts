@@ -332,3 +332,39 @@ it("returns rejected promises for inactive sign-in/sign-out and sanitizes invali
   ).toThrow(expect.objectContaining({ code: "invalid_input" }));
   expect(fetch).not.toHaveBeenCalled();
 });
+
+it("binds retained recovery factories and controllers to their original selected session", async () => {
+  const storage = memoryBrowserStorage();
+  storage.setItem(key, JSON.stringify(authSession()));
+  const controller = createBrowserSession({
+    storage,
+    fetch: async (url) => authResponse(url, readyBootstrap()),
+    createRecoveryWorker: () => ({
+      post() {},
+      listen() {
+        return () => {};
+      },
+      terminate() {},
+    }),
+  });
+  cleanups.push(controller.dispose);
+  controller.select(browserConnection);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const factory = controller.ready().recoverySetup;
+  if (!factory) throw new Error("Expected scoped recovery capability");
+  const setup = factory(sessionUser);
+  controller.select({
+    ...browserConnection,
+    id: "00000000-0000-4000-8000-000000000011",
+  });
+  expect(setup.getSnapshot().phase).toBe("closed");
+  expect(() => factory(sessionUser)).toThrow(
+    expect.objectContaining({ code: "cancelled" }),
+  );
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  expect(controller.ready().recoverySetup).not.toBe(factory);
+  const next = controller.ready().recoverySetup?.(sessionUser);
+  expect(next?.getSnapshot().phase).toBe("loading");
+  controller.disconnect();
+  expect(next?.getSnapshot().phase).toBe("closed");
+});

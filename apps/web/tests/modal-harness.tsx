@@ -11,13 +11,14 @@ import "../src/styles.scss";
 setupIonicReact({ animated: false });
 function Harness() {
   const [open, setOpen] = useState(false);
+  const [second, setSecond] = useState(false);
   const [mounted, setMounted] = useState(true);
   const [mode, setMode] = useState("failure");
   const [calls, setCalls] = useState(0);
   const [aborts, setAborts] = useState(0);
   return (
     <IonApp>
-      <main className="app-shell">
+      <main className="app-shell" id="ion-view-container-root">
         <label>
           Behavior
           <select
@@ -78,10 +79,22 @@ function Harness() {
               await new Promise(() => {});
             }}
           >
+            <button onClick={() => setSecond(true)}>Open second fixture</button>
             <label>
               Fixture input
               <input />
             </label>
+          </StandardModalLayout>
+        )}
+        {second && (
+          <StandardModalLayout
+            isOpen
+            title="Second dialog"
+            onClose={() => setSecond(false)}
+          >
+            <button onClick={() => setMounted(false)}>
+              Remove first fixture
+            </button>
           </StandardModalLayout>
         )}
       </main>

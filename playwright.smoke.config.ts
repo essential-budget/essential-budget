@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./scripts/browser",
-  testMatch: "mutations.spec.ts",
+  testMatch: ["mutations.spec.ts", "recovery.spec.ts"],
   workers: 1,
   fullyParallel: false,
   retries: 0,

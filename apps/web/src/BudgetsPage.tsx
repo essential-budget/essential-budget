@@ -3,6 +3,7 @@ import { IonButton, IonContent, IonInput, IonPage } from "@ionic/react";
 import {
   addOutline,
   pencilOutline,
+  keyOutline,
   refreshOutline,
   trashOutline,
 } from "ionicons/icons";
@@ -16,6 +17,7 @@ import {
   type BudgetViewRow,
   type BrowserSession,
   type CollectionConvergence,
+  type RecoverySetup,
 } from "@essential-budget/platform";
 import {
   useBrowserSession,
@@ -28,17 +30,20 @@ import { IconButton } from "./components/IconButton.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { useApiRequest } from "./useApiRequest.js";
+import { RecoveryKeyDialog } from "./RecoveryKeyDialog.js";
 import "./BudgetsPage.scss";
 
 type Dialog =
-  { mode: "create" } | { mode: "rename" | "delete"; row: BudgetViewRow };
+  | { mode: "create" }
+  | { mode: "rename" | "delete"; row: BudgetViewRow }
+  | { mode: "recovery"; row: BudgetViewRow };
 function BudgetDialog({
   store,
   dialog,
   onClose,
 }: {
   store: BudgetCollection;
-  dialog: Dialog;
+  dialog: Exclude<Dialog, { mode: "recovery" }>;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
@@ -174,9 +179,11 @@ function ConvergenceNotice({
 function BudgetList({
   store,
   convergence,
+  recoverySetup,
 }: {
   store: BudgetCollection;
   convergence: CollectionConvergence | undefined;
+  recoverySetup?: (budgetId: string) => RecoverySetup;
 }) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const { t } = useTranslation();
@@ -226,6 +233,16 @@ function BudgetList({
                 if (row) setDialog({ mode: "rename", row });
               }}
             />
+            {recoverySetup && (
+              <IconButton
+                ionIcon={keyOutline}
+                ariaLabel={t("recoveryTitle")}
+                disabled={!editable}
+                onClick={() => {
+                  if (row) setDialog({ mode: "recovery", row });
+                }}
+              />
+            )}
             <IconButton
               ionIcon={trashOutline}
               ariaLabel={t("deleteBudget")}
@@ -324,22 +341,35 @@ function BudgetList({
           </table>
         )}
       </IonContent>
-      {dialog && (
-        <BudgetDialog
-          store={store}
-          dialog={dialog}
-          onClose={() => setDialog(null)}
-        />
-      )}
+      {dialog &&
+        (dialog.mode === "recovery" ? (
+          recoverySetup && (
+            <RecoveryKeyDialog
+              key={dialog.row.id}
+              budgetId={dialog.row.id}
+              name={dialog.row.name}
+              create={recoverySetup}
+              onClose={() => setDialog(null)}
+            />
+          )
+        ) : (
+          <BudgetDialog
+            store={store}
+            dialog={dialog}
+            onClose={() => setDialog(null)}
+          />
+        ))}
     </>
   );
 }
 function BudgetSession({ controller }: { controller: BrowserSession }) {
   const state = useBrowserSnapshot(controller);
-  return state.status === "ready" ? (
+  const ready = state.status === "ready" ? controller.ready() : null;
+  return ready ? (
     <BudgetList
-      store={controller.ready().budgets}
-      convergence={controller.ready().convergence}
+      store={ready.budgets}
+      convergence={ready.convergence}
+      {...(ready.recoverySetup ? { recoverySetup: ready.recoverySetup } : {})}
     />
   ) : (
     <IonContent role="main">

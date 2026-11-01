@@ -2,6 +2,35 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  recoveryTitle: "Backup Passphrase",
+  recoveryBudget: "Budget: {{name}}",
+  recoveryCompleteSetHelp:
+    "Recovery requires a complete backup set and its passphrase, even if you lose this device.",
+  recoveryPassphraseHelp:
+    "Choose several randomly selected words with at least 20 characters. You can paste from a password manager. Spaces and capitalization matter.",
+  recoveryPassphrase: "Backup passphrase",
+  recoveryConfirm: "Confirm backup passphrase",
+  recoveryShow: "Show passphrase and confirmation",
+  recoverySheet: "Show recovery sheet",
+  recoverySheetTitle: "Budget recovery sheet",
+  recoverySheetHelp:
+    "Keep this exact passphrase somewhere you can access without this device. You will also need a complete backup set. A copy stored only on the same drive does not protect against losing that drive. Protect this sheet from other people.",
+  recoveryIndependent:
+    "I can retrieve this passphrase without this device, for example from a printed record or a separately accessible password manager.",
+  recoveryEnroll: "Set backup passphrase",
+  recoveryVerified:
+    "Passphrase verified. Keep your complete backup set and passphrase in separately accessible places.",
+  recoveryConfigured:
+    "A backup passphrase is already set. Enter it to verify access.",
+  recoveryVerify: "Verify passphrase",
+  recoveryUnconfirmed:
+    "This save is not confirmed. Try again to check it safely before making another change.",
+  recoveryPreparing: "Preparing your recovery key…",
+  recoveryVerifying: "Verifying your passphrase…",
+  recoverySheetBlocked:
+    "Allow popups to open your recovery sheet, then try again.",
+  recoveryNotBackup: "Setting a passphrase does not create a backup.",
+  print: "Print",
   liveUpdatesInterrupted:
     "Live updates are interrupted. You can retry the connection.",
   createBudget: "Create Budget",
@@ -113,6 +142,35 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  recoveryTitle: "Frase de respaldo",
+  recoveryBudget: "Presupuesto: {{name}}",
+  recoveryCompleteSetHelp:
+    "La recuperación requiere una copia de seguridad completa y su frase de acceso, incluso si pierdes este dispositivo.",
+  recoveryPassphraseHelp:
+    "Elige varias palabras al azar con un mínimo de 20 caracteres. Puedes pegar desde un gestor de contraseñas. Los espacios y las mayúsculas importan.",
+  recoveryPassphrase: "Frase de acceso al respaldo",
+  recoveryConfirm: "Confirma la frase de respaldo",
+  recoveryShow: "Mostrar la frase y la confirmación",
+  recoverySheet: "Mostrar hoja de recuperación",
+  recoverySheetTitle: "Hoja de recuperación del presupuesto",
+  recoverySheetHelp:
+    "Guarda esta frase exacta en un lugar al que puedas acceder sin este dispositivo. También necesitarás una copia de seguridad completa. Una copia guardada solo en la misma unidad no te protege si pierdes esa unidad. Protege esta hoja de otras personas.",
+  recoveryIndependent:
+    "Puedo recuperar esta frase sin este dispositivo, por ejemplo desde un registro impreso o un gestor de contraseñas accesible por separado.",
+  recoveryEnroll: "Establecer frase de respaldo",
+  recoveryVerified:
+    "Frase verificada. Guarda la copia de seguridad completa y la frase en lugares accesibles por separado.",
+  recoveryConfigured:
+    "Ya hay una frase de respaldo establecida. Escríbela para verificar el acceso.",
+  recoveryVerify: "Verificar frase",
+  recoveryUnconfirmed:
+    "Este guardado no está confirmado. Reintenta para comprobarlo de forma segura antes de hacer otro cambio.",
+  recoveryPreparing: "Preparando tu clave de recuperación…",
+  recoveryVerifying: "Verificando tu frase…",
+  recoverySheetBlocked:
+    "Permite las ventanas emergentes para abrir tu hoja de recuperación y vuelve a intentarlo.",
+  recoveryNotBackup: "Establecer una frase no crea una copia de seguridad.",
+  print: "Imprimir",
   liveUpdatesInterrupted:
     "Las actualizaciones en vivo se interrumpieron. Puedes reintentar la conexión.",
   createBudget: "Crear presupuesto",
@@ -228,6 +286,11 @@ export const commonEs = {
   plannerRemaining: "Restante",
 } satisfies TranslationOf<typeof commonEn>;
 export const errorsEn = {
+  recovery_invalid:
+    "This recovery key could not be unlocked. Check the passphrase and recovery material.",
+  recovery_memory:
+    "This device could not allocate enough memory. Close other apps or try another device.",
+  recovery_failed: "The recovery operation could not finish. Try again.",
   unauthenticated: "Sign in again to continue.",
   denied: "You do not have permission to do this.",
   capability_unavailable:
@@ -275,6 +338,12 @@ export const errorsEn = {
   translation_load: "This page could not load. Try again.",
 } satisfies Record<DomainErrorCode, string> & Record<string, string>;
 export const errorsEs = {
+  recovery_invalid:
+    "No se pudo desbloquear esta clave de recuperación. Comprueba la frase y el material de recuperación.",
+  recovery_memory:
+    "Este dispositivo no pudo reservar suficiente memoria. Cierra otras aplicaciones o prueba otro dispositivo.",
+  recovery_failed:
+    "No se pudo completar la operación de recuperación. Vuelve a intentarlo.",
   unauthenticated: "Vuelve a iniciar sesión para continuar.",
   denied: "No tienes permiso para hacer esto.",
   capability_unavailable:

@@ -352,3 +352,35 @@ for (const language of ["en", "es"] as const) {
     await expect(page.getByLabel("Calls", { exact: true })).toHaveText("3");
   });
 }
+
+test("removing one modal preserves another modal's accessibility lock until it closes", async ({
+  page,
+}) => {
+  await page.goto(`${browserTestOrigins.development}/tests/modal-harness.html`);
+  await openModal(page, page.getByRole("button", { name: "Open fixture" }));
+  const first = page.locator('ion-modal[aria-label="Test dialog"]');
+  await first
+    .getByRole("button", { name: "Open second fixture", exact: true })
+    .click();
+  const second = page.locator('ion-modal[aria-label="Second dialog"]');
+  await expect(second).toBeVisible();
+  await second
+    .getByRole("button", { name: "Remove first fixture", exact: true })
+    .click();
+  await expect(first).toHaveCount(0);
+  await expect(second).toBeVisible();
+  await expect(page.locator("#ion-view-container-root")).toHaveAttribute(
+    "aria-hidden",
+    "true",
+  );
+  await expect(page.locator("body")).toHaveClass(/backdrop-no-scroll/);
+  await second.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(second).toHaveCount(0);
+  await expect(page.locator("#ion-view-container-root")).not.toHaveAttribute(
+    "aria-hidden",
+    "true",
+  );
+  await expect(page.locator("body")).not.toHaveClass(/backdrop-no-scroll/);
+  await page.getByRole("button", { name: "Open fixture", exact: true }).click();
+  await expect(first).toBeVisible();
+});

@@ -1,3 +1,8 @@
+import { createRecoverySetup, type RecoverySetup } from "./recovery-setup.js";
+import {
+  createBrowserRecoveryCrypto,
+  type RecoveryWorkerPort,
+} from "./browser-recovery-crypto.js";
 import type { WebSocketLikeConstructor } from "@supabase/realtime-js";
 import {
   hostedConnectionSchema,
@@ -44,6 +49,7 @@ export type BrowserSessionState = Readonly<
 export function createBrowserSession(
   effects: BrowserAuthEffects & {
     mutationStorage?: Storage;
+    createRecoveryWorker?: () => RecoveryWorkerPort;
     realtime?: {
       transport: WebSocketLikeConstructor;
       foreground?(listener: () => void): () => void;
@@ -59,6 +65,9 @@ export function createBrowserSession(
   let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
   let data: DataAdapter | undefined;
   let budgets: BudgetCollection | undefined;
+  let recoveryCrypto:
+    ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
+  let recoverySetup: ((budgetId: string) => RecoverySetup) | undefined;
   let convergence: CollectionConvergence | undefined;
   let subscriptions: ReturnType<typeof createHostedSubscriptions> | undefined;
   let identity: AuthIdentity | null = null;
@@ -84,6 +93,8 @@ export function createBrowserSession(
     bootstrap?.dispose();
     bootstrap = undefined;
     data = undefined;
+    recoveryCrypto = undefined;
+    recoverySetup = undefined;
     identity = null;
     scope.clear();
   }
@@ -157,6 +168,12 @@ export function createBrowserSession(
           },
         ),
       });
+      if (effects.createRecoveryWorker)
+        recoveryCrypto = createBrowserRecoveryCrypto({
+          connection: context,
+          scope,
+          createWorker: effects.createRecoveryWorker,
+        });
       const currentBootstrap = createSessionBootstrap({
         connection: context,
         scope,
@@ -185,6 +202,27 @@ export function createBrowserSession(
                 }
               : {}),
           });
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          recoveryCrypto &&
+          !recoverySetup
+        ) {
+          const captured = snapshot.context;
+          const keys = data.recoveryKeys;
+          const crypto = recoveryCrypto;
+          const lifetime = scope.captureSession(captured).signal;
+          recoverySetup = (budgetId) => {
+            scope.captureSession(captured);
+            return createRecoverySetup({
+              context: captured,
+              budgetId,
+              lifetime,
+              keys,
+              crypto,
+            });
+          };
         }
         if (
           snapshot.status === "ready" &&
@@ -349,6 +387,7 @@ export function createBrowserSession(
       return {
         data,
         budgets,
+        recoverySetup,
         convergence,
         context: state.context,
         bootstrap: state.bootstrap,

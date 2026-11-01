@@ -8,6 +8,7 @@ import {
   previewLocale,
   runtimeSchema,
 } from "@essential-budget/platform";
+import { createRecoveryWorker } from "./recovery-worker.js";
 import { BrowserApplication } from "./BrowserApplication.js";
 import { App } from "./App.js";
 import { createLocaleSession } from "./localization.js";
@@ -62,6 +63,7 @@ const browser =
   runtime === "web"
     ? createBrowserSession({
         mutationStorage: localStorage,
+        createRecoveryWorker,
         realtime: {
           transport: WebSocket,
           foreground: (listener) => {

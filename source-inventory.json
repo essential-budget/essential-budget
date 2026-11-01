@@ -2654,5 +2654,29 @@
   "supabase/migrations/0050_hosted_recovery_keys.sql": {
     "kind": "effect",
     "reason": "Hosted SQL storage, validation, transactional owner authority, receipts and identifier delivery; verified against real PostgreSQL"
+  },
+  "packages/platform/src/recovery-setup.ts": {
+    "kind": "effect",
+    "reason": "Scoped ephemeral recovery reads, Worker calls, committed enrollment retries and cancellation orchestration"
+  },
+  "apps/web/src/RecoveryKeyDialog.tsx": {
+    "kind": "component",
+    "reason": "Localized owner enrollment and verification UI using the retained modal and shared request capability"
+  },
+  "apps/web/src/recovery-sheet.ts": {
+    "kind": "effect",
+    "reason": "Explicit user-requested transient recovery print document using text nodes and guaranteed close cleanup"
+  },
+  "apps/web/src/recovery-worker.ts": {
+    "kind": "effect",
+    "reason": "Vite Worker constructor, message listeners and termination at the browser composition boundary"
+  },
+  "packages/platform/tests/recovery-setup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Ephemeral recovery setup lifecycle, secret-free observations, authority failures and exact uncertain retries"
+  },
+  "scripts/browser/recovery.spec.ts": {
+    "kind": "test",
+    "reason": "Actual browser production Worker and disposable PostgreSQL recovery enrollment, verification, loss retry, permissions and secret boundaries"
   }
 }

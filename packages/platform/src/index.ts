@@ -245,3 +245,9 @@ export { createHostedSubscriptions } from "./hosted-subscriptions.js";
 export { type CollectionConvergence } from "./collection-convergence.js";
 
 export type { RecoveryKeysCapability } from "./capability-contracts.js";
+
+export {
+  createRecoverySetup,
+  type RecoverySetup,
+  type RecoverySetupState,
+} from "./recovery-setup.js";
