@@ -1,0 +1,273 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  backupCreateRequestSchema,
+  backupListRequestSchema,
+  backupGenerationSchema,
+} from "@essential-budget/core";
+import { createAdapterScope } from "../src/adapter-scope.js";
+import { createDataAdapter, type DataTransport } from "../src/data-adapter.js";
+import { createHostedDataTransport } from "../src/hosted-data-transport.js";
+const id = "00000000-0000-4000-8000-000000000001",
+  other = "00000000-0000-4000-8000-000000000002";
+const now = "2026-11-01T00:00:00.000Z";
+const ready = {
+  state: "ready",
+  mode: "hosted",
+  instanceId: id,
+  user: { id, email: null },
+  instanceRole: "member",
+  preferences: { language: "en", formatLocale: "en-US", appearance: "device" },
+  timezone: "UTC",
+  selectedBudgetId: null,
+  localRecoveryRequired: false,
+  scopeRevision: 0,
+  budgets: [],
+};
+const command = backupCreateRequestSchema.parse({
+  requestId: id,
+  scope: { kind: "budget", budgetId: id },
+  kind: "logical",
+});
+const query = backupListRequestSchema.parse({
+  budgetId: id,
+  limit: 1,
+  cursor: null,
+});
+const generation = backupGenerationSchema.parse({
+  id,
+  scope: { kind: "budget", budgetId: id },
+  kind: "logical",
+  parentId: null,
+  state: "published",
+  formatVersion: 1,
+  schemaChecksum: "a".repeat(64),
+  keyFingerprint: "b".repeat(64),
+  manifestSha256: "c".repeat(64),
+  verifiedAt: now,
+  publishedAt: now,
+  createdAt: now,
+  version: 1,
+});
+const page = {
+  budgetId: id,
+  currentGenerationId: id,
+  generations: [generation],
+  nextCursor: null,
+};
+const jobs = { budgetId: id, jobs: [], nextCursor: null };
+const receipt = { requestId: id, jobId: other };
+function setup(
+  execute: DataTransport["execute"] = async (call) => {
+    call.dispatched();
+    return call.operation === "backup.read"
+      ? generation
+      : call.operation === "backup.list"
+        ? page
+        : call.operation === "backup.jobs"
+          ? jobs
+          : receipt;
+  },
+  mode: "local" | "hosted" = "hosted",
+) {
+  const scope = createAdapterScope(),
+    connection = scope.select({ connectionId: id, mode }),
+    session = scope.bind(connection, { ...ready, mode }),
+    transport = { execute: vi.fn(execute) };
+  return {
+    scope,
+    connection,
+    session,
+    transport,
+    adapter: createDataAdapter({
+      connection,
+      scope,
+      transport,
+      timeoutMs: 100,
+    }),
+  };
+}
+afterEach(() => vi.useRealTimers());
+describe("scoped hosted backup management", () => {
+  it("returns exact durable receipts and correlated metadata and discovery pages", async () => {
+    const h = setup();
+    expect(await h.adapter.backups.create(h.session, command)).toEqual(receipt);
+    expect(
+      await h.adapter.backups.read(h.session, { generationId: id }),
+    ).toEqual(generation);
+    const results = await Promise.all([
+      h.adapter.backups.list(h.session, query),
+      h.adapter.backups.jobs(h.session, query),
+    ]);
+    expect(results).toEqual([page, jobs]);
+    expect(
+      h.transport.execute.mock.calls.map(([call]) => call.operation),
+    ).toEqual(["backup.mutate", "backup.read", "backup.list", "backup.jobs"]);
+    expect(
+      h.transport.execute.mock.calls.every(([call]) => call.signal.aborted),
+    ).toBe(true);
+  });
+  it("rejects invalid requests and unavailable native operations before effects", async () => {
+    const h = setup();
+    const forged = { ...command, passphrase: "Synthetic forbidden secret" };
+    await expect(
+      h.adapter.backups.create(h.session, forged),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    await expect(
+      h.adapter.backups.read(h.session, { generationId: "bad" }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    await expect(
+      h.adapter.backups.list(h.session, { ...query, limit: 0 }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    await expect(
+      h.adapter.backups.jobs(h.session, { ...query, limit: 51 }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(h.transport.execute).not.toHaveBeenCalled();
+    const local = setup(undefined, "local");
+    for (const invoke of [
+      () => local.adapter.backups.create(local.session, command),
+      () => local.adapter.backups.read(local.session, { generationId: id }),
+      () => local.adapter.backups.list(local.session, query),
+      () => local.adapter.backups.jobs(local.session, query),
+    ])
+      await expect(invoke()).rejects.toMatchObject({
+        code: "capability_unavailable",
+      });
+    expect(local.transport.execute).not.toHaveBeenCalled();
+  });
+  it("refuses wrong generation, budget, cursor and receipt correlations", async () => {
+    const h = setup();
+    h.transport.execute.mockResolvedValue({ ...generation, id: other });
+    await expect(
+      h.adapter.backups.read(h.session, { generationId: id }),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    for (const reply of [
+      { ...page, budgetId: other },
+      { ...page, nextCursor: { createdAt: now, id: other } },
+      {},
+    ]) {
+      h.transport.execute.mockResolvedValue(reply);
+      await expect(
+        h.adapter.backups.list(h.session, query),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    h.transport.execute.mockResolvedValue({ ...jobs, budgetId: other });
+    await expect(
+      h.adapter.backups.jobs(h.session, query),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    h.transport.execute.mockResolvedValue({ ...receipt, requestId: other });
+    await expect(
+      h.adapter.backups.create(h.session, command),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+  });
+  it("retains uncertain creation after timeout and releases capacity for an exact retry", async () => {
+    vi.useFakeTimers();
+    const h = setup(async (call) => {
+      call.dispatched();
+      return new Promise(() => {});
+    });
+    const pending = h.adapter.backups.create(h.session, command),
+      checked = expect(pending).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    await vi.advanceTimersByTimeAsync(100);
+    await checked;
+    h.transport.execute.mockResolvedValue(receipt);
+    expect(await h.adapter.backups.create(h.session, command)).toEqual(receipt);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+  it("invalidates stale discovery and creation replies after sign-out", async () => {
+    const resolvers: Array<(value: unknown) => void> = [];
+    const h = setup(async (call) => {
+      call.dispatched();
+      return new Promise((resolve) => resolvers.push(resolve));
+    });
+    const read = h.adapter.backups.list(h.session, query),
+      create = h.adapter.backups.create(h.session, command);
+    const checks = [
+      expect(read).rejects.toMatchObject({ code: "cancelled" }),
+      expect(create).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      }),
+    ];
+    h.scope.clear();
+    await Promise.all(checks);
+    resolvers[0]!(page);
+    resolvers[1]!(receipt);
+    await Promise.resolve();
+    await expect(
+      h.adapter.backups.jobs(h.session, query),
+    ).rejects.toMatchObject({ code: "cancelled" });
+  });
+  it("uses only pinned hosted RPC routes with transient authentication and no stored secrets", async () => {
+    const h = setup(),
+      reference = "a".repeat(20),
+      origin = `https://${reference}.supabase.co`;
+    const accessToken =
+      "e30." +
+      Buffer.from(
+        JSON.stringify({
+          sub: id,
+          session_id: other,
+          role: "authenticated",
+          iss: origin + "/auth/v1",
+          aud: "authenticated",
+        }),
+      ).toString("base64url") +
+      ".synthetic";
+    const fetch = vi.fn(async (url: string, init: RequestInit) => {
+      expect(init).toMatchObject({
+        method: "POST",
+        redirect: "error",
+        cache: "no-store",
+        credentials: "omit",
+      });
+      const values = url.endsWith("fn_session_bootstrap")
+        ? ready
+        : url.endsWith("fn_backup_create")
+          ? receipt
+          : url.endsWith("fn_backup_read")
+            ? generation
+            : url.endsWith("fn_backup_list")
+              ? page
+              : jobs;
+      const response = Response.json(values);
+      Object.defineProperty(response, "url", { value: url });
+      return response;
+    });
+    const adapter = createDataAdapter({
+      connection: h.connection,
+      scope: h.scope,
+      transport: createHostedDataTransport(
+        {
+          projectReference: reference,
+          publishableKey: "sb_publishable_" + "p".repeat(32),
+          userId: id,
+        },
+        { fetch, credentials: async () => ({ userId: id, accessToken }) },
+      ),
+    });
+    const session = h.scope.bind(
+      h.connection,
+      await adapter.bootstrap(h.connection),
+    );
+    await adapter.backups.create(session, command);
+    await adapter.backups.read(session, { generationId: id });
+    await adapter.backups.list(session, query);
+    await adapter.backups.jobs(session, query);
+    expect(fetch.mock.calls.map(([url]) => url.split("/").at(-1))).toEqual([
+      "fn_session_bootstrap",
+      "fn_backup_create",
+      "fn_backup_read",
+      "fn_backup_list",
+      "fn_backup_jobs",
+    ]);
+    expect(JSON.parse(String(fetch.mock.calls[1]![1].body))).toEqual({
+      request: command,
+    });
+  });
+});

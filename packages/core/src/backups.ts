@@ -1,5 +1,11 @@
+import { jobStatusSchema } from "./jobs.js";
 import { z } from "zod";
-import { instantSchema, uuidSchema, versionSchema } from "./primitives.js";
+import {
+  countSchema,
+  instantSchema,
+  uuidSchema,
+  versionSchema,
+} from "./primitives.js";
 
 export const backupScopeSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("local-instance") }),
@@ -68,3 +74,119 @@ export const backupOperationReceiptSchema = z.strictObject({
 export type BackupOperationReceipt = z.infer<
   typeof backupOperationReceiptSchema
 >;
+
+export const backupCursorSchema = z.strictObject({
+  createdAt: instantSchema,
+  id: uuidSchema,
+});
+export const backupListRequestSchema = z.strictObject({
+  budgetId: uuidSchema,
+  limit: countSchema.min(1).max(50),
+  cursor: backupCursorSchema.nullable(),
+});
+export type BackupListRequest = z.infer<typeof backupListRequestSchema>;
+export const backupGenerationPageSchema = z.strictObject({
+  budgetId: uuidSchema,
+  currentGenerationId: uuidSchema.nullable(),
+  generations: z.array(backupGenerationSchema).max(50),
+  nextCursor: backupCursorSchema.nullable(),
+});
+export type BackupGenerationPage = z.infer<typeof backupGenerationPageSchema>;
+export const backupJobPageSchema = z.strictObject({
+  budgetId: uuidSchema,
+  jobs: z
+    .array(
+      z.strictObject({
+        job: jobStatusSchema,
+        generationId: uuidSchema.nullable(),
+      }),
+    )
+    .max(50),
+  nextCursor: backupCursorSchema.nullable(),
+});
+export type BackupJobPage = z.infer<typeof backupJobPageSchema>;
+function matchesBackupPageOrder(
+  request: BackupListRequest,
+  items: ReadonlyArray<z.infer<typeof backupCursorSchema>>,
+  next: z.infer<typeof backupCursorSchema> | null,
+): boolean {
+  if (items.length > request.limit) return false;
+  const seen = new Set<string>(
+    request.cursor === null ? [] : [request.cursor.id],
+  );
+  let previous = request.cursor;
+  for (const item of items) {
+    if (
+      seen.has(item.id) ||
+      (previous !== null &&
+        (item.createdAt > previous.createdAt ||
+          (item.createdAt === previous.createdAt && item.id >= previous.id)))
+    )
+      return false;
+    seen.add(item.id);
+    previous = item;
+  }
+  if (next === null) return true;
+  const last = items.at(-1);
+  return (
+    last !== undefined &&
+    items.length === request.limit &&
+    next.id === last.id &&
+    next.createdAt === last.createdAt
+  );
+}
+/** A well-formed page from a different budget or cursor cannot satisfy this request. */
+export function matchesBackupGenerationPage(
+  request: unknown,
+  reply: unknown,
+): boolean {
+  const input = backupListRequestSchema.safeParse(request),
+    result = backupGenerationPageSchema.safeParse(reply);
+  if (!input.success || !result.success) return false;
+  return (
+    input.data.budgetId === result.data.budgetId &&
+    result.data.generations.every(
+      (g) =>
+        g.scope.kind === "budget" &&
+        g.scope.budgetId === input.data.budgetId &&
+        g.kind === "logical" &&
+        g.state === "published",
+    ) &&
+    matchesBackupPageOrder(
+      input.data,
+      result.data.generations,
+      result.data.nextCursor,
+    )
+  );
+}
+export function matchesBackupJobPage(
+  request: unknown,
+  reply: unknown,
+): boolean {
+  const input = backupListRequestSchema.safeParse(request),
+    result = backupJobPageSchema.safeParse(reply);
+  if (!input.success || !result.success) return false;
+  return (
+    input.data.budgetId === result.data.budgetId &&
+    result.data.jobs.every(
+      (entry) =>
+        entry.job.scope.kind === "budget" &&
+        entry.job.scope.id === input.data.budgetId &&
+        entry.job.kind === "backup.generate",
+    ) &&
+    matchesBackupPageOrder(
+      input.data,
+      result.data.jobs.map((entry) => entry.job),
+      result.data.nextCursor,
+    )
+  );
+}
+export function matchesBackupRead(request: unknown, reply: unknown): boolean {
+  const input = backupReadRequestSchema.safeParse(request),
+    result = backupGenerationSchema.safeParse(reply);
+  return (
+    input.success &&
+    result.success &&
+    input.data.generationId === result.data.id
+  );
+}

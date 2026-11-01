@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Public backup management verified; continue browser export (2026-11-01)
+
+Automatic housekeeping is committed as `d6625d8`, with documentation-only mirror
+`b6fd120`; all 671 original non-document files and staged desktop drafts remain
+preserved. The [public management increment](evidence/05.4-backup-management.md)
+adds authenticated current-owner creation, exact personal receipts, published-generation
+discovery and actor-private job discovery through the shared scoped data adapter.
+
+All 710 units, 407 integrations, 21 components, 173 relevant SQL cases across eleven
+suites and eighteen browser/database smoke cases pass. All 114 pure files retain
+four-metric 100%: 2,485 statements, 1,918 branches, 587 functions and 2,271 lines.
+The failed static, cleanup-fixture and historical-assertion SQL runs remain preserved.
+D705–D707 are resolved; next unused defect is D708. Nine unchanged suites pass 139
+cases; both corrected complete worker/scheduler suites pass 34 cases. Production
+source remains unchanged across those runs. No new full-repository SQL run is claimed.
+
+Actual isolated free Supabase public-adapter creation replays to one job before and
+after nine bounded real Edge work units. All eight data/catalog ciphertext objects
+independently decrypt over 504 rows, including a 4 MiB zero-row fragment and pinned
+image reference. Co-owner generation visibility preserves private jobs; revocation
+rejects creation replay and all discovery/read paths. Two observed shutdowns remain
+within runtime limits. Guarded deletion and a fresh complete organization listing at
+2026-11-01T16:41:12.116223+00:00 confirm temporary-project absence and original-project
+presence. No managed resource/controller remains. No GCP resources are used.
+
+The successful actual service build binds 157 inputs; twenty-one implementation
+files remain frozen. Source classification covers 793 files, tables/columns remain
+88/926 and the UI remains 0.0.74. The final artifact graph passes six tasks, four cached, in 4.511 seconds, auditing
+1,083 inputs, 35 artifacts and 1,271 exact licenses. Formatting, privacy/links,
+whitespace, unchanged frozen hashes and independent local disposable absence pass.
+
+Next: commit the verified increment, mirroring documents
+only. Immediately continue browser export with hold renewal, bounded byte/metadata
+access and archive IO, then untrusted row/dependency codecs and atomic restore.
+Storage headroom preflight remains explicit before complete backup UI acceptance.
+The prepared export design retains the existing portable format, measured browser
+save paths and current authorization. Keep implementing across commits and compaction;
+website/PWA first, desktop and GCP deferred.
+
 ## Automatic hosted housekeeping verified; continue public backup management (2026-11-01)
 
 The scheduler is committed as `6b1394c`, with documentation-only mirror `fd07356`;

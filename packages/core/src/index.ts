@@ -102,6 +102,16 @@ export {
 } from "./notification-capability.js";
 
 export {
+  backupCursorSchema,
+  backupListRequestSchema,
+  type BackupListRequest,
+  backupGenerationPageSchema,
+  type BackupGenerationPage,
+  backupJobPageSchema,
+  type BackupJobPage,
+  matchesBackupGenerationPage,
+  matchesBackupJobPage,
+  matchesBackupRead,
   backupScopeSchema,
   backupGenerationSchema,
   type BackupGeneration,

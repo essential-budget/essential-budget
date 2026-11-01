@@ -55,10 +55,10 @@ describe("registered hosted backup scheduler", () => {
   afterAll(async () => {
     if (database) await database.dispose();
   });
-  it("claims only registered backup work with server-owned fences and no public creation", async () => {
+  it("claims only registered backup work with server-owned fences and authenticated-only public creation", async () => {
     expect(
       await run(`${queue}${save("claim", claim)}SELECT jsonb_build_array(${saved("claim")}->'state',${saved("claim")}->'kind',${saved("claim")}->'claimFence',
-    (SELECT jsonb_build_array(attempts,fence,progress_done,progress_total) FROM public.jobs),(SELECT progress_at_start FROM public.job_attempts),to_regprocedure('public.fn_backup_create(jsonb)') IS NULL);`),
+    (SELECT jsonb_build_array(attempts,fence,progress_done,progress_total) FROM public.jobs),(SELECT progress_at_start FROM public.job_attempts),(has_function_privilege('authenticated','public.fn_backup_create(jsonb)','EXECUTE') AND NOT has_function_privilege('anon','public.fn_backup_create(jsonb)','EXECUTE') AND NOT has_function_privilege('service_role','public.fn_backup_create(jsonb)','EXECUTE')));`),
     ).toEqual(["claimed", "backup.generate", 1, [1, 1, 0, null], 0, true]);
     expect(
       await run(

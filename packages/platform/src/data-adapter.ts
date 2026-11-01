@@ -13,6 +13,16 @@ import {
 import { matchesChangeRead } from "./change-read-policy.js";
 import type { z } from "zod";
 import {
+  backupReadRequestSchema,
+  backupGenerationSchema,
+  backupCreateRequestSchema,
+  backupOperationReceiptSchema,
+  backupListRequestSchema,
+  backupGenerationPageSchema,
+  backupJobPageSchema,
+  matchesBackupRead,
+  matchesBackupGenerationPage,
+  matchesBackupJobPage,
   bootstrapSchema,
   budgetCommandSchema,
   budgetMutationResultSchema,
@@ -59,6 +69,7 @@ import {
 import type { AdapterScope } from "./adapter-scope.js";
 import type {
   CapabilityOptions as OperationOptions,
+  BackupManagementCapability,
   JobCapability,
   RecoveryKeysCapability,
 } from "./capability-contracts.js";
@@ -124,7 +135,8 @@ export function createDataAdapter(input: {
       if (controller.signal.aborted) throw platformError("cancelled");
       if (
         bound.mode !== "hosted" &&
-        (operation === "recovery-key.read" ||
+        (operation.startsWith("backup.") ||
+          operation === "recovery-key.read" ||
           operation === "recovery-key.mutate")
       )
         throw platformError("capability_unavailable");
@@ -198,6 +210,15 @@ export function createDataAdapter(input: {
         )
       )
         throw platformError("transport_outcome_unknown");
+      if (
+        (operation === "backup.read" &&
+          !matchesBackupRead(request, result.data)) ||
+        (operation === "backup.list" &&
+          !matchesBackupGenerationPage(request, result.data)) ||
+        (operation === "backup.jobs" &&
+          !matchesBackupJobPage(request, result.data))
+      )
+        throw platformError("retry_later");
       if (requestId !== undefined) {
         if (!matchesDataReceipt(result.data, requestId))
           throw platformError("transport_outcome_unknown");
@@ -269,6 +290,49 @@ export function createDataAdapter(input: {
       jobCancellationResultSchema,
     ),
   };
+  const backups: BackupManagementCapability = {
+    read(context, request, options = {}) {
+      const parsed = backupReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.read",
+        parsed.data,
+        backupGenerationSchema,
+        options,
+      );
+    },
+    create: mutation(
+      "backup.mutate",
+      backupCreateRequestSchema,
+      backupOperationReceiptSchema,
+    ),
+    list(context, request, options = {}) {
+      const parsed = backupListRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.list",
+        parsed.data,
+        backupGenerationPageSchema,
+        options,
+      );
+    },
+    jobs(context, request, options = {}) {
+      const parsed = backupListRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.jobs",
+        parsed.data,
+        backupJobPageSchema,
+        options,
+      );
+    },
+  };
   const recoveryKeys: RecoveryKeysCapability = {
     read(context, request, options = {}) {
       const parsed = recoveryKeyReadRequestSchema.safeParse(request);
@@ -289,6 +353,7 @@ export function createDataAdapter(input: {
     ),
   };
   return {
+    backups,
     recoveryKeys,
     jobs,
     requestReindex: mutation(

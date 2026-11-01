@@ -1769,6 +1769,69 @@
       "name": "public.fn_backup_housekeeping",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_require_owner",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_generation_json",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_page_input",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_create",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_read",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_list",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_jobs",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

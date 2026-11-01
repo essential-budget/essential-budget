@@ -41,6 +41,10 @@ const rpcNames = {
   "job.read": "fn_job_read",
   "job.mutate": "fn_job_cancel",
   "search.mutate": "fn_search_reindex",
+  "backup.read": "fn_backup_read",
+  "backup.mutate": "fn_backup_create",
+  "backup.list": "fn_backup_list",
+  "backup.jobs": "fn_backup_jobs",
   "recovery-key.read": "fn_recovery_key_read",
   "recovery-key.mutate": "fn_recovery_key_enroll",
 } satisfies Record<DataOperation, string>;

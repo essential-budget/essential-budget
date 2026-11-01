@@ -1175,6 +1175,41 @@
       "name": "public.fn_backup_housekeeping",
       "test": "scripts/tests/backup-housekeeping.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_backup_require_owner",
+      "test": "scripts/tests/backup-management.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_generation_json",
+      "test": "scripts/tests/backup-management.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_page_input",
+      "test": "scripts/tests/backup-management.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_create",
+      "test": "scripts/tests/backup-management.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_backup_read",
+      "test": "scripts/tests/backup-management.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_backup_list",
+      "test": "scripts/tests/backup-management.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_backup_jobs",
+      "test": "scripts/tests/backup-management.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

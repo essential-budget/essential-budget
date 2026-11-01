@@ -266,7 +266,7 @@ describe("durable backup job phase and settlement boundary", () => {
       ),
     ).toEqual(["failed", "unexpected"]);
   });
-  it("denies browser roles and all direct helper access while leaving public creation unregistered", async () => {
+  it("denies browser roles and all direct helper access while restricting public creation to authenticated callers", async () => {
     for (const role of ["anon", "authenticated"])
       expect(
         await run(
@@ -285,7 +285,7 @@ describe("durable backup job phase and settlement boundary", () => {
       ).toBe(true);
     expect(
       await run(
-        `SET LOCAL ROLE service_role;SELECT ${rpc()};RESET ROLE;SELECT jsonb_build_array(to_regprocedure('public.fn_backup_create(jsonb)') IS NULL,public.fn_job_claim('{}')->>'state');`,
+        `SET LOCAL ROLE service_role;SELECT ${rpc()};RESET ROLE;SELECT jsonb_build_array((has_function_privilege('authenticated','public.fn_backup_create(jsonb)','EXECUTE') AND NOT has_function_privilege('anon','public.fn_backup_create(jsonb)','EXECUTE') AND NOT has_function_privilege('service_role','public.fn_backup_create(jsonb)','EXECUTE')),public.fn_job_claim('{}')->>'state');`,
       ),
     ).toEqual([true, "idle"]);
   });

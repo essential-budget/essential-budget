@@ -22,8 +22,25 @@ one data/catalog/image unit per invocation. Verified progress earns continuation
 the initial failure allowance; five real stalls still exhaust it. Claim, yield and
 cancel reconcile durable publication. Status remains actor-private and current-owner
 scoped. Actual isolated Edge execution and independent ciphertext recovery pass.
-Public creation/discovery and complete recovery interfaces remain unfinished. See [scheduler evidence](../plans/migration/evidence/05.4-backup-scheduler.md) and
+Public creation/discovery now uses the authenticated scoped adapter described below;
+complete recovery interfaces remain unfinished. See [scheduler evidence](../plans/migration/evidence/05.4-backup-scheduler.md) and
 [job execution evidence](../plans/migration/evidence/05.4-backup-job-execution.md).
+
+## Public hosted management
+
+Current approved budget owners can create a logical backup job with exact personal
+request replay. Authorization is checked again on replay; enrollment is required for
+new work. A job receipt identifies durable work, not completed recovery. Published
+generations are budget-visible to current co-owners; job discovery remains actor-private.
+Retirement-marked generations are excluded. Strict bounded timestamp/UUID pagination
+rejects mismatched budgets, ordering, duplicates and cursors at the adapter boundary.
+Sign-out invalidates pending responses, and uncertain creation preserves the original
+request identity. No Storage paths, service credentials or passphrases enter these RPCs.
+
+Browser export holds/renewal, archive IO, row validation and atomic restore remain
+required. Storage headroom preflight remains an explicit obligation before complete
+backup UI acceptance. See
+[management evidence](../plans/migration/evidence/05.4-backup-management.md).
 
 ## Automatic hosted housekeeping
 

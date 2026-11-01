@@ -3158,5 +3158,17 @@
   "scripts/tests/backup-housekeeping.database.test.ts": {
     "kind": "test",
     "reason": "Real transactional housekeeping selection, protected recovery sets, rollback and concurrency"
+  },
+  "supabase/migrations/0067_backup_management.sql": {
+    "kind": "effect",
+    "reason": "Authorized durable backup creation and bounded owner generation and actor job discovery"
+  },
+  "packages/platform/tests/backup-management.integration.test.ts": {
+    "kind": "test",
+    "reason": "Backup management receipt correlation, session isolation and pinned hosted transport"
+  },
+  "scripts/tests/backup-management.database.test.ts": {
+    "kind": "test",
+    "reason": "Real authenticated backup creation, replay, rollback, discovery and authorization races"
   }
 }

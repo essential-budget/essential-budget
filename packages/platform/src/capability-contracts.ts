@@ -38,6 +38,9 @@ import type {
   NotificationPermission,
   NotificationDeliveryRequest,
   NotificationDeliveryResult,
+  BackupListRequest,
+  BackupGenerationPage,
+  BackupJobPage,
   BackupReadRequest,
   BackupGeneration,
   BackupCreateRequest,
@@ -214,6 +217,23 @@ export interface BackupsCapability {
     request: BackupRestoreRequest,
     options?: CapabilityOptions,
   ): Promise<BackupOperationReceipt>;
+}
+
+/** Implemented hosted management; archive verification/download/restore remain separate. */
+export interface BackupManagementCapability extends Pick<
+  BackupsCapability,
+  "read" | "create"
+> {
+  list(
+    context: SessionContext,
+    request: BackupListRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupGenerationPage>;
+  jobs(
+    context: SessionContext,
+    request: BackupListRequest,
+    options?: CapabilityOptions,
+  ): Promise<BackupJobPage>;
 }
 
 /** Connection-scoped hints only; progress never establishes identity or recovery. */

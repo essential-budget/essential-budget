@@ -17,9 +17,16 @@ export function createNativeDataTransport(effects: {
     async execute(call) {
       // Browser reads and job capabilities are outside the deferred native protocol.
       if (
-        ["budget.list", "job.read", "job.mutate", "search.mutate"].includes(
-          call.operation,
-        )
+        [
+          "budget.list",
+          "job.read",
+          "job.mutate",
+          "search.mutate",
+          "backup.read",
+          "backup.mutate",
+          "backup.list",
+          "backup.jobs",
+        ].includes(call.operation)
       )
         throw platformError("capability_unavailable");
       const callId = effects.callId();

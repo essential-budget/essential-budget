@@ -1,7 +1,7 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry, guarded whole-generation retirement and bounded failed/cancelled generation cleanup, plus durable job execution, the actual hosted scheduler and automatic bounded housekeeping.
+portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry, guarded whole-generation retirement and bounded failed/cancelled generation cleanup, plus durable job execution, the actual hosted scheduler and automatic bounded housekeeping, followed by public owner creation and discovery.
 Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
@@ -60,6 +60,14 @@ Store encrypted images once under opaque IDs, with the recoverable mapping in en
 The default folder can remain under Documents, but onboarding explains same-drive failure risk and offers an external or cloud-synced destination. Verify a completed copy before claiming independent recovery protection.
 
 ### 05.4 Consistent hosted generations
+
+The [05.4 public backup management increment](evidence/05.4-backup-management.md)
+adds authenticated owner creation with exact replay, published-generation discovery
+and separate actor-private job discovery through the shared scoped adapter. All 710
+units, 407 integrations, 21 components and 173 relevant SQL cases across eleven suites
+pass; 114 pure files retain four-metric 100%. All eighteen browser/database smoke cases and actual managed
+public creation, replay, discovery, revocation and independent decryption pass. Complete browser export/restore and storage headroom preflight
+remain unfinished; no whole acceptance row advances. Continue without desktop or GCP.
 
 The [05.4 automatic housekeeping increment](evidence/05.4-backup-housekeeping.md)
 adds bounded scheduled staging purge, retirement, terminal discard and independently

@@ -305,6 +305,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_generation_json: {
+        Args: {
+          target_generation: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_backup_image_prepare: {
         Args: {
           target_job: string | null;
@@ -353,6 +359,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_backup_page_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: undefined | null;
+      };
       fn_backup_publication_authorize: {
         Args: {
           target_job: string | null;
@@ -368,6 +380,12 @@ export type Database = {
           fence_value: string | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_backup_require_owner: {
+        Args: {
+          target_budget: string | null;
+        };
+        Returns: string | null;
       };
       fn_backup_retirement_allowed: {
         Args: {
@@ -1884,6 +1902,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_create: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_backup_discard: {
         Args: {
           request: DatabaseJson | null;
@@ -1914,6 +1938,18 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_backup_jobs: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_list: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_backup_maintenance: {
         Args: {
           request: DatabaseJson | null;
@@ -1921,6 +1957,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_backup_object_cleanup: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_read: {
         Args: {
           request: DatabaseJson | null;
         };

@@ -104,6 +104,7 @@ export type {
   SchedulingCapability,
   DialogsCapability,
   NotificationsCapability,
+  BackupManagementCapability,
   BackupsCapability,
 } from "./capability-contracts.js";
 export {
@@ -167,6 +168,16 @@ export {
 } from "@essential-budget/core";
 
 export {
+  backupCursorSchema,
+  backupListRequestSchema,
+  type BackupListRequest,
+  backupGenerationPageSchema,
+  type BackupGenerationPage,
+  backupJobPageSchema,
+  type BackupJobPage,
+  matchesBackupGenerationPage,
+  matchesBackupJobPage,
+  matchesBackupRead,
   backupScopeSchema,
   backupGenerationSchema,
   type BackupGeneration,
