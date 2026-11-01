@@ -16,6 +16,47 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Immutable capture verified; continue bounded encryption (2026-10-31)
+
+The preceding format increment is committed as `c2c4df6`, with document-only
+mirror `ddf0b52`. Preserve the original desktop drafts and continue in the isolated
+PWA checkout through this checkpoint, local commit and every context boundary.
+
+The [05.4 snapshot increment](evidence/05.4-hosted-snapshot.md) adds private fenced
+owner capture, 38 fixed serializers, permanent currency state, captured encrypted
+keys and immutable image pins. The inventory covers 78 tables and 870 columns.
+All 52 final focused SQL cases pass after correcting the privilege inventory;
+the preceding full run records 1,031 passes and nine inventory failures, preserved
+in the evidence. All 611 units, 18 browser/SQL smoke and 32 browser cases pass;
+89 pure files meet four-metric 100%. Complete encrypted generations, archive IO
+and restore remain pending. Continue bounded reads and encryption without stopping
+at this checkpoint; desktop and GCP remain deferred. No whole acceptance row advances.
+
+Migration 0051 remains a private primitive, with no public backup job registration.
+A current owner and exact active lease/fence/attempt are required on creation and
+replay. Capture coordinates identity/key/source revision and image writers, reads
+all retained rows in one statement and rolls back generation, rows and pins after
+late expiry. The current pointer is untouched. Unsupported required dependencies
+fail explicitly. All source fields are reconciled with the reviewed inventory.
+
+The full SQL run records 1,031 passes/nine matrix omissions in 560.27 seconds.
+Only the access inventory changes afterward; all 52 final capture, inventory,
+baseline and policy cases pass in 26.62 seconds. Do not describe this as an entirely
+passing 1,040-case replay. The snapshot evidence retains all failures and D632–D637.
+Seven static tasks, 280 integration and 21 component cases pass; 679 source files
+are classified. UI remains 0.0.74. No hosted resources or GCP are used.
+
+Next: implement bounded immutable reads and independent encrypted parts using the
+existing pinned age library. Private preparation under `.local/portable-crypto-draft/`
+is untested until promoted and verified; the tracked implementation is authoritative.
+A local library probe verifies 1-byte through 4 MiB work units and corruption refusal,
+with a canonical 168-byte X25519 header. Keep passphrase/private identity inside a
+scoped Worker for browser restore. Follow with durable catalogs, verified atomic
+publication, prior-generation preservation, abandoned snapshot/pin cleanup, streamed
+download and isolated atomic restore. Complete personal/dependency codecs and
+fresh-ID/ownership/attribution enforcement. Continue implementation after committing;
+no new permission, desktop work or GCP step is needed. Next unused defect ID: D638.
+
 ## Portable format verified; continue coherent snapshots (2026-10-31)
 
 Browser setup is committed as `eae0194`, with document-only mirror `f831d2c`.

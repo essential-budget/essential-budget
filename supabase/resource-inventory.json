@@ -200,6 +200,13 @@
       "scopeRule": "budget-owner-recovery",
       "test": "scripts/tests/recovery-enrollment.database.test.ts",
       "tables": ["budget_recovery_keys"]
+    },
+    {
+      "family": "backup-snapshot-staging",
+      "schema": "eb_private",
+      "scopeRule": "fenced-budget-owner",
+      "test": "scripts/tests/backup-snapshot.database.test.ts",
+      "tables": ["backup_snapshots", "backup_snapshot_rows"]
     }
   ],
   "functions": [
@@ -897,6 +904,16 @@
       "name": "public.fn_recovery_key_enroll",
       "test": "scripts/tests/recovery-enrollment.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_schema_valid",
+      "test": "scripts/tests/backup-snapshot.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_capture",
+      "test": "scripts/tests/backup-snapshot.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

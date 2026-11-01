@@ -1,9 +1,36 @@
 # Portable recovery sets
 
 Status: versioned manifest, catalog, progress and archive-entry contracts are
-implemented. Snapshot capture, row codecs, archive IO, publication and restore
-remain pending. Passing metadata checks alone never establish a verified backup.
+implemented. Private hosted snapshot capture is implemented and locally verified. Untrusted row codecs, archive IO, publication and restore remain
+pending. Passing metadata checks alone never establish a verified backup.
 See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
+
+## Private hosted capture
+
+The hosted capture primitive materializes one coherent budget into private ordered
+newline-terminated records, using fixed field lists reconciled with
+`supabase/portable-inventory.json`. Every current table and column has a reviewed
+disposition. A new field cannot silently enter an archive. A changed runtime
+profile refuses capture until its serializers and inventory are reviewed.
+
+One identity write lock coordinates current owner authorization, source revision,
+recovery-key capture and file references. All retained rows are read in one SQL
+statement. Exact integers, decimals and nested JSON are serialized as text;
+date-only values remain dates and timestamps retain UTC microseconds. Permanent
+currency-lock state is captured independently of remaining financial rows.
+
+Only the exact active job lease, fence and attempt can capture or replay. Replay
+also checks current active identity, membership and budget ownership. Cancellation,
+missing recovery material and unsupported appearance/document dependencies are
+explicit states. An expired lease at completion rolls back the new generation,
+header, records and image pins. Captured encrypted key material is independent of
+later key changes. Confirmed scoped images remain protected by generation pins.
+
+The primitive creates a pending generation and leaves the current pointer alone.
+It is inaccessible to application and service roles and is not yet a registered
+public backup job. No API returns these private plaintext records to a browser.
+Bounded reads, encryption, verified publication, abandoned-capture cleanup,
+personal exports and required dependency codecs remain part of the pipeline.
 
 ## Container and encrypted inventory
 

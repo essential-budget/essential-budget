@@ -580,6 +580,20 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_snapshots",
+      "resourcePolicy": "fenced-budget-owner-snapshot",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_snapshot_rows",
+      "resourcePolicy": "fenced-budget-owner-snapshot",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1463,6 +1477,16 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_schema_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_capture",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

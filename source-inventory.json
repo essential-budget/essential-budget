@@ -2694,5 +2694,25 @@
   "packages/core/tests/portable-progress.unit.test.ts": {
     "kind": "test",
     "reason": "Portable catalog ordering, cumulative bounds, completeness and seeded partition invariants"
+  },
+  "scripts/policy/portable-schema.ts": {
+    "kind": "pure",
+    "reason": "Exact portable table/column coverage, storage-type and disposition verification against the real SQL catalog"
+  },
+  "scripts/tests/portable-schema.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unclassified tables/columns, type drift, scope, ownership/attribution and omitted-key negative controls"
+  },
+  "scripts/tests/portable-schema.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual disposable catalog and primary-key reconciliation with unclassified field/table negative controls"
+  },
+  "supabase/migrations/0051_hosted_backup_snapshots.sql": {
+    "kind": "effect",
+    "reason": "Fenced owner-only immutable hosted snapshot staging with fixed serializers and image retention"
+  },
+  "scripts/tests/backup-snapshot.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL snapshot authority, fences, precision, immutability, schema drift, image retention, rollback and concurrent writes"
   }
 }

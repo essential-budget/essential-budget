@@ -10,6 +10,27 @@ type DatabaseJson =
 export type Database = {
   eb_private: {
     Tables: {
+      backup_snapshot_rows: {
+        generation_id: string;
+        ordinal: string;
+        entity: string;
+        record_key: DatabaseJson;
+        payload: string;
+        byte_size: string | null;
+      };
+      backup_snapshots: {
+        generation_id: string;
+        job_id: string;
+        budget_id: string;
+        actor_id: string;
+        source_revision: string;
+        currency_locked: boolean;
+        recovery_material: DatabaseJson;
+        row_count: string;
+        byte_count: string;
+        image_count: string;
+        captured_at: string;
+      };
       budget_guards: {
         budget_id: string;
         lock_revision: string;
@@ -128,6 +149,18 @@ export type Database = {
         Args: {
           target_user_id: string | null;
         };
+        Returns: boolean | null;
+      };
+      fn_backup_snapshot_capture: {
+        Args: {
+          target_job: string | null;
+          token: string | null;
+          fence_value: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_snapshot_schema_valid: {
+        Args: Record<string, never>;
         Returns: boolean | null;
       };
       fn_budget_command_input: {

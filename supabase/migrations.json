@@ -301,6 +301,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0050_hosted_recovery_keys.sql",
       "sha256": "9607468b6159dc553f041fbff2acc6230ef7a5601306f1d07b4026d718c587eb"
+    },
+    {
+      "id": "0051_hosted_backup_snapshots",
+      "scope": "hosted",
+      "file": "supabase/migrations/0051_hosted_backup_snapshots.sql",
+      "sha256": "c13fcacd5920bddf89c093c7e3d2b824361649247dc539ebb1ca8aeac72cc68f"
     }
   ]
 }

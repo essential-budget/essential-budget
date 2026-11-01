@@ -26,7 +26,7 @@ const column = type.extend({
   nullable: z.boolean(),
   hasDefault: z.boolean(),
 });
-const databaseCatalogSchema = z.strictObject({
+export const databaseCatalogSchema = z.strictObject({
   tables: z.array(
     z.strictObject({
       schema: z.enum(["public", "eb_private"]),

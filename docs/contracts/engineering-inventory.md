@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 674 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 679 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Private hosted snapshot and column inventory in 05.4
+
+The source inventory now classifies 679 files. One additional pure policy module
+verifies exact source tables, columns, storage types, scope and ownership/attribution
+classification; all 89 pure files meet four-metric 100% in 611 unit cases. SQL uses
+fixed explicit serializers, current authority and fenced transactional staging.
+All 78 tables and 870 columns have explicit dispositions. Actual SQL tests bind
+every retained budget column to its serializer and reject schema additions.
+The complete regression's nine privilege-matrix failures are retained
+as failures; all 52 final focused SQL cases pass after the inventory correction.
+See [snapshot evidence](../plans/migration/evidence/05.4-hosted-snapshot.md).
 
 ## Portable format and progress in 05.2
 
