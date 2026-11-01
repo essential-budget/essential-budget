@@ -29,6 +29,16 @@ export type Database = {
         next_position: string | null;
         next_link: DatabaseJson | null;
       };
+      backup_downloads: {
+        id: string;
+        actor_id: string;
+        request_id: string;
+        budget_id: string;
+        generation_id: string;
+        held_generation_id: string | null;
+        created_at: string;
+        expires_at: string;
+      };
       backup_image_progress: {
         generation_id: string;
         verified_count: string;
@@ -274,6 +284,12 @@ export type Database = {
           token: string | null;
           fence_value: string | null;
           absent: boolean | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_download_payload: {
+        Args: {
+          target_download: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -1795,6 +1811,18 @@ export type Database = {
     };
     Functions: {
       fn_account_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_download: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_backup_download_expire: {
         Args: {
           request: DatabaseJson | null;
         };

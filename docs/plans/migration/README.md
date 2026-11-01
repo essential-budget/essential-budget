@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [05.4 download-lease increment](evidence/05.4-download-leases.md) adds current-owner
+holds, exact request replay, atomic renewal/release and bounded expiry that retains
+request identities. All 686 units, 363 integrations, 21 components and 88 focused SQL
+cases pass; all 109 pure files retain four-metric 100%. Actual production ciphertext
+and captured recovery material remain usable after staging purge. All 18 browser/database
+smoke cases, 1,199 full SQL cases across 59 suites and final artifacts pass.
+Whole-generation retirement, public backup jobs, complete downloads and restore
+remain unfinished; continue directly.
+
 The [05.4 abandoned-object cleanup increment](evidence/05.4-abandoned-objects.md)
 adds retained opaque identities, fenced one-object deletion/readback and later sweeps
 for delayed uploads. Recoverable objects and pins stay protected. All 682 units,

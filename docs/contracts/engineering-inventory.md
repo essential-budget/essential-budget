@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 758 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 762 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Active download protection in 05.4
+
+Private generation holds and exact archive-root pins retain recovery data during
+owner downloads. Strict core schemas validate operation and reply identities.
+All 109 pure files retain four-metric 100% in 686 unit cases. Inventories classify
+87 tables and 922 columns; all eight download-state columns are excluded from
+portable content. All 88 focused SQL cases pass, including current/prior retention,
+revocation, expiry, rollback and concurrency. All 18 browser/database smoke cases
+pass. All 1,199 full SQL cases across 59 suites and final artifacts pass. See
+[download evidence](../plans/migration/evidence/05.4-download-leases.md).
 
 ## Guarded abandoned-object cleanup in 05.4
 

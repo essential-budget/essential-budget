@@ -115,6 +115,10 @@
     "./backup-object-cleanup": {
       "types": "./dist/backup-object-cleanup.d.ts",
       "default": "./dist/backup-object-cleanup.js"
+    },
+    "./backup-download-lease": {
+      "types": "./dist/backup-download-lease.d.ts",
+      "default": "./dist/backup-download-lease.js"
     }
   },
   "scripts": {

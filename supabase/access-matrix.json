@@ -650,6 +650,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_downloads",
+      "resourcePolicy": "current-budget-owner-download-hold",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1666,6 +1673,28 @@
     },
     {
       "name": "public.fn_backup_object_cleanup",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_download_payload",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_download",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_download_expire",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
     }

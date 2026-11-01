@@ -361,6 +361,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0060_backup_object_cleanup.sql",
       "sha256": "bc526abbaaa54549720c3265487949eb509c9ab573e577d6f8c21c24355e4853"
+    },
+    {
+      "id": "0061_backup_download_leases",
+      "scope": "hosted",
+      "file": "supabase/migrations/0061_backup_download_leases.sql",
+      "sha256": "461ba613553ba0417c3b2536308d9f08fc6c27bf9c63e327ca56ea24a143f92c"
     }
   ]
 }

@@ -35,6 +35,22 @@
     },
     {
       "schema": "eb_private",
+      "table": "backup_downloads",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "id": "uuid",
+        "actor_id": "uuid",
+        "request_id": "uuid",
+        "budget_id": "uuid",
+        "generation_id": "uuid",
+        "held_generation_id": "uuid?",
+        "created_at": "timestamptz",
+        "expires_at": "timestamptz"
+      }
+    },
+    {
+      "schema": "eb_private",
       "table": "backup_image_progress",
       "scope": "excluded",
       "reason": "operational-state",

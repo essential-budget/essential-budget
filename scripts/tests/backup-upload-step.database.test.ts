@@ -30,7 +30,8 @@ import {
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
-import { budget, fixture, id, json } from "./mutation-fixture.js";
+import { requireBackupDownloadLease } from "../../packages/core/src/backup-download-lease.js";
+import { budget, fixture, id, json, claims } from "./mutation-fixture.js";
 import { seed, job, token } from "./backup-snapshot-fixture.js";
 import { createPortableCryptoFixture } from "../../packages/platform/tests/portable-crypto-fixture.js";
 import { createHostedBackupWorker } from "../../packages/platform/src/server/hosted-backup-worker.js";
@@ -75,7 +76,7 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
         recipient=${json(crypto.material)}->>'recipient',encrypted_identity=${json(crypto.material)}->>'encryptedIdentity'; COMMIT;`);
   });
   afterEach(async () => {
-    await sql(`DELETE FROM public.backup_current; DELETE FROM public.backup_generations; DELETE FROM eb_private.backup_object_cleanup; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
+    await sql(`DELETE FROM public.object_pins WHERE kind='download'; DELETE FROM eb_private.backup_downloads; DELETE FROM public.backup_current; DELETE FROM public.backup_generations; DELETE FROM eb_private.backup_object_cleanup; DELETE FROM public.job_attempts; DELETE FROM public.jobs;
       DELETE FROM eb_private.budget_recovery_keys; DELETE FROM public.file_objects; DELETE FROM public.import_batches; DELETE FROM public.accounts;
       UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(1)}';`);
   });
@@ -760,6 +761,57 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       generationId: complete.generationId,
       root: complete.root,
     });
+    const beginDownload = {
+      operation: "begin",
+      requestId: id(95),
+      budgetId: budget,
+      generationId: complete.generationId,
+    };
+    const download = requireBackupDownloadLease(
+      beginDownload,
+      await value(
+        `BEGIN;${claims()}SELECT public.fn_backup_download(${json(beginDownload)});COMMIT;`,
+      ),
+    );
+    if (download.state !== "download-ready")
+      throw new Error("Expected published recovery download");
+    expect(download.material).toEqual(crypto.material);
+    expect(download.root).toEqual(complete.root);
+    const rootReceipt = receipts.find(
+      (receipt) => receipt.id === download.root.id,
+    );
+    if (!rootReceipt) throw new Error("Missing root recovery receipt");
+    expect(
+      await crypto.recoverSummary(
+        h.saved.get(`${download.generationId}/${download.root.id}.age`)!,
+      ),
+    ).toEqual({
+      bytes: rootReceipt.plaintextBytes,
+      sha256: rootReceipt.plaintextSha256,
+    });
+    const release = { operation: "release", downloadId: download.downloadId };
+    const ended = {
+      state: "download-ended",
+      downloadId: download.downloadId,
+      requestId: beginDownload.requestId,
+    };
+    expect(
+      requireBackupDownloadLease(
+        release,
+        await value(
+          `BEGIN;${claims()}SELECT public.fn_backup_download(${json(release)});COMMIT;`,
+        ),
+      ),
+    ).toEqual(ended);
+    expect(
+      requireBackupDownloadLease(
+        beginDownload,
+        await value(
+          `BEGIN;${claims()}SELECT public.fn_backup_download(${json(beginDownload)});COMMIT;`,
+        ),
+      ),
+    ).toEqual(ended);
+    expect(await value(`SELECT ${recoveryState};`)).toEqual(beforePurge);
   });
   it("removes abandoned ciphertext and later arrivals without changing a published recovery set", async () => {
     const h = harness();

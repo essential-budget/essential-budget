@@ -1,5 +1,16 @@
 # Open defects
 
+## D684: retirement draft could remove a publication receipt before its job settles
+
+Found 2026-11-01 during preparation of the next retirement increment, before its
+promotion or testing. A published older generation can still have a running, queued,
+retrying or uncertain producing job. Removing its header and publication receipt
+could prevent that job from reconciling completion. Require a terminal producing
+job before any retirement marker or batch, preserving existing active-download and
+current/prior checks. Add explicit refusal tests for every nonterminal state. This
+concerns the unpromoted retirement draft; the download-lease implementation is
+unchanged. Retirement verification remains pending.
+
 ## D613: current dependency audit reports eight existing tooling advisories
 
 Found 2026-10-31 while promoting the already pinned age-encryption 0.3.1 dependency

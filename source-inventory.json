@@ -3030,5 +3030,21 @@
   "supabase/migrations/0060_backup_object_cleanup.sql": {
     "kind": "effect",
     "reason": "Fenced service orchestration or private transactional database effects"
+  },
+  "packages/core/src/backup-download-lease.ts": {
+    "kind": "pure",
+    "reason": "Strict portable download lease validation"
+  },
+  "supabase/migrations/0061_backup_download_leases.sql": {
+    "kind": "effect",
+    "reason": "Private transactional download holds and bounded expiry"
+  },
+  "packages/core/tests/backup-download-lease.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of current authorization and recovery retention"
+  },
+  "scripts/tests/backup-downloads.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of current authorization and recovery retention"
   }
 }

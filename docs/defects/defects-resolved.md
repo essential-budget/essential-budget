@@ -1,5 +1,102 @@
 # Resolved defects
 
+## D685: document preflight mistakes unchanged upstream links for personal identity
+
+Found 2026-11-01 in the download checkpoint preflight. An ad hoc whole-document
+matcher rejects two preexisting public upstream GitHub links in the open defect
+register. Neither link identifies the developer; both are present in the prior
+commit. No local path or provenance marker is found. Preserve
+`.local/backup-download-leases-document-review-first.json`.
+
+Resolved by reviewing the matches against the prior commit, retaining legitimate
+upstream evidence, checking every complete document for local paths and checking
+all additions for identity or provenance. The established commit guard continues
+to enforce the same checks. No privacy exception or source change is introduced.
+
+## D683: root-corruption fixture hits immutable-file enforcement before download validation
+
+Found 2026-11-01 while reviewing the first focused SQL failure. The test attempts to
+change a confirmed root digest, which the existing immutable-file trigger forbids.
+Isolate this deliberately corrupt state by disabling only that trigger inside each
+rolled-back test transaction. Production enforcement remains unchanged. Preserve
+`.local/backup-download-leases-sql-first.log`; corrected verification is pending.
+
+Resolved by all 686 unit cases, the seven-task corrected static graph and all 88
+focused SQL cases, including the strengthened twenty-case download suite. The
+original finding and failed logs remain preserved; no production constraint,
+permission or diagnostic-privacy boundary is weakened.
+
+## D682: expired download fixture leaves a later pin creation timestamp
+
+Found 2026-11-01 while reviewing the first focused SQL failure. The fixture moves
+the lease creation and expiry into the past, but updates only the root pin expiry.
+That violates the existing pin invariant requiring expiry after creation. Move both
+synthetic timestamps together without changing the production constraint. Preserve
+`.local/backup-download-leases-sql-first.log`; corrected verification is pending.
+
+Resolved by all 686 unit cases, the seven-task corrected static graph and all 88
+focused SQL cases, including the strengthened twenty-case download suite. The
+original finding and failed logs remain preserved; no production constraint,
+permission or diagnostic-privacy boundary is weakened.
+
+## D681: download refusal tests expect deliberately hidden database diagnostics
+
+Found 2026-11-01 in the first focused download SQL run. The deletion and privilege
+assertions match raw PostgreSQL error text, but the disposable boundary deliberately
+returns only an operation-level error. Assert SQLSTATE inside the database instead,
+preserving diagnostic privacy. Strengthen deletion proof by temporarily removing the
+current pointer and checking the exact download foreign-key constraint, so the old
+pointer constraint cannot provide a false positive. Preserve
+`.local/backup-download-leases-sql-first.log`; corrected verification is pending.
+
+Resolved by all 686 unit cases, the seven-task corrected static graph and all 88
+focused SQL cases, including the strengthened twenty-case download suite. The
+original finding and failed logs remain preserved; no production constraint,
+permission or diagnostic-privacy boundary is weakened.
+
+## D680: revocation fixture needs a complete tuple type
+
+Found 2026-11-01 in the second download static graph. Five tasks complete, but
+type checking rejects a potentially missing refusal message in a two-element
+fixture array; coverage is interrupted. Preserve
+`.local/backup-download-leases-static-second.log` and its 7.964-second failure.
+Declare the literal pairs as immutable tuples so strict indexed access remains
+enforced, without an assertion or suppression on the message value. Verification
+is pending.
+
+Resolved by all 686 unit cases, the seven-task corrected static graph and all 88
+focused SQL cases, including the strengthened twenty-case download suite. The
+original finding and failed logs remain preserved; no production constraint,
+permission or diagnostic-privacy boundary is weakened.
+
+## D679: download test preparation omits its publication fixture
+
+Found 2026-11-01 in the first static graph, which fails lint in 1.653 seconds
+and cancels remaining tasks. The preparation selects a `beforeAll` import before
+the intended helper, producing an empty fixture insertion and unused imports.
+Restore the fixture using an end boundary after its start and verify the resulting
+source before execution. Include actual image receipts in image-bearing setup.
+Preserve `.local/backup-download-leases-static-first.log`; no successful type or
+coverage result is established by that run. Corrected verification is pending.
+
+Resolved by all 686 unit cases, the seven-task corrected static graph and all 88
+focused SQL cases, including the strengthened twenty-case download suite. The
+original finding and failed logs remain preserved; no production constraint,
+permission or diagnostic-privacy boundary is weakened.
+
+## D678: download access matrix draft uses a database role instead of test principals
+
+Found 2026-11-01 during pre-test review. The new authenticated download RPC
+entry uses `authenticated` in the access matrix, whose execution entries instead
+name fixture principals. The raw resource inventory correctly uses database roles.
+Correct the access matrix to the established authenticated-principal set and verify
+the full privilege suite without changing the RPC grants or owner checks.
+
+Resolved by all 686 unit cases, the seven-task corrected static graph and all 88
+focused SQL cases, including the strengthened twenty-case download suite. The
+original finding and failed logs remain preserved; no production constraint,
+permission or diagnostic-privacy boundary is weakened.
+
 ## D677: late-upload readback fixture uses JSON instead of stored binary bytes
 
 Found 2026-11-01 during review after the first abandoned-object package graph

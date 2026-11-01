@@ -249,6 +249,13 @@
       "scopeRule": "abandoned-object-tombstone",
       "test": "scripts/tests/backup-object-cleanup.database.test.ts",
       "tables": ["backup_object_cleanup"]
+    },
+    {
+      "family": "backup-downloads",
+      "schema": "eb_private",
+      "scopeRule": "current-budget-owner-download-hold",
+      "test": "scripts/tests/backup-downloads.database.test.ts",
+      "tables": ["backup_downloads"]
     }
   ],
   "functions": [
@@ -1080,6 +1087,21 @@
     {
       "name": "public.fn_backup_object_cleanup",
       "test": "scripts/tests/backup-object-cleanup.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_backup_download_payload",
+      "test": "scripts/tests/backup-downloads.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_backup_download",
+      "test": "scripts/tests/backup-downloads.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_backup_download_expire",
+      "test": "scripts/tests/backup-downloads.database.test.ts",
       "hostedExecute": ["service_role"]
     }
   ]
