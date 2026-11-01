@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [05.4 public backup management increment](evidence/05.4-backup-management.md)
+adds authenticated owner creation with exact replay, published-generation discovery
+and separate actor-private job discovery through the shared scoped adapter. All 710
+units, 407 integrations, 21 components and 173 relevant SQL cases across eleven suites
+pass; 114 pure files retain four-metric 100%. All eighteen browser/database smoke cases and actual managed
+public creation, replay, discovery, revocation and independent decryption pass. Complete browser export/restore and storage headroom preflight
+remain unfinished; no whole acceptance row advances. Continue without desktop or GCP.
+
 The [05.4 automatic housekeeping increment](evidence/05.4-backup-housekeeping.md)
 adds bounded scheduled staging purge, retirement, terminal discard and independently
 verified ciphertext deletion. All 706 units, 401 integrations, 21 components,

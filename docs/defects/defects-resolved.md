@@ -1,5 +1,44 @@
 # Resolved defects
 
+## D707: prior backup worker tests require the public creation RPC to remain absent
+
+Found 2026-11-01 in `.local/backup-management-sql-regression.log`: 171 cases
+pass and two historical absence assertions fail across eleven suites in 191.26
+seconds (191.531-second graph). Public creation is now intentionally implemented.
+Update both assertions to require authenticated execution and deny anonymous and
+service execution, retaining every worker/private-helper denial and claim check.
+Rerun both complete suites; preserve the failed aggregate as failed evidence.
+
+Resolved after both complete worker/scheduler suites pass all 34 cases in
+14.31 seconds (14.56-second graph). The new assertions require the exact
+public creation grants while preserving every existing worker boundary.
+
+## D706: backup management cleanup restores ownership before clearing a synthetic ban
+
+Found 2026-11-01 in `.local/backup-management-sql-first.log`: 19 management
+cases fail after the revocation fixture; 19 cases pass, including the complete
+privilege matrix and shared adapter conformance. The graph takes 29.015 seconds.
+The independent disposable diagnostic reproduces `EB_INACTIVE_MEMBER` when
+cleanup restores ownership while the synthetic Auth user remains banned.
+Preserve `.local/backup-management-diagnose.log`. Clear the synthetic ban before
+restoring ownership, then rerun the complete management suite without changing
+the production authorization boundary.
+
+Resolved after clearing the synthetic ban before restoring ownership. All 21
+management SQL cases pass, including both isolation levels and revocation races.
+Production authorization and test assertions remain intact.
+
+## D705: shared SQL conformance transport omits new backup routes
+
+Found 2026-11-01 in `.local/backup-management-static-first.log`. Script type
+checking rejects indexing the test-only SQL route map with the expanded data
+operation union. The graph fails after five successful tasks and interrupts the
+unit coverage task; no full static or coverage pass is claimed. Add the four
+fixed backup RPC routes and rerun type checking and the shared conformance suite.
+
+Resolved after all seven corrected static tasks pass, including 710 units and
+four-metric coverage, and the real shared SQL adapter conformance passes.
+
 ## D704: concurrent housekeeping fixture expects work after both rows are already purged
 
 Found 2026-11-01 in the corrected SQL run: two cases fail and 26 pass across two
