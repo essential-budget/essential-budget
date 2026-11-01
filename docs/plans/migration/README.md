@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [browser storage foundation](evidence/05.5-browser-archive-storage.md) adds
+bounded checked native writes and an exclusive read lease, fixing an actual Chromium
+File mutation finding. All 741 units, 500 integrations, 21 components, fourteen real
+Chromium/WebKit storage cases and eighteen browser/database smoke cases pass; all
+119 pure files retain per-file four-metric 100%. UI advances to 0.0.75 for complete
+English/Spanish recovery error copy. Persistent indexed job staging, complete
+encrypted archive composition and atomic restore remain pending; no whole acceptance
+row advances. Continue implementation without a checkpoint pause or GCP dependency.
+
 The [bounded reader increment](evidence/05.5-bounded-zip-reader.md) adds contiguous
 archive traversal and strict per-entry CRC extraction through bounded range IO.
 All 735 units, 473 integrations, 21 components and eighteen browser smoke cases

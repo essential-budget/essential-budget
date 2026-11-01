@@ -17,7 +17,7 @@
     "test:unit": "node scripts/run-local.mjs check:unit",
     "test:coverage": "node scripts/run-local.mjs check:source check:coverage probe:coverage && bun run report:coverage",
     "test:integration": "node scripts/run-local.mjs test:integration",
-    "verify": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused check:coverage probe:coverage test:component check:hygiene-artifacts check:network check:native && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run test:e2e:smoke && bun run report:coverage",
+    "verify": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused check:coverage probe:coverage test:component check:hygiene-artifacts check:network check:archive-storage check:native && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run test:e2e:smoke && bun run report:coverage",
     "build:probe": "turbo run build:probe",
     "probe:native": "turbo run probe:native",
     "probe:restricted-network": "turbo run probe:restricted-network",
@@ -81,12 +81,13 @@
     "verify:windows-adoption": "node scripts/run-local.mjs check:windows-adoption --filter=@essential-budget/desktop",
     "verify:windows-ownership": "node scripts/run-local.mjs check:windows-ownership --filter=@essential-budget/desktop",
     "verify:windows-supervisor": "node scripts/run-local.mjs check:windows-supervisor --filter=@essential-budget/desktop",
-    "check:web": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build lint lint:styles type-check test:component test:integration --filter=@essential-budget/web --filter=@essential-budget/platform --filter=@essential-budget/core && node scripts/run-local.mjs check:lint check:types check:source check:unused check:coverage check:network check:web-artifacts && node scripts/run-local.mjs check:database && bun run test:e2e:web",
+    "check:web": "bun run format:check && bun run version:advance && node scripts/run-local.mjs build lint lint:styles type-check test:component test:integration --filter=@essential-budget/web --filter=@essential-budget/platform --filter=@essential-budget/core && node scripts/run-local.mjs check:lint check:types check:source check:unused check:coverage check:network check:archive-storage check:web-artifacts && node scripts/run-local.mjs check:database && bun run test:e2e:web",
     "verify:web": "bun run check:web && bun run test:e2e:smoke",
     "test:e2e:web": "node scripts/run-local.mjs test:e2e:web --filter=@essential-budget/web",
     "check:web-artifacts": "bun scripts/check-hygiene.ts apps/web/dist packages/platform/edge/dist",
     "build:web": "bun run version:advance && node scripts/run-local.mjs build --filter=@essential-budget/web",
-    "test:recovery-keys": "python3 packages/feasibility/probes/prepare-age.py && node scripts/run-local.mjs test:recovery --filter=@essential-budget/platform"
+    "test:recovery-keys": "python3 packages/feasibility/probes/prepare-age.py && node scripts/run-local.mjs test:recovery --filter=@essential-budget/platform",
+    "check:archive-storage": "playwright test --config playwright.archive-storage.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

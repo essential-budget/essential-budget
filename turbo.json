@@ -481,6 +481,10 @@
     "@essential-budget/platform#test:recovery": {
       "dependsOn": ["^build"],
       "cache": false
+    },
+    "//#check:archive-storage": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
     }
   },
   "globalPassThroughEnv": [

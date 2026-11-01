@@ -47,6 +47,14 @@
     "./portable-zip-read": {
       "types": "./dist/portable-zip-read.d.ts",
       "default": "./dist/portable-zip-read.js"
+    },
+    "./browser-archive-source": {
+      "types": "./dist/browser-archive-source.d.ts",
+      "default": "./dist/browser-archive-source.js"
+    },
+    "./browser-archive-access": {
+      "types": "./dist/browser-archive-access.d.ts",
+      "default": "./dist/browser-archive-access.js"
     }
   },
   "scripts": {

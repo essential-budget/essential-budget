@@ -287,9 +287,11 @@ export const commonEs = {
 } satisfies TranslationOf<typeof commonEn>;
 export const errorsEn = {
   recovery_invalid:
-    "This recovery key could not be unlocked. Check the passphrase and recovery material.",
+    "This recovery material could not be verified. Check the passphrase and files.",
   recovery_memory:
     "This device could not allocate enough memory. Close other apps or try another device.",
+  recovery_storage:
+    "There is not enough storage space for this recovery operation. Free up space and try again.",
   recovery_failed: "The recovery operation could not finish. Try again.",
   unauthenticated: "Sign in again to continue.",
   denied: "You do not have permission to do this.",
@@ -339,9 +341,11 @@ export const errorsEn = {
 } satisfies Record<DomainErrorCode, string> & Record<string, string>;
 export const errorsEs = {
   recovery_invalid:
-    "No se pudo desbloquear esta clave de recuperación. Comprueba la frase y el material de recuperación.",
+    "No se pudo verificar este material de recuperación. Comprueba la frase y los archivos.",
   recovery_memory:
     "Este dispositivo no pudo reservar suficiente memoria. Cierra otras aplicaciones o prueba otro dispositivo.",
+  recovery_storage:
+    "No hay suficiente espacio de almacenamiento para esta operación de recuperación. Libera espacio y vuelve a intentarlo.",
   recovery_failed:
     "No se pudo completar la operación de recuperación. Vuelve a intentarlo.",
   unauthenticated: "Vuelve a iniciar sesión para continuar.",

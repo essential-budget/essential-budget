@@ -285,8 +285,10 @@ for (const language of ["en", "es"] as const)
     await modal
       .getByRole("button", { name: labels.verify, exact: true })
       .click();
-    await expect(modal.getByRole("alert")).toContainText(
-      language === "en" ? "could not be unlocked" : "No se pudo desbloquear",
+    await expect(modal.getByRole("alert")).toHaveText(
+      language === "en"
+        ? "This recovery material could not be verified. Check the passphrase and files."
+        : "No se pudo verificar este material de recuperación. Comprueba la frase y los archivos.",
       { timeout: 30000 },
     );
     await expect(modal.getByLabel(labels.pass, { exact: true })).toHaveValue(

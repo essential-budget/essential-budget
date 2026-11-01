@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 816 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 827 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Browser archive storage in 05.5
+
+Checked partial native writes, bounded File reads under an exclusive native lease,
+quota/memory classification and advisory headroom now sit behind the platform.
+Actual Chromium exposed mutable File snapshots; the lease prevents replacement for
+the full read lifetime. Both engines pass all fourteen storage controls, with
+isolated persistent profiles and worker termination reclamation. All 741 units,
+500 integrations, 21 components and eighteen browser/database smoke cases pass;
+119 pure files retain per-file four-metric 100%. UI advances to 0.0.75 for localized
+recovery copy. No dependency or SQL change is introduced. See
+[storage evidence](../plans/migration/evidence/05.5-browser-archive-storage.md).
 
 ## Bounded archive range reading in 05.5
 

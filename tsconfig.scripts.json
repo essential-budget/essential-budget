@@ -4,6 +4,7 @@
     "scripts/**/*.ts",
     "vitest.unit.config.ts",
     "vitest.database.config.ts",
-    "playwright.smoke.config.ts"
+    "playwright.smoke.config.ts",
+    "playwright.archive-storage.config.ts"
   ]
 }

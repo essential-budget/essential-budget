@@ -16,6 +16,7 @@ export const domainErrorCodeSchema = z.enum([
   "recovery_required",
   "recovery_invalid",
   "recovery_memory",
+  "recovery_storage",
   "recovery_failed",
   "secret_required",
   "invalid_image",

@@ -3262,5 +3262,49 @@
   "packages/platform/tests/portable-zip-read.integration.test.ts": {
     "kind": "test",
     "reason": "Actual bounded archive extraction, corruption, hidden ranges, duplicate staging and cancellation boundaries"
+  },
+  "packages/core/src/archive-storage.ts": {
+    "kind": "pure",
+    "reason": "Browser archive headroom, safe append arithmetic and exact partial-write progress; unit-only per-file coverage"
+  },
+  "packages/core/tests/archive-storage.unit.test.ts": {
+    "kind": "test",
+    "reason": "Storage estimates, no archive quota, overflow and positive partial-write invariants"
+  },
+  "packages/platform/src/browser-archive-source.ts": {
+    "kind": "effect",
+    "reason": "Immutable browser Blob/File range IO with scoped cancellation, bounded admission and deadlines"
+  },
+  "packages/platform/tests/browser-archive-source.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual immutable File/Blob bytes with bounded IO admission, scope invalidation and failure injection"
+  },
+  "packages/platform/src/browser-archive-access.ts": {
+    "kind": "effect",
+    "reason": "Owned browser access-handle lifecycle, bounded partial writes, flush/size checks and cancellation cleanup"
+  },
+  "packages/platform/tests/browser-archive-access.integration.test.ts": {
+    "kind": "test",
+    "reason": "Owned access-handle append, positive partial IO, size/flush/close, cancellation and uncertain cleanup boundaries"
+  },
+  "packages/platform/probes/archive-storage.main.ts": {
+    "kind": "fixture",
+    "reason": "Nonproduction actual-browser worker lifecycle harness; excluded from release composition"
+  },
+  "packages/platform/probes/archive-storage.worker.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic actual OPFS IO, immutable reads and worker termination controls; excluded from release composition"
+  },
+  "scripts/serve-archive-storage-probe.mjs": {
+    "kind": "effect",
+    "reason": "Loopback-only build and static serving of the nonproduction browser storage fixture"
+  },
+  "playwright.archive-storage.config.ts": {
+    "kind": "wiring",
+    "reason": "Actual Chromium and WebKit storage verification configuration"
+  },
+  "scripts/browser/archive-storage.spec.ts": {
+    "kind": "test",
+    "reason": "Actual browser storage lifecycle and failure-boundary tests"
   }
 }

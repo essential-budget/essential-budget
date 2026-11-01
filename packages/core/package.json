@@ -147,6 +147,10 @@
     "./portable-zip-read": {
       "types": "./dist/portable-zip-read.d.ts",
       "default": "./dist/portable-zip-read.js"
+    },
+    "./archive-storage": {
+      "types": "./dist/archive-storage.d.ts",
+      "default": "./dist/archive-storage.js"
     }
   },
   "scripts": {
