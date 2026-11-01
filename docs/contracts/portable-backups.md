@@ -34,9 +34,19 @@ opaque identity and exact source/ciphertext metadata, then uploads once and read
 back actual bytes. Lost reservation, upload or verification replies are reconciled
 from durable context. Cancellation stops further operations and retains uncertain
 receipts. Zero-completed-row fragments still advance verified bytes; completed
-source data is distinct from a published or recoverable generation. Service RPC
-wrappers, catalogs and publication remain pending. See
+source data is distinct from a published or recoverable generation. Catalogs and publication remain pending. See
 [coordinator evidence](../plans/migration/evidence/05.4-upload-coordinator.md).
+
+## Service-only worker RPC
+
+The hosted worker composes capture, context, read, reserve, verify and abandon
+through one fixed own-project RPC. Shared strict request schemas and independent
+SQL checks reject unknown operations, fields and unsafe values. Only the service
+role can execute the wrapper; private primitives remain inaccessible directly.
+The wrapper checks current owner, job attempt, cancellation and lease at the outer
+handoff, rolling back inner writes when authority expires. Captured plaintext never
+becomes a browser-readable API. Public job registration still awaits catalogs,
+publication and cleanup. See [RPC evidence](../plans/migration/evidence/05.4-backup-rpc.md).
 
 ## Private immutable object transport
 
@@ -51,8 +61,7 @@ an existing object. A successful upload response does not verify a backup. Readb
 checks actual bounded bytes against the canonical envelope and reserved size and
 SHA-256. Exact missing-object evidence differs from corrupt bytes and uncertain
 transport responses. A lost upload reply is reconciled by readback, without another
-upload. Durable progress still requires current fenced SQL authority. This transport
-increment does not yet compose the worker or publish a generation. See
+upload. Durable progress still requires current fenced SQL authority. The service worker composes this transport; publishing a generation remains pending. See
 [Storage evidence](../plans/migration/evidence/05.4-backup-storage.md).
 
 ## Private hosted capture
@@ -94,8 +103,8 @@ The core decoder verifies canonical base64, exact byte count and SHA-256,
 generation/recipient binding, per-entity offsets, completed newline counts and
 continuation/terminal cursors. Large records and UTF-8 characters may span chunks;
 row decoding and schema validation remain separate obligations. The private
-reader is unavailable to application and service roles until the complete worker
-pipeline is implemented. See [reader evidence](../plans/migration/evidence/05.4-snapshot-reader.md).
+reader remains directly unavailable to application and service roles; the service
+worker reaches it only through the fenced wrapper. See [reader evidence](../plans/migration/evidence/05.4-snapshot-reader.md).
 
 The preparation coordinator combines at most eight validated reads into one
 same-entity encrypted part under the configured 4 MiB maximum. The read count is

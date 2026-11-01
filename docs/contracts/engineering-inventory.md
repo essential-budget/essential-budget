@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 713 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 721 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Service backup composition in 05.4
+
+Shared strict operation schemas, one service-only SQL wrapper and bounded
+own-project transport retain explicit capability boundaries and outer lease
+rollback. Both privilege inventories and generated hosted types agree. All 99 pure
+files meet four-metric 100% in 652 unit cases; all 325 integration, 21 component,
+1,102 SQL and 18 browser/database smoke cases pass. See
+[RPC evidence](../plans/migration/evidence/05.4-backup-rpc.md).
 
 ## Bounded upload coordination in 05.4
 
