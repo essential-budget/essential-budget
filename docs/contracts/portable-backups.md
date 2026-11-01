@@ -173,6 +173,24 @@ removes old ciphertext and repeated late arrivals. Live images and both retained
 recovery sets remain intact and independently decrypt in local and actual managed
 verification. See [retirement evidence](../plans/migration/evidence/05.4-generation-retirement.md).
 
+## Unsuccessful generation cleanup
+
+Failed or cancelled unpublished logical budget snapshots can be discarded through
+a service-only bounded operation. Nonterminal and succeeded producers, publication
+metadata, current pointers, descendants, held downloads and registered file/root
+identities prevent discard. Cleanup remains possible after the original actor loses
+budget ownership. It never treats an expired job lease as terminal failure.
+
+A durable closure marker precedes separate bounded staging, receipt, catalog and
+pin removal. Both discard and verified retirement use the private unlink routine,
+while preserving their different eligibility checks. Cleanup identities are retained
+before unresolved ciphertext receipts disappear. Live image files remain intact.
+Completion replays after generation metadata is gone, and independently observed
+Storage absence remains a separate step with future late-arrival checks. Actual
+managed validation preserves two independently decryptable good generations through
+failure cleanup and a repeated late upload. See
+[discard evidence](../plans/migration/evidence/05.4-terminal-discard.md).
+
 ## Service-only worker RPC
 
 The hosted worker composes capture, context, read, reserve, verify and abandon,
