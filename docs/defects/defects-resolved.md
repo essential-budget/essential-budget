@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D638: maximum-size encryption test times out during a structural byte-array comparison
+
+Found 2026-10-31 in the first portable-encryption package run: 284 integration
+cases pass and the combined boundary case reaches the default five-second test
+timeout. It compares a 4 MiB typed array with a general structural matcher. Replace
+that assertion with an exact native byte comparison while preserving every tested
+size, digest, actual decryption and the original timeout. The preceding standalone
+library probe completed its maximum-size round trip/corruption check in 141 ms;
+that probe alone does not establish the integration failure's cause. Preserve the
+failed run and require the corrected complete package execution.
+
+Resolution: the exact native byte comparison retains every asserted byte and all
+five boundary sizes. All 285 integration cases pass in the corrected package
+run; the boundary case completes in 544 ms without changing its five-second
+limit. All three independent CLI cases also pass, including maximum-size
+production-part recovery and ciphertext corruption refusal. See
+[encryption evidence](../plans/migration/evidence/05.4-portable-encryption.md).
+
 ## D637: installed privilege matrix lacks the new private snapshot resources
 
 Found 2026-10-31 in the complete SQL regression. Nine policy cases fail because

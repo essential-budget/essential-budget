@@ -35,6 +35,10 @@
     "./browser-recovery-crypto": {
       "types": "./dist/browser-recovery-crypto.d.ts",
       "default": "./dist/browser-recovery-crypto.js"
+    },
+    "./portable-encryption": {
+      "types": "./dist/portable-encryption.d.ts",
+      "default": "./dist/portable-encryption.js"
     }
   },
   "scripts": {

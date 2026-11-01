@@ -16,6 +16,46 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Encrypted work units verified; continue bounded snapshot reads (2026-10-31)
+
+The preceding snapshot increment is committed as `a100805`, with document-only
+mirror `d52f469`. All 671 original non-document files and staged desktop drafts
+remain preserved. Continue in the isolated PWA checkout through this checkpoint,
+local commit and any context boundary.
+
+The [05.4 encrypted-part increment](evidence/05.4-portable-encryption.md) adds
+bounded canonical X25519 preflight and actual independent public-key encryption
+with exact sizes and digests. All 616 unit, 285 integration and three standalone
+CLI cases pass; all 90 pure files meet four-metric 100%. The CLI recovers a full
+4 MiB production part and rejects corruption. Complete generation, download and
+restore remain pending. Continue bounded snapshot reads and durable publication;
+no desktop/GCP dependency or whole-row acceptance change is introduced.
+
+Core `portable-cipher` and platform `portable-encryption` are isolated subpaths.
+The helper owns a bounded input copy, uses the public recipient, verifies the
+canonical ciphertext shape and returns actual plaintext/ciphertext digests.
+Maximum 4 MiB plaintext produces 4,195,512 bytes. Preflight is not authentication;
+the actual CLI proves recovery and tamper refusal. All 683 source files are
+classified. No SQL, dependency or UI change; frontend remains 0.0.74. D638 retains
+the failed structural byte-array assertion and corrected complete package proof.
+
+Next: add a private fenced reader in hosted migration 0052, preserving migration
+0051 history. Use an indexed immutable cursor, at most 256 candidate rows and a
+4 MiB byte budget per read. Preserve byte offsets, same-entity parts, completed-row
+counts and partial UTF-8 fragments. Validate limits/cursors and recheck active
+identity, membership, budget ownership, lease, fence, attempt and cancellation.
+Update BOTH resource and access inventories and regenerate raw types. The prior
+full SQL run's access-matrix failures are fixed; do not repeat that omission.
+Detailed private preparation is `.local/backup-reader-next.md` and is not evidence.
+
+Prove exact reconstructed snapshots, oversized rows, multibyte splits, live-data
+changes, stale authority/fences and actual encryption of returned chunks. Follow
+with encrypted-part/catalog persistence, verified publication preserving the prior
+generation, cleanup, streamed archives and atomic restore. Current tracked crypto
+source supersedes `.local/portable-crypto-draft/`. No public backup job is registered
+yet. Keep implementing after committing without asking again or returning to
+desktop/GCP work. Next unused defect ID: D639.
+
 ## Immutable capture verified; continue bounded encryption (2026-10-31)
 
 The preceding format increment is committed as `c2c4df6`, with document-only

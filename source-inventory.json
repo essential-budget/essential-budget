@@ -2714,5 +2714,21 @@
   "scripts/tests/backup-snapshot.database.test.ts": {
     "kind": "test",
     "reason": "Real SQL snapshot authority, fences, precision, immutability, schema drift, image retention, rollback and concurrent writes"
+  },
+  "packages/core/src/portable-cipher.ts": {
+    "kind": "pure",
+    "reason": "Bounded canonical X25519 work-unit preflight, exact STREAM sizing, input contracts and deterministic digests"
+  },
+  "packages/core/tests/portable-cipher.unit.test.ts": {
+    "kind": "test",
+    "reason": "Independent STREAM size vectors, hostile headers and lengths, typed input boundaries and known SHA-256 vectors"
+  },
+  "packages/platform/src/portable-encryption.ts": {
+    "kind": "effect",
+    "reason": "Owned bounded buffers, public-key randomness, actual authenticated encryption and sanitized failures"
+  },
+  "packages/platform/tests/portable-encryption.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real independent encryption round trips, input-copy lifetime, corruption, wrong keys and sanitized failures"
   }
 }

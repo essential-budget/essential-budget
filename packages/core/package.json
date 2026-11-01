@@ -63,6 +63,10 @@
     "./portable-progress": {
       "types": "./dist/portable-progress.d.ts",
       "default": "./dist/portable-progress.js"
+    },
+    "./portable-cipher": {
+      "types": "./dist/portable-cipher.d.ts",
+      "default": "./dist/portable-cipher.js"
     }
   },
   "scripts": {

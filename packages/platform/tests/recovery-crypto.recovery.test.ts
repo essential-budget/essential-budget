@@ -9,6 +9,7 @@ import {
   type RecoveryKeyMaterial,
 } from "@essential-budget/core/recovery-keys";
 import { executeRecoveryCrypto } from "../src/recovery-crypto.js";
+import { encryptPortableBytes } from "../src/portable-encryption.js";
 
 // Opt-in standalone compatibility proof. Default integration does not acquire
 // binaries, load hosted credentials, or require any cloud service.
@@ -105,4 +106,48 @@ it("does not recover the same set with a wrong passphrase or trimmed secret", ()
       passphrase_prompts: 1,
     });
   }
+});
+
+it("recovers a maximum-size production part through the independent CLI and rejects altered ciphertext", async () => {
+  const bytes = Uint8Array.from(
+    { length: 4 * 1024 * 1024 },
+    (_, index) => index % 251,
+  );
+  const encrypted = await encryptPortableBytes({
+    recipient: material.recipient,
+    plaintext: bytes,
+  });
+  await writeFile(join(directory, "part.age"), encrypted.ciphertext, {
+    mode: 0o600,
+  });
+  const recover = (input: string, output: string) =>
+    spawnSync("python3", [driver], {
+      input: JSON.stringify({
+        binary,
+        identity: join(directory, "key.age"),
+        input: join(directory, input),
+        output: join(directory, output),
+        passphrase,
+      }),
+      encoding: "utf8",
+      timeout: 70000,
+    });
+  const result = recover("part.age", "part.bin");
+  expect(result.status).toBe(0);
+  expect(JSON.parse(result.stdout)).toEqual({
+    exit_code: 0,
+    passphrase_prompts: 1,
+  });
+  expect(
+    (await readFile(join(directory, "part.bin"))).equals(Buffer.from(bytes)),
+  ).toBe(true);
+  const corrupt = encrypted.ciphertext.slice();
+  corrupt[corrupt.length - 1] = (corrupt[corrupt.length - 1] ?? 0) ^ 1;
+  await writeFile(join(directory, "corrupt.age"), corrupt, { mode: 0o600 });
+  const refused = recover("corrupt.age", "uncommitted.bin");
+  expect(refused.status).toBe(0);
+  expect(JSON.parse(refused.stdout)).toEqual({
+    exit_code: 1,
+    passphrase_prompts: 1,
+  });
 });

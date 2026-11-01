@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [05.4 encrypted-part increment](evidence/05.4-portable-encryption.md) adds
+bounded canonical X25519 preflight and actual independent public-key encryption
+with exact sizes and digests. All 616 unit, 285 integration and three standalone
+CLI cases pass; all 90 pure files meet four-metric 100%. The CLI recovers a full
+4 MiB production part and rejects corruption. Complete generation, download and
+restore remain pending. Continue bounded snapshot reads and durable publication;
+no desktop/GCP dependency or whole-row acceptance change is introduced.
+
 The [05.4 snapshot increment](evidence/05.4-hosted-snapshot.md) adds private fenced
 owner capture, 38 fixed serializers, permanent currency state, captured encrypted
 keys and immutable image pins. The inventory covers 78 tables and 870 columns.
