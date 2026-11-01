@@ -1,5 +1,42 @@
 # Resolved defects
 
+## D688: retirement cleanup predicate fixture returns a raw SQL boolean to a JSON reader
+
+Found 2026-11-01 in the second focused retirement run: 66 cases pass and one fails
+across five suites in 181.27 seconds (181.542-second graph). The final predicate
+assertion returns PostgreSQL's raw boolean text to a fixture that expects JSON.
+Use `to_jsonb` at the SQL result boundary, preserving the exact predicate and expected
+true result. All production encryption/retirement, download, inventory and privilege
+cases in that run pass. Preserve `.local/backup-retirement-sql-reviewed.log`;
+verification of the corrected fifteen-case suite is pending.
+
+Resolved by converting the predicate result with `to_jsonb`. All fifteen retirement cases and all 1,215 full SQL cases across sixty suites pass; the predicate and expected true value are unchanged.
+
+## D686: retirement fixtures undercount captured image metadata objects
+
+Found 2026-11-01 in the first retirement SQL run. Image-bearing snapshots contain
+three data objects plus two catalogs, but several new assertions copy the two-data
+expectation from an image-free fixture. Three actual encrypted generations produce
+fifteen objects, with ten retained after retiring the oldest. Correct the explicit
+fixture counts, including bounded-batch remainders and cleanup identities, while
+preserving every image and independent decryption assertion. Preserve
+`.local/backup-retirement-sql-first.log`; corrected verification is pending.
+
+Resolved by correcting only the fixture counts and bounded remainders. The production case preserves all image and independent-decryption checks. All 1,215 full SQL cases across sixty suites pass, and actual managed retirement independently retains and decrypts both good generations.
+
+## D684: retirement draft could remove a publication receipt before its job settles
+
+Found 2026-11-01 during preparation of the next retirement increment, before its
+promotion or testing. A published older generation can still have a running, queued,
+retrying or uncertain producing job. Removing its header and publication receipt
+could prevent that job from reconciling completion. Require a terminal producing
+job before any retirement marker or batch, preserving existing active-download and
+current/prior checks. Add explicit refusal tests for every nonterminal state. This
+concerns the unpromoted retirement draft; the download-lease implementation is
+unchanged. Retirement verification remains pending.
+
+Resolved by requiring a terminal producing job with a completion timestamp before any retirement marker or batch. The explicit nonterminal-state refusal test and all 1,215 full SQL cases pass; actual managed retirement occurs only after successful fenced settlement.
+
 ## D685: document preflight mistakes unchanged upstream links for personal identity
 
 Found 2026-11-01 in the download checkpoint preflight. An ad hoc whole-document

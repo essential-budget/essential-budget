@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [05.4 retirement increment](evidence/05.4-generation-retirement.md) adds
+bounded service retirement while retaining the current/prior recovery generations,
+active download holds and permanent late-upload cleanup identities. Scoped local
+checks and actual isolated free Supabase validation pass: three encrypted generations,
+real owner download controls, oldest-generation removal and repeated independent
+decryption of both retained sets. The temporary project is independently absent.
+All 1,215 full SQL cases across sixty suites and the final artifact audit pass.
+Public backup jobs, complete downloads and atomic restore remain unfinished. Continue
+website/PWA implementation without a desktop or GCP dependency.
+
 The [05.4 download-lease increment](evidence/05.4-download-leases.md) adds current-owner
 holds, exact request replay, atomic renewal/release and bounded expiry that retains
 request identities. All 686 units, 363 integrations, 21 components and 88 focused SQL
