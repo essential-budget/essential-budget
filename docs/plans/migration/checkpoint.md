@@ -16,6 +16,43 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Browser setup verified; continue portable backups (2026-10-31)
+
+The preceding enrollment increment is committed as `dea0c04`, with document-only
+mirror `9a923f6`. Original desktop drafts and their staged changes remain preserved.
+Continue in `feature/pwa-runtime` through this checkpoint and every commit.
+
+The [05.1 browser setup increment](evidence/05.1-recovery-setup.md) adds localized
+owner enrollment, existing-key verification, exact uncertain retries, an explicit
+recovery sheet and transient-secret cleanup with the production scoped Worker.
+All 18 browser/PostgreSQL smoke and 32 browser regression cases pass, including
+sign-out, permission loss and shared modal accessibility cleanup. All 86 pure
+files retain four-metric 100%. Complete backups/restore and phase 05 remain
+pending; no whole acceptance row advances. Continue directly into portable
+content and coherent hosted generations without desktop or GCP work.
+
+Frontend version is 0.0.74. No new dependency or SQL migration is introduced.
+The platform setup controller captures one session lifetime, holds encrypted-only
+uncertain retries in memory and publishes public metadata. Existing material
+cannot be replaced. Forms clear passphrases on submission and lifetime loss;
+changing a phrase invalidates its recovery-sheet acknowledgment. Shared modal
+teardown now restores underlying accessibility and scrolling without releasing
+another open overlay's lock. English phone and Spanish desktop layouts are
+visually reviewed with normal component animations.
+
+Actual checks and preserved failures are in the [setup evidence](evidence/05.1-recovery-setup.md).
+The unchanged SQL boundary retains its preceding 1,012-case proof; it is not
+represented as a new full SQL execution. Default checks use no hosted credentials
+or GCP. D619–D627 preserve findings and fixes; the next unused ID is D628.
+
+Next: implement the versioned portable content/ownership contract, then prove a
+coherent immutable hosted snapshot under concurrent edits/deletes before adding
+chunking. Carry the permanent currency lock and all retained rows/images; exclude
+credentials and access grants. Use bounded encrypted parts, immutable image pins,
+verified publication retaining the previous generation, streamed download and
+isolated atomic restore. Key setup alone is never a complete backup. Continue
+through implementation, tests, review, evidence and local commits without stopping.
+
 ## Owner enrollment verified; continue setup UI (2026-10-31)
 
 The preceding key/Worker increment is committed as `df2dd50`, with document-only

@@ -1,7 +1,8 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
 Status: In progress for the hosted website/PWA track through the verified 05.1
-portable-key, browser Worker and owner-enrollment increments. Uses the implemented shared/hosted
+portable-key, browser Worker, owner-enrollment and localized setup increments.
+Uses the implemented shared/hosted
 phases 02–04 and phase 00 encryption/download measurements. Native-only work,
 including 05.3, remains deferred until the PWA is complete.
 
@@ -15,13 +16,14 @@ Prove recovery after losing the original computer before adding broad financial 
 
 ### 05.1 Key bootstrap and recovery UX
 
-The [05.1 owner-enrollment increment](evidence/05.1-recovery-enrollment.md)
-adds transactional owner-only key storage, current-authority replay, immutable
-first enrollment and scoped platform reads/writes. All 1,012 SQL, 591 unit,
-266 integration, 21 component, 31 browser and nine real browser/SQL smoke cases
-pass. All 86 pure files meet four-metric 100%. Localized setup UI is next;
-complete backups/restore and phase 05 remain pending. No whole acceptance row
-advances. Continue website/PWA implementation without desktop or GCP work.
+The [05.1 browser setup increment](evidence/05.1-recovery-setup.md) adds localized
+owner enrollment, existing-key verification, exact uncertain retries, an explicit
+recovery sheet and transient-secret cleanup with the production scoped Worker.
+All 18 browser/PostgreSQL smoke and 32 browser regression cases pass, including
+sign-out, permission loss and shared modal accessibility cleanup. All 86 pure
+files retain four-metric 100%. Complete backups/restore and phase 05 remain
+pending; no whole acceptance row advances. Continue directly into portable
+content and coherent hosted generations without desktop or GCP work.
 
 Local onboarding requires a strong user-chosen passphrase, entered twice, before manual or sample financial data is created. Encourage memorable multiword choices and permit password-manager paste. Offer an intentional show/print recovery sheet and require confirmation of an independent retrieval method. Never require an online password manager; an offline printed record is valid.
 
