@@ -10477,3 +10477,154 @@ verify sanitized invalid inputs, stale ownership, transaction commit/abort, boun
 cleanup and failure recovery. Internal-only cursor types remain private; no lint,
 coverage, transaction deadline or failure assertion is relaxed. Original interrupted
 graphs remain recorded and are not counted as successful browser or unit runs.
+
+## D744 — Draft archive lock can retain its held flag after native request failure
+
+Review of the unshipped lock lease finds that native request rejection after
+acquisition invalidates work but leaves held true. Caller cancellation must retain
+the lock through cleanup, while a rejected native request must clear ownership.
+The native rejection handler now clears held separately and invalidates its signal.
+Actual native lock-loss and cancellation controls remain pending.
+
+Resolution: Native request rejection clears held and invalidates both ownership signals. Actual lock-loss controls pass in Chromium and WebKit; ordinary cancellation retains the lock through cleanup. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D745 — Inferred browser index invalidation signal cannot be named in declarations
+
+The first ownership-marker coverage graph stops in platform declaration emission
+after 3.685 seconds. The newly exposed inferred AbortSignal resolves to an internal
+external declaration name under the pinned Node types. Give the public getter an
+explicit AbortSignal annotation; retain the invalidation behavior and baseline.
+No marker unit or coverage pass is claimed from the interrupted graph.
+
+Resolution: The public index signal getter explicitly names AbortSignal. Declaration builds and types pass; actual owner/version-change signals invalidate consumers in both browsers. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D746 — Draft job resources omit pending writes and removals from ownership tracking
+
+Review finds that the new job resource registry tracks native creation/acquisition
+but not asynchronous write, flush or remove acknowledgments. Cleanup could otherwise
+release its lock while a prior mutation can still settle. Track every such mutation;
+a timeout or uncertain acknowledgment must retain metadata and native lock ownership
+until a later confirmed retry or dedicated Worker termination. Native delayed-
+mutation controls remain pending.
+
+Resolution: The registry tracks all mutating acknowledgments. Actual delayed creation, acquisition, write, flush, close and removal controls retain ownership until Worker termination, then independently reclaim index and files in both browsers. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D747 — Draft cleanup state uses overwritten initial values
+
+The first job package graph stops in lint after 4.792 seconds because both directory
+and job cleanup initialize a closed flag that is always assigned in finally before
+use. Replace those initial values with explicit boolean declarations. Preserve the
+cleanup checks and lint rule; the interrupted graph is not a complete package pass.
+
+Resolution: Both closed flags have explicit boolean declarations without overwritten initial values. Lint and all actual cleanup controls pass. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D748 — Repeated disposal of an old archive reader can clear a newer reader's slot
+
+Review of the unshipped job session finds that every successful source disposal
+clears the shared per-file reading flag. After a new source opens, disposing the
+old source again could admit a third open and unnecessarily invalidate the job.
+Each source now releases its slot only once. Verify that repeated old disposal
+preserves the newer source and continues refusing a concurrent third open.
+
+Resolution: Each reader releases its admission slot once. Both browsers verify repeated old-reader disposal cannot admit a third reader or invalidate the newer reader. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D749 — Captured nullable lock loses narrowing in job lifecycle closures
+
+The second job package graph fails type checking after 4.062 seconds because its
+lifecycle function declarations capture the nullable acquisition result. Retain
+the explicit unavailable check and assign the narrowed result to a separate const
+for those closures; do not weaken the types or use a non-null assertion. No complete
+package or browser pass is claimed from the interrupted graph.
+
+Resolution: A checked non-null acquisition is captured by the lifecycle closures. Builds, types and actual ownership/cancellation controls pass without weakening the lock contract. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D750 — Removed job file flag remains in its map declaration
+
+The third job package graph stops after 2.178 seconds because removing the unused
+started flag from each file state leaves it required by the map's inline type.
+Remove the same unused field from that declaration; preserve all actual sealed,
+opening and reading guards. No complete package pass is claimed from this run.
+
+Resolution: The unused field is removed consistently from values and the map declaration. Package builds and types pass; actual sealed/opening/reading guards remain covered. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D751 — Native job fixture omits explicit byte-boundary types
+
+The first fixture package graph passes five tasks but fails platform type checking
+after 6.665 seconds. Its raw fixture writer accepts a potentially shared byte view,
+and one readback assertion uses the public unknown result before narrowing. Require
+private ArrayBuffer bytes for that writer and validate the readback view explicitly.
+Do not weaken the production boundary; the interrupted graph is not a full pass.
+
+Resolution: The raw fixture writer requires ArrayBuffer-backed bytes, and the public readback result is narrowed before inspection. Package types and complete native archive/hash readback pass. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D752 — Archive port exposes an unused storage interface
+
+The first full job root graph stops at the unused-export gate after 5.195 seconds.
+ArchiveJobStorage is consumed only inside its own port module; keep it private.
+Three browser cases pass before interruption, one is interrupted and 66 do not run;
+coverage is also interrupted. Preserve that run without claiming either full gate.
+
+Resolution: The module-local storage interface is private. The unused-export gate passes in the complete root graph. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D753 — Failed job name reservation does not invalidate provisional file work
+
+Review finds that the draft job forwards a failed IndexedDB name reservation without
+invalidating its file lifetime. A lost commit acknowledgment cannot safely be retried
+as if it rolled back. Invalidate the job on reservation rejection, preserve the
+original classified error, and require independent cleanup. Verify a cancelled
+actual transaction prevents subsequent file writes while cleanup still completes.
+
+Resolution: Reservation rejection invalidates the file lifetime and rethrows its original error. Both browsers cancel an actual transaction, refuse the subsequent file write and complete independent cleanup. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D754 — Full browser job run finds unexpected existing orphan fixture state
+
+The second root graph passes 749 units with complete pure coverage and 71 browser
+cases, but WebKit job-orphan fails its seed preflight-absence assertion. The complete
+graph fails after 77.84 seconds; the earlier focused 32-case job graph passed.
+Retain both outcomes. Determine which synthetic directory already exists and whether
+native profile isolation or fixture cleanup is responsible before changing behavior.
+Do not weaken the absence preflight or claim complete browser verification.
+
+D754 diagnostic: all three Chromium orphan repetitions pass, while all three WebKit
+repetitions fail on the fixed partial-orphan fixture directory. The diagnostic graph
+takes 10.034 seconds and independently finds zero retained temporary profile
+directories. Profile-directory removal alone therefore does not establish OPFS
+fixture isolation in this tested WebKit environment. Introduce a unique localhost
+origin per case and explicit verified removal of only its two synthetic namespaces.
+Keep all product foreign-file assertions and production nonrecursive cleanup intact.
+
+D754 isolation attempt: Chromium passes all three unique-origin repetitions. WebKit
+intercepts a same-origin blob URL and the fixture incorrectly rewrites it as HTTP,
+so all three WebKit repetitions fail (10.674-second graph). Preserve native blob
+loading and restrict HTTP fixture forwarding to actual HTTP requests. This failed
+harness attempt does not establish product behavior.
+
+D754 corrected isolation controls pass all six repetitions in 6.9 seconds, with a
+10.896-second uncached graph. A separate guarded legacy-origin cleanup identifies
+and removes eight synthetic fixture directories and independently verifies the
+origin is empty. New tests also check initial namespace absence. Full checks remain
+required before closing the finding.
+
+Resolution: Unique localhost origins, native blob loading, initial namespace absence checks and explicit verified fixture namespace teardown pass all 72 combined cases. Three orphan repetitions per engine also pass. Guarded legacy-origin cleanup removes eight synthetic directories and verifies zero remain; zero temporary browser profiles remain after the run. The root cause inside WebKit profile storage is not inferred. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D755 — Browser teardown relies on absent DOM navigator declarations
+
+The third full root graph stops at script type checking after 10.579 seconds because
+the Node-oriented script configuration does not declare navigator.storage. Seven
+browser cases pass, one is interrupted, 64 do not run, and coverage is interrupted.
+Declare the narrow native fixture directory port in the browser spec; do not change
+the shared library baseline or weaken type checking.
+
+Resolution: The script declares only the native directory methods it uses. Root lint and types pass four uncached tasks in 6.746 seconds, followed by the complete nine-task root graph. See
+[owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).

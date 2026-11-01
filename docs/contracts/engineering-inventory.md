@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 832 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 842 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Owned browser archive jobs in 05.5
+
+A dedicated Worker owns scoped OPFS archive/spool files through an exclusive Web
+Lock, strict marker and committed index. Uncertain native mutations retain ownership;
+cleanup removes known files nonrecursively before bounded names and final metadata.
+Both engines prove foreign preservation, cancelled work, orphan recovery and fresh
+reclamation after Worker termination. All 749 units, 500 integrations, 21 components
+and 72 actual browser cases pass; 121 pure files retain per-file four-metric 100%.
+Unique fixture origins and explicit namespace teardown correct an actual WebKit
+profile-isolation finding. All eighteen browser/database smoke cases and final
+artifact review pass.
+No UI, SQL or dependency change is introduced. See
+[job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
 
 ## Transactional browser archive staging in 05.5
 

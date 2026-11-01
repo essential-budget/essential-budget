@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [owned browser jobs](evidence/05.5-browser-archive-jobs.md) compose exclusive
+Web Locks, scoped OPFS files, canonical markers and bounded indexed cleanup.
+All 749 units, 500 integrations, 21 components and 72 actual Chromium/WebKit cases
+pass; 121 pure files retain per-file four-metric 100%. Actual uncertain native
+acknowledgments retain ownership until Worker termination and fresh reclamation.
+Foreign files and mismatched markers are preserved. All eighteen browser/database
+smoke cases and final artifact review pass. Stale-job discovery, complete encrypted archives and atomic
+restore remain required. Continue implementation without desktop or GCP dependencies.
+
 The [transactional browser index](evidence/05.5-browser-archive-index.md) adds
 committed technical job ownership, atomic name uniqueness and bounded cleanup.
 All 746 units, 500 integrations, 21 components, 32 actual Chromium/WebKit storage/index

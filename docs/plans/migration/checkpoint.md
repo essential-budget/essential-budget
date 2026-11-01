@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Owned browser jobs verified; continue archive assembly (2026-11-01)
+
+The transactional index is committed as `8683250`, with documentation-only mirror
+`714296f`; all 671 original non-document files and staged drafts are preserved.
+Current owned jobs pass 749 units, 500 integrations, 21 components and 72 actual
+Chromium/WebKit storage/index/job cases. All 121 pure files retain per-file four-metric
+100%: 2,781 statements, 2,144 branches, 630 functions and 2,552 lines. The reviewed
+package graph passes twelve uncached tasks in 13.591 seconds. The final root graph
+passes nine tasks, two cached, in 76.738 seconds. All eighteen browser/database
+smoke cases pass, four tasks with two cached in 75.533 seconds. Final artifact review
+passes eight tasks, three cached, in 5.38 seconds: 1,141 inputs, 36 artifacts and
+1,271 exact locked licenses. UI stays 0.0.75; tables/columns stay 88/926; inventory covers 842 files.
+
+Jobs prove directory absence before metadata registration, independently read back
+canonical markers, and retain actual lock ownership through uncertain native effects.
+Cleanup preserves foreign contents, removes known data and marker nonrecursively,
+confirms files absent, then purges at most 256 names before deleting metadata last.
+Cancelled reservations and index version changes invalidate file work. Actual delayed
+native acknowledgments remain busy until owner termination; fresh Workers independently
+reclaim files and index. A 257-name job requires a later bounded cleanup step.
+
+D744–D755 preserve original findings and failed/interrupted graphs. WebKit OPFS state
+survived temporary-profile removal; unique origins, initial absence checks and explicit
+fixture teardown now pass. Three orphan repetitions per engine pass in 10.896 seconds.
+Guarded legacy-origin cleanup removes eight synthetic directories and verifies none
+remain. The original 71-pass/one-failure graph remains failed evidence. Next unused
+defect: D756. See [job evidence](evidence/05.5-browser-archive-jobs.md).
+
+The implementation binding is `.local/archive-job-tested-implementation.json` (seventeen
+files). Final platform lint/types pass three tasks, one cached, in 4.521 seconds.
+Formatting, privacy, links, frozen hashes, zero browser profiles and disposable
+database absence pass. Commit through the guarded helper and mirror only
+documentation. Then continue directly into bounded stale-job discovery
+and production archive/spool assembly. Prepared design:
+`.local/browser-archive-assembly-design.md`. Complete encrypted export, selected-file
+staging, authenticated readback, row/dependency validation and atomic restore remain
+required. Resolve downloaded-file consumer ownership before exposing a ready archive.
+Keep implementing through checkpoints and compaction; website/PWA first, desktop
+deferred, no GCP dependency.
+
 ## Browser index verified; continue owned job composition (2026-11-01)
 
 The storage foundation is committed as `d72ded4`, with documentation-only mirror
