@@ -52,6 +52,22 @@ ciphertext references. Both require actual owned-byte envelope, size and digest
 verification. Unknown fields cannot turn a malformed data descriptor into a generic
 object. See [catalog evidence](../plans/migration/evidence/05.4-hosted-catalog-format.md).
 
+## Durable hosted catalog staging
+
+Catalog preparation begins only after exact terminal data receipts. It constructs
+at most 256 authoritative entries per page, from verified data and captured image
+metadata, with opaque database-generated identities. Pages link from the last toward
+the first, then the root. The exact bounded SQL UTF-8 payload is the encryption input.
+Prepared and reserved attempts replay without replacing randomized ciphertext.
+Verification advances a link once and discards staged plaintext; abandonment retains
+its immutable cleanup identity. Current owner, job and lease checks apply to every
+operation, including delayed refusal and transactional rollback after late expiry.
+
+The primitives remain private; service composition, actual object/image verification,
+atomic publication and cleanup remain required. A completed catalog alone does not
+publish a generation or establish full recovery. See
+[durable catalog evidence](../plans/migration/evidence/05.4-durable-catalogs.md).
+
 ## Service-only worker RPC
 
 The hosted worker composes capture, context, read, reserve, verify and abandon
