@@ -1,5 +1,11 @@
 # Acceptance and evidence matrix
 
+The [automatic download lifecycle](evidence/05.5-download-renewal.md) adds immediate
+renewal after begin replay, periodic renewal, conservative suspension-aware deadlines
+and bounded cleanup with explicit confirmation. All 713 units, 446 integrations and
+21 components pass; 114 pure files retain per-file four-metric 100%. All eighteen browser/database smoke cases and final artifact review pass. No whole acceptance row advances.
+Continue immutable export metadata and archive/restore implementation.
+
 The [05.5 authenticated download increment](evidence/05.5-download-access.md)
 exposes strict scoped lease controls and bounded user-token Edge reads. The endpoint
 checks current ownership and a personal hold before and after verified private IO;

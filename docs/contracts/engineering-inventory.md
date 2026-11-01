@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 799 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 801 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Automatic browser download lifecycle in 05.5
+
+A scoped effect coordinates begin replay, periodic renewal, deadlines and bounded
+cleanup. The existing pure lease module checks immutable renewal fields directly;
+114 pure files retain per-file four-metric 100% in 713 unit cases. Nineteen new
+lifecycle cases pass within 446 integrations; 21 components also pass. There are no
+SQL, dependency or UI changes. All eighteen browser/database smoke cases and final artifact review pass. See
+[renewal evidence](../plans/migration/evidence/05.5-download-renewal.md).
 
 ## Authenticated hosted download access in 05.5
 
@@ -11,7 +20,7 @@ The shared adapter exposes lease controls and a scoped client verifies returned 
 All 712 units, 427 integrations, 21 components and 84 relevant SQL cases pass;
 114 pure files retain four-metric 100%, and tables/columns remain 88/926.
 All eighteen browser/database smoke cases pass. Actual managed reads, denial after release/expiry/revocation, runtime budgets and
-independent disposable absence also pass. Final review is in progress.
+independent disposable absence also pass. Final artifact and document review pass.
 See [download access evidence](../plans/migration/evidence/05.5-download-access.md).
 
 ## Public hosted backup management in 05.4
