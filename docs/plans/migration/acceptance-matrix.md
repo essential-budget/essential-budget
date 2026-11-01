@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [managed worker increment](evidence/04.4-managed-worker.md) now passes actual
+isolated Supabase scheduling, interrupted ten-year job recovery, stale fences,
+revocation, acknowledged HTTP publication, retention and redirect/header controls.
+All 993 SQL cases, nine browser/SQL smoke cases and 32 controller controls pass;
+all 84 pure TypeScript files retain four-metric 100% coverage. Eight observed normal
+shutdowns report at most 217 ms CPU and 15,257,911 bytes memory. Source/bundle hashes
+remain unchanged; independent inventories confirm cleanup. Continue directly into
+05.1 hosted backup-key setup and browser recovery, then retained website/PWA
+features. D600 browser owner provisioning remains open. No whole acceptance row
+advances; desktop/GCP work stays deferred.
+
 The [browser cursor and worker cleanup increment](evidence/04.4-cursor-runtime.md)
 now consumes authorized cursors, recovers from pruned history through full reads,
 and bounds fresh-session recovery without losing uncertain writes. The worker

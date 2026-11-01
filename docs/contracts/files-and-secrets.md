@@ -226,3 +226,28 @@ migrations, fixtures, application responses, logs or backups.
 
 The complete local foundation gate and actual hosted Vault/log validation pass in [the evidence](../plans/migration/evidence/02.4-files-secrets.md).
 No secret protocol is implemented by the image routines.
+
+## Hosted scheduler transport
+
+Scheduler configuration remains an installation-administrator operation, outside
+browser and service-role RPC capabilities. Its key stays in Vault; queued requests
+use canonical Basic authorization and a public API key. Only the fixed project
+HTTPS function destination is configurable. Actual managed synthetic tests prove
+that changed-host and combined scheme/port redirects strip Authorization, with
+direct and same-origin positive controls. Direct worker secret-key invocation
+retains its existing behavior. User JWTs cannot authorize the worker.
+
+Managed pg_net PUBLIC grants cannot be revoked by the project administrator.
+Browser protection therefore requires pinned public-only Data API exposure,
+fixed extra search paths, no pre-configuration override and non-login application
+roles. The scheduler checks those settings and refuses unsafe database overrides
+before every credential-bearing enqueue. Trusted automated setup must also prove
+actual anonymous and signed-in HTTP denial for private networking tables and
+routines before configuring the key. Database/management administrators remain
+trusted; no untrusted database login or arbitrary-SQL feature is provided.
+
+Automatic plans and error parameters must be disabled for the actual scheduler
+connection, with the same separate preflight-before-credential rule as other secret
+transports. Persisted role settings alone do not establish readiness. See the
+[managed worker evidence](../plans/migration/evidence/04.4-managed-worker.md) for
+executed scope, preserved failures and passing actual scheduled-runtime evidence.
