@@ -16,6 +16,52 @@ uses local browser tests and disposable PostgreSQL; opt-in Supabase verification
 covers actual managed behavior. No product row becomes Passed from this change in
 priority, and source publication and production deployment remain developer-controlled.
 
+## Browser recovery keys verified; continue owner enrollment (2026-10-31)
+
+The managed worker is committed as `b8f0cbe`, with document-only mirror `88953a1`.
+All original 671 desktop files and staged changes remain preserved. Continue in
+the PWA checkout through this checkpoint, its commit and any context boundary.
+
+The [05.1 recovery-key increment](evidence/05.1-recovery-keys.md) implements
+portable encrypted identities and scoped browser Worker execution. All 588 unit,
+260 integration, 21 component, 31 browser, nine real browser/SQL smoke and two
+standalone CLI cases pass. All 85 pure files meet four-metric 100%. Owner-only
+enrollment and localized setup UI are next; complete backups/restore and the whole
+phase remain pending. No whole acceptance row advances. Continue website/PWA
+implementation without desktop or GCP work.
+
+The key increment adds strict core format/protocol and actual age-encryption 0.3.1
+crypto at fixed scrypt cost 18. One disposable Worker per operation is scoped to
+connection/user, cancellable through termination and bounded to 120 seconds.
+Plaintext identity never leaves it; passphrases never enter RPC/storage/logs.
+Cold browser optimization now discovers the Worker dependency before use.
+The standalone CLI recovers with the production key.age and exact passphrase.
+No enrollment UI has shipped yet; frontend remains `0.0.73`.
+
+Final local results: seven static tasks in 10.722 seconds; 588 units and 85 pure
+files at 100% across all four metrics; eleven package tasks in 9.99 seconds with
+260 integration and 21 component cases; 31 browser cases in 22.1 seconds; nine
+browser/SQL smoke cases in 49.5 seconds; two standalone CLI cases in 3.75 seconds.
+Current source/classification covers 659 files. SQL is unchanged from the previous
+993-case proof. Final formatting and all six source/artifact tasks pass, including
+34 web/Edge artifacts and 922 source inputs. All twenty implementation hashes stay
+unchanged and the independent Docker inventory is empty. Record the local commit
+and document mirror, then continue. See [05.1 evidence](evidence/05.1-recovery-keys.md).
+
+D612 and D614–D616 retain their failures and scoped resolutions. D613 records eight
+current tooling dependency advisories; no unrelated version update or clean audit
+is claimed. D600 owner-provisioning CORS remains open. Next unused ID is D617.
+Current implementation and private receipts supersede any earlier draft; preserve
+`.local/recovery-keys-tested-implementation.json` before committing.
+
+Continue immediately with owner-only transactional budget-key enrollment and
+readback, idempotent committed receipts, strict current authorization and refusal
+to overwrite existing usable material. Expose it through the scoped platform
+adapter, then shared localized setup with exact confirmation, independent recovery
+acknowledgement and guaranteed transient-secret cleanup. Complete the remaining
+hosted recovery slices and retained browser features afterward. No desktop, GCP,
+production deployment or new approval is required for this continuation.
+
 ## Managed worker verified; continue browser backup keys (2026-10-31)
 
 The previous cursor increment is committed as `5163519`, with document-only mirror

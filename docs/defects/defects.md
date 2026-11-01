@@ -1,5 +1,16 @@
 # Open defects
 
+## D613: current dependency audit reports eight existing tooling advisories
+
+Found 2026-10-31 while promoting the already pinned age-encryption 0.3.1 dependency
+from feasibility into the production platform. The lockfile resolves no new
+package versions. `bun audit` exits 1 with four moderate and four low findings in
+minimatch, deepmerge, fast-uri, glob and serialize-javascript, through existing
+lint and PWA build dependencies. No finding names the promoted crypto package.
+Preserve `.local/recovery-keys-dependency-audit.log`; do not claim a clean current
+audit. These unrelated dependency findings need a separately reviewed update and
+consumer/build regression before release; no broad version change is made here.
+
 ## D600: browser provisioning cannot call the Management API directly from the static app origin
 
 Found 2026-10-31 while preparing the next browser setup dependency. Credential-free

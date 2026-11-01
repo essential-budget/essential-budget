@@ -1,5 +1,62 @@
 # Resolved defects
 
+## D616: enrollment input allowed terminal control characters
+
+Found 2026-10-31 during recovery compatibility review. The draft enrollment
+schema accepts embedded line breaks and other terminal controls, while the
+standalone age prompt uses line-oriented input. Such a new passphrase could be
+usable through the library but not through the documented standalone recovery
+interaction. Reject controls during enrollment without trimming or normalizing
+valid secrets, and retain independent existing-key verification rules. Add
+negative input cases and prove exact leading/trailing spaces through the CLI.
+
+Resolution, 2026-10-31: Enrollment rejects terminal controls before crypto while preserving exact valid text. The final unit gate passes all 588 cases with all 85 pure files at four-metric 100%. Two standalone CLI cases recover with the production encrypted identity and exact space-bearing passphrase, and refuse wrong or trimmed input. Existing-key verification keeps its separate nonempty-passphrase rule.
+
+## D615: initial browser recovery case resets while verification is in progress
+
+Found 2026-10-31 in the corrected focused browser invocation. Two actual
+cancellation/group-change cases pass; the first case observes working followed
+by idle and times out before preparation completes. CLI test files were added
+while the development server was running, and cold dependency optimization is
+also a candidate. The exact reload cause is not established. Preserve
+`.local/recovery-worker-browser-reviewed.log`. Freeze source and build output,
+then replay from a cold browser dependency cache before attributing a cause or
+claiming all browser cases pass. Do not weaken or retry away the assertion.
+
+A frozen-source replay with a cleared development dependency cache repeats the
+same first-case reset while both later cases pass. This rules out concurrent
+source edits as a necessary trigger. The age dependency appears in the optimizer
+cache after first Worker use. Explicitly prebundle that nested Worker dependency
+using the supported Vite configuration, then verify another cold run. The initial
+run's concurrent-edit uncertainty remains recorded.
+
+Resolution, 2026-10-31: The supported explicit nested dependency prebundle removes the cold-start reset: all three cases pass from a cleared cache in 10.0 seconds. The final local Worker asset entry also passes all 31 browser cases in 22.1 seconds. Frozen-source reproduction rules out concurrent edits as a necessary trigger; late dependency discovery is the supported explanation for this development-only behavior. Earlier failed runs and their narrower uncertainty remain preserved.
+
+## D614: focused browser invocation forwarded the wrapper cache flag to Playwright
+
+Found 2026-10-31 in the first recovery Worker browser invocation. Passing a test
+filter after `--` through the local wrapper places its appended Turbo cache flag
+inside Playwright's arguments. Three build tasks pass, then Playwright rejects
+that option before running tests. Preserve `.local/recovery-worker-browser.log`.
+Use the same network-denial preload with an explicit Turbo invocation that places
+cache options before the separator. Do not claim browser success from the builds.
+
+Resolution, 2026-10-31: The corrected explicit Turbo invocation keeps cache options before the test separator and retains the network-denial preload. The final focused cold-browser replay passes all three cases in 10.0 seconds; the complete browser regression passes all 31 cases in 22.1 seconds. The original invocation remains failed evidence.
+
+## D612: recovery protocol fixture needs explicit reply-state narrowing
+
+Found 2026-10-31 in the first recovery-key package graph. The fixture parses a
+reply union, then spreads it with verified-only fields without narrowing its
+state. Strict TypeScript correctly rejects both constructions. Three of seven
+tasks complete before cancellation; the interrupted integration run is not a
+pass. Preserve `.local/recovery-keys-initial-platform.log`. Narrow the synthetic
+verified reply explicitly and rerun the graph without weakening the protocol.
+
+Resolution, 2026-10-31: explicitly narrow the verified synthetic reply before
+constructing its mismatches. The unchanged strict protocol and corrected fixture
+pass all seven package tasks in 9.768 seconds, including all 253 integration cases
+across 26 files. The interrupted earlier graph remains failed evidence.
+
 ## D611: worker runtime-metric request fails before measurements are returned
 
 Found 2026-10-31 in the ninth combined managed replay. Actual cron activation and

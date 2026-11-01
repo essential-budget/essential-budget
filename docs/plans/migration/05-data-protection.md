@@ -1,6 +1,9 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
-Status: Planned. Requires phases 02-04 and phase 00 encryption/download measurements.
+Status: In progress for the hosted website/PWA track through the verified 05.1
+portable-key and browser Worker increment. Uses the implemented shared/hosted
+phases 02–04 and phase 00 encryption/download measurements. Native-only work,
+including 05.3, remains deferred until the PWA is complete.
 
 Decisions: L16, L28, L31-L32, L44-L45. Evidence: R23-R25, R27, R31; X9-X11.
 
@@ -11,6 +14,14 @@ Prove recovery after losing the original computer before adding broad financial 
 ## Incremental slices
 
 ### 05.1 Key bootstrap and recovery UX
+
+The [05.1 recovery-key increment](evidence/05.1-recovery-keys.md) implements
+portable encrypted identities and scoped browser Worker execution. All 588 unit,
+260 integration, 21 component, 31 browser, nine real browser/SQL smoke and two
+standalone CLI cases pass. All 85 pure files meet four-metric 100%. Owner-only
+enrollment and localized setup UI are next; complete backups/restore and the whole
+phase remain pending. No whole acceptance row advances. Continue website/PWA
+implementation without desktop or GCP work.
 
 Local onboarding requires a strong user-chosen passphrase, entered twice, before manual or sample financial data is created. Encourage memorable multiword choices and permit password-manager paste. Offer an intentional show/print recovery sheet and require confirmation of an independent retrieval method. Never require an online password manager; an offline printed record is valid.
 

@@ -56,6 +56,14 @@ requirements. Publishing source and deploying production remain developer-contro
 
 ## Current checkpoint
 
+The [05.1 recovery-key increment](evidence/05.1-recovery-keys.md) implements
+portable encrypted identities and scoped browser Worker execution. All 588 unit,
+260 integration, 21 component, 31 browser, nine real browser/SQL smoke and two
+standalone CLI cases pass. All 85 pure files meet four-metric 100%. Owner-only
+enrollment and localized setup UI are next; complete backups/restore and the whole
+phase remain pending. No whole acceptance row advances. Continue website/PWA
+implementation without desktop or GCP work.
+
 The [managed worker increment](evidence/04.4-managed-worker.md) now passes actual
 isolated Supabase scheduling, interrupted ten-year job recovery, stale fences,
 revocation, acknowledged HTTP publication, retention and redirect/header controls.
