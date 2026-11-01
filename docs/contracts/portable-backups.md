@@ -62,6 +62,14 @@ row decoding and schema validation remain separate obligations. The private
 reader is unavailable to application and service roles until the complete worker
 pipeline is implemented. See [reader evidence](../plans/migration/evidence/05.4-snapshot-reader.md).
 
+The preparation coordinator combines at most eight validated reads into one
+same-entity encrypted part under the configured 4 MiB maximum. The read count is
+an operational bound, not a total record limit. Next-entity lookahead is discarded
+without consuming its cursor. Cancellation, lost authority or invalid content
+returns no prepared part. Retrying the same source produces the same plaintext
+digest and fresh ciphertext; only a later fenced durable receipt may advance
+progress. See [preparation evidence](../plans/migration/evidence/05.4-part-preparation.md).
+
 Hosted catalogs retain captured image references and plaintext metadata. They
 are distinct from portable catalogs, whose image descriptors require actual
 ciphertext sizes and digests produced during download encryption. Keep immutable
