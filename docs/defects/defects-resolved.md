@@ -1,5 +1,43 @@
 # Resolved defects
 
+## D764 — Export recovery fixture assumes narrower byte and manifest types
+
+The first export-composition package graph fails type checking. The synthetic
+ciphertext map requires an ArrayBuffer-backed view while the encryption library's
+return type permits a broader backing buffer. A budget-only assertion also accesses
+a field on the shared manifest union without narrowing it. Preserve the failed
+`.local/portable-budget-export-integration-first.log`; its interrupted aggregate is
+not a passing integration result. Copy encrypted bytes into owned fixture storage
+and assert the complete scoped result without casts or relaxed compiler options.
+
+Resolution: the fixture stores owned ArrayBuffer-backed copies and checks the complete budget-scoped result. Corrected package checks pass all 518 integration cases without casts or relaxed compiler settings. See
+[encrypted export evidence](../plans/migration/evidence/05.5-encrypted-budget-export.md).
+
+## D765 — Draft archive owner does not interrupt metadata when its separate lifetime ends
+
+Review of the first complete archive owner finds that its writer follows the user
+session lifetime, while metadata waits follow only the hosted hold. An independently
+aborted session lifetime can therefore leave a pending metadata operation waiting
+until its separate hold or request deadline ends. Bind both lifetimes during archive
+construction and verification, then detach only the completed work signal so hosted
+lease release cannot invalidate the retained local archive. Add actual browser
+controls for pending metadata cancellation and readback after hold release.
+
+Resolution: construction and verification combine the hold and writer/session cancellation signals. Completed storage keeps its independent user-session lifetime. Both Chromium and WebKit cancel pending metadata on session end, independently decrypt after hold release and refuse subsequent reads after session end. See
+[encrypted export evidence](../plans/migration/evidence/05.5-encrypted-budget-export.md).
+
+## D766 — Archive owner binds an unused yielded value
+
+The first archive-owner package graph fails lint because the complete-verification
+loop binds an unused yielded value. Preserve
+`.local/portable-budget-export-owner-package.log`; the aggregate remains failed.
+Drain the iterator explicitly, retain hold checks after each yield and guarantee
+iterator return in a finally block. Do not disable the unused-variable rule or
+skip any entry verification.
+
+Resolution: explicit iterator draining checks the hold after every yield and guarantees iterator return. Corrected lint, types and build pass; actual complete owner readback passes in both browsers without skipping verification. See
+[encrypted export evidence](../plans/migration/evidence/05.5-encrypted-budget-export.md).
+
 ## D763 — Draft reverse export accepts absent-entity fragments or missing offset evidence
 
 Review of the unshipped export summary finds that a zero-row fragment for an entity
