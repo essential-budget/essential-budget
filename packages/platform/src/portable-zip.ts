@@ -1,5 +1,8 @@
 import { Uint8ArrayReader, ZipWriter } from "@zip.js/zip.js";
-import { platformError } from "@essential-budget/core/errors";
+import {
+  platformError,
+  platformErrorSchema,
+} from "@essential-budget/core/errors";
 import {
   capturePortableZipInput,
   completePortableZipEntry,
@@ -27,6 +30,7 @@ export async function writePortableZipEntry(
     closing = false,
     written = 0,
     tailBytes = 0;
+  let sinkFailure: ReturnType<typeof platformErrorSchema.parse> | undefined;
   const tail = new Uint8Array(portableZipCentralMaxBytes + portableZipEndBytes);
   const output = new WritableStream<Uint8Array>({
     async write(chunk) {
@@ -40,7 +44,15 @@ export async function writePortableZipEntry(
         if (written + chunk.byteLength > captured.localBytes)
           throw platformError("recovery_failed");
         written += chunk.byteLength;
-        await interruptible(emit(new Uint8Array(chunk)), signal);
+        try {
+          await interruptible(emit(new Uint8Array(chunk)), signal);
+        } catch (error) {
+          // The library annotates sink errors. Keep a validated private copy
+          // before it crosses that boundary; never relax the error schema.
+          const known = platformErrorSchema.safeParse(error);
+          if (known.success) sinkFailure = known.data;
+          throw error;
+        }
       }
     },
   });
@@ -78,12 +90,12 @@ export async function writePortableZipEntry(
       written,
     );
   } catch (error) {
+    if (signal.aborted) throw platformError("cancelled");
+    if (sinkFailure) throw sinkFailure;
+    const known = platformErrorSchema.safeParse(error);
+    if (known.success) throw known.data;
     throw platformError(
-      signal.aborted
-        ? "cancelled"
-        : error instanceof RangeError
-          ? "recovery_memory"
-          : "recovery_failed",
+      error instanceof RangeError ? "recovery_memory" : "recovery_failed",
     );
   } finally {
     active = false;

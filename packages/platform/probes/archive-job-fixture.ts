@@ -8,6 +8,7 @@ import {
 import { captureArchiveJob } from "@essential-budget/core/archive-staging";
 import { platformErrorSchema } from "@essential-budget/core/errors";
 import { encodePortableZipEnd } from "@essential-budget/core/portable-zip";
+import { sweepBrowserArchiveJobs } from "../src/browser-archive-sweep.js";
 import { openBrowserArchiveJob } from "../src/browser-archive-job.js";
 import { reclaimBrowserArchiveJob } from "../src/browser-archive-job-cleanup.js";
 import { acquireBrowserArchiveLock } from "../src/browser-archive-lock.js";
@@ -171,6 +172,202 @@ export async function executeArchiveJobProbe(
   runId: string,
 ): Promise<Record<string, unknown>> {
   const current = job(runId);
+  if (operation.startsWith("sweep-")) {
+    if (operation === "sweep-late-remove") {
+      const seeded = await seed(runId, "valid");
+      await writeRaw(seeded.dir, "archive.zip", new Uint8Array([1]));
+      const delayed = delayedArchiveEnvironment(environment, "remove"),
+        owner = new AbortController();
+      const sweep = sweepBrowserArchiveJobs(delayed.environment, owner.signal),
+        pending = rejected(() => sweep.next());
+      await delayed.started;
+      owner.abort();
+      check(
+        (await pending) === "cancelled",
+        "no sweep progress after cancellation during cleanup",
+      );
+      check(
+        (await reclaim(runId)) === "busy",
+        "sweep retains uncertain removal ownership",
+      );
+      return hold({ state: "held", pending: true, actualEffect: true });
+    }
+    if (operation === "sweep-pages") {
+      const index = await openBrowserArchiveIndex(indexedDB, signal());
+      try {
+        for (let n = 2000; n < 2065; n++)
+          check(await index.register(job(id(n)), signal()), "sweep page seed");
+      } finally {
+        index.dispose();
+      }
+      await seed(runId, "valid", false);
+      let completed = 0;
+      for await (const result of sweepBrowserArchiveJobs(
+        environment,
+        signal(),
+      )) {
+        check(
+          result.state === "complete" && result.jobId !== null,
+          "indexed and orphan cleanup",
+        );
+        completed++;
+      }
+      check(completed === 66, "all metadata pages and orphan visited");
+      for (let n = 2000; n < 2065; n++) await assertAbsent(id(n));
+      await assertAbsent(runId);
+      return { state: "ok", completed, cleanup: true };
+    }
+    if (operation === "sweep-foreign") {
+      const live = await openBrowserArchiveJob(environment, current, signal());
+      const unknown = await seed(id(2100), "missing", false),
+        parent = await namespace();
+      await writeRaw(parent, "unrelated.txt", new Uint8Array([9]));
+      await writeRaw(
+        parent,
+        archiveJobDirectory(id(2102)),
+        new Uint8Array([7]),
+      );
+      await writeRaw(unknown.dir, "foreign.txt", new Uint8Array([8]));
+      const orphan = await seed(id(2101), "valid", false);
+      const complete: string[] = [],
+        busy: string[] = [];
+      let foreign = 0;
+      try {
+        for await (const result of sweepBrowserArchiveJobs(
+          environment,
+          signal(),
+        )) {
+          if (result.state === "complete" && result.jobId)
+            complete.push(result.jobId);
+          else if (result.state === "busy" && result.jobId)
+            busy.push(result.jobId);
+          else if (result.state === "foreign") foreign++;
+          else throw new Error("Job fixture: unexpected sweep result");
+        }
+        check(
+          complete.join() === orphan.current.id &&
+            busy.includes(runId) &&
+            foreign === 3,
+          "live and foreign work skipped without hiding orphan",
+        );
+        check(
+          !live.signal.aborted &&
+            (await readRaw(unknown.dir, "foreign.txt")).join() === "8" &&
+            (await readRaw(parent, "unrelated.txt")).join() === "9",
+          "foreign bytes and live owner preserved",
+        );
+        await assertAbsent(orphan.current.id);
+      } finally {
+        check(
+          (await live.dispose()) === "complete",
+          "live owner cleans itself",
+        );
+      }
+      return {
+        state: "ok",
+        livePreserved: true,
+        foreignPreserved: true,
+        orphanRemoved: true,
+      };
+    }
+    if (operation === "sweep-pending") {
+      const seeded = await seed(runId, "valid"),
+        index = await openBrowserArchiveIndex(indexedDB, signal());
+      try {
+        for (let n = 0; n < 257; n++)
+          check(
+            await index.reserve(
+              seeded.current,
+              id(3000 + n) + ".age",
+              signal(),
+            ),
+            "sweep cleanup names",
+          );
+      } finally {
+        index.dispose();
+      }
+      const first = [];
+      for await (const result of sweepBrowserArchiveJobs(environment, signal()))
+        first.push(result.state);
+      check(first.join() === "pending", "sweep stops after one pending job");
+      check(
+        (await filesAbsent(runId)) &&
+          (await readRow(runId))?.state === "cleanup",
+        "pending names retain metadata",
+      );
+      const second = [];
+      for await (const result of sweepBrowserArchiveJobs(environment, signal()))
+        second.push(result.state);
+      check(
+        second.join() === "complete",
+        "fresh sweep finishes remaining batch",
+      );
+      await assertAbsent(runId);
+      return { state: "ok", bounded: true, cleanup: true };
+    }
+    if (operation === "sweep-cancel") {
+      const index = await openBrowserArchiveIndex(indexedDB, signal());
+      try {
+        check(
+          await index.register(job(id(4000)), signal()),
+          "first cancellation seed",
+        );
+        check(
+          await index.register(job(id(4001)), signal()),
+          "second cancellation seed",
+        );
+      } finally {
+        index.dispose();
+      }
+      const owner = new AbortController(),
+        sweep = sweepBrowserArchiveJobs(environment, owner.signal);
+      check(
+        (await sweep.next()).value?.state === "complete",
+        "first sweep progress",
+      );
+      owner.abort();
+      check(
+        (await rejected(() => sweep.next())) === "cancelled",
+        "cancelled sweep stops",
+      );
+      check((await readRow(id(4001))) !== null, "unvisited job remains");
+      const fresh = sweepBrowserArchiveJobs(environment, signal());
+      check(
+        (await fresh.next()).value?.state === "complete",
+        "fresh sweep continues",
+      );
+      await fresh.return();
+      await assertAbsent(id(4000));
+      await assertAbsent(id(4001));
+      await seed(id(4002), "missing", false);
+      const directoryOwner = new AbortController(),
+        directorySweep = sweepBrowserArchiveJobs(
+          environment,
+          directoryOwner.signal,
+        );
+      check(
+        (await directorySweep.next()).value?.state === "foreign",
+        "streamed foreign candidate",
+      );
+      directoryOwner.abort();
+      check(
+        (await rejected(() => directorySweep.next())) === "cancelled",
+        "directory iteration cancelled",
+      );
+      const early = sweepBrowserArchiveJobs(environment, signal());
+      check(
+        (await early.next()).value?.state === "foreign",
+        "fresh native iterator opens",
+      );
+      await early.return();
+      check(
+        !(await filesAbsent(id(4002))),
+        "cancelled discovery preserves foreign directory",
+      );
+      return { state: "ok", cancelled: true, cleanup: true };
+    }
+    throw new Error("Job fixture: unknown sweep operation");
+  }
   if (operation === "job-reclaim") {
     const state = await reclaim(runId);
     if (state === "complete") await assertAbsent(runId);

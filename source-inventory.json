@@ -3366,5 +3366,17 @@
   "packages/platform/probes/archive-job-late-fixture.ts": {
     "kind": "fixture",
     "reason": "Real native file mutations with withheld acknowledgments to verify uncertain-result ownership"
+  },
+  "packages/platform/src/browser-archive-sweep.ts": {
+    "kind": "effect",
+    "reason": "Bounded native index and streaming OPFS discovery with exclusive per-job reclamation and cancellation cleanup"
+  },
+  "packages/platform/src/browser-archive-writer.ts": {
+    "kind": "effect",
+    "reason": "Owned OPFS ZIP entry streaming, bounded central-directory spooling and provisional exclusive readback lifecycle"
+  },
+  "packages/platform/probes/archive-writer-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual native archive/spool assembly, classified quota, post-close interference, duplicate readback and constructor termination controls"
   }
 }

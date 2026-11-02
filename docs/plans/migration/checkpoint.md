@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## Browser discovery and assembly verified; continue encrypted export (2026-11-01)
+
+Owned browser jobs are committed as `af3bdf2`, with documentation-only mirror
+`1b6d148`; all 671 original non-document files and staged drafts are preserved.
+The current discovery/assembly increment passes 749 units, 500 integrations,
+21 components and 104 actual Chromium/WebKit cases. All 121 pure files retain
+per-file four-metric 100%: 2,781 statements, 2,144 branches, 630 functions and
+2,552 lines. Package checks pass twelve uncached tasks in 13.776 seconds. Static
+checks pass six tasks, two cached, in 4.479 seconds. The browser/coverage/network
+graph passes five tasks, two cached, in 169.364 seconds. All eighteen browser/database
+smoke cases pass, four tasks with three cached, in 74.495 seconds. Final artifact/root
+review passes eight tasks, three cached, in 5.203 seconds: 1,145 inputs, 36 artifacts
+and 1,271 exact locked licenses. Inventory covers 845 files; UI is 0.0.75 and tables/columns
+remain 88/926.
+
+The sweep streams 64-row metadata pages and native directory entries without an
+origin-wide name collection. It skips live/foreign work and stops after pending
+cleanup, leaving Worker termination to the parent. The writer streams each central
+record directly to its spool and copies at most 256 KiB per range during finalization.
+Its exclusive read source remains provisional until complete content verification.
+Actual post-close native appends are refused by seal/read size checks; native quota
+classification survives the ZIP library's mutation of thrown errors.
+
+Both browsers fully recover 2,600 entries, confirm two bounded directory-copy windows
+and eleven cleanup steps. The explicit scale fixture needs 120 seconds aggregate
+allowance; its first 30-second WebKit timeout remains failed evidence. Production
+operation/cleanup limits are unchanged. D756–D762 retain all original findings and
+failures; next unused defect: D763. See
+[assembly evidence](evidence/05.5-browser-archive-assembly.md).
+
+The frozen binding is `.local/archive-assembly-tested-implementation.json` (eleven
+files). Formatting, privacy, relative links, frozen hashes, zero browser profiles
+and disposable database absence pass. Commit through the guarded helper and mirror
+only documentation. Then continue directly into encrypted
+export: held immutable metadata, exact ciphertext reads, captured-image encryption,
+linked portable pages, complete counts/digests and independent saved-archive recovery.
+Use the prepared notes in `.local/browser-archive-assembly-design.md`. Do not call
+ZIP finalization authenticated recovery. Resolve actual download consumer ownership,
+then selected-file staging, exhaustive row/dependency codecs and atomic restore.
+Keep implementing through checkpoints and compaction; website/PWA first, desktop
+deferred, no GCP dependency.
+
 ## Owned browser jobs verified; continue archive assembly (2026-11-01)
 
 The transactional index is committed as `8683250`, with documentation-only mirror

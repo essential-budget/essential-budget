@@ -10628,3 +10628,92 @@ the shared library baseline or weaken type checking.
 
 Resolution: The script declares only the native directory methods it uses. Root lint and types pass four uncached tasks in 6.746 seconds, followed by the complete nine-task root graph. See
 [owned browser job evidence](../plans/migration/evidence/05.5-browser-archive-jobs.md).
+
+## D756 — Draft sweep omits an explicit generator completion type
+
+The first sweep package graph passes five tasks but fails type checking after
+7.395 seconds because the fixture's early iterator return requires a completion
+argument. Declare the production async generator's completion as void, avoiding
+the generic default and preserving the typed candidate result. Verify cancellation
+and early return for both indexed and native directory iteration.
+
+Resolution: The async generator explicitly completes with void. Builds/types pass; both browsers verify index and directory cancellation and early return. See
+[browser archive assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).
+
+## D757 — Draft discovery can yield a cleanup result after caller cancellation
+
+Review finds that the sweep checks cancellation after yielding a cleanup result,
+but not after the awaited reclamation. Cancellation during a native mutation can
+therefore expose pending progress from an invalid lifetime. Check the lifetime
+before either indexed or orphan cleanup yield. Verify actual native removal with
+a withheld acknowledgment rejects the cancelled sweep while retaining its lock
+until Worker termination and fresh reclamation.
+
+Resolution: Both reclamation paths check the lifetime before yielding. Actual delayed native removal rejects the cancelled sweep, retains its lock, and permits independent fresh reclamation after Worker termination. See
+[browser archive assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).
+
+## D758 — Draft archive assembly reopens admission while failure cleanup is pending
+
+Review finds that the assembler clears its busy flag in finally while asynchronous
+failure cleanup can still be pending. Mark it failed synchronously before cleanup
+so later work is refused. Also preserve an original directory-copy error when its
+source close is uncertain; close failure must still fail an otherwise completed
+copy. Verify failure cleanup and subsequent admission through the real browser path.
+
+Resolution: The writer latches failure before cleanup and refuses subsequent work. Close status is checked after guaranteed disposal, preserving an earlier copy failure. Actual failure, cleanup and admission controls pass in both browsers. See
+[browser archive assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).
+
+## D759 — Archive composition loses classified destination errors
+
+The existing single-entry ZIP writer maps every non-RangeError sink rejection to
+recovery_failed, losing a valid recovery_storage or retry_later classification. The
+draft assembler also treats its job's internal failure invalidation as caller
+cancellation. Preserve strict classified platform errors through ZIP composition;
+only actual caller/lifetime cancellation overrides the original failure. Verify
+classified sink controls and real browser handles with injected native quota errors.
+
+D759 verification: the second assembly package graph records 499 integration passes
+and one classified-sink failure, completing unsuccessfully after 8.693 seconds.
+The pinned ZIP writer adds a corruptedEntry field to an error crossing its sink
+boundary, so strict parsing afterward still rejects the altered object. Capture a
+validated private error copy inside the sink before the library annotates it; keep
+the public error schema strict and preserve the original failed run.
+
+Resolution: A strict private sink-error copy is captured before ZIP-library annotation. All 500 integrations pass, including classified sink controls; actual native-handle quota injection on archive and spool preserves recovery_storage and cleans staging in both browsers. See
+[browser archive assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).
+
+## D760 — Draft assembly does not compare sealed and newly leased file sizes
+
+Review finds a gap between sealing each writer and acquiring its exclusive read
+lease. The source checks its captured native size, but assembly also needs to bind
+that size to the earlier seal result. Compare both spool and archive sizes after
+read acquisition. Verify actual native appends injected immediately after close
+are refused before returning a provisional archive source.
+
+Resolution: Newly leased spool/archive sizes must match their seal results. Actual post-close native appends to each file are refused and staging is cleaned in both browsers. See
+[browser archive assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).
+
+## D761 — Draft spool cleanup throws from finally
+
+The first combined assembly package graph stops at no-unsafe-finally after 8.044
+seconds; integration execution is interrupted and no complete integration pass is
+claimed. Record the confirmed close result in finally and check it afterward. An
+existing copy error then propagates naturally while otherwise successful copies
+still refuse an unconfirmed close. Keep the lint rule and cleanup guarantee.
+
+Resolution: The close result is assigned in finally and checked afterward. Lint and all actual assembly controls pass without weakening cleanup or replacing an earlier failure. See
+[browser archive assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).
+
+## D762 — Large native directory proof exceeds the small fixture job deadline
+
+The 2,600-entry complete archive proof passes in Chromium in 11.3 seconds, including
+two bounded directory-copy windows, every extracted entry and eleven cleanup steps.
+WebKit reaches the harness's 30-second whole-job deadline before reporting completion;
+the graph fails after 46.989 seconds. Preserve that failed result. Give only this
+explicit scale fixture a 120-second whole-job deadline and 140-second test allowance
+so its actual completion time can be measured. Production per-operation and cleanup
+deadlines, all integrity assertions, entry count and copy bounds remain unchanged.
+This is not a throughput acceptance claim.
+
+Resolution: The explicit scale fixture passes in both browsers with unchanged production deadlines and integrity assertions. Every one of 2,600 entries is recovered; native directory copying uses two bounded windows and metadata cleanup takes eleven bounded steps. The complete 104-case browser run also passes. The initial timeout remains failed evidence. See
+[browser archive assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).

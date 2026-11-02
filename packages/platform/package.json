@@ -71,6 +71,14 @@
     "./browser-archive-job": {
       "types": "./dist/browser-archive-job.d.ts",
       "default": "./dist/browser-archive-job.js"
+    },
+    "./browser-archive-sweep": {
+      "types": "./dist/browser-archive-sweep.d.ts",
+      "default": "./dist/browser-archive-sweep.js"
+    },
+    "./browser-archive-writer": {
+      "types": "./dist/browser-archive-writer.d.ts",
+      "default": "./dist/browser-archive-writer.js"
     }
   },
   "scripts": {

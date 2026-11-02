@@ -1,3 +1,4 @@
+import { executeArchiveWriterProbe } from "./archive-writer-fixture.js";
 import { executeArchiveJobProbe } from "./archive-job-fixture.js";
 import { executeArchiveIndexProbe } from "./archive-index-fixture.js";
 import { z } from "zod";
@@ -61,6 +62,22 @@ const requestSchema = z.strictObject({
     "quota",
     "hold",
     "reclaim",
+    "sweep-late-remove",
+    "writer-many",
+    "writer-roundtrip",
+    "writer-duplicate",
+    "writer-empty",
+    "writer-invalid",
+    "writer-cancel",
+    "writer-quota-archive",
+    "writer-quota-directory",
+    "writer-replace-archive",
+    "writer-replace-directory",
+    "writer-late-acquire",
+    "sweep-pages",
+    "sweep-foreign",
+    "sweep-pending",
+    "sweep-cancel",
     "job-reservation",
     "job-paths",
     "job-late-file",
@@ -122,7 +139,14 @@ let phase = "request";
 async function execute(value: unknown) {
   const request = requestSchema.parse(value),
     storage = self.navigator.storage;
-  if (request.operation.startsWith("job-")) {
+  if (request.operation.startsWith("writer-")) {
+    phase = request.operation;
+    return executeArchiveWriterProbe(request.operation, request.runId);
+  }
+  if (
+    request.operation.startsWith("job-") ||
+    request.operation.startsWith("sweep-")
+  ) {
     phase = request.operation;
     return executeArchiveJobProbe(request.operation, request.runId);
   }
@@ -405,6 +429,7 @@ self.addEventListener(
             error instanceof Error &&
             (error.message.startsWith("Index fixture: ") ||
               error.message.startsWith("Job fixture: ") ||
+              error.message.startsWith("Writer fixture: ") ||
               [
                 "Mutable File snapshot accepted",
                 "Fresh File mismatch",

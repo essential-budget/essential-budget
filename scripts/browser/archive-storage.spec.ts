@@ -302,6 +302,8 @@ for (const operation of [
   "job-late-write",
   "job-late-flush",
   "job-late-remove",
+  "sweep-late-remove",
+  "writer-late-acquire",
 ]) {
   test(
     operation +
@@ -341,3 +343,46 @@ for (const operation of [
     },
   );
 }
+
+for (const [operation, expected] of [
+  ["sweep-pages", { completed: 66, cleanup: true }],
+  [
+    "sweep-foreign",
+    { livePreserved: true, foreignPreserved: true, orphanRemoved: true },
+  ],
+  ["sweep-pending", { bounded: true, cleanup: true }],
+  ["sweep-cancel", { cancelled: true, cleanup: true }],
+] as const)
+  test(
+    operation + " streams bounded native job discovery",
+    async ({ page }) => {
+      expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
+    },
+  );
+
+for (const [operation, expected] of [
+  [
+    "writer-many",
+    { entries: 2600, directoryCopies: 2, cleanupSteps: 11, cleanup: true },
+  ],
+  ["writer-roundtrip", { entries: 3, bounded: true, cleanup: true }],
+  ["writer-duplicate", { duplicateRefused: true, cleanup: true }],
+  ...[
+    "empty",
+    "invalid",
+    "cancel",
+    "quota-archive",
+    "quota-directory",
+    "replace-archive",
+    "replace-directory",
+  ].map(
+    (kind) => ["writer-" + kind, { refused: true, cleanup: true }] as const,
+  ),
+] as const)
+  test(
+    operation + " assembles only provisional owned archives",
+    async ({ page }) => {
+      if (operation === "writer-many") test.setTimeout(140000);
+      expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
+    },
+  );

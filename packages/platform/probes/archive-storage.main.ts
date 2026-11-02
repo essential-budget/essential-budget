@@ -17,10 +17,13 @@ function run(
     { type: "module" },
   );
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      worker.terminate();
-      reject(new Error("Fixture worker timeout"));
-    }, 30000);
+    const timer = setTimeout(
+      () => {
+        worker.terminate();
+        reject(new Error("Fixture worker timeout"));
+      },
+      request.operation === "writer-many" ? 120000 : 30000,
+    );
     worker.onerror = () => {
       clearTimeout(timer);
       worker.terminate();

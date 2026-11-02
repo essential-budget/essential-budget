@@ -16,6 +16,7 @@ import {
   inspectPortableZipLocal,
   rebasePortableZipCentral,
 } from "@essential-budget/core/portable-zip";
+import { platformError } from "@essential-budget/core/errors";
 import { portableCipherMaxBytes } from "@essential-budget/core/portable-manifest";
 import { writePortableZipEntry } from "../src/portable-zip.js";
 
@@ -244,6 +245,9 @@ describe("bounded per-entry stored ZIP composition", () => {
     for (const [error, code] of [
       [new Error("synthetic IO failure"), "recovery_failed"],
       [new RangeError("synthetic memory failure"), "recovery_memory"],
+      [platformError("recovery_storage"), "recovery_storage"],
+      [platformError("retry_later"), "retry_later"],
+      [platformError("cancelled"), "cancelled"],
     ] as const) {
       let calls = 0;
       await expect(

@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 842 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 845 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Browser archive discovery and assembly in 05.5
+
+The sweep streams bounded metadata pages and native directory entries, preserves
+live/foreign work and stops after pending cleanup. The writer owns archive/spool
+files, admits one entry at a time and copies directory ranges at most 256 KiB before
+exclusive provisional readback. Classified sink failures survive library annotation.
+All 749 units, 500 integrations, 21 components and 104 actual browser cases pass;
+121 pure files retain per-file four-metric 100%. Both engines fully recover 2,600
+entries across the directory-copy boundary and eleven cleanup steps. All eighteen
+browser/database smoke cases and final artifact review pass. No UI, SQL or dependency change is introduced.
+See [assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).
 
 ## Owned browser archive jobs in 05.5
 
