@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 884 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 888 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Scoped indexed archive recovery in 05.5
+
+Core locator/reservation policy captures immutable bounded offsets, binds consumed
+records and requires complete structural/consumption counts. The platform persists
+opaque locators in the existing native name store with same-transaction ownership,
+unique reservation and consume-once writes. Catalogs fully scan before use and
+reuse the strict single-entry ZIP extraction path. They admit one extraction at a
+time and own failure/cancellation cleanup. Actual saved-file recovery uses indexed
+reads with bounded key/root caching, without a complete ciphertext Map.
+
+All 770 units, 554 integrations, 25 components, 186 actual storage/index/catalog
+cases, sixteen delivery cases and nine PWA cases pass. All 126 pure files retain
+per-file four-metric 100%: 2,953 statements, 2,279 branches, 665 functions and
+2,714 lines. UI stays 0.0.76; tables/columns remain 88/926 and licenses remain 1,271.
+No dependency, SQL or native index version/schema change is introduced. Final
+smoke/artifact results remain pending recording. Authenticated production recovery,
+row/dependency validation and atomic restore remain required; D772 stays open.
+See [indexed recovery evidence](../plans/migration/evidence/05.5-indexed-archive-recovery.md).
 
 ## Immutable selected-file staging in 05.5
 

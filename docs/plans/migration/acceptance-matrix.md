@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [indexed recovery increment](evidence/05.5-indexed-archive-recovery.md)
+fully scans immutable selected archives into a scoped persistent catalog and reads
+entries once through the shared strict CRC reader. All 770 units, 554 integrations,
+25 components, 186 actual storage/index/catalog cases, sixteen delivery cases and
+nine PWA cases pass; 126 pure files retain per-file four-metric 100%. Both engines
+verify atomic consumption, rollback, lost commit acknowledgment, corrupt records,
+261-entry recovery, admission and cancellation. All eighteen mutation smoke cases and final source/artifact checks pass. Production authenticated recovery and exhaustive row/dependency
+validation, personal-asset export, atomic restore and shared UI remain required;
+D772's earlier raw-file timeout stays open. Continue without desktop or GCP dependencies.
+
 The [selected-archive staging increment](evidence/05.5-selected-archive-staging.md)
 copies user-selected files into exclusive owned storage and verifies every bounded
 range against intended-byte receipts before recovery validation. All 765 units,

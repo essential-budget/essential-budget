@@ -1,5 +1,18 @@
 # Resolved defects
 
+## D781 — ZIP traversal masks classified storage and retry failures
+
+Review while composing indexed recovery finds that the existing bounded ZIP reader
+turns every source-read or name-reservation exception into recovery_failed. Native
+quota and missing-commit-delivery deadlines therefore lose their meaningful typed
+classification. Preserve validated platform error codes, keep explicit cancellation
+distinct, and continue sanitizing unknown IO diagnostics. Add source and reservation
+controls for quota, memory and retry failures while retaining the existing unknown
+error and cancellation regressions. Indexed lookup must reuse that same reader.
+
+Resolution: Shared sequential/indexed extraction preserves classified platform failures, prioritizes explicit cancellation and sanitizes unknown diagnostics. All fourteen focused reader controls and the full 554-integration graph pass; actual indexed and saved-file browser recovery passes. See
+[indexed recovery evidence](../plans/migration/evidence/05.5-indexed-archive-recovery.md).
+
 ## D779 — Selected-file native callback loses the outer nullable-range narrowing
 
 The first selected-file staging package graph fails type checking because the load
