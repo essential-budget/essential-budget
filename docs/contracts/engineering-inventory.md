@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 888 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 894 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Authenticated bounded archive recovery in 05.5
+
+Shared pure boundaries validate exact identity lines, bounded strict UTF-8 JSON,
+root key/count bindings and decoded image metadata. The platform authenticates each
+page and part, verifies shared progress, owns deadlines/cancellation and clears
+provisional plaintext after acknowledgment. Native image uniqueness uses a separate
+opaque namespace with transactional ownership. Actual saved-file Workers now use
+the production pipeline and the existing bounded pixel decoder.
+
+All eighteen focused recovery integrations, sixteen saved-download controls and
+775 units across 113 files pass. All 127 pure files retain per-file four-metric
+100%: 2,970 statements, 2,297 branches, 670 functions and 2,731 lines. The final graph passes 572 integrations, 25 components, 188 native storage cases,
+sixteen delivery cases, nine PWA cases and eighteen mutation smoke cases. One
+Chromium-only audit is inapplicable in WebKit. Final source/artifact checks pass. UI stays 0.0.76,
+tables/columns remain 88/926 and licenses remain 1,271. Logical row/dependency
+validation, personal-asset export, atomic restore and shared UI remain required.
+See [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
 ## Scoped indexed archive recovery in 05.5
 
@@ -16,8 +34,8 @@ All 770 units, 554 integrations, 25 components, 186 actual storage/index/catalog
 cases, sixteen delivery cases and nine PWA cases pass. All 126 pure files retain
 per-file four-metric 100%: 2,953 statements, 2,279 branches, 665 functions and
 2,714 lines. UI stays 0.0.76; tables/columns remain 88/926 and licenses remain 1,271.
-No dependency, SQL or native index version/schema change is introduced. Final
-smoke/artifact results remain pending recording. Authenticated production recovery,
+No dependency, SQL or native index version/schema change is introduced. All eighteen
+smoke cases and final source/artifact checks pass. Authenticated production recovery,
 row/dependency validation and atomic restore remain required; D772 stays open.
 See [indexed recovery evidence](../plans/migration/evidence/05.5-indexed-archive-recovery.md).
 

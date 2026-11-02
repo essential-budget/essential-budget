@@ -1,5 +1,18 @@
 # Acceptance and evidence matrix
 
+The [authenticated recovery increment](evidence/05.5-authenticated-archive-recovery.md)
+composes bounded production key/root/page/part authentication over the native catalog,
+with actual image decoding and persistent global object uniqueness. All eighteen
+focused recovery integrations and sixteen actual saved-download controls pass;
+775 units across 113 files and 127 pure files retain per-file four-metric 100%.
+The final package graph passes 572 integrations and 25 components; all 188 native
+storage/index/catalog cases, sixteen delivery cases, nine PWA cases and eighteen
+mutation smoke cases pass. One Chromium-only audit is inapplicable in WebKit.
+Final source/artifact checks pass.
+Logical row/dependency validation, personal-asset export, durable atomic restore and
+shared UI remain required. D772's earlier raw-file timeout stays open. Continue
+website/PWA implementation without desktop or GCP dependencies.
+
 The [indexed recovery increment](evidence/05.5-indexed-archive-recovery.md)
 fully scans immutable selected archives into a scoped persistent catalog and reads
 entries once through the shared strict CRC reader. All 770 units, 554 integrations,

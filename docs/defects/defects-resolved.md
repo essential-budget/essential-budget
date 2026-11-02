@@ -1,5 +1,103 @@
 # Resolved defects
 
+## D782 — Draft authenticated recovery can replace typed failures after owner invalidation
+
+Review of the new recovery composition finds that its generic cancellation check
+runs before preserving a typed native storage or retry failure. The catalog can
+invalidate its owner while returning that original failure, which would incorrectly
+turn quota or lost-acknowledgment results into cancelled. Preserve the concrete typed
+failure unless the caller explicitly cancels; keep deadlines and unknown diagnostics
+sanitized. Also erase plaintext from crypto promises that settle after cancellation,
+and use monotonic elapsed time when synchronous work delays a timer callback.
+Verify these boundaries before claiming authenticated recovery complete.
+
+D782 first focused result: thirteen controls pass, but typed quota preservation
+still returns cancelled; the graph fails after 22.675 seconds. The catalog's
+invalidation signal also wins the generic interruption race before its original
+rejection arrives. Isolate caller/deadline cancellation from catalog invalidation
+for native catalog calls, await their bounded concrete outcome, and retain immediate
+caller cancellation. Preserve this failure and verify the actual native path too.
+
+Resolution: Caller/deadline cancellation is isolated from native invalidation so bounded concrete quota/retry results survive. Actual native image reservations, all eighteen recovery integrations and complete browser recovery pass; late bytes and monotonic deadline controls pass. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## D783 — First authenticated recovery fixture fails the unused-parameter lint gate
+
+The second package graph stops after 4.71 seconds with four of six tasks successful
+because the manifest callback declares an unused parameter. The first production
+package graph passed six uncached tasks in 6.815 seconds. Record actual delivered
+manifests in the bounded fixture so their delivery can be asserted; retain the lint
+rule and rerun package checks. No failed graph is reported as passing.
+
+Resolution: The fixture records delivered manifests; strict lint and final package checks pass without exclusions. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## D784 — Draft recovery fixtures do not preserve typed buffer and overload contracts
+
+The third package graph fails type checking after 4.652 seconds, with five of six
+tasks successful and three cached. A copied synthetic map infers a narrower buffer
+than encrypted results, a manifest callback accesses budget counts without narrowing
+scope, and a delayed decryption spy does not implement the library's stream overload.
+Keep the strict types: annotate the fixture map, discriminate the manifest scope and
+supply a fully typed delayed library boundary without casts or suppressed errors.
+
+Resolution: The fixture map has the correct typed buffer contract, the budget scope is narrowed, and the delayed boundary implements all library overloads. Final types and all eighteen recovery cases pass without casts or suppressions. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## D785 — Browser recovery comparison loses optional-state narrowing inside an image callback
+
+The first browser fixture package graph fails after 9.715 seconds with five of six
+tasks successful. Type checking correctly rejects a mutable optional comparison
+fixture referenced inside Array.every after an outer assertion. Capture its checked
+value in a local constant before comparing bytes; preserve strict null checks.
+
+Resolution: The checked comparison fixture is captured before the nested byte callback. Strict types and actual saved-file recovery pass in both engines. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## D786 — Browser decoder resource resolution crosses workspace dependency ownership
+
+The first root/static graph fails unused-dependency checking after 5.099 seconds,
+with three of seven tasks successful and two cached; coverage is interrupted.
+The root fixture server resolves the decoder WASM dependency owned by the platform
+workspace. Move installed resource loading into that workspace and import the
+fixture resource loader. Do not duplicate the dependency, suppress the check, or
+claim the interrupted coverage run passed.
+
+Resolution: The platform-owned fixture loader resolves its existing decoder dependency. Unused-dependency, source-boundary and actual browser WASM decoding checks pass without duplicated dependencies or suppressions. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## D787 — Draft native image reservation control is registered in six test tables
+
+Review finds the same new native image-reservation case inserted into six independent
+fixture tables. All thirty-four focused executions pass in 26.7 seconds, three graph
+tasks in 30.717 seconds, but ten are redundant engine repetitions and do not represent
+additional coverage. Keep the case only in its scoped index table, preserving its
+assertions and every existing test; final counts must reflect unique registrations.
+
+Resolution: Only the scoped index table registers the new case. The final browser storage graph passes 188 unique engine executions, retaining all original controls and one image-reservation case per engine. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## D788 — Draft strict plaintext decoders silently remove a leading UTF-8 BOM
+
+Review finds the default TextDecoder behavior removes a byte-order mark before
+strict private-identity or JSON validation. That accepts bytes the own-format
+encoder does not emit and bypasses the intended exact identity-line boundary.
+Preserve a decoded BOM so the existing strict identity/JSON parser rejects it;
+add explicit byte-prefix controls without relaxing valid UTF-8 handling.
+
+Resolution: Both decoders preserve a BOM for strict downstream rejection. Explicit prefix controls pass; all 775 units and per-file four-metric coverage pass. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## D789 — Indexed recovery inventory retains a pending-results sentence after its verified commit
+
+Documentation review finds the engineering inventory still says indexed recovery
+smoke/artifact results are pending, while the committed evidence and checkpoint
+record their completed passes. Replace that stale sentence using the already
+recorded eighteen-smoke and final artifact evidence; preserve historical metrics.
+
+Resolution: The stale inventory sentence now records the eighteen-smoke and artifact passes already preserved in indexed recovery evidence. Documentation links and privacy checks pass. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
 ## D781 — ZIP traversal masks classified storage and retry failures
 
 Review while composing indexed recovery finds that the existing bounded ZIP reader
