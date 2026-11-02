@@ -1475,3 +1475,12 @@ names, contiguous local/central ranges, headers and descriptors, then obtains a
 fresh successful CRC check of every entry. The complete check takes 1,318.799 ms
 and removes its owned fixture. Original controller absence is confirmed; the
 interrupted run and uncertain cause remain recorded.
+
+## D772 — Repeated WebKit saved-file recovery stalls in a fresh worker
+
+The third bounded D771 diagnostic graph saves and independently checks the small
+ZIP, then a fresh recovery Worker reaches its forty-five-second fixture deadline.
+Twelve preceding executions pass; twenty-seven do not run after the first failure.
+Preserve `.local/archive-delivery-webkit-diagnostic-third.log`. Determine whether
+this is fixture ownership, native selected-file IO, or recovery execution before
+claiming stable saved-file recovery. Do not silently extend deadlines.

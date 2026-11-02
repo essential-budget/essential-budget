@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 856 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 877 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Bounded browser delivery and active PWA in 05.5
+
+Core archive-delivery contracts own strict offers, channels, capabilities and native
+client checks; the platform owns streaming backpressure, scoped registration and
+lifecycle cleanup. The exclusive archive source now reads checked native ranges,
+including positive partial progress and monotonic deadlines. Actual WebKit evidence
+identified the prior Blob read failure. The built application registers its custom
+Workbox worker and displays typed English/Spanish update and retry actions. UI is
+0.0.76; three already locked Workbox 7.4.1 packages become direct build dependencies.
+No package version/integrity or SQL changes are introduced.
+
+All 763 units, 539 integrations, 25 components, 124 storage cases, sixteen delivery
+cases and nine PWA cases pass. All 124 pure files retain per-file four-metric 100%:
+2,909 statements, 2,259 branches, 654 functions and 2,675 lines. Tables/columns remain
+88/926 and exact locked licenses remain 1,271. All eighteen local smoke cases and final artifact review pass. D772 remains open for the separate raw selected-file recovery
+stall; immutable production staging and complete restore remain required.
+See [PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
 
 ## Complete encrypted budget archive composition in 05.5
 

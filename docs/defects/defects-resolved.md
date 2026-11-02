@@ -1,5 +1,185 @@
 # Resolved defects
 
+## D767 — Web service worker has no application registration consumer
+
+The current web build configures the PWA plugin with injected registration disabled.
+Repository search finds no application registration or update consumer. A generated
+service worker alone does not activate the installed/offline application or provide
+an actual download handler. Complete explicit registration and prompt-based update
+ownership when integrating the verified archive download path, preserving the
+approved PWA/Workbox baseline and local-only validation. Existing build evidence
+must not be treated as proof of active service-worker behavior.
+
+Resolution: Explicit production registration and custom Workbox composition pass actual offline/update controls in both engines. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D768 — Delivery effects assume DOM-specific ambient port types
+
+The first delivery-effect package graph fails because this portable package's
+runtime declarations expose MessagePort as a constructor value and MessageEvent
+without a generic parameter. The first integration graph repeats these type errors
+and is interrupted; neither aggregate passes. Preserve
+`.local/archive-delivery-effects-first.log` and
+`.local/archive-delivery-integration-first.log`. Infer a minimal native port surface
+from the available constructor and use the handler's inferred event shape while
+continuing to validate every event payload as untrusted input. Do not add DOM globals
+to the portable package or relax type checking.
+
+D768 follow-up: the constructor-based draft still assumes onmessage properties
+missing from the installed runtime's MessagePort declaration. The second graph
+fails and interrupts its integration task; preserve
+`.local/archive-delivery-integration-second.log`. Use the common EventTarget
+listener methods, guard the event's data property as unknown, and remove the exact
+listeners during cleanup. Real native channels remain the integration boundary.
+
+D768 correction follow-up: the third graph still fails because the edit did not
+replace the two formatted event-data expressions. Preserve
+`.local/archive-delivery-integration-third.log`. Both actual call sites now guard
+`data in event` before passing the unknown payload to the strict parser. Run the
+focused type/lint graph before restarting the complete integration suite.
+
+Resolution: Minimal native constructor/EventTarget ports compile without DOM ambient additions or relaxed checks. Nineteen real-channel integration cases and both browser engines pass. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D769 — Draft download service leaves pending registrations outside lifecycle limits
+
+Review of the first service handler finds that its bound counts accepted offers
+but not concurrent pending client lookups. Disposal removes accepted offers yet
+allows later registration and does not directly abort those pending lookups.
+Interrupted registration can also report a retry timeout after session cancellation.
+Capture immutable scope/lifetime dependencies, bound pending and accepted work
+together, mark disposal terminal, cancel all owned operations and preserve cancellation
+classification. Add real-channel service tests for these boundaries before browser
+integration. The first handler package check passes; no runtime acceptance is
+inferred from that check.
+
+Resolution: Pending and accepted operations share a four-operation bound, disposal is terminal, live native client checks are captured, and cancellation remains distinct. Integration and browser refusal/lifecycle controls pass. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D770 — Unconsumed download offers retain cancelled producer slots
+
+Review after the first twelve actual browser cases finds that producer failure
+messages before consumption are left queued on an unstarted service-worker port.
+The offer can occupy the per-window slot until its sixty-second expiry despite
+known session cancellation. Observe unsolicited producer messages while an offer
+is idle, retire it immediately, and detach that observer before stream ownership.
+Verify a cancelled producer permits another offer from the same live window.
+
+Resolution: Idle producer messages retire unconsumed offers immediately; exact observer cleanup precedes stream ownership. Same-window slot reuse and actual cancellation controls pass. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D771 — Expanded WebKit download graph has an intermittent stream failure
+
+The first twelve browser cases pass. The expanded graph records fifteen passes
+and one WebKit small-archive failure at actual saved-file retrieval:
+`FetchEvent.respondWith received an error: [object Object]`. Preserve
+`.local/archive-delivery-browser-second.log`; this aggregate is not a pass.
+Trace the typed stream failure and native message lifecycle before accepting the
+slice. Do not hide the failure with retries or weaken independent saved recovery.
+
+D771 diagnostic follow-up: twenty focused executions record eighteen passes and
+two native download failures. A second diagnostic graph records twelve passes
+without reproduction. A third stops at a distinct fresh recovery-worker timeout
+after twelve passes; preserve all three diagnostic logs and do not substitute
+successful repetitions for a root cause or final acceptance.
+
+D771 native cause captured: `.local/pwa-delivery-native-trace.log` records a valid
+producer failure reply at offset zero, backed by WebKit `NotReadableError` from
+`Blob.arrayBuffer()` on the exclusive source's first complete 8,167-byte range.
+The archive had already passed full verification. This is not a transport parser
+failure or an unclean service-worker origin. Replace owned-file Blob reads with
+bounded checked reads through the already-held exclusive native access handle.
+Preserve safe offsets, positive partial progress, cancellation, deadlines, private
+byte ownership and uncertain-close handling. The failing graph records fifteen
+download passes and one failure; passing PWA/coverage tasks do not change that result.
+
+Resolution: Direct exclusive native-handle reads replace the captured failing Blob path. Strict partial counts, 256 KiB IO bounds, private byte ownership and existing cancellation/cleanup rules remain. Both corrected full browser graphs pass all sixteen delivery cases; the separate D772 recovery stall remains open. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D773 — Initial PWA composition assumes unavailable service-worker ambient declarations
+
+The first PWA package graph fails type checking because the DOM application does
+not include the complete native service-worker ambient library. Preserve
+`.local/pwa-registration-package-first.log`; the interrupted aggregate is not a
+pass. Use the explicit minimal native worker environment already accepted by the
+shared adapter, with a typed precache manifest and skip-waiting operation. Do not
+add conflicting global libraries or suppress checks. Registration review also
+finds first installation can be mistaken for an update after clients.claim, and
+a stale toast dismissal can hide a newer prompt. Track controller identity and
+restrict dismissal to the explicit user action; verify the lifecycle boundaries.
+
+Resolution: The service worker uses the explicit minimal environment plus its precache manifest. First activation is distinct from updates, and only explicit user dismissal hides prompts. Package and actual browser checks pass. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D774 — PWA lifecycle test filename is outside the component discovery pattern
+
+The corrected PWA package graph passes eleven tasks and the existing twenty-one
+component cases, but the new lifecycle file uses a .ts suffix while this suite
+collects .component.test.tsx. That aggregate does not verify the four new cases.
+Preserve `.local/pwa-registration-package-second.log`. Rename the file to the
+established component-test convention, update its inventory entry and require its
+actual execution before acceptance. Also retain the external-controller update
+prompt when a later native installation event arrives; activation must not clear
+a still-running page's need to reload.
+
+Resolution: The lifecycle test uses the collected .component.test.tsx suffix; all four new cases execute, bringing the total to twenty-five. Cross-page reload requirements survive later installation events. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D775 — Cross-page update fixture acts before the receiving page observes the worker
+
+The first built-PWA graph passes both offline-shell and accepted-update controls
+in both engines, but both cross-page cases attempt direct skip-waiting before the
+other page's registration wrapper observes its waiting worker. Preserve
+`.local/pwa-browser-first.log` (four passes, two failures). The readiness expression
+also treats an absent registration as ready. Require actual waiting-worker presence
+and the second page's visible localized Reload action, then exercise that action
+and verify the first page preserves its unsaved synthetic marker until its own
+explicit reload. Do not add arbitrary delays or weaken the preserved-state check.
+
+Resolution: The fixture observes an actual waiting worker and uses the receiving page's visible Reload action. Both engines retain the first page's state until its own explicit action. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D776 — Download fixture lacks an explicit service-worker isolation preflight
+
+Review of the intermittent native evidence finds that unique ephemeral ports are
+reserved within a test worker, but may be recycled in later executions. The fixture
+checks empty OPFS and uses fresh browser profiles, yet does not verify an empty
+native registration/cache state before its auto-registration script runs. Serve
+an empty landing page, assert zero registrations/caches and no controlling worker,
+then load the fixture. Explicitly unregister and clear caches during teardown.
+This is an evidence gap; it has not been established as the cause of D771 or D772.
+
+Resolution: An empty landing page establishes zero registrations/caches/controller before automatic setup, alongside empty OPFS. Explicit unregister/cache cleanup passes; this gap is not recorded as D771's native failure cause. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D777 — Native read progress can defer its timer-only deadline
+
+Review of the corrected native archive reader finds that synchronous positive
+partial reads can keep the microtask queue busy before the ten-second timeout
+callback runs. Bound each native call as before and check monotonic elapsed time
+between calls, retaining the timer for stalled asynchronous providers. Verify a
+partial read that crosses its deadline without advancing the timer queue fails
+with the retry classification and releases admission. An individual synchronous
+OS call still requires the owning Worker termination backstop if it does not return.
+
+Resolution: A monotonic deadline check runs before and after bounded native reads, retaining the timer for stalled promises. The regression crosses ten seconds through synchronous partial progress without advancing timer callbacks, then confirms admission/timer cleanup and retry. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
+## D778 — Mutation smoke status locator also matches the new PWA notice
+
+The first final smoke graph fails the lost-response/reload case because its global
+status locator matches both the loading status and the PWA registration-failure
+toast. This fixture deliberately blocks service workers for routed local SQL tests;
+the new notice correctly surfaces that failure. Scope assertions and Retry to the
+specific unconfirmed-budget status while preserving the committed-row, same-request,
+no-duplicate and cleared-persistence checks. Keep the blocked-registration behavior
+visible and leave dedicated actual-PWA coverage enabled. The failed case also reports
+a pending routed database call after teardown; preserve the complete failed graph
+and verify the corrected complete smoke run before acceptance.
+
+Resolution: The smoke case scopes status and Retry to the unconfirmed budget operation while leaving the independent PWA failure notice visible. All eighteen smoke cases pass with unchanged committed-row, original-request, no-duplicate and persistence assertions. See
+[PWA/delivery evidence](../plans/migration/evidence/05.5-pwa-archive-delivery.md).
+
 ## D764 — Export recovery fixture assumes narrower byte and manifest types
 
 The first export-composition package graph fails type checking. The synthetic
