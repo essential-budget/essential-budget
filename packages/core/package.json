@@ -159,6 +159,14 @@
     "./archive-job-files": {
       "types": "./dist/archive-job-files.d.ts",
       "default": "./dist/archive-job-files.js"
+    },
+    "./portable-export": {
+      "types": "./dist/portable-export.d.ts",
+      "default": "./dist/portable-export.js"
+    },
+    "./archive-receipt": {
+      "types": "./dist/archive-receipt.d.ts",
+      "default": "./dist/archive-receipt.js"
     }
   },
   "scripts": {

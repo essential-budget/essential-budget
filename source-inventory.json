@@ -3378,5 +3378,29 @@
   "packages/platform/probes/archive-writer-fixture.ts": {
     "kind": "fixture",
     "reason": "Actual native archive/spool assembly, classified quota, post-close interference, duplicate readback and constructor termination controls"
+  },
+  "packages/core/src/portable-export.ts": {
+    "kind": "pure",
+    "reason": "Bounded reverse captured-metadata accounting, fragment continuity and portable manifest projection"
+  },
+  "packages/core/tests/portable-export.unit.test.ts": {
+    "kind": "test",
+    "reason": "Reverse metadata ordering, exact totals, fragment and absent-entity failures, and bounded portable root projection"
+  },
+  "packages/core/src/archive-receipt.ts": {
+    "kind": "pure",
+    "reason": "Fixed-size canonical archive receipt encoding, digest identity comparison and safe sidecar arithmetic"
+  },
+  "packages/core/tests/archive-receipt.unit.test.ts": {
+    "kind": "test",
+    "reason": "Sidecar canonical bytes, bounds, corruption, ownership-copy and cryptographic descriptor mismatch controls"
+  },
+  "packages/platform/src/portable-archive-verify.ts": {
+    "kind": "effect",
+    "reason": "Bounded ZIP extraction, staged receipt reads and cryptographic digest verification with cancellation and provisional iterator lifetime"
+  },
+  "packages/platform/tests/portable-archive-verify.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual ZIP digest readback with strict receipt shape/count, cancellation, early return and classified storage failure controls"
   }
 }

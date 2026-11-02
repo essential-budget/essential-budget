@@ -27,23 +27,24 @@ export async function findArchiveDirectory(
   }
 }
 
-/** Read at most the three fixed files plus one disqualifying entry. */
+/** Read at most the fixed files plus one disqualifying entry. */
 export async function readArchiveChildren(
   resources: Resources,
   directory: ArchiveJobDirectory,
 ): Promise<string[] | null> {
   const iterator = directory.entries(),
+    maximum = archiveJobEntrySchema.shape.name.options.length,
     names: string[] = [];
   let foreign = false,
     failed = false,
     error: unknown;
   try {
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i <= maximum; i++) {
       const next = await resources.effect(() => iterator.next());
       if (next.done) break;
       const [name, entry] = next.value,
         parsed = archiveJobEntrySchema.safeParse({ name, kind: entry.kind });
-      if (!parsed.success || names.includes(name) || i === 3) {
+      if (!parsed.success || names.includes(name) || i === maximum) {
         foreign = true;
         break;
       }

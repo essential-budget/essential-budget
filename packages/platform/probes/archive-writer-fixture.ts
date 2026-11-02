@@ -7,6 +7,9 @@ import { platformErrorSchema } from "@essential-budget/core/errors";
 import { openBrowserArchiveWriter } from "../src/browser-archive-writer.js";
 import { openBrowserArchiveIndex } from "../src/browser-archive-index.js";
 import { reclaimBrowserArchiveJob } from "../src/browser-archive-job-cleanup.js";
+import { verifyPortableArchive } from "../src/portable-archive-verify.js";
+import { writePortableZipEntry } from "../src/portable-zip.js";
+import { encodePortableZipEnd } from "@essential-budget/core/portable-zip";
 import { scanPortableZip } from "../src/portable-zip-read.js";
 import { delayedArchiveEnvironment } from "./archive-job-late-fixture.js";
 import type {
@@ -64,9 +67,11 @@ function controlledEnvironment(
   observed = { directoryBytes: 0, tailWrites: 0, maximumTailWrite: 0 },
 ): ArchiveJobEnvironment {
   let injected = false;
-  const targetName = kind.endsWith("directory")
-    ? "directory.bin"
-    : "archive.zip";
+  const targetName = kind.endsWith("receipts")
+    ? "receipts.bin"
+    : kind.endsWith("directory")
+      ? "directory.bin"
+      : "archive.zip";
   function file(target: ArchiveJobFile, name: string): ArchiveJobFile {
     return {
       getFile: () => target.getFile(),
@@ -98,17 +103,54 @@ function controlledEnvironment(
             if (
               !injected &&
               wrote &&
-              kind.startsWith("replace-") &&
+              (kind.startsWith("replace-") || kind.startsWith("tamper-")) &&
               name === targetName
             ) {
               injected = true;
               const extra = await target.createSyncAccessHandle();
               try {
-                const at = await extra.getSize();
-                check(
-                  (await extra.write(new Uint8Array([99]), { at })) === 1,
-                  "native interference write",
-                );
+                if (kind === "tamper-content") {
+                  const parts: Uint8Array<ArrayBuffer>[] = [];
+                  const entry = await writePortableZipEntry(
+                    { name: "key.age", bytes: new Uint8Array([2]), offset: 0 },
+                    async (chunk) => {
+                      parts.push(chunk);
+                    },
+                    signal(),
+                  );
+                  parts.push(
+                    entry.central,
+                    encodePortableZipEnd({
+                      entries: 1,
+                      offset: entry.localBytes,
+                      bytes: entry.central.length,
+                    }),
+                  );
+                  check(
+                    parts.reduce((n, part) => n + part.length, 0) ===
+                      (await extra.getSize()),
+                    "replacement retains exact ZIP size",
+                  );
+                  let at = 0;
+                  for (const part of parts) {
+                    check(
+                      (await extra.write(part, { at })) === part.length,
+                      "actual replacement write",
+                    );
+                    at += part.length;
+                  }
+                } else {
+                  const at =
+                    kind === "tamper-receipts" ? 49 : await extra.getSize();
+                  const bytes =
+                    kind === "tamper-receipts"
+                      ? new Uint8Array(32)
+                      : new Uint8Array([99]);
+                  check(
+                    (await extra.write(bytes, { at })) === bytes.length,
+                    "native interference write",
+                  );
+                }
                 await extra.flush();
               } finally {
                 await extra.close();
@@ -195,12 +237,11 @@ export async function executeArchiveWriterProbe(
         "directory crosses bounded copy window",
       );
       let recovered = 0;
-      for await (const part of scanPortableZip({
-        source: completed.source,
-        reserveName: completed.reserveName,
+      for await (const part of verifyPortableArchive({
+        ...completed,
         signal: signal(),
       })) {
-        const bytes = await part.read();
+        const bytes = part.bytes;
         check(
           part.entry.name === id(10000 + recovered) + ".age" &&
             bytes.length === 1 &&
@@ -239,7 +280,9 @@ export async function executeArchiveWriterProbe(
         },
         { name: "manifest.age", bytes: new Uint8Array([3, 1, 8]) },
       ];
-      const first = writer.append(inputs[0]!.name, inputs[0]!.bytes, signal());
+      const firstBytes = new Uint8Array(inputs[0]!.bytes);
+      const first = writer.append(inputs[0]!.name, firstBytes, signal());
+      firstBytes.fill(0);
       check(
         (await rejected(() =>
           writer.append("manifest.age", new Uint8Array([1]), signal()),
@@ -270,13 +313,12 @@ export async function executeArchiveWriterProbe(
         "second finish refused",
       );
       let recovered = 0;
-      for await (const part of scanPortableZip({
-        source: completed.source,
-        reserveName: completed.reserveName,
+      for await (const part of verifyPortableArchive({
+        ...completed,
         signal: signal(),
       })) {
         const expected = inputs[recovered++],
-          bytes = await part.read();
+          bytes = part.bytes;
         check(
           expected !== undefined &&
             expected.name === part.entry.name &&
@@ -296,12 +338,11 @@ export async function executeArchiveWriterProbe(
       await writer.append("key.age", new Uint8Array([2]), signal());
       const completed = await writer.finish(signal());
       const code = await rejected(async () => {
-        for await (const part of scanPortableZip({
-          source: completed.source,
-          reserveName: completed.reserveName,
+        for await (const part of verifyPortableArchive({
+          ...completed,
           signal: signal(),
         }))
-          await part.read();
+          check(part.bytes.length > 0, "duplicate scan yields bounded bytes");
       });
       check(
         code === "recovery_invalid",
@@ -313,6 +354,41 @@ export async function executeArchiveWriterProbe(
       );
       await assertAbsent(runId);
       return { state: "ok", duplicateRefused: true, cleanup: true };
+    }
+    if (kind.startsWith("tamper-")) {
+      await writer.append("key.age", new Uint8Array([1]), signal());
+      const completed = await writer.finish(signal());
+      let crcCount = 0;
+      for await (const item of scanPortableZip({
+        source: completed.source,
+        reserveName: async () => true,
+        signal: signal(),
+      })) {
+        const bytes = await item.read();
+        check(
+          bytes.length === 1 &&
+            bytes[0] === (kind === "tamper-content" ? 2 : 1),
+          "valid same-size archive passes independent CRC scan",
+        );
+        crcCount++;
+      }
+      check(crcCount === 1, "CRC iterator exhausted");
+      check(
+        (await rejected(async () => {
+          for await (const part of verifyPortableArchive({
+            ...completed,
+            signal: signal(),
+          }))
+            check(part.bytes.length > 0, "verified part");
+        })) === "recovery_invalid",
+        "intended digest refuses valid ZIP or receipt replacement",
+      );
+      check(
+        (await writer.dispose()) === "complete",
+        "tampered staging discarded",
+      );
+      await assertAbsent(runId);
+      return { state: "ok", refused: true, cleanup: true };
     }
     if (kind === "empty" || kind === "invalid") {
       const code = await rejected(() =>

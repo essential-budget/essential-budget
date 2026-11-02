@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Archive receipts verified; continue complete encrypted export (2026-11-01)
+
+Discovery/assembly is committed as `54b7bef`, with documentation-only mirror
+`346d2e3`; all 671 original non-document files and staged drafts are preserved.
+The current receipt/accounting increment passes 756 units across 109 files,
+506 integrations across 51 files, 21 components and 112 actual Chromium/WebKit
+cases. All 123 pure files retain per-file four-metric 100%: 2,848 statements,
+2,199 branches, 643 functions and 2,617 lines. Package checks pass twelve tasks,
+four cached, in 11.375 seconds. Static checks pass six tasks, one cached, in
+5.1 seconds. The browser/coverage/network graph passes five tasks, two cached,
+in 177.545 seconds. All eighteen local browser/database smoke cases pass,
+four tasks with three cached, in 72.519 seconds. Final artifact/root review
+passes eight tasks, three cached, in 5.195 seconds: 1,152 source inputs,
+36 artifacts and 1,271 exact locked licenses. Inventory covers 851 handwritten
+files; UI stays 0.0.75 and tables/columns remain 88/926.
+
+The writer stores one 81-byte receipt per entry in owned `receipts.bin`. Complete
+readback checks exact entry names, sizes and digests through bounded reads and
+persistent uniqueness. Actual same-size valid-ZIP replacement passes CRC and fails
+intended-content verification in both engines. Actual receipt replacement/growth,
+native quota injection, caller mutation, cancellation and cleanup controls pass.
+Both engines fully verify 2,600 entries and receipts and complete eleven bounded
+cleanup steps. Receipts are internal staging evidence; they do not authenticate
+a passphrase or protect against control of both archive and receipt spool.
+
+Reverse export accounting requires exact held-generation totals, descending images,
+reverse contiguous positions and per-entity fragment continuity to offset zero.
+D763 retains its original absent-entity/missing-offset findings and verified fixes.
+Next unused defect: D764. See
+[receipt evidence](evidence/05.5-archive-receipts.md).
+
+The frozen binding is `.local/archive-receipt-tested-implementation.json` (sixteen
+files). Formatting, privacy, links, frozen hashes, zero owned browser profiles and
+disposable database absence pass. Commit through the guarded helper and mirror
+only documentation. Then continue directly into complete encrypted budget export.
+The draft is `.local/portable-budget-export-draft.ts`; design and next tests are in
+`.local/portable-export-design.md`. Compose held immutable metadata, exact encrypted
+part reads, validated captured images, reverse linked pages, `key.age` and encrypted
+root. Require full receipt readback and independent passphrase recovery of all saved
+parts/pages/images. Resolve actual download consumer ownership, then selected-file
+staging, exhaustive untrusted row/dependency codecs and atomic restore. Keep
+implementing through checkpoints and compaction; website/PWA first, desktop deferred,
+no GCP dependency. Do not stop at this commit.
+
 ## Browser discovery and assembly verified; continue encrypted export (2026-11-01)
 
 Owned browser jobs are committed as `af3bdf2`, with documentation-only mirror

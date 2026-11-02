@@ -373,6 +373,10 @@ for (const [operation, expected] of [
     "cancel",
     "quota-archive",
     "quota-directory",
+    "quota-receipts",
+    "replace-receipts",
+    "tamper-content",
+    "tamper-receipts",
     "replace-archive",
     "replace-directory",
   ].map(

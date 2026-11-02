@@ -5,7 +5,11 @@ import { captureArchiveJob } from "./archive-staging.js";
 export const archiveStagingDirectory = "essential-budget-archive-staging-v1";
 export const archiveOwnerFile = "owner.ebas";
 export const archiveOwnerMaxBytes = 512;
-export const archiveDataFileSchema = z.enum(["archive.zip", "directory.bin"]);
+export const archiveDataFileSchema = z.enum([
+  "archive.zip",
+  "directory.bin",
+  "receipts.bin",
+]);
 export type ArchiveDataFile = z.infer<typeof archiveDataFileSchema>;
 export const archiveJobEntrySchema = z.strictObject({
   name: z.enum([archiveOwnerFile, ...archiveDataFileSchema.options]),

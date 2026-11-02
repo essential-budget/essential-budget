@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D763 — Draft reverse export accepts absent-entity fragments or missing offset evidence
+
+Review of the unshipped export summary finds that a zero-row fragment for an entity
+declared absent can pass its row-total bound. Completion also checks only offset
+values that exist, allowing a missing required offset to escape that final check.
+Reject every data fragment for an absent entity. Require offset-zero evidence for
+every present entity and no offset evidence for absent entities. Add pure failure
+controls while retaining exact row, byte, part, image and generation totals.
+
+Resolution: reverse accounting now refuses every fragment for an absent entity.
+Completion requires offset-zero evidence for each present entity and no offsets
+for absent entities. Meaningful failure controls cover both original findings,
+while exact generation, row, byte, image and part checks remain intact. All 756
+unit cases pass; all 123 pure files meet per-file four-metric 100%. See
+[archive receipt and accounting evidence](../plans/migration/evidence/05.5-archive-receipts.md).
+
 ## D720: final receipt inspection assumes an optional empty failure list exists
 
 Found 2026-11-01 after the successful managed run and independent deletion proof:

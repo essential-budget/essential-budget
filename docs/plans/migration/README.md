@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [archive receipt and accounting increment](evidence/05.5-archive-receipts.md)
+adds fixed-size intended-content digests and exact reverse export totals. All 756
+units, 506 integrations, 21 components and 112 actual Chromium/WebKit cases pass;
+123 pure files retain per-file four-metric 100%. Both browsers reject same-size
+valid-ZIP replacements that pass CRC, and completely verify 2,600-entry archives
+before bounded cleanup. All eighteen local smoke cases and final artifact review pass. Encrypted
+export composition, download ownership and atomic restore remain required. Continue
+implementation without desktop or GCP dependencies.
+
 The [browser archive assembly](evidence/05.5-browser-archive-assembly.md) adds
 bounded abandoned-job discovery and an owned archive/directory-spool writer.
 All 749 units, 500 integrations, 21 components and 104 actual Chromium/WebKit cases

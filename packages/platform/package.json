@@ -79,6 +79,10 @@
     "./browser-archive-writer": {
       "types": "./dist/browser-archive-writer.d.ts",
       "default": "./dist/browser-archive-writer.js"
+    },
+    "./portable-archive-verify": {
+      "types": "./dist/portable-archive-verify.d.ts",
+      "default": "./dist/portable-archive-verify.js"
     }
   },
   "scripts": {

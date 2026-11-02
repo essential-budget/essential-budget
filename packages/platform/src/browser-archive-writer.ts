@@ -2,7 +2,15 @@ import { archiveStorageChunkBytes } from "@essential-budget/core/archive-storage
 import { countSchema } from "@essential-budget/core/primitives";
 import { archiveIndexFailure } from "@essential-budget/core/archive-staging";
 import { platformError } from "@essential-budget/core/errors";
-import { encodePortableZipEnd } from "@essential-budget/core/portable-zip";
+import {
+  encodePortableZipEnd,
+  capturePortableZipInput,
+} from "@essential-budget/core/portable-zip";
+import {
+  archiveReceiptBytesFor,
+  encodeArchiveReceipt,
+} from "@essential-budget/core/archive-receipt";
+import { portableBytesSha256 } from "@essential-budget/core/portable-cipher";
 import { openBrowserArchiveJob } from "./browser-archive-job.js";
 import { writePortableZipEntry } from "./portable-zip.js";
 import type { ArchiveJobEnvironment } from "./browser-archive-job-ports.js";
@@ -37,11 +45,13 @@ export async function openBrowserArchiveWriter(
     busy = true;
   }
   let archive: Awaited<ReturnType<typeof job.openWriter>>,
-    directory: Awaited<ReturnType<typeof job.openWriter>>;
+    directory: Awaited<ReturnType<typeof job.openWriter>>,
+    receipts: Awaited<ReturnType<typeof job.openWriter>>;
   try {
-    [archive, directory] = await Promise.all([
+    [archive, directory, receipts] = await Promise.all([
       job.openWriter("archive.zip"),
       job.openWriter("directory.bin"),
+      job.openWriter("receipts.bin"),
     ]);
   } catch (error) {
     return fail(error, lifetime);
@@ -55,14 +65,37 @@ export async function openBrowserArchiveWriter(
       admit(signal);
       try {
         const next = countSchema.parse(entries + 1);
+        let captured: ReturnType<typeof capturePortableZipInput>;
+        try {
+          captured = capturePortableZipInput({
+            name,
+            bytes,
+            offset: archive.bytes,
+          });
+        } catch {
+          throw platformError("invalid_input");
+        }
+        const sha256 = await portableBytesSha256(captured.bytes);
         const result = await writePortableZipEntry(
-          { name, bytes, offset: archive.bytes },
+          {
+            name: captured.name,
+            bytes: captured.bytes,
+            offset: captured.offset,
+          },
           async (chunk) => {
             await archive.append(chunk, signal);
           },
           signal,
         );
         await directory.append(result.central, signal);
+        await receipts.append(
+          encodeArchiveReceipt({
+            name: captured.name,
+            bytes: captured.bytes.length,
+            sha256,
+          }),
+          signal,
+        );
         entries = next;
       } catch (error) {
         return fail(error, signal);
@@ -74,8 +107,13 @@ export async function openBrowserArchiveWriter(
       admit(signal);
       try {
         if (entries === 0) throw platformError("invalid_input");
-        const offset = archive.bytes,
-          bytes = await directory.seal(signal);
+        const offset = archive.bytes;
+        const [bytes, receiptBytes] = await Promise.all([
+          directory.seal(signal),
+          receipts.seal(signal),
+        ]);
+        if (receiptBytes !== archiveReceiptBytesFor(entries))
+          throw platformError("recovery_failed");
         const source = await job.openSource("directory.bin");
         let closed: boolean;
         try {
@@ -104,8 +142,14 @@ export async function openBrowserArchiveWriter(
           signal,
         );
         const byteLength = await archive.seal(signal);
-        const archiveSource = await job.openSource("archive.zip");
-        if (archiveSource.byteLength !== byteLength)
+        const [archiveSource, receiptSource] = await Promise.all([
+          job.openSource("archive.zip"),
+          job.openSource("receipts.bin"),
+        ]);
+        if (
+          archiveSource.byteLength !== byteLength ||
+          receiptSource.byteLength !== receiptBytes
+        )
           throw platformError("recovery_failed");
         if (signal.aborted || job.signal.aborted)
           throw platformError("cancelled");
@@ -114,6 +158,7 @@ export async function openBrowserArchiveWriter(
           entries,
           byteLength,
           source: archiveSource,
+          receipts: receiptSource,
           reserveName: job.reserve,
         });
       } catch (error) {
