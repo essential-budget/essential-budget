@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D779 — Selected-file native callback loses the outer nullable-range narrowing
+
+The first selected-file staging package graph fails type checking because the load
+callback references a mutable nullable range variable. Preserve
+`.local/archive-selection-package-first.log` (two successful tasks of six, 4.401
+seconds); the interrupted aggregate is not a pass. Capture the already-validated
+expected length as an immutable scalar before installing native callbacks. Keep
+strict exact-result validation and compiler checks unchanged.
+
+Resolution: The native load callback captures an immutable checked length. Corrected package checks pass without casts or relaxed typing; all eleven new selection integration cases and both actual engines pass. See
+[selected staging evidence](../plans/migration/evidence/05.5-selected-archive-staging.md).
+
+## D780 — Selected-file staging draft masks IO failures and omits margin arithmetic
+
+Initial review finds that the staging catch classifies any aborted job signal as
+user cancellation, although failed native writes also invalidate that signal. Keep
+explicit caller cancellation distinct and preserve the original classified IO
+failure. This is corrected before the first package graph; actual Chromium/WebKit
+quota controls subsequently return recovery_storage for both archive and receipt
+writes. Later boundary review finds the pure selection plan validates footprint
+addition but leaves its sixteen-MiB advisory margin addition to the effect caller.
+Validate that safe arithmetic while capturing the selection so invalid sizes cannot
+escape as an unclassified preflight exception. Add the exact footprint-safe but
+margin-unsafe boundary to the pure regression before final coverage acceptance.
+
+Resolution: Explicit lifetime cancellation no longer masks typed IO failures from an invalidated job. Both actual engines preserve archive/receipt quota classification. The pure selection plan also validates margin addition during initial capture; the exact unsafe boundary is rejected and all 125 pure files retain per-file four-metric 100%. See
+[selected staging evidence](../plans/migration/evidence/05.5-selected-archive-staging.md).
+
 ## D767 — Web service worker has no application registration consumer
 
 The current web build configures the PWA plugin with injected registration disabled.

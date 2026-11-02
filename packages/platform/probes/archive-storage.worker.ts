@@ -1,4 +1,5 @@
 import { executePortableExportProbe } from "./portable-export-browser-fixture.js";
+import { executeArchiveSelectionProbe } from "./archive-selection-fixture.js";
 import { executeArchiveWriterProbe } from "./archive-writer-fixture.js";
 import { executeArchiveJobProbe } from "./archive-job-fixture.js";
 import { executeArchiveIndexProbe } from "./archive-index-fixture.js";
@@ -59,6 +60,20 @@ declare const self: {
 const requestSchema = z.strictObject({
   runId: uuidSchema,
   operation: z.enum([
+    "selection-roundtrip",
+    "selection-partial",
+    "selection-zero",
+    "selection-unknown",
+    "selection-headroom",
+    "selection-tamper-archive",
+    "selection-tamper-receipts",
+    "selection-grow-archive",
+    "selection-grow-receipts",
+    "selection-quota-archive",
+    "selection-quota-receipts",
+    "selection-cancel-copy",
+    "selection-cancel-verify",
+    "selection-read-timeout",
     "roundtrip",
     "partial",
     "zero",
@@ -155,6 +170,13 @@ let phase = "request";
 async function execute(value: unknown) {
   const request = requestSchema.parse(value),
     storage = self.navigator.storage;
+  if (request.operation.startsWith("selection-")) {
+    phase = request.operation;
+    return executeArchiveSelectionProbe(
+      request.operation.slice("selection-".length),
+      request.runId,
+    );
+  }
   if (request.operation.startsWith("export-")) {
     phase = request.operation;
     return executePortableExportProbe(request.operation, request.runId);
@@ -451,6 +473,7 @@ self.addEventListener(
               error.message.startsWith("Job fixture: ") ||
               error.message.startsWith("Writer fixture: ") ||
               error.message.startsWith("Export fixture: ") ||
+              error.message.startsWith("Selection fixture: ") ||
               [
                 "Mutable File snapshot accepted",
                 "Fresh File mismatch",

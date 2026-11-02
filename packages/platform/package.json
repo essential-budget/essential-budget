@@ -107,6 +107,10 @@
     "./archive-delivery-worker": {
       "types": "./dist/archive-delivery-worker.d.ts",
       "default": "./dist/archive-delivery-worker.js"
+    },
+    "./browser-archive-selection": {
+      "types": "./dist/browser-archive-selection.d.ts",
+      "import": "./dist/browser-archive-selection.js"
     }
   },
   "scripts": {

@@ -421,3 +421,49 @@ for (const [operation, expected] of [
       expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
     },
   );
+
+for (const [kind, code] of [
+  ["roundtrip", "verified"],
+  ["partial", "verified"],
+  ["unknown", "verified"],
+  ["zero", "recovery_failed"],
+  ["headroom", "recovery_storage"],
+  ["tamper-archive", "recovery_failed"],
+  ["tamper-receipts", "recovery_failed"],
+  ["grow-archive", "recovery_failed"],
+  ["grow-receipts", "recovery_failed"],
+  ["quota-archive", "recovery_storage"],
+  ["quota-receipts", "recovery_storage"],
+  ["cancel-copy", "cancelled"],
+  ["cancel-verify", "cancelled"],
+  ["read-timeout", "retry_later"],
+] as const)
+  test(`selection-${kind} stages exact immutable bytes before recovery validation`, async ({
+    page,
+  }) => {
+    const result = await run(page, "selection-" + kind);
+    expect(result).toMatchObject({ state: "ok", code, cleanup: true });
+    if (code === "verified") {
+      expect(result).toMatchObject({
+        reads: 2,
+        maximumRead: 262144,
+        progress: [
+          { phase: "copying", bytes: 0, total: 262147 },
+          { phase: "copying", bytes: 262144, total: 262147 },
+          { phase: "copying", bytes: 262147, total: 262147 },
+          { phase: "verifying", bytes: 0, total: 262147 },
+          { phase: "verifying", bytes: 262144, total: 262147 },
+          { phase: "verifying", bytes: 262147, total: 262147 },
+        ],
+      });
+      if (kind === "partial") expect(result).toMatchObject({ writes: 9 });
+    } else if (kind === "headroom")
+      expect(result).toMatchObject({ reads: 0, writes: 0 });
+    else if (kind === "cancel-copy") expect(result).toMatchObject({ reads: 1 });
+    else if (
+      kind.startsWith("tamper-") ||
+      kind.startsWith("grow-") ||
+      kind.startsWith("quota-")
+    )
+      expect(result).toMatchObject({ injected: true });
+  });

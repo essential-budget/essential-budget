@@ -171,6 +171,10 @@
     "./archive-delivery": {
       "types": "./dist/archive-delivery.d.ts",
       "default": "./dist/archive-delivery.js"
+    },
+    "./archive-selection": {
+      "types": "./dist/archive-selection.d.ts",
+      "import": "./dist/archive-selection.js"
     }
   },
   "scripts": {

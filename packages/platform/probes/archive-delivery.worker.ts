@@ -12,6 +12,10 @@ import {
 } from "@essential-budget/core/archive-job-files";
 import { platformErrorSchema } from "@essential-budget/core/errors";
 import { openBrowserPortableExport } from "../src/browser-portable-export.js";
+import {
+  openBrowserArchiveSelection,
+  type ArchiveSelectionEnvironment,
+} from "../src/browser-archive-selection.js";
 import { serveArchiveDelivery } from "../src/archive-delivery-source.js";
 import { scanPortableZip } from "../src/portable-zip-read.js";
 import { reclaimBrowserArchiveJob } from "../src/browser-archive-job-cleanup.js";
@@ -25,7 +29,10 @@ import {
   exportFixtureId as id,
   exportFixtureCheck as check,
 } from "./portable-export-fixture.js";
-declare const navigator: Pick<ArchiveJobEnvironment, "storage" | "locks">;
+declare const navigator: Pick<ArchiveSelectionEnvironment, "storage" | "locks">;
+declare const FileReader: {
+  new (): ReturnType<ArchiveSelectionEnvironment["createReader"]>;
+};
 declare const indexedDB: ArchiveJobEnvironment["indexedDB"];
 declare const self: {
   postMessage(value: unknown, transfer?: readonly object[]): void;
@@ -38,7 +45,22 @@ const environment = {
   storage: navigator.storage,
   locks: navigator.locks,
   indexedDB,
+  createReader: () => new FileReader(),
 };
+function job(runId: string) {
+  return {
+    id: runId,
+    owner: {
+      connectionId: id(20),
+      mode: "hosted",
+      instanceId: id(21),
+      userId: id(22),
+      generation: 1,
+    },
+    createdAt: 1000,
+    state: "active",
+  };
+}
 const requestSchema = z.strictObject({
   operation: z.enum(["export", "recover", "reclaim"]),
   runId: uuidSchema,
@@ -92,21 +114,36 @@ async function run(value: unknown) {
       file !== undefined && file.size < 16 * 1024 * 1024,
       "bounded saved fixture",
     );
-    self.postMessage({ state: "progress", stage: "saved-file-scan" });
     const archive = new Map<string, Uint8Array>();
-    for await (const part of scanPortableZip({
-      source: {
-        byteLength: file.size,
-        read: async ({ offset, length }) =>
-          new Uint8Array(
-            await file.slice(offset, offset + length).arrayBuffer(),
-          ),
+    self.postMessage({ state: "progress", stage: "saved-file-staging" });
+    const selected = await openBrowserArchiveSelection(
+      environment,
+      job(request.runId),
+      file,
+      lifetime.signal,
+      (value) => {
+        self.postMessage({
+          state: "progress",
+          stage: "saved-file-" + value.phase,
+        });
       },
-      signal: lifetime.signal,
-      reserveName: async (name) => !archive.has(name),
-    })) {
-      check(archive.size < 300, "bounded saved inventory");
-      archive.set(part.entry.name, await part.read());
+    );
+    try {
+      self.postMessage({ state: "progress", stage: "saved-file-scan" });
+      for await (const part of scanPortableZip({
+        source: selected.source,
+        signal: selected.signal,
+        reserveName: selected.reserve,
+      })) {
+        check(archive.size < 300, "bounded saved inventory");
+        archive.set(part.entry.name, await part.read());
+      }
+    } finally {
+      let cleanup: string = "pending";
+      for (let n = 0; n < 8 && cleanup === "pending"; n++)
+        cleanup = await selected.dispose();
+      check(cleanup === "complete", "selected file staging cleanup");
+      await absent(request.runId);
     }
     const key = archive.get("key.age"),
       root = archive.get("manifest.age");
@@ -147,18 +184,7 @@ async function run(value: unknown) {
   );
   const owned = await openBrowserPortableExport(
     environment,
-    {
-      id: request.runId,
-      owner: {
-        connectionId: id(20),
-        mode: "hosted",
-        instanceId: id(21),
-        userId: id(22),
-        generation: 1,
-      },
-      createdAt: 1000,
-      state: "active",
-    },
+    job(request.runId),
     fixture,
     lifetime.signal,
   );

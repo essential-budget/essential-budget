@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 877 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 884 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Immutable selected-file staging in 05.5
+
+Core selection arithmetic owns exact fixed-range receipts and safe storage/margin
+accounting. The platform reads selected Files through bounded abortable native
+FileReader events, then owns copying, exclusive readback, progress and cleanup.
+Actual Chromium/WebKit controls prove external-file replacement cannot change the
+returned source. Both engines reject native quota/zero progress, tampered or enlarged
+archive/receipt files, cancellation and timeouts with independent cleanup.
+Saved encrypted download recovery now uses this production staging boundary.
+
+All 765 units, 550 integrations, 25 components, 152 actual storage cases, sixteen
+delivery cases and nine PWA cases pass. All 125 pure files retain per-file four-metric
+100%: 2,925 statements, 2,265 branches, 656 functions and 2,689 lines. UI stays 0.0.76;
+tables/columns remain 88/926 and licenses remain 1,271. No new dependency or SQL
+change is introduced. All eighteen local smoke cases and final artifact review pass.
+Production indexed recovery, exhaustive row validation and atomic restore remain
+required; D772 retains its earlier unexplained raw-file timeout. See
+[selected staging evidence](../plans/migration/evidence/05.5-selected-archive-staging.md).
 
 ## Bounded browser delivery and active PWA in 05.5
 

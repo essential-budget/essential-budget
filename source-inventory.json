@@ -3506,5 +3506,33 @@
   "playwright.pwa.config.ts": {
     "kind": "wiring",
     "reason": "Configuration for actual built PWA browser checks"
+  },
+  "packages/core/src/archive-selection.ts": {
+    "kind": "pure",
+    "reason": "Exact selected-archive footprint and fixed-range receipt arithmetic"
+  },
+  "packages/platform/src/browser-archive-selection-read.ts": {
+    "kind": "effect",
+    "reason": "Bounded abortable native selected-file reads in dedicated Workers"
+  },
+  "packages/platform/src/browser-archive-selection.ts": {
+    "kind": "effect",
+    "reason": "Owned immutable selected-archive copy, readback and cleanup lifecycle"
+  },
+  "packages/core/tests/archive-selection.unit.test.ts": {
+    "kind": "test",
+    "reason": "Selected archive footprint, safe offsets and receipt boundary validation"
+  },
+  "packages/platform/tests/browser-archive-selection-read.integration.test.ts": {
+    "kind": "test",
+    "reason": "Native FileReader event, cancellation, timeout and private byte ownership controls"
+  },
+  "packages/platform/probes/archive-selection-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual native selected-file copy, external mutation, readback tampering, quota and cancellation controls"
+  },
+  "packages/platform/tests/browser-archive-selection.integration.test.ts": {
+    "kind": "test",
+    "reason": "Storage preflight refusal, timeout, cancellation, late settlement and sanitized errors"
   }
 }
