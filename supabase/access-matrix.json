@@ -1878,6 +1878,21 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "eb_private.fn_portable_row_profile",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_scalar_valid",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_row_validate",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

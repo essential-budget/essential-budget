@@ -1492,3 +1492,32 @@ scan, key, manifest and complete-recovery progress stages. Current full delivery
 controls pass; the original timeout's precise cause remains unknown. Keep this
 finding open while completing indexed authenticated recovery; do not infer a
 root-cause resolution from replacing the raw File reader.
+
+## D795 — Two cryptographic integration setup hooks exceed their existing deadline
+
+The first portable row-validation package graph passes eleven of twelve tasks in
+41.368 seconds, with 546 integrations passing and 28 skipped because two suites
+time out during `createPortableCryptoFixture`. Both setup hooks reach the existing
+ten-second limit. No production runtime or fixture changed in this increment.
+Preserve the failed run and rerun the unchanged graph with no overlapping database
+or coverage work. Do not increase deadlines, skip cases or infer a cause without
+evidence. Original log: `.local/portable-row-validation-packages.log`.
+
+D795 follow-up: the unchanged second package graph passes all 574 integrations
+across 57 files and all twelve graph tasks in 33.033 seconds (ten cached). Existing
+deadlines and all assertions remain intact. The original timeout cause is not
+established; retain this finding open rather than treating a rerun as a fix.
+
+## D796 — Final cleanup audit finds three historical browser test profiles
+
+The row-validation checkpoint's final cleanup assertion finds three abandoned
+archive-storage fixture profiles in a second system temporary directory. No
+browser or test process remains. All three are owned by the current account and
+contain the expected synthetic browser-profile structure. The first removal guard
+refuses its own controller command because that command contains the target names;
+no directories are removed. The corrected guard excludes only its own process
+ancestry and verifies no other process uses a target, then removes only those exact
+directories. Subsequent checks cover both temporary roots. The earlier profile
+lifecycle cause remains unestablished; this increment changes no browser fixture
+or production storage code. Do not infer that removal fixes the underlying
+retention mechanism.

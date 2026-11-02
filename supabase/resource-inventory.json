@@ -1235,6 +1235,21 @@
       "name": "public.fn_backup_image_read_allowed",
       "test": "scripts/tests/backup-export-metadata.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_portable_row_profile",
+      "test": "scripts/tests/portable-row-validation.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_scalar_valid",
+      "test": "scripts/tests/portable-row-validation.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_row_validate",
+      "test": "scripts/tests/portable-row-validation.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

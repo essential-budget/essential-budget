@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 896 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 898 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Lossless portable row validation in 05.5
+
+The [lossless row-validation increment](../plans/migration/evidence/05.5-portable-row-validation.md)
+binds all 47 retained entity profiles to the actual schema and validates exact field
+sets, canonical wire types and native domains inside PostgreSQL. All 39 database
+checks and 782 units pass; 128 pure files retain per-file four-metric 100%.
+Both type catalogs and the complete privilege matrix pass. All 574 integrations
+and 25 components pass on the unchanged second package graph; D795 retains two
+setup-hook timeouts from the first graph. All eighteen mutation smoke cases and
+final artifact checks pass. Authorized staging, dependency/table
+constraints, atomic restore, personal-asset export and shared UI remain required.
+Continue website/PWA implementation without desktop or GCP dependencies.
+
+The inventory covers 898 handwritten files. This increment adds private SQL
+helpers and database controls, with both generated catalogs updated. All 47 retained
+profiles bind to exact column types, keys, ownership and attribution classifications.
+Table/column totals remain 88/926, UI stays 0.0.76 and licenses remain 1,271.
 
 ## Bounded logical row framing in 05.5
 

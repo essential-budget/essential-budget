@@ -1,5 +1,57 @@
 # Resolved defects
 
+## D791 — First portable row proof assumes the wrong profile count and ignores transaction output
+
+The first focused database graph reports six passes and three failures in 10.716
+seconds. Its profile equality check succeeds, but the extra fixture count expects
+46 instead of the actual 47 retained entities. Its snapshot equality check returns
+true inside a transaction, but the assertion expects only that scalar and ignores
+command tags and the capture receipt. Assert the actual profile count and parse the
+specific verified result while retaining the snapshot-ready receipt and rollback.
+The third failure concerns invalid native values and is investigated separately.
+
+Resolution: The fixture asserts all 47 retained profiles and parses the true scalar result alongside the snapshot-ready receipt and rollback. All 39 focused database checks pass. See
+[row-validation evidence](../plans/migration/evidence/05.5-portable-row-validation.md).
+
+## D792 — Native portable row domain rejection does not reach the expected recovery error
+
+The first database graph's exact scalar/precision test fails while exercising invalid
+native values. The row validator currently sanitizes data exceptions but composite
+conversion also enforces native domain constraints, which have distinct SQL error
+classes. Capture the actual rejection code with a synthetic database-only control
+before adjusting error handling. Preserve operational/system errors separately;
+never suppress a native domain violation or accept the invalid row.
+
+D792 diagnostic evidence: the focused database control reports SQLSTATE 23514
+(check_violation), not the required sanitized 22023. The diagnostic graph fails in
+2.375 seconds, with nine unrelated cases skipped. Handle native check/not-null
+constraint violations alongside data exceptions, retaining rejection and the
+independent exact-code control; operational/system errors are not swallowed.
+
+Resolution: Native check/not-null violations remain rejected and are sanitized to the recovery-invalid 22023 code. The independent exact-code control passes. All 39 focused database checks pass. See
+[row-validation evidence](../plans/migration/evidence/05.5-portable-row-validation.md).
+
+## D793 — Portable validation migration omitted from source classification
+
+The first static graph stops at source inventory validation in 359 milliseconds,
+with zero of three tasks completed. The new test is classified but its migration
+is missing. Classify the migration, enumerate the three private helpers in the
+resource and privilege inventories, and verify both catalog modes.
+
+Resolution: The migration and all three private routines are classified. Both raw catalogs and the complete local/hosted privilege matrix pass. All 39 focused database checks pass. See
+[row-validation evidence](../plans/migration/evidence/05.5-portable-row-validation.md).
+
+## D794 — Personal preference positive fixture uses an invalid native kind
+
+The second database graph reports fourteen passes and one failure in 15.47
+seconds. The array cases complete, but the adjacent positive preference fixture
+uses `synthetic`, which the existing notification-kind domain excludes. Use the
+actual supported `system` value and retain an explicit rejection case for the
+invalid value. Native domain enforcement must remain intact.
+
+Resolution: The positive personal preference fixture uses the supported system kind; the invalid synthetic kind remains an explicit rejection case. All 39 focused database checks pass. See
+[row-validation evidence](../plans/migration/evidence/05.5-portable-row-validation.md).
+
 ## D790 — Row-framing iterator control does not match the native iterator return type
 
 The first row-framing package graph fails strict type checking after 4.894 seconds,

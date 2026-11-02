@@ -783,6 +783,26 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_row_profile: {
+        Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_row_validate: {
+        Args: {
+          entity: string | null;
+          scope: string | null;
+          input: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_scalar_valid: {
+        Args: {
+          kind: string | null;
+          input: string | null;
+          depth: number | null;
+        };
+        Returns: boolean | null;
+      };
       fn_publish_job_change: {
         Args: {
           target_job_id: string | null;

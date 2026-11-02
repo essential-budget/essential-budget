@@ -3582,5 +3582,13 @@
   "packages/core/tests/portable-rows.unit.test.ts": {
     "kind": "test",
     "reason": "Independent Unicode partitioning, corrupt UTF-8, exact framing/counts, safe bounds and rows larger than processing units"
+  },
+  "scripts/tests/portable-row-validation.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual PostgreSQL portable wire fields, lossless scalar formats, strict scope and field sets, native type domains and private privileges"
+  },
+  "supabase/migrations/0071_portable_row_validation.sql": {
+    "kind": "effect",
+    "reason": "Private fixed-schema portable row validation with lossless scalar parsing and native domain enforcement"
   }
 }
