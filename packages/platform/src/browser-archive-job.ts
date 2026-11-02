@@ -168,6 +168,15 @@ export async function openBrowserArchiveJob(
     throw archiveIndexFailure(error);
   }
   const current = index;
+  async function indexed<T>(work: () => Promise<T>): Promise<T> {
+    active();
+    try {
+      return await work();
+    } catch (error) {
+      invalidate();
+      throw error;
+    }
+  }
   return Object.freeze({
     job,
     get signal(): AbortSignal {
@@ -175,13 +184,13 @@ export async function openBrowserArchiveJob(
     },
     dispose,
     async reserve(name: string, signal: AbortSignal) {
-      active();
-      try {
-        return await current.reserve(job, name, signal);
-      } catch (error) {
-        invalidate();
-        throw error;
-      }
+      return indexed(() => current.reserve(job, name, signal));
+    },
+    async reserveEntry(locator: unknown, signal: AbortSignal) {
+      return indexed(() => current.reserveEntry(job, locator, signal));
+    },
+    async takeEntry(name: string, signal: AbortSignal) {
+      return indexed(() => current.takeEntry(job, name, signal));
     },
     async openWriter(value: unknown) {
       const parsed = archiveDataFileSchema.safeParse(value);

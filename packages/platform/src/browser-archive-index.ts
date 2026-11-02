@@ -9,6 +9,11 @@ import {
 } from "@essential-budget/core/archive-staging";
 import { uuidSchema } from "@essential-budget/core/primitives";
 import { platformError } from "@essential-budget/core/errors";
+import {
+  captureArchiveEntryReservation,
+  requireAvailableArchiveEntry,
+} from "@essential-budget/core/archive-entry-index";
+import type { PortableZipLocator } from "@essential-budget/core/portable-zip-read";
 import { nextDataSlotCount } from "./data-policy.js";
 import type {
   ArchiveIndexDatabase,
@@ -255,6 +260,48 @@ export async function openBrowserArchiveIndex(
         result.watch(tx.objectStore("jobs").get(job.id), (actual) => {
           requireArchiveJob(actual, job, "reserve");
           unique(tx.objectStore("names").add(reservation), result);
+        }),
+      );
+    },
+    async reserveEntry(
+      input: unknown,
+      value: unknown,
+      signal: AbortSignal,
+    ): Promise<boolean> {
+      const job = captureInput(() => captureArchiveJob(input)),
+        entry = captureInput(() =>
+          captureArchiveEntryReservation(job.id, value),
+        );
+      return transaction("readwrite", signal, (tx, result) =>
+        result.watch(tx.objectStore("jobs").get(job.id), (actual) => {
+          requireArchiveJob(actual, job, "reserve");
+          unique(tx.objectStore("names").add(entry), result);
+        }),
+      );
+    },
+    async takeEntry(
+      input: unknown,
+      name: string,
+      signal: AbortSignal,
+    ): Promise<Readonly<PortableZipLocator>> {
+      const job = captureInput(() => captureArchiveJob(input)),
+        key = captureInput(() =>
+          archiveNameReservationSchema.parse({ jobId: job.id, name }),
+        );
+      return transaction("readwrite", signal, (tx, result) =>
+        result.watch(tx.objectStore("jobs").get(job.id), (actual) => {
+          requireArchiveJob(actual, job, "reserve");
+          const entries = tx.objectStore("names");
+          result.watch(entries.get([key.jobId, key.name]), (value) => {
+            const locator = requireAvailableArchiveEntry(
+              value,
+              key.jobId,
+              key.name,
+            );
+            result.watch(entries.put({ ...key, locator, consumed: true }), () =>
+              result.value(locator),
+            );
+          });
         }),
       );
     },

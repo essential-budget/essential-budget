@@ -111,6 +111,10 @@
     "./browser-archive-selection": {
       "types": "./dist/browser-archive-selection.d.ts",
       "import": "./dist/browser-archive-selection.js"
+    },
+    "./browser-archive-catalog": {
+      "types": "./dist/browser-archive-catalog.d.ts",
+      "import": "./dist/browser-archive-catalog.js"
     }
   },
   "scripts": {

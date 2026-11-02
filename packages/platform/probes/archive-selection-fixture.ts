@@ -30,7 +30,7 @@ const id = (n: number) =>
 function check(value: boolean, message: string): asserts value {
   if (!value) throw new Error("Selection fixture: " + message);
 }
-async function absent(jobId: string) {
+export async function assertArchiveSelectionAbsent(jobId: string) {
   const root = await navigator.storage.getDirectory();
   try {
     const namespace = await root.getDirectoryHandle(archiveStagingDirectory);
@@ -266,7 +266,7 @@ export async function executeArchiveSelectionProbe(
     }
     await directory.removeEntry("selected.zip");
     await parent.removeEntry(runId);
-    await absent(runId);
+    await assertArchiveSelectionAbsent(runId);
   }
   return {
     state: "ok",

@@ -20,6 +20,9 @@ import {
   requirePortableZipRange,
   planPortableZipView,
   type PortableZipRange,
+  type PortableZipLocator,
+  capturePortableZipLocator,
+  requirePortableZipLocatedEntry,
 } from "@essential-budget/core/portable-zip-read";
 import { interruptible } from "./async-request.js";
 
@@ -34,21 +37,16 @@ export interface PortableZipSource {
 }
 export interface PortableZipReadEntry {
   entry: Readonly<PortableZipEntry>;
+  locator: Readonly<PortableZipLocator>;
   read(): Promise<Uint8Array<ArrayBuffer>>;
 }
 
-/** Entries are provisional until the iterator is exhausted and manifest/content
- * validation passes. reserveName must atomically reserve a name in owned staging;
- * false means duplicate. The owner discards staging on any error or early return. */
-export async function* scanPortableZip(input: {
-  source: PortableZipSource;
-  reserveName(name: string, signal: AbortSignal): Promise<boolean>;
-  signal: AbortSignal;
-}): AsyncGenerator<PortableZipReadEntry, void> {
-  const { signal } = input;
-  const size = input.source.byteLength;
-  const request = input.source.read.bind(input.source);
-  const reserveName = input.reserveName.bind(input);
+function createPortableZipAccess(
+  source: PortableZipSource,
+  signal: AbortSignal,
+) {
+  const size = source.byteLength;
+  const request = source.read.bind(source);
   let extracting = false;
   function assertActive(): void {
     if (signal.aborted) throw platformError("cancelled");
@@ -62,6 +60,16 @@ export async function* scanPortableZip(input: {
           error instanceof RangeError ? "recovery_memory" : "recovery_invalid",
         );
   }
+  function ioFailure(error: unknown) {
+    const known = platformErrorSchema.safeParse(error);
+    return platformError(
+      signal.aborted
+        ? "cancelled"
+        : known.success
+          ? known.data.code
+          : "recovery_failed",
+    );
+  }
   async function read(
     range: PortableZipRange,
   ): Promise<Uint8Array<ArrayBuffer>> {
@@ -70,8 +78,8 @@ export async function* scanPortableZip(input: {
     let result: unknown;
     try {
       result = await interruptible(request(checked, signal), signal);
-    } catch {
-      throw platformError(signal.aborted ? "cancelled" : "recovery_failed");
+    } catch (error) {
+      throw ioFailure(error);
     }
     assertActive();
     return capturePortableZipRange(result, checked.length);
@@ -158,6 +166,25 @@ export async function* scanPortableZip(input: {
       }
     }
   }
+  return { size, read, local, extract, assertActive, failure, ioFailure };
+}
+
+/** Entries are provisional until the iterator is exhausted and manifest/content
+ * validation passes. reserveName must atomically reserve a name in owned staging;
+ * false means duplicate. The owner discards staging on any error or early return. */
+export async function* scanPortableZip(input: {
+  source: PortableZipSource;
+  reserveName(
+    name: string,
+    signal: AbortSignal,
+    locator: Readonly<PortableZipLocator>,
+  ): Promise<boolean>;
+  signal: AbortSignal;
+}): AsyncGenerator<PortableZipReadEntry, void> {
+  const { signal } = input;
+  const { size, read, local, extract, assertActive, failure, ioFailure } =
+    createPortableZipAccess(input.source, signal);
+  const reserveName = input.reserveName.bind(input);
   try {
     assertActive();
     const directory = inspectPortableZipEnd(
@@ -174,20 +201,55 @@ export async function* scanPortableZip(input: {
       const entry = Object.freeze(inspectPortableZipCentral(central));
       const next = advancePortableZipCursor(cursor, directory, entry, length);
       await local(entry);
+      const locator = capturePortableZipLocator({
+        name: entry.name,
+        centralOffset: cursor.central,
+        centralBytes: length,
+      });
       let reserved: boolean;
       try {
-        reserved = await interruptible(reserveName(entry.name, signal), signal);
-      } catch {
-        throw platformError(signal.aborted ? "cancelled" : "recovery_failed");
+        reserved = await interruptible(
+          reserveName(entry.name, signal, locator),
+          signal,
+        );
+      } catch (error) {
+        throw ioFailure(error);
       }
       assertActive();
       if (reserved !== true) throw platformError("recovery_invalid");
-      yield { entry, read: () => extract(entry, central) };
+      yield { entry, locator, read: () => extract(entry, central) };
       cursor = next;
     }
     assertActive();
     completePortableZipCursor(cursor, directory);
   } catch (error) {
     throw failure(error);
+  }
+}
+
+/** Extract one indexed entry from a fully scanned immutable archive. Revalidate
+ * the actual central/local records and CRC instead of trusting indexed offsets. */
+export async function readPortableZipEntry(input: {
+  source: PortableZipSource;
+  locator: unknown;
+  signal: AbortSignal;
+}): Promise<Uint8Array<ArrayBuffer>> {
+  const access = createPortableZipAccess(input.source, input.signal);
+  try {
+    access.assertActive();
+    const locator = capturePortableZipLocator(input.locator);
+    const directory = inspectPortableZipEnd(
+      await access.read({ offset: access.size - 98, length: 98 }),
+      access.size,
+    );
+    const central = await access.read({
+      offset: locator.centralOffset,
+      length: locator.centralBytes,
+    });
+    const entry = inspectPortableZipCentral(central);
+    requirePortableZipLocatedEntry(locator, directory, entry);
+    return await access.extract(entry, central);
+  } catch (error) {
+    throw access.failure(error);
   }
 }

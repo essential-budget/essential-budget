@@ -175,6 +175,10 @@
     "./archive-selection": {
       "types": "./dist/archive-selection.d.ts",
       "import": "./dist/archive-selection.js"
+    },
+    "./archive-entry-index": {
+      "types": "./dist/archive-entry-index.d.ts",
+      "import": "./dist/archive-entry-index.js"
     }
   },
   "scripts": {

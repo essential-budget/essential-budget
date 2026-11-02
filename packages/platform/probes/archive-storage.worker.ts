@@ -1,5 +1,6 @@
 import { executePortableExportProbe } from "./portable-export-browser-fixture.js";
 import { executeArchiveSelectionProbe } from "./archive-selection-fixture.js";
+import { executeArchiveCatalogProbe } from "./archive-catalog-fixture.js";
 import { executeArchiveWriterProbe } from "./archive-writer-fixture.js";
 import { executeArchiveJobProbe } from "./archive-job-fixture.js";
 import { executeArchiveIndexProbe } from "./archive-index-fixture.js";
@@ -74,6 +75,23 @@ const requestSchema = z.strictObject({
     "selection-cancel-copy",
     "selection-cancel-verify",
     "selection-read-timeout",
+    "index-entry-basic",
+    "index-entry-concurrency",
+    "index-entry-rollback",
+    "index-entry-deadline",
+    "index-entry-corrupt",
+    "index-entry-cleanup",
+    "catalog-roundtrip",
+    "catalog-many",
+    "catalog-missing",
+    "catalog-duplicate",
+    "catalog-trailing",
+    "catalog-crc",
+    "catalog-reuse",
+    "catalog-cancel-scan",
+    "catalog-cancel-read",
+    "catalog-request-cancel",
+    "catalog-concurrency",
     "roundtrip",
     "partial",
     "zero",
@@ -170,6 +188,13 @@ let phase = "request";
 async function execute(value: unknown) {
   const request = requestSchema.parse(value),
     storage = self.navigator.storage;
+  if (request.operation.startsWith("catalog-")) {
+    phase = request.operation;
+    return executeArchiveCatalogProbe(
+      request.operation.slice("catalog-".length),
+      request.runId,
+    );
+  }
   if (request.operation.startsWith("selection-")) {
     phase = request.operation;
     return executeArchiveSelectionProbe(
@@ -474,6 +499,7 @@ self.addEventListener(
               error.message.startsWith("Writer fixture: ") ||
               error.message.startsWith("Export fixture: ") ||
               error.message.startsWith("Selection fixture: ") ||
+              error.message.startsWith("Catalog fixture: ") ||
               [
                 "Mutable File snapshot accepted",
                 "Fresh File mismatch",

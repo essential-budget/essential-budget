@@ -3534,5 +3534,21 @@
   "packages/platform/tests/browser-archive-selection.integration.test.ts": {
     "kind": "test",
     "reason": "Storage preflight refusal, timeout, cancellation, late settlement and sanitized errors"
+  },
+  "packages/core/src/archive-entry-index.ts": {
+    "kind": "pure",
+    "reason": "Immutable opaque ZIP locator reservations and consume-once record validation"
+  },
+  "packages/core/tests/archive-entry-index.unit.test.ts": {
+    "kind": "test",
+    "reason": "Safe opaque locators, strict persisted record correlation, immutability and consume-once boundaries"
+  },
+  "packages/platform/src/browser-archive-catalog.ts": {
+    "kind": "effect",
+    "reason": "Complete structural scan and disk-indexed consume-once entry extraction over immutable selected storage"
+  },
+  "packages/platform/probes/archive-catalog-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual scoped catalog scan, indexed CRC extraction, corruption, reuse, cancellation and cleanup controls"
   }
 }

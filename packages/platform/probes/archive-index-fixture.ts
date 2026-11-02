@@ -46,6 +46,7 @@ function nativeMember(target: object, key: string | symbol): unknown {
 /** Wrap real native requests only to abort after success or inject native quota. */
 function controlledFactory(control: {
   abortAdd: boolean;
+  abortPut: boolean;
   quotaAdd: boolean;
   successObserved: boolean;
   dropComplete: boolean;
@@ -74,17 +75,20 @@ function controlledFactory(control: {
                     return (name: string): ArchiveIndexStore =>
                       new Proxy(tx.objectStore(name), {
                         get(store, key) {
-                          if (key !== "add" || name !== "names")
+                          if (
+                            (key !== "add" && key !== "put") ||
+                            name !== "names"
+                          )
                             return nativeMember(store, key);
                           return (value: unknown) => {
-                            if (control.quotaAdd) {
+                            if (key === "add" && control.quotaAdd) {
                               control.quotaAdd = false;
                               throw new DOMException(
                                 "Synthetic quota",
                                 "QuotaExceededError",
                               );
                             }
-                            const added = store.add(
+                            const added = store[key](
                               value,
                             ) as ArchiveIndexRequest<unknown> & {
                               addEventListener(
@@ -93,8 +97,13 @@ function controlledFactory(control: {
                                 options: { once: true },
                               ): void;
                             };
-                            if (control.abortAdd) {
-                              control.abortAdd = false;
+                            if (
+                              key === "add"
+                                ? control.abortAdd
+                                : control.abortPut
+                            ) {
+                              if (key === "add") control.abortAdd = false;
+                              else control.abortPut = false;
                               added.addEventListener(
                                 "success",
                                 () => {
@@ -149,6 +158,7 @@ export async function executeArchiveIndexProbe(
   const owner = new AbortController(),
     control = {
       abortAdd: false,
+      abortPut: false,
       quotaAdd: false,
       successObserved: false,
       dropComplete: false,
@@ -163,6 +173,288 @@ export async function executeArchiveIndexProbe(
   const peers: { dispose(): void }[] = [];
   try {
     check(await index.register(current, signal()), "initial registration");
+    if (operation.startsWith("index-entry-")) {
+      const locator = { name: "key.age", centralOffset: 500, centralBytes: 73 },
+        manifest = {
+          name: "manifest.age",
+          centralOffset: 573,
+          centralBytes: 78,
+        };
+      if (operation === "index-entry-basic") {
+        check(
+          await index.reserveEntry(current, locator, signal()),
+          "entry reserved",
+        );
+        check(
+          !(await index.reserve(current, locator.name, signal())),
+          "plain reservation cannot replace entry",
+        );
+        check(
+          !(await index.reserveEntry(
+            current,
+            { ...locator, centralOffset: 600 },
+            signal(),
+          )),
+          "entry cannot overwrite locator",
+        );
+        check(
+          (await rejected(() =>
+            index.takeEntry(
+              { ...current, owner: foreign.owner },
+              locator.name,
+              signal(),
+            ),
+          )) === "cancelled",
+          "foreign owner cannot consume entry",
+        );
+        const taken = await index.takeEntry(current, locator.name, signal());
+        check(
+          taken.centralOffset === 500 &&
+            taken.name === locator.name &&
+            Object.isFrozen(taken),
+          "committed immutable locator",
+        );
+        check(
+          (await rejected(() =>
+            index.takeEntry(current, locator.name, signal()),
+          )) === "recovery_invalid",
+          "reuse refused",
+        );
+        check(
+          (await rejected(() =>
+            index.takeEntry(current, manifest.name, signal()),
+          )) === "recovery_invalid",
+          "missing entry refused",
+        );
+        check(
+          await index.reserve(current, manifest.name, signal()),
+          "legacy name reservation",
+        );
+        check(
+          !(await index.reserveEntry(current, manifest, signal())),
+          "entry cannot replace legacy reservation",
+        );
+        check(
+          (await rejected(() =>
+            index.takeEntry(current, manifest.name, signal()),
+          )) === "recovery_invalid",
+          "plain reservation cannot supply locator",
+        );
+        check(
+          (await rejected(() =>
+            index.reserveEntry(
+              current,
+              { ...locator, centralOffset: -1 },
+              signal(),
+            ),
+          )) === "invalid_input",
+          "unsafe locator refused",
+        );
+        check(
+          (await rejected(() =>
+            index.takeEntry(current, "../key.age", signal()),
+          )) === "invalid_input",
+          "unsafe lookup refused",
+        );
+        return {
+          state: "ok",
+          entriesBound: true,
+          immutable: true,
+          reuseRefused: true,
+        };
+      }
+      if (operation === "index-entry-concurrency") {
+        const peer = await openBrowserArchiveIndex(indexedDB, signal());
+        peers.push(peer);
+        const reservations = await Promise.all([
+          index.reserveEntry(current, locator, signal()),
+          peer.reserveEntry(current, locator, signal()),
+        ]);
+        check(
+          reservations.filter(Boolean).length === 1,
+          "one entry reservation winner",
+        );
+        const consumption = await Promise.allSettled([
+          index.takeEntry(current, locator.name, signal()),
+          peer.takeEntry(current, locator.name, signal()),
+        ]);
+        check(
+          consumption.filter((item) => item.status === "fulfilled").length ===
+            1,
+          "one committed entry consumption",
+        );
+        for (const item of consumption)
+          if (item.status === "rejected")
+            check(
+              platformErrorSchema.parse(item.reason).code ===
+                "recovery_invalid",
+              "duplicate consumption refused",
+            );
+        return { state: "ok", reservationWinners: 1, consumptionWinners: 1 };
+      }
+      if (operation === "index-entry-rollback") {
+        control.abortAdd = true;
+        check(
+          (await rejected(() =>
+            index.reserveEntry(current, locator, signal()),
+          )) === "recovery_failed",
+          "entry reservation abort after success",
+        );
+        check(
+          control.successObserved,
+          "entry add request succeeded before abort",
+        );
+        check(
+          await index.reserveEntry(current, locator, signal()),
+          "entry add rolled back",
+        );
+        control.successObserved = false;
+        control.abortPut = true;
+        check(
+          (await rejected(() =>
+            index.takeEntry(current, locator.name, signal()),
+          )) === "recovery_failed",
+          "entry consumption abort after success",
+        );
+        check(
+          control.successObserved,
+          "entry put request succeeded before abort",
+        );
+        check(
+          (await index.takeEntry(current, locator.name, signal()))
+            .centralOffset === locator.centralOffset,
+          "consumption rolled back",
+        );
+        control.quotaAdd = true;
+        check(
+          (await rejected(() =>
+            index.reserveEntry(current, manifest, signal()),
+          )) === "recovery_storage",
+          "entry quota classified",
+        );
+        check(
+          await index.reserveEntry(current, manifest, signal()),
+          "quota did not reserve entry",
+        );
+        return {
+          state: "ok",
+          addRollback: true,
+          consumeRollback: true,
+          quotaRetry: true,
+        };
+      }
+      if (operation === "index-entry-deadline") {
+        check(
+          await index.reserveEntry(current, locator, signal()),
+          "entry prepared for lost commit",
+        );
+        control.dropComplete = true;
+        check(
+          (await rejected(() =>
+            index.takeEntry(current, locator.name, signal()),
+          )) === "retry_later",
+          "lost entry commit delivery bounded",
+        );
+        check(control.completeObserved, "native entry commit observed");
+        const peer = await openBrowserArchiveIndex(indexedDB, signal());
+        peers.push(peer);
+        check(
+          (await rejected(() =>
+            peer.takeEntry(current, locator.name, signal()),
+          )) === "recovery_invalid",
+          "lost acknowledgment does not undo consumption",
+        );
+        return { state: "ok", commitObserved: true, consumedPreserved: true };
+      }
+      if (operation === "index-entry-corrupt") {
+        check(
+          await index.reserveEntry(current, locator, signal()),
+          "entry before native corruption",
+        );
+        const native = await nativeOpen(1);
+        try {
+          await new Promise<void>((resolve, reject) => {
+            const tx = native.transaction(["names"], "readwrite", {
+              durability: "strict",
+            });
+            tx.oncomplete = resolve;
+            tx.onabort = () =>
+              reject(
+                new Error("Index fixture: corrupt record transaction failed"),
+              );
+            tx.objectStore("names").put({
+              jobId: current.id,
+              name: locator.name,
+              consumed: false,
+              locator: { ...locator, centralOffset: Number.MAX_SAFE_INTEGER },
+            });
+          });
+        } finally {
+          native.close();
+        }
+        check(
+          (await rejected(() =>
+            index.takeEntry(current, locator.name, signal()),
+          )) === "recovery_invalid",
+          "corrupt native index row refused",
+        );
+        const cleaned = await index.purgeNames(current, signal());
+        check(
+          cleaned.removed === 1 && cleaned.done,
+          "corrupt technical row cleanable",
+        );
+        check(
+          await index.finishCleanup(current, signal()),
+          "corrupt index job removed",
+        );
+        return { state: "ok", corruptRefused: true, cleanup: true };
+      }
+      if (operation === "index-entry-cleanup") {
+        check(await index.register(foreign, signal()), "foreign entry job");
+        check(
+          await index.reserveEntry(foreign, locator, signal()),
+          "foreign indexed entry",
+        );
+        for (let n = 0; n < 257; n++)
+          check(
+            await index.reserveEntry(
+              current,
+              {
+                name: id(1000 + n) + ".age",
+                centralOffset: 1000 + n * 106,
+                centralBytes: 106,
+              },
+              signal(),
+            ),
+            "indexed cleanup entry",
+          );
+        const first = await index.purgeNames(current, signal());
+        check(first.removed === 256 && !first.done, "bounded indexed cleanup");
+        check(
+          (await rejected(() =>
+            index.takeEntry(current, id(1256) + ".age", signal()),
+          )) === "cancelled",
+          "cleanup prevents consumption",
+        );
+        check(
+          !(await index.finishCleanup(current, signal())),
+          "remaining indexed record protected",
+        );
+        const last = await index.purgeNames(current, signal());
+        check(last.removed === 1 && last.done, "last indexed cleanup");
+        check(
+          await index.finishCleanup(current, signal()),
+          "indexed job removed",
+        );
+        check(
+          (await index.takeEntry(foreign, locator.name, signal()))
+            .centralOffset === locator.centralOffset,
+          "foreign indexed entry preserved",
+        );
+        return { state: "ok", batches: [256, 1], foreignPreserved: true };
+      }
+      throw new Error("Index fixture: unknown entry operation");
+    }
     if (operation === "index-basic") {
       check(
         !(await index.register({ ...current, owner: foreign.owner }, signal())),

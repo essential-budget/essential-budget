@@ -6,6 +6,7 @@ import {
   completePortableZipCursor,
   planPortableZipView,
   portableZipRangeMaxBytes,
+  requirePortableZipLocatedEntry,
 } from "../src/portable-zip-read.js";
 import { portableZipLocalBytes } from "../src/portable-zip.js";
 const entry = {
@@ -20,6 +21,39 @@ const directory = { entries: 1, offset: 381, bytes: 73 };
 const initial = { entries: 0, local: 0, central: 381 };
 
 describe("bounded portable ZIP traversal", () => {
+  it("binds indexed lookup to actual named records inside the validated directory", () => {
+    const locator = { name: "key.age", centralOffset: 381, centralBytes: 73 };
+    expect(() =>
+      requirePortableZipLocatedEntry(locator, directory, entry),
+    ).not.toThrow();
+    expect(() =>
+      requirePortableZipLocatedEntry(
+        { ...locator, name: "manifest.age", centralBytes: 78 },
+        directory,
+        entry,
+      ),
+    ).toThrow();
+    expect(() =>
+      requirePortableZipLocatedEntry(
+        { ...locator, centralOffset: 380 },
+        directory,
+        entry,
+      ),
+    ).toThrow();
+    expect(() =>
+      requirePortableZipLocatedEntry(
+        { ...locator, centralOffset: 382 },
+        directory,
+        entry,
+      ),
+    ).toThrow();
+    expect(() =>
+      requirePortableZipLocatedEntry(locator, directory, {
+        ...entry,
+        bytes: 301,
+      }),
+    ).toThrow();
+  });
   it("validates bounded exact ranges at large offsets without a total archive quota", () => {
     expect(portableZipRangeMaxBytes).toBe(4198726);
     expect(

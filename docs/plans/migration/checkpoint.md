@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## Indexed archive recovery verified; continue authenticated composition (2026-11-01)
+
+Selected-file staging is committed as `2626b98`, with documentation-only mirror
+`ac78aa8`; all 671 original non-document files and staged drafts are preserved.
+Current work persists strict opaque ZIP locators under the existing native job/name
+key and consumes entries exactly once in the same committed transaction as owner
+checks. The catalog fully drains structural scans and shares bounded strict CRC
+extraction with sequential traversal. Actual saved-file recovery now reads through
+that production catalog, retaining only bounded encrypted key/root comparison data.
+
+Package checks pass twelve uncached tasks in 15.924 seconds: 554 integrations across
+56 files and 25 components. All 770 units across 112 files pass; 126 pure files retain
+per-file four-metric 100%: 2,953 statements, 2,279 branches, 665 functions and
+2,714 lines. Root/static/browser checks pass twelve tasks, three cached, in
+242.247 seconds: 186 storage/index/catalog cases, sixteen delivery cases and nine
+PWA cases, with one Chromium-only audit inapplicable in WebKit. All eighteen mutation smoke cases pass in 74.375 seconds (four tasks, three
+cached). Final source/artifact checks pass in 5.32 seconds (eight tasks, three
+cached), covering 1,193 source inputs and 35 artifacts. Inventory covers 888 files; UI stays 0.0.76,
+tables/columns stay 88/926 and licenses stay 1,271.
+
+D781 preserves the existing traversal failure-classification gap and corrected
+quota/memory/retry handling. D772's prior raw-file forty-five-second recovery timeout
+remains unexplained. Next unused defect: D782. See
+[indexed recovery evidence](evidence/05.5-indexed-archive-recovery.md).
+Frozen binding: `.local/archive-catalog-tested-implementation.json` (twenty-one
+files). Complete the guarded local commit/documentation mirror and continue directly.
+
+Next: actual authenticated recovery composition. Read prepared design notes in
+`.local/portable-authenticated-recovery-design.md`. Validate the bounded own-format
+scrypt factor-18 key header before derivation; validate strict private identity and
+recipient only inside the dedicated Worker. Decrypt the root through the bounded
+own-format X25519 preflight, bind key digest/recipient and exact archive counts, then
+validate every linked page and part using shared progress and image utilities.
+Persist global image-object uniqueness in a separate opaque key namespace; do not
+confuse object IDs with archive part IDs or invent a new ordering restriction.
+Keep plaintext units provisional until complete authentication and logical validation.
+Retain explicit wrong-passphrase retry and parent Worker termination backstops.
+Then complete exhaustive row/dependency codecs, personal-asset scope, authorized
+atomic restore and shared UI integration. Keep implementing through checkpoints
+and compaction; website/PWA first, desktop deferred, no GCP dependency. Do not stop
+at this commit.
+
 ## Selected-file staging verified; continue indexed recovery (2026-11-01)
 
 PWA/download work is committed as `c20ca79`, with documentation-only mirror

@@ -259,15 +259,18 @@ export async function createPortableExportFixture(
 /** Recover using only archive entries and the independent passphrase. Expected
  * synthetic logical contents are used solely for comparison after decryption. */
 export async function recoverPortableExportFixture(
-  archive: ReadonlyMap<string, Uint8Array>,
+  archive: {
+    readonly size: number;
+    get(name: string): Uint8Array | undefined | Promise<Uint8Array | undefined>;
+  },
   expected: Awaited<ReturnType<typeof createPortableExportFixture>>,
 ) {
   exportFixtureCheck(
     archive.size <= 300,
     "bounded synthetic recovery inventory",
   );
-  const key = archive.get("key.age"),
-    root = archive.get("manifest.age");
+  const key = await archive.get("key.age"),
+    root = await archive.get("manifest.age");
   exportFixtureCheck(
     key !== undefined && root !== undefined,
     "required archive entries",
@@ -303,7 +306,7 @@ export async function recoverPortableExportFixture(
   while (progress.nextPage !== null) {
     const link = progress.nextPage,
       name = portableEntryName(link.id),
-      bytes = archive.get(name);
+      bytes = await archive.get(name);
     exportFixtureCheck(
       bytes !== undefined && !used.has(name),
       "unique linked page",
@@ -320,7 +323,7 @@ export async function recoverPortableExportFixture(
     const next = advancePortableProgress(manifest, progress, page);
     for (const part of page.parts) {
       const name = portableEntryName(part.id),
-        bytes = archive.get(name);
+        bytes = await archive.get(name);
       exportFixtureCheck(
         bytes !== undefined && !used.has(name),
         "unique linked part",

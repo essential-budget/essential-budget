@@ -17,7 +17,7 @@ import {
   type ArchiveSelectionEnvironment,
 } from "../src/browser-archive-selection.js";
 import { serveArchiveDelivery } from "../src/archive-delivery-source.js";
-import { scanPortableZip } from "../src/portable-zip-read.js";
+import { indexBrowserArchiveSelection } from "../src/browser-archive-catalog.js";
 import { reclaimBrowserArchiveJob } from "../src/browser-archive-job-cleanup.js";
 import { openBrowserArchiveIndex } from "../src/browser-archive-index.js";
 import type { ArchiveJobEnvironment } from "../src/browser-archive-job-ports.js";
@@ -114,7 +114,6 @@ async function run(value: unknown) {
       file !== undefined && file.size < 16 * 1024 * 1024,
       "bounded saved fixture",
     );
-    const archive = new Map<string, Uint8Array>();
     self.postMessage({ state: "progress", stage: "saved-file-staging" });
     const selected = await openBrowserArchiveSelection(
       environment,
@@ -128,53 +127,60 @@ async function run(value: unknown) {
         });
       },
     );
+    self.postMessage({ state: "progress", stage: "saved-file-index" });
+    const catalog = await indexBrowserArchiveSelection(selected);
     try {
-      self.postMessage({ state: "progress", stage: "saved-file-scan" });
-      for await (const part of scanPortableZip({
-        source: selected.source,
-        signal: selected.signal,
-        reserveName: selected.reserve,
-      })) {
-        check(archive.size < 300, "bounded saved inventory");
-        archive.set(part.entry.name, await part.read());
-      }
+      check(catalog.entries <= 300, "bounded saved inventory");
+      const key = await catalog.read("key.age", lifetime.signal),
+        root = await catalog.read("manifest.age", lifetime.signal);
+      check(key !== undefined && root !== undefined, "saved recovery entries");
+      self.postMessage({ state: "progress", stage: "saved-key-recovery" });
+      const keyReader = new Decrypter();
+      keyReader.addPassphrase(exportFixturePassphrase);
+      const reader = new Decrypter();
+      reader.addIdentity((await keyReader.decrypt(key, "text")).trim());
+      self.postMessage({ state: "progress", stage: "saved-manifest-recovery" });
+      const manifest = portableManifestSchema.parse(
+        JSON.parse(await reader.decrypt(root, "text")) as unknown,
+      );
+      const material = recoveryKeyMaterialSchema.parse({
+        format: "essential-budget-recovery-key-v1",
+        ...manifest.key,
+        encryptedIdentity: encodeRecoveryIdentity(key),
+      });
+      self.postMessage({
+        state: "progress",
+        stage: "synthetic-comparison-preparation",
+      });
+      const expected = await createPortableExportFixture(
+        material,
+        request.large ? 254 : 2,
+      );
+      self.postMessage({ state: "progress", stage: "complete-saved-recovery" });
+      const recovered = await recoverPortableExportFixture(
+        {
+          size: catalog.entries,
+          get: (name) =>
+            name === "key.age"
+              ? key
+              : name === "manifest.age"
+                ? root
+                : catalog.read(name, lifetime.signal),
+        },
+        expected,
+      );
+      catalog.assertComplete();
+      return {
+        state: "recovered",
+        ...recovered,
+      };
     } finally {
       let cleanup: string = "pending";
       for (let n = 0; n < 8 && cleanup === "pending"; n++)
-        cleanup = await selected.dispose();
-      check(cleanup === "complete", "selected file staging cleanup");
+        cleanup = await catalog.dispose();
+      check(cleanup === "complete", "selected file catalog cleanup");
       await absent(request.runId);
     }
-    const key = archive.get("key.age"),
-      root = archive.get("manifest.age");
-    check(key !== undefined && root !== undefined, "saved recovery entries");
-    self.postMessage({ state: "progress", stage: "saved-key-recovery" });
-    const keyReader = new Decrypter();
-    keyReader.addPassphrase(exportFixturePassphrase);
-    const reader = new Decrypter();
-    reader.addIdentity((await keyReader.decrypt(key, "text")).trim());
-    self.postMessage({ state: "progress", stage: "saved-manifest-recovery" });
-    const manifest = portableManifestSchema.parse(
-      JSON.parse(await reader.decrypt(root, "text")) as unknown,
-    );
-    const material = recoveryKeyMaterialSchema.parse({
-      format: "essential-budget-recovery-key-v1",
-      ...manifest.key,
-      encryptedIdentity: encodeRecoveryIdentity(key),
-    });
-    self.postMessage({
-      state: "progress",
-      stage: "synthetic-comparison-preparation",
-    });
-    const expected = await createPortableExportFixture(
-      material,
-      request.large ? 254 : 2,
-    );
-    self.postMessage({ state: "progress", stage: "complete-saved-recovery" });
-    return {
-      state: "recovered",
-      ...(await recoverPortableExportFixture(archive, expected)),
-    };
   }
   const fixture = await createPortableExportFixture(
     await prepareExportFixtureKey(),

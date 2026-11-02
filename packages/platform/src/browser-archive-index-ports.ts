@@ -19,7 +19,7 @@ interface ArchiveIndexCursor {
 export interface ArchiveIndexStore {
   add(value: unknown): ArchiveIndexRequest<unknown>;
   put(value: unknown): ArchiveIndexRequest<unknown>;
-  get(key: string): ArchiveIndexRequest<unknown>;
+  get(key: string | string[]): ArchiveIndexRequest<unknown>;
   delete(key: string): ArchiveIndexRequest<unknown>;
   openCursor(): ArchiveIndexRequest<ArchiveIndexCursor | null>;
   index(name: string): {

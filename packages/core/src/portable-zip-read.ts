@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { countSchema, DomainError } from "./primitives.js";
-import { portableCipherMaxBytes } from "./portable-manifest.js";
+import {
+  portableCipherMaxBytes,
+  portableEntryNameSchema,
+} from "./portable-manifest.js";
 import {
   portableZipCentralMaxBytes,
   portableZipDescriptorBytes,
@@ -23,6 +26,30 @@ const rangeSchema = z.strictObject({
   length: countSchema.max(portableZipRangeMaxBytes),
 });
 export type PortableZipRange = z.infer<typeof rangeSchema>;
+
+/** Opaque disk-index locator. Reading it still requires the immutable source's
+ * actual central/local records and CRC; the index is never trusted file content. */
+export const portableZipLocatorSchema = z
+  .strictObject({
+    name: portableEntryNameSchema,
+    centralOffset: countSchema.positive(),
+    centralBytes: countSchema.min(73).max(portableZipCentralMaxBytes),
+  })
+  .refine((value) =>
+    Number.isSafeInteger(value.centralOffset + value.centralBytes),
+  )
+  .refine(
+    (value) =>
+      value.centralBytes === 66 + value.name.length ||
+      value.centralBytes === 74 + value.name.length,
+  );
+export type PortableZipLocator = z.infer<typeof portableZipLocatorSchema>;
+
+export function capturePortableZipLocator(
+  input: unknown,
+): Readonly<PortableZipLocator> {
+  return Object.freeze(portableZipLocatorSchema.parse(input));
+}
 
 export function requirePortableZipRange(
   value: unknown,
@@ -101,6 +128,23 @@ export function completePortableZipCursor(
     cursor.central !== directory.offset + directory.bytes
   )
     throw new DomainError("recovery_invalid");
+}
+
+/** An indexed lookup must refer to the named central record and an entirely
+ * bounded local entry. Full-directory contiguity is established by the scan. */
+export function requirePortableZipLocatedEntry(
+  input: unknown,
+  directory: PortableZipDirectory,
+  entry: PortableZipEntry,
+): void {
+  const locator = capturePortableZipLocator(input);
+  if (entry.name !== locator.name) throw new DomainError("recovery_invalid");
+  advancePortableZipCursor(
+    { entries: 0, local: entry.offset, central: locator.centralOffset },
+    directory,
+    entry,
+    locator.centralBytes,
+  );
 }
 
 /** Split a bounded virtual request into source bytes and a caller-owned tail. */

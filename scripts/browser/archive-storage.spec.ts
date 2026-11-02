@@ -467,3 +467,49 @@ for (const [kind, code] of [
     )
       expect(result).toMatchObject({ injected: true });
   });
+
+for (const [operation, expected] of [
+  [
+    "index-entry-basic",
+    { entriesBound: true, immutable: true, reuseRefused: true },
+  ],
+  ["index-entry-concurrency", { reservationWinners: 1, consumptionWinners: 1 }],
+  [
+    "index-entry-rollback",
+    { addRollback: true, consumeRollback: true, quotaRetry: true },
+  ],
+  ["index-entry-deadline", { commitObserved: true, consumedPreserved: true }],
+  ["index-entry-corrupt", { corruptRefused: true, cleanup: true }],
+  ["index-entry-cleanup", { batches: [256, 1], foreignPreserved: true }],
+] as const)
+  test(
+    operation + " uses committed scoped entry consumption",
+    async ({ page }) => {
+      expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
+    },
+  );
+
+for (const [kind, code, recovered, indexed] of [
+  ["roundtrip", "verified", 3, 0],
+  ["many", "verified", 261, 0],
+  ["missing", "recovery_invalid", 0, 0],
+  ["duplicate", "recovery_invalid", 0, 0],
+  ["trailing", "recovery_invalid", 0, 0],
+  ["crc", "recovery_invalid", 0, 0],
+  ["reuse", "recovery_invalid", 0, 0],
+  ["cancel-scan", "cancelled", 0, 2],
+  ["cancel-read", "cancelled", 0, 0],
+  ["request-cancel", "cancelled", 0, 0],
+  ["concurrency", "verified", 3, 0],
+] as const)
+  test(`catalog-${kind} fully scans and consumes only exact owned indexed entries`, async ({
+    page,
+  }) => {
+    expect(await run(page, "catalog-" + kind)).toEqual({
+      state: "ok",
+      code,
+      recovered,
+      indexed,
+      cleanup: true,
+    });
+  });

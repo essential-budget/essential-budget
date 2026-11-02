@@ -3,11 +3,16 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { writePortableZipEntry } from "../src/portable-zip.js";
 import {
   scanPortableZip,
+  readPortableZipEntry,
   type PortableZipSource,
 } from "../src/portable-zip-read.js";
 import { encodePortableZipEnd } from "@essential-budget/core/portable-zip";
 import { portableCipherMaxBytes } from "@essential-budget/core/portable-manifest";
-import type { PortableZipRange } from "@essential-budget/core/portable-zip-read";
+import { platformError } from "@essential-budget/core/errors";
+import type {
+  PortableZipRange,
+  PortableZipLocator,
+} from "@essential-budget/core/portable-zip-read";
 const opaque = "00000000-0000-4000-8000-000000000001.age";
 const inputs = [
   { name: "key.age", bytes: new Uint8Array(300).fill(17) },
@@ -100,6 +105,110 @@ function deferred() {
 }
 
 describe("bounded portable archive reading", () => {
+  it("preserves classified source and reservation failures through bounded traversal", async () => {
+    for (const code of [
+      "recovery_storage",
+      "recovery_memory",
+      "retry_later",
+    ] as const) {
+      for (const reserveFailure of [false, true]) {
+        const iterator = scanPortableZip({
+          source: reserveFailure
+            ? source(valid.archive)
+            : {
+                byteLength: valid.archive.length,
+                read: async () => {
+                  throw platformError(code);
+                },
+              },
+          reserveName: async () => {
+            throw platformError(code);
+          },
+          signal: new AbortController().signal,
+        });
+        await expect(iterator.next()).rejects.toEqual(platformError(code));
+        await iterator.return();
+      }
+    }
+  });
+  it("recovers indexed entries in reverse order after a complete bounded structural scan", async () => {
+    const locators: Readonly<PortableZipLocator>[] = [];
+    const selected = source(valid.archive),
+      signal = new AbortController().signal;
+    for await (const item of scanPortableZip({
+      source: selected,
+      signal,
+      reserveName: async (name, active, locator) => {
+        expect(active).toBe(signal);
+        expect(locator.name).toBe(name);
+        expect(Object.isFrozen(locator)).toBe(true);
+        locators.push(locator);
+        return true;
+      },
+    }))
+      expect(item.locator).toBe(locators.at(-1));
+    expect(locators).toHaveLength(3);
+    for (const locator of locators.reverse()) {
+      const bytes = await readPortableZipEntry({
+        source: selected,
+        locator,
+        signal,
+      });
+      const expected = inputs.find((value) => value.name === locator.name)!;
+      expect(hash(bytes)).toBe(hash(expected.bytes));
+      bytes.fill(0);
+      expect(
+        hash(await readPortableZipEntry({ source: selected, locator, signal })),
+      ).toBe(hash(expected.bytes));
+    }
+  });
+  it("refuses forged indexed locations, changed records and CRC-corrupt entry contents", async () => {
+    const locator = {
+        name: "key.age",
+        centralOffset: valid.directoryOffset,
+        centralBytes: valid.central[0]!.length,
+      },
+      signal = new AbortController().signal;
+    for (const patch of [
+      { centralOffset: 1 },
+      { centralOffset: valid.archive.length - 1 },
+      { centralOffset: Number.MAX_SAFE_INTEGER },
+      {
+        centralOffset: valid.directoryOffset + valid.central[0]!.length,
+        name: "manifest.age",
+        centralBytes: 78,
+      },
+      { name: "../key.age" },
+    ])
+      await expect(
+        readPortableZipEntry({
+          source: source(valid.archive),
+          locator: { ...locator, ...patch },
+          signal,
+        }),
+      ).rejects.toMatchObject({ code: "recovery_invalid" });
+    const corrupt = valid.archive.slice();
+    corrupt[57] = corrupt[57]! ^ 1;
+    await expect(
+      readPortableZipEntry({ source: source(corrupt), locator, signal }),
+    ).rejects.toMatchObject({ code: "recovery_invalid" });
+  });
+  it("cancels an indexed read awaiting native bytes and ignores a late reply", async () => {
+    const owner = new AbortController(),
+      wait = deferred();
+    const pending = readPortableZipEntry({
+      source: { byteLength: valid.archive.length, read: () => wait.promise },
+      locator: {
+        name: "key.age",
+        centralOffset: valid.directoryOffset,
+        centralBytes: valid.central[0]!.length,
+      },
+      signal: owner.signal,
+    });
+    owner.abort();
+    await expect(pending).rejects.toMatchObject({ code: "cancelled" });
+    wait.resolve(valid.archive.slice(-98));
+  });
   it("scans small records and independently extracts exact maximum-sized bytes", async () => {
     let extracting = false,
       maxStructural = 0,
