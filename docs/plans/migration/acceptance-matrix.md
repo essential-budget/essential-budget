@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [selected-archive staging increment](evidence/05.5-selected-archive-staging.md)
+copies user-selected files into exclusive owned storage and verifies every bounded
+range against intended-byte receipts before recovery validation. All 765 units,
+550 integrations, 25 components, 152 actual storage cases, sixteen delivery cases
+and nine PWA cases pass; 125 pure files retain per-file four-metric 100%. Both engines
+preserve staged bytes after original-file replacement and reject tampering, quota,
+cancellation and stalled reads with independent cleanup. All eighteen local smoke cases and final artifact review pass. D772's earlier raw selected-file timeout remains open.
+Production entry catalogs, authentication, exhaustive row/dependency codecs,
+personal-asset export, atomic restore and shared UI remain required. Continue
+website/PWA implementation without desktop or GCP dependencies.
+
 The [PWA and archive delivery increment](evidence/05.5-pwa-archive-delivery.md)
 adds one-use bounded native browser downloads and explicit service-worker
 registration with offline navigation and user-approved localized updates. All 763

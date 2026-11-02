@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## Selected-file staging verified; continue indexed recovery (2026-11-01)
+
+PWA/download work is committed as `c20ca79`, with documentation-only mirror
+`564f9a2`; all 671 original non-document files and staged drafts are preserved.
+Current selected-file staging copies native FileReader ranges of at most 256 KiB,
+seals owned archive/receipt files and verifies every exact range before returning
+an exclusive immutable source. Actual original-file replacement cannot change it.
+Quota, tamper/growth, cancellation, timeout and independent cleanup controls pass
+in Chromium/WebKit. Saved encrypted files now use production staging before the
+existing bounded independent recovery fixture.
+
+The frozen package graph passes twelve uncached tasks in 15.41 seconds, including
+550 integrations across 56 files and 25 components. All 765 units across 111 files
+pass. All 125 pure files retain per-file four-metric 100%: 2,925 statements,
+2,265 branches, 656 functions and 2,689 lines. Root/static/browser checks pass twelve
+tasks, three cached, in 193.378 seconds: 152 actual storage cases, sixteen delivery
+cases and nine PWA cases, with one Chromium-only audit inapplicable in WebKit.
+All eighteen smoke cases pass, four tasks with three cached, in 75.126 seconds.
+Final artifact/root review passes eight tasks, three cached, in 5.299 seconds:
+1,188 source inputs, 35 artifacts and 1,271 exact locked licenses. Formatting,
+privacy, links, thirteen frozen hashes, zero owned browser profiles and disposable
+database absence pass. Inventory covers 884 files;
+UI stays 0.0.76, tables/columns stay 88/926 and licenses stay 1,271.
+
+D779 preserves the first nullable callback type error and immutable-length fix;
+D780 preserves draft quota-classification and safe-margin findings. D772's earlier
+raw selected-file forty-five-second recovery timeout remains unexplained; no
+successful repetition or replacement path is substituted for its cause.
+Next unused defect: D781. See
+[selected staging evidence](evidence/05.5-selected-archive-staging.md).
+The frozen binding is `.local/archive-selection-tested-implementation.json`
+(thirteen files). Complete the guarded local commit/documentation mirror and
+continue immediately.
+
+Next: production bounded ZIP entry catalog. The full scan currently yields small
+validated entry metadata and bounded CRC extraction but has no persisted random lookup.
+Use the existing scoped IndexedDB name store for opaque locators and consumed state;
+check ownership and mutation in the same committed transaction. Fully drain ZIP
+structure before exposing a completed catalog and reuse the strict single-entry
+reader for lookup. This avoids a whole-archive Map or quadratic scans during linked
+page recovery. Prepared design details are in
+`.local/portable-recovery-catalog-design.md`; inspect before implementation. Then
+finish authenticated key/root/page/part composition, exhaustive row/dependency
+codecs, personal-asset export, authorized atomic restore and shared UI integration.
+Keep implementing through checkpoints and compaction; website/PWA first, desktop
+deferred, no GCP dependency. Do not stop at this commit.
+
 ## PWA and native downloads verified; continue selected-file staging (2026-11-01)
 
 Encrypted budget export is committed as `5294c30`, with documentation-only mirror

@@ -1484,3 +1484,11 @@ Twelve preceding executions pass; twenty-seven do not run after the first failur
 Preserve `.local/archive-delivery-webkit-diagnostic-third.log`. Determine whether
 this is fixture ownership, native selected-file IO, or recovery execution before
 claiming stable saved-file recovery. Do not silently extend deadlines.
+
+D772 staging follow-up: the production selected-file path now uses abortable native
+FileReader ranges, complete owned readback and immutable source leases. Saved-file
+fixtures use it in both engines and preserve explicit staging, copying, verifying,
+scan, key, manifest and complete-recovery progress stages. Current full delivery
+controls pass; the original timeout's precise cause remains unknown. Keep this
+finding open while completing indexed authenticated recovery; do not infer a
+root-cause resolution from replacing the raw File reader.
