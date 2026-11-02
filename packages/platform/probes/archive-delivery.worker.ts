@@ -1,7 +1,5 @@
 import { z } from "zod";
-import { Decrypter } from "age-encryption";
 import { uuidSchema } from "@essential-budget/core/primitives";
-import { portableManifestSchema } from "@essential-budget/core/portable-manifest";
 import {
   encodeRecoveryIdentity,
   recoveryKeyMaterialSchema,
@@ -18,13 +16,17 @@ import {
 } from "../src/browser-archive-selection.js";
 import { serveArchiveDelivery } from "../src/archive-delivery-source.js";
 import { indexBrowserArchiveSelection } from "../src/browser-archive-catalog.js";
+import { recoverPortableArchive } from "../src/portable-recovery.js";
+import {
+  initializeImageValidator,
+  validateImageBytes,
+} from "../src/server/image-validation.js";
 import { reclaimBrowserArchiveJob } from "../src/browser-archive-job-cleanup.js";
 import { openBrowserArchiveIndex } from "../src/browser-archive-index.js";
 import type { ArchiveJobEnvironment } from "../src/browser-archive-job-ports.js";
 import {
   createPortableExportFixture,
   prepareExportFixtureKey,
-  recoverPortableExportFixture,
   exportFixturePassphrase,
   exportFixtureId as id,
   exportFixtureCheck as check,
@@ -131,48 +133,98 @@ async function run(value: unknown) {
     const catalog = await indexBrowserArchiveSelection(selected);
     try {
       check(catalog.entries <= 300, "bounded saved inventory");
-      const key = await catalog.read("key.age", lifetime.signal),
-        root = await catalog.read("manifest.age", lifetime.signal);
-      check(key !== undefined && root !== undefined, "saved recovery entries");
+      const wasm = await fetch("/image-validator.wasm");
+      check(wasm.ok, "bundled image validator available");
+      await initializeImageValidator(new Uint8Array(await wasm.arrayBuffer()));
+      let key: Uint8Array | undefined;
+      let expected:
+        Awaited<ReturnType<typeof createPortableExportFixture>> | undefined;
+      const recoveredData = new Map<string, number[]>();
+      let images = 0;
       self.postMessage({ state: "progress", stage: "saved-key-recovery" });
-      const keyReader = new Decrypter();
-      keyReader.addPassphrase(exportFixturePassphrase);
-      const reader = new Decrypter();
-      reader.addIdentity((await keyReader.decrypt(key, "text")).trim());
-      self.postMessage({ state: "progress", stage: "saved-manifest-recovery" });
-      const manifest = portableManifestSchema.parse(
-        JSON.parse(await reader.decrypt(root, "text")) as unknown,
-      );
-      const material = recoveryKeyMaterialSchema.parse({
-        format: "essential-budget-recovery-key-v1",
-        ...manifest.key,
-        encryptedIdentity: encodeRecoveryIdentity(key),
-      });
-      self.postMessage({
-        state: "progress",
-        stage: "synthetic-comparison-preparation",
-      });
-      const expected = await createPortableExportFixture(
-        material,
-        request.large ? 254 : 2,
-      );
-      self.postMessage({ state: "progress", stage: "complete-saved-recovery" });
-      const recovered = await recoverPortableExportFixture(
-        {
-          size: catalog.entries,
-          get: (name) =>
-            name === "key.age"
-              ? key
-              : name === "manifest.age"
-                ? root
-                : catalog.read(name, lifetime.signal),
+      const result = await recoverPortableArchive({
+        catalog: {
+          ...catalog,
+          async read(name, signal) {
+            const bytes = await catalog.read(name, signal);
+            if (name === "key.age") key = bytes;
+            return bytes;
+          },
         },
-        expected,
+        passphrase: exportFixturePassphrase,
+        signal: lifetime.signal,
+        validateImage: async (bytes, mime) =>
+          (await validateImageBytes(bytes, mime)).metadata,
+        async manifest(manifest) {
+          check(key !== undefined, "saved encrypted key captured");
+          self.postMessage({
+            state: "progress",
+            stage: "synthetic-comparison-preparation",
+          });
+          const material = recoveryKeyMaterialSchema.parse({
+            format: "essential-budget-recovery-key-v1",
+            ...manifest.key,
+            encryptedIdentity: encodeRecoveryIdentity(key),
+          });
+          expected = await createPortableExportFixture(
+            material,
+            request.large ? 254 : 2,
+          );
+          check(
+            manifest.scope === "budget" &&
+              manifest.currencyLocked &&
+              manifest.sourceId === expected.manifest.sourceId &&
+              manifest.generationId === expected.manifest.generationId &&
+              manifest.createdAt === expected.manifest.capturedAt,
+            "saved captured root values",
+          );
+          self.postMessage({
+            state: "progress",
+            stage: "complete-saved-recovery",
+          });
+        },
+        async part({ part, plaintext }) {
+          check(
+            expected !== undefined,
+            "manifest received before provisional parts",
+          );
+          const captured = expected;
+          if (part.kind === "image") {
+            check(
+              part.objectId === id(5) &&
+                plaintext.length === captured.image.length &&
+                plaintext.every((byte, n) => byte === captured.image[n]),
+              "exact saved image",
+            );
+            images++;
+          } else {
+            const prior = recoveredData.get(part.entity) ?? [];
+            check(part.offset === prior.length, "saved fragment sequence");
+            recoveredData.set(part.entity, prior.concat(Array.from(plaintext)));
+          }
+        },
+      });
+      check(
+        expected !== undefined &&
+          result.images === images &&
+          images === expected.manifest.imageCount,
+        "complete saved image inventory",
       );
-      catalog.assertComplete();
+      for (const [entity, bytes] of expected.plain) {
+        const recovered = recoveredData.get(entity);
+        check(
+          recovered !== undefined &&
+            recovered.length === bytes.length &&
+            bytes.every((byte, n) => byte === recovered[n]),
+          "exact saved logical rows",
+        );
+      }
       return {
         state: "recovered",
-        ...recovered,
+        entries: result.entries,
+        pages: result.pages,
+        parts: result.parts,
+        images: result.images,
       };
     } finally {
       let cleanup: string = "pending";

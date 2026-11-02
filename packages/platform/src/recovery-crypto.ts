@@ -12,6 +12,7 @@ import {
   recoveryIdentitySha256,
   recoveryKeyMaterialSchema,
   recoveryWorkFactor,
+  parseRecoveryPrivateIdentity,
   type RecoveryCryptoReply,
 } from "@essential-budget/core/recovery-keys";
 import { platformError } from "@essential-budget/core/errors";
@@ -60,17 +61,18 @@ export async function executeRecoveryCrypto(
       };
     const decrypt = new Decrypter();
     decrypt.addPassphrase(passphrase);
-    const recovered = await decrypt.decrypt(encrypted, "text");
-    // Only the single identity format emitted by this application is accepted.
-    if (
-      !/^AGE-SECRET-KEY-1[AC-HJ-NP-Z02-9]{58}\n$/.test(recovered) ||
-      (await identityToRecipient(recovered.slice(0, -1))) !== material.recipient
-    )
-      return {
-        requestId: request.requestId,
-        state: "failed",
-        code: "recovery_invalid",
-      };
+    const recovered = await decrypt.decrypt(encrypted);
+    try {
+      const identity = parseRecoveryPrivateIdentity(recovered);
+      if ((await identityToRecipient(identity)) !== material.recipient)
+        return {
+          requestId: request.requestId,
+          state: "failed",
+          code: "recovery_invalid",
+        };
+    } finally {
+      recovered.fill(0);
+    }
     return {
       requestId: request.requestId,
       state: "verified",

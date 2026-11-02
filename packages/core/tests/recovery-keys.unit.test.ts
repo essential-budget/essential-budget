@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   decodeRecoveryIdentity,
+  parseRecoveryPrivateIdentity,
+  recoveryPassphraseSchema,
   encodeRecoveryIdentity,
   isRecoveryIdentityFile,
   recoveryIdentitySha256,
@@ -36,6 +38,29 @@ const enrollment = {
 };
 
 describe("portable encrypted recovery identity boundary", () => {
+  it("accepts exactly one private identity line and preserves existing passphrases", () => {
+    const identity = "AGE-SECRET-KEY-1" + "A".repeat(58);
+    expect(
+      parseRecoveryPrivateIdentity(new TextEncoder().encode(identity + "\n")),
+    ).toBe(identity);
+    for (const text of [
+      identity,
+      identity + "\r\n",
+      identity + "\n\n",
+      " " + identity + "\n",
+      identity.toLowerCase() + "\n",
+      identity + "extra\n",
+      "\uFEFF" + identity + "\n",
+    ])
+      expect(() =>
+        parseRecoveryPrivateIdentity(new TextEncoder().encode(text)),
+      ).toThrow("recovery_invalid");
+    expect(() => parseRecoveryPrivateIdentity(new Uint8Array([255]))).toThrow();
+    expect(recoveryPassphraseSchema.parse(" x ")).toBe(" x ");
+    expect(recoveryPassphraseSchema.parse("x".repeat(4096))).toHaveLength(4096);
+    for (const input of ["", "x".repeat(4097), null])
+      expect(recoveryPassphraseSchema.safeParse(input).success).toBe(false);
+  });
   it("accepts only one canonical cost-18 scrypt stanza before a bounded binary payload", () => {
     expect(isRecoveryIdentityFile(bytes)).toBe(true);
     const longest = new Uint8Array(4096);

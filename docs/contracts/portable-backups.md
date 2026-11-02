@@ -1,13 +1,29 @@
 # Portable recovery sets
 
-Status: versioned manifest, catalog, progress and archive-entry contracts are
-implemented. Private hosted snapshot capture and bounded reads are implemented and locally verified. Actual pinned-image verification, atomic internal publication, bounded staging cleanup and abandoned-object deletion are verified.
-Current-owner download holds, bounded expiry and guarded retirement are verified
-locally and against isolated managed RPC/Storage.
-Automatic bounded scheduler housekeeping is verified against actual cron and Storage.
-Untrusted row codecs, complete archive IO and complete restore
-remain pending. Passing metadata checks alone never establish a verified backup.
-See [format evidence](../plans/migration/evidence/05.2-portable-format.md).
+Status: versioned format, private hosted capture, pinned-image verification, internal
+publication and scoped management/downloads are implemented. Browser archive assembly,
+immutable selected-file staging, indexed consume-once extraction and bounded production
+authentication are implemented and locally verified. Exhaustive untrusted logical row
+and dependency codecs, personal-asset export, durable atomic restore and shared UI
+remain required. Passing metadata, CRC or authentication alone does not establish a
+complete verified restore. See
+[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## Authenticated browser recovery
+
+A complete structural scan precedes authenticated recovery. Canonical bounded key
+headers constrain passphrase derivation; private identity recovery stays inside a
+disposable Worker. Root key/count bindings, page and part authentication, exact byte
+lengths/digests, contiguous fragment progress and complete entry consumption are
+required. Actual image decoding must match declared metadata. Global image-object
+uniqueness uses a separate persistent technical namespace from archive part IDs.
+
+Callbacks receive bounded provisional plaintext and must persist or copy it before
+acknowledging. Erasable buffers are cleared afterward and on late crypto settlement.
+Logical row/dependency validation and authorized atomic commit remain separate required
+stages before any restored data becomes live. Explicit wrong-passphrase retry creates
+a fresh technical catalog from the original selected file. Cleanup and parent Worker
+termination are required; synchronous derivation cannot be preempted by AbortSignal.
 
 ## Bounded stored container primitives
 
@@ -19,8 +35,8 @@ and extraction stay with the library. Safe integer arithmetic covers offsets and
 counts without a total archive quota. The caller must stage unique opaque names
 and directory records on disk, discard partial destinations after failure, then
 validate complete ranges and encrypted manifest content before accepting recovery.
-Bounded reading is implemented as described below; complete archive composition
-remains pending. See
+Bounded reading and complete browser archive composition are implemented; their
+separate recovery and logical-validation obligations remain explicit. See
 [ZIP evidence](../plans/migration/evidence/05.5-bounded-zip.md).
 
 ## Bounded archive range reader
@@ -33,7 +49,8 @@ encrypted manifest/content validation finish. Early return discards staging.
 Each extraction rechecks local metadata, rebases one bounded entry for the approved
 library and verifies its CRC. One extraction is admitted at a time. Exact reply
 lengths, copied buffers, cancellation and late-response invalidation preserve the
-range boundary. The browser source/staging adapters remain next. See
+range boundary. Immutable browser selected-file staging and persistent indexed extraction now
+implement this boundary. See
 [reader evidence](../plans/migration/evidence/05.5-bounded-zip-reader.md).
 
 ## Durable internal job execution
@@ -64,9 +81,9 @@ rejects mismatched budgets, ordering, duplicates and cursors at the adapter boun
 Sign-out invalidates pending responses, and uncertain creation preserves the original
 request identity. No Storage paths, service credentials or passphrases enter these RPCs.
 
-Automatic browser hold renewal is implemented. Complete archive IO, row validation
-and atomic restore remain required. Storage headroom preflight remains an explicit obligation before complete
-backup UI acceptance. See
+Automatic browser hold renewal, archive IO and selected-file storage headroom
+preflight are implemented. Logical row/dependency validation, durable atomic restore
+and complete backup UI acceptance remain required. See
 [management evidence](../plans/migration/evidence/05.4-backup-management.md).
 
 ## Captured image copies
@@ -77,9 +94,8 @@ noncacheable endpoint checks authorization before and after private image IO. Th
 endpoint and scoped client verify exact size, container signature and SHA-256 before
 returning owned bytes. These copies preserve previously decoded images; they do not
 confirm new untrusted images. Local public-key encryption includes each image in the
-portable archive without exposing a passphrase to the endpoint. Actual copy,
-re-encryption and independent decryption pass; complete archive assembly remains
-pending. See [image evidence](../plans/migration/evidence/05.5-captured-images.md).
+portable archive without exposing a passphrase to the endpoint. Actual copy, re-encryption, archive assembly and independent decryption pass.
+Recovery additionally uses actual pixel decoding before accepting provisional images. See [image evidence](../plans/migration/evidence/05.5-captured-images.md).
 
 ## Authenticated ciphertext download access
 
@@ -94,7 +110,8 @@ and writes stay closed even under a broader permissive policy.
 Actual byte size, binary MIME, age envelope and SHA-256 are checked before owned bytes
 are returned. The POST response must be noncacheable. Redirects and browser credentials
 are disabled; cancellation, session invalidation, late replies and bounded deadlines
-release resources. Automatic renewal and archive assembly remain separate requirements.
+release resources. Automatic renewal and archive assembly implement their own scoped ownership and
+verification requirements.
 See [download access evidence](../plans/migration/evidence/05.5-download-access.md).
 
 ## Automatic hosted housekeeping

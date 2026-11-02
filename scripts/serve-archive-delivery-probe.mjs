@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { loadImageValidatorResource } from "../packages/platform/probes/image-validator-resource.mjs";
 const result = spawnSync(
   "bun",
   [
@@ -27,11 +28,12 @@ const files = new Map(
     ];
   }),
 );
+files.set("/image-validator.wasm", loadImageValidatorResource());
 const server = createServer((request, response) => {
   response.setHeader("Cache-Control", "no-store");
   response.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'",
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'",
   );
   if (request.method !== "GET") {
     response.writeHead(405);
@@ -54,7 +56,10 @@ const server = createServer((request, response) => {
   }
   const file = files.get(request.url ?? "");
   response.writeHead(file ? 200 : 404, {
-    "Content-Type": "text/javascript; charset=utf-8",
+    "Content-Type":
+      request.url === "/image-validator.wasm"
+        ? "application/wasm"
+        : "text/javascript; charset=utf-8",
   });
   response.end(file);
 });

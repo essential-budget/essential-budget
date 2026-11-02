@@ -470,6 +470,16 @@ for (const [kind, code] of [
 
 for (const [operation, expected] of [
   [
+    "index-image-reservations",
+    {
+      separateNamespace: true,
+      concurrentWinners: 1,
+      rollback: true,
+      cleanup: true,
+      foreignPreserved: true,
+    },
+  ],
+  [
     "index-entry-basic",
     { entriesBound: true, immutable: true, reuseRefused: true },
   ],

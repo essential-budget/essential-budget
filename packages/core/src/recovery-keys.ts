@@ -101,10 +101,21 @@ export const recoveryEnrollmentInputSchema = z
 export type RecoveryEnrollmentInput = z.infer<
   typeof recoveryEnrollmentInputSchema
 >;
+export const recoveryPassphraseSchema = z.string().min(1).max(4096);
+/** Accept precisely the single private identity emitted by enrollment. */
+export function parseRecoveryPrivateIdentity(bytes: Uint8Array): string {
+  const value = new TextDecoder("utf-8", {
+    fatal: true,
+    ignoreBOM: true,
+  }).decode(bytes);
+  if (!/^AGE-SECRET-KEY-1[AC-HJ-NP-Z02-9]{58}\n$/.test(value))
+    throw new DomainError("recovery_invalid");
+  return value.slice(0, -1);
+}
 export const recoveryVerificationInputSchema = z.strictObject({
   material: recoveryKeyMaterialSchema,
   // Existing recovery sets remain recoverable independently of enrollment rules.
-  passphrase: z.string().min(1).max(4096),
+  passphrase: recoveryPassphraseSchema,
 });
 export type RecoveryVerificationInput = z.infer<
   typeof recoveryVerificationInputSchema

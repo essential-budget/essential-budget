@@ -115,6 +115,10 @@
     "./browser-archive-catalog": {
       "types": "./dist/browser-archive-catalog.d.ts",
       "import": "./dist/browser-archive-catalog.js"
+    },
+    "./portable-recovery": {
+      "types": "./dist/portable-recovery.d.ts",
+      "default": "./dist/portable-recovery.js"
     }
   },
   "scripts": {

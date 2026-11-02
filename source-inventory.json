@@ -3550,5 +3550,29 @@
   "packages/platform/probes/archive-catalog-fixture.ts": {
     "kind": "fixture",
     "reason": "Actual scoped catalog scan, indexed CRC extraction, corruption, reuse, cancellation and cleanup controls"
+  },
+  "packages/core/src/portable-recovery.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded plaintext parsing, authenticated root binding and decoded image metadata matching"
+  },
+  "packages/platform/src/portable-recovery.ts": {
+    "kind": "effect",
+    "reason": "Dedicated Worker age authentication and bounded provisional recovery with persistent consume-once catalog"
+  },
+  "packages/core/tests/portable-recovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict UTF-8 JSON, exact authenticated root bindings and decoded image metadata refusal"
+  },
+  "packages/platform/tests/portable-recovery-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Bounded synthetic encrypted recovery mutations and independently observed consume-once staging"
+  },
+  "packages/platform/tests/portable-recovery.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real age and image decoder recovery with corrupt authenticated content, cancellation, deadlines and cleanup"
+  },
+  "packages/platform/probes/image-validator-resource.mjs": {
+    "kind": "fixture",
+    "reason": "Platform-owned installed image decoder WASM loading for isolated native browser recovery probes"
   }
 }

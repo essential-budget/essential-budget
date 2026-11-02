@@ -18,6 +18,7 @@ export async function indexBrowserArchiveSelection(
     owner = selected.signal,
     reserveEntry = selected.reserveEntry,
     takeEntry = selected.takeEntry,
+    reserveImage = selected.reserveImage,
     release = selected.dispose;
   let closed = false,
     busy = false,
@@ -28,6 +29,38 @@ export async function indexBrowserArchiveSelection(
   function dispose() {
     closed = true;
     return release();
+  }
+  async function admitted<T>(
+    signal: AbortSignal,
+    work: (signal: AbortSignal) => Promise<T>,
+  ): Promise<T> {
+    active();
+    if (busy) throw platformError("retry_later");
+    if (signal.aborted) throw platformError("cancelled");
+    busy = true;
+    const operation = new AbortController(),
+      cancel = () => operation.abort();
+    const signals = [owner, signal];
+    for (const bound of signals) {
+      bound.addEventListener("abort", cancel, { once: true });
+      if (bound.aborted) cancel();
+    }
+    try {
+      const result = await work(operation.signal);
+      active();
+      if (operation.signal.aborted) throw platformError("cancelled");
+      return result;
+    } catch (error) {
+      const failure = signal.aborted
+        ? platformError("cancelled")
+        : archiveIndexFailure(error);
+      await dispose();
+      throw failure;
+    } finally {
+      for (const bound of signals) bound.removeEventListener("abort", cancel);
+      operation.abort();
+      busy = false;
+    }
   }
   try {
     active();
@@ -56,41 +89,18 @@ export async function indexBrowserArchiveSelection(
       byteLength: source.byteLength,
       signal: owner,
       dispose,
-      async read(name: string, signal: AbortSignal) {
-        active();
-        if (busy) throw platformError("retry_later");
-        if (signal.aborted) throw platformError("cancelled");
-        busy = true;
-        const operation = new AbortController(),
-          cancel = () => operation.abort();
-        const signals = [owner, signal];
-        for (const bound of signals) {
-          bound.addEventListener("abort", cancel, { once: true });
-          if (bound.aborted) cancel();
-        }
-        try {
-          const locator = await takeEntry(name, operation.signal);
-          const bytes = await readPortableZipEntry({
-            source,
-            locator,
-            signal: operation.signal,
-          });
+      read(name: string, signal: AbortSignal) {
+        return admitted(signal, async (signal) => {
+          const locator = await takeEntry(name, signal);
+          const bytes = await readPortableZipEntry({ source, locator, signal });
           active();
-          if (operation.signal.aborted) throw platformError("cancelled");
+          if (signal.aborted) throw platformError("cancelled");
           consumed = countSchema.parse(consumed + 1);
           return bytes;
-        } catch (error) {
-          const failure = signal.aborted
-            ? platformError("cancelled")
-            : archiveIndexFailure(error);
-          await dispose();
-          throw failure;
-        } finally {
-          for (const bound of signals)
-            bound.removeEventListener("abort", cancel);
-          operation.abort();
-          busy = false;
-        }
+        });
+      },
+      reserveImage(objectId: string, signal: AbortSignal) {
+        return admitted(signal, (signal) => reserveImage(objectId, signal));
       },
       assertComplete() {
         active();

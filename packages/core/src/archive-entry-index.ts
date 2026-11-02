@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { countSchema, DomainError } from "./primitives.js";
+import { countSchema, DomainError, uuidSchema } from "./primitives.js";
 import { archiveNameReservationSchema } from "./archive-staging.js";
 import {
   capturePortableZipLocator,
@@ -63,4 +63,15 @@ export function requireArchiveCatalogConsumed(
   countSchema.min(2).parse(entries);
   countSchema.parse(consumed);
   if (entries !== consumed) throw new DomainError("recovery_invalid");
+}
+
+/** Image object IDs have their own technical namespace, independent of ZIP part IDs. */
+export function captureArchiveImageReservation(
+  jobId: string,
+  objectId: string,
+) {
+  return Object.freeze({
+    jobId: uuidSchema.parse(jobId),
+    name: `image:${uuidSchema.parse(objectId)}`,
+  });
 }

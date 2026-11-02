@@ -75,6 +75,7 @@ const requestSchema = z.strictObject({
     "selection-cancel-copy",
     "selection-cancel-verify",
     "selection-read-timeout",
+    "index-image-reservations",
     "index-entry-basic",
     "index-entry-concurrency",
     "index-entry-rollback",

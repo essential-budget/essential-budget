@@ -11,6 +11,7 @@ import { uuidSchema } from "@essential-budget/core/primitives";
 import { platformError } from "@essential-budget/core/errors";
 import {
   captureArchiveEntryReservation,
+  captureArchiveImageReservation,
   requireAvailableArchiveEntry,
 } from "@essential-budget/core/archive-entry-index";
 import type { PortableZipLocator } from "@essential-budget/core/portable-zip-read";
@@ -276,6 +277,22 @@ export async function openBrowserArchiveIndex(
         result.watch(tx.objectStore("jobs").get(job.id), (actual) => {
           requireArchiveJob(actual, job, "reserve");
           unique(tx.objectStore("names").add(entry), result);
+        }),
+      );
+    },
+    async reserveImage(
+      input: unknown,
+      objectId: string,
+      signal: AbortSignal,
+    ): Promise<boolean> {
+      const job = captureInput(() => captureArchiveJob(input)),
+        reservation = captureInput(() =>
+          captureArchiveImageReservation(job.id, objectId),
+        );
+      return transaction("readwrite", signal, (tx, result) =>
+        result.watch(tx.objectStore("jobs").get(job.id), (actual) => {
+          requireArchiveJob(actual, job, "reserve");
+          unique(tx.objectStore("names").add(reservation), result);
         }),
       );
     },

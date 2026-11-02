@@ -184,6 +184,7 @@ export async function openBrowserArchiveSelection(
       reserve: job.reserve,
       reserveEntry: job.reserveEntry,
       takeEntry: job.takeEntry,
+      reserveImage: job.reserveImage,
       signal: job.signal,
       dispose: job.dispose,
     });

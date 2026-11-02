@@ -189,6 +189,9 @@ export async function openBrowserArchiveJob(
     async reserveEntry(locator: unknown, signal: AbortSignal) {
       return indexed(() => current.reserveEntry(job, locator, signal));
     },
+    async reserveImage(objectId: string, signal: AbortSignal) {
+      return indexed(() => current.reserveImage(job, objectId, signal));
+    },
     async takeEntry(name: string, signal: AbortSignal) {
       return indexed(() => current.takeEntry(job, name, signal));
     },

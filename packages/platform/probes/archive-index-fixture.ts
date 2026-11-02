@@ -173,6 +173,90 @@ export async function executeArchiveIndexProbe(
   const peers: { dispose(): void }[] = [];
   try {
     check(await index.register(current, signal()), "initial registration");
+    if (operation === "index-image-reservations") {
+      const objectId = id(800);
+      check(
+        await index.reserve(current, objectId + ".age", signal()),
+        "same UUID archive entry allowed",
+      );
+      check(
+        await index.reserveImage(current, objectId, signal()),
+        "separate image namespace",
+      );
+      check(
+        !(await index.reserveImage(current, objectId, signal())),
+        "global image duplicate refused",
+      );
+      check(await index.register(foreign, signal()), "foreign image job");
+      check(
+        await index.reserveImage(foreign, objectId, signal()),
+        "same image ID in foreign job",
+      );
+      check(
+        (await rejected(() =>
+          index.reserveImage(
+            { ...current, owner: foreign.owner },
+            id(801),
+            signal(),
+          ),
+        )) === "cancelled",
+        "foreign owner cannot reserve image",
+      );
+      check(
+        (await rejected(() =>
+          index.reserveImage(current, "image:" + objectId, signal()),
+        )) === "invalid_input",
+        "technical prefix cannot enter UUID boundary",
+      );
+      const peer = await openBrowserArchiveIndex(indexedDB, signal());
+      peers.push(peer);
+      const winners = await Promise.all([
+        index.reserveImage(current, id(801), signal()),
+        peer.reserveImage(current, id(801), signal()),
+      ]);
+      check(
+        winners.filter(Boolean).length === 1,
+        "one image winner across connections",
+      );
+      control.abortAdd = true;
+      check(
+        (await rejected(() =>
+          index.reserveImage(current, id(802), signal()),
+        )) === "recovery_failed",
+        "image request success before rollback",
+      );
+      check(control.successObserved, "native image request observed");
+      check(
+        await index.reserveImage(current, id(802), signal()),
+        "image rollback permits retry",
+      );
+      control.quotaAdd = true;
+      check(
+        (await rejected(() =>
+          index.reserveImage(current, id(803), signal()),
+        )) === "recovery_storage",
+        "image quota preserved",
+      );
+      check(
+        await index.reserveImage(current, id(803), signal()),
+        "image quota permits retry",
+      );
+      const cleanup = await index.purgeNames(current, signal());
+      check(cleanup.done && cleanup.removed === 5, "mixed namespace cleanup");
+      check(await index.finishCleanup(current, signal()), "image job removed");
+      check(
+        !(await index.reserveImage(foreign, objectId, signal())),
+        "foreign image reservation retained",
+      );
+      return {
+        state: "ok",
+        separateNamespace: true,
+        concurrentWinners: 1,
+        rollback: true,
+        cleanup: true,
+        foreignPreserved: true,
+      };
+    }
     if (operation.startsWith("index-entry-")) {
       const locator = { name: "key.age", centralOffset: 500, centralBytes: 73 },
         manifest = {

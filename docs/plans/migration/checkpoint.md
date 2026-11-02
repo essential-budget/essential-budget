@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Authenticated recovery implemented; continue logical row validation (2026-11-01)
+
+Indexed catalog work is committed as `e82525b`, with documentation-only mirror
+`ca10a3a`; all 671 original non-document files and staged drafts are preserved.
+Current production recovery authenticates canonical encrypted key/root/page/part
+units, verifies every declared byte/digest and progress count, decodes actual images,
+reserves global image objects in a separate native namespace and requires exact
+catalog consumption. Provisional plaintext is erased after each acknowledged unit;
+late crypto settlement is cleared. Explicit retry rebuilds technical staging from
+the original selected file. Parent Worker termination remains the synchronous CPU
+backstop; saved-file fixture deadlines are unchanged.
+
+All eighteen focused recovery integrations and sixteen actual saved-download cases
+pass. The final package graph passes twelve uncached tasks in 37.478 seconds:
+572 integrations across 57 files, 25 components, builds, lint/styles and types.
+All 775 units across 113 files and 127 pure files retain per-file four-metric 100%:
+2,970 statements, 2,297 branches, 670 functions and 2,731 lines. Root/static/browser checks pass twelve tasks, three cached, in 243.029 seconds:
+188 native storage cases, sixteen delivery cases and nine PWA cases, with one
+Chromium-only audit inapplicable in WebKit. All eighteen smoke cases pass in
+74.552 seconds (four tasks, three cached). Final source/artifact checks pass in
+5.399 seconds (eight tasks, three cached), covering 1,200 inputs and 35 artifacts.
+Formatting, privacy, links, twenty-four frozen hashes and owned resource absence
+are verified before the guarded commit. Inventory covers
+894 files; UI stays 0.0.76, tables/columns stay 88/926 and licenses stay 1,271.
+
+D782–D789 preserve the initial interruption race, fixture lint/types/resource ownership,
+redundant test registration, strict BOM handling and stale inventory status findings.
+D772's earlier raw-file timeout remains unexplained. Next unused defect: D790.
+See [authenticated recovery evidence](evidence/05.5-authenticated-archive-recovery.md).
+Frozen binding: `.local/authenticated-recovery-tested-implementation.json`
+(twenty-four files). Complete the guarded local commit/documentation mirror, then continue immediately; do not stop at this checkpoint.
+
+Next: bounded logical row framing and exhaustive retained row/dependency validation.
+Read prepared design notes in `.local/portable-row-recovery-design.md`. Actual snapshot
+serializers preserve numeric/JSON values as text and timestamps at six fractional
+digits. Rows can span processing units and UTF-8 characters; never introduce a row
+size quota or whole-archive/whole-entity allocation. First validate actual newline
+counts, safe offsets, incremental UTF-8 and complete entity streams before provisional
+row staging. Then implement exact field/type/dependency validation, durable authorized
+staging, verified-backup-protected atomic restore, personal-asset export and shared
+localized UI. Keep current cryptographic controls meaningful when adding logical
+validation, including the cross-page duplicate-image fixture. Continue through
+checkpoints and compaction; website/PWA first, desktop deferred, no GCP dependency.
+
 ## Indexed archive recovery verified; continue authenticated composition (2026-11-01)
 
 Selected-file staging is committed as `2626b98`, with documentation-only mirror

@@ -179,6 +179,10 @@
     "./archive-entry-index": {
       "types": "./dist/archive-entry-index.d.ts",
       "import": "./dist/archive-entry-index.js"
+    },
+    "./portable-recovery": {
+      "types": "./dist/portable-recovery.d.ts",
+      "default": "./dist/portable-recovery.js"
     }
   },
   "scripts": {

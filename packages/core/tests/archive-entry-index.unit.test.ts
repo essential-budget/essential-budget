@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   captureArchiveEntryReservation,
+  captureArchiveImageReservation,
   requireAvailableArchiveEntry,
   captureArchiveCatalogScan,
   requireArchiveCatalogConsumed,
@@ -14,6 +15,14 @@ const locator = () => ({
   centralBytes: 73,
 });
 describe("opaque recovery entry index", () => {
+  it("keeps image object identities separate from archive entry names", () => {
+    const image = captureArchiveImageReservation(id(1), id(2));
+    expect(image).toEqual({ jobId: id(1), name: "image:" + id(2) });
+    expect(Object.isFrozen(image)).toBe(true);
+    expect(() => captureArchiveImageReservation("foreign", id(2))).toThrow();
+    for (const value of ["../foreign", "image:" + id(2), id(2) + ".age"])
+      expect(() => captureArchiveImageReservation(id(1), value)).toThrow();
+  });
   it("requires both recovery roots in a complete scan and exact later consumption", () => {
     const completed = captureArchiveCatalogScan({
       entries: 3,

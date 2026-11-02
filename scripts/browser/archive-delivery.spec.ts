@@ -61,7 +61,9 @@ const test = base.extend({
       if (
         request.method !== "GET" ||
         !path ||
-        !/^\/(?:empty|archive-delivery\.(?:main|worker|sw)\.js)?$/.test(path)
+        !/^\/(?:empty|image-validator\.wasm|archive-delivery\.(?:main|worker|sw)\.js)?$/.test(
+          path,
+        )
       ) {
         response.writeHead(404);
         response.end();
