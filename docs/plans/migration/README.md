@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [browser archive assembly](evidence/05.5-browser-archive-assembly.md) adds
+bounded abandoned-job discovery and an owned archive/directory-spool writer.
+All 749 units, 500 integrations, 21 components and 104 actual Chromium/WebKit cases
+pass; 121 pure files retain per-file four-metric 100%. Both browsers fully recover
+2,600 entries across bounded directory-copy windows and eleven cleanup steps.
+All eighteen browser/database smoke cases and final artifact review pass. Encrypted
+export composition,
+content validation, download ownership and atomic restore remain required. Continue
+implementation without desktop or GCP dependencies.
+
 The [owned browser jobs](evidence/05.5-browser-archive-jobs.md) compose exclusive
 Web Locks, scoped OPFS files, canonical markers and bounded indexed cleanup.
 All 749 units, 500 integrations, 21 components and 72 actual Chromium/WebKit cases
