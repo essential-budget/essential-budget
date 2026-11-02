@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 845 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 851 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Archive receipts and export accounting in 05.5
+
+The writer stores one fixed-size intended-content receipt per entry and verifies
+complete ZIP contents against exact names, sizes and SHA-256 digests. The fixed
+owned-file inventory adds a receipt spool with exclusive read lifetime and bounded
+cleanup. Reverse export accounting enforces generation, ordering, totals and
+per-entity fragment completion. All 756 units, 506 integrations, 21 components and
+112 actual browser cases pass; 123 pure files retain per-file four-metric 100%.
+Both engines reject same-size valid-ZIP replacements and completely verify all
+2,600 scale entries. All eighteen local smoke cases and final artifact review pass. No UI, SQL or
+dependency change is introduced. See
+[receipt evidence](../plans/migration/evidence/05.5-archive-receipts.md).
 
 ## Browser archive discovery and assembly in 05.5
 
