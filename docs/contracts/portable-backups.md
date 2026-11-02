@@ -20,8 +20,12 @@ uniqueness uses a separate persistent technical namespace from archive part IDs.
 
 Callbacks receive bounded provisional plaintext and must persist or copy it before
 acknowledging. Erasable buffers are cleared afterward and on late crypto settlement.
-Logical row/dependency validation and authorized atomic commit remain separate required
-stages before any restored data becomes live. Explicit wrong-passphrase retry creates
+Authenticated data additionally requires exact newline counts, safe contiguous
+offsets and strict UTF-8 across part boundaries. Each entity retains bounded counters
+and at most three pending UTF-8 bytes; rows may exceed one processing unit. Completion
+requires exact row totals and complete newline/code-point endings. JSON syntax,
+exhaustive field/dependency validation and authorized atomic commit remain separate
+required stages before any restored data becomes live. Explicit wrong-passphrase retry creates
 a fresh technical catalog from the original selected file. Cleanup and parent Worker
 termination are required; synchronous derivation cannot be preempted by AbortSignal.
 

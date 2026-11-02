@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Logical row framing implemented; continue exhaustive restore validation (2026-11-01)
+
+Authenticated recovery is committed as `4bd2256`, with documentation-only mirror
+`a4d3f81`; all 671 original non-document files and staged drafts are preserved.
+Current framing validates strict incremental UTF-8, actual newline counts, exact
+offsets and complete per-entity streams after decryption. It retains only bounded
+counters and at most three pending UTF-8 bytes per entity, without a row-size quota.
+Existing cryptographic/image controls remain meaningful; the duplicate-image fixture
+now includes two actual framed file-object rows before reaching the duplicate.
+
+All twenty focused recovery integrations pass in 29.57 seconds, two uncached tasks
+in 31.435 seconds. Corrected package checks pass six uncached tasks in 7.146 seconds;
+static/coverage checks pass seven tasks, two cached, in 9.835 seconds. All 782 units
+across 114 files pass; 128 pure files retain per-file four-metric 100%: 3,015 statements,
+2,324 branches, 676 functions and 2,770 lines. Final package checks pass twelve tasks, six cached, in 35.842 seconds:
+574 integrations across 57 files and 25 components. Root/browser checks pass eleven
+tasks, three cached, in 48.765 seconds: sixteen delivery cases and nine PWA cases,
+with one Chromium-only audit inapplicable in WebKit. All eighteen smoke cases pass
+in 74.284 seconds (four tasks, three cached). Final source/artifact checks pass in
+5.468 seconds (eight tasks, three cached), covering 1,203 inputs and 35 artifacts.
+Formatting, privacy, links, six frozen hashes and owned resource absence are verified
+before the guarded commit. Inventory covers 896 files; UI stays 0.0.76,
+tables/columns stay 88/926 and licenses stay 1,271. D790 preserves the initial iterator
+fixture type failure. D772's earlier raw-file timeout stays open. Next unused defect:
+D791. See [row-framing evidence](evidence/05.5-portable-row-framing.md).
+Frozen binding: `.local/portable-rows-tested-implementation.json` (six files).
+Complete the guarded local commit/documentation mirror, then
+continue immediately without a checkpoint pause.
+
+Next: exhaustive logical field/dependency validation and durable authorized staging.
+The prepared `.local/portable-row-recovery-design.md` records actual serializer
+shapes, fragmented-row requirements and the remaining constraints. Framing now exists;
+do not recreate it. Actual portable numeric/JSON values are text encoded, and row
+timestamps preserve six fractional digits. Keep large rows out of whole-row browser
+allocations, bind every retained field to the inventory and current schema, and keep
+financial mutations behind complete validation and a fresh verified backup. Then
+finish atomic restore, personal-asset export and shared localized UI. Continue through
+checkpoints and compaction; website/PWA first, desktop deferred, no GCP dependency.
+
 ## Authenticated recovery implemented; continue logical row validation (2026-11-01)
 
 Indexed catalog work is committed as `e82525b`, with documentation-only mirror

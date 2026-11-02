@@ -225,7 +225,7 @@ describe("authenticated bounded portable recovery", () => {
   it("refuses duplicate image objects across independently authenticated pages", async () => {
     const archive = await changeRecoveryFixture(
       large,
-      (manifest, pages, archive) => {
+      async (manifest, pages, archive) => {
         const image = pages[1]!.parts.find((part) => part.kind === "image")!;
         if (image.kind !== "image" || manifest.scope !== "budget")
           throw new Error("Expected synthetic budget image");
@@ -241,7 +241,25 @@ describe("authenticated bounded portable recovery", () => {
         const rows = pages[1]!.parts.find(
           (part) => part.kind === "data" && part.entity === "file-object",
         )!;
-        if (rows.kind === "data") rows.rows++;
+        if (rows.kind !== "data") throw new Error("Expected file-object rows");
+        const text = new TextDecoder().decode(
+          large.source.plain.get("file-object")!,
+        );
+        const plaintext = new TextEncoder().encode(
+          text + text.replace(id(5), id(556)),
+        );
+        const encrypted = await encryptPortableBytes({
+          recipient: manifest.key.recipient,
+          plaintext,
+        });
+        rows.rows++;
+        Object.assign(rows, {
+          plaintextBytes: encrypted.plaintextBytes,
+          plaintextSha256: encrypted.plaintextSha256,
+          ciphertextBytes: encrypted.ciphertextBytes,
+          ciphertextSha256: encrypted.ciphertextSha256,
+        });
+        archive.set(portableEntryName(rows.id), encrypted.ciphertext);
       },
     );
     const h = await refused(archive);
@@ -292,6 +310,87 @@ describe("authenticated bounded portable recovery", () => {
     );
     expect(h.input.validateImage).not.toHaveBeenCalled();
     expect(h.input.catalog.dispose).toHaveBeenCalledOnce();
+  });
+  it("rejects authenticated data with invalid UTF-8, false row counts or unfinished final rows", async () => {
+    for (const kind of [
+      "utf8",
+      "newline",
+      "truncated",
+      "unfinished",
+    ] as const) {
+      const archive = await changeRecoveryFixture(
+        small,
+        async (manifest, pages, archive) => {
+          const data = pages[0]!.parts.filter(
+            (part) => part.kind === "data" && part.entity === "budget",
+          );
+          const part = data[data.length - 1]!;
+          if (part.kind !== "data") throw new Error("Expected budget fragment");
+          let plaintext: Uint8Array = small.source.plain
+            .get("budget")!
+            .slice(part.offset, part.offset + part.plaintextBytes);
+          if (kind === "utf8") plaintext[0] = 255;
+          if (kind === "newline") plaintext[0] = 10;
+          if (kind === "truncated")
+            plaintext = new Uint8Array([...plaintext, 0xe2, 0x82]);
+          if (kind === "unfinished")
+            plaintext = new Uint8Array([...plaintext, 65]);
+          const encrypted = await encryptPortableBytes({
+            recipient: manifest.key.recipient,
+            plaintext,
+          });
+          Object.assign(part, {
+            plaintextBytes: encrypted.plaintextBytes,
+            plaintextSha256: encrypted.plaintextSha256,
+            ciphertextBytes: encrypted.ciphertextBytes,
+            ciphertextSha256: encrypted.ciphertextSha256,
+          });
+          archive.set(portableEntryName(part.id), encrypted.ciphertext);
+        },
+      );
+      await refused(archive);
+    }
+  }, 30000);
+  it("recovers a valid Unicode code point split between independently encrypted parts", async () => {
+    let expected: Uint8Array | undefined;
+    const archive = await changeRecoveryFixture(
+      small,
+      async (manifest, pages, archive) => {
+        const data = pages[0]!.parts.filter(
+          (part) => part.kind === "data" && part.entity === "budget",
+        );
+        const boundary = data[0]!.plaintextBytes;
+        expected = small.source.plain.get("budget")!.slice();
+        expected.set([0xe2, 0x82, 0xac], boundary - 1);
+        // This synthetic replacement remains inside the JSON string value.
+        expect(() =>
+          JSON.parse(
+            new TextDecoder("utf-8", { fatal: true }).decode(expected),
+          ),
+        ).not.toThrow();
+        for (const part of data) {
+          if (part.kind !== "data") throw new Error("Expected budget fragment");
+          const encrypted = await encryptPortableBytes({
+            recipient: manifest.key.recipient,
+            plaintext: expected.slice(
+              part.offset,
+              part.offset + part.plaintextBytes,
+            ),
+          });
+          Object.assign(part, {
+            plaintextSha256: encrypted.plaintextSha256,
+            ciphertextBytes: encrypted.ciphertextBytes,
+            ciphertextSha256: encrypted.ciphertextSha256,
+          });
+          archive.set(portableEntryName(part.id), encrypted.ciphertext);
+        }
+      },
+    );
+    const h = recoveryHarness(archive);
+    await expect(recoverPortableArchive(h.input)).resolves.toMatchObject({
+      entries: 8,
+    });
+    expect(h.data.get("budget")).toEqual([...expected!]);
   });
   it("cleans up cancellation while a callback is pending and erases its provisional bytes", async () => {
     const h = recoveryHarness(small.archive);

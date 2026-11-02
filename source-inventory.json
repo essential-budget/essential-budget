@@ -3574,5 +3574,13 @@
   "packages/platform/probes/image-validator-resource.mjs": {
     "kind": "fixture",
     "reason": "Platform-owned installed image decoder WASM loading for isolated native browser recovery probes"
+  },
+  "packages/core/src/portable-rows.ts": {
+    "kind": "pure",
+    "reason": "Bounded incremental UTF-8, actual newline accounting, safe entity offsets and final row framing without row-size quotas"
+  },
+  "packages/core/tests/portable-rows.unit.test.ts": {
+    "kind": "test",
+    "reason": "Independent Unicode partitioning, corrupt UTF-8, exact framing/counts, safe bounds and rows larger than processing units"
   }
 }

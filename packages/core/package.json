@@ -183,6 +183,10 @@
     "./portable-recovery": {
       "types": "./dist/portable-recovery.d.ts",
       "default": "./dist/portable-recovery.js"
+    },
+    "./portable-rows": {
+      "types": "./dist/portable-rows.d.ts",
+      "default": "./dist/portable-rows.js"
     }
   },
   "scripts": {

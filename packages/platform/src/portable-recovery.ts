@@ -24,6 +24,11 @@ import {
   requirePortableRecoveryRoot,
   requirePortableRecoveryImage,
 } from "@essential-budget/core/portable-recovery";
+import {
+  advancePortableRows,
+  requirePortableRowsComplete,
+  type PortableRows,
+} from "@essential-budget/core/portable-rows";
 import { imageContainerFormat } from "@essential-budget/core/images";
 import {
   platformError,
@@ -192,6 +197,7 @@ export async function recoverPortableArchive(input: {
     }
     await effect(() => input.manifest(structuredClone(manifest), owner.signal));
     let progress = startPortableProgress(manifest);
+    let rows: PortableRows = {};
     while (progress.nextPage !== null) {
       const link = progress.nextPage;
       const pageBytes = await decrypt(portableEntryName(link.id), link);
@@ -233,6 +239,8 @@ export async function recoverPortableArchive(input: {
               decoding.fill(0);
             }
           }
+          if (part.kind === "data")
+            rows = advancePortableRows(rows, part, plaintext);
           await effect(() =>
             input.part(
               { part: structuredClone(part), plaintext },
@@ -247,6 +255,7 @@ export async function recoverPortableArchive(input: {
     }
     if (!isPortableProgressComplete(manifest, progress))
       throw platformError("recovery_invalid");
+    requirePortableRowsComplete(manifest, rows);
     active();
     catalog.assertComplete();
     return {
