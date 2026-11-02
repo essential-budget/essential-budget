@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 894 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 896 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Bounded logical row framing in 05.5
+
+Shared pure row framing validates native incremental UTF-8, actual newline counts,
+contiguous offsets, safe counters and complete entity streams. State retains at most
+three pending UTF-8 bytes per entity and no row contents. Recovery applies this after
+part authentication and before provisional callbacks. Rows larger than one processing
+unit remain supported. Exact JSON/field/dependency codecs and atomic restore remain
+required; framing alone does not establish logical validity.
+
+All twenty focused recovery integrations and 782 units across 114 files pass.
+All 128 pure files retain per-file four-metric 100%: 3,015 statements, 2,324 branches,
+676 functions and 2,770 lines. The final graph passes 574 integrations, 25 components, sixteen actual delivery
+cases, nine PWA cases and eighteen mutation smoke cases. One Chromium-only audit
+is inapplicable in WebKit. Final source/artifact checks pass. UI stays 0.0.76, tables/columns stay 88/926 and licenses
+stay 1,271. See [row-framing evidence](../plans/migration/evidence/05.5-portable-row-framing.md).
 
 ## Authenticated bounded archive recovery in 05.5
 

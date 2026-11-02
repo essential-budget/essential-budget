@@ -1,5 +1,17 @@
 # Resolved defects
 
+## D790 — Row-framing iterator control does not match the native iterator return type
+
+The first row-framing package graph fails strict type checking after 4.894 seconds,
+with two of six tasks successful. Its adversarial typed-array fixture uses a generator
+whose return type is void, while the native iterator returns undefined. Return an
+actual alternate typed-array iterator instead; keep the hostile-iterator assertion
+and strict compiler settings. Production framing must continue reading native indexed
+bytes without invoking caller-provided iteration or subarray methods.
+
+Resolution: The adversarial fixture returns a native alternate iterator, while production framing reads indexed native bytes. Strict package types, all 782 units, per-file four-metric coverage and all twenty recovery integration controls pass. See
+[row-framing evidence](../plans/migration/evidence/05.5-portable-row-framing.md).
+
 ## D782 — Draft authenticated recovery can replace typed failures after owner invalidation
 
 Review of the new recovery composition finds that its generic cancellation check

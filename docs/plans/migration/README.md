@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [logical row-framing increment](evidence/05.5-portable-row-framing.md)
+validates actual newline counts, safe contiguous offsets and incremental UTF-8 across
+authenticated data parts, requiring complete entity streams before recovery finishes.
+All twenty focused recovery integrations and 782 units pass; 128 pure files retain
+per-file four-metric 100%. Rows larger than one processing unit retain bounded state.
+The final graph passes 574 integrations, 25 components, sixteen actual delivery
+cases, nine PWA cases and eighteen mutation smoke cases. One Chromium-only audit
+is inapplicable in WebKit. Final source/artifact checks pass.
+Exhaustive JSON/field/dependency validation, personal-asset export, durable atomic
+restore and shared UI remain required. Continue website/PWA work without desktop or GCP.
+
 The [authenticated recovery increment](evidence/05.5-authenticated-archive-recovery.md)
 composes bounded production key/root/page/part authentication over the native catalog,
 with actual image decoding and persistent global object uniqueness. All eighteen
