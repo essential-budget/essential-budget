@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Exact row validation implemented; continue authorized isolated staging (2026-11-01)
+
+The prior bounded framing increment is committed as `0071e7e`, with documentation
+mirror `42491aa`; all 671 original non-document files and staged drafts are preserved.
+Current private SQL validates exact retained fields, scopes, native wire types,
+JSON syntax, duplicate names, domain constraints and array shape, preserving source
+precision. All 47 profiles bind to the actual inventory/catalog. Large native rows
+remain supported without whole-row browser allocation. No public RPC or live restore
+write is introduced; table/dependency and financial validation remain mandatory.
+
+All 39 database checks pass across four suites in 34.47 seconds, one uncached graph
+task in 34.784 seconds. Both raw catalogs are regenerated and reproduced; all roles
+including the local application remain denied helper execution. Seven uncached
+static/coverage tasks pass in 15.516 seconds: 782 units across 114 files and 128 pure
+files at per-file four-metric 100% (3,015 statements, 2,324 branches, 676 functions,
+2,770 lines). The unchanged second package graph passes twelve tasks, ten cached,
+in 33.033 seconds, covering 574 integrations and 25 components. All eighteen mutation
+smoke cases pass in 73.856 seconds (four tasks, three cached). Final source/artifact
+checks pass eight tasks, three cached, in 5.465 seconds: 1,206 inputs, 35 artifacts
+and 1,271 exact licenses. Formatting, privacy/links, eight frozen hashes and owned
+resource absence are verified before the guarded commit. See [validation evidence](evidence/05.5-portable-row-validation.md).
+Frozen binding: `.local/portable-row-validation-tested-implementation.json` (eight files).
+Inventory covers 898 files; tables/columns stay 88/926, UI stays 0.0.76 and licenses
+stay 1,271. D791–D794 are resolved with original failures retained. D795 preserves
+setup-hook timeouts from the first package graph; D796 records three historical
+profiles removed after ownership/process checks. D772 also remains open. Next
+unused defect: D797. Finish verification and the guarded local commit/docs mirror,
+then continue immediately.
+
+Next: durable authorized isolated staging; `.local/portable-staging-design.md` records
+the concrete next implementation. Accept bounded fragments with exact
+replay and source offsets; assemble one native row inside PostgreSQL, validate it
+with the fixed codec and reject duplicate source keys. Bind the authenticated actor
+and instance, keep all staged content invisible to financial reads, and provide
+bounded cancellation/expiry cleanup. Bind all dependencies and remap ownership/IDs
+before verified-backup-protected atomic publication. Complete personal-asset export
+and shared localized UI. Keep implementing across checkpoints and compaction;
+website/PWA first, desktop deferred, no GCP dependency.
+
 ## Logical row framing implemented; continue exhaustive restore validation (2026-11-01)
 
 Authenticated recovery is committed as `4bd2256`, with documentation-only mirror

@@ -3,9 +3,10 @@
 Status: versioned format, private hosted capture, pinned-image verification, internal
 publication and scoped management/downloads are implemented. Browser archive assembly,
 immutable selected-file staging, indexed consume-once extraction and bounded production
-authentication are implemented and locally verified. Exhaustive untrusted logical row
-and dependency codecs, personal-asset export, durable atomic restore and shared UI
-remain required. Passing metadata, CRC or authentication alone does not establish a
+authentication are implemented and locally verified. Private exact row-field/type
+validation now preserves native precision and enforces column domains. Authorized
+staging, dependency/table constraints, personal-asset export, durable atomic restore
+and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
@@ -28,6 +29,23 @@ exhaustive field/dependency validation and authorized atomic commit remain separ
 required stages before any restored data becomes live. Explicit wrong-passphrase retry creates
 a fresh technical catalog from the original selected file. Cleanup and parent Worker
 termination are required; synchronous derivation cannot be preempted by AbortSignal.
+
+## Native logical row validation
+
+The private fixed-schema validator binds every retained field and key to the actual
+catalog. It rejects unknown/missing/duplicate fields before JSONB normalization,
+including escaped duplicate names. Safe integers and decimals remain text, JSONB
+text is parsed natively without JavaScript rounding, and UTC timestamps preserve
+six fractional digits. Native composite conversion enforces column domains and
+array shape, returning the original wire fields unchanged. All application roles
+lack execution; this helper does not authorize staging or publish restored data.
+
+The database handles a captured record larger than 4 MiB without a new row quota.
+Future fragment staging must retain the bounded browser-memory contract. Native
+composite conversion does not enforce table CHECKs, foreign keys, permissions or
+financial invariants; those must pass before atomic publication. The reserved
+attribution entity remains rejected until its inert storage codec is implemented.
+See [validation evidence](../plans/migration/evidence/05.5-portable-row-validation.md).
 
 ## Bounded stored container primitives
 

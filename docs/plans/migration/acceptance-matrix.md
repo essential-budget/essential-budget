@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [lossless row-validation increment](evidence/05.5-portable-row-validation.md)
+binds all 47 retained entity profiles to the actual schema and validates exact field
+sets, canonical wire types and native domains inside PostgreSQL. All 39 database
+checks and 782 units pass; 128 pure files retain per-file four-metric 100%.
+Both type catalogs and the complete privilege matrix pass. All 574 integrations
+and 25 components pass on the unchanged second package graph; D795 retains two
+setup-hook timeouts from the first graph. All eighteen mutation smoke cases and
+final artifact checks pass. Authorized staging, dependency/table
+constraints, atomic restore, personal-asset export and shared UI remain required.
+Continue website/PWA implementation without desktop or GCP dependencies.
+
 The [logical row-framing increment](evidence/05.5-portable-row-framing.md)
 validates actual newline counts, safe contiguous offsets and incremental UTF-8 across
 authenticated data parts, requiring complete entity streams before recovery finishes.
