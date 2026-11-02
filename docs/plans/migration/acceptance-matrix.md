@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [encrypted budget export increment](evidence/05.5-encrypted-budget-export.md)
+composes held metadata, exact data ciphertext, encrypted captured images, linked
+portable pages, recovery key and encrypted root into a fully verified owned archive.
+All 756 units, 518 integrations, 21 components and 124 actual Chromium/WebKit cases
+pass; 123 pure files retain per-file four-metric 100%. Both engines independently
+recover all 261 entries in the two-page boundary fixture, reject cross-page identity
+collisions, and preserve verified local readback after hosted hold release. All eighteen local smoke cases and final artifact review pass. Actual user
+download delivery, personal-asset
+export and atomic restore remain required. Continue without desktop or GCP dependencies.
+
 The [archive receipt and accounting increment](evidence/05.5-archive-receipts.md)
 adds fixed-size intended-content digests and exact reverse export totals. All 756
 units, 506 integrations, 21 components and 112 actual Chromium/WebKit cases pass;

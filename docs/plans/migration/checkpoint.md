@@ -1,5 +1,53 @@
 # Migration session checkpoint
 
+## Encrypted budget archives verified; continue actual download delivery (2026-11-01)
+
+Receipt/accounting work is committed as `3d533fc`, with documentation-only mirror
+`c0bb586`; all 671 original non-document files and staged drafts are preserved.
+The current encrypted export increment passes 756 units across 109 files,
+518 integrations across 52 files, 21 components and 124 actual Chromium/WebKit
+cases. All 123 pure files retain per-file four-metric 100%: 2,848 statements,
+2,199 branches, 643 functions and 2,617 lines. Package checks pass twelve tasks,
+three cached, in 11.946 seconds. The complete browser/static/coverage/network graph
+passes nine tasks, two cached, in 222.139 seconds. All eighteen local smoke cases
+pass, four tasks with three cached, in 75.02 seconds. Final artifact/root review
+passes eight tasks, three cached, in 5.309 seconds: 1,158 source inputs,
+36 artifacts and 1,271 exact locked licenses. Inventory covers 856 handwritten
+files; UI stays 0.0.75 and tables/columns remain 88/926.
+
+`writePortableBudgetExport` binds held metadata, verifies the actual encrypted key,
+copies exact captured data ciphertext, encrypts captured images and builds reverse
+linked pages plus encrypted root. `openBrowserPortableExport` owns staging and
+fully verifies every expected archive entry before returning an exclusive source.
+The completed local source remains readable after hosted hold release, but further
+reads are cancelled by its independent user-session lifetime. Pending metadata
+cancels promptly when that lifetime ends. Actual Chromium/WebKit recovery decrypts
+every page, data fragment and image in the complete 261-entry boundary archive.
+Global cross-page collisions, cancellation and independent cleanup pass.
+
+D764–D766 retain the original fixture type failure, lifetime review finding and
+unused-variable lint failure, plus their corrections. Next unused defect: D767.
+See [encrypted export evidence](evidence/05.5-encrypted-budget-export.md).
+The frozen binding is `.local/portable-budget-export-tested-implementation.json`
+(nine files). Formatting, privacy, links, frozen hashes, zero owned browser profiles
+and disposable database absence pass. Commit through the guarded helper and mirror
+only documentation, then continue immediately.
+
+Next: actual browser download ownership and independent saved-archive recovery.
+The existing phase 00 fixture retains a File/object URL until explicit cleanup; it
+does not establish safe deletion during an in-flight download. A local experiment
+is prepared in `.local/stream-download-experiment.mjs` to test same-origin service
+worker streaming, exact saved bytes, initiating-client identity and actual browser
+cancellation. It has not run and supplies no passing evidence yet. Inspect results
+before choosing a production delivery path. Design notes are in
+`.local/portable-export-design.md`. Preserve bounded memory, explicit cancellation,
+same-origin/session binding, exact byte counts and browser-visible failures. Do
+not infer completion from an anchor click or add a whole-archive memory fallback.
+Then finish selected-file staging, exhaustive untrusted row/dependency codecs,
+personal-asset scope and authorized atomic restore. Keep implementing through
+checkpoints and compaction; website/PWA first, desktop deferred, no GCP dependency.
+Do not stop at this commit.
+
 ## Archive receipts verified; continue complete encrypted export (2026-11-01)
 
 Discovery/assembly is committed as `54b7bef`, with documentation-only mirror

@@ -390,3 +390,34 @@ for (const [operation, expected] of [
       expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
     },
   );
+
+for (const [operation, expected] of [
+  [
+    "export-owner",
+    {
+      entries: 8,
+      pages: 1,
+      parts: 5,
+      images: 1,
+      heldReleased: true,
+      cleanup: true,
+    },
+  ],
+  ["export-owner-cancel", { cancelled: true, cleanup: true }],
+  [
+    "export-roundtrip",
+    { entries: 8, pages: 1, parts: 5, images: 1, cleanup: true },
+  ],
+  [
+    "export-many",
+    { entries: 261, pages: 2, parts: 257, images: 1, cleanup: true },
+  ],
+  ["export-collision", { collisionRefused: true, cleanup: true }],
+  ["export-cancel", { cancelled: true, cleanup: true }],
+] as const)
+  test(
+    operation + " binds complete encrypted export to actual owned storage",
+    async ({ page }) => {
+      expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
+    },
+  );

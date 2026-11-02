@@ -3402,5 +3402,25 @@
   "packages/platform/tests/portable-archive-verify.integration.test.ts": {
     "kind": "test",
     "reason": "Actual ZIP digest readback with strict receipt shape/count, cancellation, early return and classified storage failure controls"
+  },
+  "packages/platform/src/portable-budget-export.ts": {
+    "kind": "effect",
+    "reason": "Held-generation metadata and exact-byte reads, bounded image/page encryption and portable archive entry emission with cancellation"
+  },
+  "packages/platform/probes/portable-export-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Bounded synthetic captured inventories and independent passphrase recovery of every generated page, data fragment and image"
+  },
+  "packages/platform/tests/portable-budget-export.integration.test.ts": {
+    "kind": "test",
+    "reason": "Complete passphrase recovery, multi-page encrypted export, held context and byte binding, corruption, cancellation and sink failure controls"
+  },
+  "packages/platform/probes/portable-export-browser-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual OPFS encrypted budget export, independent passphrase recovery, global cross-page collision and cancellation cleanup controls"
+  },
+  "packages/platform/src/browser-portable-export.ts": {
+    "kind": "effect",
+    "reason": "Dedicated Worker export ownership, complete bounded cryptographic archive verification and session-scoped storage retained independently of hosted lease release"
   }
 }

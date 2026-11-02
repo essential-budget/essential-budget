@@ -1,3 +1,4 @@
+import { executePortableExportProbe } from "./portable-export-browser-fixture.js";
 import { executeArchiveWriterProbe } from "./archive-writer-fixture.js";
 import { executeArchiveJobProbe } from "./archive-job-fixture.js";
 import { executeArchiveIndexProbe } from "./archive-index-fixture.js";
@@ -63,6 +64,12 @@ const requestSchema = z.strictObject({
     "hold",
     "reclaim",
     "sweep-late-remove",
+    "export-owner",
+    "export-owner-cancel",
+    "export-roundtrip",
+    "export-many",
+    "export-collision",
+    "export-cancel",
     "writer-many",
     "writer-roundtrip",
     "writer-duplicate",
@@ -143,6 +150,10 @@ let phase = "request";
 async function execute(value: unknown) {
   const request = requestSchema.parse(value),
     storage = self.navigator.storage;
+  if (request.operation.startsWith("export-")) {
+    phase = request.operation;
+    return executePortableExportProbe(request.operation, request.runId);
+  }
   if (request.operation.startsWith("writer-")) {
     phase = request.operation;
     return executeArchiveWriterProbe(request.operation, request.runId);
@@ -434,6 +445,7 @@ self.addEventListener(
             (error.message.startsWith("Index fixture: ") ||
               error.message.startsWith("Job fixture: ") ||
               error.message.startsWith("Writer fixture: ") ||
+              error.message.startsWith("Export fixture: ") ||
               [
                 "Mutable File snapshot accepted",
                 "Fresh File mismatch",

@@ -83,6 +83,14 @@
     "./portable-archive-verify": {
       "types": "./dist/portable-archive-verify.d.ts",
       "default": "./dist/portable-archive-verify.js"
+    },
+    "./portable-budget-export": {
+      "types": "./dist/portable-budget-export.d.ts",
+      "default": "./dist/portable-budget-export.js"
+    },
+    "./browser-portable-export": {
+      "types": "./dist/browser-portable-export.d.ts",
+      "default": "./dist/browser-portable-export.js"
     }
   },
   "scripts": {

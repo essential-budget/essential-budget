@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 851 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 856 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Complete encrypted budget archive composition in 05.5
+
+Held-generation export writes exact captured ciphertext, separately encrypted
+images, bounded linked pages, encrypted root and recoverable key. The dedicated
+Worker owner verifies every archive entry before returning its exclusive source;
+its user-session lifetime remains independent of the completed hosted hold.
+All 756 units, 518 integrations, 21 components and 124 actual browser cases pass;
+123 pure files retain per-file four-metric 100%. Both engines independently decrypt
+the complete 261-entry fixture and reject cross-page identity collisions. All eighteen local smoke cases and final artifact review pass. No UI, SQL or
+dependency change is introduced.
+See [encrypted export evidence](../plans/migration/evidence/05.5-encrypted-budget-export.md).
 
 ## Archive receipts and export accounting in 05.5
 
