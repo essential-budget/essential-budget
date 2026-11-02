@@ -3422,5 +3422,89 @@
   "packages/platform/src/browser-portable-export.ts": {
     "kind": "effect",
     "reason": "Dedicated Worker export ownership, complete bounded cryptographic archive verification and session-scoped storage retained independently of hosted lease release"
+  },
+  "packages/core/src/archive-delivery.ts": {
+    "kind": "pure",
+    "reason": "Strict one-use delivery capability routes, safe bounded ranges and correlated contiguous MessagePort protocol validation"
+  },
+  "packages/core/tests/archive-delivery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Delivery range safety, completion, message correlation, private byte ownership and same-origin canonical route controls"
+  },
+  "packages/platform/src/archive-delivery-source.ts": {
+    "kind": "effect",
+    "reason": "Single-admission MessagePort producer with bounded verified-source reads, ownership transfer, cancellation and read deadlines"
+  },
+  "packages/platform/src/archive-delivery-stream.ts": {
+    "kind": "effect",
+    "reason": "Backpressured MessagePort consumer with strict chunk correlation, bounded pending reads, stream cancellation and terminal cleanup"
+  },
+  "packages/platform/tests/archive-delivery.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real MessageChannel bounded transfer, backpressure, cancellation, late reads, strict correlation, native peer failures and deadline controls"
+  },
+  "packages/platform/src/archive-delivery-ports.ts": {
+    "kind": "wiring",
+    "reason": "Minimal native MessagePort type surface shared by Worker producer, service-worker consumer and real-channel tests"
+  },
+  "packages/platform/src/archive-delivery-service.ts": {
+    "kind": "effect",
+    "reason": "Same-origin live-client registration, bounded one-use download offers and noncacheable streamed Response ownership with cancellation and expiration"
+  },
+  "packages/platform/tests/archive-delivery-service.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real-channel one-use service registration, exact Response bytes, same-origin clients, bounded pending work, expiration, cancellation and disposal controls"
+  },
+  "packages/platform/src/archive-delivery-worker.ts": {
+    "kind": "effect",
+    "reason": "Native service-worker event lifetime and reserved-route response orchestration; portable message policy is measured in core"
+  },
+  "packages/platform/probes/archive-delivery.main.ts": {
+    "kind": "fixture",
+    "reason": "Actual loopback browser encrypted download, fresh-worker recovery and native storage cleanup evidence; absent from application composition"
+  },
+  "packages/platform/probes/archive-delivery.worker.ts": {
+    "kind": "fixture",
+    "reason": "Actual loopback browser encrypted download, fresh-worker recovery and native storage cleanup evidence; absent from application composition"
+  },
+  "packages/platform/probes/archive-delivery.sw.ts": {
+    "kind": "fixture",
+    "reason": "Actual loopback browser encrypted download, fresh-worker recovery and native storage cleanup evidence; absent from application composition"
+  },
+  "scripts/serve-archive-delivery-probe.mjs": {
+    "kind": "fixture",
+    "reason": "Local-only synthetic archive delivery fixture build and HTTP serving"
+  },
+  "scripts/browser/archive-delivery.spec.ts": {
+    "kind": "test",
+    "reason": "Real Chromium/WebKit saved encrypted archive, fresh-passphrase recovery, cancellation and cleanup evidence"
+  },
+  "playwright.archive-delivery.config.ts": {
+    "kind": "wiring",
+    "reason": "Configuration for actual service-worker download browser checks"
+  },
+  "apps/web/src/sw.ts": {
+    "kind": "effect",
+    "reason": "Native service-worker download, static precache, approved navigation and explicit update event composition"
+  },
+  "apps/web/src/pwa-session.ts": {
+    "kind": "effect",
+    "reason": "Page-wide native registration, bounded retry, observer cleanup and explicitly accepted reload lifecycle"
+  },
+  "apps/web/src/PwaStatus.tsx": {
+    "kind": "component",
+    "reason": "Localized PWA registration failure and update action presentation"
+  },
+  "apps/web/tests/pwa-session.component.test.tsx": {
+    "kind": "test",
+    "reason": "Native PWA registration, first activation, explicit updates, timeout/retry and stale completion lifecycle boundaries"
+  },
+  "scripts/browser/pwa-runtime.spec.ts": {
+    "kind": "test",
+    "reason": "Actual built PWA registration, offline shell, reserved route/cache isolation and user-controlled native updates"
+  },
+  "playwright.pwa.config.ts": {
+    "kind": "wiring",
+    "reason": "Configuration for actual built PWA browser checks"
   }
 }

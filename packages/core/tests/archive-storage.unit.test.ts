@@ -9,6 +9,7 @@ import {
   evaluateArchiveStorage,
   archiveAppendEnd,
   requireArchiveWriteProgress,
+  requireArchiveReadProgress,
 } from "../src/archive-storage.js";
 
 describe("browser archive storage policy", () => {
@@ -167,4 +168,20 @@ describe("browser archive storage policy", () => {
       { seed: 10508, numRuns: 100 },
     );
   });
+});
+
+it("requires positive bounded native read progress without accepting fractional or excessive counts", () => {
+  expect(requireArchiveReadProgress({ requested: 262144, read: 1 })).toBe(1);
+  expect(requireArchiveReadProgress({ requested: 7, read: 7 })).toBe(7);
+  for (const value of [
+    { requested: 0, read: 0 },
+    { requested: 262145, read: 1 },
+    { requested: 4, read: 0 },
+    { requested: 4, read: -1 },
+    { requested: 4, read: 1.5 },
+    { requested: 4, read: 5 },
+    { requested: 4, read: Infinity },
+    { requested: 4, read: "4" },
+  ])
+    expect(() => requireArchiveReadProgress(value)).toThrow();
 });

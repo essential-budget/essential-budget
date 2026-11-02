@@ -88,3 +88,14 @@ export function archiveStorageFailure(
     ? "recovery_storage"
     : "recovery_failed";
 }
+
+const readProgressSchema = z.strictObject({
+  requested: countSchema.positive().max(archiveStorageChunkBytes),
+  read: countSchema.positive(),
+});
+/** Native reads may be partial; zero progress or an oversized count cannot be accepted. */
+export function requireArchiveReadProgress(input: unknown): number {
+  const value = readProgressSchema.parse(input);
+  if (value.read > value.requested) throw new DomainError("recovery_failed");
+  return value.read;
+}

@@ -2,6 +2,12 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  pwa_update_ready: "A new version is ready. Save your changes, then reload.",
+  pwa_setup_failed:
+    "Offline setup could not finish. You can keep using the website and try again.",
+  pwa_later: "Later",
+  pwa_retry: "Try again",
+  pwa_reload: "Reload",
   recoveryTitle: "Backup Passphrase",
   recoveryBudget: "Budget: {{name}}",
   recoveryCompleteSetHelp:
@@ -142,6 +148,13 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  pwa_update_ready:
+    "Hay una nueva versión disponible. Guarda tus cambios y vuelve a cargar.",
+  pwa_setup_failed:
+    "No se pudo completar la configuración sin conexión. Puedes seguir usando el sitio web e intentarlo de nuevo.",
+  pwa_later: "Más tarde",
+  pwa_retry: "Intentar de nuevo",
+  pwa_reload: "Volver a cargar",
   recoveryTitle: "Frase de respaldo",
   recoveryBudget: "Presupuesto: {{name}}",
   recoveryCompleteSetHelp:

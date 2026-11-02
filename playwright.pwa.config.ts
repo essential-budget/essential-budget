@@ -1,0 +1,15 @@
+import { defineConfig } from "@playwright/test";
+export default defineConfig({
+  testDir: "./scripts/browser",
+  testMatch: "pwa-runtime.spec.ts",
+  workers: 1,
+  fullyParallel: false,
+  retries: 0,
+  timeout: 45000,
+  outputDir: ".local/pwa-browser-results",
+  use: { headless: true, serviceWorkers: "allow" },
+  projects: [
+    { name: "chromium", use: { browserName: "chromium" } },
+    { name: "webkit", use: { browserName: "webkit" } },
+  ],
+});

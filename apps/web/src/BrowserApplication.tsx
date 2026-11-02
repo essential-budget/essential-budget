@@ -1,3 +1,4 @@
+import type { PwaSession } from "./pwa-session.js";
 import { useEffect, useState } from "react";
 import {
   createPreferenceStore,
@@ -20,12 +21,14 @@ export function BrowserApplication({
   storage,
   guestSession,
   incomingLink,
+  pwa,
 }: {
   controller: BrowserSession;
   connections: BrowserConnections;
   storage: BrowserStorage;
   guestSession: LocaleSession;
   incomingLink: string | null;
+  pwa?: PwaSession | undefined;
 }) {
   const snapshot = useBrowserSnapshot(controller);
   const ready = snapshot.status === "ready" ? snapshot : null;
@@ -76,6 +79,7 @@ export function BrowserApplication({
       <App
         key={key}
         runtime="web"
+        pwa={pwa}
         session={scoped?.key === key ? scoped.session : guestSession}
       />
     </BrowserSessionProvider>

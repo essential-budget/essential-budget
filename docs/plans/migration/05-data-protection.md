@@ -250,6 +250,18 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [PWA and archive delivery increment](evidence/05.5-pwa-archive-delivery.md)
+adds one-use bounded native browser downloads and explicit service-worker
+registration with offline navigation and user-approved localized updates. All 763
+units, 539 integrations, 25 components, 124 storage cases, sixteen delivery cases
+and nine PWA cases pass; 124 pure files retain per-file four-metric 100%. One
+Chromium-only installability audit is inapplicable in WebKit. UI advances to 0.0.76.
+All eighteen local smoke cases and final artifact review pass. D772 retains a distinct
+raw selected-file recovery timeout. Selected-file staging, exhaustive row/dependency
+validation, personal-asset export, atomic restore and shared financial UI integration
+remain required; no whole recovery acceptance row advances. Continue website/PWA
+implementation without desktop or GCP dependencies.
+
 The [encrypted budget export increment](evidence/05.5-encrypted-budget-export.md)
 composes held metadata, exact data ciphertext, encrypted captured images, linked
 portable pages, recovery key and encrypted root into a fully verified owned archive.

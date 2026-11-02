@@ -80,6 +80,7 @@ function controlledEnvironment(
         let wrote = false;
         return {
           getSize: () => native.getSize(),
+          read: (bytes, options) => native.read(bytes, options),
           flush: () => native.flush(),
           async write(bytes, options) {
             if (!injected && kind.startsWith("quota-") && name === targetName) {

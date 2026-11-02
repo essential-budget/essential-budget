@@ -109,6 +109,8 @@ export function createBrowserArchiveResources(lifetime: AbortSignal) {
             handles.set(name, owned);
             return {
               getSize: () => raw.getSize(),
+              read: (bytes, options) =>
+                effect(() => Promise.resolve(raw.read(bytes, options))),
               write: (bytes, options) =>
                 effect(() => Promise.resolve(raw.write(bytes, options)), true),
               flush: () => effect(() => Promise.resolve(raw.flush()), true),

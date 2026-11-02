@@ -1,3 +1,4 @@
+import { createPwaSession } from "./pwa-session.js";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { setupIonicReact } from "@ionic/react";
@@ -91,6 +92,15 @@ const browser =
         },
       })
     : null;
+const pwa =
+  runtime === "web" && import.meta.env.PROD
+    ? createPwaSession({
+        workers:
+          "serviceWorker" in navigator ? navigator.serviceWorker : undefined,
+        base: new URL(import.meta.env.BASE_URL, location.origin),
+        reload: () => location.reload(),
+      })
+    : undefined;
 const connections = createBrowserConnections(storage);
 let incomingLink: string | null = null;
 if (browser) {
@@ -118,6 +128,7 @@ createRoot(container).render(
         storage={storage}
         guestSession={session}
         incomingLink={incomingLink}
+        pwa={pwa}
       />
     ) : (
       <App runtime={runtime} session={session} />
@@ -126,6 +137,7 @@ createRoot(container).render(
 );
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
+    pwa?.dispose();
     browser?.dispose();
     session.dispose();
   });

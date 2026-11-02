@@ -11,12 +11,17 @@ import {
   openBrowserArchiveAccess,
   type ArchiveFileAccessHandle,
 } from "../src/browser-archive-access.js";
-import { openBrowserArchiveSource } from "../src/browser-archive-source.js";
+import {
+  openBrowserArchiveSource,
+  type ArchiveReadAccessHandle,
+} from "../src/browser-archive-source.js";
 import { writePortableZipEntry } from "../src/portable-zip.js";
 import { scanPortableZip } from "../src/portable-zip-read.js";
 
 interface FileHandle {
-  createSyncAccessHandle(): Promise<ArchiveFileAccessHandle>;
+  createSyncAccessHandle(): Promise<
+    ArchiveFileAccessHandle & ArchiveReadAccessHandle
+  >;
   getFile(): Promise<File>;
 }
 interface Directory {

@@ -167,6 +167,10 @@
     "./archive-receipt": {
       "types": "./dist/archive-receipt.d.ts",
       "default": "./dist/archive-receipt.js"
+    },
+    "./archive-delivery": {
+      "types": "./dist/archive-delivery.d.ts",
+      "default": "./dist/archive-delivery.js"
     }
   },
   "scripts": {

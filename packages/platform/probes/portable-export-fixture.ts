@@ -51,6 +51,7 @@ export async function createPortableExportFixture(
   material: RecoveryKeyMaterial,
   budgetFragments: 2 | 254 = 2,
   includeImage = true,
+  bulk = false,
 ) {
   const image = Uint8Array.from(
     atob(
@@ -71,7 +72,7 @@ export async function createPortableExportFixture(
       new TextEncoder().encode(
         JSON.stringify({
           id: exportFixtureId(2),
-          name: "Synthetic budget ".repeat(60),
+          name: "Synthetic budget ".repeat(bulk ? 400000 : 60),
           currency: "USD",
         }) + "\n",
       ),

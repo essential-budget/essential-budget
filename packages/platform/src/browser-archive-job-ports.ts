@@ -1,9 +1,15 @@
 import type { ArchiveFileAccessHandle } from "./browser-archive-access.js";
-import type { ArchiveSourceFileHandle } from "./browser-archive-source.js";
+import type {
+  ArchiveSourceFileHandle,
+  ArchiveReadAccessHandle,
+} from "./browser-archive-source.js";
 import type { ArchiveIndexFactory } from "./browser-archive-index-ports.js";
 
 export interface ArchiveJobFile extends ArchiveSourceFileHandle {
-  createSyncAccessHandle(): Promise<ArchiveFileAccessHandle>;
+  createSyncAccessHandle(): Promise<
+    ArchiveFileAccessHandle & ArchiveReadAccessHandle
+  >;
+  getFile(): Promise<unknown>;
 }
 export interface ArchiveJobDirectory {
   getDirectoryHandle(

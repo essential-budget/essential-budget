@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## PWA and native downloads verified; continue selected-file staging (2026-11-01)
+
+Encrypted budget export is committed as `5294c30`, with documentation-only mirror
+`c5ad5f8`; all 671 original non-document files and staged drafts are preserved.
+Current implementation adds bounded native download handoff and explicit PWA
+registration, offline-shell routing and user-approved English/Spanish updates.
+UI advances to 0.0.76. Core/platform/web package checks pass 539 integrations across
+54 files and 25 components. All 763 units across 110 files pass; 124 pure files
+retain per-file four-metric 100%: 2,909 statements, 2,259 branches, 654 functions
+and 2,675 lines. Inventory covers 877 handwritten files; tables/columns remain
+88/926 and exact locked licenses remain 1,271.
+
+Actual Chromium/WebKit checks pass 124 storage cases, sixteen saved-download cases
+and nine PWA cases, with one Chromium-only audit inapplicable in WebKit. D771's
+captured native Blob NotReadableError is corrected through direct exclusive-handle
+reads. Monotonic checks also bound synchronous partial reads before timers run.
+The corrected effect package graph passes twelve tasks, four cached, in 13.87
+seconds; applicable root/browser checks pass eleven tasks, three cached, in
+156.05 seconds. Unchanged pure inputs retain the preceding complete coverage result.
+D778 records the first smoke graph's global status-locator failure, seventeen passes
+and one failure in 77.379 seconds. A scoped unconfirmed-budget status retains every
+SQL/request/duplicate check. The corrected full smoke graph passes all eighteen cases, four uncached tasks,
+in 78.915 seconds. Final artifact/root review passes eight tasks, three cached, in
+5.441 seconds: 1,180 source inputs, 35 artifacts and 1,271 locked licenses.
+Formatting, privacy, links, all 46 frozen hashes, zero owned browser profiles and
+disposable database absence pass.
+
+The frozen binding is `.local/pwa-delivery-tested-implementation.json` (46 files).
+See [PWA/delivery evidence](evidence/05.5-pwa-archive-delivery.md) for boundaries,
+failed graphs, dependency promotion and cleanup. D772 remains open: a distinct
+forty-five-second raw selected-file recovery timeout occurred after independent
+saved ZIP validation. Do not treat passing current cases as a root-cause resolution.
+Next unused defect: D779. Commit the verified increment through the guarded helper,
+mirror only documentation, and continue immediately.
+
+Next: production immutable selected-file staging. Use the existing owned archive
+job, bounded native FileReader ranges, encrypted-only archive/receipt spools,
+headroom preflight and exact readback before structural/authentication validation.
+FileReader's abortable event API is available on dedicated Workers; verify its
+actual behavior in both engines. The previously inspected File API specification
+is a design reference, not actual browser evidence. Replace the fixture's raw File
+reader through production staging and retain precise progress phases for D772.
+Then implement exhaustive row/dependency codecs, personal-asset scope, authorized
+atomic restore and shared financial UI integration. Keep implementing through
+checkpoints and compaction. Website/PWA first, desktop deferred, no GCP dependency.
+Do not stop at this commit.
+
 ## Encrypted budget archives verified; continue actual download delivery (2026-11-01)
 
 Receipt/accounting work is committed as `3d533fc`, with documentation-only mirror

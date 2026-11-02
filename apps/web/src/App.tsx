@@ -1,3 +1,5 @@
+import type { PwaSession } from "./pwa-session.js";
+import { PwaStatus } from "./PwaStatus.js";
 import { IonApp, IonContent, IonPage, IonRouterOutlet } from "@ionic/react";
 import { IonReactRouter } from "@ionic/react-router";
 import { Route, Redirect } from "react-router-dom";
@@ -37,13 +39,16 @@ function HomePage() {
 export function App({
   runtime,
   session,
+  pwa,
 }: {
   runtime: Runtime;
   session: LocaleSession;
+  pwa?: PwaSession | undefined;
 }) {
   return (
     <LocaleProvider session={session}>
       <IonApp data-runtime={runtime}>
+        {pwa && <PwaStatus session={pwa} />}
         <IonReactRouter>
           <IonRouterOutlet>
             <Route exact path="/" component={HomePage} />

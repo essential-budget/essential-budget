@@ -5,6 +5,8 @@
     "vitest.unit.config.ts",
     "vitest.database.config.ts",
     "playwright.smoke.config.ts",
-    "playwright.archive-storage.config.ts"
+    "playwright.archive-storage.config.ts",
+    "playwright.archive-delivery.config.ts",
+    "playwright.pwa.config.ts"
   ]
 }

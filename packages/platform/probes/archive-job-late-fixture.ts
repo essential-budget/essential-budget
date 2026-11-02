@@ -28,6 +28,7 @@ export function delayedArchiveEnvironment(
         if (name === "archive.zip" && kind === "acquire") return delay();
         return {
           getSize: () => handle.getSize(),
+          read: (bytes, options) => handle.read(bytes, options),
           async close() {
             await handle.close();
             if (name === "archive.zip" && kind === "close") await delay<void>();

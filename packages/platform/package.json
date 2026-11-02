@@ -91,6 +91,22 @@
     "./browser-portable-export": {
       "types": "./dist/browser-portable-export.d.ts",
       "default": "./dist/browser-portable-export.js"
+    },
+    "./archive-delivery-source": {
+      "types": "./dist/archive-delivery-source.d.ts",
+      "default": "./dist/archive-delivery-source.js"
+    },
+    "./archive-delivery-stream": {
+      "types": "./dist/archive-delivery-stream.d.ts",
+      "default": "./dist/archive-delivery-stream.js"
+    },
+    "./archive-delivery-service": {
+      "types": "./dist/archive-delivery-service.d.ts",
+      "default": "./dist/archive-delivery-service.js"
+    },
+    "./archive-delivery-worker": {
+      "types": "./dist/archive-delivery-worker.d.ts",
+      "default": "./dist/archive-delivery-worker.js"
     }
   },
   "scripts": {

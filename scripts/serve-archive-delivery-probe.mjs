@@ -1,0 +1,63 @@
+import { spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+const result = spawnSync(
+  "bun",
+  [
+    "build",
+    ...["main", "worker", "sw"].map(
+      (kind) => `packages/platform/probes/archive-delivery.${kind}.ts`,
+    ),
+    "--target=browser",
+    "--outdir=.local/archive-delivery-probe",
+  ],
+  { cwd: fileURLToPath(new URL("../", import.meta.url)), stdio: "inherit" },
+);
+if (result.error || result.status !== 0)
+  throw new Error("Download fixture build failed");
+const files = new Map(
+  ["main", "worker", "sw"].map((kind) => {
+    const name = `archive-delivery.${kind}.js`;
+    return [
+      "/" + name,
+      readFileSync(
+        new URL("../.local/archive-delivery-probe/" + name, import.meta.url),
+      ),
+    ];
+  }),
+);
+const server = createServer((request, response) => {
+  response.setHeader("Cache-Control", "no-store");
+  response.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'",
+  );
+  if (request.method !== "GET") {
+    response.writeHead(405);
+    response.end();
+    return;
+  }
+  if (request.url === "/empty") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end(
+      '<!doctype html><title>Empty isolated origin</title><link rel="icon" href="data:,">',
+    );
+    return;
+  }
+  if (request.url === "/") {
+    response.setHeader("Content-Type", "text/html; charset=utf-8");
+    response.end(
+      '<!doctype html><title>Encrypted download fixture</title><link rel="icon" href="data:,"><a id="download">Save fixture</a><input id="saved" type="file"><script type="module" src="/archive-delivery.main.js"></script>',
+    );
+    return;
+  }
+  const file = files.get(request.url ?? "");
+  response.writeHead(file ? 200 : 404, {
+    "Content-Type": "text/javascript; charset=utf-8",
+  });
+  response.end(file);
+});
+server.listen(18478, "127.0.0.1");
+for (const signal of ["SIGTERM", "SIGINT"])
+  process.once(signal, () => server.close());

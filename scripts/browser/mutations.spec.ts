@@ -277,10 +277,14 @@ test("@mutation-smoke a committed response lost before reload retries the origin
     ),
   ).toBe("1");
   await page.reload();
-  await expect(page.getByRole("status")).toContainText("not confirmed");
+  const pending = page
+    .getByRole("main")
+    .getByRole("status")
+    .filter({ hasText: "not confirmed" });
+  await expect(pending).toHaveCount(1);
   await expect(row(page, "Recovered journey")).toHaveCount(1);
-  await page.getByRole("button", { name: "Try again", exact: true }).click();
-  await expect(page.getByRole("status")).toHaveCount(0);
+  await pending.getByRole("button", { name: "Try again", exact: true }).click();
+  await expect(pending).toHaveCount(0);
   await expect
     .poll(() =>
       page.evaluate(

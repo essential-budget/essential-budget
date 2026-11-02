@@ -1,4 +1,8 @@
-import { archiveStorageFailure } from "@essential-budget/core/archive-storage";
+import {
+  archiveStorageFailure,
+  archiveStorageChunkBytes,
+  requireArchiveReadProgress,
+} from "@essential-budget/core/archive-storage";
 import {
   platformError,
   platformErrorSchema,
@@ -12,20 +16,28 @@ import { nextDataSlotCount } from "./data-policy.js";
 import { interruptible } from "./async-request.js";
 import type { PortableZipSource } from "./portable-zip-read.js";
 
-/** Bounded reads from a File protected by the enclosing exclusive access lease. */
+export interface ArchiveReadAccessHandle {
+  getSize(): number | Promise<number>;
+  read(
+    bytes: Uint8Array<ArrayBuffer>,
+    options: { at: number },
+  ): number | Promise<number>;
+  close(): void | Promise<void>;
+}
+export interface ArchiveSourceFileHandle {
+  /** The native default mode is exclusive. Never use a shared or unsafe handle. */
+  createSyncAccessHandle(): Promise<ArchiveReadAccessHandle>;
+}
+
+/** Read the exclusively owned file directly. Native Blob views can become
+ * unreadable in WebKit after verification even while the file lease remains held. */
 function createBrowserArchiveSource(
-  input: unknown,
+  handle: ArchiveReadAccessHandle,
+  size: number,
   lifetime: AbortSignal,
 ): PortableZipSource {
-  if (!(input instanceof Blob)) throw platformError("invalid_input");
-  if (lifetime.aborted) throw platformError("cancelled");
-  let snapshot: Blob;
-  try {
-    snapshot = Blob.prototype.slice.call(input);
-  } catch (error) {
-    throw platformError(archiveStorageFailure(error));
-  }
-  const size = snapshot.size;
+  requirePortableZipRange({ offset: 0, length: 0 }, size);
+  const nativeRead = handle.read.bind(handle);
   let active = 0;
   return Object.freeze({
     byteLength: size,
@@ -45,27 +57,45 @@ function createBrowserArchiveSource(
       const controller = new AbortController(),
         cancel = () => controller.abort();
       let timedOut = false;
+      const deadline = performance.now() + 10000;
       const timer = setTimeout(() => {
         timedOut = true;
         cancel();
       }, 10000);
+      function requireLiveRead() {
+        // Synchronous native progress can keep the microtask queue busy before
+        // the timer gets a turn. Check elapsed time between bounded IO calls too.
+        if (!controller.signal.aborted && performance.now() >= deadline) {
+          timedOut = true;
+          cancel();
+        }
+        if (controller.signal.aborted) throw platformError("cancelled");
+      }
       try {
         for (const bound of [lifetime, signal]) {
           bound.addEventListener("abort", cancel, { once: true });
           if (bound.aborted) cancel();
         }
-        if (controller.signal.aborted) throw platformError("cancelled");
-        const piece = Blob.prototype.slice.call(
-          snapshot,
-          range.offset,
-          range.offset + range.length,
-        );
-        const buffer = await interruptible(
-          Blob.prototype.arrayBuffer.call(piece),
-          controller.signal,
-        );
-        if (controller.signal.aborted) throw platformError("cancelled");
-        return capturePortableZipRange(new Uint8Array(buffer), range.length);
+        requireLiveRead();
+        const bytes = new Uint8Array(range.length);
+        for (let at = 0; at < bytes.length;) {
+          requireLiveRead();
+          const chunk = bytes.subarray(
+            at,
+            Math.min(at + archiveStorageChunkBytes, bytes.length),
+          );
+          const read = await interruptible(
+            Promise.resolve().then(() => {
+              requireLiveRead();
+              return nativeRead(chunk, { at: range.offset + at });
+            }),
+            controller.signal,
+          );
+          requireLiveRead();
+          at += requireArchiveReadProgress({ requested: chunk.length, read });
+        }
+        // Own the result even if a legacy asynchronous provider retains its view.
+        return capturePortableZipRange(bytes, range.length);
       } catch (error) {
         throw platformError(
           controller.signal.aborted
@@ -82,15 +112,6 @@ function createBrowserArchiveSource(
       }
     },
   });
-}
-
-export interface ArchiveSourceFileHandle {
-  /** The native default mode is exclusive. Do not supply a shared or unsafe handle. */
-  createSyncAccessHandle(): Promise<{
-    getSize(): number | Promise<number>;
-    close(): void | Promise<void>;
-  }>;
-  getFile(): Promise<unknown>;
 }
 
 /** Own an exclusive native lease for the entire read lifetime. A File alone can
@@ -164,9 +185,7 @@ export async function openBrowserArchiveSource(
       Promise.resolve(handle.getSize()),
       owner.signal,
     );
-    const snapshot = await interruptible(file.getFile(), owner.signal);
-    const source = createBrowserArchiveSource(snapshot, owner.signal);
-    if (source.byteLength !== size) throw platformError("recovery_failed");
+    const source = createBrowserArchiveSource(handle, size, owner.signal);
     if (owner.signal.aborted) throw platformError("cancelled");
     return Object.freeze({
       ...source,
