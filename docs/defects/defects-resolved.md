@@ -11185,3 +11185,40 @@ This is not a throughput acceptance claim.
 
 Resolution: The explicit scale fixture passes in both browsers with unchanged production deadlines and integrity assertions. Every one of 2,600 entries is recovered; native directory copying uses two bounded windows and metadata cleanup takes eleven bounded steps. The complete 104-case browser run also passes. The initial timeout remains failed evidence. See
 [browser archive assembly evidence](../plans/migration/evidence/05.5-browser-archive-assembly.md).
+
+## D799 — Theme validation fixtures omit a retained field
+
+The first constraint/reference graph reports 25 passes and four failures in 15.98
+seconds. Two failing controls construct personal themes without the retained
+`search_text` field and therefore fail exact row validation before reaching native
+JSONB or selected-asset checks. Include that field; do not weaken the exhaustive
+wire profile or bypass staging. All sixteen existing staging controls pass.
+
+## D800 — Positive native-constraint fixtures violate existing name uniqueness
+
+The first constraint/reference graph's other two failures create distinct account
+or category IDs with the same names. Existing native indexes require case-insensitive
+name uniqueness within a budget, and the temporary copies correctly preserve those
+indexes. Give positive fixtures distinct names, retain duplicate bank-account
+rejection, and add an explicit case-insensitive name rejection control.
+
+## D801 — Native constraint conversion can silently round imported quantities
+
+Review of the draft native validation finds that PostgreSQL numeric typmods can
+round before domain and table checks. A source quantity with nine fractional digits
+can become an eight-digit value while every native constraint still passes. Add an
+independent native-conversion control and require rejection of that changed value.
+Preserve legitimate native scale and exact source values; do not impose a new
+application data quota or treat passing constraints alone as a lossless conversion.
+
+The targeted regression fails once with fourteen unrelated cases skipped in 2.25
+seconds. Independent native conversion confirms `0.123456789` becomes
+`0.12345679`, while the draft validator incorrectly accepts it. The corrected
+conversion comparison rejects value changes before insertion; exact row counts
+make rejection atomic. Valid eight-digit values and unchanged trailing-zero scale
+remain accepted. The final frozen graph passes all 70 checks across six suites; fifteen constraint/reference controls include changed-value refusal and exact-value acceptance.
+
+D799 and D800 are corrected by complete theme fields and distinct positive fixture
+names. Actual case-insensitive uniqueness has an explicit rejection control.
+D801 is corrected by comparing original native values before insertion and requiring
+exact inserted counts. All 70 frozen database checks pass in 48.16 seconds.

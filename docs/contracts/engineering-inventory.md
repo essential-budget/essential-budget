@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 900 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 903 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Native restore constraints and selected dependencies in 05.5
+
+The [native constraint/reference increment](../plans/migration/evidence/05.5-portable-restore-constraints.md)
+checks actual native table constraints and all 127 retained foreign keys against
+explicitly selected staged sources. Silent numeric rounding is rejected; JSON null
+and nested numeric precision survive validation. All 70 database checks and package
+build/lint/type checks pass. Financial triggers, destination identities, inert
+attribution, images and atomic publication remain required. No acceptance row
+advances; continue website/PWA implementation without desktop or GCP dependencies.
+
+Three private invoker routines and one partial lookup index are classified.
+The hosted catalog remains 93 tables and 954 columns; the local catalog is unchanged.
+All 128 pure source files retain their byte-identical prior four-metric 100% proof.
+UI stays 0.0.76 and exact locked licenses stay 1,271.
 
 ## Authorized isolated restore staging in 05.5
 
