@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 916 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 918 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Native validation of projected budgets in 05.5
+
+The [projected native-validation increment](../plans/migration/evidence/05.5-projected-budget-validation.md)
+checks durable output against actual native constraints, exact values and selected
+references, including synthesized inert actors. All 168 SQL checks pass. Source
+and projected rows must agree; partial, altered, occupied or expired stages fail
+without live writes. Personal dependencies, financial triggers, remaining JSON
+semantics, verified images and atomic publication remain required. Continue
+website/PWA implementation without GCP; no complete recovery acceptance advances.
+
+Two private invoker routines provide complete projected rows and validate native
+CHECKs, uniqueness, lossless coercion and references. Both raw catalogs reproduce;
+hosted tables/columns remain 96/989, local catalog unchanged. UI stays 0.0.76,
+licenses 1,271 and all 128 pure files retain unchanged prior four-metric 100% proof.
 
 ## Durable budget projection in 05.5
 

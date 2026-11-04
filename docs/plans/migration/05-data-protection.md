@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [projected native-validation increment](evidence/05.5-projected-budget-validation.md)
+checks durable output against actual native constraints, exact values and selected
+references, including synthesized inert actors. All 168 SQL checks pass. Source
+and projected rows must agree; partial, altered, occupied or expired stages fail
+without live writes. Personal dependencies, financial triggers, remaining JSON
+semantics, verified images and atomic publication remain required. Continue
+website/PWA implementation without GCP; no complete recovery acceptance advances.
+
 The [durable projection increment](evidence/05.5-durable-budget-projection.md)
 persists at most 64 projected rows per transaction with exact retry receipts and
 resumption across database sessions. Partial failure, expiry and conflicting cursors

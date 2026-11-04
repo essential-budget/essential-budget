@@ -928,6 +928,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_restore_projected_budget_rows: {
+        Args: {
+          target: string | null;
+        };
+        Returns: (DatabaseJson | null)[];
+      };
       fn_portable_restore_purge: {
         Args: {
           target: string | null;
@@ -957,6 +963,12 @@ export type Database = {
         Args: {
           target: string | null;
           selected: (string | null)[] | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_validate_projected_budget: {
+        Args: {
+          target: string | null;
         };
         Returns: DatabaseJson | null;
       };

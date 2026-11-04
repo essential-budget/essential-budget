@@ -2049,6 +2049,16 @@
       "name": "eb_private.fn_portable_restore_project_budget_step",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_projected_budget_rows",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate_projected_budget",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

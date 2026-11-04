@@ -1,5 +1,30 @@
 # Migration session checkpoint
 
+## Projected native validation verified; continue personal dependencies (2026-11-04)
+
+Durable projection is committed as `df35c81`, docs mirror `8f05e59`, preserving all
+671 original non-document files/staged drafts. Current native validation recomputes
+complete projected rows, includes required inert actors and verifies actual native
+CHECKs, uniqueness, lossless conversion and every projected retained reference.
+Altered, partial, occupied or expired stages fail without publishing live data.
+
+All 168 SQL checks across thirteen suites pass in 96.87 seconds (97.150-second graph).
+Package checks pass ten uncached tasks in 8.975 seconds. Final static/artifact checks
+pass nine tasks, three cached, in 6.733 seconds. All eighteen mutation smoke cases
+pass in 74.676 seconds. Final formatting, privacy/links and owned-resource absence
+pass. Hosted tables/columns remain 96/989, inventory 918, UI 0.0.76, licenses 1,271.
+All 128 pure files retain byte-identical prior per-file four-metric 100% proof.
+D816–D818 are resolved with original findings preserved; D772/D795/D796 remain open.
+Next unused defect: D819. See [native validation evidence](evidence/05.5-projected-budget-validation.md).
+
+Final eight-file binding: `.local/projected-native-tested-implementation.json`.
+Finish guarded commit/docs mirror and continue personal projection so selected
+appearance dependencies can validate together. Notification invitation references
+must survive as inert history without restoring invitations or access. Financial
+triggers and remaining JSON semantics, verified images, atomic publication, personal
+export, public transport, scheduled cleanup and localized UI remain required.
+Keep implementing through checkpoints/compaction; website/PWA first, no GCP.
+
 ## Durable budget projection verified; continue native validation (2026-11-04)
 
 Budget row projection is committed as `ecb4c82`, docs mirror `2829b07`, preserving

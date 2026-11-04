@@ -11439,3 +11439,37 @@ corrected durable controls pass in 10.22 seconds (10.485-second graph). Final fr
 verification, including the additional selected-group replay check, passes all 154
 cases across twelve suites in 86.55 seconds (86.908-second graph). Original failed
 evidence and findings remain preserved.
+
+## D816 — Projected row provider initially uses an unsupported raw record return
+
+Review before database execution finds that the initial private provider returns a
+record table, while the exact raw-catalog renderer deliberately supports scalar
+results and scalar sets. Keep the existing validated JSON boundary by returning
+JSONB envelopes as a set and unpacking named fields inside the native validator.
+Do not weaken catalog validation or bypass raw-type generation. No failed runtime
+or type-generation run is claimed for this design correction.
+
+## D817 — Exact-JSON native probe alters a table with queued deferred checks
+
+The first projected-native graph passes thirteen cases and fails one in 5.98 seconds
+(6.285-second graph). The exact nested-number fixture adds its CHECK after inserting
+a source identity, while that table has pending deferred trigger events; PostgreSQL
+correctly refuses the ALTER with SQLSTATE 55006. Install the synthetic exact-value
+CHECK before inserting its fixture. Preserve deferred relationship enforcement and
+verify the same constraint on the projected native copy.
+
+## D818 — Quantity-rounding probe also has an invalid size-field pair
+
+Review of the first projected-native graph finds that its quantity probe begins
+with null size unit/provenance, then changes only quantity. A rejected native copy
+could fail the size-pair CHECK independently of rounding. Start with a valid typed
+size and unit before introducing excess fractional precision. Preserve the exact
+native typmod comparison; do not claim rounding proof from the ambiguous fixture.
+
+D816–D818 resolution: the provider now returns scalar JSONB envelopes compatible
+with the exact catalog renderer. The synthetic exact-value CHECK precedes deferred
+fixture writes. The size precision probe starts with valid size unit/provenance,
+then introduces only excess precision. All fourteen corrected native controls pass
+in 5.59 seconds (5.863-second graph); the final expanded graph passes all 168 cases
+across thirteen suites in 96.87 seconds (97.150-second graph). Both raw catalogs
+regenerate. Original failures remain recorded; no SQL or catalog guard is weakened.

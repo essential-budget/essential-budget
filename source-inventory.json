@@ -3662,5 +3662,13 @@
   "scripts/tests/durable-budget-projection.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL controls for durable projection bounds, interruption, replay and cleanup"
+  },
+  "supabase/migrations/0081_projected_budget_validation.sql": {
+    "kind": "effect",
+    "reason": "Authorized complete projected-row provider and native constraint/reference validation with scoped temporary copies"
+  },
+  "scripts/tests/projected-budget-validation.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL controls for projected integrity, synthesized actors, native invariants and temporary cleanup"
   }
 }
