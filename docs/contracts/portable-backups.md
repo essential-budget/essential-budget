@@ -13,6 +13,30 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Authenticated restored-image delivery
+
+The browser session exposes a bounded upload for one staged image. It snapshots
+indexed bytes before asynchronous work, validates the signature and 2 MB bound,
+sends the current user's credentials and checks completion against the exact
+source/stage identifiers, MIME, byte count and SHA-256. Session or connection loss
+cancels requests; a dispatched uncertain write retains its exact retry input.
+
+The binary restore-image endpoint first prepares the reservation through a
+current-user RPC. Only then can it read or upload the immutable private object.
+Successful new verification requires actual stored readback through the pinned
+image decoder, matching signature, dimensions, MIME, size and digest. A lost upload
+response is recoverable only through exact stored readback. Existing verified work
+replays without uploading again. Service credentials never reach the browser.
+
+Service-only attestation stores matching byte evidence without marking an image
+verified. It checks active ownership, instance and the whole selected staging
+lease. The final authenticated confirmation requires the actual current Auth
+session and matching evidence. It retains the original image deadline even when a
+concurrent request renews staging; expiry during verification rolls back. Deleted
+sessions may leave isolated evidence but cannot confirm it. No file metadata or
+financial row becomes live before the separate atomic publication. Abandoned
+reservations use the existing bounded cleanup and non-reuse rules.
+
 ## Durable current-session restore commits
 
 After staging, mapping, image verification and explicit preference review, the

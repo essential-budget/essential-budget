@@ -1,5 +1,63 @@
 # Resolved defects
 
+## D863: restore image deadline fixture applies timezone conversion to an interval
+
+The first image API SQL run passes seventeen cases and fails one in 8.81 seconds
+(9.117-second graph). The caller-extension rejection fixture omits parentheses
+around timestamp plus interval, so PostgreSQL resolves AT TIME ZONE against the
+interval and raises undefined_function before reaching the assertion. Parenthesize
+the timestamp expression; preserve the exact refusal assertion and unchanged
+production SQL. Keep `.local/restore-image-api-sql-first.log`.
+
+Resolution: All eighteen corrected SQL cases pass in 8.38 seconds (8.661-second graph), and all eighteen pass again in the broad affected graph. Only the timestamp fixture expression changes.
+
+## D864: restored-image endpoint flattens worker errors to a generic retry
+
+Review finds the image worker returns validated platform errors while the HTTP
+failure mapper accepts DomainError. The first endpoint integration confirms four
+failures/seven passes in 0.337 seconds (2.340-second graph): initial/final denial,
+corrupt stored bytes and MIME mismatch return HTTP 503 instead of their specific
+403/400 responses. Normalize known platform errors to DomainError at the endpoint
+boundary while retaining sanitized unknown failure behavior. Keep
+`.local/restore-image-api-handler-first.log` and the original assertions.
+
+Resolution: Known worker errors now normalize to DomainError at the endpoint. All 81 final platform integration cases pass, preserving original denial and invalid-image assertions.
+
+## D865 — Restored image SQL and service composition fails before confirmation
+
+The first real SQL/decoder composition graph fails all three cases in 7.44 seconds
+(7.710-second graph): valid bytes, deleted-session confirmation and corrupt stored
+readback all return 503 instead of their expected outcomes. Preserve
+`.local/restore-image-api-composition.log`. Trace the first failing boundary and
+retain the authorization and stored-byte assertions while correcting it.
+
+Resolution: The diagnostic identifies the authenticated Storage read route omitted by the fixture. Route assertions now match the actual separate read/upload paths. All three final real SQL/decoder composition cases pass; credentials, roles and byte checks remain.
+
+## D866 — Restored-image Edge entry is missing from the unused-code entry inventory
+
+The first complete static graph stops with four successful tasks of seven in
+7.468 seconds because Knip reports the new restore-image Edge entry as unused.
+It is built and configured for hosted invocation, but the explicit platform entry
+inventory still lists only the four previous endpoints. Add the actual runtime
+entry, retaining unused-code enforcement. Preserve `.local/restore-image-api-static.log`.
+
+Resolution: The new runtime entry is explicitly registered with the existing Edge entries. Corrected static passes all seven uncached tasks, including Knip, and final root lint/types/source/unused passes six uncached tasks.
+
+## D867 — SQL composition fixture implicitly casts boolean output through PostgreSQL text
+
+After the Storage route correction, the broad image graph has 302 passes/two
+composition failures across 304 cases/eighteen suites in 163.50 seconds
+(163.772-second graph). A targeted diagnostic has one pass/two failures in 7.18
+seconds (7.457-second graph) and exposes SQLSTATE 22P02 at the successful service
+attestation result: assigning its boolean directly to a jsonb variable uses the
+PostgreSQL text representation rather than JSON. Capture every RPC result with
+explicit to_jsonb, retaining the true-result, role and publication assertions.
+Preserve `.local/restore-image-api-sql.log` and
+`.local/restore-image-api-composition-sql-diagnostic.log`. Production SQL and handler
+bytes are unchanged by this fixture correction.
+
+Resolution: The fixture explicitly captures RPC results with to_jsonb. All three real SQL/decoder cases pass in 7.94 seconds (8.215-second graph), with unchanged production SQL/handler bytes. The original 302-pass/two-failure broad run remains recorded.
+
 ## D855: restore completion lookup has an ambiguous request reference
 
 The initial durable restore SQL suite passes seventeen cases and fails eight

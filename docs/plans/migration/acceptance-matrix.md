@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [restored-image service increment](evidence/05.5-restore-image-api.md) connects
+bounded browser uploads to current-user preparation, actual stored-byte decoding,
+service-only evidence and current-user confirmation. Browser metadata cannot mark
+an image verified. The initial image deadline survives concurrent staging renewal;
+publication remains separate and atomic. Verification results are recorded in the
+increment. Personal export/device choices, streamed recovery and localized recovery
+screens remain required. Continue website/PWA work without GCP or desktop gates.
+
 The [durable restore job increment](evidence/05.5-restore-jobs.md) accepts a
 current-session commit and executes through the existing SQL scheduler after the
 browser closes. Publication and successful job settlement share one transaction;
