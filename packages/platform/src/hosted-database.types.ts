@@ -200,6 +200,16 @@ export type Database = {
         created_at: string;
         verified_at: string | null;
       };
+      portable_restore_publications: {
+        actor_id: string;
+        instance_id: string;
+        request_id: string;
+        target_stage_id: string;
+        selected_stage_ids: (string | null)[];
+        request: DatabaseJson;
+        result: DatabaseJson;
+        created_at: string;
+      };
       portable_restore_receipts: {
         stage_id: string;
         entity: string;
@@ -1126,6 +1136,12 @@ export type Database = {
           target: string | null;
         };
         Returns: (DatabaseJson | null)[];
+      };
+      fn_portable_restore_publish: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_portable_restore_purge: {
         Args: {

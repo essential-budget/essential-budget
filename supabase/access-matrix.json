@@ -734,6 +734,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_publications",
+      "resourcePolicy": "private-actor-and-instance-bound-publication-receipt",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -2276,6 +2283,11 @@
     },
     {
       "name": "eb_private.fn_portable_restore_require_preferences",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_publish",
       "presentIn": ["hosted"],
       "execute": []
     }

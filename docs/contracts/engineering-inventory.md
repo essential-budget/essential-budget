@@ -1,6 +1,27 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1014 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1017 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic private publication in 05.5
+
+The [atomic publication increment](../plans/migration/evidence/05.5-restore-publication.md) commits
+restored native rows, fresh owner access, explicit personal choices, revisions,
+durable replay receipts and staging disposal together. Receipts survive cleanup
+without regranting access. Browser session invalidation rehydrates server state;
+device preference archive composition remains separate. All 26 publication cases
+pass; corrected catalog/constraint checks pass 69 cases after two inventory findings.
+Original wide-run failures remain recorded. Current-session public restore/jobs,
+personal export and localized UI remain required. Continue website/PWA work without
+GCP or desktop gates, through verified checkpoints and compaction.
+
+One private invoker publisher and its eight-column durable operational receipt
+advance the catalog to 99 tables/1,014 columns. The receipt is explicitly excluded
+from portable content, which remains 48 kinds and 144 retained references. Private
+restore routines number 41 and tables ten; all application/service grants remain
+closed. The shared change-kind schema adds restore, with SQL delivery/cursor and
+browser rehydration consumers. All 148 pure files individually reach 100% statements,
+branches, functions and lines (3,316/2,540/722/3,048). UI advances to 0.0.77; licenses
+remain 1,271 and local types unchanged. No dependency or external service is added.
 
 ## Explicit preference decisions in 05.5
 

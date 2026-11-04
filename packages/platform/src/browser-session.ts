@@ -281,6 +281,16 @@ export function createBrowserSession(
                 } else selectConnection(connection, true);
                 throw platformError("cancelled");
               }
+              if (
+                cursor.state === "resync" ||
+                cursor.changes.some((change) => change.entityKind === "restore")
+              ) {
+                // Restore can change session prerequisites as well as budgets.
+                // Missing cursor history may contain the same invalidation.
+                // The new bootstrap starts at the committed current revision.
+                selectConnection(connection, true);
+                throw platformError("cancelled");
+              }
               // Hints contain no financial rows. Always use the existing mapped
               // snapshot read, including empty windows, to recheck revocation and
               // reconcile uncertain optimistic state without retiring its journal.

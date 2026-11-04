@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [atomic publication increment](evidence/05.5-restore-publication.md) commits
+restored native rows, fresh owner access, explicit personal choices, revisions,
+durable replay receipts and staging disposal together. Receipts survive cleanup
+without regranting access. Browser session invalidation rehydrates server state;
+device preference archive composition remains separate. All 26 publication cases
+pass; corrected catalog/constraint checks pass 69 cases after two inventory findings.
+Original wide-run failures remain recorded. Current-session public restore/jobs,
+personal export and localized UI remain required. Continue website/PWA work without
+GCP or desktop gates, through verified checkpoints and compaction.
+
 The [explicit preference decision guard](evidence/05.5-restore-preference-decisions.md)
 binds both keep/use-backup choices to current destination settings and selected
 recovery stages. Missing rows and unversioned notification kinds are covered by the

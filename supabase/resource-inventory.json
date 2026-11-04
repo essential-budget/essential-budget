@@ -287,6 +287,13 @@
       "scopeRule": "budget",
       "test": "scripts/tests/portable-attribution.database.test.ts",
       "tables": ["budget_attributions"]
+    },
+    {
+      "family": "portable-restore-publication",
+      "schema": "eb_private",
+      "scopeRule": "private-actor-and-instance-bound-publication-receipt",
+      "test": "scripts/tests/restore-publication.database.test.ts",
+      "tables": ["portable_restore_publications"]
     }
   ],
   "functions": [
@@ -1588,6 +1595,11 @@
     {
       "name": "eb_private.fn_portable_restore_require_preferences",
       "test": "scripts/tests/restore-preference-decisions.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_publish",
+      "test": "scripts/tests/restore-publication.database.test.ts",
       "hostedExecute": []
     }
   ]

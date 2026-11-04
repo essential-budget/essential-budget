@@ -4054,5 +4054,17 @@
   "scripts/tests/restore-preference-decisions.database.test.ts": {
     "kind": "test",
     "reason": "Personal restore preference conflicts, unversioned and absent rows, concurrent decisions and private authority"
+  },
+  "supabase/migrations/0103_restore_publication.sql": {
+    "kind": "effect",
+    "reason": "Atomic native restore publication, explicit personal preferences, committed revisions and private durable replay receipts"
+  },
+  "scripts/tests/restore-publication.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual atomic restore ownership, personal choices, verified images, revisions, failure rollback and durable replay"
+  },
+  "scripts/tests/restore-publication-fixture.ts": {
+    "kind": "test",
+    "reason": "Shared synthetic selected recovery graph and private publication request for real SQL and browser convergence proofs"
   }
 }

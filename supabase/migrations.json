@@ -613,6 +613,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0102_restore_preference_decisions.sql",
       "sha256": "3db065c6870e2a7286596abfb41bf64a4fd12e45bc9af4866e44674f42acb23b"
+    },
+    {
+      "id": "0103_restore_publication",
+      "scope": "hosted",
+      "file": "supabase/migrations/0103_restore_publication.sql",
+      "sha256": "5e86124cd4d144b9c142783978704ad44eb83087a626a6f6fc4d9daaeb057105"
     }
   ]
 }

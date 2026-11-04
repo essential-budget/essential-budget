@@ -1,4 +1,9 @@
 import {
+  setup as restorePublicationSetup,
+  publish as publishRestore,
+} from "../tests/restore-publication-fixture.js";
+import { auth as restoreAuth } from "../tests/portable-restore-fixture.js";
+import {
   changeReadResultSchema,
   type ChangeReadResult,
 } from "../../packages/core/src/change-cursor.js";
@@ -135,6 +140,7 @@ async function connect(page: Page, actor = 1) {
   const unexpected: string[] = [];
   let drop = false;
   let reads = 0;
+  let bootstraps = 0;
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin === "http://127.0.0.1:18476") {
@@ -192,6 +198,7 @@ async function connect(page: Page, actor = 1) {
       body: JSON.stringify(result.ok ? result.result : result.error),
     });
     if (name === "fn_budgets_read") reads += 1;
+    if (name === "fn_session_bootstrap") bootstraps += 1;
   });
   await page.goto("/budgets");
   await expect(page.getByRole("table", { name: "Budgets" })).toBeVisible();
@@ -199,6 +206,7 @@ async function connect(page: Page, actor = 1) {
   return {
     realtime,
     reads: () => reads,
+    bootstraps: () => bootstraps,
     cursors,
     mutations,
     unexpected,
@@ -508,3 +516,49 @@ test("@mutation-smoke a pruned cursor requests and applies a complete authorized
   expect(service.mutations).toEqual([]);
   expect(service.unexpected).toEqual([]);
 });
+
+for (const pruned of [false, true]) {
+  test(`@mutation-smoke committed restore refreshes session settings and owned budgets${pruned ? " after cursor history pruning" : ""}`, async ({
+    page,
+  }) => {
+    await database.sql(
+      `UPDATE public.user_settings SET interface_language='en',format_locale='en-US',appearance='device' WHERE user_id='${id(1)}';`,
+    );
+    const service = await connect(page);
+    await expect.poll(service.reads).toBeGreaterThan(0);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    const baseline = service.bootstraps();
+    await database.sql(
+      `BEGIN;${restoreAuth()}${restorePublicationSetup({ requestOffset: pruned ? 20000 : 10000 })}SELECT ${publishRestore};COMMIT;`,
+    );
+    if (pruned)
+      await database.sql(
+        `UPDATE public.change_delivery SET delivered_at=clock_timestamp()-interval '8 days' WHERE scope_kind='personal' AND scope_id='${id(1)}';SELECT public.fn_changes_prune('{}');`,
+      );
+    service.realtime.broadcast(`eb:v1:personal:${id(1)}`, "reconcile", {
+      protocolVersion: 1,
+      scope: { kind: "personal", id: id(1) },
+      reason: "queue-overflow",
+    });
+    await expect(page.locator("html")).toHaveAttribute("lang", "es", {
+      timeout: 5000,
+    });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect.poll(service.bootstraps).toBe(baseline + 1);
+    await expect.poll(service.realtime.count).toBe(1);
+    await expect(row(page, "Synthetic source").first()).toBeVisible();
+    expect(
+      service.cursors.some((cursor) =>
+        pruned
+          ? cursor.state === "resync" && cursor.reason === "history-pruned"
+          : cursor.state === "changes" &&
+            cursor.changes.some((change) => change.entityKind === "restore"),
+      ),
+    ).toBe(true);
+    expect(service.mutations).toEqual([]);
+    expect(service.unexpected).toEqual([]);
+    await database.sql(
+      `UPDATE public.user_settings SET interface_language='en',format_locale='en-US',appearance='device' WHERE user_id='${id(1)}';`,
+    );
+  });
+}

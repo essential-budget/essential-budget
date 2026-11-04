@@ -2002,6 +2002,22 @@
         "failures": "int4",
         "absence_observed_at": "timestamptz?"
       }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_publications",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "actor_id": "uuid",
+        "instance_id": "uuid",
+        "request_id": "uuid",
+        "target_stage_id": "uuid",
+        "selected_stage_ids": "uuid[]",
+        "request": "jsonb",
+        "result": "jsonb",
+        "created_at": "timestamptz"
+      }
     }
   ]
 }
