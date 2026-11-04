@@ -27,6 +27,7 @@ const account = {
   balance: "9007199254740991",
   sort_order: "1.00000000",
   version: "1",
+  last_modified_by_attribution_id: null,
   last_modified_by: id(1),
   created_at: "2026-01-02T03:04:05.123456Z",
   updated_at: "2026-01-02T03:04:05.654321Z",
@@ -84,7 +85,7 @@ describe("private lossless portable row validation", () => {
         await database.sql("SELECT eb_private.fn_portable_row_profile()"),
       ) as unknown,
     ).toEqual(expected);
-    expect(Object.keys(expected)).toHaveLength(47);
+    expect(Object.keys(expected)).toHaveLength(48);
   });
   it("validates actual immutable snapshot serializers without changing any wire values", async () => {
     const output =
@@ -180,7 +181,7 @@ describe("private lossless portable row validation", () => {
     for (const entity of [
       "foreign",
       "users",
-      "attribution",
+      "foreign-attribution",
       "account; DROP TABLE public.accounts;",
     ])
       await database.sql(rejected(row(entity, account)));

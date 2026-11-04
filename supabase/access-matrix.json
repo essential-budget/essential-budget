@@ -706,6 +706,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "public.budget_attributions",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
     }
   ],
   "functions": [
@@ -2004,6 +2011,16 @@
     {
       "name": "eb_private.fn_portable_restore_history_key",
       "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_attribution_identity",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_replace_inert_attribution",
+      "presentIn": ["local", "hosted"],
       "execute": []
     }
   ]

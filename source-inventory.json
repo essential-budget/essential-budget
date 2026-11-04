@@ -3626,5 +3626,17 @@
   "scripts/tests/portable-restore-history.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL historical identity, scope, retry, collision and cleanup controls"
+  },
+  "supabase/migrations/0076_inert_budget_attribution.sql": {
+    "kind": "effect",
+    "reason": "Transactional inert actor schema, complete portable codecs and immutable snapshot source binding"
+  },
+  "supabase/migrations/0077_portable_attribution_codec.sql": {
+    "kind": "effect",
+    "reason": "Transactional inert actor schema, complete portable codecs and immutable snapshot source binding"
+  },
+  "scripts/tests/portable-attribution.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL inert attribution, required actors, scope, privilege and portable round-trip controls"
   }
 }

@@ -315,7 +315,9 @@
         "action": "text",
         "previous_role": "text?",
         "next_role": "text?",
-        "created_at": "timestamptz"
+        "created_at": "timestamptz",
+        "actor_attribution_id": "uuid?",
+        "subject_attribution_id": "uuid?"
       },
       "entity": "access-history",
       "key": ["id"],
@@ -340,7 +342,8 @@
         "last_modified_by": "uuid?",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "last_modified_by_attribution_id": "uuid?"
       },
       "entity": "account",
       "key": ["id"],
@@ -767,7 +770,8 @@
         "requested_by": "uuid?",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "requested_by_attribution_id": "uuid?"
       },
       "entity": "import-batch",
       "key": ["id"],
@@ -1057,7 +1061,7 @@
       "scope": "budget",
       "columns": {
         "id": "uuid",
-        "actor_id": "uuid",
+        "actor_id": "uuid?",
         "budget_id": "uuid",
         "photo_sha256": "text",
         "name": "text?",
@@ -1065,7 +1069,8 @@
         "size_unit": "text?",
         "pack_count": "int8?",
         "provider_model": "text",
-        "created_at": "timestamptz"
+        "created_at": "timestamptz",
+        "actor_attribution_id": "uuid?"
       },
       "entity": "package-read",
       "key": ["id"],
@@ -1102,7 +1107,8 @@
         "created_by": "uuid?",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "created_by_attribution_id": "uuid?"
       },
       "entity": "product-mapping",
       "key": ["id"],
@@ -1213,7 +1219,8 @@
         "state": "text",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "requested_by_attribution_id": "uuid?"
       },
       "entity": "receipt-batch",
       "key": ["id"],
@@ -1339,7 +1346,7 @@
       "columns": {
         "id": "uuid",
         "budget_id": "uuid",
-        "requested_by": "uuid",
+        "requested_by": "uuid?",
         "input_revision": "int8",
         "input_sha256": "text",
         "schema_version": "int8",
@@ -1348,7 +1355,8 @@
         "provider_model": "text",
         "proposal": "jsonb",
         "expires_at": "timestamptz",
-        "created_at": "timestamptz"
+        "created_at": "timestamptz",
+        "requested_by_attribution_id": "uuid?"
       },
       "entity": "receipt-sync-proposal",
       "key": ["id"],
@@ -1371,7 +1379,8 @@
         "created_by": "uuid?",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "created_by_attribution_id": "uuid?"
       },
       "entity": "receipt-sync-rule",
       "key": ["id"],
@@ -1427,7 +1436,8 @@
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
         "version": "int8",
-        "search_text": "text"
+        "search_text": "text",
+        "created_by_attribution_id": "uuid?"
       },
       "entity": "receipt",
       "key": ["id"],
@@ -1451,7 +1461,8 @@
         "created_by": "uuid?",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "created_by_attribution_id": "uuid?"
       },
       "entity": "recipe-image",
       "key": ["id"],
@@ -1511,7 +1522,8 @@
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
         "version": "int8",
-        "search_text": "text"
+        "search_text": "text",
+        "created_by_attribution_id": "uuid?"
       },
       "entity": "recipe",
       "key": ["id"],
@@ -1626,7 +1638,10 @@
         "sort_order": "numeric",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "checked_by_attribution_id": "uuid?",
+        "added_by_attribution_id": "uuid?",
+        "assigned_to_attribution_id": "uuid?"
       },
       "entity": "shopping-item",
       "key": ["id"],
@@ -1647,7 +1662,8 @@
         "created_by": "uuid?",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "created_by_attribution_id": "uuid?"
       },
       "entity": "shopping-list",
       "key": ["id"],
@@ -1921,6 +1937,22 @@
         "destination_id": "uuid",
         "live_source": "bool"
       }
+    },
+    {
+      "schema": "public",
+      "table": "budget_attributions",
+      "scope": "budget",
+      "entity": "attribution",
+      "key": ["id"],
+      "columns": {
+        "id": "uuid",
+        "budget_id": "uuid",
+        "source_budget_id": "uuid",
+        "source_actor_id": "uuid"
+      },
+      "ownership": [],
+      "attribution": [],
+      "omit": {}
     }
   ]
 }

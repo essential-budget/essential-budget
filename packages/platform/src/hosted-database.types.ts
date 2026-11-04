@@ -1144,6 +1144,8 @@ export type Database = {
         previous_role: string | null;
         next_role: string | null;
         created_at: string;
+        actor_attribution_id: string | null;
+        subject_attribution_id: string | null;
       };
       accounts: {
         id: string;
@@ -1159,6 +1161,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        last_modified_by_attribution_id: string | null;
       };
       asset_revisions: {
         owner_user_id: string;
@@ -1264,6 +1267,12 @@ export type Database = {
         role: string;
         created_at: string;
         version: string;
+      };
+      budget_attributions: {
+        id: string;
+        budget_id: string;
+        source_budget_id: string;
+        source_actor_id: string;
       };
       budgets: {
         id: string;
@@ -1423,6 +1432,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        requested_by_attribution_id: string | null;
       };
       instance_members: {
         user_id: string;
@@ -1598,7 +1608,7 @@ export type Database = {
       };
       package_reads: {
         id: string;
-        actor_id: string;
+        actor_id: string | null;
         budget_id: string;
         photo_sha256: string;
         name: string | null;
@@ -1607,6 +1617,7 @@ export type Database = {
         pack_count: string | null;
         provider_model: string;
         created_at: string;
+        actor_attribution_id: string | null;
       };
       pending_object_deletions: {
         object_id: string;
@@ -1628,6 +1639,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        created_by_attribution_id: string | null;
       };
       product_names: {
         id: string;
@@ -1693,6 +1705,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        requested_by_attribution_id: string | null;
       };
       receipt_images: {
         receipt_id: string;
@@ -1756,7 +1769,7 @@ export type Database = {
       receipt_sync_proposals: {
         id: string;
         budget_id: string;
-        requested_by: string;
+        requested_by: string | null;
         input_revision: string;
         input_sha256: string;
         schema_version: string;
@@ -1766,6 +1779,7 @@ export type Database = {
         proposal: DatabaseJson;
         expires_at: string;
         created_at: string;
+        requested_by_attribution_id: string | null;
       };
       receipt_sync_rules: {
         id: string;
@@ -1779,6 +1793,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        created_by_attribution_id: string | null;
       };
       receipts: {
         id: string;
@@ -1825,6 +1840,7 @@ export type Database = {
         updated_at: string;
         version: string;
         search_text: string;
+        created_by_attribution_id: string | null;
       };
       recipe_images: {
         id: string;
@@ -1837,6 +1853,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        created_by_attribution_id: string | null;
       };
       recipe_ingredients: {
         id: string;
@@ -1875,6 +1892,7 @@ export type Database = {
         updated_at: string;
         version: string;
         search_text: string;
+        created_by_attribution_id: string | null;
       };
       schedule_positions: {
         budget_id: string;
@@ -1946,6 +1964,9 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        checked_by_attribution_id: string | null;
+        added_by_attribution_id: string | null;
+        assigned_to_attribution_id: string | null;
       };
       shopping_lists: {
         id: string;
@@ -1957,6 +1978,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        created_by_attribution_id: string | null;
       };
       source_identities: {
         id: string;

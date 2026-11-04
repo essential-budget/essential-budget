@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [inert attribution increment](evidence/05.5-portable-attribution.md)
+preserves original actors in budget-scoped historical records without creating users
+or access grants. Sixteen live/inert alternatives retain required attribution and
+scope constraints. The full local database graph passes 1,396 checks; subsequent
+scope-test and shopping-transition corrections pass all 119 affected checks.
+Actor binding, full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA implementation without GCP.
+
 The [historical identity increment](evidence/05.5-portable-restore-history.md)
 keeps stable schedule, account, category and flow identities after original resource
 deletion, including transfer accounts and parent categories in historical snapshots.
@@ -804,7 +812,7 @@ before 03.4/03.5. See the [current checkpoint](checkpoint.md) and
 | 02    | [Database, identity, and security](02-database-security.md)          | 01                                                         | In progress                      |
 | 03    | [Desktop runtime and adapters](03-desktop-adapters.md)               | 00, 01, 02 minimal schema                                  | Explicitly deferred by developer |
 | 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02; 03.1 shared/hosted boundary                            | In progress                      |
-| 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | In progress (website/PWA)         |
+| 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | In progress (website/PWA)        |
 | 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | Planned                          |
 | 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | Planned                          |
 | 08    | [Provider integrations](08-ai-integrations.md)                       | 01-04; settings shell in 06                                | Planned                          |

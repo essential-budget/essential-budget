@@ -75,7 +75,7 @@ describe("native portable constraints and selected source references", () => {
   });
   const last = (sql: string) => runRestoreControl(database, sql);
 
-  it("binds all 127 retained foreign keys to actual columns and explicit identity dispositions", async () => {
+  it("binds all 144 retained foreign keys to actual columns and explicit identity dispositions", async () => {
     const inventory = portableSchemaInventorySchema.parse(
       JSON.parse(readFileSync("supabase/portable-inventory.json", "utf8")),
     );
@@ -149,7 +149,7 @@ describe("native portable constraints and selected source references", () => {
         match: reference.match,
       })),
     ).toEqual(expected);
-    expect(profile).toHaveLength(127);
+    expect(profile).toHaveLength(144);
     const alternate: string[] = [];
     for (const reference of profile) {
       const source = sources.get(reference.source)!;

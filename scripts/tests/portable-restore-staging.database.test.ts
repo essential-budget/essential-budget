@@ -96,13 +96,15 @@ describe("authorized isolated portable row staging", () => {
         ),
       ).toBe("f");
     }
-    const unsupported = manifest({ attribution: 1 });
-    expect(portableManifestSchema.safeParse(unsupported).success).toBe(true);
+    const withAttribution = manifest({ attribution: 1 });
+    expect(portableManifestSchema.safeParse(withAttribution).success).toBe(
+      true,
+    );
     expect(
       await database.sql(
-        `SELECT eb_private.fn_portable_restore_manifest_valid(${json(unsupported)})`,
+        `SELECT eb_private.fn_portable_restore_manifest_valid(${json(withAttribution)})`,
       ),
-    ).toBe("f");
+    ).toBe("t");
   });
 
   it("replays exact begins but refuses changed metadata without creating live data", async () => {

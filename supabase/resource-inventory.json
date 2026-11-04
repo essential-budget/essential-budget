@@ -277,6 +277,13 @@
         "portable_restore_receipts",
         "portable_restore_historical_ids"
       ]
+    },
+    {
+      "family": "inert-budget-attribution",
+      "schema": "public",
+      "scopeRule": "budget",
+      "test": "scripts/tests/portable-attribution.database.test.ts",
+      "tables": ["budget_attributions"]
     }
   ],
   "functions": [
@@ -1333,6 +1340,16 @@
     {
       "name": "eb_private.fn_portable_restore_history_key",
       "test": "scripts/tests/portable-restore-history.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_attribution_identity",
+      "test": "scripts/tests/portable-attribution.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_replace_inert_attribution",
+      "test": "scripts/tests/portable-attribution.database.test.ts",
       "hostedExecute": []
     }
   ]

@@ -451,6 +451,18 @@
       "scope": "hosted",
       "file": "supabase/migrations/0075_portable_restore_history.sql",
       "sha256": "49a1edff282d97c03c235d586552f47ac7034d4a4783651ff9e326fd77c969be"
+    },
+    {
+      "id": "0076_inert_budget_attribution",
+      "scope": "shared",
+      "file": "supabase/migrations/0076_inert_budget_attribution.sql",
+      "sha256": "5b7711bd3e61adc627402b1dbff87d82c01cf076adb3d06acd7524bc698a4c1c"
+    },
+    {
+      "id": "0077_portable_attribution_codec",
+      "scope": "hosted",
+      "file": "supabase/migrations/0077_portable_attribution_codec.sql",
+      "sha256": "3d4f9a56538d21737fce53c9d557d00630698f97105528998c2c5f25102ee635"
     }
   ]
 }

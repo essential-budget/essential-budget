@@ -79,6 +79,7 @@ export const account = {
   balance: "9007199254740991",
   sort_order: "1.00000000",
   version: "1",
+  last_modified_by_attribution_id: null,
   last_modified_by: id(4),
   created_at: "2026-01-02T03:04:05.123456Z",
   updated_at: "2026-01-02T03:04:05.654321Z",
