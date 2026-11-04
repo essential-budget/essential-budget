@@ -511,6 +511,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0085_native_restore_trial.sql",
       "sha256": "bdd9dc19f6cc198fea6be15e600610d20bc360545347d8557863ac38309798f7"
+    },
+    {
+      "id": "0086_portable_restore_images",
+      "scope": "hosted",
+      "file": "supabase/migrations/0086_portable_restore_images.sql",
+      "sha256": "28f3f4771c13b93106d5d8c926cf63cb642fea4e281deda5747e68bf01c8f01c"
     }
   ]
 }

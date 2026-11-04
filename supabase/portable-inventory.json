@@ -1971,6 +1971,37 @@
         "destination_id": "uuid",
         "source_row": "bool"
       }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_images",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "stage_id": "uuid",
+        "source_id": "uuid",
+        "object_id": "uuid",
+        "metadata": "jsonb",
+        "created_at": "timestamptz",
+        "verified_at": "timestamptz?"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_image_cleanup",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "object_id": "uuid",
+        "stage_id": "uuid",
+        "created_at": "timestamptz",
+        "next_run_at": "timestamptz",
+        "claim_token": "uuid?",
+        "claim_fence": "int8",
+        "lease_expires_at": "timestamptz?",
+        "failures": "int4",
+        "absence_observed_at": "timestamptz?"
+      }
     }
   ]
 }

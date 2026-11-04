@@ -66,7 +66,12 @@ describe.each(["local", "hosted"] as const)(
               "recipes",
               "recipe_ingredients",
             ].map((table) => `public.${table}.tr_search_write_lock`),
-            ...(mode === "hosted" ? ["auth.users.tr_auth_users_00_lock"] : []),
+            ...(mode === "hosted"
+              ? [
+                  "auth.users.tr_auth_users_00_lock",
+                  "eb_private.portable_restore_images.tr_portable_restore_images_00_lock",
+                ]
+              : []),
           ];
           expect(
             JSON.parse(

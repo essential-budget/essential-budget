@@ -276,7 +276,9 @@
         "portable_restore_rows",
         "portable_restore_receipts",
         "portable_restore_historical_ids",
-        "portable_restore_actor_ids"
+        "portable_restore_actor_ids",
+        "portable_restore_images",
+        "portable_restore_image_cleanup"
       ]
     },
     {
@@ -1416,6 +1418,51 @@
     {
       "name": "eb_private.fn_portable_restore_validate_financial",
       "test": "scripts/tests/native-restore-trial.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_context",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_reserve",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_verify",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_images_complete",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_track",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_restore_image_identity",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_cleanup_allowed",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_cleanup_claim",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_cleanup_finish",
+      "test": "scripts/tests/portable-restore-images.database.test.ts",
       "hostedExecute": []
     }
   ]

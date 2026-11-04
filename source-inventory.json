@@ -3694,5 +3694,13 @@
   "scripts/tests/native-restore-trial.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL controls for actual native financial relationships, failure rollback, precision, authority and cleanup"
+  },
+  "supabase/migrations/0086_portable_restore_images.sql": {
+    "kind": "effect",
+    "reason": "Private restored-image reservations, trusted metadata attestation, permanent retired identities and bounded fenced cleanup"
+  },
+  "scripts/tests/portable-restore-images.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL controls for restore image authority, exact metadata, replay, expiry, cleanup and identity collision protection"
   }
 }

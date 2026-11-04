@@ -1,5 +1,37 @@
 # Resolved defects
 
+## D825 — Hosted lock-order controls fail after adding the private image deletion lock
+
+The frozen full image graph reports four failed hosted lock-order controls while
+all four local counterparts pass. The hosted control compares the exact enabled
+statement-lock trigger inventory before running its races; its expected list does
+not yet include the newly added private image-reservation delete lock. Preserve the
+frozen run until completion, inspect its final assertion, then update the exact
+inventory if confirmed and rerun every lock-order race. Do not weaken the inventory
+comparison or count skipped race work as passing.
+
+Resolution: The full graph confirms only the missing private deletion-lock entry in all four hosted failures (1,538 other cases pass). The exact expected inventory now includes it; all eight local/hosted races pass in 21.16 seconds. No production SQL or other implementation bytes changed. See [image staging evidence](../plans/migration/evidence/05.5-portable-restore-images.md).
+
+## D823 — Restored image migration duplicates the existing file lock trigger
+
+The first image database attempt fails migration setup before running its 37 cases.
+A bounded disposable diagnostic reports SQLSTATE 42710: the file statement lock
+trigger already exists for updates and deletes. Replace that trigger in the new
+migration with one covering inserts, updates and deletes; do not remove the earlier
+protection or change historical migration bytes.
+
+Resolution: The new migration replaces the existing trigger with insert/update/delete coverage. The corrected expanded graph passes all 63 checks, including normal image intents, restore native trials and cleanup. See [image staging evidence](../plans/migration/evidence/05.5-portable-restore-images.md).
+
+## D824 — Image reservation fixtures observe their command's pre-write snapshot
+
+After the trigger correction, 35 image controls pass and two scope cases fail:
+returned reservations are correct but a scalar subquery in the same SELECT observes
+zero reservations. Run the write in its own SQL command, then inspect the durable
+row count and exact replay. Preserve the requirement for one private reservation
+and zero live file metadata; do not weaken the expected count.
+
+Resolution: The fixtures write before the assertion command, then verify exact replay and one private reservation with zero live metadata in both scopes. All 63 expanded checks pass. See [image staging evidence](../plans/migration/evidence/05.5-portable-restore-images.md).
+
 ## D797 — Actual snapshot-to-staging controls fail before completing their proof
 
 The first staging database graph reports eleven passes and two failures in 9.17

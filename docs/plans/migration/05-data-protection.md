@@ -250,6 +250,13 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [private restored-image protocol](evidence/05.5-portable-restore-images.md)
+reserves allocated file IDs without publishing metadata, binds exact trusted image
+attestations and retains cleanup identities after cancellation. Retired IDs cannot
+be reused while late storage deletions may still finish. Complete byte-upload/runtime
+composition, remaining JSON semantics and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
 The [native financial trial](evidence/05.5-native-restore-trial.md) exercises actual
 financial tables, triggers, deferred relationships and shared calculations, then
 rolls back every trial write. All 208 affected SQL checks pass. Exact retained values,

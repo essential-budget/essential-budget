@@ -181,6 +181,25 @@ export type Database = {
         destination_id: string;
         live_source: boolean;
       };
+      portable_restore_image_cleanup: {
+        object_id: string;
+        stage_id: string;
+        created_at: string;
+        next_run_at: string;
+        claim_token: string | null;
+        claim_fence: string;
+        lease_expires_at: string | null;
+        failures: number;
+        absence_observed_at: string | null;
+      };
+      portable_restore_images: {
+        stage_id: string;
+        source_id: string;
+        object_id: string;
+        metadata: DatabaseJson;
+        created_at: string;
+        verified_at: string | null;
+      };
       portable_restore_receipts: {
         stage_id: string;
         entity: string;
@@ -881,6 +900,53 @@ export type Database = {
         Returns: string | null;
       };
       fn_portable_restore_history_map: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_image_cleanup_allowed: {
+        Args: {
+          target: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_portable_restore_image_cleanup_claim: {
+        Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_image_cleanup_finish: {
+        Args: {
+          target: string | null;
+          token: string | null;
+          fence_value: string | null;
+          absent: boolean | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_image_context: {
+        Args: {
+          target: string | null;
+          source: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_image_reserve: {
+        Args: {
+          target: string | null;
+          source: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_image_verify: {
+        Args: {
+          target: string | null;
+          source: string | null;
+          actual: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_images_complete: {
         Args: {
           target: string | null;
         };

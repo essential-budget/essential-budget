@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## Private restored images verified; continue actual byte processing (2026-11-04)
+
+Native financial trial is committed as `6951fa6`, docs mirror `af529e8`, preserving
+all 671 original non-document files/staged drafts. Current image protocol reserves
+allocated IDs without live metadata, binds exact private attestations, requires all
+selected image receipts and retains permanent cleanup identities after cancellation.
+Retired IDs cannot be reused, preventing delayed deletion from reaching unrelated
+new files. Live published metadata and active reservations block cleanup. Every image
+write rechecks selected authority; purge and fenced maintenance remain bounded.
+
+The frozen full database graph runs 1,542 cases/79 suites: 1,538 pass and four exact
+hosted trigger inventories omit the new private lock (D825), in 1,123.91 seconds.
+All 44 image cases pass. The test-only inventory correction passes all eight local/
+hosted lock-order races in 21.16 seconds. No production SQL changes after the full
+run. Package checks pass ten uncached tasks in 8.962 seconds; corrected static checks
+pass nine uncached tasks in 12.594 seconds. All eighteen browser mutation checks pass
+in 73.194 seconds. Formatting, privacy/links, bindings and owned-resource absence
+pass. Hosted tables/columns are 98/1,006, handwritten inventory 926, UI 0.0.76 and
+licenses 1,271. All 128 pure sources retain prior per-file four-metric 100% proof.
+D823–D825 are resolved with original findings preserved; D772/D795/D796 remain open.
+Next unused defect: D826. See [image protocol evidence](evidence/05.5-portable-restore-images.md).
+
+Final eleven-file binding: `.local/restore-images-tested-implementation.json`;
+initial full-run ten-file binding: `.local/restore-images-before-lock-fixture.json`.
+Finish guarded commit/docs mirror, then integrate actual image upload/readback/decoder
+work from the ignored continuation notes. The isolated draft passes 32 controls,
+including four real SQL/decoder/transport cases, and two draft policy modules pass
+all four coverage metrics. These are draft results, not integrated acceptance.
+Integrate through normal exports/inventory and required checks; reuse existing image
+metadata equality and trusted service exchange. Do not expose fake caller identity.
+Complete cleanup service composition, retained JSON semantics and atomic publication,
+then personal export, public transport, scheduled cleanup and localized UI. Continue
+through checkpoints and compaction; website/PWA first, no GCP dependency.
+
 ## Native financial trial verified; continue restored image staging (2026-11-04)
 
 Personal projection is committed as `820bb15`, docs mirror `a03b777`, preserving all
