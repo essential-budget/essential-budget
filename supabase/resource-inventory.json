@@ -1293,6 +1293,21 @@
       "name": "eb_private.fn_portable_restore_purge",
       "test": "scripts/tests/portable-restore-staging.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_reference_profile",
+      "test": "scripts/tests/portable-restore-constraints.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_native_rows",
+      "test": "scripts/tests/portable-restore-constraints.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate",
+      "test": "scripts/tests/portable-restore-constraints.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

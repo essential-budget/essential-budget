@@ -821,6 +821,10 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_reference_profile: {
+        Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_append: {
         Args: {
           target: string | null;
@@ -842,6 +846,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_portable_restore_native_rows: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_purge: {
         Args: {
           target: string | null;
@@ -858,6 +868,13 @@ export type Database = {
       fn_portable_restore_rows_finish: {
         Args: {
           target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_validate: {
+        Args: {
+          target: string | null;
+          selected: (string | null)[] | null;
         };
         Returns: DatabaseJson | null;
       };

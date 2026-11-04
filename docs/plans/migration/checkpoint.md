@@ -1,5 +1,32 @@
 # Migration session checkpoint
 
+## Native constraints and references verified; continue ID mapping (2026-11-04)
+
+Staging is committed as `ece1626`, with documentation mirror `d969b60` and all
+671 original non-document files/staged drafts preserved. Current native validation
+checks exact values, actual constraints and all 127 retained foreign keys against
+explicitly selected sources. Numeric rounding is refused. No live financial writes,
+identity grants or completed-restore claim are added.
+
+All 70 SQL checks across six suites pass in 48.16 seconds (48.481-second graph).
+Package build/lint/styles/types pass ten uncached tasks in 8.474 seconds. All eighteen
+mutation smoke cases pass in 74.731 seconds. Final static/unused/artifact checks pass
+nine tasks, three cached, in 5.710 seconds: 1,212 inputs, 35 artifacts, 1,271 licenses.
+Inventory is 903; hosted catalog is 93/954, local unchanged, UI 0.0.76. All 128 pure
+files retain byte-identical prior four-metric 100% proof. Prior units/integrations/
+components are not claimed as rerun. D799–D801 are resolved with failures preserved;
+D772/D795/D796 remain open. Next unused defect: D802. See
+[constraint evidence](evidence/05.5-portable-restore-constraints.md).
+
+Frozen nine-file binding: `.local/portable-constraints-tested-implementation.json`.
+Complete the guarded local commit/docs mirror, then proceed immediately to stable
+destination identities and composite key mapping. Bind selected sources immutably;
+exact retries must retain IDs. Ownership maps to the authorized destination actor,
+while historical actors require inert storage before publication. Native financial
+triggers, image staging, authorized atomic publication, public scoped transport,
+scheduled cleanup, personal-asset export and localized UI remain required.
+Never stop at a checkpoint, commit or compaction; website/PWA first, no GCP.
+
 ## Isolated row staging implemented; continue dependency validation (2026-11-01)
 
 The row-validation increment is committed as `c490f3d`, documentation mirror

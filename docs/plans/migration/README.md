@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [native constraint/reference increment](evidence/05.5-portable-restore-constraints.md)
+checks actual native table constraints and all 127 retained foreign keys against
+explicitly selected staged sources. Silent numeric rounding is rejected; JSON null
+and nested numeric precision survive validation. All 70 database checks and package
+build/lint/type checks pass. Financial triggers, destination identities, inert
+attribution, images and atomic publication remain required. No acceptance row
+advances; continue website/PWA implementation without desktop or GCP dependencies.
+
 The [authorized row-staging increment](evidence/05.5-portable-restore-staging.md)
 accepts 64 KiB units, assembles large native rows, rejects duplicate source keys and
 scope mismatches, and commits exact retry receipts with transactional cleanup.

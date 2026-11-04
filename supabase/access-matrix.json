@@ -1958,6 +1958,21 @@
       "name": "eb_private.fn_portable_restore_purge",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_reference_profile",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_native_rows",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

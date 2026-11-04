@@ -5,7 +5,8 @@ publication and scoped management/downloads are implemented. Browser archive ass
 immutable selected-file staging, indexed consume-once extraction and bounded production
 authentication are implemented and locally verified. Private exact row-field/type
 validation now preserves native precision and enforces column domains. Private
-actor-bound isolated row staging is implemented. Dependency/table/financial checks,
+actor-bound isolated row staging, native table constraints and selected-source
+references are implemented. Financial trigger invariants,
 identity remapping, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
@@ -65,6 +66,30 @@ and expired cleanup remove at most 256 records per transaction. All tables and
 routines remain inaccessible to application/service roles until public transport,
 scheduled cleanup and complete restore validation are composed. See
 [staging evidence](../plans/migration/evidence/05.5-portable-restore-staging.md).
+
+## Native constraints and explicit source references
+
+Validation locks and authorizes every explicitly selected stage in stable order.
+Missing, duplicate, incomplete or ambiguously repeated source selections are refused.
+Each entity is checked in an isolated temporary native table with its actual domains,
+NOT NULL, CHECK, generated columns and unique indexes. Source values must survive
+native conversion unchanged; numeric typmod rounding causes an atomic refusal.
+JSONB text is decoded directly, preserving JSON null and arbitrary nested precision.
+Temporary tables are dropped and transaction rollback protects failure cleanup.
+
+The fixed reference profile binds all 127 retained foreign keys to the current
+catalog. Retained targets must resolve exactly once among selected staged sources,
+including composite scope columns and scoped GTIN alternate keys. An unrelated live
+destination row cannot satisfy a missing source dependency. Personal ordering and
+last-selected-budget settings require the selected budget. Built-in currencies are
+validated; ownership, historical actors and invitation identifiers remain explicit
+future rewrites and cannot create users or permissions.
+
+All three routines remain private invokers with hardened search paths. Their result
+is provisional: native financial triggers, destination ID allocation, inert actor
+storage, image validation and authorized atomic publication remain required. No
+stage-state transition or financial write is introduced. See
+[constraint evidence](../plans/migration/evidence/05.5-portable-restore-constraints.md).
 
 ## Bounded stored container primitives
 

@@ -1,14 +1,23 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { portableManifestSchema } from "../../packages/core/src/portable-manifest.js";
 import {
-  budgetPortableKinds,
-  personalPortableKinds,
-  portableManifestSchema,
-} from "../../packages/core/src/portable-manifest.js";
+  quote,
+  auth,
+  target,
+  manifest,
+  begin,
+  open,
+  append,
+  encodedRow,
+  invalid,
+  account,
+  runRestoreControl,
+} from "./portable-restore-fixture.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
-import { budget, claims, fixture, id, json } from "./mutation-fixture.js";
+import { budget, fixture, id, json } from "./mutation-fixture.js";
 import {
   accountSeed,
   remember,
@@ -16,80 +25,6 @@ import {
   refuse,
 } from "./backup-snapshot-fixture.js";
 
-const quote = (value: string) => "'" + value.replaceAll("'", "''") + "'";
-const auth = (actor = 1) =>
-  claims(actor).replace("SET LOCAL ROLE authenticated; ", "");
-const target = "current_setting('synthetic.restore')::uuid";
-const manifest = (counts: Record<string, number> = {}, personal = false) => {
-  const contents: Record<string, number> = Object.fromEntries(
-    (personal ? personalPortableKinds : budgetPortableKinds).map((kind) => [
-      kind,
-      0,
-    ]),
-  );
-  if (personal) contents["user-settings"] = 1;
-  else {
-    contents.budget = 1;
-    contents["budget-guard"] = 1;
-  }
-  Object.assign(contents, counts);
-  const partCount =
-    Object.values(contents).filter((count) => count > 0).length +
-    contents["file-object"]!;
-  return {
-    format: "essential-budget-portable-v1",
-    contentVersion: 1,
-    generationId: id(2000),
-    createdAt: "2026-01-02T03:04:05.000Z",
-    sourceId: personal ? id(1) : budget,
-    key: {
-      keyId: id(2001),
-      recipient: "age1" + "q".repeat(58),
-      identitySha256: "a".repeat(64),
-    },
-    firstPage: {
-      id: id(2002),
-      ciphertextBytes: 200,
-      ciphertextSha256: "b".repeat(64),
-    },
-    pageCount: Math.ceil(partCount / 256),
-    partCount,
-    imageCount: contents["file-object"],
-    scope: personal ? "personal-assets" : "budget",
-    ...(personal ? {} : { currencyLocked: false }),
-    contents,
-  };
-};
-const begin = (value = manifest(), requestId = id(2100)) =>
-  `eb_private.fn_portable_restore_begin(${json({ requestId, manifest: value })})`;
-const open = (value = manifest()) =>
-  `SELECT set_config('synthetic.restore',(${begin(value)}->>'stageId'),true);`;
-const append = (
-  kind: string,
-  offset: number,
-  bytes: Uint8Array,
-  stage = target,
-) =>
-  `eb_private.fn_portable_restore_append(${stage},${quote(kind)},${offset},${quote(Buffer.from(bytes).toString("base64"))})`;
-const encodedRow = (value: unknown) =>
-  Buffer.from(JSON.stringify(value) + "\n");
-const invalid = (expression: string) =>
-  refuse(`PERFORM ${expression}`, "22023", "EB_RECOVERY_INVALID");
-const account = {
-  id: id(2200),
-  budget_id: budget,
-  bank_account_id: null,
-  name: "Synthetic á🌲",
-  description: null,
-  icon_name: null,
-  type: "checking",
-  balance: "9007199254740991",
-  sort_order: "1.00000000",
-  version: "1",
-  last_modified_by: id(4),
-  created_at: "2026-01-02T03:04:05.123456Z",
-  updated_at: "2026-01-02T03:04:05.654321Z",
-};
 const tally = `SELECT jsonb_build_array(
   (SELECT count(*) FROM eb_private.portable_restore_rows WHERE stage_id=${target}),
   (SELECT count(*) FROM eb_private.portable_restore_receipts WHERE stage_id=${target}),
@@ -110,21 +45,7 @@ describe("authorized isolated portable row staging", () => {
   afterAll(async () => {
     if (database) await database.dispose();
   });
-  const last = async (sql: string) => {
-    const output = await database
-      .sql(`BEGIN;${auth()}${sql}ROLLBACK;`)
-      .catch(async () => {
-        const diagnostic = await database.sql(`BEGIN;${auth()}
-        SELECT set_config('synthetic.restore_error','none',true);
-        DO $diagnostic$ BEGIN EXECUTE $subject$${sql}$subject$;
-        EXCEPTION WHEN OTHERS THEN PERFORM set_config('synthetic.restore_error',SQLSTATE||' '||left(SQLERRM,200),true); END $diagnostic$;
-        SELECT current_setting('synthetic.restore_error');ROLLBACK;`);
-        throw new Error(
-          "Synthetic staging control: " + diagnostic.split("\n").at(-2),
-        );
-      });
-    return output.split("\n").at(-2);
-  };
+  const last = (sql: string) => runRestoreControl(database, sql);
 
   it("binds exact manifest metadata to the shared format and refuses malformed roots", async () => {
     for (const root of [
@@ -470,7 +391,7 @@ describe("authorized isolated portable row staging", () => {
     expect(
       await database.sql(`SELECT count(*),bool_and(NOT p.prosecdef),bool_and(p.proconfig @> ARRAY['search_path=pg_catalog'])
       FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='eb_private' AND p.proname LIKE 'fn_portable_restore_%'`),
-    ).toBe("6|t|t");
+    ).toBe("8|t|t");
     for (const role of ["anon", "authenticated", "service_role"]) {
       expect(
         await database.sql(`SELECT bool_or(has_table_privilege('${role}',c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'))

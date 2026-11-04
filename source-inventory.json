@@ -3598,5 +3598,17 @@
   "scripts/tests/portable-restore-staging.database.test.ts": {
     "kind": "test",
     "reason": "Actual authorized isolated staging, lossless large-row assembly, replay, rollback, source binding and cleanup boundaries"
+  },
+  "supabase/migrations/0073_portable_restore_constraints.sql": {
+    "kind": "effect",
+    "reason": "Private native constraint copies and fixed source-reference validation across explicitly selected restore stages"
+  },
+  "scripts/tests/portable-restore-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic portable manifests, exact wire rows and private staging calls shared by disposable database controls"
+  },
+  "scripts/tests/portable-restore-constraints.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual native row constraints, complete foreign-key classification, selected-source resolution and provisional validation cleanup"
   }
 }

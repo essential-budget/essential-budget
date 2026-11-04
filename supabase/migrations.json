@@ -433,6 +433,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0072_portable_restore_staging.sql",
       "sha256": "4d0fdd60f3b4d7baca1854bad1277a35b0e7ed58825fb1a57708fcbebfdd7a3c"
+    },
+    {
+      "id": "0073_portable_restore_constraints",
+      "scope": "hosted",
+      "file": "supabase/migrations/0073_portable_restore_constraints.sql",
+      "sha256": "05e156a2abe8b53ca918a0bb35f58940b981d79cc36f2c518d0cb916837b4ee9"
     }
   ]
 }
