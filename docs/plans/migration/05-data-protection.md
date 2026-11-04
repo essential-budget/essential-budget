@@ -250,6 +250,16 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [event-notice checkpoint](evidence/05.5-restore-notification-notices.md)
+validates thirteen retained notice kinds, keeps actor/invitation history inactive
+and maps bank connections only within selected source budgets. The 139-case SQL
+run has 138 passes and one test-arrangement failure; all seventeen corrected
+personal-projection cases pass on unchanged production bytes. All 139 cases have
+passing evidence across those runs. D838 is resolved. All 1,035 units pass and
+145 pure files meet per-file four-metric 100%. System messages, appearance data,
+publication and export/UI composition remain required. Continue website/PWA work
+without GCP through verified checkpoints and compaction.
+
 The [bill-due digest checkpoint](evidence/05.5-restore-notification-digest.md)
 retains exact per-currency totals and maps selected budget/flow references while
 keeping unavailable or historical references inactive. The initial 126-case SQL

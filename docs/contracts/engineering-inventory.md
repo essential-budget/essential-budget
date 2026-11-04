@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 991 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 996 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained event notices in 05.5
+
+The [event-notice checkpoint](../plans/migration/evidence/05.5-restore-notification-notices.md)
+validates thirteen retained notice kinds, keeps actor/invitation history inactive
+and maps bank connections only within selected source budgets. The 139-case SQL
+run has 138 passes and one test-arrangement failure; all seventeen corrected
+personal-projection cases pass on unchanged production bytes. All 139 cases have
+passing evidence across those runs. D838 is resolved. All 1,035 units pass and
+145 pure files meet per-file four-metric 100%. System messages, appearance data,
+publication and export/UI composition remain required. Continue website/PWA work
+without GCP through verified checkpoints and compaction.
+
+One pure discriminated schema and exact SQL validate thirteen event bodies. A
+private selected-source projector maps bank references while preserving inactive
+history and original JSON text when values are unchanged. All 145 pure files reach
+100% statements/branches/functions/lines: 3,271/2,507/713/3,008. Tables/columns stay
+98/1,006; local types, UI 0.0.76 and 1,271 license entries remain unchanged. Private
+restore routines advance to 37 with every hardening/role-denial assertion retained.
 
 ## Retained notification digests in 05.5
 

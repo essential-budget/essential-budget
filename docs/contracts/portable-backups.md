@@ -319,6 +319,40 @@ must honor historical variants and recheck current access. This increment valida
 bill-due parameters only; other notification kinds, scheduling and delivery remain
 separate requirements. See [digest evidence](../plans/migration/evidence/05.5-restore-notification-digest.md).
 
+## Retained invitation, access, bank and receipt notices
+
+Thirteen version-1 notice payloads retain invitation/access changes, budget updates
+and deletion, member departures, ownership changes, bank authentication/restoration,
+receipt price/annual recap and account-removal notices. Each kind has a strict
+payload. Actor snapshots contain an explicit historical-user marker, an original
+UUID or unknown/null identity, and a retained label. They never resolve to current
+membership, permissions or a new Auth identity. Recorded permission changes and
+accepted/declined responses remain historical facts; top-level invitation IDs are
+still deactivated by personal projection.
+
+Labels, product identifiers, merchant names and optional omissions remain exact.
+Receipt amounts use nonnegative integer minor units and a supported currency.
+Annual years and counters are bounded integers. Unknown fields, active actor kinds,
+embedded credentials, links, unsupported roles/reasons, null optional values and
+unsafe counters fail. Saved bank reasons distinguish required login, withdrawn
+permission and an ended connection; old commercial lifecycle reasons are excluded.
+
+Bank references map only within an explicitly selected source budget and its
+matching connection row. Missing or unselected connections become historical-bank-
+connection references with original IDs. Previously historical references stay
+inactive even if a selected live row has the same ID. Connection notices do not
+reconnect an integration: restored bank rows still require fresh authorization.
+Price notices must match a selected source budget's currency; unavailable budget
+identity remains historical without converting the archived price.
+
+Unchanged parameter JSON retains its original text. Only a changed bank reference
+requires serialization of the projected JSON. Native validation recomputes the
+result; malformed payloads, source/output tampering or lost authority roll back the
+current batch and cursor. Current notifications, users, grants and credentials
+remain untouched. Private validators and projectors are hardened invoker routines.
+Bill-due digests use their separate contract; system-message link validation remains
+pending. See [notice evidence](../plans/migration/evidence/05.5-restore-notification-notices.md).
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload
