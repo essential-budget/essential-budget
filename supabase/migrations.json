@@ -625,6 +625,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0104_restore_staging_api.sql",
       "sha256": "6a3fc6ec020eacc03924fe1c5bf2849d7903eb381904b3e32a1077b6115e1d10"
+    },
+    {
+      "id": "0105_restore_session_fencing",
+      "scope": "hosted",
+      "file": "supabase/migrations/0105_restore_session_fencing.sql",
+      "sha256": "622806489e8c56c701eb267fb53429f251ca37f2a91eba5d58c322b2c7d6b89d"
     }
   ]
 }

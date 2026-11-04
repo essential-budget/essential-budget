@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [restore session authority fix](evidence/05.5-restore-session-fencing.md)
+serializes Auth session changes with current identity checks and rejects expiry
+by actual wall-clock time during long restore statements. A reproduced stale
+snapshot previously retained access after session deletion; the corrected control
+refuses it. Existing mutation authorization is preserved, and maintenance can
+still discard expired stages after user session loss. Final compatibility proof
+is recorded in the increment evidence. Continue durable restore jobs and browser
+composition without GCP or desktop gates.
+
 The [authenticated staging API](evidence/05.5-restore-staging-api.md) exposes bounded
 row upload, immutable selection, projection, review, progress, renewal and disposal
 through the shared platform adapter. Current membership and stage ownership remain

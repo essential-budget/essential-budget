@@ -4086,5 +4086,13 @@
   "packages/platform/tests/restore-staging.integration.test.ts": {
     "kind": "test",
     "reason": "Restore staging boundary validation, session lifetime, exact retries and transport contracts"
+  },
+  "supabase/migrations/0105_restore_session_fencing.sql": {
+    "kind": "effect",
+    "reason": "Serialize managed session lifecycle and enforce current wall-clock restore authority at private transaction boundaries"
+  },
+  "scripts/tests/restore-session-fencing.database.test.ts": {
+    "kind": "test",
+    "reason": "Real PostgreSQL stale-snapshot revocation, wall-clock expiration and restore rollback controls"
   }
 }

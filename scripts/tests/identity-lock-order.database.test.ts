@@ -69,6 +69,7 @@ describe.each(["local", "hosted"] as const)(
             ...(mode === "hosted"
               ? [
                   "auth.users.tr_auth_users_00_lock",
+                  "auth.sessions.tr_auth_sessions_00_lock",
                   "public.user_settings.tr_user_settings_00_lock",
                   "public.notification_preferences.tr_notification_preferences_00_lock",
                   "public.notification_kind_preferences.tr_notification_kind_preferences_00_lock",

@@ -1307,6 +1307,10 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string | null;
       };
+      fn_require_restore_actor: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
       fn_resolution_command_input: {
         Args: {
           request: DatabaseJson | null;

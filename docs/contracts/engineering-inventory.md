@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1022 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1024 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Restore session authority in 05.5
+
+The [restore session authority fix](../plans/migration/evidence/05.5-restore-session-fencing.md)
+serializes Auth session changes with current identity checks and rejects expiry
+by actual wall-clock time during long restore statements. A reproduced stale
+snapshot previously retained access after session deletion; the corrected control
+refuses it. Existing mutation authorization is preserved, and maintenance can
+still discard expired stages after user session loss. Final compatibility proof
+is recorded in the increment evidence. Continue durable restore jobs and browser
+composition without GCP or desktop gates.
+
+One private invoker checks the current session's wall-clock expiry after existing
+mutation authorization. Restore begin, require, selection, user disposal and
+publication reuse it. An Auth session statement trigger extends the established
+identity lock to session insertion, updates and deletion. The installed lock
+inventory remains exact. No table, portable content, dependency or UI copy changes.
+All 149 pure files retain per-file four-metric 100% coverage. Frontend version stays
+0.0.78; catalog 99 tables/1,014 columns and license inventory 1,271 are unchanged.
 
 ## Authenticated staging API in 05.5
 

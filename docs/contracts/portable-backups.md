@@ -13,6 +13,23 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Current restore session authority
+
+Restore preparation and publication require a currently active Auth session,
+instance membership and the correct stage actor/instance. Session creation,
+updates and deletion take the same identity statement lock as user and membership
+changes. A transaction with an older REPEATABLE READ snapshot must retry instead
+of authorizing a session already revoked by another transaction.
+
+The private restore actor helper reuses existing mutation authorization and then
+checks the actual session's not_after against clock_timestamp. This additional
+check prevents long native trials or publication from retaining authority merely
+because the session was valid when their SQL statement began. Post-write failure
+rolls back rows, revisions, receipts and staging disposal together. Service cleanup
+of expired/discarding stages remains independent of the former user's session.
+No JWT claims are created, no identity is accepted from the browser, and no
+service execution grant is added by this authority fix.
+
 ## Authenticated staging preparation
 
 A current hosted instance member prepares restores through fn_restore_stage and

@@ -1,5 +1,39 @@
 # Resolved defects
 
+## D853: the expanded expiry fixture omits its begin helper import
+
+The first session-fencing static graph completes five tasks and fails root type
+checking in 10.99 seconds after an added expiry control calls begin without its
+fixture import. Coverage is interrupted with exit 130 and is not passing evidence.
+Add the existing fixture import, retaining the new begin-expiry assertion, and
+rerun the static and affected SQL checks. Production SQL is unchanged by this fix.
+
+Resolution: all 360 affected database cases/fifteen suites pass in 135.13 seconds
+(135.400-second graph), including both isolation levels and expiry during a single
+statement. The original standalone revocation control now refuses access. The
+corrected static graph passes seven uncached tasks; all 1,144 units and 149 per-file
+pure coverage gates pass. Existing cleanup, grants, publication and scheduled-job
+behavior remain covered without weakening identity or financial checks.
+
+## D852: a stale restore snapshot retains a revoked Auth session
+
+A deterministic disposable PostgreSQL counterexample establishes a REPEATABLE READ
+snapshot, deletes its Auth session in another committed transaction, then requests
+restore-stage status. The request succeeds although the session was already revoked.
+The control expected refusal and fails with observed allowed. Preserve
+`.local/restore-session-counterexample.log`. Managed session lifecycle writes lack
+the identity statement lock used by users and membership, so this snapshot does not
+see a serialization conflict. Add session lifecycle serialization and regressions.
+Also check wall-clock expiry during long restore statements without changing global
+mutation authorization or fabricating a user identity for future durable workers.
+
+Resolution: all 360 affected database cases/fifteen suites pass in 135.13 seconds
+(135.400-second graph), including both isolation levels and expiry during a single
+statement. The original standalone revocation control now refuses access. The
+corrected static graph passes seven uncached tasks; all 1,144 units and 149 per-file
+pure coverage gates pass. Existing cleanup, grants, publication and scheduled-job
+behavior remain covered without weakening identity or financial checks.
+
 ## D851: the staging transport fixture omits its explicit cache type
 
 The first package graph completes nine tasks and fails platform test type checking
