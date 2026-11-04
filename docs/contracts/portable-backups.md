@@ -8,7 +8,7 @@ validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
 implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings and provisional budget row projection.
-Bounded durable budget/personal projection and complete selected native validation are implemented. Remaining JSON semantics, financial trigger invariants, image staging, public restore composition, personal-asset export,
+Bounded durable budget/personal projection and complete selected native validation are implemented. Actual native financial trials are implemented. Remaining JSON semantics, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -128,6 +128,32 @@ values, composite/alternate keys and selected-budget ownership are checked toget
 Existing personal settings and live assets remain untouched. Financial triggers,
 remaining JSON semantics, image bytes and atomic publication are separate gates.
 See [evidence](../plans/migration/evidence/05.5-portable-personal-projection.md).
+
+## Rollback-only native financial trial
+
+A private trial first validates the complete selected projected graph. Its fixed
+43-kind order covers budget entities and their personal asset/image/product
+dependencies; personal settings, ordering and inbox publication remain separate.
+Every trial write occurs inside a subtransaction that is rolled back even on success.
+The result is never an authorization token or publication receipt. A later commit
+must revalidate current authority, complete data and verified image bytes.
+
+Actual native triggers validate category depth, receipt ancestry, file reference
+state and financial currency guards. Known nullable receipt ancestry and bank-match
+cycles are detached only while inserting, then restored before validation. Deferred
+source/transaction and inert-actor relationships are forced before acceptance. The
+caller's previous constraint mode survives rollback. Existing account totals,
+monetary bounds, schedule timing and open-occurrence context functions verify actual
+native rows without applying balance effects again.
+
+Retained native values are compared after trigger execution, including exact JSON,
+integer composite keys and the permanent currency decision. Derived search documents
+and language normalization use native triggers. A source claiming an unlocked currency
+while containing financial data is rejected. Only confirmed image metadata is eligible;
+this does not prove stored image bytes. Late expiry, occupied IDs, trigger failures
+and early matching rollback signals fail safely. Existing rows, grants and staged
+source/projection data remain intact; owned temporary work is removed. See
+[evidence](../plans/migration/evidence/05.5-native-restore-trial.md).
 
 ## Authenticated browser recovery
 

@@ -1,5 +1,32 @@
 # Migration session checkpoint
 
+## Native financial trial verified; continue restored image staging (2026-11-04)
+
+Personal projection is committed as `820bb15`, docs mirror `a03b777`, preserving all
+671 original non-document files/staged drafts. Current private trial applies the
+43-kind financial/dependency graph to actual native tables, checks triggers, deferred
+relationships, shared financial rules and exact values, then rolls back every trial
+write. It preserves original data, grants, staged rows and constraint modes. Trial
+results never authorize publication; verified image bytes remain a separate gate.
+
+All 208 SQL checks across fifteen suites pass in 109.92 seconds (110.190-second graph).
+Package checks pass ten uncached tasks in 8.309 seconds. Final static/artifact checks
+pass nine tasks, three cached, in 6.362 seconds. All eighteen mutation smoke cases
+pass in 74.652 seconds. Final formatting, privacy/links, frozen bindings and owned-
+resource absence pass. Hosted tables/columns remain 96/991, inventory 924, UI 0.0.76,
+licenses 1,271. All 128 pure files retain byte-identical prior four-metric 100% proof.
+D772/D795/D796 remain open; next unused defect is D823. See
+[native trial evidence](evidence/05.5-native-restore-trial.md).
+
+Final eight-file binding: `.local/native-trial-tested-implementation.json`. Finish
+guarded commit/docs mirror and continue image staging/verification under allocated
+file IDs without making metadata live. Reuse the existing image decoder and immutable
+Storage boundary; bind exact metadata and retries to current selected authority.
+Cancellation must retain cleanup identities for late arrivals and never delete live
+published or unrelated images. Complete retained JSON semantics and atomic publication,
+then personal export, public transport, scheduled cleanup and localized UI. Keep
+implementing through checkpoints/compaction; website/PWA first, no GCP dependency.
+
 ## Personal projection verified; continue actual financial trial (2026-11-04)
 
 Projected native validation is committed as `c0338ca`, docs mirror `5a92f41`, preserving

@@ -3686,5 +3686,13 @@
   "scripts/tests/portable-personal-projection.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL controls for all personal entities, inert references, durable receipts and complete selected validation"
+  },
+  "supabase/migrations/0085_native_restore_trial.sql": {
+    "kind": "effect",
+    "reason": "Rollback-only private native financial trial using existing triggers, exact-value checks and scoped selected restore data"
+  },
+  "scripts/tests/native-restore-trial.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL controls for actual native financial relationships, failure rollback, precision, authority and cleanup"
   }
 }

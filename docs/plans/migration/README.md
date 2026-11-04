@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [native financial trial](evidence/05.5-native-restore-trial.md) exercises actual
+financial tables, triggers, deferred relationships and shared calculations, then
+rolls back every trial write. All 208 affected SQL checks pass. Exact retained values,
+permanent currency guards and complete selected dependencies must survive native
+application. Images, remaining JSON semantics and atomic publication still require
+completion. Continue website/PWA implementation without GCP; a successful trial is
+not a publication receipt or complete recovery acceptance.
+
 The [personal projection increment](evidence/05.5-portable-personal-projection.md)
 projects all thirteen personal kinds through the shared durable receipt protocol.
 Selected budgets and personal dependencies validate as one native graph. Unavailable

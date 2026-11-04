@@ -1407,6 +1407,16 @@
       "name": "eb_private.fn_portable_restore_validate_projected_selection",
       "test": "scripts/tests/portable-personal-projection.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_trial_order",
+      "test": "scripts/tests/native-restore-trial.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate_financial",
+      "test": "scripts/tests/native-restore-trial.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

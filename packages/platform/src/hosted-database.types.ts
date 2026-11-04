@@ -988,10 +988,20 @@ export type Database = {
         };
         Returns: (string | null)[] | null;
       };
+      fn_portable_restore_trial_order: {
+        Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_validate: {
         Args: {
           target: string | null;
           selected: (string | null)[] | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_validate_financial: {
+        Args: {
+          target: string | null;
         };
         Returns: DatabaseJson | null;
       };

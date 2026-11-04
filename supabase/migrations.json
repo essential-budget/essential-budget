@@ -505,6 +505,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0084_projected_selection_validation.sql",
       "sha256": "fadb80360a6fb632cfa43358ae16f87d38a6654511dce53767e09825ec2aced1"
+    },
+    {
+      "id": "0085_native_restore_trial",
+      "scope": "hosted",
+      "file": "supabase/migrations/0085_native_restore_trial.sql",
+      "sha256": "bdd9dc19f6cc198fea6be15e600610d20bc360545347d8557863ac38309798f7"
     }
   ]
 }

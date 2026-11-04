@@ -2084,6 +2084,16 @@
       "name": "eb_private.fn_portable_restore_validate_projected_selection",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_trial_order",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate_financial",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }
