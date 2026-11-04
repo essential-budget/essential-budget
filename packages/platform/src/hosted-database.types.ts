@@ -276,6 +276,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_appearance_color_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_apply_account_deltas: {
         Args: {
           target_budget: string | null;
@@ -1384,6 +1390,12 @@ export type Database = {
           action: string | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_theme_data_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
       };
       fn_transaction_command_input: {
         Args: {

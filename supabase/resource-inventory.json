@@ -1564,6 +1564,16 @@
       "name": "eb_private.fn_notification_system_valid",
       "test": "scripts/tests/restore-notification-system.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_appearance_color_valid",
+      "test": "scripts/tests/restore-theme-data.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_theme_data_valid",
+      "test": "scripts/tests/restore-theme-data.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

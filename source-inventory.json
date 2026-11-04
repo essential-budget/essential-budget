@@ -3998,5 +3998,37 @@
   "supabase/migrations/0098_restore_notification_system.sql": {
     "kind": "effect",
     "reason": "Private exact system-message validation at the personal restore projection boundary"
+  },
+  "packages/core/src/appearance-values.ts": {
+    "kind": "pure",
+    "reason": "Safe retained CSS color and font validation with exact decimal bounds"
+  },
+  "packages/core/src/theme-data.ts": {
+    "kind": "pure",
+    "reason": "Strict versioned light/dark palette, typography, grid and style preset contracts"
+  },
+  "packages/core/tests/appearance-values.unit.test.ts": {
+    "kind": "test",
+    "reason": "Color grammar, exact bounds, named colors and font escape rejection"
+  },
+  "packages/core/tests/theme-data.unit.test.ts": {
+    "kind": "test",
+    "reason": "Retained theme optional fields, strict nested shape and exact layout bounds"
+  },
+  "packages/core/tests/theme-data-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Independent synthetic complete light/dark retained theme"
+  },
+  "scripts/tests/restore-theme-data.database.test.ts": {
+    "kind": "test",
+    "reason": "Real theme schema agreement, native precision, malformed CSS rollback and authority"
+  },
+  "supabase/migrations/0099_restore_theme_data.sql": {
+    "kind": "effect",
+    "reason": "Private exact appearance validators and guarded personal theme projection"
+  },
+  "scripts/browser/appearance-values.spec.ts": {
+    "kind": "test",
+    "reason": "Chromium/WebKit agreement for retained CSS colors and browser whitespace rejection"
   }
 }

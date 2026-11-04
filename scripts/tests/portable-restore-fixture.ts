@@ -1,3 +1,4 @@
+import { themeDataFixture } from "../../packages/core/tests/theme-data-fixture.js";
 import type { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import {
   budgetPortableKinds,
@@ -146,7 +147,7 @@ export const theme = {
   owner_user_id: id(1),
   name: "Synthetic theme",
   description: null,
-  theme_data: '{"wide":9007199254740993,"exact":0.12345678901234567890}',
+  theme_data: JSON.stringify(themeDataFixture()),
   prompts: "null",
   style_preset: null,
   is_ai_generated: false,

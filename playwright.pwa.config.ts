@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./scripts/browser",
-  testMatch: "pwa-runtime.spec.ts",
+  testMatch: ["pwa-runtime.spec.ts", "appearance-values.spec.ts"],
   workers: 1,
   fullyParallel: false,
   retries: 0,

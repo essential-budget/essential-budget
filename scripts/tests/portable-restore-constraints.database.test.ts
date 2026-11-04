@@ -302,14 +302,18 @@ describe("native portable constraints and selected source references", () => {
   });
 
   it("preserves JSON null and arbitrary JSONB precision through native checks", async () => {
+    const retained = {
+      ...theme,
+      theme_data: '{"wide":9007199254740993,"exact":0.12345678901234567890}',
+    };
     const constraint = `ALTER TABLE public.user_themes ADD CONSTRAINT synthetic_json_value CHECK(prompts IS NOT NULL
       AND theme_data->>'wide'='9007199254740993' AND theme_data->>'exact'='0.12345678901234567890');`;
     expect(
-      await last(`${stage({ "user-theme": [theme] }, true)}${constraint}
+      await last(`${stage({ "user-theme": [retained] }, true)}${constraint}
       SELECT ${validate()};${noCopies}`),
     ).toBe("0");
     expect(
-      await last(`${stage({ "user-theme": [{ ...theme, prompts: null }] }, true)}${constraint}
+      await last(`${stage({ "user-theme": [{ ...retained, prompts: null }] }, true)}${constraint}
       ${invalid(validate())}${noCopies}`),
     ).toBe("0");
   });

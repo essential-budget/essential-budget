@@ -2253,6 +2253,16 @@
       "name": "eb_private.fn_notification_system_valid",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_appearance_color_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_theme_data_valid",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

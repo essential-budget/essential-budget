@@ -247,6 +247,14 @@
     "./notification-system": {
       "types": "./dist/notification-system.d.ts",
       "default": "./dist/notification-system.js"
+    },
+    "./appearance-values": {
+      "types": "./dist/appearance-values.d.ts",
+      "default": "./dist/appearance-values.js"
+    },
+    "./theme-data": {
+      "types": "./dist/theme-data.d.ts",
+      "default": "./dist/theme-data.js"
     }
   },
   "scripts": {

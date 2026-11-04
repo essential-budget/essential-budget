@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [theme checkpoint](evidence/05.5-restore-theme-data.md) preserves complete
+light/dark appearance, exact typography values and safe color/font syntax. All 156
+SQL cases/twelve suites pass after D840's qualified-column correction; all 1,136
+units and 148 pure-file four-metric coverage gates pass. The PWA gate passes thirteen
+cases with its one existing Chromium-only installation check skipped in WebKit,
+including four new browser color controls. D839's CSS-whitespace mismatch is fixed.
+Restore publication and export/UI composition remain required. Continue website/PWA
+implementation without GCP through checkpoints and compaction.
+
 The [system-message checkpoint](evidence/05.5-restore-system-messages.md)
 retains optional literal title/message text and refuses unsupported action or
 authority fields. All 104 SQL cases across eight suites and 1,062 units pass;
