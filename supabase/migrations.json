@@ -607,6 +607,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0101_restore_native_materialization.sql",
       "sha256": "d962b125b101f2a8ae9e89872853d46c05287fdad2962277b4218184b07ee87f"
+    },
+    {
+      "id": "0102_restore_preference_decisions",
+      "scope": "hosted",
+      "file": "supabase/migrations/0102_restore_preference_decisions.sql",
+      "sha256": "3db065c6870e2a7286596abfb41bf64a4fd12e45bc9af4866e44674f42acb23b"
     }
   ]
 }

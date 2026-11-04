@@ -1,5 +1,49 @@
 # Resolved defects
 
+## D846: preference fixtures omitted initialized rows and the expanded lock inventory
+
+Found 2026-11-04 in the first complete decision graph: 187 cases pass and six fail
+across 193 cases/twelve suites in 133.07 seconds (133.35-second graph). Four hosted
+lock-order cases stop at their exact trigger inventory because it lacks the three
+new hosted preference statement locks. The local cases pass. Two new preference
+cases incorrectly assume Auth initialization leaves notification preferences absent;
+the real Auth synchronization creates that row at version one.
+
+The exact hosted trigger inventory now includes the three new triggers, with its
+local inventory and every race assertion unchanged. The stable-review expectation
+reflects the actual initialized version. Existing-row change coverage updates the
+real row; a separate missing-row control deliberately removes it before review and
+then proves a first insert conflicts. Production remains unchanged after the wide
+run. The corrected graph and its original failures are recorded separately.
+
+All 194 cases in the corrected twelve-suite graph pass in 135.72 seconds
+(136.011-second graph), including 25 preference cases and all eight lifecycle races.
+The production hash remains unchanged between wide runs. D844's canonical timezone
+and caller-timezone-restoration cases pass in that same graph; D845's original
+setup refusal remains recorded independently.
+
+## D844: preference review hashes may depend on database session timezone
+
+Found 2026-11-04 during review of the new private preference snapshot boundary.
+Native `to_jsonb` timestamp serialization can depend on the SQL session timezone.
+The same current preferences could therefore receive a different fingerprint in
+another session without a user edit, causing a false conflict. A real database
+counterexample changes only the session timezone between review and recheck.
+The corrected counterexample reaches the intended assertion failure in 2.30 seconds
+(2.566-second graph), with twenty cases intentionally unselected. The helper now
+sets UTC only for its function call. The same assertion remains, and a separate
+check verifies restoration of the caller timezone. Final regression proof follows;
+the original setup failure is retained as D845.
+
+## D845: preference counterexample used an invalid synthetic configuration name
+
+Found 2026-11-04 in the first D844 counterexample: its one selected case fails
+before the intended assertion because PostgreSQL rejects a hyphen in the custom
+configuration name. Twenty cases are intentionally unselected. The run takes
+2.53 seconds (2.813-second graph). Replace the test-only name with an underscore;
+production and the timezone assertion remain unchanged. The repeated counterexample
+must establish D844 independently; this setup failure is not its proof.
+
 ## D843: combined interrupted-state native/financial control refuses one graph
 
 The first corrected-state regression records 213 passes and one failure across

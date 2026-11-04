@@ -2268,6 +2268,16 @@
       "name": "eb_private.fn_portable_restore_materialize_graph",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_preferences",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_require_preferences",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

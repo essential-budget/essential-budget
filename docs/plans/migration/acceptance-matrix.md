@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [explicit preference decision guard](evidence/05.5-restore-preference-decisions.md)
+binds both keep/use-backup choices to current destination settings and selected
+recovery stages. Missing rows and unversioned notification kinds are covered by the
+same transaction lock. Timestamp hashing is canonical across database timezones.
+No preference is written or publication granted by a review alone. All 194 corrected SQL cases across twelve suites and eighteen browser smoke cases
+pass, along with static and artifact checks. Original failures remain in evidence. Atomic publication, personal export, current-session restore/jobs
+and localized UI remain required. Continue website/PWA work without GCP.
+
 The [shared native writer](evidence/05.5-restore-native-materialization.md) gives
 rollback validation and later publication one 43-kind database write/check path.
 Every financial invariant, retained-value comparison, cycle completion and current

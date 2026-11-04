@@ -1071,6 +1071,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_restore_preferences: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_project_budget_row: {
         Args: {
           target: string | null;
@@ -1133,6 +1139,13 @@ export type Database = {
           target: string | null;
         };
         Returns: string | null;
+      };
+      fn_portable_restore_require_preferences: {
+        Args: {
+          target: string | null;
+          decision: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_portable_restore_rows_finish: {
         Args: {

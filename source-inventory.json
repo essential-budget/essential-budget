@@ -4046,5 +4046,13 @@
   "scripts/tests/restore-native-materialization.database.test.ts": {
     "kind": "test",
     "reason": "Actual native restore writes, unchanged rollback trials, atomic failure and private authority"
+  },
+  "supabase/migrations/0102_restore_preference_decisions.sql": {
+    "kind": "effect",
+    "reason": "Explicit private restore preference choices and current-value conflict guards under transactional identity locking"
+  },
+  "scripts/tests/restore-preference-decisions.database.test.ts": {
+    "kind": "test",
+    "reason": "Personal restore preference conflicts, unversioned and absent rows, concurrent decisions and private authority"
   }
 }
