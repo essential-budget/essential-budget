@@ -932,6 +932,25 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_personal_export_device_settings: {
+        Args: {
+          settings: DatabaseJson | null;
+          device: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_export_rows: {
+        Args: {
+          target_user: string | null;
+        };
+        Returns: (DatabaseJson | null)[];
+      };
+      fn_personal_export_source: {
+        Args: {
+          device: DatabaseJson | null;
+        };
+        Returns: (DatabaseJson | null)[];
+      };
       fn_personal_secret_status: {
         Args: {
           actor: string | null;

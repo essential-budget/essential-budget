@@ -2394,6 +2394,21 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "eb_private.fn_personal_export_rows",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_device_settings",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_source",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

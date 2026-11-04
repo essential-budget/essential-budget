@@ -4158,5 +4158,13 @@
   "scripts/tests/restore-image-service.database.test.ts": {
     "kind": "test",
     "reason": "Actual SQL roles and confirmation composed with pinned image decoding, immutable stored-byte readback, publication and session revocation"
+  },
+  "supabase/migrations/0109_personal_export_source.sql": {
+    "kind": "effect",
+    "reason": "Closed current-user personal asset source and exact fixed serializers with device-only preference overlay for future coherent export capture"
+  },
+  "scripts/tests/personal-export-source.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual personal asset serialization, owner isolation, exact scalar preservation, explicit device choices and closed grants"
   }
 }

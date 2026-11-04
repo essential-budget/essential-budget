@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Personal source; continue immutable export capture (2026-11-04)
+
+Restored-image service is committed as `28e6d2a`, mirror `1f9aeab`, preserving all
+671 original non-document files and staged drafts. Migration 0109 adds thirteen
+fixed personal serializers, strict archive-only device preference composition and
+a source protected by actual current-session checks before and after iteration.
+Private helpers remain closed. No immutable capture, image hold or public export
+read is claimed. Provider credential fields and unsupported confirmed documents
+are refused; operational backup objects are excluded. Original failures D868–D874
+and actual corrections are retained in [the evidence](evidence/05.5-personal-export-source.md).
+
+The twelve corrected source controls pass in 5.51 seconds (5.797-second graph).
+The later provider counterexample has twelve passes/one failure and is corrected
+with the existing validator; final compatibility proof follows. Static passes seven
+uncached tasks in 13.620 seconds, all 1,150 units/134 files in 8.71 seconds, and
+150 per-file pure gates at four-metric 100% (3,375/2,615/736/3,105). Final root static
+passes six uncached tasks in 7.714 seconds. Both catalogs regenerate; core/platform
+build/lint/types pass six tasks/one cached in 6.112 seconds. Source inventory 1,042;
+tables/columns 101/1,029; licenses 1,271; frontend unchanged at 0.0.80.
+
+Seven implementation hashes and 150 pure hashes/actual totals use
+`.local/personal-export-source-`. Complete final affected SQL, formatting, privacy/
+links, hash/resource audit and guarded local commit/documentation mirror. Then
+continue immutable capture with current-session admission, exact replay, image
+holds, bounded cursor reads, renewal and disposal. The existing immutable image
+endpoint can serve currently owned pinned images; browser encryption and portable
+archive composition remain. No GCP or desktop gate. Continue across compaction.
+
+Final affected SQL passes all 74 cases/six suites in 41.88 seconds
+(42.144-second graph), including the provider counterexample and all thirteen
+source controls. D868–D874 are resolved. Browser/Edge runtime is unchanged; no new
+browser execution is claimed for this private-source increment. Final source hygiene
+passes one uncached task/5.134 seconds (1,386 inputs); full formatting and all seven
+implementation/150 pure hash checks pass. Owned profiles and disposable databases
+are absent. Guarded commit/mirroring follows. D875 next unused.
+
 ## Restored-image service; continue browser recovery (2026-11-04)
 
 Durable restore jobs are committed as `cc0cf62`, mirror `67af3ec`, preserving all

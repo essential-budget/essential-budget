@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1040 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1042 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Personal export source in 05.5
+
+The [personal export source increment](../plans/migration/evidence/05.5-personal-export-source.md)
+adds exact fixed serializers for all thirteen personal kinds and current-session
+source validation. Explicit device language, locale, appearance and text scale can
+be copied into archive settings without changing live settings. Operational backup
+objects are excluded; unsupported documents and credential-bearing provider fields
+are refused. Immutable capture, image holds, bounded public reads, encryption and
+browser delivery remain required. Continue website/PWA work without GCP or desktop.
+
+Migration 0109 adds three private helpers with no application/service grants.
+The existing set-of-JSONB catalog contract carries lossless row envelopes; explicit
+serializer coverage binds every retained personal column to the portable inventory.
+Source inventory is 1,042. Table/column counts remain 101/1,029; portable kinds and
+references remain 48/144. All 150 pure TypeScript files retain per-file four-metric
+100% coverage. Frontend remains 0.0.80 because this private SQL increment changes
+no browser runtime or UI. No dependency or product copy is added.
 
 ## Restored-image service in 05.5
 

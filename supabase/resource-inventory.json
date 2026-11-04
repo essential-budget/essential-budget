@@ -1663,6 +1663,21 @@
       "name": "public.fn_restore_image_confirm",
       "test": "scripts/tests/restore-image-api.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_personal_export_rows",
+      "test": "scripts/tests/personal-export-source.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_device_settings",
+      "test": "scripts/tests/personal-export-source.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_source",
+      "test": "scripts/tests/personal-export-source.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }
