@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 922 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 924 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Actual native financial restore trial in 05.5
+
+The [native financial trial](../plans/migration/evidence/05.5-native-restore-trial.md) exercises actual
+financial tables, triggers, deferred relationships and shared calculations, then
+rolls back every trial write. All 208 affected SQL checks pass. Exact retained values,
+permanent currency guards and complete selected dependencies must survive native
+application. Images, remaining JSON semantics and atomic publication still require
+completion. Continue website/PWA implementation without GCP; a successful trial is
+not a publication receipt or complete recovery acceptance.
+
+Two private hosted invoker routines define the fixed 43-kind insertion order and
+perform the rollback-only trial. No tables or columns change. Hosted inventory stays
+96/991, local catalog unchanged, UI 0.0.76 and licenses 1,271. All 128 pure files retain
+unchanged prior four-metric 100% proof. Native personal settings/inbox publication,
+verified image storage and full restore transport remain separate required work.
 
 ## Personal projection and selected graph validation in 05.5
 
