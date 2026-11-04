@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [retained receipt proposal guard](evidence/05.5-restore-receipt-proposals.md)
+validates complete versioned review facts and consistently remaps every embedded
+category, flow and schedule reference. Selected live resources reuse destination
+IDs; deleted resources and original authors remain inert. All 245 affected SQL
+checks and 841 units pass; 138 pure files meet per-file four-metric 100%. Other
+personal JSON and atomic publication remain required. Continue website/PWA work
+without GCP, including after checkpoints and compaction.
+
 The [saved import interpretation guard](evidence/05.5-restore-import-options.md)
 validates explicit versioned CSV/OFX/QFX settings before restore projection and
 native revalidation. Format/source mismatches, ambiguous financial columns,

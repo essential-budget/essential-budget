@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## Receipt proposals verified; continue personal JSON semantics (2026-11-04)
+
+Import interpretation is committed as `36b5b92`, documentation mirror `429fedd`,
+preserving all 671 original non-document files and staged drafts. Current migration
+0091 adds strict retained receipt-proposal semantics and one shared private
+reference inventory for historical allocation/projection. Selected live references
+reuse allocated IDs; deleted resources and original request authors remain inert.
+Names, exact minor-unit amounts, dates and proposed references survive unchanged.
+Native validation recomputes source semantics and mapped output. No new actions,
+users, grants or live resources are authorized by retained cached suggestions.
+
+All 245 SQL cases/fifteen suites pass in 127.98 seconds (128.245-second graph),
+including 41 new proposal controls and historical/actor/projection/native/raw
+capture/catalog regressions. All 841 units/123 files pass in 9.40 seconds; all
+138 pure files individually reach 100% statements/branches/functions/lines
+(3,168/2,452/699/2,914). Static checks pass seven tasks/two cached in 10.013 seconds;
+package/Edge checks ten uncached in 7.785; artifacts five/four cached in 5.107.
+D832 is resolved: the initially unsupported anonymous record helper now uses the
+existing set-of-JSONB catalog contract. Both catalogs regenerate; hosted tables/
+columns remain 98/1,006 and local types are unchanged. Inventory is 968, UI 0.0.76,
+licenses 1,271. D833 is the next unused defect ID; other findings retain status.
+
+All eighteen browser mutation/recovery checks pass in 73.909 seconds. Final
+source/artifact hygiene passes eight tasks/four cached in 7.737 seconds. Its
+shared desktop Vite build is not native runtime evidence. Frozen bindings,
+diff review and owned-resource absence pass. Finish the guarded commit and
+documentation-only mirror, then continue directly into personal JSON semantics.
+
+Fourteen-file binding: `.local/restore-proposals-tested-implementation.json`;
+138 covered-source digests/metrics: `.local/restore-proposals-coverage-binding.json`.
+See [proposal evidence](evidence/05.5-restore-receipt-proposals.md).
+
+Continue personal JSON semantics. Inspect approved reference consumers read-only
+through the existing ignored inventory locator: planner/chart/display/provider
+preferences, notification content and appearance assets have separate scopes.
+Search current consumers before selecting exact schemas. Empty preferences must
+stay unspecified rather than silently inventing defaults; embedded identifiers
+need selected-resource mapping, and credentials/authority never belong in settings.
+Existing personal settings require explicit merge/conflict behavior. Then finish
+atomic publication, personal export, session-bound public restore/jobs and localized
+UI. Continue immediately after each verified checkpoint and compaction; website/PWA
+first with no GCP dependency. Desktop remains deferred.
+
 ## Import interpretation verified; continue retained receipt proposals (2026-11-04)
 
 Closeout validation is committed as `ef30fea`, documentation mirror `da7079d`,

@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D832: proposal reference helper initially uses an unsupported catalog return type
+
+The first hosted catalog generation fails validation because the new private
+reference extractor returns an anonymous PostgreSQL record. The shared catalog
+contract intentionally rejects unsupported raw result types; the local catalog
+had already regenerated unchanged. The initial 41 proposal SQL controls pass, but
+that is not complete type-generation evidence. Keep the strict catalog gate and
+use the existing set-of-JSONB private boundary for the validated path/entity/UUID
+reference records. Regenerate both catalogs and rerun the affected SQL and static
+checks before resolving.
+
+Resolution: The extractor returns validated path/entity/UUID objects through the
+existing set-of-JSONB result contract. Both actual catalogs regenerate; the local
+catalog is unchanged. All 245 affected SQL cases across fifteen suites and all
+841 units pass; 138 pure files meet per-file four-metric 100%. No unsupported
+catalog type is admitted. See [proposal evidence](../plans/migration/evidence/05.5-restore-receipt-proposals.md).
+
 ## D829: scheduled restore migration initially omitted from source classification
 
 The first static/coverage graph stops at the source inventory gate because

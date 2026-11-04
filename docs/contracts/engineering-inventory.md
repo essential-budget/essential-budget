@@ -1,6 +1,26 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 963 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 968 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained receipt proposal validation in 05.5
+
+The [retained receipt proposal guard](../plans/migration/evidence/05.5-restore-receipt-proposals.md)
+validates complete versioned review facts and consistently remaps every embedded
+category, flow and schedule reference. Selected live resources reuse destination
+IDs; deleted resources and original authors remain inert. All 245 affected SQL
+checks and 841 units pass; 138 pure files meet per-file four-metric 100%. Other
+personal JSON and atomic publication remain required. Continue website/PWA work
+without GCP, including after checkpoints and compaction.
+
+One pure module defines complete retained proposal facts and internal reference
+rules. Historical labels reuse the existing database-text rule without trimming.
+Private exact-JSON SQL validates proposals, enumerates references once, extends
+historical mapping and recomputes projected bodies during native validation.
+Catalogs preserve 98 tables/1,006 columns; the local catalog is unchanged. All 138
+pure files individually reach 100% statements/branches/functions/lines:
+3,168/2,452/699/2,914. UI remains 0.0.76; licenses remain 1,271. D832 records and
+resolves the initially unsupported anonymous record return using the existing
+set-of-JSONB catalog boundary.
 
 ## Saved import interpretation in 05.5
 
