@@ -3942,5 +3942,25 @@
   "scripts/tests/restore-provider-preferences.database.test.ts": {
     "kind": "test",
     "reason": "Actual PostgreSQL schema agreement, personal projection, native validation, revocation and private privileges"
+  },
+  "packages/core/src/notification-digest.ts": {
+    "kind": "pure",
+    "reason": "Versioned bill-due snapshots, exact per-currency totals and durable inactive source references"
+  },
+  "packages/core/tests/notification-digest-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic cross-budget/currency notification snapshots with repeated and historical bills"
+  },
+  "packages/core/tests/notification-digest.unit.test.ts": {
+    "kind": "test",
+    "reason": "Digest schema, exact totals, mixed currencies, overflow and inert-resource boundary controls"
+  },
+  "supabase/migrations/0096_restore_notification_digest.sql": {
+    "kind": "effect",
+    "reason": "Private exact bill-due digest validation and authorized selected-source projection"
+  },
+  "scripts/tests/restore-notification-digest.database.test.ts": {
+    "kind": "test",
+    "reason": "Real digest currency/identity mapping, native validation, rollback and privilege controls"
   }
 }

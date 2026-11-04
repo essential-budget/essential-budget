@@ -571,6 +571,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0095_restore_provider_preferences.sql",
       "sha256": "a584e21a3c2548093fc7896d128436838e1dcc4bb1bc9f1ae99192bc1d273e85"
+    },
+    {
+      "id": "0096_restore_notification_digest",
+      "scope": "hosted",
+      "file": "supabase/migrations/0096_restore_notification_digest.sql",
+      "sha256": "a1b17e783dbbb71d699df4a1c9662f69c07230f12b64c2584bbf497ccf0c2f3c"
     }
   ]
 }

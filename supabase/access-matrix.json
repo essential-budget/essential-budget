@@ -2228,6 +2228,16 @@
       "name": "eb_private.fn_provider_preferences_valid",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_notification_digest_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_notification_digest",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

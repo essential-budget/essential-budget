@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 986 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 991 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained notification digests in 05.5
+
+The [bill-due digest checkpoint](../plans/migration/evidence/05.5-restore-notification-digest.md)
+retains exact per-currency totals and maps selected budget/flow references while
+keeping unavailable or historical references inactive. The initial 126-case SQL
+run has 123 passes/three fixture-ID failures; all ten corrected digest controls
+pass on unchanged production bytes, giving all 126 cases passing evidence across
+the retained runs. All 1,030 units pass and 144 pure files meet four-metric 100%.
+D837 is resolved. Other notifications, appearance data, publication and export/UI
+composition remain required. Continue website/PWA work without a GCP dependency.
+
+One pure module validates bill snapshots and totals. Exact SQL validates currencies
+and groups, and a private selected-source projector preserves inactive references.
+All 144 pure files individually reach 100% statements/branches/functions/lines:
+3,260/2,505/712/2,998. Tables/columns remain 98/1,006; local types, UI 0.0.76 and
+1,271 locked license entries remain unchanged. The private restore routine count
+advances to 36 with all grant and hardening assertions preserved.
 
 ## Saved provider preferences in 05.5
 

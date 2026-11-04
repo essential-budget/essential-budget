@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Bill-due digests verified; continue remaining notification parameters (2026-11-04)
+
+Provider choices are committed as `4af6f92`, documentation mirror `ca2576a`,
+preserving 671 original non-document files and staged drafts. Migration 0096 now
+validates bill-due snapshots and exact totals per currency. Selected source budget/
+flow references map within their own budget stage. Missing budgets/flows become
+explicit inactive variants with original IDs; previously historical variants stay
+inactive. A selected budget currency mismatch fails without converting amounts.
+Other notification parameters and their existing exact JSON controls are unchanged.
+
+The wide 126-case/ten-suite SQL run has 123 passes and three fixture-numbering
+failures in 81.65 seconds (81.922-second graph). D837 fixes only hexadecimal versus
+decimal fixture UUID suffixes. All ten corrected digest controls pass in 5.74 seconds
+(5.998-second graph), including direct selected mapping and native validation.
+All 126 cases therefore have passing evidence across retained runs on unchanged
+production bytes; do not claim a second complete 126-case run. D838 is next unused.
+
+All 1,030 units/128 files pass again in 8.10 seconds; 144 pure files individually
+reach 100% statements/branches/functions/lines (3,260/2,505/712/2,998). Initial static
+checks pass seven uncached tasks in 13.176 seconds and package/Edge checks ten tasks,
+two cached, in 6.179. Corrected coverage/root lint/types and dependency builds pass
+five uncached tasks in 12.295 seconds. Catalog tables/columns remain 98/1,006,
+local types unchanged, source inventory 991, UI 0.0.76 and licenses 1,271.
+
+Twelve-file binding: `.local/restore-digest-tested-implementation.json`;
+144 pure-source hashes/metrics: `.local/restore-digest-coverage-binding.json`.
+Logs use `.local/restore-digest-`; see [digest evidence](evidence/05.5-restore-notification-digest.md).
+
+Artifacts pass five tasks, two cached, in 7.216 seconds. All eighteen browser
+mutation/recovery cases pass in a 72.981-second graph. Finish hygiene, format/privacy
+and guarded local commit with its documentation-only mirror. Continue other
+notification payloads and appearance
+semantics, then atomic publication with explicit settings conflicts, personal export,
+current-session public restore/jobs and localized UI. Preserve lossless framing and
+precision tests while introducing semantic eligibility. Future notification links
+must recheck current access and honor inactive references. Continue through commits
+and compaction; website/PWA first, no GCP prerequisite.
+
 ## Provider choices verified; continue notification and appearance contracts (2026-11-04)
 
 Chart work is committed as `6c53f9b`, documentation mirror `6205279`, preserving

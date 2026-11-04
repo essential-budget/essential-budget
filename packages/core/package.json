@@ -235,6 +235,10 @@
     "./provider-preferences": {
       "types": "./dist/provider-preferences.d.ts",
       "default": "./dist/provider-preferences.js"
+    },
+    "./notification-digest": {
+      "types": "./dist/notification-digest.d.ts",
+      "default": "./dist/notification-digest.js"
     }
   },
   "scripts": {
