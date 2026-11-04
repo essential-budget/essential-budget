@@ -15,3 +15,7 @@ entrypoint = "../packages/platform/edge/dist/job-dispatch.js"
 [functions.eb-backup-download]
 verify_jwt = true
 entrypoint = "../packages/platform/edge/dist/backup-download.js"
+
+[functions.eb-restore-image]
+verify_jwt = true
+entrypoint = "../packages/platform/edge/dist/restore-image.js"

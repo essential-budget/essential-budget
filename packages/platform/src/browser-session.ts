@@ -1,3 +1,4 @@
+import { createHostedRestoreImages } from "./hosted-restore-images.js";
 import { createRecoverySetup, type RecoverySetup } from "./recovery-setup.js";
 import {
   createBrowserRecoveryCrypto,
@@ -49,6 +50,7 @@ export type BrowserSessionState = Readonly<
 export function createBrowserSession(
   effects: BrowserAuthEffects & {
     mutationStorage?: Storage;
+    now?: () => number;
     createRecoveryWorker?: () => RecoveryWorkerPort;
     realtime?: {
       transport: WebSocketLikeConstructor;
@@ -64,6 +66,7 @@ export function createBrowserSession(
   let auth: HostedAuth | undefined;
   let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
   let data: DataAdapter | undefined;
+  let restoreImages: ReturnType<typeof createHostedRestoreImages> | undefined;
   let budgets: BudgetCollection | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
@@ -93,6 +96,7 @@ export function createBrowserSession(
     bootstrap?.dispose();
     bootstrap = undefined;
     data = undefined;
+    restoreImages = undefined;
     recoveryCrypto = undefined;
     recoverySetup = undefined;
     identity = null;
@@ -167,6 +171,18 @@ export function createBrowserSession(
             credentials: (signal) => currentAuth.credentials(signal),
           },
         ),
+      });
+      restoreImages = createHostedRestoreImages({
+        connection: context,
+        scope,
+        configuration: {
+          projectReference: connection.projectReference,
+          publishableKey: connection.publishableKey,
+          userId: identity.userId,
+        },
+        fetch: effects.fetch,
+        credentials: (signal) => currentAuth.credentials(signal),
+        now: effects.now ?? Date.now,
       });
       if (effects.createRecoveryWorker)
         recoveryCrypto = createBrowserRecoveryCrypto({
@@ -391,11 +407,18 @@ export function createBrowserSession(
       if (selection) select(selection);
     },
     ready() {
-      if (closed || !data || !budgets || state.status !== "ready")
+      if (
+        closed ||
+        !data ||
+        !restoreImages ||
+        !budgets ||
+        state.status !== "ready"
+      )
         throw platformError("unauthenticated");
       scope.captureSession(state.context);
       return {
         data,
+        restoreImages,
         budgets,
         recoverySetup,
         convergence,

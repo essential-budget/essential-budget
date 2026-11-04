@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createBrowserSession,
@@ -48,6 +49,54 @@ function fixture(
   return { controller, storage, fetch };
 }
 describe("real Auth client and browser session composition", () => {
+  it("supplies current Auth credentials to restored images and invalidates an in-flight upload on sign-out", async () => {
+    let uploadSignal: AbortSignal | null | undefined;
+    const { controller, fetch } = fixture((url, init) => {
+      if (url.endsWith("/eb-restore-image")) {
+        expect(new Headers(init.headers).get("authorization")).toBe(
+          `Bearer ${authSession().access_token}`,
+        );
+        uploadSignal = init.signal;
+        return new Promise(() => {});
+      }
+      return authResponse(
+        url,
+        url.includes("/token?")
+          ? authSession()
+          : url.includes("/logout?")
+            ? null
+            : readyBootstrap(),
+        url.includes("/logout?") ? 204 : 200,
+      );
+    });
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const current = controller.ready();
+    const pending = current.restoreImages.upload(
+      current.context,
+      { stageId: sessionUser, sourceObjectId: sessionUser },
+      {
+        bytes: new Uint8Array(
+          readFileSync(new URL("./fixtures/images/rgb.png", import.meta.url)),
+        ),
+        mimeType: "image/png",
+      },
+    );
+    const checked = expect(pending).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    await expect
+      .poll(() =>
+        fetch.mock.calls.some(([url]) => url.endsWith("/eb-restore-image")),
+      )
+      .toBe(true);
+    await controller.signOut();
+    await checked;
+    expect(uploadSignal?.aborted).toBe(true);
+    expect(() => controller.ready()).toThrow();
+  });
   it("starts without a request, signs in, hydrates once, and never exposes credentials", async () => {
     const { controller, fetch, storage } = fixture();
     expect(controller.getSnapshot().status).toBe("unselected");

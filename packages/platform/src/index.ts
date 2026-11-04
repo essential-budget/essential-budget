@@ -295,3 +295,6 @@ export {
 } from "@essential-budget/core/backup-export-image";
 
 export type { RestoreJobsCapability } from "./capability-contracts.js";
+
+export { createHostedRestoreImages } from "./hosted-restore-images.js";
+export type { RestoreImagesCapability } from "./capability-contracts.js";

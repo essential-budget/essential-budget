@@ -1983,7 +1983,8 @@
         "object_id": "uuid",
         "metadata": "jsonb",
         "created_at": "timestamptz",
-        "verified_at": "timestamptz?"
+        "verified_at": "timestamptz?",
+        "attested_metadata": "jsonb?"
       }
     },
     {

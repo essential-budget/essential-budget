@@ -1,4 +1,9 @@
 import type {
+  RestoreImageRequest,
+  RestoreImageWork,
+} from "@essential-budget/core/portable-restore-image";
+import type { ImageMetadata } from "@essential-budget/core/images";
+import type {
   RestoreCommitRequest,
   RestoreCommitReceipt,
   RestoreJobReadRequest,
@@ -315,4 +320,17 @@ export interface RestoreJobsCapability {
     request: RestoreJobReadRequest,
     options?: CapabilityOptions,
   ): Promise<RestoreJobResult>;
+}
+
+/** Bounded immutable image upload with current-user restore confirmation. */
+export interface RestoreImagesCapability {
+  upload(
+    context: SessionContext,
+    request: RestoreImageRequest,
+    image: {
+      bytes: Uint8Array<ArrayBuffer>;
+      mimeType: ImageMetadata["mimeType"];
+    },
+    options?: CapabilityOptions,
+  ): Promise<RestoreImageWork>;
 }

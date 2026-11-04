@@ -4126,5 +4126,37 @@
   "packages/core/tests/restore-jobs-fixture.ts": {
     "kind": "test",
     "reason": "Synthetic durable restore job fixtures for core boundary verification"
+  },
+  "supabase/migrations/0108_restore_image_api.sql": {
+    "kind": "effect",
+    "reason": "Current-user restore image preparation and confirmation around service-only immutable-byte attestation"
+  },
+  "scripts/tests/restore-image-api.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL image attestation privilege separation, current-session confirmation, renewal deadlines and cleanup"
+  },
+  "packages/platform/src/server/restore-image-handler.ts": {
+    "kind": "effect",
+    "reason": "Bounded current-user image upload orchestration with trusted stored-byte attestation and final confirmation"
+  },
+  "packages/platform/src/server/edge/restore-image.ts": {
+    "kind": "effect",
+    "reason": "Hosted restore image endpoint wiring and pinned decoder initialization"
+  },
+  "packages/platform/tests/restore-image-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Restore image endpoint real decoder, trusted byte readback, credential separation, cancellation and bounded HTTP controls"
+  },
+  "packages/platform/src/hosted-restore-images.ts": {
+    "kind": "effect",
+    "reason": "Session-scoped bounded restored image upload, exact-byte completion correlation and guaranteed request cleanup"
+  },
+  "packages/platform/tests/hosted-restore-images.integration.test.ts": {
+    "kind": "test",
+    "reason": "Browser restore image byte snapshots, result correlation, exact retries, session invalidation and request cleanup"
+  },
+  "scripts/tests/restore-image-service.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL roles and confirmation composed with pinned image decoding, immutable stored-byte readback, publication and session revocation"
   }
 }

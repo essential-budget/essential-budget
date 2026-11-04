@@ -17,6 +17,7 @@ for (const name of [
   "image-cleanup",
   "job-dispatch",
   "backup-download",
+  "restore-image",
 ]) {
   const build = spawnSync(
     "bun",
@@ -44,7 +45,9 @@ for (const name of [
       `"npm:@imagemagick/magick-wasm@${version}/magick.wasm"`,
     );
   if (
-    (name === "images" || name === "job-dispatch") &&
+    (name === "images" ||
+      name === "job-dispatch" ||
+      name === "restore-image") &&
     !source.includes(`npm:@imagemagick/magick-wasm@${version}/magick.wasm`)
   )
     throw new Error("Missing trusted decoder resource");

@@ -2360,6 +2360,40 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "eb_private.fn_restore_image_attestation_context",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_restore_image_prepare",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_restore_image_attest",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_restore_image_confirm",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

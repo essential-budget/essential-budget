@@ -205,6 +205,7 @@ export type Database = {
         metadata: DatabaseJson;
         created_at: string;
         verified_at: string | null;
+        attested_metadata: DatabaseJson | null;
       };
       portable_restore_job_requests: {
         job_id: string;
@@ -1338,6 +1339,12 @@ export type Database = {
       fn_resolution_command_input: {
         Args: {
           request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_restore_image_attestation_context: {
+        Args: {
+          target_object: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -2788,6 +2795,24 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_restore_commit: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_restore_image_attest: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_restore_image_confirm: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_restore_image_prepare: {
         Args: {
           request: DatabaseJson | null;
         };

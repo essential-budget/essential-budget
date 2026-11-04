@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Restored-image service; continue browser recovery (2026-11-04)
+
+Durable restore jobs are committed as `cc0cf62`, mirror `67af3ec`, preserving all
+671 original non-document files and staged drafts. Migration 0108 now separates
+service byte evidence from current-user preparation and confirmation. The Edge
+endpoint requires actual stored-byte decoding, initial-deadline fencing and final
+real-session authorization. Browser uploads snapshot bytes, correlate committed
+metadata and abort on session changes. No live metadata is published early.
+
+Frontend 0.0.80; catalog 101 tables/1,029 columns; source inventory 1,040; licenses
+1,271; 150 pure files at per-file four-metric 100% (3,375/2,615/736/3,105).
+Static passes seven uncached tasks in 13.756 seconds; all 1,150 units/134 files pass
+in 9.13 seconds. Packages/Edge pass ten tasks/two cached in 6.306 seconds. Both
+catalogs regenerate. D863–D866 preserve the initial SQL/handler/composition/inventory
+failures. Final affected verification and resolution are recorded in
+[the increment evidence](evidence/05.5-restore-image-api.md).
+
+Continue personal export/device preferences, streamed recovery and localized UI.
+The broad SQL graph has 302 passes/two fixture failures (304 cases/eighteen suites,
+163.50 seconds/163.772-second graph). After explicit boolean JSON capture, all three
+corrected SQL/decoder composition controls pass in 7.94 seconds/8.215-second graph;
+production bytes are unchanged. D863–D867 are resolved. Final integrations pass all
+81 cases/nine suites in 2.42 seconds (4.427-second graph). Final root lint/types/
+source/unused passes six uncached tasks in 7.840 seconds. Twenty-two implementation
+hashes and 150 pure hashes/actual totals use `.local/restore-image-api-`.
+Artifacts pass five tasks/two cached in 7.684 seconds (1,383 source inputs,
+36 artifacts). All twenty browser smoke cases pass in a 77.578-second graph.
+Complete formatting passes; final hygiene, privacy/links, hash/resource audit and
+guarded commit/documentation mirror follow. Final hygiene passes six tasks/four
+cached in 5.679 seconds; all 22 implementation/150 pure hashes match and owned
+profiles/disposable databases are absent. D868 is next unused.
+No GCP or desktop gate. Commits and compaction are continuation points, not stops.
+
 ## Durable restore jobs; continue image-service composition (2026-11-04)
 
 Lease deadline fencing is committed as `a993a21`, mirror `ba743d0`, preserving all

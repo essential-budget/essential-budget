@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1032 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1040 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Restored-image service in 05.5
+
+The [restored-image service increment](../plans/migration/evidence/05.5-restore-image-api.md) connects
+bounded browser uploads to current-user preparation, actual stored-byte decoding,
+service-only evidence and current-user confirmation. Browser metadata cannot mark
+an image verified. The initial image deadline survives concurrent staging renewal;
+publication remains separate and atomic. Verification results are recorded in the
+increment. Personal export/device choices, streamed recovery and localized recovery
+screens remain required. Continue website/PWA work without GCP or desktop gates.
+
+Migration 0108 adds one private evidence column, one private helper and three
+narrow RPCs. The fifth Edge entry composes existing decoder, Storage, credential,
+response and image-worker utilities. The browser session exposes scoped restoreImages
+uploads. Source inventory is 1,040; catalog 101 tables/1,029 columns; pure inventory
+150 files; licenses 1,271. Frontend advances to 0.0.80. No new dependency is added.
 
 ## Durable restore jobs in 05.5
 

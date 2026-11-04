@@ -1643,6 +1643,26 @@
       "name": "public.fn_restore_result",
       "test": "scripts/tests/restore-jobs.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_restore_image_attestation_context",
+      "test": "scripts/tests/restore-image-api.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_restore_image_prepare",
+      "test": "scripts/tests/restore-image-api.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_restore_image_attest",
+      "test": "scripts/tests/restore-image-api.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_restore_image_confirm",
+      "test": "scripts/tests/restore-image-api.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }
