@@ -1,5 +1,46 @@
 # Resolved defects
 
+## D839: general text trimming admits color values rejected by both browser engines
+
+The initial theme validator uses JavaScript text trimming for outer and component
+whitespace, with an equivalent SQL whitespace list. A real Chromium/WebKit control
+shows both engines reject colors containing nonbreaking space, vertical tab or BOM
+where the validator accepts them. Such values could restore but fail when applied
+as CSS. The initial static graph passes, so schema-only agreement does not expose
+this browser mismatch. Preserve `.local/restore-theme-css-diagnostic.log`.
+
+Status: Fix under verification. Restrict color whitespace to CSS tab, line feed,
+form feed, carriage return and space in both validators; retain original eligible
+text. Add both-engine regression controls to the PWA gate. Re-run static coverage,
+database agreement and browser checks after the correction.
+
+Resolution: both validators now admit only CSS whitespace while retaining eligible
+original text. Unit and SQL agreement cover every relevant whitespace code point.
+Four real Chromium/WebKit cases verify valid colors unchanged and reject the
+reported values, partial alpha numbers and mixed comma-separated RGB units. The
+complete PWA gate passes thirteen cases, with the existing Chromium installation
+check intentionally skipped in WebKit, in 23.6 seconds (24.059-second graph).
+D839 is resolved; both the initial diagnostic and corrected evidence are retained.
+
+## D840: theme SQL validator leaves a JSON column ambiguous with its parameter
+
+The first theme regression records 143 passes and thirteen failures across 156
+cases/twelve suites in 75.88 seconds (76.157-second graph). Theme execution reaches
+unqualified `value` columns in two `jsonb_each` loops; PostgreSQL cannot distinguish
+them from the validator's `value` argument. Catalog creation and static checks do
+not execute those loop queries. Preserve `.local/restore-theme-sql.log`.
+
+Status: Fix under verification. Qualify both loop columns and the filter with an
+explicit alias, preserving every validation condition. Regenerate catalogs and
+rerun the complete affected SQL graph on corrected production bytes.
+
+Resolution: both JSON loop queries now qualify their columns and filter. Both
+catalogs regenerate. Root lint/types/source plus builds pass five uncached tasks
+in 7.456 seconds; package/Edge checks pass ten tasks, two cached, in 6.743 seconds.
+The complete rerun passes all 156 cases/twelve suites in 80.47 seconds
+(80.736-second graph), including every failed theme/native case. Validation rules,
+assertions and deadlines remain unchanged. D840 is resolved.
+
 ## D838: rounded-JSON control installs its native constraint before the intended phase
 
 The first event-notice regression records 138 passes and one failure across 139

@@ -373,6 +373,41 @@ Original parameter text is unchanged. Native selected validation recomputes the
 same check and catches raw or projected tampering; the batch remains atomic and
 rechecks current authority. It publishes no notices, settings or financial data.
 
+## Retained theme appearance
+
+Theme data uses a strict version-1 object containing complete `light` and `dark`
+variants. Each has named `colors`, `typography` and `grid` objects. Required palette
+and grid fields are retained; optional disabled/income colors, the 8–12 entry chart
+palette, grid borders/backgrounds and typography adjustments remain absent when
+not supplied. Font names retain the supported ASCII letters/digits/space/hyphen
+syntax and 1–50 character bound. Heading/body size remains 75–125; weights remain
+100–900, including fractional choices. No default or numeric rounding is applied.
+The nullable style preset accepts the twenty retained preset identifiers.
+
+Colors accept the 148 named colors plus transparent, the four supported hex lengths,
+and retained comma-separated RGB/RGBA/HSL/HSLA forms. RGB channels use matching
+integer or percentage units; hue is 0–360, percentages 0–100 and unit alpha 0–1.
+Numeric tokens must parse completely, with exact decimal bounds. The retained
+subset excludes variables, nested expressions and declarations. CSS whitespace is
+only tab, line feed, form feed, carriage return and space. Broader text whitespace
+is rejected because both browser engines reject those color values. The
+[CSS color syntax](https://www.w3.org/TR/css-color-4/#legacy-color-syntax) supports
+the comma-separated unit rules; the contract intentionally retains its existing
+bounded subset rather than adding every CSS color feature.
+
+Migration 0099 validates complete theme data and presets during personal projection;
+native selected validation recomputes it. Eligible original JSON text, decimal
+precision and optional absence remain unchanged. Theme prompts have no supported
+producer/consumer in the approved behavior: their existing lossless JSON/null data
+remains inert and is never interpreted as markup, a provider request or authority.
+A complete theme fixture replaces arbitrary JSON for successful projection. Existing
+arbitrary-precision staging checks retain their original JSON explicitly; a new
+control confirms ineligible themes stage unchanged but fail semantic projection.
+
+This boundary does not publish assets, select a theme, apply CSS, fetch fonts or
+satisfy the later accessibility/font catalog and offline-script gates. Actual UI
+application remains behind the shared appearance feature and its validation.
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload

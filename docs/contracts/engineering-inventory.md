@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1000 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1008 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained theme appearance in 05.5
+
+The [theme checkpoint](../plans/migration/evidence/05.5-restore-theme-data.md) preserves complete
+light/dark appearance, exact typography values and safe color/font syntax. All 156
+SQL cases/twelve suites pass after D840's qualified-column correction; all 1,136
+units and 148 pure-file four-metric coverage gates pass. The PWA gate passes thirteen
+cases with its one existing Chromium-only installation check skipped in WebKit,
+including four new browser color controls. D839's CSS-whitespace mismatch is fixed.
+Restore publication and export/UI composition remain required. Continue website/PWA
+implementation without GCP through checkpoints and compaction.
+
+Two pure modules define color/font values and complete theme data; exact private SQL
+rechecks them before personal projection. All 148 pure files reach 100% statements/
+branches/functions/lines: 3,316/2,540/722/3,048. Catalog tables/columns remain 98/1,006;
+local types, private restore routine count 37, UI 0.0.76 and 1,271 licenses stay.
 
 ## Retained system-message text in 05.5
 

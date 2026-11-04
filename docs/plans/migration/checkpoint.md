@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## Theme semantics verified; continue restore state and publication (2026-11-04)
+
+System messages are committed as `9b78ccf`, mirror `eff25a9`, preserving 671 original
+non-document files and staged drafts. Migration 0099 guards strict version-1 theme
+palettes, typography, grids and nullable preset choices. Color decimals use exact
+bounds; fonts reject CSS escapes. Valid original JSON and inert prompts remain exact.
+The valid shared theme fixture replaces arbitrary JSON only for successful semantic
+projection. Existing native staging precision controls retain their original JSON.
+
+D839 fixes general text trimming that admitted non-CSS whitespace. Both engines
+reject the original counterexamples and accept retained valid colors unchanged.
+The PWA gate passes thirteen cases in 23.6 seconds (24.059-second graph), with the
+existing Chromium-only installation check skipped in WebKit. Four new color cases
+join existing shell/offline/install/update controls. D840 qualifies two JSON loop
+columns: initial SQL 143 passes/thirteen failures across 156 cases/twelve suites;
+complete corrected rerun passes all 156 in 80.47 seconds (80.736-second graph).
+Both findings are resolved. D841 is next unused.
+
+All 1,136 units/132 files pass in 8.50 seconds; 148 pure files individually reach
+100% statements/branches/functions/lines (3,316/2,540/722/3,048). Corrected static
+checks pass seven uncached tasks in 13.17 seconds. After the SQL-only alias fix,
+root lint/types/source and builds pass five uncached tasks in 7.456 seconds and
+package/Edge checks ten tasks, two cached, in 6.743 seconds. Both catalogs regenerate;
+tables/columns stay 98/1,006, local types unchanged, inventory 1,008, UI 0.0.76 and
+licenses 1,271. Artifacts pass five tasks, four cached, in 5.271 seconds.
+
+Seventeen-file binding: `.local/restore-theme-tested-implementation.json`;
+148 pure-source hashes/metrics: `.local/restore-theme-coverage-binding.json`.
+See [theme evidence](evidence/05.5-restore-theme-data.md). All eighteen browser
+mutation/recovery controls pass in a 74.368-second graph. Final hygiene passes six
+tasks, four cached, in 5.523 seconds. Finish the guarded local commit/documentation
+mirror, then continue directly.
+
+Review restored transient work states before publication: icon generation, receipt
+batch running and import committing currently survive projection although jobs are
+not restored. Preserve completed data and require fresh explicit work rather than
+recreating execution authority. Then share native graph materialization between the
+rollback trial and atomic publication; include restoring-owner budget access,
+verified image reservations, exact durable receipts and explicit personal settings
+conflicts. Continue personal export, current-session restore/jobs and localized UI.
+Never reconstruct job identity from caller data. Continue through commits and
+compaction; website/PWA first, no GCP or desktop prerequisite.
+
 ## System messages verified; continue appearance and atomic publication (2026-11-04)
 
 Event notices are committed as `bb00e6b`, mirror `85dfa83`, preserving 671 original
