@@ -542,6 +542,33 @@ preference conflict handling and durable authenticated receipts before committin
 Personal settings, budget ordering and inbox/preferences remain outside the 43-kind
 writer. Existing rollback-only validation does not gain publication authority.
 
+## Explicit current preference decisions
+
+Before publishing a selected personal recovery set, obtain a fresh private review
+of the destination user's settings and notification preferences. The review binds
+an exact SHA-256 fingerprint to the current actor, instance, target stage, immutable
+selection and complete current native preference rows. It includes missing rows,
+version/timestamp facts and the ordered unversioned notification-kind overrides.
+Timestamp serialization uses function-local UTC and restores the caller timezone;
+identical preferences have the same fingerprint across SQL session timezones.
+The digest is a conflict check, never authorization or a substitute for rechecking
+the current session, membership and every selected stage.
+
+Both choices are required: `settings` and `notifications`, each `keep-current` or
+`use-backup`, plus `expectedSha256`. Unknown fields and implicit merge choices fail.
+A budget-only selection accepts only keep choices. More than one selected personal
+origin fails instead of selecting an arbitrary settings row. Any current snapshot
+change requires a new review through the existing version-conflict error. Changes
+to another user's preferences do not conflict.
+
+All three preference relations take the existing identity lock before statement
+writes. This protects absent rows and unversioned kind overrides as well as normal
+updates, and the existing real revision update rejects stale Repeatable Read
+snapshots. The private guard retains that transaction lock for later atomic
+publication. It neither changes preferences nor grants a publication capability;
+publication must apply the explicit choices and advance live versions in the same
+transaction. A review or valid decision alone is not a completed restore.
+
 ## Private restored image reservations and cleanup
 
 An image reservation binds the staged source file, allocated destination identity,

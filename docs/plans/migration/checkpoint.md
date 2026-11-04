@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## Preference decisions; continue atomic publication (2026-11-04)
+
+Shared native materialization is committed as `43109e1`, mirror `8c987ef`, preserving
+all 671 original non-document files and staged drafts. Its eleven new writer cases
+are included in the actual 375 passing SQL cases; the evidence corrects an earlier
+twelve-case prose count without changing its total or measured results.
+
+Migration 0102 adds private current-preference review and explicit keep/use-backup
+choices for settings and notification preferences. Fingerprints bind the current
+actor, instance, target, selection and complete native preference facts. Three
+statement triggers protect missing rows and unversioned overrides through the
+existing identity lock. Reviews never write preferences or grant publication.
+D844 corrects timezone-dependent hashes with function-local UTC. D845 retains the
+counterexample's initial invalid test configuration name. D846 corrects notification
+fixture initialization and expands the exact hosted trigger inventory, preserving
+race assertions. Production is unchanged after the first wide SQL run's 187 passes
+and six failures across 193 cases/twelve suites in 133.07 seconds (133.35-second graph).
+
+All 1,136 units/132 files pass in 10.04 seconds; 148 pure files individually reach
+100% statements/branches/functions/lines (3,316/2,540/722/3,048). Static checks pass
+seven uncached tasks in 15.105 seconds. Package/Edge checks pass ten uncached tasks
+in 8.665 seconds; corrected root lint/types and their builds four uncached tasks
+in 7.758 seconds. Catalogs regenerate; source inventory is 1,014, private restore
+routines 40, tables/columns 98/1,006, UI 0.0.76 and licenses 1,271.
+Nine-file binding: `.local/restore-decisions-tested-implementation.json`; 148 pure
+hashes/metrics: `.local/restore-decisions-coverage-binding.json`. The first wide
+binding is preserved separately. See [decision evidence](evidence/05.5-restore-preference-decisions.md)
+for corrected SQL, browser and artifact results.
+
+All 194 corrected SQL cases across twelve suites pass in 135.72 seconds
+(136.011-second graph), including all 25 decision cases and eight lifecycle races.
+Artifacts pass five tasks, two cached, in 8.148 seconds (1,351 sources/35 artifacts).
+All eighteen browser smoke cases pass in a 76.026-second graph. Final hygiene passes
+six tasks, four cached, in 5.93 seconds. Complete guarded local commit/documentation
+mirroring, then compose private atomic publication: verified images, shared native graph writer,
+restoring-owner access, personal rows and explicit preference application, monotonic
+versions, revisions, authenticated durable receipts and stage disposal. Receipt
+replay must survive purge without granting new authority. Open browser sessions
+must rehydrate preferences after a committed restore. Finish personal export,
+current-session restore/jobs and localized UI. Continue through checkpoints and
+compaction without stopping; no GCP or deferred desktop dependency. D847 next unused.
+
 ## Shared native writer; continue atomic publication (2026-11-04)
 
 Interrupted operations are committed as `f8e7e42`, documentation mirror `fdbdfdf`,

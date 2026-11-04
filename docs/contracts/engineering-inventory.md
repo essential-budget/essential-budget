@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1012 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1014 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Explicit preference decisions in 05.5
+
+The [explicit preference decision guard](../plans/migration/evidence/05.5-restore-preference-decisions.md)
+binds both keep/use-backup choices to current destination settings and selected
+recovery stages. Missing rows and unversioned notification kinds are covered by the
+same transaction lock. Timestamp hashing is canonical across database timezones.
+No preference is written or publication granted by a review alone. All 194 corrected SQL cases across twelve suites and eighteen browser smoke cases
+pass, along with static and artifact checks. Original failures remain in evidence. Atomic publication, personal export, current-session restore/jobs
+and localized UI remain required. Continue website/PWA work without GCP.
+
+Two private invoker helpers and three hosted statement locks reuse the existing
+identity serialization boundary. The private restore function inventory reaches 40. No pure implementation changes: all 148 pure files reach per-file 100% statements,
+branches, functions and lines, totaling 3,316/2,540/722/3,048. Hosted tables/columns
+remain 98/1,006, UI 0.0.76 and licenses 1,271. Local types remain unchanged.
 
 ## Shared native restore writer in 05.5
 
