@@ -856,6 +856,13 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_notification_notice_valid: {
+        Args: {
+          kind: string | null;
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_occurrence_change_json: {
         Args: {
           target_budget: string | null;
@@ -1033,6 +1040,15 @@ export type Database = {
       fn_portable_restore_notification_digest: {
         Args: {
           target: string | null;
+          value: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_notification_notice: {
+        Args: {
+          target: string | null;
+          kind: string | null;
+          source_budget: string | null;
           value: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;

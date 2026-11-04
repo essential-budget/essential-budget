@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Event notices verified; continue system messages and appearance (2026-11-04)
+
+Digest work is committed as `8bbc701`, documentation mirror `61cf97b`, preserving
+671 original non-document files and staged drafts. Migration 0097 validates thirteen
+retained event bodies; historical actors and invitation responses never grant
+access. Bank references map only within selected source budgets; missing and prior
+historical references remain inactive. Price currency must match a selected budget.
+Original JSON text is retained when projection does not change the payload.
+
+The wide SQL graph records 138 passes/one test-arrangement failure across 139 cases
+and eleven suites in 88.82 seconds (89.093-second graph). D838 corrects only the
+synthetic rounded-decimal CHECK installation order. All seventeen personal-projection
+cases pass in 9.24 seconds (9.556-second graph). All 139 cases have passing evidence
+across retained runs on unchanged production bytes. D839 is next unused.
+
+All 1,035 units/129 files pass in 8.57 seconds; all 145 pure files individually reach
+100% statements/branches/functions/lines (3,271/2,507/713/3,008). Static checks pass
+seven uncached tasks in 13.362 seconds; package/Edge checks ten tasks, two cached,
+in 6.284 seconds. Corrected root lint/types plus builds pass four uncached tasks in
+7.194 seconds. Catalog tables/columns remain 98/1,006, local types unchanged,
+inventory 996, UI 0.0.76 and licenses 1,271. Private restore routine count is 37.
+
+Thirteen-file binding: `.local/restore-notice-tested-implementation.json`;
+145 pure-source hashes/metrics: `.local/restore-notice-coverage-binding.json`.
+See [notice evidence](evidence/05.5-restore-notification-notices.md). Artifacts pass
+five tasks, two cached, in 7.551 seconds. All eighteen browser mutation/recovery
+cases pass in a 72.201-second graph. Final source/artifact hygiene passes six tasks,
+four cached, in 5.47 seconds. Finish the guarded local commit/documentation mirror,
+then continue directly.
+
+System presentation consumes optional title/message text with fallback labels;
+read-only reference inspection finds no producer or consumer of its schema-only
+`actionUrl`. Confirm that boundary when implementing system semantics; do not invent
+external navigation from an unused field. Then complete appearance, atomic
+publication with explicit settings conflicts, personal export, current-session
+restore/jobs and localized recovery UI. Preserve exact framing/native precision
+coverage. Continue through commits and compaction; website/PWA first, no GCP.
+
 ## Bill-due digests verified; continue remaining notification parameters (2026-11-04)
 
 Provider choices are committed as `4af6f92`, documentation mirror `ca2576a`,

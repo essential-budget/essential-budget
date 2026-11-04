@@ -3962,5 +3962,25 @@
   "scripts/tests/restore-notification-digest.database.test.ts": {
     "kind": "test",
     "reason": "Real digest currency/identity mapping, native validation, rollback and privilege controls"
+  },
+  "packages/core/src/notification-notice.ts": {
+    "kind": "pure",
+    "reason": "Strict retained invitation/access/bank/receipt/account notices with inert actor snapshots"
+  },
+  "packages/core/tests/notification-notice-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic versioned personal event notices spanning thirteen retained kinds"
+  },
+  "packages/core/tests/notification-notice.unit.test.ts": {
+    "kind": "test",
+    "reason": "Notice kind/payload pairing, historical actors and malformed authority/counter/currency boundaries"
+  },
+  "supabase/migrations/0097_restore_notification_notices.sql": {
+    "kind": "effect",
+    "reason": "Strict private personal event payload validation and scoped inactive bank-reference projection"
+  },
+  "scripts/tests/restore-notification-notices.database.test.ts": {
+    "kind": "test",
+    "reason": "Real event-payload schema agreement, inert identity, bank/currency scoping, native validation and privileges"
   }
 }

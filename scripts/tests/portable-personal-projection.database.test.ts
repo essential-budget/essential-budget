@@ -1,3 +1,4 @@
+import { notificationNoticeFixtures } from "../../packages/core/tests/notification-notice-fixture.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
@@ -36,8 +37,7 @@ const notification = {
   invitation_id: id(15005),
   historical_budget_id: null,
   historical_invitation_id: null,
-  parameters:
-    '{"label":"Synthetic preserved notice","exact":90071992547409931234567890}',
+  parameters: JSON.stringify(notificationNoticeFixtures()[0]!.parameters),
   read_at: null,
   actioned_at: null,
   response: null,
@@ -320,11 +320,32 @@ describe("personal projection and complete selected native graph", () => {
       ${invalid(validate)}${noCopies}`),
     ).toBe("0");
   });
-  it("preserves exact nested JSON through the actual native constraint", async () => {
+  it("preserves exact eligible nested JSON through the actual native constraint", async () => {
+    const exact = '{"version":1,"legend":{"width":0.12345678901234567890}}';
+    const constraint =
+      "ALTER TABLE public.user_settings ADD CONSTRAINT synthetic_personal_exact CHECK(chart_preferences#>'{legend,width}'='0.12345678901234567890'::jsonb);";
+    const rows = (chart_preferences: string) => ({
+      "user-settings": [{ ...settings, user_id: source, chart_preferences }],
+    });
     expect(
-      await last(`ALTER TABLE public.notifications ADD CONSTRAINT synthetic_personal_exact CHECK(parameters->'exact'='90071992547409931234567890'::jsonb);
-      ${personalStage({ notification: [notification] })}${map}SELECT ${step()};SELECT ${validate}->>'sourceRows';`),
-    ).toBe("2");
+      await last(
+        `${constraint}${personalStage(rows(exact))}${map}SELECT ${step()};SELECT ${validate}->>'sourceRows';`,
+      ),
+    ).toBe("1");
+    expect(
+      await last(
+        `${personalStage(rows('{"version":1,"legend":{"width":0.12345678901234568}}'))}${map}SELECT ${step()};${constraint}${invalid(validate)}${noCopies}`,
+      ),
+    ).toBe("0");
+  });
+  it("retains unsupported large notification JSON during staging but refuses semantic projection", async () => {
+    const parameters =
+      '{"label":"Synthetic preserved notice","exact":90071992547409931234567890}';
+    expect(
+      await last(
+        `${personalStage({ notification: [{ ...notification, parameters }] })}${map}${invalid(step())}SELECT (payload->>'parameters')::jsonb->'exact'='90071992547409931234567890'::jsonb,(SELECT count(projected_payload) FROM eb_private.portable_restore_rows) FROM eb_private.portable_restore_rows WHERE entity='notification';`,
+      ),
+    ).toBe("t|0");
   });
   it("uses bounded durable receipts and retains the last write after completion", async () => {
     const notices = Array.from({ length: 130 }, (_, n) => ({

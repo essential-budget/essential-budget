@@ -1,5 +1,25 @@
 # Resolved defects
 
+## D838: rounded-JSON control installs its native constraint before the intended phase
+
+The first event-notice regression records 138 passes and one failure across 139
+cases/eleven suites in 88.82 seconds (89.093-second graph). All twelve new notice
+controls pass. The added rounded-decimal counterexample installs its synthetic
+native CHECK before staging/mapping, so source validation correctly refuses the
+rounded value before the projected-native refusal assertion runs. Its positive
+exact-decimal control passes.
+
+Status: Fix under verification. Install the synthetic CHECK after projection for
+the rounded counterexample, then retain the exact native refusal and temporary
+cleanup assertions. Production source remains unchanged.
+
+Resolution: install the synthetic constraint after staging and projection, so the
+rounded-value control reaches the intended native validation boundary. No production
+code or refusal assertion changes. All seventeen personal-projection controls pass
+in 9.24 seconds (9.556-second graph), including the exact decimal success, rounded
+decimal refusal and original oversized notification JSON rejection. Root lint/types
+and dependency builds pass four uncached tasks in 7.194 seconds. D838 is resolved.
+
 ## D837: digest fixture identities use a different numbering representation
 
 The first 126-case digest regression records 123 passes and three failures in

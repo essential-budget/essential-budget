@@ -1549,6 +1549,16 @@
       "name": "eb_private.fn_portable_restore_notification_digest",
       "test": "scripts/tests/restore-notification-digest.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_notification_notice_valid",
+      "test": "scripts/tests/restore-notification-notices.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_notification_notice",
+      "test": "scripts/tests/restore-notification-notices.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }
