@@ -637,6 +637,12 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_display_preferences_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_file_referenced: {
         Args: {
           target: string | null;

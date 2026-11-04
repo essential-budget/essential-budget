@@ -3870,5 +3870,21 @@
   "scripts/tests/restore-receipt-proposals.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL retained proposal validation, remapping and refusal boundary controls"
+  },
+  "packages/core/src/display-preferences.ts": {
+    "kind": "pure",
+    "reason": "Strict saved display choices and shared text-scale bounds without inferred defaults"
+  },
+  "packages/core/tests/display-preferences.unit.test.ts": {
+    "kind": "test",
+    "reason": "Retained display choices, safe navigation and malformed input coverage"
+  },
+  "supabase/migrations/0092_restore_display_preferences.sql": {
+    "kind": "effect",
+    "reason": "Private PostgreSQL display preference validation and atomic personal restore projection guard"
+  },
+  "scripts/tests/restore-display-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL saved display choices, exact bounds and personal restore refusal controls"
   }
 }

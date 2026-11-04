@@ -2188,6 +2188,11 @@
       "name": "eb_private.fn_receipt_proposal_references",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_display_preferences_valid",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 968 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 972 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Saved display preferences in 05.5
+
+The [saved display preference guard](../plans/migration/evidence/05.5-restore-display-preferences.md)
+retains optional text scale and typed budget destinations without inventing defaults
+or accepting arbitrary routes. Native validation rechecks exact settings; current
+live settings remain untouched. All 138 affected SQL checks and 862 units pass;
+139 pure files meet per-file four-metric 100%. Planner/chart/provider/notification/
+appearance semantics, publication and export/UI composition remain required.
+Continue website/PWA implementation without GCP through checkpoints and compaction.
+
+One pure module defines strict saved display preferences and supported report IDs.
+The existing frontend preference schema reuses its identical text-scale bound.
+Private SQL validates the original JSON and guards personal projection/native
+revalidation. Tables/columns remain 98/1,006; local types remain unchanged. All
+139 pure files individually reach 100% statements/branches/functions/lines:
+3,176/2,454/700/2,921. UI stays 0.0.76, with no behavior/copy change; licenses remain
+1,271. This does not connect current browser-local preferences to personal export
+or add navigation UI. No new defect is found.
 
 ## Retained receipt proposal validation in 05.5
 

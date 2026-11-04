@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [saved display preference guard](evidence/05.5-restore-display-preferences.md)
+retains optional text scale and typed budget destinations without inventing defaults
+or accepting arbitrary routes. Native validation rechecks exact settings; current
+live settings remain untouched. All 138 affected SQL checks and 862 units pass;
+139 pure files meet per-file four-metric 100%. Planner/chart/provider/notification/
+appearance semantics, publication and export/UI composition remain required.
+Continue website/PWA implementation without GCP through checkpoints and compaction.
+
 The [retained receipt proposal guard](evidence/05.5-restore-receipt-proposals.md)
 validates complete versioned review facts and consistently remaps every embedded
 category, flow and schedule reference. Selected live resources reuse destination

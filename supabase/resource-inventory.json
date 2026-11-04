@@ -1499,6 +1499,11 @@
       "name": "eb_private.fn_receipt_proposal_references",
       "test": "scripts/tests/restore-receipt-proposals.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_display_preferences_valid",
+      "test": "scripts/tests/restore-display-preferences.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

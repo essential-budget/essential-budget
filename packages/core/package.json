@@ -215,6 +215,10 @@
     "./receipt-proposal": {
       "types": "./dist/receipt-proposal.d.ts",
       "default": "./dist/receipt-proposal.js"
+    },
+    "./display-preferences": {
+      "types": "./dist/display-preferences.d.ts",
+      "default": "./dist/display-preferences.js"
     }
   },
   "scripts": {

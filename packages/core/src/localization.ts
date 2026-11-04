@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fontScaleSchema } from "./display-preferences.js";
 
 export const uiErrorCodeSchema = z.enum([
   "unexpected",
@@ -32,7 +33,7 @@ export const preferencesSchema = z.strictObject({
   language: languageSchema,
   formatLocale: formatLocaleSchema,
   theme: z.enum(["system", "light", "dark"]),
-  fontScale: z.number().min(0.75).max(2).optional(),
+  fontScale: fontScaleSchema.optional(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
 export const preferenceScopeSchema = z.strictObject({
