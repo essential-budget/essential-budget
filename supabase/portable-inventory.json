@@ -1908,6 +1908,19 @@
         "sha256": "text",
         "result": "jsonb"
       }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_historical_ids",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "stage_id": "uuid",
+        "entity": "text",
+        "source_id": "uuid",
+        "destination_id": "uuid",
+        "live_source": "bool"
+      }
     }
   ]
 }

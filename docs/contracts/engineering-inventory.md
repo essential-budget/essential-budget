@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 905 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 907 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Historical restore identities in 05.5
+
+The [historical identity increment](../plans/migration/evidence/05.5-portable-restore-history.md)
+keeps stable schedule, account, category and flow identities after original resource
+deletion, including transfer accounts and parent categories in historical snapshots.
+Selected live rows reuse their allocated IDs; missing rows receive scoped inert IDs
+without creating live resources. All 96 SQL checks and package checks pass. Inert
+actor attribution, full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA work without desktop or GCP.
+
+One private staging table and three private invoker routines are classified.
+The hosted catalog is 94 tables and 961 columns; the local catalog is unchanged.
+UI stays 0.0.76, licenses 1,271, and all 128 pure files retain byte-identical
+preceding four-metric 100% proof. No complete recovery acceptance is claimed.
 
 ## Replay-stable destination mapping in 05.5
 

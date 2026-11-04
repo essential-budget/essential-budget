@@ -3618,5 +3618,13 @@
   "scripts/tests/portable-restore-mapping.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL mapping, replay, selection, authorization and cleanup regression controls"
+  },
+  "supabase/migrations/0075_portable_restore_history.sql": {
+    "kind": "effect",
+    "reason": "Private transactional historical resource identity mapping, scoped authorization and bounded purge"
+  },
+  "scripts/tests/portable-restore-history.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL historical identity, scope, retry, collision and cleanup controls"
   }
 }

@@ -699,6 +699,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_historical_ids",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1981,6 +1988,21 @@
     },
     {
       "name": "eb_private.fn_portable_restore_key",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_selection",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_history_map",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_history_key",
       "presentIn": ["hosted"],
       "execute": []
     }

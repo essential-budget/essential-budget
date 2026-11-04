@@ -274,7 +274,8 @@
         "portable_restore_streams",
         "portable_restore_fragments",
         "portable_restore_rows",
-        "portable_restore_receipts"
+        "portable_restore_receipts",
+        "portable_restore_historical_ids"
       ]
     }
   ],
@@ -1317,6 +1318,21 @@
     {
       "name": "eb_private.fn_portable_restore_key",
       "test": "scripts/tests/portable-restore-mapping.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_selection",
+      "test": "scripts/tests/portable-restore-history.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_history_map",
+      "test": "scripts/tests/portable-restore-history.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_history_key",
+      "test": "scripts/tests/portable-restore-history.database.test.ts",
       "hostedExecute": []
     }
   ]

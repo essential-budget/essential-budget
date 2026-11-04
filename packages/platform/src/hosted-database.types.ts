@@ -168,6 +168,13 @@ export type Database = {
         byte_offset: string;
         payload: string;
       };
+      portable_restore_historical_ids: {
+        stage_id: string;
+        entity: string;
+        source_id: string;
+        destination_id: string;
+        live_source: boolean;
+      };
       portable_restore_receipts: {
         stage_id: string;
         entity: string;
@@ -842,6 +849,20 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_restore_history_key: {
+        Args: {
+          target: string | null;
+          kind: string | null;
+          source: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_portable_restore_history_map: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_key: {
         Args: {
           target: string | null;
@@ -887,6 +908,12 @@ export type Database = {
           target: string | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_selection: {
+        Args: {
+          target: string | null;
+        };
+        Returns: (string | null)[] | null;
       };
       fn_portable_restore_validate: {
         Args: {

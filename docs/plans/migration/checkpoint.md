@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Historical identities verified; continue inert attribution (2026-11-04)
+
+Stable destination keys are committed as `8ba3898`, documentation mirror `1539784`,
+preserving all 671 original non-document files and staged drafts. Current private
+historical mapping covers schedule, account, transfer-account, category, parent and
+flow identities. Selected live rows reuse allocated IDs; deleted resources receive
+stable scoped inert IDs. No live resource is recreated. Ordinary and historical
+key reads authorize the complete immutable selection. Aliases count inside bounded
+purge, including the first transaction.
+
+All 96 SQL checks across eight suites pass in 58.73 seconds (59.095-second graph).
+Package build/lint/styles/types pass ten tasks, one cached, in 7.290 seconds. All
+eighteen mutation smoke cases pass in 74.605 seconds. Final static/unused/artifact
+checks pass nine tasks, three cached, in 5.929 seconds: 1,218 inputs, 35 artifacts,
+1,271 licenses. Inventory is 907; hosted tables/columns are 94/961, local unchanged,
+UI 0.0.76. All 128 pure sources retain byte-identical prior four-metric 100% proof;
+prior units/integrations/components are not rerun counts. D804–D805 are resolved
+with original findings preserved; D772/D795/D796 remain open. Next unused defect:
+D806. See [historical identity evidence](evidence/05.5-portable-restore-history.md).
+
+Frozen twelve-file binding: `.local/portable-history-tested-implementation.json`.
+Finish guarded commit/docs mirror and continue immediately. Next: inert actor
+storage and its portable codec, preserving historical source IDs without users,
+impersonation or access grants. Two current actor fields are required non-null:
+package-read actor and receipt-sync-proposal requester. Any schema extension must
+keep that attribution requirement while allowing an explicit inert alternative.
+Bind updated profiles, serializers, schema fingerprints and all role/table gates;
+never silently discard an original actor or relax an authenticated write boundary.
+Then complete full row/snapshot projection, financial triggers, images and atomic
+publication, public transport, cleanup, personal export and localized UI. Keep
+implementing across checkpoints/compaction; website/PWA first, no GCP dependency.
+
 ## Stable destination keys verified; continue historical identities (2026-11-04)
 
 Constraint/reference validation is committed as `466effd`, documentation mirror

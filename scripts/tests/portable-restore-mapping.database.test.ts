@@ -17,7 +17,7 @@ import {
   auth,
   begin,
   invalid,
-  manifest,
+  captureStage,
   runRestoreControl,
   settings,
   stage,
@@ -33,18 +33,6 @@ const conflict = (expression: string) =>
   refuse(`PERFORM ${expression}`, "40001", "EB_CONFLICT");
 const unmapped = `SELECT (SELECT count(*) FROM eb_private.portable_restore_rows WHERE destination_id IS NOT NULL),
   (SELECT count(*) FROM eb_private.portable_restore_sessions WHERE mapping_selection IS NOT NULL);`;
-const captureStage = `DO $copy$ DECLARE root jsonb:=${json(manifest())};r record;offset_value bigint;parts bigint;BEGIN
-  FOR r IN SELECT entity,count(*) AS amount FROM eb_private.backup_snapshot_rows GROUP BY entity LOOP
-    root:=jsonb_set(root,ARRAY['contents',r.entity],to_jsonb(r.amount));END LOOP;
-  SELECT count(*)+(root->'contents'->>'file-object')::bigint INTO parts FROM jsonb_each_text(root->'contents') WHERE value::bigint>0;
-  root:=root||jsonb_build_object('partCount',parts,'pageCount',ceil(parts::numeric/256),'imageCount',root->'contents'->'file-object',
-    'currencyLocked',(SELECT currency_locked FROM eb_private.budget_guards WHERE budget_id='${budget}'));
-  PERFORM set_config('synthetic.restore',(eb_private.fn_portable_restore_begin(jsonb_build_object('requestId','${id(4100)}','manifest',root))->>'stageId'),true);
-  FOR r IN SELECT entity,payload FROM eb_private.backup_snapshot_rows ORDER BY entity,ordinal LOOP
-    SELECT byte_count INTO offset_value FROM eb_private.portable_restore_streams WHERE stage_id=${target} AND entity=r.entity;
-    PERFORM eb_private.fn_portable_restore_append(${target},r.entity,COALESCE(offset_value,0),replace(encode(convert_to(r.payload,'UTF8'),'base64'),E'\n',''));
-  END LOOP;
-  PERFORM eb_private.fn_portable_restore_rows_finish(${target});END $copy$;`;
 
 describe("private replay-stable portable destination mapping", () => {
   let database: DisposableDatabase;

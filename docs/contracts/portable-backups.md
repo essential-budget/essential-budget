@@ -6,8 +6,8 @@ immutable selected-file staging, indexed consume-once extraction and bounded pro
 authentication are implemented and locally verified. Private exact row-field/type
 validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
-references and stable destination key mapping are implemented. Historical identity
-mapping, inert attribution, full row projection, financial trigger invariants, image staging, public restore composition, personal-asset export,
+references, stable destination keys and scoped historical resource identities are
+implemented. Inert actor attribution, full row projection, financial trigger invariants, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -118,6 +118,29 @@ Historical IDs without live source rows, inert actors, complete row projection,
 financial triggers, images and atomic publication remain separate requirements.
 No application execution or live restore write is enabled. See
 [mapping evidence](../plans/migration/evidence/05.5-portable-restore-mapping.md).
+
+## Historical resource identity mapping
+
+Historical schedule references in history, transactions, receipts and postings
+remain grouped after their live schedule is deleted. Native-validated history
+snapshots also retain account, transfer-account, category, parent-category and flow
+identities. Private mapping binds each identity to its source stage and resource
+kind. A selected live row uses its already allocated destination ID; a missing row
+receives a new inert identity. Equal old IDs in different source budgets remain
+separate, and exact concurrent retries retain the same actual IDs.
+
+The private alias table creates no schedule, account, category or flow. Source
+snapshots remain unchanged until full authorized row projection is implemented.
+Source-ID reuse, duplicate allocation and occupied live destinations are refused;
+late lease expiry rolls back allocation. A shared selection helper authorizes and
+locks every member for ordinary and historical key reads. Cancellation or expiry
+of any selected source invalidates the mapping.
+
+Historical aliases count inside the existing 256-record cleanup bound, before other
+staged rows. A foreign key prevents deleting their owning session prematurely.
+Inert user attribution, complete row projection, financial invariants, images and
+atomic publication remain required. See
+[historical mapping evidence](../plans/migration/evidence/05.5-portable-restore-history.md).
 
 ## Bounded stored container primitives
 
