@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 936 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 945 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Fenced retired image service in 05.5
+
+The [retired-image cleanup service](../plans/migration/evidence/05.5-restored-image-cleanup.md)
+composes fenced SQL claims with exact Storage deletion and object-specific absence
+readback. Late uploads remain eligible for another sweep; live published metadata
+and active reservations remain protected. All 796 units, 604 platform integrations
+and 84 affected SQL checks pass, with all 132 pure files individually at four-metric
+100%. Scheduled invocation, retained JSON semantics and atomic restore publication
+remain required. Continue website/PWA implementation without GCP.
+
+A narrow service-only maintenance RPC exposes strict claim/finish operations over
+the existing private image cleanup state. No table/column count changes; hosted
+inventory remains 98/1,006 and local catalog remains unchanged. Two pure modules
+bind cleanup authority and fixed destinations; two platform effect modules compose
+one deletion with exact absence and finish checks. Coverage now spans 132 pure files:
+3,077 statements, 2,380 branches, 687 functions and 2,826 lines at per-file 100%.
+UI remains 0.0.76 and licenses 1,271.
 
 ## Actual restored image bytes in 05.5
 
