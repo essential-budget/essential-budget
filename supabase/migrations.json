@@ -427,6 +427,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0071_portable_row_validation.sql",
       "sha256": "320798550efd446fcfe1b56bef7d5be9ce87359c641b98b3467521b9ba30444a"
+    },
+    {
+      "id": "0072_portable_restore_staging",
+      "scope": "hosted",
+      "file": "supabase/migrations/0072_portable_restore_staging.sql",
+      "sha256": "4d0fdd60f3b4d7baca1854bad1277a35b0e7ed58825fb1a57708fcbebfdd7a3c"
     }
   ]
 }

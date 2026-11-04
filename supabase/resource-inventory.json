@@ -263,6 +263,19 @@
       "scopeRule": "service-verified-generation-retirement",
       "test": "scripts/tests/backup-retirement.database.test.ts",
       "tables": ["backup_retirements"]
+    },
+    {
+      "family": "portable-restore-staging",
+      "schema": "eb_private",
+      "scopeRule": "private-actor-and-instance-bound-staging",
+      "test": "scripts/tests/portable-restore-staging.database.test.ts",
+      "tables": [
+        "portable_restore_sessions",
+        "portable_restore_streams",
+        "portable_restore_fragments",
+        "portable_restore_rows",
+        "portable_restore_receipts"
+      ]
     }
   ],
   "functions": [
@@ -1249,6 +1262,36 @@
     {
       "name": "eb_private.fn_portable_row_validate",
       "test": "scripts/tests/portable-row-validation.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_manifest_valid",
+      "test": "scripts/tests/portable-restore-staging.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_require",
+      "test": "scripts/tests/portable-restore-staging.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_begin",
+      "test": "scripts/tests/portable-restore-staging.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_append",
+      "test": "scripts/tests/portable-restore-staging.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_rows_finish",
+      "test": "scripts/tests/portable-restore-staging.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_purge",
+      "test": "scripts/tests/portable-restore-staging.database.test.ts",
       "hostedExecute": []
     }
   ]

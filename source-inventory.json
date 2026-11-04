@@ -3590,5 +3590,13 @@
   "supabase/migrations/0071_portable_row_validation.sql": {
     "kind": "effect",
     "reason": "Private fixed-schema portable row validation with lossless scalar parsing and native domain enforcement"
+  },
+  "supabase/migrations/0072_portable_restore_staging.sql": {
+    "kind": "effect",
+    "reason": "Private actor-bound isolated portable row staging, exact bounded fragment receipts and transactional expiry cleanup"
+  },
+  "scripts/tests/portable-restore-staging.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual authorized isolated staging, lossless large-row assembly, replay, rollback, source binding and cleanup boundaries"
   }
 }

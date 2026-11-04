@@ -664,6 +664,41 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_sessions",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_streams",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_fragments",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_rows",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_receipts",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -1892,6 +1927,36 @@
     {
       "name": "eb_private.fn_portable_row_validate",
       "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_manifest_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_require",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_begin",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_append",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_rows_finish",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_purge",
+      "presentIn": ["hosted"],
       "execute": []
     }
   ]

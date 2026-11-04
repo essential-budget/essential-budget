@@ -1838,6 +1838,74 @@
         "version": "int8"
       },
       "reason": "authentication"
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_sessions",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "id": "uuid",
+        "actor_id": "uuid",
+        "instance_id": "uuid",
+        "request_id": "uuid",
+        "manifest": "jsonb",
+        "state": "text",
+        "created_at": "timestamptz",
+        "expires_at": "timestamptz"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_streams",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "stage_id": "uuid",
+        "entity": "text",
+        "byte_count": "int8",
+        "row_count": "int8",
+        "pending_bytes": "int8"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_fragments",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "stage_id": "uuid",
+        "entity": "text",
+        "byte_offset": "int8",
+        "payload": "text"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_rows",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "stage_id": "uuid",
+        "entity": "text",
+        "ordinal": "int8",
+        "source_key": "jsonb",
+        "payload": "jsonb"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_receipts",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "stage_id": "uuid",
+        "entity": "text",
+        "byte_offset": "int8",
+        "byte_count": "int4",
+        "sha256": "text",
+        "result": "jsonb"
+      }
     }
   ]
 }

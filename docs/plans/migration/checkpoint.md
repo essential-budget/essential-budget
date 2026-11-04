@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## Isolated row staging implemented; continue dependency validation (2026-11-01)
+
+The row-validation increment is committed as `c490f3d`, documentation mirror
+`c4b7d38`; all 671 original non-document files and staged drafts remain preserved.
+Current private staging binds the actor/instance and exact manifest, receives 64 KiB
+units, assembles large native rows, enforces source keys/scope and records exact retry
+receipts. Invalid later records roll back an entire unit. Late expiry rolls back both
+initial staging and final receipt writes. Cancellation/expired cleanup removes at
+most 256 records per transaction. No application/service execution or live financial
+writes are added; `rows-ready` still requires full validation before publication.
+
+All 55 database checks across five suites pass in 40.21 seconds, one uncached task
+in 40.477 seconds. Sixteen staging controls include actual snapshot equality, a 5 MiB
+row, split Unicode, concurrent exact retries, source ownership, permanent currency
+lock mismatch, malformed input, privilege denial, expiry and bounded cleanup. Both
+catalogs and the complete role matrix pass. Static checks pass six uncached tasks
+in 7.668 seconds; package builds/lint/styles/types pass ten uncached tasks in 8.305
+seconds. All eighteen smoke cases pass in 72.664 seconds (four tasks, three cached).
+Final static/artifact checks pass nine tasks, three cached, in 5.669 seconds: 1,209
+inputs, 35 artifacts and 1,271 licenses. Formatting, diff/privacy/link checks, nine
+frozen hashes and owned resource absence are verified before the guarded commit. See
+[staging evidence](evidence/05.5-portable-restore-staging.md).
+
+Frozen binding: `.local/portable-staging-tested-implementation.json` (nine files).
+All 128 pure sources are byte-identical to the preceding verified coverage proof;
+`.local/portable-staging-coverage-binding.json` binds that evidence. The prior 782
+units, 574 integrations and 25 components are not rerun for private SQL/type changes.
+Inventory covers 900 files; hosted tables/columns are 93/954, local catalog unchanged,
+UI 0.0.76 and licenses 1,271. D797–D798 are resolved with original failures retained;
+D772/D795/D796 stay open. Next unused defect: D799. Complete final checks and the
+guarded local commit/docs mirror, then continue immediately.
+
+Next: `.local/portable-dependencies-design.md` records the concrete native constraint
+and reference plan; `.local/portable-fks.json` contains the actual catalog graph.
+Validate complete dependencies and native table/financial invariants, allocate
+new destination IDs and preserve historical actors as inert attribution. Private row
+staging already exists; do not recreate it. Compose image staging and verification,
+then authorized atomic publication, public scoped transport and scheduled cleanup.
+Complete personal-asset export and shared localized UI. Never stop at a checkpoint,
+commit or compaction. Website/PWA first, desktop deferred, no GCP dependency.
+
 ## Exact row validation implemented; continue authorized isolated staging (2026-11-01)
 
 The prior bounded framing increment is committed as `0071e7e`, with documentation

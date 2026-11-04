@@ -162,6 +162,44 @@ export type Database = {
         vault_id: string;
         updated_at: string;
       };
+      portable_restore_fragments: {
+        stage_id: string;
+        entity: string;
+        byte_offset: string;
+        payload: string;
+      };
+      portable_restore_receipts: {
+        stage_id: string;
+        entity: string;
+        byte_offset: string;
+        byte_count: number;
+        sha256: string;
+        result: DatabaseJson;
+      };
+      portable_restore_rows: {
+        stage_id: string;
+        entity: string;
+        ordinal: string;
+        source_key: DatabaseJson;
+        payload: DatabaseJson;
+      };
+      portable_restore_sessions: {
+        id: string;
+        actor_id: string;
+        instance_id: string;
+        request_id: string;
+        manifest: DatabaseJson;
+        state: string;
+        created_at: string;
+        expires_at: string;
+      };
+      portable_restore_streams: {
+        stage_id: string;
+        entity: string;
+        byte_count: string;
+        row_count: string;
+        pending_bytes: string;
+      };
       schema_migrations: {
         id: string;
         ordinal: number;
@@ -780,6 +818,46 @@ export type Database = {
         Args: {
           actor: string | null;
           selected_provider: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_append: {
+        Args: {
+          target: string | null;
+          kind: string | null;
+          at_byte: string | null;
+          encoded: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_begin: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_manifest_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_portable_restore_purge: {
+        Args: {
+          target: string | null;
+          expired_only: boolean | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_require: {
+        Args: {
+          target: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_portable_restore_rows_finish: {
+        Args: {
+          target: string | null;
         };
         Returns: DatabaseJson | null;
       };
