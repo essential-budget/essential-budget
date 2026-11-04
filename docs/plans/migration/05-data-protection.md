@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [saved import interpretation guard](evidence/05.5-restore-import-options.md)
+validates explicit versioned CSV/OFX/QFX settings before restore projection and
+native revalidation. Format/source mismatches, ambiguous financial columns,
+unsafe counters and unknown authority fields fail atomically. Empty settings stay
+unspecified, while generic archive capture remains lossless. All 191 affected SQL
+checks and 808 units pass; 137 pure files meet per-file four-metric 100%. Other
+retained JSON and atomic publication remain required; continue website/PWA work.
+
 The [retained shopping closeout validation](evidence/05.5-restore-closeout.md)
 preserves original item names and exact decimal quantities independently of live
 item edits. Shared TypeScript and private PostgreSQL rules reject malformed,
