@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [planner preference guard](evidence/05.5-restore-planner-preferences.md)
+retains layout choices and maps account columns through explicitly selected source
+budgets. Deleted columns receive durable inactive markers, including across later
+restores. The wide SQL run records 195 passes and one stale routine-count assertion;
+all 28 corrected planner/staging controls pass on unchanged production bytes. All
+891 units pass; 140 pure files meet per-file four-metric 100%. Chart and other
+personal JSON, publication and export/UI composition remain required. Continue
+website/PWA implementation without GCP through checkpoints and compaction.
+
 The [saved display preference guard](evidence/05.5-restore-display-preferences.md)
 retains optional text scale and typed budget destinations without inventing defaults
 or accepting arbitrary routes. Native validation rechecks exact settings; current

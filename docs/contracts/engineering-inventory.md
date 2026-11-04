@@ -1,6 +1,26 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 972 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 976 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Saved planner preferences in 05.5
+
+The [planner preference guard](../plans/migration/evidence/05.5-restore-planner-preferences.md)
+retains layout choices and maps account columns through explicitly selected source
+budgets. Deleted columns receive durable inactive markers, including across later
+restores. The wide SQL run records 195 passes and one stale routine-count assertion;
+all 28 corrected planner/staging controls pass on unchanged production bytes. All
+891 units pass; 140 pure files meet per-file four-metric 100%. Chart and other
+personal JSON, publication and export/UI composition remain required. Continue
+website/PWA implementation without GCP through checkpoints and compaction.
+
+One pure module retains optional planner/forecast/grid choices with source-scoped
+account columns and explicit historical variants. Private exact-JSON SQL shares
+one account-reference inventory between historical allocation and personal
+projection. A private resolver binds exactly one selected source budget. Tables/
+columns remain 98/1,006; local types stay unchanged. All 140 pure files individually
+reach 100% statements/branches/functions/lines: 3,200/2,473/701/2,942. UI stays
+0.0.76 and licenses stay 1,271. D833's durable inactivity and D834's exact routine
+inventory are resolved without weakening private privilege assertions.
 
 ## Saved display preferences in 05.5
 
