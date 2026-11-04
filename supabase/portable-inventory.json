@@ -1010,7 +1010,9 @@
         "response": "text?",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "historical_budget_id": "uuid?",
+        "historical_invitation_id": "uuid?"
       },
       "entity": "notification",
       "key": ["id"],

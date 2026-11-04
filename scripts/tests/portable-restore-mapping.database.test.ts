@@ -65,6 +65,55 @@ describe("private replay-stable portable destination mapping", () => {
     ).toBe("0");
   });
 
+  it("maps a captured schedule-position key through the corresponding schedule ID", async () => {
+    const a = id(15500),
+      c = id(15501),
+      f = id(15502),
+      schedule = id(15503),
+      history = id(15504);
+    const snapshots = {
+      account: {
+        id: a,
+        name: "Synthetic account",
+        type: "checking",
+        iconName: null,
+      },
+      category: {
+        id: c,
+        name: "Synthetic category",
+        type: "expense",
+        iconName: null,
+        parent: null,
+        paletteIndex: 0,
+      },
+      schedule: {
+        id: schedule,
+        flowId: f,
+        amount: 123,
+        timing: {
+          kind: "one-time",
+          oneTimeDate: "2024-02-29",
+          endDate: null,
+          startingPosition: 1,
+        },
+      },
+    };
+    expect(
+      await last(`${seed}
+      INSERT INTO public.accounts(id,budget_id,name,type) VALUES('${a}','${budget}','Synthetic position account','checking');
+      INSERT INTO public.categories(id,budget_id,name,type) VALUES('${c}','${budget}','Synthetic position category','expense');
+      INSERT INTO public.flows(id,budget_id,account_id,category_id,name) VALUES('${f}','${budget}','${a}','${c}','Synthetic position flow');
+      INSERT INTO public.schedules(id,budget_id,flow_id,amount,kind,one_time_date) VALUES('${schedule}','${budget}','${f}',123,'one-time','2024-02-29');
+      INSERT INTO public.history(id,budget_id,flow_id,schedule_id,live_schedule_id,position,status,due_date,pay_on_date,name,amount,account_id,category_id,account_snapshot,category_snapshot,schedule_snapshot)
+       VALUES('${history}','${budget}','${f}','${schedule}','${schedule}',1,'resolved','2024-02-29','2024-02-29','Synthetic closed occurrence',-123,'${a}','${c}',${json(snapshots.account)},${json(snapshots.category)},${json(snapshots.schedule)});
+      INSERT INTO public.schedule_positions(budget_id,schedule_id,position,state,history_id) VALUES('${budget}','${schedule}',1,'resolved','${history}');
+      ${remember}${captureStage}SELECT ${map()};
+      ${invalid(key("schedule-position", [schedule, 1]))}
+      SELECT ${key("schedule-position", [schedule, "1"])}=(${key("schedule", [schedule])}||jsonb_build_array('1'::text)),
+       ${key("schedule-position", [schedule, "1"])}->>0<>${key("history", [history])}->>0,
+       (SELECT count(*) FROM public.schedule_positions);`),
+    ).toBe("t|t|1");
+  });
   it("allocates new IDs once without changing source rows or existing destination data", async () => {
     expect(
       await last(`${stage({ account: [account] })}

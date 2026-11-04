@@ -1382,6 +1382,31 @@
       "name": "eb_private.fn_portable_restore_validate_projected_budget",
       "test": "scripts/tests/projected-budget-validation.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_personal_row",
+      "test": "scripts/tests/portable-personal-projection.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_row",
+      "test": "scripts/tests/portable-personal-projection.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_step",
+      "test": "scripts/tests/portable-personal-projection.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_projected_rows",
+      "test": "scripts/tests/portable-personal-projection.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate_projected_selection",
+      "test": "scripts/tests/portable-personal-projection.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

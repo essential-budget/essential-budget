@@ -956,6 +956,8 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        historical_budget_id: string | null;
+        historical_invitation_id: string | null;
       };
       object_pins: {
         id: string;

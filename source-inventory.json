@@ -3670,5 +3670,21 @@
   "scripts/tests/projected-budget-validation.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL controls for projected integrity, synthesized actors, native invariants and temporary cleanup"
+  },
+  "supabase/migrations/0082_inert_notification_history.sql": {
+    "kind": "effect",
+    "reason": "Private scoped personal restore projection, inert notification history and complete selected native validation"
+  },
+  "supabase/migrations/0083_portable_personal_projection.sql": {
+    "kind": "effect",
+    "reason": "Private scoped personal restore projection, inert notification history and complete selected native validation"
+  },
+  "supabase/migrations/0084_projected_selection_validation.sql": {
+    "kind": "effect",
+    "reason": "Private scoped personal restore projection, inert notification history and complete selected native validation"
+  },
+  "scripts/tests/portable-personal-projection.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL controls for all personal entities, inert references, durable receipts and complete selected validation"
   }
 }

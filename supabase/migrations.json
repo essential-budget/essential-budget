@@ -487,6 +487,24 @@
       "scope": "hosted",
       "file": "supabase/migrations/0081_projected_budget_validation.sql",
       "sha256": "da3dab74aaa0ad0cb18784648188ed14f686eac603a62c565c087463a14627a2"
+    },
+    {
+      "id": "0082_inert_notification_history",
+      "scope": "shared",
+      "file": "supabase/migrations/0082_inert_notification_history.sql",
+      "sha256": "d32b4739cb722fe49bae3b3fa238b9fbf00ce050efa4326cc74e2fa5f6656376"
+    },
+    {
+      "id": "0083_portable_personal_projection",
+      "scope": "hosted",
+      "file": "supabase/migrations/0083_portable_personal_projection.sql",
+      "sha256": "14674b89f95de838b1e7f396e2a02319f5018c27b6773ab14473a9784d7c9d2f"
+    },
+    {
+      "id": "0084_projected_selection_validation",
+      "scope": "hosted",
+      "file": "supabase/migrations/0084_projected_selection_validation.sql",
+      "sha256": "fadb80360a6fb632cfa43358ae16f87d38a6654511dce53767e09825ec2aced1"
     }
   ]
 }

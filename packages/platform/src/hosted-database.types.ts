@@ -928,7 +928,36 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_restore_project_personal_row: {
+        Args: {
+          target: string | null;
+          kind: string | null;
+          original_key: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_project_row: {
+        Args: {
+          target: string | null;
+          kind: string | null;
+          original_key: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_project_step: {
+        Args: {
+          target: string | null;
+          expected_offset: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_projected_budget_rows: {
+        Args: {
+          target: string | null;
+        };
+        Returns: (DatabaseJson | null)[];
+      };
+      fn_portable_restore_projected_rows: {
         Args: {
           target: string | null;
         };
@@ -967,6 +996,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_portable_restore_validate_projected_budget: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_validate_projected_selection: {
         Args: {
           target: string | null;
         };
@@ -1634,6 +1669,8 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        historical_budget_id: string | null;
+        historical_invitation_id: string | null;
       };
       object_pins: {
         id: string;

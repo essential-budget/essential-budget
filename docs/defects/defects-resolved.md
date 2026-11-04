@@ -11473,3 +11473,50 @@ then introduces only excess precision. All fourteen corrected native controls pa
 in 5.59 seconds (5.863-second graph); the final expanded graph passes all 168 cases
 across thirteen suites in 96.87 seconds (97.150-second graph). Both raw catalogs
 regenerate. Original failures remain recorded; no SQL or catalog guard is weakened.
+
+## D819 — Initial projection wrappers assume the lease helper returns a row
+
+Pre-execution review finds that the first scope-dispatch and compatibility wrappers
+assign the lease helper's UUID return to a session composite. Authorize through the
+existing helper, then read the locked session explicitly. No runtime failure is
+claimed for this correction; preserve the helper's established return contract.
+
+## D820 — Complete personal fixture uses an unsupported photo provenance
+
+The first combined personal/projection graph passes 36 cases and fails four in
+24.80 seconds (25.129-second graph). A staged diagnostic narrows all four failures
+to source-native validation before mapping. The shared complete fixture marks a
+photo as typed, while the native photo provenance accepts only camera-read or
+remembered evidence. Correct the synthetic fixture to camera-read; retain the
+native constraint and the original failure evidence.
+
+## D821 — Initial scope wrappers can acquire selected locks out of order
+
+Review finds that the new compatibility and dispatch wrappers lock the requested
+stage before calling the selected-group helper. Opposite target requests could
+acquire selected stages in inconsistent order. Use the existing complete-group
+selection helper first so every wrapper follows its stable lock order. No observed
+deadlock is claimed; add concurrent cross-target controls without weakening leases.
+
+## D822 — Composite restore keys can choose a reference to the wrong parent column
+
+The next native financial trial's expanded draft passes twenty controls and fails
+one in 8.13 seconds. A staged diagnostic isolates durable projection before the
+trial: a valid schedule-position key sees both its schedule foreign key and the
+history-membership composite reference. The key helper selects the latter merely
+because it contains schedule_id, then refuses because its allocated parent ID is
+history_id. Filter candidates by the corresponding target id column before selecting
+a reference. Preserve the full selected/composite checks and add captured historical
+schedule membership as a regression. The current full graph stays on frozen bytes;
+its result must remain distinct from final corrected focused proof.
+
+D819–D822 resolution: lease wrappers retain the UUID helper contract and authorize
+complete selections in stable lock order. The synthetic photo fixture uses supported
+camera-read provenance. Key resolution chooses the reference whose corresponding
+parent column is the allocated ID, preserving all selected/composite validation.
+The initial full graph passes 1,474 cases across 77 suites in 1,114.47 seconds;
+the corrected final graph passes all 185 affected cases across fourteen suites in
+101.20 seconds. Captured schedule/history/position mapping and concurrent cross-target
+projection/validation pass. Both raw catalogs regenerate; existing deadlines and
+constraints remain intact. The full initial run and earlier failures remain distinct
+from final corrected proof.

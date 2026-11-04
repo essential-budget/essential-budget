@@ -393,7 +393,7 @@ describe("authorized isolated portable row staging", () => {
     expect(
       await database.sql(`SELECT count(*),bool_and(NOT p.prosecdef),bool_and(p.proconfig @> ARRAY['search_path=pg_catalog'])
       FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='eb_private' AND p.proname LIKE 'fn_portable_restore_%'`),
-    ).toBe("19|t|t");
+    ).toBe("24|t|t");
     for (const role of ["anon", "authenticated", "service_role"]) {
       expect(
         await database.sql(`SELECT bool_or(has_table_privilege('${role}',c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'))
