@@ -250,6 +250,13 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [provider preference checkpoint](evidence/05.5-restore-provider-preferences.md)
+retains provider/model choices without credentials, endpoint configuration or
+capability authority. All 116 SQL cases across nine suites and 985 units pass;
+143 pure files meet per-file four-metric 100%. D836's trailing-newline mismatch is
+resolved. Notification bodies, appearance data, publication and export/UI composition
+remain required. Continue website/PWA implementation without a GCP prerequisite.
+
 The [chart preference checkpoint](evidence/05.5-restore-chart-preferences.md)
 adds strict retained chart choices and shared source-budget/account mapping with
 planner columns. Historical references remain inactive. All 208 SQL cases across
