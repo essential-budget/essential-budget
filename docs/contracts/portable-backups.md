@@ -168,6 +168,30 @@ or service roles. Generic snapshot capture/framing remains lossless and separate
 from semantic eligibility. See
 [proposal evidence](../plans/migration/evidence/05.5-restore-receipt-proposals.md).
 
+## Saved display choices
+
+Display preferences accept exactly an unspecified empty object or a version-1
+object with optional text scale and default budget destination. Omitted choices
+remain omitted; restore never fills defaults. Text scale reuses the frontend's
+existing 0.75 through 2 range, including supported fractional values. PostgreSQL
+checks original numeric bounds before floating-point conversion.
+
+Budget destinations are typed planner/calendar choices or a supported report ID.
+They never carry arbitrary URLs, route text, resource IDs or execution authority.
+The retained report set covers subscriptions, account balances, categories,
+unresolved expenses, cash-flow bars/diagram and the personal receipt overview,
+spending, price, store/savings and recap screens. Removed community comparison
+reports and non-destination menu group headings are not accepted.
+
+Personal projection preserves valid choices exactly and rejects unknown fields,
+unsupported versions and malformed destinations atomically. Native revalidation
+recomputes this guard and the exact projected values. Existing live settings remain
+untouched: choosing how to merge or replace settings is still a publication concern.
+This increment does not connect the current browser preference store to personal
+export, add navigation UI, or complete planner/chart/provider preferences. Those
+consumers must adopt the retained contracts when implemented. See
+[display preference evidence](../plans/migration/evidence/05.5-restore-display-preferences.md).
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload

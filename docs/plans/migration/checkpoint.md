@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## Display preferences verified; continue personal restore semantics (2026-11-04)
+
+Receipt proposal validation is committed as `46b2dd1`, documentation mirror
+`a70ec00`, preserving all 671 original non-document files and staged drafts.
+Current migration 0092 adds a private strict display-preference guard before
+personal projection and native revalidation. Saved choices stay empty/unspecified
+or explicitly versioned; text scale reuses the frontend's existing 0.75–2 bound.
+Budget destinations identify supported screens, never arbitrary routes or URLs.
+Original/live settings remain untouched; no settings merge decision is implied.
+
+All 138 SQL cases/eight suites pass in 70.45 seconds (71.129-second graph), including
+seven new display controls, personal/durable/native/proposal/staging/catalog
+regressions, exact numeric bounds and late-expiry rollback. All 862 units/124 files
+pass in 10.90 seconds; 139 pure files individually reach 100% statements/branches/
+functions/lines (3,176/2,454/700/2,921). Static checks pass seven tasks/two cached in
+11.478 seconds; package/Edge checks ten uncached in 7.803. Both catalogs regenerate;
+local types are unchanged, hosted tables/columns stay 98/1,006, inventory is 972,
+UI 0.0.76 and licenses 1,271. No new defect; D833 remains next unused.
+
+Artifact checks pass five tasks/four cached in 5.184 seconds; all eighteen browser
+mutation/recovery cases pass in 73.697 seconds. Final source/artifact hygiene passes
+six tasks/four cached in 5.366 seconds, checking 1,299 source inputs and 35 artifacts.
+Finish formatting, binding/absence review and the guarded commit/docs-only mirror,
+then continue directly into account-bearing planner preferences.
+
+Eleven-file binding: `.local/restore-display-tested-implementation.json`;
+139 covered-source digests/metrics: `.local/restore-display-coverage-binding.json`.
+See [display evidence](evidence/05.5-restore-display-preferences.md).
+
+Continue planner/chart/provider preference semantics, notification content and
+appearance assets. Read approved consumers through the ignored reference locator;
+planner grid columns include stable account identities, and chart hidden-account
+settings require deliberate mapping across selected budget sources. Provider
+choices must be separate from credentials and must not imply current capabilities.
+Empty preferences remain unspecified; do not silently discard unknown/stale facts.
+Then finish atomic publication with intentional personal-settings conflict choices,
+personal export, session-bound public restore/jobs and localized UI. Current browser
+preferences still need composition with personal export; this checkpoint only adds
+the retained restore contract. Continue after commits and compaction; website/PWA
+first, no GCP dependency, desktop deferred.
+
 ## Receipt proposals verified; continue personal JSON semantics (2026-11-04)
 
 Import interpretation is committed as `36b5b92`, documentation mirror `429fedd`,
