@@ -155,6 +155,42 @@ and early matching rollback signals fail safely. Existing rows, grants and stage
 source/projection data remain intact; owned temporary work is removed. See
 [evidence](../plans/migration/evidence/05.5-native-restore-trial.md).
 
+## Private restored image reservations and cleanup
+
+An image reservation binds the staged source file, allocated destination identity,
+and full metadata after verifying its stored projection against the current source
+and selected authority. Both personal and budget images use this same protocol.
+Only confirmed image sources qualify. All selected stages must remain authorized
+and current; the shortest selected expiry bounds each returned work record.
+Reservations and verification receipts remain private. No live file metadata,
+signed image read, user access or complete restore is published by these helpers.
+
+A trusted verifier must read the immutable stored image, decode it using the existing
+image boundary and compare MIME type, byte count, digest and dimensions before SQL
+attestation. The SQL helper accepts exact metadata only after reservation, and keeps
+the first verification time across retries. It grants no client or service role
+direct helper/table access. The trusted upload/decoder runtime composition remains
+the next increment; SQL metadata receipts alone are not actual byte-verification proof.
+Completion checks every selected stage, every projected file and every reservation
+against the manifest counts and current metadata. It is not a publication receipt.
+
+Cancellation removes at most 256 private records per call and records each image ID
+for later deletion before discarding its reservation. Cleanup identities have no
+foreign key to the stage and survive its removal. A fenced 30-second claim admits
+one eligible image at a time, refusing any active reservation or live file row.
+Failed attempts back off to at most five minutes; observed absence schedules another
+check after an hour and never discards the identity, because uploads can arrive late.
+Stale claims, late expiry and changed eligibility cannot acknowledge deletion.
+
+Every file insert takes the existing identity lock before row work. Retired image IDs
+are permanently non-reusable, preventing a delayed storage deletion from reaching a
+new unrelated file. Active reservations admit only their exact confirmed native row,
+including rollback-only financial trials; ordinary pending uploads cannot occupy an
+allocated restore ID. After publication, live metadata blocks restore cleanup even
+when staging is purged. Final publication still must verify the full graph, current
+authority, actual image attestations and all remaining JSON semantics atomically.
+See [evidence](../plans/migration/evidence/05.5-portable-restore-images.md).
+
 ## Authenticated browser recovery
 
 A complete structural scan precedes authenticated recovery. Canonical bounded key

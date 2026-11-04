@@ -1,6 +1,23 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 924 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 926 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Private restored-image lifecycle in 05.5
+
+The [private restored-image protocol](../plans/migration/evidence/05.5-portable-restore-images.md)
+reserves allocated file IDs without publishing metadata, binds exact trusted image
+attestations and retains cleanup identities after cancellation. Retired IDs cannot
+be reused while late storage deletions may still finish. Complete byte-upload/runtime
+composition, remaining JSON semantics and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
+Two private hosted RLS tables record reservations and permanent cleanup identities.
+Eight private invoker routines and one hardened file-insert trigger bind metadata,
+authority, completion, cleanup fencing and non-reusable IDs. The existing file
+statement lock now includes insert while preserving update and delete coverage.
+Hosted inventory is 98 tables/1,006 columns; local catalog remains unchanged.
+All 128 existing pure sources retain byte-identical prior four-metric 100% proof.
+UI remains 0.0.76 and the license inventory remains 1,271.
 
 ## Actual native financial restore trial in 05.5
 
