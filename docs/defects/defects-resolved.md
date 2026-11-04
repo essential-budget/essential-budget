@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D836: model identifier end anchor can accept a trailing line terminator
+
+Review of the initial personal-provider schema finds that JavaScript's dollar end
+anchor can match before a final line terminator. A positive printable-character
+pattern can therefore accept a model ID ending in a newline while SQL rejects it.
+The initial fixtures check internal newlines but omit terminal newline/CRLF cases.
+
+Status: Fix under verification. Require a nonempty string with no characters
+outside printable non-space ASCII, and add terminal newline, carriage return and
+CRLF cases to shared unit and actual database agreement controls.
+
+Resolution: The guard now requires nonempty text and rejects every non-printable
+or space character. All 985 units and 116 SQL cases pass, including all byte-range
+characters and terminal newline/CR/CRLF agreement. No identifier is normalized and
+no assertion is removed. See [provider evidence](../plans/migration/evidence/05.5-restore-provider-preferences.md).
+
 ## D835: shared preference guard has an ambiguous procedural CASE expression
 
 The first chart migration catalog check fails while compiling the personal restore

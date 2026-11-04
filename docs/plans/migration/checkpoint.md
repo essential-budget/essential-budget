@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Provider choices verified; continue notification and appearance contracts (2026-11-04)
+
+Chart work is committed as `6c53f9b`, documentation mirror `6205279`, preserving
+all 671 original non-document files and staged drafts. Migration 0095 validates
+version-1 personal provider/model choices without secret, endpoint or capability
+authority. Models remain opaque exact identifiers; no provider is contacted.
+Native validation recomputes the guard and personal settings are not published.
+
+All 116 SQL cases across nine suites pass in 75.94 seconds (76.202-second graph).
+All 985 units/127 files pass in 8.73 seconds; 143 pure files individually reach 100%
+statements/branches/functions/lines (3,230/2,487/706/2,970). Static checks pass seven
+uncached tasks in 13.421 seconds; package/Edge checks ten tasks, two cached, in 6.54.
+Both catalogs regenerate; local types remain unchanged, hosted tables/columns stay
+98/1,006, inventory 986, UI 0.0.76 and licenses 1,271. D836's trailing-newline mismatch
+is fixed with negative-character rejection and unit/SQL agreement controls.
+D837 is next unused.
+
+Ten-file binding: `.local/restore-provider-tested-implementation.json`.
+143 pure-source hashes/metrics: `.local/restore-provider-coverage-binding.json`.
+Logs use `.local/restore-provider-`; see [provider evidence](evidence/05.5-restore-provider-preferences.md).
+
+Artifacts pass five tasks, four cached, in 5.205 seconds; all eighteen browser
+mutation/recovery cases pass in a 72.598-second graph. Finish hygiene, format/privacy
+review and guarded local commit with documentation-only mirror. Continue notification
+parameters and appearance
+semantics, then atomic publication with explicit settings conflicts, personal export,
+current-session public restore/jobs and shared localized recovery UI. Current
+notification fixtures intentionally retain exact JSON; preserve that boundary
+coverage when adding semantic restrictions. Digest money must carry currencies,
+and restored invitations/actors must never create fresh authority. Appearance data
+must preserve retained palette/font/grid choices while refusing CSS/HTML injection.
+Continue through commits and compaction; website/PWA first, no GCP dependency.
+
 ## Chart semantics verified; continue personal JSON contracts (2026-11-04)
 
 Planner work is committed as `d1827ab`, documentation mirror `bbb38ff`, preserving

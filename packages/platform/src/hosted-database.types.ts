@@ -1148,6 +1148,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_provider_preferences_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_publish_job_change: {
         Args: {
           target_job_id: string | null;

@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 982 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 986 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Saved provider preferences in 05.5
+
+The [provider preference checkpoint](../plans/migration/evidence/05.5-restore-provider-preferences.md)
+retains provider/model choices without credentials, endpoint configuration or
+capability authority. All 116 SQL cases across nine suites and 985 units pass;
+143 pure files meet per-file four-metric 100%. D836's trailing-newline mismatch is
+resolved. Notification bodies, appearance data, publication and export/UI composition
+remain required. Continue website/PWA implementation without a GCP prerequisite.
+
+One pure schema and one private SQL validator preserve configuration choices without
+reconnecting providers. All 143 pure files individually reach 100% statements,
+branches, functions and lines: 3,230/2,487/706/2,970. Catalog tables/columns remain
+98/1,006; local types, UI 0.0.76 and 1,271 locked license entries remain unchanged.
 
 ## Saved chart preferences in 05.5
 

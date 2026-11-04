@@ -262,6 +262,32 @@ contains credentials, routes or permission to make a provider call. Browser-loca
 preferences still need composition with personal export and application settings.
 See [chart evidence](../plans/migration/evidence/05.5-restore-chart-preferences.md).
 
+## Saved personal provider choices
+
+Provider preferences accept unspecified `{}` or strict version-1 partial choices.
+The optional selected provider is OpenAI, Anthropic, Gemini or Ollama. Each provider
+may retain separate model identifiers for structured data, vision and image
+generation. Identifiers use nonempty printable non-space ASCII and remain exact:
+no trimming, case conversion, fallback selection or inferred default occurs.
+Omitted models and empty provider sections remain distinct. There is no commercial
+model-count or identifier-length quota in this retained format.
+
+These are saved choices, not evidence that a model exists, remains available or
+supports a capability. Even a saved image-generation choice requires fresh runtime
+capability checks before use. Model enumeration, live capability discovery and the
+provider wire protocol remain phase 08 requirements. The saved format does not
+carry keys, secret references, owners, authorization, endpoint URLs, custom headers,
+configuration success or cached capability attestations. Local endpoint permissions
+and personal credentials must be configured separately after recovery.
+
+Personal projection validates the original JSON and preserves every permitted
+choice while remapping settings ownership. Native selected validation recomputes
+the projection and refuses changed source or output. Invalid preferences, revoked
+authority or late expiry roll back the current batch and cursor; existing personal
+settings stay unchanged. The validator is a private hardened invoker function.
+No provider request, credential reuse, model probe or capability grant occurs.
+See [provider evidence](../plans/migration/evidence/05.5-restore-provider-preferences.md).
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload

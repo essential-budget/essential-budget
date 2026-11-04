@@ -231,6 +231,10 @@
     "./chart-preferences": {
       "types": "./dist/chart-preferences.d.ts",
       "default": "./dist/chart-preferences.js"
+    },
+    "./provider-preferences": {
+      "types": "./dist/provider-preferences.d.ts",
+      "default": "./dist/provider-preferences.js"
     }
   },
   "scripts": {
