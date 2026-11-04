@@ -1484,6 +1484,21 @@
       "name": "eb_private.fn_bank_import_options_valid",
       "test": "scripts/tests/restore-import-options.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_basis_valid",
+      "test": "scripts/tests/restore-receipt-proposals.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_valid",
+      "test": "scripts/tests/restore-receipt-proposals.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_references",
+      "test": "scripts/tests/restore-receipt-proposals.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

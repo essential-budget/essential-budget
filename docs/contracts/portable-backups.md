@@ -61,9 +61,9 @@ CHECKs remain valid after mapping. Ready/error bank connections become `needs-au
 disabled connections stay disabled and excluded credentials never reappear.
 
 Original rows are untouched and projection remains provisional. Other retained JSON
-is preserved at this layer; proposal and personal JSON semantics still require
-review before publication. Shopping closeout facts and saved import interpretation
-now use the strict shared contracts described below. Financial triggers, image verification, regenerated
+is preserved at this layer; personal JSON semantics still require review before
+publication. Shopping closeout facts, saved import interpretation and receipt
+proposals now use the strict shared contracts described below. Financial triggers, image verification, regenerated
 derived search fields and atomic publication remain
 required. Projection alone does not grant visibility or establish complete recovery.
 See [evidence](../plans/migration/evidence/05.5-portable-budget-projection.md).
@@ -121,6 +121,52 @@ large-record/arbitrary-precision fixtures still pass; a captured arbitrary objec
 does not automatically qualify for semantic restoration. No rows are silently
 rewritten or discarded to make the semantic check succeed. See
 [import interpretation evidence](../plans/migration/evidence/05.5-restore-import-options.md).
+
+## Retained receipt proposals
+
+The shared version-1 body preserves proposed categories, flows, routing rules,
+amount revisions and obsolete-flow review facts. The containing record owns
+currency, input revision/digest, provider and taxonomy/schema versions. The body
+cannot embed identity, credential or execution authority. All objects are strict;
+unsupported versions and incomplete bodies fail rather than receiving invented
+defaults. A complete empty proposal is valid.
+
+Labels preserve their original database-valid text and whitespace. Cadence is
+weekly, monthly, quarterly or yearly; amount basis is fixed or variable. Amounts
+are nonnegative safe integer minor units, independent of currency precision.
+Receipt evidence retains its count, ordered first/last dates, observed total and
+up to three period totals; the aggregate must also remain a safe integer. Zero
+receipts require null dates. Preview counts retain the supported three-period
+window. These are cached review facts, not permission to recreate backdated events
+or apply a suggested amount without current financial validation.
+
+Proposed category/flow references are unique positive safe integers. Categories
+have at most one parent target; a proposed parent must be a top-level proposed
+category. Flows select exactly one existing or proposed category. A routing rule
+selects at most one existing/proposed flow; both targets null preserves an ignored
+rule. Rule keys are unique within merchant/product kind. Amount revision and
+obsolete-flow entries are unique by their flow/schedule pair, with no pair in both
+sets. PostgreSQL validates exact JSON numbers before any floating-point decode.
+
+A single private reference extractor enumerates existing parent/category, rule
+flow and update flow/category/schedule identities. Historical allocation reuses
+selected live resources' destination IDs and allocates replay-stable inert aliases
+for deleted resources. Every reference occurrence is rewritten consistently; names,
+amounts, dates and proposed numeric references remain unchanged. Original authors
+continue through inert attribution. No Auth users, grants, live resources or jobs
+are created by validation/projection, and the actual financial trial rolls back.
+A restored cache entry cannot serve as a fresh actionable request. Future receipt
+sync must require new actor-bound authorization, current input revision and live
+resource/financial checks before applying reviewed suggestions.
+
+Allocation and projection authorize the full immutable selection, preserve collision
+checks and recheck leases before commit. Invalid bodies abort current allocation or
+projection without discarding the lossless source. Native validation recomputes the
+body and mapped output, rejecting private staging tampering. The extractor uses the
+existing set-of-JSONB catalog contract; no private helper is executable by client
+or service roles. Generic snapshot capture/framing remains lossless and separate
+from semantic eligibility. See
+[proposal evidence](../plans/migration/evidence/05.5-restore-receipt-proposals.md).
 
 ## Durable projected rows
 

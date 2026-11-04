@@ -25,6 +25,24 @@ Structured features require a provider-native JSON Schema capability and subsequ
 
 Deterministic receipt reports, barcode decoding, schedule calculation, price comparison, tax allocation, manual editing and ordinary import parsing require no model. Remove commercial quota/current-usage endpoints and public-content moderation generation. Supported provider/model names describe application capabilities only.
 
+## Retained receipt proposal body
+
+Slice 05.5 establishes the shared version-1 persisted proposal body and its private
+restore validation/remapping contract. It preserves category/flow/rule suggestions,
+reviewed evidence, integer minor-unit amounts and update facts. The containing
+record owns currency, input revision/digest, schema/taxonomy version and provider.
+Duplicate/ambiguous proposed references, malformed evidence and unknown authority
+fields fail. Selected live resource references map to their new IDs; deleted
+resource references and original request authors remain inert historical facts.
+
+This is preservation of cached review data. It does not implement inference,
+proposal application or a fresh executable request. AI06 must bind a new authorized
+request and current data revision, re-evaluate resource references and derived
+financial amounts, and require user review before applying. Restore must never
+turn historical cache authors or deleted resources into current authority. See the
+[retained proposal contract](portable-backups.md#retained-receipt-proposals) and
+[executed evidence](../plans/migration/evidence/05.5-restore-receipt-proposals.md).
+
 ## Availability, jobs and tests
 
 Keep each AI action visible. The shared availability result distinguishes missing key, missing selected model, unsupported structured output, missing vision/image generation, unreachable provider, blocked browser-local network permission, invalid credentials, denied resource access and work already running. Provide a translated reason and settings/retry action; configuration changes re-enable the action without reload. Browser-local Ollama remains subject to G4's explicit loopback permission contract.

@@ -2173,6 +2173,21 @@
       "name": "eb_private.fn_bank_import_options_valid",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_basis_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_references",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

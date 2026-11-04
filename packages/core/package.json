@@ -211,6 +211,10 @@
     "./bank-import-options": {
       "types": "./dist/bank-import-options.d.ts",
       "default": "./dist/bank-import-options.js"
+    },
+    "./receipt-proposal": {
+      "types": "./dist/receipt-proposal.d.ts",
+      "default": "./dist/receipt-proposal.js"
     }
   },
   "scripts": {

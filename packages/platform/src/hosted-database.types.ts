@@ -1117,6 +1117,26 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_receipt_proposal_basis_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_receipt_proposal_references: {
+        Args: {
+          value: DatabaseJson | null;
+          schema_version: string | null;
+        };
+        Returns: (DatabaseJson | null)[];
+      };
+      fn_receipt_proposal_valid: {
+        Args: {
+          value: DatabaseJson | null;
+          schema_version: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_record_budget_change: {
         Args: {
           target_budget_id: string | null;

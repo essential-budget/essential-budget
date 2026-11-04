@@ -541,6 +541,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0090_restore_import_options.sql",
       "sha256": "6b8a3ea17e3c1fd705163ee0fa8c7c763cf6e3fb54784ceb0f581e0fe2fda266"
+    },
+    {
+      "id": "0091_restore_receipt_proposals",
+      "scope": "hosted",
+      "file": "supabase/migrations/0091_restore_receipt_proposals.sql",
+      "sha256": "e9e37f80edf36960beab52fa1eb99e435a3ffe1a21e0b3481673e77d5a045774"
     }
   ]
 }

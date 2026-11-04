@@ -3850,5 +3850,25 @@
   "supabase/migrations/0090_restore_import_options.sql": {
     "kind": "effect",
     "reason": "Authoritative private restore projection guard for exact retained import interpretation"
+  },
+  "packages/core/src/receipt-proposal.ts": {
+    "kind": "pure",
+    "reason": "Strict retained receipt proposal facts, minor-unit bounds and internal review references"
+  },
+  "packages/core/tests/receipt-proposal.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction proposal boundary, immutable input and internal-reference controls"
+  },
+  "packages/core/tests/receipt-proposal-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Fresh synthetic complete and empty proposal data shared by unit and disposable SQL tests"
+  },
+  "supabase/migrations/0091_restore_receipt_proposals.sql": {
+    "kind": "effect",
+    "reason": "Private PostgreSQL proposal validation, scoped historical identity allocation and transactional restore projection"
+  },
+  "scripts/tests/restore-receipt-proposals.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL retained proposal validation, remapping and refusal boundary controls"
   }
 }

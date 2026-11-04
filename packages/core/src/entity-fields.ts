@@ -5,6 +5,10 @@ import { decimalStringSchema } from "./primitives.js";
 export const databaseTextSchema = z
   .string()
   .refine((value) => !value.includes("\0") && !/\p{Surrogate}/u.test(value));
+/** Historical labels retain stored whitespace; only an empty or space-only value is blank. */
+export const retainedLabelSchema = databaseTextSchema.refine((value) =>
+  /[^ ]/.test(value),
+);
 export const storedEntityNameSchema = databaseTextSchema
   .min(1)
   .refine((value) => [...value].length <= 200 && value === value.trim());

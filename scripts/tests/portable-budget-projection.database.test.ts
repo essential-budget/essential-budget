@@ -1,3 +1,4 @@
+import { emptyReceiptProposal } from "../../packages/core/tests/receipt-proposal-fixture.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
@@ -257,7 +258,7 @@ describe("provisional budget row projection", () => {
       await last(`${seed}
     INSERT INTO public.package_reads(id,budget_id,actor_id,photo_sha256,provider_model) VALUES('${id(10500)}','${budget}','${id(4)}',repeat('a',64),'synthetic-capability');
     INSERT INTO public.receipt_sync_proposals(id,budget_id,requested_by,input_revision,input_sha256,schema_version,taxonomy_version,currency,provider_model,proposal,expires_at)
-      VALUES('${id(10501)}','${budget}','${id(4)}',1,repeat('b',64),1,1,'JPY','synthetic-capability','{}',clock_timestamp()+interval '1 hour');
+      VALUES('${id(10501)}','${budget}','${id(4)}',1,repeat('b',64),1,1,'JPY','synthetic-capability',${json(emptyReceiptProposal())},clock_timestamp()+interval '1 hour');
     ${captured}SELECT ${project("package-read", [id(10500)])}->'actor_id'='null'::jsonb,
      ${project("receipt-sync-proposal", [id(10501)])}->'requested_by'='null'::jsonb,
      ${project("package-read", [id(10500)])}->>'actor_attribution_id'=${project("receipt-sync-proposal", [id(10501)])}->>'requested_by_attribution_id',
