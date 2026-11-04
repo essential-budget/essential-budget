@@ -1,6 +1,23 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 926 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 936 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Actual restored image bytes in 05.5
+
+The [restored-image byte pipeline](../plans/migration/evidence/05.5-restored-image-bytes.md) composes
+private reservations, immutable uploads, actual stored-byte decoding and exact SQL
+verification receipts. Lost replies, cancellation and revocation preserve recoverable
+state and cleanup ownership. All 789 units pass, with all 130 pure files at per-file
+four-metric 100%; 595 platform integrations and the affected real SQL controls pass.
+Cleanup service composition, remaining JSON semantics and atomic publication remain
+required. Continue website/PWA implementation without GCP.
+
+Two new pure modules bind selected work/receipts and fixed Storage requests; two
+platform effect modules coordinate actual validation and immutable upload/readback.
+Shared metadata comparison and service exchange remain the single existing rules.
+The platform owns decoder fixture initialization. Hosted catalog remains 98/1,006,
+UI 0.0.76 and licenses 1,271. Actual coverage now spans 130 pure files, with 3,042
+statements, 2,351 branches, 681 functions and 2,797 lines individually at 100%.
 
 ## Private restored-image lifecycle in 05.5
 

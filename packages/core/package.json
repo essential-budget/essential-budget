@@ -187,6 +187,10 @@
     "./portable-rows": {
       "types": "./dist/portable-rows.d.ts",
       "default": "./dist/portable-rows.js"
+    },
+    "./portable-restore-image": {
+      "types": "./dist/portable-restore-image.d.ts",
+      "default": "./dist/portable-restore-image.js"
     }
   },
   "scripts": {

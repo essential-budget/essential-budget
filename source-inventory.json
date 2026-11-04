@@ -3702,5 +3702,45 @@
   "scripts/tests/portable-restore-images.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL controls for restore image authority, exact metadata, replay, expiry, cleanup and identity collision protection"
+  },
+  "packages/core/src/portable-restore-image.ts": {
+    "kind": "pure",
+    "reason": "Strict selected image work, exact metadata and committed receipt policies"
+  },
+  "packages/platform/src/server/restore-image-storage-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed allocated image storage destinations and exact immutable upload receipts"
+  },
+  "packages/platform/src/server/restore-image-step.ts": {
+    "kind": "effect",
+    "reason": "Bounded restored image upload, stored-byte decode, lease checks and exact private attestation"
+  },
+  "packages/platform/src/server/hosted-restore-image-storage.ts": {
+    "kind": "effect",
+    "reason": "Immutable restored image service storage with bounded readback and current selected lease"
+  },
+  "packages/core/tests/portable-restore-image.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict image work identity, current lease, metadata and receipt rejection controls"
+  },
+  "packages/platform/tests/restore-image-storage-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Allocated image storage destination and upload response controls"
+  },
+  "packages/platform/tests/restore-image-step.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual decoder controls for restored bytes, interruption, integrity, expiry and lost replies"
+  },
+  "packages/platform/tests/hosted-restore-image-storage.integration.test.ts": {
+    "kind": "test",
+    "reason": "Production service exchange controls for immutable image bytes and trusted response boundaries"
+  },
+  "scripts/tests/restore-image-bytes.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual private SQL image reservations composed with decoder and immutable service transport"
+  },
+  "packages/platform/tests/image-validator-fixture.ts": {
+    "kind": "test",
+    "reason": "Shared decoder test initialization using the platform-owned WASM dependency"
   }
 }

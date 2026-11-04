@@ -1,3 +1,4 @@
+import type { ImageMetadata } from "@essential-budget/core/images";
 import { hostedUserToken } from "../hosted-user.js";
 import { DomainError } from "@essential-budget/core/primitives";
 import { boundedBody } from "../response-body.js";
@@ -18,7 +19,8 @@ export type HostedServiceRequest = {
   url: string;
   method: "GET" | "POST" | "DELETE";
   body?: string | Uint8Array<ArrayBuffer>;
-  contentType?: "application/json" | "application/octet-stream";
+  contentType?:
+    "application/json" | "application/octet-stream" | ImageMetadata["mimeType"];
   immutableUpload?: true;
   userToken?: string;
   response: ServiceResponsePolicy;

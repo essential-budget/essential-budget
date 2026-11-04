@@ -29,7 +29,7 @@ export const backupImageResultSchema = z.union([
 ]);
 export function requireBackupImageMetadata(
   input: unknown,
-  expected: BackupImageWork,
+  expected: Pick<BackupImageWork, "metadata">,
 ) {
   const parsed = imageMetadataSchema.safeParse(input);
   if (
