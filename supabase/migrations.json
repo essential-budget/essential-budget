@@ -463,6 +463,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0077_portable_attribution_codec.sql",
       "sha256": "3d4f9a56538d21737fce53c9d557d00630698f97105528998c2c5f25102ee635"
+    },
+    {
+      "id": "0078_portable_restore_actors",
+      "scope": "hosted",
+      "file": "supabase/migrations/0078_portable_restore_actors.sql",
+      "sha256": "233a221dfef7ffe584b617fe985f5992828d131d1d67ca99d8810936df6643d4"
     }
   ]
 }

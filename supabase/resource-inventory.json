@@ -275,7 +275,8 @@
         "portable_restore_fragments",
         "portable_restore_rows",
         "portable_restore_receipts",
-        "portable_restore_historical_ids"
+        "portable_restore_historical_ids",
+        "portable_restore_actor_ids"
       ]
     },
     {
@@ -1350,6 +1351,16 @@
     {
       "name": "eb_private.fn_replace_inert_attribution",
       "test": "scripts/tests/portable-attribution.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_actor_map",
+      "test": "scripts/tests/portable-restore-actors.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_actor_key",
+      "test": "scripts/tests/portable-restore-actors.database.test.ts",
       "hostedExecute": []
     }
   ]

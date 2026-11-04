@@ -713,6 +713,13 @@
       "directRead": [],
       "directWrite": [],
       "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.portable_restore_actor_ids",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -2021,6 +2028,16 @@
     {
       "name": "eb_private.fn_replace_inert_attribution",
       "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_actor_map",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_actor_key",
+      "presentIn": ["hosted"],
       "execute": []
     }
   ]

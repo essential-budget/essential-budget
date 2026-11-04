@@ -162,6 +162,12 @@ export type Database = {
         vault_id: string;
         updated_at: string;
       };
+      portable_restore_actor_ids: {
+        stage_id: string;
+        source_actor_id: string;
+        destination_id: string;
+        source_row: boolean;
+      };
       portable_restore_fragments: {
         stage_id: string;
         entity: string;
@@ -832,6 +838,19 @@ export type Database = {
       };
       fn_portable_reference_profile: {
         Args: Record<string, never>;
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_actor_key: {
+        Args: {
+          target: string | null;
+          source: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_portable_restore_actor_map: {
+        Args: {
+          target: string | null;
+        };
         Returns: DatabaseJson | null;
       };
       fn_portable_restore_append: {

@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [actor binding increment](evidence/05.5-portable-restore-actors.md)
+assigns replay-stable inert identities to selected original actors, including IDs
+matching the current login. Exact origin namespaces may reuse selected historical
+records; no users, memberships or live attribution records are created. All 124
+relevant SQL cases have passing evidence across the wider graph and corrected
+staging suite. Full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA implementation without GCP.
+
 The [inert attribution increment](evidence/05.5-portable-attribution.md)
 preserves original actors in budget-scoped historical records without creating users
 or access grants. Sixteen live/inert alternatives retain required attribution and

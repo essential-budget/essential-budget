@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## Original actor bindings verified; continue row projection (2026-11-04)
+
+Inert attribution storage is committed as `390bf2c`, with docs mirror `290e60d`
+preserving all 671 original non-document files/staged drafts. Current private actor
+bindings preserve source namespaces, selected inert-row reuse and exact replay
+without creating users or authority. Collision checks cover both allocation orders;
+bindings count inside bounded cleanup. Original source rows remain unchanged.
+
+All 43 focused actor/history/mapping checks pass. The wider graph passes 123 cases
+and fails one obsolete inventory-count assertion; all sixteen corrected staging
+checks pass on unchanged runtime bytes. Thus all 124 cases have passing evidence
+across these runs, without claiming a single uninterrupted pass. Package checks
+pass ten uncached tasks; final static/artifact checks pass nine uncached tasks.
+All eighteen mutation smoke cases pass in 72.394 seconds. Final formatting,
+privacy/links and owned-resource absence pass. Hosted tables/columns are 96/985, handwritten
+inventory 912, UI 0.0.76 and licenses 1,271. All 128 pure sources retain byte-identical
+prior per-file four-metric 100% proof. D809–D811 are resolved with original findings
+preserved; D772/D795/D796 remain open. Next unused defect: D812.
+See [actor binding evidence](evidence/05.5-portable-restore-actors.md).
+
+Final ten-file binding: `.local/portable-actors-tested-implementation.json`.
+Finish the guarded commit/docs mirror and continue full row projection. Use mapped
+resource IDs, restoring-user ownership, inert actor alternatives and historical
+aliases; retain native scalar precision. Inspect nested history snapshots,
+occurrence patches, proposal/closeout/import JSON and notification references before
+publication. File-object budget IDs have no FK but still require scoped mapping;
+original attribution namespaces remain opaque. Excluded bank secrets must lead to
+fresh authorization. Financial invariants, verified images and atomic publication,
+personal export, public transport, cleanup and localized UI remain required.
+Keep implementing through checkpoints/compaction; website/PWA first, no GCP dependency.
+
 ## Inert attribution verified; continue actor bindings (2026-11-04)
 
 Historical mapping is committed as `e12176a`, with docs mirror `8c3883c` preserving

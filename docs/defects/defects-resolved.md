@@ -11331,3 +11331,50 @@ precision; creator and assignment remain intact; conflicting explicit new checke
 is rejected. All 119 affected checks across nine suites pass in 84.87 seconds
 (85.122-second graph). The earlier full graph preceded these final narrow changes;
 its frozen file binding is retained separately. No failure or deadline was hidden.
+
+## D809 — Identity collision checks depend on allocation order
+
+Review of new actor allocation finds that it checks prior resource/historical
+allocations, while earlier resource and historical allocation routines do not
+check the new actor table. Ordinary resource allocation also misses prior inert
+historical aliases. Forced-ID controls must cover both allocation orders and
+reject collisions transactionally while preserving intentional selected-row reuse.
+
+D809 reproduction: all three reverse-order controls fail, with fourteen passing
+cases, in 6.80 seconds (7.066-second graph). Earlier actor bindings admit a later
+historical/resource allocation and earlier historical aliases admit later resource
+allocation. Each failed control requires a precise conflict and checks rollback.
+
+## D810 — One-shot UUID collision is consumed by native validation
+
+The first D809 correction passes 41 checks and fails two later-resource collision
+controls in 17.36 seconds (17.645-second graph). Review finds their one-shot UUID
+replacement is consumed by native validation's temporary relation name before
+resource allocation. This does not exercise the intended collision. Inject the
+collision directly on the actual staged destination update, preserving normal
+validation and other IDs. The first D809 historical-after-actor failure remains
+valid reproduction; its two later-resource failures are not allocation-gap proof.
+
+## D811 — Staging privilege inventory counts omit actor mapping additions
+
+The first wider actor graph passes 123 checks and fails the staging table-count
+assertion in 69.08 seconds (69.363-second graph): actual seven protected tables
+are compared with the prior expected six. Update the exact counts to seven tables
+and fifteen hardened private routines. Keep RLS, invoker, search-path and all-role
+privilege assertions intact. The complete independent privilege matrix already
+passes; rerun the affected staging suite after this test-only correction.
+
+D809–D810 resolution: resource allocation now checks actor and historical bindings;
+historical allocation checks actor bindings. Intentional selected-row reuse remains
+valid. The corrected resource-collision fixture injects its ID into the actual
+staged account destination update, leaving temporary relation naming unaffected.
+All 43 actor/history/mapping checks pass in 16.89 seconds (17.171-second graph),
+including both reverse allocation orders, source-ID/live/staged/history collisions,
+exact replay and rollback. The ambiguous one-shot controls remain documented as
+fixture failures, not proof of an exercised collision.
+
+D811 resolution: exact expected table/routine counts are seven and fifteen, with
+all RLS, invoker, search-path and principal assertions preserved. All sixteen
+staging checks pass in 9.81 seconds (10.100-second graph). The runtime files remain
+byte-identical to the wider graph; only this test changes. No database graph is
+misrepresented as an uninterrupted 124-pass run.

@@ -3638,5 +3638,13 @@
   "scripts/tests/portable-attribution.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL inert attribution, required actors, scope, privilege and portable round-trip controls"
+  },
+  "supabase/migrations/0078_portable_restore_actors.sql": {
+    "kind": "effect",
+    "reason": "Private scoped restore actor allocation and bounded transactional cleanup"
+  },
+  "scripts/tests/portable-restore-actors.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL controls for inert actor identity, authority, retry and cleanup"
   }
 }

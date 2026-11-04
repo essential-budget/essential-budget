@@ -1953,6 +1953,18 @@
       "ownership": [],
       "attribution": [],
       "omit": {}
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_actor_ids",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "stage_id": "uuid",
+        "source_actor_id": "uuid",
+        "destination_id": "uuid",
+        "source_row": "bool"
+      }
     }
   ]
 }
