@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Closeout facts verified; continue saved import interpretation (2026-11-04)
+
+Scheduled maintenance is committed as `175f929`, documentation mirror `8bcf8db`,
+preserving all 671 original non-document files and staged drafts. Current migration
+0089 validates original shopping closeout name/quantity before projection commits;
+complete native revalidation repeats the guard. Shared exact quantities preserve
+decimal text and unknown values without rounding or replacing frozen facts with
+current item values. Existing scoped receipt/list mapping remains unchanged.
+
+All 161 SQL cases/ten suites pass in 71.61 seconds (71.875-second graph), including
+seven new semantic controls, all projection/native/image regressions, local shopping
+baseline and exact catalog privileges. All 803 units/121 files pass in 10.38 seconds;
+136 pure files are individually at 100% statements/branches/functions/lines
+(3,091/2,388/691/2,839). Static graph passes seven tasks/two cached in 11.116 seconds;
+package checks ten uncached in 7.853; artifacts five/four cached in 5.107. All eighteen
+browser mutation cases pass in 73.719 seconds. Final source/artifact hygiene passes
+six tasks/four cached in 5.363 seconds. Formatting, diff review, frozen bindings
+and owned-resource absence pass. Finish guarded commit/docs mirror. No new
+defect; D832 remains the next unused ID. Existing defects retain their tracked state.
+See [closeout evidence](evidence/05.5-restore-closeout.md).
+
+Eleven-file binding: `.local/restore-closeout-tested-implementation.json`; all 136
+pure source hashes/metrics: `.local/restore-closeout-coverage-binding.json`.
+Hosted catalog stays 98 tables/1,006 columns; inventory is 959, UI 0.0.76 and
+licenses 1,271. Existing platform effects are unchanged; no complete restore or
+managed-service acceptance is claimed.
+
+Continue saved import interpretation with a shared feature contract. The approved
+reference exposes date/description and amount-or-debit/credit column mappings,
+optional balance/reference/source identity, delimiter and header detection. The new
+contract requires explicit interpretation and cannot silently repeat autodetection.
+Default empty options mean no saved interpretation; do not invent choices. Keep raw
+backup/row framing separate: their deliberate large/precise arbitrary JSON fixtures
+must remain intact. Private continuation notes are in
+`.local/restore-json-continuation.md`. Then finish proposal/preferences/notification
+semantics, atomic publication, personal export, public session-bound restore/jobs
+and localized UI. Continue through checkpoints/compaction without stopping;
+website/PWA first, no GCP dependency.
+
 ## Scheduled restore maintenance verified; continue retained JSON semantics (2026-11-04)
 
 Retired-image service is committed as `b2383f6`, documentation mirror `1009589`,

@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [retained shopping closeout validation](evidence/05.5-restore-closeout.md)
+preserves original item names and exact decimal quantities independently of live
+item edits. Shared TypeScript and private PostgreSQL rules reject malformed,
+unsafe or unrecognized snapshot facts before projection commits and during native
+revalidation. All 161 affected SQL checks and 803 units pass; all 136 pure files
+meet per-file four-metric 100%. Other retained JSON semantics and atomic publication
+remain required. Continue website/PWA implementation without GCP.
+
 The [scheduled restore maintenance](evidence/05.5-restore-housekeeping.md)
 uses the existing authenticated worker to purge at most 256 private staging records
 and clean one retired image per invocation. Service selection excludes active
