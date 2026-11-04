@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 912 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 914 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Provisional budget row projection in 05.5
+
+The [budget projection increment](../plans/migration/evidence/05.5-portable-budget-projection.md)
+applies allocated IDs, restoring-user ownership and inert actor bindings to retained
+budget rows. Historical snapshots and occurrence overrides receive consistent mapped
+references while scalar precision survives. Restored bank connections require fresh
+authorization. All 141 SQL checks pass. Durable projected rows, remaining JSON
+semantics, financial validation, images and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
+One private invoker routine and its disposable PostgreSQL suite are classified.
+Both catalogs reproduce; hosted tables/columns remain 96/985 and local types are
+unchanged. UI stays 0.0.76, licenses 1,271 and all 128 pure files retain unchanged
+prior four-metric 100% coverage. No full restore acceptance is claimed.
 
 ## Scoped restore actor bindings in 05.5
 

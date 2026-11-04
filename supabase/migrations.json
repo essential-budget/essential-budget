@@ -469,6 +469,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0078_portable_restore_actors.sql",
       "sha256": "233a221dfef7ffe584b617fe985f5992828d131d1d67ca99d8810936df6643d4"
+    },
+    {
+      "id": "0079_portable_budget_projection",
+      "scope": "hosted",
+      "file": "supabase/migrations/0079_portable_budget_projection.sql",
+      "sha256": "aaa8a09a54a33ef5154765c3421b135462eade0afd7c9bdf6c7deea350a2e999"
     }
   ]
 }

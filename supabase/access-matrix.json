@@ -2039,6 +2039,11 @@
       "name": "eb_private.fn_portable_restore_actor_key",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_budget_row",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

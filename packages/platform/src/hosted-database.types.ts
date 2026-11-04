@@ -909,6 +909,14 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_restore_project_budget_row: {
+        Args: {
+          target: string | null;
+          kind: string | null;
+          original_key: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_purge: {
         Args: {
           target: string | null;

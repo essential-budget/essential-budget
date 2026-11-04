@@ -3646,5 +3646,13 @@
   "scripts/tests/portable-restore-actors.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL controls for inert actor identity, authority, retry and cleanup"
+  },
+  "supabase/migrations/0079_portable_budget_projection.sql": {
+    "kind": "effect",
+    "reason": "Authorized native budget row projection with scoped resource, actor and snapshot identity remapping"
+  },
+  "scripts/tests/portable-budget-projection.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL controls for exact budget row and nested reference projection"
   }
 }
