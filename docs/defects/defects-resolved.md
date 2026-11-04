@@ -1,5 +1,25 @@
 # Resolved defects
 
+## D854: lease extension may outlive its previously checked deadline
+
+Review of current staging renewal finds that all old leases are checked before
+an UPDATE extends them, but only the new leases are checked afterward. A deadline
+could pass while that UPDATE or an intervening trigger runs; the operation would
+then revive previously expired work. Append uses a similar extension sequence.
+A deterministic delayed-update counterexample now reproduces both paths: renew and
+append return allowed after their original deadline, failing the refusal assertion.
+Preserve `.local/restore-lease-counterexample.log`. Add deterministic
+mid-extension expiry controls and preserve the prior deadline through the final
+check before relying on extension for durable job admission. Existing before-call
+expiry tests alone do not establish this boundary.
+
+Resolved in migration 0106: append preserves its original deadline and renewal
+preserves the earliest selected deadline through the final post-write checks.
+Both unchanged counterexamples now refuse. Nine regression cases cover row and
+fragment rollback, selected peers, post-extension authorization delays, exact
+replay, healthy renewal and later cleanup. All 158 affected SQL cases/ten suites
+pass in 79.41 seconds (79.677-second graph). The original failure remains recorded.
+
 ## D853: the expanded expiry fixture omits its begin helper import
 
 The first session-fencing static graph completes five tasks and fails root type

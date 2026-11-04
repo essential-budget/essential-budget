@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## Lease deadline fencing; continue durable restore jobs (2026-11-04)
+
+Session authority is committed as `0afbec0`, mirror `c4a6813`, preserving all 671
+original non-document files and staged drafts. Migration 0106 resolves reproduced
+D854: append and whole-selection renewal retain original deadlines through final
+post-extension checks. Expiry rolls back every write and extension. Both original
+counterexamples now refuse. All nine new cases and all 158 affected SQL cases/ten
+suites pass (79.41 seconds; 79.677-second graph).
+
+Static: seven uncached tasks, 13.640 seconds; 1,144 units/133 files, 8.95 seconds;
+149 pure files at per-file four-metric 100% (3,360/2,598/732/3,090). Package/Edge:
+ten tasks, two cached, 6.823 seconds. Both catalogs regenerate unchanged. Source
+inventory 1,026; tables/columns 99/1,014; licenses 1,271; frontend 0.0.78.
+Four-file binding and 149 pure hashes/totals use `.local/restore-lease-fencing-`.
+Artifacts: five tasks/four cached, 5.698 seconds, 1,366 source inputs/35 artifacts.
+All twenty browser smoke cases pass in a 78.288-second graph (four tasks/three
+cached). Final hygiene passes six tasks/four cached in 5.595 seconds (1,367 inputs,
+35 artifacts). Final formatting, privacy/links, implementation/pure hash and owned
+resource absence checks precede guarded commit and documentation mirroring.
+
+Continue directly into durable current-session restore jobs. Private admission and
+runner drafts under `.local/restore-jobs-` are design inputs, not installed or
+verified implementation. Assemble scoped actual-session execution, scheduler tick,
+cancellation/settlement, strict shared contracts and security regression tests.
+Keep private publication closed until independent execution is complete. Finish
+image-service composition, personal export/device preferences, streamed browser
+orchestration and localized shared UI. No GCP or desktop prerequisite. Continue
+through commits and compaction. D855 next unused; no whole acceptance row complete.
+
 ## Session authority fixed; continue durable restore jobs (2026-11-04)
 
 Authenticated staging is committed as `9f98abb`, mirror `4eff73e`, preserving all

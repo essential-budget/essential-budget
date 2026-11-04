@@ -1,5 +1,12 @@
 # Migration execution guide
 
+The [restore lease deadline fix](evidence/05.5-restore-lease-fencing.md) preserves
+original expiry through append and whole-selection renewal. An operation that
+crosses that deadline rolls back its extension and staged writes. Both original
+counterexamples now refuse; all 158 affected SQL cases pass. Durable restore jobs
+and complete browser composition remain required. Continue website/PWA work
+without GCP or desktop prerequisites.
+
 The [restore session authority fix](evidence/05.5-restore-session-fencing.md)
 serializes Auth session changes with current identity checks and rejects expiry
 by actual wall-clock time during long restore statements. A reproduced stale

@@ -4094,5 +4094,13 @@
   "scripts/tests/restore-session-fencing.database.test.ts": {
     "kind": "test",
     "reason": "Real PostgreSQL stale-snapshot revocation, wall-clock expiration and restore rollback controls"
+  },
+  "supabase/migrations/0106_restore_lease_fencing.sql": {
+    "kind": "effect",
+    "reason": "Preserve pre-extension restore deadlines through append and group renewal with atomic rollback on late expiry"
+  },
+  "scripts/tests/restore-lease-fencing.database.test.ts": {
+    "kind": "test",
+    "reason": "Real PostgreSQL delayed-extension expiry, bounded chunk rollback, group atomicity and retry controls"
   }
 }

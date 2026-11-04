@@ -13,6 +13,16 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Lease extension deadlines
+
+Append retains the original stage deadline. Whole-selection renewal retains the
+earliest original deadline among all selected archives. After extending leases
+and completing post-write authorization checks, each operation checks that original
+deadline against actual wall-clock time. Expiry rolls back the whole statement,
+including fragments, rows, receipts, progress and every selected lease extension.
+Exact append replay remains idempotent and does not extend its lease. A failed
+extension remains eligible for bounded expiry cleanup.
+
 ## Current restore session authority
 
 Restore preparation and publication require a currently active Auth session,

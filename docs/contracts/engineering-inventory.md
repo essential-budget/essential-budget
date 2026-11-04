@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1024 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1026 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Restore lease deadlines in 05.5
+
+The [restore lease deadline fix](../plans/migration/evidence/05.5-restore-lease-fencing.md) preserves
+original expiry through append and whole-selection renewal. An operation that
+crosses that deadline rolls back its extension and staged writes. Both original
+counterexamples now refuse; all 158 affected SQL cases pass. Durable restore jobs
+and complete browser composition remain required. Continue website/PWA work
+without GCP or desktop prerequisites.
+
+Migration 0106 changes existing SQL bodies without adding routines or tables.
+All 149 pure files retain per-file four-metric 100% coverage. Catalog counts remain
+99 tables/1,014 columns, license entries 1,271 and frontend version 0.0.78.
 
 ## Restore session authority in 05.5
 
