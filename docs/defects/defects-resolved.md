@@ -11409,3 +11409,33 @@ The corrected thirteen-case graph passes in 4.73 seconds (4.987-second graph), t
 all seventeen expanded projection cases pass in 5.85 seconds (6.122-second graph).
 Final frozen verification passes all 141 checks across eleven suites in 75.21 seconds
 (75.479-second graph). Original failures and findings remain preserved.
+
+## D814 — Replay offset distance narrows before its operational bound
+
+Review of the new durable projection helper finds that the difference between two
+safe-bigint offsets is initially assigned to a 32-bit counter before comparing it
+with the 64-row replay window. A sufficiently large old cursor could overflow that
+counter. Keep the difference as bigint through the bound check. No billion-row
+runtime reproduction is claimed; verify ordinary, stale, ahead and unsafe cursors
+alongside the native schema and type checks.
+
+## D815 — Projection local variable conflicts with the staged payload column
+
+The first durable projection graph passes three cases and fails nine in 10.97
+seconds (11.343-second graph). Actual updates report SQLSTATE 42702 because the
+local variable `payload` conflicts with the original staged column of the same
+name. Rename the local projected-row value explicitly; preserve PostgreSQL's
+ambiguity checking rather than changing variable-conflict settings. Repeat the
+bounded write, rollback, replay, independent-session and concurrency controls.
+
+D814 resolution: the offset difference remains bigint through the 64-row check;
+no narrowing conversion precedes the bound. Actual cursor controls cover ordinary,
+stale, ahead, maximum-safe, unsafe and null inputs. The large-record arithmetic
+finding is resolved by type review, not a claimed billion-row runtime test.
+
+D815 resolution: the local value is explicitly named `projected_row_value`, leaving
+the original `payload` column and PostgreSQL ambiguity settings intact. All twelve
+corrected durable controls pass in 10.22 seconds (10.485-second graph). Final frozen
+verification, including the additional selected-group replay check, passes all 154
+cases across twelve suites in 86.55 seconds (86.908-second graph). Original failed
+evidence and findings remain preserved.

@@ -8,7 +8,7 @@ validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
 implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings and provisional budget row projection.
-Durable projection, remaining JSON semantics, financial trigger invariants, image staging, public restore composition, personal-asset export,
+Bounded durable budget projection is implemented. Remaining JSON semantics, financial trigger invariants, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -66,6 +66,24 @@ review before publication. Personal projection, durable staging, financial trigg
 image verification, regenerated derived search fields and atomic publication remain
 required. Projection alone does not grant visibility or establish complete recovery.
 See [evidence](../plans/migration/evidence/05.5-portable-budget-projection.md).
+
+## Durable projected rows
+
+A scoped cursor processes at most 64 rows in one transaction. Each projected payload
+and key is written together without modifying the original row. Database constraints
+reject incomplete pairs, changed allocated IDs and duplicate projected keys. Counts,
+cursor progress and the last write receipt commit with the rows. Exact last-batch
+retries return the same receipt without advancing; stale/ahead cursors conflict.
+Terminal reads preserve the final write receipt for a late acknowledgment retry.
+
+The helper authorizes every selected stage before work and after writes or replay.
+A failure in a later row or late lease expiry rolls back the entire current batch;
+previous committed batches remain provisional. Independent sessions resume from
+committed progress, and concurrent retries serialize to one receipt. Only the
+requested budget changes. Existing bounded purge removes projected output with
+its original rows. `projected` means this private stage is complete, not that data
+has passed financial/image validation or has been published. See
+[evidence](../plans/migration/evidence/05.5-durable-budget-projection.md).
 
 ## Authenticated browser recovery
 

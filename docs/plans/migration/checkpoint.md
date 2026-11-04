@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## Durable budget projection verified; continue native validation (2026-11-04)
+
+Budget row projection is committed as `ecb4c82`, docs mirror `2829b07`, preserving
+all 671 original non-document files/staged drafts. Current durable projection writes
+at most 64 rows per transaction with exact retry receipts and independent-session
+resumption. Projected payload/key pairs, counts and progress commit together; source
+rows remain intact. Failed batches roll back, completed reads preserve the last write
+receipt, and cancellation includes projected output in existing bounded cleanup.
+
+All 154 SQL checks across twelve suites pass in 86.55 seconds (86.908-second graph).
+Package checks pass ten tasks, two cached, in 7.490 seconds. Final static/artifact
+checks pass nine tasks, three cached, in 5.949 seconds. All eighteen mutation smoke cases pass in 74.599 seconds. Final formatting,
+privacy/links and owned-resource absence pass. Hosted tables/columns are 96/989, inventory 916, UI 0.0.76, licenses 1,271.
+All 128 pure files retain byte-identical prior per-file four-metric 100% proof.
+D814–D815 are resolved with original failures preserved; D772/D795/D796 remain open.
+Next unused defect: D816. See [durable projection evidence](evidence/05.5-durable-budget-projection.md).
+
+Final nine-file binding: `.local/durable-projection-tested-implementation.json`.
+Finish guarded commit/docs mirror and continue native validation of durable output.
+Actual financial rules and triggers must hold before publication; avoid a separate
+business-logic implementation. Original and projected rows, newly synthesized inert
+actors, scope, exact values and dependencies must agree. Remaining import/proposal/
+closeout JSON semantics, personal projection, verified images and atomic publication,
+personal export, public transport, scheduled cleanup and localized UI remain required.
+Keep implementing through checkpoints/compaction; website/PWA first, no GCP dependency.
+
 ## Budget row projection verified; continue durable projection (2026-11-04)
 
 Actor binding is committed as `296621e`, docs mirror `d332af4`, preserving all 671
