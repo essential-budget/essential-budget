@@ -8,7 +8,7 @@ validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
 implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings and provisional budget row projection.
-Bounded durable budget/personal projection and complete selected native validation are implemented. Actual native financial trials are implemented. Remaining JSON semantics, image staging, public restore composition, personal-asset export,
+Bounded durable budget/personal projection and complete selected native validation are implemented. Actual native financial trials are implemented. Remaining JSON semantics, cleanup service composition, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -169,8 +169,8 @@ A trusted verifier must read the immutable stored image, decode it using the exi
 image boundary and compare MIME type, byte count, digest and dimensions before SQL
 attestation. The SQL helper accepts exact metadata only after reservation, and keeps
 the first verification time across retries. It grants no client or service role
-direct helper/table access. The trusted upload/decoder runtime composition remains
-the next increment; SQL metadata receipts alone are not actual byte-verification proof.
+direct helper/table access. The trusted upload/decoder runtime now composes these checks as described below;
+SQL metadata receipts alone are not actual byte-verification proof.
 Completion checks every selected stage, every projected file and every reservation
 against the manifest counts and current metadata. It is not a publication receipt.
 
@@ -190,6 +190,33 @@ allocated restore ID. After publication, live metadata blocks restore cleanup ev
 when staging is purged. Final publication still must verify the full graph, current
 authority, actual image attestations and all remaining JSON semantics atomically.
 See [evidence](../plans/migration/evidence/05.5-portable-restore-images.md).
+
+## Restored image byte processing
+
+One platform step binds an authorized private image reservation to immutable Storage
+and the existing trusted image decoder. Work includes the exact source/destination
+IDs, full metadata and shortest selected expiry. Cancellation and lease checks guard
+each effect and receipt. A committed verified reservation resumes directly. Otherwise,
+the step reads its allocated object; only proven object absence permits source-image
+validation and immutable upload. Corrupt existing bytes never trigger an overwrite.
+
+Inputs must be ordinary bounded byte buffers matching the declared count. Indexed
+snapshots isolate validation from caller mutation; copied work records isolate ports.
+The existing decoder validates actual source pixels, dimensions, MIME and digest.
+After upload, actual stored bytes are read and decoded again before SQL attestation.
+An uncertain upload response is recovered only by exact durable readback. Verification
+receipts must match every identity, metadata field and selected expiry. Revocation
+at the SQL boundary denies attestation, while interrupted or late bytes remain tied
+to private reservation/cleanup ownership.
+
+Storage uses the existing fixed-project credential and response lifecycle. Paths use
+only allocated UUIDs in the image bucket. Uploads disable upsert, bind count/container/
+digest and accept only an exact returned key. Readback enforces MIME and byte bounds.
+Redirects, missing buckets and generic failures never become success or false absence.
+Runtime composition uses explicit authority ports; no public caller can choose an
+actor, bucket or path. Public restore/job authorization and cleanup service composition
+remain required before user-facing recovery can publish a complete graph. See
+[byte-processing evidence](../plans/migration/evidence/05.5-restored-image-bytes.md).
 
 ## Authenticated browser recovery
 

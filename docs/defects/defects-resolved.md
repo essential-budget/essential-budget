@@ -1,5 +1,37 @@
 # Resolved defects
 
+## D826 — Root SQL image fixture resolves a dependency owned by the platform package
+
+The first integrated static/coverage graph fails unused-dependency checking because
+the new root SQL test directly resolves the image decoder WASM package, which is
+declared by the platform workspace. The graph interrupts coverage before completion;
+that run supplies no passing coverage result. Keep dependency enforcement intact.
+Move decoder test initialization into a reusable platform-owned fixture and call it
+from SQL and platform integration tests, without adding an unnecessary root runtime
+dependency or ignoring the diagnostic.
+
+Resolution: A platform-owned test fixture resolves its declared WASM dependency and initializes the existing decoder. Both the SQL and platform tests reuse it. Dependency checks, root types and complete pure coverage pass; twelve corrected integrations and four final real SQL controls pass. See [byte-processing evidence](../plans/migration/evidence/05.5-restored-image-bytes.md).
+
+## D827 — SQL transport fixture uses a browser-only response body type
+
+The corrected static graph reaches root type checking and reports that `BodyInit`
+is unavailable in the Node-only script configuration. Coverage is interrupted again
+and is not a passing result. Infer the accepted body from the actual `Response`
+constructor, retaining the existing script environment rather than adding DOM globals.
+
+Resolution: The fixture infers its body type from the actual Response constructor. Root type checking and all 789 units pass with per-file four-metric 100% coverage for all 130 pure files. See [byte-processing evidence](../plans/migration/evidence/05.5-restored-image-bytes.md).
+
+## D828 — Focused SQL verification overlaps a dependency rebuild
+
+A focused SQL retry fails during module import with zero tests because a concurrent
+integration task rebuilds the core package while SQL loads its exports. The earlier
+48-case SQL run passes and the new initializer's twelve integration cases pass.
+Serialize verification that depends on freshly built package output: finish the
+static/build graph, then run SQL and integration checks without overlapping rebuilds.
+Do not classify this aborted import as a database or image-validation result.
+
+Resolution: Verification runs after dependent package builds complete. All four final real-database byte controls pass in 4.90 seconds; the corrected initializer integration passes all twelve cases. No overlapping build result is treated as passing. See [byte-processing evidence](../plans/migration/evidence/05.5-restored-image-bytes.md).
+
 ## D825 — Hosted lock-order controls fail after adding the private image deletion lock
 
 The frozen full image graph reports four failed hosted lock-order controls while

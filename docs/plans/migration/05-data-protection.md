@@ -250,6 +250,14 @@ Reference immutable live image objects without duplicating them in the hosted ba
 
 ### 05.5 Streamed download and atomic restore
 
+The [restored-image byte pipeline](evidence/05.5-restored-image-bytes.md) composes
+private reservations, immutable uploads, actual stored-byte decoding and exact SQL
+verification receipts. Lost replies, cancellation and revocation preserve recoverable
+state and cleanup ownership. All 789 units pass, with all 130 pure files at per-file
+four-metric 100%; 595 platform integrations and the affected real SQL controls pass.
+Cleanup service composition, remaining JSON semantics and atomic publication remain
+required. Continue website/PWA implementation without GCP.
+
 The [private restored-image protocol](evidence/05.5-portable-restore-images.md)
 reserves allocated file IDs without publishing metadata, binds exact trusted image
 attestations and retains cleanup identities after cancellation. Retired IDs cannot

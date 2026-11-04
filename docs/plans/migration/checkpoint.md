@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## Actual restored image bytes verified; continue cleanup service (2026-11-04)
+
+Private image staging is committed as `59d02f6`, docs mirror `cffefbc`, preserving
+all 671 original non-document files/staged drafts. Current platform code binds
+private reservations to immutable uploads, actual source/stored-byte decoding and
+exact SQL receipts. Current leases, lost replies, cancellation, revocation and late
+cleanup ownership are covered without live file metadata or a public restore API.
+Existing image comparison, decoder and trusted service exchange are reused.
+
+All 595 platform integrations/59 suites pass in 38.18 seconds; all 48 affected SQL
+checks/two suites pass in 24.07 seconds. Test dependency/type/orchestration corrections
+(D826–D828) retain those results and add twelve corrected integrations plus four final
+SQL compositions (4.90 seconds). Final static/coverage passes seven uncached tasks in
+12.587 seconds: 789 units/116 files, all 130 pure TypeScript files individually at 100%
+of statements/branches/functions/lines (3,042/2,351/681/2,797). Final package checks
+pass ten tasks, two cached, in 6.746 seconds; artifacts pass five tasks, three cached,
+in 5.342 seconds. All eighteen browser mutation cases pass in 73.080 seconds.
+Formatting, review, bindings and owned-resource absence pass. Hosted catalog remains
+98 tables/1,006 columns; inventory is 936, UI 0.0.76 and licenses 1,271.
+D826–D828 are resolved; D772/D795/D796 remain open. Next unused defect: D829.
+See [actual byte evidence](evidence/05.5-restored-image-bytes.md).
+
+Final fourteen-file binding: `.local/restore-image-bytes-tested-implementation.json`;
+all 130 covered source hashes/metrics: `.local/restore-image-bytes-coverage-binding.json`.
+Finish guarded commit/docs mirror and continue fenced service cleanup composition.
+Ignored maintenance SQL/contracts/step drafts exist, but have no verification result
+and are not integrated. Reuse exact image deletion and object-specific absence checks;
+keep late-upload tombstones, retired-ID refusal and published-file protection. Add
+actual service-role, fence, expiry, cancellation and late-byte controls before exposing
+maintenance. Final public restore/job authority must bind session/actor/instance and
+selection without accepting caller-selected identity. Complete retained JSON semantics
+and atomic publication, then personal export, public transport, scheduled maintenance
+and localized UI. Continue through checkpoints/compaction; website/PWA first, no GCP.
+
 ## Private restored images verified; continue actual byte processing (2026-11-04)
 
 Native financial trial is committed as `6951fa6`, docs mirror `af529e8`, preserving
