@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## System messages verified; continue appearance and atomic publication (2026-11-04)
+
+Event notices are committed as `bb00e6b`, mirror `85dfa83`, preserving 671 original
+non-document files and staged drafts. Migration 0098 guards the final notification
+kind: strict version-1 optional title/message text, unchanged original JSON, no
+unsupported action/authority fields. Reference behavior has no system action URL
+producer/consumer. All fifteen kinds now have semantic payload contracts.
+
+All 104 SQL cases/eight suites pass in 56.51 seconds (56.785-second graph). All
+1,062 units/130 files pass in 8.98 seconds; 146 pure files individually reach 100%
+statements/branches/functions/lines (3,276/2,509/714/3,012). Static checks pass seven
+uncached tasks in 13.607 seconds; package/Edge checks ten tasks, two cached, in
+6.766 seconds. Both catalogs regenerate; tables/columns stay 98/1,006, local types
+unchanged, inventory 1000, UI 0.0.76 and licenses 1,271. D839 remains next unused.
+
+Eleven-file binding: `.local/restore-system-tested-implementation.json`;
+146 pure-source hashes/metrics: `.local/restore-system-coverage-binding.json`.
+See [system-message evidence](evidence/05.5-restore-system-messages.md).
+Artifacts pass five tasks, four cached, in 5.314 seconds. All eighteen browser
+mutation/recovery cases pass in a 73.408-second graph. Final hygiene passes six
+tasks, four cached, in 5.48 seconds. Finish the guarded local commit/documentation
+mirror, then continue directly.
+
+Continue theme appearance semantics: retain light/dark color/typography/grid choices
+and nullable style preset; validate complete CSS color syntax and exact ranges,
+reject font declaration escapes including final newlines. Reference theme prompts
+have no producer/consumer; preserve their existing inert JSON framing rather than
+inventing execution. Keep the shared precision fixture's arbitrary JSON explicitly
+in lossless staging tests when replacing successful theme projection fixtures with
+valid themes. Then implement atomic publication with explicit settings conflicts,
+personal export, current-session restore/jobs and localized UI. Continue through
+commits and compaction; website/PWA first, no GCP or desktop prerequisite.
+
 ## Event notices verified; continue system messages and appearance (2026-11-04)
 
 Digest work is committed as `8bbc701`, documentation mirror `61cf97b`, preserving

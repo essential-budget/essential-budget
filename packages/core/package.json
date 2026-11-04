@@ -243,6 +243,10 @@
     "./notification-notice": {
       "types": "./dist/notification-notice.d.ts",
       "default": "./dist/notification-notice.js"
+    },
+    "./notification-system": {
+      "types": "./dist/notification-system.d.ts",
+      "default": "./dist/notification-system.js"
     }
   },
   "scripts": {

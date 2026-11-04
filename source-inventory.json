@@ -3982,5 +3982,21 @@
   "scripts/tests/restore-notification-notices.database.test.ts": {
     "kind": "test",
     "reason": "Real event-payload schema agreement, inert identity, bank/currency scoping, native validation and privileges"
+  },
+  "packages/core/src/notification-system.ts": {
+    "kind": "pure",
+    "reason": "Strict retained system-message text contract without action or authority fields"
+  },
+  "packages/core/tests/notification-system.unit.test.ts": {
+    "kind": "test",
+    "reason": "System text preservation, optional values and malformed or action-bearing payload rejection"
+  },
+  "scripts/tests/restore-notification-system.database.test.ts": {
+    "kind": "test",
+    "reason": "Real system payload validation, exact text, native tamper detection, rollback and private grants"
+  },
+  "supabase/migrations/0098_restore_notification_system.sql": {
+    "kind": "effect",
+    "reason": "Private exact system-message validation at the personal restore projection boundary"
   }
 }

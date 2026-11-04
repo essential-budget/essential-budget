@@ -2248,6 +2248,11 @@
       "name": "eb_private.fn_portable_restore_notification_notice",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_notification_system_valid",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

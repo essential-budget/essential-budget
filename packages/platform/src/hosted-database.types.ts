@@ -863,6 +863,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_notification_system_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_occurrence_change_json: {
         Args: {
           target_budget: string | null;

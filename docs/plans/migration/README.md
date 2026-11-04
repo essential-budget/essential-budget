@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [system-message checkpoint](evidence/05.5-restore-system-messages.md)
+retains optional literal title/message text and refuses unsupported action or
+authority fields. All 104 SQL cases across eight suites and 1,062 units pass;
+146 pure files meet per-file four-metric 100%. All fifteen retained notification
+kinds now have semantic payload validation. Appearance, atomic publication and
+export/UI composition remain required. Continue website/PWA implementation without
+GCP through checkpoints and compaction.
+
 The [event-notice checkpoint](evidence/05.5-restore-notification-notices.md)
 validates thirteen retained notice kinds, keeps actor/invitation history inactive
 and maps bank connections only within selected source budgets. The 139-case SQL

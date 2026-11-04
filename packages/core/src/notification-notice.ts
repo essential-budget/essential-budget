@@ -31,7 +31,7 @@ const bankConnection = z.strictObject({
   institutionName: retainedLabelSchema,
 });
 const bankEvent = z.strictObject({ version, connection: bankConnection });
-/** The envelope kind selects a versioned payload; system links and digests have separate contracts. */
+/** The envelope kind selects a versioned payload; system text and digests have separate contracts. */
 export const notificationNoticeSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("budget-invite"),

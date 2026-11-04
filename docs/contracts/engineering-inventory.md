@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 996 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1000 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained system-message text in 05.5
+
+The [system-message checkpoint](../plans/migration/evidence/05.5-restore-system-messages.md)
+retains optional literal title/message text and refuses unsupported action or
+authority fields. All 104 SQL cases across eight suites and 1,062 units pass;
+146 pure files meet per-file four-metric 100%. All fifteen retained notification
+kinds now have semantic payload validation. Appearance, atomic publication and
+export/UI composition remain required. Continue website/PWA implementation without
+GCP through checkpoints and compaction.
+
+One pure schema and a private immutable SQL validator preserve literal text with
+no action defaults or authority. All 146 pure files reach 100% statements/branches/
+functions/lines: 3,276/2,509/714/3,012. Catalog tables/columns remain 98/1,006; local
+types, private restore routine count 37, UI 0.0.76 and 1,271 licenses stay unchanged.
 
 ## Retained event notices in 05.5
 

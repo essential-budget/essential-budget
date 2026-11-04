@@ -353,6 +353,26 @@ remain untouched. Private validators and projectors are hardened invoker routine
 Bill-due digests use their separate contract; system-message link validation remains
 pending. See [notice evidence](../plans/migration/evidence/05.5-restore-notification-notices.md).
 
+## Retained system-message text
+
+System notification parameters use a strict version-1 object with optional `title`
+and `message` strings. Missing fields and empty strings remain distinct and are
+preserved; presentation supplies its translated fallback title or empty body.
+Whitespace and Unicode text are retained exactly. NUL and unpaired surrogates are
+not PostgreSQL text. Text resembling markup or a URL remains literal text and must
+be rendered through normal text nodes, never HTML or automatic navigation.
+
+The approved behavior displays title/message and has no system-message action
+footer or producer/consumer for the former schema-only `actionUrl` field. The new
+portable contract therefore accepts no action URL, route, HTML, identity, credential
+or permission field. Unknown fields fail validation rather than being discarded.
+This does not add external navigation or alter invitation-specific action behavior.
+
+Migration 0098 privately validates system parameters before personal projection.
+Original parameter text is unchanged. Native selected validation recomputes the
+same check and catches raw or projected tampering; the batch remains atomic and
+rechecks current authority. It publishes no notices, settings or financial data.
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload
