@@ -11222,3 +11222,37 @@ D799 and D800 are corrected by complete theme fields and distinct positive fixtu
 names. Actual case-insensitive uniqueness has an explicit rejection control.
 D801 is corrected by comparing original native values before insertion and requiring
 exact inserted counts. All 70 frozen database checks pass in 48.16 seconds.
+
+## D802 — Native restore validation requires an intentionally excluded bank credential
+
+Mapping review finds that captured bank connections retain their source `ready`
+state while deliberately excluding `secret_ref`. The native temporary copy's
+ready-state constraint requires a non-null credential reference, so a legitimate
+captured row can be rejected before mapping. Preserve the source wire fields and
+all native constraints while validating the excluded credential's original
+presence separately inside temporary storage. Never restore a credential or
+permit an outbound request from this validation. Publication must still require
+fresh authorization. An actual captured ready-connection regression is added.
+
+The first mapping graph records nine passes and three failures in 4.90 seconds.
+The actual captured ready connection fails with `EB_RECOVERY_INVALID`, confirming
+this boundary. Two other failures are tracked as D803. A fixed non-secret sentinel
+will model original credential presence only inside the disposable native copy;
+wire staging and live rows must remain unchanged.
+
+## D803 — Composite restore keys omit the selected-budget reference disposition
+
+The first mapping graph's exhaustive key-profile control finds one unsupported
+component. The cross-source user-budget-sort control also fails. Its budget key
+references budget access, which is deliberately excluded from the archive and
+classified as a selected-budget dependency. Handle that disposition explicitly
+using only the selected staged budget's allocated ID; do not import access grants
+or resolve it from the live destination. Preserve the exhaustive control.
+
+D802 is fixed by a non-secret sentinel confined to the disposable native constraint
+copy, preserving all source fields and ready-state owner checks. D803 explicitly
+maps selected-budget keys without importing access. The corrected intermediate
+graph passes 44 checks across three suites in 22.12 seconds. The final frozen graph
+passes 84 checks across seven suites in 52.88 seconds; fourteen mapping controls
+include actual captured bank/receipt records, exact large integer keys, concurrent
+ID equality, changed-selection refusal and rollback/cleanup boundaries.

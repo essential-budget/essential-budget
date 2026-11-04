@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## Stable destination keys verified; continue historical identities (2026-11-04)
+
+Constraint/reference validation is committed as `466effd`, documentation mirror
+`4702e8a`, preserving all 671 original non-document files and staged drafts. Current
+mapping allocates new IDs exactly once, binds immutable selected stages, authorizes
+every mapped read and preserves composite key precision. No live rows or grants
+are restored. Captured ready bank connections validate without copying credentials;
+publication must require fresh bank authorization.
+
+All 84 SQL checks across seven suites pass in 52.88 seconds (53.189-second graph).
+Package builds/lint/styles/types pass ten uncached tasks in 8.422 seconds. All
+eighteen mutation smoke cases pass in 74.474 seconds. Final static/unused/artifact
+checks pass nine tasks, three cached, in 5.864 seconds: 1,215 source inputs,
+35 artifacts, 1,271 licenses. Inventory is 905; hosted tables/columns are 93/956,
+local unchanged, UI 0.0.76. All 128 pure sources retain byte-identical prior
+four-metric 100% proof; earlier units/integrations/components are not rerun counts.
+D802–D803 are resolved with failed evidence retained; D772/D795/D796 remain open.
+Next unused defect: D804. See [mapping evidence](evidence/05.5-portable-restore-mapping.md).
+
+Frozen eleven-file binding: `.local/portable-mapping-tested-implementation.json`.
+Finish the guarded commit/docs mirror, then continue immediately. Next implement
+stable inert schedule identities for historical rows whose live schedule was deleted.
+Keep aliases scoped to the source budget; use the existing destination schedule ID
+when a selected live row exists. Never create a live schedule or merge unrelated
+source/destination identities. Follow with inert actor storage, complete row
+projection, financial triggers, verified images and atomic publication. Complete
+public transport, scheduled cleanup, personal export and localized UI. Never stop
+at a checkpoint, commit or compaction; website/PWA first, no GCP dependency.
+
 ## Native constraints and references verified; continue ID mapping (2026-11-04)
 
 Staging is committed as `ece1626`, with documentation mirror `d969b60` and all

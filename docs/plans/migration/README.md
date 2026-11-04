@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [destination mapping increment](evidence/05.5-portable-restore-mapping.md)
+allocates replay-stable resource IDs and maps ownership/composite keys through an
+immutable selected-source set. Existing destination collisions and late expiry
+roll back allocation. All 84 SQL checks and package build/lint/type checks pass.
+Captured ready bank connections validate without restoring excluded credentials.
+Historical identities, inert attribution, row projection, financial triggers, images
+and atomic publication remain required; no whole acceptance row advances.
+
 The [native constraint/reference increment](evidence/05.5-portable-restore-constraints.md)
 checks actual native table constraints and all 127 retained foreign keys against
 explicitly selected staged sources. Silent numeric rounding is rejected; JSON null
@@ -788,7 +796,7 @@ before 03.4/03.5. See the [current checkpoint](checkpoint.md) and
 | 02    | [Database, identity, and security](02-database-security.md)          | 01                                                         | In progress                      |
 | 03    | [Desktop runtime and adapters](03-desktop-adapters.md)               | 00, 01, 02 minimal schema                                  | Explicitly deferred by developer |
 | 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02; 03.1 shared/hosted boundary                            | In progress                      |
-| 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | Planned                          |
+| 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | In progress (website/PWA)         |
 | 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | Planned                          |
 | 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | Planned                          |
 | 08    | [Provider integrations](08-ai-integrations.md)                       | 01-04; settings shell in 06                                | Planned                          |
