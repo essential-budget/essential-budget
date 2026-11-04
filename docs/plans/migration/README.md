@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [personal export source increment](evidence/05.5-personal-export-source.md)
+adds exact fixed serializers for all thirteen personal kinds and current-session
+source validation. Explicit device language, locale, appearance and text scale can
+be copied into archive settings without changing live settings. Operational backup
+objects are excluded; unsupported documents and credential-bearing provider fields
+are refused. Immutable capture, image holds, bounded public reads, encryption and
+browser delivery remain required. Continue website/PWA work without GCP or desktop.
+
 The [restored-image service increment](evidence/05.5-restore-image-api.md) connects
 bounded browser uploads to current-user preparation, actual stored-byte decoding,
 service-only evidence and current-user confirmation. Browser metadata cannot mark

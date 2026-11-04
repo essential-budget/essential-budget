@@ -1,5 +1,77 @@
 # Resolved defects
 
+## D868 — Personal export fixture uses an unsupported image provenance
+
+The initial personal source SQL graph has one pass/nine failures in 4.90 seconds
+(5.231-second graph). Eight failures occur while seeding product_records because
+photo_provenance uses typed, while the authoritative constraint permits camera_read
+or remembered. Correct the synthetic photo provenance without changing product
+constraints or assertions. Preserve `.local/personal-export-source-sql-first.log`.
+
+Resolution: The fixture uses camera_read for the synthetic photo; authoritative product constraints are unchanged. Final affected verification passes all 74 SQL cases/six suites in 41.88 seconds (42.144-second graph).
+
+## D869 — Personal source table returns exceed the existing catalog type contract
+
+The same first graph's serializer-inventory case rejects two record return types.
+The catalog intentionally models scalar and set-of-scalar routines. Use the existing
+private set-of-JSONB row-envelope pattern for both personal source helpers instead
+of broadening the catalog or skipping inventory checks. Preserve the complete
+thirteen-kind field binding and lossless row assertions.
+
+Resolution: Both private source helpers return the established set-of-JSONB envelopes. All thirteen field serializers and complete catalog inventories pass without changing catalog types. Final affected verification passes all 74 SQL cases/six suites in 41.88 seconds (42.144-second graph).
+
+## D870 — Personal exact-number fixture exceeds the live version domain
+
+The second source graph has eight passes/two failures in 4.87 seconds
+(5.167-second graph). One fixture assigns maximum int8 to the live positive_integer
+version domain, whose safe-integer bound is lower. Use the actual maximum live
+version while retaining beyond-safe precision inside lossless JSON and decimal
+fields. Do not weaken the domain. Preserve `.local/personal-export-source-sql-corrected.log`.
+
+Resolution: The live version fixture uses 9007199254740991. JSON beyond safe integer precision, decimal strings, Unicode and UTC microseconds retain exact independent assertions. Final affected verification passes all 74 SQL cases/six suites in 41.88 seconds (42.144-second graph).
+
+## D871 — Personal source fixture expects a generic denial for missing membership
+
+The same second graph correctly refuses the removed member with
+EB_MEMBERSHIP_REQUIRED, while the new fixture expects EB_DENIED. Preserve the
+shared distinct required-state contract and correct the fixture expectation.
+The active-session and missing-membership refusals remain mandatory.
+
+Resolution: The test requires EB_MEMBERSHIP_REQUIRED for missing membership. Revoked-session refusal remains separately tested. Final affected verification passes all 74 SQL cases/six suites in 41.88 seconds (42.144-second graph).
+
+## D872 — Personal source rejects retained encrypted backup objects as unsupported content
+
+Review finds the new nonimage guard includes archive-part and encrypted-key objects.
+Those objects are operational backup content, not unsupported personal documents.
+The existing budget source excludes them. The twelve-case operational control reproduces a confirmed personal archive
+part preventing source capture (ten passes/two failures). Retain document refusal
+and ignore operational backup objects in the personal source as well.
+
+Resolution: Confirmed archive-part and encrypted-key objects are excluded; confirmed documents still refuse capture, and pending documents are ignored. The original counterexample now passes. Final affected verification passes all 74 SQL cases/six suites in 41.88 seconds (42.144-second graph).
+
+## D873 — Late-expiry instrumentation embeds JSON text as SQL code
+
+The twelve-case operational control graph has ten passes/two failures in 5.13
+seconds (5.411-second graph). D872 is reproduced as EB_DEPENDENCY_REQUIRED for an
+operational archive part. The other failure is a fixture syntax error: its injected
+sleep uses a JSON string representation instead of a quoted SQL string. Use the
+existing SQL quote helper; retain the same instrumentation point and actual
+post-read session-expiry assertion. Preserve
+`.local/personal-export-source-sql-operational-control.log`.
+
+Resolution: The fixture uses the shared SQL quote helper. The real session deadline passes after row reading/device composition and the final source authority check refuses it. Final affected verification passes all 74 SQL cases/six suites in 41.88 seconds (42.144-second graph).
+
+## D874 — Personal source can carry credential fields inside provider preferences
+
+Review finds the explicit source serializer copies provider_preferences JSON
+without applying its existing strict inert-choice validator. Dedicated secret
+columns are excluded, but a malformed saved object could still contain credential
+fields. Reproduce refusal of a synthetic apiKey field, then use the existing
+provider validator before returning personal settings. Preserve the stored value
+and reject the export instead of silently deleting fields.
+
+Resolution: The source applies the existing strict provider validator before returning settings. The synthetic apiKey counterexample now refuses export and preserves stored settings. Final affected verification passes all 74 SQL cases/six suites in 41.88 seconds (42.144-second graph).
+
 ## D863: restore image deadline fixture applies timezone conversion to an interval
 
 The first image API SQL run passes seventeen cases and fails one in 8.81 seconds

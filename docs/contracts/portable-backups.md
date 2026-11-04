@@ -13,6 +13,29 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Personal source capture boundary
+
+The private personal source reads all thirteen personal kinds for the real current
+user. Explicit serializers preserve int8 and numeric values as strings, JSON as
+lossless text and timestamps as canonical UTC microseconds. Native field types and
+schema inventory are checked; derived search vectors, credentials and operational
+tables are excluded. The source validates inert provider choices before returning
+settings and refuses unknown credential-bearing fields. Unsupported confirmed
+personal documents fail visibly. Pending uploads and existing encrypted backup
+objects are not personal image content.
+
+An explicit device preference object can supply language, format locale, appearance
+and optional text scale for the archive. Other settings and saved navigation choices
+remain intact. The device's system theme maps to the saved device appearance.
+Omitted device input preserves stored settings; an explicit device object with no
+text scale removes only that saved scale from the archive. Live settings are never
+modified by this preparation. Malformed display/device values are refused.
+
+The source checks actual current session authority before and after reading. It is
+closed to application and service roles. It does not yet create a durable snapshot,
+hold images, expose public reads or deliver an encrypted archive. Those operations
+must be composed before this source can become a complete personal export.
+
 ## Authenticated restored-image delivery
 
 The browser session exposes a bounded upload for one staged image. It snapshots
