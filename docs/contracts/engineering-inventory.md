@@ -1,6 +1,23 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1008 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1010 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Interrupted source operations in 05.5
+
+The [interrupted-operation checkpoint](../plans/migration/evidence/05.5-restore-operation-state.md)
+returns archived active work to resumable data states without creating jobs. Counts,
+prior completed images and source history remain. After a fixture currency-guard
+correction, all twelve state controls and 54 compatibility checks pass on unchanged
+production bytes; the wide run's 213 passes/one failure remain recorded. All 1,136
+units and 148 per-file pure coverage gates pass. D841–D843 are resolved. Atomic
+publication and export/UI composition remain required. Continue website/PWA work
+without GCP through verified checkpoints and compaction.
+
+Two existing private projection functions normalize only source execution states.
+No pure implementation, table, routine or privilege is added. All 148 pure files
+retain 100% statements/branches/functions/lines: 3,316/2,540/722/3,048. Catalog
+columns/tables and both type outputs remain unchanged. UI stays 0.0.76, private
+restore routines 37 and license entries 1,271.
 
 ## Retained theme appearance in 05.5
 

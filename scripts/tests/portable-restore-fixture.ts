@@ -205,12 +205,15 @@ export const stage = (
   personal = false,
   requestId = id(3100),
   sourceId = personal ? id(1) : budget,
+  currencyLocked = false,
 ) => {
   const records: Record<string, unknown[]> = personal
     ? { "user-settings": [{ ...settings, user_id: sourceId }], ...rows }
     : {
         budget: [{ ...budgetRow, id: sourceId }],
-        "budget-guard": [{ budget_id: sourceId, currency_locked: false }],
+        "budget-guard": [
+          { budget_id: sourceId, currency_locked: currencyLocked },
+        ],
         ...rows,
       };
   const root = manifest(
@@ -220,6 +223,7 @@ export const stage = (
     personal,
   );
   root.sourceId = sourceId;
+  if (!personal) root.currencyLocked = currencyLocked;
   let sql = `SELECT set_config('synthetic.restore',(${begin(root, requestId)}->>'stageId'),true);`;
   for (const [kind, values] of Object.entries(records)) {
     let offset = 0;

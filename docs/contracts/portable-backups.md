@@ -408,6 +408,29 @@ This boundary does not publish assets, select a theme, apply CSS, fetch fonts or
 satisfy the later accessibility/font catalog and offline-script gates. Actual UI
 application remains behind the shared appearance feature and its validation.
 
+## Interrupted source operations
+
+Recovery restores data, not the execution authority of source jobs. Migration 0100
+projects an import batch in `committing` to `review` and a receipt batch in `running`
+to `pending`. Counts and retained financial/source facts remain unchanged. A fresh
+explicit operation is required to continue work; publication does not enqueue jobs
+or reconnect providers.
+
+An icon in `generating` becomes `generated` only when both its retained image
+reference and prior generation timestamp exist. Otherwise it becomes `pending`.
+The obsolete in-progress attempt's error is cleared; image references, timestamps
+and other retained metadata remain. Incomplete prior image data is preserved without
+claiming a successful generation. Missing required source image dependencies still
+fail rather than being dropped, and actual image-byte verification remains mandatory
+before publication. Stable pending/generated/failed icons retain their existing
+state and historical error.
+
+All other batch states remain unchanged. Original staged state and payload are
+preserved. Native and financial validation recompute the normalized projection;
+reinstating an old running state is treated as corruption. Current authority,
+atomic batch rollback and exact retry receipts still apply. No job, credential or
+provider request is created by this normalization.
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload

@@ -595,6 +595,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0099_restore_theme_data.sql",
       "sha256": "171ee36f056d18c53e3a618e18434c363d25a5c0053b0be6dfb69aa289f23ddc"
+    },
+    {
+      "id": "0100_restore_operation_state",
+      "scope": "hosted",
+      "file": "supabase/migrations/0100_restore_operation_state.sql",
+      "sha256": "a09f0acefb877073d1057a60a8927de0771b1b03f5c8594ea0aaba9a64e3619e"
     }
   ]
 }

@@ -1,5 +1,79 @@
 # Resolved defects
 
+## D843: combined interrupted-state native/financial control refuses one graph
+
+The first corrected-state regression records 213 passes and one failure across
+214 cases/eleven suites in 97.23 seconds (97.501-second graph). Eight of nine new
+controls pass. The combined native/financial/replay case returns
+`EB_RECOVERY_INVALID` for one of its three fixtures; the loop does not identify
+which graph or validation phase. Preserve `.local/restore-state-sql.log`.
+
+Status: Investigating. Identify the specific graph and refusal phase before changing
+production or expectations. Preserve native financial assertions and all three
+fixture variants; do not infer success from the other state checks.
+
+Follow-up: named cases isolate the failure to budget batches; both icon graphs pass.
+The synthetic budget declares currency unlocked despite containing an import batch,
+which actual native inserts permanently lock. Add an explicit shared-fixture currency
+flag for matching manifest/control rows. Preserve the old unlocked fixture as a
+negative financial-trial control. Production and original state assertions stay.
+An intermediate edit omits forwarding the new fixture flag; lint refuses the unused
+parameter before SQL runs. Forwarding is corrected and checks are repeated.
+
+Resolution: the shared fixture now accepts an explicit currency lock flag for
+both manifest and guard row. Its default behavior remains unchanged. The budget
+fixture uses the truthful locked value, while a new negative control preserves the
+old unlocked source and proves native validation passes but the financial trial
+refuses it. All twelve state controls and 54 staging/native/constraint compatibility
+checks pass in 33.89 seconds (34.254-second graph). Only test setup/diagnostics
+change after the wide SQL run; production bytes and the original state assertions
+stay unchanged. Root lint/types plus builds pass four uncached tasks in 8.824
+seconds after the intermediate unused-parameter refusal. D843 is resolved.
+
+## D841: restored transient states claim source work that no longer exists
+
+The current personal projection copies `generating` icon state although restore
+never recreates the source generation job. A real PostgreSQL counterexample returns
+`generating|f|t|generating` where an interrupted image-less icon should become
+pending, clear its obsolete attempt error and retain its original source history.
+Budget projection also copies running receipt batches and committing imports; the
+first combined counterexample cannot reach those assertions because of D842.
+Preserve `.local/restore-state-before.log` (two failures, 2.43 seconds).
+
+The corrected fixtures reach both expected assertion failures in 2.48 seconds
+(2.757-second graph): `committing|running` instead of `review|pending`, and the
+original icon mismatch. Source jobs remain absent.
+
+Status: Fix under verification. Reset transient batch states to resumable data states and icon
+state to pending, or generated when a retained completed image exists. Preserve
+counts, images, timestamps and original staged rows. Do not create or resume jobs,
+spend provider credits, or infer execution authority from restored metadata.
+
+Resolution: migration 0100 returns committing imports to review, running receipt
+batches to pending and generating icons to a retained completed image or pending
+state. Source rows, completed counts and image/timestamp facts remain. Stable
+states and historical errors stay unchanged; no job or provider request is created.
+All twelve corrected state controls pass, including actual native/financial trials,
+exact replay, tamper rejection and late-expiry rollback. The 66-case corrected
+compatibility graph passes on unchanged production bytes after the D843 fixture
+correction. D841 is resolved; initial expected failures remain recorded.
+
+## D842: interrupted batch fixture omits current attribution fields
+
+The first batch-state counterexample fails source validation before asserting state.
+Its import and receipt fixtures omit required nullable `requested_by_attribution_id`
+fields from the current portable profile. This is a fixture defect and does not
+prove the intended state mismatch. The icon counterexample independently reaches
+its expected assertion failure. Preserve the initial run under D841.
+
+Status: Fix under verification. Add explicit null attribution IDs to both fixtures
+without changing production or state assertions, then repeat the counterexamples.
+
+Resolution: both nullable attribution fields are explicit. The repeat reaches the
+intended batch and icon assertion failures in 2.48 seconds (2.757-second graph),
+with no production or state-assertion change. D842 is resolved as a fixture issue;
+D841 remains open until the corrected behavior passes.
+
 ## D839: general text trimming admits color values rejected by both browser engines
 
 The initial theme validator uses JavaScript text trimming for outer and component

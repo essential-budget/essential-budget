@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## Interrupted operations verified; continue atomic native publication (2026-11-04)
+
+Theme work is committed as `1c21c64`, mirror `9e2dbda`, preserving 671 original
+non-document files and staged drafts. Migration 0100 normalizes committing imports
+to review, running receipt batches to pending and generating icons to a retained
+completed image or pending. Counts, image/timestamp facts and original staged
+state remain. Stable states and historical errors stay unchanged. No job or provider
+request is created. D841 is resolved by actual native/financial and retry controls.
+
+The initial counterexample has two failures; D842 adds missing nullable attribution
+IDs and the repeated counterexample reaches both intended state assertion failures.
+The wide SQL graph then has 213 passes/one failure across 214 cases/eleven suites
+in 97.23 seconds (97.501-second graph). D843 identifies an untruthful unlocked
+currency fixture containing financial imports. A new explicit staging-fixture flag
+keeps manifest and guard consistent, with its default unchanged. The original
+inconsistent source remains a negative financial-trial test. Three named graph
+variants preserve diagnosis. All twelve state controls plus 54 staging/native/
+constraint controls pass in 33.89 seconds (34.254-second graph). Production bytes
+and original state assertions are unchanged after the wide run. Do not claim a
+second complete wide graph. D842/D843 are resolved; D844 is next unused.
+
+All 1,136 units/132 files pass in 8.61 seconds; 148 pure files individually reach
+100% statements/branches/functions/lines (3,316/2,540/722/3,048). Static checks pass
+seven uncached tasks in 13.351 seconds; package/Edge checks ten tasks, two cached,
+in 6.507 seconds. Corrected root lint/types plus builds pass four uncached tasks
+in 8.824 seconds. Both catalogs regenerate without type changes. Tables/columns
+remain 98/1,006, inventory 1,010, UI 0.0.76 and licenses 1,271.
+
+Five-file binding: `.local/restore-state-tested-implementation.json`;
+148 pure-source hashes/metrics: `.local/restore-state-coverage-binding.json`.
+See [state evidence](evidence/05.5-restore-operation-state.md). Artifacts pass five
+tasks, two cached, in 8.231 seconds, inspecting 1,345 sources/35 artifacts. All eighteen
+browser mutation/recovery cases pass in a 75.385-second graph. Final hygiene passes
+six tasks, four cached, in 5.624 seconds. Finish guarded commit/documentation mirroring,
+then continue.
+
+Next, share the existing 43-kind native financial writer between rollback trials
+and final publication. Keep every native trigger, exact-value comparison, cycle
+completion, authority/expiry check and rollback guarantee. The private writer alone
+must not be exposed as a restore API or completion receipt. Publication then needs
+verified image reservations, restoring-owner budget access, explicit current
+personal preference decisions/conflicts and durable receipts that survive staging
+cleanup. Finish personal export, current-session restore/jobs and localized UI.
+Continue through commits and compaction; website/PWA first, no GCP or desktop gate.
+
 ## Theme semantics verified; continue restore state and publication (2026-11-04)
 
 System messages are committed as `9b78ccf`, mirror `eff25a9`, preserving 671 original

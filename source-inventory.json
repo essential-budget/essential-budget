@@ -4030,5 +4030,13 @@
   "scripts/browser/appearance-values.spec.ts": {
     "kind": "test",
     "reason": "Chromium/WebKit agreement for retained CSS colors and browser whitespace rejection"
+  },
+  "supabase/migrations/0100_restore_operation_state.sql": {
+    "kind": "effect",
+    "reason": "Restored import, receipt and icon transient states do not imply execution of absent jobs"
+  },
+  "scripts/tests/restore-operation-state.database.test.ts": {
+    "kind": "test",
+    "reason": "Real interrupted work-state normalization, retained facts/images, native replay and authority without jobs"
   }
 }
