@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## Budget row projection verified; continue durable projection (2026-11-04)
+
+Actor binding is committed as `296621e`, docs mirror `d332af4`, preserving all 671
+original non-document files/staged drafts. Current private budget projection applies
+allocated IDs, restoring-user ownership, inert actor alternatives, historical
+snapshots and occurrence references. Original sources and scalar precision remain
+intact. Restored bank connections require fresh authorization. Full selected-group
+authorization and expiry checks remain mandatory; no rows are published.
+
+All 141 SQL checks across eleven suites pass in 75.21 seconds (75.479-second graph).
+Package checks pass ten tasks, two cached, in 7.549 seconds; final static/artifact
+checks pass nine tasks, three cached, in 5.953 seconds. All eighteen mutation smoke cases pass in 73.913 seconds. Final formatting,
+privacy/links and owned-resource absence pass. Hosted tables/columns remain 96/985, inventory is 914, UI 0.0.76, licenses
+1,271. All 128 pure files retain byte-identical prior per-file four-metric 100% proof.
+D812–D813 are resolved with original failures preserved; D772/D795/D796 remain open.
+Next unused defect: D814. See [projection evidence](evidence/05.5-portable-budget-projection.md).
+
+Final eight-file binding: `.local/portable-projection-tested-implementation.json`.
+Finish guarded commit/docs mirror and continue bounded durable projection. Persist
+projected payload/key pairs without modifying sources, retain exact replay across
+interruption, recheck full-group leases and include all provisional output in existing
+bounded cleanup. Native constraints, remaining import/proposal/closeout JSON semantics,
+personal projection, financial invariants, verified images and atomic publication
+remain required. Complete personal export, public transport, cleanup and localized
+UI. Keep implementing through checkpoints/compaction; website/PWA first, no GCP.
+
 ## Original actor bindings verified; continue row projection (2026-11-04)
 
 Inert attribution storage is committed as `390bf2c`, with docs mirror `290e60d`

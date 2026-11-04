@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [budget projection increment](evidence/05.5-portable-budget-projection.md)
+applies allocated IDs, restoring-user ownership and inert actor bindings to retained
+budget rows. Historical snapshots and occurrence overrides receive consistent mapped
+references while scalar precision survives. Restored bank connections require fresh
+authorization. All 141 SQL checks pass. Durable projected rows, remaining JSON
+semantics, financial validation, images and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
 The [actor binding increment](evidence/05.5-portable-restore-actors.md)
 assigns replay-stable inert identities to selected original actors, including IDs
 matching the current login. Exact origin namespaces may reuse selected historical

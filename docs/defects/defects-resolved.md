@@ -11378,3 +11378,34 @@ all RLS, invoker, search-path and principal assertions preserved. All sixteen
 staging checks pass in 9.81 seconds (10.100-second graph). The runtime files remain
 byte-identical to the wider graph; only this test changes. No database graph is
 misrepresented as an uninterrupted 124-pass run.
+
+## D812 — Two budget references are carried through composite foreign keys
+
+The first projection graph passes ten cases and fails three in 5.19 seconds
+(5.546-second graph). Its complete UUID inventory reports two unclassified fields:
+occurrence-change flow ID and receipt-posting-line receipt ID. Their foreign keys
+bind through schedule/line/posting composite columns rather than directly targeting
+the parent ID. Actual occurrence projection consequently rejects a valid captured
+row. Add explicit scoped parent mappings and verify actual captured child rows;
+do not infer that a reference is absent because its FK target column is not `id`.
+
+## D813 — Native history projection fixture supplies null derived search columns
+
+The same first projection graph reaches the native history CHECK probe, then fails
+NOT NULL on `search_text`. The fixture expands a whole record from retained fields,
+which explicitly replaces omitted derived columns with null. Use an explicit retained
+column list on a native copy with defaults so derived search columns receive their
+native defaults. Keep history snapshot/reference CHECKs and exact scalar values intact;
+this fixture is not proof of final live search regeneration or financial publication.
+
+D812 resolution: explicit scoped mappings cover occurrence flow and receipt-posting
+parent IDs. The complete UUID inventory is now classified; actual captured occurrence
+and receipt-posting-line controls verify all remapped parent and child references.
+D813 resolution: the native history probe inserts only retained columns into a copy
+with native defaults, preserving all reference/snapshot CHECKs. Derived search
+regeneration remains a publication obligation, not a claimed result of this fixture.
+
+The corrected thirteen-case graph passes in 4.73 seconds (4.987-second graph), then
+all seventeen expanded projection cases pass in 5.85 seconds (6.122-second graph).
+Final frozen verification passes all 141 checks across eleven suites in 75.21 seconds
+(75.479-second graph). Original failures and findings remain preserved.

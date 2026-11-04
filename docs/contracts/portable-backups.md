@@ -7,7 +7,8 @@ authentication are implemented and locally verified. Private exact row-field/typ
 validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
-implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings. Full row projection, financial trigger invariants, image staging, public restore composition, personal-asset export,
+implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings and provisional budget row projection.
+Durable projection, remaining JSON semantics, financial trigger invariants, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -43,6 +44,28 @@ are not live-ID reservations; publication must recheck collisions atomically.
 Bindings are deleted first within the existing total 256-record cleanup bound, and
 their foreign key prevents premature session deletion. See
 [actor binding evidence](../plans/migration/evidence/05.5-portable-restore-actors.md).
+
+## Provisional budget projection
+
+Projection reads only previously validated and mapped source rows from an authorized
+budget stage. It applies allocated primary keys, scoped retained references, current
+restoring-user ownership and inert actor alternatives. It includes budget fields
+without catalog foreign keys and two parent references represented through composite
+foreign keys. Original attribution source namespaces stay opaque and unchanged.
+
+Historical account, category, parent, transfer-account, schedule and flow IDs are
+remapped inside snapshots without changing labels, timing or numeric values. Known
+occurrence override references map to selected resources; unknown override fields,
+invalid values and missing resource dependencies are rejected. Native snapshot
+CHECKs remain valid after mapping. Ready/error bank connections become `needs-auth`;
+disabled connections stay disabled and excluded credentials never reappear.
+
+Original rows are untouched and projection remains provisional. Other retained JSON
+is preserved at this layer; proposal, closeout and import semantics still require
+review before publication. Personal projection, durable staging, financial triggers,
+image verification, regenerated derived search fields and atomic publication remain
+required. Projection alone does not grant visibility or establish complete recovery.
+See [evidence](../plans/migration/evidence/05.5-portable-budget-projection.md).
 
 ## Authenticated browser recovery
 
