@@ -517,6 +517,14 @@ control later recovery. Responses contain disposition and bounded counts only.
 The endpoint has no browser CORS policy and never returns claims, inputs or private
 diagnostics. Actual hosted scheduling, delivery and budget proof remain required.
 
+The version-4 response also carries independent change, backup and restore
+maintenance summaries. After delivery, those three sequential maintenance paths
+run concurrently with any remaining job work, bounded to four simultaneous
+outbound calls. Elapsed budgets and the absolute invocation deadline remain in
+force; restore-image leases use a separate UTC clock. Service-only restore
+housekeeping selects expired/cancelled staging in SQL and never accepts caller
+identity. See [portable maintenance](portable-backups.md#scheduled-restore-maintenance).
+
 ## Private hosted scheduling
 
 Hosted-only `0045_hosted_dispatch` introduces owner-only operational controls and

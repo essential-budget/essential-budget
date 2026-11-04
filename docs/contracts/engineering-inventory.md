@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 945 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 954 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Scheduled restore maintenance in 05.5
+
+The [scheduled restore maintenance](../plans/migration/evidence/05.5-restore-housekeeping.md)
+uses the existing authenticated worker to purge at most 256 private staging records
+and clean one retired image per invocation. Service selection excludes active
+restores and accepts no caller-selected identity. Independent maintenance uses
+explicit elapsed/UTC clocks and a four-request concurrency bound. Local SQL,
+HTTP, unit/coverage and browser checks verify this increment; complete restore
+publication and its user interface remain required. Continue website/PWA work
+without GCP.
+
+Two pure modules define the fixed purge request, bounded result, destination and
+private summary. Two effect modules compose trusted HTTP and one purge/cleanup
+step. The existing Edge dispatcher uses these without a new endpoint or scheduler.
+Hosted tables/columns stay 98/1,006; the local catalog is unchanged. All 134 pure
+TypeScript files pass unit-only per-file 100%: 3,085 statements, 2,386 branches,
+689 functions and 2,833 lines in 800 units across 120 files. UI stays 0.0.76;
+licenses stay 1,271.
 
 ## Fenced retired image service in 05.5
 

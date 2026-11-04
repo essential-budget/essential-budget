@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Scheduled restore maintenance verified; continue retained JSON semantics (2026-11-04)
+
+Retired-image service is committed as `b2383f6`, documentation mirror `1009589`,
+preserving all 671 original non-document files and staged drafts. Current migration
+0088 selects one expired/discarding stage with no caller-selected authority and
+purges at most 256 records. The existing worker then performs one fenced image
+cleanup. Active stages, published files and late-upload identities remain protected.
+UTC lease time is separate from elapsed budgets. Three independent maintenance
+paths plus the job path have an explicitly verified four-request maximum. The
+private response is version 4; no new scheduler or GCP dependency is introduced.
+
+All 106 affected SQL checks/six suites pass in 52.07 seconds (52.323-second graph).
+Final review adds an explicit revoked-session receipt assertion; all ten maintenance
+SQL controls pass again in 7.93 seconds, with production bytes unchanged. The full
+614-case integration runs each have 613 passes and one concurrency-fixture failure;
+all 25 final affected integrations pass in 357 milliseconds after correction. Do not
+claim a final full-suite rerun. All 800 units/120 files pass; 134 pure files have
+per-file four-metric 100% (3,085 statements/2,386 branches/689 functions/2,833 lines).
+Final static graph passes seven tasks/one cached in 11.281 seconds; package checks
+ten/one cached in 6.236; artifacts five/two cached in 7.216. All eighteen browser
+mutation cases pass in 73.199 seconds. Final root checks pass six uncached tasks in
+7.319 seconds; formatting, diff review, bindings and owned-resource absence pass.
+Finish the privacy/link-guarded commit/docs mirror. D829–D831 are resolved;
+next unused ID D832. See [maintenance evidence](evidence/05.5-restore-housekeeping.md).
+
+Twenty-file binding: `.local/restore-housekeeping-tested-implementation.json`;
+134 pure source hashes/metrics: `.local/restore-housekeeping-coverage-binding.json`.
+Hosted catalog stays 98 tables/1,006 columns; inventory is 954, UI 0.0.76 and
+licenses 1,271. Existing unrelated defects retain their tracked status.
+
+Continue retained JSON validation/remapping, starting with import options and
+shopping closeout evidence, then proposal/preferences/notification semantics and
+atomic publication. The approved read-only reference locator remains in the original
+workspace's ignored inventory tooling; no identifying paths enter tracked artifacts.
+Current retained JSON has native object checks but no complete feature semantics.
+Do not invent a restore-only business implementation, silently drop unknown fields,
+round money, revive secrets or turn original actors into authority. Then finish
+personal export, public session-bound restore/jobs and localized UI. Continue through
+checkpoints and compaction without stopping; website/PWA first, no GCP dependency.
+
 ## Retired image service verified; continue scheduled restore maintenance (2026-11-04)
 
 Actual image bytes are committed as `c9c3b08`, docs mirror `438213a`, preserving

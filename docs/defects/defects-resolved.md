@@ -1,5 +1,42 @@
 # Resolved defects
 
+## D829: scheduled restore migration initially omitted from source classification
+
+The first static/coverage graph stops at the source inventory gate because
+`0088_restore_housekeeping.sql` has no classification. Zero tasks complete;
+coverage does not run to completion. Add the transactional migration as an effect
+boundary with disposable database verification, retain the gate, and rerun the
+complete static/coverage graph. Preserve
+`.local/restore-housekeeping-static-initial.log`.
+
+Resolution: The migration is explicitly classified as a transactional effect boundary. The final seven-task static graph passes, including all 800 units and all 134 pure files at four-metric 100%. See [maintenance evidence](../plans/migration/evidence/05.5-restore-housekeeping.md).
+
+## D830: maintenance concurrency control retains the previous two-request expectation
+
+The first integration graph runs 614 cases: 613 pass and the worker concurrency
+control fails because independent maintenance reaches three simultaneous requests
+while the earlier test expects two. The new orchestration deliberately permits
+three sequential maintenance paths plus one job path, at most four calls, so
+restore progress does not wait for a slow backup response. Preserve an explicit
+limit: hold the job call open until all three maintenance requests overlap and
+assert exactly four, followed by zero active calls and timers. This is an
+intentional operational concurrency change, not evidence from the initial failed
+control. Preserve `.local/restore-housekeeping-integration-initial.log`.
+
+Resolution: The revised control holds the job request for five milliseconds while all three maintenance paths overlap, asserts exactly four active requests, and verifies zero remaining calls/timers. An intermediate twenty-millisecond fixture delay exceeded its ten-millisecond request timeout and produced a 503; that second full run retains 613 passes/one failed fixture. All 25 final worker/maintenance integrations pass without changing production deadlines or weakening their checks. See [maintenance evidence](../plans/migration/evidence/05.5-restore-housekeeping.md).
+
+## D831: service-role race fixture cannot establish its shared barrier snapshot
+
+The first maintenance SQL graph runs 106 cases: 105 pass and the new concurrent
+worker control times out before its barrier releases. The fixture switches to the
+service role before the shared helper reads the owner-only budget table to establish
+a snapshot. That role intentionally has no direct table read. Keep the permission
+restriction; establish the test barrier first and switch roles immediately before
+the actual maintenance RPC. Add a direct denial assertion and rerun both real
+service workers. Preserve `.local/restore-housekeeping-sql-initial.log`.
+
+Resolution: The fixture establishes its shared barrier before switching each actual RPC to the service role. Direct budget-table access is explicitly denied. All 106 affected SQL cases pass, including concurrent service workers and the real SQL/HTTP scheduled composition. See [maintenance evidence](../plans/migration/evidence/05.5-restore-housekeeping.md).
+
 ## D826 — Root SQL image fixture resolves a dependency owned by the platform package
 
 The first integrated static/coverage graph fails unused-dependency checking because

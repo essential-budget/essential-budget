@@ -240,8 +240,35 @@ completion reply remains uncertain and is reconciled by SQL state. The permanent
 cleanup identity survives every observed absence and supports later uploads. Actual
 SQL/transport controls verify late-arrival resweeps, stale claims, cancellation,
 remaining bytes after a successful deletion reply and published-file protection.
-Scheduled invocation remains a separate required integration. See
+Scheduled invocation is now composed as described below. See
 [cleanup service evidence](../plans/migration/evidence/05.5-restored-image-cleanup.md).
+
+## Scheduled restore maintenance
+
+The service-only `fn_portable_restore_housekeeping` accepts exactly
+`{limitRows:256}`. It takes the shared identity lock first, selects one expired or
+already discarding stage by expiry/ID with row locking, and invokes the existing
+bounded purge. Fresh active stages are untouched. No stage, actor or instance is
+caller-selected; no financial plaintext or identity is returned. Cleanup remains
+possible after the originating session is revoked. Image reservation deletion
+retains permanent cleanup identities before the private staging root disappears.
+
+The existing authenticated job dispatcher performs one purge and one independent
+retired-image cleanup, bounded by its absolute invocation deadline. Elapsed work
+budgets use monotonic time; image lease checks use explicitly injected UTC time.
+After delivery, change pruning, backup maintenance and restore maintenance begin
+independently, with one sequential request per path plus at most one job request:
+the explicit outbound concurrency bound advances from two to four. A slow backup
+request therefore does not prevent restore maintenance from starting. Each path
+still obeys its own start threshold, HTTP deadline, cancellation and bounded work.
+
+The private worker response is version 4 and adds a strict `restoreMaintenance`
+summary: state, purged-row count, closed-stage count and image disposition. No
+claims, paths, actor IDs or diagnostics escape. Unknown purge outcomes are not
+replayed in the same invocation; confirmed counts survive later image uncertainty.
+Healthy jobs still return success when maintenance reports interruption. Existing
+cron authentication and scheduling are reused; local proof does not claim managed
+schedule activation. See [scheduled cleanup evidence](../plans/migration/evidence/05.5-restore-housekeeping.md).
 
 ## Authenticated browser recovery
 
