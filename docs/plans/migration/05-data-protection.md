@@ -1,5 +1,15 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [shared native writer](evidence/05.5-restore-native-materialization.md) gives
+rollback validation and later publication one 43-kind database write/check path.
+Every financial invariant, retained-value comparison, cycle completion and current
+selected authority check remains. Private execution is closed to application roles.
+All 375 SQL cases across 26 suites and eighteen browser smoke cases pass, along
+with static, package and artifact gates. Actual evidence and hashes are retained.
+Atomic publication, preference conflict decisions, personal export, current-session
+restore/jobs and localized recovery UI remain required. Continue website/PWA work
+through verified checkpoints without GCP or deferred desktop gates.
+
 Status: In progress for the hosted website/PWA track through the verified 05.1
 portable-key, browser Worker, owner-enrollment and localized setup increments, plus the 05.2 portable format boundary and private 05.4 snapshot capture, bounded reads, encryption, durable upload receipts, private Storage transport bounded upload coordination, service RPC composition, encrypted hosted catalog contracts private durable catalog staging bounded service catalog workers, actual pinned-image verification, atomic internal publication and bounded post-publication staging cleanup and guarded abandoned-object deletion with retained late-upload identities, plus current-owner download holds, bounded expiry, guarded whole-generation retirement and bounded failed/cancelled generation cleanup, plus durable job execution, the actual hosted scheduler and automatic bounded housekeeping, followed by public owner creation and discovery and authenticated bounded download access.
 Uses the implemented shared/hosted

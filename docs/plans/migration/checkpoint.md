@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## Shared native writer; continue atomic publication (2026-11-04)
+
+Interrupted operations are committed as `f8e7e42`, documentation mirror `fdbdfdf`,
+preserving all 671 original non-document files and staged drafts. Migration 0101
+extracts the existing 43-kind native writer into a private invoker helper. The
+rollback-only financial validator calls it and preserves its original result and
+rollback behavior. Direct writes remain in the caller transaction and refuse
+occupied IDs. The writer itself grants no ownership or API/job authority.
+
+Both catalogs regenerate. All 1,136 unit cases across 132 files pass in 9.98 seconds;
+148 pure files individually reach 100% statements/branches/functions/lines
+(3,316/2,540/722/3,048). Static checks pass seven uncached tasks in 14.915 seconds;
+package/Edge checks ten tasks, two cached, in 7.308 seconds. Source inventory is
+1,012; private restore routines 38; tables/columns 98/1,006; UI 0.0.76; licenses 1,271.
+Eight-file binding: `.local/restore-materialization-tested-implementation.json`;
+148 pure-source hashes and metrics: `.local/restore-materialization-coverage-binding.json`.
+See [actual verification](evidence/05.5-restore-native-materialization.md).
+
+All 375 SQL cases across 26 suites pass in 208.33 seconds (208.653-second graph).
+All eighteen browser smoke cases pass in a 75.317-second graph. Artifacts pass five
+tasks, four cached, in 5.79 seconds; final hygiene six tasks, four cached, in 5.897
+seconds. Both inspect 1,348 source inputs and 35 artifacts. Complete the guarded
+local commit/documentation mirror, then implement explicit preference conflicts in
+atomic publication, with verified images, restoring-owner budget access, native
+revisions and durable authenticated replay receipts surviving stage cleanup.
+Finish personal export, current-session restore/jobs and localized shared recovery
+UI. Continue through checkpoints, commits and compaction without stopping. No GCP
+or deferred desktop dependency. D844 remains next unused.
+
 ## Interrupted operations verified; continue atomic native publication (2026-11-04)
 
 Theme work is committed as `1c21c64`, mirror `9e2dbda`, preserving 671 original

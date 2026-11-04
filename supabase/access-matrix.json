@@ -2263,6 +2263,11 @@
       "name": "eb_private.fn_theme_data_valid",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_materialize_graph",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

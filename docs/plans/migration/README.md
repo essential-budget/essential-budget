@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [shared native writer](evidence/05.5-restore-native-materialization.md) gives
+rollback validation and later publication one 43-kind database write/check path.
+Every financial invariant, retained-value comparison, cycle completion and current
+selected authority check remains. Private execution is closed to application roles.
+All 375 SQL cases across 26 suites and eighteen browser smoke cases pass, along
+with static, package and artifact gates. Actual evidence and hashes are retained.
+Atomic publication, preference conflict decisions, personal export, current-session
+restore/jobs and localized recovery UI remain required. Continue website/PWA work
+through verified checkpoints without GCP or deferred desktop gates.
+
 The [interrupted-operation checkpoint](evidence/05.5-restore-operation-state.md)
 returns archived active work to resumable data states without creating jobs. Counts,
 prior completed images and source history remain. After a fixture currency-guard

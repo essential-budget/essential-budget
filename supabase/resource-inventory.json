@@ -1574,6 +1574,11 @@
       "name": "eb_private.fn_theme_data_valid",
       "test": "scripts/tests/restore-theme-data.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_materialize_graph",
+      "test": "scripts/tests/restore-native-materialization.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

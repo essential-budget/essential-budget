@@ -4038,5 +4038,13 @@
   "scripts/tests/restore-operation-state.database.test.ts": {
     "kind": "test",
     "reason": "Real interrupted work-state normalization, retained facts/images, native replay and authority without jobs"
+  },
+  "supabase/migrations/0101_restore_native_materialization.sql": {
+    "kind": "effect",
+    "reason": "Shared private native restore graph materialization with rollback-only financial validation wrapper"
+  },
+  "scripts/tests/restore-native-materialization.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual native restore writes, unchanged rollback trials, atomic failure and private authority"
   }
 }

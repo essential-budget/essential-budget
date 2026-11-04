@@ -601,6 +601,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0100_restore_operation_state.sql",
       "sha256": "a09f0acefb877073d1057a60a8927de0771b1b03f5c8594ea0aaba9a64e3619e"
+    },
+    {
+      "id": "0101_restore_native_materialization",
+      "scope": "hosted",
+      "file": "supabase/migrations/0101_restore_native_materialization.sql",
+      "sha256": "d962b125b101f2a8ae9e89872853d46c05287fdad2962277b4218184b07ee87f"
     }
   ]
 }

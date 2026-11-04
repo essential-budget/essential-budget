@@ -1043,6 +1043,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_restore_materialize_graph: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_native_rows: {
         Args: {
           target: string | null;
