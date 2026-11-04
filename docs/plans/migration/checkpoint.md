@@ -1,5 +1,56 @@
 # Migration session checkpoint
 
+## Session authority fixed; continue durable restore jobs (2026-11-04)
+
+Authenticated staging is committed as `9f98abb`, mirror `4eff73e`, preserving all
+671 original non-document files and staged drafts. A deterministic counterexample
+then found D852: a repeatable-read transaction could retain a deleted Auth session.
+Migration 0105 adds session INSERT/UPDATE/DELETE to existing identity statement
+serialization and introduces private fn_require_restore_actor with an actual
+wall-clock deadline check. Begin, require, selection, user disposal and publication
+reuse it. Global mutation authority is unchanged; expired-only maintenance remains
+independent of the former session. No new service grant or fabricated JWT is used.
+
+The original standalone counterexample fails with allowed, then passes unchanged
+with refused. Nine initial SQL controls pass in 5.58 seconds (5.888-second graph).
+A missing import in an expanded begin-expiry fixture causes D853: five static tasks
+complete before root type checking fails in 10.99 seconds; coverage exits 130.
+The corrected seven-task uncached graph passes in 13.184 seconds, including 1,144
+units/133 files in 8.65 seconds and 149 per-file pure gates at 100%
+(statements/branches/functions/lines: 3,360/2,598/732/3,090). Package/Edge checks pass
+ten tasks, two cached, in 6.722 seconds. Both catalogs regenerate; local types stay
+unchanged. Full affected SQL proof passes 360 cases/fifteen suites in 135.13 seconds
+(135.400-second graph), including both isolation levels, long-statement expiry,
+late publication rollback, grants, identity order and existing job/cleanup behavior.
+D852 and D853 are resolved within their documented scopes.
+
+Eight-file binding: `.local/restore-session-fencing-tested-implementation.json`;
+149 pure hashes/totals: `.local/restore-session-fencing-coverage-binding.json`.
+Source inventory 1,024; catalog 99 tables/1,014 columns; licenses 1,271; UI 0.0.78.
+Artifacts pass five tasks, four cached, in 5.762 seconds, inspecting 1,364 source
+inputs and 35 artifacts. All twenty browser smoke cases pass in a 78.609-second
+graph. Final source/artifact hygiene passes six tasks, four cached, in 5.629 seconds.
+The final audit confirms all eight implementation and 149 pure hashes, absence of
+owned profiles and disposable databases, and a clean diff. Complete formatting and
+privacy/link checks, guarded local commit/documentation mirror; continue immediately.
+
+Next migration: capture real user/session/instance/selection and explicit preference
+decisions in a private restore-job request. Reuse public.jobs/job_attempts and the
+configured SQL scheduler. An execution context bound to the current transaction,
+job, claim and fence can authorize private restore helpers without inventing JWT
+claims; constrain it to the admitted stage selection and recheck actual session,
+current membership/instance, deadlines and claim state. Keep existing global
+mutation authority and generic worker dispatch closed. Independent SQL execution
+must continue after the browser closes. Current-session revocation must refuse and
+roll back publication. See local design notes for unresolved implementation details;
+no new durable job is claimed as implemented yet. Continue image-service composition,
+personal export/device choices, streamed browser orchestration and localized UI.
+D854 is now an open candidate: append and renewal check the old deadline before
+extension, then only the new deadline afterward. Reproduce a deadline passing while
+an extension executes; retain and recheck prior deadlines before durable job admission.
+A local draft of admission/context/result SQL exists and is not installed or granted.
+No GCP or desktop prerequisite; continue across commits and compaction. D855 next.
+
 ## Authenticated staging API; continue durable commit authorization (2026-11-04)
 
 Atomic publication and browser invalidation are committed as `3cf7ad6`, mirror
