@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [interrupted-operation checkpoint](evidence/05.5-restore-operation-state.md)
+returns archived active work to resumable data states without creating jobs. Counts,
+prior completed images and source history remain. After a fixture currency-guard
+correction, all twelve state controls and 54 compatibility checks pass on unchanged
+production bytes; the wide run's 213 passes/one failure remain recorded. All 1,136
+units and 148 per-file pure coverage gates pass. D841–D843 are resolved. Atomic
+publication and export/UI composition remain required. Continue website/PWA work
+without GCP through verified checkpoints and compaction.
+
 The [theme checkpoint](evidence/05.5-restore-theme-data.md) preserves complete
 light/dark appearance, exact typography values and safe color/font syntax. All 156
 SQL cases/twelve suites pass after D840's qualified-column correction; all 1,136
