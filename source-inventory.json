@@ -3834,5 +3834,21 @@
   "supabase/migrations/0089_restore_closeout_semantics.sql": {
     "kind": "effect",
     "reason": "Authoritative private restore projection validation with transactional rejection of invalid frozen shopping facts"
+  },
+  "packages/core/src/bank-import-options.ts": {
+    "kind": "pure",
+    "reason": "Versioned explicit source interpretation and strict source-kind/format binding without authority fields"
+  },
+  "packages/core/tests/bank-import-options.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral checks for retained import conventions, exact numeric boundaries and authoritative SQL parity"
+  },
+  "scripts/tests/restore-import-options.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral checks for retained import conventions, exact numeric boundaries and authoritative SQL parity"
+  },
+  "supabase/migrations/0090_restore_import_options.sql": {
+    "kind": "effect",
+    "reason": "Authoritative private restore projection guard for exact retained import interpretation"
   }
 }

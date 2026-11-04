@@ -1479,6 +1479,11 @@
       "name": "eb_private.fn_shopping_closeout_snapshot_valid",
       "test": "scripts/tests/restore-closeout.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_bank_import_options_valid",
+      "test": "scripts/tests/restore-import-options.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

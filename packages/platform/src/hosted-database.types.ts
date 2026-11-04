@@ -578,6 +578,14 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_bank_import_options_valid: {
+        Args: {
+          value: DatabaseJson | null;
+          kind: string | null;
+          source_format: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_budget_command_input: {
         Args: {
           request: DatabaseJson | null;

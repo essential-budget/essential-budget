@@ -207,6 +207,10 @@
     "./shopping-closeout": {
       "types": "./dist/shopping-closeout.d.ts",
       "default": "./dist/shopping-closeout.js"
+    },
+    "./bank-import-options": {
+      "types": "./dist/bank-import-options.d.ts",
+      "default": "./dist/bank-import-options.js"
     }
   },
   "scripts": {

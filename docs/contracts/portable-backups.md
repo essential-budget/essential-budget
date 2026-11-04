@@ -61,9 +61,9 @@ CHECKs remain valid after mapping. Ready/error bank connections become `needs-au
 disabled connections stay disabled and excluded credentials never reappear.
 
 Original rows are untouched and projection remains provisional. Other retained JSON
-is preserved at this layer; proposal and import semantics still require
-review before publication. Shopping closeout facts now use the strict shared
-contract described below. Financial triggers, image verification, regenerated
+is preserved at this layer; proposal and personal JSON semantics still require
+review before publication. Shopping closeout facts and saved import interpretation
+now use the strict shared contracts described below. Financial triggers, image verification, regenerated
 derived search fields and atomic publication remain
 required. Projection alone does not grant visibility or establish complete recovery.
 See [evidence](../plans/migration/evidence/05.5-portable-budget-projection.md).
@@ -88,6 +88,39 @@ The pure shared schemas and authoritative private SQL validator agree on positiv
 negative, null, shape, precision and safe-range boundaries. This implements restore
 validation, not shopping closeout mutation/UI or all remaining JSON contracts. See
 [closeout evidence](../plans/migration/evidence/05.5-restore-closeout.md).
+
+## Saved import interpretation
+
+The shared version-1 import-options contract stores explicit parser choices only.
+CSV choices retain encoding, source-locale evidence, delimiter, skipped preamble
+rows, header presence, column mapping and date/number conventions. Amount mapping
+uses one signed column with an explicit positive direction, or separate debit and
+credit columns. Date/description/amount columns are distinct; balance cannot reuse
+any of them. Reference and source-ID roles can intentionally share a column.
+Counters and indices remain safe integers with no silent floating-point rounding.
+
+Date choices distinguish ISO, numeric order and English/Spanish textual months.
+An explicit two-digit-year start defines a 100-year window from that year through
+start plus 99; a null window does not authorize a guessed pivot. Number choices
+record distinct decimal/group separators, parentheses, trailing-minus and currency
+notation decisions. Source-locale text is retained evidence, not a substitute for
+those explicit choices. OFX/QFX settings retain encoding and a recognized named
+timezone. Supported encoding labels are UTF-8, UTF-16LE, UTF-16BE and Windows-1252.
+These are saved-choice contracts; format parsing remains a separate phase-09 task.
+
+Empty settings remain exactly empty and do not grant parsing defaults. Configured
+settings must match the file source format; manual/provider sources accept no file
+interpretation. Unknown keys, including credential or authority fields, are refused.
+Projection preserves valid choices unchanged, aborts the whole current batch on
+invalid settings, and native revalidation repeats the guard. Native SQL examines
+exact JSON numbers before conversion, including fractions near the safe-integer
+boundary that an ordinary JavaScript decode could round away.
+
+Raw snapshot capture and row framing remain independent and lossless. Their
+large-record/arbitrary-precision fixtures still pass; a captured arbitrary object
+does not automatically qualify for semantic restoration. No rows are silently
+rewritten or discarded to make the semantic check succeed. See
+[import interpretation evidence](../plans/migration/evidence/05.5-restore-import-options.md).
 
 ## Durable projected rows
 

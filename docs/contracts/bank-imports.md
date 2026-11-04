@@ -8,6 +8,22 @@ The money suite exercises the numeric examples below and all 162 currencies
 reported by the verified runtime. This does not implement file parsing,
 preview, source identity, persistence or the format fixtures required below.
 
+## Saved interpretation contract
+
+Slice 05.5 adds a strict shared version-1 contract for saved CSV/OFX/QFX choices and
+its private restore guard. Empty choices stay unspecified. Configured choices bind
+the actual source format, explicit mapping/sign/date/number conventions and encoding;
+OFX/QFX require a recognized named timezone. The 100-year window for two-digit years
+is explicit, never environment-dependent. Unknown authority/credential fields and
+unsafe or ambiguous counters/columns are rejected without rewriting source data.
+Source-locale text is evidence; explicit date/number fields own interpretation.
+
+This does not implement a file parser, preview or import commit. Phase 09 must consume
+the shared contract, enforce the behavior below, verify required encodings/forms,
+and require explicit supported choices before parsing/commit. It must not turn empty
+saved settings into an automatic interpretation. See [portable interpretation](portable-backups.md#saved-import-interpretation)
+and [executed evidence](../plans/migration/evidence/05.5-restore-import-options.md).
+
 ## Normalized records
 
 An import context contains instance, budget, target account, budget currency, source format, explicit locale/date interpretation and a fresh import request ID. A normalized transaction contains `sourceKind` (manual/file/SimpleFIN), `sourceAccountId`, `sourceTransactionId?`, `sourceRevision?`, `postedDate`, `occurredAt?`, `description`, `amount`, `currency`, `pending`, and optional payee/merchant/reference/balance evidence. Raw lines remain local review input and are omitted from logs and ordinary events. Provider fields that were never supplied remain unknown; do not invent merchant identity from a payment reference string.

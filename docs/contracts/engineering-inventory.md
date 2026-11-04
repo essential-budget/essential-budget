@@ -1,6 +1,23 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 959 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 963 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Saved import interpretation in 05.5
+
+The [saved import interpretation guard](../plans/migration/evidence/05.5-restore-import-options.md)
+validates explicit versioned CSV/OFX/QFX settings before restore projection and
+native revalidation. Format/source mismatches, ambiguous financial columns,
+unsafe counters and unknown authority fields fail atomically. Empty settings stay
+unspecified, while generic archive capture remains lossless. All 191 affected SQL
+checks and 808 units pass; 137 pure files meet per-file four-metric 100%. Other
+retained JSON and atomic publication remain required; continue website/PWA work.
+
+One pure module defines the versioned retained interpretation and source context
+binding. Private SQL independently validates exact JSON values before projection;
+raw backup capture/framing remains unchanged. The generated hosted catalog adds only
+the private helper; table/column totals stay 98/1,006 and the local catalog stays
+unchanged. All 137 pure files pass individual 100%: 3,114 statements, 2,404 branches,
+694 functions and 2,862 lines. UI remains 0.0.76; licenses remain 1,271.
 
 ## Retained closeout validation in 05.5
 

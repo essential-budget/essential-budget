@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Import interpretation verified; continue retained receipt proposals (2026-11-04)
+
+Closeout validation is committed as `ef30fea`, documentation mirror `da7079d`,
+preserving all 671 original non-document files and staged drafts. Current migration
+0090 validates saved CSV/OFX/QFX interpretation against source kind/format before
+projection and native revalidation. Shared versioned schemas retain explicit
+encoding, columns, date/number conventions and named timezone choices. Empty options
+stay unspecified. No parser, public restore authority or source-row rewriting is
+introduced. Lossless generic capture/framing remains separate and verified.
+
+All 191 SQL cases/thirteen suites pass in 111.53 seconds (111.819-second graph),
+including nine new controls, exact-JSON counter rejection, native trial, staging
+tampering, all relevant projection regressions and existing large/precise snapshot/
+row-framing tests. All 808 units/122 files pass in 9.49 seconds. All 137 pure files
+individually reach 100% statements/branches/functions/lines (3,114/2,404/694/2,862).
+Static checks pass seven tasks/two cached in 10.071 seconds; package/Edge checks ten
+uncached in 7.694; artifact checks five/four cached in 5.287. All eighteen browser
+mutation cases pass in 73.474 seconds. Final source/artifact hygiene passes six
+tasks/four cached in 5.383 seconds. Formatting, diff review, frozen bindings and
+owned-resource absence pass. Finish guarded commit/docs mirror. No new defect; D832
+remains unused. See [import evidence](evidence/05.5-restore-import-options.md).
+
+Ten-file binding: `.local/restore-import-options-tested-implementation.json`; all
+137 covered source digests/metrics: `.local/restore-import-options-coverage-binding.json`.
+Hosted catalog remains 98 tables/1,006 columns; inventory is 963, UI 0.0.76 and
+licenses 1,271. Existing unrelated defects retain their tracked status.
+
+Continue receipt proposal semantics. Saved proposals may reference removed categories,
+flows or schedules; preserve those as inert historical identities, not missing live
+authority. Existing actor projection already converts proposal authors into inert
+attribution, so restored cache entries must not become fresh actionable requests.
+Inspect the approved reference types read-only through the existing ignored inventory
+locator; preserve supported cadence, deterministic amounts, review references and
+update suggestions while excluding removed commercial state. Extend the shared
+feature contract and exact SQL validation/remapping, with native revalidation and
+late authority checks. Then finish personal JSON semantics, atomic publication,
+personal export, session-bound public restore/jobs and localized UI. Continue through
+checkpoints and compaction; website/PWA first, no GCP dependency.
+
 ## Closeout facts verified; continue saved import interpretation (2026-11-04)
 
 Scheduled maintenance is committed as `175f929`, documentation mirror `8bcf8db`,
