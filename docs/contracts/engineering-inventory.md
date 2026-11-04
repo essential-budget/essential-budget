@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1017 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1022 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Authenticated staging API in 05.5
+
+The [authenticated staging API](../plans/migration/evidence/05.5-restore-staging-api.md) exposes bounded
+row upload, immutable selection, projection, review, progress, renewal and disposal
+through the shared platform adapter. Current membership and stage ownership remain
+mandatory; private image attestation and publication stay closed. Strict portable
+schemas correlate responses and retain exact preference versions. SQL, transport
+and final artifact verification are recorded in the increment evidence. Durable
+commit authorization, image-service composition, personal export and localized UI
+remain required. Continue website/PWA implementation without GCP or desktop gates.
+
+The only added SQL routine is the authenticated definer fn_restore_stage, hardened
+to pg_catalog and composing existing private helpers. The 99-table/1,014-column
+catalog and all 48 portable kinds/144 references remain unchanged. One new pure
+module validates requests/results and bounded progress; the shared data adapter
+owns session cancellation, deadlines, admission and cleanup. All 149 pure files
+reach per-file 100% statements/branches/functions/lines (3,360/2,598/732/3,090).
+Frontend version is 0.0.78; dependencies and 1,271 license entries are unchanged.
 
 ## Atomic private publication in 05.5
 
