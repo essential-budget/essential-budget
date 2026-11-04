@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [historical identity increment](evidence/05.5-portable-restore-history.md)
+keeps stable schedule, account, category and flow identities after original resource
+deletion, including transfer accounts and parent categories in historical snapshots.
+Selected live rows reuse their allocated IDs; missing rows receive scoped inert IDs
+without creating live resources. All 96 SQL checks and package checks pass. Inert
+actor attribution, full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA work without desktop or GCP.
+
 The [destination mapping increment](evidence/05.5-portable-restore-mapping.md)
 allocates replay-stable resource IDs and maps ownership/composite keys through an
 immutable selected-source set. Existing destination collisions and late expiry

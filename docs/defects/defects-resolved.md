@@ -11256,3 +11256,26 @@ graph passes 44 checks across three suites in 22.12 seconds. The final frozen gr
 passes 84 checks across seven suites in 52.88 seconds; fourteen mapping controls
 include actual captured bank/receipt records, exact large integer keys, concurrent
 ID equality, changed-selection refusal and rollback/cleanup boundaries.
+
+## D804 — Multi-source fixture rewrites metadata after encoding its rows
+
+The first historical mapping graph records forty passes and one failure in 20.38
+seconds. A multi-budget fixture replaces a source ID in generated SQL, changing
+the manifest while leaving already-base64-encoded row IDs unchanged. Staging
+correctly rejects the scope mismatch before historical mapping. Make source scope
+an explicit fixture input before row encoding; retain the duplicate-old-ID,
+distinct-source-budget assertion and strict source binding.
+
+## D805 — Historical purge control does not assert its first transaction count
+
+Review finds that the first historical purge result is selected but its output is
+not asserted by the shared last-result helper. Later calls enforce the bound, but
+that does not prove the first removal. Assert exactly 256 removed records, the
+discarding state and 44 remaining identities before draining the rest. Preserve
+the existing total cleanup and per-transaction assertions.
+
+D804 is corrected by explicit source scope before manifest and row encoding.
+D805 now asserts the first transaction's exact count, state and remainder. The
+corrected graph passes 57 checks across four suites in 28.27 seconds; final frozen
+verification passes 96 checks across eight suites in 58.73 seconds, including all
+twelve historical identity controls. Original failed evidence remains preserved.
