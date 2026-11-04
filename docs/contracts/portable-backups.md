@@ -7,10 +7,29 @@ authentication are implemented and locally verified. Private exact row-field/typ
 validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
-implemented. Inert actor attribution, full row projection, financial trigger invariants, image staging, public restore composition, personal-asset export,
+implemented. Inert attribution storage and its exact codec are implemented; actor
+binding, full row projection, financial trigger invariants, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+
+## Inert historical actors
+
+Budget attribution records preserve a source-budget namespace and source-actor ID.
+They have no authentication/user link and grant no access. All sixteen retained
+actor fields have an explicit alternative protected by a same-budget foreign key.
+The two required actor fields continue to require exactly one live or inert actor;
+requester uniqueness covers both alternatives. Attribution identities cannot change.
+
+Normal authenticated writes replace a superseded historical last modifier with the
+actual current actor. Unchecking an item clears only its historical checker while
+preserving creator/assignment attribution; explicit conflicting alternatives fail.
+Historical identity remains independent of users and membership deletion. Complete
+budget deletion cascades safely, while isolated attribution deletion cannot orphan
+retained history. Export uses fixed explicit fields and schema/reference profiles.
+The prerelease content profile advances with this schema; compatibility with older
+unreleased profiles is not claimed. Source actor binding and atomic publication
+remain required. See [evidence](../plans/migration/evidence/05.5-portable-attribution.md).
 
 ## Authenticated browser recovery
 

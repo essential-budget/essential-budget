@@ -1,6 +1,23 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 907 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 910 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Inert historical attribution in 05.5
+
+The [inert attribution increment](../plans/migration/evidence/05.5-portable-attribution.md)
+preserves original actors in budget-scoped historical records without creating users
+or access grants. Sixteen live/inert alternatives retain required attribution and
+scope constraints. The full local database graph passes 1,396 checks; subsequent
+scope-test and shopping-transition corrections pass all 119 affected checks.
+Actor binding, full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA implementation without GCP.
+
+The shared schema adds one inert budget table and sixteen alternative actor fields;
+two formerly required live actor columns now require exactly one live/inert actor.
+Two private trigger routines preserve immutable source identities and safe later
+edits. Both raw catalogs reproduce; hosted tables/columns are 95/981. Fixed wire,
+snapshot and reference profiles cover 48 entities and 144 foreign keys. UI remains
+0.0.76, licenses 1,271, and all 128 pure files retain unchanged prior coverage proof.
 
 ## Historical restore identities in 05.5
 

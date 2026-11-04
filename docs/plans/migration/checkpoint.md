@@ -1,5 +1,32 @@
 # Migration session checkpoint
 
+## Inert attribution verified; continue actor bindings (2026-11-04)
+
+Historical mapping is committed as `e12176a`, with docs mirror `8c3883c` preserving
+all 671 original non-document files and staged drafts. Current inert actor storage
+adds sixteen scoped alternatives and exact portable codecs without creating users
+or grants. The full database graph passes 1,396 checks across 72 suites; final
+scope-test and shopping-transition corrections pass 119 checks across nine suites.
+The earlier full run's binding is preserved separately and is not represented as
+rerun on final bytes. Package checks pass ten uncached tasks; final static/artifact
+checks pass nine uncached tasks. All eighteen mutation smoke cases pass in
+72.107 seconds. Final formatting, privacy/links and owned-resource absence pass.
+
+Hosted tables/columns are 95/981, inventory 910, UI 0.0.76 and licenses 1,271. All
+128 pure sources retain unchanged prior per-file four-metric 100% proof; prior unit,
+integration and component counts are not rerun counts. D806–D808 are resolved with
+original findings preserved; D772/D795/D796 remain open. Next unused defect: D809.
+See [attribution evidence](evidence/05.5-portable-attribution.md).
+
+Final fifteen-file binding: `.local/portable-attribution-tested-implementation.json`.
+Finish guarded commit/docs mirror and continue immediately with scoped raw actor
+bindings. Inert actor records never grant authority, including when the original ID
+matches the current login. Preserve exact origin namespaces across repeated restores,
+selected attribution reuse, concurrent replay and the total bounded cleanup limit.
+Then complete row/snapshot projection, financial invariants, images and atomic
+publication, public transport, cleanup, personal export and localized UI. Keep
+implementing through checkpoints and compaction; website/PWA first, no GCP dependency.
+
 ## Historical identities verified; continue inert attribution (2026-11-04)
 
 Stable destination keys are committed as `8ba3898`, documentation mirror `1539784`,

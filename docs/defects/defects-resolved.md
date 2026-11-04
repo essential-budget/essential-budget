@@ -11279,3 +11279,55 @@ D805 now asserts the first transaction's exact count, state and remainder. The
 corrected graph passes 57 checks across four suites in 28.27 seconds; final frozen
 verification passes 96 checks across eight suites in 58.73 seconds, including all
 twelve historical identity controls. Original failed evidence remains preserved.
+
+## D806 — A normal edit must replace an inert last-modifier attribution
+
+Review of the new inert actor alternatives finds that existing account commands
+set the current authenticated last modifier. If an imported inert last modifier
+remains alongside it, the new mutually exclusive actor constraint rejects that
+legitimate edit. Add an actual authenticated account-command regression and clear
+only the superseded inert alternative when its live actor changes. Keep insert
+ambiguity, explicit conflicting alternatives and all permission checks rejected.
+
+The first attribution graph records 39 passes and one failure in 19.97 seconds
+(20.367-second graph). The real authenticated account edit fails the new actor
+exclusivity CHECK, confirming the transition gap. The correction must preserve
+the current actor supplied by the command and remove only its superseded inert
+alternative; inserts with both alternatives must remain invalid.
+
+## D807 — Missing-budget attribution test uses an independently invalid audit action
+
+Review during the full database run finds that the new missing-budget rejection
+fixture uses `member-joined`, which is not a valid access-audit action. Its expected
+CHECK failure could therefore come from the action constraint instead of the
+intended attribution scope check. Use a valid `grant` action and rerun the focused
+control after the frozen full graph completes. Keep the production constraint
+and the full run intact; no passing scope claim depends on this ambiguous case.
+
+## D808 — Unchecked shopping items permit an inert historical checker
+
+Review of inert actor alternatives finds that the original shopping checked-state
+constraint only checks the live checker. An unchecked row can retain a historical
+checker, and unchecking a restored item does not clear that superseded attribution.
+Extend the invariant to both alternatives and clear only an unchanged historical
+checker on an actual checked-to-unchecked transition. Preserve unrelated historical
+creator and assignment fields and reject ambiguous explicit alternatives.
+
+D806 resolution: native field reads and a private transition trigger clear only an
+unchanged inert alternative when an authenticated command supplies a new live actor.
+The corrected graph passes all 44 attribution/account checks in 57.18 seconds
+(57.454-second graph), followed by the complete 1,396-check database run. Explicit
+conflicting alternatives remain rejected.
+
+D807 resolution: the fixture now uses valid action `grant` and requires the exact
+`ck_access_audit_actor_id_attribution` diagnostic. Its focused corrected run passes;
+the earlier ambiguous fixture is not used as missing-budget proof.
+
+D808 reproduction records ten passes and one failure in 4.09 seconds (4.423-second
+graph): unchecked inert checker insertion unexpectedly succeeds. The corrected
+CHECK covers inert checkers and the transition trigger clears only a superseded
+unchanged checker on unchecking. An unrelated update retains microsecond timestamp
+precision; creator and assignment remain intact; conflicting explicit new checker
+is rejected. All 119 affected checks across nine suites pass in 84.87 seconds
+(85.122-second graph). The earlier full graph preceded these final narrow changes;
+its frozen file binding is retained separately. No failure or deadline was hidden.
