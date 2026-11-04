@@ -8,7 +8,7 @@ validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
 implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings and provisional budget row projection.
-Bounded durable budget projection and native projected-row validation are implemented. Remaining JSON semantics, financial trigger invariants, image staging, public restore composition, personal-asset export,
+Bounded durable budget/personal projection and complete selected native validation are implemented. Remaining JSON semantics, financial trigger invariants, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -62,8 +62,8 @@ disabled connections stay disabled and excluded credentials never reappear.
 
 Original rows are untouched and projection remains provisional. Other retained JSON
 is preserved at this layer; proposal, closeout and import semantics still require
-review before publication. Personal projection, durable staging, financial triggers,
-image verification, regenerated derived search fields and atomic publication remain
+review before publication. Financial triggers, image verification, regenerated
+derived search fields and atomic publication remain
 required. Projection alone does not grant visibility or establish complete recovery.
 See [evidence](../plans/migration/evidence/05.5-portable-budget-projection.md).
 
@@ -80,7 +80,7 @@ The helper authorizes every selected stage before work and after writes or repla
 A failure in a later row or late lease expiry rolls back the entire current batch;
 previous committed batches remain provisional. Independent sessions resume from
 committed progress, and concurrent retries serialize to one receipt. Only the
-requested budget changes. Existing bounded purge removes projected output with
+requested stage changes. Existing bounded purge removes projected output with
 its original rows. `projected` means this private stage is complete, not that data
 has passed financial/image validation or has been published. See
 [evidence](../plans/migration/evidence/05.5-durable-budget-projection.md).
@@ -98,10 +98,36 @@ checks as primary keys; unrelated live rows cannot satisfy missing dependencies.
 Occupied destination IDs, altered output, incomplete counts and unknown schema
 changes fail before publication. Every selected lease is checked before and after
 validation; failure removes owned temporary work without disturbing unrelated
-temporary objects. No live data or access grants are written. Personal dependency
-projection, live financial triggers and retained opaque JSON semantics remain
+temporary objects. No live data or access grants are written. Live financial
+triggers and retained opaque JSON semantics remain
 required, as do verified images and atomic publication. See
 [evidence](../plans/migration/evidence/05.5-projected-budget-validation.md).
+
+## Personal projection and notification history
+
+All thirteen personal kinds use allocated IDs and restoring-user ownership. Exact
+scalars, JSON text and source rows remain intact. Settings, icons, overrides, photos
+and product evidence resolve through explicitly selected sources, with complete
+composite ownership checks. Last-selected budgets and budget ordering still require
+selected budget recovery sets; unavailable required dependencies fail visibly.
+
+Notification budget references map to a selected restored budget when available.
+Otherwise the original UUID moves to a separate inert historical field, leaving the
+live link empty even if the same UUID exists at the destination. Invitation IDs
+always move to a separate inert field; no invitation, secret, grant, user or push
+endpoint is restored. Earlier historical alternatives remain unchanged. Native
+CHECKs forbid simultaneous live/historical links. Retained kind-specific notification
+parameters still require semantic review before publication.
+
+Both source scopes share one bounded projection cursor and exact retry protocol.
+Native validation includes every selected stage, synthesized inert actors and the
+personal dependencies referenced by budgets. Missing/partial output and duplicate
+projected keys across personal origins fail rather than implicitly merging settings.
+All wrappers authorize the group and lock it in stable order. Native CHECKs, exact
+values, composite/alternate keys and selected-budget ownership are checked together.
+Existing personal settings and live assets remain untouched. Financial triggers,
+remaining JSON semantics, image bytes and atomic publication are separate gates.
+See [evidence](../plans/migration/evidence/05.5-portable-personal-projection.md).
 
 ## Authenticated browser recovery
 
@@ -678,8 +704,7 @@ evidence, notification preferences/kind preferences/content and immutable files.
 Exactly one settings record is required. A budget export does not imply that it
 protects the owner's complete personal settings or assets. Referenced appearance
 assets require an authorized dependency export and remapping; an unavailable
-required dependency must fail visibly, never be silently discarded. The exact
-row codecs and dependency export are still implementation obligations.
+required dependency must fail visibly, never be silently discarded. The dependency export remains an implementation obligation.
 
 Only confirmed image objects enter this first content contract; each has one
 metadata row and one encrypted image part. Unsupported referenced object kinds

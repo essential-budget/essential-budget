@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [personal projection increment](evidence/05.5-portable-personal-projection.md)
+projects all thirteen personal kinds through the shared durable receipt protocol.
+Selected budgets and personal dependencies validate as one native graph. Unavailable
+notification budget links and all original invitations survive as inert history,
+without recreating users, invitations or access. Financial trigger validation,
+remaining JSON semantics, verified images and atomic publication remain required.
+Continue website/PWA implementation without GCP; no complete recovery row advances.
+
 The [projected native-validation increment](evidence/05.5-projected-budget-validation.md)
 checks durable output against actual native constraints, exact values and selected
 references, including synthesized inert actors. All 168 SQL checks pass. Source

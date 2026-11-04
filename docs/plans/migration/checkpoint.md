@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Personal projection verified; continue actual financial trial (2026-11-04)
+
+Projected native validation is committed as `c0338ca`, docs mirror `5a92f41`, preserving
+all 671 original non-document files/staged drafts. Current personal projection covers
+all thirteen content kinds and complete selected dependencies, with inert unavailable
+budget/invitation history. One durable protocol serves both scopes. Native checks
+reject partial, altered or duplicate projected graphs without publishing live data.
+
+The initial full graph passes 1,474 cases/77 suites in 1,114.47 seconds. D822 found
+while preparing the next trial corrects schedule-position key reference selection;
+all 185 final affected checks/14 suites pass in 101.20 seconds (101.527-second graph).
+Final personal-test formatting is followed by sixteen passing controls in 7.91 seconds.
+The full initial graph is not claimed as a rerun on corrected bytes. Corrected package
+checks pass ten uncached tasks in 8.430 seconds; corrected static checks pass nine
+with three cached in 6.364 seconds. All eighteen corrected mutation smoke cases pass
+in 73.997 seconds. Final formatting, privacy/links, frozen bindings and owned-resource
+absence pass. Hosted tables/columns are 96/991, inventory 922, UI 0.0.76, licenses
+1,271. All 128 pure files retain byte-identical prior per-file four-metric 100% proof.
+D819–D822 are resolved with original findings preserved; D772/D795/D796 remain open.
+Next unused defect: D823. See [personal projection evidence](evidence/05.5-portable-personal-projection.md).
+
+Final thirteen-file binding: `.local/personal-projection-tested-implementation.json`.
+Finish guarded commit/docs mirror and continue actual native financial trial. Ignored
+SQL/test drafts already exercise rollback-only native writes, complete constraints,
+receipt/import cycles, aggregate bounds, permanent currency decisions, exact values
+and selected appearance dependencies; the corrected 21-case draft passes. A further
+sentinel failure control is prepared but not yet verified. Integrate the final draft
+through normal inventories, catalog generation, review and required checks before
+claiming its implementation. Remaining JSON semantics, verified images, atomic
+publication, personal export, public transport, scheduled cleanup and localized UI
+remain required. Keep implementing through checkpoints/compaction; website/PWA first,
+no GCP. The active ignored continuation note records exact draft paths and commands.
+
 ## Projected native validation verified; continue personal dependencies (2026-11-04)
 
 Durable projection is committed as `df35c81`, docs mirror `8f05e59`, preserving all

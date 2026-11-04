@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 918 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 922 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Personal projection and selected graph validation in 05.5
+
+The [personal projection increment](../plans/migration/evidence/05.5-portable-personal-projection.md)
+projects all thirteen personal kinds through the shared durable receipt protocol.
+Selected budgets and personal dependencies validate as one native graph. Unavailable
+notification budget links and all original invitations survive as inert history,
+without recreating users, invitations or access. Financial trigger validation,
+remaining JSON semantics, verified images and atomic publication remain required.
+Continue website/PWA implementation without GCP; no complete recovery row advances.
+
+Two nullable inert notification fields extend the shared catalog with exclusive
+live/historical alternatives. Five private hosted routines share projection and
+validate complete selected graphs; existing budget entry points retain scope guards.
+Both raw catalogs regenerate. Hosted tables/columns are 96/991. UI stays 0.0.76,
+licenses 1,271 and all 128 pure files retain unchanged prior four-metric 100% proof.
 
 ## Native validation of projected budgets in 05.5
 
