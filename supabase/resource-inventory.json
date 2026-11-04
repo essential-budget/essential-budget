@@ -1601,6 +1601,11 @@
       "name": "eb_private.fn_portable_restore_publish",
       "test": "scripts/tests/restore-publication.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_restore_stage",
+      "test": "scripts/tests/restore-staging-api.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

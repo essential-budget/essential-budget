@@ -1,5 +1,30 @@
 # Resolved defects
 
+## D851: the staging transport fixture omits its explicit cache type
+
+The first package graph completes nine tasks and fails platform test type checking
+in 7.718 seconds. The synthetic fetch callback reads cache from the runtime's
+RequestInit type, which does not include that field. Match the existing transport
+contract's explicit no-store intersection; retain the assertion and runtime policy.
+
+Resolution: the fixture matches the production contract without relaxing types or
+assertions. Corrected static/package checks and all 61 relevant platform integration
+cases pass. The 242-case database graph also passes, including the actual committed
+adapter journey through all nine restore preparation operations.
+
+## D850: the database adapter fixture lacks the restore staging operation
+
+The first staging API static graph fails root type checking after five of seven
+tasks complete in 10.94 seconds. The public operation union now includes
+restore.stage.mutate, but the disposable database adapter fixture's exhaustive
+RPC map omits it. Add the actual public RPC mapping and retain the strict union;
+rerun the checks. Coverage was interrupted and is not passing evidence.
+
+Resolution: the fixture matches the production contract without relaxing types or
+assertions. Corrected static/package checks and all 61 relevant platform integration
+cases pass. The 242-case database graph also passes, including the actual committed
+adapter journey through all nine restore preparation operations.
+
 ## D849: the publication receipt is missing from the portable table inventory
 
 Found 2026-11-04 in the same publication regression graph: the retained-reference

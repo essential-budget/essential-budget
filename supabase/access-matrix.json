@@ -2290,6 +2290,18 @@
       "name": "eb_private.fn_portable_restore_publish",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_restore_stage",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

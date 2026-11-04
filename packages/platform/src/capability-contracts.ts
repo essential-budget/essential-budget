@@ -1,4 +1,8 @@
 import type {
+  RestoreStageRequest,
+  RestoreStageResult,
+} from "@essential-budget/core/restore-staging";
+import type {
   BackupExportRequest,
   BackupExportResult,
 } from "@essential-budget/core/backup-export-metadata";
@@ -282,4 +286,13 @@ export interface BackupExportMetadataCapability {
     request: BackupExportRequest,
     options?: CapabilityOptions,
   ): Promise<BackupExportResult>;
+}
+
+/** Isolated restore preparation; publication is a separate durable operation. */
+export interface RestoreStagingCapability {
+  stage(
+    context: SessionContext,
+    request: RestoreStageRequest,
+    options?: CapabilityOptions,
+  ): Promise<RestoreStageResult>;
 }

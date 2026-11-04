@@ -47,6 +47,7 @@ const rpcNames = {
   "backup.jobs": "fn_backup_jobs",
   "backup.download.mutate": "fn_backup_download",
   "backup.export.read": "fn_backup_download_metadata",
+  "restore.stage.mutate": "fn_restore_stage",
   "recovery-key.read": "fn_recovery_key_read",
   "recovery-key.mutate": "fn_recovery_key_enroll",
 } satisfies Record<DataOperation, string>;

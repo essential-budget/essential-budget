@@ -2,6 +2,12 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { z } from "zod";
 import { isDataMutation } from "../../packages/core/src/data-operations.js";
+import { restoreStageRequestSchema } from "../../packages/core/src/restore-staging.js";
+import {
+  manifest as restoreManifest,
+  budgetRow,
+  encodedRow,
+} from "./portable-restore-fixture.js";
 import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
 import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
 import { databaseFailure } from "../../packages/platform/src/database-errors.js";
@@ -56,6 +62,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "backup.jobs": "fn_backup_jobs",
           "backup.download.mutate": "fn_backup_download",
           "backup.export.read": "fn_backup_download_metadata",
+          "restore.stage.mutate": "fn_restore_stage",
           "recovery-key.read": "fn_recovery_key_read",
           "recovery-key.mutate": "fn_recovery_key_enroll",
         };
@@ -148,5 +155,76 @@ it("runs every shared data method against actual committed SQL and independent f
     history: 0,
     transactions: 0,
   });
+  const restore = restoreStageRequestSchema.parse({
+    operation: "begin",
+    requestId: id(9903),
+    manifest: restoreManifest(),
+  });
+  const opened = await adapter.restoreStaging.stage(session, restore);
+  expect(opened.operation).toBe("begin");
+  expect(await adapter.restoreStaging.stage(session, restore)).toEqual(opened);
+  const stageId = opened.stageId;
+  for (const [entity, row] of [
+    ["budget", budgetRow],
+    ["budget-guard", { budget_id: budgetRow.id, currency_locked: false }],
+  ] as const) {
+    const chunk = restoreStageRequestSchema.parse({
+      operation: "append",
+      stageId,
+      entity,
+      offset: 0,
+      payload: encodedRow(row).toString("base64"),
+    });
+    const accepted = await adapter.restoreStaging.stage(session, chunk);
+    expect(await adapter.restoreStaging.stage(session, chunk)).toEqual(
+      accepted,
+    );
+  }
+  await adapter.restoreStaging.stage(session, { operation: "finish", stageId });
+  await adapter.restoreStaging.stage(session, {
+    operation: "select",
+    stageId,
+    selectedStageIds: [stageId],
+  });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "project",
+      stageId,
+      offset: 0,
+    }),
+  ).toMatchObject({ state: "projected", rows: 2 });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "review",
+      stageId,
+    }),
+  ).toMatchObject({
+    state: "reviewed",
+    validation: { budgets: 1 },
+    images: { images: 0 },
+  });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "renew",
+      stageId,
+    }),
+  ).toMatchObject({ state: "rows-ready", projectionOffset: 2 });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "status",
+      stageId,
+    }),
+  ).toMatchObject({ selectedStageIds: [stageId] });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "discard",
+      stageId,
+    }),
+  ).toMatchObject({ state: "absent" });
+  expect(
+    await database.sql(
+      "SELECT count(*) FROM eb_private.portable_restore_publications;",
+    ),
+  ).toBe("0");
   scope.clear();
 });

@@ -1,4 +1,9 @@
 import {
+  restoreStageRequestSchema,
+  restoreStageResultSchema,
+  requireRestoreStageResult,
+} from "@essential-budget/core/restore-staging";
+import {
   backupExportRequestSchema,
   backupExportResultSchema,
   requireBackupExportResult,
@@ -80,6 +85,7 @@ import type { AdapterScope } from "./adapter-scope.js";
 import type {
   CapabilityOptions as OperationOptions,
   BackupManagementCapability,
+  RestoreStagingCapability,
   BackupDownloadLeaseCapability,
   BackupExportMetadataCapability,
   JobCapability,
@@ -148,6 +154,7 @@ export function createDataAdapter(input: {
       if (
         bound.mode !== "hosted" &&
         (operation.startsWith("backup.") ||
+          operation === "restore.stage.mutate" ||
           operation === "recovery-key.read" ||
           operation === "recovery-key.mutate")
       )
@@ -238,7 +245,13 @@ export function createDataAdapter(input: {
           throw platformError("retry_later");
         }
       }
-      if (operation === "backup.download.mutate") {
+      if (operation === "restore.stage.mutate") {
+        try {
+          requireRestoreStageResult(request, result.data);
+        } catch {
+          throw platformError("transport_outcome_unknown");
+        }
+      } else if (operation === "backup.download.mutate") {
         try {
           requireBackupDownloadLease(request, result.data);
         } catch {
@@ -314,6 +327,21 @@ export function createDataAdapter(input: {
       jobCancelRequestSchema,
       jobCancellationResultSchema,
     ),
+  };
+  const restoreStaging: RestoreStagingCapability = {
+    stage(context, request, options = {}) {
+      const parsed = restoreStageRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "restore.stage.mutate",
+        parsed.data,
+        restoreStageResultSchema,
+        options,
+        parsed.data.operation === "begin" ? parsed.data.requestId : undefined,
+      );
+    },
   };
   const backupExports: BackupExportMetadataCapability = {
     read(context, request, options = {}) {
@@ -409,6 +437,7 @@ export function createDataAdapter(input: {
   return {
     backupDownloads,
     backupExports,
+    restoreStaging,
     backups,
     recoveryKeys,
     jobs,

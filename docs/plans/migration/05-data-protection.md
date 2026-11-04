@@ -1,5 +1,14 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [authenticated staging API](evidence/05.5-restore-staging-api.md) exposes bounded
+row upload, immutable selection, projection, review, progress, renewal and disposal
+through the shared platform adapter. Current membership and stage ownership remain
+mandatory; private image attestation and publication stay closed. Strict portable
+schemas correlate responses and retain exact preference versions. SQL, transport
+and final artifact verification are recorded in the increment evidence. Durable
+commit authorization, image-service composition, personal export and localized UI
+remain required. Continue website/PWA implementation without GCP or desktop gates.
+
 The [atomic publication increment](evidence/05.5-restore-publication.md) commits
 restored native rows, fresh owner access, explicit personal choices, revisions,
 durable replay receipts and staging disposal together. Receipts survive cleanup

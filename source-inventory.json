@@ -4066,5 +4066,25 @@
   "scripts/tests/restore-publication-fixture.ts": {
     "kind": "test",
     "reason": "Shared synthetic selected recovery graph and private publication request for real SQL and browser convergence proofs"
+  },
+  "supabase/migrations/0104_restore_staging_api.sql": {
+    "kind": "effect",
+    "reason": "Authenticated restore staging RPC composes private authorization, bounded progress and native validation without publishing live data"
+  },
+  "scripts/tests/restore-staging-api.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable PostgreSQL public restore staging, authorization, replay and cleanup contracts"
+  },
+  "packages/core/src/restore-staging.ts": {
+    "kind": "pure",
+    "reason": "Strict portable restore staging requests, progress receipts and request/result correlation"
+  },
+  "packages/core/tests/restore-staging.unit.test.ts": {
+    "kind": "test",
+    "reason": "Restore staging boundary validation, session lifetime, exact retries and transport contracts"
+  },
+  "packages/platform/tests/restore-staging.integration.test.ts": {
+    "kind": "test",
+    "reason": "Restore staging boundary validation, session lifetime, exact retries and transport contracts"
   }
 }

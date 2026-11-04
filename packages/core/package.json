@@ -255,6 +255,10 @@
     "./theme-data": {
       "types": "./dist/theme-data.d.ts",
       "default": "./dist/theme-data.js"
+    },
+    "./restore-staging": {
+      "types": "./dist/restore-staging.d.ts",
+      "default": "./dist/restore-staging.js"
     }
   },
   "scripts": {

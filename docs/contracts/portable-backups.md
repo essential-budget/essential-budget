@@ -13,6 +13,36 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Authenticated staging preparation
+
+A current hosted instance member prepares restores through fn_restore_stage and
+the platform RestoreStagingCapability. The strict operation set is begin, append,
+finish, select, project, review, status, renew and discard. No request accepts a
+caller identity, plaintext passphrase, image-verification claim or publication
+operation. Source-budget permissions are not imported or required: valid imported
+budgets receive new identities and later explicit restoring-owner access.
+
+Append accepts at most 65,536 decoded bytes with canonical base64 and exact offsets.
+Exact retries return original progress. Finishing requires all declared rows;
+selection composes source validation, immutable destination mapping, historical IDs
+and inactive actor attribution. Projection processes at most 64 rows per request.
+Review performs the existing rolled-back native trial, requires verified images,
+and reports the current preference fingerprint. It never claims publication.
+
+Status exposes per-kind byte/row progress, source/generation IDs, selected stage
+IDs, projection offset and lease expiry, without row payloads or credentials.
+Renewal checks every selected archive before extending any lease and cannot revive
+expired work. Disposal uses existing bounded 256-record cleanup and preserves
+published-image protections. Private maintenance-only controls remain unavailable.
+
+Every request uses current membership and the existing identity transaction lock.
+Stages are scoped to their actor and current instance. The shared adapter validates
+strict responses and operation/stage/request correlations, aborts stale generations,
+releases admission/timers and preserves uncertain outcomes for exact retries.
+Native execution of this hosted capability remains unavailable. The existing
+service boundary must independently compose image-byte attestation and durable
+publication before browser recovery is complete.
+
 ## Inert historical actors
 
 Budget attribution records preserve a source-budget namespace and source-actor ID.

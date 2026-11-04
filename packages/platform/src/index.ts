@@ -257,6 +257,7 @@ export { platformError } from "@essential-budget/core/errors";
 export { createHostedSubscriptions } from "./hosted-subscriptions.js";
 export { type CollectionConvergence } from "./collection-convergence.js";
 
+export type { RestoreStagingCapability } from "./capability-contracts.js";
 export type { RecoveryKeysCapability } from "./capability-contracts.js";
 
 export {

@@ -1,5 +1,54 @@
 # Migration session checkpoint
 
+## Authenticated staging API; continue durable commit authorization (2026-11-04)
+
+Atomic publication and browser invalidation are committed as `3cf7ad6`, mirror
+`0d34cd1`, preserving all 671 original non-document files and staged drafts.
+Migration 0104 now exposes authenticated begin/append/finish/select/project/review/
+status/renew/discard through the shared platform adapter. Existing private authority,
+validation, mapping, actor/history, trial, image and disposal rules are reused.
+Current members import to new identities without requiring source-budget access.
+Whole-selection renewal cannot revive expired peers. Review never publishes rows.
+Private image attestations and the final publisher remain closed to browser roles.
+
+The strict core contract checks bounded canonical chunks, safe counters, exact int8
+preference versions and operation/stage/request correlations. The shared adapter
+retains session cancellation, timeouts, admission cleanup and uncertain retry behavior.
+All nine operations run through the actual adapter against committed disposable SQL.
+The new browser bundle version is 0.0.78. Personal/device preference composition,
+image-service composition, durable commit authorization and localized UI remain.
+
+Initial public SQL: seventeen cases pass in 5.34 seconds (5.717-second graph).
+Expanded SQL: all 242 cases/fourteen suites pass in 102.67 seconds (102.930-second
+graph), including nineteen public controls. Security: all 46 cases/three suites
+pass in 32.85 seconds (33.102-second graph). Initial static/package fixture type
+failures D850/D851 are preserved and resolved. Corrected static: seven uncached
+tasks in 13.205 seconds, all 1,144 units/133 files in 8.72 seconds, 149 per-file pure
+coverage gates at 100% (statements/branches/functions/lines: 3,360/2,598/732/3,090).
+Corrected package/Edge: ten uncached tasks in 7.757 seconds. Final root lint/types:
+four tasks/one cached in 5.491 seconds. Integrations: 61 cases/four suites in
+1.17 seconds (3.13-second graph). Both catalogs regenerate; local types unchanged.
+Source inventory 1,022; catalog 99 tables/1,014 columns; licenses 1,271.
+
+Nineteen-file binding: `.local/restore-staging-api-tested-implementation.json`;
+149 pure hashes and actual totals: `.local/restore-staging-api-coverage-binding.json`.
+All twenty browser smoke cases pass in a 78.636-second graph (four tasks, three
+cached). Artifact preparation passes five tasks, two cached, in 7.623 seconds,
+inspecting 1,361 source inputs and 35 artifacts. Final hygiene passes six tasks,
+four cached, in 5.531 seconds; all nineteen implementation and 149 pure hashes match,
+with no owned profiles or disposable databases left. Complete formatting,
+privacy, links, hash/resource audit and guarded local commit/documentation mirror;
+continue immediately into durable current-session commit submission.
+
+The next worker must use actual captured session authorization and current lifecycle
+checks without fabricating JWT claims or trusting browser-supplied actor IDs. Reuse
+the existing durable jobs and hosted SQL scheduler. Closing before commit leaves
+live data untouched; closing afterward cannot stop an authorized queued commit.
+Compose image-byte verification with its existing decoder/immutable storage worker;
+finish personal export, device preferences, streamed browser orchestration and
+localized shared UI. Continue across commits and compaction. No GCP or desktop gate.
+D852 is next unused. No whole phase/recovery acceptance row is complete.
+
 ## Atomic publication; continue current-session restore composition (2026-11-04)
 
 Preference decisions are committed as `bd616d6`, mirror `6fc885d`, preserving all
