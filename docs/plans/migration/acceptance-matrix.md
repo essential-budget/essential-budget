@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [destination mapping increment](evidence/05.5-portable-restore-mapping.md)
+allocates replay-stable resource IDs and maps ownership/composite keys through an
+immutable selected-source set. Existing destination collisions and late expiry
+roll back allocation. All 84 SQL checks and package build/lint/type checks pass.
+Captured ready bank connections validate without restoring excluded credentials.
+Historical identities, inert attribution, row projection, financial triggers, images
+and atomic publication remain required; no whole acceptance row advances.
+
 The [native constraint/reference increment](evidence/05.5-portable-restore-constraints.md)
 checks actual native table constraints and all 127 retained foreign keys against
 explicitly selected staged sources. Silent numeric rounding is rejected; JSON null

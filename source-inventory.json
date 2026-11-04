@@ -3610,5 +3610,13 @@
   "scripts/tests/portable-restore-constraints.database.test.ts": {
     "kind": "test",
     "reason": "Actual native row constraints, complete foreign-key classification, selected-source resolution and provisional validation cleanup"
+  },
+  "supabase/migrations/0074_portable_restore_mapping.sql": {
+    "kind": "effect",
+    "reason": "Private transactional destination identity allocation and authorized selected-source key mapping"
+  },
+  "scripts/tests/portable-restore-mapping.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL mapping, replay, selection, authorization and cleanup regression controls"
   }
 }

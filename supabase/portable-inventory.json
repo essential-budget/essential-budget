@@ -1852,7 +1852,8 @@
         "manifest": "jsonb",
         "state": "text",
         "created_at": "timestamptz",
-        "expires_at": "timestamptz"
+        "expires_at": "timestamptz",
+        "mapping_selection": "uuid[]?"
       }
     },
     {
@@ -1890,7 +1891,8 @@
         "entity": "text",
         "ordinal": "int8",
         "source_key": "jsonb",
-        "payload": "jsonb"
+        "payload": "jsonb",
+        "destination_id": "uuid?"
       }
     },
     {

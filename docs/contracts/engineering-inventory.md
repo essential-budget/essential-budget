@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 903 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 905 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Replay-stable destination mapping in 05.5
+
+The [destination mapping increment](../plans/migration/evidence/05.5-portable-restore-mapping.md)
+allocates replay-stable resource IDs and maps ownership/composite keys through an
+immutable selected-source set. Existing destination collisions and late expiry
+roll back allocation. All 84 SQL checks and package build/lint/type checks pass.
+Captured ready bank connections validate without restoring excluded credentials.
+Historical identities, inert attribution, row projection, financial triggers, images
+and atomic publication remain required; no whole acceptance row advances.
+
+Two private routines and two excluded staging columns retain identity allocation
+inside the existing bounded cleanup lifecycle. Hosted catalog: 93 tables and 956
+columns; local catalog unchanged. UI stays 0.0.76, licenses 1,271, and all 128 pure
+files retain their byte-identical preceding four-metric 100% proof.
 
 ## Native restore constraints and selected dependencies in 05.5
 

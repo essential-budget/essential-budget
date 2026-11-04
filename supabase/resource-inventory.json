@@ -1308,6 +1308,16 @@
       "name": "eb_private.fn_portable_restore_validate",
       "test": "scripts/tests/portable-restore-constraints.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_map",
+      "test": "scripts/tests/portable-restore-mapping.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_key",
+      "test": "scripts/tests/portable-restore-mapping.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

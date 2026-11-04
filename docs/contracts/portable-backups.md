@@ -6,8 +6,8 @@ immutable selected-file staging, indexed consume-once extraction and bounded pro
 authentication are implemented and locally verified. Private exact row-field/type
 validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
-references are implemented. Financial trigger invariants,
-identity remapping, image staging, public restore composition, personal-asset export,
+references and stable destination key mapping are implemented. Historical identity
+mapping, inert attribution, full row projection, financial trigger invariants, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -90,6 +90,34 @@ is provisional: native financial triggers, destination ID allocation, inert acto
 storage, image validation and authorized atomic publication remain required. No
 stage-state transition or financial write is introduced. See
 [constraint evidence](../plans/migration/evidence/05.5-portable-restore-constraints.md).
+
+## Stable destination keys
+
+Private mapping validates and locks every selected stage before allocating new
+resource IDs. It stores the canonical selection on each stage and refuses a later
+changed selection. Exact retries, including concurrent retries, retain the actual
+same IDs. Source rows remain unchanged. Allocated IDs cannot duplicate staged IDs,
+reuse their original resource ID or alias an existing destination row. Final
+publication must repeat collision checks; allocation does not reserve live IDs.
+
+Primary keys use a complete catalog-bound classification: new resource IDs,
+authorized destination ownership, selected retained references, selected-budget
+references, or unchanged literal key components. Large integer components retain
+their original wire precision. Reading a mapped key reauthorizes every selected
+stage; cancellation or expiry of any member invalidates the group. Existing bounded
+purge deletes mapping metadata with its owning rows and sessions.
+
+A captured bank connection may retain `ready` while excluding its credential.
+Only the temporary native constraint copy supplies a fixed non-secret sentinel to
+model that original required presence. Source wire fields and live rows remain
+unchanged; native owner/state constraints still apply. The sentinel never becomes
+a staged credential, mapping value, live secret or outbound authorization. Actual
+publication must require fresh bank authorization.
+
+Historical IDs without live source rows, inert actors, complete row projection,
+financial triggers, images and atomic publication remain separate requirements.
+No application execution or live restore write is enabled. See
+[mapping evidence](../plans/migration/evidence/05.5-portable-restore-mapping.md).
 
 ## Bounded stored container primitives
 

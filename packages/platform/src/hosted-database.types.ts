@@ -182,6 +182,7 @@ export type Database = {
         ordinal: string;
         source_key: DatabaseJson;
         payload: DatabaseJson;
+        destination_id: string | null;
       };
       portable_restore_sessions: {
         id: string;
@@ -192,6 +193,7 @@ export type Database = {
         state: string;
         created_at: string;
         expires_at: string;
+        mapping_selection: (string | null)[] | null;
       };
       portable_restore_streams: {
         stage_id: string;
@@ -840,11 +842,26 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_portable_restore_key: {
+        Args: {
+          target: string | null;
+          kind: string | null;
+          original_key: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_manifest_valid: {
         Args: {
           value: DatabaseJson | null;
         };
         Returns: boolean | null;
+      };
+      fn_portable_restore_map: {
+        Args: {
+          target: string | null;
+          selected: (string | null)[] | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_portable_restore_native_rows: {
         Args: {

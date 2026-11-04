@@ -102,3 +102,128 @@ export async function runRestoreControl(
     });
   return output.split("\n").at(-2);
 }
+
+export const budgetRow = {
+  id: budget,
+  name: "Synthetic source",
+  currency: "JPY",
+  receipts_first: false,
+  share_details_visible_to_all: false,
+  is_ai_generated: false,
+  theme_id: null,
+  icon_set_id: null,
+  created_at: account.created_at,
+  updated_at: account.updated_at,
+  version: "1",
+};
+export const settings = {
+  user_id: id(1),
+  interface_language: "en",
+  format_locale: "en-US",
+  timezone: "UTC",
+  appearance: "device",
+  search_language: "english",
+  last_selected_budget_id: null,
+  date_format: "locale",
+  single_tap_edit: false,
+  theme_id: null,
+  icon_set_id: null,
+  planner_preferences: "{}",
+  chart_preferences: "{}",
+  provider_preferences: "{}",
+  planner_header_type: 0,
+  max_events_per_day: null,
+  ai_enabled: false,
+  ai_reasoning_level: "low",
+  welcome_complete: false,
+  updated_at: account.updated_at,
+  version: "1",
+  display_preferences: "{}",
+};
+export const theme = {
+  id: id(3000),
+  owner_user_id: id(1),
+  name: "Synthetic theme",
+  description: null,
+  theme_data: '{"wide":9007199254740993,"exact":0.12345678901234567890}',
+  prompts: "null",
+  style_preset: null,
+  is_ai_generated: false,
+  search_language: "english",
+  search_text: "",
+  created_at: account.created_at,
+  updated_at: account.updated_at,
+  version: "1",
+};
+export const category = {
+  id: id(3001),
+  budget_id: budget,
+  parent_id: null,
+  type: "expense",
+  name: "Synthetic category",
+  description: null,
+  icon_name: null,
+  sort_order: "1",
+  created_at: account.created_at,
+  updated_at: account.updated_at,
+  version: "1",
+};
+export const product = {
+  id: id(3002),
+  owner_user_id: null,
+  budget_id: budget,
+  gtin: "00000000000017",
+  gtin_provenance: "typed",
+  name: null,
+  name_provenance: null,
+  size_quantity: null,
+  size_unit: null,
+  pack_count: null,
+  size_provenance: null,
+  photo_id: null,
+  photo_provenance: null,
+  created_at: account.created_at,
+  updated_at: account.updated_at,
+  version: "1",
+};
+export const pairing = {
+  id: id(3003),
+  owner_user_id: null,
+  budget_id: budget,
+  merchant_key: "synthetic",
+  abbreviation: "item",
+  gtin: product.gtin,
+  provenance: "typed",
+  created_at: account.created_at,
+  updated_at: account.updated_at,
+  version: "1",
+};
+export const stage = (
+  rows: Record<string, unknown[]> = {},
+  personal = false,
+  requestId = id(3100),
+) => {
+  const records: Record<string, unknown[]> = personal
+    ? { "user-settings": [settings], ...rows }
+    : {
+        budget: [budgetRow],
+        "budget-guard": [{ budget_id: budget, currency_locked: false }],
+        ...rows,
+      };
+  const root = manifest(
+    Object.fromEntries(
+      Object.entries(records).map(([kind, values]) => [kind, values.length]),
+    ),
+    personal,
+  );
+  let sql = `SELECT set_config('synthetic.restore',(${begin(root, requestId)}->>'stageId'),true);`;
+  for (const [kind, values] of Object.entries(records)) {
+    let offset = 0;
+    for (const value of values) {
+      const bytes = encodedRow(value);
+      sql += `SELECT ${append(kind, offset, bytes)};`;
+      offset += bytes.length;
+    }
+  }
+  return sql + `SELECT eb_private.fn_portable_restore_rows_finish(${target});`;
+};
