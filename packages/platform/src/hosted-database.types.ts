@@ -2547,6 +2547,12 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_portable_restore_image_cleanup: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_provision_first_owner: {
         Args: {
           target_user_id: string | null;

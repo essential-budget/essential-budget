@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Retired image service verified; continue scheduled restore maintenance (2026-11-04)
+
+Actual image bytes are committed as `c9c3b08`, docs mirror `438213a`, preserving
+all 671 original non-document files/staged drafts. Current service-only cleanup
+composes private fenced claims with exact image deletion, absence readback and
+strict completion. Retired identities survive every observed absence; published
+metadata and active reservations block cleanup. Late uploads, uncertain deletion,
+expired takeover and cancellation are covered without exposing restore authority.
+
+All 84 affected SQL checks/five suites pass in 39.63 seconds (39.907-second graph).
+All 604 platform integrations/60 suites pass in 31.96 seconds. Package checks pass
+ten uncached tasks in 7.981 seconds. Static/coverage passes seven tasks, two cached,
+in 10.022 seconds: 796 units/118 files, all 132 pure TypeScript files individually
+at 100% statements/branches/functions/lines (3,077/2,380/687/2,826). Artifact checks
+pass five tasks, three cached, in 5.383 seconds. All eighteen browser mutation cases
+pass in 72.913 seconds. Bindings, diff review and owned-resource absence pass; finish
+format/privacy/link checks before commit. Hosted catalog stays 98 tables/1,006 columns;
+inventory is 945, UI 0.0.76 and licenses 1,271. No new defect; D772/D795/D796 remain
+open and the next unused ID is D829. See
+[cleanup evidence](evidence/05.5-restored-image-cleanup.md).
+
+Final fifteen-file binding: `.local/restore-image-cleanup-tested-implementation.json`;
+132 covered source hashes/metrics: `.local/restore-image-cleanup-coverage-binding.json`.
+Finish guarded commit/docs mirror and continue scheduled restore maintenance. Add a
+strict service-only bounded selector for expired/discarding stages, invoke existing
+256-record purge without caller-selected identity, and compose one retired image
+cleanup through existing scheduled dispatch. Preserve deadlines, skipped/interrupted
+states, fairness, late-upload records and published-file protection. Then complete
+retained JSON semantics and atomic publication, personal export, session-bound public
+restore/job authority and localized UI. Continue through checkpoints/compaction;
+website/PWA first, no GCP dependency.
+
 ## Actual restored image bytes verified; continue cleanup service (2026-11-04)
 
 Private image staging is committed as `59d02f6`, docs mirror `cffefbc`, preserving

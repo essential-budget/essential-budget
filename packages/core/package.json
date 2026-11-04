@@ -191,6 +191,10 @@
     "./portable-restore-image": {
       "types": "./dist/portable-restore-image.d.ts",
       "default": "./dist/portable-restore-image.js"
+    },
+    "./restore-image-cleanup": {
+      "types": "./dist/restore-image-cleanup.d.ts",
+      "default": "./dist/restore-image-cleanup.js"
     }
   },
   "scripts": {

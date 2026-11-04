@@ -3742,5 +3742,41 @@
   "packages/platform/tests/image-validator-fixture.ts": {
     "kind": "test",
     "reason": "Shared decoder test initialization using the platform-owned WASM dependency"
+  },
+  "packages/core/src/restore-image-cleanup.ts": {
+    "kind": "pure",
+    "reason": "Strict retired image cleanup claims, current leases and exact fenced receipts"
+  },
+  "packages/platform/src/server/restore-image-cleanup-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed service cleanup RPC and image deletion/absence request policies"
+  },
+  "packages/platform/src/server/restore-image-cleanup-step.ts": {
+    "kind": "effect",
+    "reason": "One bounded fenced retired image cleanup with interruption and exact finish checks"
+  },
+  "packages/platform/src/server/hosted-restore-image-cleanup.ts": {
+    "kind": "effect",
+    "reason": "Trusted image deletion and object-specific absence readback under a current cleanup claim"
+  },
+  "supabase/migrations/0087_restore_image_cleanup.sql": {
+    "kind": "effect",
+    "reason": "Narrow service-only retired image maintenance with strict inputs and late claim rollback"
+  },
+  "packages/core/tests/restore-image-cleanup.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict cleanup claim, lease, request and committed receipt controls"
+  },
+  "packages/platform/tests/restore-image-cleanup-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Fixed image maintenance RPC, deletion and absence destination controls"
+  },
+  "scripts/tests/restore-image-cleanup.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual service-only image cleanup privileges, strict inputs, fencing, handoff rollback and concurrency"
+  },
+  "packages/platform/tests/restore-image-cleanup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Trusted image maintenance transport, exact deletion, absence evidence, leases and interruption controls"
   }
 }

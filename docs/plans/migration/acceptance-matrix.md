@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [retired-image cleanup service](evidence/05.5-restored-image-cleanup.md)
+composes fenced SQL claims with exact Storage deletion and object-specific absence
+readback. Late uploads remain eligible for another sweep; live published metadata
+and active reservations remain protected. All 796 units, 604 platform integrations
+and 84 affected SQL checks pass, with all 132 pure files individually at four-metric
+100%. Scheduled invocation, retained JSON semantics and atomic restore publication
+remain required. Continue website/PWA implementation without GCP.
+
 The [restored-image byte pipeline](evidence/05.5-restored-image-bytes.md) composes
 private reservations, immutable uploads, actual stored-byte decoding and exact SQL
 verification receipts. Lost replies, cancellation and revocation preserve recoverable

@@ -2153,6 +2153,11 @@
       "name": "eb_private.fn_portable_restore_image_cleanup_finish",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_portable_restore_image_cleanup",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
     }
   ]
 }

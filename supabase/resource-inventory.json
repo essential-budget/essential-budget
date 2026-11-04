@@ -1464,6 +1464,11 @@
       "name": "eb_private.fn_portable_restore_image_cleanup_finish",
       "test": "scripts/tests/portable-restore-images.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_portable_restore_image_cleanup",
+      "test": "scripts/tests/restore-image-cleanup.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

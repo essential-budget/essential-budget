@@ -8,7 +8,7 @@ validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
 implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings and provisional budget row projection.
-Bounded durable budget/personal projection and complete selected native validation are implemented. Actual native financial trials are implemented. Remaining JSON semantics, cleanup service composition, public restore composition, personal-asset export,
+Bounded durable budget/personal projection and complete selected native validation are implemented. Actual native financial trials are implemented. Remaining JSON semantics, scheduled cleanup invocation, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -214,9 +214,34 @@ only allocated UUIDs in the image bucket. Uploads disable upsert, bind count/con
 digest and accept only an exact returned key. Readback enforces MIME and byte bounds.
 Redirects, missing buckets and generic failures never become success or false absence.
 Runtime composition uses explicit authority ports; no public caller can choose an
-actor, bucket or path. Public restore/job authorization and cleanup service composition
-remain required before user-facing recovery can publish a complete graph. See
+actor, bucket or path. Public restore/job authorization and scheduled cleanup invocation remain required
+before user-facing recovery can publish a complete graph. See
 [byte-processing evidence](../plans/migration/evidence/05.5-restored-image-bytes.md).
+
+## Fenced retired image maintenance service
+
+A narrow service-only RPC accepts exact claim or finish requests. It accepts no
+actor, stage, bucket or arbitrary path. Anonymous/authenticated roles cannot execute
+it, and the service role still cannot read or mutate private cleanup tables or call
+private helpers directly. A claim that expires before service handoff rolls back;
+unrelated internal failures remain errors. Existing private fencing, permanent
+retired identities and published/reserved-file exclusions remain authoritative.
+
+One platform invocation obtains one claim, checks its current lease and deletes only
+that image UUID in the fixed image bucket. The existing trusted service exchange
+handles credentials, HTTPS origin, redirects, deadlines and bounded bodies. Existing
+image deletion validation checks the returned identity. Empty deletion results still
+require object-specific absence readback. A present image, missing bucket, generic
+404 or failed request never proves absence and schedules a bounded retry instead.
+
+Only exact absence permits a successful fenced completion. Cancelled or uncertain
+deletions are not acknowledged; their SQL lease can expire and be reclaimed. A lost
+completion reply remains uncertain and is reconciled by SQL state. The permanent
+cleanup identity survives every observed absence and supports later uploads. Actual
+SQL/transport controls verify late-arrival resweeps, stale claims, cancellation,
+remaining bytes after a successful deletion reply and published-file protection.
+Scheduled invocation remains a separate required integration. See
+[cleanup service evidence](../plans/migration/evidence/05.5-restored-image-cleanup.md).
 
 ## Authenticated browser recovery
 
