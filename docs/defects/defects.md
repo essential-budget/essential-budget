@@ -1,16 +1,5 @@
 # Open defects
 
-## D854: lease extension may outlive its previously checked deadline
-
-Review of current staging renewal finds that all old leases are checked before
-an UPDATE extends them, but only the new leases are checked afterward. A deadline
-could pass while that UPDATE or an intervening trigger runs; the operation would
-then revive previously expired work. Append uses a similar extension sequence.
-This is a defect candidate, not yet a reproduced failure. Add deterministic
-mid-extension expiry controls and preserve the prior deadline through the final
-check before relying on extension for durable job admission. Existing before-call
-expiry tests alone do not establish this boundary.
-
 ## D687: retirement SQL validation encounters long timeouts and leaves a disposable container
 
 Found 2026-11-01 in the first retirement SQL run: nine cases fail, 42 pass and
