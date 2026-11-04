@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 910 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 912 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Scoped restore actor bindings in 05.5
+
+The [actor binding increment](../plans/migration/evidence/05.5-portable-restore-actors.md)
+assigns replay-stable inert identities to selected original actors, including IDs
+matching the current login. Exact origin namespaces may reuse selected historical
+records; no users, memberships or live attribution records are created. All 124
+relevant SQL cases have passing evidence across the wider graph and corrected
+staging suite. Full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA implementation without GCP.
+
+One private staging table, two private invoker routines and a partial source-origin
+lookup index are classified. The hosted catalog is 96 tables/985 columns; local
+catalog unchanged. UI remains 0.0.76, licenses 1,271 and all 128 pure files retain
+byte-identical prior four-metric 100% coverage. No complete recovery row advances.
 
 ## Inert historical attribution in 05.5
 

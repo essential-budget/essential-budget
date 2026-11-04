@@ -7,8 +7,7 @@ authentication are implemented and locally verified. Private exact row-field/typ
 validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
-implemented. Inert attribution storage and its exact codec are implemented; actor
-binding, full row projection, financial trigger invariants, image staging, public restore composition, personal-asset export,
+implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings. Full row projection, financial trigger invariants, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -30,6 +29,20 @@ retained history. Export uses fixed explicit fields and schema/reference profile
 The prerelease content profile advances with this schema; compatibility with older
 unreleased profiles is not claimed. Source actor binding and atomic publication
 remain required. See [evidence](../plans/migration/evidence/05.5-portable-attribution.md).
+
+Original actor bindings are keyed by selected source stage and original actor ID.
+A selected attribution row is reused only when its source-budget namespace and
+source-actor ID match exactly. Actors inherited from an earlier origin retain that
+namespace; matching current-login UUIDs never establish authority. A partial origin
+index supports that exact lookup. Source rows stay unchanged. Actor allocation and
+key reads authorize the full immutable selected group and recheck lease validity.
+
+Collision checks work in either allocation order across staged resources, historical
+aliases and actor bindings, with exact selected-row reuse preserved. These checks
+are not live-ID reservations; publication must recheck collisions atomically.
+Bindings are deleted first within the existing total 256-record cleanup bound, and
+their foreign key prevents premature session deletion. See
+[actor binding evidence](../plans/migration/evidence/05.5-portable-restore-actors.md).
 
 ## Authenticated browser recovery
 
