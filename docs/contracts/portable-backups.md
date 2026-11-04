@@ -192,6 +192,41 @@ export, add navigation UI, or complete planner/chart/provider preferences. Those
 consumers must adopt the retained contracts when implemented. See
 [display preference evidence](../plans/migration/evidence/05.5-restore-display-preferences.md).
 
+## Saved planner choices and account columns
+
+Planner preferences accept an unspecified empty object or version-1 choices for
+grid/calendar view, a one-to-five-year forecast and optional grid layout. An ordered
+column list preserves field/account identity, visibility, width, flex sizing,
+pinning and sorting. Grid sizing retains flex/automatic sizing and whether an
+initial automatic sizing has occurred. Omitted values stay omitted; nullable column
+state remains distinct from absence. Unsupported system-only columns, duplicate
+column identities, duplicate sort positions and sort positions without a direction
+fail. Exact positive layout values and integer counters remain within safe bounds.
+
+Stable field columns identify type, category, name, account, amount, due date,
+status and automatic payment. Account-balance columns explicitly identify both
+source budget and account, independent of row order or display names. The source
+budget must appear exactly once in the immutable selected restore set. An existing
+live destination budget is not a substitute for that selection. Equal old account
+IDs in different selected budgets remain distinct.
+
+One private account-reference extractor feeds historical allocation and personal
+projection. Selected live account rows reuse their destination IDs; deleted accounts
+receive stable historical aliases within the selected budget stage. Projection maps
+both budget and account identities, preserving all other layout facts. Missing
+accounts become explicit `historical-account` columns. That variant stays inert
+when a later restore includes a live row with a matching source ID; UI consumers
+must never activate it by looking up the ID. Active and historical variants for the
+same budget/account pair cannot coexist as duplicate columns.
+
+All selected stages are authorized before mapping and rechecked before completion.
+Missing source budgets, invalid settings, collisions and late expiry abort the
+current transaction without losing earlier staging. Native revalidation recomputes
+the mapped layout and rejects altered source or output. Current settings, accounts,
+budgets, grants and jobs remain untouched; no publication/merge choice is implied.
+The reference extractor and selected-budget resolver stay private. See
+[planner preference evidence](../plans/migration/evidence/05.5-restore-planner-preferences.md).
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload

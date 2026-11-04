@@ -219,6 +219,10 @@
     "./display-preferences": {
       "types": "./dist/display-preferences.d.ts",
       "default": "./dist/display-preferences.js"
+    },
+    "./planner-preferences": {
+      "types": "./dist/planner-preferences.d.ts",
+      "default": "./dist/planner-preferences.js"
     }
   },
   "scripts": {

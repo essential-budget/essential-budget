@@ -1,5 +1,31 @@
 # Resolved defects
 
+## D834: staging privilege control still expects the previous private routine count
+
+The twelve-suite planner regression runs 196 cases: 195 pass, and the existing
+staging privilege control expects 34 private restore routines while the new
+selected-budget resolver correctly raises the exact count to 35. Both hardened
+invoker predicates return true. Preserve the count/invoker/search-path checks and
+all following role-denial assertions; update only the reviewed expected count,
+then rerun the staging and planner security controls. The full initial graph is
+not a passing result. Preserve `.local/restore-planner-sql-final.log`.
+
+Resolution: The exact count is updated to 35 for the new private selected-budget resolver. All 28 planner/staging controls pass in 18.48 seconds, including the unchanged invoker/search-path and all client/service role-denial assertions. The initial full graph remains recorded as 195 passes/one stale fixture failure; production bytes are unchanged. See [planner evidence](../plans/migration/evidence/05.5-restore-planner-preferences.md).
+
+## D833: deleted planner account preferences initially lack a durable inert marker
+
+Review after the first eleven planner SQL controls pass finds that missing account
+columns receive a non-live historical alias but retain the active account column
+kind. A later restore with a matching selected live identity could interpret that
+old preference as an active account column. Historical layout facts must not regain
+meaning merely because an ID exists. Add a distinct historical-account variant,
+demote missing references during projection and preserve already historical variants
+even when selected live data has the same source ID. Verify both cases and exact
+native revalidation before resolving. Preserve the initial SQL evidence without
+claiming it covered this newly identified boundary.
+
+Resolution: Missing accounts project as explicit historical-account columns. Previously historical columns remain inactive even when their source ID matches a selected live account. The twelfth planner SQL control verifies both cases, and all 28 final planner/staging controls pass alongside native revalidation. Core tests cover historical variants and duplicate active/historical identities. See [planner evidence](../plans/migration/evidence/05.5-restore-planner-preferences.md).
+
 ## D832: proposal reference helper initially uses an unsupported catalog return type
 
 The first hosted catalog generation fails validation because the new private

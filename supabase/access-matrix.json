@@ -2193,6 +2193,21 @@
       "name": "eb_private.fn_display_preferences_valid",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_planner_preferences_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_planner_account_references",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_budget_stage",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

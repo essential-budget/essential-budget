@@ -1,5 +1,54 @@
 # Migration session checkpoint
 
+## Planner preferences verified; continue chart account references (2026-11-04)
+
+Display preferences are committed as `e7e71dc`, documentation mirror `72cef15`,
+preserving all 671 original non-document files and staged drafts. Current migration
+0093 validates optional planner view/forecast/grid settings, explicitly resolves
+selected source budgets and maps account columns under their own budget stage.
+Live accounts reuse allocated IDs; missing accounts receive stable aliases plus
+historical-account markers that remain inactive across later restores. All other
+layout state remains unchanged. Native selected validation recomputes the result.
+
+The wide 196-case/twelve-suite SQL run records 195 passes and one stale expected
+private-routine count in 98.20 seconds (98.514-second graph). The only later change
+to that bound implementation set is the exact test expectation, 34 to 35. All 28
+planner/staging controls then pass in 18.48 seconds (18.731-second graph), including
+all preserved client/service denials. All 196 cases therefore have passing evidence
+across the retained runs; do not claim a second full green 196-case graph. D833
+(durable inactivity) and D834 (stale routine count) are resolved; D835 is next unused.
+
+All 891 units/125 files pass in 9.52 seconds; 140 pure files individually reach 100%
+statements/branches/functions/lines (3,200/2,473/701/2,942). Static checks pass seven
+uncached tasks in 14.188 seconds; package/Edge checks ten uncached in 7.754. Final
+root lint/types and dependency builds pass four uncached tasks in 6.889 seconds.
+Both catalogs regenerate; local types remain unchanged, hosted tables/columns stay
+98/1,006, inventory is 976, UI 0.0.76 and licenses 1,271.
+
+Artifact checks pass five tasks/two cached in 7.299 seconds (1,304 source inputs,
+35 artifacts); all eighteen browser mutation/recovery cases pass in 73.654 seconds.
+Final source/artifact hygiene passes six tasks/four cached in 5.343 seconds,
+checking 1304 source inputs and 35 artifacts. Frozen bindings, diff review and
+owned-resource absence pass. Finish formatting and guarded commit/docs-only mirror,
+then continue directly into chart preferences.
+
+Eleven-file binding: `.local/restore-planner-tested-implementation.json`;
+140 covered-source digests/metrics: `.local/restore-planner-coverage-binding.json`.
+See [planner evidence](evidence/05.5-restore-planner-preferences.md).
+
+Continue chart preferences using explicit source-budget/account pairs and durable
+inactive references. Approved read-only consumers retain account-balance hidden
+accounts; cash-flow bars trend/normalization; unresolved-expense date range/
+normalization; Sankey levels/labels/amounts/percent precision/layout and event
+choices; category sunburst levels/events; receipt spending department/store grouping
+and price receipt/product labeling; supported report/period selection. Reuse the
+selected-budget resolver and historical alias rules, keeping unknown/absent choices
+distinct. Then finish provider choices, notification bodies, appearance assets,
+atomic publication with explicit settings conflicts, personal export, current-session
+restore/jobs and localized UI. Serialize static/package builds before SQL/browser
+checks; static tasks can rebuild shared packages despite a prior package run.
+Continue after each checkpoint and compaction; website/PWA first, no GCP dependency.
+
 ## Display preferences verified; continue personal restore semantics (2026-11-04)
 
 Receipt proposal validation is committed as `46b2dd1`, documentation mirror

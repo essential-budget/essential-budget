@@ -553,6 +553,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0092_restore_display_preferences.sql",
       "sha256": "a0e27263e1047d101e9a08ef9ba95d86a5e286e09858a4e59b18305af2532c03"
+    },
+    {
+      "id": "0093_restore_planner_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0093_restore_planner_preferences.sql",
+      "sha256": "3c3381b300ee204441cacc197d5e1c890a0559cd4d1b1b4125c881394b42f177"
     }
   ]
 }

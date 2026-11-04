@@ -3886,5 +3886,21 @@
   "scripts/tests/restore-display-preferences.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL saved display choices, exact bounds and personal restore refusal controls"
+  },
+  "packages/core/src/planner-preferences.ts": {
+    "kind": "pure",
+    "reason": "Strict saved planner layout, forecast and source-scoped account column choices"
+  },
+  "packages/core/tests/planner-preferences.unit.test.ts": {
+    "kind": "test",
+    "reason": "Retained planner choices, identity distinctions and malformed/ambiguous state coverage"
+  },
+  "supabase/migrations/0093_restore_planner_preferences.sql": {
+    "kind": "effect",
+    "reason": "Private PostgreSQL planner validation, selected budget reference binding and atomic historical account mapping"
+  },
+  "scripts/tests/restore-planner-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL planner preservation, scoped account identities and restore refusal controls"
   }
 }

@@ -1504,6 +1504,21 @@
       "name": "eb_private.fn_display_preferences_valid",
       "test": "scripts/tests/restore-display-preferences.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_planner_preferences_valid",
+      "test": "scripts/tests/restore-planner-preferences.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_planner_account_references",
+      "test": "scripts/tests/restore-planner-preferences.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_budget_stage",
+      "test": "scripts/tests/restore-planner-preferences.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

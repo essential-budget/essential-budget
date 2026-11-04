@@ -873,6 +873,18 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_planner_account_references: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: (DatabaseJson | null)[];
+      };
+      fn_planner_preferences_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_portable_reference_profile: {
         Args: Record<string, never>;
         Returns: DatabaseJson | null;
@@ -904,6 +916,13 @@ export type Database = {
           request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_budget_stage: {
+        Args: {
+          target: string | null;
+          source_budget: string | null;
+        };
+        Returns: string | null;
       };
       fn_portable_restore_history_key: {
         Args: {
