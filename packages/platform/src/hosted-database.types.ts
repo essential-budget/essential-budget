@@ -1259,6 +1259,12 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_shopping_closeout_snapshot_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_take_secret_authorization: {
         Args: {
           input: DatabaseJson | null;

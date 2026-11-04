@@ -61,11 +61,33 @@ CHECKs remain valid after mapping. Ready/error bank connections become `needs-au
 disabled connections stay disabled and excluded credentials never reappear.
 
 Original rows are untouched and projection remains provisional. Other retained JSON
-is preserved at this layer; proposal, closeout and import semantics still require
-review before publication. Financial triggers, image verification, regenerated
+is preserved at this layer; proposal and import semantics still require
+review before publication. Shopping closeout facts now use the strict shared
+contract described below. Financial triggers, image verification, regenerated
 derived search fields and atomic publication remain
 required. Projection alone does not grant visibility or establish complete recovery.
 See [evidence](../plans/migration/evidence/05.5-portable-budget-projection.md).
+
+## Retained shopping closeout facts
+
+A closeout snapshot contains exactly the original `name` and `quantity`. Quantity
+is either unknown (`null`) or positive decimal text with at most eight fractional
+places, bounded by the existing 9,007,199,254,740,991 quantity maximum. Decimal text,
+including trailing zeros, survives unchanged; numeric coercion and rounding are
+forbidden. Names retain their original whitespace and Unicode, while blank values
+and invalid database text are rejected. Unknown snapshot fields are not discarded.
+
+Projection validates these frozen facts independently of the edited live item.
+Existing scoped mapping still remaps the associated receipt and list; original
+snapshot facts, actual signed price and planned nonnegative price remain unchanged.
+An item with no closeout receives no invented snapshot. Invalid facts reject the
+whole projection batch, including earlier rows in that batch. Native validation
+recomputes projection and therefore refuses altered private staging as well.
+
+The pure shared schemas and authoritative private SQL validator agree on positive,
+negative, null, shape, precision and safe-range boundaries. This implements restore
+validation, not shopping closeout mutation/UI or all remaining JSON contracts. See
+[closeout evidence](../plans/migration/evidence/05.5-restore-closeout.md).
 
 ## Durable projected rows
 

@@ -3814,5 +3814,25 @@
   "supabase/migrations/0088_restore_housekeeping.sql": {
     "kind": "effect",
     "reason": "Authoritative transactional PostgreSQL staging disposal and service privilege boundary; verified with disposable database tests"
+  },
+  "packages/core/src/quantity.ts": {
+    "kind": "pure",
+    "reason": "Exact positive quantities and complete immutable shopping closeout facts"
+  },
+  "packages/core/src/shopping-closeout.ts": {
+    "kind": "pure",
+    "reason": "Exact positive quantities and complete immutable shopping closeout facts"
+  },
+  "packages/core/tests/shopping-closeout.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral boundary and shared SQL/schema parity checks"
+  },
+  "scripts/tests/restore-closeout.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral boundary and shared SQL/schema parity checks"
+  },
+  "supabase/migrations/0089_restore_closeout_semantics.sql": {
+    "kind": "effect",
+    "reason": "Authoritative private restore projection validation with transactional rejection of invalid frozen shopping facts"
   }
 }

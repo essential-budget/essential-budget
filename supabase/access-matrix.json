@@ -2163,6 +2163,11 @@
       "name": "public.fn_portable_restore_housekeeping",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_shopping_closeout_snapshot_valid",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

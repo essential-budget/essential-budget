@@ -529,6 +529,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0088_restore_housekeeping.sql",
       "sha256": "7ff24189da50366c63085cc8dea254786f0f14aaab26fb5a2d8f1eaa145e76ed"
+    },
+    {
+      "id": "0089_restore_closeout_semantics",
+      "scope": "hosted",
+      "file": "supabase/migrations/0089_restore_closeout_semantics.sql",
+      "sha256": "911280fee4b68f4d2196b6b9fd491d30b3362dbd291f0d3b42d781a357f18c66"
     }
   ]
 }

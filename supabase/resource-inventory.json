@@ -1474,6 +1474,11 @@
       "name": "public.fn_portable_restore_housekeeping",
       "test": "scripts/tests/restore-housekeeping.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_shopping_closeout_snapshot_valid",
+      "test": "scripts/tests/restore-closeout.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

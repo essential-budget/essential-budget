@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 954 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 959 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained closeout validation in 05.5
+
+The [retained shopping closeout validation](../plans/migration/evidence/05.5-restore-closeout.md)
+preserves original item names and exact decimal quantities independently of live
+item edits. Shared TypeScript and private PostgreSQL rules reject malformed,
+unsafe or unrecognized snapshot facts before projection commits and during native
+revalidation. All 161 affected SQL checks and 803 units pass; all 136 pure files
+meet per-file four-metric 100%. Other retained JSON semantics and atomic publication
+remain required. Continue website/PWA implementation without GCP.
+
+The shared exact-quantity scalar preserves decimal text with at most eight fractional
+places within the existing positive-quantity domain. The closeout schema contains
+only the complete frozen item name and nullable original quantity. Its private SQL
+counterpart guards projection and is rechecked by complete native validation. No
+user/service execution authority is added. Hosted tables/columns stay 98/1,006;
+local catalog is unchanged. Coverage spans 136 pure files: 3,091 statements,
+2,388 branches, 691 functions and 2,839 lines at individual 100%. UI remains 0.0.76
+and licenses 1,271. Existing unrelated defects retain their status.
 
 ## Scheduled restore maintenance in 05.5
 

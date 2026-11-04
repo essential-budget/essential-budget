@@ -199,6 +199,14 @@
     "./restore-maintenance": {
       "types": "./dist/restore-maintenance.d.ts",
       "default": "./dist/restore-maintenance.js"
+    },
+    "./quantity": {
+      "types": "./dist/quantity.d.ts",
+      "default": "./dist/quantity.js"
+    },
+    "./shopping-closeout": {
+      "types": "./dist/shopping-closeout.d.ts",
+      "default": "./dist/shopping-closeout.js"
     }
   },
   "scripts": {
