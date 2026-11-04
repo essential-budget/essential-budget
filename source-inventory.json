@@ -3654,5 +3654,13 @@
   "scripts/tests/portable-budget-projection.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL controls for exact budget row and nested reference projection"
+  },
+  "supabase/migrations/0080_durable_budget_projection.sql": {
+    "kind": "effect",
+    "reason": "Bounded private transactional projection with exact replay receipts and authorized resumption"
+  },
+  "scripts/tests/durable-budget-projection.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL controls for durable projection bounds, interruption, replay and cleanup"
   }
 }

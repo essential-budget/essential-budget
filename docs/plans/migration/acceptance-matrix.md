@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [durable projection increment](evidence/05.5-durable-budget-projection.md)
+persists at most 64 projected rows per transaction with exact retry receipts and
+resumption across database sessions. Partial failure, expiry and conflicting cursors
+leave committed progress intact; cancellation removes provisional output within the
+existing cleanup bound. All 154 SQL checks pass. Native financial validation,
+remaining JSON semantics, images and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
 The [budget projection increment](evidence/05.5-portable-budget-projection.md)
 applies allocated IDs, restoring-user ownership and inert actor bindings to retained
 budget rows. Historical snapshots and occurrence overrides receive consistent mapped

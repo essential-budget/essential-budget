@@ -475,6 +475,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0079_portable_budget_projection.sql",
       "sha256": "aaa8a09a54a33ef5154765c3421b135462eade0afd7c9bdf6c7deea350a2e999"
+    },
+    {
+      "id": "0080_durable_budget_projection",
+      "scope": "hosted",
+      "file": "supabase/migrations/0080_durable_budget_projection.sql",
+      "sha256": "d6d15fbb0914e059053c5a2119d8e5325b9e5602b7dcb6f03d464ce2e441c653"
     }
   ]
 }

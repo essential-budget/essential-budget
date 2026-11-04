@@ -196,6 +196,8 @@ export type Database = {
         source_key: DatabaseJson;
         payload: DatabaseJson;
         destination_id: string | null;
+        projected_payload: DatabaseJson | null;
+        projected_key: DatabaseJson | null;
       };
       portable_restore_sessions: {
         id: string;
@@ -207,6 +209,8 @@ export type Database = {
         created_at: string;
         expires_at: string;
         mapping_selection: (string | null)[] | null;
+        projection_offset: string;
+        projection_receipt: DatabaseJson | null;
       };
       portable_restore_streams: {
         stage_id: string;
@@ -914,6 +918,13 @@ export type Database = {
           target: string | null;
           kind: string | null;
           original_key: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_restore_project_budget_step: {
+        Args: {
+          target: string | null;
+          expected_offset: string | null;
         };
         Returns: DatabaseJson | null;
       };

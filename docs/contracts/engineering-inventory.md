@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 914 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 916 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Durable budget projection in 05.5
+
+The [durable projection increment](../plans/migration/evidence/05.5-durable-budget-projection.md)
+persists at most 64 projected rows per transaction with exact retry receipts and
+resumption across database sessions. Partial failure, expiry and conflicting cursors
+leave committed progress intact; cancellation removes provisional output within the
+existing cleanup bound. All 154 SQL checks pass. Native financial validation,
+remaining JSON semantics, images and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
+One private invoker routine adds paired projected row/key columns, a unique projected
+key index, a pending-row index and scoped offset/receipt state. Hosted tables/columns
+are 96/989; local catalog unchanged. UI stays 0.0.76, licenses 1,271 and all 128 pure
+files retain unchanged prior four-metric 100% proof. No whole recovery row advances.
 
 ## Provisional budget row projection in 05.5
 

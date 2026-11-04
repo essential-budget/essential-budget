@@ -1869,7 +1869,9 @@
         "state": "text",
         "created_at": "timestamptz",
         "expires_at": "timestamptz",
-        "mapping_selection": "uuid[]?"
+        "mapping_selection": "uuid[]?",
+        "projection_offset": "int8",
+        "projection_receipt": "jsonb?"
       }
     },
     {
@@ -1908,7 +1910,9 @@
         "ordinal": "int8",
         "source_key": "jsonb",
         "payload": "jsonb",
-        "destination_id": "uuid?"
+        "destination_id": "uuid?",
+        "projected_payload": "jsonb?",
+        "projected_key": "jsonb?"
       }
     },
     {

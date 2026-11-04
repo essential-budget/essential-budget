@@ -1367,6 +1367,11 @@
       "name": "eb_private.fn_portable_restore_project_budget_row",
       "test": "scripts/tests/portable-budget-projection.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_budget_step",
+      "test": "scripts/tests/durable-budget-projection.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }
