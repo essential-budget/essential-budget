@@ -8,7 +8,7 @@ validation now preserves native precision and enforces column domains. Private
 actor-bound isolated row staging, native table constraints and selected-source
 references, stable destination keys and scoped historical resource identities are
 implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings and provisional budget row projection.
-Bounded durable budget projection is implemented. Remaining JSON semantics, financial trigger invariants, image staging, public restore composition, personal-asset export,
+Bounded durable budget projection and native projected-row validation are implemented. Remaining JSON semantics, financial trigger invariants, image staging, public restore composition, personal-asset export,
 durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
@@ -84,6 +84,24 @@ requested budget changes. Existing bounded purge removes projected output with
 its original rows. `projected` means this private stage is complete, not that data
 has passed financial/image validation or has been published. See
 [evidence](../plans/migration/evidence/05.5-durable-budget-projection.md).
+
+## Native projected-row validation
+
+The private provider requires every staged row to have a projected payload/key and
+matching committed progress before supplying source rows and synthesized inert
+actors. The validator recomputes each projection, checks the exact catalog profile,
+and uses actual native table definitions for CHECKs, unique indexes, defaults,
+domains and precision. Exact JSON numbers and literal JSON null survive native
+conversion. Scoped alternate product keys receive the same complete reference
+checks as primary keys; unrelated live rows cannot satisfy missing dependencies.
+
+Occupied destination IDs, altered output, incomplete counts and unknown schema
+changes fail before publication. Every selected lease is checked before and after
+validation; failure removes owned temporary work without disturbing unrelated
+temporary objects. No live data or access grants are written. Personal dependency
+projection, live financial triggers and retained opaque JSON semantics remain
+required, as do verified images and atomic publication. See
+[evidence](../plans/migration/evidence/05.5-projected-budget-validation.md).
 
 ## Authenticated browser recovery
 
