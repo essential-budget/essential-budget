@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1010 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1012 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Shared native restore writer in 05.5
+
+The [shared native writer](../plans/migration/evidence/05.5-restore-native-materialization.md) gives
+rollback validation and later publication one 43-kind database write/check path.
+Every financial invariant, retained-value comparison, cycle completion and current
+selected authority check remains. Private execution is closed to application roles.
+All 375 SQL cases across 26 suites and eighteen browser smoke cases pass, along
+with static, package and artifact gates. Actual evidence and hashes are retained.
+Atomic publication, preference conflict decisions, personal export, current-session
+restore/jobs and localized recovery UI remain required. Continue website/PWA work
+through verified checkpoints without GCP or deferred desktop gates.
+
+One private invoker helper is added, taking the private restore routine inventory
+from 37 to 38 without role grants. No pure implementation changes: all 148 pure
+files pass 100% statements/branches/functions/lines, totaling
+3,316/2,540/722/3,048. Tables/columns remain 98/1,006. UI remains 0.0.76 and license
+entries 1,271. Hosted types regenerate for the helper; local types remain unchanged.
 
 ## Interrupted source operations in 05.5
 

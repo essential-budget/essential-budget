@@ -519,6 +519,29 @@ and early matching rollback signals fail safely. Existing rows, grants and stage
 source/projection data remain intact; owned temporary work is removed. See
 [evidence](../plans/migration/evidence/05.5-native-restore-trial.md).
 
+## Shared native graph materialization
+
+Migration 0101 extracts the existing 43-kind native financial write path into one
+private invoker function. It validates the current selected projection, writes in
+dependency order, completes retained cycles, runs actual native triggers and
+financial checks, compares every retained native value and rechecks authority.
+Its owned temporary table is removed before a successful return. Failure rolls
+back the function statement's writes with the caller's transaction.
+
+The financial-validation function calls this same writer inside its existing
+mandatory rollback subtransaction, preserving its `native-validated` result and
+leaving no live data. An unrelated exception using the private rollback SQLSTATE
+must propagate rather than be mistaken for success. Direct internal materialization
+writes actual rows inside the caller transaction and returns `materialized`, which
+is not a recovery completion receipt. It does not supply idempotent publication;
+a repeated direct call must fail on occupied destination IDs.
+
+Neither function is executable by browser or service roles. Final publication must
+supply verified image reservations, restoring-owner access, explicit personal
+preference conflict handling and durable authenticated receipts before committing.
+Personal settings, budget ordering and inbox/preferences remain outside the 43-kind
+writer. Existing rollback-only validation does not gain publication authority.
+
 ## Private restored image reservations and cleanup
 
 An image reservation binds the staged source file, allocated destination identity,
