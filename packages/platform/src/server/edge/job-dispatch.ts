@@ -24,6 +24,7 @@ try {
   handler = createJobDispatchHandler(configuration, {
     fetch,
     now: () => performance.now(),
+    wallNow: () => Date.now(),
   });
 } catch {
   handler = unavailableJobHandler;

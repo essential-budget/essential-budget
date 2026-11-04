@@ -3778,5 +3778,41 @@
   "packages/platform/tests/restore-image-cleanup.integration.test.ts": {
     "kind": "test",
     "reason": "Trusted image maintenance transport, exact deletion, absence evidence, leases and interruption controls"
+  },
+  "packages/core/src/restore-maintenance.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded restore maintenance contracts and service request policy"
+  },
+  "packages/platform/src/server/restore-maintenance-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded restore maintenance contracts and service request policy"
+  },
+  "packages/platform/src/server/hosted-restore-maintenance.ts": {
+    "kind": "effect",
+    "reason": "Bounded scheduled restore disposal and trusted HTTP orchestration; policy lives in measured pure modules"
+  },
+  "packages/platform/src/server/restore-housekeeping.ts": {
+    "kind": "effect",
+    "reason": "Bounded scheduled restore disposal and trusted HTTP orchestration; policy lives in measured pure modules"
+  },
+  "packages/core/tests/restore-maintenance.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/tests/restore-maintenance-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/tests/restore-housekeeping.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "scripts/tests/restore-housekeeping.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "supabase/migrations/0088_restore_housekeeping.sql": {
+    "kind": "effect",
+    "reason": "Authoritative transactional PostgreSQL staging disposal and service privilege boundary; verified with disposable database tests"
   }
 }

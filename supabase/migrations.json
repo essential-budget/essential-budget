@@ -523,6 +523,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0087_restore_image_cleanup.sql",
       "sha256": "a61561b40ab741d471dee492b10c3406801beea0a9bb8b25d4ea0393106e8869"
+    },
+    {
+      "id": "0088_restore_housekeeping",
+      "scope": "hosted",
+      "file": "supabase/migrations/0088_restore_housekeeping.sql",
+      "sha256": "7ff24189da50366c63085cc8dea254786f0f14aaab26fb5a2d8f1eaa145e76ed"
     }
   ]
 }

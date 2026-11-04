@@ -1,3 +1,4 @@
+import { restoreHousekeepingSummarySchema } from "./restore-maintenance-policy.js";
 import { backupHousekeepingSummarySchema } from "./backup-maintenance-policy.js";
 import { maintenanceSummarySchema } from "./maintenance-policy.js";
 import { z } from "zod";
@@ -35,9 +36,10 @@ export const deliverySummarySchema = z.strictObject({
   accepted: z.number().int().min(0).max(32),
 });
 export const workerSummarySchema = z.strictObject({
-  protocolVersion: z.literal(3),
+  protocolVersion: z.literal(4),
   job: dispatchSummarySchema,
   delivery: deliverySummarySchema,
   maintenance: maintenanceSummarySchema,
   backupMaintenance: backupHousekeepingSummarySchema,
+  restoreMaintenance: restoreHousekeepingSummarySchema,
 });

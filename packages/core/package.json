@@ -195,6 +195,10 @@
     "./restore-image-cleanup": {
       "types": "./dist/restore-image-cleanup.d.ts",
       "default": "./dist/restore-image-cleanup.js"
+    },
+    "./restore-maintenance": {
+      "types": "./dist/restore-maintenance.d.ts",
+      "default": "./dist/restore-maintenance.js"
     }
   },
   "scripts": {

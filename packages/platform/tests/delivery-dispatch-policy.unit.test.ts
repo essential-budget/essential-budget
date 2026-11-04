@@ -67,7 +67,13 @@ describe("bounded delivery decisions", () => {
       ).toEqual({ state, batches: 8, accepted: 32 });
     expect(
       workerSummarySchema.parse({
-        protocolVersion: 3,
+        protocolVersion: 4,
+        restoreMaintenance: {
+          state: "complete",
+          purgedRows: 0,
+          closedStages: 0,
+          objects: "cleanup-idle",
+        },
         backupMaintenance: {
           state: "complete",
           expiredDownloads: 0,
@@ -81,7 +87,7 @@ describe("bounded delivery decisions", () => {
         delivery: { state: "idle", batches: 0, accepted: 0 },
         maintenance: { state: "complete", revisions: 0, changes: 0 },
       }).protocolVersion,
-    ).toBe(3);
+    ).toBe(4);
     for (const value of [
       { state: "idle", batches: 9, accepted: 0 },
       { state: "idle", batches: 1, accepted: 33 },

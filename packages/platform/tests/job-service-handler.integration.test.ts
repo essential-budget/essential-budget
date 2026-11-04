@@ -26,7 +26,17 @@ const backupSummary = {
   closedGenerations: 0,
   objects: "cleanup-idle",
 };
+const restoreSummary = {
+  state: "complete",
+  purgedRows: 0,
+  closedStages: 0,
+  objects: "cleanup-idle",
+};
 function housekeepingReply(url: string): unknown {
+  if (url.endsWith("fn_portable_restore_housekeeping"))
+    return { state: "idle", removed: 0 };
+  if (url.endsWith("fn_portable_restore_image_cleanup"))
+    return { state: "cleanup-idle" };
   if (url.endsWith("fn_backup_housekeeping")) return backupIdle;
   if (url.endsWith("fn_backup_object_cleanup"))
     return { state: "cleanup-idle" };
@@ -77,7 +87,7 @@ function effects(...values: unknown[]) {
       Object.defineProperty(response, "url", { value: url });
       return response;
     });
-  return { fetch, now: () => 0 };
+  return { fetch, wallNow: () => Date.now(), now: () => 0 };
 }
 describe("private authenticated job dispatcher endpoint", () => {
   it("returns only bounded counts and disposition with no CORS or cached result", async () => {
@@ -85,7 +95,8 @@ describe("private authenticated job dispatcher endpoint", () => {
     const result = await createJobDispatchHandler(config, io)(request());
     expect(result.status).toBe(200);
     expect(await result.json()).toEqual({
-      protocolVersion: 3,
+      protocolVersion: 4,
+      restoreMaintenance: restoreSummary,
       backupMaintenance: backupSummary,
       job: { state: "complete", batches: 1, processed: 2 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
@@ -93,7 +104,7 @@ describe("private authenticated job dispatcher endpoint", () => {
     });
     expect(result.headers.get("cache-control")).toBe("no-store");
     expect(result.headers.has("access-control-allow-origin")).toBe(false);
-    expect(io.fetch).toHaveBeenCalledTimes(6);
+    expect(io.fetch).toHaveBeenCalledTimes(8);
   });
   it("authenticates the scheduler's public key and protected Basic credential", async () => {
     const io = effects({ state: "idle" });
@@ -111,13 +122,14 @@ describe("private authenticated job dispatcher endpoint", () => {
     );
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      protocolVersion: 3,
+      protocolVersion: 4,
+      restoreMaintenance: restoreSummary,
       backupMaintenance: backupSummary,
       job: { state: "idle", batches: 0, processed: 0 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
       maintenance: { state: "complete", revisions: 0, changes: 0 },
     });
-    expect(io.fetch).toHaveBeenCalledTimes(5);
+    expect(io.fetch).toHaveBeenCalledTimes(7);
   });
   it("rejects browser/user/forged credentials before dispatching", async () => {
     const io = effects();
@@ -197,13 +209,14 @@ describe("private authenticated job dispatcher endpoint", () => {
     const result = await createJobDispatchHandler(config, io)(request());
     expect(result.status).toBe(503);
     expect(await result.json()).toEqual({
-      protocolVersion: 3,
+      protocolVersion: 4,
+      restoreMaintenance: restoreSummary,
       backupMaintenance: backupSummary,
       job: { state: "interrupted", batches: 0, processed: 0 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
       maintenance: { state: "complete", revisions: 0, changes: 0 },
     });
-    expect(io.fetch).toHaveBeenCalledTimes(6);
+    expect(io.fetch).toHaveBeenCalledTimes(8);
   });
   it("aborts an active request and cleans up its deadline", async () => {
     vi.useFakeTimers();
@@ -226,9 +239,11 @@ describe("private authenticated job dispatcher endpoint", () => {
         started();
         return new Promise<Response>(() => {});
       });
-      const pending = createJobDispatchHandler(config, { fetch, now: () => 0 })(
-        input,
-      );
+      const pending = createJobDispatchHandler(config, {
+        fetch,
+        wallNow: () => Date.now(),
+        now: () => 0,
+      })(input);
       await reached;
       controller.abort();
       const response = await pending;
@@ -281,13 +296,14 @@ describe("private authenticated job dispatcher endpoint", () => {
       );
       const pending = createJobDispatchHandler(
         { ...config, timeoutMs: 10000 },
-        { fetch, now: () => Date.now() },
+        { fetch, wallNow: () => Date.now(), now: () => Date.now() },
       )(input);
       await vi.advanceTimersByTimeAsync(65000);
       const response = await pending;
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual({
-        protocolVersion: 3,
+        protocolVersion: 4,
+        restoreMaintenance: restoreSummary,
         backupMaintenance: backupSummary,
         job: { state: "yielded", batches: 3, processed: 600 },
         delivery: { state: "idle", batches: 0, accepted: 0 },
@@ -323,13 +339,14 @@ describe("private authenticated job dispatcher endpoint", () => {
       );
       const pending = createJobDispatchHandler(
         { ...config, timeoutMs: 10000 },
-        { fetch, now: () => 0 },
+        { fetch, wallNow: () => Date.now(), now: () => 0 },
       )(request());
       await vi.advanceTimersByTimeAsync(60000);
       const response = await pending;
       expect(response.status).toBe(503);
       expect(await response.json()).toEqual({
-        protocolVersion: 3,
+        protocolVersion: 4,
+        restoreMaintenance: restoreSummary,
         backupMaintenance: backupSummary,
         job: { state: "interrupted", batches: 5, processed: 1000 },
         delivery: { state: "idle", batches: 0, accepted: 0 },
@@ -355,7 +372,7 @@ describe("private authenticated job dispatcher endpoint", () => {
     expect(await response.json()).toEqual({ error: "capability_unavailable" });
     expect(cancel).toHaveBeenCalledTimes(1);
   });
-  it("runs jobs and delivery independently with at most two concurrent requests", async () => {
+  it("bounds job and independent maintenance paths to four concurrent requests", async () => {
     vi.useFakeTimers();
     try {
       let active = 0;
@@ -380,31 +397,36 @@ describe("private authenticated job dispatcher endpoint", () => {
                         ? deliveryFixture()
                         : { state: "idle" }
                       : { accepted: 1, retrying: 0, leaseLost: 0 });
-            setTimeout(() => {
-              active--;
-              const response = broadcast
-                ? new Response(null, { status: 202 })
-                : Response.json(value);
-              Object.defineProperty(response, "url", { value: url });
-              resolve(response);
-            }, 1);
+            setTimeout(
+              () => {
+                active--;
+                const response = broadcast
+                  ? new Response(null, { status: 202 })
+                  : Response.json(value);
+                Object.defineProperty(response, "url", { value: url });
+                resolve(response);
+              },
+              url.endsWith("fn_job_run") ? 5 : 1,
+            );
           }),
       );
       const pending = createJobDispatchHandler(config, {
         fetch,
+        wallNow: () => Date.now(),
         now: () => Date.now(),
       })(request());
       await vi.advanceTimersByTimeAsync(100);
       const response = await pending;
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual({
-        protocolVersion: 3,
+        protocolVersion: 4,
+        restoreMaintenance: restoreSummary,
         backupMaintenance: backupSummary,
         job: { state: "complete", batches: 1, processed: 2 },
         delivery: { state: "idle", batches: 1, accepted: 1 },
         maintenance: { state: "complete", revisions: 0, changes: 0 },
       });
-      expect(maximum).toBe(2);
+      expect(maximum).toBe(4);
       expect(active).toBe(0);
       expect(vi.getTimerCount()).toBe(0);
     } finally {
@@ -435,11 +457,13 @@ describe("private authenticated job dispatcher endpoint", () => {
       });
     const response = await createJobDispatchHandler(config, {
       fetch,
+      wallNow: () => Date.now(),
       now: () => 0,
     })(request());
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      protocolVersion: 3,
+      protocolVersion: 4,
+      restoreMaintenance: restoreSummary,
       backupMaintenance: backupSummary,
       job: { state: "complete", batches: 1, processed: 2 },
       delivery: { state: "retrying", batches: 1, accepted: 0 },
@@ -470,11 +494,13 @@ describe("private authenticated job dispatcher endpoint", () => {
     });
     const response = await createJobDispatchHandler(config, {
       fetch,
+      wallNow: () => Date.now(),
       now: () => 0,
     })(request());
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      protocolVersion: 3,
+      protocolVersion: 4,
+      restoreMaintenance: restoreSummary,
       backupMaintenance: backupSummary,
       job: { state: "idle", batches: 0, processed: 0 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
@@ -495,7 +521,8 @@ describe("private authenticated job dispatcher endpoint", () => {
     const response = await createJobDispatchHandler(config, io)(request());
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
-      protocolVersion: 3,
+      protocolVersion: 4,
+      restoreMaintenance: restoreSummary,
       job: { state: "complete", batches: 1, processed: 2 },
       delivery: { state: "idle", batches: 0, accepted: 0 },
       maintenance: { state: "complete", revisions: 0, changes: 0 },
@@ -513,6 +540,116 @@ describe("private authenticated job dispatcher endpoint", () => {
     expect(
       io.fetch.mock.calls.filter(([url]) =>
         url.endsWith("fn_backup_object_cleanup"),
+      ),
+    ).toHaveLength(0);
+  });
+  it("uses UTC lease time independently of the monotonic invocation budget", async () => {
+    for (const expired of [false, true]) {
+      const io = effects({ state: "idle" });
+      const ordinary = io.fetch.getMockImplementation()!;
+      const wall = Date.parse("2026-11-04T00:00:00.000Z");
+      io.wallNow = () => wall;
+      io.now = () => 0.25;
+      io.fetch.mockImplementation(async (url, init) => {
+        let reply: Response;
+        if (url.endsWith("fn_portable_restore_image_cleanup")) {
+          const body = JSON.parse(String(init.body)) as {
+            request: { operation: string; absent?: boolean };
+          };
+          if (body.request.operation === "claim")
+            reply = Response.json({
+              state: "cleanup-claimed",
+              objectId: id,
+              claimToken: id,
+              claimFence: 1,
+              leaseExpiresAt: new Date(
+                wall + (expired ? -1 : 30000),
+              ).toISOString(),
+            });
+          else {
+            expect(body.request.absent).toBe(true);
+            reply = Response.json({
+              state: "cleanup-recorded",
+              objectId: id,
+              nextCheckAt: "2026-11-04T01:00:00.000Z",
+            });
+          }
+        } else if (init.method === "DELETE")
+          reply = Response.json([{ name: id, bucket_id: "eb-images" }]);
+        else if (url.includes("/storage/v1/object/authenticated/eb-images/"))
+          reply = Response.json({ code: "NoSuchKey" }, { status: 404 });
+        else return ordinary(url, init);
+        Object.defineProperty(reply, "url", { value: url });
+        return reply;
+      });
+      const response = await createJobDispatchHandler(config, io)(request());
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({
+        restoreMaintenance: {
+          state: expired ? "interrupted" : "complete",
+          purgedRows: 0,
+          closedStages: 0,
+          objects: expired ? "interrupted" : "cleanup-recorded",
+        },
+      });
+      expect(
+        io.fetch.mock.calls.filter(([, init]) => init.method === "DELETE"),
+      ).toHaveLength(expired ? 0 : 1);
+    }
+  });
+  it("starts restore maintenance while backup housekeeping is still pending", async () => {
+    const io = effects({ state: "idle" });
+    const ordinary = io.fetch.getMockImplementation()!;
+    let release: () => void = () => {};
+    let reached: () => void = () => {};
+    const blocked = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const restoreStarted = new Promise<void>((resolve) => {
+      reached = resolve;
+    });
+    io.fetch.mockImplementation(async (url, init) => {
+      if (url.endsWith("fn_backup_housekeeping")) await blocked;
+      if (url.endsWith("fn_portable_restore_housekeeping")) reached();
+      return ordinary(url, init);
+    });
+    const pending = createJobDispatchHandler(
+      { ...config, timeoutMs: 2000 },
+      io,
+    )(request());
+    try {
+      await restoreStarted;
+    } finally {
+      release();
+    }
+    expect(await (await pending).json()).toMatchObject({
+      backupMaintenance: backupSummary,
+      restoreMaintenance: restoreSummary,
+    });
+  });
+  it("reports restore uncertainty independently of healthy jobs and backup housekeeping", async () => {
+    const io = effects({ state: "idle" });
+    const ordinary = io.fetch.getMockImplementation()!;
+    io.fetch.mockImplementation(async (url, init) => {
+      if (url.endsWith("fn_portable_restore_housekeeping"))
+        throw new Error("Synthetic private stage details");
+      return ordinary(url, init);
+    });
+    const response = await createJobDispatchHandler(config, io)(request());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      job: { state: "idle" },
+      backupMaintenance: backupSummary,
+      restoreMaintenance: {
+        state: "interrupted",
+        purgedRows: 0,
+        closedStages: 0,
+        objects: "skipped",
+      },
+    });
+    expect(
+      io.fetch.mock.calls.filter(([url]) =>
+        url.endsWith("fn_portable_restore_image_cleanup"),
       ),
     ).toHaveLength(0);
   });

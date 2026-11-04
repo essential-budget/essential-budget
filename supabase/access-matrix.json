@@ -2158,6 +2158,11 @@
       "name": "public.fn_portable_restore_image_cleanup",
       "presentIn": ["hosted"],
       "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_portable_restore_housekeeping",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
     }
   ]
 }

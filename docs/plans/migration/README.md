@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [scheduled restore maintenance](evidence/05.5-restore-housekeeping.md)
+uses the existing authenticated worker to purge at most 256 private staging records
+and clean one retired image per invocation. Service selection excludes active
+restores and accepts no caller-selected identity. Independent maintenance uses
+explicit elapsed/UTC clocks and a four-request concurrency bound. Local SQL,
+HTTP, unit/coverage and browser checks verify this increment; complete restore
+publication and its user interface remain required. Continue website/PWA work
+without GCP.
+
 The [retired-image cleanup service](evidence/05.5-restored-image-cleanup.md)
 composes fenced SQL claims with exact Storage deletion and object-specific absence
 readback. Late uploads remain eligible for another sweep; live published metadata

@@ -1,3 +1,6 @@
+import { maintainRestores } from "./restore-housekeeping.js";
+import { createHostedRestoreMaintenance } from "./hosted-restore-maintenance.js";
+import { createHostedRestoreImageCleanup } from "./hosted-restore-image-cleanup.js";
 import { maintainBackups } from "./backup-housekeeping.js";
 import { createHostedBackupMaintenance } from "./hosted-backup-maintenance.js";
 import { createHostedBackupObjectCleanup } from "./hosted-backup-object-cleanup.js";
@@ -50,7 +53,7 @@ async function readRequest(
 }
 export function createJobDispatchHandler(
   input: unknown,
-  effects: JobHttpEffects,
+  effects: JobHttpEffects & { wallNow(): number },
 ) {
   const config = hostedServiceConfiguration(input);
   return async (request: Request): Promise<Response> => {
@@ -114,36 +117,65 @@ export function createJobDispatchHandler(
         ),
         (async () => {
           const deliveryResult = await dispatchDelivery(delivery, invocation);
-          const maintenanceResult = await maintainChanges(
-            () => post("change-prune", {}),
-            invocation,
-          );
-          const backupMaintenanceResult = await maintainBackups(
-            {
-              ...createHostedBackupMaintenance(
-                config,
-                effects,
-                controller.signal,
-              ),
-              cleanup: createHostedBackupObjectCleanup(
-                config,
-                effects,
-                controller.signal,
-              ),
-            },
-            invocation,
-          );
-          return { deliveryResult, maintenanceResult, backupMaintenanceResult };
+          // Each maintenance path is sequential: at most three calls here plus one job call.
+          // Independent paths retain progress when another service is slow.
+          const [
+            maintenanceResult,
+            backupMaintenanceResult,
+            restoreMaintenanceResult,
+          ] = await Promise.all([
+            maintainChanges(() => post("change-prune", {}), invocation),
+            maintainBackups(
+              {
+                ...createHostedBackupMaintenance(
+                  config,
+                  effects,
+                  controller.signal,
+                ),
+                cleanup: createHostedBackupObjectCleanup(
+                  config,
+                  effects,
+                  controller.signal,
+                ),
+              },
+              invocation,
+            ),
+            maintainRestores(
+              {
+                ...createHostedRestoreMaintenance(
+                  config,
+                  effects,
+                  controller.signal,
+                ),
+                cleanup: createHostedRestoreImageCleanup(
+                  config,
+                  {
+                    fetch: effects.fetch,
+                    now: () => effects.wallNow(),
+                  },
+                  controller.signal,
+                ),
+              },
+              invocation,
+            ),
+          ]);
+          return {
+            deliveryResult,
+            maintenanceResult,
+            backupMaintenanceResult,
+            restoreMaintenanceResult,
+          };
         })(),
       ]);
       // Delivery has its own durable lease/backoff. A Realtime outage must not
       // impose the scheduler's transport backoff on otherwise healthy job work.
       const result = workerSummarySchema.parse({
-        protocolVersion: 3,
+        protocolVersion: 4,
         job: jobResult,
         delivery: background.deliveryResult,
         maintenance: background.maintenanceResult,
         backupMaintenance: background.backupMaintenanceResult,
+        restoreMaintenance: background.restoreMaintenanceResult,
       });
       return Response.json(result, {
         status: jobResult.state === "interrupted" ? 503 : 200,

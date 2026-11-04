@@ -1469,6 +1469,11 @@
       "name": "public.fn_portable_restore_image_cleanup",
       "test": "scripts/tests/restore-image-cleanup.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_portable_restore_housekeeping",
+      "test": "scripts/tests/restore-housekeeping.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }
