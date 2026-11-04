@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## Chart semantics verified; continue personal JSON contracts (2026-11-04)
+
+Planner work is committed as `d1827ab`, documentation mirror `bbb38ff`, preserving
+671 original non-document files and staged drafts. Migration 0094 now preserves
+version-1 report/period/legend/chart settings and maps hidden accounts through the
+same selected-budget and historical-alias rules as planner columns. Missing and
+previously historical references stay inactive. All other choices remain exact.
+
+All 208 SQL cases across thirteen suites pass in 108.15 seconds (108.404-second
+graph). All 926 units/126 files pass in 8.76 seconds; 142 pure files individually
+reach 100% statements/branches/functions/lines (3,221/2,485/704/2,962). Static checks
+pass seven uncached tasks in 13.323 seconds. Package/Edge checks pass ten tasks,
+two cached, in 6.234 seconds; artifact checks five tasks, four cached, in 5.477.
+Both catalogs regenerate; local types remain unchanged. Hosted tables/columns stay
+98/1,006, inventory 982, UI 0.0.76 and licenses 1,271. D835's original CASE parser
+failure and intermediate checksum refusal are recorded; correction is verified.
+D836 is next unused.
+
+Thirteen-file binding: `.local/restore-chart-tested-implementation.json`.
+142 pure-source hashes/metrics: `.local/restore-chart-coverage-binding.json`.
+Logs use `.local/restore-chart-`; see [chart evidence](evidence/05.5-restore-chart-preferences.md).
+
+All eighteen browser mutation/recovery cases pass in a 74.463-second graph. Finish
+final hygiene, formatting/privacy review and guarded local commit/documentation-only
+mirror. Then continue provider choices (preferences are
+choices, never keys or capability proof), notification bodies and appearance data.
+Finish atomic publication with explicit settings conflict decisions, personal
+export, current-session public restore/jobs and shared localized recovery UI.
+Preserve original drafts. Serialize builds before SQL/browser checks. Continue
+directly through commits and compaction; website/PWA first, no GCP prerequisite.
+
 ## Planner preferences verified; continue chart account references (2026-11-04)
 
 Display preferences are committed as `e7e71dc`, documentation mirror `72cef15`,
