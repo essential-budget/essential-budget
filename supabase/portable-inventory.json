@@ -2018,6 +2018,36 @@
         "result": "jsonb",
         "created_at": "timestamptz"
       }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_job_requests",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "job_id": "uuid",
+        "actor_id": "uuid",
+        "instance_id": "uuid",
+        "session_id": "uuid",
+        "request_id": "uuid",
+        "target_stage_id": "uuid",
+        "selected_stage_ids": "uuid[]",
+        "request": "jsonb",
+        "expires_at": "timestamptz",
+        "created_at": "timestamptz"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "portable_restore_execution",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "transaction_id": "text",
+        "job_id": "uuid",
+        "claim_token": "uuid",
+        "claim_fence": "int8"
+      }
     }
   ]
 }

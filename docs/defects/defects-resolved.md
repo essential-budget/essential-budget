@@ -1,5 +1,86 @@
 # Resolved defects
 
+## D855: restore completion lookup has an ambiguous request reference
+
+The initial durable restore SQL suite passes seventeen cases and fails eight
+(11.90 seconds; 12.185-second graph). Five failures expose an unqualified request
+parameter colliding with the admission table's request column in fn_restore_result.
+Qualify the parameter and preserve the original `.local/restore-jobs-sql-first.log`.
+
+Resolved in the durable restore job increment. The corrected 25-case job suite passes. All expanded 31 job controls and the real adapter round trip pass in the wider graph and again in the final 60-case affected graph. The original finding and failed run remain recorded.
+
+## D856: restore admission accepts a disabled underlying cron job
+
+The same first suite reproduces admission succeeding when hosted configuration is
+enabled but its owned cron job is inactive. Ownership validation intentionally
+checks identity and command, not active state. Restore admission needs an explicit
+active schedule check; the fixture's anticipated unavailable code also needs to
+match the actual enforced contract. Do not count configuration alone as execution.
+
+Resolved in the durable restore job increment. The corrected 25-case job suite passes. All expanded 31 job controls and the real adapter round trip pass in the wider graph and again in the final 60-case affected graph. The original finding and failed run remain recorded.
+
+## D857: expired restore admission assumes its running claim also expired
+
+The first suite shortens an admitted request deadline while its running job lease
+remains valid. The runner passes expired=true to settlement, which correctly refuses
+with EB_JOB_LEASE_LOST. Derive that argument from the actual claim deadline so the
+expired admission can settle failure without publishing.
+
+Resolved in the durable restore job increment. The corrected 25-case job suite passes. All expanded 31 job controls and the real adapter round trip pass in the wider graph and again in the final 60-case affected graph. The original finding and failed run remain recorded.
+
+## D858: restore SQL fixture reads the role-reset command instead of its result
+
+The first suite's generic-claim assertion receives RESET because the fixture puts
+RESET ROLE after the final SELECT. Preserve the assertion and move final readback
+after role cleanup or let the enclosing rollback reset the role. A second completion
+readback uses the same ordering and must be corrected before rerunning.
+
+Resolved in the durable restore job increment. The corrected 25-case job suite passes. All expanded 31 job controls and the real adapter round trip pass in the wider graph and again in the final 60-case affected graph. The original finding and failed run remain recorded.
+
+## D859: durable restore integration fixture crosses a private package boundary
+
+The initial static graph fails source boundaries before any task completes
+(0.951 seconds). The platform integration imports two private core test files.
+Keep platform synthetic values local and retain public product imports. Review also
+moves the real SQL adapter fixture's existing scope.clear after the new job calls,
+so those calls execute in the intended live session. Preserve
+`.local/restore-jobs-static.log`; no interrupted coverage is passing evidence.
+
+Resolved in the durable restore job increment. The corrected static graph passes seven uncached tasks, including all 1,150 units and 150 per-file pure coverage gates. Final inventory lint/types/source and platform lint/types also pass. The original finding and failed run remain recorded.
+
+## D860: restore hosted transport fixture supplies a malformed synthetic token
+
+The first platform integration run passes 47 cases and fails the new hosted RPC
+case with unauthenticated (0.999 seconds; 2.976-second graph). Its placeholder token
+does not satisfy the existing hosted credential shape. Supply the established
+synthetic JWT structure with matching user, session, audience and issuer; keep
+production credential validation unchanged. This remains a transport fixture,
+not a hosted signature-verification claim. Preserve `.local/restore-jobs-integrations.log`.
+
+Resolved in the durable restore job increment. All 48 corrected integrations across four suites pass in 0.987 seconds (1.256-second graph). Production credential validation is unchanged. The original finding and failed run remain recorded.
+
+## D861: durable restore access matrix omits its new private resources
+
+The wider SQL graph has 415 passes/ten failures across 425 cases and 21 suites in
+177.70 seconds (177.973-second graph). Nine policy assertions find the two new
+private tables missing from the independent access matrix. Review also finds the
+five new routine entries absent there. The installed grants and resource inventory
+already contain them; update the independent matrix with no direct table grants,
+private helper denial and only the intended authenticated entry points. Preserve
+`.local/restore-jobs-sql.log`; do not claim a passing full wide rerun.
+
+Resolved in the durable restore job increment. All 60 corrected affected SQL cases across five suites pass in 43.59 seconds (43.856-second graph). Production SQL and application bytes are unchanged from the 415-pass/ten-failure wide graph. The original finding and failed run remain recorded.
+
+## D862: portable catalog refusal control retains the old table count
+
+The same wide SQL run's tenth failure expects 99 tables after rolling back its
+synthetic added table. The real catalog now has 101. The negative unclassified-table
+assertion itself still passes. Update only the exact post-cleanup count and retain
+its negative control; no production schema or portable classification change is
+needed for this correction.
+
+Resolved in the durable restore job increment. All 60 corrected affected SQL cases across five suites pass in 43.59 seconds (43.856-second graph). Production SQL and application bytes are unchanged from the 415-pass/ten-failure wide graph. The original finding and failed run remain recorded.
+
 ## D854: lease extension may outlive its previously checked deadline
 
 Review of current staging renewal finds that all old leases are checked before

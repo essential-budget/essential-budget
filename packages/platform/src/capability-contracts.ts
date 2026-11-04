@@ -1,4 +1,10 @@
 import type {
+  RestoreCommitRequest,
+  RestoreCommitReceipt,
+  RestoreJobReadRequest,
+  RestoreJobResult,
+} from "@essential-budget/core/restore-jobs";
+import type {
   RestoreStageRequest,
   RestoreStageResult,
 } from "@essential-budget/core/restore-staging";
@@ -295,4 +301,18 @@ export interface RestoreStagingCapability {
     request: RestoreStageRequest,
     options?: CapabilityOptions,
   ): Promise<RestoreStageResult>;
+}
+
+/** Durable restore submission and correlated completion under the current session. */
+export interface RestoreJobsCapability {
+  commit(
+    context: SessionContext,
+    request: RestoreCommitRequest,
+    options?: CapabilityOptions,
+  ): Promise<RestoreCommitReceipt>;
+  read(
+    context: SessionContext,
+    request: RestoreJobReadRequest,
+    options?: CapabilityOptions,
+  ): Promise<RestoreJobResult>;
 }

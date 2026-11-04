@@ -1,6 +1,25 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1026 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1032 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Durable restore jobs in 05.5
+
+The [durable restore job increment](../plans/migration/evidence/05.5-restore-jobs.md) accepts a
+current-session commit and executes through the existing SQL scheduler after the
+browser closes. Publication and successful job settlement share one transaction;
+current session, membership, instance, selection, preferences and claim deadlines
+remain mandatory. The shared platform exposes strictly correlated admission and
+completion. Compatibility and final browser evidence are recorded in the increment.
+Image-service composition, personal export/device preferences and complete localized
+recovery UI remain required. Continue website/PWA work without GCP or desktop gates.
+
+Two private operational tables add fourteen catalog columns and are explicitly
+excluded from portable archives. Three private invokers and two authenticated
+entry points retain exact privilege inventories. Restore-specific authority uses
+an actual transaction context and captured session; global mutation identity is
+unchanged. The shared core result contract joins job identity, owner, progress and
+publication correlation. All 150 pure files meet per-file four-metric 100% coverage.
+Frontend is 0.0.79; licenses remain 1,271 and local database types are unchanged.
 
 ## Restore lease deadlines in 05.5
 

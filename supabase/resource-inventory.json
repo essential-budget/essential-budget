@@ -294,6 +294,13 @@
       "scopeRule": "private-actor-and-instance-bound-publication-receipt",
       "test": "scripts/tests/restore-publication.database.test.ts",
       "tables": ["portable_restore_publications"]
+    },
+    {
+      "family": "portable-restore-jobs",
+      "schema": "eb_private",
+      "scopeRule": "private-current-session-admission-and-transaction-bound-execution",
+      "test": "scripts/tests/restore-jobs.database.test.ts",
+      "tables": ["portable_restore_job_requests", "portable_restore_execution"]
     }
   ],
   "functions": [
@@ -1611,6 +1618,31 @@
       "name": "eb_private.fn_require_restore_actor",
       "test": "scripts/tests/restore-session-fencing.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_restore_job_actor",
+      "test": "scripts/tests/restore-jobs.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_actor",
+      "test": "scripts/tests/restore-jobs.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_restore_job_tick",
+      "test": "scripts/tests/restore-jobs.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_restore_commit",
+      "test": "scripts/tests/restore-jobs.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_restore_result",
+      "test": "scripts/tests/restore-jobs.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

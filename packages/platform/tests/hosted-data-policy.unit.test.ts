@@ -61,6 +61,8 @@ describe("hosted data destination, identity and failure policies", () => {
       ["backup.download.mutate", "fn_backup_download"],
       ["backup.export.read", "fn_backup_download_metadata"],
       ["restore.stage.mutate", "fn_restore_stage"],
+      ["restore.commit.mutate", "fn_restore_commit"],
+      ["restore.result.read", "fn_restore_result"],
       ["recovery-key.read", "fn_recovery_key_read"],
       ["recovery-key.mutate", "fn_recovery_key_enroll"],
     ])

@@ -259,6 +259,10 @@
     "./restore-staging": {
       "types": "./dist/restore-staging.d.ts",
       "default": "./dist/restore-staging.js"
+    },
+    "./restore-jobs": {
+      "types": "./dist/restore-jobs.d.ts",
+      "default": "./dist/restore-jobs.js"
     }
   },
   "scripts": {

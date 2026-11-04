@@ -637,6 +637,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0106_restore_lease_fencing.sql",
       "sha256": "730193ad4947460f7bc169812067cf6dec9eebdd02763cb362d6acefa6e17acb"
+    },
+    {
+      "id": "0107_restore_jobs",
+      "scope": "hosted",
+      "file": "supabase/migrations/0107_restore_jobs.sql",
+      "sha256": "5bb63ad7be99becf77c577f37ba69d87a5e70144aa1829bffcc4ab437c5692f3"
     }
   ]
 }

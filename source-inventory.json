@@ -4102,5 +4102,29 @@
   "scripts/tests/restore-lease-fencing.database.test.ts": {
     "kind": "test",
     "reason": "Real PostgreSQL delayed-extension expiry, bounded chunk rollback, group atomicity and retry controls"
+  },
+  "supabase/migrations/0107_restore_jobs.sql": {
+    "kind": "effect",
+    "reason": "Durable restore admission, current captured session authority, atomic SQL scheduler execution and correlated completion"
+  },
+  "scripts/tests/restore-jobs.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL durable restore lifecycle, independent execution, cancellation, replay, authorization and late rollback controls"
+  },
+  "packages/core/src/restore-jobs.ts": {
+    "kind": "pure",
+    "reason": "Strict durable restore admission and correlated job publication schemas"
+  },
+  "packages/core/tests/restore-jobs.unit.test.ts": {
+    "kind": "test",
+    "reason": "Restore job request, completion, ownership and correlation boundary controls"
+  },
+  "packages/platform/tests/restore-jobs.integration.test.ts": {
+    "kind": "test",
+    "reason": "Shared durable restore adapter validation, uncertain submission, session isolation and hosted transport controls"
+  },
+  "packages/core/tests/restore-jobs-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic durable restore job fixtures for core boundary verification"
   }
 }

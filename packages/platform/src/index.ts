@@ -293,3 +293,5 @@ export {
   backupImageReferenceSchema,
   type BackupImageReference,
 } from "@essential-budget/core/backup-export-image";
+
+export type { RestoreJobsCapability } from "./capability-contracts.js";

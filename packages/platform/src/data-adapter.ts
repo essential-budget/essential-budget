@@ -1,4 +1,11 @@
 import {
+  restoreCommitRequestSchema,
+  restoreCommitReceiptSchema,
+  restoreJobReadRequestSchema,
+  restoreJobResultSchema,
+  requireRestoreJobResult,
+} from "@essential-budget/core/restore-jobs";
+import {
   restoreStageRequestSchema,
   restoreStageResultSchema,
   requireRestoreStageResult,
@@ -86,6 +93,7 @@ import type {
   CapabilityOptions as OperationOptions,
   BackupManagementCapability,
   RestoreStagingCapability,
+  RestoreJobsCapability,
   BackupDownloadLeaseCapability,
   BackupExportMetadataCapability,
   JobCapability,
@@ -154,7 +162,7 @@ export function createDataAdapter(input: {
       if (
         bound.mode !== "hosted" &&
         (operation.startsWith("backup.") ||
-          operation === "restore.stage.mutate" ||
+          operation.startsWith("restore.") ||
           operation === "recovery-key.read" ||
           operation === "recovery-key.mutate")
       )
@@ -245,6 +253,17 @@ export function createDataAdapter(input: {
           throw platformError("retry_later");
         }
       }
+      if (operation === "restore.result.read") {
+        try {
+          requireRestoreJobResult(
+            request,
+            result.data,
+            sessionContextSchema.parse(context).userId,
+          );
+        } catch {
+          throw platformError("retry_later");
+        }
+      }
       if (operation === "restore.stage.mutate") {
         try {
           requireRestoreStageResult(request, result.data);
@@ -327,6 +346,25 @@ export function createDataAdapter(input: {
       jobCancelRequestSchema,
       jobCancellationResultSchema,
     ),
+  };
+  const restoreJobs: RestoreJobsCapability = {
+    commit: mutation(
+      "restore.commit.mutate",
+      restoreCommitRequestSchema,
+      restoreCommitReceiptSchema,
+    ),
+    read(context, request, options = {}) {
+      const parsed = restoreJobReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "restore.result.read",
+        parsed.data,
+        restoreJobResultSchema,
+        options,
+      );
+    },
   };
   const restoreStaging: RestoreStagingCapability = {
     stage(context, request, options = {}) {
@@ -438,6 +476,7 @@ export function createDataAdapter(input: {
     backupDownloads,
     backupExports,
     restoreStaging,
+    restoreJobs,
     backups,
     recoveryKeys,
     jobs,

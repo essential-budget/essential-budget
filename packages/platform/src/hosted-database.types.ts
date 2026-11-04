@@ -168,6 +168,12 @@ export type Database = {
         destination_id: string;
         source_row: boolean;
       };
+      portable_restore_execution: {
+        transaction_id: string;
+        job_id: string;
+        claim_token: string;
+        claim_fence: string;
+      };
       portable_restore_fragments: {
         stage_id: string;
         entity: string;
@@ -199,6 +205,18 @@ export type Database = {
         metadata: DatabaseJson;
         created_at: string;
         verified_at: string | null;
+      };
+      portable_restore_job_requests: {
+        job_id: string;
+        actor_id: string;
+        instance_id: string;
+        session_id: string;
+        request_id: string;
+        target_stage_id: string;
+        selected_stage_ids: (string | null)[];
+        request: DatabaseJson;
+        expires_at: string;
+        created_at: string;
       };
       portable_restore_publications: {
         actor_id: string;
@@ -936,6 +954,12 @@ export type Database = {
         Args: Record<string, never>;
         Returns: DatabaseJson | null;
       };
+      fn_portable_restore_actor: {
+        Args: {
+          target: string | null;
+        };
+        Returns: string | null;
+      };
       fn_portable_restore_actor_key: {
         Args: {
           target: string | null;
@@ -1315,6 +1339,16 @@ export type Database = {
         Args: {
           request: DatabaseJson | null;
         };
+        Returns: DatabaseJson | null;
+      };
+      fn_restore_job_actor: {
+        Args: {
+          target_job: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_restore_job_tick: {
+        Args: Record<string, never>;
         Returns: DatabaseJson | null;
       };
       fn_saved_view_account_references: {
@@ -2748,6 +2782,18 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_resolution_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_restore_commit: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_restore_result: {
         Args: {
           request: DatabaseJson | null;
         };

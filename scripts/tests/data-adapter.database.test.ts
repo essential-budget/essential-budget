@@ -1,3 +1,6 @@
+import { restoreCommitRequestSchema } from "../../packages/core/src/restore-jobs.js";
+import { setup as restoreJobSetup } from "./restore-publication-fixture.js";
+import { auth } from "./portable-restore-fixture.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { z } from "zod";
@@ -26,6 +29,10 @@ beforeAll(async () => {
   const { manifest, sources } = readMigrations(process.cwd());
   await database.sql(migrationTransaction(manifest, "hosted", sources));
   await database.sql(fixture);
+  await database.sql(
+    readFileSync("scripts/tests/hosted-dispatch-fixture.sql", "utf8") +
+      readFileSync("supabase/hosted-dispatch-setup.sql", "utf8"),
+  );
 });
 afterAll(async () => {
   if (database) await database.dispose();
@@ -63,6 +70,8 @@ it("runs every shared data method against actual committed SQL and independent f
           "backup.download.mutate": "fn_backup_download",
           "backup.export.read": "fn_backup_download_metadata",
           "restore.stage.mutate": "fn_restore_stage",
+          "restore.commit.mutate": "fn_restore_commit",
+          "restore.result.read": "fn_restore_result",
           "recovery-key.read": "fn_recovery_key_read",
           "recovery-key.mutate": "fn_recovery_key_enroll",
         };
@@ -226,5 +235,42 @@ it("runs every shared data method against actual committed SQL and independent f
       "SELECT count(*) FROM eb_private.portable_restore_publications;",
     ),
   ).toBe("0");
+  const staged = await database.sql(`BEGIN;${auth()}
+    SELECT eb_private.fn_hosted_dispatch_configure('abcdefghijklmnopqrst','sb_publishable_${"p".repeat(32)}','sb_secret_${"s".repeat(32)}');
+    SELECT eb_private.fn_hosted_dispatch_schedule(true);
+    ${restoreJobSetup({ budgetOnly: true, requestOffset: 100000 })}
+    SELECT current_setting('synthetic.publish_request');COMMIT;`);
+  const commitRequest = restoreCommitRequestSchema.parse(
+    JSON.parse(staged.split("\n").at(-2) ?? "null"),
+  );
+  const admitted = await adapter.restoreJobs.commit(session, commitRequest);
+  expect(await adapter.restoreJobs.commit(session, commitRequest)).toEqual(
+    admitted,
+  );
+  expect(
+    await adapter.restoreJobs.read(session, { jobId: admitted.jobId }),
+  ).toMatchObject({
+    requestId: commitRequest.requestId,
+    stageId: commitRequest.stageId,
+    job: { state: "queued" },
+    publication: null,
+  });
+  await database.sql("SELECT eb_private.fn_hosted_dispatch_tick()");
+  expect(
+    await adapter.restoreJobs.read(session, { jobId: admitted.jobId }),
+  ).toMatchObject({ job: { state: "running" }, publication: null });
+  await database.sql("SELECT eb_private.fn_hosted_dispatch_tick()");
+  const restored = await adapter.restoreJobs.read(session, {
+    jobId: admitted.jobId,
+  });
+  expect(restored).toMatchObject({
+    job: { state: "succeeded", progressDone: 1 },
+    publication: { state: "published", sourceRows: 2, selectedStages: 1 },
+  });
+  expect(
+    await database.sql(
+      `SELECT count(*) FROM public.budget_access WHERE budget_id=(${json(restored.publication!.budgets[0])}#>>'{}')::uuid AND user_id='${id(1)}' AND role='owner'`,
+    ),
+  ).toBe("1");
   scope.clear();
 });
