@@ -1,5 +1,42 @@
 # Resolved defects
 
+## D849: the publication receipt is missing from the portable table inventory
+
+Found 2026-11-04 in the same publication regression graph: the retained-reference
+inventory cannot classify the new private receipt table's actor foreign key because
+the table has not yet been explicitly excluded as operational state. The actual
+retained graph still has 144 references; the receipt is not portable financial data.
+Add its exact eight columns to the excluded inventory and advance the catalog's
+expected total to 99 tables. Preserve the refusal for any future unclassified table
+and every retained-key assertion. The complete graph records 556 passes/two failures across 558 cases/33 suites
+in 258.87 seconds (259.158-second graph). The exact operational exclusion and
+99-table expectation are added; all 144 retained references remain unchanged.
+Corrected schema/constraint proof follows.
+
+## D848: private restore table inventory still expects the pre-publication count
+
+Found 2026-11-04 during the publication regression graph: the existing staging
+privilege case expects nine private restore tables although the durable publication
+receipt adds a tenth. It fails at the exact count before checking function and role
+privileges. All 26 publication cases pass. The complete graph has 556 passes/two failures across 558 cases/33 suites in
+258.87 seconds (259.158-second graph), with D849 accounting for the other refusal.
+Only the expected table count advances to ten; every RLS, hardened invoker and
+no-execute/no-DML assertion remains. Corrected affected-suite proof follows.
+
+All 69 corrected schema/staging/constraint/publication/baseline cases across five
+suites pass in 40.74 seconds (41.001-second graph). Inventory static checks pass
+seven uncached tasks in 13.494 seconds. No production SQL/application byte changes
+after the first wide graph; its 556 passes/two failures remain recorded.
+
+## D847: a restore fixture assumed padded text for a native zero sort rank
+
+Found 2026-11-04 in the first publication SQL suite: nineteen cases pass and the
+budget-only case fails because native zero is rendered `0`, not the fixture's
+assumed eight-place text. The run takes 9.61 seconds (9.898-second graph). This is
+not a stored-value change. The assertion now compares the actual numeric rank to
+zero directly; ownership, untouched preference and inbox assertions remain. No
+production code changes for this correction. Complete publication proof follows.
+
 ## D846: preference fixtures omitted initialized rows and the expanded lock inventory
 
 Found 2026-11-04 in the first complete decision graph: 187 cases pass and six fail

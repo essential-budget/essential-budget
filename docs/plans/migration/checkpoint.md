@@ -1,5 +1,56 @@
 # Migration session checkpoint
 
+## Atomic publication; continue current-session restore composition (2026-11-04)
+
+Preference decisions are committed as `bd616d6`, mirror `6fc885d`, preserving all
+671 original non-document files and staged drafts. Migration 0103 privately commits
+verified-image-backed native rows, new restoring-owner access, personal choices,
+revisions, durable replay receipts and stage disposal atomically. Receipts survive
+purge but never recreate access or reapply current preferences. Keep/use-backup
+choices remain explicit; live versions advance, including a native-default reset
+for an absent archived notification-preference row. Old work and history stay inert.
+
+The shared identifier schema and SQL cursor/delivery recognize restore. Browser
+convergence reboots session prerequisites after its marker or missing cursor history,
+retaining mutation journals and independent device preference overrides. UI is
+0.0.77. Public current-session job authorization, full personal export/device
+preference composition and localized recovery UI remain required.
+
+Initial publication SQL has 19 passes/one failure in 9.61 seconds (9.898-second graph).
+D847 corrects a padded textual-zero fixture to numeric equality. The wide graph has
+556 passes/two failures across 558 cases/33 suites in 258.87 seconds (259.158-second
+graph), including 26 passing publication controls. D848 adds the tenth table to
+an exact private inventory assertion; D849 explicitly excludes the new operational
+receipt from portable content. All native application/SQL bytes remain unchanged
+after that wide run. Corrected schema/staging/constraint/publication/baseline proof
+passes 69 cases/five suites in 40.74 seconds (41.001-second graph). Preserve both
+runs; do not describe a second full wide graph as passing.
+
+All 43 relevant session integrations/four suites pass in 2.24 seconds (4.269-second
+graph). Final inventory static checks pass seven uncached tasks in 13.494 seconds,
+including all 1,136 units/132 files in 8.70 seconds and 148 per-file pure coverage
+gates at 100% (statements/branches/functions/lines: 3,316/2,540/722/3,048). Initial
+static/package/corrected-lint results remain in [evidence](evidence/05.5-restore-publication.md).
+Catalogs regenerate; source inventory 1,017, tables/columns 99/1,014, private restore
+routines 41/tables ten, license entries 1,271. All 48 portable kinds/144 references
+remain, with new receipt metadata explicitly excluded. Local types are unchanged.
+Fifteen-file binding: `.local/restore-publication-tested-implementation.json`;
+148 pure-source hashes/totals: `.local/restore-publication-coverage-binding.json`.
+Artifacts pass five tasks, two cached, in 7.652 seconds (1,355 sources/35 artifacts).
+All twenty browser smoke cases pass in a 77.527-second graph, including actual
+committed restore and pruned-history refresh. Final source/artifact hygiene passes
+six tasks, four cached, in 5.673 seconds. Final hash/resource, formatting, privacy
+and link checks precede guarded local commit/documentation mirror. Continue directly
+into the current-session staging API; a commit is not a stopping point.
+
+Next, expose strictly scoped current-session staging/image preparation and durable
+commit submission. The authenticated worker must use real current authorization;
+never fabricate a user JWT or trust a caller-supplied actor. Closing before commit
+changes no live data; closing afterward must not stop the durable requested commit.
+Finish personal export, explicit device preference composition, streamed browser
+restore and localized shared UI. Continue across commits and compaction without
+stopping; website/PWA first, no GCP or desktop gate. D850 next unused.
+
 ## Preference decisions; continue atomic publication (2026-11-04)
 
 Shared native materialization is committed as `43109e1`, mirror `8c987ef`, preserving

@@ -569,6 +569,47 @@ publication. It neither changes preferences nor grants a publication capability;
 publication must apply the explicit choices and advance live versions in the same
 transaction. A review or valid decision alone is not a completed restore.
 
+## Atomic private publication
+
+A private publication request supplies a request ID, target stage and the explicit
+current-preference decision. Its single transaction verifies all selected image
+reservations, invokes the shared 43-kind native writer, grants restoring-user owner
+access to each new budget, applies the remaining personal rows and rebuilds live
+revisions. Any native failure, conflict, expired selection or lost current authority
+rolls back the complete operation, including the receipt and cleanup transition.
+
+`keep-current` preserves destination settings or notification preferences exactly.
+`use-backup` applies the selected source values with a fresh live version and update
+time; it never resets an existing version to the archive's old version. An absent
+archived notification-preference row explicitly resets that category to native
+defaults, while preserving a monotonic destination version. Its complete kind-
+preference set replaces existing overrides, including an empty set. Inbox rows are
+restored as inert history independently of the notification-preference choice.
+The transaction creates no notification delivery, source job or provider request.
+
+New budgets receive only restoring-user owner access. Source ordering is retained;
+new budgets without source ordering receive the native zero rank. Current budgets,
+assets and permissions remain untouched. Affected theme/icon operational revisions
+advance. Exact native values are checked after writes; only intentionally fresh
+preference versions and timestamps differ from projected source values.
+
+The private actor/instance-bound publication receipt survives staging purge. Exact
+retries return the original result after current authentication and membership
+checks, even after preference edits or changed budget access. A receipt grants
+nothing and never recreates lost access. Changed request content refuses. Selected
+stages become discarding only in the same commit, and immutable live file metadata
+continues to block retired-stage image cleanup.
+
+A personal `restore` invalidation marker contains identifiers/revisions only. The
+shared browser session reboots its prerequisites after an authorized cursor sees
+the marker, or when missing cursor history requires a full resync. That starts a
+new user/instance generation and disposes old subscriptions and caches while
+retaining the mutation journal. The new baseline includes the committed revision.
+Current device preference overrides remain independent; their explicit personal
+archive export/import composition is still required. The private helper has no
+application or service execution grant and is not public restore submission or a
+worker-authority boundary. Those remain separate required composition steps.
+
 ## Private restored image reservations and cleanup
 
 An image reservation binds the staged source file, allocated destination identity,
