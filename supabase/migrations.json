@@ -559,6 +559,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0093_restore_planner_preferences.sql",
       "sha256": "3c3381b300ee204441cacc197d5e1c890a0559cd4d1b1b4125c881394b42f177"
+    },
+    {
+      "id": "0094_restore_chart_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0094_restore_chart_preferences.sql",
+      "sha256": "8779772d20c70a24d0d69bf5560e70f2b161c20b1e2a1bfca4df9f56b2fe4005"
     }
   ]
 }

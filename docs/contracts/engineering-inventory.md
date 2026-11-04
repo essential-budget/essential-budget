@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 976 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 982 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Saved chart preferences in 05.5
+
+The [chart preference checkpoint](../plans/migration/evidence/05.5-restore-chart-preferences.md)
+adds strict retained chart choices and shared source-budget/account mapping with
+planner columns. Historical references remain inactive. All 208 SQL cases across
+thirteen suites and 926 units pass; 142 pure files meet per-file four-metric 100%.
+D835's migration parser failure is resolved. Provider choices, notification bodies,
+appearance data, publication and export/UI composition remain required. Continue
+website/PWA implementation through checkpoints without a GCP dependency.
+
+Two pure modules provide chart choices and shared account-reference validation;
+planner reuses the latter without changing its contract. Exact private SQL preserves
+layout/visibility facts and dispatches both reference families through shared mapping.
+Tables/columns remain 98/1,006; local types stay unchanged. All 142 pure files reach
+100% statements/branches/functions/lines: 3,221/2,485/704/2,962. UI stays 0.0.76 and
+licenses stay 1,271. No external provider call or current model-capability claim is
+introduced.
 
 ## Saved planner preferences in 05.5
 

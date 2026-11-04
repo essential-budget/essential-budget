@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D835: shared preference guard has an ambiguous procedural CASE expression
+
+The first chart migration catalog check fails while compiling the personal restore
+projection. Its unparenthesized Boolean CASE in an IF condition is parsed as an
+incomplete procedural expression. The entire hosted migration transaction rolls
+back; no catalog refresh or restore evidence can be claimed from that run.
+
+Status: Resolved. Parenthesize both Boolean CASE expressions and
+rerun real catalog generation and the affected restore controls. An intermediate
+local retry also refuses the pending migration checksum update before connecting.
+
+Resolution: Both CASE expressions are parenthesized and the migration ledger is
+refreshed. Local/hosted catalogs regenerate successfully. All 208 SQL cases across
+thirteen suites pass, including strict chart semantics, planner regression, native
+revalidation, privilege denials and rollback. See [chart evidence](../plans/migration/evidence/05.5-restore-chart-preferences.md).
+
 ## D834: staging privilege control still expects the previous private routine count
 
 The twelve-suite planner regression runs 196 cases: 195 pass, and the existing

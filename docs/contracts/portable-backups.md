@@ -227,6 +227,41 @@ budgets, grants and jobs remain untouched; no publication/merge choice is implie
 The reference extractor and selected-budget resolver stay private. See
 [planner preference evidence](../plans/migration/evidence/05.5-restore-planner-preferences.md).
 
+## Saved chart choices and account visibility
+
+Chart preferences accept unspecified `{}` or strict version-1 partial choices.
+Supported report IDs and daily/weekly/pay-period/monthly/quarterly/yearly periods
+are explicit. Account-balance, cash-flow bars, unresolved-expense, category and
+Sankey charts retain hidden account lists using source-budget/account pairs.
+A shared account-reference schema and one private family dispatcher keep planner
+columns and chart visibility consistent. Duplicate pairs within a list fail;
+active and historical variants do not create separate identities.
+
+Optional settings preserve legend dimensions (zero means collapsed), trend and
+normalization toggles, date-range/event/name choices, category/Sankey display
+levels, Sankey labels/amounts/percentages, receipt spending department/store grouping
+and receipt price receipt/product labels. Sankey layout fields explicitly use em
+units. Percent precision is zero through four; padding is 0.9375 through 3.75 em,
+node width 0.625 through 12.5 em and column spacing 6.25 through 31.25 em. When both
+width and spacing are retained, spacing must be at least width plus three em.
+Exact numeric validation prevents fractional boundary values from rounding into
+validity. Omission stays omission; restore invents neither defaults nor legacy units.
+
+Every account reference resolves through exactly one explicitly selected source
+budget. Planner and chart references share stable destination aliases. Identical
+old account IDs in different budgets remain distinct. Missing accounts become
+historical-account references; already historical variants remain inactive even
+when selected source data contains matching live IDs. UI consumers must honor the
+variant. All other choices remain unchanged, and native validation recomputes the
+projection before accepting the selected graph. Invalid values, unavailable source
+budgets, foreign authority or late expiry roll back the current batch. Live settings
+remain unchanged pending explicit publication conflicts/merge choices.
+
+The pure extractors are private hardened invoker functions. No saved preference
+contains credentials, routes or permission to make a provider call. Browser-local
+preferences still need composition with personal export and application settings.
+See [chart evidence](../plans/migration/evidence/05.5-restore-chart-preferences.md).
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload

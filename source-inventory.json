@@ -3902,5 +3902,29 @@
   "scripts/tests/restore-planner-preferences.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL planner preservation, scoped account identities and restore refusal controls"
+  },
+  "packages/core/src/view-account-reference.ts": {
+    "kind": "pure",
+    "reason": "Shared source-budget account reference identity with durable historical variants"
+  },
+  "packages/core/src/chart-preferences.ts": {
+    "kind": "pure",
+    "reason": "Strict retained chart choices, account visibility and exact layout compatibility"
+  },
+  "packages/core/tests/chart-preferences.unit.test.ts": {
+    "kind": "test",
+    "reason": "Retained chart choices, shared account reference identities and malformed layout coverage"
+  },
+  "packages/core/tests/chart-preferences-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic complete retained chart choices shared by unit and PostgreSQL controls"
+  },
+  "supabase/migrations/0094_restore_chart_preferences.sql": {
+    "kind": "effect",
+    "reason": "Private PostgreSQL chart validation and shared scoped account mapping for planner/chart restore"
+  },
+  "scripts/tests/restore-chart-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL chart preservation, shared account aliasing and restore refusal controls"
   }
 }

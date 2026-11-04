@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { countSchema, DomainError, uuidSchema } from "./primitives.js";
+import { countSchema, DomainError } from "./primitives.js";
+import {
+  savedViewAccountReferenceSchema,
+  viewAccountReferenceKey,
+} from "./view-account-reference.js";
 
 export const plannerFieldSchema = z.enum([
   "type",
@@ -26,12 +30,7 @@ const columnSchema = z.discriminatedUnion("kind", [
     field: plannerFieldSchema,
     ...columnState,
   }),
-  z.strictObject({
-    kind: z.enum(["account", "historical-account"]),
-    budgetId: uuidSchema,
-    accountId: uuidSchema,
-    ...columnState,
-  }),
+  savedViewAccountReferenceSchema.extend(columnState),
 ]);
 const configuredPlannerPreferencesSchema = z.strictObject({
   version: z.literal(1),
@@ -64,9 +63,7 @@ export function requireSavedPlannerPreferences(
   const sortIndices = new Set<number>();
   for (const column of value.grid.columns) {
     const identity =
-      column.kind === "field"
-        ? column.field
-        : `${column.budgetId}:${column.accountId}`;
+      column.kind === "field" ? column.field : viewAccountReferenceKey(column);
     if (columns.has(identity)) throw new DomainError("invalid_input");
     columns.add(identity);
     if (column.sortIndex !== undefined && column.sortIndex !== null) {

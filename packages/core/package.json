@@ -223,6 +223,14 @@
     "./planner-preferences": {
       "types": "./dist/planner-preferences.d.ts",
       "default": "./dist/planner-preferences.js"
+    },
+    "./view-account-reference": {
+      "types": "./dist/view-account-reference.d.ts",
+      "default": "./dist/view-account-reference.js"
+    },
+    "./chart-preferences": {
+      "types": "./dist/chart-preferences.d.ts",
+      "default": "./dist/chart-preferences.js"
     }
   },
   "scripts": {

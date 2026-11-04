@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [chart preference checkpoint](evidence/05.5-restore-chart-preferences.md)
+adds strict retained chart choices and shared source-budget/account mapping with
+planner columns. Historical references remain inactive. All 208 SQL cases across
+thirteen suites and 926 units pass; 142 pure files meet per-file four-metric 100%.
+D835's migration parser failure is resolved. Provider choices, notification bodies,
+appearance data, publication and export/UI composition remain required. Continue
+website/PWA implementation through checkpoints without a GCP dependency.
+
 The [planner preference guard](evidence/05.5-restore-planner-preferences.md)
 retains layout choices and maps account columns through explicitly selected source
 budgets. Deleted columns receive durable inactive markers, including across later

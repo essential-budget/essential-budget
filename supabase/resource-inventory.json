@@ -1519,6 +1519,21 @@
       "name": "eb_private.fn_portable_restore_budget_stage",
       "test": "scripts/tests/restore-planner-preferences.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_chart_preferences_valid",
+      "test": "scripts/tests/restore-chart-preferences.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_chart_account_references",
+      "test": "scripts/tests/restore-chart-preferences.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_saved_view_account_references",
+      "test": "scripts/tests/restore-chart-preferences.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

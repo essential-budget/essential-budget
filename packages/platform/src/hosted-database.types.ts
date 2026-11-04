@@ -627,6 +627,18 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_chart_account_references: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: (DatabaseJson | null)[];
+      };
+      fn_chart_preferences_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_current_actor: {
         Args: Record<string, never>;
         Returns: string | null;
@@ -1218,6 +1230,13 @@ export type Database = {
           request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_saved_view_account_references: {
+        Args: {
+          value: DatabaseJson | null;
+          kind: string | null;
+        };
+        Returns: (DatabaseJson | null)[];
       };
       fn_schedule_days: {
         Args: {

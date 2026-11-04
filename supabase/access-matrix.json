@@ -2208,6 +2208,21 @@
       "name": "eb_private.fn_portable_restore_budget_stage",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_chart_preferences_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_chart_account_references",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_saved_view_account_references",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }
