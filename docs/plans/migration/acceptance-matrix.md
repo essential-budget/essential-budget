@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [bill-due digest checkpoint](evidence/05.5-restore-notification-digest.md)
+retains exact per-currency totals and maps selected budget/flow references while
+keeping unavailable or historical references inactive. The initial 126-case SQL
+run has 123 passes/three fixture-ID failures; all ten corrected digest controls
+pass on unchanged production bytes, giving all 126 cases passing evidence across
+the retained runs. All 1,030 units pass and 144 pure files meet four-metric 100%.
+D837 is resolved. Other notifications, appearance data, publication and export/UI
+composition remain required. Continue website/PWA work without a GCP dependency.
+
 The [provider preference checkpoint](evidence/05.5-restore-provider-preferences.md)
 retains provider/model choices without credentials, endpoint configuration or
 capability authority. All 116 SQL cases across nine suites and 985 units pass;

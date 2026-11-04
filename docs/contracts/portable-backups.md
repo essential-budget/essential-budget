@@ -288,6 +288,37 @@ settings stay unchanged. The validator is a private hardened invoker function.
 No provider request, credential reuse, model probe or capability grant occurs.
 See [provider evidence](../plans/migration/evidence/05.5-restore-provider-preferences.md).
 
+## Retained bill-due notification digests
+
+A version-1 digest preserves its date, lead window, ordered bill snapshots and
+currency-specific totals. Each bill retains a budget snapshot, flow snapshot,
+currency, nonnegative integer minor-unit amount and due date. Repeated occurrences
+of the same flow remain distinct ordered entries. Names are retained facts, not
+lookups of current resource labels. Empty digests and zero-value bills remain valid.
+
+Totals are checked independently for every currency with exact integer arithmetic.
+Missing, duplicated, invented or overflowing totals fail. A digest never adds
+amounts across currencies, applies exchange rates or derives a historical amount
+from current flow data. Selected source budgets must have the retained bill's
+currency; restore refuses a mismatch instead of converting the amount.
+
+Active budget references map only through an explicitly selected source budget.
+An unselected budget becomes a historical-budget reference and its flow becomes
+historical-flow, preserving the original inert IDs. A selected flow maps only
+within that same source budget stage; an unavailable flow becomes historical-flow.
+Previously historical references remain inactive even if a selected source now
+contains the same ID. An active flow under a historical budget is invalid. This
+matches the existing notification policy of retaining unavailable source identity
+as inert history rather than borrowing an unrelated live destination.
+
+Native selected validation recomputes these mappings and totals. Invalid source or
+projected data, missing authority and late expiry abort the current batch and its
+cursor. Current notifications, settings, budgets and flows remain unchanged.
+All helpers are private hardened invoker functions. Future notification navigation
+must honor historical variants and recheck current access. This increment validates
+bill-due parameters only; other notification kinds, scheduling and delivery remain
+separate requirements. See [digest evidence](../plans/migration/evidence/05.5-restore-notification-digest.md).
+
 ## Durable projected rows
 
 A scoped cursor processes at most 64 rows in one transaction. Each projected payload

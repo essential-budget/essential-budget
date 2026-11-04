@@ -1,5 +1,26 @@
 # Resolved defects
 
+## D837: digest fixture identities use a different numbering representation
+
+The first 126-case digest regression records 123 passes and three failures in
+81.65 seconds (81.922-second graph). The core digest fixture builds UUID suffixes
+from hexadecimal numbers while the shared database fixture uses decimal digits.
+Its purported selected budgets and flows therefore resolve as unselected history,
+causing mapping expectations and the currency-mismatch refusal to fail. The native
+selection check alone passes but does not prove the intended selected-reference
+path with those mismatched IDs.
+
+Status: Fix under verification. Use the shared decimal-digit convention and rerun
+all digest controls, keeping mapping, currency, native and historical assertions
+intact. Production schema and SQL bytes remain unchanged.
+
+Resolution: Fixture UUID suffixes now use the shared decimal-digit convention.
+All ten corrected digest controls pass in 5.74 seconds (5.998-second graph),
+including selected references, currency mismatch, complete native validation and
+inactive variants. All 1,030 units pass again. Production bytes and every assertion
+are unchanged; the first wide run remains recorded as 123 passes/three failures.
+See [digest evidence](../plans/migration/evidence/05.5-restore-notification-digest.md).
+
 ## D836: model identifier end anchor can accept a trailing line terminator
 
 Review of the initial personal-provider schema finds that JavaScript's dollar end
