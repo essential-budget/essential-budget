@@ -13,6 +13,41 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Durable current-session restore commits
+
+After staging, mapping, image verification and explicit preference review, the
+current user submits the target stage, immutable request ID and both preference
+choices with their current fingerprint. Admission requires the configured, owned
+and active SQL schedule. It locks the whole selected group, preserves the earliest
+old expiry through final checks, and records a personal restore job plus a durable
+receipt. Overlapping active jobs are refused. No access token or passphrase is
+stored with the request.
+
+The existing SQL scheduler claims one restore in one transaction and executes it
+on a later tick. HTTP pending/backoff does not block that SQL path. A private
+transaction-ID-bound context carries only the actual admitted job, token and fence;
+restore helpers derive the actor from its captured session and recheck live user,
+membership, instance, session expiry, selected archives and claim deadline. Caller
+claims, temporary tables and custom session settings cannot create that context.
+The generic service claim API does not acquire restore work.
+
+The native graph, restoring-owner access, explicit personal choices, revisions,
+publication receipt and successful job settlement commit together. Late failure
+rolls all publication effects back before recording failure. Transaction loss leaves
+the durable running claim for another scheduler tick. Cancellation before execution
+wins; cancellation after success preserves the committed result. Active selected
+stages require cancellation before user disposal; expired cleanup stays bounded.
+Exact admission replay returns its original job after stage purge. Completion reads
+require the current owner and instance and return correlated job/publication facts.
+
+The shared restoreJobs capability validates submission and completion, rejects
+unavailable local execution, scopes every request to its user and connection, and
+preserves uncertain exact retry behavior. Closing before admission leaves live data
+unchanged. Closing after committed admission does not revoke a valid session or
+stop the independent job. Signing out or losing actual authorization prevents
+remaining execution. Browser image/service orchestration and the complete recovery
+screens are separate required work.
+
 ## Lease extension deadlines
 
 Append retains the original stage deadline. Whole-selection renewal retains the

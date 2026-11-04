@@ -1,5 +1,57 @@
 # Migration session checkpoint
 
+## Durable restore jobs; continue image-service composition (2026-11-04)
+
+Lease deadline fencing is committed as `a993a21`, mirror `ba743d0`, preserving all
+671 original non-document files and staged drafts. Migration 0107 adds authenticated
+commit/result APIs, captured current-session admission, private transaction-scoped
+execution and the existing scheduler's independent SQL tick. Claim and execution
+are separate transactions; publication and successful job settlement are atomic.
+Post-settlement expiry/session failure rolls everything back. Current lifecycle,
+membership, instance, immutable selection and explicit preferences remain required.
+Cancellation, replay after purge and private grants retain their contracts.
+
+The initial SQL suite has seventeen passes/eight failures; D855–D858 retain the
+causes and corrections. All corrected 25 cases pass in 10.24 seconds/10.540-second
+graph. The wide graph has 415 passes/ten inventory failures across 425 cases/21 suites
+(177.70 seconds; 177.973-second graph), including all 31 expanded job controls and
+the real adapter round trip passing. D861/D862 update only the independent access
+matrix and catalog-test count. All 60 corrected affected SQL cases/five suites pass in 43.59 seconds
+(43.856-second graph). Preserve both runs; no full wide rerun is claimed. D859 retains the first static boundary
+failure (0.951 seconds); corrected static passes seven uncached tasks/13.490 seconds,
+1,150 units/134 files/8.77 seconds, 150 pure files at per-file four-metric 100%
+(3,375/2,615/736/3,105). Package/Edge: ten tasks/two cached/6.985 seconds. Final root
+lint/types/source: five uncached tasks/7.544 seconds. Both catalogs regenerate;
+local types unchanged. D860 preserves the original 47-pass/one-failure transport
+fixture run; all 48 corrected integrations/four suites pass in 0.987 seconds
+(1.256-second graph). Full evidence is [here](evidence/05.5-restore-jobs.md).
+
+Shared restoreJobs commit/read validates owner, job, request, stage, progress and
+publication correlation. Frontend 0.0.79; source inventory 1,032; tables/columns
+101/1,028; twelve private restore tables/42 portable restore helpers; licenses 1,271.
+Twenty-three implementation hashes and 150 pure hashes/totals use `.local/restore-jobs-`.
+Final inventory static passes five uncached tasks/7.755 seconds; platform lint/types
+passes three tasks/one cached/4.763 seconds. D855–D862 are resolved. Artifacts pass five tasks/two cached in 7.831 seconds, inspecting 1,374 inputs and
+35 artifacts. All twenty browser smoke cases pass in a 78.013-second graph (four
+tasks/three cached). Final hygiene passes six tasks/four cached in 5.564 seconds. Complete
+formatting, privacy/links, all 23 implementation/150 pure hash checks, absence and guarded
+commit/documentation mirror follow. Complete recovery acceptance remains in progress.
+
+Continue immediately into image-service composition. Prefer the established
+current-user preparation, trusted stored-byte attestation, current-user confirmation
+pattern. Reuse runRestoreImageStep, immutable Storage and the actual decoder. Add
+only narrowly scoped RPCs; never accept browser attestation or fabricate JWT claims.
+An ignored draft at `.local/restore-image-api-draft.sql` adds an attested metadata
+field and user prepare/confirm plus service attestation RPCs. It is not installed
+or verified. `.local/restore-image-composition-design.md` describes the proposed
+bounded binary Edge handler using the existing service exchange/decoder/immutable
+Storage. Preserve the initial image deadline through final SQL confirmation even
+if staging is renewed concurrently. Verify lifecycle, cleanup and publication
+behavior before enabling grants.
+Then complete personal export/device preference choices, streamed recovery and
+localized UI. No GCP or desktop prerequisite. Commits and compaction are continuation
+points; do not stop. D863 next unused.
+
 ## Lease deadline fencing; continue durable restore jobs (2026-11-04)
 
 Session authority is committed as `0afbec0`, mirror `c4a6813`, preserving all 671

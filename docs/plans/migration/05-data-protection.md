@@ -1,5 +1,14 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [durable restore job increment](evidence/05.5-restore-jobs.md) accepts a
+current-session commit and executes through the existing SQL scheduler after the
+browser closes. Publication and successful job settlement share one transaction;
+current session, membership, instance, selection, preferences and claim deadlines
+remain mandatory. The shared platform exposes strictly correlated admission and
+completion. Compatibility and final browser evidence are recorded in the increment.
+Image-service composition, personal export/device preferences and complete localized
+recovery UI remain required. Continue website/PWA work without GCP or desktop gates.
+
 The [restore lease deadline fix](evidence/05.5-restore-lease-fencing.md) preserves
 original expiry through append and whole-selection renewal. An operation that
 crosses that deadline rolls back its extension and staged writes. Both original
