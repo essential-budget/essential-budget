@@ -4,9 +4,10 @@ Status: versioned format, private hosted capture, pinned-image verification, int
 publication and scoped management/downloads are implemented. Browser archive assembly,
 immutable selected-file staging, indexed consume-once extraction and bounded production
 authentication are implemented and locally verified. Private exact row-field/type
-validation now preserves native precision and enforces column domains. Authorized
-staging, dependency/table constraints, personal-asset export, durable atomic restore
-and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
+validation now preserves native precision and enforces column domains. Private
+actor-bound isolated row staging is implemented. Dependency/table/financial checks,
+identity remapping, image staging, public restore composition, personal-asset export,
+durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
@@ -46,6 +47,24 @@ composite conversion does not enforce table CHECKs, foreign keys, permissions or
 financial invariants; those must pass before atomic publication. The reserved
 attribution entity remains rejected until its inert storage codec is implemented.
 See [validation evidence](../plans/migration/evidence/05.5-portable-row-validation.md).
+
+## Authorized isolated row staging
+
+The private database stage binds the current actor, membership, instance and exact
+manifest. It receives canonical 64 KiB units with contiguous offsets and durable
+length/digest receipts. Exact retries return their original result. Unfinished row
+fragments stay separate until a newline; PostgreSQL assembles and validates the
+native record, preserving split UTF-8 and rows larger than one processing unit.
+A duplicate source key or malformed later row rolls back the entire submitted unit.
+
+Source IDs and personal ownership must match the manifest. Dual-scope rows cannot
+mix ownership. Exact counts, complete records and the permanent currency guard
+are required for `rows-ready`; that state does not establish complete recovery or
+permit live publication. Lease checks also run after final writes. Cancellation
+and expired cleanup remove at most 256 records per transaction. All tables and
+routines remain inaccessible to application/service roles until public transport,
+scheduled cleanup and complete restore validation are composed. See
+[staging evidence](../plans/migration/evidence/05.5-portable-restore-staging.md).
 
 ## Bounded stored container primitives
 

@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [authorized row-staging increment](evidence/05.5-portable-restore-staging.md)
+accepts 64 KiB units, assembles large native rows, rejects duplicate source keys and
+scope mismatches, and commits exact retry receipts with transactional cleanup.
+All 55 database checks, package build/type/lint checks, eighteen mutation smoke
+cases and final static/artifact checks pass. Staging remains
+private and never writes live financial rows. Dependency/table/financial validation,
+identity remapping, images, atomic publication, public transport and shared UI remain
+required. Continue website/PWA implementation without desktop or GCP dependencies.
+
 The [lossless row-validation increment](evidence/05.5-portable-row-validation.md)
 binds all 47 retained entity profiles to the actual schema and validates exact field
 sets, canonical wire types and native domains inside PostgreSQL. All 39 database

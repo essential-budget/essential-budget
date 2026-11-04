@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 898 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 900 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Authorized isolated restore staging in 05.5
+
+The [authorized row-staging increment](../plans/migration/evidence/05.5-portable-restore-staging.md)
+accepts 64 KiB units, assembles large native rows, rejects duplicate source keys and
+scope mismatches, and commits exact retry receipts with transactional cleanup.
+All 55 database checks, package build/type/lint checks, eighteen mutation smoke
+cases and final static/artifact checks pass. Staging remains
+private and never writes live financial rows. Dependency/table/financial validation,
+identity remapping, images, atomic publication, public transport and shared UI remain
+required. Continue website/PWA implementation without desktop or GCP dependencies.
+
+Five private tables and six ungranted invoker routines are explicitly classified.
+The hosted catalog has 93 tables and 954 columns; the local catalog is unchanged.
+All 128 pure source files remain byte-identical to the preceding four-metric 100%
+coverage proof. UI stays 0.0.76 and locked licenses remain 1,271.
 
 ## Lossless portable row validation in 05.5
 

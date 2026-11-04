@@ -1,5 +1,36 @@
 # Resolved defects
 
+## D797 — Actual snapshot-to-staging controls fail before completing their proof
+
+The first staging database graph reports eleven passes and two failures in 9.17
+seconds. Both failures involve actual captured rows, including the record larger
+than 4 MiB; independent row, authorization, replay, rollback, cleanup and privilege
+controls pass. The disposable wrapper intentionally hides process diagnostics.
+Capture a bounded SQLSTATE/message from a second rolled-back synthetic transaction
+to identify the failing boundary without exposing database statements or payloads.
+
+D797 diagnosis: the focused diagnostic fails both controls in 3.54 seconds with
+eleven unrelated cases skipped, observing the expected recovery-invalid 22023.
+The actual snapshot table already requires a final newline; both new fixtures
+append a second newline and therefore submit an empty record. Pass the original
+captured bytes unchanged. Preserve strict empty-record refusal and the bounded
+synthetic diagnostic. The large-row proof must still traverse actual 64 KiB units.
+
+Resolution: The fixtures submit captured bytes without a second newline. Both actual-snapshot and 5 MiB unit-assembly controls pass; empty-record rejection remains unchanged. All 55 relevant database checks pass. See
+[staging evidence](../plans/migration/evidence/05.5-portable-restore-staging.md).
+
+## D798 — Portable schema drift control retains the previous total table count
+
+The second staging database graph reports 51 passes and one failure in 38.88
+seconds. All thirteen staging controls and both catalog/privilege suites pass.
+After rejecting and removing its deliberately unclassified table, the portable
+schema control still expects 88 tables instead of 93, omitting the five newly
+classified private staging tables. Update the exact expected count while retaining
+all field/type/key checks and the deliberate unclassified-table rejection.
+
+Resolution: The drift control now expects all 93 classified tables, with its deliberate unknown-table rejection and exhaustive inventory comparisons intact. All 55 relevant database checks pass. See
+[staging evidence](../plans/migration/evidence/05.5-portable-restore-staging.md).
+
 ## D791 — First portable row proof assumes the wrong profile count and ignores transaction output
 
 The first focused database graph reports six passes and three failures in 10.716
