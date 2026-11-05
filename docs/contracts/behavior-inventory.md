@@ -20,9 +20,14 @@ and [persisted welcome](../plans/migration/evidence/06.1-welcome.md) implement t
 website portion of B01, A172 and A173. T0364/T0497 map to real graph/eligibility
 and recovery assertions; T0524/T0587/T0677 map to completion, gating, current
 selection and uncertain browser replay. T0534/T0588 map to localized retained
-feature rendering and scoped original/current visual comparisons. Final broad
-browser closeout is running. Deferred local recovery and later receipt/appearance
+feature rendering and scoped original/current visual comparisons. Final welcome
+Auth/modal and mutation/recovery smoke regressions pass. Deferred local recovery and later receipt/appearance
 consumers remain with their owners; no whole mixed-platform B01 acceptance is inferred.
+
+The [06.2 navigation boundary](../plans/migration/evidence/06.2-budget-navigation.md)
+adds A059's current-user ordering and selection persistence with real SQL, version
+conflicts, permission revocation, exact replay and existing portable-source rows.
+Its retained grid/controller consumer remains next; B02 and whole 06.2 stay open.
 
 ## Features, screens and acceptance owners
 

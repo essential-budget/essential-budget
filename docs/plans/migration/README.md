@@ -1,5 +1,12 @@
 # Migration execution guide
 
+The [06.2 navigation data checkpoint](evidence/06.2-budget-navigation.md) adds
+current-user selection and complete ordering with version conflicts, current rights,
+exact receipts and portable-source coverage. All 84 affected SQL cases, 882
+platform integrations and 1,248 units pass; all 168 pure files meet the per-file
+four-metric gate. All twenty mutation/recovery smoke cases pass. The retained grid
+and durable navigation consumer are next; full 06.2 and Phase 06 remain In progress.
+
 The [persisted welcome increment](evidence/06.1-welcome.md) implements hosted
 welcome state, no-budget completion, the retained bilingual welcome, exact sample
 retries and current selection. All 146 affected SQL cases, 879 platform integrations

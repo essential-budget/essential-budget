@@ -57,7 +57,7 @@ A055,budgets,GET,/:id,adapt,06,budgeting,Authorized platform read/RPC replaces s
 A056,budgets,POST,/,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A057,budgets,PUT,/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A058,budgets,PATCH,/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
-A059,budgets,PATCH,/:id/my-sort,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A059,budgets,PATCH,/:id/my-sort,adapt,06,budgeting,Current-user complete ordering via versioned budget.reorder; actual SQL authorization/concurrency/replay and portable-source evidence in 06.2-budget-navigation; retained grid consumer pending
 A060,budgets,DELETE,/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A061,budgets,DELETE,/:id/cascade,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A062,budgets,GET,/:id/owner-count,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation

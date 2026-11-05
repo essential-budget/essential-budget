@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1190 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1194 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Personal budget navigation in 06.2
+
+The [navigation checkpoint](../plans/migration/evidence/06.2-budget-navigation.md)
+adds one pure contract module, scoped platform operations and three SQL functions.
+Existing personal settings/sort rows and portable serializers remain authoritative.
+All 168 pure TypeScript files meet per-file four-metric 100%; actual SQL, platform
+integration and mutation smoke remain separate evidence. Both generated catalogs
+include the shared functions; native operation mapping is explicitly deferred.
+No dependency or frontend UI changes. The original grid/controller are next.
 
 ## Persisted hosted welcome in 06.1
 
