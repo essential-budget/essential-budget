@@ -170,8 +170,8 @@ A168,notifications,GET,/prefs,replace,12,notifications-diagnostics,Recipient-sco
 A169,notifications,PUT,/prefs,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
 A170,onboarding,GET,/themes,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A171,onboarding,GET,/icon-sets,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
-A172,onboarding,POST,/sample-budget,adapt,06,budgeting,Shared budget.sample command and atomic first-budget/selection RPC; durable committed receipt replaces retired route counts; see 06.1-onboarding-sample evidence; welcome UI pending
-A173,onboarding,POST,/complete-welcome,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A172,onboarding,POST,/sample-budget,adapt,06,budgeting,Shared budget.sample and atomic first-budget selection; original web welcome; durable lost-response recovery; see 06.1-onboarding-sample and 06.1-welcome evidence
+A173,onboarding,POST,/complete-welcome,adapt,06,budgeting,Strict onboarding.complete through current-session platform and hosted RPC; idempotent persisted Skip creates no budget; actual SQL and native browser evidence in 06.1-welcome
 A174,plaid-manage,PUT,/accounts/:accountId/link,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
 A175,plaid-manage,DELETE,/accounts/:accountId/link,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
 A176,plaid-manage,POST,/refresh-link-token,replace,09,banking,SimpleFIN and file operations replace provider-specific transport

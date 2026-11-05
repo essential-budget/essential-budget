@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Persisted welcome verified; continue 06.2 (2026-11-05)
+
+The prior sample checkpoint is `aee11ea`, with documents-only mirror `fe5c352`.
+The welcome increment is verified and source-bound for a guarded local commit
+and documents-only mirror. The receipt is `.local/welcome-commit-receipt.json`;
+the guard preserves all 671 original non-document files and staged bytes.
+
+Hosted welcome bootstrap/completion, supported settings invalidation, ready-state
+prerequisite refresh and the retained bilingual welcome are implemented. Close
+performs persisted Skip; manual cancellation creates no budget; uncertain samples
+replay the original command through the durable journal. Notification toasts no
+longer intercept Escape from the focused modal, and nested dialogs retain their
+individual dismissal boundary.
+
+See [welcome evidence](evidence/06.1-welcome.md). All 146 affected SQL cases, 879
+platform integrations and 1,245 units pass. All 167 pure files meet per-file
+four-metric 100%, with actual 3,936/3,161/827/3,644 totals. Seventeen final static,
+build and component tasks pass, including 25 components. Frontend is 0.0.95.
+The complete PWA run passes 79 cases with one existing unsupported WebKit
+installation-protocol skip. After the final shared-modal fix, all eighteen native
+onboarding, twenty mutation/recovery smoke and 23 Auth/preferences cases pass.
+Eight original/current visual scenarios pass all sixteen step comparisons.
+Coverage sources remain identical to the measured hashes. D963–D978 are resolved;
+D944 remains an earlier unrelated timing finding.
+
+Continue immediately into 06.2's retained budget list/create/edit UI, persisted
+selection/ordering and financial CRUD boundaries, then accounts and categories.
+Read-only inspection confirms selection and ordering need their scoped platform
+commands before the grid is connected. The foundation shell is already ported;
+full financial screens retain 06.2 ownership. Keep Phase 06 and R18 open for their
+remaining runtime/feature obligations. Do not stop at a commit or compaction,
+start a new chat, or resume GCP/desktop work.
+
 ## Sample transaction verified; continue welcome UI (2026-11-05)
 
 Capacity admission is committed as `4ce3d2a`, with documentation mirror `34f57b9`;

@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1178 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1190 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Persisted hosted welcome in 06.1
+
+The [welcome increment](../plans/migration/evidence/06.1-welcome.md) adds strict
+portable completion contracts, required hosted bootstrap state, current-session
+adapter validation and a hosted-only idempotent transaction. Existing settings,
+personal revisions, receipts and backup entities are reused. Implemented settings
+invalidations refresh prerequisites without remounting ready UI and discard
+revoked or late session work. The retained welcome and feature-list components
+use complete typed catalogs and the shared bounded modal/mutation boundaries.
+All 167 pure files meet per-file four-metric 100%; actual SQL, platform integration
+and browser evidence remains separate. No dependency or deployed resource is added.
 
 ## Hosted backup capacity admission in 05.4
 

@@ -1,5 +1,172 @@
 # Resolved defects
 
+## D975: Final root typing finds an unextended SQL adapter fixture and browser callback type
+
+The sixth static graph passes fifteen tasks, including 25 components, and stops
+at root typing after 13.857 seconds. The test-only SQL transport lacks the new
+command mapping, and the screenshot animation callback needs its structural type
+in the non-DOM script project. Extend the fixture, exercise actual completion
+through it, and type the animation promise without suppressions. Preserve
+`.local/welcome-static-sixth.log`.
+
+Resolution: The SQL transport maps and exercises completion without financial changes; the browser callback uses its structural promise type. All seventeen final static tasks and all 146 SQL cases pass. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D974: Welcome adaptation omits retained toolbar navigation and readable typography
+
+Reference review after the passing native journeys finds Back placed in the
+content footer and the original readable-fonts mode missing. Restore Back in
+the standard toolbar and apply the existing readable type mode with the original
+feature-heading and recommended-badge color exceptions. Remove the newly added
+footer controls: the retained Close action performs persisted Skip. Keep the
+approved currency/date controls; compare retained presentation
+and rerun native interaction checks after this correction.
+
+Resolution: Back is restored to the standard toolbar, Close retains Skip, and readable fonts/color exceptions match the original. All sixteen scoped reference comparisons and all eighteen final native onboarding cases pass. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D973: Escape queues a second close while persisted dismissal is pending
+
+The fourth native run passes four cases, then loses the expected failure display
+after a held Skip response. Thirteen cases do not run; total 28.3 seconds
+(35.222-second graph). The trace shows a 503 completion followed immediately by
+a second successful completion, despite the Close button being disabled. Ionic
+queues Escape dismissal behind its current dismissal lock; checking the operation
+inside canDismiss is too late. Disable backdrop/Escape dismissal for the entire
+pending or external-busy interval, then retain explicit retry after failure.
+Preserve `.local/welcome-close-diagnostic` and `.local/welcome-pwa-fourth.log`.
+
+Resolution: Pending/busy modal state disables overlay dismissal at its entry point. Held failed Close requests in both languages and engines retain the modal after Escape; only a later explicit close retries the identical request. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D972: Saving sample is presented as an uncertain request before its response
+
+The third native run passes Skip and both complete localized samples, then the
+lost-response case observes the Retry presentation while SQL has not committed.
+Three pass, one fails and fourteen do not run in 19.9 seconds (26.812-second
+graph). The modal labels every pending sample as uncertain, including saving.
+Show that retry state only for an uncertain journal entry and wait for the actual
+translated lost-response error before checking committed SQL. Preserve
+`.local/welcome-pwa-third.log`.
+
+Resolution: Only uncertain journal entries render Retry. Both native lost-response cases wait for the actual error, verify committed data, reload and replay exactly one request without duplicate rows. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D971: Remote welcome completion can change the mounted navigation boundary
+
+Review finds that initialStep is recalculated from refreshed welcome metadata
+while the current step is retained. Another tab completing onboarding can expose
+a Back button on the introduction and send it to the wrong step. Capture the
+initial navigation boundary once for the mounted welcome and verify a real
+settings invalidation preserves the current draft and back navigation.
+
+Resolution: The mounted initial step is retained once. Actual settings invalidation preserves the sample draft and returns through the correct Back sequence in Chromium and WebKit. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D970: Native sample case still reaches its deadline after correcting select lookup
+
+The second native run passes Skip/manual, then reaches the unchanged 45-second
+case deadline without a locator diagnostic. Fourteen cases do not run; total
+52.2 seconds (59.11-second graph). Preserve `.local/welcome-pwa-second.log`.
+Capture native traces and bounded interaction diagnostics before attributing the
+cause; do not extend the deadline or claim sample browser acceptance.
+The single-case diagnostic repeats the failure (54.115-second graph). Its trace
+shows the select outline intercepting center clicks on the shadow button, while
+the installed component deliberately handles pointer clicks on its host. Verify
+the public host pointer interaction and the accessible button keyboard interaction
+without forced clicks. Preserve `.local/welcome-pwa-diagnostic` and its log.
+
+Resolution: The preserved trace identifies shadow-button pointer interception by the outline. Tests use the component host for pointer interaction and its accessible button for keyboard interaction; both native engines pass without forced clicks or longer deadlines. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D969: Native sample test assumes the wrong currency control role
+
+The first native run passes the full Skip/manual case, then times out waiting for
+a combobox in sample setup. The Ionic alert-based select exposes a button. One
+case passes, one fails and fourteen do not run in 52.8 seconds (59.705-second
+graph). Preserve `.local/welcome-pwa-first.log` and its error context. Target the
+actual labeled interactive control and retain the real currency selection.
+
+Resolution: Native tests target the actual Ionic alert-select controls. Keyboard and host-pointer currency selection pass in both engines and create real JPY/BHD samples. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D968: New adapter fixtures do not satisfy the typed mutation boundary
+
+The fourth static graph passes twelve tasks, including the production build,
+and stops after 11.627 seconds. The new command fixture widens its discriminant
+and the deliberate excess-field fixture uses an object literal at a typed caller.
+Preserve `.local/welcome-static-fourth.log`. Keep the discriminant literal and pass
+the structurally compatible excess-field variable to verify runtime rejection
+without weakening production types.
+
+Resolution: Literal command fixtures and structurally compatible excess-field variables preserve the strict runtime test. Final typing and all adapter integration cases pass without suppressions. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D967: Typed translated sample name narrows editable state to its initial literal
+
+The third static graph passes nine tasks and stops at web type checking after
+9.389 seconds. The translated initial sample name infers literal state, preventing
+ordinary edits. Give the editable state its intended string type and retain strict
+catalog typing. Preserve `.local/welcome-static-third.log`.
+
+Resolution: Editable sample-name state has the intended string type. Final strict typing and bilingual native sample creation pass. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D966: Membership refresh fixture omits required identity fields
+
+The focused integrations pass 57 of 58 cases in 2.98 seconds (5.1-second graph).
+The new revoked-membership response omits instanceId and userId, so strict
+bootstrap validation correctly reports an error instead of membership-required.
+Preserve `.local/welcome-contract-third.log`; supply the complete synthetic required
+state and retain the production validation. The next run reaches the retained
+capability assertion but uses a nonexistent readBudgets method; 57 of 58 cases
+pass in 2.95 seconds (5.081-second graph). Use the existing listBudgets boundary
+and preserve `.local/welcome-integration-second.log`.
+
+Resolution: The synthetic required state includes its identities and the retained capability uses listBudgets. All 58 focused and 879 full integration cases pass; revoked refresh disposes prior capabilities and deliberate retry reselects. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D965: Retained welcome styles and decorative tagline fail repository checks
+
+The first welcome static graph stops after 1.197 seconds. The retained SASS
+contains twelve mechanically fixable style violations, including redundant vendor
+prefixes, and the decorative English word fragments are untranslated JSX. Preserve
+`.local/welcome-static-first.log`. Apply current supported CSS syntax without
+changing computed presentation and move the decorative text into typed catalogs.
+The second static graph stops in 1.165 seconds because the prefix autofix creates
+four duplicate standard mask properties. Remove the redundant identical values;
+retain `.local/welcome-static-second.log`. The restored readable-color selectors
+then require the repository’s nested SASS naming form; the fifth static graph
+stops in 1.296 seconds. Preserve `.local/welcome-static-fifth.log` and retain the
+identical compiled selectors.
+
+Resolution: Equivalent nested SASS selectors, standard mask declarations and typed decorative translations pass final styles/localization checks. Original/current retained geometry and typography comparisons pass all sixteen steps. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D964: Welcome settings events are missing from the implemented cursor protocol
+
+The second focused contract graph stops at the platform build after 4.324 seconds,
+before running tests: the new consumer compares an entity kind absent from the
+shared allowlist. The effective SQL reader also treats settings as an unknown
+protocol, forcing a full session reset after sample or Skip. Preserve
+`.local/welcome-contract-second.log`. Extend both producer/consumer allowlists and
+verify authoritative settings refresh without resetting the ready UI.
+
+Resolution: Shared and hosted SQL cursor allowlists now include settings. All 146 SQL cases and 879 integrations pass; both native engines preserve an open draft across an actual remote settings invalidation. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
+## D963: Welcome fixture refresh fills the intentionally missing-state case
+
+The first welcome contract run passes eight cases and fails one in 954 milliseconds
+(5.596-second graph). The bulk synthetic bootstrap refresh also added the field
+to a new fixture intended to test its absence, so the valid hosted shape correctly
+passed. Preserve `.local/welcome-contract-first.log`. Keep the hosted field
+required, remove it only from the intentional legacy/missing-state fixture and
+rerun without changing the production schema.
+
+Resolution: The strict missing-state fixture is corrected. All twelve focused contract cases and all 1,245 final units pass; hosted omission remains invalid and legacy local bootstrap remains supported. See
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md).
+
 ## D962: Sample draft omits first-budget eligibility and atomic selection
 
 The final retained-route review establishes that sample creation requires no
@@ -13411,3 +13578,64 @@ All 41 catalog, full principal-matrix, adapter, restore-admission and device-cho
 cases pass across five suites in 37.99 seconds (38.244-second graph). The actual
 local and hosted raw catalogs reproduce exactly. See
 `.local/recovery-rotation-catalog-second.log`.
+
+## D976 — Pruned-cursor browser fixture retains the expired bootstrap baseline
+
+The final welcome browser regression run passes nineteen cases but fails the
+pruned-cursor scenario: the dashboard remains Household instead of After retention.
+The synthetic service always returns revision one and the old budget from bootstrap,
+even after its change endpoint requires revision two. Existing production recovery
+reboots session prerequisites on missing history. Preserve
+`.local/welcome-web-final.log`; verify the current contract and repair the fixture
+without weakening authorized collection or recovery assertions.
+
+## D977 — Preferences modal does not dismiss after keyboard Escape
+
+The same browser regression run leaves the clean language modal open after
+focusing Save, tabbing to Close and pressing Escape. Its controls remain enabled.
+Investigate the shared modal dismissal boundary and native overlay lifecycle before
+claiming the new asynchronous close gate preserves existing keyboard behavior.
+Preserve `.local/welcome-web-final.log` and the original failure context.
+
+## D978 — Lazy settings catalog fault does not reach the retry state
+
+The same browser regression run renders settings normally despite a route intended
+to abort the lazy catalog request. The expected translation-load alert is absent.
+Check service-worker request ownership and fault setup before changing runtime or
+assertions. Preserve `.local/welcome-web-final.log` and the original failure context.
+
+D977 diagnostic: the native overlay has `backdropDismiss=true`, is presented, and
+the document receives Escape, but Ionic never calls its dismiss method while the
+PWA update toast is presented after it. The document listener selects the last
+overlay including notifications; that toast has no dismissal flag. Private native
+observations are retained in `.local/welcome-modal-diagnostic-third.log`. Route
+focused modal Escape through its existing guarded dismissal, respecting nested
+interactive overlays and busy/confirmation state; verify a persistent native toast
+and two stacked dialogs without waiting out or hiding the notification.
+
+D978 diagnostic: the trace confirms the worker precaches the catalog before
+navigation and serves it successfully around the page route. The fault test now
+blocks workers only in its network-failure scope and installs interception before
+navigation. The resulting alert exposes an ambiguous Try again selector because
+the PWA status also has that label; scope the action to the translation alert.
+Keep real worker/offline behavior in the separate PWA suite.
+
+D976 resolution: the synthetic bootstrap advances to the current revision and
+complete authorized collection after history pruning. The test verifies the
+second bootstrap, resumed change cursor, subsequent full collection read and
+absence of unexpected requests. The final 23-case Auth/preferences run passes.
+
+D977 resolution: focused foreground modal Escape enters the same bounded
+dismissal gate and suppresses duplicate document handling. Nested interactive
+overlays retain ownership; pending operations and dirty confirmations cannot
+queue another close. The persistent native toast/two-dialog regression, existing
+keyboard/confirmation tests and all eighteen native onboarding cases in Chromium
+and WebKit pass on the final source. All twenty mutation/recovery smoke cases
+also pass. No timeout or assertion was weakened.
+
+D978 resolution: the targeted network-failure scope blocks worker interception,
+installs the fault before navigation and verifies an actual failed request. Retry
+is selected inside the translation alert rather than the separate PWA status.
+The alert appears and recovers without a session reload; the final 23-case browser
+run passes. Real worker/offline behavior remains verified separately by the PWA
+suite; the original failed run and native trace remain private.

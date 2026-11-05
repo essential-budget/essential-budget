@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [persisted welcome increment](evidence/06.1-welcome.md) implements hosted
+welcome state, no-budget completion, the retained bilingual welcome, exact sample
+retries and current selection. All 146 affected SQL cases, 879 platform integrations
+and 1,245 units pass; all 167 pure files meet the per-file four-metric gate. The broad PWA run passes 79 cases with one existing unsupported WebKit
+installation-protocol skip. After the final modal correction, eighteen onboarding,
+twenty mutation/recovery smoke and 23 Auth/preferences cases pass. Sixteen retained
+visual step comparisons pass across eight viewport/theme/text-size scenarios.
+Continue directly into 06.2 budgets/accounts/categories; Phase 06 and mixed-platform R18 remain In progress. GCP and desktop
+validation are not prerequisites.
+
 The [explicit sample transaction](evidence/06.1-onboarding-sample.md) implements
 first-budget eligibility, complete English/Spanish sample data, atomic selection
 and welcome completion through shared mutations. Exact replay and concurrent
@@ -1247,7 +1257,7 @@ before 03.4/03.5. See the [current checkpoint](checkpoint.md) and
 | 03    | [Desktop runtime and adapters](03-desktop-adapters.md)               | 00, 01, 02 minimal schema                                  | Explicitly deferred by developer |
 | 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02; 03.1 shared/hosted boundary                            | In progress                      |
 | 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | In progress (website/PWA)        |
-| 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | Planned                          |
+| 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | In progress (website/PWA)        |
 | 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | Planned                          |
 | 08    | [Provider integrations](08-ai-integrations.md)                       | 01-04; settings shell in 06                                | Planned                          |
 | 09    | [Bank imports and matching](09-banking.md)                           | 04, 06                                                     | Planned                          |
