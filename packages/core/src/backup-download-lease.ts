@@ -19,6 +19,27 @@ export const backupDownloadLeaseRequestSchema = z.union([
     downloadId: uuidSchema,
   }),
 ]);
+export const backupDownloadReadySchema = z
+  .strictObject({
+    state: z.literal("download-ready"),
+    downloadId: uuidSchema,
+    requestId: uuidSchema,
+    budgetId: uuidSchema,
+    generationId: uuidSchema,
+    expiresAt: instantSchema,
+    capturedAt: instantSchema,
+    rowCount: countSchema.positive(),
+    byteCount: countSchema.positive(),
+    imageCount: countSchema,
+    material: recoveryKeyMaterialSchema,
+    root: backupCipherReferenceSchema.omit({ generationId: true }),
+  })
+  .refine(
+    (value) =>
+      value.imageCount <= value.rowCount &&
+      value.rowCount <= value.byteCount &&
+      value.capturedAt < value.expiresAt,
+  );
 export const backupDownloadLeaseResultSchema = z.union([
   z.strictObject({ state: z.literal("download-unavailable") }),
   z.strictObject({
@@ -26,27 +47,7 @@ export const backupDownloadLeaseResultSchema = z.union([
     downloadId: uuidSchema,
     requestId: uuidSchema,
   }),
-  z
-    .strictObject({
-      state: z.literal("download-ready"),
-      downloadId: uuidSchema,
-      requestId: uuidSchema,
-      budgetId: uuidSchema,
-      generationId: uuidSchema,
-      expiresAt: instantSchema,
-      capturedAt: instantSchema,
-      rowCount: countSchema.positive(),
-      byteCount: countSchema.positive(),
-      imageCount: countSchema,
-      material: recoveryKeyMaterialSchema,
-      root: backupCipherReferenceSchema.omit({ generationId: true }),
-    })
-    .refine(
-      (value) =>
-        value.imageCount <= value.rowCount &&
-        value.rowCount <= value.byteCount &&
-        value.capturedAt < value.expiresAt,
-    ),
+  backupDownloadReadySchema,
 ]);
 export type BackupDownloadLeaseRequest = z.infer<
   typeof backupDownloadLeaseRequestSchema

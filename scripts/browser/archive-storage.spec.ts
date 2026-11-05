@@ -594,3 +594,27 @@ for (const operation of [
     },
   );
 }
+
+for (const operation of [
+  "budget-worker-roundtrip",
+  "budget-worker-many",
+  "budget-worker-cancel",
+  "budget-worker-signout",
+]) {
+  test(
+    operation + " owns a disposable production export Worker through delivery",
+    async ({ page }) => {
+      const cancelled =
+        operation === "budget-worker-cancel" ||
+        operation === "budget-worker-signout";
+      expect(await run(page, operation)).toEqual({
+        state: "ok",
+        recovered: !cancelled,
+        cancelled,
+        release: true,
+        terminated: true,
+        cleanup: true,
+      });
+    },
+  );
+}

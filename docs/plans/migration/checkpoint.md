@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Budget export Worker; continue owner controls (2026-11-05)
+
+Startup cleanup is committed as `886b670`, documentation mirror `41453ed`, with
+671 original non-document files and staged bytes preserved. The current increment
+adds a production budget export Worker and parent current-session/renewable-hold
+composition, reusing the existing encrypted archive writer and delivery protocol.
+D946 preserves two corrected fixture error expectations; D947 reproduces and fixes
+consumed/late image-buffer retention. See
+[budget Worker evidence](evidence/05.5-budget-export-worker.md).
+
+All 48 affected integrations and all 222 actual Chromium/WebKit storage cases pass.
+Eight new native cases recover exact encrypted content, cross linked-page bounds,
+cancel work and stop delivery on sign-out, then verify cleanup and termination.
+All 1,215 units/144 files pass. All 161 pure TypeScript files meet per-file
+four-metric 100% (3,829/3,050/809/3,542). Eighteen implementation hashes and actual
+measured pure-source hashes are bound under `.local/budget-worker-`. Inventory is
+1,151; frontend remains 0.0.90 because no UI is changed yet. All thirty native
+delivery/recovery cases, 25 components and twenty mutation/recovery smoke cases
+pass. Complete formatting and artifact hygiene pass (1,514 sources/41 artifacts).
+Bound source/coverage matches; owned databases, browser profiles and gateways are
+independently absent. Final documentation receives another formatting/hygiene
+check before guarded local commit/mirror. D948 is next unused;
+D944 retains its earlier unexplained timeout.
+
+Continue owner-facing generation discovery/create/export controls using the new
+`createBrowserBudgetExportWorker`, existing backup management/job capabilities,
+current-session byte transport and shared modal. Preserve exact pending versus
+published states, bounded retries, English/Spanish copy and permission/session
+fencing. Compose the actual built Worker into BrowserSession and prove saved-file
+recovery through local SQL/service boundaries. Do not substitute the synthetic
+native generation fixture for that evidence. Phase 05 remains In progress; continue
+through checkpoints and compaction without GCP or desktop prerequisites.
+
 ## Startup archive cleanup; continue budget exports (2026-11-05)
 
 Localized restore is committed as `0a3afb1`, documentation mirror `572032c`,

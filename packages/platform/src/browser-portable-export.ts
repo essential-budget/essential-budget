@@ -16,6 +16,7 @@ export function openBrowserPortableExport(
     job: jobInput,
     held: input.held,
     lifetime,
+    ...(input.progress ? { progress: input.progress } : {}),
     compose: (held, writer) =>
       writePortableBudgetExport({ ...input, held, append: writer.append }),
   });

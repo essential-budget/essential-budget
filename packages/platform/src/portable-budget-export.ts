@@ -40,12 +40,14 @@ import { interruptible } from "./async-request.js";
 export async function writePortableBudgetExport(input: {
   held: HeldBackupDownload;
   metadata(request: BackupExportRequest, signal: AbortSignal): Promise<unknown>;
+  /** Return one owned transfer buffer; it is cleared after use or cancellation. */
   download(
     reference: BackupDownloadReference,
     signal: AbortSignal,
   ): Promise<unknown>;
   append(name: string, bytes: Uint8Array, signal: AbortSignal): Promise<void>;
   createId(): string;
+  progress?(): void;
 }) {
   const { held } = input;
   const signal = held.signal;
@@ -53,20 +55,51 @@ export async function writePortableBudgetExport(input: {
     held.assertActive();
     if (signal.aborted) throw platformError("cancelled");
   }
-  async function effect<T>(work: () => Promise<T>): Promise<T> {
+  async function effect<T>(
+    work: () => Promise<T>,
+    erase?: (value: T) => void,
+  ): Promise<T> {
     active();
-    const value = await interruptible(
-      Promise.resolve().then(() => {
-        active();
-        return work();
-      }),
-      signal,
-    );
-    active();
-    return value;
+    let received: { value: T } | undefined;
+    try {
+      const pending = Promise.resolve()
+        .then(() => {
+          active();
+          return work();
+        })
+        .then((value) => {
+          try {
+            active();
+          } catch (error) {
+            erase?.(value);
+            throw error;
+          }
+          received = { value };
+          return value;
+        });
+      const value = await interruptible(pending, signal);
+      active();
+      return value;
+    } catch (error) {
+      if (received) erase?.(received.value);
+      throw error;
+    }
+  }
+  function eraseBytes(value: unknown) {
+    if (value instanceof Uint8Array && value.buffer instanceof ArrayBuffer)
+      value.fill(0);
+  }
+  async function encryptedJson(value: unknown, recipient: string) {
+    const plaintext = new TextEncoder().encode(JSON.stringify(value));
+    try {
+      return await effect(() => encryptPortableBytes({ recipient, plaintext }));
+    } finally {
+      plaintext.fill(0);
+    }
   }
   async function append(name: string, bytes: Uint8Array) {
     await effect(() => input.append(name, bytes, signal));
+    input.progress?.();
   }
   try {
     active();
@@ -106,12 +139,7 @@ export async function writePortableBudgetExport(input: {
         nextPage,
         parts: [...parts].reverse(),
       });
-      const encrypted = await effect(() =>
-        encryptPortableBytes({
-          recipient: manifest.key.recipient,
-          plaintext: new TextEncoder().encode(JSON.stringify(page)),
-        }),
-      );
+      const encrypted = await encryptedJson(page, manifest.key.recipient);
       await append(portableEntryName(page.id), encrypted.ciphertext);
       nextPage = {
         id: page.id,
@@ -146,27 +174,38 @@ export async function writePortableBudgetExport(input: {
             objectId: entry.objectId,
             metadata: entry.metadata,
           };
-          const bytes = await effect(() => input.download(reference, signal));
-          const checked = await effect(() =>
-            validateCapturedBackupImage(reference, bytes),
+          const bytes = await effect(
+            () => input.download(reference, signal),
+            eraseBytes,
           );
-          const encrypted = await effect(() =>
-            encryptPortableBytes({
-              recipient: manifest.key.recipient,
-              plaintext: checked.bytes,
-            }),
-          );
-          part = portablePartSchema.parse({
-            kind: "image",
-            id: input.createId(),
-            objectId: entry.objectId,
-            metadata: entry.metadata,
-            plaintextBytes: encrypted.plaintextBytes,
-            plaintextSha256: encrypted.plaintextSha256,
-            ciphertextBytes: encrypted.ciphertextBytes,
-            ciphertextSha256: encrypted.ciphertextSha256,
-          });
-          ciphertext = encrypted.ciphertext;
+          let checked:
+            Awaited<ReturnType<typeof validateCapturedBackupImage>> | undefined;
+          try {
+            checked = await effect(
+              () => validateCapturedBackupImage(reference, bytes),
+              (value) => value.bytes.fill(0),
+            );
+            const encrypted = await effect(() =>
+              encryptPortableBytes({
+                recipient: manifest.key.recipient,
+                plaintext: checked!.bytes,
+              }),
+            );
+            part = portablePartSchema.parse({
+              kind: "image",
+              id: input.createId(),
+              objectId: entry.objectId,
+              metadata: entry.metadata,
+              plaintextBytes: encrypted.plaintextBytes,
+              plaintextSha256: encrypted.plaintextSha256,
+              ciphertextBytes: encrypted.ciphertextBytes,
+              ciphertextSha256: encrypted.ciphertextSha256,
+            });
+            ciphertext = encrypted.ciphertext;
+          } finally {
+            eraseBytes(bytes);
+            checked?.bytes.fill(0);
+          }
         } else {
           const reference: BackupDownloadReference = {
             id: entry.id,
@@ -174,22 +213,29 @@ export async function writePortableBudgetExport(input: {
             ciphertextBytes: entry.ciphertextBytes,
             ciphertextSha256: entry.ciphertextSha256,
           };
-          const bytes = await effect(() => input.download(reference, signal));
-          const checked = await effect(() =>
-            validateBackupObject(reference, bytes),
+          const bytes = await effect(
+            () => input.download(reference, signal),
+            eraseBytes,
           );
-          part = portablePartSchema.parse({
-            kind: "data",
-            id: entry.id,
-            entity: entry.entity,
-            offset: entry.offset,
-            rows: entry.rows,
-            plaintextBytes: entry.plaintextBytes,
-            plaintextSha256: entry.plaintextSha256,
-            ciphertextBytes: entry.ciphertextBytes,
-            ciphertextSha256: entry.ciphertextSha256,
-          });
-          ciphertext = checked.ciphertext;
+          try {
+            const checked = await effect(() =>
+              validateBackupObject(reference, bytes),
+            );
+            part = portablePartSchema.parse({
+              kind: "data",
+              id: entry.id,
+              entity: entry.entity,
+              offset: entry.offset,
+              rows: entry.rows,
+              plaintextBytes: entry.plaintextBytes,
+              plaintextSha256: entry.plaintextSha256,
+              ciphertextBytes: entry.ciphertextBytes,
+              ciphertextSha256: entry.ciphertextSha256,
+            });
+            ciphertext = checked.ciphertext;
+          } finally {
+            eraseBytes(bytes);
+          }
         }
         await append(portableEntryName(part.id), ciphertext);
         progress = next;
@@ -202,12 +248,7 @@ export async function writePortableBudgetExport(input: {
     if (position !== 0 || nextPage === null)
       throw platformError("recovery_invalid");
     const portable = createPortableExportManifest(manifest, progress, nextPage);
-    const encrypted = await effect(() =>
-      encryptPortableBytes({
-        recipient: manifest.key.recipient,
-        plaintext: new TextEncoder().encode(JSON.stringify(portable)),
-      }),
-    );
+    const encrypted = await encryptedJson(portable, manifest.key.recipient);
     await append("manifest.age", encrypted.ciphertext);
     active();
     return portable;

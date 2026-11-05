@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { platformError } from "@essential-budget/core/errors";
 import { writePortableBudgetExport } from "../src/portable-budget-export.js";
 import {
@@ -253,5 +253,51 @@ describe("held-generation portable budget export", () => {
       expect(writes).toBe(1);
       expect(h.source.owner.signal.aborted).toBe(false);
     }
+  });
+  it("clears consumed downloads between parts and after verification failure", async () => {
+    for (const corrupt of [false, true]) {
+      const h = await setup(),
+        received: Uint8Array[] = [];
+      const run = writePortableBudgetExport({
+        ...h.input,
+        async download(reference) {
+          for (const previous of received)
+            expect(previous.every((byte) => byte === 0)).toBe(true);
+          const bytes = await h.source.download(reference);
+          if (corrupt) bytes[bytes.length - 1] = bytes[bytes.length - 1]! ^ 1;
+          received.push(bytes);
+          return bytes;
+        },
+      });
+      if (corrupt)
+        await expect(run).rejects.toEqual(platformError("recovery_invalid"));
+      else {
+        await run;
+        await recoverPortableExportFixture(h.archive, h.source);
+      }
+      expect(received.length).toBeGreaterThan(0);
+      expect(received.every((bytes) => bytes.every((byte) => byte === 0))).toBe(
+        true,
+      );
+    }
+  });
+  it("clears a download that settles after export cancellation", async () => {
+    const h = await setup();
+    let resolve!: (bytes: Uint8Array) => void;
+    const download = vi.fn(
+      () =>
+        new Promise<Uint8Array>((done) => {
+          resolve = done;
+        }),
+    );
+    const run = writePortableBudgetExport({ ...h.input, download }),
+      checked = expect(run).rejects.toEqual(platformError("cancelled"));
+    await vi.waitFor(() => expect(download).toHaveBeenCalledOnce());
+    h.source.owner.abort();
+    await checked;
+    const bytes = new Uint8Array([1, 2, 3]);
+    resolve(bytes);
+    await vi.waitFor(() => expect(bytes).toEqual(new Uint8Array(3)));
+    expect(h.archive.has("manifest.age")).toBe(false);
   });
 });

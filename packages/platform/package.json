@@ -163,6 +163,14 @@
     "./browser/archive-maintenance.worker": {
       "types": "./dist/browser/archive-maintenance.worker.d.ts",
       "default": "./dist/browser/archive-maintenance.worker.js"
+    },
+    "./browser-budget-export-worker": {
+      "types": "./dist/browser-budget-export-worker.d.ts",
+      "default": "./dist/browser-budget-export-worker.js"
+    },
+    "./browser/budget-export.worker": {
+      "types": "./dist/browser/budget-export.worker.d.ts",
+      "default": "./dist/browser/budget-export.worker.js"
     }
   },
   "scripts": {

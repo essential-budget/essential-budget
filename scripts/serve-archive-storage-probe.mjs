@@ -11,6 +11,7 @@ const result = spawnSync(
     "packages/platform/probes/archive-storage.main.ts",
     "packages/platform/probes/archive-storage.worker.ts",
     "packages/platform/probes/personal-export.worker.ts",
+    "packages/platform/probes/budget-export.worker.ts",
     "--target=browser",
     "--outdir=.local/archive-storage-probe",
   ],
@@ -23,6 +24,7 @@ const files = new Map(
     "archive-storage.main.js",
     "archive-storage.worker.js",
     "personal-export.worker.js",
+    "budget-export.worker.js",
   ].map((name) => [
     "/" + name,
     readFileSync(

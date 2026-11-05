@@ -4570,5 +4570,37 @@
   "scripts/browser/archive-maintenance.spec.ts": {
     "kind": "test",
     "reason": "Native startup cleanup preserves active/foreign files and reclaims abandoned canonical jobs."
+  },
+  "packages/core/src/budget-export-worker.ts": {
+    "kind": "pure",
+    "reason": "Bind budget export Worker commands, bounded transfers and exact captured completion."
+  },
+  "packages/platform/src/budget-export-worker.ts": {
+    "kind": "effect",
+    "reason": "Disposable budget export Worker messaging, held-generation IO, archive verification and bounded delivery lifecycle; pure transfer validation lives in the measured core contract."
+  },
+  "packages/platform/src/browser-budget-export-worker.ts": {
+    "kind": "effect",
+    "reason": "Disposable budget export Worker messaging, held-generation IO, archive verification and bounded delivery lifecycle; pure transfer validation lives in the measured core contract."
+  },
+  "packages/platform/src/browser/budget-export.worker.ts": {
+    "kind": "effect",
+    "reason": "Disposable budget export Worker messaging, held-generation IO, archive verification and bounded delivery lifecycle; pure transfer validation lives in the measured core contract."
+  },
+  "packages/core/tests/budget-export-worker.unit.test.ts": {
+    "kind": "test",
+    "reason": "Independent exact-generation, transfer bounds and Worker protocol refusal regressions."
+  },
+  "packages/platform/tests/browser-budget-export-worker.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real MessageChannel transfer, session fencing, renewable hold and disposable budget Worker lifecycle regressions."
+  },
+  "packages/platform/probes/budget-export.worker.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic native browser production budget Worker lifetime, independent archive recovery and disk cleanup evidence."
+  },
+  "packages/platform/probes/budget-worker-browser-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic native browser production budget Worker lifetime, independent archive recovery and disk cleanup evidence."
   }
 }

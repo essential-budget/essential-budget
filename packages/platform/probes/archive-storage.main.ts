@@ -1,3 +1,4 @@
+import { executeBudgetWorkerProbe } from "./budget-worker-browser-fixture.js";
 import { executePersonalWorkerProbe } from "./personal-worker-browser-fixture.js";
 interface ProbeWorker {
   postMessage(value: unknown): void;
@@ -13,6 +14,8 @@ function run(
   request: { operation: string; runId: string },
   keep = false,
 ): Promise<unknown> {
+  if (request.operation.startsWith("budget-worker-"))
+    return executeBudgetWorkerProbe(request.operation, request.runId);
   if (request.operation.startsWith("personal-worker-"))
     return executePersonalWorkerProbe(request.operation, request.runId);
   const worker = new Worker(

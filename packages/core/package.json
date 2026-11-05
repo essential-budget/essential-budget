@@ -299,6 +299,10 @@
     "./archive-maintenance": {
       "types": "./dist/archive-maintenance.d.ts",
       "default": "./dist/archive-maintenance.js"
+    },
+    "./budget-export-worker": {
+      "types": "./dist/budget-export-worker.d.ts",
+      "default": "./dist/budget-export-worker.js"
     }
   },
   "scripts": {
