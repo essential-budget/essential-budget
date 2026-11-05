@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## Localized personal export; continue streamed restore (2026-11-04)
+
+Disposable Worker implementation is committed as `a774896`, documentation mirror
+`5eaef21`, preserving 671 original non-document files and staged bytes. The current
+increment connects localized recovery preparation, explicit device preferences and
+strict service-worker registration to an actual user download. All eight new native
+Chromium/WebKit UI cases pass, including exact independent ZIP recovery from real
+local SQL after capture cleanup, retries, cancellation and modal closure. D899–D910
+retain original failures and corrections in the [evidence](evidence/05.5-personal-export-ui.md).
+
+All 1,180 units/139 files and 144 affected integrations/fourteen suites pass. All
+156 pure files reach per-file four-metric 100% (3,588/2,798/769/3,309). The full PWA
+graph passes 21 cases with only the existing Chromium-only installation check
+skipped under WebKit. Artifacts pass with 1,441 sources and 37 artifacts. All twenty
+mutation/recovery smoke cases pass; final hygiene and full formatting pass. Twenty
+implementation hashes and all 156 pure hashes match actual coverage. Disposable
+databases, browser profiles and gateway certificate directories are absent. Guarded
+local commit/mirror records this checkpoint with privacy/link and original-byte
+preservation checks.
+Bindings and logs use `.local/personal-export-ui-`. Source inventory 1,089; frontend
+0.0.87; no catalog/schema/dependency change. D911 next unused; phase 05 In progress.
+Continue streamed rows/projection before images, durable restore publication,
+explicit preference adoption and localized recovery. Budget export controls and
+startup cleanup composition remain required. No GCP or desktop prerequisite.
+Continue through checkpoints and context compaction without stopping.
+
 ## Disposable export Worker; continue localized delivery (2026-11-04)
 
 Current-session image downloads are committed as `0236aa3`, mirror `4cba948`, with

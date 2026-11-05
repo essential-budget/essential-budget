@@ -1,17 +1,31 @@
 # Portable recovery sets
 
-Status: versioned format, private hosted capture, pinned-image verification, internal
-publication and scoped management/downloads are implemented. Browser archive assembly,
-immutable selected-file staging, indexed consume-once extraction and bounded production
-authentication are implemented and locally verified. Private exact row-field/type
-validation now preserves native precision and enforces column domains. Private
-actor-bound isolated row staging, native table constraints and selected-source
-references, stable destination keys and scoped historical resource identities are
-implemented. Inert attribution storage and its exact codec are implemented, with replay-stable scoped actor bindings and provisional budget row projection.
-Bounded durable budget/personal projection and complete selected native validation are implemented. Actual native financial trials are implemented. Remaining JSON semantics, scheduled cleanup invocation, public restore composition, personal-asset export,
-durable atomic publication and shared UI remain required. Passing metadata, CRC or authentication alone does not establish a
-complete verified restore. See
-[authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
+Status: versioned encrypted archives, private hosted capture/publication,
+current-owner management/download access, immutable browser staging and indexed
+authentication are implemented. Exact row validation, isolated staging, durable
+projection, native financial trials, scoped image attestation and atomic durable
+restore publication are implemented. The website/PWA now exposes localized personal
+export through actual encrypted attachments. Streamed restore composition, explicit
+device-preference adoption, complete recovery and budget export screens, and startup
+recovery of pending temporary jobs remain required. Metadata, CRC or authentication
+alone never establishes a verified domain restore.
+
+## Personal export screen and save handoff
+
+The current session supplies a transient export controller. The existing passphrase
+rules, independent retrieval choice and crypto Worker prepare a verified encrypted
+identity without enrolling an unrelated budget key. Device preferences are included
+only when explicitly selected. Retries retain encrypted material only inside the
+open controller and take a fresh capture. Cancellation, dismissal and scope changes
+clear the controller and revoke download access.
+
+Registration checks the exact activated app worker, current controller and scope,
+then validates its correlated one-use URL. Lookup/acknowledgment and cancellation
+are bounded. A user click starts the attachment after capture release. Delivery is
+reported as handed to the browser, not an operating-system save. Pending/foreign
+cleanup is retained honestly. English/Spanish controls share StandardModalLayout.
+See [verification](../plans/migration/evidence/05.5-personal-export-ui.md) and the
+[export guide](../user-documentation/personal-export.md).
 
 ## Disposable personal export Worker
 
