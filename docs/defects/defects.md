@@ -1536,3 +1536,13 @@ directories. Subsequent checks cover both temporary roots. The earlier profile
 lifecycle cause remains unestablished; this increment changes no browser fixture
 or production storage code. Do not infer that removal fixes the underlying
 retention mechanism.
+
+## D988 — Multi-owner budget deletion still lacks the retained refusal
+
+Read-only review of retained budget controls finds a distinct refusal when more
+than one owner exists. The current shared delete branch verifies the acting owner
+and empty-content constraints but does not check the number of owners. The new
+form must not claim complete deletion parity from existing mutation smoke. Verify
+and implement the authoritative co-owner deletion boundary with its member-count
+projection and concurrency tests before complete 06.2/07.1 ownership acceptance.
+This finding is separate from the initial manual form and confirmed-detail port.

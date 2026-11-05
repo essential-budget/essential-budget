@@ -1,5 +1,29 @@
 # Migration session checkpoint
 
+## Manual budget forms verified; continue deletion and grid (2026-11-05)
+
+Navigation is committed as `95a6a3f`, with documents-only mirror `5aefe65`; all
+671 original non-document files and staged bytes are preserved. The current form
+increment passes 904 platform integrations, 1,254 units, seventeen static/build
+and component tasks, all twenty mutation/recovery smoke and 34 native-browser
+form/onboarding cases. All 170 pure files meet per-file four-metric 100%, totaling
+3,994/3,207/839/3,697. Sixteen retained manual-row and eight conflict-layout
+comparisons pass. Frontend is 0.0.96; see [form evidence](evidence/06.2-budget-forms.md).
+
+D984–D987 and D989–D994 are corrected with preserved failed logs. D988 remains
+open. Verify the bound sources, coverage, formatting, privacy, links and absence
+of disposable resources, then record the guarded implementation commit and
+separate documents-only mirror in `.local/budget-forms-commit-receipt.json`.
+Immediately continue with the authoritative multi-owner deletion refusal and
+sharing metadata, then the retained grouped grid, durable selection/order and
+scoped grid settings. Original grouping uses explicit private/shared state; do
+not infer personal ownership from an owner role or silently substitute a member
+count for that state. Review its schema and portable projection before adding it.
+
+Continue accounts/categories after those dependencies. Later appearance, sharing
+and creation modes remain pending, and complete 06.2/Phase 06 stay open. No GCP,
+desktop work or chat handoff is needed; this commit is a continuation point.
+
 ## Navigation controller verified; continue retained grid (2026-11-05)
 
 Navigation SQL is committed as `3cd34ee`, with documents-only mirror `5132f3b`;

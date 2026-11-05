@@ -39,9 +39,13 @@ Use bundled theme/icon defaults rather than a public gallery. Verify signed-out,
 The [navigation data checkpoint](evidence/06.2-budget-navigation.md) implements
 current-person selection/order, current rights, version conflicts, replay and
 portable-source compatibility. All twenty mutation/recovery smoke cases pass. The [durable controller](evidence/06.2-budget-navigation-session.md) now covers
-scoped journals, optimistic state and concurrent refresh. Continue with
-the original budget grid/create/edit consumers,
-then accounts and categories. No whole 06.2 acceptance is inferred.
+scoped journals, optimistic state and concurrent refresh. The
+[manual-form checkpoint](evidence/06.2-budget-forms.md) adds retained create/edit and
+explicit conflict resolution over immutable full details. All 34 affected browser
+cases, twenty mutation/recovery smoke cases and 24 scoped visual comparisons pass.
+Continue directly with D988's co-owner deletion boundary and the grouped grid,
+then accounts/categories. Appearance/sharing and later creation modes remain
+pending. No whole 06.2 acceptance is inferred.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 

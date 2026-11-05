@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1201 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1208 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained manual budget consumers in 06.2
+
+The [form checkpoint](../plans/migration/evidence/06.2-budget-forms.md) adds one pure
+name-feedback module, immutable full confirmed collection details, retained
+create/edit/error controls and explicit conflict choices. Native browser tests
+exercise committed SQL, repeated conflicts, uncertain replay, draft protection
+and revocation. All 170 pure files meet the four-metric gate. Sixteen manual-row
+and eight conflict-layout comparisons cover retained source geometry and styles.
+No dependency, SQL object or archive format changes; frontend advances to 0.0.96.
+The grouped grid, authoritative sharing state and D988 deletion rule remain next.
 
 ## Durable navigation controller in 06.2
 
