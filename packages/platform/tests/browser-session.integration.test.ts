@@ -821,6 +821,7 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
     ...budget,
     receiptsFirst: false,
     shareDetailsVisibleToAll: false,
+    sharingMode: "personal",
     isAiGenerated: false,
     themeId: null,
     iconSetId: null,

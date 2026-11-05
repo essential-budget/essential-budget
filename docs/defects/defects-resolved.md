@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D1004: Legacy receipt follow-up can reuse a read invalidated by its own write
+
+Review of the grouping-response draft finds that immediate refresh can reuse an
+in-flight read captured before the mutation. That read is correctly fenced out,
+but no subsequent request fills the omitted grouping details. Wait for the old
+read to settle, recheck lifetime and missing details, then issue one bounded fresh
+read. Preserve the explicit stale-read integration regression and current failure
+handling; a failed follow-up must never turn a committed mutation into a failed write.
+
+Resolution: All 910 platform integrations pass, including the regression that fences out the old read and observes exactly one fresh request. Failure of that follow-up preserves committed success and exposes the bounded read retry. See
+[grouping read evidence](../plans/migration/evidence/06.2-budget-sharing-reads.md).
+
+## D1005: Historical-receipt SQL fixture omits parentheses around JSON extraction
+
+The first grouping-read SQL run passes 45 cases and fails the new historical
+receipt case. Its fixture mixes chained JSON extraction and key subtraction
+without grouping the extracted object. Correct that fixture expression and rerun
+the complete read suite; preserve `.local/budget-sharing-reads-sql-first.log`.
+
+Resolution: The extracted JSON object is explicitly parenthesized before key subtraction. All eleven authorized-read cases pass, including exact historical receipt replay; the original failed run remains preserved. See
+[grouping read evidence](../plans/migration/evidence/06.2-budget-sharing-reads.md).
+
 ## D999: Sharing storage migration includes hosted-only snapshot tables in the shared scope
 
 The first raw-type regeneration fails while applying the new shared migration to

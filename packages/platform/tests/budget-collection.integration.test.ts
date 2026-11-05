@@ -28,6 +28,7 @@ const entity = budgetEntitySchema.parse({
   version: 1,
   receiptsFirst: false,
   shareDetailsVisibleToAll: false,
+  sharingMode: "personal",
   isAiGenerated: false,
   themeId: null,
   iconSetId: null,
@@ -488,4 +489,82 @@ it("exposes only confirmed full details and clears them with the session", async
   expect(store.getSnapshot().details[id]).toEqual(receipt.entities[0]?.entity);
   lifetime.abort();
   expect(store.getSnapshot().details).toEqual({});
+});
+
+it("retires a historical receipt and refreshes its missing grouping without replaying the write", async () => {
+  const { store, data, write, read } = fixture();
+  const { sharingMode, ...legacy } = entity;
+  expect(sharingMode).toBe("personal");
+  const historical = {
+    ...receipt,
+    entities: [
+      {
+        kind: "budget" as const,
+        entity: { ...legacy, version: 2, name: "Legacy rename" },
+      },
+    ],
+  };
+  const pending = store.mutate(rename);
+  write.resolve(historical);
+  expect(await pending).toEqual(historical);
+  expect(store.getSnapshot().details[id]).toBeUndefined();
+  await vi.waitFor(() => expect(data.listBudgets).toHaveBeenCalledTimes(1));
+  read.resolve({
+    scopeRevision: 5,
+    budgets: [
+      { ...entity, version: 2, sharingMode: "shared", name: "Legacy rename" },
+    ],
+  });
+  await vi.waitFor(() =>
+    expect(store.getSnapshot().details[id]?.sharingMode).toBe("shared"),
+  );
+  expect(data.mutateBudget).toHaveBeenCalledTimes(1);
+  expect(store.getSnapshot().pending).toEqual([]);
+  store.dispose();
+});
+
+it("keeps a committed historical mutation successful when its follow-up read fails", async () => {
+  const { store, data, write, read } = fixture();
+  const { sharingMode, ...legacy } = entity;
+  expect(sharingMode).toBe("personal");
+  const historical = {
+    ...receipt,
+    entities: [{ kind: "budget" as const, entity: { ...legacy, version: 2 } }],
+  };
+  const pending = store.mutate(rename);
+  write.resolve(historical);
+  expect(await pending).toEqual(historical);
+  read.reject(platformError("retry_later"));
+  await vi.waitFor(() =>
+    expect(store.getSnapshot().error?.code).toBe("retry_later"),
+  );
+  expect(data.mutateBudget).toHaveBeenCalledTimes(1);
+  expect(data.listBudgets).toHaveBeenCalledTimes(1);
+  store.dispose();
+});
+
+it("waits out a stale in-flight read before refreshing a historical receipt's details", async () => {
+  const { store, data, write, read } = fixture();
+  const { sharingMode, ...legacy } = entity;
+  expect(sharingMode).toBe("personal");
+  const earlier = store.refresh();
+  await vi.waitFor(() => expect(data.listBudgets).toHaveBeenCalledTimes(1));
+  const mutation = store.mutate(rename);
+  write.resolve({
+    ...receipt,
+    entities: [{ kind: "budget", entity: { ...legacy, version: 2 } }],
+  });
+  await mutation;
+  data.listBudgets.mockResolvedValue({
+    scopeRevision: 6,
+    budgets: [{ ...entity, version: 2, sharingMode: "shared" }],
+  });
+  read.resolve({ scopeRevision: 5, budgets: [entity] });
+  await earlier;
+  await vi.waitFor(() =>
+    expect(store.getSnapshot().details[id]?.sharingMode).toBe("shared"),
+  );
+  expect(data.listBudgets).toHaveBeenCalledTimes(2);
+  expect(data.mutateBudget).toHaveBeenCalledTimes(1);
+  store.dispose();
 });

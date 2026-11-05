@@ -172,6 +172,18 @@ export function createBudgetCollection(input: {
     return operation;
   }
 
+  function refreshIncompleteDetails() {
+    // A read started before the write is fenced out. Wait for it to finish before
+    // requesting the missing current details, rather than reusing that stale read.
+    void (reading ?? Promise.resolve())
+      .catch(() => {})
+      .then(() => {
+        if (!closed && confirmed.rows.some((row) => !confirmed.details[row.id]))
+          return refresh();
+      })
+      .catch(() => {});
+  }
+
   function retire(requestId: string) {
     pending.delete(requestId);
     try {
@@ -184,6 +196,7 @@ export function createBudgetCollection(input: {
   function dispatch(entry: Pending): Promise<BudgetMutationResult> {
     const command = entry.command;
     const resource = budgetMutationResource(command);
+    let refreshDetails = false;
     // Defer the pipeline until the promise is installed; subscribers can reenter.
     const operation = Promise.resolve()
       .then(() => {
@@ -202,6 +215,9 @@ export function createBudgetCollection(input: {
           throw platformError("transport_outcome_unknown");
         confirmed = applyBudgetReceipt(confirmed, receipt);
         retire(command.requestId);
+        refreshDetails = receipt.entities.some(
+          ({ entity }) => !("sharingMode" in entity),
+        );
         return receipt;
       })
       .catch((failure: unknown) => {
@@ -221,7 +237,10 @@ export function createBudgetCollection(input: {
       })
       .finally(() => {
         epoch = Symbol();
-        if (!closed) publish();
+        if (!closed) {
+          publish();
+          if (refreshDetails) refreshIncompleteDetails();
+        }
       });
     pending.set(command.requestId, {
       ...entry,

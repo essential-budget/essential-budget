@@ -16,6 +16,7 @@ const entity = {
   currency: "JPY",
   receiptsFirst: false,
   shareDetailsVisibleToAll: false,
+  sharingMode: "personal",
   isAiGenerated: false,
   themeId: null,
   iconSetId: null,
@@ -279,4 +280,43 @@ describe("explicit sample budget admission", () => {
       }),
     ).toBe(false);
   });
+});
+
+it("requires persisted grouping on current reads and keeps historical receipts exact", () => {
+  const { sharingMode, ...legacyEntity } = entity;
+  expect(sharingMode).toBe("personal");
+  const legacy = {
+    requestId,
+    entities: [{ kind: "budget", entity: legacyEntity }],
+    deleted: [],
+    scopeRevision: 1,
+  };
+  expect(budgetMutationResultSchema.parse(legacy)).toEqual(legacy);
+  expect(budgetEntitySchema.safeParse(legacyEntity).success).toBe(false);
+  expect(
+    budgetListResultSchema.safeParse({
+      scopeRevision: 1,
+      budgets: [legacyEntity],
+    }).success,
+  ).toBe(false);
+  for (const sharingMode of ["personal", "shared"])
+    expect(
+      budgetListResultSchema.parse({
+        scopeRevision: 1,
+        budgets: [{ ...entity, sharingMode }],
+      }).budgets[0]?.sharingMode,
+    ).toBe(sharingMode);
+  for (const sharingMode of ["public", null, true, "owner"])
+    expect(
+      budgetMutationResultSchema.safeParse({
+        ...legacy,
+        entities: [{ kind: "budget", entity: { ...entity, sharingMode } }],
+      }).success,
+    ).toBe(false);
+  expect(
+    budgetCommandSchema.safeParse({
+      ...update,
+      patch: { sharingMode: "shared" },
+    }).success,
+  ).toBe(false);
 });

@@ -13,8 +13,9 @@ Hosted migration `0120` adds `backup_snapshots.content_version`, preserving vers
 1 for captured generations and using version 2 for new captures. Both generated
 catalogs, portable field dispositions and private codec access inventories include
 the additions. Strict versioned source validation and compatible destination
-projection preserve old recovery sets. Budget RPC/UI consumers remain the next
-06.2 increment; see [storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+projection preserve old recovery sets. Migration `0121` includes the setting in authorized reads and newly committed
+receipts while retaining exact historical receipt replay. The grouped grid remains
+next; see [storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
 
 ## Budget ownership read and deletion refusal
 

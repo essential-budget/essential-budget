@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [06.2 grouping read checkpoint](evidence/06.2-budget-sharing-reads.md) carries
+persisted state through current reads and new receipts while preserving exact old
+receipt replay. All 46 selected SQL cases pass after the recorded fixture correction;
+all 910 platform integrations, 1,260 units, seventeen static/build/component tasks
+and twenty mutation/recovery smoke cases pass. All 171 pure files meet per-file
+four-metric 100%. The retained grouped grid and scoped settings remain next; full
+06.2/Phase 06 stay In progress. Frontend remains 0.0.97.
+
 The [06.2 grouping storage checkpoint](evidence/06.2-budget-sharing-storage.md)
 persists explicit Personal/Shared state and preserves version-1 recovery while new
 budget captures use version 2. The selected SQL scope has 293 passing cases after

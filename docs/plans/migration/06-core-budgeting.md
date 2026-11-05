@@ -49,7 +49,8 @@ serialized refusal and authorized owner-count warning; all 85 selected SQL cases
 personal/shared state and the grouped grid, then accounts/categories. The
 [storage/recovery checkpoint](evidence/06.2-budget-sharing-storage.md) now persists
 that state and preserves version-1 recovery; all eight replacement-browser
-recovery cases pass. Budget RPC consumers and the retained grid remain next. Appearance/sharing and later creation modes remain
+recovery cases pass. The [read checkpoint](evidence/06.2-budget-sharing-reads.md) now propagates the
+setting and safely refreshes historical receipts. The retained grid remains next. Appearance/sharing and later creation modes remain
 pending. No whole 06.2 acceptance is inferred.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.

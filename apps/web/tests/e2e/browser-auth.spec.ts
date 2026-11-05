@@ -166,6 +166,7 @@ async function routeService(
               options.cursorMode === "pruned" ? "After retention" : budget.name,
             receiptsFirst: false,
             shareDetailsVisibleToAll: false,
+            sharingMode: "personal",
             isAiGenerated: false,
             themeId: null,
             iconSetId: null,

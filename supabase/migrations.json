@@ -721,6 +721,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0120_budget_sharing_recovery.sql",
       "sha256": "8cc4d94228d204c47ef1ef26c0319a324d7ea1cdd965f53a6dd32703825d8b9f"
+    },
+    {
+      "id": "0121_budget_sharing_reads",
+      "scope": "shared",
+      "file": "supabase/migrations/0121_budget_sharing_reads.sql",
+      "sha256": "584bba78d83c35d3a162fbc40f3afc2f5f8328f496c9da631c317d80942d417b"
     }
   ]
 }

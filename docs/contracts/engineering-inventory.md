@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1215 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1216 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Grouping projection and exact old receipts in 06.2
+
+The [read checkpoint](../plans/migration/evidence/06.2-budget-sharing-reads.md)
+requires saved grouping on current reads while preserving the exact historical
+receipt shape. The collection withholds missing details and refreshes them through
+the scoped adapter, including after an older in-flight read. The inventory adds one
+migration effect; no dependency or UI changes. All 171 pure files meet the four-metric
+gate. The retained grouped grid and scoped settings are next.
 
 ## Explicit grouping and compatible recovery in 06.2
 

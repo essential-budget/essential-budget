@@ -37,6 +37,7 @@ const result = {
         currency: "USD",
         receiptsFirst: false,
         shareDetailsVisibleToAll: false,
+        sharingMode: "personal",
         isAiGenerated: false,
         themeId: null,
         iconSetId: null,

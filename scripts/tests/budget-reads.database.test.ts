@@ -46,6 +46,37 @@ describe("authorized budget collection reads", () => {
       });
     },
   );
+  it("returns the explicit Shared state for a sole owner and preserves it through rename", async () => {
+    const result = await read(
+      1,
+      `UPDATE public.budgets SET sharing_mode='shared' WHERE id='${budget}';
+      DELETE FROM public.budget_access WHERE budget_id='${budget}' AND user_id<>'${id(1)}';`,
+      `SELECT public.fn_budget_mutate(${json({ command: "budget.update", requestId: id(710), budgetId: budget, expectedVersion: 1, patch: { name: "Shared renamed" } })});`,
+    );
+    expect(result.budgets[0]).toMatchObject({
+      sharingMode: "shared",
+      name: "Shared renamed",
+      version: 2,
+      permission: "owner",
+    });
+  });
+  it("replays old receipts without adding grouping or changing their stored result", async () => {
+    const request = json({
+      command: "budget.update",
+      requestId: id(711),
+      budgetId: budget,
+      expectedVersion: 1,
+      patch: { name: "Historical rename" },
+    });
+    const output =
+      await database.sql(`BEGIN;${fixture}${claims(1)}SELECT public.fn_budget_mutate(${request});RESET ROLE;
+      UPDATE public.mutation_receipts SET result=jsonb_set(result,'{entities,0,entity}',(result->'entities'->0->'entity')-'sharingMode')
+        WHERE request_id='${id(711)}';
+      SELECT set_config('synthetic.legacy_receipt',(SELECT result::text FROM public.mutation_receipts WHERE request_id='${id(711)}'),true);
+      ${claims(1)}SELECT public.fn_budget_mutate(${request})=current_setting('synthetic.legacy_receipt')::jsonb,
+        public.fn_budgets_read('{}')->'budgets'->0->>'sharingMode';ROLLBACK;`);
+    expect(output.split("\n").at(-2)).toBe("t|personal");
+  });
   it("does not give administrators unrelated budget access", async () => {
     expect((await read(5)).budgets).toEqual([]);
   });

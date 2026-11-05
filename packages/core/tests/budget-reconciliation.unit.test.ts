@@ -15,6 +15,7 @@ const entity = budgetEntitySchema.parse({
   permission: "owner",
   receiptsFirst: false,
   shareDetailsVisibleToAll: false,
+  sharingMode: "personal",
   isAiGenerated: false,
   themeId: null,
   iconSetId: null,
@@ -218,4 +219,34 @@ describe("request-bound budget receipt confirmation", () => {
     ])
       expect(matchesBudgetReceipt(command, result)).toBe(false);
   });
+});
+
+it("never invents grouping from historical receipts and lets a fresh read fill missing details", () => {
+  const { sharingMode, ...legacy } = entity;
+  expect(sharingMode).toBe("personal");
+  const original = applyBudgetRead(
+    initialBudgetRecords([]),
+    read([{ ...entity, sharingMode: "shared" }]),
+  );
+  const receipt = {
+    ...upsert(2),
+    entities: [
+      {
+        kind: "budget",
+        entity: { ...legacy, version: 2, name: "Legacy rename" },
+      },
+    ],
+  };
+  const changed = applyBudgetReceipt(original, receipt);
+  expect(changed.rows[0]?.name).toBe("Legacy rename");
+  expect(changed.details).toEqual({});
+  const refreshed = applyBudgetRead(
+    changed,
+    read([
+      { ...entity, version: 2, sharingMode: "shared", name: "Legacy rename" },
+    ]),
+  );
+  expect(refreshed.details[id]?.sharingMode).toBe("shared");
+  expect(applyBudgetReceipt(refreshed, receipt)).toEqual(refreshed);
+  expect(original.details[id]?.sharingMode).toBe("shared");
 });

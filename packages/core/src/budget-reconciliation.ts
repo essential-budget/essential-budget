@@ -12,7 +12,9 @@ export interface BudgetRecords {
   readonly details: Readonly<Record<string, Readonly<BudgetEntity>>>;
   readonly tombstones: Readonly<Record<string, number>>;
 }
-function summary(entity: BudgetEntity): BudgetSummary {
+function summary(
+  entity: Pick<BudgetEntity, keyof BudgetSummary>,
+): BudgetSummary {
   return {
     id: entity.id,
     name: entity.name,
@@ -62,7 +64,8 @@ export function applyBudgetReceipt(
     );
     if (entity.version > version) {
       rows.set(entity.id, summary(entity));
-      details[entity.id] = entity;
+      if ("sharingMode" in entity) details[entity.id] = entity;
+      else delete details[entity.id];
       delete tombstones[entity.id];
     }
   }

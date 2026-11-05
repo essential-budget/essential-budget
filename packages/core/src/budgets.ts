@@ -13,6 +13,7 @@ import {
 
 /** Names count Unicode characters, matching PostgreSQL character length. */
 export const budgetNameSchema = entityNameSchema;
+export const budgetSharingModeSchema = z.enum(["personal", "shared"]);
 export const budgetPermissionSchema = z.enum(["view", "edit", "owner"]);
 export const budgetEntitySchema = z.strictObject({
   id: uuidSchema,
@@ -20,6 +21,7 @@ export const budgetEntitySchema = z.strictObject({
   currency: currencySchema,
   receiptsFirst: z.boolean(),
   shareDetailsVisibleToAll: z.boolean(),
+  sharingMode: budgetSharingModeSchema,
   isAiGenerated: z.boolean(),
   themeId: uuidSchema.nullable(),
   iconSetId: uuidSchema.nullable(),
@@ -77,7 +79,12 @@ export const budgetMutationResultSchema = z
       .array(
         z.strictObject({
           kind: z.literal("budget"),
-          entity: budgetEntitySchema,
+          // Old committed receipts remain exact and contain no grouping field.
+          // Consumers must refresh missing details, never infer current grouping.
+          entity: z.union([
+            budgetEntitySchema,
+            budgetEntitySchema.omit({ sharingMode: true }),
+          ]),
         }),
       )
       .max(1),

@@ -4858,5 +4858,9 @@
   "supabase/migrations/0120_budget_sharing_recovery.sql": {
     "kind": "effect",
     "reason": "Hosted snapshot content versions and backward compatible staged restore projection"
+  },
+  "supabase/migrations/0121_budget_sharing_reads.sql": {
+    "kind": "effect",
+    "reason": "Authorized projection of persisted budget grouping without rewriting historical receipts"
   }
 }
