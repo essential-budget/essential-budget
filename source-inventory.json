@@ -4802,5 +4802,33 @@
   "packages/platform/tests/synthetic-realtime-fixture.ts": {
     "kind": "fixture",
     "reason": "Shared isolated native-protocol peer exercises the actual Realtime client without network access"
+  },
+  "packages/core/src/budget-form.ts": {
+    "kind": "pure",
+    "reason": "Retained budget-form Unicode and duplicate-name feedback from explicit inputs."
+  },
+  "packages/core/tests/budget-form.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit boundaries for visible-name form validation."
+  },
+  "apps/web/src/BudgetFormDialog.tsx": {
+    "kind": "component",
+    "reason": "Retained budget creation/edit form bound to scoped committed collection and mutation recovery."
+  },
+  "apps/web/src/components/FieldLabel.tsx": {
+    "kind": "component",
+    "reason": "Shared retained static form label with required indicator."
+  },
+  "apps/web/src/components/FormError.tsx": {
+    "kind": "component",
+    "reason": "Conditional translated form validation feedback."
+  },
+  "scripts/browser/budget-forms.spec.ts": {
+    "kind": "test",
+    "reason": "Actual browser and disposable SQL tests for retained manual forms, currencies, drafts and pending cleanup."
+  },
+  "apps/web/src/VersionConflictModal.tsx": {
+    "kind": "component",
+    "reason": "Retained explicit conflict choices, authorized server preview and bounded read retry."
   }
 }

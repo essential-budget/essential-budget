@@ -4,6 +4,7 @@ export default defineConfig({
   testMatch: [
     "pwa-runtime.spec.ts",
     "onboarding.spec.ts",
+    "budget-forms.spec.ts",
     "archive-maintenance.spec.ts",
     "appearance-values.spec.ts",
     "personal-export.spec.ts",

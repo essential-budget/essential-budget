@@ -223,8 +223,10 @@ async function create(page: Page, name: string) {
     .getByRole("button", { name: "Create Budget", exact: true })
     .click();
   const modal = page.locator("ion-modal.show-modal");
-  await modal.getByLabel("Budget name", { exact: true }).fill(name);
-  await modal.getByLabel("Currency code", { exact: true }).fill("USD");
+  await modal
+    .getByRole("textbox", { name: "Budget name", exact: true })
+    .fill(name);
+  await expect(modal.locator("ion-select")).toHaveJSProperty("value", "USD");
   await modal.getByRole("button", { name: "Save", exact: true }).click();
   return modal;
 }
@@ -240,11 +242,11 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
   );
   expect(created).toBe("Browser journey:1");
   await row(page, "Browser journey").getByRole("button").click();
-  await page
-    .getByRole("button", { name: "Rename Budget", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Edit Budget", exact: true }).click();
   const edit = page.locator("ion-modal.show-modal");
-  await edit.getByLabel("Budget name", { exact: true }).fill("Browser renamed");
+  await edit
+    .getByRole("textbox", { name: "Budget name", exact: true })
+    .fill("Browser renamed");
   await edit.getByRole("button", { name: "Save", exact: true }).click();
   await expect(edit).not.toBeVisible();
   await expect(row(page, "Browser renamed")).toBeVisible();
@@ -325,11 +327,11 @@ test("@mutation-smoke two writers preserve the winning edit and leave the stale 
 }) => {
   await connect(page);
   await row(page, "Synthetic original").getByRole("button").click();
-  await page
-    .getByRole("button", { name: "Rename Budget", exact: true })
-    .click();
-  const modal = page.locator("ion-modal.show-modal");
-  await modal.getByLabel("Budget name", { exact: true }).fill("Stale edit");
+  await page.getByRole("button", { name: "Edit Budget", exact: true }).click();
+  const modal = page.locator("ion-modal.budget-form-dialog.show-modal");
+  await modal
+    .getByRole("textbox", { name: "Budget name", exact: true })
+    .fill("Stale edit");
   const outcome = await rpc(
     "fn_budget_mutate",
     {
@@ -344,8 +346,16 @@ test("@mutation-smoke two writers preserve the winning edit and leave the stale 
   expect(outcome.ok).toBe(true);
   if (outcome.ok) budgetMutationResultSchema.parse(outcome.result);
   await modal.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(modal.getByRole("status")).toContainText("changed elsewhere");
-  await expect(modal.getByRole("alert")).toBeVisible();
+  const conflict = page.locator("ion-modal.version-conflict-dialog.show-modal");
+  await expect(
+    conflict.getByRole("heading", { name: "Update Conflict", exact: true }),
+  ).toBeVisible();
+  await expect(
+    conflict.locator(".version-conflict-modal__preview-content"),
+  ).toHaveText("Other writer");
+  await expect(
+    modal.getByRole("textbox", { name: "Budget name", exact: true }),
+  ).toHaveValue("Stale edit");
   await expect(row(page, "Other writer")).toBeVisible();
   expect(
     await database.sql(`SELECT name FROM public.budgets WHERE id='${budget}';`),
@@ -365,7 +375,7 @@ test("@mutation-smoke viewer rights disable budget mutations on a narrow screen"
     .getByRole("button")
     .click();
   await expect(
-    page.getByRole("button", { name: "Rename Budget", exact: true }),
+    page.getByRole("button", { name: "Edit Budget", exact: true }),
   ).toBeDisabled();
   await expect(
     page.getByRole("button", { name: "Delete Budget", exact: true }),
@@ -445,9 +455,7 @@ test("@mutation-smoke an authorized refresh removes revoked budget access and cl
   await expect.poll(service.realtime.count).toBe(1);
   await expect.poll(service.reads).toBeGreaterThan(0);
   await row(page, "Other writer").getByRole("button").click();
-  await page
-    .getByRole("button", { name: "Rename Budget", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Edit Budget", exact: true }).click();
   const modal = page.locator("ion-modal.show-modal");
   await expect(modal).toBeVisible();
   // A privileged fixture transition models access removal; the application still reads as actor 1.

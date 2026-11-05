@@ -1,3 +1,4 @@
+export { budgetFormNameIssue } from "@essential-budget/core/budget-form";
 // Features use typed platform contracts; composition selects the transport.
 export { runtimeSchema, type Runtime } from "@essential-budget/core";
 export {

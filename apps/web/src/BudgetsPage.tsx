@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { IonButton, IonContent, IonInput, IonPage } from "@ionic/react";
+import { IonButton, IonContent, IonPage } from "@ionic/react";
 import {
   addOutline,
   downloadOutline,
@@ -16,6 +16,7 @@ import {
   type BudgetCollection,
   type BudgetCommand,
   type BudgetViewRow,
+  type BudgetEntity,
   type BrowserSession,
   type CollectionConvergence,
   type RecoverySetup,
@@ -36,83 +37,48 @@ import { RecoveryKeyDialog } from "./RecoveryKeyDialog.js";
 import "./BudgetsPage.scss";
 import { WelcomeModal } from "./WelcomeModal.js";
 import { BudgetBackupDialog } from "./BudgetBackupDialog.js";
+import { BudgetFormDialog } from "./BudgetFormDialog.js";
 
 type Dialog =
   | { mode: "create" }
-  | { mode: "rename" | "delete"; row: BudgetViewRow }
+  | { mode: "delete"; row: BudgetViewRow }
+  | { mode: "edit"; row: BudgetViewRow; budget: Readonly<BudgetEntity> }
   | { mode: "recovery"; row: BudgetViewRow }
   | { mode: "backups"; row: BudgetViewRow };
-function BudgetDialog({
+function DeleteBudgetDialog({
   store,
-  dialog,
+  row,
   onClose,
 }: {
   store: BudgetCollection;
-  dialog: Exclude<Dialog, { mode: "recovery" | "backups" }>;
-  onClose: () => void;
+  row: BudgetViewRow;
+  onClose(): void;
 }) {
   const { t } = useTranslation();
   const { requestOrThrow } = useApiRequest();
-  const [name, setName] = useState(
-    dialog.mode === "create" ? "" : dialog.row.name,
-  );
-  const [currency, setCurrency] = useState(
-    dialog.mode === "create" ? "USD" : dialog.row.currency,
-  );
   const [uncertain, setUncertain] = useState(false);
   const [conflict, setConflict] = useState(false);
   const command = useRef<BudgetCommand | null>(null);
-  const title = t(
-    dialog.mode === "create"
-      ? "createBudget"
-      : dialog.mode === "rename"
-        ? "renameBudget"
-        : "deleteBudget",
-  );
   return (
     <StandardModalLayout
       isOpen
-      title={title}
+      title={t("deleteBudget")}
       onClose={onClose}
-      dirty={
-        dialog.mode !== "delete" &&
-        (dialog.mode === "create" ? Boolean(name) : name !== dialog.row.name)
-      }
+      saveDisabled={conflict}
       onSave={async (signal) => {
         if (conflict) throw platformError("version_conflict");
-        if (!command.current) {
-          const requestId = crypto.randomUUID();
-          const parsed = budgetCommandSchema.safeParse(
-            dialog.mode === "create"
-              ? {
-                  command: "budget.create",
-                  requestId,
-                  input: { name, currency: currency.trim().toUpperCase() },
-                }
-              : dialog.mode === "rename"
-                ? {
-                    command: "budget.update",
-                    requestId,
-                    budgetId: dialog.row.id,
-                    expectedVersion: dialog.row.version,
-                    patch: { name },
-                  }
-                : {
-                    command: "budget.delete",
-                    requestId,
-                    budgetId: dialog.row.id,
-                    expectedVersion: dialog.row.version,
-                  },
-          );
-          if (!parsed.success) throw platformError("invalid_input");
-          command.current = parsed.data;
-        }
+        command.current ??= budgetCommandSchema.parse({
+          command: "budget.delete",
+          requestId: crypto.randomUUID(),
+          budgetId: row.id,
+          expectedVersion: row.version,
+        });
         const value = command.current;
         await requestOrThrow(
           () =>
             uncertain ? store.retry(value.requestId) : store.mutate(value),
           {
-            context: title,
+            context: t("deleteBudget"),
             signal,
             showErrorToast: false,
             optimistic: true,
@@ -132,33 +98,7 @@ function BudgetDialog({
         );
       }}
     >
-      {dialog.mode === "delete" ? (
-        <p>{t("deleteBudgetConfirm", { name: dialog.row.name })}</p>
-      ) : (
-        <div className="budget-dialog-fields">
-          <IonInput
-            label={t("budgetName")}
-            labelPlacement="stacked"
-            fill="outline"
-            value={name}
-            disabled={uncertain || conflict}
-            onIonInput={(event) => setName(event.detail.value ?? "")}
-            required
-          />
-          {dialog.mode === "create" && (
-            <IonInput
-              label={t("budgetCurrency")}
-              labelPlacement="stacked"
-              fill="outline"
-              value={currency}
-              disabled={uncertain}
-              maxlength={3}
-              onIonInput={(event) => setCurrency(event.detail.value ?? "")}
-              required
-            />
-          )}
-        </div>
-      )}
+      <p>{t("deleteBudgetConfirm", { name: row.name })}</p>
       {uncertain && <p role="status">{t("budgetUnconfirmed")}</p>}
       {conflict && <p role="status">{t("budgetConflictHelp")}</p>}
     </StandardModalLayout>
@@ -243,10 +183,11 @@ function BudgetList({
             />
             <IconButton
               ionIcon={pencilOutline}
-              ariaLabel={t("renameBudget")}
-              disabled={!editable}
+              ariaLabel={t("editBudget")}
+              disabled={!editable || !row || !state.details[row.id]}
               onClick={() => {
-                if (row) setDialog({ mode: "rename", row });
+                const budget = row ? state.details[row.id] : undefined;
+                if (row && budget) setDialog({ mode: "edit", row, budget });
               }}
             />
             {budgetBackupSetup && (
@@ -411,11 +352,24 @@ function BudgetList({
               onClose={() => setDialog(null)}
             />
           )
-        ) : (
-          <BudgetDialog
+        ) : dialog.mode === "delete" ? (
+          <DeleteBudgetDialog
             store={store}
-            dialog={dialog}
+            row={dialog.row}
             onClose={() => setDialog(null)}
+          />
+        ) : (
+          <BudgetFormDialog
+            key={dialog.mode === "create" ? "create" : dialog.row.id}
+            store={store}
+            budget={dialog.mode === "create" ? null : dialog.budget}
+            onClose={() => setDialog(null)}
+            {...(dialog.mode === "edit"
+              ? {
+                  onDelete: () =>
+                    setDialog({ mode: "delete", row: dialog.row }),
+                }
+              : {})}
           />
         ))}
     </>

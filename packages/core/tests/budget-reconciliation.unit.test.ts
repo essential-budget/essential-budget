@@ -129,6 +129,47 @@ describe("confirmed budget collection reconciliation", () => {
   });
 });
 
+it("retains full confirmed settings without inventing details from bootstrap summaries", () => {
+  const initial = initialBudgetRecords([row]);
+  expect(initial.details).toEqual({});
+  const input = {
+    ...entity,
+    receiptsFirst: true,
+    themeId: other,
+    iconSetId: requestId,
+  };
+  const loaded = applyBudgetRead(initial, read([input]));
+  input.receiptsFirst = false;
+  expect(loaded.details[id]).toMatchObject({
+    receiptsFirst: true,
+    themeId: other,
+    iconSetId: requestId,
+  });
+  expect(Object.isFrozen(loaded.details)).toBe(true);
+  expect(Object.isFrozen(loaded.details[id])).toBe(true);
+  const changed = applyBudgetReceipt(loaded, upsert(3));
+  const stale = applyBudgetRead(changed, read([entity]));
+  expect(stale.details[id]?.version).toBe(3);
+  expect(applyBudgetReceipt(changed, upsert(2)).details[id]?.version).toBe(3);
+  const summaryOnly = initialBudgetRecords([{ ...row, version: 4 }]);
+  expect(applyBudgetRead(summaryOnly, read([entity])).details).toEqual({});
+});
+
+it("removes full details after deletion or revoked access and accepts current permissions", () => {
+  const loaded = applyBudgetRead(initialBudgetRecords([row]), read([entity]));
+  const denied = applyBudgetRead(loaded, read([]));
+  expect(denied.details).toEqual({});
+  const returned = applyBudgetRead(
+    denied,
+    read([{ ...entity, permission: "view" }]),
+  );
+  expect(returned.details[id]?.permission).toBe("view");
+  const deleted = applyBudgetReceipt(loaded, deletion(2));
+  expect(deleted.details).toEqual({});
+  expect(applyBudgetRead(deleted, read([entity])).details).toEqual({});
+  expect(loaded.details[id]?.permission).toBe("owner");
+});
+
 describe("request-bound budget receipt confirmation", () => {
   const create = {
     command: "budget.create",

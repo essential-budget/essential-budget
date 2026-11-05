@@ -55,6 +55,7 @@ export function createBudgetCollection(input: {
         confirmed,
         [...pending.values()].filter((value) => value.optimistic !== false),
       ),
+      details: confirmed.details,
       pending: Object.freeze(
         [...pending.values()].map((value) =>
           Object.freeze({

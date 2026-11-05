@@ -1,0 +1,24 @@
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(
+    --eb-theme-font-heading,
+    var(--ion-font-family, system-ui, sans-serif)
+  );
+  font-size: calc(var(--eb-theme-font-heading-size, 1) * 0.9rem);
+  font-weight: var(--eb-theme-font-heading-weight, 600);
+  color: var(--eb-theme-text-muted, var(--ion-color-medium));
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: calc(130px * var(--user-font-scale-factor, 1));
+  margin-inline-end: 12px;
+  margin-bottom: 4px;
+  padding-top: 8px;
+
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}

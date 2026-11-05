@@ -9,6 +9,7 @@ import { DomainError } from "./primitives.js";
 
 export interface BudgetRecords {
   readonly rows: ReadonlyArray<Readonly<BudgetSummary>>;
+  readonly details: Readonly<Record<string, Readonly<BudgetEntity>>>;
   readonly tombstones: Readonly<Record<string, number>>;
 }
 function summary(entity: BudgetEntity): BudgetSummary {
@@ -23,9 +24,18 @@ function summary(entity: BudgetEntity): BudgetSummary {
 function freeze(
   rows: ReadonlyArray<Readonly<BudgetSummary>>,
   tombstones: Readonly<Record<string, number>>,
+  details: Readonly<Record<string, Readonly<BudgetEntity>>>,
 ): BudgetRecords {
   return Object.freeze({
     rows: Object.freeze(rows.map((row) => Object.freeze({ ...row }))),
+    details: Object.freeze(
+      Object.fromEntries(
+        Object.entries(details).map(([id, entity]) => [
+          id,
+          Object.freeze({ ...entity }),
+        ]),
+      ),
+    ),
     tombstones: Object.freeze({ ...tombstones }),
   });
 }
@@ -33,7 +43,7 @@ export function initialBudgetRecords(input: unknown): BudgetRecords {
   const rows = z.array(budgetSummarySchema).parse(input);
   if (new Set(rows.map((row) => row.id)).size !== rows.length)
     throw new DomainError("invalid_input");
-  return freeze(rows, {});
+  return freeze(rows, {}, {});
 }
 
 /** Only a validated committed receipt changes the confirmed rows or delete versions. */
@@ -44,6 +54,7 @@ export function applyBudgetReceipt(
   const receipt = budgetMutationResultSchema.parse(input);
   const rows = new Map(state.rows.map((row) => [row.id, row]));
   const tombstones = { ...state.tombstones };
+  const details = { ...state.details };
   for (const { entity } of receipt.entities) {
     const version = Math.max(
       rows.get(entity.id)?.version ?? 0,
@@ -51,6 +62,7 @@ export function applyBudgetReceipt(
     );
     if (entity.version > version) {
       rows.set(entity.id, summary(entity));
+      details[entity.id] = entity;
       delete tombstones[entity.id];
     }
   }
@@ -60,10 +72,11 @@ export function applyBudgetReceipt(
       deletion.version > (tombstones[deletion.id] ?? 0)
     ) {
       rows.delete(deletion.id);
+      delete details[deletion.id];
       tombstones[deletion.id] = deletion.version;
     }
   }
-  return freeze([...rows.values()], tombstones);
+  return freeze([...rows.values()], tombstones, details);
 }
 
 /** The effect owner fences reads against local mutations and older personal revisions. */
@@ -75,15 +88,21 @@ export function applyBudgetRead(
   const previous = new Map(state.rows.map((row) => [row.id, row]));
   const tombstones = { ...state.tombstones };
   const rows: BudgetSummary[] = [];
+  const details: Record<string, Readonly<BudgetEntity>> = {};
   for (const entity of snapshot.budgets) {
     if (entity.version <= (tombstones[entity.id] ?? 0)) continue;
     const known = previous.get(entity.id);
-    rows.push(
-      known && known.version > entity.version ? known : summary(entity),
-    );
+    if (known && known.version > entity.version) {
+      rows.push(known);
+      const retained = state.details[entity.id];
+      if (retained) details[entity.id] = retained;
+    } else {
+      rows.push(summary(entity));
+      details[entity.id] = entity;
+    }
     delete tombstones[entity.id];
   }
   // Absence may mean revoked access, not deletion; it cannot create a permanent
   // version tombstone because permission can later return at the same row version.
-  return freeze(rows, tombstones);
+  return freeze(rows, tombstones, details);
 }

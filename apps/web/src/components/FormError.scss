@@ -1,0 +1,13 @@
+.form-error {
+  display: block;
+  color: var(--ion-color-danger);
+  font-size: 0.9rem;
+  margin-top: 0;
+  margin-bottom: 0;
+  transition: all 0.2s ease;
+  line-height: 1.2;
+
+  ion-item & {
+    margin-bottom: 8px;
+  }
+}

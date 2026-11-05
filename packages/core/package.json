@@ -331,6 +331,10 @@
     "./budget-navigation-state": {
       "types": "./dist/budget-navigation-state.d.ts",
       "default": "./dist/budget-navigation-state.js"
+    },
+    "./budget-form": {
+      "types": "./dist/budget-form.d.ts",
+      "default": "./dist/budget-form.js"
     }
   },
   "scripts": {

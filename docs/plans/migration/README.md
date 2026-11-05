@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.2 manual-form checkpoint](evidence/06.2-budget-forms.md) ports retained
+create/edit and conflict dialogs, preserves confirmed full settings and protects
+currency-only drafts. All 904 platform integrations, 1,254 units, seventeen static
+and build tasks, twenty mutation/recovery smoke and 34 native form/onboarding
+cases pass. All 170 pure files meet the per-file four-metric gate; 24 scoped
+reference comparisons pass. Frontend is 0.0.96. Continue directly into the D988
+co-owner delete boundary and grouped grid, then accounts/categories. Appearance,
+sharing and later creation modes remain incomplete; full 06.2/Phase 06 stay open.
+GCP, desktop work and a chat handoff are not prerequisites.
+
 The [06.2 navigation controller](evidence/06.2-budget-navigation-session.md) adds
 scoped durable selection/order, uncertain recovery, monotonic receipts and concurrent
 settings convergence. It fixes a transport refresh boundary without changing SQL.

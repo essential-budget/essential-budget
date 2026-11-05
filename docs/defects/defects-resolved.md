@@ -13705,3 +13705,110 @@ keep the same network guard, scope and assertions. This is an invocation failure
 not a passing or failing browser scenario.
 
 D983 resolution: The explicit Turborepo invocation places its local-cache flag before the separator and preserves the network guard. All eighteen unchanged onboarding scenarios pass in Chromium and WebKit. The rejected wrapper invocation remains separate evidence; no browser assertion or timeout is weakened.
+
+## D984 — Temporary budget creation does not protect currency-only drafts
+
+The temporary create dialog marks a draft dirty only when its name is nonempty.
+Changing the currency alone can therefore dismiss without the shared discard
+confirmation. The retained form port must include every editable field in its
+dirty comparison and verify currency-only dismissal through the actual browser.
+
+D984 resolution: Dirty state includes name and currency. Both native engines verify currency-only discard confirmation, continued editing and no mutation on discard.
+
+## D985 — Budget form imports a package outside its declared frontend boundary
+
+The first form-port static graph rejects a direct core subpath import because the
+frontend declares its shared platform facade instead. Export the pure form helper
+through that existing public facade and consume it there. Preserve
+`.local/budget-forms-static-first.log`; do not weaken dependency checks or add a
+parallel frontend boundary merely to pass the gate.
+
+D985 resolution: The shared platform facade exports the pure helper; the frontend consumes that existing boundary. The final seventeen-task graph passes without a new dependency.
+
+## D986 — Ported dialog SASS is missing required rule spacing
+
+The next form-port graph passes the package boundary but style lint finds seven
+missing blank lines between nested rules in the new dialog stylesheet. Apply the
+existing formatter/style rules without changing selectors or declarations, retain
+`.local/budget-forms-static-second.log`, and rerun the graph.
+
+D986 resolution: Existing SASS spacing rules are applied without altering retained declarations. The final style/static graph and sixteen manual-row comparisons pass.
+
+## D987 — Retained required-field indicator bypasses the typed catalog
+
+The form port's third graph rejects the required-field asterisk as a literal UI
+string. Keep the retained visible marker and place it in the complete typed English
+and Spanish catalogs. Preserve `.local/budget-forms-static-third.log`; no
+localization-rule exception is needed.
+
+D987 resolution: Both typed catalogs supply the required indicator. Complete localization, source and static checks pass.
+
+## D989 — External input labeling repeats host attributes after validation
+
+The first native form run reaches duplicate-name validation, then its label lookup
+matches both the Ionic host and native textbox. The trace also shows that the
+native textbox still reports `aria-invalid=false` while the host carries updated
+validation attributes. Ionic captured inherited attributes during hydration.
+Update the actual textbox label, invalid state and error association through the
+component's input-element boundary, with lifecycle cleanup; use its accessible
+textbox role in interaction tests. Preserve `.local/budget-forms-browser-first.log`
+and the native failure trace before rerunning both browser engines.
+
+D989 follow-up: the first native-input correction runs before the modal's children
+mount, so its ref is still empty. The second correction binds from the actual host
+callback and fences late resolution when attributes change or the host unmounts.
+Keep the intermediate timeout log separately; do not extend the test deadline.
+
+D989 resolution: A host callback binds the actual native textbox only after it mounts and fences late resolutions after label changes or removal. Native tests verify label, invalid state and error association in both engines; all sixteen form cases pass. The first failure log survives, but its initial trace was overwritten before archival. Later intermediate traces are retained separately.
+
+## D990 — Focused browser filter anchors before the project-qualified title
+
+The input-lifecycle diagnostic filter matches no tests because its start anchor
+precedes Playwright's project-qualified title. Remove only that anchor and retain
+the English scenario plus Chromium project selection. Preserve
+`.local/budget-forms-browser-fourth.log`; no browser scenario ran in that attempt.
+
+D990 resolution: Removing the start anchor permits the intended English Chromium scenario to execute and pass. Both complete native form runs also pass; the no-test invocation remains separate evidence.
+
+## D991 — Conflict permission check names an unsupported error code
+
+The first conflict-dialog static graph rejects an invented access error code in
+its authorized preview check. Use the existing `denied` domain code and retain
+`.local/budget-forms-static-conflict-first.log`. No error-contract expansion is
+needed; rerun the unchanged type and static gates after the correction.
+
+D991 resolution: The authorized preview check uses the existing denied domain code. All seventeen static/build/component tasks and the actual revoked-ownership browser scenarios pass.
+
+## D992 — Conflict visual fixture reads a stale built catalog
+
+The initial conflict comparison finds ten measured nodes instead of twelve: the
+new translated emphasis markup is absent. The development fixture loads the
+workspace package's built catalog, which predates the markup change. Preserve
+`.local/budget-conflict-visual/measurements.json` and the initial screenshots,
+rebuild the catalog through the workspace graph, then repeat the same comparison.
+Do not treat this stale-package measurement as a passing production comparison.
+
+D992 resolution: Rebuilding the workspace catalog supplies the translated emphasis markup. Eight repeated reference/current comparisons pass geometry, typography, colors and actual text, with fonts ready before capture. Initial measurements and screenshots remain in a separate private directory.
+
+## D993 — Private visual fixture remains inside the frontend lint tree
+
+The first final form graph finds an unused retained import in the temporary
+reference fixture after its nested content wrapper was removed. The application
+source is not implicated. Preserve `.local/budget-forms-static-final.log`; finish
+visual inspection, move the private fixture outside the frontend source tree, and
+rerun the normal graph without weakening lint or adding an exclusion.
+
+D993 resolution: Completed reference fixtures are retained outside the frontend lint tree. No lint exclusion is introduced; the final seventeen-task graph passes with no cached tasks.
+
+## D994 — Mutation smoke still expects the former inline conflict message
+
+The first final smoke run finds two status elements because the retained conflict
+now opens its own dialog while preserving the draft underneath. The old assertion
+also expects the removed inline copy. Keep the winning-write SQL assertion and
+verify the specific conflict dialog, current server preview and retained draft.
+Preserve `.local/budget-forms-smoke-final.log` and its failure context. The restarted
+worker recreates the shared SQL fixture, so the subsequent revocation case cannot
+find the earlier winning name; do not count that interrupted sequence as evidence
+for access-revocation behavior. Repeat all twenty cases after the assertion update.
+
+D994 resolution: The smoke case selects the conflict dialog, verifies the current server preview and retained draft, and keeps independent winning-name SQL readback. All twenty mutation/recovery cases then pass, including the subsequent access-revocation case. Both original failure contexts remain archived.

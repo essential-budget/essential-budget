@@ -18,6 +18,7 @@ interface ModalProps {
   children: ReactNode;
   dirty?: boolean;
   onSave?: (signal: AbortSignal) => Promise<void>;
+  saveDisabled?: boolean;
   onBack?: () => void;
   onBeforeClose?: (signal: AbortSignal) => Promise<void>;
   busy?: boolean;
@@ -50,6 +51,7 @@ export function StandardModalLayout({
   children,
   dirty = false,
   onSave,
+  saveDisabled = false,
   onBack,
   onBeforeClose,
   busy = false,
@@ -159,7 +161,8 @@ export function StandardModalLayout({
       }
     }
   }
-  const save = () => (onSave ? perform(onSave, true) : Promise.resolve(false));
+  const save = () =>
+    onSave && !saveDisabled ? perform(onSave, true) : Promise.resolve(false);
   return (
     <IonModal
       ref={modal}
@@ -214,7 +217,7 @@ export function StandardModalLayout({
               <IconButton
                 ionIcon={saveOutline}
                 ariaLabel={pending ? t("saving") : t("save")}
-                disabled={busy || pending || confirming}
+                disabled={busy || pending || confirming || saveDisabled}
                 onClick={() => {
                   void save();
                 }}

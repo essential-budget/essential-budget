@@ -475,6 +475,23 @@ committed RPC responses replace transport event confirmation. See the
 [mutation evidence](../plans/migration/evidence/04.2-browser-mutations.md) for
 actual checks and remaining feature/native/managed-service obligations.
 
+## Retained manual budget consumers
+
+The browser collection exposes full immutable confirmed details separately from
+its summary and optimistic rows. Bootstrap summaries leave details absent;
+authorized reads and correlated committed receipts populate them. Deletion,
+revocation and session disposal remove them. Editing uses the original confirmed
+version and patches only edited fields, preserving unrelated budget settings.
+
+Manual creation validates name and currency through shared contracts. Its dirty
+state includes currency-only changes. A conflict preserves the draft and loads
+current authorized data for explicit server acceptance or a new version-bound
+retry. A newer competing version requires another decision. Unknown write outcomes
+retain the original UUID/payload for exact replay. Read failures expose a retry;
+revoked access closes the edit/conflict consumers. See the
+[manual-form evidence](../plans/migration/evidence/06.2-budget-forms.md) for actual
+scope and remaining grid, appearance, sharing and co-owner deletion obligations.
+
 ## User job capability
 
 `DataAdapter.jobs` implements the existing `JobCapability` read/cancel contract;

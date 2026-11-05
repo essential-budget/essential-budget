@@ -464,3 +464,28 @@ it("recovers a selected sample after a lost reply and preserves newer bootstrap 
   });
   reloaded.dispose();
 });
+
+it("exposes only confirmed full details and clears them with the session", async () => {
+  const { store, read, write, lifetime } = fixture();
+  expect(store.getSnapshot().details).toEqual({});
+  const reading = store.refresh();
+  read.resolve({
+    scopeRevision: 4,
+    budgets: [{ ...entity, receiptsFirst: true, themeId: nextRequestId }],
+  });
+  await reading;
+  const original = store.getSnapshot().details[id];
+  expect(original).toMatchObject({
+    name: "Original",
+    receiptsFirst: true,
+    themeId: nextRequestId,
+  });
+  const saving = store.mutate(rename);
+  expect(store.getSnapshot().rows[0]?.name).toBe("Renamed");
+  expect(store.getSnapshot().details[id]).toBe(original);
+  write.resolve(receipt);
+  await saving;
+  expect(store.getSnapshot().details[id]).toEqual(receipt.entities[0]?.entity);
+  lifetime.abort();
+  expect(store.getSnapshot().details).toEqual({});
+});
