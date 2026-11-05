@@ -271,6 +271,14 @@
     "./portable-part-spool": {
       "types": "./dist/portable-part-spool.d.ts",
       "default": "./dist/portable-part-spool.js"
+    },
+    "./personal-archive": {
+      "types": "./dist/personal-archive.d.ts",
+      "default": "./dist/personal-archive.js"
+    },
+    "./personal-archive-images": {
+      "types": "./dist/personal-archive-images.d.ts",
+      "default": "./dist/personal-archive-images.js"
     }
   },
   "scripts": {

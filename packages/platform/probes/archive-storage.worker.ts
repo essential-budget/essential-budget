@@ -1,3 +1,4 @@
+import { executePersonalExportProbe } from "./personal-export-browser-fixture.js";
 import { executePortableExportProbe } from "./portable-export-browser-fixture.js";
 import { executePartSpoolProbe } from "./part-spool-fixture.js";
 import { executeArchiveSelectionProbe } from "./archive-selection-fixture.js";
@@ -62,6 +63,11 @@ declare const self: {
 const requestSchema = z.strictObject({
   runId: uuidSchema,
   operation: z.enum([
+    "personal-export-owner",
+    "personal-export-many",
+    "personal-export-cancel",
+    "personal-export-spool-quota",
+    "personal-export-archive-quota",
     "spool-roundtrip",
     "spool-tamper",
     "spool-quota",
@@ -200,6 +206,10 @@ async function execute(value: unknown) {
       request.operation.slice("catalog-".length),
       request.runId,
     );
+  }
+  if (request.operation.startsWith("personal-export-")) {
+    phase = request.operation;
+    return executePersonalExportProbe(request.operation, request.runId);
   }
   if (request.operation.startsWith("spool-")) {
     phase = request.operation;

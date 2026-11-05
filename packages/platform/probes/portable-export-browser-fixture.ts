@@ -34,7 +34,7 @@ async function rejected(work: () => Promise<unknown>) {
   }
   throw new Error("Export fixture: expected rejection");
 }
-async function assertAbsent(runId: string) {
+export async function assertExportJobAbsent(runId: string) {
   const root = await environment.storage.getDirectory();
   const namespace = await root.getDirectoryHandle(archiveStagingDirectory);
   let absent = false;
@@ -109,7 +109,7 @@ export async function executePortableExportProbe(
           "complete",
         "cancelled owner cleanup",
       );
-      await assertAbsent(runId);
+      await assertExportJobAbsent(runId);
       return { state: "ok", cancelled: true, cleanup: true };
     }
     const owned = await openBrowserPortableExport(
@@ -141,7 +141,7 @@ export async function executePortableExportProbe(
         "owning session end invalidates retained reads",
       );
       check((await owned.dispose()) === "complete", "verified owner cleanup");
-      await assertAbsent(runId);
+      await assertExportJobAbsent(runId);
       return { state: "ok", ...recovered, heldReleased: true, cleanup: true };
     } finally {
       await owned.dispose();
@@ -212,6 +212,6 @@ export async function executePortableExportProbe(
     if (cleanup === "pending") cleanup = await writer.dispose();
     check(cleanup === "complete", "bounded export staging cleanup");
   }
-  await assertAbsent(runId);
+  await assertExportJobAbsent(runId);
   return result;
 }

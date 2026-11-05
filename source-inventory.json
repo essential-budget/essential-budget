@@ -4230,5 +4230,45 @@
   "packages/platform/probes/part-spool-fixture.ts": {
     "kind": "fixture",
     "reason": "Synthetic real-browser encrypted OPFS round trip, tampering, quota, cancellation and owned cleanup controls"
+  },
+  "packages/core/src/personal-archive.ts": {
+    "kind": "pure",
+    "reason": "Exact bounded personal source accounting and portable root construction"
+  },
+  "packages/core/tests/personal-archive.unit.test.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic boundary, mismatch, exact completion and hostile-input controls"
+  },
+  "packages/core/src/personal-archive-images.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded captured personal image metadata framing"
+  },
+  "packages/core/tests/personal-archive-images.unit.test.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic boundary, mismatch, exact completion and hostile-input controls"
+  },
+  "packages/platform/src/portable-personal-export.ts": {
+    "kind": "effect",
+    "reason": "Held personal source reads, bounded encryption, captured images and authenticated catalog assembly"
+  },
+  "packages/platform/probes/personal-export-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic bounded personal capture and independent passphrase archive recovery"
+  },
+  "packages/platform/tests/portable-personal-export.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Actual personal archive encryption, descriptor boundaries, hostile source, cancellation and output controls"
+  },
+  "packages/platform/src/browser-export-archive.ts": {
+    "kind": "effect",
+    "reason": "Shared Worker archive ownership, complete receipt validation and retained session-scoped source"
+  },
+  "packages/platform/src/browser-personal-export.ts": {
+    "kind": "effect",
+    "reason": "Personal source, encrypted descriptor spool and owned verified browser ZIP composition"
+  },
+  "packages/platform/probes/personal-export-browser-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual owned personal archive, independent recovery, session changes, quota refusal and cleanup controls"
   }
 }

@@ -173,7 +173,7 @@ export async function openBrowserArchiveJob(
     try {
       return await work();
     } catch (error) {
-      invalidate();
+      owner.abort(archiveIndexFailure(error));
       throw error;
     }
   }
@@ -226,7 +226,7 @@ export async function openBrowserArchiveJob(
             try {
               return await access.append(bytes, signal);
             } catch (error) {
-              invalidate();
+              owner.abort(archiveIndexFailure(error));
               throw error;
             }
           },
@@ -236,7 +236,7 @@ export async function openBrowserArchiveJob(
               state.sealed = true;
               return size;
             } catch (error) {
-              invalidate();
+              owner.abort(archiveIndexFailure(error));
               throw error;
             }
           },
@@ -247,7 +247,7 @@ export async function openBrowserArchiveJob(
           },
         });
       } catch (error) {
-        invalidate();
+        owner.abort(archiveIndexFailure(error));
         throw archiveIndexFailure(error);
       } finally {
         state.opening = false;
@@ -282,7 +282,7 @@ export async function openBrowserArchiveJob(
           },
         });
       } catch (error) {
-        invalidate();
+        owner.abort(archiveIndexFailure(error));
         throw archiveIndexFailure(error);
       }
     },

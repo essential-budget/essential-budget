@@ -24,6 +24,15 @@ export async function openBrowserArchiveWriter(
   lifetime: AbortSignal,
 ) {
   const job = await openBrowserArchiveJob(environment, jobInput, lifetime);
+  return createBrowserArchiveWriter(job, lifetime);
+}
+
+/** Compose over an already owned job so encrypted personal descriptor storage and
+ * ZIP assembly share the same exclusive lifetime and cleanup responsibility. */
+export async function createBrowserArchiveWriter(
+  job: Awaited<ReturnType<typeof openBrowserArchiveJob>>,
+  lifetime: AbortSignal,
+) {
   let entries = 0,
     busy = false,
     finished = false,

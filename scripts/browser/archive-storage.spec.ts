@@ -218,6 +218,40 @@ test("a live worker excludes cleanup and termination permits reclamation", async
 });
 
 for (const [operation, expected] of [
+  [
+    "personal-export-owner",
+    {
+      entries: 12,
+      pages: 1,
+      parts: 9,
+      images: 1,
+      heldReleased: true,
+      cleanup: true,
+    },
+  ],
+  [
+    "personal-export-many",
+    {
+      entries: 261,
+      pages: 2,
+      parts: 257,
+      images: 0,
+      heldReleased: true,
+      cleanup: true,
+    },
+  ],
+  ["personal-export-cancel", { refused: true, cleanup: true }],
+  ["personal-export-spool-quota", { refused: true, cleanup: true }],
+  ["personal-export-archive-quota", { refused: true, cleanup: true }],
+] as const)
+  test(
+    operation + " composes a verified owned personal archive",
+    async ({ page }) => {
+      expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
+    },
+  );
+
+for (const [operation, expected] of [
   ["spool-roundtrip", { batches: 2, parts: 257, cleanup: true }],
   ["spool-tamper", { refused: true, cleanup: true }],
   ["spool-quota", { refused: true, cleanup: true }],

@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1058 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1068 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Personal archive composition in 05.5
+
+The [personal archive assembly increment](../plans/migration/evidence/05.5-personal-archive-writer.md)
+composes captured personal rows and images into encrypted portable archives using
+bounded memory and encrypted temporary descriptors. Budget and personal exports
+share browser ownership, complete ZIP receipt verification and session-scoped
+retained reads. Independent passphrase recovery verifies exact source bytes and
+catalog boundaries. Current image transport, delivery UI and streamed recovery
+composition remain required. Continue website/PWA work without GCP or desktop.
+
+Two new pure modules own exact source accounting/root construction and bounded
+fixed-shape personal image row framing. Effects own capture reads, age encryption,
+reverse catalog composition and shared browser archive ownership. All 155 pure
+files meet per-file four-metric 100%, with 3,522/2,740/759/3,247 covered statements,
+branches, functions and lines. All 1,168 units/138 files pass. Source inventory is
+1,068; catalog remains 104 tables/1,051 columns; portable kinds/references 48/144;
+licenses 1,271. Frontend advances to 0.0.84. No dependency or migration changes.
 
 ## Encrypted temporary descriptors in 05.5
 

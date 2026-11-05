@@ -1,5 +1,36 @@
 # Resolved defects
 
+## D883 — Large personal archive fixture expects one bounded cleanup pass
+
+The first real personal export graph passes four of ten cases and fails six in
+28.8 seconds (33.071-second graph). Both 257-part cases complete independent
+recovery but fail the fixture's immediate-complete cleanup assertion. Existing job
+cleanup purges at most one bounded name page per call; this archive requires a
+second pass, as the existing budget fixture already permits. Keep the bounded
+production protocol and make this fixture assert the pending transition, bounded
+completion and independent file/index absence. Preserve
+`.local/personal-archive-writer-browser-first.log` and its original error contexts.
+
+## D882 — Personal archive composition hides native quota errors after owner invalidation
+
+The same first browser graph fails both scratch and archive quota assertions in
+Chromium and WebKit. The spool itself preserves native failure, but the surrounding
+writer composes storage cancellation into its held signal and can replace the
+specific failure with cancellation. Add a focused counterexample at both the
+archive append and scratch append boundaries, preserve bounded native settlement,
+and retain cancellation and late-result cleanup. Do not weaken the specific quota
+expectations. Preserve `.local/personal-archive-writer-browser-first.log`.
+
+Resolution for D882–D883: the focused failure is reproduced with eleven passes
+and one failure in 4.81 seconds (6.907-second graph). Bounded native settlement
+preserves concrete writer errors, and browser jobs retain only sanitized platform
+failure reasons for outer composition. Actual user-session cancellation still wins.
+The corrected focused twelve cases pass; expanded integration passes 96 cases/nine
+suites. Large-archive cleanup explicitly asserts pending then complete over two
+bounded calls. All 110 expanded Chromium/WebKit cases pass, including original
+quota and cleanup failures and all retained budget/writer/job controls. See
+[complete evidence](../plans/migration/evidence/05.5-personal-archive-writer.md).
+
 ## D881 — Spool cancellation can hide the concrete native storage failure
 
 The first actual Chromium/WebKit graph passes 42 of 44 cases in 46.3 seconds

@@ -119,6 +119,14 @@
     "./portable-recovery": {
       "types": "./dist/portable-recovery.d.ts",
       "default": "./dist/portable-recovery.js"
+    },
+    "./portable-personal-export": {
+      "types": "./dist/portable-personal-export.d.ts",
+      "default": "./dist/portable-personal-export.js"
+    },
+    "./browser-personal-export": {
+      "types": "./dist/browser-personal-export.d.ts",
+      "default": "./dist/browser-personal-export.js"
     }
   },
   "scripts": {

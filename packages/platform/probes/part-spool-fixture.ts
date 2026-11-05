@@ -23,7 +23,10 @@ const id = (n: number) =>
 function check(condition: boolean, message: string): asserts condition {
   if (!condition) throw new Error("Part spool fixture: " + message);
 }
-function controlled(kind: string): ArchiveJobEnvironment {
+export function controlledSpoolEnvironment(
+  kind: string,
+  quotaFile = "parts.bin",
+): ArchiveJobEnvironment {
   function directory(value: ArchiveJobDirectory): ArchiveJobDirectory {
     return {
       async getDirectoryHandle(name, options) {
@@ -40,7 +43,7 @@ function controlled(kind: string): ArchiveJobEnvironment {
               flush: () => native.flush(),
               close: () => native.close(),
               async write(bytes, options) {
-                if (name === "parts.bin" && kind === "spool-quota")
+                if (name === quotaFile && kind === "spool-quota")
                   throw new DOMException(
                     "Synthetic quota",
                     "QuotaExceededError",
@@ -85,7 +88,7 @@ export async function executePartSpoolProbe(operation: string, runId: string) {
       state: "active",
     });
   const job = await openBrowserArchiveJob(
-    controlled(operation),
+    controlledSpoolEnvironment(operation),
     metadata,
     owner.signal,
   );
