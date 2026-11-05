@@ -10,6 +10,22 @@ device-preference adoption, complete recovery and budget export screens, and sta
 recovery of pending temporary jobs remain required. Metadata, CRC or authentication
 alone never establishes a verified domain restore.
 
+## Disposable selected-file recovery
+
+A fresh dedicated Worker owns each selected File and ephemeral passphrase attempt.
+The current-session parent owns provisional consumers and Auth. Preparation streams
+bounded rows and verifies images locally without transferring them for publication.
+A second pass reauthenticates against the exact first manifest and transfers images
+only after the caller completes whole-group projection. Every message, held stage,
+callback deadline and terminal count is checked; received image buffers are erased
+after use, cancellation or rejection, including unexpected-port failures.
+
+The shared decoder preserves its existing resource policy and server compatibility.
+Native File, Worker, ZIP, image and cleanup controls pass in both browser engines.
+These controls use synthetic provisional consumers; complete SQL group composition,
+production asset packaging and recovery UI remain required. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
 ## Renewable staged restore coordination
 
 The active browser session creates one renewable owner per archive. Begin replay

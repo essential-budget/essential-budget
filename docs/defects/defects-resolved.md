@@ -12784,3 +12784,113 @@ input or letting another write continue under cancelled authority.
 
 Resolution: Cancellation directly erases the owned copy even while the iterator is suspended. Closure also removes the listener and erases the copy; caller bytes remain intact. All 32 final affected session/writer/browser controls pass, including the original counterexample. See
 [coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).
+
+## D920 — First recovery Worker build rejects two inferred types
+
+The first runtime build passes two tasks and fails the platform type check in
+4.936 seconds. The append generator exposes the full staging-request union, while
+the strict Worker request correctly accepts only append operations. A cleanup
+variable modified by an asynchronous callback also remains incorrectly narrowed
+to its initial value by the compiler. Check the operation at the effect boundary
+and keep asynchronous cleanup state in an explicitly typed holder. Preserve
+`.local/recovery-worker-runtime-build.log`; this failed build is not verification.
+
+Resolution: The corrected Worker narrows append operations at the effect boundary and holds asynchronous cleanup state explicitly. Final package/type checks pass. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
+## D921 — Native recovery fixture has two type-check failures
+
+The first native fixture build passes five tasks and fails in 8.007 seconds. A
+known-present synthetic budget stream needs explicit narrowing after the map
+inventory check. An assertion that no images have transferred before the second
+pass narrows a callback-mutated counter to zero beyond that pass. Preserve the
+runtime assertions and make the later numeric read explicit. Original log:
+`.local/recovery-worker-native-build.log`.
+
+Resolution: The fixture retains exact row and image assertions with explicit safe narrowing. Actual two-pass image recovery now passes in both engines. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
+## D922 — Image acknowledgment revalidates a detached transfer buffer
+
+The first native recovery graph passes 22 controls and fails six successful-image
+paths across Chromium and WebKit in 1 minute 39.905 seconds. Cancellation,
+sign-out and changed-root refusals pass. The Worker validates and transfers an
+image, then attempts to validate the whole original request again when its reply
+arrives. Native transfer has detached that request's buffer. Keep complete request
+validation before transfer and validate reply correlation using only the validated
+request's operation, job ID and sequence. Add an actual buffer-transfer regression
+control. Preserve `.local/recovery-worker-native.log`; split the fixture's combined
+terminal assertion so future failures identify the failing boundary.
+
+D922 counterexample: an initial direct test invocation used a nonexistent package
+configuration and ran no tests; retain `.local/recovery-worker-counterexample-startup.log`.
+The corrected root unit invocation reproduces the detached-buffer rejection while
+the other six protocol controls pass. Preserve
+`.local/recovery-worker-transfer-counterexample.log`.
+
+Resolution: Reply correlation retains only validated operation, job ID and sequence. The actual transfer regression passes in final full coverage, and all native image paths pass after transfer. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
+## D923 — Recovery control incorrectly treats a short legacy passphrase as invalid
+
+The first parent integration run passes nine controls and fails one in 2.57
+seconds (4.644-second graph). Its synthetic invalid-input case uses a one-character
+passphrase, which the established recovery contract permits for existing archives.
+The active-run guard correctly returns retry later. Use an empty passphrase for
+this structural-input refusal and preserve the existing recovery compatibility
+contract. The preceding failed assertion also prevents awaiting that case's pending
+cancellation assertion. Preserve `.local/recovery-worker-controls.log`.
+
+Resolution: The structural-input control uses an empty passphrase. Existing recovery compatibility is unchanged; the full parent suite passes. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
+## D924 — Extended image fixture loses the manifest discriminated union
+
+The next build passes five tasks and fails in 8.045 seconds before either queued
+test command starts. Spreading a parsed budget-or-personal manifest while replacing
+its contents loses the relationship between scope and contents in the inferred
+type. Parse the modified synthetic manifest with the shared schema instead of
+asserting a type or relaxing the consumer contract. Preserve
+`.local/recovery-worker-verified-build.log`.
+
+Resolution: The modified image manifest is parsed with the shared discriminated schema. Final package/type checks and image lifecycle controls pass. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
+## D925 — Rejected messages with unexpected ports retain received image bytes
+
+A focused native MessageChannel control fails in 1.07 seconds with ten unselected
+controls. The parent refuses the unexpected port before claiming the message's
+transferred image bytes for erasure. Those bytes remain nonzero after refusal even
+though no image consumer runs. Capture received-buffer ownership before every
+validation, close unexpected ports and erase the buffer on rejection. Preserve
+`.local/recovery-worker-port-counterexample.log`.
+
+Resolution: Received bytes are owned before port validation and erased even on malformed-message refusal. The original counterexample and all eleven parent lifecycle cases pass; twelve affected native cases also pass. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
+## D926 — Browser recovery imports the shared decoder through a server-only path
+
+The final static graph stops after two successful tasks in 987 ms because the
+browser recovery entry imports the decoder from the server implementation tree.
+Coverage is interrupted and supplies no final evidence. The decoder itself is
+portable WASM validation without hosted credentials or service transport. Move its
+single implementation to the shared platform layer and preserve the existing
+server compatibility export. Keep the architecture restriction unchanged and
+verify both browser recovery and existing server image controls. Preserve
+`.local/recovery-worker-final-static.log`.
+
+Resolution: The single unchanged decoder implementation now resides in the shared platform layer, with its server compatibility export preserved. The architecture gate, all 44 affected image/parent controls and both native image paths pass. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
+## D927 — Final formatting check finds an unformatted recovery test addition
+
+The complete formatting gate rejects the new unexpected-port control's layout in
+`browser-portable-recovery-worker.integration.test.ts`. Preserve
+`.local/recovery-worker-final-format.log`. This is a test formatting failure; it
+does not justify changing runtime behavior, assertions or formatting rules.
+
+Resolution: The existing formatter normalizes the test. All eleven parent controls
+pass again in 2.62 seconds (4.689-second graph), and complete formatting passes.
+Implementation binding is refreshed after that verified formatting change; measured
+pure-source bytes and coverage remain unchanged. See
+[recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
