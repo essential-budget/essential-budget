@@ -4918,5 +4918,21 @@
   "scripts/browser/budget-toolbar.spec.ts": {
     "kind": "test",
     "reason": "Native responsive toolbar, keyboard/modal lifecycle, enlarged text and viewer permission controls over disposable SQL"
+  },
+  "packages/core/src/budget-contents.ts": {
+    "kind": "pure",
+    "reason": "Strict financial collection scopes, complete entities and request correlation"
+  },
+  "packages/core/tests/budget-contents.unit.test.ts": {
+    "kind": "test",
+    "reason": "Financial list scope, duplicate, malformed and correlation boundaries"
+  },
+  "supabase/migrations/0123_budget_contents_reads.sql": {
+    "kind": "effect",
+    "reason": "Snapshot-consistent budget-authorized account, category and flow reads"
+  },
+  "scripts/tests/budget-contents.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL financial list authorization, scope, normalization, ordering and grants"
   }
 }

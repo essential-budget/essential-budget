@@ -662,6 +662,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_contents_context: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budget_json: {
         Args: {
           target_budget_id: string | null;
@@ -2608,6 +2614,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_accounts_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_backup_create: {
         Args: {
           request: DatabaseJson | null;
@@ -2740,6 +2752,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_categories_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_category_mutate: {
         Args: {
           request: DatabaseJson | null;
@@ -2771,6 +2789,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_flow_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flows_read: {
         Args: {
           request: DatabaseJson | null;
         };

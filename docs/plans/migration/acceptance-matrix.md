@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [06.2 financial-read checkpoint](evidence/06.2-budget-contents.md) adds scoped
+account/category/flow reads with current budget authority and consistent statement
+snapshots. Seventy-four SQL cases, 923 platform integrations, 1,275 units and
+seventeen static/build/component tasks pass. All 175 pure files meet the four-metric
+100% gate. Frontend remains 0.0.99. Continue budget-entry lifetime/coherence and the
+retained account/category consumers; full 06.2/Phase 06 remain In progress.
+
 The [06.2 responsive toolbar checkpoint](evidence/06.2-budget-toolbar.md) keeps
 budget actions reachable through More Options on narrow screens and with enlarged
 text. All 42 form/grid/toolbar browser cases pass in Chromium/WebKit, including

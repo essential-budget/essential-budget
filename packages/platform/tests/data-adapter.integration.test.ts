@@ -810,3 +810,119 @@ describe("current-session welcome completion", () => {
     state.scope.clear();
   });
 });
+
+describe("scoped financial collection reads", () => {
+  const request = { budgetId: id };
+  const contents = {
+    budgetId: id,
+    permission: "view",
+    scopeRevision: 3,
+    items: [],
+  };
+  const cases = [
+    ["listAccounts", "account.list"],
+    ["listCategories", "category.list"],
+    ["listFlows", "flow.list"],
+  ] as const;
+  it.each(cases)(
+    "%s validates and correlates its complete collection",
+    async (method, operation) => {
+      let response: unknown = contents;
+      const state = setup(async (call) => {
+        call.dispatched();
+        return response;
+      });
+      for (const invalid of [null, {}, { budgetId: id, userId: other }])
+        await expect(
+          state.adapter[method](state.session, invalid),
+        ).rejects.toMatchObject({ code: "invalid_input" });
+      expect(state.transport.execute).not.toHaveBeenCalled();
+      await expect(
+        state.adapter[method](state.session, request),
+      ).resolves.toEqual(contents);
+      expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+        operation,
+        request,
+      });
+      for (const invalid of [
+        { ...contents, budgetId: other },
+        { ...contents, items: [{}] },
+        { ...contents, permission: "administrator" },
+        { ...contents, scopeRevision: -1 },
+        { ...contents, actorId: other },
+      ]) {
+        response = invalid;
+        await expect(
+          state.adapter[method](state.session, request),
+        ).rejects.toMatchObject({ code: "retry_later" });
+      }
+      state.scope.clear();
+    },
+  );
+  it.each(cases)(
+    "%s rejects late data after scope disposal",
+    async (method) => {
+      const pending = deferred();
+      const state = setup(async (call) => {
+        call.dispatched();
+        return pending.promise;
+      });
+      const result = expect(
+        state.adapter[method](state.session, request),
+      ).rejects.toMatchObject({ code: "cancelled" });
+      state.scope.clear();
+      await result;
+      pending.resolve(contents);
+    },
+  );
+  it.each(cases)(
+    "%s bounds slow reads, aborts them and releases the data slot",
+    async (method) => {
+      vi.useFakeTimers();
+      const pending = deferred();
+      let slow = true;
+      const state = setup(async (call) => {
+        call.dispatched();
+        return slow ? pending.promise : contents;
+      });
+      const outcome = expect(
+        state.adapter[method](state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+      await vi.advanceTimersByTimeAsync(1000);
+      await outcome;
+      expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+        true,
+      );
+      expect(vi.getTimerCount()).toBe(0);
+      slow = false;
+      await expect(
+        state.adapter[method](state.session, request),
+      ).resolves.toEqual(contents);
+      pending.resolve(contents);
+      state.scope.clear();
+    },
+  );
+  it.each(cases)(
+    "%s leaves deferred native reads unavailable before dispatch",
+    async (method) => {
+      const scope = createAdapterScope();
+      const connection = scope.select({ connectionId: id, mode: "local" });
+      const session = scope.bind(connection, {
+        ...ready,
+        mode: "local",
+        localRecoveryRequired: true,
+      });
+      const execute = vi.fn();
+      const adapter = createDataAdapter({
+        scope,
+        connection,
+        transport: { execute },
+      });
+      await expect(adapter[method](session, request)).rejects.toMatchObject({
+        code: "capability_unavailable",
+      });
+      expect(execute).not.toHaveBeenCalled();
+      scope.clear();
+    },
+  );
+});

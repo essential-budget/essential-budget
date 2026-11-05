@@ -1791,6 +1791,31 @@
       "name": "eb_private.fn_portable_row_validate_version",
       "test": "scripts/tests/budget-sharing-storage.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_budget_contents_context",
+      "test": "scripts/tests/budget-contents.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_accounts_read",
+      "test": "scripts/tests/budget-contents.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_categories_read",
+      "test": "scripts/tests/budget-contents.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_flows_read",
+      "test": "scripts/tests/budget-contents.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_grid_layouts_valid",
+      "test": "scripts/tests/grid-preferences.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

@@ -19,6 +19,9 @@ export function createNativeDataTransport(effects: {
       if (
         [
           "budget.list",
+          "account.list",
+          "category.list",
+          "flow.list",
           "job.read",
           "job.mutate",
           "search.mutate",

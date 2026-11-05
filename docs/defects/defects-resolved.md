@@ -14130,3 +14130,60 @@ typed ownerDocument. No compiler-library change, suppression or deadline increas
 is introduced. All seventeen corrected static/build/component tasks pass in
 20.892 seconds with no cached tasks, including 26 component cases and 1,230
 classified sources. The earlier failed graph remains recorded separately.
+
+## D1023 — SQL adapter fixture lacks the new financial read destinations
+
+The first financial-read build passes all four package tasks but rejects the
+SQL adapter fixture's exhaustive operation lookup because the three new list
+operations are missing. Preserve `.local/budget-contents-first-build.log`.
+Add the exact RPC mappings and exercise these methods against the committed SQL
+conformance graph; do not widen the lookup type or suppress the diagnostic.
+
+D1023 resolution: The exhaustive fixture mapping includes all three read RPCs. The real SQL adapter conformance case and final root typing pass; no lookup cast or suppression is added.
+
+## D1024 — Financial collection schema rejects a valid zero revision
+
+The first selected SQL graph passes the full adapter conformance case and grant
+inspection but fails new list reads when a fresh budget has revision zero. The new
+schema mistakenly uses positive positionSchema. Use the existing nonnegative
+countSchema, retaining safe integer bounds and the fresh/empty collection tests.
+Preserve `.local/budget-contents-database-first.log`; the overall graph has two
+passing and thirty-seven failing cases, including separate fixture findings.
+
+D1024 resolution: Financial collections use countSchema with safe nonnegative integer bounds. Fresh and empty revision-zero reads pass for all three entity types; the full pure gate includes these cases.
+
+## D1025 — Financial rejection tests assert through a sanitized process error
+
+The same first SQL graph checks error text from DisposableDatabase.sql, whose
+process boundary intentionally returns a sanitized failure. The test also passes
+an empty array directly to table-driven argument expansion, converting it into an
+absent argument. Assert exact SQLSTATE/message inside the transaction and wrap each
+request in a named test record. Preserve the original failure and assertions;
+do not expose process stderr or relax the expected security error.
+
+D1025 resolution: The fixture checks exact SQLSTATE and error message inside the transaction. Named request records preserve the actual empty-array payload. All malformed and hostile-authority cases pass without exposing process diagnostics.
+
+## D1026 — Foreign-budget fixture inserts an existing revision key
+
+The cross-budget cases in the first financial SQL graph fail during setup. A
+separate disposable diagnostic captures SQLSTATE 23505 for idx_scope_revisions_pk:
+the fixture inserts a personal revision already initialized by existing triggers.
+Preserve `.local/budget-contents-foreign-diagnostic.log`. Set the intended synthetic
+revision with an explicit conflict update, retaining exact budget/personal revision
+and collection isolation assertions. This is not evidence of a production read
+failure or a passing original invocation.
+
+D1026 resolution: The synthetic revision setup uses an explicit conflict update. All three collections retain exact ordering, foreign-budget exclusion and budget-only revision assertions in the passing fifty-case graph.
+
+## D1027 — Complete catalog gate exposes an omitted private grid helper
+
+The first full privilege/catalog graph has twelve passing and twelve failing
+cases. Two comparisons run before the new read catalogs are regenerated. The
+remaining failures expose a prior grid-checkpoint omission: the hosted-only
+private fn_grid_layouts_valid helper is absent from resource/access inventories,
+although its actual execution is denied to all client roles. Preserve
+`.local/budget-contents-privileges.log`. Record the helper with its actual hosted
+scope and no client execution, regenerate both read catalogs, then repeat the exact
+matrix and catalog checks. No privilege or comparison exception is authorized.
+
+D1027 resolution: Both catalogs regenerate from disposable databases. The prior hosted-only grid helper is explicitly private in both inventories. All twenty-four complete privilege/catalog cases pass in 15.734 seconds without cached tasks; client grants and exact comparisons remain unchanged.

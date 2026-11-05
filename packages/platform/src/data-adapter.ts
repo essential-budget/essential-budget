@@ -1,4 +1,11 @@
 import {
+  budgetContentsRequestSchema,
+  accountListResultSchema,
+  categoryListResultSchema,
+  flowListResultSchema,
+  matchesBudgetContentsRequest,
+} from "@essential-budget/core";
+import {
   budgetOwnershipRequestSchema,
   budgetOwnershipSchema,
   matchesBudgetOwnership,
@@ -197,6 +204,9 @@ export function createDataAdapter(input: {
           operation.startsWith("onboarding.") ||
           operation.startsWith("budget-navigation.") ||
           operation === "budget-ownership.read" ||
+          operation === "account.list" ||
+          operation === "category.list" ||
+          operation === "flow.list" ||
           operation.startsWith("backup.") ||
           operation.startsWith("restore.") ||
           operation.startsWith("personal.export.") ||
@@ -242,6 +252,13 @@ export function createDataAdapter(input: {
       if (
         operation === "budget-ownership.read" &&
         !matchesBudgetOwnership(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        (operation === "account.list" ||
+          operation === "category.list" ||
+          operation === "flow.list") &&
+        !matchesBudgetContentsRequest(request, result.data)
       )
         throw platformError("retry_later");
       if (
@@ -628,6 +645,54 @@ export function createDataAdapter(input: {
     },
     listBudgets: (context: SessionContext, options: OperationOptions = {}) =>
       run(context, "budget.list", {}, budgetListResultSchema, options),
+    listAccounts(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetContentsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "account.list",
+        parsed.data,
+        accountListResultSchema,
+        options,
+      );
+    },
+    listCategories(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetContentsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "category.list",
+        parsed.data,
+        categoryListResultSchema,
+        options,
+      );
+    },
+    listFlows(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetContentsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "flow.list",
+        parsed.data,
+        flowListResultSchema,
+        options,
+      );
+    },
     readBudgetOwnership(
       context: SessionContext,
       request: unknown,

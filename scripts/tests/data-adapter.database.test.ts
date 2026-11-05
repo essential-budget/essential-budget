@@ -64,6 +64,9 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget-navigation.read": "fn_budget_navigation_read",
           "budget-navigation.mutate": "fn_budget_navigation_mutate",
           "budget.list": "fn_budgets_read",
+          "account.list": "fn_accounts_read",
+          "category.list": "fn_categories_read",
+          "flow.list": "fn_flows_read",
           "budget-ownership.read": "fn_budget_ownership_read",
           "changes.read": "fn_changes_read",
           "account.mutate": "fn_account_mutate",
@@ -131,6 +134,29 @@ it("runs every shared data method against actual committed SQL and independent f
   ).resolves.toMatchObject({ budgetId: budget, version: 1, ownerCount: 2 });
   const result = await dataConformance(adapter, session);
   expect(result.mutationFamilies).toBe(7);
+  const [accounts, categories, flows] = await Promise.all([
+    adapter.listAccounts(session, { budgetId: result.budgetId }),
+    adapter.listCategories(session, { budgetId: result.budgetId }),
+    adapter.listFlows(session, { budgetId: result.budgetId }),
+  ]);
+  for (const collection of [accounts, categories, flows]) {
+    expect(collection.budgetId).toBe(result.budgetId);
+    expect(collection.permission).toBe("owner");
+    expect(collection.scopeRevision).toBeGreaterThan(0);
+  }
+  expect(
+    accounts.items.find((row) => row.id === result.accountId)?.balance,
+  ).toBe(1000);
+  expect(categories.items.length).toBeGreaterThan(0);
+  expect(flows.items.find((row) => row.id === result.flowId)?.version).toBe(6);
+  expect(
+    new Set([
+      accounts.scopeRevision,
+      categories.scopeRevision,
+      flows.scopeRevision,
+    ]).size,
+  ).toBe(1);
+
   const queued = await adapter.requestReindex(session, {
     requestId: id(9901),
     scope: { kind: "personal" },

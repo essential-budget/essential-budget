@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1230 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1234 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Financial collections in 06.2
+
+The [read checkpoint](../plans/migration/evidence/06.2-budget-contents.md) adds one
+pure collection-validation module, three scoped adapter methods and one shared
+migration. Existing entity serializers, monetary/date schemas and operation
+lifetimes remain authoritative. It adds no dependency, UI change or stored field.
+All 175 pure files meet the four-metric gate; 1,275 units and 923 platform
+integrations pass. Exact SQL inventories and both catalogs include the reads and
+correct the prior omitted private grid validator. Financial entry and editable
+account/category consumers remain next.
 
 ## Responsive toolbar in 06.2
 
