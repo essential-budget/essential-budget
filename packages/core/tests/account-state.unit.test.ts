@@ -273,3 +273,48 @@ it("keeps draft optimism separate from versions, metadata, authority and exact d
   expect(accountMutationResource(create)).toBe(`create:${id}`);
   expect(accountMutationResource(update)).toBe(id);
 });
+
+it("correlates and presents all editor fields together without changing committed state or rank", () => {
+  const edit = accountCommandSchema.parse({
+    command: "account.edit",
+    requestId: other,
+    budgetId: id,
+    accountId: id,
+    expectedVersion: 1,
+    input: {
+      name: "Edited savings",
+      description: "Synthetic detail",
+      iconName: "custom:synthetic",
+      type: "savings",
+      balance: -50,
+    },
+  });
+  if (edit.command !== "account.edit")
+    throw new Error("Invalid editor fixture");
+  const saved = { ...entity, ...edit.input, version: 2 };
+  const committed = { ...receipt(saved), requestId: other };
+  expect(matchesAccountReceipt(edit, committed)).toBe(true);
+  for (const field of Object.keys(edit.input)) {
+    expect(
+      matchesAccountReceipt(edit, {
+        ...committed,
+        entities: [
+          {
+            kind: "account",
+            entity: {
+              ...saved,
+              [field]: entity[field as keyof typeof edit.input],
+            },
+          },
+        ],
+      }),
+    ).toBe(false);
+  }
+  const state = initialAccountRecords(read());
+  const rows = optimisticAccountRows(state, [
+    { command: edit, status: "saving" },
+  ]);
+  expect(rows).toEqual([{ ...entity, ...edit.input, pending: "saving" }]);
+  expect(state.rows).toEqual([entity]);
+  expect(accountMutationResource(edit)).toBe(id);
+});

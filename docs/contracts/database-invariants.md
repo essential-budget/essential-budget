@@ -277,7 +277,12 @@ fractional places. Server metadata and bank-link identity are never writable
 through command input.
 
 Metadata patches cannot change balance. `account.adjustBalance` accepts the
-new absolute balance, not a client-computed delta. Updates/adjustments require
+new absolute balance, not a client-computed delta. Migration `0124` adds
+`account.edit`: one complete name/description/icon/type/absolute-balance save
+under one expected version. Nullable input fields are required; rank, bank links
+and server metadata cannot be supplied. Validation, aggregate checks, conflict
+handling and replay use the same transaction as every other account command.
+Updates, edits and adjustments require
 an exact positive safe expected version, derive the actor, and return complete
 committed entities with explicit nullable fields and UTC millisecond times.
 Permanent conflicts use `P0001`/`EB_VERSION_CONFLICT`. Current writing permission

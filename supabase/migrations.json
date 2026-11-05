@@ -739,6 +739,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0123_budget_contents_reads.sql",
       "sha256": "e8cdc463ad23ba5fa97cee48b9aa3d28b61930d1083f08c10942d5502fbdf8d2"
+    },
+    {
+      "id": "0124_account_editor",
+      "scope": "shared",
+      "file": "supabase/migrations/0124_account_editor.sql",
+      "sha256": "2f918bee49feedfb018f1b72fb9de3a74e94a702d6c80268e2b26ad075563378"
     }
   ]
 }

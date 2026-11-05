@@ -1,5 +1,18 @@
 # Resolved defects
 
+## D1045: Atomic account edit migration omitted from source inventory
+
+The first static graph stops after two successful cached tasks because
+`supabase/migrations/0124_account_editor.sql` is unclassified. The 0.257-second
+graph does not establish passing lint, typing or build evidence. Preserve
+`.local/account-edit-static.log`. Register the new authoritative migration as an
+effect and rerun the complete static graph without weakening inventory checks.
+
+The migration is now classified as an authoritative effect. All seventeen
+static/build/component tasks pass in 21.057 seconds with no cached tasks,
+including 26 component cases and all 1,248 classified sources. The complete
+inventory requirement remains unchanged. See `.local/account-edit-static-final.log`.
+
 ## D1004: Legacy receipt follow-up can reuse a read invalidated by its own write
 
 Review of the grouping-response draft finds that immediate refresh can reuse an

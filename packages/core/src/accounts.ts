@@ -67,6 +67,13 @@ export const accountCommandSchema = z.discriminatedUnion("command", [
       ),
   }),
   z.strictObject({
+    command: z.literal("account.edit"),
+    ...target,
+    input: z.strictObject({ ...writable, balance: minorUnitsSchema }).omit({
+      sortOrder: true,
+    }),
+  }),
+  z.strictObject({
     command: z.literal("account.adjustBalance"),
     ...target,
     input: z.strictObject({ balance: minorUnitsSchema }),

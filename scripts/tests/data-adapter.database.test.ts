@@ -219,70 +219,104 @@ it("runs every shared data method against actual committed SQL and independent f
     history: 0,
     transactions: 0,
   });
-  const accountJournal = createBrowserAccountJournal(
-    memoryStorage(),
-    { instance: session.instanceId, user: session.userId },
-    result.budgetId,
-  );
-  const accountLifetime = new AbortController();
-  const accountCollection = createAccountCollection({
-    context: session,
-    lifetime: accountLifetime.signal,
-    initial: accounts,
-    journal: accountJournal,
-    data: {
-      listAccounts: adapter.listAccounts,
-      async mutateAccount(context, command, options) {
-        await adapter.mutateAccount(context, command, options);
-        // The real transaction commits, but the first response is lost in transit.
-        throw platformError("transport_outcome_unknown");
+  for (const action of ["account.adjustBalance", "account.edit"] as const) {
+    const currentAccounts = await adapter.listAccounts(session, {
+      budgetId: result.budgetId,
+    });
+    const accountJournal = createBrowserAccountJournal(
+      memoryStorage(),
+      { instance: session.instanceId, user: session.userId },
+      result.budgetId,
+    );
+    const accountLifetime = new AbortController();
+    const accountCollection = createAccountCollection({
+      context: session,
+      lifetime: accountLifetime.signal,
+      initial: currentAccounts,
+      journal: accountJournal,
+      data: {
+        listAccounts: adapter.listAccounts,
+        async mutateAccount(context, command, options) {
+          await adapter.mutateAccount(context, command, options);
+          // The real transaction commits, but the first response is lost in transit.
+          throw platformError("transport_outcome_unknown");
+        },
       },
-    },
-  });
-  const adjusted = accountCommandSchema.parse({
-    command: "account.adjustBalance",
-    requestId: id(9939),
-    budgetId: result.budgetId,
-    accountId: result.accountId,
-    expectedVersion: accounts.items.find((row) => row.id === result.accountId)!
-      .version,
-    input: { balance: 1500 },
-  });
-  if (adjusted.command !== "account.adjustBalance")
-    throw new Error("Invalid synthetic account adjustment");
-  await expect(accountCollection.mutate(adjusted)).rejects.toMatchObject({
-    code: "transport_outcome_unknown",
-  });
-  expect(accountJournal.read()).toEqual([adjusted]);
-  accountCollection.dispose();
-  const reloadedAccounts = await adapter.listAccounts(session, {
-    budgetId: result.budgetId,
-  });
-  const recoveredAccounts = createAccountCollection({
-    context: session,
-    lifetime: accountLifetime.signal,
-    initial: reloadedAccounts,
-    journal: accountJournal,
-    data: adapter,
-  });
-  expect(recoveredAccounts.getSnapshot().pending).toHaveLength(1);
-  await recoveredAccounts.retry(adjusted.requestId);
-  expect(recoveredAccounts.getSnapshot().pending).toEqual([]);
-  expect(accountJournal.read()).toEqual([]);
-  const independentlyReadAccount = JSON.parse(
-    await database.sql(`\\set QUIET on
-    SELECT jsonb_build_object('balance',balance,'version',version) FROM public.accounts WHERE id='${result.accountId}';`),
-  );
-  expect(independentlyReadAccount).toEqual({
-    balance: 1500,
-    version: adjusted.expectedVersion + 1,
-  });
-  expect(
-    recoveredAccounts
-      .getSnapshot()
-      .rows.find((row) => row.id === result.accountId),
-  ).toMatchObject(independentlyReadAccount);
-  accountLifetime.abort();
+    });
+    const adjusted = accountCommandSchema.parse({
+      command: action,
+      requestId: id(action === "account.edit" ? 9940 : 9939),
+      budgetId: result.budgetId,
+      accountId: result.accountId,
+      expectedVersion: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.version,
+      input:
+        action === "account.edit"
+          ? {
+              name: "Synthetic edited savings",
+              description: "Synthetic editor detail",
+              iconName: null,
+              type: "savings",
+              balance: 1750,
+            }
+          : { balance: 1500 },
+    });
+    if (
+      adjusted.command !== "account.adjustBalance" &&
+      adjusted.command !== "account.edit"
+    )
+      throw new Error("Invalid synthetic account adjustment");
+    await expect(accountCollection.mutate(adjusted)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(accountJournal.read()).toEqual([adjusted]);
+    accountCollection.dispose();
+    const reloadedAccounts = await adapter.listAccounts(session, {
+      budgetId: result.budgetId,
+    });
+    const recoveredAccounts = createAccountCollection({
+      context: session,
+      lifetime: accountLifetime.signal,
+      initial: reloadedAccounts,
+      journal: accountJournal,
+      data: adapter,
+    });
+    expect(recoveredAccounts.getSnapshot().pending).toHaveLength(1);
+    await recoveredAccounts.retry(adjusted.requestId);
+    expect(recoveredAccounts.getSnapshot().pending).toEqual([]);
+    expect(accountJournal.read()).toEqual([]);
+    const independentlyReadAccount = JSON.parse(
+      await database.sql(`\\set QUIET on
+    SELECT jsonb_build_object('balance',balance,'version',version,'name',name,'type',type,'description',description,'iconName',icon_name,'sortOrder',trim_scale(sort_order)::text,'bankAccountId',bank_account_id) FROM public.accounts WHERE id='${result.accountId}';`),
+    );
+    expect(independentlyReadAccount).toEqual({
+      name: currentAccounts.items.find((row) => row.id === result.accountId)!
+        .name,
+      type: currentAccounts.items.find((row) => row.id === result.accountId)!
+        .type,
+      description: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.description,
+      iconName: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.iconName,
+      sortOrder: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.sortOrder,
+      bankAccountId: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.bankAccountId,
+      ...adjusted.input,
+      version: adjusted.expectedVersion + 1,
+    });
+    expect(
+      recoveredAccounts
+        .getSnapshot()
+        .rows.find((row) => row.id === result.accountId),
+    ).toMatchObject(independentlyReadAccount);
+    accountLifetime.abort();
+  }
   await database.sql(personalExportSeed);
   const personalRequest = {
     operation: "begin" as const,

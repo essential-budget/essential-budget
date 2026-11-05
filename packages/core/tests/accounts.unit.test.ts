@@ -123,6 +123,44 @@ describe("complete account command and result boundaries", () => {
       expect(accountCommandSchema.safeParse(value).success).toBe(false);
   });
 
+  it("requires one complete versioned editor save without accepting rank or server fields", () => {
+    const edit = {
+      command: "account.edit",
+      ...target,
+      input: {
+        name: " Synthetic edited account ",
+        description: null,
+        iconName: "custom:synthetic",
+        type: "savings",
+        balance: -250,
+      },
+    };
+    expect(accountCommandSchema.parse(edit)).toEqual({
+      ...edit,
+      input: { ...edit.input, name: "Synthetic edited account" },
+    });
+    for (const input of [
+      ...Object.keys(edit.input).map((field) =>
+        Object.fromEntries(
+          Object.entries(edit.input).filter(([key]) => key !== field),
+        ),
+      ),
+      { ...edit.input, sortOrder: "1" },
+      { ...edit.input, bankAccountId: id },
+      { ...edit.input, lastModifiedBy: id },
+      { ...edit.input, balance: 0.5 },
+      { ...edit.input, balance: Number.MAX_SAFE_INTEGER + 1 },
+      { ...edit.input, type: "loan" },
+      { ...edit.input, description: 0 },
+    ])
+      expect(accountCommandSchema.safeParse({ ...edit, input }).success).toBe(
+        false,
+      );
+    expect(
+      accountCommandSchema.safeParse({ ...edit, expectedVersion: 0 }).success,
+    ).toBe(false);
+  });
+
   it("requires complete server metadata and a single account result", () => {
     expect(accountEntitySchema.parse(entity)).toEqual(entity);
     const result = {

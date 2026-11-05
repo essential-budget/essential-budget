@@ -37,6 +37,20 @@ const adjust = {
   expectedVersion: 1,
   input: { balance: 250 },
 };
+const edit = {
+  command: "account.edit",
+  requestId: id(303),
+  budgetId: budget,
+  accountId: account,
+  expectedVersion: 1,
+  input: {
+    name: " Synthetic edited account ",
+    description: "Synthetic edited description",
+    iconName: null,
+    type: "savings",
+    balance: -250,
+  },
+};
 const save = (request: unknown) =>
   `SELECT set_config('synthetic.result', public.fn_account_mutate(${json(request)})::text, true);`;
 const reject = (
@@ -157,6 +171,92 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
     });
   });
 
+  it.each([1, 2, 4])(
+    "commits writer %s editor fields under one version and receipt",
+    async (actor) => {
+      const result = accountMutationResultSchema.parse(
+        await run(save(edit), undefined, actor),
+      );
+      expect(result.entities[0]?.entity).toMatchObject({
+        ...edit.input,
+        name: "Synthetic edited account",
+        id: account,
+        sortOrder: "1.1",
+        bankAccountId: null,
+        version: 2,
+        lastModifiedBy: id(actor),
+      });
+      expect(
+        await run(
+          `${save(edit)} SELECT set_config('synthetic.first',current_setting('synthetic.result'),true);
+       ${save({ ...edit, input: { ...edit.input, name: "Synthetic edited account" } })}
+       ${reject({ ...edit, input: { ...edit.input, balance: 251 } }, "invalid_parameter_value", "EB_DUPLICATE_REQUEST_MISMATCH")}
+       ${reject({ ...edit, requestId: id(304) }, "raise_exception", "EB_VERSION_CONFLICT")}`,
+          `jsonb_build_object('same',current_setting('synthetic.first')::jsonb=current_setting('synthetic.result')::jsonb,
+       'version',(SELECT version FROM public.accounts WHERE id='${account}'),
+       'revision',(SELECT revision FROM public.scope_revisions WHERE kind='budget' AND id='${budget}'),
+       'receipts',(SELECT count(*) FROM public.mutation_receipts),'events',(SELECT count(*) FROM public.scope_changes),'deliveries',(SELECT count(*) FROM public.change_delivery))`,
+          actor,
+        ),
+      ).toEqual({
+        same: true,
+        version: 2,
+        revision: 1,
+        receipts: 1,
+        events: 1,
+        deliveries: 1,
+      });
+    },
+  );
+
+  it.each(["duplicate", "overflow"])(
+    "rolls back every editor field on %s failure",
+    async (failure) => {
+      const request = {
+        ...edit,
+        input: { ...edit.input, name: "Synthetic other", balance: 1 },
+      };
+      const setup =
+        seed +
+        `INSERT INTO public.accounts(budget_id,name,type,balance) VALUES
+      ('${budget}','${failure === "duplicate" ? "Synthetic other" : "Synthetic maximum"}','savings',${failure === "duplicate" ? 0 : maximum});`;
+      expect(
+        await run(
+          reject(
+            request,
+            failure === "duplicate"
+              ? "unique_violation"
+              : "numeric_value_out_of_range",
+            failure === "duplicate"
+              ? "EB_DUPLICATE_NAME"
+              : "EB_AMOUNT_OVERFLOW",
+          ),
+          `jsonb_build_object('entity',eb_private.fn_account_json('${budget}','${account}'),
+       'revision',(SELECT revision FROM public.scope_revisions WHERE kind='budget' AND id='${budget}'),
+       'receipts',(SELECT count(*) FROM public.mutation_receipts),'events',(SELECT count(*) FROM public.scope_changes),'deliveries',(SELECT count(*) FROM public.change_delivery))`,
+          2,
+          setup,
+        ),
+      ).toMatchObject({
+        entity: {
+          id: account,
+          name: "Synthetic original account",
+          description: "Synthetic description",
+          iconName: "custom:synthetic",
+          balance: 100,
+          type: "checking",
+          sortOrder: "1.1",
+          version: 1,
+          lastModifiedBy: null,
+        },
+        revision: 0,
+        receipts: 0,
+        events: 0,
+        deliveries: 0,
+      });
+    },
+  );
+
   it("distinguishes cleared nullable fields from empty text and missing fields", async () => {
     for (const value of [null, ""]) {
       const result = accountMutationResultSchema.parse(
@@ -204,7 +304,7 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
     async (actor) => {
       const code = actor === 3 ? "EB_MEMBERSHIP_REQUIRED" : "EB_DENIED";
       await run(
-        `${reject(create, "insufficient_privilege", code)} ${reject(update, "insufficient_privilege", code)} ${reject(adjust, "insufficient_privilege", code)}`,
+        `${reject(create, "insufficient_privilege", code)} ${reject(update, "insufficient_privilege", code)} ${reject(adjust, "insufficient_privilege", code)} ${reject(edit, "insufficient_privilege", code)}`,
         "true",
         actor,
       );
@@ -239,11 +339,28 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
   it("refuses foreign budgets, unknown accounts and forged authority or computed fields", async () => {
     await run(
       `${reject({ ...create, budgetId: id(99) }, "insufficient_privilege", "EB_DENIED")}
-      ${reject({ ...update, accountId: id(99) }, "insufficient_privilege", "EB_DENIED")}`,
+      ${reject({ ...update, accountId: id(99) }, "insufficient_privilege", "EB_DENIED")}
+      ${reject({ ...edit, budgetId: id(99) }, "insufficient_privilege", "EB_DENIED")}
+      ${reject({ ...edit, accountId: id(99) }, "insufficient_privilege", "EB_DENIED")}`,
       "true",
     );
     for (const request of [
       { ...create, actorId: id(2) },
+      { ...edit, actorId: id(2) },
+      { ...edit, expectedVersion: "1" },
+      ...Object.keys(edit.input).map((field) => ({
+        ...edit,
+        input: Object.fromEntries(
+          Object.entries(edit.input).filter(([key]) => key !== field),
+        ),
+      })),
+      ...[
+        "bankAccountId",
+        "lastModifiedBy",
+        "budgetId",
+        "version",
+        "sortOrder",
+      ].map((field) => ({ ...edit, input: { ...edit.input, [field]: null } })),
       { ...create, input: { ...create.input, id: account } },
       { ...create, input: { ...create.input, bankAccountId: id(99) } },
       { ...create, input: { ...create.input, lastModifiedBy: id(2) } },
@@ -607,6 +724,17 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
       lastModifiedBy: id(2),
       version: 2,
     });
+    const edited = accountMutationResultSchema.parse(
+      await run(save(edit), undefined, 2, setup),
+    );
+    expect(edited.entities[0]?.entity).toMatchObject({
+      bankAccountId: id(41),
+      sortOrder: "1.1",
+      balance: -250,
+      name: "Synthetic edited account",
+      lastModifiedBy: id(2),
+      version: 2,
+    });
     await run(
       reject(
         { ...update, patch: { bankAccountId: null } },
@@ -620,13 +748,17 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
   });
 
   it.each([
-    ["READ COMMITTED", "membership"],
-    ["REPEATABLE READ", "membership"],
-    ["READ COMMITTED", "identity"],
-    ["REPEATABLE READ", "identity"],
+    ["READ COMMITTED", "membership", adjust],
+    ["REPEATABLE READ", "membership", adjust],
+    ["READ COMMITTED", "identity", adjust],
+    ["REPEATABLE READ", "identity", adjust],
+    ["READ COMMITTED", "membership", edit],
+    ["REPEATABLE READ", "membership", edit],
+    ["READ COMMITTED", "identity", edit],
+    ["REPEATABLE READ", "identity", edit],
   ] as const)(
-    "orders %s balance adjustment against %s revocation",
-    async (isolation, operation) => {
+    "orders %s account write against %s revocation with %j",
+    async (isolation, operation, request) => {
       const isolated = await DisposableDatabase.create();
       try {
         await isolated.sql(
@@ -638,7 +770,7 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
         const results = await synchronizedSql(isolated, isolation, [
           {
             prepare: `CREATE FUNCTION pg_temp.authorized_account() RETURNS text LANGUAGE plpgsql AS $test$
-          BEGIN PERFORM public.fn_account_mutate(${json(adjust)}); RETURN 'committed';
+          BEGIN PERFORM public.fn_account_mutate(${json(request)}); RETURN 'committed';
           EXCEPTION WHEN serialization_failure THEN RETURN 'stale-snapshot'; WHEN deadlock_detected THEN RETURN 'deadlock';
             WHEN insufficient_privilege THEN IF SQLERRM='${operation === "membership" ? "EB_DENIED" : "EB_UNAUTHENTICATED"}' THEN RETURN 'denied'; END IF; RAISE; END $test$;
           GRANT EXECUTE ON FUNCTION pg_temp.authorized_account() TO authenticated;`,
@@ -663,7 +795,9 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
           await isolated.sql(
             `SELECT balance FROM public.accounts WHERE id='${account}'`,
           ),
-        ).toBe(results[0] === "committed" ? "250" : "100");
+        ).toBe(
+          results[0] === "committed" ? String(request.input.balance) : "100",
+        );
         expect(
           await isolated.sql("SELECT count(*) FROM public.mutation_receipts"),
         ).toBe(results[0] === "committed" ? "1" : "0");
@@ -725,6 +859,38 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
             `SELECT version FROM public.accounts WHERE id='${account}'`,
           ),
         ).toBe("2");
+        const before = JSON.parse(
+          await isolated.sql(
+            `SELECT jsonb_build_object('name',name,'balance',balance) FROM public.accounts WHERE id='${account}'`,
+          ),
+        );
+        const editing = await races([
+          { ...edit, expectedVersion: 2 },
+          {
+            ...adjust,
+            requestId: id(312),
+            expectedVersion: 2,
+            input: { balance: 500 },
+          },
+        ]);
+        expect(editing.filter((value) => value === "committed")).toHaveLength(
+          1,
+        );
+        expect(editing).toContain(
+          isolation === "READ COMMITTED"
+            ? "version-conflict"
+            : "stale-snapshot",
+        );
+        const after = JSON.parse(
+          await isolated.sql(
+            `SELECT jsonb_build_object('name',name,'balance',balance,'version',version) FROM public.accounts WHERE id='${account}'`,
+          ),
+        );
+        expect(after).toEqual(
+          editing[0] === "committed"
+            ? { name: "Synthetic edited account", balance: -250, version: 3 }
+            : { name: before.name, balance: 500, version: 3 },
+        );
       } finally {
         await isolated.dispose();
       }

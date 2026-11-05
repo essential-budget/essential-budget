@@ -67,7 +67,7 @@ completed destination.
 ## Account mutation state
 
 The scoped account collection consumes a validated full account read and the
-shared mutation pipeline. It confirms create, metadata update and absolute balance
+shared mutation pipeline. It confirms create, metadata update, atomic editor save and absolute balance
 adjustment only from a committed receipt matching the request ID, budget, target,
 next safe version and requested fields. Creation must return version one and no
 bank link. Defaulted and normalized input fields are compared after schema parsing.

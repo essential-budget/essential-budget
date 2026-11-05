@@ -38,9 +38,10 @@ export function matchesAccountReceipt(
     return false;
   if (requested.command === "account.adjustBalance")
     return entity.balance === requested.input.balance;
-  return Object.entries(requested.patch).every(
+  const fields =
+    requested.command === "account.edit" ? requested.input : requested.patch;
+  return Object.entries(fields).every(
     ([key, value]) =>
-      value === undefined ||
-      entity[key as keyof typeof requested.patch] === value,
+      value === undefined || entity[key as keyof typeof fields] === value,
   );
 }

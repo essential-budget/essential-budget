@@ -4986,5 +4986,9 @@
   "packages/platform/tests/budget-account-session.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test boundary"
+  },
+  "supabase/migrations/0124_account_editor.sql": {
+    "kind": "effect",
+    "reason": "Atomic versioned account editor save with shared authorization and aggregate safety"
   }
 }

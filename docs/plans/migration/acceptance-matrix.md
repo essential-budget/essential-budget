@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [06.2 atomic account editor](evidence/06.2-account-edit.md) commits balance and
+all editor metadata under one version, with strict receipts and durable recovery.
+All 69 SQL cases, 977 platform integrations, 1,284 units and seventeen static tasks
+pass. All 178 pure files meet the four-metric 100% gate. All twenty mutation/recovery smoke cases pass.
+Frontend remains 0.0.99; retained account/category screens and full 06.2 remain
+In progress. Continue website/PWA implementation without GCP or desktop work.
+
 The [06.2 active-account checkpoint](evidence/06.2-account-lifetime.md) binds
 account state to the active budget and browser session, with live/periodic reads,
 durable recovery and bounded restore resynchronization. The full platform run
