@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1238 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1245 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Account mutation state in 06.2
+
+The [account-state checkpoint](../plans/migration/evidence/06.2-account-state.md)
+adds two pure modules for receipt correlation and immutable reconciliation/drafts,
+plus effect modules for durable journal IO and scoped collection orchestration.
+It reuses the shared mutation pipeline, command schemas, exact rank comparison and
+integer monetary boundary. No dependency, stored schema or UI is added. All 178
+pure files meet the four-metric gate, with 1,281 units and 954 platform cases passing.
+The 36-case SQL run includes committed-response-loss recovery through the actual
+adapter. Financial lifetime, convergence and retained UI composition remain next.
 
 ## Budget-entry ownership in 06.2
 

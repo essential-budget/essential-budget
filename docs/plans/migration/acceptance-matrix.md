@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [06.2 account-state checkpoint](evidence/06.2-account-state.md) adds correlated
+account receipts, immutable/optimistic records and durable scoped mutation recovery.
+All 36 account/adapter SQL cases, 954 platform integrations and 1,281 units pass;
+all 178 pure files meet the four-metric 100% gate. Frontend remains 0.0.99.
+All seventeen static/build/component tasks and twenty mutation/recovery smoke cases
+pass. Continue
+account lifetime/convergence composition and retained account/category UI; Phase
+06.2/Phase 06 remain In progress and require no GCP.
+
 The [06.2 budget-entry checkpoint](evidence/06.2-budget-entry.md) adds concurrent,
 coherent financial opening with bounded retries and explicit session ownership.
 All 937 platform integrations, 1,277 units and seventeen static/build/component

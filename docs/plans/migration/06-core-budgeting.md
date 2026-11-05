@@ -64,6 +64,12 @@ account/category mutations and screens.
 Appearance/sharing and later creation modes remain pending. No whole 06.2
 acceptance is inferred.
 
+The [account-state checkpoint](evidence/06.2-account-state.md) adds correlated
+committed receipts and durable scoped mutation recovery over the existing account
+commands. Its pure reconciliation separates full-read and receipt revisions;
+permission loss and session disposal clear financial state. Account lifetime/live
+convergence composition and retained account/category UI remain next.
+
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 
 Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.

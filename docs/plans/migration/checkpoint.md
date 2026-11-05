@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Account mutation state verified; continue active-budget composition (2026-11-05)
+
+The budget-entry controller is committed as `1187dbf`, with documents-only mirror
+`8731fcc`; all 671 original non-document files and staged bytes were preserved.
+The account-state increment adds strict receipt correlation, durable exact-request
+recovery, read/write revision fencing, optimistic drafts and permission disposal.
+Frontend remains 0.0.99. See [account-state evidence](evidence/06.2-account-state.md).
+
+All 36 account/adapter SQL cases, 954 platform cases across 92 files and 1,281 units
+across 160 files pass. All 178 pure files meet per-file 100% statements, branches,
+functions and lines, totaling 4,164/3,354/894/3,851. The real SQL scenario proves
+one committed adjustment after response loss, reload and exact-request retry.
+D1032–D1037 preserve original failures and review findings; no thresholds, deadlines
+or production SQL permissions are weakened. All seventeen static/build/component
+tasks pass, including 26 component cases. All twenty mutation/recovery smoke cases
+pass in an 88.350-second graph with one cached build. Final formatting,
+source/coverage binding, privacy/portable links and owned-resource cleanup pass.
+
+The collection exists at the platform boundary but is not yet owned by a financial
+route. Next compose `createAccountCollection` and its required browser journal with
+the current budget's lifetime, disposing on switch/close/sign-out. Use the existing
+budget-scope convergence and foreground/periodic repair. Its `scopeRevision` is the
+latest complete read; `latestRevision` also includes individual receipts. Do not
+use that latter marker as proof of a coherent full collection. Missing mutation
+storage must not permit an unjournaled financial write.
+
+Then port the retained account grid/editor, exact currency input, explicit conflicts,
+search/order/settings and pending/recovery controls in English and Spanish. Inspect
+the reference read-only; omit commercial quotas and retain owner-only bank unlinking.
+Account/category deletion with replacement and dependent cleanup still requires
+new transactional commands and hostile-client SQL tests. Do not fake bank controls,
+financial destinations, persisted selection or full 06.2 acceptance.
+
+Record the guarded local implementation/documents mirror in
+`.local/account-state-commit-receipt.json`, then keep implementing in this chat.
+No GCP, desktop detour, new chat, final handoff or extra permission is needed.
+Next unused defect ID is D1038. Private evidence uses `.local/account-state-*`.
+
 ## Budget-entry controller verified; continue account consumers (2026-11-05)
 
 Financial reads are committed as `7fae664`, with documents-only mirror `2f49bb3`;
