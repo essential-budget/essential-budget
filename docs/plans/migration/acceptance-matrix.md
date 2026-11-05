@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [personal archive assembly increment](evidence/05.5-personal-archive-writer.md)
+composes captured personal rows and images into encrypted portable archives using
+bounded memory and encrypted temporary descriptors. Budget and personal exports
+share browser ownership, complete ZIP receipt verification and session-scoped
+retained reads. Independent passphrase recovery verifies exact source bytes and
+catalog boundaries. Current image transport, delivery UI and streamed recovery
+composition remain required. Continue website/PWA work without GCP or desktop.
+
 The [encrypted temporary descriptor increment](evidence/05.5-personal-part-spool.md)
 adds bounded, authenticated browser scratch storage for personal archive catalogs.
 Only encrypted descriptors reach disk; a disposable key binds each record to its

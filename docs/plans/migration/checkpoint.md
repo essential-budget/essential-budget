@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## Personal archive composition; continue service/UI connection (2026-11-04)
+
+The encrypted descriptor checkpoint is committed as `7a48cb2`, mirror `5adfa09`,
+with 671 original non-document files and staged bytes preserved. The current
+increment composes exact captured personal rows/images, recovery key material,
+encrypted descriptors and linked catalogs. Budget/personal exports now share one
+browser archive owner and complete ZIP receipt verification. Retained reads survive
+capture release and stop on user-session end. D882–D883 preserve original quota
+and cleanup failures and are resolved in [the evidence](evidence/05.5-personal-archive-writer.md).
+
+All 96 affected integration cases/nine suites and 110 actual Chromium/WebKit
+browser cases pass. Static/package gates pass, including 1,168 units/138 files and
+155 pure files at per-file four-metric 100% (3,522/2,740/759/3,247 statements,
+branches, functions and lines). Source inventory is 1,068; catalog remains 104
+tables/1,051 columns; portable kinds/references 48/144; licenses 1,271; frontend
+0.0.84. Bindings and logs use `.local/personal-archive-writer-`.
+
+Expose the reviewed public package subpaths, then finish package/boundary, artifact,
+existing mutation/recovery smoke, hygiene, full formatting, hash/coverage,
+privacy/links and owned-resource verification before the guarded local commit and
+documentation mirror. Continue current-session image-service reads, disposable
+Worker delivery, streamed restore ordering and localized UI immediately afterward.
+D884 next unused. No GCP or desktop prerequisite. Checkpoints and compaction do not
+stop implementation.
+
+Public subpath package checks pass ten tasks/three cached in 5.749 seconds;
+root lint/types/source/unused passes six tasks/two cached in 5.275 seconds.
+Web/image-service artifact verification passes five tasks/four cached in 5.539
+seconds, inspecting 1,416 source inputs and 36 artifacts. All twenty existing
+browser mutation/recovery smoke cases pass (four tasks/three cached,
+77.431-second graph), including committed round trips and English/Spanish setup.
+Twenty-one implementation hashes and 155 pure hashes remain bound. Final hygiene,
+formatting and independent owned-resource absence precede the guarded commit/mirror.
+
+Final hygiene passes six tasks/four cached in 5.852 seconds, inspecting 1,416 source
+inputs and 36 artifacts. Complete formatting passes. All 21 implementation hashes
+and 155 pure hashes match actual coverage totals; all four metrics remain 100% per
+pure file. Owned disposable databases and browser profiles are absent. Guarded
+local commit/mirror verifies privacy, relative links and original non-document and
+staged-byte preservation. Continue service-image and recovery UI composition after
+this verified checkpoint, without stopping for compaction.
+
 ## Encrypted temporary descriptors; continue personal assembly (2026-11-04)
 
 The personal export lifetime checkpoint is committed as `7e2ccfa`, mirror `575efab`,

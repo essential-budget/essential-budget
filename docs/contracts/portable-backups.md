@@ -13,6 +13,41 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Personal archive composition
+
+The personal writer accepts an active capture and previously prepared/verified
+recovery material. It verifies the encrypted identity digest, then validates each
+bounded source fragment's identity, cursor, byte count, checksum, entity offset
+and UTF-8 row framing before creating an encrypted data entry. Exact row, byte,
+image and per-kind totals bind the final personal root to the capture. Values stay
+in their captured representation, including decimal strings and timestamp precision.
+
+Only fixed-shape `file-object` records use the image row collector. Its 4 KiB bound
+covers UUIDs, fixed enums, bounded metadata and UTC timestamps; variable-sized user
+records are streamed without a row-size quota. Completed image records must belong
+to the captured user, have no budget, and identify confirmed images in ascending
+order. Downloaded bytes must match exact captured metadata and checksum before
+encryption. Ports receive independent metadata copies; changed expectations cannot
+make altered image bytes acceptable.
+
+At most 256 descriptors are accumulated before encrypted scratch append. After
+sealing and checking counts, reverse reads build forward-linked age catalog pages
+without reversing descriptor order within a page. Root creation requires exact
+source totals, complete UTF-8 rows and complete scratch exhaustion. Owned plaintext
+arrays are cleared on success, failure and late cancellation; immutable JavaScript
+strings and cryptographic-library internals are not represented as erasable memory.
+
+Budget and personal composition share one browser owner, ZIP writer and exhaustive
+receipt/digest verification. The personal scratch key is dropped before final ZIP
+verification. Capture release does not invalidate a completed archive; user-session
+end does invalidate retained reads. Native job failure reasons are sanitized before
+cancellation propagation so a quota error survives outer streaming cancellation.
+Large name inventories retain bounded pending cleanup and continue on later calls.
+
+This contract provides archive composition and local verification. Current-service
+image reads, user-facing delivery and full streamed restore/UI composition remain
+required. See [actual evidence](../plans/migration/evidence/05.5-personal-archive-writer.md).
+
 ## Encrypted temporary part descriptors
 
 Personal archive composition can keep at most 256 descriptors per temporary batch
