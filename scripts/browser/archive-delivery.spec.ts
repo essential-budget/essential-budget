@@ -24,6 +24,7 @@ interface Probe {
   terminate(): void;
   reclaim(id: string): Promise<unknown>;
   recover(large: boolean): Promise<unknown>;
+  recoverWorker(mode: string): Promise<unknown>;
 }
 declare const navigator: {
   serviceWorker: {
@@ -61,7 +62,7 @@ const test = base.extend({
       if (
         request.method !== "GET" ||
         !path ||
-        !/^\/(?:empty|image-validator\.wasm|archive-delivery\.(?:main|worker|sw)\.js)?$/.test(
+        !/^\/(?:empty|image-validator\.wasm|portable-recovery\.worker\.js|archive-delivery\.(?:main|worker|sw)\.js)?$/.test(
           path,
         )
       ) {
@@ -243,6 +244,38 @@ for (const large of [false, true])
     expect(
       await page.evaluate(async (url) => (await fetch(url)).status, offer.url),
     ).toBe(404);
+  });
+for (const mode of ["small", "large", "retry", "cancel", "signout", "changed"])
+  test(`selected-file recovery Worker ${mode}`, async ({ page }) => {
+    await start(page, mode === "large");
+    const download = await save(page);
+    const path = await download.path();
+    if (!path) throw new Error("No actual saved file");
+    expect(await download.failure()).toBeNull();
+    expect(await done(page)).toEqual({ state: "delivered", cleanup: true });
+    await page.locator("#saved").setInputFiles(path);
+    const result = await page.evaluate(
+      (mode) =>
+        (
+          globalThis as unknown as { archiveDeliveryProbe: Probe }
+        ).archiveDeliveryProbe.recoverWorker(mode),
+      mode,
+    );
+    expect(result).toEqual(
+      mode === "cancel" || mode === "signout"
+        ? { state: "cancelled", cleanup: true, terminated: true }
+        : mode === "changed"
+          ? { state: "changed", cleanup: true, terminated: true }
+          : {
+              state: "recovered",
+              passes: 2,
+              parts: mode === "large" ? 257 : 5,
+              images: 1,
+              cleanup: true,
+              terminated: true,
+            },
+    );
+    await download.delete();
   });
 test("rejects another window, ranges and modified capabilities before a valid download", async ({
   page,

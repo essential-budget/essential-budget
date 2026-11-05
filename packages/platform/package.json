@@ -135,6 +135,14 @@
     "./browser/personal-export.worker": {
       "types": "./dist/browser/personal-export.worker.d.ts",
       "default": "./dist/browser/personal-export.worker.js"
+    },
+    "./browser-portable-recovery-worker": {
+      "types": "./dist/browser-portable-recovery-worker.d.ts",
+      "default": "./dist/browser-portable-recovery-worker.js"
+    },
+    "./browser/portable-recovery.worker": {
+      "types": "./dist/browser/portable-recovery.worker.d.ts",
+      "default": "./dist/browser/portable-recovery.worker.js"
     }
   },
   "scripts": {

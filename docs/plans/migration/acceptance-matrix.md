@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [disposable recovery Worker](evidence/05.5-recovery-worker.md) verifies one
+selected File per attempt, streams rows under the current session and binds a
+separate image pass to the first authenticated manifest. Native Chromium/WebKit
+controls cover saved files, retry, cancellation, transfer erasure and exact cleanup.
+Production decoder packaging, whole-group SQL/image composition and localized
+recovery remain required. Continue website/PWA implementation without GCP or desktop.
+
 The [renewable restore coordinator](evidence/05.5-restore-coordinator.md) binds
 staged archives to the current session, appends exact bounded chunks and resumes
 per-stage projection from committed progress. Real local SQL composes a 130-account

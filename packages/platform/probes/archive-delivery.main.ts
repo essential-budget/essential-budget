@@ -3,6 +3,7 @@ import {
   requireArchiveDeliveryRegistration,
 } from "@essential-budget/core/archive-delivery";
 import type { ArchiveDeliveryPort } from "../src/archive-delivery-ports.js";
+import { executeRecoveryWorkerProbe } from "./recovery-worker-browser-fixture.js";
 interface ProbeWorker {
   postMessage(value: unknown): void;
   terminate(): void;
@@ -178,6 +179,11 @@ function run(input: {
   return offer;
 }
 const probe = {
+  recoverWorker(mode: string) {
+    const file = document.getElementById("saved")?.files?.item(0);
+    if (!file) throw new Error("Missing saved fixture file");
+    return executeRecoveryWorkerProbe(file, mode);
+  },
   start: (runId: string, large = false, slow = false) =>
     run({ operation: "export", runId, large, slow }),
   done: () => completed,

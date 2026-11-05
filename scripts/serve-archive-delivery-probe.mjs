@@ -10,6 +10,7 @@ const result = spawnSync(
     ...["main", "worker", "sw"].map(
       (kind) => `packages/platform/probes/archive-delivery.${kind}.ts`,
     ),
+    "packages/platform/probes/portable-recovery.worker.ts",
     "--target=browser",
     "--outdir=.local/archive-delivery-probe",
   ],
@@ -29,6 +30,15 @@ const files = new Map(
   }),
 );
 files.set("/image-validator.wasm", loadImageValidatorResource());
+files.set(
+  "/portable-recovery.worker.js",
+  readFileSync(
+    new URL(
+      "../.local/archive-delivery-probe/portable-recovery.worker.js",
+      import.meta.url,
+    ),
+  ),
+);
 const server = createServer((request, response) => {
   response.setHeader("Cache-Control", "no-store");
   response.setHeader(

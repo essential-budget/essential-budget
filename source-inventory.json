@@ -1137,7 +1137,7 @@
   },
   "packages/platform/src/server/image-validation.ts": {
     "kind": "effect",
-    "reason": "Trusted WASM initialization, bounded decoder lifecycle and Web Crypto hashing; portable validation in core"
+    "reason": "Server compatibility entry for the shared resource-bounded image decoder"
   },
   "packages/platform/tests/image-validation.integration.test.ts": {
     "kind": "test",
@@ -4378,5 +4378,41 @@
   "scripts/tests/restore-coordinator.database.test.ts": {
     "kind": "fixture",
     "reason": "Actual disposable SQL composition of renewable grouped staging, bounded writes, projection and durable publication"
+  },
+  "packages/core/src/portable-recovery-worker.ts": {
+    "kind": "pure",
+    "reason": "Strict disposable restore Worker messages, current-stage sequencing and authenticated root correlation"
+  },
+  "packages/core/tests/portable-recovery-worker.unit.test.ts": {
+    "kind": "fixture",
+    "reason": "Disposable recovery message sequencing, binary ownership, source binding and exact completion controls"
+  },
+  "packages/platform/src/portable-recovery-worker.ts": {
+    "kind": "effect",
+    "reason": "Disposable selected-file recovery, correlated bounded parent requests and encrypted scratch ownership"
+  },
+  "packages/platform/src/browser-portable-recovery-worker.ts": {
+    "kind": "effect",
+    "reason": "Current-session parent owns bounded recovery callbacks, message order, transfer erasure and disposable Worker termination"
+  },
+  "packages/platform/src/browser/portable-recovery.worker.ts": {
+    "kind": "effect",
+    "reason": "Dedicated selected-file recovery entry with locked image decoding and native browser storage"
+  },
+  "packages/platform/probes/portable-recovery.worker.ts": {
+    "kind": "fixture",
+    "reason": "Native recovery Worker boot using the installed decoder on an isolated local origin"
+  },
+  "packages/platform/probes/recovery-worker-browser-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic two-pass selected-file recovery through actual Workers, native file reads and owned scratch cleanup"
+  },
+  "packages/platform/tests/browser-portable-recovery-worker.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Recovery session, correlation, transfer ownership, callback deadlines and terminal-accounting controls"
+  },
+  "packages/platform/src/image-validation.ts": {
+    "kind": "effect",
+    "reason": "Shared resource-bounded native WASM image decoding, owned byte snapshot and digest verification"
   }
 }

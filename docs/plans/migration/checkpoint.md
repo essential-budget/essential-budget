@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## Disposable recovery Worker; continue grouped recovery (2026-11-04)
+
+Restore coordination is committed as `c024a9d`, documentation mirror `6aff1a6`,
+with 671 original non-document files and staged bytes preserved. The current
+increment adds current-session disposable selected-file recovery, two-pass root
+binding, strict callback/transfer ownership and native saved-file verification.
+The shared decoder retains its exact implementation and server compatibility.
+See [recovery Worker evidence](evidence/05.5-recovery-worker.md).
+
+All 53 affected integrations and 28 expanded native browser cases pass. Final
+rejected-buffer controls pass all eleven parent cases and twelve native cases.
+After the decoder move, all 44 affected image/parent cases and both native image
+paths pass. All 1,194 units/140 files pass; every one of 157 pure files meets
+per-file four-metric 100% (3,692/2,914/786/3,408). Package and static checks pass.
+Inventory is 1,104; frontend remains 0.0.87. Sixteen implementation and 157 actual
+pure hashes are bound under `.local/recovery-worker-`. All twenty mutation/recovery
+smoke cases, complete formatting and final hygiene pass (1,459 sources/37 artifacts).
+All implementation/pure hashes and actual coverage match; owned temporary resources
+are absent. Final documentation gets another formatting/hygiene check before guarded
+commit/mirror. D920–D927 preserve original findings; D928 next unused.
+
+Continue production decoder asset packaging and whole-selection staging/projection,
+then scoped images, durable completion, explicit preference adoption and localized
+recovery. Budget export controls and startup cleanup remain required. The native
+Worker consumers are synthetic; do not describe them as complete SQL/UI recovery.
+Phase 05 remains In progress. Continue without GCP or desktop prerequisites through
+checkpoints and context compaction.
+
 ## Renewable restore coordination; continue disposable recovery flow (2026-11-04)
 
 Ordered recovery is committed as `7f6fd94`, documentation mirror `1d5b5f3`, with

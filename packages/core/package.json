@@ -283,6 +283,10 @@
     "./personal-export-worker": {
       "types": "./dist/personal-export-worker.d.ts",
       "default": "./dist/personal-export-worker.js"
+    },
+    "./portable-recovery-worker": {
+      "types": "./dist/portable-recovery-worker.d.ts",
+      "default": "./dist/portable-recovery-worker.js"
     }
   },
   "scripts": {

@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1095 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1104 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Disposable selected-file recovery in 05.5
+
+The [disposable recovery Worker](../plans/migration/evidence/05.5-recovery-worker.md) verifies one
+selected File per attempt, streams rows under the current session and binds a
+separate image pass to the first authenticated manifest. Native Chromium/WebKit
+controls cover saved files, retry, cancellation, transfer erasure and exact cleanup.
+Production decoder packaging, whole-group SQL/image composition and localized
+recovery remain required. Continue website/PWA implementation without GCP or desktop.
+
+Nine new effect, policy and fixture modules bring inventory to 1,104. The shared
+image decoder retains one implementation and its server compatibility entry. All
+1,194 units/140 files pass; all 157 pure files meet per-file four-metric 100%, with
+3,692/2,914/786/3,408 statements/branches/functions/lines. No dependency, database
+schema or UI version change is included.
 
 ## Renewable restore coordination in 05.5
 
