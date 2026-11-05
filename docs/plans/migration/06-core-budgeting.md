@@ -57,8 +57,10 @@ Its 42 native browser regressions pass; frontend advances to 0.0.99. Continue
 actual financial Open readiness, then accounts/categories. The
 [financial-read checkpoint](evidence/06.2-budget-contents.md) supplies authorized
 account/category/flow collections through the platform, with complete SQL,
-privilege, schema and scoped-adapter evidence. The entry controller must combine
-coherent revisions and dispose stale budget work before UI consumers advance.
+privilege, schema and scoped-adapter evidence. The [entry controller](evidence/06.2-budget-entry.md) now combines coherent
+revisions and disposes stale budget work, including adapter-slot cleanup before
+replacement reads. Continue its retained route consumers, live convergence and
+account/category mutations and screens.
 Appearance/sharing and later creation modes remain pending. No whole 06.2
 acceptance is inferred.
 

@@ -1,5 +1,12 @@
 # Migration execution guide
 
+The [06.2 budget-entry checkpoint](evidence/06.2-budget-entry.md) adds concurrent,
+coherent financial opening with bounded retries and explicit session ownership.
+All 937 platform integrations, 1,277 units and seventeen static/build/component
+tasks pass; all 176 pure files meet the four-metric 100% gate. Frontend remains
+0.0.99. Continue retained account/category screens, financial mutations and live
+route consumers. Full 06.2/Phase 06 remain In progress.
+
 The [06.2 financial-read checkpoint](evidence/06.2-budget-contents.md) adds scoped
 account/category/flow reads with current budget authority and consistent statement
 snapshots. Seventy-four SQL cases, 923 platform integrations, 1,275 units and
