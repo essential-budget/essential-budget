@@ -1,5 +1,14 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [hosted capacity reader](evidence/05.4-hosted-capacity-reader.md) validates
+current database-volume space and health through the existing server secret.
+A guarded isolated free-project probe confirms the supported endpoint and actual
+response shape, followed by verified deletion and independent absence. All 864
+platform integrations and 1,234 units pass; all 164 pure files meet per-file
+four-metric 100%. Backup-job admission still needs estimation and this observation
+before capture. Phase 05 remains In progress; continue that integration without
+GCP or desktop prerequisites.
+
 The [replacement-browser proof](evidence/05.6-replacement-browser.md) removes
 both the original database and persistent browser profile before recovery. Eight
 focused cases pass across all four Chromium/WebKit source/destination combinations,

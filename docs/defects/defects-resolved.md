@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D952: Capacity HTTP fixtures misstate token and response-header behavior
+
+The first focused capacity/service integration run has 23 passes and two failures
+across three suites (2.688-second graph). A malformed synthetic user token correctly
+fails as unauthenticated before the metrics credential-mode check, while the test
+expects invalid_input. A string Response with an empty header initializer receives
+an automatic text/plain content type, so it correctly passes the text contract
+instead of exercising a missing-header refusal. Preserve the original failures in
+`.local/hosted-capacity-focused.log`. Use a syntactically valid synthetic token for
+the mode mismatch, keep a separate malformed-token assertion, and construct a byte
+response for genuinely absent content type. Production restrictions stay unchanged.
+
+Corrected fixtures pass all 25 affected capacity, storage and worker integration
+cases across three suites (897-millisecond graph, one cached build). Malformed and
+valid-token mode refusals remain distinct; absent headers use a byte response.
+Production credential, MIME and error boundaries are unchanged. No test deadline
+or assertion is removed. D953 is next unused.
+
 ## D899 — Registration can post after a synchronous controller-change cancellation
 
 The first personal export UI integration run passes six cases and fails four in

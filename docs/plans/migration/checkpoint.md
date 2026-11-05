@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Provider capacity boundary; continue backup admission (2026-11-05)
+
+Replacement-browser proof is committed as `43e8de2`, documentation mirror `5d57bb9`,
+with 671 original non-document files and staged bytes preserved. The current
+increment adds current database-volume metric parsing and a bounded server reader.
+The existing secret authenticates only a fixed own-project GET; source, volume,
+health, finite bytes and timestamps are validated. A new isolated free project
+confirms the live API and response shape. Guarded deletion and independent absence
+pass; the original inactive project stays unchanged. See
+[capacity-reader evidence](evidence/05.4-hosted-capacity-reader.md).
+
+All 864 platform integrations/87 suites pass (41.025-second graph). All 1,234
+units/147 files pass; all 164 pure files meet per-file four-metric 100%
+(3,919/3,137/820/3,627). Actual measured coverage and nine implementation hashes are
+bound under `.local/hosted-capacity-`. D952 preserves two corrected HTTP-fixture
+expectations. Final build/static/artifact checks pass fifteen tasks in 14.264s
+(three cached); hygiene covers 1,541 sources and 42 artifacts. Frontend remains
+0.0.92; SQL and dependencies are unchanged. All four native budget-recovery cases and twenty mutation/recovery smoke cases
+pass. Complete formatting, final artifact hygiene (six tasks, 7.232s; 1,543 sources/42
+artifacts) and independent resource/hash audit pass. All nine implementation and
+164 actual measured pure-source hashes match; owned temporary resources are absent.
+Final evidence receives another formatting/artifact check before guarded commit
+and mirror. D953 is next
+unused; D944's earlier timing cause remains unestablished.
+
+Continue current-claim backup capacity estimation and admission before immutable
+snapshot capture. Reuse the new provider reader and fixed serializers; avoid
+duplicating business rules. Check current owner, lease, source consistency and
+provider configuration, preserve exact retries, and surface meaningful capacity
+failures. A metric observation is not a reservation. Object-storage billing usage
+is separate and supplies no live free-byte guarantee; never invent commercial
+quotas or erase the last completed generation. Complete local SQL, hostile-client,
+service and localized UI cases, then audit remaining Phase 05 web requirements.
+Do not stop at commits or compaction, request existing authorization again, or
+restart GCP/desktop work.
+
 ## Fresh browser recovery; continue capacity preflight (2026-11-05)
 
 Passphrase rotation is committed as `de646c8`, documentation mirror `2616c99`,
