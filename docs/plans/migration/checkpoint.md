@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## Immutable personal capture; continue encrypted delivery (2026-11-04)
+
+The personal source checkpoint is committed as `9f7bca5`, mirror `3d0a36a`, with
+671 original non-document files and staged bytes preserved. Migration 0110 now
+adds atomic private capture, image holds, exact durable replay and bounded public
+reads/renewal/disposal. Existing scheduled housekeeping cleans both restore and
+personal-export stages. Shared web contracts validate identity, cursor, checksum
+and exact bytes; session changes cancel work. D875 preserves the original fixture
+failure and its correction in [the evidence](evidence/05.5-personal-export-capture.md).
+
+All 154 SQL cases/ten suites and 61 integration cases/seven suites pass. Static
+passes 1,155 units/135 files and all 152 pure files at per-file four-metric 100%
+(3,425/2,668/744/3,155). Web/core/platform builds, lint/types and both catalog
+regenerations pass. Source inventory 1,049; catalog 104 tables/1,051 columns;
+portable kinds/references 48/144; licenses 1,271; frontend 0.0.81.
+
+Twenty-four implementation hashes and 152 pure hashes/actual totals use
+`.local/personal-export-capture-`. All twenty browser smoke cases pass in a
+77.452-second graph; artifact verification passes five tasks/two cached in 7.931
+seconds (1,394 source inputs/36 artifacts). Final hygiene passes six tasks/four
+cached in 5.767 seconds; formatting, all bound hashes and owned-resource absence
+pass. Guarded local commit/documentation mirror follows, then continue held personal
+export, portable encryption, browser archive verification/delivery, streamed restore
+and localized shared UI. D876 is next unused. No GCP or desktop prerequisite.
+Continue across compaction.
+
 ## Personal source; continue immutable export capture (2026-11-04)
 
 Restored-image service is committed as `28e6d2a`, mirror `1f9aeab`, preserving all

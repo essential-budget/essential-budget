@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D875 — Personal disposal fixture mixes a mutation with statement-snapshot readback
+
+The first immutable capture/source graph passes 22 of 23 cases across two suites
+in 10.48 seconds (10.793-second graph). The second purge reports absent, but a
+count subquery in the same SELECT sees the earlier statement snapshot. Execute
+purge and exact replay in separate statements before reading retained session and
+receipt counts. Preserve `.local/personal-export-capture-sql-first.log` and the
+expected zero session/one durable receipt result; production code is unchanged.
+
+Resolution: separate purge, replay and readback statements preserve the correct
+zero-session/one-receipt assertion. Production SQL is unchanged. The expanded
+capture/source run passes all 27 cases in 11.62 seconds; the final compatibility
+run passes all 154 cases/ten suites in 100.66 seconds, including the durable replay
+and bounded cleanup controls. The original failure remains recorded above.
+
 ## D868 — Personal export fixture uses an unsupported image provenance
 
 The initial personal source SQL graph has one pass/nine failures in 4.90 seconds

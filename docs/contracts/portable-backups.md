@@ -13,6 +13,40 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Immutable personal export and browser access
+
+An authenticated personal capture copies all thirteen personal kinds and pins the
+captured images in one transaction. It derives the current user and instance from
+actual session authority. Explicit device choices affect only archive settings.
+No passphrase, private key or bearer token is retained in the capture. The original
+capture deadline and current authority must still hold when capture completes.
+
+A request ID and normalized input fingerprint bind exact admission. The small
+receipt survives snapshot disposal: retrying an old request returns its original
+capture ID and never silently exports newer data. Changed input under that request
+ID is rejected. Concurrent requests serialize; a repeatable-read conflict can be
+retried with the same request. Another actor or instance cannot use the capture.
+
+Reads return at most 4 MiB from one personal entity and at most 256 completed rows,
+with a row/byte cursor, entity offset, SHA-256 and canonical base64. Records and UTF-8
+characters may cross fragments. Shared decoding verifies exact bytes, row endings,
+checksums and cursor progression before encryption. Renewal extends the capture and
+its image holds together, retaining the original deadline through final checks.
+A revoked session, expired lease or discarding state cannot read or revive content.
+
+Disposal removes at most 256 combined pins, rows and session records per call and
+blocks further reads immediately. Existing scheduled maintenance selects the oldest
+eligible restore or personal-export stage and resumes cleanup after browser closure
+or sign-out. Active captures are preserved. All private table access and helper
+execution remain closed to application/service roles; only authenticated public
+RPC execution is granted. The generic service job allowlist is unchanged.
+
+The shared platform exposes personal capture, context, read, renew and discard.
+It correlates responses to operation, capture, request and current user; a lost
+write reply stays uncertain and a stale read is retryable. Request cleanup and
+session invalidation remain guaranteed. Personal encryption, held-session browser
+composition, fully verified archive delivery and localized UI follow this boundary.
+
 ## Personal source capture boundary
 
 The private personal source reads all thirteen personal kinds for the real current
@@ -31,10 +65,10 @@ Omitted device input preserves stored settings; an explicit device object with n
 text scale removes only that saved scale from the archive. Live settings are never
 modified by this preparation. Malformed display/device values are refused.
 
-The source checks actual current session authority before and after reading. It is
-closed to application and service roles. It does not yet create a durable snapshot,
-hold images, expose public reads or deliver an encrypted archive. Those operations
-must be composed before this source can become a complete personal export.
+The source checks actual current session authority before and after reading and
+remains closed to application and service roles. Migration 0110 composes it into
+the immutable capture and public read boundary described above. Encryption and
+verified browser delivery remain required for complete personal export.
 
 ## Authenticated restored-image delivery
 
