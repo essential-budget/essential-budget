@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Active account lifetime verified; continue retained account UI (2026-11-05)
+
+Account mutation state is committed as `399bea5`, with documents-only mirror
+`332b539`; all 671 original non-document files and staged bytes were preserved.
+The lifetime increment binds `BrowserSession.ready().budgetAccounts` to coherent
+entry, current permissions, durable storage and budget-scope convergence. Switching
+or closing immediately clears old state and drains canceled cursor/read/write work
+before the new entry's three concurrent reads. Real four-slot adapter tests cover
+account reads, cursor reads and close/reopen without sleeps or capacity changes.
+Frontend remains 0.0.99. See [lifetime evidence](evidence/06.2-account-lifetime.md).
+
+All 975 platform cases across 93 files pass; the final 73 affected cases pass after
+making the admission barrier cancelable. All 1,282 units across 160 files pass.
+All 178 pure files meet per-file 100% statements/branches/functions/lines, totaling
+4,166/3,356/896/3,853. D1038–D1044 preserve original failures and review findings.
+All seventeen static/build/component tasks and ten browser Auth cases pass.
+The unchanged twenty-case mutation/recovery smoke suite passes in 82.672 seconds
+with three cached builds after recovery of an unavailable local Docker runtime.
+Original setup failures are retained. Formatting, privacy/portable links,
+source/coverage binding and owned-resource cleanup pass before commit.
+
+The active collection is `budgetAccounts.getSnapshot().collection`; subscribe to
+that owner for replacement and the collection for current rows/permissions. Entry
+holds its opening baseline. Every cursor resync or restore hint reopens all three
+financial collections, with one automatic reset per budget and explicit retry.
+Budget-only denial clears the entry; authentication/membership failure clears the
+whole ready browser session. Missing storage blocks financial dispatch.
+
+Continue immediately with the retained account grid/editor, exact currency input,
+current permissions, conflict/recovery controls and English/Spanish text. Use the
+reference read-only and preserve its appearance/behavior; omit commercial quotas.
+The reference AccountEditModal saves metadata and current balance together in one
+submission. Current commands separate metadata update from balance adjustment; add
+an explicit atomic edit command before connecting this form. Preserve existing
+command contracts and do not split one save into partially committed writes. Account/category deletion with replacement still
+requires transaction-level SQL commands and dependent cleanup.
+
+Financial navigation/persisted selection, categories, flows/planner and full 06.2
+remain open. Preserve the first-empty setup/Planner entry rule; do not introduce a
+working-looking substitute destination. Record the guarded checkpoint in
+`.local/budget-account-commit-receipt.json`, then keep implementing in this chat.
+No GCP, desktop detour, handoff or further permission is needed. Next unused defect
+ID is D1045. Private evidence uses `.local/budget-account-*`.
+
 ## Account mutation state verified; continue active-budget composition (2026-11-05)
 
 The budget-entry controller is committed as `1187dbf`, with documents-only mirror

@@ -97,6 +97,43 @@ Reads started before local mutation are fenced; identical reads and in-flight
 writes coalesce. Closing the lifetime clears observers and financial state, cancels
 work and rejects late publication without erasing durable uncertain requests.
 
-This controller does not yet add account deletion, a route, editor, account-grid
-preferences or financial Realtime composition. Those remain explicit 06.2 work.
+The collection delegates active lifetime and Realtime composition to the owner
+below. It does not add account deletion, a route, editor or account-grid preferences;
+those remain explicit 06.2 work.
 No server schema, archive format, dependency or frontend version changes here.
+
+## Active budget accounts
+
+`BrowserSession.ready().budgetAccounts` follows the entry controller independently
+of page mount. A coherent ready entry creates one scoped account collection and
+its journal; loading another budget, closing the entry, invalidation or sign-out
+immediately disposes the previous collection, subscription, foreground observer
+and timers. Replacement entry awaits the canceled account read/write and cursor
+settlement before its three independent reads, preserving the shared adapter's
+existing slot bound. The wait itself remains cancelable. Late responses cannot
+publish into a replacement budget. Journal
+setup failure is visible and bounded; unavailable storage permits reads but blocks
+financial writes before dispatch.
+
+The existing convergence controller subscribes to the budget scope. Hints trigger
+authorized cursor and account reads; a thirty-second periodic request repairs
+silent event loss, and foreground recovery requests another read. Local write
+settlement requests reconciliation as well. Convergence advances only from the
+collection's complete-read revision, preserving unrelated concurrent accounts.
+Without Realtime, the same authorized periodic/foreground reads still run.
+
+A restore hint or any cursor resync requires a new coherent account/category/flow
+entry. Missing history may conceal a restore, so account-only refresh is
+insufficient. One automatic reopen is allowed per budget in the session; another
+reset exposes explicit retry. The durable journal survives reopening.
+
+A budget-specific denial invalidates that financial entry while retaining the
+usable authenticated shell. Unauthenticated and membership-required results also
+invalidate BrowserSession's ready capabilities. This applies to initial entry
+failure as well as subsequent reads or writes. Error messages remain catalog
+codes, never raw transport or storage diagnostics.
+
+This supplies active account lifetime and reconciliation. It does not implement
+account/category screens, financial route selection, account deletion or complete
+06.2 acceptance. The entry snapshot remains the opening baseline; account UI must
+subscribe to the active collection for current rows and permissions.

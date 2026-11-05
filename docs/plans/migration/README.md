@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [06.2 active-account checkpoint](evidence/06.2-account-lifetime.md) binds
+account state to the active budget and browser session, with live/periodic reads,
+durable recovery and bounded restore resynchronization. The full platform run
+passes 975 cases; the final affected run passes 73 after cancelable admission was
+added. All 1,282 units pass and 178 pure files meet the four-metric 100% gate.
+Frontend remains 0.0.99. All seventeen static/build/component tasks and ten browser
+Auth cases and twenty mutation/recovery smoke cases pass. Continue retained account/category UI; 06.2/Phase 06 remain In progress
+without GCP or desktop work.
+
 The [06.2 account-state checkpoint](evidence/06.2-account-state.md) adds correlated
 account receipts, immutable/optimistic records and durable scoped mutation recovery.
 All 36 account/adapter SQL cases, 954 platform integrations and 1,281 units pass;
