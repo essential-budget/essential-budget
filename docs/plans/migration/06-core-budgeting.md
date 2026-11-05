@@ -43,8 +43,10 @@ scoped journals, optimistic state and concurrent refresh. The
 [manual-form checkpoint](evidence/06.2-budget-forms.md) adds retained create/edit and
 explicit conflict resolution over immutable full details. All 34 affected browser
 cases, twenty mutation/recovery smoke cases and 24 scoped visual comparisons pass.
-Continue directly with D988's co-owner deletion boundary and the grouped grid,
-then accounts/categories. Appearance/sharing and later creation modes remain
+The [ownership checkpoint](evidence/06.2-budget-ownership.md) resolves D988 with a
+serialized refusal and authorized owner-count warning; all 85 selected SQL cases,
+24 form/ownership browser cases and twenty smoke cases pass. Continue explicit
+personal/shared state and the grouped grid, then accounts/categories. Appearance/sharing and later creation modes remain
 pending. No whole 06.2 acceptance is inferred.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.

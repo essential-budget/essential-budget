@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1208 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1212 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Co-owner deletion and count projection in 06.2
+
+The [ownership checkpoint](../plans/migration/evidence/06.2-budget-ownership.md)
+adds one strict pure count contract and a shared owner-only read. Mutation-time
+serialization prevents deletion racing a new owner; the retained bilingual warning
+uses a bounded scoped read without treating it as authority. Both generated
+catalogs and resource/access inventories include the routine. All 171 pure files
+meet the four-metric gate. No table, archive format or dependency changes; frontend
+is 0.0.97. Complete global-style visual fixtures repeat all 32 form/conflict/warning
+comparisons. Explicit personal/shared state and the grouped grid remain next.
 
 ## Retained manual budget consumers in 06.2
 

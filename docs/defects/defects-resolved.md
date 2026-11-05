@@ -13812,3 +13812,58 @@ find the earlier winning name; do not count that interrupted sequence as evidenc
 for access-revocation behavior. Repeat all twenty cases after the assertion update.
 
 D994 resolution: The smoke case selects the conflict dialog, verifies the current server preview and retained draft, and keeps independent winning-name SQL readback. All twenty mutation/recovery cases then pass, including the subsequent access-revocation case. Both original failure contexts remain archived.
+
+## D988 — Multi-owner budget deletion still lacks the retained refusal
+
+Read-only review of retained budget controls finds a distinct refusal when more
+than one owner exists. The current shared delete branch verifies the acting owner
+and empty-content constraints but does not check the number of owners. The new
+form must not claim complete deletion parity from existing mutation smoke. Verify
+and implement the authoritative co-owner deletion boundary with its member-count
+projection and concurrency tests before complete 06.2/07.1 ownership acceptance.
+This finding is separate from the initial manual form and confirmed-detail port.
+
+D988 resolution: The shared mutator refuses multiple owners under the identity serialization lock; Read Committed and Repeatable Read promotion/deletion races pass. The owner-only count read drives the retained bilingual warning. Both browser engines prove no dispatch for a known co-owner, refusal after a new owner appears, read retry and exact uncertain deletion replay. Recovery-key preservation and sole-owner cascade tests pass. Native UI mapping and broader sharing/nonempty disposal remain explicit phase obligations.
+
+## D995 — Ownership adapter SQL probe omits its synthetic target import
+
+The first composed ownership SQL run passes all 34 budget command/read scenarios,
+then the shared-adapter probe references its synthetic budget identifier without
+importing it. Preserve `.local/budget-owner-sql-third.log`, add the existing fixture
+export to the import, and repeat that probe. This failure occurs before the new
+adapter read; no composed SQL result is claimed from the failed invocation.
+
+D995 resolution: The probe imports the existing synthetic target and executes the new read successfully against actual SQL. Its focused run and the final 85-case SQL graph pass.
+
+## D996 — Ownership migration is absent from the source classification inventory
+
+The first ownership static graph stops before its remaining tasks because the new
+SQL migration lacks its required effect classification. Add the migration with its
+transactional authorization purpose to the existing inventory. Preserve
+`.local/budget-owner-static-first.log`; source classification includes SQL as well
+as implementation code, and no exclusion is needed.
+
+D996 resolution: Migration 0118 is classified as an effect with its authorization purpose. The final graph classifies all 1,212 sources and passes all seventeen static/build/component tasks.
+
+## D997 — Delete warning uses an unnecessary selector outside naming rules
+
+The second ownership static graph reaches style lint and rejects a full BEM-style
+heading selector. Its declaration duplicates the retained paragraph spacing.
+Remove the redundant heading class and rule, preserving the paragraph spacing and
+existing selector policy. Keep `.local/budget-owner-static-second.log` and verify
+the rendered warning as well as the unchanged style gate.
+
+D997 resolution: The duplicate heading selector/class is removed while retained paragraph spacing stays intact. Style lint and eight complete-baseline warning comparisons pass.
+
+## D998 — Visual fixtures omit globally loaded Ionic styles
+
+Review of the deletion-warning screenshots finds no page padding. The application
+already loads Ionic padding, typography and other global styles in its entrypoint,
+but the private comparison fixtures import only core styles. Both comparison sides
+therefore share an incomplete baseline. Preserve those initial measurements,
+load the complete application Ionic baseline on both sides, await fonts, and repeat
+the manual form, conflict and deletion-warning comparisons before accepting their
+production layout evidence. No application padding change is justified by this
+fixture issue.
+
+D998 resolution: All three fixtures now load all eleven actual Ionic global styles plus shared theme/global styles and the same Ionic mode, and wait for fonts. Sixteen manual-row, eight conflict-body and eight deletion-warning comparisons pass with inspected corrected screenshots. Initial partial-baseline measurements remain separately archived. No production stylesheet is altered to compensate for the fixture omission.

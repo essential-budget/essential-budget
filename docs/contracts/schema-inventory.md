@@ -2,6 +2,17 @@
 
 Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 structural baseline](database-foundation.md) is complete with twelve shared migrations, 67 application tables and four routines on PostgreSQL 17. The [source-target reconciliation](inventory/schema-targets.csv) accounts for all 355 observed objects and preserves every pending protocol/projection/platform replacement. The complete phase 02 authorization and hostile-client gate remains in progress; no security pass is claimed.
 
+## Budget ownership read and deletion refusal
+
+Shared migration `0118` adds `public.fn_budget_ownership_read(jsonb)` and strengthens
+the existing budget mutator. Only an active current owner can read the target's
+owner count and budget version. The result contains no owner identities. The exact
+resource/access inventories and both generated catalogs include the routine;
+anonymous and service execution remain denied. Deletion checks the current owner
+count while holding the shared identity serialization row, including protection
+against stale Repeatable Read snapshots. No table or stored field is added.
+See [ownership evidence](../plans/migration/evidence/06.2-budget-ownership.md).
+
 ## Native installation metadata
 
 Phase 03.3 adds `eb_private.native_installation` only during authenticated native

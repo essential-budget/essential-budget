@@ -1,5 +1,32 @@
 # Migration session checkpoint
 
+## Co-owner deletion verified; continue explicit grouping state (2026-11-05)
+
+Manual forms are committed as `24163a7`, with documents-only mirror `5944f0d`;
+all 671 original non-document files and staged bytes are preserved. The current
+ownership increment passes 85 SQL cases, 907 platform integrations, 1,256 units,
+seventeen static/build/component tasks, 24 native form/ownership cases and twenty
+mutation/recovery smoke cases. All 171 pure files meet per-file four-metric 100%,
+totaling 3,999/3,210/840/3,702. Both raw catalogs are regenerated. Frontend is 0.0.97;
+see [ownership evidence](evidence/06.2-budget-ownership.md).
+
+D988's transactional refusal and authorized count warning are complete. D995–D998
+retain their corrected findings and failed logs. D998 repairs the private visual
+baseline only: all sixteen manual-row, eight conflict-body and eight delete-warning
+comparisons pass with the complete Ionic/global styles and fonts ready. Earlier
+partial-baseline evidence is preserved. Verify source/coverage bindings, complete
+formatting, privacy, links and disposable-resource absence, then record the guarded
+commit and separate documents-only mirror in `.local/budget-owner-commit-receipt.json`.
+
+Continue immediately with explicit personal/shared state before the grouped grid.
+The reference preserves a Shared state even without another current member; do not
+infer it from permission or owner/member count. The current budget schema and
+portable codec omit that state, so add its authoritative persistence and preserve
+older recovery sets before connecting grouping. Retained grid dependency review
+and scoped selection/order/grid preferences follow, then accounts/categories.
+Full 06.2/Phase 06 and later sharing/disposal/native obligations remain open.
+No GCP, desktop work, new chat or additional permission is needed.
+
 ## Manual budget forms verified; continue deletion and grid (2026-11-05)
 
 Navigation is committed as `95a6a3f`, with documents-only mirror `5aefe65`; all

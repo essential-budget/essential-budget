@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [06.2 ownership checkpoint](evidence/06.2-budget-ownership.md) resolves D988
+with transactional co-owner deletion refusal, an owner-only count read and the
+retained bilingual warning. All 85 selected SQL cases, 907 platform integrations,
+1,256 units, seventeen static/build/component tasks, 24 form/ownership browser
+cases and twenty mutation/recovery smoke cases pass. All 171 pure files meet the
+four-metric gate. Thirty-two reference comparisons pass with the complete shared
+style baseline. Frontend is 0.0.97. Continue explicit personal/shared state and the
+grouped grid, then accounts/categories; full 06.2/Phase 06 remain open.
+
 The [06.2 manual-form checkpoint](evidence/06.2-budget-forms.md) ports retained
 create/edit and conflict dialogs, preserves confirmed full settings and protects
 currency-only drafts. All 904 platform integrations, 1,254 units, seventeen static
