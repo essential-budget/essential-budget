@@ -2,6 +2,16 @@
 
 Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 structural baseline](database-foundation.md) is complete with twelve shared migrations, 67 application tables and four routines on PostgreSQL 17. The [source-target reconciliation](inventory/schema-targets.csv) accounts for all 355 observed objects and preserves every pending protocol/projection/platform replacement. The complete phase 02 authorization and hostile-client gate remains in progress; no security pass is claimed.
 
+## Financial collection reads
+
+Shared migration `0123` adds three budget-authorized account/category/flow read
+routines and one private context validator. Authority, revision, entities and flow
+schedule children share the calling statement snapshot. Exact resource/access
+inventories and both generated catalogs include the new functions. The prior
+hosted-only grid validator is also reconciled with its actual denied client grants.
+No table, column, event or backup representation is added. See the
+[financial read contract](budget-contents.md).
+
 ## Persisted personal/shared budget state
 
 Shared migration `0119` adds `budgets.sharing_mode` with a nonnull Personal default

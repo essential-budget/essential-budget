@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Financial reads verified; continue budget-entry lifetime (2026-11-05)
+
+The toolbar prerequisite is committed as `7bae2d1`, with documents-only mirror
+`1851b50`; all 671 original non-document files and staged bytes were preserved.
+The current read increment adds strict account/category/flow collections,
+current budget permissions, statement-consistent revisions and hardened RPCs.
+Existing serializers and financial schemas remain authoritative. Frontend stays
+0.0.99. See [financial-read evidence](evidence/06.2-budget-contents.md).
+
+Seventy-four SQL cases pass: fifty selected collection/adapter/budget-read cases
+and twenty-four exact privilege/catalog cases. All 923 platform integrations,
+1,275 units and seventeen static/build/component tasks pass. All 175 pure files
+meet per-file 100% statements/branches/functions/lines, totaling
+4,099/3,280/875/3,791. D1023–D1027 retain their original failures and scoped
+corrections. All twenty mutation/recovery smoke cases pass in 82.654 seconds, with
+three cached builds. Final formatting, source/coverage binding and owned-resource
+cleanup pass. Next unused defect ID is D1028.
+
+Record the guarded local implementation and documents-only mirror with
+`.local/budget-contents-commit-receipt.json`, then continue immediately into the
+budget-entry controller and retained account/category consumers. Private detailed
+notes are in `.local/financial-reads-next-notes.txt`. Start all three reads
+concurrently, require matching budget/revision/permission before combining them,
+and bound any coherence retry. Budget changes, sign-out and group changes must
+abort old work and clear stale financial data. Ionic route retention means route
+unmount alone cannot own this lifetime. Keep required setup, denied and retryable
+errors distinct.
+
+The reference entry rule chooses the first empty Accounts, Categories or Flows
+segment, otherwise Planner. Preserve this rule while implementing its actual
+destinations; do not silently substitute Accounts or label a placeholder complete.
+Account/category replacement-on-delete commands remain absent from current command
+unions and must be implemented through shared mutations/transactional SQL during
+06.2. No full 06.2/Phase 06, financial UI, live hosted or desktop acceptance is
+claimed. No GCP, new chat, final handoff or further permission is needed. Keep
+implementing after this local commit.
+
 ## Responsive toolbar verified; continue financial reads (2026-11-05)
 
 The grid prerequisite is committed as `ad0a126`, with documents-only mirror
