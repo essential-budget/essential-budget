@@ -13114,3 +13114,26 @@ All 54 affected integration cases/five suites pass in 2.75 seconds (4.816-second
 graph), including the new regression. Device preferences are applied once; no
 publication or job read repeats. Preserve `.local/restore-completion-storage-first.log`
 and `.local/restore-ui-integrations-final.log`.
+
+## D945: Startup cleanup treats committed batch progress as uncertain storage
+
+Review of the new startup composition finds that a normal metadata purge larger
+than its 256-name batch returns the same pending status as uncertain native work.
+The screen therefore requests manual retries even when another bounded batch can
+safely continue. Add a 600-name native regression, retain conservative stop behavior
+for uncertain handles, and continue only after committed progress and confirmed
+handle closure. Existing one-batch cleanup consumers must retain their behavior.
+
+The new native 600-name case reproduces the gap: the first batch removes its files,
+but the marker-only companion remains because the sweep stopped. The graph fails
+in 7.848 seconds with one failed case and one not run. Preserve
+`.local/archive-maintenance-batches-first.log`; correction verification is pending.
+
+Resolved: startup discovery opts into continuation only after positive committed
+metadata progress, confirmed handle closure and released ownership. All 214 existing
+native storage cases pass (5m6.015s graph), preserving one-batch and uncertain-lock
+behavior. The full PWA graph passes 45 cases with its existing WebKit installation
+skip (6m14.962s graph). Both languages and engines automatically remove all 600 names
+and the orphan, including with networking offline. Exact foreign bytes and live
+other-tab work remain preserved. See `.local/archive-maintenance-storage.log` and
+`.local/archive-maintenance-pwa.log`.
