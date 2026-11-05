@@ -76,6 +76,11 @@ reopens coherent contents after restore or incomplete cursor history. Replacemen
 entry waits for canceled account work to release adapter slots. Retained account
 and category screens, transactional deletion and financial navigation remain open.
 
+The [atomic account editor command](evidence/06.2-account-edit.md) now saves all
+metadata and absolute balance together with one expected version and receipt.
+Existing metadata-only and balance-only contracts remain unchanged. The retained
+editor/grid, replacement-on-delete and category consumers remain next.
+
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 
 Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.

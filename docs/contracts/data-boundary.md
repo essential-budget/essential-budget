@@ -142,11 +142,12 @@ inferred types and pure `calculateAccountTotals`. Platform consumers use its
 schema/type re-exports. The SQL entry point is `public.fn_account_mutate(request)`.
 The existing minimal account calculation projection remains a separate shape.
 
-| Command                 | Required envelope and input                                                                | Boundary                                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `account.create`        | `requestId`, `budgetId`, `input` with name/balance and optional type/description/icon/rank | Current editor/owner; checking and nullable defaults; omitted rank appends under lock           |
-| `account.update`        | `requestId`, `budgetId`, `accountId`, `expectedVersion`, nonempty metadata `patch`         | Name, type, description, icon and exact rank only; omission preserves, explicit nullable clears |
-| `account.adjustBalance` | Same target/version plus `input: { balance }`                                              | Explicit absolute safe integer balance; no client-computed delta                                |
+| Command                 | Required envelope and input                                                                       | Boundary                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `account.create`        | `requestId`, `budgetId`, `input` with name/balance and optional type/description/icon/rank        | Current editor/owner; checking and nullable defaults; omitted rank appends under lock           |
+| `account.update`        | `requestId`, `budgetId`, `accountId`, `expectedVersion`, nonempty metadata `patch`                | Name, type, description, icon and exact rank only; omission preserves, explicit nullable clears |
+| `account.edit`          | Same target/version plus complete `input` with name, description, icon, type and absolute balance | One atomic editor save; nullable fields required; rank and bank link remain unchanged           |
+| `account.adjustBalance` | Same target/version plus `input: { balance }`                                                     | Explicit absolute safe integer balance; no client-computed delta                                |
 
 Each result contains exactly one committed `{ kind: "account", entity }`, empty
 `deleted`, the request ID and positive budget scope revision. The full account

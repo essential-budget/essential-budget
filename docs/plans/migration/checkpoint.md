@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Atomic account edit verified; continue retained UI (2026-11-05)
+
+The active-account lifetime is committed as `bdfac64`, with documents-only mirror
+`83b2e72`; all 671 original non-document files and staged bytes remain preserved.
+The current increment adds strict `account.edit`, one transactional metadata and
+absolute-balance save for the retained editor. Existing command contracts remain
+unchanged. See [atomic edit evidence](evidence/06.2-account-edit.md).
+
+All 69 selected SQL cases, 977 platform integrations and 1,284 units pass. All
+178 pure files meet per-file four-metric 100%, totaling 4,167/3,358/896/3,854.
+The SQL adapter proves lost-response recovery for both adjustment and complete
+edit with independent committed readback. All seventeen static/build/component
+tasks pass after the documented D1045 inventory correction. All twenty mutation/recovery smoke cases pass.
+Frontend remains 0.0.99. No financial screen or complete route is claimed.
+
+Continue directly into the retained account editor/grid. Use `account.edit` for
+existing accounts and `account.create` for new ones. Preserve current rank and bank
+links; do not split an editor save across metadata and balance commands. Subscribe
+to `ready().budgetAccounts` and its current collection; initial entry data is only
+an opening baseline. Use the existing journal, mutation pipeline and convergence.
+
+Reference CurrencyInput and AccountEditModal have been inspected read-only. Port
+the retained IonList/IonItem form with name, exact localized balance, checking/
+savings type, description and icon picker; linked accounts keep type disabled.
+Use shared NumberUtils with an explicit format locale and safe minor units. Keep
+drafts/version pins stable, explicit repeated-conflict choices, current permission
+checks, uncertain-write recovery and complete English/Spanish labels. The existing
+VersionConflictModal currently says budget; add an account-specific description
+when sharing it. Retain icon picker draft-only selection and cancel/reset behavior.
+
+Financial navigation/persisted selection, replacement-on-delete with dependent
+cleanup, categories, flows/planner and full 06.2 remain open. Preserve the original
+first-empty setup/Planner rule. No GCP, desktop detour, handoff or extra permission
+is needed. Record `.local/account-edit-commit-receipt.json`, then keep implementing
+in this chat. Next unused defect ID is D1046.
+
 ## Active account lifetime verified; continue retained account UI (2026-11-05)
 
 Account mutation state is committed as `399bea5`, with documents-only mirror

@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1247 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1248 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic account editor in 06.2
+
+The [editor command checkpoint](../plans/migration/evidence/06.2-account-edit.md)
+extends the existing pure account schema/receipt correlation and two existing
+SQL routines. Migration `0124` is an authoritative effect. No dependency, table,
+archive field or new transport operation is added. All 178 pure files meet the
+four-metric gate across 1,284 units. All 69 selected SQL cases and 977 platform
+integrations pass. Retained editor/grid composition remains next.
 
 ## Active account lifetime in 06.2
 
