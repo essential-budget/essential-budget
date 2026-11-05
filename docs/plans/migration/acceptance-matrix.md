@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [localized restore increment](evidence/05.5-restore-ui.md) connects actual
+selected ZIPs, independent passphrases, grouped SQL projection, verified images and
+three explicit preference choices. Durable tracking survives reload; serialized
+resolution distinguishes a committed receipt from confirmed absence. Completion
+requires exact publication readback before device adoption. Native English/Spanish
+recovery, missing-companion/duplicate refusals and uncertain submission pass in both
+browser engines. Phase 05 remains In progress. Budget export controls and startup
+temporary-job recovery remain required; continue without GCP or desktop gates.
+
 The [production recovery runtime](evidence/05.5-recovery-runtime.md) bundles the
 selected-file Worker and pinned image decoder with the website/PWA. Exact package,
 asset and notice verification pass. Both browsers recover real saved archives with

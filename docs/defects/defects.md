@@ -1,5 +1,20 @@
 # Open defects
 
+## D944: Existing restore chunk unit case exceeds its deadline during combined closeout
+
+The first combined closeout graph passes 16 of 18 tasks, but the existing bounded
+chunk test exceeds its unchanged five-second deadline. The unit result is 1,208
+passes and one failure across 142 files; the graph fails in 20.017 seconds. This
+case and its production chunk implementation are unchanged in this increment.
+Preserve `.local/restore-ui-closeout.log`. Run the unchanged coverage gate separately
+from builds and component work; do not lengthen deadlines or infer a unique cause
+from a passing rerun.
+
+Unchanged standalone coverage passes all 1,209 units/142 files in 7.66 seconds
+(8.094-second graph, two cached build dependencies). All 159 pure files meet per-file
+four-metric 100%. Original timing cause remains unestablished; retain this finding.
+See `.local/restore-ui-coverage.log`.
+
 ## D687: retirement SQL validation encounters long timeouts and leaves a disposable container
 
 Found 2026-11-01 in the first retirement SQL run: nine cases fail, 42 pass and

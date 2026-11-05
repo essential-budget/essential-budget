@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Localized restore; continue export and startup recovery (2026-11-05)
+
+Production runtime is committed as `97e01d4`, documentation mirror `517ad88`,
+with 671 original non-document files and staged bytes preserved. The current
+increment adds English/Spanish restore controls, independent file passphrases,
+explicit settings/notification/device choices, durable request tracking and
+serialized uncertain-admission resolution. Native actual UI, encrypted Workers,
+local SQL and verified image services restore into a fresh disposable destination.
+See [localized restore evidence](evidence/05.5-restore-ui.md).
+
+All 37 focused SQL cases and 54 affected integrations pass. The full native PWA
+run passes 29 cases with the one existing WebKit installation-protocol skip.
+D943's reproduced completion-storage failure is fixed; its integration regression
+passes. All four final native completion cases also pass in 1m54.961s. All 1,209 units/
+142 files pass in a separate coverage run; all 159 pure files meet per-file
+four-metric 100% (3,777/2,994/802/3,491). D944 retains the original combined-run
+unit timeout without claiming its cause. All 25 web components pass. Inventory is
+1,131; frontend 0.0.89; table/column and dependency catalogs are unchanged.
+Thirty-two implementation hashes and actual measured pure-source hashes are bound
+under `.local/restore-ui-`. All twenty mutation/recovery smoke cases, complete
+formatting and artifact hygiene pass (1,491 sources/40 artifacts). Bound source and
+coverage match; owned databases, profiles and gateways are independently absent.
+The last documentation edit receives another formatting/hygiene check before the
+guarded local commit/mirror. D933–D943 preserve findings/corrections; D945 is next unused.
+
+Continue startup temporary-job recovery and budget export controls. Reuse existing
+bounded archive discovery, exclusive ownership and verified cleanup; wire a
+disposable production Worker and visible retry under application lifetime. Budget
+export still needs owner-facing generation selection, verified encrypted delivery
+and current-session composition. Phase 05 remains In progress. Continue through
+checkpoints and compaction without GCP or desktop prerequisites.
+
 ## Production recovery assets; continue localized restore (2026-11-05)
 
 Grouped recovery is committed as `ab54f27`, documentation mirror `887791f`, preserving

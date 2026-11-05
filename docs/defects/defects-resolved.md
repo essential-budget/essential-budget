@@ -12949,3 +12949,168 @@ now passes in both engines; all nine applicable runtime cases pass, including of
 exact-byte checks. The low-disk blob-reserve explanation remains an explicitly stated
 inference. Correct internal cancellation expectations pass all five boundary controls
 without reported unhandled errors. See [runtime evidence](../plans/migration/evidence/05.5-recovery-runtime.md).
+
+## D933: Restore screen draft and fixtures fail strict type checks
+
+The initial platform graph fails after 4.964 seconds because control-flow analysis
+cannot see the current admission assigned by an asynchronous callback. An explicit
+checked accessor preserves the runtime validation without a cast. The next graph
+fails after 6.131 seconds because the fixture supplies numeric preference timestamps
+and a readonly publication-budget tuple. Use the existing timestamp contract and a
+mutable synthetic budget list. The corrected six-task graph passes in 8.081 seconds,
+and the complete nine-task web/package graph passes in 8.675 seconds. These were
+implementation and fixture failures, not passing checks.
+
+## D934: Restore integration fixture imports a private core test
+
+The first root source gate fails after 765 ms on a private cross-workspace import
+from the new platform fixture to a core test helper. Keep the small synthetic data
+fixture inside its test workspace; no production policy is duplicated or new public
+test export added. The corrected source, root lint/types, unused and build graph
+passes all seven tasks in 8.4 seconds. Original log:
+`.local/restore-ui-static-first.log`.
+
+## D935: Combined restore browser test attempts to reopen an already open menu
+
+The first combined native round trip saves and independently verifies the encrypted
+export, then waits for the page menu button while the parent main-menu dialog is
+still open. The Chromium case reaches the unchanged 45-second deadline; three cases
+do not run. The graph fails in 52.596 seconds. Closing the export dialog returns to
+its parent menu, so select Restore Backups there. Preserve
+`.local/restore-ui-browser-first.log`. The corrected navigation is being verified;
+no passing native restore result is claimed yet.
+
+Verified correction: the sixth native run passes all eight combined recovery and
+refusal cases across Chromium/WebKit in 2.8 minutes (2m55.404s graph). Menu ownership
+and ready-screen synchronization are explicit. Missing companions and duplicate
+GTIN assets remain asserted refusals; complete recovery uses a fresh destination.
+Existing 30-second preparation and 45-second test deadlines remain unchanged.
+Original failed runs remain recorded; see `.local/restore-ui-browser-sixth.log`.
+
+## D936: Combined browser fixture omits a required budget companion
+
+The second combined native run reaches the restore form but never reaches review.
+SQL reports dependency_conflict because the actual personal export retains its
+budget-ordering reference and the test selects only that personal ZIP. The graph
+fails in 46.788 seconds; three cases do not run. Existing locked SQL controls require
+selected budget sources for ordering and last-selected references. Preserve
+`.local/restore-ui-browser-second.log`; do not drop these references or weaken the
+dependency gate. The revised test retains this refusal, then selects a complete
+encrypted budget companion with an exact account balance. The form now explains
+how to select required companion archives. Successful composition remains pending.
+
+Verified correction: the sixth native run passes all eight combined recovery and
+refusal cases across Chromium/WebKit in 2.8 minutes (2m55.404s graph). Menu ownership
+and ready-screen synchronization are explicit. Missing companions and duplicate
+GTIN assets remain asserted refusals; complete recovery uses a fresh destination.
+Existing 30-second preparation and 45-second test deadlines remain unchanged.
+Original failed runs remain recorded; see `.local/restore-ui-browser-sixth.log`.
+
+## D937: Round-trip test assumes duplicate personal assets can be copied into their source account
+
+The third native graph fails in 51.481 seconds after supplying the required budget
+companion. Review is refused with duplicate_identity because the destination is
+still populated with the source personal assets. Three cases do not run. Preserve
+`.local/restore-ui-browser-third.log`. Keep the duplicate refusal and verify success
+against a fresh disposable destination after removing the source database. The
+original backup bytes, complete companion selection and SQL integrity checks remain
+unchanged. Exact refusal diagnostics and the fresh destination run are pending.
+
+Verified correction: the sixth native run passes all eight combined recovery and
+refusal cases across Chromium/WebKit in 2.8 minutes (2m55.404s graph). Menu ownership
+and ready-screen synchronization are explicit. Missing companions and duplicate
+GTIN assets remain asserted refusals; complete recovery uses a fresh destination.
+Existing 30-second preparation and 45-second test deadlines remain unchanged.
+Original failed runs remain recorded; see `.local/restore-ui-browser-sixth.log`.
+
+## D938: Fresh-destination fixture introduces unnecessary quote escapes
+
+The fixture root lint/type graph fails in 2.049 seconds on two no-useless-escape
+findings in the new setup SQL string. Remove the redundant escapes without changing
+the SQL. The corrected four-task graph passes in 8.137 seconds. Original log:
+`.local/restore-ui-browser-types-first.log`. Move this finding with final review.
+
+Resolved by the stated fixture-only correction and passing static checks. The
+current admission browser static graph also passes six tasks in 8.443 seconds;
+see `.local/restore-admission-browser-static.log`.
+
+## D939: New refusal assertion uses an unrelated default wait
+
+The fourth native graph fails in 26.575 seconds. Its new duplicate-refusal assertion
+uses the generic five-second expectation while the UI is still verifying backup two
+of two. Keep preparation's existing 30-second expectation and separate refusal and
+fresh-destination cases so each retains the original 45-second test deadline.
+Preserve `.local/restore-ui-browser-fourth.log`; corrected controls are pending.
+
+Verified correction: the sixth native run passes all eight combined recovery and
+refusal cases across Chromium/WebKit in 2.8 minutes (2m55.404s graph). Menu ownership
+and ready-screen synchronization are explicit. Missing companions and duplicate
+GTIN assets remain asserted refusals; complete recovery uses a fresh destination.
+Existing 30-second preparation and 45-second test deadlines remain unchanged.
+Original failed runs remain recorded; see `.local/restore-ui-browser-sixth.log`.
+
+## D940: Reload recovery test opens navigation before signed-in startup settles
+
+The fifth native graph reaches reviewed submission and the intentionally lost reply,
+then reloads. It waits for Restore Backups after attempting to open the menu during
+startup and exceeds the unchanged test deadline; seven cases do not run. The graph
+fails in 54.201 seconds. Wait for the existing ready budget-screen control before
+opening the menu. Preserve `.local/restore-ui-browser-fifth.log`; the corrected
+reload result is pending.
+
+Verified correction: the sixth native run passes all eight combined recovery and
+refusal cases across Chromium/WebKit in 2.8 minutes (2m55.404s graph). Menu ownership
+and ready-screen synchronization are explicit. Missing companions and duplicate
+GTIN assets remain asserted refusals; complete recovery uses a fresh destination.
+Existing 30-second preparation and 45-second test deadlines remain unchanged.
+Original failed runs remain recorded; see `.local/restore-ui-browser-sixth.log`.
+
+## D942: New admission operation is missing from the SQL adapter fixture map
+
+The first admission static graph fails root type checking because the exhaustive
+SQL adapter fixture map omits the new operation. Twelve tasks finish successfully
+before the graph fails in 11.523 seconds. Add the actual admission RPC to the map;
+the corrected eleven-task graph passes in 10.145 seconds. Preserve
+`.local/restore-admission-static-first.log` and `.local/restore-admission-static.log`.
+Move this finding with final review.
+
+Resolved by the stated fixture-only correction and passing static checks. The
+current admission browser static graph also passes six tasks in 8.443 seconds;
+see `.local/restore-admission-browser-static.log`.
+
+## D941: An uncertain admission that never committed can leave tracking permanently pending
+
+Review of the new screen controller finds that it safely retains an uncertain
+request, but retries admission after preparation cleanup. If the original request
+never committed and its stage was removed, the replay receives denied, which is
+indistinguishable from a current authorization failure. The screen cannot safely
+discard tracking or start a new restore. Add an authenticated, serialized admission
+resolution contract that distinguishes an exact durable receipt, still-prepared
+work and irrevocably absent staging. Prove absence cannot race a late commit before
+allowing the user to acknowledge an unsubmitted restore. Do not infer absence from
+a generic authorization error or forget an uncertain request.
+
+Resolved with the serialized current-session admission RPC and exact client
+correlation. All 37 focused SQL cases pass, including stale isolation and a real
+commit/resolution race. The full native graph passes 29 cases with the one existing
+WebKit installation-protocol skip (5m49.943s graph). Both languages and engines
+recover a committed receipt without another commit, and acknowledge confirmed
+absence before reselecting archives. See `.local/restore-admission-sql-first.log`
+and `.local/restore-ui-pwa.log`.
+
+## D943: Completion storage reread can lose its retry context
+
+Review finds that the new restore controller removes its completed journal record
+and clears the current request before rereading storage. If that read fails, the
+screen enters finalization retry without the request it needs. Retain current
+completion context until all remaining fallible storage work succeeds. Add a
+controlled storage-read failure after removal and prove retry completes without
+republishing data or reapplying device preferences. Verification is pending.
+
+The new regression reproduces the defect: ten existing cases pass and the new
+retry fails with recovery_invalid (3.128-second graph). The controller now clears
+its current request only after the fallible storage reread and completion update.
+All 54 affected integration cases/five suites pass in 2.75 seconds (4.816-second
+graph), including the new regression. Device preferences are applied once; no
+publication or job read repeats. Preserve `.local/restore-completion-storage-first.log`
+and `.local/restore-ui-integrations-final.log`.
