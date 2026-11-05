@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [encrypted temporary descriptor increment](evidence/05.5-personal-part-spool.md)
+adds bounded, authenticated browser scratch storage for personal archive catalogs.
+Only encrypted descriptors reach disk; a disposable key binds each record to its
+capture and position. Native storage errors remain specific after cancellation,
+and owned plaintext copies are cleared after encryption. Complete personal archive
+assembly, captured images, delivery and localized recovery UI remain required.
+Continue website/PWA implementation without GCP or desktop prerequisites.
+
 The [personal export lifetime increment](evidence/05.5-personal-export-session.md)
 connects captures to the active browser session, renews before use and during long
 work, and attempts bounded disposal afterward. Budget and personal exports share
