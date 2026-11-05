@@ -1,5 +1,13 @@
 # Acceptance and evidence matrix
 
+The [06.2 responsive toolbar checkpoint](evidence/06.2-budget-toolbar.md) keeps
+budget actions reachable through More Options on narrow screens and with enlarged
+text. All 42 form/grid/toolbar browser cases pass in Chromium/WebKit, including
+touch, keyboard, focus and live permission changes. All 174 pure files meet the
+four-metric 100% gate; all 1,271 units pass. Frontend is 0.0.99. Continue actual
+financial Open readiness and accounts/categories. Full 06.2/Phase 06 remain
+In progress; desktop and GCP are not prerequisites.
+
 The [06.2 grouped-grid checkpoint](evidence/06.2-budget-grid.md) implements retained
 grouping, within-group ordering and instance/person-scoped column settings, including
 explicit layout recovery after encrypted export. All 911 platform integrations,

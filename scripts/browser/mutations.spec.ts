@@ -396,12 +396,19 @@ test("@mutation-smoke viewer rights disable budget mutations on a narrow screen"
   await expect(firstBudget).toBeVisible();
   await firstBudget.click();
   await expect(firstBudget).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "More Options", exact: true }).click();
+  const overflow = page.locator(
+    "ion-modal.eb-toolbar-overflow-modal.show-modal",
+  );
+  await expect(overflow).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Edit Budget", exact: true }),
   ).toBeDisabled();
   await expect(
     page.getByRole("button", { name: "Delete Budget", exact: true }),
   ).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(overflow).toBeHidden();
   await expect(page.getByRole("grid")).toContainText("Private");
   expect(
     await database.sql(

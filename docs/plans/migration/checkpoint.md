@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Responsive toolbar verified; continue financial reads (2026-11-05)
+
+The grid prerequisite is committed as `ad0a126`, with documents-only mirror
+`2169846`; all 671 original non-document files and staged bytes were preserved.
+The current toolbar increment resolves D1014 through the retained measured
+left-first overflow and real modal dismissal/focus lifecycle. Frontend is 0.0.99.
+See [toolbar evidence](evidence/06.2-budget-toolbar.md).
+
+All 42 affected form/grid/toolbar native cases pass in both engines, including
+keyboard, touch, enlarged text and live permission revocation. All 1,271 units
+pass; all 174 pure files meet per-file 100% statements/branches/functions/lines,
+totaling 4,087/3,275/870/3,780. Twelve toolbar and six menu reference pairs match.
+All seventeen corrected static/build/component tasks pass, including 26 component
+cases and 1,230 classified sources. D1022 preserves the earlier test-only typing
+failure and correction. All twenty final mutation/recovery smoke cases pass in 82.693 seconds, with three
+cached builds. The corrected eight toolbar cases pass in 65.119 seconds without
+cached tasks. Final visual, formatting, source/coverage binding and owned-resource
+cleanup checks pass. Next unused defect ID is D1023.
+
+Record the guarded local implementation and documents-only mirror with
+`.local/toolbar-commit-receipt.json`, then continue immediately into scoped
+accounts/categories/flows reads for actual financial Open readiness. Private
+inspection notes are in `.local/financial-reads-next-notes.txt`. Existing entity
+schemas and private SQL serializers must be reused. Open starts independent reads
+concurrently and selects accounts, categories, flows or planner according to real
+required setup. Do not add pretend destinations or mistake row preview for Open.
+
+Continue accounts/categories and their retained UI after the read/controller
+boundaries. Full 06.2, Phase 06, appearance/sharing, later financial destinations,
+production upgrade and desktop parity remain open. No GCP, new chat, final handoff
+or additional permission is required. Keep implementing after the local commit.
+
 ## Retained grid verified; continue responsive toolbar (2026-11-05)
 
 The read prerequisite is committed as `25287da`, with documents-only mirror

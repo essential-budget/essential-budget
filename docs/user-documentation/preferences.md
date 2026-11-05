@@ -35,3 +35,8 @@ previous layout stays in place and **Try again** retries your change.
 
 You can include the layout when [exporting device preferences](personal-export.md)
 and choose to adopt it when [restoring](restore.md).
+
+On narrower screens or with larger text, some budget actions move into
+**More Options**. Open it to reach those actions. Actions you cannot use remain
+disabled. Choose an action to open its screen, or press Escape or select **Close**
+to return to the toolbar.

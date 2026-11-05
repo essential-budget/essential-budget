@@ -4902,5 +4902,21 @@
   "scripts/browser/budget-grid.spec.ts": {
     "kind": "test",
     "reason": "Native browser grouping, selection and persisted settings with actual disposable SQL."
+  },
+  "apps/web/src/toolbar-layout.ts": {
+    "kind": "pure",
+    "reason": "Measured CSS width decisions preserve retained left-first toolbar overflow without browser effects"
+  },
+  "apps/web/src/components/OverflowToolbar.tsx": {
+    "kind": "effect",
+    "reason": "Retained toolbar measurement, observer lifecycle and modal action dispatch; width policy is a measured pure module"
+  },
+  "apps/web/tests/toolbar-layout.unit.test.ts": {
+    "kind": "test",
+    "reason": "Independent exact-fit, overflow, priority and fractional-width expectations"
+  },
+  "scripts/browser/budget-toolbar.spec.ts": {
+    "kind": "test",
+    "reason": "Native responsive toolbar, keyboard/modal lifecycle, enlarged text and viewer permission controls over disposable SQL"
   }
 }

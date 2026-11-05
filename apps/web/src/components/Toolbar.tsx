@@ -1,20 +1,18 @@
-import type { ReactNode } from "react";
+import { forwardRef, type ReactNode } from "react";
 import "./Toolbar.scss";
 
-/** The fixed-content branch of the shared toolbar; feature overflow is ported with its consumers. */
-export function Toolbar({
-  title,
-  rightContent,
-  children,
-  className = "",
-}: {
-  title?: string;
-  rightContent?: ReactNode;
-  children?: ReactNode;
-  className?: string;
-}) {
+/** Shared retained toolbar frame, including fixed modal controls. */
+export const Toolbar = forwardRef<
+  HTMLDivElement,
+  {
+    title?: string;
+    rightContent?: ReactNode;
+    children?: ReactNode;
+    className?: string;
+  }
+>(function Toolbar({ title, rightContent, children, className = "" }, ref) {
   return (
-    <div className={`eb-toolbar ${className}`}>
+    <div ref={ref} className={`eb-toolbar ${className}`}>
       {children ?? (
         <>
           <div className="eb-toolbar-left">
@@ -27,4 +25,4 @@ export function Toolbar({
       )}
     </div>
   );
-}
+});

@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1226 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1230 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Responsive toolbar in 06.2
+
+The [toolbar checkpoint](../plans/migration/evidence/06.2-budget-toolbar.md) extracts
+measured width decisions into a pure module. Observer, font and modal/focus
+lifecycle stay at the UI effect boundary. It adds no dependency and reuses the
+retained SASS and Ionic controls. The current 174 pure files pass all four 100%
+metrics; 1,271 unit cases pass. Native browser coverage includes touch, keyboard,
+live rights changes and existing form/grid regressions. Future financial routes
+retain separate scoped read and mutation contracts.
 
 ## Retained grid dependencies and scoped layouts in 06.2
 

@@ -2,6 +2,7 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  moreOptions: "More Options",
   gridSettings: "Grid Settings",
   gridColumnLayout: "Column Layout",
   gridFlexColumns: "Flex Columns",
@@ -366,6 +367,7 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  moreOptions: "Más opciones",
   gridSettings: "Ajustes de la tabla",
   gridColumnLayout: "Diseño de columnas",
   gridFlexColumns: "Columnas flexibles",

@@ -14097,3 +14097,36 @@ only the standard browser function used inside page.evaluate and repeat root
 analysis; do not broaden the script runtime or suppress the diagnostic.
 
 D1021 resolution: The explicit browser-only declaration is accepted without changing runtime code or compiler scope. All four final root analysis/build tasks pass in 9.034 seconds with no cached tasks.
+
+## D1014 — Budget toolbar actions overflow a narrow viewport
+
+The retained budget grid adds another action to the foundation toolbar's fixed
+content branch. Narrow viewport review shows actions extending past the available
+width. The reference toolbar provides responsive overflow, which has not yet been
+ported with this consumer. Implement its retained overflow behavior and verify
+keyboard, touch, localized labels and enlarged text before complete budget-screen
+acceptance. This is the next related UI checkpoint, not a desktop dependency.
+
+D1014 resolution: The retained measured overflow preserves left-first action
+priority and current permission restrictions. Native keyboard/touch, localized
+labels, 200% text, resize, modal sequencing, close-button bounds, focus restoration
+and live role revocation pass in both engines. The complete affected browser graph
+passes all 42 cases. Twelve toolbar and six menu reference pairs have no measured
+geometry, typography or color differences. The pure width policy meets all four
+100% coverage metrics. Financial Open remains a separate consumer; this resolution
+does not complete 06.2 or desktop parity.
+
+## D1022 — Toolbar browser checks reference undeclared browser globals
+
+The final toolbar static graph passes fifteen tasks but root script typing rejects
+three document references inside page.evaluate. The script TypeScript project
+intentionally omits ambient browser globals. Preserve
+`.local/toolbar-static-final.log`. Use element-scoped evaluation and its typed
+ownerDocument for the same browser assertions, without broadening compiler scope
+or suppressing errors, then repeat the affected checks.
+
+D1022 resolution: Element-scoped evaluation uses the same live DOM assertions and
+typed ownerDocument. No compiler-library change, suppression or deadline increase
+is introduced. All seventeen corrected static/build/component tasks pass in
+20.892 seconds with no cached tasks, including 26 component cases and 1,230
+classified sources. The earlier failed graph remains recorded separately.

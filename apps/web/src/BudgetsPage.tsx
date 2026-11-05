@@ -36,8 +36,10 @@ import {
 } from "./BrowserSessionProvider.js";
 import { SessionHome } from "./SessionHome.js";
 import { AppHeader } from "./components/AppHeader.js";
-import { Toolbar } from "./components/Toolbar.js";
-import { IconButton } from "./components/IconButton.js";
+import {
+  OverflowToolbar,
+  type ToolbarItem,
+} from "./components/OverflowToolbar.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
 import { BudgetDeleteDialog } from "./BudgetDeleteDialog.js";
 import { useApiRequest } from "./useApiRequest.js";
@@ -127,78 +129,86 @@ function BudgetList({
     nav.pending.length > 0 ||
     !nav.confirmed;
   const editable = row?.permission === "owner" && !row.pending && !blocked;
+  const leftItems: ToolbarItem[] = [
+    ...(budgetBackupSetup
+      ? [
+          {
+            id: "backups",
+            ionIcon: downloadOutline,
+            label: t("budgetBackupTitle"),
+            disabled: !editable,
+            onClick: () => {
+              if (row) setDialog({ mode: "backups", row });
+            },
+          },
+        ]
+      : []),
+    ...(recoverySetup
+      ? [
+          {
+            id: "recovery",
+            ionIcon: keyOutline,
+            label: t("recoveryTitle"),
+            disabled: !editable,
+            onClick: () => {
+              if (row) setDialog({ mode: "recovery", row });
+            },
+          },
+        ]
+      : []),
+    {
+      id: "grid",
+      ionIcon: optionsOutline,
+      label: t("gridSettings"),
+      disabled: state.rows.length === 0,
+      onClick: () => setSettingsOpen(true),
+    },
+    {
+      id: "refresh",
+      ionIcon: refreshOutline,
+      label: t("refreshBudgets"),
+      disabled:
+        state.refreshing ||
+        state.pending.some((entry) => entry.status === "saving"),
+      onClick: () => {
+        void request(
+          () => Promise.all([store.refresh(), navigation.refresh()]),
+          { context: t("refreshBudgets") },
+        );
+      },
+    },
+  ];
+  const rightItems: ToolbarItem[] = [
+    {
+      id: "create",
+      ionIcon: addOutline,
+      label: t("createBudget"),
+      disabled: blocked,
+      onClick: () => setDialog({ mode: "create" }),
+    },
+    {
+      id: "edit",
+      ionIcon: pencilOutline,
+      label: t("editBudget"),
+      disabled: !editable || !row || !state.details[row.id],
+      onClick: () => {
+        const budget = row ? state.details[row.id] : undefined;
+        if (row && budget) setDialog({ mode: "edit", row, budget });
+      },
+    },
+    {
+      id: "delete",
+      ionIcon: trashOutline,
+      label: t("deleteBudget"),
+      disabled: !editable,
+      onClick: () => {
+        if (row) setDialog({ mode: "delete", row });
+      },
+    },
+  ];
   return (
     <>
-      <Toolbar
-        title={t("budgets")}
-        rightContent={
-          <>
-            <IconButton
-              ionIcon={optionsOutline}
-              ariaLabel={t("gridSettings")}
-              disabled={state.rows.length === 0}
-              onClick={() => setSettingsOpen(true)}
-            />
-            <IconButton
-              ionIcon={refreshOutline}
-              ariaLabel={t("refreshBudgets")}
-              disabled={
-                state.refreshing ||
-                state.pending.some((entry) => entry.status === "saving")
-              }
-              onClick={() => {
-                void request(
-                  () => Promise.all([store.refresh(), navigation.refresh()]),
-                  { context: t("refreshBudgets") },
-                );
-              }}
-            />
-            <IconButton
-              ionIcon={addOutline}
-              ariaLabel={t("createBudget")}
-              disabled={blocked}
-              onClick={() => setDialog({ mode: "create" })}
-            />
-            <IconButton
-              ionIcon={pencilOutline}
-              ariaLabel={t("editBudget")}
-              disabled={!editable || !row || !state.details[row.id]}
-              onClick={() => {
-                const budget = row ? state.details[row.id] : undefined;
-                if (row && budget) setDialog({ mode: "edit", row, budget });
-              }}
-            />
-            {budgetBackupSetup && (
-              <IconButton
-                ionIcon={downloadOutline}
-                ariaLabel={t("budgetBackupTitle")}
-                disabled={!editable}
-                onClick={() => {
-                  if (row) setDialog({ mode: "backups", row });
-                }}
-              />
-            )}
-            {recoverySetup && (
-              <IconButton
-                ionIcon={keyOutline}
-                ariaLabel={t("recoveryTitle")}
-                disabled={!editable}
-                onClick={() => {
-                  if (row) setDialog({ mode: "recovery", row });
-                }}
-              />
-            )}
-            <IconButton
-              ionIcon={trashOutline}
-              ariaLabel={t("deleteBudget")}
-              disabled={!editable}
-              onClick={() => {
-                if (row) setDialog({ mode: "delete", row });
-              }}
-            />
-          </>
-        }
-      />
+      <OverflowToolbar leftItems={leftItems} rightItems={rightItems} />
       <IonContent role="main" className="budgets-content">
         {nav.error && (
           <div role="alert" className="budget-notice">
