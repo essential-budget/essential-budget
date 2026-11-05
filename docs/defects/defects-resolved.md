@@ -12894,3 +12894,33 @@ pass again in 2.62 seconds (4.689-second graph), and complete formatting passes.
 Implementation binding is refreshed after that verified formatting change; measured
 pure-source bytes and coverage remain unchanged. See
 [recovery Worker evidence](../plans/migration/evidence/05.5-recovery-worker.md).
+
+## D928 — Initial grouped restore build leaves a progress value unused
+
+The first grouped orchestration build passes four tasks and fails lint in 5.613
+seconds because a projection iterator's void progress value is bound but not used.
+Consume that value explicitly while retaining automatic iterator closure and the
+scope check after every committed step. Preserve
+`.local/grouped-restore-orchestration-build.log`; interrupted checks are pending.
+
+## D929 — Grouped restore fixtures use an invalid error and unnarrowed image part
+
+The first lifecycle-fixture build passes five of six tasks in 8.084 seconds, then
+type checking refuses an unsupported `conflict` error code and an image descriptor
+that still has the data/image union type. Use the existing `version_conflict` code
+and require the image discriminant before delivery. Preserve
+`.local/grouped-restore-lifecycle-build.log`; lifecycle execution remains pending.
+
+## D930 — Image-substitution control expects the generic input error
+
+The first expanded lifecycle run passes thirteen of fourteen cases in 1.19 seconds
+(graph 1.518 seconds). The substituted-image test expects `invalid_input`, while the
+existing metadata validator correctly returns the specific `invalid_image` error.
+Align the test with that established contract; retain byte erasure and no-publication
+assertions. Preserve `.local/grouped-restore-boundaries-tests.log`.
+
+D928–D930 resolution: use the projection value explicitly, the existing
+`version_conflict` fixture error and a narrowed image descriptor, and the validator's
+established `invalid_image` rejection. Final package/root checks pass nine tasks;
+all 58 affected integrations pass, including all fourteen grouped lifecycle controls.
+See [grouped recovery evidence](../plans/migration/evidence/05.5-grouped-restore.md).
