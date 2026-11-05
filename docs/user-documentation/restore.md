@@ -5,6 +5,11 @@ Select the complete encrypted ZIP files and enter the exact passphrase for each
 file. Spaces and capitalization matter. Keep the original backups and passphrases
 until you have checked the restored data.
 
+You can restore in a new browser or on a replacement computer without the original
+browser's site data. Bring the complete ZIP files and their passphrases, then sign
+in to the destination group. Keep the passphrase that belongs to each saved copy:
+changing a backup passphrase does not change files you downloaded earlier.
+
 Select related backups together. Personal settings can refer to budgets, and
 budgets can refer to personal themes or icons. Include those companion files.
 You can select several budget backups and one personal export. If a required

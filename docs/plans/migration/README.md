@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [replacement-browser proof](evidence/05.6-replacement-browser.md) removes
+both the original database and persistent browser profile before recovery. Eight
+focused cases pass across all four Chromium/WebKit source/destination combinations,
+using separately saved budget/personal ZIPs and their passphrases. Exact rows,
+images and explicit device choices survive. Destination authentication uses a
+separate synthetic fixture; this is not real hosted or desktop evidence. Phase 05
+remains In progress. Continue hosted storage headroom preflight without GCP or
+desktop prerequisites.
+
 The [passphrase-rotation increment](evidence/05.6-passphrase-rotation.md)
 adds verified rewrapping of the existing identity, current-owner versioned SQL,
 exact uncertain-save retries and English/Spanish controls. Four native browser

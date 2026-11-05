@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Fresh browser recovery; continue capacity preflight (2026-11-05)
+
+Passphrase rotation is committed as `de646c8`, documentation mirror `2616c99`,
+with 671 original non-document files and staged bytes preserved. The current
+increment closes and removes the original owned browser profile and destroys its
+isolated source database before starting a clean replacement. All eight focused
+budget/personal recovery cases pass, covering all four Chromium/WebKit pairings.
+Empty initial storage, exact data/images and explicit device adoption are asserted.
+Fresh destination authentication is synthetic and independent of original browser
+state. See [replacement-browser evidence](evidence/05.6-replacement-browser.md).
+
+Three fixture/scenario hashes are bound under `.local/replacement-browser-`.
+Production source and version 0.0.92 are unchanged. Matching actual unit coverage
+from the preceding checkpoint remains bound across all 163 pure files at per-file
+four-metric 100% (3,859/3,076/816/3,572). Existing SQL, integration, CLI, component
+and smoke evidence is reused only for unchanged production inputs. All 57 full PWA regression cases pass (10m41.036s); the existing Chromium-specific
+installation-protocol case remains skipped on WebKit. Final static/artifact checks pass nine tasks in 7.964s (three cached), covering
+1,536 sources and 42 artifacts. Complete formatting and independent hash/resource
+audit pass. All implementation and measured coverage bindings match; owned temporary
+resources are absent. Final evidence receives another formatting/artifact check
+before the guarded local commit/mirror.
+D952 is next unused; D944's earlier timing cause remains unestablished.
+
+Continue the explicit 05.4 storage-headroom preflight requirement. Existing browser
+scratch-space checks do not establish hosted capacity. Use supported provider
+signals and existing service credentials; distinguish database disk availability
+from object-storage billing allowances. Do not invent commercial quotas, require a
+new paid service, or erase the last good generation. Record remaining provider
+uncertainty accurately. Then audit remaining applicable Phase 05 web requirements
+before advancing Phase 06. Native-only requirements remain deferred. Continue
+across commits and compaction without asking again or restarting GCP/desktop work.
+
 ## Passphrase rotation; continue fresh-browser recovery (2026-11-05)
 
 Owner budget controls are committed as `64f0d46`, documentation mirror `8fdac8f`,
