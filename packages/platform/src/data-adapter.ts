@@ -1,4 +1,9 @@
 import {
+  personalExportRequestSchema,
+  personalExportResultSchema,
+  requirePersonalExportResult,
+} from "@essential-budget/core/personal-export";
+import {
   restoreCommitRequestSchema,
   restoreCommitReceiptSchema,
   restoreJobReadRequestSchema,
@@ -94,6 +99,7 @@ import type {
   BackupManagementCapability,
   RestoreStagingCapability,
   RestoreJobsCapability,
+  PersonalExportsCapability,
   BackupDownloadLeaseCapability,
   BackupExportMetadataCapability,
   JobCapability,
@@ -163,6 +169,7 @@ export function createDataAdapter(input: {
         bound.mode !== "hosted" &&
         (operation.startsWith("backup.") ||
           operation.startsWith("restore.") ||
+          operation.startsWith("personal.export.") ||
           operation === "recovery-key.read" ||
           operation === "recovery-key.mutate")
       )
@@ -264,7 +271,22 @@ export function createDataAdapter(input: {
           throw platformError("retry_later");
         }
       }
-      if (operation === "restore.stage.mutate") {
+      if (
+        operation === "personal.export.read" ||
+        operation === "personal.export.mutate"
+      ) {
+        try {
+          requirePersonalExportResult(
+            request,
+            result.data,
+            sessionContextSchema.parse(context).userId,
+          );
+        } catch {
+          throw platformError(
+            mutation ? "transport_outcome_unknown" : "retry_later",
+          );
+        }
+      } else if (operation === "restore.stage.mutate") {
         try {
           requireRestoreStageResult(request, result.data);
         } catch {
@@ -346,6 +368,23 @@ export function createDataAdapter(input: {
       jobCancelRequestSchema,
       jobCancellationResultSchema,
     ),
+  };
+  const personalExports: PersonalExportsCapability = {
+    execute(context, request, options = {}) {
+      const parsed = personalExportRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        parsed.data.operation === "read" || parsed.data.operation === "context"
+          ? "personal.export.read"
+          : "personal.export.mutate",
+        parsed.data,
+        personalExportResultSchema,
+        options,
+        parsed.data.operation === "begin" ? parsed.data.requestId : undefined,
+      );
+    },
   };
   const restoreJobs: RestoreJobsCapability = {
     commit: mutation(
@@ -477,6 +516,7 @@ export function createDataAdapter(input: {
     backupExports,
     restoreStaging,
     restoreJobs,
+    personalExports,
     backups,
     recoveryKeys,
     jobs,

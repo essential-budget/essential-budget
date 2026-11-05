@@ -263,6 +263,10 @@
     "./restore-jobs": {
       "types": "./dist/restore-jobs.d.ts",
       "default": "./dist/restore-jobs.js"
+    },
+    "./personal-export": {
+      "types": "./dist/personal-export.d.ts",
+      "default": "./dist/personal-export.js"
     }
   },
   "scripts": {

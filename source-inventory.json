@@ -4166,5 +4166,33 @@
   "scripts/tests/personal-export-source.database.test.ts": {
     "kind": "test",
     "reason": "Actual personal asset serialization, owner isolation, exact scalar preservation, explicit device choices and closed grants"
+  },
+  "supabase/migrations/0110_personal_export_capture.sql": {
+    "kind": "effect",
+    "reason": "Current-user immutable personal snapshot capture, image holds, exact replay, bounded reads, renewal and shared scheduled disposal"
+  },
+  "scripts/tests/personal-export-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic complete personal source shared by serializer and immutable capture database controls"
+  },
+  "scripts/tests/personal-export-capture.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual personal snapshot immutability, bounded framing, pins, replay, authority, expiry and scheduled cleanup"
+  },
+  "packages/core/src/snapshot-fragment.ts": {
+    "kind": "pure",
+    "reason": "Shared bounded lossless snapshot byte decoding, cursor framing and digest verification"
+  },
+  "packages/core/src/personal-export.ts": {
+    "kind": "pure",
+    "reason": "Strict personal export request, immutable context and fragment correlation schemas"
+  },
+  "packages/core/tests/personal-export.unit.test.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic personal export contract, framing and current-session transport controls"
+  },
+  "packages/platform/tests/personal-export.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic personal export contract, framing and current-session transport controls"
   }
 }

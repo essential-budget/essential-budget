@@ -655,6 +655,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0109_personal_export_source.sql",
       "sha256": "d6b5bb859d726fc205c797f6f9f5a01e852bf3c9207dda92ab3c2056e9cfb087"
+    },
+    {
+      "id": "0110_personal_export_capture",
+      "scope": "hosted",
+      "file": "supabase/migrations/0110_personal_export_capture.sql",
+      "sha256": "23514a7ef2e5b2288803eb0a383c036562a127a2bc201d2c2e3518722b80b9ae"
     }
   ]
 }

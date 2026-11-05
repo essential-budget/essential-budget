@@ -1,4 +1,8 @@
 import type {
+  PersonalExportRequest,
+  PersonalExportResult,
+} from "@essential-budget/core/personal-export";
+import type {
   RestoreImageRequest,
   RestoreImageWork,
 } from "@essential-budget/core/portable-restore-image";
@@ -333,4 +337,13 @@ export interface RestoreImagesCapability {
     },
     options?: CapabilityOptions,
   ): Promise<RestoreImageWork>;
+}
+
+/** Coherent personal capture, bounded reads and explicit disposal for portable export. */
+export interface PersonalExportsCapability {
+  execute(
+    context: SessionContext,
+    request: PersonalExportRequest,
+    options?: CapabilityOptions,
+  ): Promise<PersonalExportResult>;
 }

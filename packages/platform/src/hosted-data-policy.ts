@@ -47,6 +47,8 @@ const rpcNames = {
   "backup.jobs": "fn_backup_jobs",
   "backup.download.mutate": "fn_backup_download",
   "backup.export.read": "fn_backup_download_metadata",
+  "personal.export.read": "fn_personal_export",
+  "personal.export.mutate": "fn_personal_export",
   "restore.stage.mutate": "fn_restore_stage",
   "restore.commit.mutate": "fn_restore_commit",
   "restore.result.read": "fn_restore_result",

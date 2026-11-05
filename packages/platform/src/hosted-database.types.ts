@@ -148,6 +148,34 @@ export type Database = {
         singleton: boolean;
         mode: string;
       };
+      personal_export_receipts: {
+        actor_id: string;
+        instance_id: string;
+        request_id: string;
+        export_id: string;
+        input_sha256: string;
+        created_at: string;
+      };
+      personal_export_rows: {
+        export_id: string;
+        ordinal: string;
+        entity: string;
+        record_key: DatabaseJson;
+        payload: string;
+        byte_size: string | null;
+      };
+      personal_export_sessions: {
+        id: string;
+        actor_id: string;
+        instance_id: string;
+        captured_at: string;
+        expires_at: string;
+        state: string;
+        row_count: string;
+        byte_count: string;
+        image_count: string;
+        contents: DatabaseJson;
+      };
       personal_secret_authorizations: {
         id: string;
         actor_id: string;
@@ -932,12 +960,46 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_personal_export_capture: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_export_context: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_personal_export_device_settings: {
         Args: {
           settings: DatabaseJson | null;
           device: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_personal_export_purge: {
+        Args: {
+          target: string | null;
+          expired_only: boolean | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_export_read: {
+        Args: {
+          target: string | null;
+          cursor_row: string | null;
+          cursor_byte: string | null;
+          limit_bytes: number | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_export_require: {
+        Args: {
+          target: string | null;
+        };
+        Returns: string | null;
       };
       fn_personal_export_rows: {
         Args: {
@@ -2738,6 +2800,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_occurrence_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_personal_export: {
         Args: {
           request: DatabaseJson | null;
         };

@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1042 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1049 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Immutable personal export in 05.5
+
+The [immutable personal export increment](../plans/migration/evidence/05.5-personal-export-capture.md)
+adds current-user capture, durable exact retry, image holds and bounded reads,
+renewal and disposal. Scheduled cleanup reuses the existing restore maintenance
+path. Shared contracts verify source identity, cursors, checksums and byte counts;
+the web data capability cancels on session changes. All 154 affected SQL cases
+and 61 transport/orchestration cases pass. Encryption, browser delivery and complete
+localized recovery screens remain required. Continue website/PWA work without GCP.
+
+Migration 0110 adds three closed private tables, five private helpers and one
+current-user RPC. The existing scheduled housekeeping function handles both restore
+and personal export disposal. Catalog counts are 104 tables and 1,051 columns;
+portable kinds/references remain 48/144. Source inventory is 1,049; licenses 1,271.
+All 152 pure files meet per-file 100% statements/branches/functions/lines, with
+3,425/2,668/744/3,155 covered units. Frontend advances to 0.0.81 for the shared web
+capability. No dependency or new product copy is introduced.
 
 ## Personal export source in 05.5
 

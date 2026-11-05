@@ -1,4 +1,10 @@
 import { restoreCommitRequestSchema } from "../../packages/core/src/restore-jobs.js";
+import {
+  personalExportContextSchema,
+  decodePersonalExportPart,
+  type PersonalExportReadContext,
+} from "../../packages/core/src/personal-export.js";
+import { personalExportSeed } from "./personal-export-fixture.js";
 import { setup as restoreJobSetup } from "./restore-publication-fixture.js";
 import { auth } from "./portable-restore-fixture.js";
 import { readFileSync } from "node:fs";
@@ -69,6 +75,8 @@ it("runs every shared data method against actual committed SQL and independent f
           "backup.jobs": "fn_backup_jobs",
           "backup.download.mutate": "fn_backup_download",
           "backup.export.read": "fn_backup_download_metadata",
+          "personal.export.read": "fn_personal_export",
+          "personal.export.mutate": "fn_personal_export",
           "restore.stage.mutate": "fn_restore_stage",
           "restore.commit.mutate": "fn_restore_commit",
           "restore.result.read": "fn_restore_result",
@@ -164,6 +172,88 @@ it("runs every shared data method against actual committed SQL and independent f
     history: 0,
     transactions: 0,
   });
+  await database.sql(personalExportSeed);
+  const personalRequest = {
+    operation: "begin" as const,
+    requestId: id(9920),
+    devicePreferences: {
+      language: "es" as const,
+      formatLocale: "es-ES",
+      theme: "dark" as const,
+    },
+  };
+  const personal = await adapter.personalExports.execute(
+    session,
+    personalRequest,
+  );
+  expect(
+    await adapter.personalExports.execute(session, personalRequest),
+  ).toEqual(personal);
+  const metadata = await adapter.personalExports.execute(session, {
+    operation: "context",
+    exportId: personal.exportId,
+  });
+  if (metadata.operation !== "context")
+    throw new Error("Expected personal capture context");
+  const { operation: contextOperation, ...personalContext } = metadata;
+  expect(contextOperation).toBe("context");
+  const captured = personalExportContextSchema.parse(personalContext);
+  await database.sql(
+    `UPDATE public.product_records SET name='Synthetic edited after capture' WHERE id='${id(50007)}';`,
+  );
+  let position: PersonalExportReadContext = {
+    context: captured,
+    cursor: { row: 1, byte: 0 },
+    limitBytes: 137,
+    offsets: {},
+  };
+  const source: Uint8Array[] = [];
+  let sourceRows = 0;
+  for (let steps = 0; steps < 1000; steps++) {
+    const reply = await adapter.personalExports.execute(session, {
+      operation: "read",
+      exportId: personal.exportId,
+      cursor: position.cursor,
+      limitBytes: position.limitBytes,
+    });
+    const decoded = await decodePersonalExportPart(reply, position);
+    source.push(decoded.bytes);
+    sourceRows += decoded.part.rows;
+    if (decoded.part.next === null) break;
+    position = {
+      ...position,
+      cursor: decoded.part.next,
+      offsets: {
+        ...position.offsets,
+        [decoded.part.entity]: decoded.part.offset + decoded.part.byteCount,
+      },
+    };
+  }
+  expect(sourceRows).toBe(captured.rowCount);
+  const plaintext = Buffer.concat(source).toString();
+  expect(plaintext).toContain("Synthetic á🌲");
+  expect(plaintext).not.toContain("Synthetic edited after capture");
+  expect(plaintext).toContain('"interface_language": "es"');
+  expect(
+    await adapter.personalExports.execute(session, {
+      operation: "renew",
+      exportId: personal.exportId,
+    }),
+  ).toMatchObject({ operation: "renew", rowCount: captured.rowCount });
+  expect(
+    await adapter.personalExports.execute(session, {
+      operation: "discard",
+      exportId: personal.exportId,
+    }),
+  ).toMatchObject({ operation: "discard", state: "absent" });
+  expect(
+    await adapter.personalExports.execute(session, personalRequest),
+  ).toEqual(personal);
+  expect(
+    await database.sql(
+      "SELECT count(*) FROM eb_private.personal_export_sessions",
+    ),
+  ).toBe("0");
   const restore = restoreStageRequestSchema.parse({
     operation: "begin",
     requestId: id(9903),

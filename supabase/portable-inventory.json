@@ -2049,6 +2049,52 @@
         "claim_token": "uuid",
         "claim_fence": "int8"
       }
+    },
+    {
+      "schema": "eb_private",
+      "table": "personal_export_sessions",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "id": "uuid",
+        "actor_id": "uuid",
+        "instance_id": "uuid",
+        "captured_at": "timestamptz",
+        "expires_at": "timestamptz",
+        "state": "text",
+        "row_count": "int8",
+        "byte_count": "int8",
+        "image_count": "int8",
+        "contents": "jsonb"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "personal_export_rows",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "export_id": "uuid",
+        "ordinal": "int8",
+        "entity": "text",
+        "record_key": "jsonb",
+        "payload": "text",
+        "byte_size": "int8?"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "personal_export_receipts",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "actor_id": "uuid",
+        "instance_id": "uuid",
+        "request_id": "uuid",
+        "export_id": "uuid",
+        "input_sha256": "text",
+        "created_at": "timestamptz"
+      }
     }
   ]
 }

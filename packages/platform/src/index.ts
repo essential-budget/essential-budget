@@ -298,3 +298,17 @@ export type { RestoreJobsCapability } from "./capability-contracts.js";
 
 export { createHostedRestoreImages } from "./hosted-restore-images.js";
 export type { RestoreImagesCapability } from "./capability-contracts.js";
+
+export type { PersonalExportsCapability } from "./capability-contracts.js";
+export {
+  personalExportRequestSchema,
+  personalExportResultSchema,
+  personalExportContextSchema,
+  personalExportPartSchema,
+  decodePersonalExportPart,
+  type PersonalExportRequest,
+  type PersonalExportResult,
+  type PersonalExportContext,
+  type PersonalExportPart,
+  type PersonalExportReadContext,
+} from "@essential-budget/core/personal-export";

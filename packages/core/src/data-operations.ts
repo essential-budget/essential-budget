@@ -21,6 +21,8 @@ export const dataOperationSchema = z.enum([
   "backup.jobs",
   "backup.download.mutate",
   "backup.export.read",
+  "personal.export.read",
+  "personal.export.mutate",
   "restore.stage.mutate",
   "restore.commit.mutate",
   "restore.result.read",

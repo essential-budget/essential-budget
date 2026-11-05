@@ -1,5 +1,13 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [immutable personal export increment](evidence/05.5-personal-export-capture.md)
+adds current-user capture, durable exact retry, image holds and bounded reads,
+renewal and disposal. Scheduled cleanup reuses the existing restore maintenance
+path. Shared contracts verify source identity, cursors, checksums and byte counts;
+the web data capability cancels on session changes. All 154 affected SQL cases
+and 61 transport/orchestration cases pass. Encryption, browser delivery and complete
+localized recovery screens remain required. Continue website/PWA work without GCP.
+
 The [personal export source increment](evidence/05.5-personal-export-source.md)
 adds exact fixed serializers for all thirteen personal kinds and current-session
 source validation. Explicit device language, locale, appearance and text scale can

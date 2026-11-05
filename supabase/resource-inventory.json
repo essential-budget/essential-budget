@@ -301,6 +301,17 @@
       "scopeRule": "private-current-session-admission-and-transaction-bound-execution",
       "test": "scripts/tests/restore-jobs.database.test.ts",
       "tables": ["portable_restore_job_requests", "portable_restore_execution"]
+    },
+    {
+      "family": "personal-export-capture",
+      "schema": "eb_private",
+      "scopeRule": "private-current-user-personal-export-capture",
+      "test": "scripts/tests/personal-export-capture.database.test.ts",
+      "tables": [
+        "personal_export_sessions",
+        "personal_export_rows",
+        "personal_export_receipts"
+      ]
     }
   ],
   "functions": [
@@ -1678,6 +1689,36 @@
       "name": "eb_private.fn_personal_export_source",
       "test": "scripts/tests/personal-export-source.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_require",
+      "test": "scripts/tests/personal-export-capture.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_context",
+      "test": "scripts/tests/personal-export-capture.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_capture",
+      "test": "scripts/tests/personal-export-capture.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_read",
+      "test": "scripts/tests/personal-export-capture.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_purge",
+      "test": "scripts/tests/personal-export-capture.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_personal_export",
+      "test": "scripts/tests/personal-export-capture.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }
