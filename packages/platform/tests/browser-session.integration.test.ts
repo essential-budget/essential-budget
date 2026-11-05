@@ -967,11 +967,19 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
   await controller.signIn(password);
   await expect.poll(() => controller.getSnapshot().status).toBe("ready");
   const entry = controller.ready().budgetEntry;
+  const accounts = controller.ready().budgetAccounts;
+  expect(accounts.getSnapshot().collection).toBeNull();
   await expect(entry.open(budgetId)).resolves.toMatchObject({
     budgetId,
     destination: "accounts",
   });
   expect(requests).toHaveLength(3);
+  const collection = accounts.getSnapshot().collection!;
+  expect(collection.getSnapshot()).toMatchObject({
+    budgetId,
+    permission: "view",
+    closed: false,
+  });
   blocked = true;
   const pending = expect(entry.refresh()).rejects.toMatchObject({
     code: "cancelled",
@@ -984,12 +992,104 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
     budgetId: null,
     entry: null,
   });
+  expect(accounts.getSnapshot()).toMatchObject({
+    closed: true,
+    collection: null,
+  });
+  expect(collection.getSnapshot()).toMatchObject({ closed: true, rows: [] });
   hold.resolve(undefined);
   await Promise.resolve();
   expect(entry.getSnapshot().entry).toBeNull();
   blocked = false;
   await controller.signIn(password);
   await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  expect(controller.ready().budgetAccounts).not.toBe(accounts);
+  expect(controller.ready().budgetAccounts.getSnapshot().collection).toBeNull();
   expect(controller.ready().budgetEntry).not.toBe(entry);
   expect(controller.ready().budgetEntry.getSnapshot().status).toBe("idle");
+});
+
+it.each(["EB_MEMBERSHIP_REQUIRED", "EB_UNAUTHENTICATED"] as const)(
+  "clears all ready capabilities when an active budget reports %s",
+  async (message) => {
+    const budgetId = sessionUser;
+    const { controller } = fixture((url) => {
+      if (url.endsWith("fn_changes_read"))
+        return authResponse(url, { code: "42501", message }, 403);
+      if (
+        ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].some(
+          (name) => url.endsWith(name),
+        )
+      )
+        return authResponse(url, {
+          budgetId,
+          permission: "owner",
+          scopeRevision: 0,
+          items: [],
+        });
+      return authResponse(
+        url,
+        url.includes("/token?") ? authSession() : readyBootstrap(),
+      );
+    });
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const ready = controller.ready();
+    await ready.budgetEntry.open(budgetId);
+    const accountCollection = ready.budgetAccounts.getSnapshot().collection!;
+    await expect.poll(() => controller.getSnapshot().status).toBe("auth-error");
+    expect(controller.getSnapshot()).toMatchObject({
+      status: "auth-error",
+      error: {
+        code:
+          message === "EB_MEMBERSHIP_REQUIRED"
+            ? "membership_required"
+            : "unauthenticated",
+      },
+    });
+    expect(accountCollection.getSnapshot()).toMatchObject({
+      closed: true,
+      rows: [],
+    });
+    expect(ready.budgetEntry.getSnapshot().status).toBe("closed");
+    expect(ready.budgets.getSnapshot().rows).toEqual([]);
+    expect(() => controller.ready()).toThrow();
+  },
+);
+
+it("keeps the authenticated session usable after budget-specific access denial", async () => {
+  const budgetId = sessionUser;
+  const { controller } = fixture((url) => {
+    if (url.endsWith("fn_changes_read"))
+      return authResponse(url, { code: "42501", message: "EB_DENIED" }, 403);
+    if (
+      ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].some((name) =>
+        url.endsWith(name),
+      )
+    )
+      return authResponse(url, {
+        budgetId,
+        permission: "owner",
+        scopeRevision: 0,
+        items: [],
+      });
+    return authResponse(
+      url,
+      url.includes("/token?") ? authSession() : readyBootstrap(),
+    );
+  });
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const ready = controller.ready();
+  await ready.budgetEntry.open(budgetId);
+  await expect
+    .poll(() => ready.budgetEntry.getSnapshot().status)
+    .toBe("denied");
+  expect(controller.getSnapshot().status).toBe("ready");
+  expect(controller.ready().budgetAccounts.getSnapshot().collection).toBeNull();
+  expect(controller.ready().budgetEntry).toBe(ready.budgetEntry);
 });

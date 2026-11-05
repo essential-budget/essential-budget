@@ -70,6 +70,12 @@ commands. Its pure reconciliation separates full-read and receipt revisions;
 permission loss and session disposal clear financial state. Account lifetime/live
 convergence composition and retained account/category UI remain next.
 
+The [active-account lifetime](evidence/06.2-account-lifetime.md) now follows budget
+entry and session disposal, composes authorized live/periodic reconciliation and
+reopens coherent contents after restore or incomplete cursor history. Replacement
+entry waits for canceled account work to release adapter slots. Retained account
+and category screens, transactional deletion and financial navigation remain open.
+
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 
 Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.

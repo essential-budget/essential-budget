@@ -14304,3 +14304,98 @@ fixture typing and rerun affected cases plus the full static graph. Preserve
 `.local/account-state-static.log`; its interrupted checks are not passing evidence.
 
 D1037 resolution (2026-11-05): The fixture explicitly narrows creation and preserves the update discriminator. All seventeen static/build/component tasks pass. The final expanded denial/recovery fixture also passes the 58-case focused rerun and platform lint/type checks.
+
+## D1038 — Financial reconciliation does not yet invalidate session-wide prerequisites
+
+Review of the new account lifetime found that an unauthenticated or
+membership-required result clears the financial entry but leaves BrowserSession's
+other ready capabilities accessible until a separate refresh. Add a direct Auth /
+DataAdapter composition regression and forward session-wide invalidation to the
+central owner. Budget-specific denial must still clear only that budget entry. The first direct
+membership regression fails with BrowserSession still ready; preserve
+`.local/budget-account-membership-first.log`. The corrected 51-case focused graph
+passes authentication, membership and budget-specific denial distinctions. Full
+verification remains pending.
+
+D1038 resolution (2026-11-05): The direct regression first reproduces BrowserSession remaining ready. Session-wide entry failures now reach the central owner; corrected Auth/DataAdapter cases prove global capability disposal, while budget-only denial retains the authenticated shell.
+
+## D1039 — Pruned financial event history may hide a restored entry baseline
+
+Review of new account reconciliation found that only explicit restore hints and
+revision-ahead cursors reopen all entry contents. A pruned or otherwise incomplete
+cursor can omit a restore, leaving the initial category/flow snapshot and setup
+routing stale while accounts alone refresh. The pure entry policy now requires a
+complete reopen for every resync reason, retaining the one automatic reset bound
+and explicit retry. Unit policy cases and a pruned-history lifecycle regression
+are added; verification is pending.
+
+D1039 resolution (2026-11-05): A measured pure policy requests coherent entry reload for every cursor resync or restore hint. The pruned-history integration rereads categories and flows as well as accounts; all 178 pure files meet the strict gate.
+
+## D1040 — Entry reload unit fixture reuses incompatible cursor positions
+
+The first coverage run passes 1,281 units and fails the new reload-policy case at
+strict cursor parsing. The fixture used the same positions for ordinary resync,
+pruned history and revision-ahead, which have distinct required inequalities.
+Give each its independently valid cursor positions and keep schema validation in
+the fixture. Preserve `.local/budget-account-coverage-first.log`; its 13.993-second
+graph is not passing coverage evidence.
+
+D1040 resolution (2026-11-05): Pruned and future cursors now use their required, independently valid positions. Strict schema parsing remains in the unit fixture. All 1,282 units and per-file four-metric coverage pass.
+
+## D1041 — Active account work may race replacement budget read admission
+
+Review found that a completed entry can own both an account read and a write.
+Switching cancels those operations synchronously, but their adapter slots release
+asynchronously; the replacement entry immediately starts three independent reads.
+Add a real four-slot DataAdapter regression before accepting the new lifetime
+composition. A drain barrier must preserve immediate financial-data clearing,
+exact uncertain recovery and the unchanged concurrency limit without sleeps.
+The original real-adapter case rejects the replacement opening with `retry_later`.
+Preserve `.local/budget-account-slots-first.log`. Entry now awaits the previous
+account collection/cursor settlement after immediate disposal; verification is
+pending.
+
+D1041 resolution (2026-11-05): The real four-slot case fails before correction. Account collections and cursor ownership expose canceled-work settlement, and BrowserSession entry awaits that barrier after immediate old-state disposal. Account-read, cursor-read and close/reopen cases all pass without sleeps, larger limits or deadline changes.
+
+## D1042 — Entry admission barrier must remain cancelable and sanitize failure
+
+Review of the new prior-work barrier found a plain await before opening reads.
+An effect that fails to settle could delay an opening's cancellation indefinitely.
+Use the existing interruptible boundary and retain the normal entry error mapping;
+add cases proving close completes without the underlying barrier and a barrier
+failure starts no financial reads. This is a review finding, not a claimed failed
+runtime invocation. Verification is pending.
+
+D1042 resolution (2026-11-05): The existing interruptible boundary fences the admission wait. Closing settles the opening without its held effect, and barrier errors become sanitized retryable entry errors before any read. The final 73 affected cases pass.
+
+## D1043 — Drain-barrier fixtures retain single-assignment mutable declarations
+
+The final static graph passes seven tasks and stops at two `prefer-const` errors
+in the new lifetime fixture. Use a const session with an explicit lazy callback
+return type, preserving initialization order and strict typing. Retain the original
+lint rule and `.local/budget-account-static-final.log`; interrupted work is not
+passing verification.
+
+D1043 resolution (2026-11-05): The lazy callback has an explicit Promise return type and the initialized session is const. All seventeen static/build/component tasks pass, and the sixteen active-account fixture cases pass again after the declaration correction.
+
+## D1044 — Smoke setup cannot launch disposable PostgreSQL containers
+
+The first final smoke graph fails both suite setup launches at `docker run` and
+runs none of the twenty application cases: two setup failures and eighteen cases
+not run. The graph takes 64.515 seconds with three cached builds. Preserve
+`.local/budget-account-smoke-first.log`. Check local daemon health and positively
+identify any orphaned disposable resources before cleanup or retry. Do not extend
+deadlines, label the run passing or infer an application regression from an
+unavailable test database. Read-only diagnostics find the daemon API timing out,
+Docker Desktop reporting stopped with no VM process, roughly 2 GB free on the
+workspace volume, and a same-day desktop log with `ENOSPC`. This does not establish
+a unique cause for every failure. A guarded cleanup removes 7,313 untracked,
+reproducible project cache files older than one hour (about 1,316 MiB), preserving
+run reports, source, evidence and database images. A normal start reports already
+running despite the stopped engine; a bounded normal restart cannot stop stranded GUI helpers. Exact application
+helpers are terminated while the VM is absent; the engine remains stopped until
+its supported forced-stop command and a fresh start complete. The daemon then
+responds and independently reports no disposable test containers. No database
+image or project source is removed. Corrected smoke verification remains pending.
+
+D1044 resolution (2026-11-05): The stopped local runtime is recovered without deleting images or source. The unchanged smoke suite passes all twenty cases in an 82.672-second graph with three cached builds. Independent owned-resource absence is checked before commit. The original setup failures and uncertainty about the precise shutdown cause remain recorded; no application fix or deadline change is inferred.

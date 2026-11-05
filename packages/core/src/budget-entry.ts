@@ -1,3 +1,4 @@
+import type { ChangeReadResult } from "./change-cursor.js";
 import { z } from "zod";
 import {
   accountListResultSchema,
@@ -56,4 +57,12 @@ export function combineBudgetContents(
             ? "flows"
             : "planner",
   });
+}
+
+/** Missing event history can hide a restore; reestablish the complete entry baseline. */
+export function budgetEntryNeedsReload(cursor: ChangeReadResult): boolean {
+  return (
+    cursor.state === "resync" ||
+    cursor.changes.some((change) => change.entityKind === "restore")
+  );
 }

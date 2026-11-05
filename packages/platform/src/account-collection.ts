@@ -269,6 +269,15 @@ export function createAccountCollection(input: {
       };
     },
     refresh,
+    settled() {
+      const writes = [...pending.values()].flatMap((value) =>
+        value.promise ? [value.promise] : [],
+      );
+      return Promise.allSettled([
+        ...(reading ? [reading] : []),
+        ...writes,
+      ]).then(() => {});
+    },
     recover() {
       active();
       recover();

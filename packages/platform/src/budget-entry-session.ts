@@ -29,6 +29,7 @@ export function createBudgetEntrySession(input: {
   context: SessionContext;
   lifetime: AbortSignal;
   data: Pick<DataAdapter, "listAccounts" | "listCategories" | "listFlows">;
+  beforeRead?(): Promise<void>;
 }) {
   const events = new EventTarget(),
     listeners = new Set<() => void>();
@@ -48,6 +49,9 @@ export function createBudgetEntrySession(input: {
     !closed && opening === operation && !operation.controller.signal.aborted;
   async function load(operation: Opening): Promise<BudgetEntry> {
     try {
+      if (!current(operation)) throw platformError("cancelled");
+      if (input.beforeRead)
+        await interruptible(input.beforeRead(), operation.controller.signal);
       for (let attempt = 0; attempt < 2; attempt++) {
         if (!current(operation)) throw platformError("cancelled");
         const request = { budgetId: operation.budgetId },
@@ -139,6 +143,22 @@ export function createBudgetEntrySession(input: {
     // Keep the canceled opening until cleanup so an immediate reopen can await it.
     publish({ status: "idle", budgetId: null, entry: null, error: null });
   }
+  function invalidate(value: unknown) {
+    if (closed || state.budgetId === null) return;
+    const parsed = platformErrorSchema.safeParse(value);
+    const error = parsed.success ? parsed.data : platformError("retry_later");
+    opening?.controller.abort();
+    publish({
+      status: ["denied", "unauthenticated", "membership_required"].includes(
+        error.code,
+      )
+        ? "denied"
+        : "error",
+      budgetId: state.budgetId,
+      entry: null,
+      error,
+    });
+  }
   function dispose() {
     if (closed) return;
     closed = true;
@@ -166,6 +186,7 @@ export function createBudgetEntrySession(input: {
     open,
     refresh: () => open(state.budgetId),
     close,
+    invalidate,
     dispose,
   };
 }

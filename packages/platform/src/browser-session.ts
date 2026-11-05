@@ -1,4 +1,9 @@
 import {
+  createBudgetAccountSession,
+  type BudgetAccountSession,
+} from "./budget-account-session.js";
+import { createBrowserAccountJournal } from "./account-journal.js";
+import {
   createBudgetEntrySession,
   type BudgetEntrySession,
 } from "./budget-entry-session.js";
@@ -139,6 +144,7 @@ export function createBrowserSession(
   let budgets: BudgetCollection | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let budgetEntry: BudgetEntrySession | undefined;
+  let budgetAccounts: BudgetAccountSession | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
   let personalExportSetup: (() => PersonalExportSetup) | undefined;
@@ -159,6 +165,8 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    budgetAccounts?.dispose();
+    budgetAccounts = undefined;
     convergence?.dispose();
     convergence = undefined;
     subscriptions?.dispose();
@@ -350,6 +358,7 @@ export function createBrowserSession(
         }
         if (snapshot.status === "ready" && !budgets && data) {
           budgetEntry = createBudgetEntrySession({
+            beforeRead: () => budgetAccounts?.settled() ?? Promise.resolve(),
             context: snapshot.context,
             lifetime: scope.captureSession(snapshot.context).signal,
             data,
@@ -615,6 +624,41 @@ export function createBrowserSession(
               : {}),
           });
         }
+        if (
+          snapshot.status === "ready" &&
+          !budgetAccounts &&
+          budgetEntry &&
+          data
+        ) {
+          budgetAccounts = createBudgetAccountSession({
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            entry: budgetEntry,
+            data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: (budgetId: string) =>
+                    createBrowserAccountJournal(
+                      effects.mutationStorage!,
+                      hostedPreferenceScope(
+                        connection.projectReference,
+                        snapshot.context,
+                      ),
+                      budgetId,
+                    ),
+                }
+              : {}),
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
         publish({ ...snapshot, connection, identity: selectedIdentity });
       };
       unsubscribeBootstrap = currentBootstrap.subscribe(update);
@@ -714,6 +758,7 @@ export function createBrowserSession(
         !budgets ||
         !budgetNavigation ||
         !budgetEntry ||
+        !budgetAccounts ||
         state.status !== "ready"
       )
         throw platformError("unauthenticated");
@@ -729,6 +774,7 @@ export function createBrowserSession(
         budgets,
         budgetNavigation,
         budgetEntry,
+        budgetAccounts,
         recoverySetup,
         personalExportSetup,
         budgetBackupSetup,

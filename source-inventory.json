@@ -4978,5 +4978,13 @@
   "packages/platform/tests/account-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/src/budget-account-session.ts": {
+    "kind": "effect",
+    "reason": "Active-budget account lifetime, durable journal composition and authorized live/periodic reconciliation"
+  },
+  "packages/platform/tests/budget-account-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
   }
 }

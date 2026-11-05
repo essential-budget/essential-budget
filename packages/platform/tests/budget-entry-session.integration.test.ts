@@ -281,3 +281,90 @@ it.each(["switch", "close"] as const)(
     }
   },
 );
+
+it("invalidates a pending opening, preserves its target for explicit retry and fences late snapshots", async () => {
+  const f = fixture();
+  const held = deferredAuth<ReturnType<typeof contents>>();
+  for (const method of methods)
+    f.data[method].mockReturnValueOnce(held.promise);
+  const opening = expect(f.session.open(a)).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  f.session.invalidate(platformError("denied"));
+  expect(f.session.getSnapshot()).toMatchObject({
+    status: "denied",
+    budgetId: a,
+    entry: null,
+    error: { code: "denied" },
+  });
+  await opening;
+  await f.session.refresh();
+  held.resolve(contents(a, 9));
+  await Promise.resolve();
+  expect(f.session.getSnapshot()).toMatchObject({
+    status: "ready",
+    entry: { scopeRevision: 1 },
+  });
+  f.session.dispose();
+});
+it("sanitizes invalidation errors and leaves idle or closed lifetimes unchanged", async () => {
+  const f = fixture();
+  const idle = f.session.getSnapshot();
+  f.session.invalidate(new Error("private detail"));
+  expect(f.session.getSnapshot()).toBe(idle);
+  await f.session.open(a);
+  f.session.invalidate(new Error("private detail"));
+  expect(f.session.getSnapshot()).toMatchObject({
+    status: "error",
+    budgetId: a,
+    entry: null,
+    error: { code: "retry_later" },
+  });
+  f.session.dispose();
+  const closed = f.session.getSnapshot();
+  f.session.invalidate(platformError("denied"));
+  expect(f.session.getSnapshot()).toBe(closed);
+});
+
+it("cancels a pending admission barrier without waiting for its underlying effect", async () => {
+  const f = fixture(),
+    barrier = deferredAuth<void>();
+  const entry = createBudgetEntrySession({
+    context,
+    lifetime: f.lifetime.signal,
+    data: f.data,
+    beforeRead: () => barrier.promise,
+  });
+  const opening = expect(entry.open(a)).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  entry.close();
+  await opening;
+  expect(f.data.listAccounts).not.toHaveBeenCalled();
+  barrier.resolve(undefined);
+  await Promise.resolve();
+  expect(entry.getSnapshot().status).toBe("idle");
+  entry.dispose();
+  f.session.dispose();
+});
+it("turns admission-barrier failure into a bounded entry error before starting reads", async () => {
+  const f = fixture();
+  const entry = createBudgetEntrySession({
+    context,
+    lifetime: f.lifetime.signal,
+    data: f.data,
+    beforeRead: async () => {
+      throw new Error("private cleanup detail");
+    },
+  });
+  await expect(entry.open(a)).rejects.toMatchObject({ code: "retry_later" });
+  expect(entry.getSnapshot()).toMatchObject({
+    status: "error",
+    budgetId: a,
+    entry: null,
+    error: { code: "retry_later" },
+  });
+  expect(f.data.listAccounts).not.toHaveBeenCalled();
+  entry.dispose();
+  f.session.dispose();
+});

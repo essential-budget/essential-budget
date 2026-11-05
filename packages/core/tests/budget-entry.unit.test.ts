@@ -1,5 +1,9 @@
+import { changeReadResultSchema } from "../src/change-cursor.js";
 import { expect, it } from "vitest";
-import { combineBudgetContents } from "../src/budget-entry.js";
+import {
+  combineBudgetContents,
+  budgetEntryNeedsReload,
+} from "../src/budget-entry.js";
 const id = "00000000-0000-4000-8000-000000000001",
   other = "00000000-0000-4000-8000-000000000002";
 const scope = { budgetId: id, permission: "owner", scopeRevision: 1 };
@@ -89,4 +93,53 @@ it("refuses mixed budgets, permissions and revisions without treating them as em
       flows,
     ),
   ).toThrow();
+});
+
+it("reloads complete entry on every cursor resync and restore, retaining ordinary collection reconciliation", () => {
+  const check = (input: unknown) =>
+    budgetEntryNeedsReload(changeReadResultSchema.parse(input));
+  const position = {
+    scope: { kind: "budget" as const, id },
+    afterRevision: 1,
+    scopeRevision: 2,
+    minimumRetainedRevision: 0,
+  };
+  for (const reason of [
+    "history-pruned",
+    "revision-ahead",
+    "queue-overflow",
+    "unknown-protocol",
+    "revision-gap",
+  ] as const)
+    expect(
+      check({
+        ...position,
+        ...(reason === "revision-ahead"
+          ? { afterRevision: 3 }
+          : reason === "history-pruned"
+            ? { minimumRetainedRevision: 2 }
+            : {}),
+        state: "resync",
+        reason,
+      }),
+    ).toBe(true);
+  expect(
+    check({ ...position, afterRevision: 2, state: "changes", changes: [] }),
+  ).toBe(false);
+  const hint = {
+    entityKind: "account" as const,
+    entityId: id,
+    entityVersion: 2,
+    scopeRevision: 2,
+    operation: "upsert" as const,
+    requestId: null,
+  };
+  expect(check({ ...position, state: "changes", changes: [hint] })).toBe(false);
+  expect(
+    check({
+      ...position,
+      state: "changes",
+      changes: [hint, { ...hint, entityKind: "restore" }],
+    }),
+  ).toBe(true);
 });
