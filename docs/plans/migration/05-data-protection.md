@@ -1,5 +1,14 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [disposable budget export Worker increment](evidence/05.5-budget-export-worker.md)
+binds one renewable generation hold to current-session metadata, bounded byte
+transfers, verified encrypted assembly and streamed delivery. All 48 focused
+integrations and 1,215 units pass, including consumed/late image-buffer clearing.
+All 222 native storage cases pass, including eight new budget Worker cases across
+Chromium and WebKit. Owner-facing generation discovery, creation and saved-file
+recovery are next. Phase 05 remains In progress; continue
+website/PWA work without GCP or desktop prerequisites.
+
 The [startup archive cleanup increment](evidence/05.5-startup-archive-cleanup.md)
 reclaims abandoned encrypted scratch work through a disposable Worker. Exact
 ownership and exclusive locks preserve active and unverified files. Committed

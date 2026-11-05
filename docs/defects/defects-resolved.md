@@ -13137,3 +13137,37 @@ skip (6m14.962s graph). Both languages and engines automatically remove all 600 
 and the orphan, including with networking offline. Exact foreign bytes and live
 other-tab work remain preserved. See `.local/archive-maintenance-storage.log` and
 `.local/archive-maintenance-pwa.log`.
+
+## D946: New budget Worker tests assume different refusal codes
+
+The first lifecycle graph passes 44 cases but fails two new expectations. A
+syntactically invalid Worker mutation maps to `recovery_failed`; changed captured
+metadata maps to the existing `invalid_input` contract. Both operations are refused.
+Correct the fixture expectations while retaining exact failure, no-delivery,
+termination and hold-release assertions. Preserve
+`.local/budget-worker-integration-first.log` (6.587-second graph). Verification
+remains pending.
+
+Resolved within the fixture expectations: all 48 affected integrations pass
+in 5.32 seconds (7.42-second graph), including current authorization, exact
+generation, no-delivery and hold-release controls. No production refusal was
+weakened. See `.local/budget-worker-integration-final.log`.
+
+## D947: Budget export retains consumed and late image buffers
+
+While connecting the production budget Worker, review finds that the existing
+budget composer does not clear consumed image downloads or their verified copies.
+A download settling after cancellation also escapes clearing. Explicitly transfer
+download-buffer ownership to the composer, erase each buffer after its bounded
+use, and clear late results without writing them. Add success, integrity refusal
+and late cancellation regressions before correction. Verification is pending.
+
+Both new buffer regressions fail on the original composer; twelve unrelated cases
+are intentionally filtered out. The graph fails in 5.026 seconds. Preserve
+`.local/budget-worker-bytes-first.log`. Correction verification is pending.
+
+Resolved by explicit owned-buffer consumption, per-part clearing and late-result
+erasure. Verified image copies and encoded metadata plaintext are also cleared.
+All 48 affected integrations pass in 5.32 seconds (7.42-second graph), including
+both reproduced buffer failures and independent archive recovery. See
+`.local/budget-worker-integration-final.log`.
