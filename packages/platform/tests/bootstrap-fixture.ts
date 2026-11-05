@@ -17,6 +17,7 @@ export function readyBootstrap() {
     timezone: "UTC",
     selectedBudgetId: sessionBudget,
     localRecoveryRequired: false,
+    welcomeComplete: false,
     scopeRevision: 4,
     budgets: [
       {

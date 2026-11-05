@@ -88,7 +88,7 @@ export function createSessionBootstrap(input: {
     publish(next);
   }
 
-  function start(): Promise<Readonly<Bootstrap>> {
+  function start(keepReady = false): Promise<Readonly<Bootstrap>> {
     const operation = Promise.resolve()
       .then(() => {
         active();
@@ -123,7 +123,7 @@ export function createSessionBootstrap(input: {
       });
     // Publish after installing the pending operation so reentrant callers share it.
     pending = operation;
-    publish({ status: "checking" });
+    if (!keepReady) publish({ status: "checking" });
     return operation;
   }
 
@@ -175,6 +175,18 @@ export function createSessionBootstrap(input: {
       retain(value);
     },
     ensure,
+    async refresh(
+      options: CapabilityOptions = {},
+    ): Promise<Readonly<Bootstrap>> {
+      active();
+      if (options.signal?.aborted) throw platformError("cancelled");
+      if (state.status !== "ready") throw platformError("invalid_input");
+      // Keep current prerequisites mounted while one bounded authoritative read runs.
+      // The existing failure path replaces ready state, so stale data cannot look current.
+      cached = undefined;
+      if (!pending) start(true);
+      return ensure(options);
+    },
     async retry(options: CapabilityOptions = {}): Promise<Readonly<Bootstrap>> {
       active();
       if (options.signal?.aborted) throw platformError("cancelled");

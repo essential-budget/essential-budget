@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { IonApp, setupIonicReact } from "@ionic/react";
+import { IonApp, IonToast, setupIonicReact } from "@ionic/react";
 import { StandardModalLayout } from "../src/StandardModalLayout.js";
 import { createLocaleSession } from "../src/localization.js";
 import { LocaleProvider } from "../src/LocaleProvider.js";
@@ -16,6 +16,7 @@ function Harness() {
   const [mode, setMode] = useState("failure");
   const [calls, setCalls] = useState(0);
   const [aborts, setAborts] = useState(0);
+  const [notice, setNotice] = useState(false);
   return (
     <IonApp>
       <main className="app-shell" id="ion-view-container-root">
@@ -79,6 +80,7 @@ function Harness() {
               await new Promise(() => {});
             }}
           >
+            <button onClick={() => setNotice(true)}>Show notice</button>
             <button onClick={() => setSecond(true)}>Open second fixture</button>
             <label>
               Fixture input
@@ -98,6 +100,7 @@ function Harness() {
           </StandardModalLayout>
         )}
       </main>
+      <IonToast isOpen={notice} message="Synthetic notification" />
     </IonApp>
   );
 }

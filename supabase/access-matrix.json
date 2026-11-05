@@ -2518,6 +2518,18 @@
       "name": "eb_private.fn_seed_sample_budget",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_onboarding_complete",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

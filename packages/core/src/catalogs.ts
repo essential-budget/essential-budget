@@ -2,6 +2,44 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  welcomeTitle: "Welcome",
+  welcomeHeading: "Welcome to Essential Budget!",
+  welcomeSubtitle: "Your personal finance command center",
+  welcomeDescription:
+    "See exactly how much you’ll have next week, next month, or next payday. No more surprises, no more overdrafts.",
+  welcomeGetStarted: "Get Started",
+  welcomeHowItWorks: "How it works",
+  welcomeContinue: "Continue",
+  welcomePlan: "Plan",
+  welcomePlanHelp:
+    "Schedule your income and expenses to see your future cash flow",
+  welcomeAdapt: "Adapt",
+  welcomeAdaptHelp: "Adjust your budget as life changes and stay on track",
+  welcomeRelax: "Relax",
+  welcomeRelaxGlyph: "Re<umbrella/>ax",
+  welcomeRelaxHelp: "Know exactly what you can afford before you spend",
+  welcomeChoose: "How would you like to start?",
+  welcomeBudgetFirst: "Start with a budget",
+  welcomeBudgetFirstHelp:
+    "Set up your budget now: use a sample or build it yourself.",
+  welcomeReceiptsFirst: "Start by capturing receipts",
+  welcomeReceiptsUnavailable: "Receipt capture is not available yet.",
+  welcomeRecommended: "Recommended",
+  welcomeSampleTitle: "Start with Sample Budget",
+  welcomeSampleHelp:
+    "Perfect for exploring the app or modifying to fit your finances!",
+  welcomeManualTitle: "Start from Scratch",
+  welcomeManualHelp: "Create your budget manually.",
+  welcomeSampleName: "Sample Budget",
+  welcomeSampleConfirm:
+    "Choose your currency and the date to start the sample schedules. All amounts are examples that you can change.",
+  welcomeStartDate: "Sample start date",
+  welcomeCreateSample: "Create sample budget",
+  welcomeSamplePending:
+    "Your sample request needs confirmation. Retry to check the same request before starting another budget.",
+  welcomeWorking: "Confirming your changes…",
+  welcomeBack: "Back",
+
   budgetBackupTitle: "Budget backups",
   budgetBackupHelp:
     "Create a backup of this budget, then download a verified encrypted ZIP. Keep your settings and personal assets in a separate export. Recovery uses the passphrase configured for this budget.",
@@ -268,6 +306,45 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  welcomeTitle: "Bienvenida",
+  welcomeHeading: "¡Te damos la bienvenida a Essential Budget!",
+  welcomeSubtitle: "Tu centro de control de finanzas personales",
+  welcomeDescription:
+    "Ve exactamente cuánto tendrás la próxima semana, el próximo mes o el próximo día de pago. Sin sorpresas ni sobregiros.",
+  welcomeGetStarted: "Comenzar",
+  welcomeHowItWorks: "Cómo funciona",
+  welcomeContinue: "Continuar",
+  welcomePlan: "Planifica",
+  welcomePlanHelp:
+    "Programa tus ingresos y gastos para ver tu flujo de caja futuro",
+  welcomeAdapt: "Adapta",
+  welcomeAdaptHelp:
+    "Ajusta tu presupuesto a los cambios de la vida y mantén el rumbo",
+  welcomeRelax: "Relájate",
+  welcomeRelaxGlyph: "Relájate",
+  welcomeRelaxHelp: "Sabe exactamente cuánto puedes gastar antes de hacerlo",
+  welcomeChoose: "¿Cómo te gustaría comenzar?",
+  welcomeBudgetFirst: "Comenzar con un presupuesto",
+  welcomeBudgetFirstHelp:
+    "Configura tu presupuesto ahora: usa un ejemplo o créalo tú mismo.",
+  welcomeReceiptsFirst: "Comenzar capturando recibos",
+  welcomeReceiptsUnavailable: "La captura de recibos aún no está disponible.",
+  welcomeRecommended: "Recomendado",
+  welcomeSampleTitle: "Comenzar con un presupuesto de ejemplo",
+  welcomeSampleHelp:
+    "¡Ideal para explorar la aplicación o adaptarlo a tus finanzas!",
+  welcomeManualTitle: "Comenzar desde cero",
+  welcomeManualHelp: "Crea tu presupuesto manualmente.",
+  welcomeSampleName: "Presupuesto de ejemplo",
+  welcomeSampleConfirm:
+    "Elige la moneda y la fecha de inicio de los movimientos programados. Todos los importes son ejemplos que puedes cambiar.",
+  welcomeStartDate: "Fecha de inicio del ejemplo",
+  welcomeCreateSample: "Crear presupuesto de ejemplo",
+  welcomeSamplePending:
+    "Tu solicitud de ejemplo necesita confirmación. Reintenta para comprobar la misma solicitud antes de iniciar otro presupuesto.",
+  welcomeWorking: "Confirmando tus cambios…",
+  welcomeBack: "Atrás",
+
   budgetBackupTitle: "Copias del presupuesto",
   budgetBackupHelp:
     "Crea una copia de este presupuesto y descarga un ZIP cifrado y verificado. Guarda tus ajustes y recursos personales en una exportación aparte. La recuperación utiliza la frase configurada para este presupuesto.",

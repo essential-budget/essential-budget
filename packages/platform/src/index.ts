@@ -352,3 +352,10 @@ export {
   type BudgetExportState,
 } from "./budget-export-setup.js";
 export type { BudgetBackupScreen } from "./browser-session.js";
+
+export {
+  onboardingCommandSchema,
+  onboardingReceiptSchema,
+  type OnboardingCommand,
+  type OnboardingReceipt,
+} from "@essential-budget/core/onboarding";

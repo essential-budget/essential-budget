@@ -17,6 +17,7 @@ const ready = {
   timezone: "UTC",
   selectedBudgetId: null,
   localRecoveryRequired: true,
+  welcomeComplete: false,
   scopeRevision: 0,
   budgets: [],
 };

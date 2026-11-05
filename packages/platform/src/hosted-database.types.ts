@@ -2831,6 +2831,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_onboarding_complete: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_personal_export: {
         Args: {
           request: DatabaseJson | null;

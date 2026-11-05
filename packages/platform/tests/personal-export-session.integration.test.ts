@@ -69,6 +69,7 @@ function setup(mode: "hosted" | "local" = "hosted") {
     timezone: "UTC",
     selectedBudgetId: null,
     localRecoveryRequired: false,
+    welcomeComplete: false,
     scopeRevision: 0,
     budgets: [],
   });

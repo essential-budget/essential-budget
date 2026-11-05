@@ -55,6 +55,7 @@ const bootstrap = {
   timezone: "UTC",
   selectedBudgetId: budgetId,
   localRecoveryRequired: false,
+  welcomeComplete: false,
   scopeRevision: 1,
   budgets: [
     {
@@ -117,7 +118,16 @@ async function routeService(
               scopeRevision:
                 options.cursorMode === "ahead-once" && bootstrapReads > 1
                   ? 0
-                  : 1,
+                  : options.cursorMode === "pruned" && bootstrapReads > 1
+                    ? 2
+                    : 1,
+              budgets: bootstrap.budgets.map((budget) => ({
+                ...budget,
+                name:
+                  options.cursorMode === "pruned" && bootstrapReads > 1
+                    ? "After retention"
+                    : budget.name,
+              })),
             };
       } else if (url.pathname === "/rest/v1/rpc/fn_changes_read") {
         const request = subscriptionRequestSchema.parse(
@@ -383,10 +393,10 @@ test("a pruned cursor reloads the complete authorized collection", async ({
     scope: { kind: "personal", id: userId },
     afterRevision: 1,
   });
-  expect(f.budgetReads()).toBeGreaterThan(0);
+  await expect.poll(f.budgetReads).toBeGreaterThan(0);
   expect(
     f.calls.filter((path) => path.endsWith("fn_session_bootstrap")),
-  ).toHaveLength(1);
+  ).toHaveLength(2);
   expect(f.unexpected).toEqual([]);
 });
 

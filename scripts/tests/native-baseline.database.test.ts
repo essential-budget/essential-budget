@@ -101,6 +101,7 @@ describe("compiled desktop local baseline", () => {
     expect(before).toMatchObject({
       state: "ready",
       localRecoveryRequired: true,
+      welcomeComplete: false,
       budgets: [],
     });
     const ledger = await database.sql(

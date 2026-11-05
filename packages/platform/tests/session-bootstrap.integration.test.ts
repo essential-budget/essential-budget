@@ -279,3 +279,60 @@ describe("session-owned bootstrap", () => {
     expect(state.transport.execute).toHaveBeenCalledTimes(1);
   });
 });
+
+it("refreshes current prerequisites once without a transient remount and preserves per-caller cancellation", async () => {
+  const state = setup();
+  await expect(state.owner.refresh()).rejects.toMatchObject({
+    code: "invalid_input",
+  });
+  await state.owner.ensure();
+  const ready = state.owner.getSnapshot();
+  const response = deferred();
+  state.transport.execute.mockImplementationOnce(async () => response.promise);
+  const firstController = new AbortController();
+  const first = state.owner.refresh({ signal: firstController.signal });
+  const firstResult = expect(first).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  const second = state.owner.refresh();
+  expect(state.owner.getSnapshot()).toBe(ready);
+  firstController.abort();
+  await firstResult;
+  response.resolve({ ...readyBootstrap(), welcomeComplete: true });
+  await expect(second).resolves.toMatchObject({ welcomeComplete: true });
+  expect(state.transport.execute).toHaveBeenCalledTimes(2);
+  expect(state.owner.getSnapshot()).toMatchObject({
+    status: "ready",
+    bootstrap: { welcomeComplete: true },
+  });
+  const stopped = new AbortController();
+  stopped.abort();
+  await expect(
+    state.owner.refresh({ signal: stopped.signal }),
+  ).rejects.toMatchObject({ code: "cancelled" });
+  expect(state.transport.execute).toHaveBeenCalledTimes(2);
+  state.owner.dispose();
+  await expect(state.owner.refresh()).rejects.toMatchObject({
+    code: "cancelled",
+  });
+});
+it("shows a genuine refresh failure and performs only an explicit bounded retry", async () => {
+  const state = setup();
+  await state.owner.ensure();
+  state.transport.execute.mockRejectedValueOnce(platformError("retry_later"));
+  await expect(state.owner.refresh()).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  expect(state.owner.getSnapshot()).toMatchObject({
+    status: "error",
+    error: { code: "retry_later" },
+  });
+  await expect(state.owner.ensure()).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  expect(state.transport.execute).toHaveBeenCalledTimes(2);
+  await state.owner.retry();
+  expect(state.owner.getSnapshot().status).toBe("ready");
+  expect(state.transport.execute).toHaveBeenCalledTimes(3);
+  state.owner.dispose();
+});

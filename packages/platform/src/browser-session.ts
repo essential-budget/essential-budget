@@ -323,6 +323,16 @@ export function createBrowserSession(
       const update = () => {
         if (bootstrap !== currentBootstrap || closed) return;
         const snapshot = currentBootstrap.getSnapshot();
+        if (
+          budgets &&
+          snapshot.status !== "ready" &&
+          snapshot.status !== "checking"
+        ) {
+          // A failed or revoked refresh must dispose every previously ready capability.
+          clearData();
+          publish({ ...snapshot, connection, identity: selectedIdentity });
+          return;
+        }
         if (snapshot.status === "ready" && !budgets && data) {
           budgets = createBudgetCollection({
             context: snapshot.context,
@@ -543,7 +553,17 @@ export function createBrowserSession(
               // Hints contain no financial rows. Always use the existing mapped
               // snapshot read, including empty windows, to recheck revocation and
               // reconcile uncertain optimistic state without retiring its journal.
-              await collection.refresh();
+              if (
+                cursor.state === "changes" &&
+                cursor.changes.some(
+                  (change) => change.entityKind === "settings",
+                )
+              ) {
+                await Promise.all([
+                  currentBootstrap.refresh(),
+                  collection.refresh(),
+                ]);
+              } else await collection.refresh();
               return collection.getSnapshot().scopeRevision;
             },
             invalidated: (error) => {
@@ -631,6 +651,11 @@ export function createBrowserSession(
       await activeAuth().signIn(input);
     },
     signOut,
+    async refresh(options: { signal?: AbortSignal } = {}) {
+      if (closed || !bootstrap || state.status !== "ready")
+        throw platformError("cancelled");
+      await bootstrap.refresh(options);
+    },
     async retry() {
       if (closed) throw platformError("cancelled");
       if (bootstrap) {

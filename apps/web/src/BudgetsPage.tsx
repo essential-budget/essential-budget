@@ -34,6 +34,7 @@ import { StandardModalLayout } from "./StandardModalLayout.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { RecoveryKeyDialog } from "./RecoveryKeyDialog.js";
 import "./BudgetsPage.scss";
+import { WelcomeModal } from "./WelcomeModal.js";
 import { BudgetBackupDialog } from "./BudgetBackupDialog.js";
 
 type Dialog =
@@ -181,11 +182,19 @@ function ConvergenceNotice({
   ) : null;
 }
 function BudgetList({
+  controller,
+  welcomeComplete,
+  timezone,
+  selectedBudgetId,
   store,
   convergence,
   recoverySetup,
   budgetBackupSetup,
 }: {
+  controller: BrowserSession;
+  welcomeComplete: boolean;
+  timezone: string;
+  selectedBudgetId: string | null;
   store: BudgetCollection;
   convergence: CollectionConvergence | undefined;
   recoverySetup?: (budgetId: string) => RecoverySetup;
@@ -194,7 +203,8 @@ function BudgetList({
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const { t } = useTranslation();
   const { request } = useApiRequest();
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(selectedBudgetId);
+  const [welcome, setWelcome] = useState(() => state.rows.length === 0);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const lastRead = useRef(state.readGeneration);
   useEffect(() => {
@@ -300,7 +310,7 @@ function BudgetList({
               </IonButton>
             </div>
           ))}
-        {state.rows.length === 0 ? (
+        {welcome ? null : state.rows.length === 0 ? (
           <EmptyListMessage
             title={t("noBudgets")}
             description={t("noBudgetsHelp")}
@@ -357,6 +367,23 @@ function BudgetList({
           </table>
         )}
       </IonContent>
+      {welcome && (
+        <WelcomeModal
+          controller={controller}
+          store={store}
+          welcomeComplete={welcomeComplete}
+          timezone={timezone}
+          onClose={() => setWelcome(false)}
+          onManual={() => {
+            setWelcome(false);
+            setDialog({ mode: "create" });
+          }}
+          onSample={(budgetId) => {
+            setWelcome(false);
+            setSelected(budgetId);
+          }}
+        />
+      )}
       {dialog &&
         (dialog.mode === "backups" ? (
           budgetBackupSetup && (
@@ -399,6 +426,10 @@ function BudgetSession({ controller }: { controller: BrowserSession }) {
   const ready = state.status === "ready" ? controller.ready() : null;
   return ready ? (
     <BudgetList
+      controller={controller}
+      welcomeComplete={ready.bootstrap.welcomeComplete}
+      timezone={ready.bootstrap.timezone}
+      selectedBudgetId={ready.bootstrap.selectedBudgetId}
       store={ready.budgets}
       convergence={ready.convergence}
       {...(ready.recoverySetup ? { recoverySetup: ready.recoverySetup } : {})}

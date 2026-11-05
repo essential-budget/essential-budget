@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [persisted welcome increment](evidence/06.1-welcome.md) implements hosted
+welcome state, no-budget completion, the retained bilingual welcome, exact sample
+retries and current selection. All 146 affected SQL cases, 879 platform integrations
+and 1,245 units pass; all 167 pure files meet the per-file four-metric gate. The broad PWA run passes 79 cases with one existing unsupported WebKit
+installation-protocol skip. After the final modal correction, eighteen onboarding,
+twenty mutation/recovery smoke and 23 Auth/preferences cases pass. Sixteen retained
+visual step comparisons pass across eight viewport/theme/text-size scenarios.
+Continue directly into 06.2 budgets/accounts/categories; Phase 06 and mixed-platform R18 remain In progress. GCP and desktop
+validation are not prerequisites.
+
 The [explicit sample transaction](evidence/06.1-onboarding-sample.md) implements
 first-budget eligibility, complete English/Spanish sample data, atomic selection
 and welcome completion through shared mutations. Exact replay and concurrent

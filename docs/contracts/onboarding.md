@@ -1,9 +1,10 @@
 # Onboarding and explicit sample creation
 
-Status: the shared sample command and its SQL transaction are implemented. The
-welcome UI, persisted skip action and bootstrap welcome-state field remain in
-Phase 06.1. This contract does not mark onboarding or its browser journey complete.
-See the [implementation evidence](../plans/migration/evidence/06.1-onboarding-sample.md).
+Status: sample creation, hosted welcome state, persisted completion and the
+retained welcome UI are implemented. Scoped SQL/platform/unit and native browser
+checks pass; final broad browser closeout is recorded in the
+[welcome evidence](../plans/migration/evidence/06.1-welcome.md). Mixed-platform
+onboarding and Phase 06 remain In progress.
 
 `budget.sample` uses the existing budget mutation boundary and durable request
 journal. Its strict input is `requestId` plus `input` containing `name`, supported
@@ -50,3 +51,28 @@ both languages using the existing exported entities. There are no new row types 
 external image dependencies. No sample or other budget is created by bootstrap or
 manual setup navigation. Local sample writes retain the mandatory recovery gate;
 packaged desktop recovery and accepted local financial entry remain deferred.
+
+## Persisted introduction and browser lifetime
+
+Hosted bootstrap includes required `welcomeComplete`. The deferred local protocol
+may omit it and normalizes to false. The hosted `onboarding.complete` command has
+only a UUID request ID; its correlated receipt contains true `welcomeComplete`,
+positive settings version and personal revision. Current Auth and membership are
+checked before receipt replay. It changes no financial rows or budget selection.
+Repeated completion preserves current settings/events, and late overflow rolls
+back the entire change. An imported completed flag at revision zero receives one
+initial invalidation so the receipt refers to a genuine committed cursor.
+
+Welcome is decided once when the empty Budgets page mounts after centralized
+hydration. First-time users see the introduction; returning users go directly to
+choices. Close performs persisted Skip, and manual setup confirms completion
+before opening ordinary budget creation. Only explicit sample confirmation creates
+sample data. Existing budgets bypass welcome. The original toolbar Back action and
+readable presentation are retained, with complete English/Spanish labels.
+
+Settings invalidations refresh authoritative bootstrap and the collection without
+replacing the mounted ready UI. Revoked or failed prerequisites remove its ready
+capabilities; sign-out and group changes invalidate late work. Pending dismissal
+blocks both overlay gestures and toolbar actions, so a queued Escape cannot become
+an automatic retry. Uncertain samples retain exact journal commands through reload.
+A successful sample refreshes prerequisites and selects its committed budget.

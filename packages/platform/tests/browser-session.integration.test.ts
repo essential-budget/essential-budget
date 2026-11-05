@@ -632,3 +632,103 @@ it("binds retained recovery factories and controllers to their original selected
   controller.disconnect();
   expect(next?.getSnapshot().phase).toBe("closed");
 });
+
+describe("authoritative welcome prerequisite refresh", () => {
+  it("preserves the current collection while refreshing and discards a late result after sign-out", async () => {
+    let response: Promise<Response> | undefined;
+    const { controller } = fixture((url) =>
+      response && url.includes("fn_session_bootstrap")
+        ? response
+        : Promise.resolve(
+            authResponse(
+              url,
+              url.includes("/token?")
+                ? authSession()
+                : url.includes("/logout?")
+                  ? null
+                  : readyBootstrap(),
+              url.includes("/logout?") ? 204 : 200,
+            ),
+          ),
+    );
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const original = controller.ready(),
+      snapshot = controller.getSnapshot();
+    const deferred = deferredAuth<Response>();
+    response = deferred.promise;
+    const first = controller.refresh(),
+      second = controller.refresh();
+    expect(controller.getSnapshot()).toBe(snapshot);
+    expect(controller.ready().budgets).toBe(original.budgets);
+    deferred.resolve(
+      authResponse(browserOrigin + "/rest/v1/rpc/fn_session_bootstrap", {
+        ...readyBootstrap(),
+        welcomeComplete: true,
+      }),
+    );
+    await Promise.all([first, second]);
+    expect(controller.ready().bootstrap.welcomeComplete).toBe(true);
+    expect(controller.ready().budgets).toBe(original.budgets);
+    expect(controller.ready().context).toEqual(original.context);
+    const late = deferredAuth<Response>();
+    response = late.promise;
+    const outcome = expect(controller.refresh()).rejects.toMatchObject({
+      code: "cancelled",
+    });
+    await controller.signOut();
+    await outcome;
+    late.resolve(
+      authResponse(
+        browserOrigin + "/rest/v1/rpc/fn_session_bootstrap",
+        readyBootstrap(),
+      ),
+    );
+    await signedOut(controller);
+    expect(() => controller.ready()).toThrow();
+    await expect(controller.refresh()).rejects.toMatchObject({
+      code: "cancelled",
+    });
+  });
+  it("clears financial capabilities when refreshed membership is required and permits explicit reselection", async () => {
+    let revoked = false;
+    const { controller } = fixture((url) =>
+      authResponse(
+        url,
+        url.includes("/token?")
+          ? authSession()
+          : revoked
+            ? {
+                state: "membership-required",
+                mode: "hosted",
+                instanceId: readyBootstrap().instanceId,
+                userId: sessionUser,
+              }
+            : readyBootstrap(),
+      ),
+    );
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const original = controller.ready();
+    revoked = true;
+    await expect(controller.refresh()).rejects.toMatchObject({
+      code: "cancelled",
+    });
+    expect(controller.getSnapshot()).toMatchObject({
+      status: "required",
+      bootstrap: { state: "membership-required" },
+    });
+    expect(() => controller.ready()).toThrow();
+    await expect(
+      original.data.listBudgets(original.context),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    revoked = false;
+    await controller.retry();
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    expect(controller.ready().budgets).not.toBe(original.budgets);
+  });
+});

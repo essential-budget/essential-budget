@@ -111,6 +111,7 @@ describe("hosted Auth database contract", () => {
       timezone: "America/New_York",
       selectedBudgetId: null,
       localRecoveryRequired: false,
+      welcomeComplete: false,
       budgets: [
         { id: budget, currency: "JPY", permission: "view", version: 1 },
       ],

@@ -14,6 +14,7 @@ const ready: Bootstrap = {
   timezone: "UTC",
   selectedBudgetId: null,
   localRecoveryRequired: true,
+  welcomeComplete: false,
   scopeRevision: 0,
   budgets: [],
 };
@@ -47,6 +48,7 @@ describe("session bootstrap boundary", () => {
       ...ready,
       mode: "hosted",
       localRecoveryRequired: false,
+      welcomeComplete: false,
       selectedBudgetId: budgetId,
       user: { id: userId, email: "member@example.invalid" },
       budgets: [budget],

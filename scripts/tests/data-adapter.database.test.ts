@@ -59,6 +59,7 @@ it("runs every shared data method against actual committed SQL and independent f
         const names = {
           bootstrap: "fn_session_bootstrap",
           "budget.mutate": "fn_budget_mutate",
+          "onboarding.mutate": "fn_onboarding_complete",
           "budget.list": "fn_budgets_read",
           "changes.read": "fn_changes_read",
           "account.mutate": "fn_account_mutate",
@@ -392,5 +393,24 @@ it("runs every shared data method against actual committed SQL and independent f
       `SELECT count(*) FROM public.budget_access WHERE budget_id=(${json(restored.publication!.budgets[0])}#>>'{}')::uuid AND user_id='${id(1)}' AND role='owner'`,
     ),
   ).toBe("1");
+  const completion = {
+    command: "onboarding.complete",
+    requestId: id(9930),
+  } as const;
+  const beforeWelcome = await adapter.listBudgets(session);
+  const completed = await adapter.completeOnboarding(session, completion);
+  expect(completed).toMatchObject({
+    requestId: completion.requestId,
+    welcomeComplete: true,
+  });
+  await expect(
+    adapter.completeOnboarding(session, completion),
+  ).resolves.toEqual(completed);
+  expect((await adapter.listBudgets(session)).budgets).toEqual(
+    beforeWelcome.budgets,
+  );
+  await expect(adapter.bootstrap(connection)).resolves.toMatchObject({
+    welcomeComplete: true,
+  });
   scope.clear();
 });

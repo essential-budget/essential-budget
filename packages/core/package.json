@@ -319,6 +319,10 @@
     "./onboarding-categories": {
       "types": "./dist/onboarding-categories.d.ts",
       "default": "./dist/onboarding-categories.js"
+    },
+    "./onboarding": {
+      "types": "./dist/onboarding.d.ts",
+      "default": "./dist/onboarding.js"
     }
   },
   "scripts": {

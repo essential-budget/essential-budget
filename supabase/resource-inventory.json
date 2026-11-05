@@ -1756,6 +1756,11 @@
       "name": "eb_private.fn_seed_sample_budget",
       "test": "scripts/tests/onboarding-sample.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_onboarding_complete",
+      "test": "scripts/tests/onboarding-completion.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

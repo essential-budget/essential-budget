@@ -16,6 +16,7 @@ const ready = {
   timezone: "UTC",
   selectedBudgetId: null,
   localRecoveryRequired: false,
+  welcomeComplete: false,
   scopeRevision: 0,
   budgets: [],
 };
@@ -519,5 +520,97 @@ describe("authorized cursor adapter", () => {
     f.transport.execute.mockResolvedValue(window);
     expect(await f.adapter.readChanges(f.session, request)).toEqual(window);
     f.scope.clear();
+  });
+});
+
+describe("current-session welcome completion", () => {
+  const command = { command: "onboarding.complete", requestId: id } as const;
+  const receipt = {
+    requestId: id,
+    welcomeComplete: true,
+    settingsVersion: 2,
+    scopeRevision: 1,
+  };
+  it("validates input before dispatch and accepts only a correlated committed receipt", async () => {
+    const state = setup(async (call) => {
+      call.dispatched();
+      return receipt;
+    });
+    const excess = { ...command, budgetId: other };
+    await expect(
+      state.adapter.completeOnboarding(state.session, excess),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.completeOnboarding(state.session, command),
+    ).resolves.toEqual(receipt);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "onboarding.mutate",
+      request: command,
+      context: state.session,
+    });
+    for (const value of [
+      { ...receipt, requestId: other },
+      { ...receipt, welcomeComplete: false },
+      { ...receipt, settingsVersion: 0 },
+    ]) {
+      state.transport.execute.mockResolvedValueOnce(value);
+      await expect(
+        state.adapter.completeOnboarding(state.session, command),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    state.scope.clear();
+    await expect(
+      state.adapter.completeOnboarding(state.session, command),
+    ).rejects.toMatchObject({ code: "cancelled" });
+  });
+  it("distinguishes cancellation before dispatch from an uncertain dispatched completion and refuses local calls", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const controller = new AbortController();
+    controller.abort();
+    await expect(
+      state.adapter.completeOnboarding(state.session, command, {
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    const active = new AbortController();
+    const outcome = expect(
+      state.adapter.completeOnboarding(state.session, command, {
+        signal: active.signal,
+      }),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+    active.abort();
+    await outcome;
+    pending.resolve(receipt);
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      connection,
+      scope,
+      transport: { execute },
+    });
+    await expect(
+      adapter.completeOnboarding(session, command),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+    state.scope.clear();
   });
 });

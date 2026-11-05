@@ -1,4 +1,9 @@
 import {
+  onboardingCommandSchema,
+  onboardingReceiptSchema,
+  matchesOnboardingReceipt,
+} from "@essential-budget/core/onboarding";
+import {
   personalExportRequestSchema,
   personalExportResultSchema,
   requirePersonalExportResult,
@@ -177,7 +182,8 @@ export function createDataAdapter(input: {
       if (controller.signal.aborted) throw platformError("cancelled");
       if (
         bound.mode !== "hosted" &&
-        (operation.startsWith("backup.") ||
+        (operation.startsWith("onboarding.") ||
+          operation.startsWith("backup.") ||
           operation.startsWith("restore.") ||
           operation.startsWith("personal.export.") ||
           operation.startsWith("recovery-key."))
@@ -219,6 +225,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "onboarding.mutate" &&
+        !matchesOnboardingReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
       if (
         operation === "budget.mutate" &&
         !matchesBudgetReceipt(request, result.data)
@@ -589,6 +600,11 @@ export function createDataAdapter(input: {
     },
     listBudgets: (context: SessionContext, options: OperationOptions = {}) =>
       run(context, "budget.list", {}, budgetListResultSchema, options),
+    completeOnboarding: mutation(
+      "onboarding.mutate",
+      onboardingCommandSchema,
+      onboardingReceiptSchema,
+    ),
     mutateBudget: mutation(
       "budget.mutate",
       budgetCommandSchema,

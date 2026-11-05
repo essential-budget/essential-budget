@@ -1,0 +1,164 @@
+import { readFileSync } from "node:fs";
+import { expect, type Page } from "@playwright/test";
+import { z } from "zod";
+import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
+import { readMigrations } from "../database-inputs.js";
+import { migrationTransaction } from "../policy/migrations.js";
+import { claims, fixture, id, json } from "../tests/mutation-fixture.js";
+import {
+  authSession,
+  browserConnection,
+  browserOrigin,
+} from "../../packages/platform/tests/browser-auth-fixture.js";
+import { routeSyntheticRealtime } from "../../apps/web/tests/e2e/realtime-fixture.js";
+import { gateways } from "./pwa-app-fixture.js";
+const names = z.enum([
+  "fn_session_bootstrap",
+  "fn_budgets_read",
+  "fn_changes_read",
+  "fn_budget_mutate",
+  "fn_onboarding_complete",
+]);
+const reply = z.discriminatedUnion("ok", [
+  z.object({ ok: z.literal(true), value: z.unknown() }),
+  z.object({
+    ok: z.literal(false),
+    error: z.object({ code: z.string(), message: z.string() }),
+  }),
+]);
+/** Actual disposable SQL behind an isolated Auth/Realtime protocol peer. */
+export async function createOnboardingFixture(
+  language: "en" | "es" = "en",
+  existing = false,
+) {
+  const database = await DisposableDatabase.create();
+  try {
+    await database.sql(
+      readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
+    );
+    const { manifest, sources } = readMigrations(process.cwd());
+    await database.sql(migrationTransaction(manifest, "hosted", sources));
+    await database.sql(
+      fixture +
+        (existing ? "" : "DELETE FROM public.budgets;") +
+        `UPDATE public.user_settings SET interface_language='${language}',format_locale='${language === "en" ? "en-US" : "es-ES"}' WHERE user_id='${id(1)}';`,
+    );
+  } catch (error) {
+    await database.dispose();
+    throw error;
+  }
+  const query = async (sql: string): Promise<unknown> => {
+    const output = await database.sql("\\set QUIET on\n" + sql);
+    return JSON.parse(output.split("\n").at(-1) ?? "null");
+  };
+  const requests: Array<{ name: z.infer<typeof names>; request?: unknown }> =
+    [];
+  const failures: unknown[] = [];
+  let lose: z.infer<typeof names> | undefined;
+  let hold: z.infer<typeof names> | undefined;
+  let release: () => void = () => {};
+  let waiting = false;
+  let waitingFor: Promise<void> | undefined;
+  const session = authSession(
+    browserConnection.projectReference,
+    id(1),
+    id(101),
+  );
+  return {
+    requests,
+    failures,
+    query,
+    dispose: () => database.dispose(),
+    loseNext: (name: z.infer<typeof names>) => {
+      lose = name;
+    },
+    holdNext: (name: z.infer<typeof names>) => {
+      hold = name;
+      waitingFor = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+    },
+    release: () => release(),
+    waiting: () => waiting,
+    async connect(page: Page, appOrigin: string) {
+      const realtime = await routeSyntheticRealtime(page);
+      await page.addInitScript(
+        ({ connection, session }) => {
+          localStorage.setItem(
+            "essential-budget:connections:v1",
+            JSON.stringify({
+              selectedId: connection.id,
+              connections: [connection],
+            }),
+          );
+          localStorage.setItem(
+            `essential-budget:auth:${connection.projectReference}`,
+            JSON.stringify(session),
+          );
+        },
+        { connection: browserConnection, session },
+      );
+      const gateway = gateways.get(page.context());
+      if (!gateway) throw new Error("Synthetic gateway missing");
+      gateway.handle(async (request) => {
+        try {
+          const url = new URL(request.url);
+          expect(url.origin).toBe(browserOrigin);
+          expect(request.headers.get("authorization")).toBe(
+            "Bearer " + session.access_token,
+          );
+          expect(request.headers.get("apikey")).toBe(
+            browserConnection.publishableKey,
+          );
+          expect(url.pathname.startsWith("/rest/v1/rpc/")).toBe(true);
+          const name = names.parse(url.pathname.split("/").at(-1));
+          const body = z
+            .object({ request: z.unknown().optional() })
+            .strict()
+            .parse(await request.json());
+          requests.push({ name, ...body });
+          const args =
+            name === "fn_session_bootstrap" ? "" : json(body.request);
+          const value = reply.parse(
+            await query(`BEGIN;${claims()}
+            DO $capture$ DECLARE value jsonb; state text; message text; BEGIN
+              BEGIN value:=public.${name}(${args});value:=jsonb_build_object('ok',true,'value',value);
+              EXCEPTION WHEN OTHERS THEN GET STACKED DIAGNOSTICS state=RETURNED_SQLSTATE,message=MESSAGE_TEXT;
+                value:=jsonb_build_object('ok',false,'error',jsonb_build_object('code',state,'message',message));END;
+              PERFORM set_config('synthetic.onboarding',value::text,true);
+            END $capture$;SELECT current_setting('synthetic.onboarding')::jsonb;COMMIT;`),
+          );
+          if (name === hold) {
+            hold = undefined;
+            waiting = true;
+            await waitingFor;
+            waiting = false;
+          }
+          if (value.ok && name === lose) {
+            lose = undefined;
+            return Response.json(
+              { message: "Synthetic lost response" },
+              { status: 503 },
+            );
+          }
+          return Response.json(value.ok ? value.value : value.error, {
+            status: value.ok ? 200 : 400,
+          });
+        } catch (error) {
+          failures.push(error);
+          throw error;
+        }
+      });
+      await page.goto(appOrigin + "/budgets");
+      return realtime;
+    },
+    async state() {
+      return query(`SELECT jsonb_build_object('welcome',(SELECT welcome_complete FROM public.user_settings WHERE user_id='${id(1)}'),
+      'selected',(SELECT last_selected_budget_id FROM public.user_settings WHERE user_id='${id(1)}'),
+      'budgets',(SELECT count(*) FROM public.budgets),'accounts',(SELECT count(*) FROM public.accounts),
+      'categories',(SELECT count(*) FROM public.categories),'flows',(SELECT count(*) FROM public.flows),'schedules',(SELECT count(*) FROM public.schedules),
+      'completions',(SELECT count(*) FROM public.mutation_receipts WHERE command='onboarding.complete'),
+      'samples',(SELECT count(*) FROM public.mutation_receipts WHERE command='budget.sample'));`);
+    },
+  };
+}

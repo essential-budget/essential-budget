@@ -128,26 +128,35 @@ test("keyboard focus, Escape and discard confirmation use one dismissal boundary
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
-test("a lazy namespace failure is recoverable without reloading the session", async ({
-  page,
-}) => {
-  await page.goto(browserTestOrigins.web);
-  let fail = true;
-  await page.route("**/*settings-catalog*", async (route) => {
-    if (fail) await route.abort();
-    else await route.continue();
+test.describe("settings catalog network recovery", () => {
+  test.use({ serviceWorkers: "block" });
+  test("a lazy namespace failure is recoverable without reloading the session", async ({
+    page,
+  }) => {
+    let fail = true;
+    let attempts = 0;
+    await page.route("**/*settings-catalog*", async (route) => {
+      attempts += 1;
+      if (fail) await route.abort();
+      else await route.continue();
+    });
+    await page.goto(browserTestOrigins.web);
+    await openSettings(page);
+    await expect(page.getByRole("alert")).toContainText(
+      "This page could not load",
+    );
+    expect(attempts).toBeGreaterThan(0);
+    fail = false;
+    await page
+      .getByRole("alert")
+      .getByRole("button", { name: "Try again" })
+      .click();
+    await expect(
+      page
+        .locator("#language")
+        .getByRole("button", { name: "Interface language", exact: true }),
+    ).toBeVisible();
   });
-  await openSettings(page);
-  await expect(page.getByRole("alert")).toContainText(
-    "This page could not load",
-  );
-  fail = false;
-  await page.getByRole("button", { name: "Try again" }).click();
-  await expect(
-    page
-      .locator("#language")
-      .getByRole("button", { name: "Interface language", exact: true }),
-  ).toBeVisible();
 });
 
 test("production ignores pseudo-locale query parameters", async ({ page }) => {
@@ -352,6 +361,32 @@ for (const language of ["en", "es"] as const) {
     await expect(page.getByLabel("Calls", { exact: true })).toHaveText("3");
   });
 }
+
+test("Escape closes only the foreground dialog while a notification remains visible", async ({
+  page,
+}) => {
+  await page.goto(`${browserTestOrigins.development}/tests/modal-harness.html`);
+  await openModal(page, page.getByRole("button", { name: "Open fixture" }));
+  const first = page.locator('ion-modal[aria-label="Test dialog"]');
+  await first.getByRole("button", { name: "Show notice", exact: true }).click();
+  const notice = page.locator("ion-toast");
+  await expect(notice).toBeVisible();
+  await openModal(
+    page,
+    first.getByRole("button", { name: "Open second fixture", exact: true }),
+  );
+  const second = page.locator('ion-modal[aria-label="Second dialog"]');
+  await second.getByRole("button", { name: "Close", exact: true }).focus();
+  await page.keyboard.press("Escape");
+  await expect(second).toHaveCount(0);
+  await expect(first).toBeVisible();
+  await expect(notice).toBeVisible();
+  await first.getByRole("button", { name: "Close", exact: true }).focus();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("ion-modal.show-modal")).toHaveCount(0);
+  await expect(notice).toBeVisible();
+  await expect(page.getByLabel("Calls", { exact: true })).toHaveText("0");
+});
 
 test("removing one modal preserves another modal's accessibility lock until it closes", async ({
   page,

@@ -1,5 +1,5 @@
 import { IonModal, IonContent, IonSpinner, IonButton } from "@ionic/react";
-import { closeOutline, saveOutline } from "ionicons/icons";
+import { arrowBackOutline, closeOutline, saveOutline } from "ionicons/icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -18,6 +18,9 @@ interface ModalProps {
   children: ReactNode;
   dirty?: boolean;
   onSave?: (signal: AbortSignal) => Promise<void>;
+  onBack?: () => void;
+  onBeforeClose?: (signal: AbortSignal) => Promise<void>;
+  busy?: boolean;
   timeoutMs?: number;
   className?: string;
 }
@@ -47,6 +50,9 @@ export function StandardModalLayout({
   children,
   dirty = false,
   onSave,
+  onBack,
+  onBeforeClose,
+  busy = false,
   timeoutMs = 15_000,
   className = "",
 }: ModalProps) {
@@ -96,20 +102,26 @@ export function StandardModalLayout({
   }, [confirming]);
   const canDismiss = async (_data?: unknown, role?: string) => {
     if (dismissConfirmed.current || role === "saved") return true;
-    if (operation.current || confirmation.current) return false;
-    if (!dirty) return true;
-    setConfirming(true);
-    return new Promise<boolean>((resolve) => {
-      confirmation.current = resolve;
-    });
+    if (busy || operation.current || confirmation.current) return false;
+    if (dirty) {
+      setConfirming(true);
+      const discard = await new Promise<boolean>((resolve) => {
+        confirmation.current = resolve;
+      });
+      if (!discard) return false;
+    }
+    return onBeforeClose ? perform(onBeforeClose) : true;
   };
   const confirm = (discard: boolean) => {
     confirmation.current?.(discard);
     confirmation.current = null;
     setConfirming(false);
   };
-  const save = async () => {
-    if (!onSave || operation.current || confirmation.current) return;
+  async function perform(
+    action: (signal: AbortSignal) => Promise<void>,
+    saved = false,
+  ): Promise<boolean> {
+    if (busy || operation.current || confirmation.current) return false;
     const controller = new AbortController();
     operation.current = controller;
     setPending(true);
@@ -118,7 +130,7 @@ export function StandardModalLayout({
     let cancel: () => void = () => {};
     try {
       await Promise.race([
-        onSave(controller.signal),
+        action(controller.signal),
         new Promise<never>((_resolve, reject) => {
           cancel = () => {
             clearTimeout(timer);
@@ -130,11 +142,14 @@ export function StandardModalLayout({
           }, timeoutMs);
         }),
       ]);
-      if (operation.current === controller && !controller.signal.aborted)
-        await modal.current?.dismiss(undefined, "saved");
+      if (operation.current !== controller || controller.signal.aborted)
+        return false;
+      if (saved) await modal.current?.dismiss(undefined, "saved");
+      return true;
     } catch (failure) {
       if (operation.current === controller)
         setError(errorTranslationKey(failure));
+      return false;
     } finally {
       clearTimeout(timer);
       controller.signal.removeEventListener("abort", cancel);
@@ -143,13 +158,32 @@ export function StandardModalLayout({
         setPending(false);
       }
     }
-  };
+  }
+  const save = () => (onSave ? perform(onSave, true) : Promise.resolve(false));
   return (
     <IonModal
       ref={modal}
       isOpen={isOpen}
       aria-label={title}
       canDismiss={canDismiss}
+      backdropDismiss={!busy && !pending && !confirming}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || event.defaultPrevented) return;
+        // A notification toast must not intercept the focused dialog's Escape.
+        // Nested interactive overlays still own their own dismissal boundary.
+        const foreground = Array.from(
+          document.querySelectorAll(
+            "ion-modal, ion-alert, ion-action-sheet, ion-popover, ion-loading, ion-picker-legacy",
+          ),
+        )
+          .filter((element) => !element.classList.contains("overlay-hidden"))
+          .at(-1);
+        if (foreground !== modal.current) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!busy && !pending && !confirming)
+          void modal.current?.dismiss(undefined, "backdrop");
+      }}
       onDidPresent={synchronizeLabel}
       onWillDismiss={() => {
         operation.current?.abort();
@@ -168,11 +202,19 @@ export function StandardModalLayout({
         title={title}
         rightContent={
           <>
+            {onBack && (
+              <IconButton
+                ionIcon={arrowBackOutline}
+                ariaLabel={t("welcomeBack")}
+                disabled={busy || pending || confirming}
+                onClick={onBack}
+              />
+            )}
             {onSave && (
               <IconButton
                 ionIcon={saveOutline}
                 ariaLabel={pending ? t("saving") : t("save")}
-                disabled={pending || confirming}
+                disabled={busy || pending || confirming}
                 onClick={() => {
                   void save();
                 }}
@@ -181,7 +223,7 @@ export function StandardModalLayout({
             <IconButton
               ionIcon={closeOutline}
               ariaLabel={t("close")}
-              disabled={pending || confirming}
+              disabled={busy || pending || confirming}
               onClick={() => {
                 void modal.current?.dismiss();
               }}
@@ -190,10 +232,10 @@ export function StandardModalLayout({
         }
       />
       <IonContent>
-        <div className="modal-content" aria-busy={pending}>
+        <div className="modal-content" aria-busy={busy || pending}>
           <fieldset
-            disabled={pending || confirming}
-            inert={pending || confirming}
+            disabled={busy || pending || confirming}
+            inert={busy || pending || confirming}
           >
             {children}
           </fieldset>

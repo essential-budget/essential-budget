@@ -4726,5 +4726,37 @@
   "scripts/tests/onboarding-sample.database.test.ts": {
     "kind": "test",
     "reason": "Real SQL sample graph, strict admission, currency/date behavior, atomic rollback and replay"
+  },
+  "packages/core/src/onboarding.ts": {
+    "kind": "pure",
+    "reason": "Strict no-budget welcome completion and correlated committed receipt"
+  },
+  "packages/core/tests/onboarding.unit.test.ts": {
+    "kind": "test",
+    "reason": "Welcome completion trust boundary, correlation and localized bootstrap prerequisites"
+  },
+  "supabase/migrations/0116_hosted_welcome.sql": {
+    "kind": "effect",
+    "reason": "Hosted bootstrap welcome state and atomic no-budget current-user completion"
+  },
+  "scripts/tests/onboarding-completion.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual no-budget welcome persistence, scope isolation, hostile clients and exact retries"
+  },
+  "apps/web/src/WelcomeModal.tsx": {
+    "kind": "component",
+    "reason": "Retained onboarding presentation and session-scoped mutation lifecycle; component and native browser verification"
+  },
+  "apps/web/src/components/FeaturesList.tsx": {
+    "kind": "component",
+    "reason": "Retained onboarding presentation and session-scoped mutation lifecycle; component and native browser verification"
+  },
+  "scripts/browser/onboarding-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Guarded disposable SQL and isolated Auth/Realtime gateway for native onboarding journeys"
+  },
+  "scripts/browser/onboarding.spec.ts": {
+    "kind": "test",
+    "reason": "Native PWA welcome, no-budget Skip, complete sample, response loss and session isolation"
   }
 }
