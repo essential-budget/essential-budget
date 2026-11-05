@@ -84,12 +84,21 @@ describe("portable inventory against the actual hosted catalog", () => {
   });
   it("binds every retained budget column to an explicit fixed serializer", async () => {
     const result = verifyPortableSchemaInventory(inventory, await catalog());
+    for (const routine of [
+      "eb_private.fn_backup_snapshot_capture(uuid,uuid,bigint)",
+      "eb_private.fn_backup_capacity_required(uuid)",
+    ]) {
+      const definition = await database.sql(
+        `SELECT pg_get_functiondef('${routine}'::regprocedure);`,
+      );
+      expect(definition).toContain(
+        "FROM eb_private.backup_source_rows WHERE source_budget_id=",
+      );
+    }
     const definition = await database.sql(
-      "SELECT pg_get_functiondef('eb_private.fn_backup_snapshot_capture(uuid,uuid,bigint)'::regprocedure);",
+      "\\set QUIET on\nBEGIN;SET LOCAL search_path=pg_catalog;SELECT pg_get_viewdef('eb_private.backup_source_rows'::regclass,true);ROLLBACK;",
     );
-    const sources = definition
-      .split("\n")
-      .filter((line) => line.includes("AS payload FROM "));
+    const sources = definition.split("UNION ALL");
     const exported = result.tables.filter(
       (table) => table.scope === "budget" || table.scope === "dual",
     );
@@ -98,13 +107,13 @@ describe("portable inventory against the actual hosted catalog", () => {
       if (table.scope === "excluded")
         throw new Error("Unexpected excluded serializer");
       const source = sources.find((line) =>
-        line.includes(
-          `AS payload FROM ${table.schema}.${table.table} r WHERE `,
-        ),
+        line.includes(`${table.schema}.${table.table} r`),
       );
       expect(source, table.table).toBeDefined();
       const fields = Array.from(
-        source!.matchAll(/'([a-z][a-z0-9_]*)',(?:r\.|to_char\(r\.)/g),
+        source!.matchAll(
+          /'([a-z][a-z0-9_]*)',\s*(?:(?:r|b)\.|COALESCE\(r\.|to_char\(\(r\.)/g,
+        ),
         (match) => match[1],
       );
       expect(fields.toSorted(), table.table).toEqual(
@@ -112,7 +121,7 @@ describe("portable inventory against the actual hosted catalog", () => {
           .filter((column) => !Object.hasOwn(table.omit, column))
           .toSorted(),
       );
-      expect(source).toContain(`SELECT '${table.entity}'::text AS entity`);
+      expect(source).toContain(`'${table.entity}'::text AS entity`);
     }
   });
   it("refuses a newly added table even when its fields resemble retained content", async () => {

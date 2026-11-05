@@ -1,3 +1,4 @@
+import { backupCapacityMetrics } from "./backup-capacity-fixture.js";
 import {
   backupJobRequestSchema,
   backupJobResultSchema,
@@ -256,7 +257,23 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
       },
       {
         now: () => 0,
+        wallNow: Date.now,
         async fetch(url, input) {
+          if (
+            url ===
+            `https://${"a".repeat(20)}.supabase.co/customer/v1/privileged/metrics`
+          ) {
+            expect(input.method).toBe("GET");
+            expect(new Headers(input.headers).get("authorization")).toBe(
+              "Basic " + btoa("username:sb_secret_" + "s".repeat(32)),
+            );
+            const response = new Response(
+              backupCapacityMetrics("a".repeat(20), Date.now()),
+              { headers: { "content-type": "text/plain" } },
+            );
+            Object.defineProperty(response, "url", { value: url });
+            return response;
+          }
           expect(url).toBe(
             `https://${"a".repeat(20)}.supabase.co/rest/v1/rpc/fn_backup_job`,
           );
@@ -1410,13 +1427,16 @@ describe("production upload step with durable PostgreSQL receipts and bounded St
         },
         { now: () => 0, startedAt: 0, signal: h.controller.signal },
       );
-    h.lostReplies.add("job-next");
+    h.lostReplies.add("job-start");
     expect(await dispatch()).toEqual({
       state: "interrupted",
       batches: 0,
       processed: 0,
     });
     expect(h.saved.size).toBe(0);
+    expect(
+      await value("SELECT count(*) FROM eb_private.backup_snapshots;"),
+    ).toBe(1);
     await sql(
       `UPDATE public.jobs SET heartbeat_at=clock_timestamp()-interval '2 minutes',lease_expires_at=clock_timestamp()-interval '1 minute';`,
     );

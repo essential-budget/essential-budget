@@ -1,3 +1,4 @@
+import { backupCapacityMetrics } from "../tests/backup-capacity-fixture.js";
 import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
@@ -159,9 +160,14 @@ export async function createBudgetBackupFixture(withData = true) {
     loseRotation = false,
     revokeDownload = false,
     downloading = false;
+  let capacityState: "ready" | "full" | "unavailable" = "ready";
   let captured: z.infer<typeof backupExportContextSchema> | undefined;
-  const effects: HostedServiceHttpEffects & { newId(): string } = {
+  const effects: HostedServiceHttpEffects & {
+    newId(): string;
+    wallNow(): number;
+  } = {
     now: Date.now,
+    wallNow: Date.now,
     newId: randomUUID,
     async fetch(url, init) {
       try {
@@ -170,7 +176,26 @@ export async function createBudgetBackupFixture(withData = true) {
         expect(parsed.origin).toBe(origin);
         expect(init.redirect).toBe("error");
         let response: Response;
-        if (parsed.pathname.startsWith("/rest/v1/rpc/")) {
+        if (parsed.pathname === "/customer/v1/privileged/metrics") {
+          expect(init.method).toBe("GET");
+          expect(headers.get("authorization")).toBe(
+            "Basic " + btoa("username:" + configuration.secretKey),
+          );
+          expect(headers.has("apikey")).toBe(false);
+          response = new Response(
+            backupCapacityMetrics(
+              configuration.projectReference,
+              Date.now(),
+            ).replace(
+              " 1073741824\n",
+              capacityState === "full" ? " 0\n" : " 1073741824\n",
+            ),
+            {
+              status: capacityState === "unavailable" ? 503 : 200,
+              headers: { "content-type": "text/plain" },
+            },
+          );
+        } else if (parsed.pathname.startsWith("/rest/v1/rpc/")) {
           const name = internalNames.parse(parsed.pathname.split("/").at(-1));
           const service =
             name !== "fn_backup_object_read_allowed" &&
@@ -265,6 +290,9 @@ export async function createBudgetBackupFixture(withData = true) {
     refusals,
     stored,
     restore,
+    setCapacity(value: typeof capacityState) {
+      capacityState = value;
+    },
     async dispose() {
       if (disposed) return;
       await database.dispose();
@@ -315,7 +343,8 @@ export async function createBudgetBackupFixture(withData = true) {
           { ...worker, job },
           signal,
         );
-        if (result.state === "complete") return result;
+        if (result.state === "complete" || result.state === "failed")
+          return result;
         expect(
           result.state,
           JSON.stringify({ refusals, failures: failures.map(String) }),

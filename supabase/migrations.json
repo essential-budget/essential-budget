@@ -679,6 +679,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0113_hosted_recovery_rotation.sql",
       "sha256": "384ea08972913b1f7141c4a02c4e30b3db15f31c1e55169277792f71b0d2ec5c"
+    },
+    {
+      "id": "0114_hosted_backup_capacity",
+      "scope": "hosted",
+      "file": "supabase/migrations/0114_hosted_backup_capacity.sql",
+      "sha256": "9d3b3f7d246e4b2c4782d04458ed825fbee745da43646183d07e8fee552b2cbc"
     }
   ]
 }

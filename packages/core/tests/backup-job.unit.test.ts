@@ -21,6 +21,39 @@ const work = {
   progressDone: 1,
 };
 describe("durable backup job contracts", () => {
+  it("separates capacity observation from capture admission and refuses backward phase changes", () => {
+    const needed = { state: "backup-capacity", jobId: id(1) };
+    const start = {
+      ...request,
+      operation: "start",
+      capacity: {
+        availableBytes: 100,
+        totalBytes: 200,
+        sampledAt: 1800000000000,
+      },
+    };
+    expect(requireBackupJob(request, needed)).toEqual(needed);
+    expect(requireBackupJob(start, work)).toEqual(work);
+    expect(() => requireBackupJob(start, needed)).toThrow("invalid_input");
+    expect(() =>
+      requireBackupJob(
+        { ...request, operation: "fail", errorCode: "backup_storage" },
+        needed,
+      ),
+    ).toThrow("invalid_input");
+    expect(() => requireBackupJobTransition(work, needed)).toThrow(
+      "invalid_input",
+    );
+    expect(() => requireBackupJobStep(request, needed)).toThrow(
+      "invalid_input",
+    );
+    expect(
+      backupJobRequestSchema.safeParse({
+        ...start,
+        capacity: { ...start.capacity, availableBytes: 201 },
+      }).success,
+    ).toBe(false);
+  });
   it("correlates SQL-selected work, publication completion and terminal refusals", () => {
     for (const phase of ["data", "catalog", "image"])
       expect(requireBackupJob(request, { ...work, phase })).toEqual({
@@ -45,6 +78,8 @@ describe("durable backup job contracts", () => {
       "recovery_required",
       "dependency_conflict",
       "invalid_input",
+      "backup_storage",
+      "backup_capacity_unavailable",
     ]) {
       const fail = { ...request, operation: "fail", errorCode };
       expect(

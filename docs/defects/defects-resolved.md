@@ -1,5 +1,64 @@
 # Resolved defects
 
+## D956: Portable serializer inventory still reads the former inline function body
+
+After restoring the current codec, 151 SQL cases pass and one fails across ten
+suites in 122.05 seconds (122.311-second graph). The inventory assertion expects
+39 inline serializers inside the capture function; those now belong to the shared
+private view, so it finds zero. Preserve `.local/backup-admission-sql-corrected.log`.
+Update the check to inspect the effective view and require both capture and
+estimation to consume it. Retain exhaustive entity and field comparison against
+the portable inventory. All thirty capacity, attribution and portable-inventory
+cases pass after the test correction (16.696-second graph). Both source consumers
+and every exported entity/field remain checked. D957 is next unused.
+
+## D955: Capacity refactor reintroduces an obsolete snapshot serializer
+
+Review finds the draft capacity view and capture replacement derived from migration
+0051 rather than the later 0077 codec. The draft omits the attribution entity and
+the historical-actor alternatives in thirteen serializers. The first native
+recovery regression fails to reach restore confirmation (one failure, eleven
+not run; 55.565-second graph). Preserve
+`.local/backup-admission-native-regression.log` and its private error context.
+Earlier capacity and small-snapshot passes are insufficient recovery evidence.
+Derive the shared view and capture from the effective latest codec, preserve all
+39 entities, run the existing attribution regression and repeat affected SQL and
+native recovery checks. The existing attribution suite reproduces one failure
+(`EB_RECOVERY_INVALID`) with ten passes in 4.06 seconds (4.333-second graph),
+confirming the regression before the correction. Preserve
+`.local/backup-admission-attribution-negative.log`. The corrected effective codec
+passes all attribution and restored-actor SQL cases, including a new admission-path
+actor test. All sixteen native budget backup cases then pass on the corrected
+migration in 359.081 seconds, including the originally failing fresh-browser restore.
+No archive validation or test deadline is relaxed. The regression is resolved.
+
+## D954: Lost-capture regression still drops the new observation preflight reply
+
+The second capacity SQL run passes 61 cases and fails one across four suites in
+70.19 seconds (70.457-second graph). The existing dispatcher scenario drops the
+`next` reply, which now precedes capture; expiring that claim has no committed
+snapshot to resume and correctly follows the stalled-attempt path. The scenario
+must drop the new `start` reply to preserve its original committed-capture
+reconciliation assertion. Preserve `.local/backup-capacity-sql-second.log` and
+rerun with the same publication, lease and single-generation expectations.
+The corrected run passes all 119 SQL cases across seven suites in 105.54 seconds
+(105.803-second graph), including the original lost-capture scenario and a new
+assertion that exactly one snapshot exists after the lost admission reply. No
+publication or lease assertion is weakened. D955 is next unused.
+
+## D953: New capacity SQL fixtures fail before exercising their intended boundaries
+
+The first admission SQL run passes 69 cases and fails three across four suites
+in 27.93 seconds (28.204-second graph). Private diagnostics identify a lease
+fixture that violates the existing heartbeat/expiry constraint, a boolean result
+written as PostgreSQL text rather than JSON, and a duplicated semicolon inside
+the rejection helper. These failures do not establish the intended authorization
+and input-validation behavior. Preserve `.local/backup-capacity-sql-first.log`
+and `.local/backup-capacity-diagnostic.log`. The corrected fixtures retain the
+boundary assertions and add nonnumeric scalar/object observations. All fourteen
+admission cases pass in the final 119-case SQL run. Input shapes and numeric bounds
+are checked before comparison casts. The original finding is resolved.
+
 ## D952: Capacity HTTP fixtures misstate token and response-header behavior
 
 The first focused capacity/service integration run has 23 passes and two failures

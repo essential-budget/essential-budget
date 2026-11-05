@@ -366,6 +366,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_backup_capacity_required: {
+        Args: {
+          target_budget: string | null;
+        };
+        Returns: string | null;
+      };
       fn_backup_catalog_abandon: {
         Args: {
           target_job: string | null;

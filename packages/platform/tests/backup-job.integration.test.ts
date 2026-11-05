@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 import { createHostedBackupJob } from "../src/server/hosted-backup-job.js";
+import { capacityMetrics, capacityNow } from "./hosted-capacity-fixture.js";
 const config = {
   projectReference: "a".repeat(20),
   publishableKey: "sb_publishable_" + "p".repeat(32),
@@ -39,12 +41,165 @@ function harness(reply: unknown = receipt) {
     fetch,
     step: createHostedBackupJob(
       config,
-      { fetch, now: () => 0 },
+      { fetch, now: () => 0, wallNow: () => capacityNow },
       controller.signal,
     ),
   };
 }
 describe("backup job service transport", () => {
+  const needsCapacity = { state: "backup-capacity", jobId };
+  const observation = {
+    availableBytes: 805306368,
+    totalBytes: 1073741824,
+    sampledAt: capacityNow,
+  };
+  const operation = (input: RequestInit) =>
+    z
+      .object({ request: z.object({ operation: z.string() }) })
+      .parse(JSON.parse(String(input.body))).request.operation;
+  const metrics = (url: string, body = capacityMetrics, status = 200) => {
+    const result = new Response(body, {
+      status,
+      headers: { "content-type": "text/plain" },
+    });
+    Object.defineProperty(result, "url", { value: url });
+    return result;
+  };
+  it("observes real provider-shaped capacity before one fenced capture admission", async () => {
+    const h = harness();
+    const posts: unknown[] = [];
+    h.fetch.mockImplementation(async (url, input) => {
+      if (input.method === "GET") {
+        expect(url.endsWith("/customer/v1/privileged/metrics")).toBe(true);
+        expect(new Headers(input.headers).get("authorization")).toBe(
+          "Basic " + btoa("username:" + config.secretKey),
+        );
+        return metrics(url);
+      }
+      posts.push(JSON.parse(String(input.body)) as unknown);
+      return response(
+        url,
+        operation(input) === "next" ? needsCapacity : receipt,
+      );
+    });
+    await expect(h.step(request)).resolves.toEqual(receipt);
+    expect(posts).toEqual([
+      { request },
+      { request: { ...request, operation: "start", capacity: observation } },
+    ]);
+    expect(h.fetch).toHaveBeenCalledTimes(3);
+  });
+  it("settles an unavailable check with a safe visible reason and never starts capture", async () => {
+    for (const bad of ["http", "malformed", "stale"]) {
+      const h = harness();
+      const posts: unknown[] = [];
+      h.fetch.mockImplementation(async (url, input) => {
+        if (input.method === "GET")
+          return metrics(
+            url,
+            bad === "malformed"
+              ? "private provider details\n"
+              : bad === "stale"
+                ? capacityMetrics.replace(String(capacityNow / 1000), "1")
+                : capacityMetrics,
+            bad === "http" ? 503 : 200,
+          );
+        posts.push(JSON.parse(String(input.body)) as unknown);
+        return response(
+          url,
+          operation(input) === "next"
+            ? needsCapacity
+            : { state: "failed", jobId },
+        );
+      });
+      await expect(h.step(request)).resolves.toEqual({
+        state: "failed",
+        jobId,
+      });
+      expect(posts).toEqual([
+        { request },
+        {
+          request: {
+            ...request,
+            operation: "fail",
+            errorCode: "backup_capacity_unavailable",
+          },
+        },
+      ]);
+    }
+  });
+  it("reconciles a lost capture reply without observing or admitting another snapshot", async () => {
+    const h = harness();
+    let admitted = false,
+      reads = 0,
+      starts = 0;
+    h.fetch.mockImplementation(async (url, input) => {
+      if (input.method === "GET") {
+        reads++;
+        return metrics(url);
+      }
+      if (operation(input) === "next")
+        return response(url, admitted ? receipt : needsCapacity);
+      starts++;
+      admitted = true;
+      throw new Error("synthetic committed reply loss");
+    });
+    await expect(h.step(request)).rejects.toThrow("transport_outcome_unknown");
+    await expect(h.step(request)).resolves.toEqual(receipt);
+    expect({ reads, starts }).toEqual({ reads: 1, starts: 1 });
+  });
+  it("captures the original validated claim before asynchronous replies can mutate its caller", async () => {
+    const h = harness();
+    const changed = { ...request };
+    const posts: unknown[] = [];
+    h.fetch.mockImplementation(async (url, input) => {
+      if (input.method === "GET") return metrics(url);
+      posts.push(JSON.parse(String(input.body)) as unknown);
+      if (operation(input) === "next") {
+        changed.jobId = receipt.generationId;
+        changed.claimToken = receipt.generationId;
+        return response(url, needsCapacity);
+      }
+      return response(url, receipt);
+    });
+    await expect(h.step(changed)).resolves.toEqual(receipt);
+    expect(posts).toEqual([
+      { request },
+      { request: { ...request, operation: "start", capacity: observation } },
+    ]);
+  });
+  it("does not admit or fail a job after cancellation during capacity reading", async () => {
+    const h = harness();
+    const posts: unknown[] = [];
+    h.fetch.mockImplementation(async (url, input) => {
+      if (input.method === "GET") {
+        h.controller.abort();
+        return metrics(url);
+      }
+      posts.push(JSON.parse(String(input.body)) as unknown);
+      return response(url, needsCapacity);
+    });
+    await expect(h.step(request)).rejects.toThrow("transport_outcome_unknown");
+    expect(posts).toEqual([{ request }]);
+  });
+  it("preserves a committed completion when a capacity-failure settlement reconciles publication", async () => {
+    const h = harness();
+    const complete = {
+      state: "complete",
+      jobId,
+      generationId: receipt.generationId,
+      progressDone: 3,
+    };
+    h.fetch.mockImplementation(async (url, input) => {
+      if (input.method === "GET")
+        throw new Error("synthetic unavailable provider");
+      return response(
+        url,
+        operation(input) === "next" ? needsCapacity : complete,
+      );
+    });
+    await expect(h.step(request)).resolves.toEqual(complete);
+  });
   it("sends only fixed fenced authority and returns correlated committed progress", async () => {
     const h = harness();
     expect(await h.step(request)).toEqual(receipt);

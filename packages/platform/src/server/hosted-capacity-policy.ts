@@ -1,14 +1,9 @@
 import { z } from "zod";
+import { backupCapacityObservationSchema } from "@essential-budget/core/backup-capacity";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
 import { DomainError } from "@essential-budget/core/primitives";
 
-const byteCount = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-const sampleSchema = z.strictObject({
-  totalBytes: byteCount.positive(),
-  availableBytes: byteCount,
-  sampledAt: byteCount.positive(),
-});
-type HostedDatabaseCapacity = z.infer<typeof sampleSchema>;
+type HostedDatabaseCapacity = z.infer<typeof backupCapacityObservationSchema>;
 const relevant =
   /^(node_filesystem_(?:avail_bytes|size_bytes|readonly|device_error)|node_time_seconds)(?=[{ \t]|$)/;
 const sample =
@@ -112,7 +107,7 @@ export function requireHostedDatabaseCapacity(
     available.value > size.value
   )
     throw new DomainError("invalid_input");
-  const result = sampleSchema.safeParse({
+  const result = backupCapacityObservationSchema.safeParse({
     availableBytes: available.value,
     totalBytes: size.value,
     sampledAt: Math.floor(time.value * 1000),

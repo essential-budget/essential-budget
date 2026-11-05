@@ -1,3 +1,4 @@
+import { backupCapacity, startBackupJob } from "./backup-capacity-fixture.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
@@ -23,7 +24,7 @@ const save = (name: string, expression: string) =>
 const saved = (name: string) =>
   `current_setting('synthetic.scheduler.${name}')::jsonb`;
 const lease = `${saved("claim")}-ARRAY['state','kind','leaseExpiresAt']`;
-const step = `public.fn_backup_job(${lease}||'{"operation":"next"}'::jsonb)`;
+const step = `public.fn_backup_job(${lease}||jsonb_build_object('operation','start','capacity',${backupCapacity}))`;
 const yieldClaim = `public.fn_job_yield(${lease})`;
 const expire = `UPDATE public.jobs SET heartbeat_at=clock_timestamp()-interval '2 minutes',lease_expires_at=clock_timestamp()-interval '1 minute' WHERE id='${job}';`;
 const ready = `${remember}${completeSnapshotData}${completeSnapshotCatalogs}SELECT eb_private.fn_backup_image_prepare(${args});`;
@@ -109,7 +110,7 @@ describe("registered hosted backup scheduler", () => {
   });
   it("rolls back late continuation and its attempt receipt against the original deadline", async () => {
     expect(
-      await run(`SELECT public.fn_backup_job(${json({ ...request, operation: "next" })});
+      await run(`SELECT ${startBackupJob(request)};
     CREATE FUNCTION pg_temp.delay_continuation() RETURNS trigger LANGUAGE plpgsql AS $body$ BEGIN IF NEW.state='queued' THEN PERFORM pg_sleep(0.2);END IF;RETURN NEW;END $body$;
     CREATE TRIGGER tr_synthetic_continuation BEFORE UPDATE OF state ON public.jobs FOR EACH ROW EXECUTE FUNCTION pg_temp.delay_continuation();
     UPDATE public.jobs SET lease_expires_at=clock_timestamp()+interval '100 milliseconds';${save("before", "(SELECT to_jsonb(j) FROM public.jobs j)")}
@@ -118,7 +119,7 @@ describe("registered hosted backup scheduler", () => {
   });
   it("rolls back earned continuation when event persistence fails", async () => {
     expect(
-      await run(`SELECT public.fn_backup_job(${json({ ...request, operation: "next" })});${save("before", "(SELECT to_jsonb(j) FROM public.jobs j)")}
+      await run(`SELECT ${startBackupJob(request)};${save("before", "(SELECT to_jsonb(j) FROM public.jobs j)")}
     CREATE FUNCTION pg_temp.fail_continuation() RETURNS trigger LANGUAGE plpgsql AS $body$ BEGIN RAISE EXCEPTION 'Synthetic continuation persistence';END $body$;
     CREATE TRIGGER tr_synthetic_continuation BEFORE INSERT ON public.change_delivery FOR EACH ROW EXECUTE FUNCTION pg_temp.fail_continuation();
     ${refuse(`PERFORM public.fn_job_yield(${json(request)})`, "P0001", "Synthetic continuation persistence")}
@@ -178,7 +179,7 @@ describe("registered hosted backup scheduler", () => {
         ),
       ).toBe(true);
     expect(
-      await run(`SELECT public.fn_backup_job(${json({ ...request, operation: "next" })});UPDATE public.jobs SET max_attempts=9007199254740991;${save("before", "(SELECT to_jsonb(j) FROM public.jobs j)")}
+      await run(`SELECT ${startBackupJob(request)};UPDATE public.jobs SET max_attempts=9007199254740991;${save("before", "(SELECT to_jsonb(j) FROM public.jobs j)")}
       ${refuse(`PERFORM public.fn_job_yield(${json(request)})`, "22003", "EB_JOB_CONTINUATION_EXHAUSTED")}
       SELECT to_jsonb(to_jsonb(j)=${saved("before")}) FROM public.jobs j;`),
     ).toBe(true);
@@ -209,9 +210,7 @@ describe("registered hosted backup scheduler", () => {
   });
   for (const isolation of ["READ COMMITTED", "REPEATABLE READ"] as const)
     it(`awards exactly one continuation to concurrent yields at ${isolation}`, async () => {
-      await sql(
-        `${seed}SELECT public.fn_backup_job(${json({ ...request, operation: "next" })});`,
-      );
+      await sql(`${seed}SELECT ${startBackupJob(request)};`);
       try {
         const call = `SET LOCAL ROLE service_role;DO $race$ BEGIN PERFORM set_config('synthetic.scheduler.race',public.fn_job_yield(${json(request)})::text,true);EXCEPTION WHEN serialization_failure THEN PERFORM set_config('synthetic.scheduler.race','"retry"',true);END $race$;SELECT current_setting('synthetic.scheduler.race')`;
         const results = await synchronizedSql(database, isolation, [

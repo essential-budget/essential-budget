@@ -538,6 +538,10 @@ export const commonEs = {
   plannerRemaining: "Restante",
 } satisfies TranslationOf<typeof commonEn>;
 export const errorsEn = {
+  backup_storage:
+    "There is not enough database storage for a new backup. Your last completed backup is preserved. Free up space in the group and try again.",
+  backup_capacity_unavailable:
+    "The group's backup storage could not be checked. Your last completed backup is preserved. Try again shortly or ask a group administrator to check storage settings.",
   recovery_invalid:
     "This recovery material could not be verified. Check the passphrase and files.",
   recovery_memory:
@@ -592,6 +596,10 @@ export const errorsEn = {
   translation_load: "This page could not load. Try again.",
 } satisfies Record<DomainErrorCode, string> & Record<string, string>;
 export const errorsEs = {
+  backup_storage:
+    "No hay suficiente espacio en la base de datos para una nueva copia de seguridad. Se conserva la última copia completada. Libera espacio en el grupo y vuelve a intentarlo.",
+  backup_capacity_unavailable:
+    "No se pudo comprobar el almacenamiento para las copias del grupo. Se conserva la última copia completada. Inténtalo de nuevo en un momento o pide a un administrador del grupo que revise la configuración del almacenamiento.",
   recovery_invalid:
     "No se pudo verificar este material de recuperación. Comprueba la frase y los archivos.",
   recovery_memory:

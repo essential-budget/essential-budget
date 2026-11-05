@@ -156,7 +156,7 @@ describe("complete installed-resource privilege matrix", () => {
         'read', has_table_privilege('${principal.databaseRole}', c.oid, 'SELECT'),
         'write', has_table_privilege('${principal.databaseRole}', c.oid, 'INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')) ORDER BY n.nspname, c.relname)
       FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-      WHERE n.nspname IN ('public','eb_private') AND c.relkind = 'r'`),
+      WHERE n.nspname IN ('public','eb_private') AND c.relkind IN ('r','p','v','m')`),
           ),
         );
       expect(rows).toEqual(

@@ -1,21 +1,32 @@
 import { z } from "zod";
 import { DomainError, countSchema, uuidSchema } from "./primitives.js";
 import { jobYieldRequestSchema } from "./job-execution.js";
+import { backupCapacityObservationSchema } from "./backup-capacity.js";
 export const backupJobFailureSchema = z.enum([
   "invalid_image",
   "file_unavailable",
   "recovery_required",
   "dependency_conflict",
   "invalid_input",
+  "backup_storage",
+  "backup_capacity_unavailable",
 ]);
 export const backupJobRequestSchema = z.discriminatedUnion("operation", [
   jobYieldRequestSchema.extend({ operation: z.literal("next") }),
+  jobYieldRequestSchema.extend({
+    operation: z.literal("start"),
+    capacity: backupCapacityObservationSchema,
+  }),
   jobYieldRequestSchema.extend({
     operation: z.literal("fail"),
     errorCode: backupJobFailureSchema,
   }),
 ]);
 export const backupJobResultSchema = z.discriminatedUnion("state", [
+  z.strictObject({
+    state: z.literal("backup-capacity"),
+    jobId: uuidSchema,
+  }),
   z.strictObject({
     state: z.literal("backup-work"),
     jobId: uuidSchema,
@@ -49,7 +60,10 @@ export function requireBackupJob(
     input.data.jobId !== result.data.jobId
   )
     throw new DomainError("invalid_input");
-  if (input.data.operation === "fail" && result.data.state === "backup-work")
+  if (
+    (input.data.operation === "fail" && result.data.state === "backup-work") ||
+    (input.data.operation !== "next" && result.data.state === "backup-capacity")
+  )
     throw new DomainError("invalid_input");
   return result.data;
 }
@@ -65,6 +79,7 @@ export function requireBackupJobTransition(
     !first.success ||
     !second.success ||
     first.data.state !== "backup-work" ||
+    second.data.state === "backup-capacity" ||
     first.data.jobId !== second.data.jobId
   )
     throw new DomainError("invalid_input");
@@ -77,7 +92,10 @@ export function requireBackupJobTransition(
   return second.data;
 }
 export const backupJobStepResultSchema = z.union([
-  backupJobResultSchema.refine((value) => value.state !== "backup-work"),
+  backupJobResultSchema.refine(
+    (value) =>
+      value.state !== "backup-work" && value.state !== "backup-capacity",
+  ),
   z.strictObject({
     state: z.literal("backup-progress"),
     jobId: uuidSchema,

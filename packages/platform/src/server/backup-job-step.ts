@@ -46,6 +46,8 @@ export async function runBackupJobStep(
   };
   try {
     const before = await step({ ...claim, operation: "next" });
+    if (before.state === "backup-capacity")
+      return { state: "interrupted" as const };
     if (before.state !== "backup-work") return before;
     try {
       const result =

@@ -16,7 +16,12 @@ import {
   recoverPortableExportFixture,
 } from "../../packages/platform/probes/portable-export-fixture.js";
 import { scanPortableZip } from "../../packages/platform/src/portable-zip-read.js";
-import { commonEn, commonEs } from "../../packages/core/src/catalogs.js";
+import {
+  commonEn,
+  commonEs,
+  errorsEn,
+  errorsEs,
+} from "../../packages/core/src/catalogs.js";
 import { id } from "../tests/mutation-fixture.js";
 
 declare const navigator: {
@@ -602,5 +607,113 @@ for (const language of ["en", "es"] as const) {
         recoverPortableExportFixture(archive.entries, archive.expected, wrong),
       ).rejects.toThrow();
     }
+  });
+}
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} capacity refusals preserve the last backup and allow a verified retry`, async ({
+    page,
+    context,
+  }, testInfo) => {
+    test.setTimeout(90000);
+    const labels = language === "en" ? commonEn : commonEs;
+    const errors = language === "en" ? errorsEn : errorsEs;
+    await state.connect(page, origins.get(context)!, language);
+    await enroll(page, language);
+    const screen = await createPublished(page, language);
+    const previous = await state.query(
+      "SELECT to_jsonb(generation_id) FROM public.backup_current;",
+    );
+    const savedObjects = [...state.stored.keys()].sort();
+    let jobs = 1;
+    for (const capacity of ["full", "unavailable"] as const) {
+      state.setCapacity(capacity);
+      await screen
+        .getByRole("button", { name: labels.budgetBackupCreate, exact: true })
+        .click();
+      jobs++;
+      await expect
+        .poll(() =>
+          state.query(
+            "SELECT count(*) FROM public.jobs WHERE kind='backup.generate';",
+          ),
+        )
+        .toBe(jobs);
+      expect((await state.publish()).state).toBe("failed");
+      await expect(
+        screen.getByText(labels.budgetBackupFailed, { exact: true }),
+      ).toBeVisible({ timeout: 15000 });
+      await expect(
+        screen.getByText(
+          errors[
+            capacity === "full"
+              ? "backup_storage"
+              : "backup_capacity_unavailable"
+          ],
+          { exact: true },
+        ),
+      ).toBeVisible();
+      expect(
+        await state.query(
+          "SELECT to_jsonb(generation_id) FROM public.backup_current;",
+        ),
+      ).toEqual(previous);
+      expect(
+        await state.query(
+          "SELECT jsonb_build_array((SELECT count(*) FROM eb_private.backup_snapshots),(SELECT count(*) FROM public.backup_generations));",
+        ),
+      ).toEqual([1, 1]);
+      expect([...state.stored.keys()].sort()).toEqual(savedObjects);
+      await expect(
+        screen.getByRole("button", {
+          name:
+            language === "en"
+              ? /^Download backup from /
+              : /^Descargar copia del /,
+        }),
+      ).toHaveCount(1);
+      await page.screenshot({
+        path: testInfo.outputPath(`capacity-${capacity}.png`),
+      });
+    }
+    state.setCapacity("ready");
+    await screen
+      .getByRole("button", { name: labels.budgetBackupCreate, exact: true })
+      .click();
+    await expect
+      .poll(() =>
+        state.query(
+          "SELECT count(*) FROM public.jobs WHERE kind='backup.generate';",
+        ),
+      )
+      .toBe(4);
+    expect((await state.publish()).state).toBe("complete");
+    const refresh = screen.getByRole("button", {
+      name: labels.budgetBackupRefresh,
+      exact: true,
+    });
+    await expect(refresh).toBeEnabled({ timeout: 15000 });
+    await refresh.click();
+    await expect(
+      screen.getByRole("button", {
+        name:
+          language === "en"
+            ? /^Download backup from /
+            : /^Descargar copia del /,
+      }),
+    ).toHaveCount(2);
+    expect(
+      await state.query(
+        "SELECT to_jsonb(generation_id) FROM public.backup_current;",
+      ),
+    ).not.toEqual(previous);
+    expect(
+      await state.query(
+        "SELECT jsonb_build_array((SELECT count(*) FROM public.backup_generations WHERE state='published'),(SELECT count(*) FROM public.jobs WHERE state='failed'));",
+      ),
+    ).toEqual([2, 2]);
+    expect(state.failures).toEqual([]);
+    expect(state.refusals).toEqual([]);
+    expect(gateways.get(context)?.failures).toEqual([]);
   });
 }

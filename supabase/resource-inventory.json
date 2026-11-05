@@ -312,6 +312,13 @@
         "personal_export_rows",
         "personal_export_receipts"
       ]
+    },
+    {
+      "family": "backup-capacity-source",
+      "schema": "eb_private",
+      "scopeRule": "private-fenced-budget-owner",
+      "test": "scripts/tests/backup-capacity.database.test.ts",
+      "tables": ["backup_source_rows"]
     }
   ],
   "functions": [
@@ -1734,6 +1741,11 @@
       "name": "public.fn_restore_admission",
       "test": "scripts/tests/restore-admission.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_backup_capacity_required",
+      "test": "scripts/tests/backup-capacity.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

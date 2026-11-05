@@ -1,3 +1,4 @@
+import { startBackupJob } from "./backup-capacity-fixture.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
@@ -17,7 +18,10 @@ import {
 import { synchronizedSql } from "./database-race.js";
 const claim = { jobId: job, claimToken: token, claimFence: 1 };
 const next = { ...claim, operation: "next" };
-const rpc = (input: unknown = next) => `public.fn_backup_job(${json(input)})`;
+const rpc = (input: unknown = next) =>
+  input === next
+    ? startBackupJob(claim)
+    : `public.fn_backup_job(${json(input)})`;
 const args = `'${job}','${token}',1`;
 
 const ready = `${remember}${completeSnapshotData}${catalogs}SELECT eb_private.fn_backup_image_prepare(${args});`;

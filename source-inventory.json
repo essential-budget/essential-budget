@@ -4690,5 +4690,25 @@
   "packages/platform/tests/hosted-capacity.integration.test.ts": {
     "kind": "test",
     "reason": "Credential destination, response bounds, cancellation and provider observation checks"
+  },
+  "packages/core/src/backup-capacity.ts": {
+    "kind": "pure",
+    "reason": "Strict privileged provider-observation byte and timestamp contracts"
+  },
+  "packages/core/tests/backup-capacity.unit.test.ts": {
+    "kind": "test",
+    "reason": "Provider observation safety and authority rejection controls"
+  },
+  "supabase/migrations/0114_hosted_backup_capacity.sql": {
+    "kind": "effect",
+    "reason": "Private shared serializers and transactional owner/lease capacity admission"
+  },
+  "scripts/tests/backup-capacity-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic current-volume observations and fenced SQL admission helper"
+  },
+  "scripts/tests/backup-capacity.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL admission, previous-generation protection and restricted-principal checks"
   }
 }

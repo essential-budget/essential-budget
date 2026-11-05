@@ -776,6 +776,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_source_rows",
+      "resourcePolicy": "private-fenced-budget-owner",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -2496,6 +2503,11 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "eb_private.fn_backup_capacity_required",
+      "presentIn": ["hosted"],
+      "execute": []
     }
   ]
 }

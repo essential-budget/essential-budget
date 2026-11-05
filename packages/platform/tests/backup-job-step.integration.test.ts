@@ -54,6 +54,16 @@ function harness() {
   };
 }
 describe("one SQL-selected backup work unit", () => {
+  it("does not upload when an adapter leaves capacity admission unresolved", async () => {
+    const h = harness();
+    h.ports.job
+      .mockReset()
+      .mockResolvedValue({ state: "backup-capacity", jobId: id(1) });
+    expect(await h.run()).toEqual({ state: "interrupted" });
+    expect(h.ports.context).not.toHaveBeenCalled();
+    expect(h.ports.catalog.prepare).not.toHaveBeenCalled();
+    expect(h.ports.images.prepare).not.toHaveBeenCalled();
+  });
   it("executes exactly one selected phase then reads authoritative progress", async () => {
     for (const phase of ["data", "catalog", "image"]) {
       const h = harness();

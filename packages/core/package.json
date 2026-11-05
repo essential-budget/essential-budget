@@ -311,6 +311,10 @@
     "./recovery-rotation": {
       "types": "./dist/recovery-rotation.d.ts",
       "default": "./dist/recovery-rotation.js"
+    },
+    "./backup-capacity": {
+      "types": "./dist/backup-capacity.d.ts",
+      "default": "./dist/backup-capacity.js"
     }
   },
   "scripts": {
