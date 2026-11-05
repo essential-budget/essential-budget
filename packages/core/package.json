@@ -323,6 +323,10 @@
     "./onboarding": {
       "types": "./dist/onboarding.d.ts",
       "default": "./dist/onboarding.js"
+    },
+    "./budget-navigation": {
+      "types": "./dist/budget-navigation.d.ts",
+      "default": "./dist/budget-navigation.js"
     }
   },
   "scripts": {

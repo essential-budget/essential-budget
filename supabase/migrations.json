@@ -697,6 +697,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0116_hosted_welcome.sql",
       "sha256": "aec296bbc266d144ad975897db90ed3f0a9cc2dcb3501e4c789fafc312be723e"
+    },
+    {
+      "id": "0117_budget_navigation",
+      "scope": "shared",
+      "file": "supabase/migrations/0117_budget_navigation.sql",
+      "sha256": "74f7adbb0c37a638ef5235afbb337b201002bb86b842a5f010c337aaaf7234dc"
     }
   ]
 }

@@ -78,6 +78,131 @@ function setup(
 }
 afterEach(() => vi.useRealTimers());
 
+describe("personal budget navigation adapter", () => {
+  const navigation = {
+    selectedBudgetId: id,
+    orderedBudgetIds: [id, other],
+    version: 2,
+    scopeRevision: 3,
+  };
+  const selection = {
+    command: "budget.select" as const,
+    requestId: id,
+    expectedVersion: 1,
+    budgetId: id,
+  };
+  const ordering = {
+    command: "budget.reorder" as const,
+    requestId: id,
+    expectedVersion: 1,
+    orderedBudgetIds: [id, other],
+  };
+  const receipt = { ...navigation, requestId: id };
+  it("maps validated reads and correlated selection/ordering mutations", async () => {
+    const state = setup(async (call) => {
+      call.dispatched();
+      return call.operation === "budget-navigation.read" ? navigation : receipt;
+    });
+    await expect(
+      state.adapter.readBudgetNavigation(state.session),
+    ).resolves.toEqual(navigation);
+    for (const command of [selection, ordering])
+      await expect(
+        state.adapter.mutateBudgetNavigation(state.session, command),
+      ).resolves.toEqual(receipt);
+    expect(
+      state.transport.execute.mock.calls.map(([call]) => [
+        call.operation,
+        call.request,
+      ]),
+    ).toEqual([
+      ["budget-navigation.read", {}],
+      ["budget-navigation.mutate", selection],
+      ["budget-navigation.mutate", ordering],
+    ]);
+    state.scope.clear();
+  });
+  it("rejects invalid commands before dispatch and treats uncorrelated committed replies as uncertain", async () => {
+    let response: unknown = receipt;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    for (const command of [
+      { ...selection, userId: other },
+      { ...ordering, orderedBudgetIds: [id, id] },
+    ])
+      await expect(
+        state.adapter.mutateBudgetNavigation(state.session, command),
+      ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    for (const next of [
+      { ...receipt, requestId: other },
+      { ...receipt, selectedBudgetId: other },
+      { ...receipt, version: 4 },
+      { ...receipt, orderedBudgetIds: [id, id] },
+    ]) {
+      response = next;
+      await expect(
+        state.adapter.mutateBudgetNavigation(state.session, selection),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    response = { ...receipt, orderedBudgetIds: [other, id] };
+    await expect(
+      state.adapter.mutateBudgetNavigation(state.session, ordering),
+    ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
+    response = {
+      ...navigation,
+      selectedBudgetId: other,
+      orderedBudgetIds: [id],
+    };
+    await expect(
+      state.adapter.readBudgetNavigation(state.session),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    state.scope.clear();
+  });
+  it("invalidates an in-flight response after scope replacement and keeps the deferred native capability explicit", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const result = expect(
+      state.adapter.mutateBudgetNavigation(state.session, selection),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+    state.scope.clear();
+    await result;
+    pending.resolve(receipt);
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(adapter.readBudgetNavigation(session)).rejects.toMatchObject({
+      code: "capability_unavailable",
+    });
+    await expect(
+      adapter.mutateBudgetNavigation(session, selection),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
 describe("shared data adapter orchestration", () => {
   it("refuses excess mutations before dispatch and releases capacity after completion", async () => {
     const pending = deferred();

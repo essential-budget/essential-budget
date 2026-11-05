@@ -359,3 +359,12 @@ export {
   type OnboardingCommand,
   type OnboardingReceipt,
 } from "@essential-budget/core/onboarding";
+export {
+  budgetNavigationSchema,
+  budgetNavigationCommandSchema,
+  budgetNavigationReceiptSchema,
+  matchesBudgetNavigationReceipt,
+  type BudgetNavigation,
+  type BudgetNavigationCommand,
+  type BudgetNavigationReceipt,
+} from "@essential-budget/core/budget-navigation";

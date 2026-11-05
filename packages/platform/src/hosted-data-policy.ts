@@ -33,6 +33,8 @@ const rpcNames = {
   "changes.read": "fn_changes_read",
   "budget.mutate": "fn_budget_mutate",
   "onboarding.mutate": "fn_onboarding_complete",
+  "budget-navigation.read": "fn_budget_navigation_read",
+  "budget-navigation.mutate": "fn_budget_navigation_mutate",
   "account.mutate": "fn_account_mutate",
   "category.mutate": "fn_category_mutate",
   "flow.mutate": "fn_flow_mutate",

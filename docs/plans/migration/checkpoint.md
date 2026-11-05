@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## Budget navigation data verified; continue retained grid (2026-11-05)
+
+Welcome is committed as `233b431`, with documents-only mirror `c444971`; all
+671 original non-document files and staged bytes are preserved. The current 06.2
+increment adds personal selection/order contracts, adapter methods and shared SQL.
+The current-person settings version prevents silent competing writes; current Auth,
+membership and budget rights precede exact replay. The existing portable source
+retains committed selection and sort versions. Native operation mapping remains
+explicitly unavailable and deferred.
+
+See [navigation evidence](evidence/06.2-budget-navigation.md). All 84 SQL cases,
+882 platform integrations, 1,248 units and seventeen static/build/component tasks
+pass. All 168 pure files meet per-file four-metric 100%, with actual
+3,953/3,176/831/3,661 totals. Coverage hashes are privately bound. D979 records the
+corrected fixture discriminant failure and its passing follow-up. All twenty
+mutation/recovery smoke cases pass. Bind final source and measured coverage, verify
+formatting/privacy and resource absence, then make the guarded local commit and
+documents-only mirror; its receipt is `.local/navigation-commit-receipt.json`.
+Frontend remains 0.0.95 because this increment introduces no UI.
+
+Continue immediately with a scoped durable navigation controller and the retained
+budget grid, create/edit dialogs and SASS. The approved grid uses the retained
+community grid library, grouped rows and per-user ordering; inspect actual source
+before binding it. Complete library/dependency review before adding the retained
+consumer. Full budget details, sharing display and account/category screens still
+need their consumers. Do not classify the temporary table as finished financial
+UI. Keep full 06.2/Phase 06 open and keep implementing without GCP, desktop work or
+a new chat.
+
 ## Persisted welcome verified; continue 06.2 (2026-11-05)
 
 The prior sample checkpoint is `aee11ea`, with documents-only mirror `fe5c352`.

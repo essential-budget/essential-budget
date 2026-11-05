@@ -4758,5 +4758,21 @@
   "scripts/browser/onboarding.spec.ts": {
     "kind": "test",
     "reason": "Native PWA welcome, no-budget Skip, complete sample, response loss and session isolation"
+  },
+  "packages/core/src/budget-navigation.ts": {
+    "kind": "pure",
+    "reason": "Strict personal budget selection/order contracts and correlated versioned receipts"
+  },
+  "packages/core/tests/budget-navigation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unique ordering, selection membership, strict commands and receipt correlation"
+  },
+  "supabase/migrations/0117_budget_navigation.sql": {
+    "kind": "effect",
+    "reason": "Atomic current-user selection/order with authorization, version conflicts, replay and invalidation"
+  },
+  "scripts/tests/budget-navigation.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual personal navigation persistence, conflicts, authorization, rollback and concurrent writes"
   }
 }

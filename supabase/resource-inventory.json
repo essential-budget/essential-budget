@@ -1761,6 +1761,21 @@
       "name": "public.fn_onboarding_complete",
       "test": "scripts/tests/onboarding-completion.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_budget_navigation_json",
+      "test": "scripts/tests/budget-navigation.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_budget_navigation_read",
+      "test": "scripts/tests/budget-navigation.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_navigation_mutate",
+      "test": "scripts/tests/budget-navigation.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -1,4 +1,10 @@
 import {
+  budgetNavigationSchema,
+  budgetNavigationCommandSchema,
+  budgetNavigationReceiptSchema,
+  matchesBudgetNavigationReceipt,
+} from "@essential-budget/core/budget-navigation";
+import {
   onboardingCommandSchema,
   onboardingReceiptSchema,
   matchesOnboardingReceipt,
@@ -183,6 +189,7 @@ export function createDataAdapter(input: {
       if (
         bound.mode !== "hosted" &&
         (operation.startsWith("onboarding.") ||
+          operation.startsWith("budget-navigation.") ||
           operation.startsWith("backup.") ||
           operation.startsWith("restore.") ||
           operation.startsWith("personal.export.") ||
@@ -225,6 +232,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "budget-navigation.mutate" &&
+        !matchesBudgetNavigationReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
       if (
         operation === "onboarding.mutate" &&
         !matchesOnboardingReceipt(request, result.data)
@@ -600,6 +612,22 @@ export function createDataAdapter(input: {
     },
     listBudgets: (context: SessionContext, options: OperationOptions = {}) =>
       run(context, "budget.list", {}, budgetListResultSchema, options),
+    readBudgetNavigation: (
+      context: SessionContext,
+      options: OperationOptions = {},
+    ) =>
+      run(
+        context,
+        "budget-navigation.read",
+        {},
+        budgetNavigationSchema,
+        options,
+      ),
+    mutateBudgetNavigation: mutation(
+      "budget-navigation.mutate",
+      budgetNavigationCommandSchema,
+      budgetNavigationReceiptSchema,
+    ),
     completeOnboarding: mutation(
       "onboarding.mutate",
       onboardingCommandSchema,

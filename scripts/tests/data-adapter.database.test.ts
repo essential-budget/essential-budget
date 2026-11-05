@@ -60,6 +60,8 @@ it("runs every shared data method against actual committed SQL and independent f
           bootstrap: "fn_session_bootstrap",
           "budget.mutate": "fn_budget_mutate",
           "onboarding.mutate": "fn_onboarding_complete",
+          "budget-navigation.read": "fn_budget_navigation_read",
+          "budget-navigation.mutate": "fn_budget_navigation_mutate",
           "budget.list": "fn_budgets_read",
           "changes.read": "fn_changes_read",
           "account.mutate": "fn_account_mutate",
@@ -411,6 +413,31 @@ it("runs every shared data method against actual committed SQL and independent f
   );
   await expect(adapter.bootstrap(connection)).resolves.toMatchObject({
     welcomeComplete: true,
+  });
+  const navigation = await adapter.readBudgetNavigation(session);
+  const orderedBudgetIds = [...navigation.orderedBudgetIds].reverse();
+  const reordered = await adapter.mutateBudgetNavigation(session, {
+    command: "budget.reorder",
+    requestId: id(9931),
+    expectedVersion: navigation.version,
+    orderedBudgetIds,
+  });
+  expect(reordered.orderedBudgetIds).toEqual(orderedBudgetIds);
+  expect(
+    (await adapter.listBudgets(session)).budgets.map((budget) => budget.id),
+  ).toEqual(orderedBudgetIds);
+  const selection = {
+    command: "budget.select",
+    requestId: id(9932),
+    expectedVersion: reordered.version,
+    budgetId: orderedBudgetIds[0] ?? null,
+  } as const;
+  const selected = await adapter.mutateBudgetNavigation(session, selection);
+  await expect(
+    adapter.mutateBudgetNavigation(session, selection),
+  ).resolves.toEqual(selected);
+  await expect(adapter.bootstrap(connection)).resolves.toMatchObject({
+    selectedBudgetId: selection.budgetId,
   });
   scope.clear();
 });

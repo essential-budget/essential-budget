@@ -13639,3 +13639,19 @@ is selected inside the translation alert rather than the separate PWA status.
 The alert appears and recovers without a session reload; the final 23-case browser
 run passes. Real worker/offline behavior remains verified separately by the PWA
 suite; the original failed run and native trace remain private.
+
+## D979 — Navigation adapter fixtures widen command discriminants
+
+The first navigation verification graph passes fourteen of seventeen tasks but
+platform typing rejects the new selection and reorder fixtures because their
+command properties widen to string. The actual SQL navigation/adapter suites
+pass eighteen cases; this does not replace the failed type gate. Keep literal
+command discriminants in the fixtures without casts that bypass runtime request
+validation. Preserve `.local/navigation-static.log`, then rerun the affected gate
+and integration tests.
+
+D979 resolution: selection and reorder fixtures keep their literal command
+discriminants while malformed envelope variables still reach the real runtime
+validator. The corrected seventeen-task static/build/component graph passes,
+as do all 882 platform integrations, 1,248 units, 84 selected SQL cases and twenty
+mutation/recovery smoke cases. No production validation or typing gate is weakened.
