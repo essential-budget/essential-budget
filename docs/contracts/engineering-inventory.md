@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1212 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1215 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Explicit grouping and compatible recovery in 06.2
+
+The [storage checkpoint](../plans/migration/evidence/06.2-budget-sharing-storage.md)
+adds authoritative Personal/Shared state and versioned strict recovery codecs.
+Snapshots retain their original content version, old source rows remain unchanged,
+and only destination projections supply the setting absent from version 1. No
+library or UI changes. All 171 pure files retain per-file four-metric 100%; the
+source inventory adds two migration effects and one database test. Budget consumers
+and the grouped grid remain next. All eight replacement-browser recovery cases pass.
 
 ## Co-owner deletion and count projection in 06.2
 

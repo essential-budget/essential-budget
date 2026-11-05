@@ -1781,6 +1781,16 @@
       "name": "public.fn_budget_ownership_read",
       "test": "scripts/tests/budget-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_portable_row_profile_version",
+      "test": "scripts/tests/budget-sharing-storage.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_portable_row_validate_version",
+      "test": "scripts/tests/budget-sharing-storage.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

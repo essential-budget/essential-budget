@@ -345,11 +345,26 @@ export type Database = {
         Args: Record<string, never>;
         Returns: DatabaseJson | null;
       };
+      fn_portable_row_profile_version: {
+        Args: {
+          content_version: number | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_row_validate: {
         Args: {
           entity: string | null;
           scope: string | null;
           input: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_portable_row_validate_version: {
+        Args: {
+          entity: string | null;
+          scope: string | null;
+          input: string | null;
+          content_version: number | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -678,6 +693,7 @@ export type Database = {
         created_at: string;
         updated_at: string;
         version: string;
+        sharing_mode: string;
       };
       categories: {
         id: string;

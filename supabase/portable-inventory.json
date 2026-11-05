@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "tables": [
     {
       "schema": "eb_private",
@@ -138,7 +138,8 @@
         "row_count": "int8",
         "byte_count": "int8",
         "image_count": "int8",
-        "captured_at": "timestamptz"
+        "captured_at": "timestamptz",
+        "content_version": "int4"
       },
       "reason": "operational-state"
     },
@@ -537,7 +538,8 @@
         "icon_set_id": "uuid?",
         "created_at": "timestamptz",
         "updated_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "sharing_mode": "text"
       },
       "entity": "budget",
       "key": ["id"],

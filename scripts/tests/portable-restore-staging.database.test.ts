@@ -50,6 +50,7 @@ describe("authorized isolated portable row staging", () => {
   it("binds exact manifest metadata to the shared format and refuses malformed roots", async () => {
     for (const root of [
       manifest(),
+      { ...manifest(), contentVersion: 2 },
       manifest({ "file-object": 1 }),
       manifest({}, true),
     ]) {
@@ -69,7 +70,7 @@ describe("authorized isolated portable row staging", () => {
       { ...root, createdAt: "2026-02-30T03:04:05.000Z" },
       { ...root, createdAt: "2026-01-02T03:04:05.000+00:00" },
       { ...root, sourceId: "foreign" },
-      { ...root, contentVersion: 2 },
+      { ...root, contentVersion: 3 },
       { ...root, imageCount: 1 },
       { ...root, key: { ...root.key, encryptedIdentity: "secret" } },
       { ...root, key: { ...root.key, recipient: "foreign" } },
@@ -124,7 +125,7 @@ describe("authorized isolated portable row staging", () => {
   });
 
   it("stages actual snapshot serializers, seals exact rows and leaves financial data untouched", async () => {
-    const root = manifest({ account: 1 });
+    const root = { ...manifest({ account: 1 }), contentVersion: 2 };
     const output = await last(`${seed}${accountSeed}${remember}
       SELECT set_config('synthetic.restore',(eb_private.fn_portable_restore_begin(jsonb_build_object('requestId','${id(2100)}','manifest',
         jsonb_set(${json(root)},'{currencyLocked}',(SELECT to_jsonb(currency_locked) FROM eb_private.budget_guards WHERE budget_id='${budget}'))))->>'stageId'),true);
@@ -149,7 +150,7 @@ describe("authorized isolated portable row staging", () => {
 
   it("refuses a permanent currency guard that contradicts the authenticated root", async () => {
     expect(
-      await last(`${seed}${remember}${open()}
+      await last(`${seed}${remember}${open({ ...manifest(), contentVersion: 2 })}
       DO $copy$ DECLARE r record; body text; BEGIN FOR r IN SELECT * FROM eb_private.backup_snapshot_rows ORDER BY entity LOOP
         body:=CASE WHEN r.entity='budget-guard' THEN jsonb_set(r.payload::jsonb,'{currency_locked}','true'::jsonb)::text||chr(10) ELSE r.payload END;
         PERFORM eb_private.fn_portable_restore_append(${target},r.entity,0,replace(encode(convert_to(body,'UTF8'),'base64'),E'\\n',''));
@@ -393,7 +394,7 @@ describe("authorized isolated portable row staging", () => {
     expect(
       await database.sql(`SELECT count(*),bool_and(NOT p.prosecdef),bool_and(p.proconfig @> ARRAY['search_path=pg_catalog'])
       FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='eb_private' AND p.proname LIKE 'fn_portable_restore_%'`),
-    ).toBe("42|t|t");
+    ).toBe("43|t|t");
     for (const role of ["anon", "authenticated", "service_role"]) {
       expect(
         await database.sql(`SELECT bool_or(has_table_privilege('${role}',c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'))

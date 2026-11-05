@@ -135,7 +135,7 @@ export function createPortableExportManifest(
   const partCount = manifest.dataPartCount + manifest.imageCount;
   return portableManifestSchema.parse({
     format: "essential-budget-portable-v1",
-    contentVersion: 1,
+    contentVersion: manifest.contentVersion,
     scope: "budget",
     generationId: manifest.generationId,
     createdAt: manifest.capturedAt,

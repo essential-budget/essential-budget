@@ -222,7 +222,7 @@ describe("native portable constraints and selected source references", () => {
   });
 
   it("validates actual captured rows repeatedly without publishing data or retaining native copies", async () => {
-    const root = manifest({ account: 1 });
+    const root = { ...manifest({ account: 1 }), contentVersion: 2 };
     expect(
       await last(`${seed}${accountSeed}${remember}
       SELECT set_config('synthetic.restore',(eb_private.fn_portable_restore_begin(jsonb_build_object('requestId','${id(3100)}','manifest',

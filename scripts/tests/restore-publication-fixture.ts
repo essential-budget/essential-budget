@@ -67,6 +67,7 @@ export function setup(
     budgetOnly?: boolean;
     budgetRows?: Record<string, unknown[]>;
     requestOffset?: number;
+    budgetContentVersion?: number;
   } = {},
 ) {
   const requestOffset = options.requestOffset ?? 0;
@@ -99,7 +100,7 @@ export function setup(
   let sql = `INSERT INTO public.notification_kind_preferences(user_id,kind,enabled) VALUES('${id(1)}','budget-updated',false);`;
   if (!options.budgetOnly)
     sql += `${stage(rows, true, id(41101 + requestOffset))}SELECT set_config('synthetic.personal_stage',${target}::text,true);`;
-  sql += `${stage(options.budgetRows ?? {}, false, id(41102 + requestOffset))}SELECT set_config('synthetic.budget_stage',${target}::text,true);`;
+  sql += `${stage(options.budgetRows ?? {}, false, id(41102 + requestOffset), budget, false, options.budgetContentVersion ?? 1)}SELECT set_config('synthetic.budget_stage',${target}::text,true);`;
   const selected = options.budgetOnly
     ? `ARRAY[${budgetStage}]`
     : `ARRAY[${personalStage},${budgetStage}]`;

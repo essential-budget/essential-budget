@@ -2574,6 +2574,16 @@
         "instance-administrator",
         "local-app"
       ]
+    },
+    {
+      "name": "eb_private.fn_portable_row_profile_version",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_row_validate_version",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

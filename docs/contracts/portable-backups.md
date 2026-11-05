@@ -13,6 +13,33 @@ the [capacity contract](hosted-capacity.md). Desktop physical recovery and safe
 existing-data upgrade workflows remain separate requirements. Metadata, CRC or
 authentication alone never establishes a verified domain restore.
 
+## Budget grouping and content versions
+
+Budget captures made after migrations `0119`/`0120` use content version 2 and retain
+`sharing_mode` as `personal` or `shared`. This is a budget setting, not a grant;
+restoring a shared budget still gives access only to the authenticated restoring
+owner. Membership changes do not erase the persisted Shared state. Personal asset
+exports retain content version 1 because their row contract is unchanged.
+
+Each hosted snapshot records its own immutable content version. Existing snapshots
+remain version 1, including unfinished catalogs, and export carries that version
+through to the portable root. Readers accept only supported versions 1 and 2.
+The outer encrypted archive/page formats are unchanged.
+
+Version 1 requires the original budget fields; version 2 requires the additional
+sharing field. Staging selects the strict field profile from the authenticated
+manifest, rejects missing/extra/duplicate fields and keeps source payloads and
+byte receipts unchanged. Native source constraint checks use that same profile.
+A version-1 destination projection receives Personal state, since no sharing state
+was saved in that format. Already projected version-1 sessions receive the same
+explicit compatibility conversion during the schema change. Current version-2
+projections preserve the saved setting. No version reconstructs live access grants.
+
+See [grouping storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+These migration-body checks do not establish the separate verified-backup workflow
+for upgrading an existing installation; the bootstrap runner still refuses
+populated instances.
+
 ## Bundled recovery runtime and offline static assets
 
 The production browser supplies a native disposable recovery Worker to the active

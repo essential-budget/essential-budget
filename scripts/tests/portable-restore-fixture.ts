@@ -206,11 +206,18 @@ export const stage = (
   requestId = id(3100),
   sourceId = personal ? id(1) : budget,
   currencyLocked = false,
+  contentVersion = 1,
 ) => {
   const records: Record<string, unknown[]> = personal
     ? { "user-settings": [{ ...settings, user_id: sourceId }], ...rows }
     : {
-        budget: [{ ...budgetRow, id: sourceId }],
+        budget: [
+          {
+            ...budgetRow,
+            ...(contentVersion === 2 ? { sharing_mode: "personal" } : {}),
+            id: sourceId,
+          },
+        ],
         "budget-guard": [
           { budget_id: sourceId, currency_locked: currencyLocked },
         ],
@@ -222,6 +229,7 @@ export const stage = (
     ),
     personal,
   );
+  root.contentVersion = contentVersion;
   root.sourceId = sourceId;
   if (!personal) root.currencyLocked = currencyLocked;
   let sql = `SELECT set_config('synthetic.restore',(${begin(root, requestId)}->>'stageId'),true);`;
@@ -240,7 +248,7 @@ export const captureStage = `DO $copy$ DECLARE root jsonb:=${json(manifest())};r
   FOR r IN SELECT entity,count(*) AS amount FROM eb_private.backup_snapshot_rows GROUP BY entity LOOP
     root:=jsonb_set(root,ARRAY['contents',r.entity],to_jsonb(r.amount));END LOOP;
   SELECT count(*)+(root->'contents'->>'file-object')::bigint INTO parts FROM jsonb_each_text(root->'contents') WHERE value::bigint>0;
-  root:=root||jsonb_build_object('partCount',parts,'pageCount',ceil(parts::numeric/256),'imageCount',root->'contents'->'file-object',
+  root:=root||jsonb_build_object('contentVersion',(SELECT content_version FROM eb_private.backup_snapshots LIMIT 1),'partCount',parts,'pageCount',ceil(parts::numeric/256),'imageCount',root->'contents'->'file-object',
     'currencyLocked',(SELECT currency_locked FROM eb_private.budget_guards WHERE budget_id='${budget}'));
   PERFORM set_config('synthetic.restore',(eb_private.fn_portable_restore_begin(jsonb_build_object('requestId','${id(4100)}','manifest',root))->>'stageId'),true);
   FOR r IN SELECT entity,payload FROM eb_private.backup_snapshot_rows ORDER BY entity,ordinal LOOP

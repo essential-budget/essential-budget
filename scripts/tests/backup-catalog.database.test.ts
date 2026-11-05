@@ -160,6 +160,7 @@ describe("private durable hosted catalog construction", () => {
       JSON.parse(Buffer.from(root.bytes!, "base64").toString("utf8")),
     );
     expect(manifest).toMatchObject({
+      contentVersion: 2,
       firstPage: {
         id: page.id,
         ciphertextBytes: encrypted.ciphertextBytes,

@@ -4846,5 +4846,17 @@
   "supabase/migrations/0118_budget_delete_owners.sql": {
     "kind": "effect",
     "reason": "Serialized co-owner deletion refusal and owner-only count projection with hardened grants."
+  },
+  "supabase/migrations/0119_budget_sharing_storage.sql": {
+    "kind": "effect",
+    "reason": "Authoritative budget grouping storage and versioned snapshot/restore boundary"
+  },
+  "scripts/tests/budget-sharing-storage.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL grouping persistence and old/current recovery compatibility"
+  },
+  "supabase/migrations/0120_budget_sharing_recovery.sql": {
+    "kind": "effect",
+    "reason": "Hosted snapshot content versions and backward compatible staged restore projection"
   }
 }

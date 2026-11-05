@@ -80,6 +80,15 @@ function completed() {
   );
 }
 describe("bounded reverse portable export accounting", () => {
+  it("carries the captured content version through export without relabeling bytes", () => {
+    for (const contentVersion of [1, 2]) {
+      const captured = { ...manifest, contentVersion };
+      expect(
+        createPortableExportManifest(captured, completed(), manifest.firstPage)
+          .contentVersion,
+      ).toBe(contentVersion);
+    }
+  });
   it("consumes reverse image/data metadata without mutating earlier summaries", () => {
     const first = startPortableExport(manifest),
       captured = structuredClone(first);

@@ -709,6 +709,18 @@
       "scope": "shared",
       "file": "supabase/migrations/0118_budget_delete_owners.sql",
       "sha256": "9ab330bef6a6d3b7041ea6da1c4d100045191be3fbe946bf21885a1a07e8dcc9"
+    },
+    {
+      "id": "0119_budget_sharing_storage",
+      "scope": "shared",
+      "file": "supabase/migrations/0119_budget_sharing_storage.sql",
+      "sha256": "1d79cb0702ef8d7ca8ad728460b47246160ca47d889f110d00d1195a6236cef6"
+    },
+    {
+      "id": "0120_budget_sharing_recovery",
+      "scope": "hosted",
+      "file": "supabase/migrations/0120_budget_sharing_recovery.sql",
+      "sha256": "8cc4d94228d204c47ef1ef26c0319a324d7ea1cdd965f53a6dd32703825d8b9f"
     }
   ]
 }

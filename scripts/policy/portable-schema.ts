@@ -29,7 +29,7 @@ const base = {
 };
 export const portableSchemaInventorySchema = z.strictObject({
   format: z.literal(1),
-  contentVersion: z.literal(1),
+  contentVersion: z.literal(2),
   tables: z
     .array(
       z.discriminatedUnion("scope", [

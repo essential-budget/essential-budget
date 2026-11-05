@@ -66,7 +66,7 @@ export type HostedCatalogPage = z.infer<typeof hostedCatalogPageSchema>;
 export const hostedCatalogManifestSchema = z
   .strictObject({
     format: z.literal("essential-budget-hosted-v1"),
-    contentVersion: z.literal(1),
+    contentVersion: z.union([z.literal(1), z.literal(2)]),
     scope: z.literal("budget"),
     generationId: uuidSchema,
     sourceId: uuidSchema,

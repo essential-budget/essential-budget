@@ -95,6 +95,18 @@ const entry = {
 };
 
 describe("portable encrypted recovery-set contract", () => {
+  it("retains supported content versions and refuses unknown versions", () => {
+    for (const contentVersion of [1, 2])
+      expect(
+        portableManifestSchema.parse({ ...rawManifest, contentVersion })
+          .contentVersion,
+      ).toBe(contentVersion);
+    for (const contentVersion of [0, 3, null, "2", 1.5])
+      expect(
+        portableManifestSchema.safeParse({ ...rawManifest, contentVersion })
+          .success,
+      ).toBe(false);
+  });
   it("requires exhaustive budget coverage and preserves an irreversible currency lock independently of financial rows", () => {
     expect(manifest.scope).toBe("budget");
     expect(manifest).toMatchObject({
@@ -106,7 +118,7 @@ describe("portable encrypted recovery-set contract", () => {
     ).toMatchObject({ currencyLocked: false });
     for (const patch of [
       { format: "legacy-backup" },
-      { contentVersion: 2 },
+      { contentVersion: 3 },
       { currencyLocked: undefined },
       { contents: { ...budgetCounts, budget: 0 } },
       { contents: { ...budgetCounts, "budget-guard": 0 } },

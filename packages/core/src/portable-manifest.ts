@@ -88,7 +88,7 @@ const keySchema = z.strictObject({
 });
 const manifestFields = {
   format: z.literal("essential-budget-portable-v1"),
-  contentVersion: z.literal(1),
+  contentVersion: z.union([z.literal(1), z.literal(2)]),
   generationId: uuidSchema,
   createdAt: instantSchema,
   sourceId: uuidSchema,

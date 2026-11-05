@@ -1,5 +1,64 @@
 # Resolved defects
 
+## D999: Sharing storage migration includes hosted-only snapshot tables in the shared scope
+
+The first raw-type regeneration fails while applying the new shared migration to
+the disposable local schema. A scoped replay reports the absent private snapshot
+table. Split shared grouping/row codecs from hosted snapshot/staging changes;
+retain `.local/budget-sharing-types-first.log` and
+`.local/budget-sharing-migration-diagnostic.log`. Both catalog modes and affected
+recovery scenarios must pass before resolution.
+
+Resolution: Both local and hosted raw catalogs regenerate after separating shared migration 0119 from hosted migration 0120. The current migration/baseline and recovery suites pass; no deployed data or accepted checkpoint used the failed draft. See
+[grouping storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+
+## D1000: Version-1 source constraint checks use the new field profile
+
+The first sharing SQL run rejects legacy recovery publication because its native
+source-row check uses the current field profile. Select the profile from the
+authenticated source manifest, while keeping the original source bytes unchanged.
+Retain `.local/budget-sharing-sql-first.log`; both legacy and current publication
+and their hostile-input cases must pass before resolution.
+
+Resolution: The native source checker selects the authenticated manifest version. Both legacy and current publication pass, including exact source preservation and hostile shapes. All 76 focused cases and the corrected broader SQL scope pass. See
+[grouping storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+
+## D1001: Sharing migration draft replaces a later lease fence with an earlier body
+
+Review of the new staging override finds that its source came from the original
+staging migration rather than the later lease-fencing correction. Preserve the
+original deadline check when adding version-aware row validation. Verify the
+existing late-expiry regression cases; no release or accepted checkpoint contains
+this draft.
+
+Resolution: The final override is compared with migration 0106 and differs only in version-aware row validation. All nine unchanged lease-fencing regressions pass in the focused run. See
+[grouping storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+
+## D1002: Recovery fixtures still label current captured rows as version 1
+
+The first sharing SQL run finds stale manifest-version refusals and two direct
+snapshot staging fixtures with version-1 roots around new version-2 rows. The
+private routine-count assertion also expects 42 but observes 43; establish its
+pre-change baseline before adjusting that expectation. Retain
+`.local/budget-sharing-sql-first.log` and preserve explicit legacy cases.
+The broader run passes 216 cases and finds one further captured-row fixture with
+the same stale root version; retain `.local/budget-sharing-sql-broad.log`.
+
+Resolution: Current captured-row roots now declare version 2 while explicit legacy fixtures remain version 1. The prior-migration diagnostic independently confirms 43 private restore routines. All 76 focused cases pass; both corrected constraint/catalog suites pass all 31 cases. The broader first run retains its 216 passes and original failure. See
+[grouping storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+
+## D1003: Upgrade fixture invokes the empty-instance bootstrap runner on populated data
+
+The first sharing SQL run fails the upgrade case because the bootstrap runner
+correctly refuses migrations when user tables contain data. The isolated diagnostic
+applies both new migration bodies successfully. Keep the bootstrap refusal assertion
+and scope the migration-body regression to its owned disposable synthetic fixture;
+this is not verified-backup upgrade workflow evidence. Preserve
+`.local/budget-sharing-upgrade-diagnostic.log` and its second diagnostic.
+
+Resolution: The regression retains the populated bootstrap refusal and tests only the two new migration bodies on owned disposable synthetic state. Captured bytes, original payloads, projected state and unfinished version-1 catalog work survive. The verified-backup installation upgrade workflow remains pending. See
+[grouping storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+
 ## D975: Final root typing finds an unextended SQL adapter fixture and browser callback type
 
 The sixth static graph passes fifteen tasks, including 25 components, and stops

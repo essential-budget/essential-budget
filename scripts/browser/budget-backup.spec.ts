@@ -22,7 +22,7 @@ import {
   errorsEn,
   errorsEs,
 } from "../../packages/core/src/catalogs.js";
-import { id } from "../tests/mutation-fixture.js";
+import { budget, id } from "../tests/mutation-fixture.js";
 
 declare const navigator: {
   serviceWorker: { controller: object | null };
@@ -160,6 +160,11 @@ for (const language of ["en", "es"] as const) {
     await page.waitForFunction(
       () => navigator.serviceWorker.controller !== null,
     );
+    expect(
+      await state.query(
+        `UPDATE public.budgets SET sharing_mode='shared' WHERE id='${budget}' RETURNING to_jsonb(sharing_mode);`,
+      ),
+    ).toBe("shared");
     await enroll(page, language);
     const labels = language === "en" ? commonEn : commonEs;
     const screen = await createPublished(page, language);
@@ -201,6 +206,7 @@ for (const language of ["en", "es"] as const) {
       await page.evaluate(() => JSON.stringify(localStorage)),
     ).not.toContain(exportFixturePassphrase);
     const expected = await state.recoveryExpected();
+    expect(expected.manifest.contentVersion).toBe(2);
     await screen
       .getByRole("button", { name: labels.close, exact: true })
       .click();
@@ -296,6 +302,11 @@ for (const language of ["en", "es"] as const) {
       ),
     ).toBe("9007199254740991");
     expect(await state.query("SELECT count(*) FROM public.budgets;")).toBe(2);
+    expect(
+      await state.query(
+        `SELECT to_jsonb(sharing_mode) FROM public.budgets WHERE id<>'${budget}';`,
+      ),
+    ).toBe("shared");
     expect(state.restore.commits()).toBe(1);
     expect(state.stored.size).toBe(0);
     expect(state.captured()).toBeUndefined();

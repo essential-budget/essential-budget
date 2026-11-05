@@ -2,6 +2,20 @@
 
 Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 structural baseline](database-foundation.md) is complete with twelve shared migrations, 67 application tables and four routines on PostgreSQL 17. The [source-target reconciliation](inventory/schema-targets.csv) accounts for all 355 observed objects and preserves every pending protocol/projection/platform replacement. The complete phase 02 authorization and hostile-client gate remains in progress; no security pass is claimed.
 
+## Persisted personal/shared budget state
+
+Shared migration `0119` adds `budgets.sharing_mode` with a nonnull Personal default
+and a closed Personal/Shared constraint. Existing budgets with multiple current
+members are backfilled as Shared once; later membership changes do not infer or
+reset the setting. Existing permission checks continue to govern access.
+
+Hosted migration `0120` adds `backup_snapshots.content_version`, preserving version
+1 for captured generations and using version 2 for new captures. Both generated
+catalogs, portable field dispositions and private codec access inventories include
+the additions. Strict versioned source validation and compatible destination
+projection preserve old recovery sets. Budget RPC/UI consumers remain the next
+06.2 increment; see [storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+
 ## Budget ownership read and deletion refusal
 
 Shared migration `0118` adds `public.fn_budget_ownership_read(jsonb)` and strengthens

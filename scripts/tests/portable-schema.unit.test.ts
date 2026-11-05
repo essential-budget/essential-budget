@@ -62,7 +62,7 @@ const row = {
     search_vector: "tsvector?",
   },
 };
-const inventory = { format: 1, contentVersion: 1, tables: [row] };
+const inventory = { format: 1, contentVersion: 2, tables: [row] };
 describe("portable SQL column inventory", () => {
   it("reconciles exact storage types, array/nullability and disposition without mutating input", () => {
     const before = structuredClone(inventory);

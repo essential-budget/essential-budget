@@ -46,7 +46,10 @@ cases, twenty mutation/recovery smoke cases and 24 scoped visual comparisons pas
 The [ownership checkpoint](evidence/06.2-budget-ownership.md) resolves D988 with a
 serialized refusal and authorized owner-count warning; all 85 selected SQL cases,
 24 form/ownership browser cases and twenty smoke cases pass. Continue explicit
-personal/shared state and the grouped grid, then accounts/categories. Appearance/sharing and later creation modes remain
+personal/shared state and the grouped grid, then accounts/categories. The
+[storage/recovery checkpoint](evidence/06.2-budget-sharing-storage.md) now persists
+that state and preserves version-1 recovery; all eight replacement-browser
+recovery cases pass. Budget RPC consumers and the retained grid remain next. Appearance/sharing and later creation modes remain
 pending. No whole 06.2 acceptance is inferred.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
