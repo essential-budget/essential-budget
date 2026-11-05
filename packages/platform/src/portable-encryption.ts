@@ -10,9 +10,10 @@ import { platformError } from "@essential-budget/core/errors";
 export async function encryptPortableBytes(input: unknown) {
   const parsed = portableEncryptionInputSchema.safeParse(input);
   if (!parsed.success) throw platformError("invalid_input");
+  let plaintext: Uint8Array | undefined;
   try {
     // Bind one owned copy before the first asynchronous operation.
-    const plaintext = new Uint8Array(parsed.data.plaintext);
+    plaintext = new Uint8Array(parsed.data.plaintext);
     const encrypt = new Encrypter();
     encrypt.addRecipient(parsed.data.recipient);
     const ciphertext = await encrypt.encrypt(plaintext);
@@ -28,5 +29,7 @@ export async function encryptPortableBytes(input: unknown) {
     throw platformError(
       error instanceof RangeError ? "recovery_memory" : "recovery_failed",
     );
+  } finally {
+    plaintext?.fill(0);
   }
 }

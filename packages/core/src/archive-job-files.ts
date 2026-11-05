@@ -9,6 +9,7 @@ export const archiveDataFileSchema = z.enum([
   "archive.zip",
   "directory.bin",
   "receipts.bin",
+  "parts.bin",
 ]);
 export type ArchiveDataFile = z.infer<typeof archiveDataFileSchema>;
 export const archiveJobEntrySchema = z.strictObject({

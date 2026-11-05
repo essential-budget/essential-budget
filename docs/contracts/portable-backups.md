@@ -13,6 +13,28 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Encrypted temporary part descriptors
+
+Personal archive composition can keep at most 256 descriptors per temporary batch
+in the owned browser archive job's fixed `parts.bin` file. Each Worker creates a
+fresh nonextractable AES-GCM-256 key; a unique 96-bit IV and authenticated capture
+ID/sequence bind each record. The key is never persisted or exported. The bounded
+length footer only selects bytes; authentication and strict schema validation
+precede use. Sealing checks the exact acknowledged length. Reverse reads preserve
+original descriptor order within each batch and require complete exhaustion.
+
+Cancellation, failure or disposal prevents reuse. Native IO receives cancellation
+immediately, with settlement bounded to ten seconds so concrete quota failures
+survive owner invalidation. Late success cannot revive a closed operation. All
+owned encoded/decrypted buffers are cleared; shared portable encryption now clears
+its owned plaintext copy on success and failure without changing caller bytes.
+
+The scratch file shares existing exclusive ownership, cleanup and abandoned-job
+sweeping. It is not an archive entry. Final exported payloads and catalogs retain
+the existing age format. This increment supplies storage for composition; it does
+not claim a completed personal archive or recovery screen. See the
+[verification evidence](../plans/migration/evidence/05.5-personal-part-spool.md).
+
 ## Personal export lifetime
 
 The browser's ready session supplies a personal export lifetime manager. It accepts

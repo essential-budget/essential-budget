@@ -1,5 +1,71 @@
 # Resolved defects
 
+## D881 — Spool cancellation can hide the concrete native storage failure
+
+The first actual Chromium/WebKit graph passes 42 of 44 cases in 46.3 seconds
+(50.528-second graph). Both new quota controls fail their specific-error assertion;
+round trip, tampering, cancellation and existing owned-storage/export controls pass.
+Review finds that native archive writes invalidate their owner before rejecting,
+so the spool's cancellation race can win over the concrete storage error. Add a
+counterexample preserving `recovery_storage` when the native owner closes first,
+then correct bounded settlement without reviving cancelled work. Preserve
+`.local/personal-part-spool-browser-first.log` and its original error contexts.
+
+## D880 — Spool crypto fixture narrows a broad native parameter union with casts
+
+The corrected spool package graph passes nine of ten tasks, two cached, in 6.381
+seconds, but type checking rejects two casts from the native algorithm union to
+specific typed-array AES-GCM parameters. Validate the observed call parameters
+with a strict schema instead. The runtime integration run independently passes
+all 68 cases/six suites in 4.45 seconds (6.463-second graph); this does not convert
+the failed type gate into a pass. Preserve `.local/personal-part-spool-packages-corrected.log`
+and `.local/personal-part-spool-integration-first.log`.
+
+## D879 — Spool fixtures retain unused cancellation parameters and a placeholder result
+
+The first spool package graph fails lint on three unused signal parameters in the
+memory storage fixture and an overwritten empty result in the browser fixture.
+Seven of ten tasks succeed, with two cached, in 4.549 seconds. Have the synthetic
+storage honor cancellation before effects and declare the result without a dummy
+assignment. Preserve `.local/personal-part-spool-packages-first.log`; production
+spool behavior is unchanged by these fixture corrections.
+
+## D878 — Temporary spool declarations cross the platform type boundary incorrectly
+
+The first spool static graph stops in the platform build after two successful
+uncached tasks of four in 4.521 seconds. Inferred public AbortSignal declarations
+cannot be named, CryptoKey is unavailable as a platform global type, and the native
+append method returns a byte count instead of the spool port's void result. Add
+explicit portable interfaces, infer the crypto key from the existing runtime API,
+and adapt the append result without changing IO behavior. Preserve
+`.local/personal-part-spool-static-first.log`; unit/coverage execution is not claimed
+for this failed graph.
+
+## D877 — Shared portable encryption does not clear its owned plaintext copy
+
+Review before personal archive assembly finds that `encryptPortableBytes` snapshots
+caller bytes into an owned buffer but does not erase that buffer after success or
+failure. Caller cleanup cannot clear this second copy. Add regression controls that
+observe the buffer passed to the actual encryption boundary while retaining exact
+independent decryption and caller-ownership checks. Clear owned memory in guaranteed
+cleanup before using this helper in the personal writer. This concerns in-memory
+plaintext lifetime; no plaintext file or leaked archive is established.
+
+The counterexample run passes five original cases and fails both new buffer-erasure
+assertions in 0.463 seconds (2.547-second graph). The retained owned buffer still
+contains the three synthetic plaintext bytes after either settlement. Preserve
+`.local/personal-archive-encryption-counterexample.log`; guaranteed `finally`
+cleanup is now added and must pass both original and regression controls.
+
+Resolution for D877–D881: guaranteed owned plaintext cleanup, explicit platform
+interfaces, cancellation-aware fixtures, schema-validated crypto parameters and
+bounded native settlement are implemented. All 71 affected integration cases/six
+suites pass; fourteen spool cases include original specific-error counterexamples
+and cancellation bounds. All 44 actual Chromium/WebKit storage cases pass, including
+both quota controls. Static and package gates pass, including all 1,160 units and
+153 per-file four-metric 100% pure coverage gates. Original findings and failed runs
+remain above. See [complete evidence](../plans/migration/evidence/05.5-personal-part-spool.md).
+
 ## D876 — Personal export session retains an unused destructured operation
 
 The first session package graph fails platform lint on an unused operation binding

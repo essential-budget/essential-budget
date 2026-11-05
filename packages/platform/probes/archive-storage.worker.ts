@@ -1,4 +1,5 @@
 import { executePortableExportProbe } from "./portable-export-browser-fixture.js";
+import { executePartSpoolProbe } from "./part-spool-fixture.js";
 import { executeArchiveSelectionProbe } from "./archive-selection-fixture.js";
 import { executeArchiveCatalogProbe } from "./archive-catalog-fixture.js";
 import { executeArchiveWriterProbe } from "./archive-writer-fixture.js";
@@ -61,6 +62,10 @@ declare const self: {
 const requestSchema = z.strictObject({
   runId: uuidSchema,
   operation: z.enum([
+    "spool-roundtrip",
+    "spool-tamper",
+    "spool-quota",
+    "spool-cancel",
     "selection-roundtrip",
     "selection-partial",
     "selection-zero",
@@ -195,6 +200,10 @@ async function execute(value: unknown) {
       request.operation.slice("catalog-".length),
       request.runId,
     );
+  }
+  if (request.operation.startsWith("spool-")) {
+    phase = request.operation;
+    return executePartSpoolProbe(request.operation, request.runId);
   }
   if (request.operation.startsWith("selection-")) {
     phase = request.operation;

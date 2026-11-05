@@ -22,6 +22,28 @@ const decrypt = async (bytes: Uint8Array, key = identity) => {
   return reader.decrypt(bytes);
 };
 describe("independent portable public-key encryption", () => {
+  it("clears its owned plaintext after successful encryption without changing caller bytes", async () => {
+    const encrypt = vi.spyOn(Encrypter.prototype, "encrypt");
+    const plaintext = new Uint8Array([1, 2, 3]);
+    const result = await encryptPortableBytes({ recipient, plaintext });
+    const owned = encrypt.mock.calls[0]![0];
+    expect(owned).not.toBe(plaintext);
+    expect(owned).toEqual(new Uint8Array(3));
+    expect(plaintext).toEqual(new Uint8Array([1, 2, 3]));
+    expect(await decrypt(result.ciphertext)).toEqual(plaintext);
+  });
+  it("clears its owned plaintext when encryption fails", async () => {
+    const encrypt = vi
+      .spyOn(Encrypter.prototype, "encrypt")
+      .mockRejectedValueOnce(new Error("Synthetic encryption failure"));
+    const plaintext = new Uint8Array([1, 2, 3]);
+    await expect(
+      encryptPortableBytes({ recipient, plaintext }),
+    ).rejects.toMatchObject({ code: "recovery_failed" });
+    expect(encrypt.mock.calls[0]![0]).not.toBe(plaintext);
+    expect(encrypt.mock.calls[0]![0]).toEqual(new Uint8Array(3));
+    expect(plaintext).toEqual(new Uint8Array([1, 2, 3]));
+  });
   it("round-trips exact binary bytes across STREAM and 4 MiB boundaries", async () => {
     for (const size of [1, 65535, 65536, 65537, 4194304]) {
       const plaintext = Uint8Array.from({ length: size }, (_, i) => i % 251);

@@ -218,6 +218,19 @@ test("a live worker excludes cleanup and termination permits reclamation", async
 });
 
 for (const [operation, expected] of [
+  ["spool-roundtrip", { batches: 2, parts: 257, cleanup: true }],
+  ["spool-tamper", { refused: true, cleanup: true }],
+  ["spool-quota", { refused: true, cleanup: true }],
+  ["spool-cancel", { refused: true, cleanup: true }],
+] as const)
+  test(
+    operation + " keeps temporary descriptors encrypted in owned storage",
+    async ({ page }) => {
+      expect(await run(page, operation)).toEqual({ state: "ok", ...expected });
+    },
+  );
+
+for (const [operation, expected] of [
   [
     "index-basic",
     { duplicatesRefused: true, ownerPreserved: true, invalidRefused: true },

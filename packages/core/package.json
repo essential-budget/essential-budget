@@ -267,6 +267,10 @@
     "./personal-export": {
       "types": "./dist/personal-export.d.ts",
       "default": "./dist/personal-export.js"
+    },
+    "./portable-part-spool": {
+      "types": "./dist/portable-part-spool.d.ts",
+      "default": "./dist/portable-part-spool.js"
     }
   },
   "scripts": {

@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1052 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1058 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Encrypted temporary descriptors in 05.5
+
+The [encrypted temporary descriptor increment](../plans/migration/evidence/05.5-personal-part-spool.md)
+adds bounded, authenticated browser scratch storage for personal archive catalogs.
+Only encrypted descriptors reach disk; a disposable key binds each record to its
+capture and position. Native storage errors remain specific after cancellation,
+and owned plaintext copies are cleared after encryption. Complete personal archive
+assembly, captured images, delivery and localized recovery UI remain required.
+Continue website/PWA implementation without GCP or desktop prerequisites.
+
+One new pure module owns bounded descriptor schemas, authenticated context, nonce
+construction and reverse framing. Effectful modules own native crypto, bounded IO
+and browser job composition. All 153 pure files meet per-file four-metric 100%,
+with 3,466/2,690/753/3,195 statements/branches/functions/lines. All 1,160 units/136
+files pass. Source inventory is 1,058; catalog remains 104 tables/1,051 columns;
+portable kinds/references 48/144; licenses 1,271. Frontend advances to 0.0.83.
+No dependency, database migration or product copy changes.
 
 ## Personal export lifetime in 05.5
 

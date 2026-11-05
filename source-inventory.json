@@ -4206,5 +4206,29 @@
   "packages/platform/tests/personal-export-session.integration.test.ts": {
     "kind": "fixture",
     "reason": "Synthetic capture lifetime, current-session invalidation, exact retry, expiry and cleanup controls"
+  },
+  "packages/core/src/portable-part-spool.ts": {
+    "kind": "pure",
+    "reason": "Bounded descriptor batch schemas, authenticated sequence inputs and reverse spool framing"
+  },
+  "packages/core/tests/portable-part-spool.unit.test.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic descriptor, nonce sequence, reverse bounds and hostile-input controls"
+  },
+  "packages/platform/src/portable-part-spool.ts": {
+    "kind": "effect",
+    "reason": "Ephemeral authenticated encryption and bounded reverse temporary metadata IO in a disposable Worker"
+  },
+  "packages/platform/tests/portable-part-spool.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Actual temporary encryption, hostile storage, cancellation, bounded IO and plaintext cleanup controls"
+  },
+  "packages/platform/src/browser-part-spool.ts": {
+    "kind": "effect",
+    "reason": "Owned browser scratch-file composition for ephemeral encrypted portable descriptors"
+  },
+  "packages/platform/probes/part-spool-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic real-browser encrypted OPFS round trip, tampering, quota, cancellation and owned cleanup controls"
   }
 }

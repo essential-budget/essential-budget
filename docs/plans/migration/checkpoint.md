@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Encrypted temporary descriptors; continue personal assembly (2026-11-04)
+
+The personal export lifetime checkpoint is committed as `7e2ccfa`, mirror `575efab`,
+with 671 original non-document files and staged bytes preserved. The current
+increment adds a bounded encrypted descriptor spool, owned browser composition and
+shared plaintext cleanup. D877–D881 retain the original failures and are resolved
+in [the evidence](evidence/05.5-personal-part-spool.md). All 71 affected integration
+cases/six suites and all 44 actual Chromium/WebKit storage cases pass. Static and
+package gates pass; 1,160 units/136 files and 153 pure files meet all requirements,
+with 3,466/2,690/753/3,195 statements/branches/functions/lines at per-file 100%.
+
+Source inventory 1,058; catalog 104 tables/1,051 columns; portable kinds/references
+48/144; licenses 1,271; frontend 0.0.83. Fifteen implementation and 153 pure hashes
+are bound under `.local/personal-part-spool-`. Finish artifact/smoke, hygiene,
+formatting, privacy/link/hash/owned-resource checks and guarded local commit/mirror,
+then immediately compose the personal archive using bounded encrypted descriptors.
+Captured image reading, final verification/delivery, streamed restore and localized
+UI remain required. D882 next unused. No GCP or desktop prerequisite. Continue
+through checkpoints and context compaction.
+
+Web/image-service artifact verification passes five tasks/four cached in 5.842
+seconds, inspecting 1,405 source inputs and 36 artifacts. All twenty existing
+browser mutation/recovery smoke cases pass (four tasks/three cached,
+77.671-second graph), including committed database round trips and English/Spanish
+recovery setup. These are local regression results, not completed personal export
+UI or hosted deployment. Continue personal archive composition after final hygiene
+and the guarded commit/mirror.
+
+Final hygiene passes six tasks/four cached in 5.848 seconds, inspecting 1,405 source
+inputs and 36 artifacts. Complete formatting passes. All fifteen implementation
+hashes and 153 pure hashes match actual coverage totals; all four metrics remain
+100% per pure file. Owned disposable databases and browser profiles are absent.
+Guarded local commit/mirror verifies documentation privacy, relative links and
+preservation of original non-document and staged bytes. Continue personal archive
+assembly immediately afterward; this checkpoint is not a stopping point.
+
 ## Personal export lifetime; continue archive assembly (2026-11-04)
 
 Immutable capture is committed as `6680336`, documentation mirror `72111cb`, with

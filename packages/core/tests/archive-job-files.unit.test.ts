@@ -50,6 +50,7 @@ describe("owned archive file policy", () => {
       "archive.zip",
       "directory.bin",
       "receipts.bin",
+      "parts.bin",
     ]);
     expect(archiveDataFileSchema.safeParse("owner.ebas").success).toBe(false);
     expect(
