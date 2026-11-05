@@ -4990,5 +4990,89 @@
   "supabase/migrations/0124_account_editor.sql": {
     "kind": "effect",
     "reason": "Atomic versioned account editor save with shared authorization and aggregate safety"
+  },
+  "packages/core/src/budget-icons.ts": {
+    "kind": "pure",
+    "reason": "Bundled icon choices and translated searchable category selection"
+  },
+  "apps/web/src/components/BudgetIcon.tsx": {
+    "kind": "component",
+    "reason": "Retained bundled icon rendering through the existing shared icon component"
+  },
+  "apps/web/src/components/useInputAccessibility.ts": {
+    "kind": "effect",
+    "reason": "Ionic native input label and error attributes with mounted-host lifetime fences"
+  },
+  "apps/web/src/components/CurrencyInput.tsx": {
+    "kind": "component",
+    "reason": "Controlled exact localized currency input with validation and blur formatting"
+  },
+  "apps/web/src/components/IconPicker.tsx": {
+    "kind": "component",
+    "reason": "Retained grouped icon picker with local draft and explicit save boundary"
+  },
+  "packages/core/src/account-form.ts": {
+    "kind": "pure",
+    "reason": "Pinned account editor baseline and exact localized draft conversion"
+  },
+  "apps/web/src/AccountFormDialog.tsx": {
+    "kind": "component",
+    "reason": "Retained account editor with atomic saves and explicit version conflicts"
+  },
+  "packages/core/tests/account-form.unit.test.ts": {
+    "kind": "test",
+    "reason": "Exact localized account draft conversion and pinned optimistic-version baseline tests"
+  },
+  "packages/core/tests/budget-icons.unit.test.ts": {
+    "kind": "test",
+    "reason": "Retained bilingual icon catalog and language-aware grouped search tests"
+  },
+  "supabase/migrations/0125_account_grid_preferences.sql": {
+    "kind": "effect",
+    "reason": "Strict account and budget column layout validation for archived device preferences"
+  },
+  "apps/web/src/grid/useGridLayout.ts": {
+    "kind": "effect",
+    "reason": "Shared mounted grid measurement, scoped layout persistence and failed-write recovery"
+  },
+  "packages/core/src/account-grid.ts": {
+    "kind": "pure",
+    "reason": "Default account palette selection preserving retained contrast-adjusted colors"
+  },
+  "apps/web/src/grid/AccountsGrid.tsx": {
+    "kind": "component",
+    "reason": "Retained account grid with localized money and scoped recoverable column settings"
+  },
+  "apps/web/src/AccountsView.tsx": {
+    "kind": "effect",
+    "reason": "Retained localized account presentation and session-scoped React lifecycle; financial decisions use platform contracts."
+  },
+  "apps/web/src/AccountsPage.tsx": {
+    "kind": "effect",
+    "reason": "Retained localized account presentation and session-scoped React lifecycle; financial decisions use platform contracts."
+  },
+  "apps/web/src/components/AccountsEmptyState.tsx": {
+    "kind": "effect",
+    "reason": "Retained localized account presentation and session-scoped React lifecycle; financial decisions use platform contracts."
+  },
+  "packages/core/tests/account-grid.unit.test.ts": {
+    "kind": "test",
+    "reason": "Regression assertions for retained account presentation, exact amounts, scoped recovery and grid behavior."
+  },
+  "scripts/browser/accounts.spec.ts": {
+    "kind": "test",
+    "reason": "Regression assertions for retained account presentation, exact amounts, scoped recovery and grid behavior."
+  },
+  "apps/web/src/components/ScalableBadge.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic count badge presentation with scalable sizing and caller-provided display content."
+  },
+  "scripts/browser/pwa-gateway.spec.ts": {
+    "kind": "test",
+    "reason": "Loopback-only transport controls distinguish canceled uploads from completed-request handler failures"
+  },
+  "scripts/browser/toolbar-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Native browser interactions follow accessible toolbar overflow without changing viewport or force-clicking"
   }
 }

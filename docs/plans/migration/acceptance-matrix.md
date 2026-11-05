@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.2 retained account screens](evidence/06.2-account-ui.md) now support an
+actual Accounts route, exact currency editing, repeated-conflict review, durable
+uncertain-save recovery, name search and independent column preferences. All 28
+account and 42 budget regression cases pass across Chromium/WebKit after the
+recorded fixture corrections; 56 scoped reference visual pairs pass. All 977
+platform integrations, 1,295 units and seventeen static/build/component tasks pass.
+All 181 pure files meet per-file four-metric 100%; all twenty mutation/recovery
+smoke cases pass. Frontend is 0.0.100.
+Continue transactional account ordering, replacement deletion and categories.
+Phase 06.2/Phase 06 remain In progress; GCP and desktop are not prerequisites.
+
 The [06.2 atomic account editor](evidence/06.2-account-edit.md) commits balance and
 all editor metadata under one version, with strict receipts and durable recovery.
 All 69 SQL cases, 977 platform integrations, 1,284 units and seventeen static tasks

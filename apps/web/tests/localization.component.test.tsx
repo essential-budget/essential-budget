@@ -203,7 +203,7 @@ describe("session localization", () => {
 });
 
 it("saves grid layouts in the current locale scope, preserves other preferences and leaves failed/disposed writes unapplied", async () => {
-  const { defaultBudgetGridLayout } =
+  const { defaultBudgetGridLayout, defaultAccountGridLayout } =
     await import("@essential-budget/platform");
   const input = options();
   const session = await createLocaleSession(input);
@@ -226,13 +226,28 @@ it("saves grid layouts in the current locale scope, preserves other preferences 
     fontScale: 1.5,
     gridLayouts: { budgets: { sizingMode: "autoSize" } },
   });
+  const accounts = defaultAccountGridLayout(false);
+  session.saveAccountGrid(accounts);
+  expect(session.getPreferences().gridLayouts).toEqual({
+    budgets: defaultBudgetGridLayout(true),
+    accounts,
+  });
+  session.saveBudgetGrid(layout);
+  expect(session.getPreferences().gridLayouts).toEqual({
+    budgets: layout,
+    accounts,
+  });
   const before = session.getPreferences();
   input.store.write.mockImplementation(() => {
     throw new Error("unavailable");
   });
   expect(() => session.saveBudgetGrid(layout)).toThrow("preferences_save");
+  expect(() => session.saveAccountGrid(defaultAccountGridLayout(true))).toThrow(
+    "preferences_save",
+  );
   expect(session.getPreferences()).toBe(before);
   unsubscribe();
   session.dispose();
   expect(() => session.saveBudgetGrid(layout)).toThrow("preferences_save");
+  expect(() => session.saveAccountGrid(accounts)).toThrow("preferences_save");
 });

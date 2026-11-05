@@ -1,6 +1,6 @@
 import "./registerGridModules.js";
 import { AgGridReact } from "ag-grid-react";
-import type { ColDef, GridApi, ICellRendererParams } from "ag-grid-community";
+import type { ColDef, ICellRendererParams } from "ag-grid-community";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IonButton } from "@ionic/react";
 import { GripHorizontal } from "lucide-react";
@@ -13,6 +13,8 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   captureBudgetGridLayout,
+  reorderBudgetGridColumns,
+  resizeBudgetGrid,
   defaultBudgetGridLayout,
   groupBudgetGridRows,
   type BudgetGridRow,
@@ -24,6 +26,7 @@ import {
 import { useLocaleSession } from "../LocaleProvider.js";
 import { Icon } from "../components/Icon.js";
 import { GridSettingsDialog } from "./GridSettingsDialog.js";
+import { useGridLayout } from "./useGridLayout.js";
 import "ag-grid-community/styles/ag-grid.min.css";
 import "./DataGrid.scss";
 
@@ -184,12 +187,22 @@ export default function BudgetsGrid({
     () => preferences.gridLayouts?.budgets ?? defaultBudgetGridLayout(mobile),
     [preferences.gridLayouts, mobile],
   );
-  const layoutRef = useRef(layout);
-  const gridRef = useRef<GridApi<BudgetGridRow> | null>(null);
-  const [ready, setReady] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [failed, setFailed] = useState<BudgetGridLayout | null>(null);
-  const applying = useRef(false);
+  const {
+    gridRef,
+    ready,
+    failed,
+    change,
+    autoSize,
+    measured,
+    initialize,
+    applyCurrent,
+  } = useGridLayout<BudgetGridRow, BudgetGridLayout>({
+    layout,
+    persist: session.saveBudgetGrid,
+    capture: captureBudgetGridLayout,
+    flex: { name: 5, theme: 2, iconSet: 2, sharing: 1.5 },
+  });
   const grouped = useMemo(
     () => groupBudgetGridRows(rows, details, order),
     [rows, details, order],
@@ -201,86 +214,6 @@ export default function BudgetsGrid({
     iconSet: t("gridIconSet"),
     sharing: t("gridSharing"),
   };
-  function save(next: BudgetGridLayout) {
-    try {
-      session.saveBudgetGrid(next);
-      layoutRef.current = next;
-      setFailed(null);
-      return true;
-    } catch {
-      setFailed(next);
-      return false;
-    }
-  }
-  function apply(api: GridApi<BudgetGridRow>, next: BudgetGridLayout) {
-    if (api.isDestroyed()) return;
-    applying.current = true;
-    const flex: Record<BudgetGridColumn, number> = {
-      name: 5,
-      theme: 2,
-      iconSet: 2,
-      sharing: 1.5,
-    };
-    api.applyColumnState({
-      state: [
-        { colId: "icon" },
-        ...next.columns.map((column) => ({
-          colId: column.colId,
-          hide: column.hide,
-          ...(column.width == null ? {} : { width: column.width }),
-          flex: next.sizingMode === "flex" ? flex[column.colId] : null,
-        })),
-      ],
-      applyOrder: true,
-    });
-    applying.current = false;
-  }
-  function autoSize() {
-    const api = gridRef.current;
-    if (!api || api.isDestroyed()) return;
-    applying.current = true;
-    api.autoSizeColumns(
-      layoutRef.current.columns.map((column) => column.colId),
-    );
-    const next = captureBudgetGridLayout(
-      { ...layoutRef.current, autoSizedOnce: true },
-      api.getColumnState().map((column) => ({
-        ...column,
-        ...(column.width == null ? {} : { width: column.width + 24 }),
-      })),
-    );
-    applying.current = false;
-    if (save(next)) apply(api, next);
-    else apply(api, layoutRef.current);
-  }
-  function change(next: BudgetGridLayout) {
-    const saved = save(next);
-    if (saved && gridRef.current) apply(gridRef.current, next);
-    return saved;
-  }
-  function measured() {
-    const api = gridRef.current;
-    if (!api || api.isDestroyed() || applying.current) return;
-    const next = captureBudgetGridLayout(
-      layoutRef.current,
-      api.getColumnState(),
-    );
-    if (!save(next)) apply(api, layoutRef.current);
-  }
-  useEffect(() => {
-    layoutRef.current = layout;
-    const api = gridRef.current;
-    if (!api || api.isDestroyed()) return;
-    apply(api, layout);
-    if (layout.sizingMode !== "autoSize" || layout.autoSizedOnce) return;
-    let cancelled = false;
-    void document.fonts.ready.then(() => {
-      if (!cancelled && !api.isDestroyed()) autoSize();
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [layout, ready]);
   useEffect(() => {
     const api = gridRef.current;
     if (api && !api.isDestroyed())
@@ -296,12 +229,6 @@ export default function BudgetsGrid({
     const api = gridRef.current;
     if (api && !api.isDestroyed()) api.resetRowHeights();
   }, [scale]);
-  useEffect(
-    () => () => {
-      gridRef.current = null;
-    },
-    [],
-  );
   const columns: ColDef<BudgetGridRow>[] = [
     {
       colId: "icon",
@@ -406,12 +333,8 @@ export default function BudgetsGrid({
           suppressCellFocus={false}
           suppressDragLeaveHidesColumns
           rowDragManaged={false}
-          onGridReady={(event) => {
-            gridRef.current = event.api;
-            apply(event.api, layoutRef.current);
-            setReady(true);
-          }}
-          onNewColumnsLoaded={(event) => apply(event.api, layoutRef.current)}
+          onGridReady={(event) => initialize(event.api)}
+          onNewColumnsLoaded={(event) => applyCurrent(event.api)}
           onRowClicked={(event) => {
             if (
               event.event?.target instanceof Element &&
@@ -473,7 +396,18 @@ export default function BudgetsGrid({
         <GridSettingsDialog
           layout={layout}
           labels={labels}
-          onChange={change}
+          onSizingMode={(mode) => change(resizeBudgetGrid(layout, mode))}
+          onColumnOrder={(from, to) => {
+            change(reorderBudgetGridColumns(layout, from, to));
+          }}
+          onColumnVisibility={(colId, hide) =>
+            change({
+              ...layout,
+              columns: layout.columns.map((column) =>
+                column.colId === colId ? { ...column, hide } : column,
+              ),
+            })
+          }
           onAutoSize={autoSize}
           onReset={() => change(defaultBudgetGridLayout(mobile))}
           onClose={onSettingsClose}

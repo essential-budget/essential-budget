@@ -16,6 +16,7 @@ export async function createPwaGateway(appOrigin: string) {
   const directory = await mkdtemp(join(tmpdir(), "eb-pwa-gateway-"));
   const sockets = new Set<Duplex>();
   const failures: string[] = [];
+  let abortedUploads = 0;
   let handler: (request: Request) => Promise<Response> = async () =>
     new Response(null, { status: 503 });
   const certificate = join(directory, "certificate.pem"),
@@ -78,10 +79,26 @@ export async function createPwaGateway(appOrigin: string) {
             return;
           }
           let body = Buffer.alloc(0);
-          for await (const part of incoming) {
-            body = Buffer.concat([body, Buffer.from(part)]);
-            if (body.length > 1048576)
-              throw new Error("Synthetic gateway body exceeds fixture bound");
+          try {
+            for await (const part of incoming) {
+              body = Buffer.concat([body, Buffer.from(part)]);
+              if (body.length > 1048576)
+                throw new Error("Synthetic gateway body exceeds fixture bound");
+            }
+          } catch (error) {
+            // Reload can cancel an upload before dispatch. Handler failures are
+            // outside this catch and remain failures even after disconnection.
+            if (
+              incoming.aborted &&
+              !incoming.complete &&
+              error instanceof Error &&
+              "code" in error &&
+              error.code === "ECONNRESET"
+            ) {
+              abortedUploads++;
+              return;
+            }
+            throw error;
           }
           const requestHeaders = new Headers();
           for (const [name, value] of Object.entries(incoming.headers))
@@ -178,6 +195,9 @@ export async function createPwaGateway(appOrigin: string) {
     return {
       url: "http://127.0.0.1:" + address.port,
       failures,
+      get abortedUploads() {
+        return abortedUploads;
+      },
       handle(next: typeof handler) {
         handler = next;
       },

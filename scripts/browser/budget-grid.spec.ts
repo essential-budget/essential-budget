@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import { preferencesSchema } from "../../packages/core/src/localization.js";
 import { test, origins, gateways } from "./pwa-app-fixture.js";
+import { toolbarControl, closeToolbarOverflow } from "./toolbar-fixture.js";
 import { createOnboardingFixture } from "./onboarding-fixture.js";
 import { commonEn, commonEs } from "../../packages/core/src/catalogs.js";
 import { budget, id } from "../tests/mutation-fixture.js";
@@ -61,14 +62,16 @@ for (const language of ["en", "es"] as const) {
       .getByRole("button", { name: "Synthetic original", exact: true })
       .click();
     await expect(
-      page.getByRole("button", { name: labels.editBudget, exact: true }),
+      await toolbarControl(page, labels.editBudget, labels.moreOptions),
     ).toBeEnabled();
+    await closeToolbarOverflow(page, labels.close);
     await grid
       .getByRole("button", { name: "Synthetic original", exact: true })
       .click();
     await expect(
-      page.getByRole("button", { name: labels.editBudget, exact: true }),
+      await toolbarControl(page, labels.editBudget, labels.moreOptions),
     ).toBeDisabled();
+    await closeToolbarOverflow(page, labels.close);
     await page
       .getByRole("button", { name: labels.gridSettings, exact: true })
       .click();

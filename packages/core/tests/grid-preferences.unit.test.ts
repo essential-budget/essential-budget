@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   budgetGridLayoutSchema,
+  accountGridLayoutSchema,
+  defaultAccountGridLayout,
+  reorderAccountGridColumns,
+  resizeAccountGrid,
+  captureAccountGridLayout,
   defaultBudgetGridLayout,
   gridLayoutsSchema,
   reorderBudgetGridColumns,
@@ -165,4 +170,61 @@ it("captures measured columns in order, drops control columns, bounds widths and
       ...columns.slice(2),
     ]),
   ).toThrow();
+});
+
+it("keeps account columns independent while sharing exact layout operations and recovery shape", () => {
+  const accounts = defaultAccountGridLayout(false);
+  expect(accounts.columns.map((column) => column.colId)).toEqual([
+    "name",
+    "type",
+    "description",
+    "balance",
+  ]);
+  const moved = reorderAccountGridColumns(accounts, 3, 0);
+  expect(moved.columns.map((column) => column.colId)).toEqual([
+    "balance",
+    "name",
+    "type",
+    "description",
+  ]);
+  expect(reorderAccountGridColumns(accounts, -1, 4)).toEqual(accounts);
+  const fixed = captureAccountGridLayout(defaultAccountGridLayout(true), [
+    { colId: "icon", width: 72 },
+    { colId: "balance", width: 140.4, hide: true },
+    { colId: "name", width: 50000 },
+    { colId: "type", width: 1 },
+    { colId: "description", width: null },
+  ]);
+  expect(fixed.columns).toEqual([
+    { colId: "balance", width: 140, hide: true },
+    { colId: "name", width: 10000, hide: false },
+    { colId: "type", width: 60, hide: false },
+    { colId: "description", hide: false },
+  ]);
+  expect(
+    resizeAccountGrid(fixed, "flex").columns.every(
+      (column) => column.width === undefined,
+    ),
+  ).toBe(true);
+  expect(
+    captureAccountGridLayout(
+      accounts,
+      fixed.columns.map((column) => ({
+        colId: column.colId,
+        hide: column.hide,
+        width: column.width ?? null,
+      })),
+    ).columns.every((column) => column.width === undefined),
+  ).toBe(true);
+  expect(
+    accountGridLayoutSchema.safeParse(defaultBudgetGridLayout(false)).success,
+  ).toBe(false);
+  expect(budgetGridLayoutSchema.safeParse(accounts).success).toBe(false);
+  const grids = { budgets: defaultBudgetGridLayout(false), accounts: fixed };
+  expect(
+    requireSavedDisplayPreferences({ version: 1, gridLayouts: grids }),
+  ).toEqual({ version: 1, gridLayouts: grids });
+  expect(gridLayoutsSchema.parse(grids)).toEqual(grids);
+  expect(accounts).toEqual(defaultAccountGridLayout(false));
+  expect(() => captureAccountGridLayout(accounts, [])).toThrow();
 });

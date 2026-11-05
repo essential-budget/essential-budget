@@ -745,6 +745,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0124_account_editor.sql",
       "sha256": "2f918bee49feedfb018f1b72fb9de3a74e94a702d6c80268e2b26ad075563378"
+    },
+    {
+      "id": "0125_account_grid_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0125_account_grid_preferences.sql",
+      "sha256": "b6d9c05b235644275c847df42da3af100acfc8c75744a81081d1eaac31a5b3a5"
     }
   ]
 }

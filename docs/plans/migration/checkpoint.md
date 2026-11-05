@@ -1,5 +1,57 @@
 # Migration session checkpoint
 
+## Retained account screens verified; continue transactional ordering (2026-11-05)
+
+The prior atomic account edit is committed as `25fcc87`, with documents-only
+mirror `8b8e996`; all 671 original non-document files and staged bytes remain
+preserved. The current account screen checkpoint advances frontend to 0.0.100.
+See [account UI evidence](evidence/06.2-account-ui.md) and the guarded receipt
+at `.local/account-ui-commit-receipt.json` for the resulting commit.
+
+All 28 account and 42 budget form/grid/toolbar cases pass in Chromium/WebKit across
+the corrected runs. All 56 scoped reference visual pairs and two direct gateway
+controls pass. All 28 grid/archive/catalog/privilege SQL cases, 977 platform cases,
+1,295 units and seventeen static/build/component tasks pass. All 181 pure files
+meet per-file four-metric 100%, totaling 4,213/3,390/917/3,897.
+All twenty mutation/recovery smoke cases pass. Source/coverage binding and owned
+resource absence pass. D1046–D1063 preserve original failures and verified resolutions.
+
+Accounts opens through an explicit toolbar action, persists current selection
+and subscribes to the session-owned collection. Route departure closes work even
+when Ionic retains its page. Exact editor saves use the existing atomic command;
+unknown outcomes reuse the durable request. Current permission, repeated conflicts,
+offline correction, localized icon selection, search and independent grid settings
+have real built-app/disposable-SQL browser evidence. Default-palette visual proof
+does not establish custom theme or icon-set capabilities.
+
+Continue directly into transactional account ordering. Existing single-row rank
+updates do not safely handle ties, precision exhaustion or stale neighbors. Add a
+strict explicit reorder command under the existing account mutation transport.
+Validate complete account membership and expected versions under the budget lock,
+derive canonical ranks on the server and commit the reordered accounts and one
+batch change event atomically. Reuse `fn_record_budget_entity_changes`. Preserve
+all balances, metadata and bank links; reject partial, foreign, duplicate or stale
+orders and overflow without partial writes. Existing single-account receipt
+correlation must stay strict when multi-account results are added.
+
+Map a filtered grid drop to its target in the full confirmed order; hidden accounts
+must not be misplaced by a visible-row index. Keep optimism separate from confirmed
+rows, durable exact replay, current authorization and conflict review. Verify
+concurrent create/edit/reorder, tied and exhausted ranks, replay after response loss
+and actual native-browser dragging/reload. Design notes are in the private
+`.local/account-order-next-notes.txt`.
+
+Then continue transactional replacement-on-delete with dependent cleanup and
+category CRUD/ordering. Preserve the first-empty Accounts/Categories/Flows/Planner
+entry rule when its real consumers are ready; the explicit Accounts route does not
+complete it. The retained reference deletion dialog counts source and transfer
+destination flows, fails closed on unknown impact and offers another account before
+destructive flow deletion. Recheck those dependencies inside the SQL transaction.
+
+No GCP, desktop detour, chat handoff, push or extra permission is needed. A verified
+commit is a continuation point. Keep implementing in this chat. Next unused defect
+ID is D1064.
+
 ## Atomic account edit verified; continue retained UI (2026-11-05)
 
 The active-account lifetime is committed as `bdfac64`, with documents-only mirror

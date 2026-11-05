@@ -1,6 +1,7 @@
 import { Decimal } from "decimal.js";
 import { z } from "zod";
 import {
+  type DomainErrorCode,
   currencySchema,
   DomainError,
   minorUnitsSchema,
@@ -130,7 +131,7 @@ export function validateCurrency(
   value: string,
   currency: string,
   locale: string,
-): string | null {
+): DomainErrorCode | null {
   try {
     currencyToMinorUnits(value, currency, locale);
     return null;

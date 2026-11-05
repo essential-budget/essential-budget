@@ -14,6 +14,7 @@ import {
   keyOutline,
   refreshOutline,
   optionsOutline,
+  walletOutline,
   trashOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
@@ -42,6 +43,7 @@ import {
 } from "./components/OverflowToolbar.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
 import { BudgetDeleteDialog } from "./BudgetDeleteDialog.js";
+import { useNavigation } from "./useNavigation.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { RecoveryKeyDialog } from "./RecoveryKeyDialog.js";
 import "./BudgetsPage.scss";
@@ -106,6 +108,7 @@ function BudgetList({
   }, [navigation, state.readGeneration]);
   const { t } = useTranslation();
   const { request } = useApiRequest();
+  const { navigate } = useNavigation();
   const [selected, setSelected] = useState<string | null>(selectedBudgetId);
   const [welcome, setWelcome] = useState(() => state.rows.length === 0);
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -179,6 +182,15 @@ function BudgetList({
     },
   ];
   const rightItems: ToolbarItem[] = [
+    {
+      id: "accounts",
+      ionIcon: walletOutline,
+      label: t("accounts"),
+      disabled: !row || Boolean(row.pending) || Boolean(blocked),
+      onClick: () => {
+        if (row) navigate(`/budgets/${row.id}/accounts`);
+      },
+    },
     {
       id: "create",
       ionIcon: addOutline,

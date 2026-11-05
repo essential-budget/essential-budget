@@ -1,0 +1,18 @@
+.accounts-page-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+
+  > .eb-toolbar {
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  > .grid-container {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    position: relative;
+  }
+}

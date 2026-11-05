@@ -14,28 +14,30 @@ import { GripHorizontal } from "lucide-react";
 import { refreshOutline, swapHorizontalOutline } from "ionicons/icons";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  reorderBudgetGridColumns,
-  resizeBudgetGrid,
-  type BudgetGridLayout,
-  type BudgetGridColumn,
-} from "@essential-budget/platform";
+import type { GridLayout } from "@essential-budget/platform";
 import { StandardModalLayout } from "../StandardModalLayout.js";
 import { Icon } from "../components/Icon.js";
 import "./GridSettingsDialog.scss";
 
-export function GridSettingsDialog({
+export function GridSettingsDialog<Column extends string>({
   layout,
   labels,
-  onChange,
+  onSizingMode,
+  onColumnOrder,
+  onColumnVisibility,
   onAutoSize,
   onReset,
   onClose,
   onRetry,
 }: {
-  layout: BudgetGridLayout;
-  labels: Record<BudgetGridColumn, string>;
-  onChange(layout: BudgetGridLayout): boolean;
+  layout: {
+    sizingMode: GridLayout["sizingMode"];
+    columns: readonly { colId: Column; hide: boolean }[];
+  };
+  labels: Readonly<Record<Column, string>>;
+  onSizingMode(mode: GridLayout["sizingMode"]): boolean;
+  onColumnOrder(from: number, to: number): void;
+  onColumnVisibility(columnId: Column, hidden: boolean): boolean;
   onAutoSize(): void;
   onReset(): void;
   onClose(): void;
@@ -67,15 +69,11 @@ export function GridSettingsDialog({
               event.detail.value === "flex" ||
               event.detail.value === "autoSize"
             )
-              if (!onChange(resizeBudgetGrid(layout, event.detail.value)))
+              if (!onSizingMode(event.detail.value))
                 event.target.value = layout.sizingMode;
           }}
         >
-          <IonItem
-            lines="full"
-            button
-            onClick={() => onChange(resizeBudgetGrid(layout, "flex"))}
-          >
+          <IonItem lines="full" button onClick={() => onSizingMode("flex")}>
             <IonRadio
               slot="start"
               value="flex"
@@ -83,11 +81,7 @@ export function GridSettingsDialog({
             />
             <IonLabel>{t("gridFlexColumns")}</IonLabel>
           </IonItem>
-          <IonItem
-            lines="full"
-            button
-            onClick={() => onChange(resizeBudgetGrid(layout, "autoSize"))}
-          >
+          <IonItem lines="full" button onClick={() => onSizingMode("autoSize")}>
             <IonRadio
               slot="start"
               value="autoSize"
@@ -114,13 +108,7 @@ export function GridSettingsDialog({
           disabled={false}
           onIonItemReorder={(event) => {
             dragging.current = false;
-            onChange(
-              reorderBudgetGridColumns(
-                layout,
-                event.detail.from,
-                event.detail.to,
-              ),
-            );
+            onColumnOrder(event.detail.from, event.detail.to);
             void event.detail.complete(false);
           }}
         >
@@ -135,14 +123,7 @@ export function GridSettingsDialog({
                     event.target.closest("ion-checkbox, ion-reorder"))
                 )
                   return;
-                onChange({
-                  ...layout,
-                  columns: layout.columns.map((value) =>
-                    value.colId === column.colId
-                      ? { ...value, hide: !value.hide }
-                      : value,
-                  ),
-                });
+                onColumnVisibility(column.colId, !column.hide);
               }}
             >
               <IonReorder
@@ -165,16 +146,7 @@ export function GridSettingsDialog({
                 checked={!column.hide}
                 aria-label={labels[column.colId]}
                 onIonChange={(event) => {
-                  if (
-                    !onChange({
-                      ...layout,
-                      columns: layout.columns.map((value) =>
-                        value.colId === column.colId
-                          ? { ...value, hide: !event.detail.checked }
-                          : value,
-                      ),
-                    })
-                  )
+                  if (!onColumnVisibility(column.colId, !event.detail.checked))
                     event.target.checked = !column.hide;
                 }}
               />

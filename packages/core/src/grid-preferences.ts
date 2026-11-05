@@ -6,13 +6,19 @@ export const budgetGridColumnSchema = z.enum([
   "iconSet",
   "sharing",
 ]);
+export const accountGridColumnSchema = z.enum([
+  "name",
+  "type",
+  "description",
+  "balance",
+]);
 const columnSchema = z.strictObject({
-  colId: budgetGridColumnSchema,
+  colId: z.string(),
   hide: z.boolean(),
   // Bounded CSS pixels, not financial data. Flex layouts omit measured widths.
   width: z.number().int().min(60).max(10000).optional(),
 });
-export const budgetGridLayoutSchema = z
+const layoutSchema = z
   .strictObject({
     version: z.literal(2),
     sizingMode: z.enum(["flex", "autoSize"]),
@@ -20,40 +26,55 @@ export const budgetGridLayoutSchema = z
     columns: z.array(columnSchema).length(4),
   })
   .refine(
-    (layout) =>
-      new Set(layout.columns.map((column) => column.colId)).size === 4,
+    (layout) => new Set(layout.columns.map((item) => item.colId)).size === 4,
   )
   .refine(
     (layout) =>
       layout.sizingMode !== "flex" ||
-      layout.columns.every((column) => column.width === undefined),
+      layout.columns.every((item) => item.width === undefined),
   );
+export const budgetGridLayoutSchema = layoutSchema.safeExtend({
+  columns: z
+    .array(columnSchema.safeExtend({ colId: budgetGridColumnSchema }))
+    .length(4),
+});
+export const accountGridLayoutSchema = layoutSchema.safeExtend({
+  columns: z
+    .array(columnSchema.safeExtend({ colId: accountGridColumnSchema }))
+    .length(4),
+});
 export const gridLayoutsSchema = z.strictObject({
   budgets: budgetGridLayoutSchema.optional(),
+  accounts: accountGridLayoutSchema.optional(),
 });
 export type BudgetGridLayout = z.infer<typeof budgetGridLayoutSchema>;
+export type AccountGridLayout = z.infer<typeof accountGridLayoutSchema>;
 export type BudgetGridColumn = z.infer<typeof budgetGridColumnSchema>;
+export type AccountGridColumn = z.infer<typeof accountGridColumnSchema>;
 export type GridLayouts = z.infer<typeof gridLayoutsSchema>;
+export type GridLayout = BudgetGridLayout | AccountGridLayout;
 
-export function defaultBudgetGridLayout(mobile: boolean): BudgetGridLayout {
+function defaultLayout(mobile: boolean, columns: readonly string[]) {
   return {
     version: 2,
     sizingMode: mobile ? "autoSize" : "flex",
     autoSizedOnce: false,
-    columns: budgetGridColumnSchema.options.map((colId) => ({
-      colId,
-      hide: false,
-    })),
+    columns: columns.map((colId) => ({ colId, hide: false })),
   };
+}
+export function defaultBudgetGridLayout(mobile: boolean): BudgetGridLayout {
+  return budgetGridLayoutSchema.parse(
+    defaultLayout(mobile, budgetGridColumnSchema.options),
+  );
+}
+export function defaultAccountGridLayout(mobile: boolean): AccountGridLayout {
+  return accountGridLayoutSchema.parse(
+    defaultLayout(mobile, accountGridColumnSchema.options),
+  );
 }
 
 /** Invalid positions leave the layout untouched; the drag handle is never persisted. */
-export function reorderBudgetGridColumns(
-  input: BudgetGridLayout,
-  from: number,
-  to: number,
-): BudgetGridLayout {
-  const layout = budgetGridLayoutSchema.parse(input);
+function reorderColumns(layout: GridLayout, from: number, to: number) {
   if (
     !Number.isInteger(from) ||
     !Number.isInteger(to) ||
@@ -63,42 +84,70 @@ export function reorderBudgetGridColumns(
     to >= 4
   )
     return layout;
-  const [column] = layout.columns.splice(from, 1);
-  layout.columns.splice(to, 0, column!);
-  return layout;
+  const columns: z.infer<typeof columnSchema>[] = [...layout.columns];
+  const [column] = columns.splice(from, 1);
+  columns.splice(to, 0, column!);
+  return { ...layout, columns };
+}
+export function reorderBudgetGridColumns(
+  input: BudgetGridLayout,
+  from: number,
+  to: number,
+): BudgetGridLayout {
+  return budgetGridLayoutSchema.parse(
+    reorderColumns(budgetGridLayoutSchema.parse(input), from, to),
+  );
+}
+export function reorderAccountGridColumns(
+  input: AccountGridLayout,
+  from: number,
+  to: number,
+): AccountGridLayout {
+  return accountGridLayoutSchema.parse(
+    reorderColumns(accountGridLayoutSchema.parse(input), from, to),
+  );
 }
 
 /** Only fixed-width layouts retain a user's measured widths. */
-export function resizeBudgetGrid(
-  input: BudgetGridLayout,
-  mode: BudgetGridLayout["sizingMode"],
-): BudgetGridLayout {
-  const layout = budgetGridLayoutSchema.parse(input);
-  return budgetGridLayoutSchema.parse({
+function resizeGrid(layout: GridLayout, mode: GridLayout["sizingMode"]) {
+  return {
     ...layout,
     sizingMode: mode,
     autoSizedOnce: false,
     columns: layout.columns.map(({ colId, hide }) => ({ colId, hide })),
-  });
+  };
 }
-
+export function resizeBudgetGrid(
+  input: BudgetGridLayout,
+  mode: BudgetGridLayout["sizingMode"],
+): BudgetGridLayout {
+  return budgetGridLayoutSchema.parse(
+    resizeGrid(budgetGridLayoutSchema.parse(input), mode),
+  );
+}
+export function resizeAccountGrid(
+  input: AccountGridLayout,
+  mode: AccountGridLayout["sizingMode"],
+): AccountGridLayout {
+  return accountGridLayoutSchema.parse(
+    resizeGrid(accountGridLayoutSchema.parse(input), mode),
+  );
+}
 export interface MeasuredGridColumn {
   colId: string;
   hide?: boolean | null;
   width?: number | null;
 }
 /** Adapt grid measurements without retaining library internals or non-data columns. */
-export function captureBudgetGridLayout(
-  input: BudgetGridLayout,
+function captureLayout(
+  layout: GridLayout,
   columns: readonly MeasuredGridColumn[],
-): BudgetGridLayout {
-  const layout = budgetGridLayoutSchema.parse(input);
-  return budgetGridLayoutSchema.parse({
+  allowed: readonly string[],
+) {
+  return {
     ...layout,
     columns: columns
-      .filter(
-        (column) => budgetGridColumnSchema.safeParse(column.colId).success,
-      )
+      .filter((column) => allowed.includes(column.colId))
       .map((column) => ({
         colId: column.colId,
         hide: column.hide ?? false,
@@ -106,5 +155,29 @@ export function captureBudgetGridLayout(
           ? { width: Math.max(60, Math.min(10000, Math.round(column.width))) }
           : {}),
       })),
-  });
+  };
+}
+export function captureBudgetGridLayout(
+  input: BudgetGridLayout,
+  columns: readonly MeasuredGridColumn[],
+): BudgetGridLayout {
+  return budgetGridLayoutSchema.parse(
+    captureLayout(
+      budgetGridLayoutSchema.parse(input),
+      columns,
+      budgetGridColumnSchema.options,
+    ),
+  );
+}
+export function captureAccountGridLayout(
+  input: AccountGridLayout,
+  columns: readonly MeasuredGridColumn[],
+): AccountGridLayout {
+  return accountGridLayoutSchema.parse(
+    captureLayout(
+      accountGridLayoutSchema.parse(input),
+      columns,
+      accountGridColumnSchema.options,
+    ),
+  );
 }

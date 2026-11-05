@@ -42,6 +42,10 @@ const target = {
   accountId: uuidSchema,
   expectedVersion: versionSchema,
 };
+export const accountEditorInputSchema = z
+  .strictObject({ ...writable, balance: minorUnitsSchema })
+  .omit({ sortOrder: true });
+export type AccountEditorInput = z.infer<typeof accountEditorInputSchema>;
 export const accountCommandSchema = z.discriminatedUnion("command", [
   z.strictObject({
     command: z.literal("account.create"),
@@ -69,9 +73,7 @@ export const accountCommandSchema = z.discriminatedUnion("command", [
   z.strictObject({
     command: z.literal("account.edit"),
     ...target,
-    input: z.strictObject({ ...writable, balance: minorUnitsSchema }).omit({
-      sortOrder: true,
-    }),
+    input: accountEditorInputSchema,
   }),
   z.strictObject({
     command: z.literal("account.adjustBalance"),

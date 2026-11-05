@@ -57,11 +57,12 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
       }
       const path = new URL(request.url ?? "/", "http://fixture.invalid")
         .pathname;
-      const name = /^\/(?:groups|budgets|preferences|user\/settings)?$/.test(
-        path,
-      )
-        ? "/index.html"
-        : path;
+      const name =
+        /^\/(?:groups|budgets(?:\/[0-9a-f-]{36}\/accounts)?|preferences|user\/settings)?$/.test(
+          path,
+        )
+          ? "/index.html"
+          : path;
       let bytes = files.get(name);
       if (bytes && name === "/sw.js")
         bytes = Buffer.concat([

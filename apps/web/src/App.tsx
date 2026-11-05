@@ -14,6 +14,7 @@ import { PreferencesPage } from "./PreferencesPage.js";
 import "./home/HomePage.scss";
 import { useBrowserSession } from "./BrowserSessionProvider.js";
 import { SessionHome } from "./SessionHome.js";
+import { AccountsPage } from "./AccountsPage.js";
 import { BudgetsPage } from "./BudgetsPage.js";
 import { GroupPage } from "./GroupPage.js";
 
@@ -58,6 +59,11 @@ export function App({
           <IonRouterOutlet>
             <Route exact path="/" component={HomePage} />
             <Route exact path="/groups" component={GroupPage} />
+            <Route
+              exact
+              path="/budgets/:budgetId/accounts"
+              component={AccountsPage}
+            />
             <Route exact path="/budgets" component={BudgetsPage} />
             <Route exact path="/preferences" component={PreferencesPage} />
             <Route exact path="/user/settings" component={PreferencesPage} />

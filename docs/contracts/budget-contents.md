@@ -98,9 +98,8 @@ writes coalesce. Closing the lifetime clears observers and financial state, canc
 work and rejects late publication without erasing durable uncertain requests.
 
 The collection delegates active lifetime and Realtime composition to the owner
-below. It does not add account deletion, a route, editor or account-grid preferences;
-those remain explicit 06.2 work.
-No server schema, archive format, dependency or frontend version changes here.
+below. Account deletion and transactional ordering remain explicit 06.2 work.
+The retained route, editor and grid consume this boundary as described below.
 
 ## Active budget accounts
 
@@ -133,7 +132,45 @@ invalidate BrowserSession's ready capabilities. This applies to initial entry
 failure as well as subsequent reads or writes. Error messages remain catalog
 codes, never raw transport or storage diagnostics.
 
-This supplies active account lifetime and reconciliation. It does not implement
-account/category screens, financial route selection, account deletion or complete
-06.2 acceptance. The entry snapshot remains the opening baseline; account UI must
-subscribe to the active collection for current rows and permissions.
+The entry snapshot remains the opening baseline; account UI subscribes to the
+active collection for current rows and permissions.
+
+## Retained account route and editor
+
+The Budgets toolbar's Accounts action opens `/budgets/:budgetId/accounts` after
+persisting the selected budget with the existing navigation command. Missing
+metadata loads concurrently with navigation prerequisites. An uncertain selection
+requires explicit replay of its original request before financial entry. An
+explicit retry refreshes stale selection versions; missing metadata and denied
+reads become bounded error states. Leaving the route closes financial work even
+when the Ionic outlet retains its page. Full first-empty setup navigation and the
+Categories, Flows and Planner destinations remain separate work.
+
+The account grid consumes the session-owned collection, preserving confirmed
+rows, optimistic drafts, current authority and live reconciliation. Search matches
+account names case-insensitively and preserves rank order. Whitespace-only search
+is empty; spaces in a nonblank query remain literal. Search counts use the retained
+header badge. Grid columns and settings use the retained presentation and persist
+independently from budget-grid settings for the instance and person.
+
+Creation and editing use the shared modal and mutation pipeline. Opening pins
+the newest confirmed account, currency and format locale. Money uses shared exact
+minor-unit conversion; an edit saves all editor fields atomically. Bank-linked
+account types remain disabled. View access has no Save action; losing write rights
+closes an existing draft or conflict dialog. Unknown outcomes freeze the draft
+and retry the exact journaled command, including after reload. Definite rejection
+releases the draft for correction. Repeated version conflicts retain the draft,
+read current committed fields and require an explicit reviewed-version retry.
+
+The icon picker keeps selection and search local until Save and resets them on
+cancel/reopen. Its bundled catalog has typed English/Spanish labels and search
+synonyms. Unknown stored icon identifiers are preserved with a fallback glyph;
+personal icon-set editing is not established by this default catalog.
+
+Hosted migration `0125` extends the existing private grid-layout validator to
+accept independent account columns in personal export and restore. It adds no
+object, grant or financial field and does not change the archive version. Shared
+grid schemas reject duplicate columns, invalid widths and
+unknown fields. Storage failure preserves the prior visible layout and offers
+retry. Transactional account ordering, replacement deletion, categories and
+complete 06.2 acceptance remain open.

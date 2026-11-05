@@ -10,6 +10,7 @@ import {
   pseudoCatalog,
   type PreferenceStore,
   type BudgetGridLayout,
+  type AccountGridLayout,
   type Preferences,
   type PreviewLocale,
   UiError,
@@ -70,6 +71,23 @@ export async function createLocaleSession(options: SessionOptions) {
   });
   let settings: Promise<void> | undefined;
   let cancelLoad = () => {};
+  function saveGrid(
+    kind: "budgets" | "accounts",
+    layout: BudgetGridLayout | AccountGridLayout,
+  ) {
+    if (disposed || saving) throw new UiError("preferences_save");
+    const next = preferencesSchema.parse({
+      ...preferences,
+      gridLayouts: { ...preferences.gridLayouts, [kind]: layout },
+    });
+    try {
+      options.store.write(next);
+    } catch {
+      throw new UiError("preferences_save");
+    }
+    preferences = next;
+    for (const listener of listeners) listener();
+  }
   const session = {
     i18n,
     timeZone: options.timeZone,
@@ -142,20 +160,9 @@ export async function createLocaleSession(options: SessionOptions) {
         saving = false;
       }
     },
-    saveBudgetGrid: (layout: BudgetGridLayout) => {
-      if (disposed || saving) throw new UiError("preferences_save");
-      const next = preferencesSchema.parse({
-        ...preferences,
-        gridLayouts: { ...preferences.gridLayouts, budgets: layout },
-      });
-      try {
-        options.store.write(next);
-      } catch {
-        throw new UiError("preferences_save");
-      }
-      preferences = next;
-      for (const listener of listeners) listener();
-    },
+    saveBudgetGrid: (layout: BudgetGridLayout) => saveGrid("budgets", layout),
+    saveAccountGrid: (layout: AccountGridLayout) =>
+      saveGrid("accounts", layout),
     dispose: () => {
       disposed = true;
       cancelLoad();

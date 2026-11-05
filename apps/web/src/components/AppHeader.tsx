@@ -1,17 +1,25 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import {
   IonHeader,
   IonList,
   IonItem,
   IonItemDivider,
   IonLabel,
+  IonSearchbar,
 } from "@ionic/react";
-import { speedometerOutline, menuOutline, moon, sunny } from "ionicons/icons";
+import {
+  speedometerOutline,
+  menuOutline,
+  moon,
+  sunny,
+  searchOutline,
+} from "ionicons/icons";
 import { Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocaleSession } from "../LocaleProvider.js";
 import { useNavigation } from "../useNavigation.js";
 import { StandardModalLayout } from "../StandardModalLayout.js";
+import { useInputAccessibility } from "./useInputAccessibility.js";
 import { Toolbar } from "./Toolbar.js";
 import { Icon } from "./Icon.js";
 import { IconButton } from "./IconButton.js";
@@ -23,14 +31,49 @@ import "./MainMenu.scss";
 export function AppHeader({
   featureName,
   contextName,
+  onSearch,
+  searchQuery = "",
+  filteredCount = 0,
 }: {
   featureName?: string;
-  contextName?: string;
+  contextName?: string | undefined;
+  onSearch?: (query: string) => void;
+  searchQuery?: string;
+  filteredCount?: number;
 }) {
   const { t } = useTranslation();
   const browser = useBrowserSession();
   const { session, preferences } = useLocaleSession();
   const { navigate } = useNavigation();
+  const [showSearch, setShowSearch] = useState(false);
+  const [showSearchButton, setShowSearchButton] = useState(true);
+  const searchbar = useRef<HTMLIonSearchbarElement>(null);
+  const searchAccessibility = useInputAccessibility(t("searchBar"));
+  const bindSearch = useCallback(
+    (host: HTMLIonSearchbarElement | null) => {
+      searchbar.current = host;
+      searchAccessibility(host);
+    },
+    [searchAccessibility],
+  );
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [searchValue, setSearchValue] = useState(searchQuery);
+  useEffect(() => {
+    setSearchValue(searchQuery);
+  }, [searchQuery]);
+  useEffect(() => {
+    setShowSearch(false);
+    return () => {
+      if (searchTimer.current) clearTimeout(searchTimer.current);
+    };
+  }, [onSearch]);
+  useEffect(() => {
+    if (!showSearch) return;
+    const frame = requestAnimationFrame(() => {
+      void searchbar.current?.setFocus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [showSearch]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showThemeToggle, setShowThemeToggle] = useState(true);
   const [dark, setDark] = useState(false);
@@ -66,6 +109,11 @@ export function AppHeader({
               "--user-font-scale-factor",
             ),
           ) || 1;
+        setShowSearchButton(
+          Boolean(onSearch) &&
+            container.offsetWidth - left.offsetWidth - 88 * scale >=
+              44 * scale + 8,
+        );
         // Preserve the original visibility budget; the notification slot is added with its feature.
         setShowThemeToggle(
           container.offsetWidth - left.offsetWidth - 88 * scale >=
@@ -87,7 +135,7 @@ export function AppHeader({
       mutation.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [onSearch]);
   const toggleTheme = async () => {
     if (operation.current) return;
     const controller = new AbortController();
@@ -155,6 +203,17 @@ export function AppHeader({
             )}
           </div>
           <div className="right-buttons">
+            {onSearch && showSearchButton && (
+              <div className="search-button-wrapper">
+                <IconButton
+                  ionIcon={searchOutline}
+                  ariaLabel={t("search")}
+                  badgeCount={filteredCount}
+                  showBadgeWhenZero={Boolean(searchValue.trim())}
+                  onClick={() => setShowSearch((value) => !value)}
+                />
+              </div>
+            )}
             {showThemeToggle && (
               <div className="theme-toggle-wrapper">
                 <IconButton
@@ -175,6 +234,26 @@ export function AppHeader({
           </div>
         </div>
       </Toolbar>
+      {onSearch && showSearch && (
+        <Toolbar className="app-search-toolbar">
+          <IonSearchbar
+            ref={bindSearch}
+            placeholder={t("search")}
+            aria-label={t("searchBar")}
+            value={searchValue}
+            debounce={0}
+            animated
+            showClearButton="always"
+            style={{ padding: 0, margin: 0 }}
+            onIonInput={(event) => {
+              const value = event.detail.value ?? "";
+              setSearchValue(value);
+              if (searchTimer.current) clearTimeout(searchTimer.current);
+              searchTimer.current = setTimeout(() => onSearch(value), 500);
+            }}
+          />
+        </Toolbar>
+      )}
       {saveFailed && (
         <p role="alert">{t("preferences_save", { ns: "errors" })}</p>
       )}
@@ -185,6 +264,19 @@ export function AppHeader({
         className="main-menu-modal"
       >
         <IonList className="popover-menu-content">
+          {onSearch && (
+            <IonItem
+              button
+              lines="inset"
+              onClick={() => {
+                setMenuOpen(false);
+                setShowSearch((value) => !value);
+              }}
+            >
+              <Icon ionIcon={searchOutline} slot="start" />
+              <IonLabel>{t("search")}</IonLabel>
+            </IonItem>
+          )}
           {browser && (
             <BrowserMenuItems controller={browser.controller} open={open} />
           )}

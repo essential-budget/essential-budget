@@ -4,6 +4,7 @@ import { createOnboardingFixture } from "./onboarding-fixture.js";
 import { commonEn, commonEs } from "../../packages/core/src/catalogs.js";
 import { budgetCommandSchema } from "../../packages/core/src/budgets.js";
 import { budget, claims, id, json } from "../tests/mutation-fixture.js";
+import { toolbarControl } from "./toolbar-fixture.js";
 
 test.use({
   syntheticGateway: true,
@@ -85,15 +86,13 @@ for (const language of ["en", "es"] as const) {
     await page.screenshot({ path: info.outputPath("manual-create.png") });
     await modal.getByRole("button", { name: labels.save, exact: true }).click();
     await expect(modal).toHaveCount(0);
-    const visibleRow = page.getByRole("row").filter({ hasText: name });
-    await visibleRow.getByRole("button").click();
-    await expect(visibleRow.getByRole("button")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await page
-      .getByRole("button", { name: labels.editBudget, exact: true })
-      .click();
+    const committedName = page.getByRole("button", { name, exact: true });
+    await expect(committedName).toBeEnabled();
+    await committedName.click();
+    await expect(committedName).toHaveAttribute("aria-pressed", "true");
+    await (
+      await toolbarControl(page, labels.editBudget, labels.moreOptions)
+    ).click();
     await expect(modal.locator("ion-select")).toHaveCount(0);
     await modal
       .getByRole("textbox", { name: labels.budgetName, exact: true })
@@ -114,9 +113,9 @@ for (const language of ["en", "es"] as const) {
       expectedVersion: 1,
       patch: { name: name + " 2" },
     });
-    await page
-      .getByRole("button", { name: labels.editBudget, exact: true })
-      .click();
+    await (
+      await toolbarControl(page, labels.editBudget, labels.moreOptions)
+    ).click();
     await modal
       .getByRole("button", { name: labels.deleteBudget, exact: true })
       .click();

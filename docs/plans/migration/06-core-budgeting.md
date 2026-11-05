@@ -79,7 +79,11 @@ and category screens, transactional deletion and financial navigation remain ope
 The [atomic account editor command](evidence/06.2-account-edit.md) now saves all
 metadata and absolute balance together with one expected version and receipt.
 Existing metadata-only and balance-only contracts remain unchanged. The retained
-editor/grid, replacement-on-delete and category consumers remain next.
+editor/grid now has an [account screen checkpoint](evidence/06.2-account-ui.md):
+an explicit Accounts route, exact currency input, repeated-conflict review,
+uncertain-write recovery, search and independent column preferences. Frontend
+advances to 0.0.100. Transactional row ordering, replacement-on-delete, categories
+and complete first-empty setup navigation remain required.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 

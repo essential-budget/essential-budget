@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { IonButton, IonIcon, IonText } from "@ionic/react";
 import {
   alertCircleOutline,
@@ -11,6 +12,8 @@ import "./VersionConflictModal.scss";
 
 export function VersionConflictModal({
   name,
+  description,
+  preview,
   serverName,
   busy,
   error,
@@ -20,6 +23,8 @@ export function VersionConflictModal({
   onUseServerVersion,
 }: {
   name: string;
+  description?: string;
+  preview?: ReactNode;
   serverName: string | null;
   busy: boolean;
   error: unknown;
@@ -51,7 +56,7 @@ export function VersionConflictModal({
         </div>
         <IonText color="medium">
           <p className="version-conflict-modal__description">
-            {t("budgetChangedSinceOpen")}
+            {description ?? t("budgetChangedSinceOpen")}
           </p>
           <p className="version-conflict-modal__description">
             {t("conflictOverwrite")}
@@ -65,7 +70,7 @@ export function VersionConflictModal({
               </p>
             </IonText>
             <div className="version-conflict-modal__preview-content">
-              {serverName}
+              {preview ?? serverName}
             </div>
           </div>
         )}

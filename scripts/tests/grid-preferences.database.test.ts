@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import {
   defaultBudgetGridLayout,
+  defaultAccountGridLayout,
   gridLayoutsSchema,
 } from "../../packages/core/src/grid-preferences.js";
 import { restoreStageResultSchema } from "../../packages/core/src/restore-staging.js";
@@ -27,7 +28,17 @@ const layout = {
     { colId: "theme", hide: false },
   ],
 };
-const grids = { budgets: layout };
+const accountLayout = {
+  ...defaultAccountGridLayout(true),
+  autoSizedOnce: true,
+  columns: [
+    { colId: "balance", hide: true, width: 60 },
+    { colId: "name", hide: false, width: 10000 },
+    { colId: "description", hide: true, width: 150 },
+    { colId: "type", hide: false },
+  ],
+};
+const grids = { budgets: layout, accounts: accountLayout };
 const device = {
   language: "es",
   formatLocale: "es-MX",
@@ -81,6 +92,39 @@ describe("archived grid layouts", () => {
       {},
       grids,
       { budgets: flex },
+      { accounts: defaultAccountGridLayout(false) },
+      { accounts: accountLayout },
+      { accounts: null },
+      { accounts: layout },
+      { budgets: accountLayout },
+      { ...grids, accounts: { ...accountLayout, sizingMode: "flex" } },
+      {
+        ...grids,
+        accounts: {
+          ...accountLayout,
+          columns: [
+            accountLayout.columns[0],
+            accountLayout.columns[0],
+            ...accountLayout.columns.slice(2),
+          ],
+        },
+      },
+      ...[null, "60", 59, 10001, 60.5].map((width) => ({
+        accounts: {
+          ...accountLayout,
+          columns: [
+            { colId: "balance", hide: true, width },
+            ...accountLayout.columns.slice(1),
+          ],
+        },
+      })),
+      ...[
+        {},
+        { ...accountLayout, version: 1 },
+        { ...accountLayout, autoSizedOnce: null },
+        { ...accountLayout, columns: [] },
+        { ...accountLayout, extra: true },
+      ].map((accounts) => ({ ...grids, accounts })),
       null,
       [],
       { planner: layout },
