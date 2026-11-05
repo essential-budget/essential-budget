@@ -383,7 +383,6 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
   });
 
   it("keeps Unicode case uniqueness independent of the column's platform collation", async () => {
-    const setup = `ALTER TABLE public.accounts ALTER COLUMN name TYPE text COLLATE "C";`;
     const first = {
       ...create,
       input: { name: "Synthetic ÁRBOL Ñ", balance: 0 },
@@ -393,14 +392,45 @@ describe("authorized accounts, balance adjustment and exact aggregates", () => {
       requestId: id(309),
       input: { name: "synthetic árbol ñ", balance: 0 },
     };
-    expect(
-      await run(
-        `${save(first)} ${reject(duplicate, "unique_violation", "EB_DUPLICATE_NAME")}`,
-        `(SELECT count(*) FROM public.accounts)`,
-        1,
-        setup,
-      ),
-    ).toBe(1);
+    const isolated = await DisposableDatabase.create();
+    try {
+      await isolated.sql(
+        readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
+      );
+      const { manifest, sources } = readMigrations(process.cwd());
+      // Vary the column before dependent backup views exist, then install the
+      // complete original checksum-verified schema without dropping any object.
+      await isolated.sql(
+        migrationTransaction(
+          {
+            ...manifest,
+            migrations: manifest.migrations.filter(
+              (migration) => migration.id < "0114_",
+            ),
+          },
+          "hosted",
+          sources,
+        ),
+      );
+      await isolated.sql(
+        `ALTER TABLE public.accounts ALTER COLUMN name TYPE text COLLATE "C";`,
+      );
+      await isolated.sql(migrationTransaction(manifest, "hosted", sources));
+      expect(
+        await isolated.sql(
+          `SELECT attcollation::regcollation::text FROM pg_attribute WHERE attrelid='public.accounts'::regclass AND attname='name';`,
+        ),
+      ).toBe('"C"');
+      expect(
+        lastJson(
+          await isolated.sql(`BEGIN; ${fixture} ${claims()}
+        ${save(first)} ${reject(duplicate, "unique_violation", "EB_DUPLICATE_NAME")}
+        RESET ROLE; SELECT to_jsonb((SELECT count(*) FROM public.accounts)); ROLLBACK;`),
+        ),
+      ).toBe(1);
+    } finally {
+      await isolated.dispose();
+    }
   });
 
   it("returns the same normalized receipt without repeating versions, timestamps or delivery", async () => {

@@ -94,6 +94,7 @@ import {
   searchReindexReceiptSchema,
   isDataMutation,
   matchesBudgetReceipt,
+  matchesAccountReceipt,
   accountCommandSchema,
   accountMutationResultSchema,
   categoryCommandSchema,
@@ -269,6 +270,11 @@ export function createDataAdapter(input: {
       if (
         operation === "onboarding.mutate" &&
         !matchesOnboardingReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "account.mutate" &&
+        !matchesAccountReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
       if (

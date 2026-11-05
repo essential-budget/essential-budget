@@ -4950,5 +4950,33 @@
   "packages/platform/tests/budget-entry-session.integration.test.ts": {
     "kind": "test",
     "reason": "Concurrent entry reads, bounded coherence retry, failure cleanup, cancellation and reentrant lifecycle"
+  },
+  "packages/core/src/account-receipt.ts": {
+    "kind": "pure",
+    "reason": "Explicit account receipt, revision and optimistic presentation policy; unit-only per-file coverage"
+  },
+  "packages/core/src/account-state.ts": {
+    "kind": "pure",
+    "reason": "Explicit account receipt, revision and optimistic presentation policy; unit-only per-file coverage"
+  },
+  "packages/platform/src/account-journal.ts": {
+    "kind": "effect",
+    "reason": "Budget-scoped durable storage, request lifecycle, recovery and mutation orchestration; pure account policy lives in core"
+  },
+  "packages/platform/src/account-collection.ts": {
+    "kind": "effect",
+    "reason": "Budget-scoped durable storage, request lifecycle, recovery and mutation orchestration; pure account policy lives in core"
+  },
+  "packages/core/tests/account-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/tests/account-collection.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/tests/account-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
   }
 }

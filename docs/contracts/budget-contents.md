@@ -63,3 +63,40 @@ or subscribe financial routes to live updates. Those consumers must use the
 existing navigation mutation, financial mutation pipeline and convergence boundary
 as their retained screens are implemented. No route placeholder is treated as a
 completed destination.
+
+## Account mutation state
+
+The scoped account collection consumes a validated full account read and the
+shared mutation pipeline. It confirms create, metadata update and absolute balance
+adjustment only from a committed receipt matching the request ID, budget, target,
+next safe version and requested fields. Creation must return version one and no
+bank link. Defaulted and normalized input fields are compared after schema parsing.
+A malformed or unrelated response is an unknown write outcome, never confirmed data.
+
+Presentation drafts remain separate from complete confirmed entities. New drafts
+have no invented committed version or timestamps. Exact decimal ranks determine
+order; unranked creation drafts follow ranked rows. Reads and writes retain integer
+minor units and existing server authorization. View access cannot start a new write.
+A denied read or write clears financial rows and authority immediately; recovery
+records remain scoped to their original instance, person and budget.
+
+Each request is persisted atomically before dispatch in the browser journal.
+Uncertain delivery retains the original command and identifier across reload;
+recovered commands do not optimistically rewrite current rows. Explicit retry
+reuses the same request, and only a correlated receipt or definite rejection
+retires it. Corrupt storage and failed persistence block new writes until explicit
+recovery. A failed journal removal does not reverse a committed receipt: cleanup
+remains pending and must succeed before new writes. Read/write journal bounds agree.
+
+The latest accepted individual receipt and the latest complete read have separate
+revision markers. Out-of-order receipts reconcile each entity's version, while a
+receipt at or below the latest complete read cannot resurrect a missing account.
+Reads below a known receipt revision are rejected as stale. Convergence must use
+the complete-read marker so an individual write cannot hide unrelated changes.
+Reads started before local mutation are fenced; identical reads and in-flight
+writes coalesce. Closing the lifetime clears observers and financial state, cancels
+work and rejects late publication without erasing durable uncertain requests.
+
+This controller does not yet add account deletion, a route, editor, account-grid
+preferences or financial Realtime composition. Those remain explicit 06.2 work.
+No server schema, archive format, dependency or frontend version changes here.

@@ -1,3 +1,8 @@
+import { createAccountCollection } from "../../packages/platform/src/account-collection.js";
+import { createBrowserAccountJournal } from "../../packages/platform/src/account-journal.js";
+import { memoryStorage } from "../../packages/platform/tests/restore-setup-fixture.js";
+import { platformError } from "../../packages/core/src/errors.js";
+import { accountCommandSchema } from "../../packages/core/src/accounts.js";
 import { restoreCommitRequestSchema } from "../../packages/core/src/restore-jobs.js";
 import {
   personalExportContextSchema,
@@ -214,6 +219,70 @@ it("runs every shared data method against actual committed SQL and independent f
     history: 0,
     transactions: 0,
   });
+  const accountJournal = createBrowserAccountJournal(
+    memoryStorage(),
+    { instance: session.instanceId, user: session.userId },
+    result.budgetId,
+  );
+  const accountLifetime = new AbortController();
+  const accountCollection = createAccountCollection({
+    context: session,
+    lifetime: accountLifetime.signal,
+    initial: accounts,
+    journal: accountJournal,
+    data: {
+      listAccounts: adapter.listAccounts,
+      async mutateAccount(context, command, options) {
+        await adapter.mutateAccount(context, command, options);
+        // The real transaction commits, but the first response is lost in transit.
+        throw platformError("transport_outcome_unknown");
+      },
+    },
+  });
+  const adjusted = accountCommandSchema.parse({
+    command: "account.adjustBalance",
+    requestId: id(9939),
+    budgetId: result.budgetId,
+    accountId: result.accountId,
+    expectedVersion: accounts.items.find((row) => row.id === result.accountId)!
+      .version,
+    input: { balance: 1500 },
+  });
+  if (adjusted.command !== "account.adjustBalance")
+    throw new Error("Invalid synthetic account adjustment");
+  await expect(accountCollection.mutate(adjusted)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(accountJournal.read()).toEqual([adjusted]);
+  accountCollection.dispose();
+  const reloadedAccounts = await adapter.listAccounts(session, {
+    budgetId: result.budgetId,
+  });
+  const recoveredAccounts = createAccountCollection({
+    context: session,
+    lifetime: accountLifetime.signal,
+    initial: reloadedAccounts,
+    journal: accountJournal,
+    data: adapter,
+  });
+  expect(recoveredAccounts.getSnapshot().pending).toHaveLength(1);
+  await recoveredAccounts.retry(adjusted.requestId);
+  expect(recoveredAccounts.getSnapshot().pending).toEqual([]);
+  expect(accountJournal.read()).toEqual([]);
+  const independentlyReadAccount = JSON.parse(
+    await database.sql(`\\set QUIET on
+    SELECT jsonb_build_object('balance',balance,'version',version) FROM public.accounts WHERE id='${result.accountId}';`),
+  );
+  expect(independentlyReadAccount).toEqual({
+    balance: 1500,
+    version: adjusted.expectedVersion + 1,
+  });
+  expect(
+    recoveredAccounts
+      .getSnapshot()
+      .rows.find((row) => row.id === result.accountId),
+  ).toMatchObject(independentlyReadAccount);
+  accountLifetime.abort();
   await database.sql(personalExportSeed);
   const personalRequest = {
     operation: "begin" as const,

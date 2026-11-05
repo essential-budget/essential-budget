@@ -14232,3 +14232,75 @@ invalidation and cancellation, and verify the original concurrency limit. Do not
 add sleeps, increase the limit or discard the late-response checks.
 
 D1031 resolution: Replacement reads await the canceled opening settlement while financial state is invalidated immediately. Both direct budget switch and immediate close/reopen pass over the real DataAdapter with its original limit. All 937 platform cases pass; no sleep or limit change is introduced.
+
+## D1032 — Account receipts are not correlated with the requested financial target
+
+Review found that DataAdapter validates account result shape and request ID but
+accepts a different budget, account, version or unapplied metadata under that ID.
+Before the account editor consumes these responses, correlate the complete command
+and retain ambiguous writes for exact-request recovery. The focused adapter regression fails as expected because a foreign account is
+accepted. Preserve `.local/account-state-receipt-first.log`; corrected focused
+coverage passes, with broader verification pending.
+
+D1032 resolution (2026-11-05): Complete command/receipt correlation now rejects wrong budgets, targets, versions and fields as unknown outcomes. The corrected adapter regression, 954-case platform run and 36 actual SQL cases pass.
+
+## D1033 — New account journal can write a record beyond its recovery read bound
+
+Review of the new journal found that its read path rejects records longer than
+16,384 characters but its write path lacked the same guard. A valid command with
+an unusually long icon identifier could become unreadable after reload. Reject
+such records before storage or mutation dispatch, retaining the existing record.
+The focused regression covers this operational persistence bound; it is not an
+account-count quota or a change to server command limits.
+
+D1033 resolution (2026-11-05): The journal rejects oversized commands before storage and dispatch. Focused tests preserve existing records and verify exact scope/identity recovery; all 58 final account/adapter cases pass.
+
+## D1034 — Account display-order coverage misses ranked-after-unranked comparison
+
+The first full unit gate passes all 1,281 cases but rejects account-state branch
+coverage at 97.5% (39 of 40). Statements, functions and lines are complete. Add the
+missing independently asserted ordering of a later ranked draft after an earlier
+unranked draft; retain the original strict per-file threshold. Preserve
+`.local/account-state-coverage-first.log`.
+
+D1034 resolution (2026-11-05): The independently specified ranked-after-unranked ordering case covers the missing branch. All 178 pure files now meet per-file 100% statements/branches/functions/lines across 1,281 unit cases.
+
+## D1035 — Account collection type is not exposed through the platform boundary
+
+The first static graph passes ten tasks and stops at the unused exported
+`AccountCollection` type; concurrent component/build work is interrupted and is
+not passing evidence. Export the consumer type through the existing platform
+contract boundary alongside `AccountViewRow`, then rerun the unchanged checks.
+Preserve `.local/account-state-static-first.log`.
+
+D1035 resolution (2026-11-05): AccountCollection and AccountViewRow are exposed as platform consumer types. The full seventeen-task static/build/component graph passes with the unused-export check unchanged.
+
+## D1036 — Existing account collation regression fails against the current schema
+
+The account/adapter SQL run passes 35 cases, including actual lost-response
+recovery, and fails the existing Unicode case-uniqueness case. Its fixture changes
+the account name column collation; the disposable process boundary intentionally
+sanitizes the SQL diagnostic. Preserve `.local/account-state-database.log` and
+capture the exact SQLSTATE inside the disposable database before deciding whether
+the failure is a fixture dependency or a production regression. The original
+50.322-second graph is not passing SQL evidence.
+
+D1036 diagnosis: SQLSTATE `0A000` reports that `eb_private.backup_source_rows`
+depends on the account name column. The fixture now changes the collation before
+that view is installed, then applies all original checksum-verified migrations in
+an additional owned disposable database. It asserts the actual `C` collation and
+preserves both accented-name duplicate rejection and the independent row count.
+No production view, migration, permission or uniqueness rule is changed.
+
+D1036 resolution (2026-11-05): The disposable fixture varies collation before dependent views are created and then installs all checksum-verified migrations. All 36 account/adapter SQL cases pass, including the unchanged accented duplicate and row-count assertions. No production SQL changes.
+
+## D1037 — New account fixtures lose discriminated command types
+
+The corrected static graph passes fifteen tasks but rejects the journal fixture's
+unnarrowed create union and the adapter fixture's widened command string. Runtime
+behavioral cases had passed; that does not establish TypeScript validity. Narrow
+the parsed synthetic create command and preserve the update literal. Keep strict
+fixture typing and rerun affected cases plus the full static graph. Preserve
+`.local/account-state-static.log`; its interrupted checks are not passing evidence.
+
+D1037 resolution (2026-11-05): The fixture explicitly narrows creation and preserves the update discriminator. All seventeen static/build/component tasks pass. The final expanded denial/recovery fixture also passes the 58-case focused rerun and platform lint/type checks.

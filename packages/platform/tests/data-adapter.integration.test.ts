@@ -926,3 +926,60 @@ describe("scoped financial collection reads", () => {
     },
   );
 });
+
+describe("account receipt correlation", () => {
+  const update = {
+    command: "account.update" as const,
+    requestId: id,
+    budgetId: id,
+    accountId: id,
+    expectedVersion: 1,
+    patch: { name: "Renamed" },
+  };
+  const account = {
+    id,
+    budgetId: id,
+    name: "Renamed",
+    description: null,
+    iconName: null,
+    type: "checking",
+    sortOrder: "1",
+    balance: 250,
+    bankAccountId: null,
+    lastModifiedBy: id,
+    createdAt: "2026-11-05T00:00:00.000Z",
+    updatedAt: "2026-11-05T00:00:00.000Z",
+    version: 2,
+  };
+  it("refuses unrelated account, budget, version or unapplied fields even with a matching request ID", async () => {
+    let entity = account;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return {
+        requestId: id,
+        entities: [{ kind: "account", entity }],
+        deleted: [],
+        scopeRevision: 1,
+      };
+    });
+    for (const patch of [
+      { id: other },
+      { budgetId: other },
+      { version: 1 },
+      { name: "Unchanged" },
+    ]) {
+      entity = { ...account, ...patch };
+      await expect(
+        state.adapter.mutateAccount(state.session, update),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    entity = account;
+    await expect(
+      state.adapter.mutateAccount(state.session, update),
+    ).resolves.toMatchObject({ entities: [{ entity: account }] });
+    state.scope.clear();
+  });
+});
