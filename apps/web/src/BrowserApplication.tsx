@@ -1,3 +1,4 @@
+import type { BrowserArchiveMaintenance } from "@essential-budget/platform/browser-archive-maintenance";
 import type { PwaSession } from "./pwa-session.js";
 import { useEffect, useState } from "react";
 import {
@@ -22,6 +23,7 @@ export function BrowserApplication({
   guestSession,
   incomingLink,
   pwa,
+  maintenance,
 }: {
   controller: BrowserSession;
   connections: BrowserConnections;
@@ -29,6 +31,7 @@ export function BrowserApplication({
   guestSession: LocaleSession;
   incomingLink: string | null;
   pwa?: PwaSession | undefined;
+  maintenance?: BrowserArchiveMaintenance | undefined;
 }) {
   const snapshot = useBrowserSnapshot(controller);
   const ready = snapshot.status === "ready" ? snapshot : null;
@@ -80,6 +83,7 @@ export function BrowserApplication({
         key={key}
         runtime="web"
         pwa={pwa}
+        maintenance={maintenance}
         session={scoped?.key === key ? scoped.session : guestSession}
       />
     </BrowserSessionProvider>

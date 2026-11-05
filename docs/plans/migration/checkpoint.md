@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## Startup archive cleanup; continue budget exports (2026-11-05)
+
+Localized restore is committed as `0a3afb1`, documentation mirror `572032c`,
+with 671 original non-document files and staged bytes preserved. The current
+increment wires disposable page-owned cleanup into the website/PWA, with exact
+ownership, nonwaiting locks, acknowledged bounded steps and localized retry.
+D945's reproduced large-batch gap is corrected without changing existing one-batch
+or uncertain-handle behavior. See [startup cleanup evidence](evidence/05.5-startup-archive-cleanup.md).
+
+All eleven new lifecycle integrations, all 214 native storage cases and all 45 PWA
+cases pass; only the existing WebKit installation-protocol check is skipped. Both
+languages/engines reclaim 600 names online and offline, preserve active other-tab
+work and retain unverified bytes. All 1,211 units/143 files pass. All 160 pure
+TypeScript files meet per-file four-metric 100% (3,785/2,998/803/3,499). Inventory is
+1,143; frontend 0.0.90; dependencies and SQL catalogs are unchanged. Twenty-three
+implementation hashes and actual measured pure hashes are bound under
+`.local/archive-maintenance-`. All 25 components, twenty mutation/recovery smoke
+cases, formatting and artifact hygiene pass (1,505 sources/41 artifacts). Bound
+source/coverage match, and owned databases, profiles and gateways are independently
+absent. Final documentation receives another formatting/hygiene check before the
+guarded local commit/mirror. D946 is next unused; D944 retains its earlier unexplained timeout.
+
+Continue the owner-facing budget export dependency. Existing renewable generation
+holds, metadata and authenticated byte downloads, portable budget assembly and
+archive delivery are implemented. Compose them under a disposable production Worker,
+then add generation discovery/create/export controls to the selected budget using
+the shared modal and current-session capabilities. Prove actual saved-file recovery
+and permissions before advancing the slice. Phase 05 remains In progress. Continue
+through checkpoints and compaction without GCP or desktop prerequisites.
+
 ## Localized restore; continue export and startup recovery (2026-11-05)
 
 Production runtime is committed as `97e01d4`, documentation mirror `517ad88`,

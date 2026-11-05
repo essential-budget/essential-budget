@@ -4522,5 +4522,53 @@
   "scripts/tests/restore-admission.database.test.ts": {
     "kind": "test",
     "reason": "Real disposable SQL admission, absence, authority, privilege and concurrent-commit controls."
+  },
+  "packages/core/src/archive-maintenance.ts": {
+    "kind": "pure",
+    "reason": "Bound startup archive cleanup messages."
+  },
+  "packages/platform/src/archive-maintenance-worker.ts": {
+    "kind": "effect",
+    "reason": "Own disposable startup archive cleanup, native lifecycle and localized retry."
+  },
+  "packages/platform/src/browser-archive-maintenance.ts": {
+    "kind": "effect",
+    "reason": "Own disposable startup archive cleanup, native lifecycle and localized retry."
+  },
+  "packages/platform/src/browser/archive-maintenance.worker.ts": {
+    "kind": "effect",
+    "reason": "Own disposable startup archive cleanup, native lifecycle and localized retry."
+  },
+  "apps/web/src/archive-maintenance.worker.ts": {
+    "kind": "effect",
+    "reason": "Own disposable startup archive cleanup, native lifecycle and localized retry."
+  },
+  "apps/web/src/archive-maintenance-worker.ts": {
+    "kind": "effect",
+    "reason": "Own disposable startup archive cleanup, native lifecycle and localized retry."
+  },
+  "apps/web/src/ArchiveMaintenanceStatus.tsx": {
+    "kind": "effect",
+    "reason": "Own disposable startup archive cleanup, native lifecycle and localized retry."
+  },
+  "packages/core/tests/archive-maintenance.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verify cleanup correlation, bounded effects, cancellation and disposable ownership."
+  },
+  "packages/platform/tests/browser-archive-maintenance.integration.test.ts": {
+    "kind": "test",
+    "reason": "Verify cleanup correlation, bounded effects, cancellation and disposable ownership."
+  },
+  "packages/platform/tests/archive-maintenance-worker.integration.test.ts": {
+    "kind": "test",
+    "reason": "Verify cleanup correlation, bounded effects, cancellation and disposable ownership."
+  },
+  "scripts/browser/archive-maintenance-fixture.ts": {
+    "kind": "test",
+    "reason": "Native startup cleanup preserves active/foreign files and reclaims abandoned canonical jobs."
+  },
+  "scripts/browser/archive-maintenance.spec.ts": {
+    "kind": "test",
+    "reason": "Native startup cleanup preserves active/foreign files and reclaims abandoned canonical jobs."
   }
 }

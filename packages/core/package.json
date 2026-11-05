@@ -295,6 +295,10 @@
     "./restore-intent": {
       "types": "./dist/restore-intent.d.ts",
       "default": "./dist/restore-intent.js"
+    },
+    "./archive-maintenance": {
+      "types": "./dist/archive-maintenance.d.ts",
+      "default": "./dist/archive-maintenance.js"
     }
   },
   "scripts": {

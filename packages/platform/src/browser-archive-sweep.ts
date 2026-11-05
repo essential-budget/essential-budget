@@ -2,10 +2,13 @@ import {
   archiveJobDirectoryId,
   archiveStagingDirectory,
 } from "@essential-budget/core/archive-job-files";
-import { archiveIndexFailure } from "@essential-budget/core/archive-staging";
+import {
+  archiveIndexFailure,
+  type ArchiveJob,
+} from "@essential-budget/core/archive-staging";
 import { platformError } from "@essential-budget/core/errors";
 import { openBrowserArchiveIndex } from "./browser-archive-index.js";
-import { reclaimBrowserArchiveJob } from "./browser-archive-job-cleanup.js";
+import { reclaimBrowserArchiveJobStep } from "./browser-archive-job-cleanup.js";
 import { createBrowserArchiveResources } from "./browser-archive-resources.js";
 import { findArchiveDirectory } from "./browser-archive-directory.js";
 import { interruptible } from "./async-request.js";
@@ -13,14 +16,16 @@ import type { ArchiveJobEnvironment } from "./browser-archive-job-ports.js";
 
 /** Dedicated-Worker-only bounded discovery. Each yield accounts for one candidate;
  * the caller controls scheduling and must terminate this Worker on completion,
- * cancellation or pending cleanup. No age threshold or whole-origin name set is used. */
+ * cancellation or pending cleanup. Opt-in continuation yields each committed batch;
+ * uncertain native work still ends the sweep. No age threshold or whole-origin name set is used. */
 export async function* sweepBrowserArchiveJobs(
   environment: ArchiveJobEnvironment,
   lifetime: AbortSignal,
+  continueCommittedBatches = false,
 ): AsyncGenerator<
   {
     jobId: string | null;
-    state: "complete" | "busy" | "pending" | "foreign";
+    state: "complete" | "busy" | "pending" | "foreign" | "more";
   },
   void
 > {
@@ -32,6 +37,23 @@ export async function* sweepBrowserArchiveJobs(
   let index: Awaited<ReturnType<typeof openBrowserArchiveIndex>> | undefined;
   let iterator:
     AsyncIterableIterator<[string, { readonly kind: string }]> | undefined;
+  async function* reclaim(jobId: string, expected?: Readonly<ArchiveJob>) {
+    for (;;) {
+      if (owner.signal.aborted) throw platformError("cancelled");
+      const result = await reclaimBrowserArchiveJobStep(
+        environment,
+        jobId,
+        owner.signal,
+        expected,
+      );
+      if (owner.signal.aborted) throw platformError("cancelled");
+      const more = continueCommittedBatches && result.more;
+      yield { jobId, state: more ? ("more" as const) : result.state };
+      // Only committed metadata progress with closed handles and a released
+      // lock permits another acknowledged batch in this Worker.
+      if (!more) return result.state === "pending";
+    }
+  }
   try {
     index = await openBrowserArchiveIndex(environment.indexedDB, owner.signal);
     index.signal.addEventListener("abort", cancel, { once: true });
@@ -40,17 +62,7 @@ export async function* sweepBrowserArchiveJobs(
     do {
       const page = await index.list(cursor, owner.signal);
       for (const job of page.jobs) {
-        const state = await reclaimBrowserArchiveJob(
-          environment,
-          job.id,
-          owner.signal,
-          job,
-        );
-        if (owner.signal.aborted) throw platformError("cancelled");
-        yield { jobId: job.id, state };
-        // Pending native work can retain its lock. Never accumulate uncertain
-        // handles across jobs; let the parent terminate and start a fresh sweep.
-        if (state === "pending") return;
+        if (yield* reclaim(job.id, job)) return;
         if (owner.signal.aborted) throw platformError("cancelled");
       }
       cursor = page.next;
@@ -74,14 +86,7 @@ export async function* sweepBrowserArchiveJobs(
       if (jobId === null || entry.kind !== "directory") {
         yield { jobId: null, state: "foreign" };
       } else {
-        const state = await reclaimBrowserArchiveJob(
-          environment,
-          jobId,
-          owner.signal,
-        );
-        if (owner.signal.aborted) throw platformError("cancelled");
-        yield { jobId, state };
-        if (state === "pending") return;
+        if (yield* reclaim(jobId)) return;
       }
       if (owner.signal.aborted) throw platformError("cancelled");
     }

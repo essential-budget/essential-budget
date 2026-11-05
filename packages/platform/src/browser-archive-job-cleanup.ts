@@ -42,7 +42,8 @@ export async function cleanupBrowserArchiveJobLocked(
   const resources = createBrowserArchiveResources(controller.signal);
   let index: Awaited<ReturnType<typeof openBrowserArchiveIndex>> | undefined;
   let state: "complete" | "pending" | "foreign" = "pending",
-    closed: boolean;
+    closed: boolean,
+    progressed = false;
   try {
     if (!lock.held) throw platformError("cancelled");
     index = await openBrowserArchiveIndex(
@@ -119,6 +120,7 @@ export async function cleanupBrowserArchiveJobLocked(
     else if (!job) state = "complete";
     else {
       const purge = await current.purgeNames(job, controller.signal);
+      progressed = purge.removed > 0 && !purge.done;
       if (purge.done && (await current.finishCleanup(job, controller.signal)))
         state = "complete";
     }
@@ -139,11 +141,12 @@ export async function cleanupBrowserArchiveJobLocked(
   return {
     state: !closed && state === "complete" ? ("pending" as const) : state,
     canRelease: closed,
+    more: closed && state === "pending" && progressed,
   };
 }
 
 /** A dedicated cleanup Worker may reclaim only a nonwaiting exclusive job lock. */
-export async function reclaimBrowserArchiveJob(
+export async function reclaimBrowserArchiveJobStep(
   environment: ArchiveJobEnvironment,
   id: string,
   signal: AbortSignal,
@@ -157,7 +160,7 @@ export async function reclaimBrowserArchiveJob(
   }
   if (target && target.id !== id) throw platformError("invalid_input");
   const lock = await acquireBrowserArchiveLock(environment.locks, id, signal);
-  if (!lock) return "busy" as const;
+  if (!lock) return { state: "busy" as const, more: false };
   const result = await cleanupBrowserArchiveJobLocked(
     environment,
     id,
@@ -165,6 +168,18 @@ export async function reclaimBrowserArchiveJob(
     signal,
     target,
   );
+  const more = result.more && lock.held && !signal.aborted;
   if (result.canRelease) lock.release();
-  return result.state;
+  return { state: result.state, more };
+}
+
+/** Existing callers retain one bounded attempt and the original cleanup states. */
+export async function reclaimBrowserArchiveJob(
+  environment: ArchiveJobEnvironment,
+  id: string,
+  signal: AbortSignal,
+  expected?: Readonly<ArchiveJob>,
+) {
+  return (await reclaimBrowserArchiveJobStep(environment, id, signal, expected))
+    .state;
 }

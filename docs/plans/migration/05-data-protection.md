@@ -1,5 +1,13 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [startup archive cleanup increment](evidence/05.5-startup-archive-cleanup.md)
+reclaims abandoned encrypted scratch work through a disposable Worker. Exact
+ownership and exclusive locks preserve active and unverified files. Committed
+metadata batches continue automatically; uncertain native work stops with a
+localized retry. Both languages and browser engines verify offline cleanup and
+600-name recovery, while all 214 storage and 45 PWA regression cases pass. Budget
+export controls remain required. Continue website/PWA work without GCP or desktop.
+
 The [localized restore increment](evidence/05.5-restore-ui.md) connects actual
 selected ZIPs, independent passphrases, grouped SQL projection, verified images and
 three explicit preference choices. Durable tracking survives reload; serialized

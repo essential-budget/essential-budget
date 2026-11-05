@@ -1,3 +1,5 @@
+import type { BrowserArchiveMaintenance } from "@essential-budget/platform/browser-archive-maintenance";
+import { ArchiveMaintenanceStatus } from "./ArchiveMaintenanceStatus.js";
 import type { PwaSession } from "./pwa-session.js";
 import { PwaStatus } from "./PwaStatus.js";
 import { IonApp, IonContent, IonPage, IonRouterOutlet } from "@ionic/react";
@@ -40,15 +42,18 @@ export function App({
   runtime,
   session,
   pwa,
+  maintenance,
 }: {
   runtime: Runtime;
   session: LocaleSession;
   pwa?: PwaSession | undefined;
+  maintenance?: BrowserArchiveMaintenance | undefined;
 }) {
   return (
     <LocaleProvider session={session}>
       <IonApp data-runtime={runtime}>
         {pwa && <PwaStatus session={pwa} />}
+        {maintenance && <ArchiveMaintenanceStatus controller={maintenance} />}
         <IonReactRouter>
           <IonRouterOutlet>
             <Route exact path="/" component={HomePage} />

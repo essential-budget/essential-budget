@@ -2,6 +2,10 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  archiveCleanupPending:
+    "Some temporary backup files still need cleanup. You can keep using the app and try again.",
+  archiveCleanupPreserved:
+    "Some temporary files could not be verified and were preserved. You can keep using the app and try again.",
   restoreTitle: "Restore Backups",
   restoreNotSubmitted:
     "This restore was not submitted, and its temporary preparation has ended. Continue to select and verify the backups again.",
@@ -212,6 +216,10 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  archiveCleanupPending:
+    "Algunos archivos temporales de respaldo aún necesitan limpieza. Puedes seguir usando la aplicación y volver a intentarlo.",
+  archiveCleanupPreserved:
+    "Algunos archivos temporales no se pudieron verificar y se conservaron. Puedes seguir usando la aplicación y volver a intentarlo.",
   restoreTitle: "Restaurar copias de seguridad",
   restoreNotSubmitted:
     "Esta restauración no se envió y su preparación temporal ha terminado. Continúa para seleccionar y verificar las copias de nuevo.",

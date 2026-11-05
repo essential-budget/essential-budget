@@ -1,3 +1,5 @@
+import { createBrowserArchiveMaintenance } from "@essential-budget/platform/browser-archive-maintenance";
+import { createArchiveMaintenanceWorker } from "./archive-maintenance-worker.js";
 import { createPersonalExportWorker } from "./personal-export-worker.js";
 import { createPortableRecoveryWorker } from "./portable-recovery-worker.js";
 import { createPwaSession } from "./pwa-session.js";
@@ -115,6 +117,20 @@ const pwa =
         reload: () => location.reload(),
       })
     : undefined;
+const maintenance =
+  runtime === "web"
+    ? createBrowserArchiveMaintenance({
+        createWorker: createArchiveMaintenanceWorker,
+        createId: () => crypto.randomUUID(),
+      })
+    : undefined;
+const pauseMaintenance = () => maintenance?.cancel();
+const resumeMaintenance = (event: PageTransitionEvent) => {
+  if (event.persisted) void maintenance?.start();
+};
+window.addEventListener("pagehide", pauseMaintenance);
+window.addEventListener("pageshow", resumeMaintenance);
+void maintenance?.start();
 const connections = createBrowserConnections(storage);
 let incomingLink: string | null = null;
 if (browser) {
@@ -143,6 +159,7 @@ createRoot(container).render(
         guestSession={session}
         incomingLink={incomingLink}
         pwa={pwa}
+        maintenance={maintenance}
       />
     ) : (
       <App runtime={runtime} session={session} />
@@ -151,6 +168,9 @@ createRoot(container).render(
 );
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
+    window.removeEventListener("pagehide", pauseMaintenance);
+    window.removeEventListener("pageshow", resumeMaintenance);
+    maintenance?.dispose();
     pwa?.dispose();
     browser?.dispose();
     session.dispose();
