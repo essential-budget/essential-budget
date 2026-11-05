@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [06.2 grouping storage checkpoint](evidence/06.2-budget-sharing-storage.md)
+persists explicit Personal/Shared state and preserves version-1 recovery while new
+budget captures use version 2. The selected SQL scope has 293 passing cases after
+its recorded fixture correction. All 907 platform integrations, 1,258 units,
+seventeen static/build/component tasks, final root typing/lint and twenty smoke
+cases pass; all 171 pure files meet per-file four-metric 100%. All eight replacement-browser
+recovery cases pass. Budget read/mutation consumers and the retained grid
+remain next; complete 06.2/Phase 06 and existing-data upgrade acceptance stay open.
+Frontend remains 0.0.97.
+
 The [06.2 ownership checkpoint](evidence/06.2-budget-ownership.md) resolves D988
 with transactional co-owner deletion refusal, an owner-only count read and the
 retained bilingual warning. All 85 selected SQL cases, 907 platform integrations,

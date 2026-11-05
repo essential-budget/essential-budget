@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Grouping storage verified; continue budget reads and grid (2026-11-05)
+
+Ownership is committed as `e699f74`, with documents-only mirror `8eeb63c`; all
+671 original non-document files and staged bytes remain preserved. Shared migration
+0119 persists explicit Personal/Shared state; hosted migration 0120 records captured
+content versions, retains old snapshots and strictly restores both budget formats.
+Source payloads and exact byte receipts remain unchanged. See
+[storage evidence](evidence/06.2-budget-sharing-storage.md).
+
+The selected SQL scope is 293 cases across twenty files, combining passing scopes
+with the corrected constraint/catalog rerun. All 907 platform integrations, 1,258
+units, seventeen static/build/component tasks, final root typing/lint and twenty
+mutation/recovery smoke cases pass. All 171 pure files meet the four-metric gate
+with 3,999/3,210/840/3,702 measured totals. Both raw catalogs regenerate; frontend
+remains 0.0.97. All eight replacement-browser cases pass (209.343-second graph), including
+Shared state recovered after destroying the source database and profile. D999–D1003 retain
+their original findings and corrected scoped evidence; next unused ID is D1004.
+
+Verify final formatting/privacy/links, source/coverage
+bindings and owned disposable-resource absence. Record the guarded implementation
+commit and separate documents-only mirror in `.local/budget-sharing-commit-receipt.json`.
+Continue directly into authorized budget read/mutation propagation and the retained
+grouped grid. Preserve exact old mutation receipts and durable journals when
+extending response fields; validate fresh read shapes and reconcile confirmed
+versions without inventing grouping from permission or member count. The saved
+setting is authoritative and Shared can remain with one member.
+
+Review the retained grid dependency before installation, preserve selection/order
+and scoped grid settings, then continue accounts/categories. Existing-data upgrade
+workflows and deferred desktop parity remain open. No GCP, new chat, final handoff
+or further permission is needed; this checkpoint continues the same work.
+
 ## Co-owner deletion verified; continue explicit grouping state (2026-11-05)
 
 Manual forms are committed as `24163a7`, with documents-only mirror `5944f0d`;
