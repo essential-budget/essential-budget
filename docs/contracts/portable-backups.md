@@ -13,6 +13,31 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Personal export lifetime
+
+The browser's ready session supplies a personal export lifetime manager. It accepts
+only a strict begin request, reuses its exact admission identity, and renews before
+allowing encryption to start. Captured metadata and content counts are immutable;
+renewal may only extend the lease. The callback receives a frozen captured header,
+an abort signal and a current-session/deadline check.
+
+Personal holds renew every fifteen minutes, using a conservative window shorter
+than the server's hour lease. Both monotonic and wall time are checked, including
+when timers were delayed by suspension; backward clock movement also refuses work.
+Each remote operation has a bounded wait. Sign-out, connection changes and caller
+cancellation interrupt the consumer. A lost admission reply retains its request ID
+for exact retry; it never creates a replacement capture silently.
+
+Cleanup uses a fresh bounded signal after ordinary caller cancellation, but never
+sends a request under a different or revoked session. A single bounded discard may
+leave work for scheduled maintenance; this returns an unconfirmed release without
+throwing away successful output. Callback failures remain the primary failure even
+if disposal fails. The slot remains occupied until the cleanup attempt settles.
+
+Budget export uses the same lifetime mechanism with its existing shorter server
+lease and unchanged immutable-generation checks. Personal archive encryption and
+verified browser delivery remain separate required steps.
+
 ## Immutable personal export and browser access
 
 An authenticated personal capture copies all thirteen personal kinds and pins the

@@ -1,5 +1,32 @@
 # Migration session checkpoint
 
+## Personal export lifetime; continue archive assembly (2026-11-04)
+
+Immutable capture is committed as `6680336`, documentation mirror `72111cb`, with
+all 671 original non-document files and staged bytes preserved. The personal export
+lifetime manager is now supplied by the active browser session. It renews before
+use, checks immutable metadata and both clocks, aborts on session changes, and
+attempts independent bounded disposal. Budget and personal paths share one lifetime
+manager; existing budget behavior is retained. See [the evidence](evidence/05.5-personal-export-session.md).
+
+All 78 integration cases/six suites and the real SQL adapter round trip pass.
+Static passes 1,156 units/135 files; all 152 pure files meet per-file four-metric
+100% (3,431/2,678/746/3,161). Final build/lint/types and root static pass. D876 retains
+the original unused-binding lint failure and correction. Source inventory 1,052;
+catalog 104 tables/1,051 columns; portable kinds/references 48/144; licenses 1,271;
+frontend 0.0.82. Twelve implementation/152 pure hashes are bound under
+`.local/personal-export-session-`.
+
+All twenty browser smoke cases pass in a 77.714-second graph. Artifact verification
+passes five tasks/two cached in 7.716 seconds (1,397 source inputs/36 artifacts).
+Final hygiene passes six tasks/four cached in 5.915 seconds (1,398 inputs/36
+artifacts); formatting, all bound hashes and owned-resource absence pass. Guarded
+local commit/documentation mirror follows, then continue the encrypted personal
+writer and browser archive staging/verification/delivery. Use bounded encrypted temporary metadata for catalog
+assembly; never retain a whole archive or plaintext catalog on disk. Streamed recovery
+and localized UI remain required. D877 next unused. No GCP or desktop prerequisite.
+Continue through compaction.
+
 ## Immutable personal capture; continue encrypted delivery (2026-11-04)
 
 The personal source checkpoint is committed as `9f7bca5`, mirror `3d0a36a`, with

@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D876 — Personal export session retains an unused destructured operation
+
+The first session package graph fails platform lint on an unused operation binding
+while removing the already validated RPC envelope from capture metadata. Seven of
+ten tasks finish successfully in 4.551 seconds; two tasks are cached. Use the shared
+context schema to strip the known envelope after strict response correlation,
+then rerun the package gate. Preserve `.local/personal-export-session-packages-first.log`.
+
+Resolution: parse the already correlated reply through the shared context schema,
+stripping only the known operation envelope. Corrected package checks pass ten
+tasks/two cached in 6.145 seconds; final composition checks pass ten tasks/three
+cached in 5.562 seconds. All 78 affected integration cases pass, including original
+budget lifetime controls. No runtime validation is weakened.
+
 ## D875 — Personal disposal fixture mixes a mutation with statement-snapshot readback
 
 The first immutable capture/source graph passes 22 of 23 cases across two suites

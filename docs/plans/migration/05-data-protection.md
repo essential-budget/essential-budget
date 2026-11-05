@@ -1,5 +1,13 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [personal export lifetime increment](evidence/05.5-personal-export-session.md)
+connects captures to the active browser session, renews before use and during long
+work, and attempts bounded disposal afterward. Budget and personal exports share
+one lifetime manager while retaining separate validated data contracts. Sign-out,
+clock changes, stale replies and changed capture metadata stop work. All 78 affected
+integration cases and the real SQL adapter round trip pass. Continue encrypted
+personal archive composition and localized recovery UI without GCP or desktop.
+
 The [immutable personal export increment](evidence/05.5-personal-export-capture.md)
 adds current-user capture, durable exact retry, image holds and bounded reads,
 renewal and disposal. Scheduled cleanup reuses the existing restore maintenance

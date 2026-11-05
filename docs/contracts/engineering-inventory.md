@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1049 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1052 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Personal export lifetime in 05.5
+
+The [personal export lifetime increment](../plans/migration/evidence/05.5-personal-export-session.md)
+connects captures to the active browser session, renews before use and during long
+work, and attempts bounded disposal afterward. Budget and personal exports share
+one lifetime manager while retaining separate validated data contracts. Sign-out,
+clock changes, stale replies and changed capture metadata stop work. All 78 affected
+integration cases and the real SQL adapter round trip pass. Continue encrypted
+personal archive composition and localized recovery UI without GCP or desktop.
+
+The common effectful lifetime manager preserves scoped admission, conservative
+wall/monotonic deadlines, bounded renew/release calls and guaranteed slot cleanup.
+Pure renewal validation binds every immutable capture field and all content counts.
+All 152 pure files retain four-metric per-file 100%, with 3,431/2,678/746/3,161
+covered statements/branches/functions/lines. Source inventory is 1,052; catalog
+remains 104 tables/1,051 columns, portable kinds/references 48/144 and licenses 1,271.
+Frontend advances to 0.0.82. No dependency, database migration or product copy changes.
 
 ## Immutable personal export in 05.5
 
