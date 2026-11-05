@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## Production recovery assets; continue localized restore (2026-11-05)
+
+Grouped recovery is committed as `ab54f27`, documentation mirror `887791f`, preserving
+671 original non-document files and staged bytes. The current increment wires the
+production Worker into the active session and bundles the existing decoder, exact
+artifact review and upstream notices. PWA static caching uses bounded buffering for
+that decoder after reproducing and correcting D931's persistent-cache failure.
+See [production runtime evidence](evidence/05.5-recovery-runtime.md).
+
+All thirty native delivery/recovery cases pass. Nine PWA runtime cases pass; the
+pre-existing Chromium-only installation inspection remains inapplicable to WebKit.
+Five cache boundary controls and 1,203 units/141 files pass. All 158 pure files meet
+per-file four-metric 100% (3,747/2,962/795/3,462). Inventory is 1,118; frontend 0.0.88;
+catalog and dependencies are unchanged. Twenty-five implementation hashes and all
+measured pure hashes are bound under `.local/recovery-runtime-`. All twelve additional native
+PWA regression cases and twenty mutation/recovery smoke cases pass. Final sixteen-task
+closeout and complete formatting pass; hygiene inspects 1,476 sources/40 artifacts.
+All hashes/coverage match and owned temporary resources are absent. The last document
+edit receives another formatting/hygiene check before commit/mirror.
+D931–D932 preserve original observations and corrections; D933 next unused.
+
+Continue localized restore controls with explicit three-way preference review,
+uncertain-admission reconciliation, durable publication observation and device
+adoption only after confirmed publication. Keep requests, jobs and any resumption
+state scoped to the instance/user. Exercise actual production Files/Workers, SQL
+and verified image services together in both browser engines. Budget export controls
+and startup temporary-job recovery remain required. Phase 05 is In progress;
+continue through checkpoints and context compaction without GCP or desktop gates.
+
 ## Grouped recovery; continue production recovery controls (2026-11-04)
 
 Disposable recovery is committed as `41be522`, documentation mirror `37250df`, with

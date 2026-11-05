@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1111 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1118 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Production recovery runtime in 05.5
+
+The [production recovery runtime](../plans/migration/evidence/05.5-recovery-runtime.md) bundles the
+selected-file Worker and pinned image decoder with the website/PWA. Exact package,
+asset and notice verification pass. Both browsers recover real saved archives with
+the built decoder; offline byte checks and update controls pass after a bounded
+static-cache correction. Localized restore, durable completion/device adoption and
+combined native SQL/image evidence remain required. Continue without GCP or desktop.
+
+Seven new wiring, effect and fixture sources bring inventory to 1,118. The pinned
+image decoder gains exact package/lock/asset verification and its unchanged upstream
+notices. All 1,203 units/141 files pass; all 158 pure files retain per-file four-metric
+100%, totaling 3,747 statements, 2,962 branches, 795 functions and 3,462 lines.
+No dependency version or database schema changes. Frontend advances to 0.0.88.
 
 ## Grouped recovery composition in 05.5
 

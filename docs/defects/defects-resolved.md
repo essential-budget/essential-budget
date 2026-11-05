@@ -12924,3 +12924,28 @@ D928–D930 resolution: use the projection value explicitly, the existing
 established `invalid_image` rejection. Final package/root checks pass nine tasks;
 all 58 affected integrations pass, including all fourteen grouped lifecycle controls.
 See [grouped recovery evidence](../plans/migration/evidence/05.5-grouped-restore.md).
+
+## D931 — Expanded recovery precache never controls the first PWA fixture page
+
+The first production-runtime PWA run times out in the Chromium `beforeEach` hook
+after 45.1 seconds while waiting for a service-worker controller. The two production
+recovery Worker/image controls had passed in Chromium and WebKit. Stop the remaining
+batch and inspect registration, install and asset responses; do not extend deadlines
+or claim offline support from the successful bundle alone. Preserve
+`.local/recovery-runtime-pwa-tests.log` and the isolated error context.
+
+## D932 — Static cache controls expect a UI error from an internal reader
+
+The first bounded-cache integration run passes three of five cases in 175 ms
+(graph 2.265 seconds). The cancellation/deadline assertions expect a platform
+`cancelled` value, while the reused internal reader rejects with `request_interrupted`.
+The mismatched deferred assertion also produces one reported unhandled rejection.
+Preserve `.local/recovery-runtime-cache-integrations.log`; correct the expectation
+to the existing reader contract and retain producer cancellation and timer checks.
+
+D931–D932 resolution: buffer only the exact static decoder under a 16 MiB cap and
+bounded lifetime before cache insertion. The original persistent-browser control
+now passes in both engines; all nine applicable runtime cases pass, including offline
+exact-byte checks. The low-disk blob-reserve explanation remains an explicitly stated
+inference. Correct internal cancellation expectations pass all five boundary controls
+without reported unhandled errors. See [runtime evidence](../plans/migration/evidence/05.5-recovery-runtime.md).
