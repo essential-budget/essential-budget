@@ -12650,3 +12650,33 @@ the corrected final graph passes all 185 affected cases across fourteen suites i
 projection/validation pass. Both raw catalogs regenerate; existing deadlines and
 constraints remain intact. The full initial run and earlier failures remain distinct
 from final corrected proof.
+
+## D911 — Authenticated recovery can emit an image before later source rows
+
+The new ordering control reorders an authenticated archive to put its image first.
+The unchanged recovery engine emits that image at position zero while the last data
+callback is position four. The focused run fails one control with twenty unselected
+cases in 3.70 seconds (5.924-second graph). Preserve the original assertion and
+`.local/restore-image-order-counterexample.log`. Defer bounded encrypted image
+descriptors until all source rows and required projection work finish; do not hold
+whole archives or plaintext images in memory or temporary files.
+
+Resolution: bounded encrypted descriptors now defer images until complete source
+rows and cooperative projection. All 44 affected integration and sixteen native
+browser delivery cases pass. The original counterexample remains recorded; see
+[ordered recovery evidence](../plans/migration/evidence/05.5-restore-image-order.md).
+
+## D912 — First ordered-recovery draft violates cleanup and callback lint rules
+
+The first build graph passes four tasks and fails platform lint in 3.472 seconds:
+optional iterator access is split ambiguously, cleanup throws from finally, and a
+fixture callback parameter is unused. Separate iterator creation, preserve the
+original projection error while collecting any closure failure, and throw after
+cleanup. Type the fixture callback signature separately from its parameter-free
+implementation. Do not disable lint rules. Integration execution did not begin.
+Original log: `.local/restore-image-order-build-first.log`.
+
+Resolution: separate iterator creation and typed fixture signatures satisfy lint;
+closure errors are collected outside finally while retaining the original failure.
+The expanded build and integration controls, including stalled closure and original
+error preservation, pass. No lint rule or deadline was relaxed.

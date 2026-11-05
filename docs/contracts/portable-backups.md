@@ -10,6 +10,17 @@ device-preference adoption, complete recovery and budget export screens, and sta
 recovery of pending temporary jobs remain required. Metadata, CRC or authentication
 alone never establishes a verified domain restore.
 
+## Data and projection before images
+
+The selected archive owns an encrypted descriptor spool. Recovery validates every
+source data stream before decrypting or decoding images, regardless of descriptor
+order in the authenticated catalog. A cooperative projection callback may complete
+bounded steps before images are consumed. Each step and iterator closure is bounded;
+there is no whole-restore duration quota. Cancellation preserves original failures
+and always disposes the spool and catalog. This boundary does not itself establish
+successful SQL projection or atomic publication. See the
+[ordered recovery evidence](../plans/migration/evidence/05.5-restore-image-order.md).
+
 ## Personal export screen and save handoff
 
 The current session supplies a transient export controller. The existing passphrase

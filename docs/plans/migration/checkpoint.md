@@ -1,5 +1,28 @@
 # Migration session checkpoint
 
+## Ordered recovery; continue current-session restore composition (2026-11-04)
+
+Personal export UI is committed as `a5d9ca2`, documentation mirror `97d9d28`, with
+671 original non-document files and staged bytes preserved. The current increment
+validates all source rows before images and adds a cooperative projection boundary
+using bounded encrypted descriptors. D911 and D912 retain the original failures and
+verified corrections in the [evidence](evidence/05.5-restore-image-order.md).
+
+All 44 affected integrations, sixteen native delivery cases and fifty native
+selected-file/catalog cases pass. All 1,180 units/139 files pass; all 156 pure files
+meet per-file four-metric 100% (3,588/2,798/769/3,309). Package/static/artifact checks
+pass. Six implementation hashes and 156 measured pure-source hashes are bound under
+`.local/restore-image-order-`. Inventory remains 1,089; frontend 0.0.87; no UI,
+dependency or schema change. All twenty mutation/recovery smoke cases and final
+hygiene pass. Final formatting, privacy/links, hash/coverage binding and independent
+owned-resource absence precede the guarded local commit/mirror.
+
+Continue current-session staging and whole-selection renewal, bounded row appends,
+projection, verified image upload and durable atomic publication. Explicit device
+preference adoption, localized recovery, budget export controls and startup cleanup
+remain required. D913 next unused. Phase 05 remains In progress. Continue without
+GCP or desktop prerequisites; checkpoints and compaction do not stop implementation.
+
 ## Localized personal export; continue streamed restore (2026-11-04)
 
 Disposable Worker implementation is committed as `a774896`, documentation mirror

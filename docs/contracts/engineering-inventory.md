@@ -2,6 +2,19 @@
 
 Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1089 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
+## Ordered streamed recovery in 05.5
+
+The [ordered recovery increment](../plans/migration/evidence/05.5-restore-image-order.md) validates
+all source rows before processing any image, using bounded encrypted descriptors.
+A cooperative projection boundary preserves cancellation and original failures.
+All 44 affected integration cases and sixteen native delivery cases pass locally.
+Full SQL restore composition, grouped selection, durable completion and the recovery
+screen remain required. Continue website/PWA implementation without GCP or desktop.
+
+The existing platform orchestration owns these effects. Inventory remains 1,089;
+all 156 pure files retain per-file four-metric 100%. No dependency, schema, new
+production module or UI version change is required.
+
 ## Localized personal export and native delivery in 05.5
 
 The [localized personal export increment](../plans/migration/evidence/05.5-personal-export-ui.md)

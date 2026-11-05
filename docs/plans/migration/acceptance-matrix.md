@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [ordered recovery increment](evidence/05.5-restore-image-order.md) validates
+all source rows before processing any image, using bounded encrypted descriptors.
+A cooperative projection boundary preserves cancellation and original failures.
+All 44 affected integration cases and sixteen native delivery cases pass locally.
+Full SQL restore composition, grouped selection, durable completion and the recovery
+screen remain required. Continue website/PWA implementation without GCP or desktop.
+
 The [localized personal export increment](evidence/05.5-personal-export-ui.md)
 adds the signed-in English/Spanish export dialog, explicit device preferences,
 passphrase recovery preparation and bounded service-worker registration. Both
