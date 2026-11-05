@@ -36,21 +36,23 @@ Use bundled theme/icon defaults rather than a public gallery. Verify signed-out,
 
 ### 06.2 Budgets, accounts, and categories
 
-The [navigation data checkpoint](evidence/06.2-budget-navigation.md) implements
-current-person selection/order, current rights, version conflicts, replay and
-portable-source compatibility. All twenty mutation/recovery smoke cases pass. The [durable controller](evidence/06.2-budget-navigation-session.md) now covers
-scoped journals, optimistic state and concurrent refresh. The
-[manual-form checkpoint](evidence/06.2-budget-forms.md) adds retained create/edit and
-explicit conflict resolution over immutable full details. All 34 affected browser
-cases, twenty mutation/recovery smoke cases and 24 scoped visual comparisons pass.
-The [ownership checkpoint](evidence/06.2-budget-ownership.md) resolves D988 with a
-serialized refusal and authorized owner-count warning; all 85 selected SQL cases,
-24 form/ownership browser cases and twenty smoke cases pass. Continue explicit
-personal/shared state and the grouped grid, then accounts/categories. The
-[storage/recovery checkpoint](evidence/06.2-budget-sharing-storage.md) now persists
-that state and preserves version-1 recovery; all eight replacement-browser
-recovery cases pass. The [read checkpoint](evidence/06.2-budget-sharing-reads.md) now propagates the
-setting and safely refreshes historical receipts. The retained grid remains next. Appearance/sharing and later creation modes remain
+The [navigation data checkpoint](evidence/06.2-budget-navigation.md) and
+[durable controller](evidence/06.2-budget-navigation-session.md) establish personal
+selection/order, authorization, exact replay, scoped journals and concurrent reads.
+The [manual forms](evidence/06.2-budget-forms.md) preserve create/edit and conflict
+behavior; [ownership](evidence/06.2-budget-ownership.md) adds transactional co-owner
+deletion refusal and its authorized warning. [Grouping storage](evidence/06.2-budget-sharing-storage.md)
+and [current reads](evidence/06.2-budget-sharing-reads.md) preserve explicit
+Personal/Shared state and version-1 recovery without rewriting old receipts.
+
+The [retained grid checkpoint](evidence/06.2-budget-grid.md) implements grouped
+rows, local selection preview, durable within-group ordering, and scoped column
+visibility/order/sizing. Encrypted personal export and explicit restore include
+the device layout. Its SQL, platform, unit, browser, mutation and visual evidence
+is recorded separately; frontend advances to 0.0.98.
+
+Continue D1014 responsive toolbar overflow and actual financial Open readiness,
+then accounts/categories. Appearance/sharing and later creation modes remain
 pending. No whole 06.2 acceptance is inferred.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.

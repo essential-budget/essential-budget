@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## Retained grid verified; continue responsive toolbar (2026-11-05)
+
+The read prerequisite is committed as `25287da`, with documents-only mirror
+`55afed2`. The current grid increment implements saved Personal/Shared grouping,
+local selection preview, durable within-group reorder and scoped column layouts.
+Personal export/recovery includes explicitly selected device layouts. Frontend
+advances to 0.0.98. See [grid evidence](evidence/06.2-budget-grid.md).
+
+Verified scope: 34 selected SQL cases, 911 platform integrations, 1,268 units,
+seventeen static/build/component tasks, twenty mutation/recovery smoke cases,
+ten Auth cases, nine applicable PWA runtime cases, eight replacement-browser
+recovery cases, 24 existing form/ownership cases and 28 distinct affected grid/
+onboarding cases. All 173 pure files meet per-file four-metric 100%, totaling
+4,065/3,259/866/3,759. Sixteen final retained visual comparisons have zero measured
+differences and no diagnostic overlay. Failed harness attempts retain their actual
+scope and logs; the existing Chromium-specific install check is skipped in WebKit.
+
+D1006–D1013 and D1015–D1021 have scoped resolutions. Next unused ID is D1022.
+D1014 remains open for the current narrow toolbar overflow. Final formatting, root
+analysis, privacy/link, source/coverage and owned-resource checks pass. Record the
+guarded implementation/documents-only commit with
+`.local/grid-commit-receipt.json`, preserving original worktree files and staged
+bytes. Continue immediately into D1014; private implementation notes are in
+`.local/toolbar-next-notes.txt`. Never make the base Toolbar import its modal,
+since StandardModalLayout already consumes Toolbar. Preserve the retained
+measurement/overflow presentation and lifecycle, with pure width decisions and
+native responsive/keyboard proof.
+
+Then complete actual financial Open readiness through concurrent scoped reads,
+accounts and categories. Appearance/sharing, financial destinations, full 06.2,
+Phase 06, production upgrade and desktop parity remain open. Grid selection alone
+is not financial navigation. No GCP, desktop detour, new chat, final handoff or
+additional permission is required. Keep implementing after the local commit.
+
 ## Grouping reads verified; continue retained grid (2026-11-05)
 
 Grouping storage is committed as `ff90561`, with documents-only mirror `986171e`;

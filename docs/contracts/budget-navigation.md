@@ -80,3 +80,20 @@ refresh cannot invalidate a newer bootstrap. Sign-out and group changes close th
 controller and discard late responses without erasing uncertain journal records.
 
 See the [controller evidence](../plans/migration/evidence/06.2-budget-navigation-session.md).
+
+## Grouped budget list and device layout
+
+The retained list groups budgets only from confirmed saved Personal/Shared state.
+A shared budget with one owner remains Shared. A row awaiting complete details
+uses an updating group. Row selection previews list actions; opening a financial
+destination remains a separate consumer. Within-group dragging uses the existing
+durable reorder command and preserves other groups' positions. Cross-group,
+pending and stale-order attempts cannot write.
+
+Device column layouts are instance/person-scoped presentation preferences. Their
+closed version-2 contract contains four unique column identifiers, order/visibility,
+sizing mode and bounded integral widths for fixed sizing. The control column is
+not stored. Writes persist before publication and retain explicit retry on failure.
+Personal export can capture the layout with other device preferences; restore adopts
+it only when the person selects that existing option. No budget authority derives
+from a device layout. See the [grid evidence](../plans/migration/evidence/06.2-budget-grid.md).

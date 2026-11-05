@@ -1,6 +1,27 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1216 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1226 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained grid dependencies and scoped layouts in 06.2
+
+The [grid checkpoint](../plans/migration/evidence/06.2-budget-grid.md) adds
+Community/React 36.3.0 for the retained budget consumer. Only ag-stack 36.3.0 and
+ag-charts-types 14.3.0 are new transitive lock entries. All nine resolved runtime
+packages are MIT, with retained notices in the static build and PWA cache; the
+recorded advisory/deprecation review reports no selected findings. The current
+React/TypeScript baseline is supported. The grid loads dynamically and registers
+only required Community modules. Version-specific legacy SASS adaptations preserve
+the reference geometry without a diagnostic overlay.
+
+Two pure core modules own strict versioned column preferences and grouping/reorder
+policy. Browser measurement and committed preference writes stay at the effect
+boundary; hosted SQL independently validates archived layouts. Existing personal
+formats remain compatible, and restore uses explicit device-preference adoption.
+All 173 pure files meet unit-only per-file four-metric 100%; the evidence records
+1,268 units, 911 integrations, final build checks and scoped browser proof. The
+full JS/CSS output adds 1,074,707 raw bytes, including the separate grid chunk and
+styles. Its code is absent from the static entry dependency graph; it is precached
+for the PWA. This does not complete all financial consumers or release gates.
 
 ## Grouping projection and exact old receipts in 06.2
 

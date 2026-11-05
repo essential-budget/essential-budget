@@ -1536,3 +1536,12 @@ directories. Subsequent checks cover both temporary roots. The earlier profile
 lifecycle cause remains unestablished; this increment changes no browser fixture
 or production storage code. Do not infer that removal fixes the underlying
 retention mechanism.
+
+## D1014 — Budget toolbar actions overflow a narrow viewport
+
+The retained budget grid adds another action to the foundation toolbar's fixed
+content branch. Narrow viewport review shows actions extending past the available
+width. The reference toolbar provides responsive overflow, which has not yet been
+ported with this consumer. Implement its retained overflow behavior and verify
+keyboard, touch, localized labels and enlarged text before complete budget-screen
+acceptance. This is the next related UI checkpoint, not a desktop dependency.

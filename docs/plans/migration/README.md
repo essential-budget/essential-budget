@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.2 grouped-grid checkpoint](evidence/06.2-budget-grid.md) implements retained
+grouping, within-group ordering and instance/person-scoped column settings, including
+explicit layout recovery after encrypted export. All 911 platform integrations,
+1,268 units, seventeen static/build/component tasks, twenty mutation/recovery smoke
+cases, ten authentication cases and nine applicable PWA runtime cases pass. All
+173 pure files meet per-file four-metric 100%. Eight replacement-browser cases pass;
+retained visual comparison and native grid interactions have scoped evidence.
+Frontend is 0.0.98. Continue responsive toolbar overflow (D1014), financial Open
+readiness and accounts/categories. Full 06.2/Phase 06 remain In progress.
+
 The [06.2 ownership checkpoint](evidence/06.2-budget-ownership.md) resolves D988
 with transactional co-owner deletion refusal, an owner-only count read and the
 retained bilingual warning. All 85 selected SQL cases, 907 platform integrations,

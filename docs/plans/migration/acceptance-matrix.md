@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [06.2 grouped-grid checkpoint](evidence/06.2-budget-grid.md) implements retained
+grouping, within-group ordering and instance/person-scoped column settings, including
+explicit layout recovery after encrypted export. All 911 platform integrations,
+1,268 units, seventeen static/build/component tasks, twenty mutation/recovery smoke
+cases, ten authentication cases and nine applicable PWA runtime cases pass. All
+173 pure files meet per-file four-metric 100%. Eight replacement-browser cases pass;
+retained visual comparison and native grid interactions have scoped evidence.
+Frontend is 0.0.98. Continue responsive toolbar overflow (D1014), financial Open
+readiness and accounts/categories. Full 06.2/Phase 06 remain In progress.
+
 The [06.2 grouping read checkpoint](evidence/06.2-budget-sharing-reads.md) carries
 persisted state through current reads and new receipts while preserving exact old
 receipt replay. All 46 selected SQL cases pass after the recorded fixture correction;
