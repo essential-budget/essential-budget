@@ -4774,5 +4774,33 @@
   "scripts/tests/budget-navigation.database.test.ts": {
     "kind": "test",
     "reason": "Actual personal navigation persistence, conflicts, authorization, rollback and concurrent writes"
+  },
+  "packages/core/src/budget-navigation-state.ts": {
+    "kind": "pure",
+    "reason": "Immutable authoritative navigation reconciliation and bounded optimistic presentation"
+  },
+  "packages/core/tests/budget-navigation-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Receipt/read ordering, immutable state and accessible optimistic navigation"
+  },
+  "packages/platform/src/budget-navigation-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped atomic browser storage preserves exact uncertain selection/order intents"
+  },
+  "packages/platform/src/budget-navigation-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped IO, durable replay, shared mutation pipeline and stale-result fencing"
+  },
+  "packages/platform/tests/budget-navigation-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Committed navigation, uncertainty, reload, concurrency, recovery and lifecycle boundaries"
+  },
+  "packages/platform/tests/budget-navigation-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Exact navigation replay, tab and scope isolation, corrupt storage preservation and bounded parsing"
+  },
+  "packages/platform/tests/synthetic-realtime-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Shared isolated native-protocol peer exercises the actual Realtime client without network access"
   }
 }

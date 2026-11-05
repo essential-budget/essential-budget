@@ -188,7 +188,8 @@ export function createDataAdapter(input: {
       if (controller.signal.aborted) throw platformError("cancelled");
       if (
         bound.mode !== "hosted" &&
-        (operation.startsWith("onboarding.") ||
+        (operation === "bootstrap.refresh" ||
+          operation.startsWith("onboarding.") ||
           operation.startsWith("budget-navigation.") ||
           operation.startsWith("backup.") ||
           operation.startsWith("restore.") ||
@@ -228,7 +229,7 @@ export function createDataAdapter(input: {
           mutation ? "transport_outcome_unknown" : "retry_later",
         );
       if (
-        operation === "bootstrap" &&
+        (operation === "bootstrap" || operation === "bootstrap.refresh") &&
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
@@ -594,6 +595,10 @@ export function createDataAdapter(input: {
     ),
     bootstrap: (context: ConnectionContext, options: OperationOptions = {}) =>
       run(context, "bootstrap", undefined, bootstrapSchema, options),
+    refreshBootstrap: (
+      context: SessionContext,
+      options: OperationOptions = {},
+    ) => run(context, "bootstrap.refresh", undefined, bootstrapSchema, options),
     readChanges(
       context: SessionContext,
       request: unknown,

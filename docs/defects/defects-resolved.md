@@ -13655,3 +13655,53 @@ discriminants while malformed envelope variables still reach the real runtime
 validator. The corrected seventeen-task static/build/component graph passes,
 as do all 882 platform integrations, 1,248 units, 84 selected SQL cases and twenty
 mutation/recovery smoke cases. No production validation or typing gate is weakened.
+
+## D980 — Composed navigation fixture uses a deferred declaration rejected by lint
+
+The first controller closeout graph passes thirteen of seventeen tasks but the
+platform lint gate rejects a deferred response variable assigned only once after
+its closure is created. Six build/type tasks, the pure state cases and all 35
+focused controller/journal/session cases already pass; these do not replace the
+failed lint gate. Create the deferred response before the responder closure and
+use an explicit hold flag to keep the same initial-read/late-read behavior.
+Preserve `.local/navigation-session-static-final.log` and rerun the full graph.
+
+D980 resolution: The deferred response is created before the responder and an explicit hold flag controls the late-read path. All seventeen final static/build/component tasks and all 903 platform integrations pass; the original lint failure is retained.
+
+## D981 — Composed realtime navigation test reaches only one held read
+
+The new settings-hint integration case expects navigation, budget rows and
+bootstrap reads to start independently before any response is released. Its first
+run reaches only one held read; 28 other session/subscription cases pass. Preserve
+`.local/navigation-session-realtime.log`, identify the missing request paths and
+fix the underlying fixture or runtime cause before claiming convergence evidence.
+
+Investigation identifies a runtime cause: ordinary bootstrap clears the hosted
+transport binding and advances its epoch before receiving metadata. Starting it
+alongside navigation and collection reads cancels both before dispatch. Add an
+explicit same-session refresh operation, retain initial-bootstrap fencing, and
+verify concurrent reads plus revoked, malformed, cancelled and superseded refresh
+boundaries. The new operation uses the existing bootstrap RPC and changes no SQL.
+
+D981 resolution: The explicit same-session refresh keeps established transport identity during independent reads, while revocation, malformed responses, identity changes, failure and cancellation fence prior work. A superseded refresh cannot invalidate a newer binding. The composed three-read assertion passes, as do all 903 platform integrations, twenty mutation/recovery smoke, ten Auth and eighteen native-browser onboarding cases. Initial-bootstrap fencing and uncertainty assertions remain intact.
+
+## D982 — SQL adapter test mapping omits same-session bootstrap refresh
+
+The first static graph after adding the refresh operation passes fifteen tasks,
+but root TypeScript rejects the SQL adapter fixture's now-incomplete operation
+map. Add the existing bootstrap RPC mapping and its empty argument envelope, then
+exercise the refresh method against the actual disposable database. Preserve
+`.local/navigation-session-static-refresh-final.log` and rerun the gates.
+
+D982 resolution: The test SQL mapping includes the existing no-argument bootstrap RPC for refresh, and the actual shared-adapter database scenario exercises it with all existing methods and independent financial readback. That scenario and all seventeen static/build/component tasks pass.
+
+## D983 — Onboarding closeout invocation forwards a cache option to Playwright
+
+The scoped onboarding command through the generic local wrapper appends its cache
+flag after the argument separator. Playwright rejects that unsupported option
+before executing any scenario. Preserve `.local/navigation-session-onboarding-final.log`;
+invoke the existing Turborepo task with its cache option before the separator and
+keep the same network guard, scope and assertions. This is an invocation failure,
+not a passing or failing browser scenario.
+
+D983 resolution: The explicit Turborepo invocation places its local-cache flag before the separator and preserves the network guard. All eighteen unchanged onboarding scenarios pass in Chromium and WebKit. The rejected wrapper invocation remains separate evidence; no browser assertion or timeout is weakened.

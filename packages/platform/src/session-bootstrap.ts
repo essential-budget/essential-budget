@@ -34,7 +34,7 @@ export type SessionBootstrapState = Readonly<
 export function createSessionBootstrap(input: {
   connection: ConnectionContext;
   scope: AdapterScope;
-  data: Pick<DataAdapter, "bootstrap">;
+  data: Pick<DataAdapter, "bootstrap" | "refreshBootstrap">;
 }) {
   const connection = Object.freeze(
     connectionContextSchema.parse(input.connection),
@@ -89,11 +89,15 @@ export function createSessionBootstrap(input: {
   }
 
   function start(keepReady = false): Promise<Readonly<Bootstrap>> {
+    const current =
+      keepReady && state.status === "ready" ? state.context : null;
     const operation = Promise.resolve()
       .then(() => {
         active();
         return interruptible(
-          data.bootstrap(connection, { signal: controller.signal }),
+          current && connection.mode === "hosted"
+            ? data.refreshBootstrap(current, { signal: controller.signal })
+            : data.bootstrap(connection, { signal: controller.signal }),
           controller.signal,
         );
       })

@@ -1,7 +1,7 @@
 # Personal budget selection and ordering
 
-Status: shared SQL and browser platform contracts implemented in 06.2. The retained
-budget grid and its durable mutation controller are the next consumer. Packaged
+Status: shared SQL, browser contracts and a scoped durable controller are
+implemented in 06.2. The retained budget grid is the next consumer. Packaged
 native operation mapping remains deferred; its adapter returns an explicit
 unavailable capability for these operations.
 
@@ -44,3 +44,31 @@ checks remain separate from packaged replacement-machine recovery.
 
 See the [06.2 navigation evidence](../plans/migration/evidence/06.2-budget-navigation.md)
 for measured scope, commands and remaining consumers.
+
+## Browser controller and recovery
+
+The session owns one lazily loaded navigation controller. Immutable confirmed
+state is distinct from optimistic selection/order and uncertain commands. Writes
+use the shared mutation pipeline, validate the whole command before dispatch, and
+persist its exact UUID/payload first. Concurrent identical requests share one
+operation; another intent waits while the earlier result is uncertain. A matching
+committed receipt retires its journal. Older receipt replay cannot replace a newer
+confirmed read or rewind either authoritative version.
+
+Each browser journal record has its own atomic key scoped to instance and person,
+so another tab's intent survives reload. Recovered commands require explicit exact
+retry and do not appear optimistically. Corrupt, oversized or mismatched records
+remain retained and block writes with a separate recovery error. A failed cleanup
+also blocks new writes until explicit recovery can finish it. Readable server data
+remains available; an authoritative read never silently retires an unknown write.
+
+Settings hints refresh prerequisites, loaded navigation and budget rows
+concurrently. An unopened navigation controller adds no network read. The
+`bootstrap.refresh` operation uses the existing bootstrap RPC within an already
+established hosted session. Initial bootstrap still replaces its binding; a
+successful same-session refresh preserves independent reads and writes. Revoked,
+failed, malformed or identity-changing refreshes invalidate that binding. An old
+refresh cannot invalidate a newer bootstrap. Sign-out and group changes close the
+controller and discard late responses without erasing uncertain journal records.
+
+See the [controller evidence](../plans/migration/evidence/06.2-budget-navigation-session.md).

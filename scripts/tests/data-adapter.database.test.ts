@@ -58,6 +58,7 @@ it("runs every shared data method against actual committed SQL and independent f
       async execute(call) {
         const names = {
           bootstrap: "fn_session_bootstrap",
+          "bootstrap.refresh": "fn_session_bootstrap",
           "budget.mutate": "fn_budget_mutate",
           "onboarding.mutate": "fn_onboarding_complete",
           "budget-navigation.read": "fn_budget_navigation_read",
@@ -95,7 +96,7 @@ it("runs every shared data method against actual committed SQL and independent f
         DO $capture$ DECLARE result jsonb; state text; message text;
         BEGIN
           BEGIN
-            result := public.${names[call.operation]}(${call.operation === "bootstrap" ? "" : json(call.request)});
+            result := public.${names[call.operation]}(${call.operation === "bootstrap" || call.operation === "bootstrap.refresh" ? "" : json(call.request)});
             PERFORM set_config('synthetic.adapter',jsonb_build_object('ok',true,'value',result)::text,true);
           EXCEPTION WHEN OTHERS THEN
             GET STACKED DIAGNOSTICS state=RETURNED_SQLSTATE, message=MESSAGE_TEXT;
@@ -119,6 +120,11 @@ it("runs every shared data method against actual committed SQL and independent f
     },
   });
   const session = scope.bind(connection, await adapter.bootstrap(connection));
+  await expect(adapter.refreshBootstrap(session)).resolves.toMatchObject({
+    state: "ready",
+    instanceId: session.instanceId,
+    user: { id: session.userId },
+  });
   const result = await dataConformance(adapter, session);
   expect(result.mutationFamilies).toBe(7);
   const queued = await adapter.requestReindex(session, {

@@ -250,6 +250,7 @@ export {
   type MutationOptions,
 } from "./mutation-pipeline.js";
 export { type BudgetCollection } from "./budget-collection.js";
+export { type BudgetNavigationSession } from "./budget-navigation-session.js";
 export { type BudgetViewRow, type BudgetSummary } from "@essential-budget/core";
 
 export { platformError } from "@essential-budget/core/errors";

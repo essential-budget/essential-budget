@@ -423,6 +423,20 @@ session. Later feature reads, mutation reconciliation and invalidation of loaded
 collections remain phase 04.2/04.3 responsibilities. Browser Auth composition and
 navigation consumers must use this owner before 04.1 is complete.
 
+## Same-session prerequisite refresh in 06.2
+
+The hosted `refreshBootstrap` method requires the current session and maps
+`bootstrap.refresh` to the existing no-argument bootstrap RPC. It preserves an
+established transport binding while independent authorized reads and writes run.
+It cannot establish an unbound session. Invalid, revoked or failed refreshes fence
+in-flight results and future requests; dispatched writes retain unknown-outcome
+semantics. Identity changes fail closed, and a superseded refresh cannot invalidate
+a newer binding. Initial bootstrap retains its original replacement semantics.
+The owner coalesces refresh calls, preserves the mounted ready state while waiting,
+and removes ready capabilities on failure or revoked prerequisites. The deferred
+native mapping explicitly rejects this hosted operation; local refresh retains its
+existing initial-bootstrap route. See [navigation controller evidence](../plans/migration/evidence/06.2-budget-navigation-session.md).
+
 ## Browser identity composition within 04.1
 
 `createBrowserSession` owns the selected project, Auth client, adapter scope and

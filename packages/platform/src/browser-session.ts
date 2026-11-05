@@ -59,6 +59,11 @@ import {
   type CollectionConvergence,
 } from "./collection-convergence.js";
 import { createBrowserBudgetJournal } from "./budget-journal.js";
+import { createBrowserBudgetNavigationJournal } from "./budget-navigation-journal.js";
+import {
+  createBudgetNavigationSession,
+  type BudgetNavigationSession,
+} from "./budget-navigation-session.js";
 import { createBrowserRestoreJournal } from "./restore-journal.js";
 import {
   createRestoreSetup,
@@ -128,6 +133,7 @@ export function createBrowserSession(
   let personalExport:
     ReturnType<typeof createPersonalExportSession> | undefined;
   let budgets: BudgetCollection | undefined;
+  let budgetNavigation: BudgetNavigationSession | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
   let personalExportSetup: (() => PersonalExportSetup) | undefined;
@@ -154,6 +160,8 @@ export function createBrowserSession(
     subscriptions = undefined;
     budgets?.dispose();
     budgets = undefined;
+    budgetNavigation?.dispose();
+    budgetNavigation = undefined;
     unsubscribeBootstrap();
     unsubscribeBootstrap = () => {};
     bootstrap?.dispose();
@@ -334,6 +342,22 @@ export function createBrowserSession(
           return;
         }
         if (snapshot.status === "ready" && !budgets && data) {
+          budgetNavigation = createBudgetNavigationSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: createBrowserBudgetNavigationJournal(
+                    effects.mutationStorage,
+                    hostedPreferenceScope(
+                      connection.projectReference,
+                      snapshot.context,
+                    ),
+                  ),
+                }
+              : {}),
+          });
           budgets = createBudgetCollection({
             context: snapshot.context,
             lifetime: scope.captureSession(snapshot.context).signal,
@@ -485,11 +509,13 @@ export function createBrowserSession(
         if (
           snapshot.status === "ready" &&
           budgets &&
+          budgetNavigation &&
           effects.realtime &&
           !convergence &&
           data
         ) {
           const collection = budgets;
+          const navigation = budgetNavigation;
           const activeData = data;
           const lifetime = scope.captureSession(snapshot.context).signal;
           subscriptions = createHostedSubscriptions({
@@ -553,17 +579,18 @@ export function createBrowserSession(
               // Hints contain no financial rows. Always use the existing mapped
               // snapshot read, including empty windows, to recheck revocation and
               // reconcile uncertain optimistic state without retiring its journal.
-              if (
+              const prerequisitesChanged =
                 cursor.state === "changes" &&
                 cursor.changes.some(
                   (change) => change.entityKind === "settings",
-                )
-              ) {
-                await Promise.all([
-                  currentBootstrap.refresh(),
-                  collection.refresh(),
-                ]);
-              } else await collection.refresh();
+                );
+              await Promise.all([
+                collection.refresh(),
+                ...(navigation.getSnapshot().confirmed
+                  ? [navigation.refresh()]
+                  : []),
+                ...(prerequisitesChanged ? [currentBootstrap.refresh()] : []),
+              ]);
               return collection.getSnapshot().scopeRevision;
             },
             invalidated: (error) => {
@@ -673,6 +700,7 @@ export function createBrowserSession(
         !personalImages ||
         !personalExport ||
         !budgets ||
+        !budgetNavigation ||
         state.status !== "ready"
       )
         throw platformError("unauthenticated");
@@ -686,6 +714,7 @@ export function createBrowserSession(
         personalExport,
         personalArchive,
         budgets,
+        budgetNavigation,
         recoverySetup,
         personalExportSetup,
         budgetBackupSetup,

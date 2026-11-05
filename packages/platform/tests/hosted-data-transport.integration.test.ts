@@ -532,3 +532,137 @@ it("requires a bound session for list reads and cancels old-group reads", async 
     ),
   );
 });
+
+describe("same-session prerequisite refresh", () => {
+  it("preserves an established binding while independent reads and writes complete", async () => {
+    const pending = deferred<Response>();
+    const entered = deferred<string>();
+    const state = harness(
+      json(ready),
+      (url, init) => {
+        expect(init.body).toBe("{}");
+        entered.resolve(url);
+        return pending.promise;
+      },
+      json({ scopeRevision: 0, budgets: [] }),
+      json(receipt),
+    );
+    const session = await state.initialize();
+    const refresh = state.adapter.refreshBootstrap(session);
+    const url = await entered.promise;
+    await expect(state.adapter.listBudgets(session)).resolves.toEqual({
+      scopeRevision: 0,
+      budgets: [],
+    });
+    await expect(state.adapter.mutateBudget(session, command)).resolves.toEqual(
+      receipt,
+    );
+    pending.resolve(await json({ ...ready, welcomeComplete: true })(url, {}));
+    await expect(refresh).resolves.toMatchObject({ welcomeComplete: true });
+  });
+
+  it("cannot establish a session through refresh alone", async () => {
+    const state = harness();
+    const session = state.scope.bind(state.connection, ready);
+    await expect(state.adapter.refreshBootstrap(session)).rejects.toMatchObject(
+      { code: "cancelled" },
+    );
+    expect(state.fetch).not.toHaveBeenCalled();
+  });
+
+  it("fences in-flight writes and future requests after revoked, malformed or failed refresh", async () => {
+    const cases: Array<{
+      value: unknown;
+      code: string | null;
+      status?: number;
+    }> = [
+      { value: required, code: null },
+      { value: {}, code: "retry_later" },
+      { value: { ...ready, instanceId: other }, code: "unauthenticated" },
+      {
+        value: { ...ready, user: { id: other, email: null } },
+        code: "unauthenticated",
+      },
+      { value: { ...ready, mode: "local" }, code: "capability_unavailable" },
+      {
+        value: { message: "synthetic failure" },
+        status: 503,
+        code: "retry_later",
+      },
+    ];
+    for (const entry of cases) {
+      const pending = deferred<Response>();
+      const entered = deferred<string>();
+      const state = harness(
+        json(ready),
+        (url) => {
+          entered.resolve(url);
+          return pending.promise;
+        },
+        json(entry.value, entry.status),
+      );
+      const session = await state.initialize();
+      const write = expect(
+        state.adapter.mutateBudget(session, command),
+      ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
+      const url = await entered.promise;
+      const refresh = state.adapter.refreshBootstrap(session);
+      if (entry.code)
+        await expect(refresh).rejects.toMatchObject({ code: entry.code });
+      else await expect(refresh).resolves.toEqual(required);
+      pending.resolve(await json(receipt)(url, {}));
+      await write;
+      await expect(state.adapter.listBudgets(session)).rejects.toMatchObject({
+        code: "cancelled",
+      });
+      expect(state.fetch).toHaveBeenCalledTimes(3);
+    }
+  });
+
+  it("does not let a superseded refresh invalidate a newer bootstrap", async () => {
+    const pending = deferred<Response>();
+    const entered = deferred<string>();
+    const state = harness(
+      json(ready),
+      (url) => {
+        entered.resolve(url);
+        return pending.promise;
+      },
+      json(ready),
+      json(receipt),
+    );
+    const session = await state.initialize();
+    const old = expect(
+      state.adapter.refreshBootstrap(session),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    const url = await entered.promise;
+    await state.initialize();
+    pending.resolve(await json(required)(url, {}));
+    await old;
+    await expect(state.adapter.mutateBudget(session, command)).resolves.toEqual(
+      receipt,
+    );
+  });
+
+  it("invalidates a cancelled refresh and discards its late ready response", async () => {
+    const pending = deferred<Response>();
+    const entered = deferred<string>();
+    const state = harness(json(ready), (url) => {
+      entered.resolve(url);
+      return pending.promise;
+    });
+    const session = await state.initialize();
+    const abort = new AbortController();
+    const refresh = expect(
+      state.adapter.refreshBootstrap(session, { signal: abort.signal }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    const url = await entered.promise;
+    abort.abort();
+    await refresh;
+    pending.resolve(await json(ready)(url, {}));
+    await expect(state.adapter.listBudgets(session)).rejects.toMatchObject({
+      code: "cancelled",
+    });
+    expect(state.fetch).toHaveBeenCalledTimes(2);
+  });
+});

@@ -1,3 +1,6 @@
+import { z } from "zod";
+import { subscriptionRequestSchema } from "@essential-budget/core";
+import { SyntheticSocket } from "./synthetic-realtime-fixture.js";
 import { readFileSync } from "node:fs";
 import { personalPortableKinds } from "@essential-budget/core/portable-manifest";
 import { personalExportRequestSchema } from "@essential-budget/core/personal-export";
@@ -22,6 +25,8 @@ const cleanups: Array<() => void> = [];
 afterEach(() => {
   for (const close of cleanups.splice(0)) close();
   vi.useRealTimers();
+  SyntheticSocket.sockets = [];
+  SyntheticSocket.respond = true;
 });
 const password = {
   email: "member@example.invalid",
@@ -33,9 +38,10 @@ async function signedOut(controller: BrowserSession) {
 }
 function fixture(
   responder?: (url: string, init: RequestInit) => Response | Promise<Response>,
-  effects: {
-    createPortableRecoveryWorker?: () => PortableRecoveryWorkerPort;
-  } = {},
+  effects: Pick<
+    Parameters<typeof createBrowserSession>[0],
+    "createPortableRecoveryWorker" | "realtime"
+  > = {},
 ) {
   const storage = memoryBrowserStorage();
   const fetch = vi.fn(async (url: string, init: RequestInit) =>
@@ -731,4 +737,195 @@ describe("authoritative welcome prerequisite refresh", () => {
     await expect.poll(() => controller.getSnapshot().status).toBe("ready");
     expect(controller.ready().budgets).not.toBe(original.budgets);
   });
+});
+
+it("loads navigation only on demand, preserves it across prerequisite refresh and invalidates late reads on sign-out", async () => {
+  const navigation = {
+    selectedBudgetId: null,
+    orderedBudgetIds: [],
+    version: 1,
+    scopeRevision: 0,
+  };
+  const deferred = deferredAuth<Response>();
+  let held = false;
+  const { controller, fetch } = fixture((url) => {
+    if (url.includes("fn_budget_navigation_read"))
+      return held ? deferred.promise : authResponse(url, navigation);
+    return authResponse(
+      url,
+      url.includes("/token?")
+        ? authSession()
+        : url.includes("/logout?")
+          ? null
+          : readyBootstrap(),
+      url.includes("/logout?") ? 204 : 200,
+    );
+  });
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const current = controller.ready().budgetNavigation;
+  expect(
+    fetch.mock.calls.some(([url]) => url.includes("fn_budget_navigation_read")),
+  ).toBe(false);
+  await current.refresh();
+  expect(current.getSnapshot().confirmed).toEqual(navigation);
+  await controller.refresh();
+  expect(controller.ready().budgetNavigation).toBe(current);
+  held = true;
+  const late = expect(current.refresh()).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  await expect
+    .poll(
+      () =>
+        fetch.mock.calls.filter(([url]) =>
+          url.includes("fn_budget_navigation_read"),
+        ).length,
+    )
+    .toBe(2);
+  await controller.signOut();
+  await late;
+  deferred.resolve(
+    authResponse(
+      browserOrigin + "/rest/v1/rpc/fn_budget_navigation_read",
+      navigation,
+    ),
+  );
+  expect(current.getSnapshot()).toMatchObject({
+    closed: true,
+    navigation: null,
+  });
+  await expect(current.refresh()).rejects.toMatchObject({ code: "cancelled" });
+  expect(controller.getSnapshot().status).toBe("signed-out");
+});
+
+it("converges loaded navigation, prerequisites and budget rows concurrently on a settings hint", async () => {
+  const baseline = readyBootstrap();
+  if (baseline.state !== "ready")
+    throw new Error("Expected ready synthetic bootstrap");
+  const initial = {
+    selectedBudgetId: baseline.selectedBudgetId,
+    orderedBudgetIds: baseline.budgets.map((budget) => budget.id),
+    version: 1,
+    scopeRevision: 4,
+  };
+  const updated = {
+    ...initial,
+    selectedBudgetId: null,
+    version: 2,
+    scopeRevision: 5,
+  };
+  const rows = baseline.budgets.map((budget) => ({
+    ...budget,
+    receiptsFirst: false,
+    shareDetailsVisibleToAll: false,
+    isAiGenerated: false,
+    themeId: null,
+    iconSetId: null,
+    createdAt: "2026-01-01T00:00:00.000Z",
+    updatedAt: "2026-01-01T00:00:00.000Z",
+  }));
+  const waits = new Map(
+    [
+      "fn_session_bootstrap",
+      "fn_budgets_read",
+      "fn_budget_navigation_read",
+    ].map((name) => [name, deferredAuth<Response>()]),
+  );
+  const started = new Set<string>();
+  let hold = false;
+  const hint = {
+    entityKind: "settings",
+    entityId: sessionUser,
+    entityVersion: 2,
+    operation: "invalidate",
+    scopeRevision: 5,
+    requestId: null,
+  };
+  const { controller } = fixture(
+    (url, init) => {
+      const name = new URL(url).pathname.split("/").at(-1) ?? "";
+      const wait = waits.get(name);
+      if (hold && wait) {
+        started.add(name);
+        return wait.promise;
+      }
+      if (name === "fn_changes_read") {
+        const { request } = z
+          .object({ request: subscriptionRequestSchema })
+          .parse(
+            JSON.parse(typeof init.body === "string" ? init.body : "null"),
+          );
+        return authResponse(url, {
+          ...request,
+          state: "changes",
+          scopeRevision: hold ? 5 : 4,
+          minimumRetainedRevision: 0,
+          changes: hold ? [hint] : [],
+        });
+      }
+      return authResponse(
+        url,
+        name === "fn_budgets_read"
+          ? { scopeRevision: 4, budgets: rows }
+          : name === "fn_budget_navigation_read"
+            ? initial
+            : url.includes("/token?")
+              ? authSession()
+              : baseline,
+      );
+    },
+    { realtime: { transport: SyntheticSocket } },
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const ready = controller.ready();
+  await expect.poll(() => ready.budgets.getSnapshot().readGeneration).toBe(1);
+  await expect.poll(() => ready.budgets.getSnapshot().refreshing).toBe(false);
+  expect(ready.budgetNavigation.getSnapshot().confirmed).toBeNull();
+  await ready.budgetNavigation.refresh();
+  hold = true;
+  const socket = SyntheticSocket.sockets[0];
+  if (!socket) throw new Error("Expected synthetic subscription peer");
+  socket.receive({
+    topic: `realtime:eb:v1:personal:${sessionUser}`,
+    event: "broadcast",
+    ref: null,
+    join_ref: null,
+    payload: {
+      event: "change",
+      payload: {
+        id: sessionUser,
+        protocolVersion: 1,
+        scope: { kind: "personal", id: sessionUser },
+        changes: [hint],
+      },
+    },
+  });
+  await expect
+    .poll(() => [...started].sort())
+    .toEqual([...waits.keys()].sort());
+  for (const [name, wait] of waits)
+    wait.resolve(
+      authResponse(
+        browserOrigin + "/rest/v1/rpc/" + name,
+        name === "fn_session_bootstrap"
+          ? { ...baseline, selectedBudgetId: null, scopeRevision: 5 }
+          : name === "fn_budgets_read"
+            ? { scopeRevision: 5, budgets: rows }
+            : updated,
+      ),
+    );
+  await expect
+    .poll(() => ready.budgetNavigation.getSnapshot().confirmed)
+    .toEqual(updated);
+  await expect
+    .poll(() => controller.ready().bootstrap.selectedBudgetId)
+    .toBeNull();
+  await expect.poll(() => ready.budgets.getSnapshot().scopeRevision).toBe(5);
+  expect(controller.ready().budgetNavigation).toBe(ready.budgetNavigation);
 });

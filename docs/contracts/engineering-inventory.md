@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1194 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1201 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Durable navigation controller in 06.2
+
+The [controller checkpoint](../plans/migration/evidence/06.2-budget-navigation-session.md)
+adds one pure state module, a scoped journal, a session controller and composition
+coverage through the actual Auth/Realtime SDKs with synthetic peers. The hosted
+same-session bootstrap refresh preserves concurrent reads while retaining revoked,
+failed and stale-session fencing. All 169 pure files meet per-file four-metric
+100%; platform, SQL and browser results remain separate measured evidence. No new
+dependency or frontend UI is added. The retained grid and financial dialogs follow.
 
 ## Personal budget navigation in 06.2
 
@@ -10,7 +20,7 @@ Existing personal settings/sort rows and portable serializers remain authoritati
 All 168 pure TypeScript files meet per-file four-metric 100%; actual SQL, platform
 integration and mutation smoke remain separate evidence. Both generated catalogs
 include the shared functions; native operation mapping is explicitly deferred.
-No dependency or frontend UI changes. The original grid/controller are next.
+No dependency or frontend UI changes. The original grid and financial consumers remain pending.
 
 ## Persisted hosted welcome in 06.1
 

@@ -37,6 +37,8 @@ export function createHostedDataTransport(
   return {
     async execute(call) {
       let responseForCleanup: Response | undefined;
+      const refresh = call.operation === "bootstrap.refresh";
+      let epoch: symbol | undefined;
       try {
         const context =
           call.operation === "bootstrap"
@@ -55,13 +57,15 @@ export function createHostedDataTransport(
           !sameSession(sessionContextSchema.parse(context.data), established)
         )
           throw new DomainError("cancelled");
-        const epoch = bootstrapEpoch;
+        epoch = bootstrapEpoch;
         const url = hostedDataDestination(
           config.projectReference,
           call.operation,
         );
         const body = JSON.stringify(
-          call.operation === "bootstrap" ? {} : { request: call.request },
+          call.operation === "bootstrap" || refresh
+            ? {}
+            : { request: call.request },
         );
         if (new TextEncoder().encode(body).byteLength > MAX_JSON_BYTES)
           throw new DomainError("invalid_input");
@@ -131,9 +135,9 @@ export function createHostedDataTransport(
           throw dataHttpFailure(response.status, value, call.operation);
         // Bootstrap runs before a session context exists. Pin its subject to the
         // same credential selection before exposing it to the scope owner.
-        if (call.operation === "bootstrap") {
+        if (call.operation === "bootstrap" || refresh) {
           const bootstrap = bootstrapSchema.safeParse(value);
-          if (!bootstrap.success) return value;
+          if (!bootstrap.success) throw new DomainError("retry_later");
           if (bootstrap.data.mode !== "hosted")
             throw new DomainError("capability_unavailable");
           const subject =
@@ -143,6 +147,18 @@ export function createHostedDataTransport(
           if (subject !== config.userId)
             throw new DomainError("unauthenticated");
           if (call.signal.aborted) throw new DomainError("cancelled");
+          if (refresh) {
+            // A prerequisite refresh shares the established lifetime with independent
+            // reads. Failed or revoked refreshes still fence every earlier request.
+            const expected = sessionContextSchema.parse(context.data);
+            if (bootstrap.data.instanceId !== expected.instanceId)
+              throw new DomainError("unauthenticated");
+            if (bootstrap.data.state !== "ready") {
+              established = null;
+              bootstrapEpoch = Symbol();
+              return value;
+            }
+          }
           if (bootstrap.data.state === "ready")
             established = Object.freeze(
               sessionContextSchema.parse({
@@ -154,6 +170,10 @@ export function createHostedDataTransport(
         }
         return value;
       } catch (error) {
+        if (refresh && epoch !== undefined && epoch === bootstrapEpoch) {
+          established = null;
+          bootstrapEpoch = Symbol();
+        }
         if (error instanceof DomainError) throw platformError(error.code);
         throw error;
       } finally {

@@ -3,6 +3,7 @@ import { z } from "zod";
 /** Native and hosted transports implement only these named data operations. */
 export const dataOperationSchema = z.enum([
   "bootstrap",
+  "bootstrap.refresh",
   "budget.list",
   "changes.read",
   "budget.mutate",

@@ -1,11 +1,19 @@
 # Acceptance and evidence matrix
 
+The [06.2 navigation controller](evidence/06.2-budget-navigation-session.md) adds
+scoped durable selection/order, uncertain recovery, monotonic receipts and concurrent
+settings convergence. It fixes a transport refresh boundary without changing SQL.
+All 903 platform integrations, 1,251 units and seventeen static/build/component
+tasks pass; all 169 pure files meet the per-file four-metric gate. All twenty
+mutation/recovery smoke, ten Auth and eighteen native-browser onboarding cases pass. The retained budget grid/create/edit UI, accounts and categories
+are next; full 06.2 and Phase 06 remain In progress.
+
 The [06.2 navigation data checkpoint](evidence/06.2-budget-navigation.md) adds
 current-user selection and complete ordering with version conflicts, current rights,
 exact receipts and portable-source coverage. All 84 affected SQL cases, 882
 platform integrations and 1,248 units pass; all 168 pure files meet the per-file
 four-metric gate. All twenty mutation/recovery smoke cases pass. The retained grid
-and durable navigation consumer are next; full 06.2 and Phase 06 remain In progress.
+and financial-screen consumers remain pending; full 06.2 and Phase 06 remain In progress.
 
 The [persisted welcome increment](evidence/06.1-welcome.md) implements hosted
 welcome state, no-budget completion, the retained bilingual welcome, exact sample

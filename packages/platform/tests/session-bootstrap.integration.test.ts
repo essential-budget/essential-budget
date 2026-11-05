@@ -138,6 +138,7 @@ describe("session-owned bootstrap", () => {
       scope: state.scope,
       data: {
         bootstrap: async () => ready,
+        refreshBootstrap: async () => ready,
       },
     });
     expect(await current.ensure()).toEqual(ready);
@@ -305,6 +306,9 @@ it("refreshes current prerequisites once without a transient remount and preserv
     status: "ready",
     bootstrap: { welcomeComplete: true },
   });
+  expect(state.transport.execute.mock.calls[1]?.[0].operation).toBe(
+    "bootstrap.refresh",
+  );
   const stopped = new AbortController();
   stopped.abort();
   await expect(
