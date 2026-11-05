@@ -39,6 +39,7 @@ describe("privileged service exchange boundaries", () => {
       { kind: "storage-read", maximum: 4195512 },
       { kind: "storage-write" },
       { kind: "user-authorization" },
+      { kind: "database-metrics" },
       { kind: "image-read", mimeType: "image/png" },
     ])
       expect(serviceResponsePolicySchema.parse(policy)).toEqual(policy);
@@ -57,6 +58,32 @@ describe("privileged service exchange boundaries", () => {
       expect(serviceResponsePolicySchema.safeParse(invalid).success).toBe(
         false,
       );
+  });
+  it("accepts only successful bounded Prometheus text responses", () => {
+    const policy = { kind: "database-metrics" as const };
+    for (const type of [
+      "text/plain",
+      "text/plain; version=0.0.4",
+      "text/plain;charset=utf-8;version=0.0.4",
+      "TEXT/PLAIN; VERSION=0.0.4; CHARSET=UTF-8",
+    ])
+      expect(serviceResponsePlan(policy, 200, type)).toEqual({
+        maximum: 2097152,
+        format: "text",
+      });
+    for (const type of [
+      null,
+      "application/json",
+      "text/plain;version=1.0",
+      "text/plain;charset=latin1",
+      "text/plain;arbitrary=true",
+    ])
+      expect(() => serviceResponsePlan(policy, 200, type)).toThrow(
+        "transport_outcome_unknown",
+      );
+    expect(() => serviceResponsePlan(policy, 403, "text/plain")).toThrow(
+      "transport_outcome_unknown",
+    );
   });
   it("preserves exact worker status, JSON and empty acknowledgement contracts", () => {
     expect(

@@ -4670,5 +4670,25 @@
   "supabase/migrations/0113_hosted_recovery_rotation.sql": {
     "kind": "effect",
     "reason": "Transactional owner-only encrypted identity rewrap preserves immutable captures, exact receipt replay and current authorization."
+  },
+  "packages/platform/src/server/hosted-capacity-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict provider metric parsing, source and volume correlation, finite byte bounds and explicit-clock freshness policy"
+  },
+  "packages/platform/src/server/hosted-capacity.ts": {
+    "kind": "effect",
+    "reason": "Bounded current provider observation through the existing server exchange with sanitized failures"
+  },
+  "packages/platform/tests/hosted-capacity-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic provider metric shapes shared by unit and HTTP boundary scenarios"
+  },
+  "packages/platform/tests/hosted-capacity-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Independent provider capacity contract and rejection cases"
+  },
+  "packages/platform/tests/hosted-capacity.integration.test.ts": {
+    "kind": "test",
+    "reason": "Credential destination, response bounds, cancellation and provider observation checks"
   }
 }

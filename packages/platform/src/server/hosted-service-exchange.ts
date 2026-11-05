@@ -4,6 +4,7 @@ import { DomainError } from "@essential-budget/core/primitives";
 import { boundedBody } from "../response-body.js";
 import { interruptible } from "../async-request.js";
 import { hostedServiceConfiguration } from "./hosted-service-policy.js";
+import { hostedCapacityUrl } from "./hosted-capacity-policy.js";
 import {
   requireServiceDestination,
   serviceResponsePlan,
@@ -44,6 +45,15 @@ export function createHostedServiceExchange(
       const checked = serviceResponsePolicySchema.safeParse(request.response);
       if (!checked.success) throw new DomainError("invalid_input");
       const policy = checked.data;
+      if (
+        policy.kind === "database-metrics" &&
+        (url !== hostedCapacityUrl(config.projectReference) ||
+          request.method !== "GET" ||
+          request.body !== undefined ||
+          request.contentType !== undefined ||
+          request.immutableUpload !== undefined)
+      )
+        throw new DomainError("invalid_input");
       const userToken =
         request.userToken === undefined
           ? undefined
@@ -67,19 +77,27 @@ export function createHostedServiceExchange(
             .fetch(url, {
               method: request.method,
               headers: {
-                apikey:
-                  userToken === undefined
-                    ? config.secretKey
-                    : config.publishableKey,
-                ...(userToken === undefined
-                  ? {}
-                  : { Authorization: `Bearer ${userToken}` }),
-                ...(request.contentType === undefined
-                  ? {}
-                  : { "Content-Type": request.contentType }),
-                ...(request.immutableUpload === true
-                  ? { "x-upsert": "false" }
-                  : {}),
+                ...(policy.kind === "database-metrics"
+                  ? {
+                      Authorization: `Basic ${btoa("username:" + config.secretKey)}`,
+                      Accept: "text/plain;version=0.0.4",
+                      "Cache-Control": "no-cache",
+                    }
+                  : {
+                      apikey:
+                        userToken === undefined
+                          ? config.secretKey
+                          : config.publishableKey,
+                      ...(userToken === undefined
+                        ? {}
+                        : { Authorization: `Bearer ${userToken}` }),
+                      ...(request.contentType === undefined
+                        ? {}
+                        : { "Content-Type": request.contentType }),
+                      ...(request.immutableUpload === true
+                        ? { "x-upsert": "false" }
+                        : {}),
+                    }),
               },
               ...(body === undefined ? {} : { body }),
               redirect: "error",
@@ -113,11 +131,10 @@ export function createHostedServiceExchange(
           return { status: response.status, body: undefined };
         if (plan.format === "bytes")
           return { status: response.status, body: bytes };
+        const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
         return {
           status: response.status,
-          body: JSON.parse(
-            new TextDecoder("utf-8", { fatal: true }).decode(bytes),
-          ),
+          body: plan.format === "text" ? text : JSON.parse(text),
         };
       } catch {
         throw new DomainError("transport_outcome_unknown");
