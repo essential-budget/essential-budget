@@ -231,6 +231,8 @@ describe("real Auth client and browser session composition", () => {
     await controller.signIn(password);
     await expect.poll(() => controller.getSnapshot().status).toBe("ready");
     const current = controller.ready();
+    const restoreFactory = current.restoreStage;
+    expect(restoreFactory()).toHaveProperty("run");
     const pending = current.restoreImages.upload(
       current.context,
       { stageId: sessionUser, sourceObjectId: sessionUser },
@@ -250,6 +252,7 @@ describe("real Auth client and browser session composition", () => {
       )
       .toBe(true);
     await controller.signOut();
+    expect(() => restoreFactory()).toThrow();
     await checked;
     expect(uploadSignal?.aborted).toBe(true);
     expect(() => controller.ready()).toThrow();

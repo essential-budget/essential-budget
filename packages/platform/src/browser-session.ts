@@ -10,6 +10,7 @@ import {
 import { createHostedPersonalImageDownload } from "./hosted-personal-image-download.js";
 import { createHostedRestoreImages } from "./hosted-restore-images.js";
 import { createPersonalExportSession } from "./personal-export-session.js";
+import { createRestoreStageSession } from "./restore-stage-session.js";
 import { createRecoverySetup, type RecoverySetup } from "./recovery-setup.js";
 import {
   createBrowserRecoveryCrypto,
@@ -79,6 +80,8 @@ export function createBrowserSession(
   let auth: HostedAuth | undefined;
   let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
   let data: DataAdapter | undefined;
+  let restoreStage:
+    (() => ReturnType<typeof createRestoreStageSession>) | undefined;
   let restoreImages: ReturnType<typeof createHostedRestoreImages> | undefined;
   let personalImages:
     ReturnType<typeof createHostedPersonalImageDownload> | undefined;
@@ -117,6 +120,7 @@ export function createBrowserSession(
     bootstrap = undefined;
     data = undefined;
     restoreImages = undefined;
+    restoreStage = undefined;
     personalImages = undefined;
     personalExport = undefined;
     personalArchive = undefined;
@@ -197,6 +201,9 @@ export function createBrowserSession(
           },
         ),
       });
+      const staging = data.restoreStaging;
+      restoreStage = () =>
+        createRestoreStageSession({ connection: context, scope, staging });
       personalExport = createPersonalExportSession({
         connection: context,
         scope,
@@ -478,6 +485,7 @@ export function createBrowserSession(
         closed ||
         !data ||
         !restoreImages ||
+        !restoreStage ||
         !personalImages ||
         !personalExport ||
         !budgets ||
@@ -488,6 +496,7 @@ export function createBrowserSession(
       return {
         data,
         restoreImages,
+        restoreStage,
         personalImages,
         personalExport,
         personalArchive,

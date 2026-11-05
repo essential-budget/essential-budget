@@ -4354,5 +4354,29 @@
   "scripts/browser/pwa-gateway-fixture.ts": {
     "kind": "fixture",
     "reason": "Disposable loopback HTTPS proxy accepts only the synthetic project and isolated app origin for native service-worker network tests"
+  },
+  "packages/platform/src/restore-stage-session.ts": {
+    "kind": "effect",
+    "reason": "Current-session renewable restore staging and bounded cleanup ownership"
+  },
+  "packages/platform/src/restore-stage-writer.ts": {
+    "kind": "effect",
+    "reason": "Bounded provisional restore writes and committed projection progress under renewable ownership"
+  },
+  "packages/platform/tests/restore-stage-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic restore scope and strict staging reply fixtures"
+  },
+  "packages/platform/tests/restore-stage-session.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Restore staging renewal, cancellation, replay and disposal integration controls"
+  },
+  "packages/platform/tests/restore-stage-writer.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Bounded restore append and projection effects with failure and lifecycle controls"
+  },
+  "scripts/tests/restore-coordinator.database.test.ts": {
+    "kind": "fixture",
+    "reason": "Actual disposable SQL composition of renewable grouped staging, bounded writes, projection and durable publication"
   }
 }

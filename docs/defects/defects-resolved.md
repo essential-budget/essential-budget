@@ -12680,3 +12680,107 @@ Resolution: separate iterator creation and typed fixture signatures satisfy lint
 closure errors are collected outside finally while retaining the original failure.
 The expanded build and integration controls, including stalled closure and original
 error preservation, pass. No lint rule or deadline was relaxed.
+
+## D913 — Restore projection accepts a nonterminal response without progress
+
+The new coordinator control supplies a structurally valid projecting result with
+zero processed rows and an unchanged offset. The existing pure boundary accepts it,
+so a consumer can repeatedly reset its per-request deadline without advancing. The
+focused run fails one control and passes seven in 218 ms (4.637-second graph).
+Preserve `.local/restore-coordinator-progress-counterexample.log`. Require positive
+progress for nonterminal projection, keeping the valid empty terminal case.
+
+Resolution: Nonterminal projection now requires positive progress; the valid empty terminal result remains accepted. All pure controls meet the unchanged full coverage gate. See
+[coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).
+
+## D914 — First coordinator fixture build uses an undeclared error and widened entity
+
+The first package graph passes five tasks and fails platform test typing in 7.977
+seconds. An active-job fixture uses `conflict` instead of the established
+`version_conflict` code, and a mismatch fixture widens its entity to arbitrary text.
+Use the existing code and retain literal tuple types; do not weaken production
+schemas or suppress type checks. Integration execution had not begun. Original log:
+`.local/restore-coordinator-first-build.log`.
+
+Resolution: The fixture uses the established version conflict code and literal entity types. Corrected package typing, lint and integration controls pass without suppression. See
+[coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).
+
+## D915 — Final ordering evidence wording triggers the provenance marker guard
+
+The first coordinator static graph passes four tasks before hygiene rejects one
+line in the prior ordering evidence. Its passive audit wording matches the existing
+provenance-marker rule even though the sentence describes a local check. Coverage
+is interrupted, not passed. Rephrase the sentence without changing policy or adding
+an exception. Run final source hygiene after all evidence edits. Original log:
+`.local/restore-coordinator-static.log` (8.681-second graph).
+
+Resolution: The audit sentence is rephrased with no rule or exception change. The final source/artifact hygiene gate runs after all documentation edits. See
+[coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).
+
+## D916 — First full coordinator SQL fixture fails before expected restore outcomes
+
+The first real SQL graph passes all nineteen existing staging controls, but both
+new coordinator scenarios return `invalid_input` instead of publication and the
+expected incomplete-row refusal. The graph finishes in 11.396 seconds (11.14-second
+suite duration). Determine whether the cause is fixture bootstrap, client
+composition or SQL before claiming the complete path. Preserve
+`.local/restore-coordinator-sql.log`; do not weaken restore assertions.
+
+D916 diagnostic follow-up: three preserved diagnostic graphs establish that the
+first failure is group selection and the second is the intended incomplete-row
+finish. The large account description exceeds the established 1,000-character
+constraint; shorten each synthetic description while keeping the part larger than
+64 KiB. The shared SQL error mapper also lacks the explicit invalid/expired restore
+codes and falls back to generic input errors. Add their existing product error
+codes and focused mapper controls. Diagnostic-only extra error properties are
+rejected by the strict platform error boundary; remove those properties and debug
+output after diagnosis.
+
+D916 corrected SQL follow-up: both stages now project independently, and review
+correctly refuses the synthetic unlocked-currency guard despite existing accounts.
+Use the guard produced by real account creation in the fixture. The incomplete-row
+case now reaches its expected refusal and cleanup; its live-count assertion must
+compare the value before and after that case rather than depend on an earlier test
+having succeeded. Preserve the 7.473-second failed graph and its 7.20-second suite
+run in `.local/restore-coordinator-sql-corrected.log`.
+
+Resolution: The synthetic descriptions and currency guard now match native constraints. Explicit invalid/expired SQL restore codes preserve product errors. The corrected 21-case SQL graph passes, including independent unchanged-data and cleanup assertions. Diagnostic output and extra error properties are removed. See
+[coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).
+
+## D917 — Coordinator draft confuses selection totals with per-stage projection
+
+Review of the actual SQL functions shows selection counts the complete group while
+projection advances one selected stage. The draft compares these unequal totals,
+projects only one peer, and restarts retries at zero even when multiple batches
+already committed. Read exact scoped stage status, validate its immutable selection
+and bounded position, resume from committed progress and project every selected
+archive. Add actual grouped SQL and interrupted/replayed projection controls. Do not
+weaken row totals or permit replacing a selection.
+
+Resolution: Exact scoped status supplies each stage's committed projection position and row count. Both peers project before review; paused and completed retries preserve committed progress. Grouped SQL publication and targeted resume controls pass. See
+[coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).
+
+## D918 — First resume correction makes the selection array readonly
+
+The first resume build passes two tasks and fails the platform's mutable request
+contract in 4.571 seconds. A whole-object literal assertion incorrectly makes the
+copied selection array readonly. Keep only the operation literal fixed; preserve
+the existing request schema. A preceding guarded fixture edit refused a mismatched
+text anchor; the incomplete patch is not verification of the intended controls.
+Original build log: `.local/restore-coordinator-resume-build.log`.
+
+Resolution: Only the operation is fixed as a literal, leaving the copied selection array compatible with the existing strict request contract. Corrected six-task build and later final package graph pass. See
+[coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).
+
+## D919 — An idle restore progress iterator retains owned plaintext after cancellation
+
+A focused control consumes one chunk, retains the iterator and ends its session.
+The draft waits for generator closure before wiping its owned plaintext copy; the
+copy remains nonzero immediately after cancellation. One focused case fails with
+seven unselected controls in 837 ms (2.926-second graph). Preserve
+`.local/restore-coordinator-idle-counterexample.log`. Bind erasure directly to the
+held lifetime as well as guaranteed generator cleanup, without altering caller-owned
+input or letting another write continue under cancelled authority.
+
+Resolution: Cancellation directly erases the owned copy even while the iterator is suspended. Closure also removes the listener and erases the copy; caller bytes remain intact. All 32 final affected session/writer/browser controls pass, including the original counterexample. See
+[coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).

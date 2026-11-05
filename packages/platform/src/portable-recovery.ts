@@ -67,7 +67,7 @@ export async function recoverPortableArchive(input: {
   part(
     value: { part: PortablePart; plaintext: Uint8Array },
     signal: AbortSignal,
-  ): Promise<void>;
+  ): Promise<void> | AsyncIterable<void>;
 }) {
   let imageSpool: Awaited<ReturnType<Catalog["openImageSpool"]>> | undefined;
   const catalog = input.catalog,
@@ -128,6 +128,44 @@ export async function recoverPortableArchive(input: {
       cancellation.removeEventListener("abort", interrupt);
       operation.abort();
     }
+  }
+  async function consume(work: () => Promise<void> | AsyncIterable<void>) {
+    active();
+    const pending = work();
+    if (!(Symbol.asyncIterator in pending)) {
+      await effect(() => pending);
+      return;
+    }
+    const preparing = pending[Symbol.asyncIterator]();
+    let failure: { error: unknown } | undefined;
+    try {
+      while (!(await effect(() => preparing.next())).done) active();
+    } catch (error) {
+      failure = { error };
+    }
+    if (preparing.return) {
+      const closing = new AbortController(),
+        timer = setTimeout(() => closing.abort(), 1000);
+      try {
+        await interruptible(preparing.return(), closing.signal);
+      } catch (error) {
+        const known = platformErrorSchema.safeParse(error);
+        // Cleanup cannot overwrite the original projection failure or turn failed closure into success.
+        failure ??= {
+          error: input.signal.aborted
+            ? platformError("cancelled")
+            : closing.signal.aborted
+              ? platformError("retry_later")
+              : known.success
+                ? known.data
+                : platformError("recovery_failed"),
+        };
+      } finally {
+        clearTimeout(timer);
+        closing.abort();
+      }
+    }
+    if (failure) throw failure.error;
   }
   async function sensitive(
     work: () => Promise<Uint8Array>,
@@ -239,7 +277,7 @@ export async function recoverPortableArchive(input: {
             decoding.fill(0);
           }
         } else rows = advancePortableRows(rows, part, plaintext);
-        await effect(() =>
+        await consume(() =>
           input.part({ part: structuredClone(part), plaintext }, owner.signal),
         );
       } finally {
@@ -280,41 +318,9 @@ export async function recoverPortableArchive(input: {
       await effect((signal) => spool.seal(signal), 10000, true);
     }
     // All authenticated data is complete before projection or any image bytes.
-    const projection = input.rowsReady?.(
-      structuredClone(manifest),
-      owner.signal,
-    );
-    const preparing = projection?.[Symbol.asyncIterator]();
-    if (preparing) {
-      let failure: { error: unknown } | undefined;
-      try {
-        while (!(await effect(() => preparing.next())).done) active();
-      } catch (error) {
-        failure = { error };
-      }
-      if (preparing.return) {
-        const closing = new AbortController(),
-          timer = setTimeout(() => closing.abort(), 1000);
-        try {
-          await interruptible(preparing.return(), closing.signal);
-        } catch (error) {
-          const known = platformErrorSchema.safeParse(error);
-          // Cleanup cannot overwrite the original projection failure or turn failed closure into success.
-          failure ??= {
-            error: input.signal.aborted
-              ? platformError("cancelled")
-              : closing.signal.aborted
-                ? platformError("retry_later")
-                : known.success
-                  ? known.data
-                  : platformError("recovery_failed"),
-          };
-        } finally {
-          clearTimeout(timer);
-          closing.abort();
-        }
-      }
-      if (failure) throw failure.error;
+    if (input.rowsReady) {
+      const rowsReady = input.rowsReady;
+      await consume(() => rowsReady(structuredClone(manifest), owner.signal));
     }
     let images = 0;
     if (imageSpool) {

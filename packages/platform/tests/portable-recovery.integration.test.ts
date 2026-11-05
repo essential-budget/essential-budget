@@ -651,4 +651,47 @@ describe("authenticated bounded portable recovery", () => {
     );
     expect(other.input.catalog.read).toHaveBeenCalledOnce();
   });
+  it("consumes bounded part progress beyond a single-request deadline before releasing plaintext", async () => {
+    const h = recoveryHarness(small.archive);
+    let elapsed = 0,
+      steps = 0;
+    vi.spyOn(performance, "now").mockImplementation(() => elapsed);
+    await recoverPortableArchive({
+      ...h.input,
+      async *part(value) {
+        for (let step = 0; step < 6; step++) {
+          elapsed += 9000;
+          steps++;
+          yield;
+        }
+        await h.input.part(value);
+      },
+    });
+    expect(steps).toBe(30);
+    expect(elapsed).toBeGreaterThan(10000);
+    expect(h.retained).toHaveLength(5);
+    expect(h.input.catalog.dispose).toHaveBeenCalledOnce();
+  });
+  it("clears provisional plaintext and skips images when part progress fails or is cancelled", async () => {
+    for (const reason of ["failure", "cancel"]) {
+      const h = recoveryHarness(small.archive);
+      let retained: Uint8Array | undefined;
+      const running = recoverPortableArchive({
+        ...h.input,
+        async *part(value) {
+          retained = value.plaintext;
+          yield;
+          if (reason === "cancel") h.caller.abort();
+          else throw platformError("recovery_storage");
+          yield;
+        },
+      });
+      await expect(running).rejects.toMatchObject({
+        code: reason === "cancel" ? "cancelled" : "recovery_storage",
+      });
+      expect(retained!.every((byte) => byte === 0)).toBe(true);
+      expect(h.input.validateImage).not.toHaveBeenCalled();
+      expect(h.input.catalog.dispose).toHaveBeenCalledOnce();
+    }
+  });
 });

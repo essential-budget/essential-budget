@@ -7,6 +7,7 @@ import {
 } from "./primitives.js";
 import {
   portableEntityKindSchema,
+  portableDataPartSchema,
   portableManifestSchema,
 } from "./portable-manifest.js";
 
@@ -107,6 +108,12 @@ export const restorePreferencesSchema = z.strictObject({
   notificationsVersion: exactVersion,
   notificationKindCount: countSchema,
 });
+export const restoreStageLeaseSchema = z.strictObject({
+  ...status,
+  operation: z.literal("renew"),
+});
+export type RestoreStageLease = z.infer<typeof restoreStageLeaseSchema>;
+
 export const restoreStageResultSchema = z.discriminatedUnion("operation", [
   z.strictObject({
     ...stage,
@@ -156,7 +163,7 @@ export const restoreStageResultSchema = z.discriminatedUnion("operation", [
     preferences: restorePreferencesSchema,
   }),
   z.strictObject({ ...status, operation: z.literal("status") }),
-  z.strictObject({ ...status, operation: z.literal("renew") }),
+  restoreStageLeaseSchema,
   z.strictObject({
     ...stage,
     operation: z.literal("discard"),
@@ -205,6 +212,7 @@ export function requireRestoreStageResult(
     (result.offset !== sent.offset ||
       result.nextOffset !== result.offset + result.processed ||
       result.nextOffset > result.rows ||
+      (result.state === "projecting" && result.processed === 0) ||
       (result.state === "projected") !== (result.nextOffset === result.rows))
   )
     throw new DomainError("invalid_input");
@@ -224,4 +232,104 @@ export function requireRestoreStageResult(
   )
     throw new DomainError("invalid_input");
   return result;
+}
+
+/** Renewal binds the admitted archive and cannot replace an established selection. */
+export function requireRestoreStageLease(
+  manifest: unknown,
+  stageId: string,
+  input: unknown,
+  previous?: RestoreStageLease,
+): RestoreStageLease {
+  const source = portableManifestSchema.safeParse(manifest),
+    parsed = restoreStageLeaseSchema.safeParse(input);
+  if (!source.success || !parsed.success)
+    throw new DomainError("invalid_input");
+  const lease = parsed.data;
+  if (
+    lease.stageId !== stageId ||
+    lease.sourceId !== source.data.sourceId ||
+    lease.generationId !== source.data.generationId ||
+    lease.scope !== source.data.scope
+  )
+    throw new DomainError("invalid_input");
+  const selected = lease.selectedStageIds;
+  if (
+    previous &&
+    (previous.stageId !== lease.stageId ||
+      Date.parse(lease.expiresAt) < Date.parse(previous.expiresAt) ||
+      (previous.state === "rows-ready" && lease.state !== "rows-ready") ||
+      (previous.selectedStageIds !== null &&
+        (selected === null ||
+          previous.selectedStageIds.length !== selected.length ||
+          previous.selectedStageIds.some((id) => !selected.includes(id)))))
+  )
+    throw new DomainError("invalid_input");
+  return lease;
+}
+
+/** One bounded plaintext part becomes exact, replayable RPC chunks. */
+export function* restoreAppendRequests(
+  stageId: string,
+  input: unknown,
+  bytes: unknown,
+) {
+  const parsed = portableDataPartSchema.safeParse(input);
+  if (
+    !parsed.success ||
+    !(bytes instanceof Uint8Array) ||
+    bytes.byteLength !== parsed.data.plaintextBytes
+  )
+    throw new DomainError("invalid_input");
+  const part = parsed.data;
+  for (
+    let position = 0;
+    position < bytes.byteLength;
+    position += restoreChunkMaxBytes
+  ) {
+    let binary = "";
+    for (const byte of bytes.subarray(
+      position,
+      position + restoreChunkMaxBytes,
+    ))
+      binary += String.fromCharCode(byte);
+    const request = restoreStageRequestSchema.safeParse({
+      operation: "append",
+      stageId,
+      entity: part.entity,
+      offset: part.offset + position,
+      payload: btoa(binary),
+    });
+    if (!request.success) throw new DomainError("invalid_input");
+    yield request.data;
+  }
+}
+
+/** Resume only the selected stage's committed rows, never a whole-group count. */
+export function restoreProjectionPosition(request: unknown, input: unknown) {
+  const sent = restoreStageRequestSchema.safeParse(request),
+    received = restoreStageResultSchema.safeParse(input);
+  if (
+    !sent.success ||
+    sent.data.operation !== "select" ||
+    !received.success ||
+    received.data.operation !== "status"
+  )
+    throw new DomainError("invalid_input");
+  const expected = sent.data,
+    status = received.data,
+    selected = status.selectedStageIds;
+  if (
+    status.stageId !== expected.stageId ||
+    status.state !== "rows-ready" ||
+    selected === null ||
+    selected.length !== expected.selectedStageIds.length ||
+    selected.some((id) => !expected.selectedStageIds.includes(id)) ||
+    status.streams.some((stream) => stream.pendingBytes !== 0)
+  )
+    throw new DomainError("invalid_input");
+  const rows = status.streams.reduce((total, stream) => total + stream.rows, 0);
+  if (!Number.isSafeInteger(rows) || status.projectionOffset > rows)
+    throw new DomainError("invalid_input");
+  return { rows, offset: status.projectionOffset };
 }

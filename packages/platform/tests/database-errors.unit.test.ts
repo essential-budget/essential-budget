@@ -10,6 +10,8 @@ const context = {
 
 describe("sanitized database and transport failures", () => {
   it.each([
+    ["22023", "EB_RECOVERY_INVALID", "recovery_invalid"],
+    ["55000", "EB_RECOVERY_FAILED", "recovery_failed"],
     ["22003", "EB_AMOUNT_OVERFLOW", "amount_overflow"],
     ["22003", "EB_VERSION_OVERFLOW", "capability_unavailable"],
     ["22003", "EB_REVISION_OVERFLOW", "capability_unavailable"],

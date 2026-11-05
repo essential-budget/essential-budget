@@ -3,6 +3,10 @@ import {
   restoreStageRequestSchema,
   restoreStageResultSchema,
   requireRestoreStageResult,
+  requireRestoreStageLease,
+  restoreStageLeaseSchema,
+  restoreAppendRequests,
+  restoreProjectionPosition,
 } from "../src/restore-staging.js";
 import { budgetPortableKinds } from "../src/portable-manifest.js";
 import { id } from "./fixtures.js";
@@ -244,6 +248,7 @@ describe("portable restore staging contract", () => {
       { state: "projecting" },
       { rows: 3 },
       { processed: 65 },
+      { processed: 0, nextOffset: 0, rows: 2, state: "projecting" },
     ])
       expect(() =>
         requireRestoreStageResult(
@@ -298,5 +303,194 @@ describe("portable restore staging contract", () => {
         removed: 257,
       }).success,
     ).toBe(false);
+  });
+  it("accepts empty terminal projection while refusing nonterminal zero progress", () => {
+    expect(
+      requireRestoreStageResult(
+        { operation: "project", stageId, offset: 0 },
+        { ...projected, processed: 0, nextOffset: 0, rows: 0 },
+      ),
+    ).toMatchObject({ state: "projected" });
+  });
+  it("binds renewable stages to their source, generation and scope without mutating progress", () => {
+    const first = restoreStageLeaseSchema.parse({
+      ...status,
+      operation: "renew",
+      state: "receiving",
+      selectedStageIds: null,
+    });
+    const next = restoreStageLeaseSchema.parse({
+      ...status,
+      operation: "renew",
+      selectedStageIds: [stageId, other],
+    });
+    const snapshot = JSON.stringify([manifest, first, next]);
+    expect(requireRestoreStageLease(manifest, stageId, first)).toEqual(first);
+    expect(requireRestoreStageLease(manifest, stageId, first, first)).toEqual(
+      first,
+    );
+    expect(requireRestoreStageLease(manifest, stageId, next, first)).toEqual(
+      next,
+    );
+    expect(
+      requireRestoreStageLease(
+        manifest,
+        stageId,
+        { ...next, selectedStageIds: [other, stageId] },
+        next,
+      ),
+    ).toMatchObject({ selectedStageIds: [other, stageId] });
+    expect(JSON.stringify([manifest, first, next])).toBe(snapshot);
+    for (const patch of [
+      { stageId: other, selectedStageIds: null },
+      { sourceId: other },
+      { generationId: other },
+      { scope: "personal-assets" },
+    ])
+      expect(() =>
+        requireRestoreStageLease(manifest, stageId, { ...next, ...patch }),
+      ).toThrow("invalid_input");
+    expect(() => requireRestoreStageLease({}, stageId, first)).toThrow(
+      "invalid_input",
+    );
+    expect(() => requireRestoreStageLease(manifest, stageId, null)).toThrow(
+      "invalid_input",
+    );
+  });
+  it("refuses lease regression and replacement of an established selection", () => {
+    const first = restoreStageLeaseSchema.parse({
+      ...status,
+      operation: "renew",
+      selectedStageIds: [stageId, other],
+    });
+    for (const patch of [
+      { stageId: other },
+      { expiresAt: "2026-01-02T05:04:05.000Z" },
+    ])
+      expect(() =>
+        requireRestoreStageLease(manifest, stageId, first, {
+          ...first,
+          ...patch,
+        }),
+      ).toThrow("invalid_input");
+    for (const patch of [
+      { state: "receiving" },
+      { selectedStageIds: null },
+      { selectedStageIds: [stageId] },
+      { selectedStageIds: [stageId, id(9)] },
+    ])
+      expect(() =>
+        requireRestoreStageLease(
+          manifest,
+          stageId,
+          { ...first, ...patch },
+          first,
+        ),
+      ).toThrow("invalid_input");
+  });
+  it("splits exact portable bytes into replayable bounded chunks without changing input", () => {
+    for (const size of [1, 65536, 65539, 131072]) {
+      const bytes = Uint8Array.from({ length: size }, (_, i) => i % 256);
+      const original = bytes.slice();
+      const part = {
+        kind: "data",
+        entity: "budget",
+        id: id(9),
+        rows: 1,
+        offset: 10,
+        plaintextBytes: size,
+        plaintextSha256: hash,
+        ciphertextBytes: size + 100,
+        ciphertextSha256: hash,
+      };
+      const chunks = [...restoreAppendRequests(stageId, part, bytes)];
+      const actual: number[] = [];
+      for (const chunk of chunks) {
+        expect(chunk.operation).toBe("append");
+        if (chunk.operation !== "append") throw new Error("Expected append");
+        expect(chunk.offset).toBe(10 + actual.length);
+        const decoded = Array.from(atob(chunk.payload), (c) => c.charCodeAt(0));
+        expect(decoded.length).toBeLessThanOrEqual(65536);
+        actual.push(...decoded);
+      }
+      expect(new Uint8Array(actual)).toEqual(original);
+      expect(bytes).toEqual(original);
+    }
+    const part = {
+      kind: "data",
+      entity: "budget",
+      id: id(9),
+      rows: 1,
+      offset: 0,
+      plaintextBytes: 1,
+      plaintextSha256: hash,
+      ciphertextBytes: 100,
+      ciphertextSha256: hash,
+    };
+    for (const [target, descriptor, bytes] of [
+      [stageId, {}, new Uint8Array(1)],
+      [stageId, part, null],
+      [stageId, part, new Uint8Array(2)],
+      ["invalid", part, new Uint8Array(1)],
+    ])
+      expect(() => [
+        ...restoreAppendRequests(String(target), descriptor, bytes),
+      ]).toThrow("invalid_input");
+  });
+  it("resumes a stage from its exact selected scope and committed complete streams", () => {
+    const request = {
+      operation: "select",
+      stageId,
+      selectedStageIds: [stageId, other],
+    };
+    const current = {
+      ...status,
+      selectedStageIds: [other, stageId],
+      projectionOffset: 1,
+    };
+    expect(restoreProjectionPosition(request, current)).toEqual({
+      offset: 1,
+      rows: 1,
+    });
+    expect(
+      restoreProjectionPosition(request, {
+        ...current,
+        streams: [],
+        projectionOffset: 0,
+      }),
+    ).toEqual({ offset: 0, rows: 0 });
+    for (const [input, reply] of [
+      [null, current],
+      [begin, current],
+      [request, null],
+      [request, { ...current, operation: "renew" }],
+    ])
+      expect(() => restoreProjectionPosition(input, reply)).toThrow(
+        "invalid_input",
+      );
+    for (const patch of [
+      { stageId: other },
+      { state: "receiving" },
+      { selectedStageIds: null },
+      { selectedStageIds: [stageId] },
+      { selectedStageIds: [stageId, id(99)] },
+      {
+        streams: [
+          { entity: "budget", nextOffset: 2, rows: 1, pendingBytes: 1 },
+        ],
+      },
+      { projectionOffset: 2 },
+      {
+        streams: ["budget", "account"].map((entity) => ({
+          entity,
+          nextOffset: Number.MAX_SAFE_INTEGER,
+          rows: Number.MAX_SAFE_INTEGER,
+          pendingBytes: 0,
+        })),
+      },
+    ])
+      expect(() =>
+        restoreProjectionPosition(request, { ...current, ...patch }),
+      ).toThrow("invalid_input");
   });
 });
