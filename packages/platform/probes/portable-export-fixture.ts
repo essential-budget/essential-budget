@@ -263,7 +263,10 @@ export async function recoverPortableExportFixture(
     readonly size: number;
     get(name: string): Uint8Array | undefined | Promise<Uint8Array | undefined>;
   },
-  expected: Awaited<ReturnType<typeof createPortableExportFixture>>,
+  expected: Pick<
+    Awaited<ReturnType<typeof createPortableExportFixture>>,
+    "manifest" | "plain" | "image"
+  > & { imageObjectId?: string },
 ) {
   exportFixtureCheck(
     archive.size <= 300,
@@ -293,7 +296,7 @@ export async function recoverPortableExportFixture(
   );
   exportFixtureCheck(
     manifest.scope === "budget" &&
-      manifest.currencyLocked &&
+      manifest.currencyLocked === expected.manifest.currencyLocked &&
       manifest.sourceId === expected.manifest.sourceId &&
       manifest.generationId === expected.manifest.generationId &&
       manifest.createdAt === expected.manifest.capturedAt,
@@ -342,7 +345,7 @@ export async function recoverPortableExportFixture(
       );
       if (part.kind === "image") {
         exportFixtureCheck(
-          part.objectId === exportFixtureId(5) &&
+          part.objectId === (expected.imageObjectId ?? exportFixtureId(5)) &&
             plain.length === expected.image.length &&
             plain.every((byte, n) => byte === expected.image[n]),
           "exact captured image recovery",

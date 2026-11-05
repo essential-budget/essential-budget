@@ -4602,5 +4602,57 @@
   "packages/platform/probes/budget-worker-browser-fixture.ts": {
     "kind": "fixture",
     "reason": "Synthetic native browser production budget Worker lifetime, independent archive recovery and disk cleanup evidence."
+  },
+  "packages/core/src/budget-backup-controls.ts": {
+    "kind": "pure",
+    "reason": "Exact budget backup creation, job, cancellation and configured-key correlation."
+  },
+  "packages/platform/src/backup-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped backup request persistence or archive screen lifecycle; pure intent and receipt validation remains in measured core contracts."
+  },
+  "packages/platform/src/budget-export-setup.ts": {
+    "kind": "effect",
+    "reason": "Scoped backup request persistence or archive screen lifecycle; pure intent and receipt validation remains in measured core contracts."
+  },
+  "packages/platform/src/budget-backup-setup.ts": {
+    "kind": "effect",
+    "reason": "Current-budget management, parallel authoritative reads, durable creation admission and bounded job observation/cancellation effects."
+  },
+  "packages/core/tests/budget-backup-controls.unit.test.ts": {
+    "kind": "test",
+    "reason": "Backup control correlation, nonsecret durable intent and storage isolation/refusal regressions."
+  },
+  "packages/platform/tests/backup-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Backup control correlation, nonsecret durable intent and storage isolation/refusal regressions."
+  },
+  "packages/platform/tests/budget-backup-setup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Durable backup admission, authoritative pages, bounded observation, session fencing and cancellation retry controls."
+  },
+  "packages/platform/tests/budget-export-setup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Budget archive screen lifetime, exact-generation retry, transfer completion, observer isolation and cancellation behavior."
+  },
+  "apps/web/src/budget-export-worker.ts": {
+    "kind": "effect",
+    "reason": "Bundled production budget archive Worker lifecycle and typed message/transfer adapter."
+  },
+  "apps/web/src/budget-export.worker.ts": {
+    "kind": "effect",
+    "reason": "Bundled production budget archive Worker lifecycle and typed message/transfer adapter."
+  },
+  "apps/web/src/BudgetBackupDialog.tsx": {
+    "kind": "component",
+    "reason": "Localized owner backup management and encrypted delivery through the shared modal and current-session platform controllers."
+  },
+  "scripts/browser/budget-backup-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic Auth and immutable Storage peers compose real disposable SQL and production backup/download services for native browser recovery."
+  },
+  "scripts/browser/budget-backup.spec.ts": {
+    "kind": "test",
+    "reason": "Native browser owner backup creation, encrypted saved-file recovery, uncertain receipt replay and authority revocation."
   }
 }

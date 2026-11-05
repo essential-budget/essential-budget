@@ -2,6 +2,47 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  budgetBackupTitle: "Budget backups",
+  budgetBackupHelp:
+    "Create a backup of this budget, then download a verified encrypted ZIP. Keep your settings and personal assets in a separate export. Recovery uses the passphrase configured for this budget.",
+  budgetBackupBackgroundHelp:
+    "Closing this dialog does not cancel backup work already submitted. Reopen it to check progress.",
+  budgetBackupCreate: "Create budget backup",
+  budgetBackupRefresh: "Refresh backups",
+  budgetBackupMissingKey:
+    "Set up and save your budget backup passphrase before creating its first backup.",
+  budgetBackupPending_one:
+    "One backup request needs confirmation. Confirm it before starting another backup.",
+  budgetBackupPending_other:
+    "{{count}} backup requests need confirmation. Confirm them before starting another backup.",
+  budgetBackupConfirm: "Confirm pending request",
+  budgetBackupSaved: "Saved backups",
+  budgetBackupNone: "No completed backup is available yet.",
+  budgetBackupOlder: "Show older backups",
+  budgetBackupLatest: "Latest completed backup",
+  budgetBackupDownload: "Download backup from {{date}}",
+  budgetBackupJobs: "Backup activity",
+  budgetBackupNoJobs: "No backup work has been submitted.",
+  budgetBackupOlderJobs: "Show older activity",
+  budgetBackupCheck: "Check progress",
+  budgetBackupCancelJob: "Cancel backup work",
+  budgetBackupCancelRetry: "Confirm cancellation",
+  budgetBackupStopChecking: "Stop waiting",
+  budgetBackupWorking: "Checking your backup request…",
+  budgetBackupQueued: "Waiting to start",
+  budgetBackupRunning: "Creating and verifying backup",
+  budgetBackupRetryWait: "Waiting to retry",
+  budgetBackupUncertain: "Completion needs confirmation",
+  budgetBackupSucceeded: "Backup completed",
+  budgetBackupFailed: "Backup could not finish",
+  budgetBackupCancelled: "Backup canceled",
+  budgetBackupCancelling: "Cancellation requested",
+  budgetBackupRetryDownload:
+    "Try again to download this same saved backup, or choose another backup.",
+  budgetBackupChooseAnother: "Choose another backup",
+  budgetBackupHoldCleanup:
+    "Temporary download access is still closing. It will expire automatically.",
+  budgetBackupTrackedJob: "Current backup request",
   archiveCleanupPending:
     "Some temporary backup files still need cleanup. You can keep using the app and try again.",
   archiveCleanupPreserved:
@@ -216,6 +257,47 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  budgetBackupTitle: "Copias del presupuesto",
+  budgetBackupHelp:
+    "Crea una copia de este presupuesto y descarga un ZIP cifrado y verificado. Guarda tus ajustes y recursos personales en una exportación aparte. La recuperación utiliza la frase configurada para este presupuesto.",
+  budgetBackupBackgroundHelp:
+    "Cerrar este diálogo no cancela las copias que ya se solicitaron. Ábrelo de nuevo para consultar el progreso.",
+  budgetBackupCreate: "Crear copia del presupuesto",
+  budgetBackupRefresh: "Actualizar copias",
+  budgetBackupMissingKey:
+    "Configura y guarda la frase de recuperación del presupuesto antes de crear su primera copia.",
+  budgetBackupPending_one:
+    "Una solicitud de copia necesita confirmación. Confírmala antes de iniciar otra copia.",
+  budgetBackupPending_other:
+    "{{count}} solicitudes de copia necesitan confirmación. Confírmalas antes de iniciar otra copia.",
+  budgetBackupConfirm: "Confirmar solicitud pendiente",
+  budgetBackupSaved: "Copias guardadas",
+  budgetBackupNone: "Todavía no hay ninguna copia completada.",
+  budgetBackupOlder: "Mostrar copias anteriores",
+  budgetBackupLatest: "Última copia completada",
+  budgetBackupDownload: "Descargar copia del {{date}}",
+  budgetBackupJobs: "Actividad de copias",
+  budgetBackupNoJobs: "No se ha solicitado ninguna copia.",
+  budgetBackupOlderJobs: "Mostrar actividad anterior",
+  budgetBackupCheck: "Consultar progreso",
+  budgetBackupCancelJob: "Cancelar copia en curso",
+  budgetBackupCancelRetry: "Confirmar cancelación",
+  budgetBackupStopChecking: "Dejar de esperar",
+  budgetBackupWorking: "Consultando tu solicitud de copia…",
+  budgetBackupQueued: "Pendiente de inicio",
+  budgetBackupRunning: "Creando y verificando la copia",
+  budgetBackupRetryWait: "Pendiente de reintento",
+  budgetBackupUncertain: "La finalización necesita confirmación",
+  budgetBackupSucceeded: "Copia completada",
+  budgetBackupFailed: "No se pudo completar la copia",
+  budgetBackupCancelled: "Copia cancelada",
+  budgetBackupCancelling: "Cancelación solicitada",
+  budgetBackupRetryDownload:
+    "Vuelve a intentar descargar esta misma copia guardada o elige otra copia.",
+  budgetBackupChooseAnother: "Elegir otra copia",
+  budgetBackupHoldCleanup:
+    "El acceso temporal de descarga aún se está cerrando. Caducará automáticamente.",
+  budgetBackupTrackedJob: "Solicitud de copia actual",
   archiveCleanupPending:
     "Algunos archivos temporales de respaldo aún necesitan limpieza. Puedes seguir usando la aplicación y volver a intentarlo.",
   archiveCleanupPreserved:

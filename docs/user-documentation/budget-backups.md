@@ -1,0 +1,36 @@
+# Back up a budget
+
+Select a budget you own, then choose **Budget backups**. Before the first backup,
+choose **Backup Passphrase** and save a passphrase you can retrieve without this
+device. Setting a passphrase does not create a backup.
+
+Choose **Create budget backup**. The request first waits for background work.
+Only a completed backup appears under **Saved backups**. Closing the dialog or
+choosing **Stop waiting** stops local progress checks; it does not cancel submitted
+work. Reopen the dialog and choose **Refresh backups** or **Check progress**.
+To stop unfinished work, choose **Cancel backup work** and wait for its confirmed
+status. If cancellation cannot be confirmed, choose **Confirm cancellation**.
+
+If a request's response is lost, choose **Confirm pending request**. This checks
+the same request without creating a duplicate backup. The pending request survives
+a reload. Avoid clearing this browser's site data until it is confirmed. This
+tracking contains request and budget identifiers, not your passphrase.
+
+Under **Saved backups**, choose the dated download button. Wait for verification,
+then choose **Save encrypted export** within one minute. Check that your browser
+finished saving the ZIP. If the download cannot finish, **Try again** prepares
+another download of the same saved backup. **Choose another backup** returns to
+the list. **Show older backups** and **Show older activity** page through history;
+**Refresh backups** returns to the latest entries.
+
+A budget ZIP contains the budget's records, images and encrypted recovery key.
+Keep [a separate export of settings and personal assets](personal-export.md),
+including any themes or icons the budget references. Recovery requires the complete
+set and each file's exact passphrase. Follow [Restore backups](restore.md) to
+verify and restore those files together.
+
+Keep an independent copy of your backups. A ZIP stored only on the same drive
+does not protect against losing that drive. Keep the passphrase somewhere you can
+access without the original device. Signing out or closing the dialog cancels a
+prepared browser download; a completed server backup remains available to its
+current owners. Access changes can stop a download before it is ready to save.

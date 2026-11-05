@@ -6,6 +6,7 @@ export default defineConfig({
     "archive-maintenance.spec.ts",
     "appearance-values.spec.ts",
     "personal-export.spec.ts",
+    "budget-backup.spec.ts",
   ],
   workers: 1,
   fullyParallel: false,

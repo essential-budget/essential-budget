@@ -303,6 +303,10 @@
     "./budget-export-worker": {
       "types": "./dist/budget-export-worker.d.ts",
       "default": "./dist/budget-export-worker.js"
+    },
+    "./budget-backup-controls": {
+      "types": "./dist/budget-backup-controls.d.ts",
+      "default": "./dist/budget-backup-controls.js"
     }
   },
   "scripts": {

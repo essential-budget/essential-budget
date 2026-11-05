@@ -1,4 +1,18 @@
 import {
+  createBudgetBackupSetup,
+  type BudgetBackupSetup,
+} from "./budget-backup-setup.js";
+import {
+  createBudgetExportSetup,
+  type BudgetExportSetup,
+} from "./budget-export-setup.js";
+import { createBrowserBackupJournal } from "./backup-journal.js";
+import {
+  createBrowserBudgetExportWorker,
+  type BudgetExportWorkerPort,
+} from "./browser-budget-export-worker.js";
+import { createHostedBackupDownload } from "./hosted-backup-download.js";
+import {
   createPersonalExportSetup,
   type PersonalExportSetup,
 } from "./personal-export-setup.js";
@@ -69,6 +83,12 @@ export type BrowserSessionState = Readonly<
   | (SelectedState & { identity: AuthIdentity } & SessionBootstrapState)
 >;
 
+export interface BudgetBackupScreen {
+  management: BudgetBackupSetup;
+  archive: BudgetExportSetup;
+  dispose(): void;
+}
+
 /** Composition owns Auth, adapter scope and bootstrap as one selected-group lifetime. */
 export function createBrowserSession(
   effects: BrowserAuthEffects & {
@@ -76,6 +96,7 @@ export function createBrowserSession(
     now?: () => number;
     createRecoveryWorker?: () => RecoveryWorkerPort;
     createPersonalExportWorker?: () => PersonalExportWorkerPort;
+    createBudgetExportWorker?: () => BudgetExportWorkerPort;
     createPortableRecoveryWorker?: () => PortableRecoveryWorkerPort;
     archiveDelivery?: ReturnType<typeof createBrowserArchiveDelivery>;
     realtime?: {
@@ -99,6 +120,9 @@ export function createBrowserSession(
     ReturnType<typeof createBrowserPortableRestore> | undefined;
   let personalImages:
     ReturnType<typeof createHostedPersonalImageDownload> | undefined;
+  let budgetArchive:
+    ReturnType<typeof createBrowserBudgetExportWorker> | undefined;
+  let budgetBackupSetup: ((budgetId: string) => BudgetBackupScreen) | undefined;
   let personalArchive:
     ReturnType<typeof createBrowserPersonalExportWorker> | undefined;
   let personalExport:
@@ -141,6 +165,8 @@ export function createBrowserSession(
     personalImages = undefined;
     personalExport = undefined;
     personalArchive = undefined;
+    budgetArchive = undefined;
+    budgetBackupSetup = undefined;
     recoveryCrypto = undefined;
     recoverySetup = undefined;
     personalExportSetup = undefined;
@@ -259,6 +285,18 @@ export function createBrowserSession(
           now: effects.now ?? Date.now,
         });
       personalImages = createHostedPersonalImageDownload(imageInput);
+      if (effects.createBudgetExportWorker)
+        budgetArchive = createBrowserBudgetExportWorker({
+          connection: context,
+          scope,
+          leases: data.backupDownloads,
+          metadata: data.backupExports,
+          download: createHostedBackupDownload(imageInput),
+          createWorker: effects.createBudgetExportWorker,
+          createChannel: () => new MessageChannel(),
+          createId: () => crypto.randomUUID(),
+          now: effects.now ?? Date.now,
+        });
       if (effects.createPersonalExportWorker)
         personalArchive = createBrowserPersonalExportWorker({
           connection: context,
@@ -358,6 +396,57 @@ export function createBrowserSession(
               keys,
               crypto,
             });
+          };
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          budgetArchive &&
+          effects.archiveDelivery &&
+          effects.mutationStorage &&
+          !budgetBackupSetup
+        ) {
+          const captured = snapshot.context,
+            lifetime = scope.captureSession(captured).signal,
+            activeData = data,
+            archive = budgetArchive,
+            delivery = effects.archiveDelivery,
+            storage = effects.mutationStorage,
+            preferences = hostedPreferenceScope(
+              connection.projectReference,
+              captured,
+            );
+          budgetBackupSetup = (budgetId) => {
+            scope.captureSession(captured);
+            const management = createBudgetBackupSetup({
+              context: captured,
+              budgetId,
+              lifetime,
+              backups: activeData.backups,
+              jobs: activeData.jobs,
+              keys: activeData.recoveryKeys,
+              journal: createBrowserBackupJournal(
+                storage,
+                preferences,
+                budgetId,
+              ),
+              createId: () => crypto.randomUUID(),
+            });
+            const exporting = createBudgetExportSetup({
+              context: captured,
+              budgetId,
+              lifetime,
+              archive,
+              delivery,
+            });
+            return {
+              management,
+              archive: exporting,
+              dispose() {
+                management.dispose();
+                exporting.dispose();
+              },
+            };
           };
         }
         if (
@@ -574,6 +663,7 @@ export function createBrowserSession(
         budgets,
         recoverySetup,
         personalExportSetup,
+        budgetBackupSetup,
         restoreSetup,
         convergence,
         context: state.context,

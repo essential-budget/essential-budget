@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Owner-facing budget backups; continue rotation (2026-11-05)
+
+The budget Worker checkpoint is committed as `3ec3c4f`, documentation mirror
+`9644ddb`, with 671 original non-document files and staged bytes preserved.
+The current owner-facing controls connect missing-key enrollment, durable creation
+intent, bounded status/cancellation, paged history and verified encrypted delivery.
+Source SQL and production encryption publish the actual backup. Native saved-file
+recovery removes the original database before independent decryption and fresh
+SQL/UI restore. See [budget backup UI evidence](evidence/05.5-budget-export-ui.md).
+
+All eight new native cases pass across English/Spanish and Chromium/WebKit.
+All 52 affected integrations pass. All 1,220 units/145 files pass; all 162 pure
+files meet per-file four-metric 100% (3,852/3,063/814/3,565). Actual measured coverage
+and pure-source hashes are bound under `.local/budget-ui-`. Frontend is 0.0.91;
+inventory is 1,164. Dependencies and SQL catalogs are unchanged. D948 records two
+corrected management retry boundaries; D949 records corrected fixture assertions
+for protected restore staging and scheduled disposal. All 53 PWA regressions pass, with the existing Chromium-specific installation
+case skipped on WebKit. All 25 components, ten affected native archive cases and
+seventeen final build/static/artifact tasks pass (1,530 sources/42 artifacts).
+All twenty mutation/recovery smoke cases and complete formatting pass. All
+24 implementation hashes and 162 actual measured pure-source hashes match. Owned
+databases, browser profiles and gateways are independently absent in both temporary
+roots. The final documentation edit receives formatting/artifact hygiene before
+guarded local commit and documentation mirror.
+
+After the guarded local checkpoint commit and documentation mirror, continue
+immediately into applicable 05.6 passphrase rotation: rewrap the existing
+identity, preserve its recipient, retain exact uncertain retries and explain that
+older saved copies still need their old passphrase. Verify old/new complete sets
+and replacement-browser recovery. Phase 05 remains In progress. Do not restart
+GCP or desktop work or stop at checkpoints or compaction. D950 is next unused;
+D944 retains its earlier unexplained timeout.
+
 ## Budget export Worker; continue owner controls (2026-11-05)
 
 Startup cleanup is committed as `886b670`, documentation mirror `41453ed`, with

@@ -56,6 +56,16 @@ requirements. Publishing source and deploying production remain developer-contro
 
 ## Current checkpoint
 
+The [owner-facing budget backup increment](evidence/05.5-budget-export-ui.md)
+connects localized creation, durable uncertain-request replay, bounded job controls,
+generation discovery and verified saved ZIPs. Eight native cases pass in Chromium
+and WebKit, including actual SQL publication, independent decryption, recovery
+into a fresh database after source removal, cancellation and ownership revocation.
+All 52 affected integrations, 1,220 units and 53 PWA regression cases pass;
+the existing WebKit installation-protocol case remains skipped. Builds, styles,
+components and artifact checks pass. Phase 05 remains In progress; continue the applicable
+05.6 passphrase rotation and replacement-browser requirements without GCP or desktop.
+
 The [05.4 encrypted-part increment](evidence/05.4-portable-encryption.md) adds
 bounded canonical X25519 preflight and actual independent public-key encryption
 with exact sizes and digests. All 616 unit, 285 integration and three standalone

@@ -1,0 +1,46 @@
+.budget-backup-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+  }
+}
+
+.budget-backup-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.budget-backup-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--ion-color-light-shade);
+
+  p {
+    margin-top: 0.35rem;
+  }
+
+  ion-button {
+    white-space: normal;
+  }
+}
+
+.budget-backup-actions,
+.budget-backup-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}

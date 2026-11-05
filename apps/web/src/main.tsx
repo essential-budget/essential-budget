@@ -1,3 +1,4 @@
+import { createBudgetExportWorker } from "./budget-export-worker.js";
 import { createBrowserArchiveMaintenance } from "@essential-budget/platform/browser-archive-maintenance";
 import { createArchiveMaintenanceWorker } from "./archive-maintenance-worker.js";
 import { createPersonalExportWorker } from "./personal-export-worker.js";
@@ -71,6 +72,7 @@ const browser =
         mutationStorage: localStorage,
         createRecoveryWorker,
         createPersonalExportWorker,
+        createBudgetExportWorker,
         createPortableRecoveryWorker,
         ...("serviceWorker" in navigator
           ? {
