@@ -327,3 +327,9 @@ export type { PersonalExportSetup } from "./personal-export-setup.js";
 export { createRestoreStageSession } from "./restore-stage-session.js";
 export type { HeldRestoreStage } from "./restore-stage-session.js";
 export { createRestoreStageWriter } from "./restore-stage-writer.js";
+export { createBrowserPortableRestore } from "./browser-portable-restore.js";
+export type {
+  PreparedPortableRestore,
+  PortableRestoreProgress,
+} from "./browser-portable-restore.js";
+export type { PortableRecoveryWorkerPort } from "./browser-portable-recovery-worker.js";

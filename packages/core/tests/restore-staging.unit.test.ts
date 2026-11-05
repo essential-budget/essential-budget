@@ -13,6 +13,51 @@ import { id } from "./fixtures.js";
 const stageId = id(1),
   other = id(2),
   hash = "a".repeat(64);
+it("binds bounded archived device choices without accepting a source selector or implicit adoption", () => {
+  const request = { operation: "device-preferences", stageId };
+  for (const value of [
+    { personalStageId: null, preferences: null },
+    {
+      personalStageId: id(2),
+      preferences: {
+        language: "es",
+        formatLocale: "es-MX",
+        theme: "system",
+        fontScale: 1.125,
+      },
+    },
+  ]) {
+    const result = { ...request, ...value };
+    expect(requireRestoreStageResult(request, result)).toEqual(result);
+  }
+  for (const value of [
+    { personalStageId: id(2), preferences: null },
+    {
+      personalStageId: null,
+      preferences: { language: "en", formatLocale: "en-US", theme: "dark" },
+    },
+    {
+      personalStageId: id(2),
+      preferences: { language: "en", formatLocale: "en-US", theme: "device" },
+    },
+    {
+      personalStageId: id(2),
+      preferences: {
+        language: "en",
+        formatLocale: "en-US",
+        theme: "light",
+        fontScale: 2.1,
+      },
+    },
+  ])
+    expect(() =>
+      requireRestoreStageResult(request, { ...request, ...value }),
+    ).toThrow();
+  expect(
+    restoreStageRequestSchema.safeParse({ ...request, personalStageId: id(2) })
+      .success,
+  ).toBe(false);
+});
 const manifest = {
   format: "essential-budget-portable-v1",
   contentVersion: 1,

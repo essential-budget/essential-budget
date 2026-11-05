@@ -661,6 +661,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0110_personal_export_capture.sql",
       "sha256": "23514a7ef2e5b2288803eb0a383c036562a127a2bc201d2c2e3518722b80b9ae"
+    },
+    {
+      "id": "0111_restore_device_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0111_restore_device_preferences.sql",
+      "sha256": "7325644ba36929a363cec26cba74f58f88676adae0eb67a9e34867f2ef0bb18d"
     }
   ]
 }

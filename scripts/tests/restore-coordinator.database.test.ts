@@ -18,6 +18,11 @@ import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
 import { databaseFailure } from "../../packages/platform/src/database-errors.js";
 import { createRestoreStageSession } from "../../packages/platform/src/restore-stage-session.js";
 import { createRestoreStageWriter } from "../../packages/platform/src/restore-stage-writer.js";
+import { createBrowserPortableRestore } from "../../packages/platform/src/browser-portable-restore.js";
+import {
+  portableManifestSchema,
+  portableDataPartSchema,
+} from "../../packages/core/src/portable-manifest.js";
 let database: DisposableDatabase;
 beforeAll(async () => {
   database = await DisposableDatabase.create();
@@ -94,6 +99,8 @@ async function runtime() {
   expect(bootstrap).toMatchObject({ state: "ready" });
   const context = scope.bind(connection, bootstrap);
   return {
+    connection,
+    scope,
     context,
     data,
     calls,
@@ -295,4 +302,186 @@ it("refuses incomplete source rows and releases provisional SQL without changing
   expect(await query("SELECT to_jsonb(count(*)) FROM public.budgets;")).toBe(
     before,
   );
+});
+it("composes ordered grouped recovery with committed SQL choices and later durable publication", async () => {
+  const h = await runtime(),
+    files = [
+      new File(["budget"], "synthetic-budget.zip"),
+      new File(["personal"], "synthetic-personal.zip"),
+    ];
+  const budgetManifest = portableManifestSchema.parse({
+      ...manifest({ account: 130 }),
+      currencyLocked: true,
+    }),
+    personalManifest = portableManifestSchema.parse(manifest({}, true));
+  const groups = [
+    {
+      manifest: budgetManifest,
+      parts: await Promise.all([
+        source("budget", [budgetRow], 69601),
+        source(
+          "budget-guard",
+          [{ budget_id: budget, currency_locked: true }],
+          69602,
+        ),
+        source(
+          "account",
+          Array.from({ length: 130 }, (_, index) => ({
+            ...account,
+            id: id(69700 + index),
+            balance: "0",
+            name: `Synthetic grouped account ${index}`,
+            description: "Synthetic á🌲 ".repeat(50),
+          })),
+          69603,
+        ),
+      ]),
+    },
+    {
+      manifest: personalManifest,
+      parts: [
+        await source(
+          "user-settings",
+          [
+            {
+              ...settings,
+              interface_language: "es",
+              format_locale: "es-MX",
+              appearance: "dark",
+              display_preferences: JSON.stringify({
+                version: 1,
+                fontScale: 1.25,
+              }),
+            },
+          ],
+          69604,
+        ),
+      ],
+    },
+  ];
+  const before = await query("SELECT to_jsonb(count(*)) FROM public.budgets;"),
+    settingsBefore = await query(
+      `SELECT to_jsonb(s) FROM public.user_settings s WHERE user_id='${id(1)}';`,
+    );
+  let sequence = 69900,
+    reviews = 0;
+  const controller = createBrowserPortableRestore({
+    connection: h.connection,
+    scope: h.scope,
+    staging: h.data.restoreStaging,
+    jobs: h.data.restoreJobs,
+    images: {
+      async upload() {
+        throw new Error("Image-free SQL control attempted upload");
+      },
+    },
+    now: Date.now,
+    createId: () => id(sequence++),
+    archive: {
+      async run(_context, request, consumer, options = {}) {
+        if (request.phase !== "stage") throw new Error("Unexpected image pass");
+        const group = groups[files.indexOf(request.file as File)];
+        if (!group) throw new Error("Unexpected synthetic file");
+        const signal = options.signal ?? new AbortController().signal,
+          held = await consumer.manifest(group.manifest, signal);
+        for (const entry of group.parts) {
+          const part = portableDataPartSchema.parse(entry.part);
+          for (let offset = 0; offset < entry.bytes.length; offset += 65536)
+            await consumer.append(
+              {
+                operation: "append",
+                stageId: held.stageId,
+                entity: part.entity,
+                offset,
+                payload: Buffer.from(
+                  entry.bytes.subarray(offset, offset + 65536),
+                ).toString("base64"),
+              },
+              signal,
+            );
+        }
+        await consumer.rowsReady(signal);
+        return {
+          jobId: id(sequence++),
+          state: "complete",
+          manifest: group.manifest,
+          entries: 2 + group.manifest.pageCount + group.manifest.partCount,
+          pages: group.manifest.pageCount,
+          parts: group.manifest.partCount,
+          images: 0,
+          cleanup: "complete",
+        };
+      },
+    },
+  });
+  const submitted = await controller.run(
+    h.context,
+    { files, passphrase: "synthetic maple river lantern compass" },
+    async (prepared) => {
+      reviews++;
+      expect(prepared.summary).toMatchObject({
+        sourceRows: 133,
+        images: 0,
+        budgets: 1,
+      });
+      expect(prepared.devicePreferences).toEqual({
+        language: "es",
+        formatLocale: "es-MX",
+        theme: "dark",
+        fontScale: 1.25,
+      });
+      expect(
+        await query("SELECT to_jsonb(count(*)) FROM public.budgets;"),
+      ).toBe(before);
+      expect(
+        await query(
+          `SELECT to_jsonb(s) FROM public.user_settings s WHERE user_id='${id(1)}';`,
+        ),
+      ).toEqual(settingsBefore);
+      return {
+        settings: "keep-current",
+        notifications: "keep-current",
+        device: "use-backup",
+      };
+    },
+  );
+  expect(reviews).toBe(1);
+  expect(submitted.devicePreferences).toEqual({
+    language: "es",
+    formatLocale: "es-MX",
+    theme: "dark",
+    fontScale: 1.25,
+  });
+  expect(submitted.archiveCleanup).toEqual(["complete", "complete"]);
+  expect(submitted.stageRelease).toEqual(["unconfirmed", "unconfirmed"]);
+  expect(
+    (
+      await h.data.restoreJobs.read(h.context, {
+        jobId: submitted.receipt.jobId,
+      })
+    ).publication,
+  ).toBeNull();
+  await database.sql(
+    "SELECT eb_private.fn_restore_job_tick();SELECT eb_private.fn_restore_job_tick();",
+  );
+  const completed = await h.data.restoreJobs.read(h.context, {
+    jobId: submitted.receipt.jobId,
+  });
+  expect(completed.job.state).toBe("succeeded");
+  expect(completed.publication).toMatchObject({
+    state: "published",
+    selectedStages: 2,
+    sourceRows: 133,
+    images: 0,
+  });
+  expect(
+    await query(
+      `SELECT to_jsonb(count(*)) FROM public.accounts WHERE budget_id='${completed.publication!.budgets[0]}';`,
+    ),
+  ).toBe(130);
+  expect(
+    await query(
+      `SELECT to_jsonb(s) FROM public.user_settings s WHERE user_id='${id(1)}';`,
+    ),
+  ).toEqual(settingsBefore);
 });

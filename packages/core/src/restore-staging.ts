@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { preferencesSchema } from "./localization.js";
 import {
   countSchema,
   DomainError,
@@ -62,6 +63,7 @@ export const restoreStageRequestSchema = z.discriminatedUnion("operation", [
     offset: countSchema,
   }),
   z.strictObject({ ...stage, operation: z.literal("review") }),
+  z.strictObject({ ...stage, operation: z.literal("device-preferences") }),
   z.strictObject({ ...stage, operation: z.literal("status") }),
   z.strictObject({ ...stage, operation: z.literal("renew") }),
   z.strictObject({ ...stage, operation: z.literal("discard") }),
@@ -163,6 +165,17 @@ export const restoreStageResultSchema = z.discriminatedUnion("operation", [
     preferences: restorePreferencesSchema,
   }),
   z.strictObject({ ...status, operation: z.literal("status") }),
+  z
+    .strictObject({
+      ...stage,
+      operation: z.literal("device-preferences"),
+      personalStageId: uuidSchema.nullable(),
+      preferences: preferencesSchema.nullable(),
+    })
+    .refine(
+      (value) =>
+        (value.personalStageId === null) === (value.preferences === null),
+    ),
   restoreStageLeaseSchema,
   z.strictObject({
     ...stage,

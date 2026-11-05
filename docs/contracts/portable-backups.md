@@ -10,6 +10,24 @@ device-preference adoption, complete recovery and budget export screens, and sta
 recovery of pending temporary jobs remain required. Metadata, CRC or authentication
 alone never establishes a verified domain restore.
 
+## Grouped recovery and explicit preference candidates
+
+The active session composes selected Files, renewable SQL ownership and isolated
+recovery passes. Duplicate sources and multiple personal origins are refused before
+further row effects. Every file completes authentication before group projection;
+all stages finish projection before any image upload. Exact image metadata, stage,
+lease and verified state bind upload receipts. Review counts bind the full selection.
+A failed file, lease, scope or callback ends the group and attempts bounded disposal.
+Durably admitted jobs retain server ownership when disposal is refused.
+
+The additive `device-preferences` operation reads only the selected projected
+personal language, locale, appearance and optional text scale. It rechecks every
+selected lease, requires current membership and makes no destination writes. Settings,
+notifications and device preferences each require an explicit keep/use-backup choice.
+The controller returns a submission receipt and a device candidate; neither is a
+claim of durable completion or permission to adopt the candidate before publication.
+See [grouped recovery evidence](../plans/migration/evidence/05.5-grouped-restore.md).
+
 ## Disposable selected-file recovery
 
 A fresh dedicated Worker owns each selected File and ephemeral passphrase attempt.

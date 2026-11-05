@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [grouped recovery controller](evidence/05.5-grouped-restore.md) processes selected
+files sequentially, renews every stage through review and projects the whole group
+before image upload. Explicit destination settings, notifications and device choices
+remain independent. All 58 affected integrations and 57 focused SQL checks pass,
+including durable publication of 130 accounts. Production decoder packaging, native
+SQL/image composition and localized recovery remain required. Continue website/PWA
+implementation without GCP or desktop prerequisites.
+
 The [disposable recovery Worker](evidence/05.5-recovery-worker.md) verifies one
 selected File per attempt, streams rows under the current session and binds a
 separate image pass to the first authenticated manifest. Native Chromium/WebKit

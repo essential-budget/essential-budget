@@ -11,6 +11,11 @@ import { createHostedPersonalImageDownload } from "./hosted-personal-image-downl
 import { createHostedRestoreImages } from "./hosted-restore-images.js";
 import { createPersonalExportSession } from "./personal-export-session.js";
 import { createRestoreStageSession } from "./restore-stage-session.js";
+import { createBrowserPortableRestore } from "./browser-portable-restore.js";
+import {
+  createBrowserPortableRecoveryWorker,
+  type PortableRecoveryWorkerPort,
+} from "./browser-portable-recovery-worker.js";
 import { createRecoverySetup, type RecoverySetup } from "./recovery-setup.js";
 import {
   createBrowserRecoveryCrypto,
@@ -65,6 +70,7 @@ export function createBrowserSession(
     now?: () => number;
     createRecoveryWorker?: () => RecoveryWorkerPort;
     createPersonalExportWorker?: () => PersonalExportWorkerPort;
+    createPortableRecoveryWorker?: () => PortableRecoveryWorkerPort;
     archiveDelivery?: ReturnType<typeof createBrowserArchiveDelivery>;
     realtime?: {
       transport: WebSocketLikeConstructor;
@@ -83,6 +89,8 @@ export function createBrowserSession(
   let restoreStage:
     (() => ReturnType<typeof createRestoreStageSession>) | undefined;
   let restoreImages: ReturnType<typeof createHostedRestoreImages> | undefined;
+  let portableRestore:
+    ReturnType<typeof createBrowserPortableRestore> | undefined;
   let personalImages:
     ReturnType<typeof createHostedPersonalImageDownload> | undefined;
   let personalArchive:
@@ -121,6 +129,7 @@ export function createBrowserSession(
     data = undefined;
     restoreImages = undefined;
     restoreStage = undefined;
+    portableRestore = undefined;
     personalImages = undefined;
     personalExport = undefined;
     personalArchive = undefined;
@@ -222,6 +231,24 @@ export function createBrowserSession(
         now: effects.now ?? Date.now,
       };
       restoreImages = createHostedRestoreImages(imageInput);
+      if (effects.createPortableRecoveryWorker)
+        portableRestore = createBrowserPortableRestore({
+          connection: context,
+          scope,
+          staging,
+          images: restoreImages,
+          jobs: data.restoreJobs,
+          archive: createBrowserPortableRecoveryWorker({
+            connection: context,
+            scope,
+            createWorker: effects.createPortableRecoveryWorker,
+            createChannel: () => new MessageChannel(),
+            createId: () => crypto.randomUUID(),
+            now: effects.now ?? Date.now,
+          }),
+          createId: () => crypto.randomUUID(),
+          now: effects.now ?? Date.now,
+        });
       personalImages = createHostedPersonalImageDownload(imageInput);
       if (effects.createPersonalExportWorker)
         personalArchive = createBrowserPersonalExportWorker({
@@ -497,6 +524,7 @@ export function createBrowserSession(
         data,
         restoreImages,
         restoreStage,
+        portableRestore,
         personalImages,
         personalExport,
         personalArchive,

@@ -7,6 +7,8 @@ import {
   type BrowserSession,
 } from "../src/browser-session.js";
 import { createHostedAuth } from "../src/hosted-auth.js";
+import { platformError } from "@essential-budget/core/errors";
+import type { PortableRecoveryWorkerPort } from "../src/browser-portable-recovery-worker.js";
 import { readyBootstrap, sessionUser } from "./bootstrap-fixture.js";
 import {
   authResponse,
@@ -31,6 +33,9 @@ async function signedOut(controller: BrowserSession) {
 }
 function fixture(
   responder?: (url: string, init: RequestInit) => Response | Promise<Response>,
+  effects: {
+    createPortableRecoveryWorker?: () => PortableRecoveryWorkerPort;
+  } = {},
 ) {
   const storage = memoryBrowserStorage();
   const fetch = vi.fn(async (url: string, init: RequestInit) =>
@@ -46,11 +51,61 @@ function fixture(
           url.includes("/logout?") ? 204 : 200,
         ),
   );
-  const controller = createBrowserSession({ storage, fetch });
+  const controller = createBrowserSession({ storage, fetch, ...effects });
   cleanups.push(controller.dispose);
   return { controller, storage, fetch };
 }
 describe("real Auth client and browser session composition", () => {
+  it("owns portable recovery within the selected authenticated session", async () => {
+    let observer:
+      Parameters<PortableRecoveryWorkerPort["listen"]>[0] | undefined;
+    const terminate = vi.fn(),
+      createWorker = vi.fn((): PortableRecoveryWorkerPort => ({
+        listen(next) {
+          observer = next;
+          return () => {
+            observer = undefined;
+          };
+        },
+        post(command, _file, ports) {
+          for (const port of ports) port.close();
+          observer?.message(
+            {
+              jobId: command.job.id,
+              state: "failed",
+              error: platformError("recovery_invalid"),
+            },
+            [],
+          );
+        },
+        terminate,
+      }));
+    const { controller } = fixture(undefined, {
+      createPortableRecoveryWorker: createWorker,
+    });
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const current = controller.ready(),
+      input = {
+        files: [new File(["synthetic"], "synthetic.zip")],
+        passphrase: "synthetic maple river lantern compass",
+      },
+      choose = vi.fn();
+    expect(current.portableRestore).toBeDefined();
+    await expect(
+      current.portableRestore!.run(current.context, input, choose),
+    ).rejects.toMatchObject({ code: "recovery_invalid" });
+    expect(createWorker).toHaveBeenCalledOnce();
+    expect(terminate).toHaveBeenCalledOnce();
+    expect(choose).not.toHaveBeenCalled();
+    await controller.signOut();
+    await expect(
+      current.portableRestore!.run(current.context, input, choose),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(createWorker).toHaveBeenCalledOnce();
+  });
   it("composes personal image signing with current Auth and cancels retained reads on sign-out", async () => {
     const objectId = "00000000-0000-4000-8000-000000000035";
     const bytes = new Uint8Array(

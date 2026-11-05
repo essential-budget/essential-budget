@@ -4414,5 +4414,33 @@
   "packages/platform/src/image-validation.ts": {
     "kind": "effect",
     "reason": "Shared resource-bounded native WASM image decoding, owned byte snapshot and digest verification"
+  },
+  "packages/core/src/restore-selection.ts": {
+    "kind": "pure",
+    "reason": "Authenticated whole-selection identity, safe totals, exact review and explicit durable submission correlation"
+  },
+  "packages/core/tests/restore-selection.unit.test.ts": {
+    "kind": "fixture",
+    "reason": "Restore selection identity, safe aggregate totals, exact review, independent choices and durable receipt controls"
+  },
+  "supabase/migrations/0111_restore_device_preferences.sql": {
+    "kind": "effect",
+    "reason": "Current-user bounded archived device preferences after complete selected-group projection with unchanged live settings"
+  },
+  "scripts/tests/restore-device-preferences.database.test.ts": {
+    "kind": "fixture",
+    "reason": "Actual SQL archived device preference projection, strict bounded output, unchanged live state and authority/lease refusal controls"
+  },
+  "packages/platform/src/browser-portable-restore.ts": {
+    "kind": "effect",
+    "reason": "Sequential disposable archive passes under renewable whole-group SQL ownership, projection, verified image upload and explicit durable submission"
+  },
+  "packages/platform/tests/browser-portable-restore-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic disposable archive consumer and dynamic renewable staging, image and job effects for group lifecycle controls"
+  },
+  "packages/platform/tests/browser-portable-restore.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Grouped restore order, independent choices, renewal, cancellation, stalled effects, cleanup and durable-submission controls"
   }
 }

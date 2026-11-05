@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## Grouped recovery; continue production recovery controls (2026-11-04)
+
+Disposable recovery is committed as `41be522`, documentation mirror `37250df`, with
+671 original non-document files and staged bytes preserved. The current increment
+adds sequential grouped preparation, whole-selection projection before images,
+renewable review and three independent preference decisions. The session owns the
+controller; retained controllers refuse work after sign-out. Real local SQL verifies
+130 restored accounts after durable publication and preserves keep-current settings.
+See [grouped recovery evidence](evidence/05.5-grouped-restore.md).
+
+All 58 affected integrations, 57 focused SQL checks and 1,202 units/141 files pass.
+Every one of 158 pure files meets per-file four-metric 100% (3,744/2,949/793/3,459).
+Package/static checks pass. Inventory is 1,111; frontend remains 0.0.87; catalog and
+dependencies are unchanged. Sixteen implementation hashes and all measured pure
+hashes are bound under `.local/grouped-restore-`. All twenty smoke cases and
+complete formatting pass. Hygiene passes with 1,467 sources/37 artifacts; bound
+implementation/coverage hashes match and owned temporary resources are absent.
+The last documentation edit receives another formatting/hygiene check before the
+guarded commit/mirror. D928–D930 retain
+original findings and verified fixture corrections; D931 next unused.
+
+Continue production Worker/decoder asset packaging, then localized recovery controls,
+durable completion and device adoption after publication. Exercise actual selected
+Files, SQL and verified image services together in Chromium/WebKit. Budget export
+controls and startup cleanup remain required. Current group lifecycle image controls
+use synthetic capabilities; the new real SQL group proof is image-free. Phase 05
+remains In progress. Continue without GCP or desktop through checkpoints and compaction.
+
 ## Disposable recovery Worker; continue grouped recovery (2026-11-04)
 
 Restore coordination is committed as `c024a9d`, documentation mirror `6aff1a6`,

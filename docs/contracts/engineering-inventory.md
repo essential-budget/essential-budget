@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1104 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1111 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Grouped recovery composition in 05.5
+
+The [grouped recovery controller](../plans/migration/evidence/05.5-grouped-restore.md) processes selected
+files sequentially, renews every stage through review and projects the whole group
+before image upload. Explicit destination settings, notifications and device choices
+remain independent. All 58 affected integrations and 57 focused SQL checks pass,
+including durable publication of 130 accounts. Production decoder packaging, native
+SQL/image composition and localized recovery remain required. Continue website/PWA
+implementation without GCP or desktop prerequisites.
+
+Seven new policy, effect, migration and fixture sources bring inventory to 1,111.
+All 1,202 units across 141 files pass; all 158 pure files meet per-file four-metric
+100%, totaling 3,744 statements, 2,949 branches, 793 functions and 3,459 lines.
+The additive hosted device-preference read changes no tables, columns or dependencies.
+Frontend remains 0.0.87; production UI wiring is the next increment.
 
 ## Disposable selected-file recovery in 05.5
 
