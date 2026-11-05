@@ -11,6 +11,12 @@ work. Reopen the dialog and choose **Refresh backups** or **Check progress**.
 To stop unfinished work, choose **Cancel backup work** and wait for its confirmed
 status. If cancellation cannot be confirmed, choose **Confirm cancellation**.
 
+Before starting, the group checks available database space and backup storage
+settings. If there is not enough space, free space in the group and choose
+**Create budget backup** again. If storage cannot be checked, try again shortly
+or ask a group administrator to check its settings. Your last completed backup
+remains available when either check fails.
+
 If a request's response is lost, choose **Confirm pending request**. This checks
 the same request without creating a duplicate backup. The pending request survives
 a reload. Avoid clearing this browser's site data until it is confirmed. This

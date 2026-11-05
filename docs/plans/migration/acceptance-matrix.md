@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [hosted capacity admission](evidence/05.4-hosted-capacity-admission.md) checks
+current database headroom and private bucket configuration before creating a
+snapshot. Exact claims, ownership, historical actors and previous generations are
+preserved. All 152 selected SQL cases pass across the corrected runs; all 871
+platform integrations, 1,237 units and sixteen budget-backup browser cases pass.
+All 165 pure files meet per-file four-metric 100%. Phase 05 remains In progress
+for deferred native and later upgrade obligations. All twenty mutation/recovery smoke cases pass. Continue directly into Phase 06.1
+under the [website dependency review](evidence/05-web-dependencies.md), without GCP.
+
 The [hosted capacity reader](evidence/05.4-hosted-capacity-reader.md) validates
 current database-volume space and health through the existing server secret.
 A guarded isolated free-project probe confirms the supported endpoint and actual

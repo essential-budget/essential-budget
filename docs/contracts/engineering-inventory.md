@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1118 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1178 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Hosted backup capacity admission in 05.4
+
+`packages/core/src/backup-capacity.ts` owns the strict pure observation schema.
+The existing provider parser and job contract consume it; the hosted job adapter
+owns metric IO and fenced admission. Migration 0114 shares the effective 39 source
+serializers between estimation and capture through a private view, with unchanged
+portable schemas and no new public table or signature. Resource and access
+inventories include the view and private estimate routine. English/Spanish errors
+advance the frontend to 0.0.93. No dependency changes are required.
+
+All 1,237 unit cases across 148 files pass. All 165 pure TypeScript files meet
+per-file unit-only 100% statements, branches, functions and lines, totaling
+3,919/3,142/821/3,627. The [capacity contract](hosted-capacity.md) defines observation
+freshness, transactional checks, the estimate and its allocation limits.
 
 ## Production recovery runtime in 05.5
 

@@ -4,11 +4,14 @@ Status: versioned encrypted archives, private hosted capture/publication,
 current-owner management/download access, immutable browser staging and indexed
 authentication are implemented. Exact row validation, isolated staging, durable
 projection, native financial trials, scoped image attestation and atomic durable
-restore publication are implemented. The website/PWA now exposes localized personal
-export through actual encrypted attachments. Streamed restore composition, explicit
-device-preference adoption, complete recovery and budget export screens, and startup
-recovery of pending temporary jobs remain required. Metadata, CRC or authentication
-alone never establishes a verified domain restore.
+restore publication are implemented. The website/PWA exposes localized budget and
+personal exports, grouped streamed recovery, explicit device-preference adoption,
+startup temporary-job cleanup and passphrase rotation. Replacement-browser tests
+remove the original database and profile before recovering saved files. Hosted
+backup admission now checks current database space and bucket configuration through
+the [capacity contract](hosted-capacity.md). Desktop physical recovery and safe
+existing-data upgrade workflows remain separate requirements. Metadata, CRC or
+authentication alone never establishes a verified domain restore.
 
 ## Bundled recovery runtime and offline static assets
 
@@ -1273,7 +1276,7 @@ implement this boundary. See
 
 ## Durable internal job execution
 
-The service-only next/fail boundary derives phase and progress from committed backup
+The service-only next/start/fail boundary derives phase and progress from committed backup
 receipts under an exact running claim. Verified bytes count even before a source row
 completes. Publication and job settlement commit together; existing publication wins
 over later cancellation or ownership changes. Superseded work cannot replace a newer

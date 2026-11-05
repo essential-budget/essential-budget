@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Capacity admission verified; continue website onboarding (2026-11-05)
+
+The provider reader is committed as `79f9c94`, with document mirror `12dace2` and
+671 original non-document files/staged bytes preserved. The current increment
+adds fenced pre-capture estimation, current metrics, private bucket checks and
+localized errors. Shared capture/estimate serializers retain the effective 39
+entities, including inert historical actors. D953–D956 preserve corrected fixture,
+lost-reply, obsolete-codec and relocated-inventory failures. D957 is next unused;
+D944 remains open with its original timing cause unestablished.
+
+All 152 selected SQL cases pass across corrected runs; all 871 platform integrations
+and 1,237 units pass. All 165 pure files meet per-file four-metric 100%, with actual
+3,919/3,142/821/3,627 statements/branches/functions/lines. Twenty-eight implementation
+hashes and unchanged measured pure-source hashes are bound under
+`.local/backup-admission-`. The final build/static/component graph passes seventeen
+uncached tasks in 18.933 seconds. All sixteen budget browser cases pass on the
+corrected migration in 359.081 seconds, including fresh-profile recovery, rotation,
+revocation and both localized capacity refusals followed by successful retry.
+Frontend is 0.0.93. No new dependency or hosted resource is introduced.
+
+All twenty mutation/recovery smoke cases pass in 78.081 seconds (four tasks,
+three cached). Complete formatting and final source/artifact checks pass six tasks
+in 7.292 seconds (four cached), inspecting 1,550 sources and 42 artifacts. All 28
+implementation and 165 actual measured pure-source hashes match. Owned temporary
+resources are independently absent. Final document privacy/link checks guard the
+local commit and documents-only mirror. Continue directly into Phase 06.1 onboarding and the retained application
+shell under the [website dependency review](evidence/05-web-dependencies.md). Preserve the original UI and SASS. Recovery
+requirements for future receipt documents and personal appearance dependencies must
+be implemented with those consumers; unsupported dependencies currently fail visibly.
+Physical backup cadence/native recovery remains deferred, and safe existing-data
+upgrade workflows remain required in Phase 13. No whole mixed-platform acceptance
+row is marked Passed. Do not stop at this checkpoint or restart GCP/desktop work.
+
 ## Provider capacity boundary; continue backup admission (2026-11-05)
 
 Replacement-browser proof is committed as `43e8de2`, documentation mirror `5d57bb9`,

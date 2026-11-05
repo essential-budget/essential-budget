@@ -1,6 +1,11 @@
 # Phase 06: Core budgeting and onboarding
 
-Status: Planned. Requires phases 02-05.
+Status: In progress for website/PWA slice 06.1. The
+[Phase 05 website dependency review](evidence/05-web-dependencies.md) permits
+continued onboarding/core-feature work over the implemented shared and hosted
+02–05 boundaries. Native parity and final production/upgrade gates remain open;
+the developer-directed website-first track does not require GCP or deferred
+desktop validation. The first onboarding implementation checkpoint is underway.
 
 Decisions: L8, L15, L34, L36-L37, L40-L42, L46. Evidence: R5-R6, R16-R18, R20, R23, R28, R32.
 

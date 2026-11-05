@@ -35,10 +35,30 @@ current object sizes from a hardcoded commercial allowance and call that availab
 space. Provider configuration checks, meaningful failures and preserving the last
 completed generation remain necessary.
 
-This increment supplies the server observation boundary. It does not yet connect
-backup-job admission to a capacity estimate or fulfill the complete 05.4 headroom
-gate. Continue with authorized, current-claim estimation and admission before the
-first immutable snapshot. Preserve bounded retries, current-owner authorization,
-the existing previous-generation guarantee and localized failure reasons. Test
-insufficient, unavailable, stale and concurrently changed capacity without hosted
-credentials in the default gate. Actual hosted execution remains opt-in.
+The first job step now requests an observation before creating a snapshot,
+generation or image pin. The server reads metrics, then submits the observation
+with the original job token and fence. SQL rechecks current ownership, identity,
+claim and sample freshness in the admission transaction. A lost admission reply
+is reconciled through the existing snapshot, without measuring or capturing again.
+Cancellation prevents subsequent admission or failure settlement from the caller.
+
+The estimate and capture share a private view containing the existing 39 source
+serializers. The view is not materialized and grants no application role direct
+access. The estimate reserves 64 MiB plus four times serialized payload bytes and
+2,048 bytes per row for staging, WAL, sorting, tuples, indexes, pins and receipts.
+These allowances are an operational estimate rather than guaranteed allocation.
+Safe numeric bounds and the original lease deadline remain enforced. Estimation
+does not create a partial backup or erase an existing generation.
+
+Admission also requires the private backup bucket, an explicit file-size limit
+large enough for the largest encrypted part, and compatible MIME restrictions.
+Insufficient observed database space fails with `backup_storage`. Missing, stale
+or invalid observations and incompatible bucket configuration fail with
+`backup_capacity_unavailable`. Both have English and Spanish messages and preserve
+the prior completed generation. After resolving the problem, the owner can submit
+a new backup request. Existing immutable-upload verification still handles storage
+writes; this check cannot promise future database or object-store capacity.
+
+Default integration and browser checks use synthetic metrics and disposable local
+PostgreSQL. Provider HTTP evidence belongs to the reader checkpoint; composed
+admission in a real hosted function remains a separate opt-in validation.
