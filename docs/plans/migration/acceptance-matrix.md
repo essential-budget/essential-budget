@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [replacement-browser proof](evidence/05.6-replacement-browser.md) removes
+both the original database and persistent browser profile before recovery. Eight
+focused cases pass across all four Chromium/WebKit source/destination combinations,
+using separately saved budget/personal ZIPs and their passphrases. Exact rows,
+images and explicit device choices survive. Destination authentication uses a
+separate synthetic fixture; this is not real hosted or desktop evidence. Phase 05
+remains In progress. Continue hosted storage headroom preflight without GCP or
+desktop prerequisites.
+
 The [passphrase-rotation increment](evidence/05.6-passphrase-rotation.md)
 adds verified rewrapping of the existing identity, current-owner versioned SQL,
 exact uncertain-save retries and English/Spanish controls. Four native browser
@@ -927,15 +936,15 @@ required; no row becomes Passed from this increment.
 | R20 | Architecture, platform/security/realtime contracts, provider/bank setup, platform setup, and every retained feature are documented and exercised.                                                                                           | All, 14                     | In progress                      |
 | R21 | Every AI entry point uses the shared disabled-state UI, shows the actual reason, opens settings, and re-enables without reload.                                                                                                             | 08, 10, 11                  | Planned                          |
 | R22 | Random database/app termination cannot lose acknowledged writes or leave partial transactions; run the specified 100-cycle stress tests.                                                                                                    | 03, 04                      | Planned                          |
-| R23 | Physical restore points and portable round trips reproduce logical data and image bytes, with explicit identity mapping, immutable images, and table coverage.                                                                              | 05                          | Planned                          |
-| R24 | Backups start automatically after mandatory key setup, follow retention/catch-up, handle failure visibly, and preserve the last complete hosted generation.                                                                                 | 05                          | Planned                          |
+| R23 | Physical restore points and portable round trips reproduce logical data and image bytes, with explicit identity mapping, immutable images, and table coverage.                                                                              | 05                          | In progress                      |
+| R24 | Backups start automatically after mandatory key setup, follow retention/catch-up, handle failure visibly, and preserve the last complete hosted generation.                                                                                 | 05                          | In progress                      |
 | R25 | Upgrades of existing data require a fresh verified backup; failure leaves data intact; test every released schema and seeded pre-release compatibility fixtures.                                                                            | 05, 13                      | Planned                          |
 | R26 | Default build/unit/integration/e2e gates require no hosted account or provider credentials and cannot quietly call live services.                                                                                                           | 00, 01, 14                  | In progress                      |
-| R27 | Both targets use the same backup UI and shared behavior scenarios, exercised through supported browser and native test transports.                                                                                                          | 05, 13                      | Planned                          |
+| R27 | Both targets use the same backup UI and shared behavior scenarios, exercised through supported browser and native test transports.                                                                                                          | 05, 13                      | In progress                      |
 | R28 | All supported currency codes round-trip safely; JPY, USD/EUR, KWD/BHD, comma decimals, locale display, and money-related prompts are verified.                                                                                              | 01, 06, 08, 09              | In progress                      |
 | R29 | Icons normalize to validated PNGs with explicit size/transparency behavior; no vector tracing; byte equality applies only when no transform is required.                                                                                    | 08, 11                      | Planned                          |
 | R30 | Web catalog fonts work and every bundled desktop/fallback font renders offline; unavailable theme fonts have a clear notice.                                                                                                                | 11                          | Planned                          |
-| R31 | Complete recovery sets remain encrypted, interoperate with age, and restore on a replacement machine with only the set and independently retrieved passphrase.                                                                              | 05                          | Planned                          |
+| R31 | Complete recovery sets remain encrypted, interoperate with age, and restore on a replacement machine with only the set and independently retrieved passphrase.                                                                              | 05                          | In progress                      |
 | R32 | Complete en/es keys, variables/plurals, live language switch, pseudo-locales, RTL, translated server text, offline glyphs, search, and prompts pass.                                                                                        | 01, 06-12, 14               | In progress                      |
 | R33 | Single-use invites work on web and installed desktop, with pasted/deep links, expired-link errors, correct group display, and tested member removal.                                                                                        | 07                          | Planned                          |
 | R34 | Default uninstall preserves local data/backups and never deletes a hosted project; explicit group deletion requires the documented confirmation.                                                                                            | 07, 12, 13                  | Planned                          |

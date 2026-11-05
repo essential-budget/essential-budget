@@ -2,7 +2,12 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
 import { z } from "zod";
-import { test, origins, gateways } from "./pwa-app-fixture.js";
+import {
+  test,
+  origins,
+  gateways,
+  replacePwaBrowser,
+} from "./pwa-app-fixture.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
@@ -301,6 +306,7 @@ for (const language of ["en", "es"] as const) {
     test(`personal export and restore ${language} ${scenario}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
       page,
       context,
+      browserName,
     }, testInfo) => {
       await page.setViewportSize({
         width: language === "en" ? 360 : 1280,
@@ -476,6 +482,36 @@ for (const language of ["en", "es"] as const) {
         .click();
       if (scenario !== "refusals") {
         await database.dispose();
+        if (scenario === "recovery") {
+          const originalPage = page;
+          const target =
+            language === "es"
+              ? browserName === "webkit"
+                ? "chromium"
+                : "webkit"
+              : browserName === "webkit"
+                ? "webkit"
+                : "chromium";
+          context = await replacePwaBrowser(context, target);
+          expect(originalPage.isClosed()).toBe(true);
+          const cleanState = await context.storageState();
+          expect(cleanState).toEqual({ cookies: [], origins: [] });
+          await testInfo.attach("replacement-browser-proof", {
+            contentType: "application/json",
+            body: JSON.stringify({
+              source: browserName,
+              destination: target,
+              originalPageClosed: originalPage.isClosed(),
+              cookies: cleanState.cookies.length,
+              origins: cleanState.origins.length,
+            }),
+          });
+          page = await context.newPage();
+          await page.setViewportSize({
+            width: language === "en" ? 360 : 1280,
+            height: 900,
+          });
+        }
         await prepareDatabase(false);
         state = await connect(page, origins.get(context)!, language);
         if (scenario === "unsubmitted") state.restore.refuseNextAdmission();
@@ -579,6 +615,19 @@ for (const language of ["en", "es"] as const) {
         );
         return;
       }
+      const devicePreferences = () =>
+        page.evaluate(
+          (user) =>
+            Object.entries(localStorage)
+              .filter(
+                ([key]) =>
+                  key.startsWith("preferences:v1:") && key.endsWith(":" + user),
+              )
+              .map(([, value]) => JSON.parse(value) as unknown),
+          id(1),
+        );
+      if (scenario === "recovery")
+        expect(await devicePreferences()).toEqual([]);
       await verifySelection();
       await expect(confirmRestore).toBeVisible({ timeout: 30000 });
       await expect(
@@ -665,6 +714,15 @@ for (const language of ["en", "es"] as const) {
             : /Restauración completada y verificada/,
         ),
       ).toBeVisible({ timeout: 20000 });
+      if (scenario === "recovery") {
+        expect(state.downloads()).toBe(0);
+        expect(state.capture()).toBeUndefined();
+        expect(await devicePreferences()).toEqual(
+          language === "es"
+            ? [{ language: "es", formatLocale: "en-US", theme: "system" }]
+            : [],
+        );
+      }
       expect(state.restore.failures).toEqual([]);
       expect(state.restore.stored.size).toBe(
         scenario === "unsubmitted" ? 2 : 1,

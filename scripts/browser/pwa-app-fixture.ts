@@ -1,5 +1,6 @@
 import { createPwaGateway, type PwaGateway } from "./pwa-gateway-fixture.js";
 import { once } from "node:events";
+import { existsSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
@@ -14,6 +15,20 @@ export const gateways = new WeakMap<BrowserContext, PwaGateway>();
 export const origins = new WeakMap<BrowserContext, string>();
 export const external = new WeakMap<BrowserContext, string[]>();
 export const revisions = new WeakMap<BrowserContext, () => void>();
+type BrowserEngine = "chromium" | "webkit";
+const replacements = new WeakMap<
+  BrowserContext,
+  (engine?: BrowserEngine) => Promise<BrowserContext>
+>();
+/** Close and remove the owned original profile before starting a clean browser. */
+export function replacePwaBrowser(
+  context: BrowserContext,
+  engine?: BrowserEngine,
+): Promise<BrowserContext> {
+  const replace = replacements.get(context);
+  if (!replace) throw new Error("Browser profile is not owned by this fixture");
+  return replace(engine);
+}
 const servers: Server[] = [];
 const files = new Map<string, Buffer>();
 export const test = base.extend<{ syntheticGateway: boolean }>({
@@ -86,12 +101,13 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
     if (!address || typeof address === "string")
       throw new Error("Missing PWA fixture port");
     const origin = `http://127.0.0.1:${address.port}`;
-    const profile = await mkdtemp(join(tmpdir(), "eb-pwa-runtime-"));
+    let profile = await mkdtemp(join(tmpdir(), "eb-pwa-runtime-"));
     let gateway: PwaGateway | undefined;
-    try {
-      if (syntheticGateway) gateway = await createPwaGateway(origin);
+    let current: BrowserContext | undefined;
+    const initialEngine = browserName === "webkit" ? "webkit" : "chromium";
+    const launch = async (engine: BrowserEngine) => {
       const context = await (
-        browserName === "webkit" ? webkit : chromium
+        engine === "webkit" ? webkit : chromium
       ).launchPersistentContext(profile, {
         headless: true,
         serviceWorkers: "allow",
@@ -102,31 +118,59 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
         baseURL: origin,
         ...(locale ? { locale } : {}),
       });
-      origins.set(context, origin);
-      if (gateway) gateways.set(context, gateway);
-      revisions.set(context, () => {
-        revision++;
-      });
-      const requests: string[] = [];
-      external.set(context, requests);
-      context.on("request", (request) => {
-        if (new URL(request.url()).origin !== origin)
-          requests.push(request.url());
-      });
-      await context.route("**/*", async (route) => {
-        if (
-          new URL(route.request().url()).origin === origin ||
-          (gateway &&
-            new URL(route.request().url()).origin ===
-              "https://" + "a".repeat(20) + ".supabase.co")
-        )
-          await route.continue();
-        else await route.abort();
-      });
       try {
-        await use(context);
-      } finally {
+        origins.set(context, origin);
+        if (gateway) gateways.set(context, gateway);
+        revisions.set(context, () => {
+          revision++;
+        });
+        const requests: string[] = [];
+        external.set(context, requests);
+        context.on("request", (request) => {
+          if (new URL(request.url()).origin !== origin)
+            requests.push(request.url());
+        });
+        await context.route("**/*", async (route) => {
+          if (
+            new URL(route.request().url()).origin === origin ||
+            (gateway &&
+              new URL(route.request().url()).origin ===
+                "https://" + "a".repeat(20) + ".supabase.co")
+          )
+            await route.continue();
+          else await route.abort();
+        });
+        return context;
+      } catch (error) {
         await context.close();
+        throw error;
+      }
+    };
+    try {
+      if (syntheticGateway) gateway = await createPwaGateway(origin);
+      current = await launch(initialEngine);
+      const replace = async (engine: BrowserEngine = initialEngine) => {
+        if (!current) throw new Error("Original browser is unavailable");
+        const original = current;
+        replacements.delete(original);
+        await original.close();
+        current = undefined;
+        await rm(profile, { recursive: true, force: true });
+        if (existsSync(profile))
+          throw new Error("Original browser profile remains");
+        profile = await mkdtemp(join(tmpdir(), "eb-pwa-runtime-"));
+        current = await launch(engine);
+        replacements.set(current, replace);
+        return current;
+      };
+      replacements.set(current, replace);
+      try {
+        await use(current);
+      } finally {
+        if (current) {
+          replacements.delete(current);
+          await current.close();
+        }
       }
     } finally {
       active = false;

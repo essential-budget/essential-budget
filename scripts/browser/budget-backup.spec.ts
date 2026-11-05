@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { test, origins, gateways } from "./pwa-app-fixture.js";
+import {
+  test,
+  origins,
+  gateways,
+  replacePwaBrowser,
+} from "./pwa-app-fixture.js";
 import {
   createBudgetBackupFixture,
   backupImage,
@@ -135,9 +140,10 @@ async function stagingNames(page: Page) {
   });
 }
 for (const language of ["en", "es"] as const) {
-  test(`${language} owner creates, saves and restores an actual encrypted budget after source removal`, async ({
+  test(`${language} owner saves and recovers a budget after destroying the source database and browser profile`, async ({
     page,
     context,
+    browserName,
   }, testInfo) => {
     // Two disposable databases, key derivation, production publication and recovery.
     test.setTimeout(90000);
@@ -194,6 +200,34 @@ for (const language of ["en", "es"] as const) {
       .getByRole("button", { name: labels.close, exact: true })
       .click();
     await state.dispose();
+    const originalPage = page;
+    const target =
+      language === "es"
+        ? browserName === "webkit"
+          ? "chromium"
+          : "webkit"
+        : browserName === "webkit"
+          ? "webkit"
+          : "chromium";
+    context = await replacePwaBrowser(context, target);
+    expect(originalPage.isClosed()).toBe(true);
+    const cleanState = await context.storageState();
+    expect(cleanState).toEqual({ cookies: [], origins: [] });
+    await testInfo.attach("replacement-browser-proof", {
+      contentType: "application/json",
+      body: JSON.stringify({
+        source: browserName,
+        destination: target,
+        originalPageClosed: originalPage.isClosed(),
+        cookies: cleanState.cookies.length,
+        origins: cleanState.origins.length,
+      }),
+    });
+    page = await context.newPage();
+    await page.setViewportSize({
+      width: language === "en" ? 360 : 1280,
+      height: 900,
+    });
     const bytes = new Uint8Array(readFileSync(saved));
     expect(bytes.length).toBeLessThan(4 * 1024 * 1024);
     const entries = new Map<string, Uint8Array>();
@@ -258,6 +292,13 @@ for (const language of ["en", "es"] as const) {
     ).toBe("9007199254740991");
     expect(await state.query("SELECT count(*) FROM public.budgets;")).toBe(2);
     expect(state.restore.commits()).toBe(1);
+    expect(state.stored.size).toBe(0);
+    expect(state.captured()).toBeUndefined();
+    expect(
+      state.requests.some(
+        (request) => request.name === "fn_backup_download_metadata",
+      ),
+    ).toBe(false);
     expect(state.restore.stored.size).toBe(1);
     for (const image of state.restore.stored.values())
       expect(image).toEqual(backupImage);
