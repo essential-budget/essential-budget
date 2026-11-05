@@ -13171,3 +13171,49 @@ erasure. Verified image copies and encoded metadata plaintext are also cleared.
 All 48 affected integrations pass in 5.32 seconds (7.42-second graph), including
 both reproduced buffer failures and independent archive recovery. See
 `.local/budget-worker-integration-final.log`.
+
+## D948: New backup management loses retry context at two boundaries
+
+Review of the new unshipped controller finds that a committed creation receipt is
+removed from durable tracking before its job identity is retained across a failed
+refresh. A cancellation version conflict also retains the stale version for every
+retry. Add regressions for both boundaries: preserve the admitted job before any
+fallible follow-up and refresh cancellation versions only after an authoritative
+conflict. Keep the same request on uncertain cancellation. Verification is pending.
+
+Both new regressions fail before correction; ten other management/journal cases
+pass. The graph fails in 3.064 seconds. Preserve
+`.local/budget-ui-management-first.log`. Correction verification remains pending.
+
+Resolved by retaining the admitted job before fallible follow-up and replacing a
+cancellation version only after its authoritative conflict. All nineteen new
+controller/journal cases pass; the final affected graph passes 52 cases across
+five suites in 2.83 seconds (5.025-second graph). Eight native cases pass across
+both browser engines, including exact lost-response replay after reload and
+confirmed cancellation. No duplicate job is created. See
+`.local/budget-ui-integrations.log` and `.local/budget-ui-browser-third.log`.
+
+## D949: New native backup test misclassifies active restore cleanup refusal
+
+The first native budget creation/download/replacement-database recovery case
+completes exact balance and image recovery but fails its assertion that all restore
+RPCs succeed. `fn_restore_stage` deliberately refuses `discard` with `40001` /
+`EB_CONFLICT` while the admitted restore job owns the stage. The stage-session
+release reports unconfirmed cleanup, and publication remains the only authority
+to consume those rows. Preserve this refusal, assert its exact shape, and verify
+successful job publication and absence of staging afterward. Original run:
+`.local/budget-ui-browser-first.log`, one failed, three not run, 30.642 seconds.
+The second run correctly recognizes that refusal but fails the new immediate
+absence assertion: publication marks the stage `discarding`; the scheduled
+service-only housekeeping call performs bounded removal. That fixture had advanced
+restore execution without advancing housekeeping. Preserve the failed
+30.324-second run in `.local/budget-ui-browser-second.log`. The corrected fixture
+asserts the intermediate state, invokes the actual service-only housekeeping RPC,
+and then requires staging absence. Correction verification remains pending.
+
+Resolved within the fixture's lifecycle expectations. All eight native cases pass
+in the 2m26.98s graph. Both languages and engines independently decrypt the saved
+archive after removing its source database, recover exact data and image bytes,
+assert the protected queued stage, then confirm bounded service cleanup. No
+production refusal or cleanup contract changes. See
+`.local/budget-ui-browser-third.log`.

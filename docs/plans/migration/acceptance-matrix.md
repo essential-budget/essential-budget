@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [owner-facing budget backup increment](evidence/05.5-budget-export-ui.md)
+connects localized creation, durable uncertain-request replay, bounded job controls,
+generation discovery and verified saved ZIPs. Eight native cases pass in Chromium
+and WebKit, including actual SQL publication, independent decryption, recovery
+into a fresh database after source removal, cancellation and ownership revocation.
+All 52 affected integrations, 1,220 units and 53 PWA regression cases pass;
+the existing WebKit installation-protocol case remains skipped. Builds, styles,
+components and artifact checks pass. Phase 05 remains In progress; continue the applicable
+05.6 passphrase rotation and replacement-browser requirements without GCP or desktop.
+
 The [disposable budget export Worker increment](evidence/05.5-budget-export-worker.md)
 binds one renewable generation hold to current-session metadata, bounded byte
 transfers, verified encrypted assembly and streamed delivery. All 48 focused
