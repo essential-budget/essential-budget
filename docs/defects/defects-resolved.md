@@ -1,5 +1,242 @@
 # Resolved defects
 
+## D1063 — Budget creation test matches both the departing draft and committed row
+
+The second combined browser run passes fifty cases, including all twenty-eight
+account cases. The Spanish WebKit budget creation test then matches both the
+disabled optimistic row during its removal animation and the committed row by a
+substring name locator. Preserve `.local/account-ui-browser-complete-second.log`
+(300.892-second graph) and `.local/account-ui-complete-second-failure/`:
+fifty passed, one failed and nineteen not run. Select the exact accessible
+committed name, retaining animation, enabled-state checks, SQL readback and the
+unchanged deadline. Replay both changed creation cases and the remaining WebKit
+budget scope; previously passing unaffected account cases need no repetition.
+
+Resolution: The test selects the exact enabled committed name while retaining the original animation. Both changed creation cases pass in Chromium, and all 21 WebKit budget regression cases pass. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1062 — Budget regression journeys assume Edit never moves into overflow
+
+The combined account/budget run passes all fourteen Chromium account cases, then
+the phone-width budget form case waits for a directly visible Edit Budget button.
+The additional Accounts action correctly moves Edit into More Options. Preserve
+`.local/account-ui-browser-complete.log` (132.292-second graph) and
+`.local/account-ui-complete-first-failure/`: fourteen passed, one failed and
+fifty-five not run. Follow the accessible overflow action in the existing phone
+form and grid journeys, retaining viewport, SQL, permission and interaction
+assertions. Do not reorder product actions or enlarge the test viewport to pass.
+
+Resolution: Shared browser helpers follow the accessible overflow menu and close it before returning to the grid. All 42 budget form/grid/toolbar cases pass across the corrected runs with original viewports and assertions. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1061 — Synthetic gateway treats an interrupted request upload as a fixture failure
+
+The complete account browser run passes eighteen cases. WebKit's deliberate reload
+then passes its exact replay, committed version and single-receipt assertions, but
+teardown reports `aborted` from the gateway while reading an incomplete request
+body. Nine remaining cases do not run. Preserve
+`.local/account-route-browser-final.log` (120.566-second graph) and
+`.local/account-route-final-first-failure/`. Distinguish an actual incomplete
+client upload reset from handler, body-limit and destination errors. Add a
+deterministic transport cancellation control and preserve failure reporting before
+replaying the complete browser scope.
+
+Resolution: Only an incomplete client upload with an actual aborted ECONNRESET is canceled before dispatch. Two direct transport controls preserve handler-error reporting, and all 28 account browser cases pass including WebKit reload recovery. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1060 — Private grid fixture requests icons outside the bundled reference map
+
+The second visual controller completes three form pairs, then its grid requests
+synthetic glyphs outside the reference's bundled map and intentionally refuses an
+unexpected full-map load. Preserve `.local/account-visual-second.log`; no grid
+comparison passes. Use eight real bundled catalog choices to exercise the eight
+default palette colors. Keep the guard for unexpected custom/full-map dependencies;
+this default-icon comparison does not establish custom icon support.
+
+Resolution: The private fixture uses eight actual bundled icons and retains the unexpected-custom/full-map guard. All 56 scoped visual pairs pass; custom icon support is not inferred. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1059 — Account icon picker uses the generic accent instead of the budget palette
+
+The first three completed visual pairs match their form geometry but show
+`rgb(0, 84, 233)` for the new picker icon versus the retained default palette's
+`rgb(56, 128, 255)`. Preserve the initial measurements in
+`.local/account-visual/measurements-initial.json`. Pass the account palette color
+explicitly to both preview and picker choices. Review also finds the empty
+read-only description needs the retained nonbreaking-space line, not a different
+minimum height; include that state in the comparison. Final visual/browser proof
+remains required.
+
+Resolution: Preview and choice icons receive the explicit default account palette color; empty read-only descriptions retain their nonbreaking-space line. All 56 visual pairs and all 28 account browser cases pass. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1058 — Private reference fixture preserves imports used only as TypeScript types
+
+The first account visual run cannot load its first reference form because its
+legacy non-type import of Ionic core is preserved by the new compiler's strict
+module mode. No visual pair completes. Preserve `.local/account-visual-first.log`
+and the untouched private source copies/hashes. Transpile only the private
+reference modules with normal type-import elision before serving them; keep their
+runtime JSX, styles and expected presentation intact. No product dependency or
+compiler setting changes, and no comparison acceptance, follow from this failure.
+
+Resolution: Only private reference modules undergo ordinary type-import elision, with original copies and hashes retained. All 56 visual pairs complete without a difference outside the established tolerance. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1057 — Private presentation fixtures are included in the application lint traversal
+
+The third account static graph completes nine tasks before web lint encounters
+47 findings in private reference/diagnostic fixtures temporarily placed beneath
+`apps/web/.local/`. Move those fixtures outside the application before final
+validation; do not edit reference source or weaken lint exclusions to obtain a
+pass. Preserve `.local/account-ui-static-third.log` (11.201 seconds); the component
+run is interrupted and is not a pass. Re-run the complete static graph after
+fixture isolation.
+
+Resolution: Both private reference/form fixture trees are outside the application before final checks. All seventeen static/build/component tasks pass without lint exclusions. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1056 — Search badge overflow bypasses typed localization
+
+The second account static graph rejects the retained `99+` badge as an
+untranslated UI literal. Add the explicit overflow label to both catalogs and
+render it through typed translation; do not exempt the component from scanning.
+Preserve `.local/account-ui-static-second.log` (1.350 seconds, one completed task).
+Final localization/static validation remains required.
+
+Resolution: The overflow label is a typed catalog key in both languages. The untranslated-literal gate and all final static checks pass. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1055 — Retained account styles need the repository's SASS formatting rules
+
+The first full account static graph stops at style lint: three new stylesheets
+have nine missing separator lines and one legacy `rgba` alias. The source
+inventory reaches 1,267 files before the graph stops. Apply the existing formatter
+rules to those exact files; preserve `.local/account-ui-static-first.log`
+(1.652 seconds, zero completed tasks). Final static/build validation is required.
+
+Resolution: The exact new styles follow existing SASS formatting rules. All seventeen final static/build/component tasks pass. The later formatting check identified two new TypeScript files; the formatter corrected those without semantic changes. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1054 — Route retries reuse stale selection versions and can lack budget metadata
+
+Review finds that an account-route selection conflict retries without refreshing
+its expected version, so repeated retries can reject indefinitely. A route whose
+budget is absent from the cached list can also keep loading after financial reads
+succeed because its currency is unavailable. Refresh navigation on explicit retry,
+load missing metadata concurrently, and report confirmed absence as an error.
+Add a real SQL concurrent-selection regression before closing this finding.
+
+Resolution: Explicit retries refresh navigation versions, missing metadata loads concurrently, and confirmed absence becomes a bounded error. The real concurrent-selection SQL/browser regression passes in both engines. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1053 — Navigation recovery test addresses both pages during an outlet transition
+
+The third account run passes nine Chromium cases, then the lost-selection test's
+global status locator matches both the leaving budget page and the entering
+Accounts page. Scope the recovery controls to the Accounts page's accessible
+heading. Preserve `.local/account-route-browser-third.log` and
+`.local/account-route-third-failure/`: nine passed, one failed and sixteen not run
+(67.202-second graph). No forced click, hidden-element selection or timeout change.
+
+D1053 follow-up: the first narrowed selector still includes the outer Ionic app,
+which also carries `ion-page`. Restrict the container to the router outlet's
+immediate page child. The boundary run fails its first case with nine not run
+(13.836-second graph); preserve `.local/account-route-browser-boundaries.log`
+and `.local/account-route-boundary-failure/`. The repeated failure is retained.
+
+Resolution: Recovery controls are scoped to the direct outlet page and its Accounts heading. Both navigation and recovery cases pass in the complete 28-case account scope. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1052 — Account route-return test deselects the budget it intends to reopen
+
+The second actual-route run passes eight Chromium cases, then its return journey
+clicks an already selected budget and waits on the correctly disabled Accounts
+action until the unchanged deadline. The trace confirms the disabled control.
+Assert preserved selection and reopen it directly. Preserve
+`.local/account-route-browser-second.log` and `.local/account-route-second-failure/`.
+The run records eight passed, one failed and seventeen not run (103.861-second
+graph); the corrected return journey and remaining cases are still required.
+
+Resolution: The return journey asserts the preserved selected state and reopens it directly. Both browser engines pass the complete account scope. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1051 — Account settings browser journey targets a leaving page during navigation
+
+The first actual-route run passes six cases, then the Chromium settings case
+reaches its unchanged forty-five-second deadline. Its trace resolves the previous
+page's Grid Settings control immediately after the URL changes; the outlet
+intercepts the click and that control becomes hidden. Preserve
+`.local/account-route-browser-first.log` and `.local/account-route-first-failure/`.
+Wait for the account grid's real row before addressing its toolbar. Confirm the
+route renders and all interactions pass without forced clicks or longer deadlines;
+the first run is six passed, one failed and eleven not run (89.908-second graph).
+
+Resolution: The route journey waits for the real account grid row before addressing its toolbar. All 28 account cases pass across Chromium and WebKit with the original deadlines. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1050 — Shared grid dialog loses its complete column-label type
+
+The first typing run after extracting shared grid controls passes four tasks but
+fails the web task because a generic string-keyed label map returns an optional
+label. Preserve `.local/account-grid-types-verified.log` (9.384 seconds, no cache).
+Use a column-key generic that requires every displayed column's label at the
+caller boundary; do not weaken typed translations or introduce a missing label.
+Final typing and both grid interaction regressions remain required.
+
+Resolution: The shared dialog requires a complete label map for its column-key generic. Final typing and all 42 existing budget browser cases pass alongside the account grid cases. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1049: Account grid unit fixture supplies explicit undefined as a measured width
+
+The post-schema typing graph passes one task then fails in 6.213 seconds because
+a parsed optional width is typed as `number | undefined`, while measured grid
+columns represent absent measurements by omission or null. Preserve
+`.local/account-grid-types-final.log`. Adapt the new fixture to that existing
+measurement contract; do not weaken strict optional-property typing.
+
+Resolution: The fixture uses the established absent-or-null measured-width contract. Final strict typing and all grid preference units pass. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1048: Account grid validator migration targets the wrong runtime scope
+
+The first grid SQL run passes 26 cases and fails two exact local routine-matrix
+checks in 24.88 seconds (25.180-second graph). Migration `0125` was marked shared,
+but the original `0122` grid/archive validator is hosted-only. This creates an
+unintended private routine in the local catalog. The complete matrix correctly
+rejects it; no client execution grant is observed. Preserve
+`.local/account-grid-sql-first.log`. Match the existing hosted scope, regenerate
+both catalogs and repeat the unchanged exact policy/baseline checks.
+
+Resolution: Migration 0125 now has the existing hosted-only scope. Both catalogs regenerate unchanged, and all 28 grid/archive, baseline and installed-privilege SQL cases pass. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1047: Generic grid schema factory fails strict inferred-type compilation
+
+The first account-grid unit graph stops in the core build before running tests
+(2.102 seconds, no successful tasks). The generic schema parameter does not prove
+Zod's input/output subtype constraints for `safeExtend`, and refinement inference
+cannot establish `colId`. Preserve `.local/account-grid-unit-first.log` and the
+same-source typing run. Use a concrete shared strict layout with explicit enum
+specializations; preserve all uniqueness, width, unknown-field and sizing rules.
+
+Resolution: Concrete shared layout schemas use explicit enum specializations with safe extension. All 1,295 units and final strict typing/build checks pass without weakening validation. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
+## D1046: Account form confirmation repeats normal mutation instead of explicit retry
+
+The first native-browser account form probe passes edit, Spanish creation and
+repeated conflicts, then fails the lost-response scenario: a second Save leaves
+the dialog open with an unknown-outcome error. The scoped collection deliberately
+rejects a normal mutation for a known uncertain request. The dialog must use
+`retry` for its existing request and retain the exact identifier and payload.
+Preserve `.local/account-ui-browser-first.log` and the first browser result
+receipt. Correct the dispatch selection and repeat the unchanged browser scenario
+in Chromium and WebKit; do not weaken journal or collection guards.
+
+Resolution: The editor dispatches existing journaled requests through explicit retry. All 28 account browser cases pass, including exact replay in the editor and after reload with one SQL version advance and receipt. See
+[account UI evidence](../plans/migration/evidence/06.2-account-ui.md).
+
 ## D1045: Atomic account edit migration omitted from source inventory
 
 The first static graph stops after two successful cached tasks because

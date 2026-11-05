@@ -31,6 +31,8 @@ data while a request is pending.
 When you are ready to keep financial records, configure and save your
 [budget backup passphrase and backups](budget-backups.md).
 
+To enter or update balances, select your budget and open [Accounts](accounts.md).
+
 ## Comienza tu primer presupuesto
 
 Después de iniciar sesión en tu grupo, abre **Presupuestos**. Si no tienes ninguno,
@@ -57,3 +59,6 @@ aún no está disponible. Si una solicitud necesita confirmación, elige **Reint
 para comprobar la misma solicitud, incluso después de recargar. Espera la
 confirmación antes de iniciar otro presupuesto y conserva los datos del sitio en
 este navegador mientras haya una solicitud pendiente.
+
+Para introducir o actualizar saldos, selecciona el presupuesto y abre
+[Cuentas](accounts.md#cuentas).

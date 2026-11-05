@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1248 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1269 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained account UI in 06.2
+
+The [account screen checkpoint](../plans/migration/evidence/06.2-account-ui.md)
+adds pure form mapping, default grid palette/search and bundled icon catalog
+modules. Shared grid preferences retain strict inferred column types. Route,
+modal, native input accessibility and grid persistence stay at the UI effect
+boundary; current data and mutations use the existing platform-owned collection.
+The source inventory classifies all new modules and browser fixtures. All 181
+pure files meet the four-metric gate across 1,295 units. Hosted migration `0125`
+extends the existing private archive validator without new objects or grants.
+No dependency is added. Frontend advances to 0.0.100; complete executed results
+and remaining ordering/deletion/category obligations are recorded in the evidence.
 
 ## Atomic account editor in 06.2
 
