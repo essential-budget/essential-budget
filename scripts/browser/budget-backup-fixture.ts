@@ -48,6 +48,7 @@ const publicNames = z.enum([
   "fn_changes_read",
   "fn_recovery_key_read",
   "fn_recovery_key_enroll",
+  "fn_recovery_key_rotate",
   "fn_backup_create",
   "fn_backup_list",
   "fn_backup_jobs",
@@ -110,7 +111,7 @@ export async function createBudgetBackupFixture(withData = true) {
     return JSON.parse(output.split("\n").at(-1) ?? "null");
   }
   const failures: unknown[] = [],
-    requests: unknown[] = [],
+    requests: { name: string; request?: unknown }[] = [],
     refusals: unknown[] = [];
   async function rpc(
     name: z.infer<typeof publicNames> | z.infer<typeof internalNames>,
@@ -155,6 +156,7 @@ export async function createBudgetBackupFixture(withData = true) {
     ).toString("base64url") +
     ".synthetic";
   let loseCreate = false,
+    loseRotation = false,
     revokeDownload = false,
     downloading = false;
   let captured: z.infer<typeof backupExportContextSchema> | undefined;
@@ -267,6 +269,9 @@ export async function createBudgetBackupFixture(withData = true) {
       if (disposed) return;
       await database.dispose();
       disposed = true;
+    },
+    loseNextRotation() {
+      loseRotation = true;
     },
     loseNextCreate() {
       loseCreate = true;
@@ -412,6 +417,17 @@ export async function createBudgetBackupFixture(withData = true) {
               await response.clone().json(),
             );
             if (context.success) captured = context.data;
+          }
+          if (
+            name === "fn_recovery_key_rotate" &&
+            loseRotation &&
+            response.status === 200
+          ) {
+            loseRotation = false;
+            return Response.json(
+              { message: "Synthetic lost receipt" },
+              { status: 503 },
+            );
           }
           if (
             name === "fn_backup_create" &&

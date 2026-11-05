@@ -58,6 +58,9 @@ function RecoveryForm({
   const state = useSyncExternalStore(setup.subscribe, setup.getSnapshot);
   const { request } = useApiRequest();
   const [passphrase, setPassphrase] = useState("");
+  const [currentPassphrase, setCurrentPassphrase] = useState("");
+  const [rotating, setRotating] = useState(false);
+  const [rotated, setRotated] = useState(false);
   const [confirmation, setConfirmation] = useState("");
   const [independent, setIndependent] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -76,6 +79,8 @@ function RecoveryForm({
   useEffect(() => {
     if (state.phase !== "closed" && state.phase !== "error") return;
     setPassphrase("");
+    setCurrentPassphrase("");
+    setRotating(false);
     setConfirmation("");
     setVisible(false);
     setIndependent(false);
@@ -90,6 +95,10 @@ function RecoveryForm({
       showErrorToast: false,
       checkOffline: false,
       onError: setError,
+      onSuccess: () => {
+        if (rotating) setRotated(true);
+        setRotating(false);
+      },
     });
   };
   return (
@@ -97,17 +106,37 @@ function RecoveryForm({
       isOpen
       title={t("recoveryTitle")}
       onClose={onClose}
-      dirty={Boolean(passphrase || confirmation)}
+      dirty={Boolean(passphrase || confirmation || currentPassphrase)}
     >
       <div className="recovery-fields" aria-busy={busy}>
         <p>{t("recoveryBudget", { name })}</p>
         <p>{t("recoveryCompleteSetHelp")}</p>
         {state.phase === "loading" && <p role="status">{t("loading")}</p>}
-        {state.phase === "missing" && (
+        {(state.phase === "missing" ||
+          (state.phase === "configured" && rotating)) && (
           <>
+            {rotating && (
+              <>
+                <p>{t("recoveryRotationHelp")}</p>
+                <IonInput
+                  label={t("recoveryCurrentPassphrase")}
+                  labelPlacement="stacked"
+                  fill="outline"
+                  type="password"
+                  autocomplete="off"
+                  value={currentPassphrase}
+                  maxlength={4096}
+                  onIonInput={(event) =>
+                    setCurrentPassphrase(event.detail.value ?? "")
+                  }
+                />
+              </>
+            )}
             <p>{t("recoveryPassphraseHelp")}</p>
             <IonInput
-              label={t("recoveryPassphrase")}
+              label={t(
+                rotating ? "recoveryNewPassphrase" : "recoveryPassphrase",
+              )}
               labelPlacement="stacked"
               fill="outline"
               type={visible ? "text" : "password"}
@@ -122,7 +151,7 @@ function RecoveryForm({
               }}
             />
             <IonInput
-              label={t("recoveryConfirm")}
+              label={t(rotating ? "recoveryNewConfirm" : "recoveryConfirm")}
               labelPlacement="stacked"
               fill="outline"
               type={visible ? "text" : "password"}
@@ -164,30 +193,62 @@ function RecoveryForm({
               {t("recoveryIndependent")}
             </IonCheckbox>
             <IonButton
-              disabled={!passphrase || !confirmation || !independent}
+              disabled={
+                !passphrase ||
+                !confirmation ||
+                !independent ||
+                (rotating && !currentPassphrase)
+              }
               onClick={() => {
                 const input = {
                   passphrase,
                   confirmation,
                   independentRecoveryConfirmed: independent,
                 };
+                const current = currentPassphrase;
+                setCurrentPassphrase("");
                 setPassphrase("");
                 setConfirmation("");
                 setVisible(false);
                 setIndependent(false);
                 sheet.current?.();
                 sheet.current = undefined;
-                void run(() => setup.enroll(input));
+                void run(() =>
+                  rotating ? setup.rotate(current, input) : setup.enroll(input),
+                );
               }}
             >
-              {t("recoveryEnroll")}
+              {t(rotating ? "recoveryRotate" : "recoveryEnroll")}
             </IonButton>
+            {rotating && (
+              <IonButton
+                fill="outline"
+                onClick={() => {
+                  setCurrentPassphrase("");
+                  setPassphrase("");
+                  setConfirmation("");
+                  setVisible(false);
+                  setIndependent(false);
+                  setRotating(false);
+                  sheet.current?.();
+                  sheet.current = undefined;
+                }}
+              >
+                {t("cancel")}
+              </IonButton>
+            )}
           </>
         )}
-        {state.phase === "configured" && (
+        {state.phase === "configured" && !rotating && (
           <>
             <p role="status">
-              {t(state.verified ? "recoveryVerified" : "recoveryConfigured")}
+              {t(
+                rotated
+                  ? "recoveryRotated"
+                  : state.verified
+                    ? "recoveryVerified"
+                    : "recoveryConfigured",
+              )}
             </p>
             <IonInput
               label={t("recoveryPassphrase")}
@@ -211,6 +272,20 @@ function RecoveryForm({
             >
               {t("recoveryVerify")}
             </IonButton>
+            <IonButton
+              fill="outline"
+              onClick={() => {
+                setPassphrase("");
+                setConfirmation("");
+                setCurrentPassphrase("");
+                setRotated(false);
+                setRotating(true);
+                setError(null);
+              }}
+            >
+              {t("recoveryChange")}
+            </IonButton>
+            <p>{t("recoveryRotationHelp")}</p>
           </>
         )}
         {state.phase === "retry" && (
@@ -232,7 +307,9 @@ function RecoveryForm({
             <p>
               {t(
                 state.phase === "preparing"
-                  ? "recoveryPreparing"
+                  ? rotating
+                    ? "recoveryRotating"
+                    : "recoveryPreparing"
                   : state.phase === "saving"
                     ? "saving"
                     : "recoveryVerifying",

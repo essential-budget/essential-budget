@@ -34,6 +34,17 @@ const key = recoveryKeyRecordSchema.parse({
   version: 1,
   createdAt: "2026-10-31T00:00:00.000Z",
 });
+const rotatedMaterial = {
+  ...material,
+  encryptedIdentity: btoa(header + "y".repeat(107)),
+  identitySha256: "b".repeat(64),
+};
+const replacementPassphrase = "synthetic new cedar silver lantern";
+const replacement = {
+  passphrase: replacementPassphrase,
+  confirmation: replacementPassphrase,
+  independentRecoveryConfirmed: true,
+};
 const passphrase = "synthetic maple river silver lantern";
 const enrollment = {
   passphrase,
@@ -61,6 +72,22 @@ function setup(
       },
     }),
   );
+  const rotate = vi.fn<RecoveryKeysCapability["rotate"]>(
+    async (_context, request) => ({
+      command: "recovery.rotate",
+      requestId: request.requestId,
+      scopeRevision: 2,
+      key: {
+        format: request.material.format,
+        keyId: request.material.keyId,
+        recipient: request.material.recipient,
+        identitySha256: request.material.identitySha256,
+        budgetId: id,
+        createdAt: key.createdAt,
+        version: request.expectedVersion + 1,
+      },
+    }),
+  );
   const execute = vi.fn(
     async (
       _context: typeof context,
@@ -69,22 +96,28 @@ function setup(
       const request = recoveryCryptoRequestSchema.parse(raw);
       return request.operation === "prepare"
         ? { requestId: request.requestId, state: "prepared", material }
-        : {
-            requestId: request.requestId,
-            state: "verified",
-            keyId: request.input.material.keyId,
-            recipient: request.input.material.recipient,
-          };
+        : request.operation === "rewrap"
+          ? {
+              requestId: request.requestId,
+              state: "rewrapped",
+              material: rotatedMaterial,
+            }
+          : {
+              requestId: request.requestId,
+              state: "verified",
+              keyId: request.input.material.keyId,
+              recipient: request.input.material.recipient,
+            };
     },
   );
   const controller = createRecoverySetup({
     context,
     budgetId: id,
     lifetime: lifetime.signal,
-    keys: { read, enroll },
+    keys: { read, enroll, rotate },
     crypto: { execute },
   });
-  return { controller, lifetime, read, enroll, execute };
+  return { controller, lifetime, read, enroll, rotate, execute };
 }
 describe("ephemeral owner recovery setup", () => {
   it("enrolls an absent key and exposes public metadata without publishing any secret or ciphertext", async () => {
@@ -325,5 +358,187 @@ describe("ephemeral owner recovery setup", () => {
     const count = listener.mock.calls.length;
     state.controller.dispose();
     expect(listener).toHaveBeenCalledTimes(count);
+  });
+});
+
+describe("ephemeral passphrase rotation", () => {
+  it("rewraps the current version, commits encrypted material and verifies against the new wrap", async () => {
+    const state = setup({ state: "ready", key });
+    const observed: unknown[] = [];
+    state.controller.subscribe(() =>
+      observed.push(state.controller.getSnapshot()),
+    );
+    await state.controller.refresh();
+    await state.controller.rotate(passphrase, replacement);
+    expect(state.rotate.mock.calls[0]?.[1]).toMatchObject({
+      command: "recovery.rotate",
+      expectedVersion: 1,
+      material: rotatedMaterial,
+    });
+    expect(state.enroll).not.toHaveBeenCalled();
+    expect(state.controller.getSnapshot()).toMatchObject({
+      phase: "configured",
+      verified: true,
+      key: { version: 2, keyId: key.keyId },
+    });
+    await state.controller.verify(replacementPassphrase);
+    expect(state.execute.mock.calls[1]?.[1]).toMatchObject({
+      operation: "verify",
+      input: { material: rotatedMaterial, passphrase: replacementPassphrase },
+    });
+    for (const secret of [
+      passphrase,
+      replacementPassphrase,
+      material.encryptedIdentity,
+      rotatedMaterial.encryptedIdentity,
+    ])
+      expect(JSON.stringify(observed)).not.toContain(secret);
+    for (const secret of [passphrase, replacementPassphrase])
+      expect(JSON.stringify(state.rotate.mock.calls)).not.toContain(secret);
+    state.controller.dispose();
+  });
+  it("retains the exact encrypted rotation after uncertain dispatch and prevents competing operations", async () => {
+    const state = setup({ state: "ready", key });
+    await state.controller.refresh();
+    state.rotate.mockRejectedValueOnce(
+      platformError("transport_outcome_unknown"),
+    );
+    await expect(
+      state.controller.rotate(passphrase, replacement),
+    ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
+    expect(state.controller.getSnapshot().phase).toBe("retry");
+    await expect(state.controller.refresh()).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    await expect(
+      state.controller.rotate(passphrase, replacement),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    await expect(state.controller.verify(passphrase)).rejects.toMatchObject({
+      code: "invalid_input",
+    });
+    await state.controller.retry();
+    expect(state.rotate.mock.calls[0]?.[1]).toBe(
+      state.rotate.mock.calls[1]?.[1],
+    );
+    expect(state.execute).toHaveBeenCalledOnce();
+    expect(state.controller.getSnapshot()).toMatchObject({
+      phase: "configured",
+      verified: true,
+      key: { version: 2 },
+    });
+    state.controller.dispose();
+  });
+  it("refuses invalid replacement input and failed verification before writing", async () => {
+    const state = setup({ state: "ready", key });
+    await state.controller.refresh();
+    for (const value of [
+      enrollment,
+      { ...replacement, confirmation: "different" },
+      { ...replacement, independentRecoveryConfirmed: false },
+      { ...replacement, passphrase: "short", confirmation: "short" },
+    ])
+      await expect(
+        state.controller.rotate(passphrase, value),
+      ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.execute).not.toHaveBeenCalled();
+    state.execute.mockImplementationOnce(async (_context, raw) => ({
+      requestId: recoveryCryptoRequestSchema.parse(raw).requestId,
+      state: "failed",
+      code: "recovery_invalid",
+    }));
+    await expect(
+      state.controller.rotate("wrong", replacement),
+    ).rejects.toMatchObject({ code: "recovery_invalid" });
+    expect(state.rotate).not.toHaveBeenCalled();
+    expect(state.controller.getSnapshot()).toMatchObject({
+      phase: "configured",
+      verified: false,
+      key: { version: 1 },
+    });
+    state.controller.dispose();
+  });
+  for (const code of [
+    "version_conflict",
+    "denied",
+    "membership_required",
+    "unauthenticated",
+    "duplicate_request_mismatch",
+  ] as const)
+    it(`discards stale rotation material after ${code}`, async () => {
+      const state = setup({ state: "ready", key });
+      await state.controller.refresh();
+      state.rotate.mockRejectedValueOnce(platformError(code));
+      await expect(
+        state.controller.rotate(passphrase, replacement),
+      ).rejects.toMatchObject({ code });
+      expect(state.controller.getSnapshot()).toMatchObject({
+        phase: "error",
+        key: null,
+        verified: false,
+      });
+      await expect(state.controller.retry()).rejects.toMatchObject({
+        code: "invalid_input",
+      });
+      state.read.mockResolvedValue({
+        state: "ready",
+        key: { ...key, ...rotatedMaterial, version: 2 },
+      });
+      await state.controller.refresh();
+      expect(state.controller.getSnapshot()).toMatchObject({
+        phase: "configured",
+        verified: false,
+        key: { version: 2 },
+      });
+      state.controller.dispose();
+    });
+  it("drops a late rewrap when the session ends and never sends it", async () => {
+    const state = setup({ state: "ready", key });
+    await state.controller.refresh();
+    let resolve: (value: RecoveryCryptoReply) => void = () => {};
+    state.execute.mockImplementationOnce(
+      () =>
+        new Promise((yes) => {
+          resolve = yes;
+        }),
+    );
+    const pending = state.controller.rotate(passphrase, replacement);
+    const failure = expect(pending).rejects.toMatchObject({
+      code: "cancelled",
+    });
+    state.lifetime.abort();
+    resolve({ requestId: id, state: "rewrapped", material: rotatedMaterial });
+    await failure;
+    expect(state.rotate).not.toHaveBeenCalled();
+    expect(state.controller.getSnapshot()).toMatchObject({
+      phase: "closed",
+      key: null,
+    });
+  });
+  it("can confirm an uncertain rotation after stopping the wait", async () => {
+    const state = setup({ state: "ready", key });
+    await state.controller.refresh();
+    state.rotate.mockImplementationOnce(
+      async (_context, _request, options) =>
+        new Promise((_resolve, reject) => {
+          options?.signal?.addEventListener(
+            "abort",
+            () => reject(platformError("transport_outcome_unknown")),
+            { once: true },
+          );
+        }),
+    );
+    const pending = state.controller.rotate(passphrase, replacement);
+    const failure = expect(pending).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    await vi.waitFor(() => expect(state.rotate).toHaveBeenCalledOnce());
+    state.controller.cancel();
+    await failure;
+    await state.controller.retry();
+    expect(state.rotate.mock.calls[0]?.[1]).toBe(
+      state.rotate.mock.calls[1]?.[1],
+    );
+    expect(state.execute).toHaveBeenCalledOnce();
+    state.controller.dispose();
   });
 });

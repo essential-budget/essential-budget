@@ -7,7 +7,9 @@ import {
 import {
   recoveryEnrollmentInputSchema,
   recoveryVerificationInputSchema,
+  recoveryRewrapInputSchema,
 } from "@essential-budget/core/recovery-keys";
+import type { RecoveryKeyRotation } from "@essential-budget/core/recovery-rotation";
 import type {
   RecoveryKeyEnrollment,
   RecoveryKeyRecord,
@@ -51,7 +53,7 @@ export function createRecoverySetup(input: {
     error: null,
   });
   let material: RecoveryKeyRecord | undefined;
-  let attempt: RecoveryKeyEnrollment | undefined;
+  let attempt: RecoveryKeyEnrollment | RecoveryKeyRotation | undefined;
   let active: AbortController | undefined;
   let closed = false;
 
@@ -141,7 +143,10 @@ export function createRecoverySetup(input: {
     if (!attempt) throw platformError("invalid_input");
     const command = attempt;
     publish("saving");
-    const receipt = await input.keys.enroll(input.context, command, { signal });
+    const receipt =
+      command.command === "recovery.enroll"
+        ? await input.keys.enroll(input.context, command, { signal })
+        : await input.keys.rotate(input.context, command, { signal });
     if (closed || signal.aborted)
       throw platformError("transport_outcome_unknown", command.requestId);
     material = {
@@ -229,6 +234,55 @@ export function createRecoverySetup(input: {
             requestId: crypto.randomUUID(),
             budgetId: input.budgetId,
             expectedVersion: 0,
+            material: result.material,
+          };
+          await save(signal);
+        },
+        options,
+      );
+    },
+    async rotate(
+      passphrase: unknown,
+      replacement: unknown,
+      options: CapabilityOptions = {},
+    ) {
+      if (!material || attempt || state.phase !== "configured")
+        throw platformError("invalid_input");
+      const current = material;
+      const parsed = recoveryRewrapInputSchema.safeParse({
+        material: {
+          format: current.format,
+          keyId: current.keyId,
+          recipient: current.recipient,
+          encryptedIdentity: current.encryptedIdentity,
+          identitySha256: current.identitySha256,
+        },
+        passphrase,
+        replacement,
+      });
+      if (!parsed.success || current.version >= Number.MAX_SAFE_INTEGER)
+        throw platformError("invalid_input");
+      await run(
+        "preparing",
+        async (signal) => {
+          const result = await input.crypto.execute(
+            input.context,
+            {
+              requestId: crypto.randomUUID(),
+              operation: "rewrap",
+              input: parsed.data,
+            },
+            { signal },
+          );
+          if (closed || signal.aborted) throw platformError("cancelled");
+          if (result.state === "failed") throw platformError(result.code);
+          if (result.state !== "rewrapped")
+            throw platformError("recovery_failed");
+          attempt = {
+            command: "recovery.rotate",
+            requestId: crypto.randomUUID(),
+            budgetId: input.budgetId,
+            expectedVersion: current.version,
             material: result.material,
           };
           await save(signal);

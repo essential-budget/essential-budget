@@ -88,7 +88,11 @@ async function enroll(page: Page, language: "en" | "es" = "en") {
   ).toBeEnabled();
   return modal(page);
 }
-async function createPublished(page: Page, language: "en" | "es" = "en") {
+async function createPublished(
+  page: Page,
+  language: "en" | "es" = "en",
+  count = 1,
+) {
   const labels = language === "en" ? commonEn : commonEs;
   const screen = modal(page);
   await screen
@@ -100,8 +104,9 @@ async function createPublished(page: Page, language: "en" | "es" = "en") {
         "SELECT count(*) FROM public.jobs WHERE kind='backup.generate';",
       ),
     )
-    .toBe(1);
-  await expect(screen.getByText(labels.budgetBackupNone)).toBeVisible();
+    .toBe(count);
+  if (count === 1)
+    await expect(screen.getByText(labels.budgetBackupNone)).toBeVisible();
   const result = await state.publish();
   expect(result.state).toBe("complete");
   const refresh = screen.getByRole("button", {
@@ -116,7 +121,7 @@ async function createPublished(page: Page, language: "en" | "es" = "en") {
       name:
         language === "en" ? /^Download backup from / : /^Descargar copia del /,
     }),
-  ).toHaveCount(1);
+  ).toHaveCount(count);
   return screen;
 }
 async function stagingNames(page: Page) {
@@ -382,3 +387,179 @@ test("ownership revoked during byte read refuses a save offer and reconciles the
   expect(state.failures).toEqual([]);
   expect(gateways.get(context)?.failures).toEqual([]);
 });
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} rotation replays an uncertain save and preserves old and new downloaded backups`, async ({
+    page,
+    context,
+  }, testInfo) => {
+    test.setTimeout(90000);
+    const labels = language === "en" ? commonEn : commonEs;
+    const replacement = "synthetic replacement cedar silver lantern";
+    await page.setViewportSize({
+      width: language === "en" ? 360 : 1280,
+      height: 900,
+    });
+    await state.connect(page, origins.get(context)!, language);
+    await page.waitForFunction(
+      () => navigator.serviceWorker.controller !== null,
+    );
+    await enroll(page, language);
+    const downloadArchive = async (name: string) => {
+      const screen = modal(page);
+      await screen
+        .getByRole("button", {
+          name:
+            language === "en"
+              ? /^Download backup from /
+              : /^Descargar copia del /,
+        })
+        .first()
+        .click();
+      const save = screen.getByRole("link", {
+        name: labels.personalExportSave,
+        exact: true,
+      });
+      await expect(save).toBeVisible({ timeout: 20000 });
+      const pending = page.waitForEvent("download");
+      await save.click();
+      const downloaded = await pending,
+        path = testInfo.outputPath(name);
+      await downloaded.saveAs(path);
+      expect(await downloaded.failure()).toBeNull();
+      await expect(
+        screen.getByText(labels.personalExportComplete),
+      ).toBeVisible();
+      const expected = await state.recoveryExpected();
+      await screen
+        .getByRole("button", { name: labels.close, exact: true })
+        .click();
+      const bytes = new Uint8Array(readFileSync(path));
+      const entries = new Map<string, Uint8Array>();
+      for await (const part of scanPortableZip({
+        source: {
+          byteLength: bytes.length,
+          async read(range) {
+            return bytes.slice(range.offset, range.offset + range.length);
+          },
+        },
+        signal: new AbortController().signal,
+        async reserveName(name) {
+          return !entries.has(name);
+        },
+      }))
+        entries.set(part.entry.name, await part.read());
+      return { entries, expected };
+    };
+    await createPublished(page, language);
+    const before = await downloadArchive("before-rotation.zip");
+    await page
+      .getByRole("button", { name: labels.recoveryTitle, exact: true })
+      .click();
+    const recovery = modal(page);
+    await recovery
+      .getByRole("button", { name: labels.recoveryChange, exact: true })
+      .click();
+    await expect(recovery.getByText(labels.recoveryRotationHelp)).toBeVisible();
+    const fillRotation = async (current: string) => {
+      await recovery
+        .getByLabel(labels.recoveryCurrentPassphrase, { exact: true })
+        .fill(current);
+      await recovery
+        .getByLabel(labels.recoveryNewPassphrase, { exact: true })
+        .fill(replacement);
+      await recovery
+        .getByLabel(labels.recoveryNewConfirm, { exact: true })
+        .fill(replacement);
+      await recovery
+        .getByRole("checkbox", {
+          name: labels.recoveryIndependent,
+          exact: true,
+        })
+        .click();
+      await recovery
+        .getByRole("button", { name: labels.recoveryRotate, exact: true })
+        .click();
+    };
+    await fillRotation("wrong synthetic passphrase");
+    await expect(recovery.getByRole("alert")).toBeVisible({ timeout: 20000 });
+    expect(
+      await state.query("SELECT version FROM eb_private.budget_recovery_keys;"),
+    ).toBe(1);
+    expect(
+      state.requests.filter((value) => value.name === "fn_recovery_key_rotate"),
+    ).toHaveLength(0);
+    state.loseNextRotation();
+    await fillRotation(exportFixturePassphrase);
+    await expect(recovery.getByText(labels.recoveryUnconfirmed)).toBeVisible({
+      timeout: 20000,
+    });
+    await expect(recovery.locator("input")).toHaveCount(0);
+    expect(
+      await state.query("SELECT version FROM eb_private.budget_recovery_keys;"),
+    ).toBe(2);
+    await recovery
+      .getByRole("button", { name: labels.retry, exact: true })
+      .click();
+    await expect(recovery.getByText(labels.recoveryRotated)).toBeVisible();
+    const rotations = state.requests.filter(
+      (value) => value.name === "fn_recovery_key_rotate",
+    );
+    expect(rotations).toHaveLength(2);
+    expect(rotations[0]).toEqual(rotations[1]);
+    expect(
+      await state.query(
+        "SELECT count(*) FROM public.mutation_receipts WHERE command='recovery.rotate';",
+      ),
+    ).toBe(1);
+    await page.screenshot({
+      path: testInfo.outputPath("rotation-confirmed.png"),
+    });
+    await recovery
+      .getByRole("button", { name: labels.close, exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: labels.budgetBackupTitle, exact: true })
+      .click();
+    await createPublished(page, language, 2);
+    const after = await downloadArchive("after-rotation.zip");
+    expect(after.expected.manifest.key.recipient).toBe(
+      before.expected.manifest.key.recipient,
+    );
+    expect(after.entries.get("key.age")).not.toEqual(
+      before.entries.get("key.age"),
+    );
+    for (const secret of [exportFixturePassphrase, replacement]) {
+      expect(JSON.stringify(state.requests)).not.toContain(secret);
+      expect(
+        await page.evaluate(() => JSON.stringify(localStorage)),
+      ).not.toContain(secret);
+    }
+    expect(state.failures).toEqual([]);
+    expect(state.refusals).toEqual([]);
+    expect(gateways.get(context)?.failures).toEqual([]);
+    expect(await stagingNames(page)).toEqual([]);
+    await state.dispose();
+    expect(
+      (await recoverPortableExportFixture(before.entries, before.expected))
+        .images,
+    ).toBe(1);
+    expect(
+      (
+        await recoverPortableExportFixture(
+          after.entries,
+          after.expected,
+          replacement,
+        )
+      ).images,
+    ).toBe(1);
+    for (const [archive, wrong] of [
+      [before, replacement],
+      [after, exportFixturePassphrase],
+    ] as const) {
+      await expect(
+        recoverPortableExportFixture(archive.entries, archive.expected, wrong),
+      ).rejects.toThrow();
+    }
+  });
+}

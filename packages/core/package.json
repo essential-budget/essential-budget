@@ -307,6 +307,10 @@
     "./budget-backup-controls": {
       "types": "./dist/budget-backup-controls.d.ts",
       "default": "./dist/budget-backup-controls.js"
+    },
+    "./recovery-rotation": {
+      "types": "./dist/recovery-rotation.d.ts",
+      "default": "./dist/recovery-rotation.js"
     }
   },
   "scripts": {

@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [passphrase-rotation increment](evidence/05.6-passphrase-rotation.md)
+adds verified rewrapping of the existing identity, current-owner versioned SQL,
+exact uncertain-save retries and English/Spanish controls. Four native browser
+cases preserve old and new downloaded backups after source removal. All 116
+affected integrations, four standalone CLI cases, 135 affected SQL/catalog cases
+and 1,224 units pass; all 163 pure files meet per-file four-metric 100%.
+All 57 PWA regression cases pass, with the existing WebKit installation-protocol
+exception skipped. All twenty smoke cases, 25 components, ten affected archive
+cases and final artifact checks pass. Phase 05 remains In progress. Continue fresh-profile replacement-browser proof without GCP or desktop.
+
 The [owner-facing budget backup increment](evidence/05.5-budget-export-ui.md)
 connects localized creation, durable uncertain-request replay, bounded job controls,
 generation discovery and verified saved ZIPs. Eight native cases pass in Chromium

@@ -55,6 +55,7 @@ const rpcNames = {
   "restore.admission.read": "fn_restore_admission",
   "recovery-key.read": "fn_recovery_key_read",
   "recovery-key.mutate": "fn_recovery_key_enroll",
+  "recovery-key.rotate.mutate": "fn_recovery_key_rotate",
 } satisfies Record<DataOperation, string>;
 export function hostedDataDestination(
   reference: string,

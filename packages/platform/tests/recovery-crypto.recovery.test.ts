@@ -151,3 +151,53 @@ it("recovers a maximum-size production part through the independent CLI and reje
     passphrase_prompts: 1,
   });
 });
+
+it("recovers the same archive with both identity wraps and refuses their crossed passphrases", async () => {
+  const replacement = "  synthetic new cedar moon lantern  ";
+  const reply = await executeRecoveryCrypto({
+    requestId: "00000000-0000-4000-8000-000000000002",
+    operation: "rewrap",
+    input: {
+      material,
+      passphrase,
+      replacement: {
+        passphrase: replacement,
+        confirmation: replacement,
+        independentRecoveryConfirmed: true,
+      },
+    },
+  });
+  if (reply.state !== "rewrapped") throw new Error("Synthetic rotation failed");
+  expect(reply.material.recipient).toBe(material.recipient);
+  await writeFile(
+    join(directory, "rotated-key.age"),
+    decodeRecoveryIdentity(reply.material.encryptedIdentity),
+    { mode: 0o600 },
+  );
+  for (const [index, trial] of [
+    { identity: "key.age", passphrase, expected: 0 },
+    { identity: "rotated-key.age", passphrase: replacement, expected: 0 },
+    { identity: "key.age", passphrase: replacement, expected: 1 },
+    { identity: "rotated-key.age", passphrase, expected: 1 },
+  ].entries()) {
+    const output = join(directory, `rotation-${index}.bin`);
+    const result = spawnSync("python3", [driver], {
+      input: JSON.stringify({
+        binary,
+        identity: join(directory, trial.identity),
+        input: join(directory, "archive.age"),
+        output,
+        passphrase: trial.passphrase,
+      }),
+      encoding: "utf8",
+      timeout: 70000,
+    });
+    expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual({
+      exit_code: trial.expected,
+      passphrase_prompts: 1,
+    });
+    if (trial.expected === 0)
+      expect(await readFile(output, "utf8")).toBe(plaintext);
+  }
+});

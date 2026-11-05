@@ -4654,5 +4654,21 @@
   "scripts/browser/budget-backup.spec.ts": {
     "kind": "test",
     "reason": "Native browser owner backup creation, encrypted saved-file recovery, uncertain receipt replay and authority revocation."
+  },
+  "packages/core/src/recovery-rotation.ts": {
+    "kind": "pure",
+    "reason": "Strict encrypted replacement and exact committed version/key correlation."
+  },
+  "packages/core/tests/recovery-rotation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction boundary and receipt-correlation tests."
+  },
+  "scripts/tests/recovery-rotation.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL verifies current-owner rewrap, immutable captures, exact replay, privileged boundaries and concurrent revocation."
+  },
+  "supabase/migrations/0113_hosted_recovery_rotation.sql": {
+    "kind": "effect",
+    "reason": "Transactional owner-only encrypted identity rewrap preserves immutable captures, exact receipt replay and current authorization."
   }
 }

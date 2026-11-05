@@ -1011,6 +1011,11 @@
       "hostedExecute": ["authenticated"]
     },
     {
+      "name": "public.fn_recovery_key_rotate",
+      "test": "scripts/tests/recovery-rotation.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
       "name": "eb_private.fn_backup_snapshot_schema_valid",
       "test": "scripts/tests/backup-snapshot.database.test.ts",
       "hostedExecute": []
@@ -1718,6 +1723,16 @@
     {
       "name": "public.fn_personal_export",
       "test": "scripts/tests/personal-export-capture.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_portable_restore_device_preferences",
+      "test": "scripts/tests/restore-device-preferences.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_restore_admission",
+      "test": "scripts/tests/restore-admission.database.test.ts",
       "hostedExecute": ["authenticated"]
     }
   ]

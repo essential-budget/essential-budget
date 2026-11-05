@@ -138,6 +138,17 @@ export const commonEn = {
   recoveryConfigured:
     "A backup passphrase is already set. Enter it to verify access.",
   recoveryVerify: "Verify passphrase",
+  recoveryChange: "Change backup passphrase",
+  recoveryCurrentPassphrase: "Current backup passphrase",
+  recoveryNewPassphrase: "New backup passphrase",
+  recoveryNewConfirm: "Confirm new backup passphrase",
+  recoveryRotate: "Save new passphrase",
+  recoveryRotating:
+    "Verifying your current passphrase and preparing the change…",
+  recoveryRotated:
+    "Backup passphrase changed and verified. New backups will use the new passphrase.",
+  recoveryRotationHelp:
+    "Previously created backups still need the passphrase they were created with. Keep password-manager history or the recovery sheet for each passphrase while you keep those backups. Changing the passphrase does not update existing copies.",
   recoveryUnconfirmed:
     "This save is not confirmed. Try again to check it safely before making another change.",
   recoveryPreparing: "Preparing your recovery key…",
@@ -394,6 +405,16 @@ export const commonEs = {
   recoveryConfigured:
     "Ya hay una frase de respaldo establecida. Escríbela para verificar el acceso.",
   recoveryVerify: "Verificar frase",
+  recoveryChange: "Cambiar frase de respaldo",
+  recoveryCurrentPassphrase: "Frase de respaldo actual",
+  recoveryNewPassphrase: "Nueva frase de respaldo",
+  recoveryNewConfirm: "Confirma la nueva frase de respaldo",
+  recoveryRotate: "Guardar nueva frase",
+  recoveryRotating: "Verificando tu frase actual y preparando el cambio…",
+  recoveryRotated:
+    "Frase de respaldo cambiada y verificada. Las nuevas copias usarán la nueva frase.",
+  recoveryRotationHelp:
+    "Las copias de seguridad anteriores siguen necesitando la frase con la que se crearon. Conserva el historial del gestor de contraseñas o la hoja de recuperación de cada frase mientras guardes esas copias. Cambiar la frase no actualiza las copias existentes.",
   recoveryUnconfirmed:
     "Este guardado no está confirmado. Reintenta para comprobarlo de forma segura antes de hacer otro cambio.",
   recoveryPreparing: "Preparando tu clave de recuperación…",

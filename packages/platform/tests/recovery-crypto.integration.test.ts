@@ -1,4 +1,8 @@
-import { Decrypter, Encrypter } from "age-encryption";
+import {
+  Decrypter,
+  Encrypter,
+  type ReadableStreamWithSize,
+} from "age-encryption";
 import { beforeAll, afterEach, describe, expect, it, vi } from "vitest";
 import {
   decodeRecoveryIdentity,
@@ -108,3 +112,152 @@ describe("real portable recovery crypto", () => {
     });
   });
 });
+
+function decryptBytes(...values: Uint8Array[]) {
+  function read(file: Uint8Array, format?: "uint8array"): Promise<Uint8Array>;
+  function read(file: Uint8Array, format: "text"): Promise<string>;
+  function read(
+    file: ReadableStream<Uint8Array>,
+  ): Promise<ReadableStreamWithSize>;
+  async function read(
+    file: Uint8Array | ReadableStream<Uint8Array>,
+    format?: "text" | "uint8array",
+  ): Promise<Uint8Array | string | ReadableStreamWithSize> {
+    if (!(file instanceof Uint8Array) || format === "text")
+      throw new Error("Unexpected synthetic crypto call");
+    const value = values.shift();
+    if (!value) throw new Error("Unexpected additional decryption");
+    return value;
+  }
+  return read;
+}
+
+const nextPassphrase = "  synthetic cedar autumn silver meadow  ";
+const rewrap = () => ({
+  requestId,
+  operation: "rewrap",
+  input: {
+    material,
+    passphrase,
+    replacement: {
+      passphrase: nextPassphrase,
+      confirmation: nextPassphrase,
+      independentRecoveryConfirmed: true,
+    },
+  },
+});
+it("rewraps the same identity and preserves old and new independent recovery sets", async () => {
+  const before = structuredClone(material);
+  const reply = await executeRecoveryCrypto(rewrap());
+  expect(reply.state).toBe("rewrapped");
+  if (reply.state !== "rewrapped")
+    throw new Error("Expected actual rewrapped identity");
+  expect(reply.material.keyId).toBe(material.keyId);
+  expect(reply.material.recipient).toBe(material.recipient);
+  expect(reply.material.identitySha256).not.toBe(material.identitySha256);
+  expect(reply.material.encryptedIdentity).not.toBe(material.encryptedIdentity);
+  const archived = new Encrypter();
+  archived.addRecipient(material.recipient);
+  const plaintext = new TextEncoder().encode(
+    "Synthetic immutable archive before passphrase rotation.",
+  );
+  const ciphertext = await archived.encrypt(plaintext);
+  let prior: string | undefined;
+  for (const [key, phrase] of [
+    [material, passphrase],
+    [reply.material, nextPassphrase],
+  ] as const) {
+    const reader = new Decrypter();
+    reader.addPassphrase(phrase);
+    const identity = (
+      await reader.decrypt(
+        decodeRecoveryIdentity(key.encryptedIdentity),
+        "text",
+      )
+    ).trim();
+    if (prior) expect(identity).toBe(prior);
+    prior = identity;
+    const archive = new Decrypter();
+    archive.addIdentity(identity);
+    expect(await archive.decrypt(ciphertext)).toEqual(plaintext);
+    expect(
+      await executeRecoveryCrypto({
+        requestId,
+        operation: "verify",
+        input: {
+          material: key,
+          passphrase: key === material ? nextPassphrase : passphrase,
+        },
+      }),
+    ).toEqual({ requestId, state: "failed", code: "recovery_invalid" });
+  }
+  for (const secret of [passphrase, nextPassphrase, "AGE-SECRET-KEY-"])
+    expect(JSON.stringify(reply)).not.toContain(secret);
+  expect(material).toEqual(before);
+}, 30000);
+it("refuses wrong existing phrases and damaged or foreign identities before re-encryption", async () => {
+  const encrypt = vi.spyOn(Encrypter.prototype, "encrypt");
+  for (const input of [
+    { ...rewrap().input, passphrase: "wrong" },
+    {
+      ...rewrap().input,
+      material: { ...material, identitySha256: "0".repeat(64) },
+    },
+    {
+      ...rewrap().input,
+      material: { ...material, recipient: "age1" + "q".repeat(58) },
+    },
+  ])
+    expect(
+      await executeRecoveryCrypto({ requestId, operation: "rewrap", input }),
+    ).toEqual({ requestId, state: "failed", code: "recovery_invalid" });
+  expect(encrypt).not.toHaveBeenCalled();
+}, 30000);
+it("clears both recovered buffers when the replacement verification disagrees", async () => {
+  const reader = new Decrypter();
+  reader.addPassphrase(passphrase);
+  const recovered = await reader.decrypt(
+    decodeRecoveryIdentity(material.encryptedIdentity),
+  );
+  const changed = recovered.slice();
+  changed[0] = 0;
+  vi.spyOn(Decrypter.prototype, "decrypt")
+    .mockImplementationOnce(decryptBytes(recovered))
+    .mockImplementationOnce(decryptBytes(changed));
+  expect(await executeRecoveryCrypto(rewrap())).toEqual({
+    requestId,
+    state: "failed",
+    code: "recovery_failed",
+  });
+  expect(recovered.every((byte) => byte === 0)).toBe(true);
+  expect(changed.every((byte) => byte === 0)).toBe(true);
+}, 30000);
+it("clears the old identity after allocation or replacement encryption failure", async () => {
+  const reader = new Decrypter();
+  reader.addPassphrase(passphrase);
+  const original = await reader.decrypt(
+    decodeRecoveryIdentity(material.encryptedIdentity),
+  );
+  try {
+    for (const error of [
+      new RangeError("synthetic allocation detail"),
+      new Error("synthetic encryption detail"),
+    ]) {
+      const recovered = original.slice();
+      vi.spyOn(Decrypter.prototype, "decrypt").mockImplementationOnce(
+        decryptBytes(recovered),
+      );
+      vi.spyOn(Encrypter.prototype, "encrypt").mockRejectedValueOnce(error);
+      expect(await executeRecoveryCrypto(rewrap())).toEqual({
+        requestId,
+        state: "failed",
+        code:
+          error instanceof RangeError ? "recovery_memory" : "recovery_failed",
+      });
+      expect(recovered.every((byte) => byte === 0)).toBe(true);
+      vi.restoreAllMocks();
+    }
+  } finally {
+    original.fill(0);
+  }
+}, 30000);

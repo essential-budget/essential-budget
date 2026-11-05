@@ -267,6 +267,7 @@ export async function recoverPortableExportFixture(
     Awaited<ReturnType<typeof createPortableExportFixture>>,
     "manifest" | "plain" | "image"
   > & { imageObjectId?: string },
+  passphrase = exportFixturePassphrase,
 ) {
   exportFixtureCheck(
     archive.size <= 300,
@@ -279,7 +280,7 @@ export async function recoverPortableExportFixture(
     "required archive entries",
   );
   const keyReader = new Decrypter();
-  keyReader.addPassphrase(exportFixturePassphrase);
+  keyReader.addPassphrase(passphrase);
   const identity = (await keyReader.decrypt(key, "text")).trim();
   const reader = new Decrypter();
   reader.addIdentity(identity);

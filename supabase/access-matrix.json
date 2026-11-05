@@ -1661,6 +1661,18 @@
       ]
     },
     {
+      "name": "public.fn_recovery_key_rotate",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
       "name": "eb_private.fn_backup_snapshot_schema_valid",
       "presentIn": ["hosted"],
       "execute": []
@@ -2458,6 +2470,23 @@
     },
     {
       "name": "public.fn_personal_export",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_portable_restore_device_preferences",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_restore_admission",
       "presentIn": ["hosted"],
       "execute": [
         "unapproved",

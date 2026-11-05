@@ -24,6 +24,8 @@ export async function executeRecoveryCrypto(
   const parsed = recoveryCryptoRequestSchema.safeParse(input);
   if (!parsed.success) throw platformError("invalid_input");
   const request = parsed.data;
+  let failureCode: "recovery_invalid" | "recovery_failed" =
+    request.operation === "prepare" ? "recovery_failed" : "recovery_invalid";
   try {
     if (request.operation === "prepare") {
       const identity = await generateX25519Identity();
@@ -70,6 +72,34 @@ export async function executeRecoveryCrypto(
           state: "failed",
           code: "recovery_invalid",
         };
+      if (request.operation === "rewrap") {
+        failureCode = "recovery_failed";
+        const encrypt = new Encrypter();
+        encrypt.setPassphrase(request.input.replacement.passphrase);
+        encrypt.setScryptWorkFactor(recoveryWorkFactor);
+        const replacement = await encrypt.encrypt(recovered);
+        const verification = new Decrypter();
+        verification.addPassphrase(request.input.replacement.passphrase);
+        const checked = await verification.decrypt(replacement);
+        try {
+          if (
+            checked.length !== recovered.length ||
+            !checked.every((byte, index) => byte === recovered[index])
+          )
+            throw new Error("recovery-verification");
+        } finally {
+          checked.fill(0);
+        }
+        return recoveryCryptoReplySchema.parse({
+          requestId: request.requestId,
+          state: "rewrapped",
+          material: {
+            ...material,
+            encryptedIdentity: encodeRecoveryIdentity(replacement),
+            identitySha256: await recoveryIdentitySha256(replacement),
+          },
+        });
+      }
     } finally {
       recovered.fill(0);
     }
@@ -83,12 +113,7 @@ export async function executeRecoveryCrypto(
     return {
       requestId: request.requestId,
       state: "failed",
-      code:
-        error instanceof RangeError
-          ? "recovery_memory"
-          : request.operation === "verify"
-            ? "recovery_invalid"
-            : "recovery_failed",
+      code: error instanceof RangeError ? "recovery_memory" : failureCode,
     };
   }
 }

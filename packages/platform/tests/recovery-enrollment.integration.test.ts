@@ -3,6 +3,10 @@ import {
   recoveryKeyEnrollmentSchema,
   recoveryKeyEnrollmentReceiptSchema,
 } from "@essential-budget/core/recovery-enrollment";
+import {
+  recoveryKeyRotationSchema,
+  recoveryKeyRotationReceiptSchema,
+} from "@essential-budget/core/recovery-rotation";
 import { createAdapterScope } from "../src/adapter-scope.js";
 import { createDataAdapter, type DataTransport } from "../src/data-adapter.js";
 import { createHostedDataTransport } from "../src/hosted-data-transport.js";
@@ -43,6 +47,16 @@ const receipt = recoveryKeyEnrollmentReceiptSchema.parse({
     createdAt: key.createdAt,
   },
   scopeRevision: 1,
+});
+const rotation = recoveryKeyRotationSchema.parse({
+  ...command,
+  command: "recovery.rotate",
+  expectedVersion: 1,
+});
+const rotated = recoveryKeyRotationReceiptSchema.parse({
+  ...receipt,
+  command: "recovery.rotate",
+  key: { ...receipt.key, version: 2 },
 });
 const ready = {
   state: "ready",
@@ -248,7 +262,9 @@ describe("recovery enrollment capability", () => {
             ? ready
             : url.endsWith("_read")
               ? { state: "ready", key }
-              : receipt,
+              : url.endsWith("_rotate")
+                ? rotated
+                : receipt,
         ),
         { headers: { "content-type": "application/json" } },
       );
@@ -273,15 +289,103 @@ describe("recovery enrollment capability", () => {
     );
     await adapter.recoveryKeys.read(session, { budgetId: id });
     await adapter.recoveryKeys.enroll(session, command);
+    await adapter.recoveryKeys.rotate(session, rotation);
     expect(fetch.mock.calls.map(([url]) => url)).toEqual([
       origin + "/rest/v1/rpc/fn_session_bootstrap",
       origin + "/rest/v1/rpc/fn_recovery_key_read",
       origin + "/rest/v1/rpc/fn_recovery_key_enroll",
+      origin + "/rest/v1/rpc/fn_recovery_key_rotate",
     ]);
     expect(fetch.mock.calls.map(([, init]) => init.body)).toEqual([
       "{}",
       JSON.stringify({ request: { budgetId: id } }),
       JSON.stringify({ request: command }),
+      JSON.stringify({ request: rotation }),
     ]);
+  });
+});
+
+describe("rotation capability", () => {
+  it("requires a correlated next-version receipt and rejects every other committed result as uncertain", async () => {
+    const state = setup(async (call) => {
+      call.dispatched();
+      return rotated;
+    });
+    await expect(
+      state.adapter.recoveryKeys.rotate(state.session, rotation),
+    ).resolves.toEqual(rotated);
+    expect(state.transport.execute.mock.calls[0]?.[0].operation).toBe(
+      "recovery-key.rotate.mutate",
+    );
+    for (const value of [
+      receipt,
+      { ...rotated, requestId: other },
+      ...[
+        { budgetId: other },
+        { keyId: other },
+        { recipient: "age1" + "p".repeat(58) },
+        { identitySha256: "b".repeat(64) },
+        { version: 1 },
+        { version: 3 },
+        { encryptedIdentity: material.encryptedIdentity },
+      ].map((patch) => ({ ...rotated, key: { ...rotated.key, ...patch } })),
+    ]) {
+      state.transport.execute.mockImplementation(async (call) => {
+        call.dispatched();
+        return value;
+      });
+      await expect(
+        state.adapter.recoveryKeys.rotate(state.session, rotation),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+  });
+  it("refuses secrets, absent versions, local transport and stale sessions before dispatch", async () => {
+    const state = setup();
+    for (const request of [
+      { ...rotation, passphrase: "private" },
+      { ...rotation, expectedVersion: 0 },
+      { ...rotation, expectedVersion: Number.MAX_SAFE_INTEGER },
+    ])
+      await expect(
+        state.adapter.recoveryKeys.rotate(state.session, request),
+      ).rejects.toMatchObject({ code: "invalid_input" });
+    state.scope.clear();
+    await expect(
+      state.adapter.recoveryKeys.rotate(state.session, rotation),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    const local = setup(undefined, "local");
+    await expect(
+      local.adapter.recoveryKeys.rotate(local.session, rotation),
+    ).rejects.toMatchObject({ code: "capability_unavailable", requestId: id });
+    expect(local.transport.execute).not.toHaveBeenCalled();
+  });
+  it("releases a timed-out rotation and retries the same request without claiming cancellation", async () => {
+    vi.useFakeTimers();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return new Promise(() => {});
+    });
+    const pending = state.adapter.recoveryKeys.rotate(state.session, rotation);
+    const failure = expect(pending).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+    await vi.advanceTimersByTimeAsync(100);
+    await failure;
+    state.transport.execute.mockResolvedValue(rotated);
+    await expect(
+      state.adapter.recoveryKeys.rotate(state.session, rotation),
+    ).resolves.toEqual(rotated);
+    expect(state.transport.execute.mock.calls[0]?.[0].request).toEqual(
+      state.transport.execute.mock.calls[1]?.[0].request,
+    );
+    expect(
+      state.transport.execute.mock.calls.every(([call]) => call.signal.aborted),
+    ).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

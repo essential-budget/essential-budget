@@ -34,3 +34,25 @@ does not protect against losing that drive. Keep the passphrase somewhere you ca
 access without the original device. Signing out or closing the dialog cancels a
 prepared browser download; a completed server backup remains available to its
 current owners. Access changes can stop a download before it is ready to save.
+
+## Change the backup passphrase
+
+Select the budget, choose **Backup Passphrase**, then **Change backup passphrase**.
+Enter the current passphrase and a different new passphrase, confirm the new one,
+and confirm that you can retrieve it without this device. You can paste from a
+password manager or deliberately open a recovery sheet. Choose **Save new
+passphrase** and wait for the confirmed change. The app verifies the current key
+and the new passphrase before saving the encrypted replacement.
+
+If the save is not confirmed, choose **Try again** in that dialog. It checks the
+same change without replacing it with another request. If another owner changed
+the key or your access changed, refresh before continuing. After closing the dialog
+or reloading, reopen **Backup Passphrase** and verify the new passphrase before
+assuming the change finished.
+
+Create a new budget backup after a confirmed change. Existing saved backups,
+including older backups downloaded again later, still need the passphrase that
+protected them when they were created. Changing the passphrase does not update
+those copies. Keep password-manager history or the appropriate recovery sheet for
+as long as you keep each backup. A forgotten old passphrase cannot be reset to
+open an old backup.

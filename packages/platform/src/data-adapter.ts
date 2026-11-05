@@ -30,6 +30,11 @@ import {
   requireBackupDownloadLease,
 } from "@essential-budget/core/backup-download-lease";
 import {
+  recoveryKeyRotationSchema,
+  recoveryKeyRotationReceiptSchema,
+  matchesRecoveryKeyRotation,
+} from "@essential-budget/core/recovery-rotation";
+import {
   recoveryKeyReadRequestSchema,
   recoveryKeyReadResultSchema,
   recoveryKeyEnrollmentSchema,
@@ -175,8 +180,7 @@ export function createDataAdapter(input: {
         (operation.startsWith("backup.") ||
           operation.startsWith("restore.") ||
           operation.startsWith("personal.export.") ||
-          operation === "recovery-key.read" ||
-          operation === "recovery-key.mutate")
+          operation.startsWith("recovery-key."))
       )
         throw platformError("capability_unavailable");
       admission = scope.acquireData(bound);
@@ -246,6 +250,14 @@ export function createDataAdapter(input: {
         !matchesRecoveryKeyEnrollment(
           recoveryKeyEnrollmentSchema.parse(request),
           recoveryKeyEnrollmentReceiptSchema.parse(result.data),
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "recovery-key.rotate.mutate" &&
+        !matchesRecoveryKeyRotation(
+          recoveryKeyRotationSchema.parse(request),
+          recoveryKeyRotationReceiptSchema.parse(result.data),
         )
       )
         throw platformError("transport_outcome_unknown");
@@ -535,6 +547,11 @@ export function createDataAdapter(input: {
       "recovery-key.mutate",
       recoveryKeyEnrollmentSchema,
       recoveryKeyEnrollmentReceiptSchema,
+    ),
+    rotate: mutation(
+      "recovery-key.rotate.mutate",
+      recoveryKeyRotationSchema,
+      recoveryKeyRotationReceiptSchema,
     ),
   };
   return {

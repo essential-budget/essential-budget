@@ -126,6 +126,9 @@ function setup(records = new Map<string, BudgetBackupIntent>()) {
     backups: { list, jobs, create, read: async () => generation },
     jobs: { read: readJob, cancel },
     keys: {
+      rotate: async () => {
+        throw new Error("Unexpected rotation");
+      },
       read: readKey,
       enroll: async () => {
         throw new Error("not invoked");

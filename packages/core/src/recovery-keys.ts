@@ -121,6 +121,16 @@ export type RecoveryVerificationInput = z.infer<
   typeof recoveryVerificationInputSchema
 >;
 
+/** Rewrap only the existing identity; replacement enrollment keeps exact text. */
+export const recoveryRewrapInputSchema = z
+  .strictObject({
+    material: recoveryKeyMaterialSchema,
+    passphrase: recoveryPassphraseSchema,
+    replacement: recoveryEnrollmentInputSchema,
+  })
+  .refine((value) => value.passphrase !== value.replacement.passphrase);
+export type RecoveryRewrapInput = z.infer<typeof recoveryRewrapInputSchema>;
+
 export const recoveryCryptoRequestSchema = z.discriminatedUnion("operation", [
   z.strictObject({
     requestId: uuidSchema,
@@ -132,6 +142,11 @@ export const recoveryCryptoRequestSchema = z.discriminatedUnion("operation", [
     operation: z.literal("verify"),
     input: recoveryVerificationInputSchema,
   }),
+  z.strictObject({
+    requestId: uuidSchema,
+    operation: z.literal("rewrap"),
+    input: recoveryRewrapInputSchema,
+  }),
 ]);
 export type RecoveryCryptoRequest = z.infer<typeof recoveryCryptoRequestSchema>;
 export const recoveryCryptoFailureSchema = z.enum([
@@ -142,6 +157,11 @@ export const recoveryCryptoFailureSchema = z.enum([
 ]);
 export type RecoveryCryptoFailure = z.infer<typeof recoveryCryptoFailureSchema>;
 export const recoveryCryptoReplySchema = z.discriminatedUnion("state", [
+  z.strictObject({
+    requestId: uuidSchema,
+    state: z.literal("rewrapped"),
+    material: recoveryKeyMaterialSchema,
+  }),
   z.strictObject({
     requestId: uuidSchema,
     state: z.literal("prepared"),
@@ -169,6 +189,15 @@ export function matchesRecoveryReply(
   if (reply.requestId !== request.requestId) return false;
   if (reply.state === "failed") return true;
   if (request.operation === "prepare") return reply.state === "prepared";
+  if (request.operation === "rewrap")
+    return (
+      reply.state === "rewrapped" &&
+      reply.material.keyId === request.input.material.keyId &&
+      reply.material.recipient === request.input.material.recipient &&
+      reply.material.encryptedIdentity !==
+        request.input.material.encryptedIdentity &&
+      reply.material.identitySha256 !== request.input.material.identitySha256
+    );
   return (
     reply.state === "verified" &&
     reply.keyId === request.input.material.keyId &&

@@ -1077,6 +1077,12 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_portable_restore_device_preferences: {
+        Args: {
+          target: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_portable_restore_history_key: {
         Args: {
           target: string | null;
@@ -2875,7 +2881,19 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_recovery_key_rotate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_resolution_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_restore_admission: {
         Args: {
           request: DatabaseJson | null;
         };

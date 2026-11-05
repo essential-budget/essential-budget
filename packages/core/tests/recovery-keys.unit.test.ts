@@ -10,6 +10,7 @@ import {
   recoveryKeyMaterialSchema,
   recoveryEnrollmentInputSchema,
   recoveryVerificationInputSchema,
+  recoveryRewrapInputSchema,
   recoveryCryptoRequestSchema,
   recoveryCryptoReplySchema,
   matchesRecoveryReply,
@@ -251,4 +252,78 @@ describe("portable encrypted recovery identity boundary", () => {
     ])
       expect(recoveryCryptoReplySchema.safeParse(input).success).toBe(false);
   });
+});
+
+it("requires a distinct confirmed replacement phrase while preserving the existing identity", () => {
+  const input = { material, passphrase: " old ", replacement: enrollment };
+  expect(recoveryRewrapInputSchema.parse(input)).toEqual(input);
+  for (const invalid of [
+    { ...input, passphrase: "" },
+    { ...input, passphrase: enrollment.passphrase },
+    { ...input, material: { ...material, keyId: "invalid" } },
+    { ...input, replacement: { ...enrollment, confirmation: "wrong" } },
+    {
+      ...input,
+      replacement: { ...enrollment, independentRecoveryConfirmed: false },
+    },
+    {
+      ...input,
+      replacement: {
+        ...enrollment,
+        passphrase: "short",
+        confirmation: "short",
+      },
+    },
+    { ...input, identity: "private" },
+  ])
+    expect(recoveryRewrapInputSchema.safeParse(invalid).success).toBe(false);
+  expect(input.passphrase).toBe(" old ");
+});
+it("binds rewrapped output to the same key and recipient with changed encrypted bytes and digest", () => {
+  const request = recoveryCryptoRequestSchema.parse({
+    requestId: id,
+    operation: "rewrap",
+    input: { material, passphrase: "old", replacement: enrollment },
+  });
+  const changed = bytes.slice();
+  changed[changed.length - 1] = 1;
+  const reply = recoveryCryptoReplySchema.parse({
+    requestId: id,
+    state: "rewrapped",
+    material: {
+      ...material,
+      encryptedIdentity: encodeRecoveryIdentity(changed),
+      identitySha256: "b".repeat(64),
+    },
+  });
+  if (reply.state !== "rewrapped")
+    throw new Error("Expected rewrapped fixture");
+  expect(matchesRecoveryReply(request, reply)).toBe(true);
+  expect(matchesRecoveryReply(request, { ...reply, requestId: other })).toBe(
+    false,
+  );
+  expect(
+    matchesRecoveryReply(request, {
+      requestId: id,
+      state: "prepared",
+      material: reply.material,
+    }),
+  ).toBe(false);
+  for (const patch of [
+    { keyId: other },
+    { recipient: "age1" + "p".repeat(58) },
+    { encryptedIdentity: material.encryptedIdentity },
+    { identitySha256: material.identitySha256 },
+  ])
+    expect(
+      matchesRecoveryReply(request, {
+        ...reply,
+        material: { ...reply.material, ...patch },
+      }),
+    ).toBe(false);
+  expect(
+    recoveryCryptoReplySchema.safeParse({ ...reply, passphrase: "private" })
+      .success,
+  ).toBe(false);
+  expect(material.encryptedIdentity).toBe(encoded);
 });

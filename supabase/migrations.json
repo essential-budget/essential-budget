@@ -673,6 +673,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0112_restore_admission_resolution.sql",
       "sha256": "937a6d26e08e1620257de2790bfc5c18fcb4e314113f62b51cfc2f0aa6809a3f"
+    },
+    {
+      "id": "0113_hosted_recovery_rotation",
+      "scope": "hosted",
+      "file": "supabase/migrations/0113_hosted_recovery_rotation.sql",
+      "sha256": "384ea08972913b1f7141c4a02c4e30b3db15f31c1e55169277792f71b0d2ec5c"
     }
   ]
 }

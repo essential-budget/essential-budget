@@ -29,6 +29,7 @@ export const dataOperationSchema = z.enum([
   "restore.admission.read",
   "recovery-key.read",
   "recovery-key.mutate",
+  "recovery-key.rotate.mutate",
 ]);
 export type DataOperation = z.infer<typeof dataOperationSchema>;
 

@@ -28,6 +28,10 @@ import type {
   BackupDownloadLeaseResult,
 } from "@essential-budget/core/backup-download-lease";
 import type {
+  RecoveryKeyRotation,
+  RecoveryKeyRotationReceipt,
+} from "@essential-budget/core/recovery-rotation";
+import type {
   RecoveryKeyReadRequest,
   RecoveryKeyReadResult,
   RecoveryKeyEnrollment,
@@ -294,6 +298,11 @@ export interface RecoveryKeysCapability {
     request: RecoveryKeyEnrollment,
     options?: CapabilityOptions,
   ): Promise<RecoveryKeyEnrollmentReceipt>;
+  rotate(
+    context: SessionContext,
+    request: RecoveryKeyRotation,
+    options?: CapabilityOptions,
+  ): Promise<RecoveryKeyRotationReceipt>;
 }
 
 /** Read immutable captured metadata while the current user holds the generation. */
