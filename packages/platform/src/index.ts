@@ -317,3 +317,6 @@ export {
   createPersonalExportSession,
   type HeldPersonalExport,
 } from "./personal-export-session.js";
+
+export { createHostedPersonalImageDownload } from "./hosted-personal-image-download.js";
+export type { PersonalImageDownloadsCapability } from "./capability-contracts.js";

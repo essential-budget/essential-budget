@@ -1,3 +1,4 @@
+import { createHostedPersonalImageDownload } from "./hosted-personal-image-download.js";
 import { createHostedRestoreImages } from "./hosted-restore-images.js";
 import { createPersonalExportSession } from "./personal-export-session.js";
 import { createRecoverySetup, type RecoverySetup } from "./recovery-setup.js";
@@ -68,6 +69,8 @@ export function createBrowserSession(
   let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
   let data: DataAdapter | undefined;
   let restoreImages: ReturnType<typeof createHostedRestoreImages> | undefined;
+  let personalImages:
+    ReturnType<typeof createHostedPersonalImageDownload> | undefined;
   let personalExport:
     ReturnType<typeof createPersonalExportSession> | undefined;
   let budgets: BudgetCollection | undefined;
@@ -100,6 +103,7 @@ export function createBrowserSession(
     bootstrap = undefined;
     data = undefined;
     restoreImages = undefined;
+    personalImages = undefined;
     personalExport = undefined;
     recoveryCrypto = undefined;
     recoverySetup = undefined;
@@ -172,7 +176,8 @@ export function createBrowserSession(
           },
           {
             fetch: effects.fetch,
-            credentials: (signal) => currentAuth.credentials(signal),
+            credentials: (signal: AbortSignal) =>
+              currentAuth.credentials(signal),
           },
         ),
       });
@@ -181,7 +186,7 @@ export function createBrowserSession(
         scope,
         exports: data.personalExports,
       });
-      restoreImages = createHostedRestoreImages({
+      const imageInput = {
         connection: context,
         scope,
         configuration: {
@@ -190,9 +195,11 @@ export function createBrowserSession(
           userId: identity.userId,
         },
         fetch: effects.fetch,
-        credentials: (signal) => currentAuth.credentials(signal),
+        credentials: (signal: AbortSignal) => currentAuth.credentials(signal),
         now: effects.now ?? Date.now,
-      });
+      };
+      restoreImages = createHostedRestoreImages(imageInput);
+      personalImages = createHostedPersonalImageDownload(imageInput);
       if (effects.createRecoveryWorker)
         recoveryCrypto = createBrowserRecoveryCrypto({
           connection: context,
@@ -269,7 +276,8 @@ export function createBrowserSession(
             scope,
             effects: {
               transport: effects.realtime.transport,
-              credentials: (signal) => currentAuth.credentials(signal),
+              credentials: (signal: AbortSignal) =>
+                currentAuth.credentials(signal),
             },
           });
           convergence = createCollectionConvergence({
@@ -420,6 +428,7 @@ export function createBrowserSession(
         closed ||
         !data ||
         !restoreImages ||
+        !personalImages ||
         !personalExport ||
         !budgets ||
         state.status !== "ready"
@@ -429,6 +438,7 @@ export function createBrowserSession(
       return {
         data,
         restoreImages,
+        personalImages,
         personalExport,
         budgets,
         recoverySetup,

@@ -51,6 +51,96 @@ function fixture(
   return { controller, storage, fetch };
 }
 describe("real Auth client and browser session composition", () => {
+  it("composes personal image signing with current Auth and cancels retained reads on sign-out", async () => {
+    const objectId = "00000000-0000-4000-8000-000000000035";
+    const bytes = new Uint8Array(
+      readFileSync(new URL("./fixtures/images/rgb.png", import.meta.url)),
+    );
+    const expected = {
+      objectId,
+      metadata: {
+        mimeType: "image/png",
+        byteSize: bytes.length,
+        sha256:
+          "c3d0dfce5462e113b7caef52a39edfd53de96910ceb76c8a02c43081fbb06036",
+        width: 3,
+        height: 2,
+      },
+    };
+    let blocked = false,
+      imageReads = 0;
+    const { controller } = fixture((url, init) => {
+      if (url.endsWith("/eb-images")) {
+        expect(new Headers(init.headers).get("authorization")).toBe(
+          `Bearer ${authSession().access_token}`,
+        );
+        const now = Date.now(),
+          exp = Math.floor(now / 1000) + 60;
+        const capability = `a.${btoa(
+          JSON.stringify({ url: "eb-images/" + objectId, exp }),
+        )
+          .replaceAll("+", "-")
+          .replaceAll("/", "_")
+          .replaceAll("=", "")}.c`;
+        const response = authResponse(url, {
+          image: {
+            ...expected,
+            scope: { kind: "personal" },
+            confirmedAt: new Date(now).toISOString(),
+          },
+          url:
+            browserOrigin +
+            "/storage/v1/object/sign/eb-images/" +
+            objectId +
+            "?token=" +
+            capability,
+          expiresAt: new Date(exp * 1000).toISOString(),
+        });
+        response.headers.set("cache-control", "no-store");
+        return response;
+      }
+      if (url.includes("/storage/v1/object/sign/")) {
+        expect(new Headers(init.headers).get("authorization")).toBeNull();
+        expect(new Headers(init.headers).get("apikey")).toBeNull();
+        imageReads++;
+        if (blocked) return new Promise(() => {});
+        const response = new Response(bytes.slice().buffer, {
+          headers: { "content-type": "image/png" },
+        });
+        Object.defineProperty(response, "url", { value: url });
+        return response;
+      }
+      return authResponse(
+        url,
+        url.includes("/token?")
+          ? authSession()
+          : url.includes("/logout?")
+            ? null
+            : readyBootstrap(),
+        url.includes("/logout?") ? 204 : 200,
+      );
+    });
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const current = controller.ready();
+    expect(
+      await current.personalImages.read(current.context, expected),
+    ).toEqual(bytes);
+    blocked = true;
+    const checked = expect(
+      current.personalImages.read(current.context, expected),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    await expect.poll(() => imageReads).toBe(2);
+    await controller.signOut();
+    await checked;
+    await expect(
+      current.personalImages.read(current.context, expected),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(imageReads).toBe(2);
+  });
+
   it("supplies current credentials to personal capture and stops a retained export on sign-out", async () => {
     const exportId = "00000000-0000-4000-8000-000000000031",
       requestId = "00000000-0000-4000-8000-000000000032";

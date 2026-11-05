@@ -4270,5 +4270,17 @@
   "packages/platform/probes/personal-export-browser-fixture.ts": {
     "kind": "fixture",
     "reason": "Actual owned personal archive, independent recovery, session changes, quota refusal and cleanup controls"
+  },
+  "packages/platform/src/hosted-personal-image-download.ts": {
+    "kind": "effect",
+    "reason": "Current-session image signing, fixed trusted destinations, bounded byte verification and owned cleanup"
+  },
+  "packages/platform/tests/hosted-personal-image-download.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Actual adapter and image handler composition, exact byte reads, destination boundaries, scope invalidation and bounded cleanup"
+  },
+  "scripts/tests/personal-archive.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable SQL capture, current-user image service reads and independent encrypted personal archive recovery with synthetic HTTP boundaries"
   }
 }

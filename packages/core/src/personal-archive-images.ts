@@ -1,10 +1,7 @@
 import { z } from "zod";
 import { DomainError, uuidSchema } from "./primitives.js";
-import {
-  imageMetadataSchema,
-  imageMimeSchema,
-  type ImageMetadata,
-} from "./images.js";
+import { imageMetadataSchema, imageMimeSchema } from "./images.js";
+import type { imageVerificationSchema } from "./files.js";
 import { portablePartMaxBytes } from "./portable-manifest.js";
 
 // A file-object row contains only fixed UUIDs, bounded metadata, enums and UTC
@@ -25,10 +22,7 @@ const recordSchema = z.strictObject({
   confirmed_at: timestamp,
   created_at: timestamp,
 });
-export interface PersonalArchiveImage {
-  objectId: string;
-  metadata: ImageMetadata;
-}
+export type PersonalArchiveImage = z.infer<typeof imageVerificationSchema>;
 
 /** Decode only bounded fixed-shape image metadata rows from authenticated source
  * fragments. Variable-size personal records never pass through this row collector. */

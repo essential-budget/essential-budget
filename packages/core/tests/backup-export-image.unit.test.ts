@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   backupImageReferenceSchema,
   backupDownloadReferenceSchema,
   validateCapturedBackupImage,
+  validateCapturedImageBytes,
 } from "../src/backup-export-image.js";
 import { id } from "./fixtures.js";
 const image = () =>
@@ -25,6 +26,50 @@ const reference = {
   },
 };
 describe("copying confirmed captured backup images", () => {
+  it("shares exact confirmed image byte validation without fabricating a generation", async () => {
+    const expected = {
+        objectId: reference.objectId,
+        metadata: reference.metadata,
+      },
+      bytes = image();
+    expect(await validateCapturedImageBytes(expected, bytes)).toEqual(bytes);
+    for (const value of [
+      null,
+      { ...expected, generationId: id(9) },
+      { ...expected, objectId: "bad" },
+    ])
+      await expect(validateCapturedImageBytes(value, bytes)).rejects.toThrow(
+        "invalid_image",
+      );
+  });
+
+  it.each(["hash", "signature"])(
+    "clears its owned image copy after %s refusal without changing caller bytes",
+    async (failure) => {
+      const input = image();
+      if (failure === "signature") input[0] = 0;
+      const original = input.slice(),
+        descriptor = {
+          ...reference,
+          metadata: { ...reference.metadata, sha256: "0".repeat(64) },
+        };
+      const slice = vi.spyOn(Uint8Array.prototype, "slice");
+      try {
+        await expect(
+          validateCapturedBackupImage(descriptor, input),
+        ).rejects.toThrow("invalid_image");
+        expect(slice).toHaveBeenCalled();
+        const owned: unknown = slice.mock.results[0]!.value;
+        if (!(owned instanceof Uint8Array))
+          throw new Error("Expected owned image bytes");
+        expect(owned.every((byte) => byte === 0)).toBe(true);
+        expect(input).toEqual(original);
+      } finally {
+        slice.mockRestore();
+      }
+    },
+  );
+
   it("checks exact bytes and retains a private snapshot across async hashing", async () => {
     const input = image(),
       expected = image(),

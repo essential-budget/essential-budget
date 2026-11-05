@@ -1,3 +1,4 @@
+import type { ImageVerification } from "@essential-budget/core/files";
 import type {
   PersonalExportRequest,
   PersonalExportResult,
@@ -346,4 +347,13 @@ export interface PersonalExportsCapability {
     request: PersonalExportRequest,
     options?: CapabilityOptions,
   ): Promise<PersonalExportResult>;
+}
+
+/** Current-session personal image signing and exact captured byte reads. */
+export interface PersonalImageDownloadsCapability {
+  read(
+    context: SessionContext,
+    image: ImageVerification,
+    options?: CapabilityOptions,
+  ): Promise<Uint8Array<ArrayBuffer>>;
 }

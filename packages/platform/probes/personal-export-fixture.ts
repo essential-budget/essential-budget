@@ -212,7 +212,10 @@ export async function createPersonalExportFixture(
  * synthetic source bytes. Bounded in-memory inventories belong only to this fixture. */
 export async function recoverPersonalExportFixture(
   archive: Map<string, Uint8Array>,
-  expected: Awaited<ReturnType<typeof createPersonalExportFixture>>,
+  expected: Pick<
+    Awaited<ReturnType<typeof createPersonalExportFixture>>,
+    "held" | "plain" | "image"
+  > & { imageObjectId?: string },
 ) {
   const key = archive.get("key.age"),
     root = archive.get("manifest.age");
@@ -277,7 +280,7 @@ export async function recoverPersonalExportFixture(
       );
       if (part.kind === "image") {
         check(
-          part.objectId === id(5) &&
+          part.objectId === (expected.imageObjectId ?? id(5)) &&
             plain.length === expected.image.length &&
             plain.every((byte, at) => byte === expected.image[at]),
           "captured image equality",

@@ -1,9 +1,17 @@
 import { budget, id, json } from "./mutation-fixture.js";
 import { themeDataFixture } from "../../packages/core/tests/theme-data-fixture.js";
-export const personalExportSeed = `
+export function personalExportSeedWithImage(
+  image: {
+    sha256: string;
+    byteSize: number;
+    width: number;
+    height: number;
+  } = { sha256: "a".repeat(64), byteSize: 100, width: 1, height: 1 },
+) {
+  return `
   INSERT INTO public.user_settings(user_id) VALUES('${id(1)}') ON CONFLICT DO NOTHING;
   INSERT INTO public.file_objects(id,owner_user_id,kind,state,mime_type,sha256,byte_size,width,height,confirmed_at)
-    VALUES('${id(50001)}','${id(1)}','image','confirmed','image/png',repeat('a',64),100,1,1,clock_timestamp()),
+    VALUES('${id(50001)}','${id(1)}','image','confirmed','image/png',${json(image.sha256)}#>>'{}',${image.byteSize},${image.width},${image.height},clock_timestamp()),
     ('${id(50002)}','${id(2)}','image','confirmed','image/png',repeat('b',64),100,1,1,clock_timestamp());
   INSERT INTO public.user_themes(id,owner_user_id,name,theme_data) VALUES('${id(50003)}','${id(1)}','Synthetic theme',${json(themeDataFixture())});
   INSERT INTO public.icon_sets(id,owner_user_id,name) VALUES('${id(50004)}','${id(1)}','Synthetic icons');
@@ -21,3 +29,5 @@ export const personalExportSeed = `
   INSERT INTO public.notifications(id,recipient_id,kind,parameters) VALUES('${id(50010)}','${id(1)}','system','{"version":1,"message":"Synthetic notice"}');
   INSERT INTO public.user_budget_sort(user_id,budget_id,sort_order) VALUES('${id(1)}','${budget}',123.12345678);
 `;
+}
+export const personalExportSeed = personalExportSeedWithImage();

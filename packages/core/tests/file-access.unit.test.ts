@@ -5,6 +5,7 @@ import {
   confirmedImageFor,
   imagePinFor,
   signedImageReadFor,
+  personalImageReadFor,
 } from "../src/file-access.js";
 const objectId = "00000000-0000-4000-8000-000000000001";
 const other = "00000000-0000-4000-8000-000000000002";
@@ -131,5 +132,97 @@ describe("current-object results and pinned signed capability bounds", () => {
       expect(() => signedImageReadFor(reference, pin, reply(), clock)).toThrow(
         "file_unavailable",
       );
+  });
+});
+
+describe("captured personal image capabilities", () => {
+  const expected = { objectId, metadata: image.metadata };
+  const received = () => signedImageReadFor(reference, pin, reply(), now);
+  it("binds the exact captured personal image, token destination and expiry without changing input", () => {
+    const input = received(),
+      before = structuredClone(input),
+      result = personalImageReadFor(reference, expected, input, now);
+    expect(result).toEqual(input);
+    expect(input).toEqual(before);
+    expect(result.image).not.toBe(input.image);
+    expect(personalImageReadFor(reference, expected, input, now + 1)).toEqual(
+      input,
+    );
+  });
+  it("refuses budget, foreign, unconfirmed and metadata-mismatched images", () => {
+    const input = received();
+    for (const changed of [
+      null,
+      { ...input, image: null },
+      { ...input, image: { ...image, objectId: other } },
+      {
+        ...input,
+        image: { ...image, scope: { kind: "budget", budgetId: other } },
+      },
+      { ...input, image: { ...image, confirmedAt: null } },
+    ])
+      expect(() =>
+        personalImageReadFor(reference, expected, changed, now),
+      ).toThrow("file_unavailable");
+    for (const metadata of [
+      { ...image.metadata, byteSize: 78 },
+      { ...image.metadata, sha256: "b".repeat(64) },
+      { ...image.metadata, mimeType: "image/jpeg" },
+      { ...image.metadata, width: 4 },
+      { ...image.metadata, height: 3 },
+    ])
+      expect(() =>
+        personalImageReadFor(
+          reference,
+          expected,
+          { ...input, image: { ...image, metadata } },
+          now,
+        ),
+      ).toThrow("file_unavailable");
+    expect(() =>
+      personalImageReadFor(
+        reference,
+        { ...expected, actorId: other },
+        input,
+        now,
+      ),
+    ).toThrow("file_unavailable");
+  });
+  it("rejects alternate origins, credentials, paths, token modifiers and malformed replies", () => {
+    const input = received();
+    for (const url of [
+      input.url.replace(reference, "b".repeat(20)),
+      input.url.replace("https:", "http:"),
+      input.url.replace("https://", "https://token@"),
+      input.url.replace(".supabase.co", ".supabase.co.evil.invalid"),
+      input.url.replace("/storage/v1", "/storage/v10"),
+      input.url.replace("/object/sign/", "/object/sign/../sign/"),
+      input.url.replace(objectId, other),
+      input.url.replace("?token=", "?download=x&token="),
+      input.url + "#fragment",
+      input.url + "&redirect=foreign",
+      input.url.replace(objectId, "%2F" + objectId),
+    ])
+      expect(() =>
+        personalImageReadFor(reference, expected, { ...input, url }, now),
+      ).toThrow("file_unavailable");
+    expect(() => personalImageReadFor("bad", expected, input, now)).toThrow(
+      "invalid_input",
+    );
+  });
+  it("requires exact response/token expiry and refuses expired or unbounded clocks", () => {
+    const input = received();
+    for (const expiresAt of [
+      new Date(now + 59000).toISOString(),
+      new Date(now + 61000).toISOString(),
+      "bad",
+    ])
+      expect(() =>
+        personalImageReadFor(reference, expected, { ...input, expiresAt }, now),
+      ).toThrow("file_unavailable");
+    for (const clock of [now + 60000, now - 1000, NaN, Infinity, -1, now + 0.5])
+      expect(() =>
+        personalImageReadFor(reference, expected, input, clock),
+      ).toThrow("file_unavailable");
   });
 });

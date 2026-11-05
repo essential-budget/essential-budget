@@ -13,6 +13,28 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Captured personal image access
+
+The browser requests a short-lived image capability from the fixed image service
+with the current user's credentials. The service performs current-user authorization,
+creates its existing image hold and rechecks access after signing. The browser binds
+the response to the captured personal object and exact MIME, size, hash and dimensions.
+Only the configured project, exact image path, one token and bounded matching expiry
+are accepted. The signed-byte GET carries no user or API credentials, cookies or
+referrer and refuses redirects or changed response destinations.
+
+One bounded deadline covers signing, response bodies and byte verification. Bodies
+are limited before parsing; verified bytes retain caller ownership. All other owned
+byte buffers and late results are cleared. Session changes stop retained readers,
+release admission and cancel response bodies. This does not confer image confirmation
+or publication authority. Existing current-user SQL policies remain authoritative.
+
+Local composition now verifies all thirteen personal SQL serializers, high-precision
+values, device choices, image pin/read operations, immutable capture during live edits,
+encryption and independent passphrase recovery after capture cleanup. HTTP gateway
+and Storage bytes are synthetic in that test; it is not hosted deployment evidence.
+See [verification](../plans/migration/evidence/05.5-personal-image-download.md).
+
 ## Personal archive composition
 
 The personal writer accepts an active capture and previously prepared/verified

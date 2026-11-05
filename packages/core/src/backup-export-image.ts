@@ -1,3 +1,4 @@
+import { imageVerificationSchema } from "./files.js";
 import { backupCipherReferenceSchema } from "./backup-object.js";
 import { z } from "zod";
 import { DomainError, uuidSchema } from "./primitives.js";
@@ -19,6 +20,21 @@ export async function validateCapturedBackupImage(
   input: unknown,
 ) {
   const parsed = backupImageReferenceSchema.safeParse(reference);
+  if (!parsed.success) throw new DomainError("invalid_image");
+  const bytes = await validateCapturedImageBytes(
+    { objectId: parsed.data.objectId, metadata: parsed.data.metadata },
+    input,
+  );
+  return { reference: parsed.data, bytes };
+}
+
+/** Snapshot the bytes of an already confirmed image and verify its exact captured
+ * metadata. This does not confirm a new image or grant access to an object. */
+export async function validateCapturedImageBytes(
+  reference: unknown,
+  input: unknown,
+): Promise<Uint8Array<ArrayBuffer>> {
+  const parsed = imageVerificationSchema.safeParse(reference);
   if (
     !parsed.success ||
     !(input instanceof Uint8Array) ||
@@ -31,10 +47,15 @@ export async function validateCapturedBackupImage(
     input.byteOffset,
     input.byteLength,
   ).slice();
-  imageContainerFormat(bytes, parsed.data.metadata.mimeType);
-  if ((await portableBytesSha256(bytes)) !== parsed.data.metadata.sha256)
-    throw new DomainError("invalid_image");
-  return { reference: parsed.data, bytes };
+  try {
+    imageContainerFormat(bytes, parsed.data.metadata.mimeType);
+    if ((await portableBytesSha256(bytes)) !== parsed.data.metadata.sha256)
+      throw new DomainError("invalid_image");
+    return bytes;
+  } catch (error) {
+    bytes.fill(0);
+    throw error;
+  }
 }
 
 export const backupDownloadReferenceSchema = z.union([

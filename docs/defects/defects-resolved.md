@@ -1,5 +1,105 @@
 # Resolved defects
 
+## D892 — Composed image fixture assumes the wrong signing transport headers
+
+The corrected database graph passes 75 cases and fails the new archive case in
+53.54 seconds (53.803-second uncached graph). Bounded diagnostics show successful
+capture, immutable row read and actual image pin before signing fails. The fixture
+expects no Authorization header on the service-side signing call, while the
+existing image transport sends its fixed service credential there. Match that
+existing server contract while keeping browser signed-byte GETs credential-free.
+Preserve `.local/personal-image-download-sql-corrected.log` and the two bounded
+`.local/personal-image-download-sql-diagnostic` logs. No production policy changes
+are justified by this fixture mismatch.
+
+## D891 — SQL image fixture attempts to update immutable confirmed metadata
+
+The first composed database run fails setup and skips its one case in 3.09
+seconds (3.349-second uncached graph). A guarded disposable diagnostic confirms
+`EB_IMMUTABLE_FILE`: the fixture updates confirmed image metadata after insertion.
+Parameterize the synthetic seed so its original insert carries actual image
+metadata. Preserve the production immutability guard and the original seed
+defaults. Logs: `.local/personal-image-download-sql-first.log` and
+`.local/personal-image-download-seed-diagnostic.log`.
+
+## D890 — SQL archive fixture overlooks the capture release receipt wrapper
+
+The first composed static graph passes five of seven uncached tasks in 11.577
+seconds, then root type checking rejects direct access to the held-session result.
+The capture session returns both a value and a release receipt. Destructure both
+and assert confirmed release before independent recovery. The interrupted coverage
+execution is not a completed pass. Preserve
+`.local/personal-image-download-static-composed.log`.
+
+## D889 — Browser image fixture omits the signing response cache contract
+
+The first image/session integration graph passes 27 of 28 cases in 2.54 seconds
+(one of two uncached graph tasks succeeds in 4.583 seconds). The new session
+fixture uses a generic Auth response without the image service's required
+`Cache-Control: no-store` header, so the production transport correctly refuses
+it. Add that header only to the signing fixture; preserve the production check
+and the existing bad-header control. Preserve
+`.local/personal-image-download-integration-first.log`.
+
+## D888 — Image HTTP fixture assumes an unavailable global body type
+
+The next package graph passes nine of ten uncached tasks in 7.879 seconds, but the
+platform fixture refers to the unavailable global `BodyInit`. Infer the parameter
+from the existing Response constructor instead of adding browser globals to the
+portable platform type boundary. Preserve
+`.local/personal-image-download-packages-final.log` and rerun the package gate.
+
+## D887 — Image-copy regression fixture does not narrow the observed native result
+
+The next package graph fails core test type checking because a native spy result
+is not narrowed before its byte predicate, producing an implicit untyped parameter.
+Three of seven uncached tasks succeed in 4.873 seconds. Treat the observed value
+as unknown and require an actual Uint8Array before inspection. Preserve the same
+owned-buffer assertion and `.local/personal-image-download-packages-corrected.log`.
+
+## D886 — Personal image descriptor inference keeps a runtime-only import declaration
+
+After browser wiring, the complete static graph passes, but the package graph
+fails core lint because `imageVerificationSchema` is used only through `z.infer`
+and requires a type-only import. Four of ten tasks succeed, two cached, in 3.659
+seconds. Use `import type` without changing runtime behavior or validation, then
+rerun package and integration gates. Preserve
+`.local/personal-image-download-packages-wired.log`.
+
+## D885 — Image transport reaches the unused-source gate before consumer wiring
+
+The first corrected static graph stops at the unused-source check because the new
+personal image transport has not yet been connected to browser-session composition
+or its fixtures. Four of seven uncached tasks succeed in 8.287 seconds. Unit
+execution is interrupted; no complete corrected coverage pass is claimed. Connect
+the capability and current-session consumer, then rerun the full gate without
+adding an exclusion. Preserve `.local/personal-image-download-static-corrected.log`.
+
+## D884 — Captured-image validation retains its owned copy after refusal
+
+Review while connecting personal image reads finds that the shared captured-image
+validator copies caller bytes, then throws on a bad signature or checksum without
+clearing that owned copy. The caller can clear its input but cannot reach the
+validator's second copy. Add controls observing the actual allocated image copy
+on both refusal paths; preserve caller bytes and successful returned ownership.
+This concerns in-memory cleanup, not evidence of a persisted plaintext image.
+
+The counterexample coverage run passes 1,172 cases and fails both new erasure
+assertions in 7.55 seconds (two successful uncached tasks of three,
+11.831-second graph). Both observed owned copies retain image bytes after refusal.
+Preserve `.local/personal-image-download-buffer-counterexample.log`; add guaranteed
+failure cleanup and retain original caller-ownership and success controls.
+
+Resolution for D884–D892: shared image validation clears its owned failure copy;
+current-session composition consumes the image transport; imports and native type
+inference satisfy unchanged gates. Fixtures now supply the actual signing cache
+contract, inspect the capture release receipt, insert valid immutable metadata and
+match the existing service signing headers. Caller ownership, strict destinations,
+credential-free byte GETs and every failure assertion remain intact. All 1,175
+units, 135 affected integrations and 76 actual SQL cases pass. Independent recovery
+checks all thirteen personal kinds and exact image bytes after capture cleanup.
+See [complete evidence](../plans/migration/evidence/05.5-personal-image-download.md).
+
 ## D883 — Large personal archive fixture expects one bounded cleanup pass
 
 The first real personal export graph passes four of ten cases and fails six in
