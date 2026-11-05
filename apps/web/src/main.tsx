@@ -1,4 +1,5 @@
 import { createPersonalExportWorker } from "./personal-export-worker.js";
+import { createPortableRecoveryWorker } from "./portable-recovery-worker.js";
 import { createPwaSession } from "./pwa-session.js";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -68,6 +69,7 @@ const browser =
         mutationStorage: localStorage,
         createRecoveryWorker,
         createPersonalExportWorker,
+        createPortableRecoveryWorker,
         ...("serviceWorker" in navigator
           ? {
               archiveDelivery: createBrowserArchiveDelivery({

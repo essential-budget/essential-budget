@@ -1,5 +1,14 @@
 import { expect, type Page, type BrowserContext } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { hygienePolicySchema } from "../policy/hygiene.js";
 import { test, origins, external, revisions } from "./pwa-app-fixture.js";
+const decoder = hygienePolicySchema
+  .parse(JSON.parse(readFileSync("hygiene-policy.json", "utf8")))
+  .reviewedPackageBinaries.find(
+    (entry) => entry.package === "@imagemagick/magick-wasm",
+  );
+if (!decoder) throw new Error("Missing reviewed recovery decoder");
+const decoderAsset = decoder.artifactPaths[0]!.replace("apps/web/dist", "");
 declare const navigator: {
   serviceWorker: {
     controller: object | null;
@@ -87,6 +96,43 @@ test("registers the built application and opens its shell offline without cachin
     return paths;
   });
   expect(cached).toContain("/index.html");
+  expect(cached).toContain(decoderAsset);
+  const notices = decoder.notice.path.replace("apps/web/public", "");
+  expect(cached).toContain(notices);
+  expect(
+    await page.evaluate(async (path) => {
+      const response = await fetch(path),
+        bytes = await response.arrayBuffer();
+      return {
+        status: response.status,
+        sha256: [
+          ...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+        ]
+          .map((byte) => byte.toString(16).padStart(2, "0"))
+          .join(""),
+      };
+    }, notices),
+  ).toEqual({ status: 200, sha256: decoder.notice.sha256 });
+  expect(
+    cached.filter((path) =>
+      /\/portable-recovery\.worker-[\w-]+\.js$/.test(path),
+    ),
+  ).toHaveLength(1);
+  expect(
+    await page.evaluate(async (path) => {
+      const response = await fetch(path),
+        bytes = await response.arrayBuffer();
+      return {
+        status: response.status,
+        bytes: bytes.byteLength,
+        sha256: [
+          ...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+        ]
+          .map((byte) => byte.toString(16).padStart(2, "0"))
+          .join(""),
+      };
+    }, decoderAsset),
+  ).toEqual({ status: 200, bytes: decoder.byteSize, sha256: decoder.sha256 });
   expect(
     cached.some((path) => /__eb_archive__|\/rest\/|\/auth\//.test(path)),
   ).toBe(false);

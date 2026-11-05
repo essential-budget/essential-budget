@@ -488,7 +488,10 @@
     },
     "//#check:archive-delivery": {
       "cache": false,
-      "dependsOn": ["@essential-budget/platform#build"]
+      "dependsOn": [
+        "@essential-budget/platform#build",
+        "@essential-budget/web#build"
+      ]
     },
     "//#check:pwa": {
       "cache": false,

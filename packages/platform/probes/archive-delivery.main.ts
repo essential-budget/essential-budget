@@ -182,7 +182,13 @@ const probe = {
   recoverWorker(mode: string) {
     const file = document.getElementById("saved")?.files?.item(0);
     if (!file) throw new Error("Missing saved fixture file");
-    return executeRecoveryWorkerProbe(file, mode);
+    return executeRecoveryWorkerProbe(
+      file,
+      mode,
+      mode === "production"
+        ? new URL("./production-recovery.worker.js", import.meta.url)
+        : undefined,
+    );
   },
   start: (runId: string, large = false, slow = false) =>
     run({ operation: "export", runId, large, slow }),

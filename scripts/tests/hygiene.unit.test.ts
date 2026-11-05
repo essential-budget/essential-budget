@@ -8,6 +8,7 @@ import {
   packageIdentityIssues,
   scanHygiene,
   reviewedBinaryArtifact,
+  reviewedPackageBinaryMatches,
 } from "../policy/hygiene.js";
 
 const policy = hygienePolicySchema.parse({
@@ -23,6 +24,107 @@ const policy = hygienePolicySchema.parse({
   brandingFingerprints: [digestText("retiredfixturebrand")],
   exceptions: [],
   reviewedBinaries: [],
+});
+
+it("binds bundled package bytes to the exact lock, workspace pin and artifact path", () => {
+  const reviewed = hygienePolicySchema.parse({
+    ...policy,
+    reviewedPackageBinaries: [
+      {
+        workspace: "packages/platform",
+        package: "@synthetic/decoder",
+        version: "1.2.3",
+        integrity: "sha512-YQ==",
+        export: "./decoder.wasm",
+        sha256: "3".repeat(64),
+        byteSize: 100,
+        notice: {
+          path: "apps/web/public/decoder-notices.txt",
+          sha256: "5".repeat(64),
+        },
+        artifactPaths: ["apps/web/dist/assets/decoder-a123.wasm"],
+        reason: "Synthetic exact package binary review",
+      },
+    ],
+  });
+  const review = reviewed.reviewedPackageBinaries[0]!,
+    installed = { name: review.package, version: review.version },
+    actual = {
+      declaredVersion: review.version,
+      sha256: review.sha256,
+      byteSize: review.byteSize,
+      noticeSha256: review.notice.sha256,
+      sourceNoticeSha256: review.notice.sha256,
+    };
+  const locked = {
+    ecosystem: "npm" as const,
+    name: review.package,
+    version: review.version,
+    integrity: review.integrity,
+  };
+  expect(
+    reviewedPackageBinaryMatches(review, installed, [locked], actual),
+  ).toBe(true);
+  for (const manifest of [
+    null,
+    { ...installed, name: "other" },
+    { ...installed, version: "1.2.4" },
+  ])
+    expect(
+      reviewedPackageBinaryMatches(review, manifest, [locked], actual),
+    ).toBe(false);
+  for (const changed of [
+    { ...actual, declaredVersion: "^1.2.3" },
+    { ...actual, sha256: "4".repeat(64) },
+    { ...actual, byteSize: 101 },
+    { ...actual, noticeSha256: "6".repeat(64) },
+    { ...actual, sourceNoticeSha256: "6".repeat(64) },
+  ])
+    expect(
+      reviewedPackageBinaryMatches(review, installed, [locked], changed),
+    ).toBe(false);
+  for (const entry of [
+    { ...locked, ecosystem: "cargo" as const },
+    { ...locked, name: "other" },
+    { ...locked, version: "1.2.4" },
+    { ...locked, integrity: "sha512-Yg==" },
+  ])
+    expect(
+      reviewedPackageBinaryMatches(review, installed, [entry], actual),
+    ).toBe(false);
+  expect(reviewedPackageBinaryMatches(review, installed, [], actual)).toBe(
+    false,
+  );
+  expect(
+    reviewedBinaryArtifact(review.artifactPaths[0]!, review.sha256, reviewed),
+  ).toBe(true);
+  expect(
+    reviewedBinaryArtifact(
+      "apps/web/dist/assets/other.wasm",
+      review.sha256,
+      reviewed,
+    ),
+  ).toBe(false);
+  expect(
+    reviewedBinaryArtifact(review.artifactPaths[0]!, "4".repeat(64), reviewed),
+  ).toBe(false);
+  for (const altered of [
+    { workspace: "../platform" },
+    { package: "../decoder" },
+    { version: "^1.2.3" },
+    { integrity: "unpinned" },
+    { export: "./../secret.wasm" },
+    { byteSize: 0 },
+    { artifactPaths: ["apps/web/dist/assets/../secret.wasm"] },
+    { artifactPaths: [] },
+    { notice: { ...review.notice, path: "apps/web/public/../secret.txt" } },
+  ])
+    expect(
+      hygienePolicySchema.safeParse({
+        ...reviewed,
+        reviewedPackageBinaries: [{ ...review, ...altered }],
+      }).success,
+    ).toBe(false);
 });
 
 it("requires an exact artifact destination and reviewed bytes for public binary assets", () => {

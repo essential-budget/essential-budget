@@ -1,5 +1,12 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [production recovery runtime](evidence/05.5-recovery-runtime.md) bundles the
+selected-file Worker and pinned image decoder with the website/PWA. Exact package,
+asset and notice verification pass. Both browsers recover real saved archives with
+the built decoder; offline byte checks and update controls pass after a bounded
+static-cache correction. Localized restore, durable completion/device adoption and
+combined native SQL/image evidence remain required. Continue without GCP or desktop.
+
 The [grouped recovery controller](evidence/05.5-grouped-restore.md) processes selected
 files sequentially, renews every stage through review and projects the whole group
 before image upload. Explicit destination settings, notifications and device choices

@@ -41,7 +41,11 @@ declare const Worker: {
 
 /** Bounded synthetic consumer only. SQL projection/publication has separate real
  * database controls; this fixture verifies actual File, Worker and scratch IO. */
-export async function executeRecoveryWorkerProbe(file: File, mode: string) {
+export async function executeRecoveryWorkerProbe(
+  file: File,
+  mode: string,
+  workerUrl = new URL("./portable-recovery.worker.js", import.meta.url),
+) {
   const scope = createAdapterScope(),
     connection = scope.select({ connectionId: id(20), mode: "hosted" });
   const context = scope.bind(connection, {
@@ -89,10 +93,7 @@ export async function executeRecoveryWorkerProbe(file: File, mode: string) {
       return value;
     },
     createWorker(): PortableRecoveryWorkerPort {
-      const worker = new Worker(
-        new URL("./portable-recovery.worker.js", import.meta.url),
-        { type: "module" },
-      );
+      const worker = new Worker(workerUrl, { type: "module" });
       return {
         post: (command, file, ports) =>
           worker.postMessage({ command, file }, ports),

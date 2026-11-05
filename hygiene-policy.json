@@ -162,5 +162,22 @@
       "reason": "Retained product logo visually reviewed; PNG text and EXIF removed without changing image pixels; only IHDR, sRGB, IDAT and IEND chunks remain.",
       "artifactPaths": ["apps/web/dist/logo.png", "apps/desktop/dist/logo.png"]
     }
+  ],
+  "reviewedPackageBinaries": [
+    {
+      "workspace": "packages/platform",
+      "package": "@imagemagick/magick-wasm",
+      "version": "0.0.44",
+      "integrity": "sha512-J6oieSjlJzamANwtrNAlO+DKnRm49ILtSIWDhtkGn35f/5zS99AXta2gPsZuG9m2JvQbsu3h3CHe14ViXrFD/Q==",
+      "export": "./magick.wasm",
+      "sha256": "b7d6710436b150dc5bd1ca04d80b6b7614c54854d7470f888f7e69a2a41b00e4",
+      "byteSize": 15447097,
+      "artifactPaths": ["apps/web/dist/assets/magick-pLLSPENt.wasm"],
+      "reason": "Pinned upstream image decoder WASM; exact lock integrity, installed bytes and bundled destination verified without embedding local data.",
+      "notice": {
+        "path": "apps/web/public/image-decoder-notices.txt",
+        "sha256": "bc14d5191f0cd22ef077cb91daca24ec57a221746bc21941fc48b18f5bd8f072"
+      }
+    }
   ]
 }

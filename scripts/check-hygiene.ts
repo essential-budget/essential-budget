@@ -3,12 +3,17 @@ import { isUtf8 } from "node:buffer";
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { relative, resolve, join } from "node:path";
+import { createRequire } from "node:module";
+import ts from "typescript";
+import { z } from "zod";
+import { lockedLicenseInputs } from "./policy/licenses.js";
 import {
   hygienePolicySchema,
   scanHygiene,
   applyHygieneExceptions,
   packageIdentityIssues,
   reviewedBinaryArtifact,
+  reviewedPackageBinaryMatches,
   type HygieneFinding,
 } from "./policy/hygiene.js";
 
@@ -72,6 +77,50 @@ for (const file of files) {
 const reviewed = applyHygieneExceptions(findings, policy);
 if (policy.reviewedBinaries.some((review) => !files.includes(review.path)))
   throw new Error("Stale binary review receipt");
+if (policy.reviewedPackageBinaries.length) {
+  const decoded = ts.parseConfigFileTextToJson(
+    "bun.lock",
+    readFileSync("bun.lock", "utf8"),
+  );
+  if (decoded.error) throw new Error("Cannot parse pinned binary lock input");
+  const locked = lockedLicenseInputs(decoded.config, []);
+  for (const review of policy.reviewedPackageBinaries) {
+    const workspace = join(review.workspace, "package.json");
+    if (!files.includes(workspace) || !files.includes(review.notice.path))
+      throw new Error("Binary review requires a tracked workspace");
+    const dependency = z
+      .object({ dependencies: z.record(z.string(), z.string()) })
+      .parse(JSON.parse(readFileSync(workspace, "utf8")));
+    const installed: unknown = JSON.parse(
+      readFileSync(
+        join(review.workspace, "node_modules", review.package, "package.json"),
+        "utf8",
+      ),
+    );
+    const require = createRequire(resolve(workspace));
+    const content = readFileSync(
+      require.resolve(review.package + review.export.slice(1)),
+    );
+    if (
+      !reviewedPackageBinaryMatches(review, installed, locked, {
+        declaredVersion: dependency.dependencies[review.package],
+        sha256: createHash("sha256").update(content).digest("hex"),
+        byteSize: content.length,
+        noticeSha256: createHash("sha256")
+          .update(
+            readFileSync(
+              join(review.workspace, "node_modules", review.package, "NOTICE"),
+            ),
+          )
+          .digest("hex"),
+        sourceNoticeSha256: createHash("sha256")
+          .update(readFileSync(review.notice.path))
+          .digest("hex"),
+      })
+    )
+      throw new Error("Installed binary differs from its exact package review");
+  }
+}
 const artifactRoots = process.argv.slice(2);
 let artifacts = 0;
 const scanArtifact = (directory: string) => {

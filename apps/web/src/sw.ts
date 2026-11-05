@@ -1,19 +1,33 @@
 import { clientsClaim } from "workbox-core";
 import {
+  addPlugins,
   cleanupOutdatedCaches,
   createHandlerBoundToURL,
   precacheAndRoute,
 } from "workbox-precaching";
+import { imageValidatorUrl } from "@essential-budget/platform/browser/image-validator-url";
+import { bufferStaticAssetResponse } from "@essential-budget/platform/static-asset-cache";
 import { NavigationRoute, registerRoute } from "workbox-routing";
 import {
   installArchiveDeliveryWorker,
   type ArchiveDeliveryWorkerEnvironment,
 } from "@essential-budget/platform/archive-delivery-worker";
 declare const self: ArchiveDeliveryWorkerEnvironment & {
+  location: { href: string };
   __WB_MANIFEST: { url: string; revision: string | null }[];
   skipWaiting(): Promise<void>;
 };
 installArchiveDeliveryWorker(self);
+addPlugins([
+  {
+    fetchDidSucceed: ({ request, response }) =>
+      bufferStaticAssetResponse(
+        new URL(imageValidatorUrl, self.location.href),
+        request,
+        response,
+      ),
+  },
+]);
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
 clientsClaim();

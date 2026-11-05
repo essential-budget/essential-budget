@@ -22,7 +22,10 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
     if (files.size === 0) {
       const root = "apps/web/dist";
       for (const name of await readdir(root, { recursive: true })) {
-        if (!/\.(?:js|css|html|svg|webmanifest|woff2?|png|wasm)$/.test(name))
+        if (
+          !/\.(?:js|css|html|svg|webmanifest|woff2?|png|wasm)$/.test(name) &&
+          name !== "image-decoder-notices.txt"
+        )
           continue;
         files.set("/" + name, await readFile(join(root, name)));
       }
@@ -60,13 +63,15 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
             ? "text/css"
             : name.endsWith(".svg")
               ? "image/svg+xml"
-              : name.endsWith(".png")
-                ? "image/png"
-                : name.endsWith(".webmanifest")
-                  ? "application/manifest+json"
-                  : name.endsWith(".woff2")
-                    ? "font/woff2"
-                    : "text/javascript";
+              : name.endsWith(".txt")
+                ? "text/plain; charset=utf-8"
+                : name.endsWith(".png")
+                  ? "image/png"
+                  : name.endsWith(".webmanifest")
+                    ? "application/manifest+json"
+                    : name.endsWith(".woff2")
+                      ? "font/woff2"
+                      : "text/javascript";
       response.writeHead(bytes ? 200 : 404, {
         "Content-Type": type,
         "Cache-Control": "no-store",

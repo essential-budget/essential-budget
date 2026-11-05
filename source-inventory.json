@@ -4442,5 +4442,33 @@
   "packages/platform/tests/browser-portable-restore.integration.test.ts": {
     "kind": "fixture",
     "reason": "Grouped restore order, independent choices, renewal, cancellation, stalled effects, cleanup and durable-submission controls"
+  },
+  "packages/platform/src/browser/portable-recovery-runtime.worker.ts": {
+    "kind": "wiring",
+    "reason": "Bind the disposable recovery installer to its bundled decoder asset."
+  },
+  "packages/platform/src/browser/assets.d.ts": {
+    "kind": "wiring",
+    "reason": "Declare the bundler-provided URL for the pinned decoder asset."
+  },
+  "apps/web/src/portable-recovery.worker.ts": {
+    "kind": "wiring",
+    "reason": "Load the platform-owned disposable recovery runtime."
+  },
+  "apps/web/src/portable-recovery-worker.ts": {
+    "kind": "effect",
+    "reason": "Adapt native Worker lifecycle, selected Files and transferred ports."
+  },
+  "packages/platform/src/browser/image-validator-url.ts": {
+    "kind": "wiring",
+    "reason": "Share the bundler-owned decoder URL with recovery and static precaching."
+  },
+  "packages/platform/src/static-asset-cache.ts": {
+    "kind": "effect",
+    "reason": "Buffer the exact bounded static decoder response for persistent browser cache insertion."
+  },
+  "packages/platform/tests/static-asset-cache.integration.test.ts": {
+    "kind": "test",
+    "reason": "Exercise bounded static cache bytes, unrelated requests, failures and cancellation."
   }
 }

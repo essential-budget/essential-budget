@@ -62,7 +62,7 @@ const test = base.extend({
       if (
         request.method !== "GET" ||
         !path ||
-        !/^\/(?:empty|image-validator\.wasm|portable-recovery\.worker\.js|archive-delivery\.(?:main|worker|sw)\.js)?$/.test(
+        !/^\/(?:empty|image-validator\.wasm|assets\/magick-[\w-]+\.wasm|(?:portable|production)-recovery\.worker\.js|archive-delivery\.(?:main|worker|sw)\.js)?$/.test(
           path,
         )
       ) {
@@ -245,7 +245,15 @@ for (const large of [false, true])
       await page.evaluate(async (url) => (await fetch(url)).status, offer.url),
     ).toBe(404);
   });
-for (const mode of ["small", "large", "retry", "cancel", "signout", "changed"])
+for (const mode of [
+  "small",
+  "large",
+  "retry",
+  "cancel",
+  "signout",
+  "changed",
+  "production",
+])
   test(`selected-file recovery Worker ${mode}`, async ({ page }) => {
     await start(page, mode === "large");
     const download = await save(page);

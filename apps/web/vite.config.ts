@@ -31,6 +31,13 @@ export function frontendConfig(runtime: Runtime, outDir: string): UserConfig {
               filename: "sw.ts",
               registerType: "prompt",
               injectRegister: false,
+              injectManifest: {
+                globPatterns: [
+                  "**/*.{js,css,html,ico,png,svg,webmanifest,wasm}",
+                  "image-decoder-notices.txt",
+                ],
+                maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
+              },
               manifest: {
                 name: "Essential Budget",
                 short_name: "Essential Budget",

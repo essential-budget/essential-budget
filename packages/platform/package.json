@@ -143,6 +143,18 @@
     "./browser/portable-recovery.worker": {
       "types": "./dist/browser/portable-recovery.worker.d.ts",
       "default": "./dist/browser/portable-recovery.worker.js"
+    },
+    "./browser/portable-recovery-runtime.worker": {
+      "types": "./dist/browser/portable-recovery-runtime.worker.d.ts",
+      "default": "./dist/browser/portable-recovery-runtime.worker.js"
+    },
+    "./browser/image-validator-url": {
+      "types": "./dist/browser/image-validator-url.d.ts",
+      "default": "./dist/browser/image-validator-url.js"
+    },
+    "./static-asset-cache": {
+      "types": "./dist/static-asset-cache.d.ts",
+      "default": "./dist/static-asset-cache.js"
     }
   },
   "scripts": {

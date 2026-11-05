@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { loadImageValidatorResource } from "../packages/platform/probes/image-validator-resource.mjs";
 const result = spawnSync(
@@ -30,6 +30,19 @@ const files = new Map(
   }),
 );
 files.set("/image-validator.wasm", loadImageValidatorResource());
+const assets = new URL("../apps/web/dist/assets/", import.meta.url);
+const built = readdirSync(assets);
+const productionWorkers = built.filter((name) =>
+  /^portable-recovery\.worker-[\w-]+\.js$/.test(name),
+);
+const decoders = built.filter((name) => /^magick-[\w-]+\.wasm$/.test(name));
+if (productionWorkers.length !== 1 || decoders.length !== 1)
+  throw new Error("Build the production recovery runtime before native checks");
+files.set(
+  "/production-recovery.worker.js",
+  readFileSync(new URL(productionWorkers[0], assets)),
+);
+files.set("/assets/" + decoders[0], readFileSync(new URL(decoders[0], assets)));
 files.set(
   "/portable-recovery.worker.js",
   readFileSync(
@@ -66,10 +79,9 @@ const server = createServer((request, response) => {
   }
   const file = files.get(request.url ?? "");
   response.writeHead(file ? 200 : 404, {
-    "Content-Type":
-      request.url === "/image-validator.wasm"
-        ? "application/wasm"
-        : "text/javascript; charset=utf-8",
+    "Content-Type": request.url?.endsWith(".wasm")
+      ? "application/wasm"
+      : "text/javascript; charset=utf-8",
   });
   response.end(file);
 });

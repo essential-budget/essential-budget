@@ -10,6 +10,22 @@ device-preference adoption, complete recovery and budget export screens, and sta
 recovery of pending temporary jobs remain required. Metadata, CRC or authentication
 alone never establishes a verified domain restore.
 
+## Bundled recovery runtime and offline static assets
+
+The production browser supplies a native disposable recovery Worker to the active
+session. Vite owns both its executable and the existing pinned image decoder WASM;
+no external decoder host is required. The PWA precaches both plus the unchanged
+upstream notices. The artifact gate binds the package version and lock integrity,
+installed bytes, byte length, notice bytes and exact emitted WASM destination.
+
+Only the exact bundled decoder response is materialized before cache insertion,
+with a 16 MiB streamed cap, two-minute bound and reader cleanup. This handles a
+reproduced persistent-cache failure for streamed bytes without changing API,
+authentication or financial-route caching. Default precache status policy remains
+intact. Native Chromium/WebKit tests verify exact offline decoder/notice hashes,
+saved-file image recovery and update behavior. See
+[runtime evidence](../plans/migration/evidence/05.5-recovery-runtime.md).
+
 ## Grouped recovery and explicit preference candidates
 
 The active session composes selected Files, renewable SQL ownership and isolated
