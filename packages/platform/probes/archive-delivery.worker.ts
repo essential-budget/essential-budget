@@ -183,6 +183,24 @@ async function run(value: unknown) {
             stage: "complete-saved-recovery",
           });
         },
+        async *rowsReady() {
+          check(expected !== undefined, "manifest precedes row projection");
+          for (const [entity, bytes] of expected.plain) {
+            const actual = recoveredData.get(entity);
+            check(
+              actual !== undefined &&
+                actual.length === bytes.length &&
+                bytes.every((byte, at) => byte === actual[at]),
+              "all saved rows precede image recovery",
+            );
+          }
+          check(images === 0, "no image before row projection");
+          self.postMessage({
+            state: "progress",
+            stage: "saved-row-projection",
+          });
+          yield;
+        },
         async part({ part, plaintext }) {
           check(
             expected !== undefined,

@@ -99,6 +99,9 @@ export async function indexBrowserArchiveSelection(
           return bytes;
         });
       },
+      openImageSpool(generationId: string, signal: AbortSignal) {
+        return admitted(signal, () => selected.openImageSpool(generationId));
+      },
       reserveImage(objectId: string, signal: AbortSignal) {
         return admitted(signal, (signal) => reserveImage(objectId, signal));
       },

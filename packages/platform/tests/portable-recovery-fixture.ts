@@ -1,3 +1,4 @@
+import { createPortablePartSpool } from "../src/portable-part-spool.js";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { Decrypter } from "age-encryption";
@@ -125,6 +126,8 @@ export function recoveryHarness(archive: Map<string, Uint8Array>) {
   const consumed = new Set<string>(),
     images = new Set<string>(),
     retained: Uint8Array[] = [];
+  let scratch = new Uint8Array(0);
+  let spool: Awaited<ReturnType<typeof createPortablePartSpool>> | undefined;
   const data = new Map<string, number[]>();
   const manifests: PortableManifest[] = [];
   const catalog = {
@@ -135,6 +138,37 @@ export function recoveryHarness(archive: Map<string, Uint8Array>) {
       if (consumed.has(name) || !value) throw platformError("recovery_invalid");
       consumed.add(name);
       return value.slice();
+    }),
+    openImageSpool: vi.fn(async (generationId: string) => {
+      if (spool) throw platformError("file_in_use");
+      spool = await createPortablePartSpool({
+        generationId,
+        signal: owner.signal,
+        storage: {
+          async append(bytes) {
+            const next = new Uint8Array(scratch.length + bytes.length);
+            next.set(scratch);
+            next.set(bytes, scratch.length);
+            scratch = next;
+          },
+          async seal() {
+            return {
+              byteLength: scratch.length,
+              async read(range) {
+                return scratch.slice(range.offset, range.offset + range.length);
+              },
+            };
+          },
+        },
+      });
+      const opened = spool;
+      return {
+        ...opened,
+        async dispose() {
+          opened.dispose();
+          scratch.fill(0);
+        },
+      };
     }),
     reserveImage: vi.fn(async (id: string) => {
       if (images.has(id)) return false;
@@ -160,6 +194,11 @@ export function recoveryHarness(archive: Map<string, Uint8Array>) {
     ),
     manifest: vi.fn(async (value: PortableManifest) => {
       manifests.push(value);
+    }),
+    rowsReady: vi.fn<
+      (value: PortableManifest, signal: AbortSignal) => AsyncIterable<void>
+    >(async function* () {
+      yield;
     }),
     part: vi.fn(
       async (value: {

@@ -1,3 +1,4 @@
+import { openBrowserPartSpool } from "./browser-part-spool.js";
 import {
   archiveSelectionReceiptBytes,
   nextArchiveSelectionRange,
@@ -185,6 +186,10 @@ export async function openBrowserArchiveSelection(
       reserveEntry: job.reserveEntry,
       takeEntry: job.takeEntry,
       reserveImage: job.reserveImage,
+      openImageSpool(generationId: string) {
+        active();
+        return openBrowserPartSpool(job, generationId);
+      },
       signal: job.signal,
       dispose: job.dispose,
     });

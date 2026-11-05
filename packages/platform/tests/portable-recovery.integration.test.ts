@@ -47,6 +47,27 @@ async function refused(
   return h;
 }
 describe("authenticated bounded portable recovery", () => {
+  it("emits images only after every authenticated source row even when the archive lists images first", async () => {
+    const archive = await changeRecoveryFixture(small, (_manifest, pages) => {
+      const page = pages[0]!;
+      const at = page.parts.findIndex((part) => part.kind === "image");
+      expect(at).toBeGreaterThanOrEqual(0);
+      const [image] = page.parts.splice(at, 1);
+      page.parts.unshift(image!);
+    });
+    const h = recoveryHarness(archive);
+    const order: string[] = [];
+    const receive = h.input.part.getMockImplementation()!;
+    h.input.part.mockImplementation(async (value) => {
+      order.push(value.part.kind);
+      await receive(value);
+    });
+    await recoverPortableArchive(h.input);
+    expect(order.indexOf("image")).toBeGreaterThan(order.lastIndexOf("data"));
+    for (const [entity, bytes] of small.source.plain)
+      expect(h.data.get(entity)).toEqual([...bytes]);
+  });
+
   it("authenticates exact small and multi-page exports, decodes images and erases acknowledged plaintext", async () => {
     for (const fixture of [small, large]) {
       const h = recoveryHarness(fixture.archive);
@@ -67,6 +88,141 @@ describe("authenticated bounded portable recovery", () => {
       ).toBe(true);
     }
   }, 30000);
+  it("finishes cooperative projection steps before reading or decoding any image", async () => {
+    const h = recoveryHarness(small.archive);
+    const image = small.pages[0]!.parts.find((part) => part.kind === "image")!;
+    let projected = false;
+    h.input.rowsReady.mockImplementation(async function* (manifest) {
+      for (const [entity, bytes] of small.source.plain)
+        expect(h.data.get(entity)).toEqual([...bytes]);
+      expect(
+        h.input.catalog.read.mock.calls.some(
+          ([name]) => name === portableEntryName(image.id),
+        ),
+      ).toBe(false);
+      expect(h.input.validateImage).not.toHaveBeenCalled();
+      yield;
+      await Promise.resolve();
+      yield;
+      projected = true;
+      if (manifest.scope === "budget") manifest.contents.budget = 999;
+    });
+    const validate = h.input.validateImage.getMockImplementation()!;
+    h.input.validateImage.mockImplementation(async (bytes, mime) => {
+      expect(projected).toBe(true);
+      return validate(bytes, mime);
+    });
+    expect((await recoverPortableArchive(h.input)).manifest).toEqual(
+      small.manifest,
+    );
+    expect(h.input.rowsReady).toHaveBeenCalledOnce();
+    expect(h.input.catalog.openImageSpool).toHaveBeenCalledOnce();
+  });
+  it("never projects or reads deferred image bytes when a later data row is incomplete", async () => {
+    const archive = await changeRecoveryFixture(
+      small,
+      async (manifest, pages, entries) => {
+        const page = pages[0]!;
+        const at = page.parts.findIndex((part) => part.kind === "image");
+        const [image] = page.parts.splice(at, 1);
+        page.parts.unshift(image!);
+        const part = page.parts.findLast(
+          (part) => part.kind === "data" && part.entity === "budget",
+        )!;
+        if (part.kind !== "data") throw new Error("Missing data fragment");
+        const bytes = small.source.plain
+          .get("budget")!
+          .slice(part.offset, part.offset + part.plaintextBytes);
+        bytes[bytes.length - 1] = 32;
+        const encrypted = await encryptPortableBytes({
+          recipient: manifest.key.recipient,
+          plaintext: bytes,
+        });
+        Object.assign(part, {
+          plaintextSha256: encrypted.plaintextSha256,
+          ciphertextBytes: encrypted.ciphertextBytes,
+          ciphertextSha256: encrypted.ciphertextSha256,
+        });
+        entries.set(portableEntryName(part.id), encrypted.ciphertext);
+      },
+    );
+    const h = await refused(archive);
+    expect(h.input.rowsReady).not.toHaveBeenCalled();
+    expect(h.input.validateImage).not.toHaveBeenCalled();
+    expect(
+      h.input.part.mock.calls.every(([value]) => value.part.kind === "data"),
+    ).toBe(true);
+  });
+  it("preserves projection failure over cleanup failure and refuses failed normal closure", async () => {
+    for (const failing of [true, false]) {
+      const h = recoveryHarness(small.archive);
+      const close = vi.fn(async () => {
+        throw platformError("recovery_storage");
+      });
+      h.input.rowsReady.mockReturnValue({
+        [Symbol.asyncIterator]() {
+          return {
+            async next(): Promise<IteratorResult<void>> {
+              if (failing) throw platformError("denied");
+              return { done: true, value: undefined };
+            },
+            return: close,
+          };
+        },
+      });
+      await expect(recoverPortableArchive(h.input)).rejects.toEqual(
+        platformError(failing ? "denied" : "recovery_storage"),
+      );
+      expect(close).toHaveBeenCalledOnce();
+      expect(h.input.validateImage).not.toHaveBeenCalled();
+      expect(h.input.catalog.dispose).toHaveBeenCalledOnce();
+    }
+  });
+  it("bounds cancellation of a lost projection iterator and still disposes the catalog", async () => {
+    const h = recoveryHarness(small.archive);
+    let entered!: () => void;
+    const started = new Promise<void>((resolve) => {
+      entered = resolve;
+    });
+    const close = vi.fn(() => new Promise<IteratorResult<void>>(() => {}));
+    h.input.rowsReady.mockReturnValue({
+      [Symbol.asyncIterator]() {
+        return {
+          next() {
+            entered();
+            return new Promise<IteratorResult<void>>(() => {});
+          },
+          return: close,
+        };
+      },
+    });
+    const pending = recoverPortableArchive(h.input);
+    const rejected = expect(pending).rejects.toEqual(
+      platformError("cancelled"),
+    );
+    await started;
+    h.caller.abort();
+    await rejected;
+    expect(close).toHaveBeenCalledOnce();
+    expect(h.input.validateImage).not.toHaveBeenCalled();
+    expect(h.input.catalog.dispose).toHaveBeenCalledOnce();
+    expect(h.retained.every((bytes) => bytes.every((byte) => byte === 0))).toBe(
+      true,
+    );
+  });
+  it("preserves a specific encrypted-spool failure that also invalidates its owner", async () => {
+    const h = recoveryHarness(small.archive);
+    h.input.catalog.openImageSpool.mockImplementationOnce(async () => {
+      h.owner.abort();
+      throw platformError("recovery_storage");
+    });
+    await expect(recoverPortableArchive(h.input)).rejects.toEqual(
+      platformError("recovery_storage"),
+    );
+    expect(h.input.rowsReady).not.toHaveBeenCalled();
+    expect(h.input.validateImage).not.toHaveBeenCalled();
+    expect(h.input.catalog.dispose).toHaveBeenCalledOnce();
+  });
   it("refuses a wrong passphrase and permits an explicit retry with a fresh consume-once catalog", async () => {
     const h = recoveryHarness(small.archive);
     await expect(

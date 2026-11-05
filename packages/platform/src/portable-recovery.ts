@@ -39,7 +39,13 @@ import { interruptible } from "./async-request.js";
 
 type Catalog = Pick<
   Awaited<ReturnType<typeof indexBrowserArchiveSelection>>,
-  "entries" | "signal" | "read" | "reserveImage" | "assertComplete" | "dispose"
+  | "entries"
+  | "signal"
+  | "read"
+  | "reserveImage"
+  | "openImageSpool"
+  | "assertComplete"
+  | "dispose"
 >;
 
 /** Dedicated disposable Worker only. All callback output is provisional until
@@ -55,11 +61,15 @@ export async function recoverPortableArchive(input: {
   signal: AbortSignal;
   validateImage(bytes: Uint8Array, mime: string): Promise<unknown>;
   manifest(value: PortableManifest, signal: AbortSignal): Promise<void>;
+  /** Each yield acknowledges bounded projection progress. No whole-restore timer. */
+  rowsReady?(value: PortableManifest, signal: AbortSignal): AsyncIterable<void>;
+
   part(
     value: { part: PortablePart; plaintext: Uint8Array },
     signal: AbortSignal,
   ): Promise<void>;
 }) {
+  let imageSpool: Awaited<ReturnType<Catalog["openImageSpool"]>> | undefined;
   const catalog = input.catalog,
     owner = new AbortController();
   const signals = [catalog.signal, input.signal],
@@ -198,6 +208,44 @@ export async function recoverPortableArchive(input: {
     await effect(() => input.manifest(structuredClone(manifest), owner.signal));
     let progress = startPortableProgress(manifest);
     let rows: PortableRows = {};
+    async function deliverPart(part: PortablePart) {
+      const plaintext = await decrypt(portableEntryName(part.id), part);
+      try {
+        if (
+          plaintext.byteLength !== part.plaintextBytes ||
+          (await effect(() => portableBytesSha256(plaintext))) !==
+            part.plaintextSha256
+        )
+          throw platformError("recovery_invalid");
+        if (part.kind === "image") {
+          imageContainerFormat(plaintext, part.metadata.mimeType);
+          if (
+            !(await effect(
+              (signal) => catalog.reserveImage(part.objectId, signal),
+              10000,
+              true,
+            ))
+          )
+            throw platformError("recovery_invalid");
+          const decoding = plaintext.slice();
+          try {
+            requirePortableRecoveryImage(
+              part,
+              await effect(() =>
+                input.validateImage(decoding, part.metadata.mimeType),
+              ),
+            );
+          } finally {
+            decoding.fill(0);
+          }
+        } else rows = advancePortableRows(rows, part, plaintext);
+        await effect(() =>
+          input.part({ part: structuredClone(part), plaintext }, owner.signal),
+        );
+      } finally {
+        plaintext.fill(0);
+      }
+    }
     while (progress.nextPage !== null) {
       const link = progress.nextPage;
       const pageBytes = await decrypt(portableEntryName(link.id), link);
@@ -208,54 +256,81 @@ export async function recoverPortableArchive(input: {
         pageBytes.fill(0);
       }
       const next = advancePortableProgress(manifest, progress, page);
+      const images: PortablePart[] = [];
       for (const part of page.parts) {
-        const plaintext = await decrypt(portableEntryName(part.id), part);
-        try {
-          if (
-            plaintext.byteLength !== part.plaintextBytes ||
-            (await effect(() => portableBytesSha256(plaintext))) !==
-              part.plaintextSha256
-          )
-            throw platformError("recovery_invalid");
-          if (part.kind === "image") {
-            imageContainerFormat(plaintext, part.metadata.mimeType);
-            if (
-              !(await effect(
-                (signal) => catalog.reserveImage(part.objectId, signal),
-                10000,
-                true,
-              ))
-            )
-              throw platformError("recovery_invalid");
-            const decoding = plaintext.slice();
-            try {
-              requirePortableRecoveryImage(
-                part,
-                await effect(() =>
-                  input.validateImage(decoding, part.metadata.mimeType),
-                ),
-              );
-            } finally {
-              decoding.fill(0);
-            }
-          }
-          if (part.kind === "data")
-            rows = advancePortableRows(rows, part, plaintext);
-          await effect(() =>
-            input.part(
-              { part: structuredClone(part), plaintext },
-              owner.signal,
-            ),
-          );
-        } finally {
-          plaintext.fill(0);
-        }
+        if (part.kind === "image") images.push(part);
+        else await deliverPart(part);
+      }
+      if (images.length) {
+        imageSpool ??= await effect(
+          (signal) => catalog.openImageSpool(manifest.generationId, signal),
+          10000,
+          true,
+        );
+        const spool = imageSpool;
+        await effect((signal) => spool.append(images, signal), 10000, true);
       }
       progress = next;
     }
     if (!isPortableProgressComplete(manifest, progress))
       throw platformError("recovery_invalid");
     requirePortableRowsComplete(manifest, rows);
+    if (imageSpool) {
+      const spool = imageSpool;
+      await effect((signal) => spool.seal(signal), 10000, true);
+    }
+    // All authenticated data is complete before projection or any image bytes.
+    const projection = input.rowsReady?.(
+      structuredClone(manifest),
+      owner.signal,
+    );
+    const preparing = projection?.[Symbol.asyncIterator]();
+    if (preparing) {
+      let failure: { error: unknown } | undefined;
+      try {
+        while (!(await effect(() => preparing.next())).done) active();
+      } catch (error) {
+        failure = { error };
+      }
+      if (preparing.return) {
+        const closing = new AbortController(),
+          timer = setTimeout(() => closing.abort(), 1000);
+        try {
+          await interruptible(preparing.return(), closing.signal);
+        } catch (error) {
+          const known = platformErrorSchema.safeParse(error);
+          // Cleanup cannot overwrite the original projection failure or turn failed closure into success.
+          failure ??= {
+            error: input.signal.aborted
+              ? platformError("cancelled")
+              : closing.signal.aborted
+                ? platformError("retry_later")
+                : known.success
+                  ? known.data
+                  : platformError("recovery_failed"),
+          };
+        } finally {
+          clearTimeout(timer);
+          closing.abort();
+        }
+      }
+      if (failure) throw failure.error;
+    }
+    let images = 0;
+    if (imageSpool) {
+      const spool = imageSpool;
+      for (;;) {
+        const batch = await effect((signal) => spool.next(signal), 10000, true);
+        if (batch === null) break;
+        for (const part of batch.parts) {
+          if (part.kind !== "image" || images >= progress.images)
+            throw platformError("recovery_invalid");
+          await deliverPart(part);
+          images++;
+        }
+      }
+    }
+    if (images !== progress.images) throw platformError("recovery_invalid");
     active();
     catalog.assertComplete();
     return {
@@ -276,6 +351,10 @@ export async function recoverPortableArchive(input: {
   } finally {
     owner.abort();
     for (const signal of signals) signal.removeEventListener("abort", cancel);
-    await catalog.dispose();
+    try {
+      await imageSpool?.dispose();
+    } finally {
+      await catalog.dispose();
+    }
   }
 }
