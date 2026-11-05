@@ -13217,3 +13217,46 @@ archive after removing its source database, recover exact data and image bytes,
 assert the protected queued stage, then confirm bounded service cleanup. No
 production refusal or cleanup contract changes. See
 `.local/budget-ui-browser-third.log`.
+
+## D950: New rotation SQL fixtures assume broader input and temporary execution rights
+
+The first rotation database run passes eleven cases and fails six in 7.31 seconds
+(7.584-second graph). A bounded diagnostic confirms that uppercase UUIDs are
+correctly rejected by the shared lowercase contract, and authenticated race
+participants cannot execute the newly created temporary fixture function under
+the restricted default grants. The overflow assertion also counts an existing
+non-recovery change from initial provisioning. Preserve both
+`.local/recovery-rotation-sql-first.log` and
+`.local/recovery-rotation-sql-diagnostic.log`. Correct these fixture assumptions,
+retain explicit uppercase refusal, verify the preexisting change remains unchanged,
+and grant only temporary fixture execution to the authenticated race participant.
+Production privileges and input validation remain unchanged. Verification pending.
+
+Resolved by aligning fixtures with the shared lowercase UUID contract, explicitly
+granting only temporary race-function execution, and comparing the complete
+preexisting change set across rollback. No production contract or privilege is
+weakened. The corrected seventeen-case run passes in 7.97 seconds (8.221-second
+graph); the affected five-suite regression passes all 94 cases in 59.22 seconds
+(59.476-second graph). READ COMMITTED identical retries both return the committed
+result, and repeatable-read races safely reject stale snapshots. See
+`.local/recovery-rotation-sql-second.log` and
+`.local/recovery-rotation-sql-regression.log`.
+
+## D951: Restore closeout omitted two routines from catalog inventories
+
+The rotation closeout catalog/privilege graph fails eleven cases and passes
+fourteen in 27.98 seconds (28.263-second graph). Both failures sets identify the
+existing private device-preference reader from migration 0111 and authenticated
+restore-admission resolver from migration 0112 as missing from the resource and
+access inventories. Regenerated raw types also restored these two existing
+entries. Preserve `.local/recovery-rotation-catalog.log`. Reconcile the inventories
+with the reviewed migrations and their existing focused tests, retaining exact
+principal/grant assertions. Do not change database authorization to match incomplete
+inventories. Verification pending.
+
+Resolved by adding the two actual routines to both inventories with their original
+restricted grants and existing focused test ownership. No SQL or privilege changes.
+All 41 catalog, full principal-matrix, adapter, restore-admission and device-choice
+cases pass across five suites in 37.99 seconds (38.244-second graph). The actual
+local and hosted raw catalogs reproduce exactly. See
+`.local/recovery-rotation-catalog-second.log`.

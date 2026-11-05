@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Passphrase rotation; continue fresh-browser recovery (2026-11-05)
+
+Owner budget controls are committed as `64f0d46`, documentation mirror `8fdac8f`,
+with 671 original non-document files and staged bytes preserved. The current
+increment adds verified identity rewrap, strict current-owner/versioned rotation,
+exact uncertain-request retry and localized controls. Existing generations retain
+their old encrypted key. Source-database removal precedes independent old/new
+archive recovery. See [rotation evidence](evidence/05.6-passphrase-rotation.md).
+
+All four new native cases pass in Chromium/WebKit and English/Spanish, including
+wrong-current-phrase refusal, a lost committed response, identical retry and
+crossed-passphrase refusal. All 116 affected integrations and four independent
+CLI cases pass. All 94 rotation/enrollment/snapshot/export SQL cases and 41
+catalog/principal/adapter/restore cases pass. D950 corrects fixture assumptions;
+D951 restores two earlier routine inventory omissions without changing SQL grants.
+All 1,224 units/146 files pass; all 163 pure files meet per-file four-metric 100%
+(3,859/3,076/816/3,572). Actual measured coverage and pure-source hashes are bound
+under `.local/recovery-rotation-`. Frontend is 0.0.92. Inventory is 1,168. Thirty-one
+implementation hashes are bound. All 57 PWA regressions pass; the existing
+WebKit installation-protocol exception remains skipped. All twenty smoke cases,
+25 components and ten affected archive cases pass. All seventeen final tasks pass
+with three cached (1,535 sources/42 artifacts). Complete formatting, final
+artifact hygiene and independent hash/resource audit pass. All bound implementation
+and actual measured pure hashes match; owned databases, profiles, gateways and CLI
+temporary directories are absent in both temporary roots. Final evidence receives
+another formatting/artifact check before guarded local commit and mirror. D952 is next unused; D944's earlier timing cause
+remains unestablished.
+
+After the guarded local checkpoint commit and documentation mirror, continue
+immediately into fresh-browser replacement proof. Close the original persistent
+browser process, remove only its owned test profile and destroy its isolated
+source database. Start a distinct clean profile and a fresh destination database,
+then restore using only separately copied complete ZIPs and their passphrases.
+Verify exact financial rows, images and explicit personal/device choices through
+the UI. Existing source-database-only tests do not prove removal of browser data.
+Preserve original-session absence and separate destination authentication evidence.
+Audit applicable Phase 05 web requirements, then advance its next dependency.
+Do not stop at checkpoints or compaction or restart GCP/desktop work.
+
 ## Owner-facing budget backups; continue rotation (2026-11-05)
 
 The budget Worker checkpoint is committed as `3ec3c4f`, documentation mirror
