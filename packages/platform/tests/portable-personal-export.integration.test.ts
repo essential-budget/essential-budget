@@ -1,3 +1,4 @@
+import { personalExportRequestSchema } from "@essential-budget/core/personal-export";
 import { beforeAll, afterEach, describe, expect, it, vi } from "vitest";
 import { platformError } from "@essential-budget/core/errors";
 import { portableBytesSha256 } from "@essential-budget/core/portable-cipher";
@@ -80,6 +81,14 @@ async function setup(
   };
 }
 describe("bounded held personal archive composition", () => {
+  it("accepts the exact validated cursor after schema canonicalization", async () => {
+    const source = await createPersonalExportFixture(material);
+    const request = personalExportRequestSchema.parse(source.requests[0]);
+    expect(await source.read(request, source.owner.signal)).toEqual(
+      source.parts[0],
+    );
+    source.owner.abort();
+  });
   it("independently recovers captured images, exact personal bytes and the passphrase key", async () => {
     const h = await setup();
     try {

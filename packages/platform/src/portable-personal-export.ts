@@ -59,6 +59,7 @@ export async function writePortablePersonalExport(input: {
   ): Promise<unknown>;
   append(name: string, bytes: Uint8Array, signal: AbortSignal): Promise<void>;
   createId(): string;
+  progress?(): void;
 }) {
   const { held, spool } = input;
   const owner = new AbortController(),
@@ -134,6 +135,7 @@ export async function writePortablePersonalExport(input: {
       undefined,
       true,
     );
+    input.progress?.();
   }
   function eraseBytes(value: unknown) {
     if (value instanceof Uint8Array && value.buffer instanceof ArrayBuffer)

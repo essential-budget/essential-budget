@@ -20,6 +20,7 @@ export function openBrowserPersonalExport(
     job: jobInput,
     held: input.held,
     lifetime,
+    ...(input.progress ? { progress: input.progress } : {}),
     async compose(held, writer, job) {
       const spool = await openBrowserPartSpool(job, held.capture.exportId);
       try {

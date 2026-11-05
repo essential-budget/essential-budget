@@ -570,3 +570,27 @@ for (const [kind, code, recovered, indexed] of [
       cleanup: true,
     });
   });
+
+for (const operation of [
+  "personal-worker-roundtrip",
+  "personal-worker-many",
+  "personal-worker-cancel",
+  "personal-worker-signout",
+]) {
+  test(
+    operation + " owns a disposable production export Worker through delivery",
+    async ({ page }) => {
+      const cancelled =
+        operation === "personal-worker-cancel" ||
+        operation === "personal-worker-signout";
+      expect(await run(page, operation)).toEqual({
+        state: "ok",
+        recovered: !cancelled,
+        cancelled,
+        release: true,
+        terminated: true,
+        cleanup: true,
+      });
+    },
+  );
+}

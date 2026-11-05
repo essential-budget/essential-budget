@@ -279,6 +279,10 @@
     "./personal-archive-images": {
       "types": "./dist/personal-archive-images.d.ts",
       "default": "./dist/personal-archive-images.js"
+    },
+    "./personal-export-worker": {
+      "types": "./dist/personal-export-worker.d.ts",
+      "default": "./dist/personal-export-worker.js"
     }
   },
   "scripts": {

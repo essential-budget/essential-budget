@@ -1,6 +1,23 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1071 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1081 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Disposable personal export Worker in 05.5
+
+The [disposable personal export Worker increment](../plans/migration/evidence/05.5-personal-export-worker.md)
+connects active-session capture and image reads to a dedicated archive Worker.
+Only validated requests, image bytes and encrypted recovery material cross the
+boundary. Actual browser delivery survives capture release, stops on session end
+and terminates the Worker after bounded cleanup. Source/key correlation, message
+ordering and original budget behavior remain enforced. Localized save/download and
+full restore screens remain required. Continue website/PWA work without GCP.
+
+One new pure module owns strict Worker messages and exact job, source, request and
+recovery-key correlation. All 156 pure files meet per-file 100% statements, branches,
+functions and lines, with 3,584/2,794/768/3,305 covered units. All 1,179 unit cases
+across 139 files pass. Source inventory is 1,081; catalog remains 104 tables/1,051
+columns; portable kinds/references 48/144; licenses 1,271; frontend 0.0.86.
+No new dependency, SQL migration or product copy is introduced.
 
 ## Current-session personal image reads in 05.5
 

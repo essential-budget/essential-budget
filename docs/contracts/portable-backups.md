@@ -13,6 +13,31 @@ durable atomic publication and shared UI remain required. Passing metadata, CRC 
 complete verified restore. See
 [authenticated recovery evidence](../plans/migration/evidence/05.5-authenticated-archive-recovery.md).
 
+## Disposable personal export Worker
+
+The active browser session retains Auth credentials and capture renewal. One fresh
+Worker receives an active technical owner, immutable capture context and encrypted
+recovery material. Strict, sequential messages permit bounded reads of that capture
+and current-user image downloads. They cannot request mutations or change the source.
+Transferred image bytes belong to the Worker; rejected/late parent results are cleared.
+No passphrase or bearer credential is included in the archive Worker's command.
+
+The Worker owns encrypted temporary descriptors, ZIP assembly and full receipt
+verification. Its ready notice binds the offer to the exact source, captured counts
+and selected key. Parent capture cleanup finishes before delivery handoff. The
+retained archive remains tied to the user's session through delivery. Real progress
+renews an idle deadline; there is no fixed archive-size or whole-export-time quota.
+
+Completion is accepted only after delivery begins. A correlated terminal receipt
+during cancellation proves the Worker ended without turning cancellation into
+success. Shutdown remains bounded for a silent Worker. Rejected transferred ports
+are closed. Cleanup preserves complete, pending and foreign outcomes; foreign
+ownership is not removed. Pending owned jobs remain available to the existing sweep.
+Final Worker termination also releases native ownership after cancellation or failure.
+Delivery completion means bytes entered the browser stream, not that an OS save was
+confirmed. Localized save controls and complete restore UI remain required.
+See [verification](../plans/migration/evidence/05.5-personal-export-worker.md).
+
 ## Captured personal image access
 
 The browser requests a short-lived image capability from the fixed image service

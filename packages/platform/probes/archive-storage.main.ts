@@ -1,3 +1,4 @@
+import { executePersonalWorkerProbe } from "./personal-worker-browser-fixture.js";
 interface ProbeWorker {
   postMessage(value: unknown): void;
   terminate(): void;
@@ -12,6 +13,8 @@ function run(
   request: { operation: string; runId: string },
   keep = false,
 ): Promise<unknown> {
+  if (request.operation.startsWith("personal-worker-"))
+    return executePersonalWorkerProbe(request.operation, request.runId);
   const worker = new Worker(
     new URL("./archive-storage.worker.js", import.meta.url),
     { type: "module" },

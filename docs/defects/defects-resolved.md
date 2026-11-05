@@ -1,5 +1,74 @@
 # Resolved defects
 
+## D898 — Failed Worker notice accepts an unexpected transferred port
+
+Boundary review finds that failed notices bypass the port-count check, leaving an
+unexpected transferred port outside the parent's ownership cleanup. The added
+control fails while ten host cases pass in 1.85 seconds (2.131-second graph, one
+cached task): the parent propagates the claimed failure instead of rejecting the
+malformed notice. Require zero ports on failure and close every rejected transfer.
+Preserve `.local/personal-worker-port-counterexample.log` and both the refusal and
+closure assertions.
+
+## D897 — Worker completion can arrive before the delivery handoff
+
+The same focused host run reproduces premature success: a valid ready notice
+followed immediately by complete resolves the export before the parent begins
+delivery. Require the parent delivery transition before accepting completion.
+Preserve the regression and `.local/personal-worker-host-counterexamples.log`.
+
+## D896 — Cancelled parent ignores an already-ended Worker completion receipt
+
+All eight corrected native Worker browser scenarios pass, but both delivery sign-out
+cases spend an unnecessary ten seconds waiting for shutdown. A focused control
+confirms that the parent ignores the Worker's valid terminal completion after
+cancellation and waits for its lost-peer fallback. The host graph passes eight
+cases and fails this control plus D897 in 1.82 seconds (one of two uncached tasks,
+3.937-second graph). Accept the correlated terminal receipt only as evidence the
+Worker ended; preserve the cancelled user result and the fallback for a truly
+silent Worker. Original log: `.local/personal-worker-host-counterexamples.log`.
+An unchanged repeat after a refused edit has the same eight passes/two failures
+in 1.81 seconds (2.092-second graph, one cached), preserved separately in
+`.local/personal-worker-host-unchanged.log`; it is not corrected-source evidence.
+
+## D895 — Personal source fixture compares object insertion order as cursor identity
+
+The first actual Worker graph passes both assembly-cancellation controls but fails
+six of eight cases in 19.6 seconds (two of three uncached tasks, 24.241-second
+graph). The synthetic source compares raw JSON serialization, so validated Worker
+requests with identical fields but schema-defined property order are rejected. A
+focused regression reproduces this: thirteen writer cases pass and the new strict
+canonicalized-cursor case fails in 5.01 seconds (7.138-second graph). Canonicalize
+both sides with the same strict request schema; preserve exact cursor, limit, export
+identity, unknown-field refusal and independent archive recovery. Logs:
+`.local/personal-worker-browser-first.log`, retained browser result directory and
+`.local/personal-worker-cursor-counterexample.log`.
+
+## D894 — Worker delivery recovery fixture bypasses the scanner entry contract
+
+The first package graph passes twelve of fourteen uncached tasks in 11.112 seconds,
+then platform fixture type checking rejects a two-argument scanner call and direct
+entry offsets. Use the existing object input, duplicate-name reservation and
+verified entry reader. Preserve `.local/personal-worker-packages-first.log` and
+independent passphrase/source recovery assertions. No production parser changes
+are required.
+
+## D893 — Export Worker completion omits an existing ownership cleanup outcome
+
+The first Worker static graph passes two of four uncached tasks in 4.751 seconds,
+then platform compilation rejects the new cleanup receipt type. Existing owned
+archive disposal can report `foreign` as well as `pending` or `complete`. Preserve
+all three outcomes in the Worker protocol rather than asserting cleanup succeeded
+or retrying removal of foreign ownership. Preserve
+`.local/personal-worker-static-first.log`; unit coverage did not execute.
+
+Resolution for D893–D898: strict message/ownership types preserve existing cleanup
+outcomes; fixtures use validated entry reads and canonical strict cursor equality.
+The parent accepts terminal shutdown evidence after cancellation without reporting
+success, requires delivery before completion and closes unexpected transferred ports.
+All eleven host controls, 110 affected integration cases and 1,179 units pass. Original
+failures remain preserved. See [complete evidence](../plans/migration/evidence/05.5-personal-export-worker.md).
+
 ## D892 — Composed image fixture assumes the wrong signing transport headers
 
 The corrected database graph passes 75 cases and fails the new archive case in

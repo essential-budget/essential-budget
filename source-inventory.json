@@ -4282,5 +4282,45 @@
   "scripts/tests/personal-archive.database.test.ts": {
     "kind": "test",
     "reason": "Real disposable SQL capture, current-user image service reads and independent encrypted personal archive recovery with synthetic HTTP boundaries"
+  },
+  "packages/core/src/personal-export-worker.ts": {
+    "kind": "pure",
+    "reason": "Strict personal export Worker messages and exact job, request, capture and recovery-key correlation"
+  },
+  "packages/platform/src/personal-export-worker.ts": {
+    "kind": "effect",
+    "reason": "Disposable Worker owns bounded parent exchanges, actual encrypted archive assembly, verification, delivery and cleanup"
+  },
+  "packages/platform/src/browser-personal-export-worker.ts": {
+    "kind": "effect",
+    "reason": "Active session owns capture renewal, scoped reads, correlated Worker messages and bounded cancellation/termination"
+  },
+  "packages/platform/src/browser/personal-export.worker.ts": {
+    "kind": "wiring",
+    "reason": "Disposable browser entry supplies native archive resources and transferable ports to the shared owner"
+  },
+  "apps/web/src/personal-export-worker.ts": {
+    "kind": "wiring",
+    "reason": "Vite Worker factory connects typed platform messages and native lifecycle events"
+  },
+  "apps/web/src/personal-export.worker.ts": {
+    "kind": "wiring",
+    "reason": "Vite asset entry for the shared personal archive Worker"
+  },
+  "packages/core/tests/personal-export-worker.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict Worker ownership, source/key correlation, message order and malformed input controls"
+  },
+  "packages/platform/probes/personal-worker-browser-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Native disposable production Worker, real message channels/OPFS, independent archive recovery and session cancellation controls"
+  },
+  "packages/platform/probes/personal-export.worker.ts": {
+    "kind": "fixture",
+    "reason": "Native browser fixture asset loads the unchanged production personal export Worker entry"
+  },
+  "packages/platform/tests/browser-personal-export-worker.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real channel controls verify current-session Worker admission, exact read correlation, cancellation, late-image erasure, bounded lost-peer cleanup and retries"
   }
 }

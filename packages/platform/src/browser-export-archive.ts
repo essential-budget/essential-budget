@@ -21,6 +21,7 @@ export async function openBrowserExportArchive<T extends HeldSource>(input: {
   job: unknown;
   held: T;
   lifetime: AbortSignal;
+  progress?(): void;
   compose(
     held: T,
     writer: Awaited<ReturnType<typeof createBrowserArchiveWriter>>,
@@ -60,7 +61,10 @@ export async function openBrowserExportArchive<T extends HeldSource>(input: {
       signal: held.signal,
     });
     try {
-      while (!(await verification.next()).done) held.assertActive();
+      while (!(await verification.next()).done) {
+        held.assertActive();
+        input.progress?.();
+      }
     } finally {
       await verification.return();
     }

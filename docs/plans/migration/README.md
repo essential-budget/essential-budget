@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [disposable personal export Worker increment](evidence/05.5-personal-export-worker.md)
+connects active-session capture and image reads to a dedicated archive Worker.
+Only validated requests, image bytes and encrypted recovery material cross the
+boundary. Actual browser delivery survives capture release, stops on session end
+and terminates the Worker after bounded cleanup. Source/key correlation, message
+ordering and original budget behavior remain enforced. Localized save/download and
+full restore screens remain required. Continue website/PWA work without GCP.
+
 The [current-session personal image increment](evidence/05.5-personal-image-download.md)
 connects captured image reads to active Auth credentials, strict signed destinations,
 bounded verified bytes and session cancellation. An actual disposable SQL capture

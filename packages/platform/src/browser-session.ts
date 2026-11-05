@@ -1,3 +1,7 @@
+import {
+  createBrowserPersonalExportWorker,
+  type PersonalExportWorkerPort,
+} from "./browser-personal-export-worker.js";
 import { createHostedPersonalImageDownload } from "./hosted-personal-image-download.js";
 import { createHostedRestoreImages } from "./hosted-restore-images.js";
 import { createPersonalExportSession } from "./personal-export-session.js";
@@ -54,6 +58,7 @@ export function createBrowserSession(
     mutationStorage?: Storage;
     now?: () => number;
     createRecoveryWorker?: () => RecoveryWorkerPort;
+    createPersonalExportWorker?: () => PersonalExportWorkerPort;
     realtime?: {
       transport: WebSocketLikeConstructor;
       foreground?(listener: () => void): () => void;
@@ -71,6 +76,8 @@ export function createBrowserSession(
   let restoreImages: ReturnType<typeof createHostedRestoreImages> | undefined;
   let personalImages:
     ReturnType<typeof createHostedPersonalImageDownload> | undefined;
+  let personalArchive:
+    ReturnType<typeof createBrowserPersonalExportWorker> | undefined;
   let personalExport:
     ReturnType<typeof createPersonalExportSession> | undefined;
   let budgets: BudgetCollection | undefined;
@@ -105,6 +112,7 @@ export function createBrowserSession(
     restoreImages = undefined;
     personalImages = undefined;
     personalExport = undefined;
+    personalArchive = undefined;
     recoveryCrypto = undefined;
     recoverySetup = undefined;
     identity = null;
@@ -200,6 +208,17 @@ export function createBrowserSession(
       };
       restoreImages = createHostedRestoreImages(imageInput);
       personalImages = createHostedPersonalImageDownload(imageInput);
+      if (effects.createPersonalExportWorker)
+        personalArchive = createBrowserPersonalExportWorker({
+          connection: context,
+          scope,
+          exports: data.personalExports,
+          images: personalImages,
+          createWorker: effects.createPersonalExportWorker,
+          createChannel: () => new MessageChannel(),
+          createId: () => crypto.randomUUID(),
+          now: effects.now ?? Date.now,
+        });
       if (effects.createRecoveryWorker)
         recoveryCrypto = createBrowserRecoveryCrypto({
           connection: context,
@@ -440,6 +459,7 @@ export function createBrowserSession(
         restoreImages,
         personalImages,
         personalExport,
+        personalArchive,
         budgets,
         recoverySetup,
         convergence,

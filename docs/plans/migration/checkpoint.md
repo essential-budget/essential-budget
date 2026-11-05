@@ -1,5 +1,27 @@
 # Migration session checkpoint
 
+## Disposable export Worker; continue localized delivery (2026-11-04)
+
+Current-session image downloads are committed as `0236aa3`, mirror `4cba948`, with
+671 original non-document files and staged bytes preserved. The current increment
+connects capture/Auth ownership to a disposable production archive Worker, strict
+sequential reads, verified key/source offers and bounded delivery/cleanup. Real
+browser recovery and assembly/delivery cancellation work in Chromium and WebKit.
+D893–D898 retain original failures and fixes in the
+[Worker evidence](evidence/05.5-personal-export-worker.md).
+
+All 1,179 units/139 files and 110 affected integrations/ten suites pass. Every one
+of 156 pure files reaches per-file four-metric 100%, with 3,584/2,794/768/3,305
+statements/branches/functions/lines. Source inventory 1,081; catalog 104 tables/
+1,051 columns; portable kinds/references 48/144; licenses 1,271; frontend 0.0.86.
+Bindings and logs use `.local/personal-worker-`. Complete expanded browser,
+artifact/smoke, hygiene, formatting, privacy/link/hash and owned-resource checks
+before guarded local commit/mirror. D899 next unused; phase 05 remains In progress.
+
+Continue the bounded service-worker registration/save action and localized personal
+export screen immediately, then streamed restore and device preference adoption.
+No GCP or desktop prerequisite. Checkpoints and compaction do not stop implementation.
+
 ## Current-session image downloads; continue Worker delivery (2026-11-04)
 
 Personal archive composition is committed as `ade1863`, documentation mirror
@@ -8959,3 +8981,25 @@ and 36 artifacts. Complete formatting passes. Sixteen implementation hashes and
 browser profiles are independently absent. Guarded local commit/mirror verifies
 privacy, portable links and original non-document/staged-byte preservation. Continue
 Worker composition immediately after this checkpoint, including across compaction.
+
+All thirty affected Chromium/WebKit archive cases pass (about 1.4 minutes; three
+uncached tasks, 88.763-second graph). This includes actual production Worker
+round trips, 257-part archives, assembly cancellation, delivery sign-out, and
+original personal/budget quotas, collisions, cleanup and retained-source controls.
+The corrected WebKit delivery sign-out completes in 2.4 seconds, preserving the
+cancelled result without the earlier ten-second lost-peer wait. No external service
+or hosted credentials are used. Final artifacts, smoke and checkpoint checks follow.
+
+Web/image-service artifact verification passes five tasks/four cached in 6.423
+seconds, inspecting 1,431 source inputs and 37 artifacts including the production
+export Worker. All twenty existing mutation/recovery smoke cases pass (four tasks/
+three cached, 78.876-second graph). Twenty-four implementation hashes and 156 pure
+hashes remain bound. Final hygiene, formatting and independent owned-resource absence
+precede the guarded local commit/mirror; continue localized delivery immediately.
+
+Final hygiene passes six tasks/four cached in 6.261 seconds, inspecting 1,431 source
+inputs and 37 artifacts. Complete formatting passes. All 24 implementation hashes
+and 156 pure hashes match actual per-file coverage. Owned disposable databases and
+browser profiles are independently absent. Guarded local commit/mirror verifies
+privacy, portable links and original non-document/staged-byte preservation. Continue
+localized delivery immediately after this checkpoint, including across compaction.

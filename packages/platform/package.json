@@ -127,6 +127,14 @@
     "./browser-personal-export": {
       "types": "./dist/browser-personal-export.d.ts",
       "default": "./dist/browser-personal-export.js"
+    },
+    "./browser-personal-export-worker": {
+      "types": "./dist/browser-personal-export-worker.d.ts",
+      "default": "./dist/browser-personal-export-worker.js"
+    },
+    "./browser/personal-export.worker": {
+      "types": "./dist/browser/personal-export.worker.d.ts",
+      "default": "./dist/browser/personal-export.worker.js"
     }
   },
   "scripts": {

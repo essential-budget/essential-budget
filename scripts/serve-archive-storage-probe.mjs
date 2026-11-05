@@ -10,6 +10,7 @@ const result = spawnSync(
     "build",
     "packages/platform/probes/archive-storage.main.ts",
     "packages/platform/probes/archive-storage.worker.ts",
+    "packages/platform/probes/personal-export.worker.ts",
     "--target=browser",
     "--outdir=.local/archive-storage-probe",
   ],
@@ -18,7 +19,11 @@ const result = spawnSync(
 if (result.error || result.status !== 0)
   throw new Error("Browser storage fixture build failed");
 const files = new Map(
-  ["archive-storage.main.js", "archive-storage.worker.js"].map((name) => [
+  [
+    "archive-storage.main.js",
+    "archive-storage.worker.js",
+    "personal-export.worker.js",
+  ].map((name) => [
     "/" + name,
     readFileSync(
       new URL("../.local/archive-storage-probe/" + name, import.meta.url),

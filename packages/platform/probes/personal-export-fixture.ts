@@ -3,6 +3,7 @@ import { platformError } from "@essential-budget/core/errors";
 import { portableBytesSha256 } from "@essential-budget/core/portable-cipher";
 import {
   personalExportContextSchema,
+  personalExportRequestSchema,
   type PersonalExportRequest,
   type PersonalExportPart,
 } from "@essential-budget/core/personal-export";
@@ -182,7 +183,8 @@ export async function createPersonalExportFixture(
     ): Promise<unknown> {
       check(!signal.aborted, "live captured source read");
       check(
-        JSON.stringify(request) === JSON.stringify(requests[readAt]),
+        JSON.stringify(personalExportRequestSchema.parse(request)) ===
+          JSON.stringify(personalExportRequestSchema.parse(requests[readAt])),
         "exact source cursor",
       );
       return structuredClone(parts[readAt++]);
