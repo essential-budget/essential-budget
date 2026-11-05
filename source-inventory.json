@@ -4830,5 +4830,21 @@
   "apps/web/src/VersionConflictModal.tsx": {
     "kind": "component",
     "reason": "Retained explicit conflict choices, authorized server preview and bounded read retry."
+  },
+  "packages/core/src/budget-ownership.ts": {
+    "kind": "pure",
+    "reason": "Strict owner-count display snapshots and request-target correlation."
+  },
+  "packages/core/tests/budget-ownership.unit.test.ts": {
+    "kind": "test",
+    "reason": "Malformed, cross-target and unsafe owner-count snapshot boundaries."
+  },
+  "apps/web/src/BudgetDeleteDialog.tsx": {
+    "kind": "component",
+    "reason": "Scoped owner-count warning, read retry and committed deletion with exact uncertain replay."
+  },
+  "supabase/migrations/0118_budget_delete_owners.sql": {
+    "kind": "effect",
+    "reason": "Serialized co-owner deletion refusal and owner-only count projection with hardened grants."
   }
 }

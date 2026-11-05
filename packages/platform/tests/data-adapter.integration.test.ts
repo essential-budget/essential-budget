@@ -78,6 +78,76 @@ function setup(
 }
 afterEach(() => vi.useRealTimers());
 
+describe("authorized budget ownership display", () => {
+  const request = { budgetId: id };
+  const ownership = { budgetId: id, version: 2, ownerCount: 3 };
+  it("validates its target before dispatch and rejects malformed or foreign snapshots", async () => {
+    let response: unknown = ownership;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.readBudgetOwnership(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readBudgetOwnership(state.session, request),
+    ).resolves.toEqual(ownership);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "budget-ownership.read",
+      request,
+    });
+    for (const invalid of [
+      { ...ownership, budgetId: other },
+      { ...ownership, ownerCount: 0 },
+      { ...ownership, owners: [id] },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readBudgetOwnership(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    state.scope.clear();
+  });
+  it("fences a late ownership read when the session closes", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const result = expect(
+      state.adapter.readBudgetOwnership(state.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    state.scope.clear();
+    await result;
+    pending.resolve(ownership);
+  });
+  it("keeps deferred native ownership reads explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readBudgetOwnership(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
 describe("personal budget navigation adapter", () => {
   const navigation = {
     selectedBudgetId: id,

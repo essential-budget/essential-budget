@@ -703,6 +703,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0117_budget_navigation.sql",
       "sha256": "74f7adbb0c37a638ef5235afbb337b201002bb86b842a5f010c337aaaf7234dc"
+    },
+    {
+      "id": "0118_budget_delete_owners",
+      "scope": "shared",
+      "file": "supabase/migrations/0118_budget_delete_owners.sql",
+      "sha256": "9ab330bef6a6d3b7041ea6da1c4d100045191be3fbe946bf21885a1a07e8dcc9"
     }
   ]
 }

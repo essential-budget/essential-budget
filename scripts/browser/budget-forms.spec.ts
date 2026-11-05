@@ -393,3 +393,133 @@ test("conflict reads have a retry path and revoked ownership closes both dialogs
     ),
   ).toEqual({ name: "Authorized current name", version: 2 });
 });
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} multiple owners receive the retained warning without dispatching deletion`, async ({
+    page,
+    context,
+  }) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    state = await createOnboardingFixture(language, true);
+    await state.connect(page, origins.get(context)!);
+    await page
+      .getByRole("row")
+      .filter({ hasText: "Synthetic original" })
+      .getByRole("button")
+      .click();
+    await page
+      .getByRole("button", { name: labels.deleteBudget, exact: true })
+      .click();
+    const modal = page.locator("ion-modal.budget-delete-dialog.show-modal");
+    await expect(
+      modal.getByRole("heading", {
+        name: labels.cannotDeleteBudget,
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(modal.locator(".budget-delete-warning")).toContainText(
+      labels.budgetOwnerCount.replace("{{count}}", "2"),
+    );
+    await expect(
+      modal.getByRole("button", { name: labels.save, exact: true }),
+    ).toHaveCount(0);
+    expect(sentCommands()).toHaveLength(0);
+    await modal
+      .getByRole("button", { name: labels.close, exact: true })
+      .click();
+    await expect(modal).toHaveCount(0);
+  });
+}
+
+test("owner-count failures can be retried and a newly added owner prevents deletion after preflight", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await state.query(
+    `UPDATE public.budget_access SET role='edit' WHERE budget_id='${budget}' AND user_id='${id(4)}';SELECT 'null'::jsonb;`,
+  );
+  await state.connect(page, origins.get(context)!);
+  await page
+    .getByRole("row")
+    .filter({ hasText: "Synthetic original" })
+    .getByRole("button")
+    .click();
+  state.loseNext("fn_budget_ownership_read");
+  await page
+    .getByRole("button", { name: commonEn.deleteBudget, exact: true })
+    .click();
+  const modal = page.locator("ion-modal.budget-delete-dialog.show-modal");
+  await expect(modal.getByRole("alert")).toBeVisible();
+  await expect(
+    modal.getByRole("button", { name: commonEn.save, exact: true }),
+  ).toBeDisabled();
+  await modal
+    .getByRole("button", { name: commonEn.retry, exact: true })
+    .click();
+  await expect(
+    modal.getByRole("button", { name: commonEn.save, exact: true }),
+  ).toBeEnabled();
+  await state.query(
+    `UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(4)}';SELECT 'null'::jsonb;`,
+  );
+  await modal.getByRole("button", { name: commonEn.save, exact: true }).click();
+  await expect(
+    modal.getByRole("heading", {
+      name: commonEn.cannotDeleteBudget,
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    modal.getByRole("button", { name: commonEn.save, exact: true }),
+  ).toHaveCount(0);
+  expect(sentCommands()).toHaveLength(1);
+  expect(
+    await state.query(
+      `SELECT jsonb_build_object('name',name,'version',version,'owners',(SELECT count(*) FROM public.budget_access WHERE budget_id='${budget}' AND role='owner'),'receipts',(SELECT count(*) FROM public.mutation_receipts)) FROM public.budgets WHERE id='${budget}';`,
+    ),
+  ).toEqual({ name: "Synthetic original", version: 1, owners: 2, receipts: 0 });
+});
+
+test("a lost delete response replays the original command without rereading a deleted budget", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await state.query(
+    `UPDATE public.budget_access SET role='edit' WHERE budget_id='${budget}' AND user_id='${id(4)}';SELECT 'null'::jsonb;`,
+  );
+  await state.connect(page, origins.get(context)!);
+  await page
+    .getByRole("row")
+    .filter({ hasText: "Synthetic original" })
+    .getByRole("button")
+    .click();
+  await page
+    .getByRole("button", { name: commonEn.deleteBudget, exact: true })
+    .click();
+  const modal = page.locator("ion-modal.budget-delete-dialog.show-modal");
+  await expect(
+    modal.getByRole("button", { name: commonEn.save, exact: true }),
+  ).toBeEnabled();
+  state.loseNext("fn_budget_mutate");
+  await modal.getByRole("button", { name: commonEn.save, exact: true }).click();
+  await expect(modal.getByRole("status")).toHaveText(
+    commonEn.budgetUnconfirmed,
+  );
+  await modal.getByRole("button", { name: commonEn.save, exact: true }).click();
+  await expect(modal).toHaveCount(0);
+  const commands = sentCommands();
+  expect(commands).toHaveLength(2);
+  expect(commands[1]).toEqual(commands[0]);
+  expect(
+    state.requests.filter(
+      (request) => request.name === "fn_budget_ownership_read",
+    ),
+  ).toHaveLength(1);
+  expect(
+    await state.query(
+      `SELECT jsonb_build_object('budgets',(SELECT count(*) FROM public.budgets),'receipts',(SELECT count(*) FROM public.mutation_receipts));`,
+    ),
+  ).toEqual({ budgets: 0, receipts: 1 });
+});

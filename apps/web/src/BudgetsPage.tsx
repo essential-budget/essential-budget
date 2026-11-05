@@ -10,11 +10,8 @@ import {
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import {
-  budgetCommandSchema,
   errorTranslationKey,
-  platformError,
   type BudgetCollection,
-  type BudgetCommand,
   type BudgetViewRow,
   type BudgetEntity,
   type BrowserSession,
@@ -31,7 +28,7 @@ import { AppHeader } from "./components/AppHeader.js";
 import { Toolbar } from "./components/Toolbar.js";
 import { IconButton } from "./components/IconButton.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
-import { StandardModalLayout } from "./StandardModalLayout.js";
+import { BudgetDeleteDialog } from "./BudgetDeleteDialog.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { RecoveryKeyDialog } from "./RecoveryKeyDialog.js";
 import "./BudgetsPage.scss";
@@ -45,65 +42,6 @@ type Dialog =
   | { mode: "edit"; row: BudgetViewRow; budget: Readonly<BudgetEntity> }
   | { mode: "recovery"; row: BudgetViewRow }
   | { mode: "backups"; row: BudgetViewRow };
-function DeleteBudgetDialog({
-  store,
-  row,
-  onClose,
-}: {
-  store: BudgetCollection;
-  row: BudgetViewRow;
-  onClose(): void;
-}) {
-  const { t } = useTranslation();
-  const { requestOrThrow } = useApiRequest();
-  const [uncertain, setUncertain] = useState(false);
-  const [conflict, setConflict] = useState(false);
-  const command = useRef<BudgetCommand | null>(null);
-  return (
-    <StandardModalLayout
-      isOpen
-      title={t("deleteBudget")}
-      onClose={onClose}
-      saveDisabled={conflict}
-      onSave={async (signal) => {
-        if (conflict) throw platformError("version_conflict");
-        command.current ??= budgetCommandSchema.parse({
-          command: "budget.delete",
-          requestId: crypto.randomUUID(),
-          budgetId: row.id,
-          expectedVersion: row.version,
-        });
-        const value = command.current;
-        await requestOrThrow(
-          () =>
-            uncertain ? store.retry(value.requestId) : store.mutate(value),
-          {
-            context: t("deleteBudget"),
-            signal,
-            showErrorToast: false,
-            optimistic: true,
-            onError: (error) => {
-              if (error.code === "transport_outcome_unknown")
-                setUncertain(true);
-              else {
-                command.current = null;
-                setUncertain(false);
-              }
-            },
-            onVersionConflict: () => {
-              setConflict(true);
-              void store.refresh().catch(() => {});
-            },
-          },
-        );
-      }}
-    >
-      <p>{t("deleteBudgetConfirm", { name: row.name })}</p>
-      {uncertain && <p role="status">{t("budgetUnconfirmed")}</p>}
-      {conflict && <p role="status">{t("budgetConflictHelp")}</p>}
-    </StandardModalLayout>
-  );
-}
 function ConvergenceNotice({
   convergence,
 }: {
@@ -353,7 +291,8 @@ function BudgetList({
             />
           )
         ) : dialog.mode === "delete" ? (
-          <DeleteBudgetDialog
+          <BudgetDeleteDialog
+            controller={controller}
             store={store}
             row={dialog.row}
             onClose={() => setDialog(null)}

@@ -51,6 +51,7 @@ const applicationCodes = new Map<string, DomainErrorCode>([
   ["23503:EB_SCHEDULE_NOT_FOUND", "missing_reference"],
   ["23503:EB_TRANSACTION_NOT_FOUND", "not_found"],
   ["23505:EB_DUPLICATE_NAME", "duplicate_identity"],
+  ["23514:EB_BUDGET_HAS_COOWNERS", "budget_has_coowners"],
   ["23514:EB_CATEGORY_CYCLE", "invalid_input"],
   ["23514:EB_CATEGORY_DEPTH", "invalid_input"],
   ["23514:EB_CATEGORY_TYPE_MISMATCH", "invalid_input"],

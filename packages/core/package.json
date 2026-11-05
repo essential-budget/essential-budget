@@ -335,6 +335,10 @@
     "./budget-form": {
       "types": "./dist/budget-form.d.ts",
       "default": "./dist/budget-form.js"
+    },
+    "./budget-ownership": {
+      "types": "./dist/budget-ownership.d.ts",
+      "default": "./dist/budget-ownership.js"
     }
   },
   "scripts": {

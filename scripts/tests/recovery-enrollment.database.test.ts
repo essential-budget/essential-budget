@@ -254,10 +254,19 @@ describe("hosted owner recovery enrollment", () => {
     expect(JSON.stringify(result)).not.toContain(material.recipient);
   });
 
-  it("allows deleting an otherwise empty budget and cascades its enrolled key", async () => {
+  it("keeps the enrolled key when another owner prevents deletion", async () => {
     expect(
-      await run(`SELECT ${enroll()}; SELECT public.fn_budget_mutate(${json({ command: "budget.delete", requestId: id(810), budgetId: budget, expectedVersion: 1 })});
-      SELECT to_jsonb((SELECT count(*) FROM eb_private.budget_recovery_keys));`),
+      await run(`SELECT ${enroll()};
+      ${refuse(`PERFORM public.fn_budget_mutate(${json({ command: "budget.delete", requestId: id(810), budgetId: budget, expectedVersion: 1 })})`, "23514", "EB_BUDGET_HAS_COOWNERS")}
+      SELECT jsonb_build_object('keys',(SELECT count(*) FROM eb_private.budget_recovery_keys),'budgets',(SELECT count(*) FROM public.budgets),'deletions',(SELECT count(*) FROM public.mutation_receipts WHERE command='budget.delete'));`),
+    ).toEqual({ keys: 1, budgets: 1, deletions: 0 });
+  });
+
+  it("allows the sole owner to delete an otherwise empty budget and cascades its enrolled key", async () => {
+    expect(
+      await run(`UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${coowner}';
+      SET LOCAL ROLE authenticated; SELECT ${enroll()}; SELECT public.fn_budget_mutate(${json({ command: "budget.delete", requestId: id(810), budgetId: budget, expectedVersion: 1 })});
+      RESET ROLE; SELECT to_jsonb((SELECT count(*) FROM eb_private.budget_recovery_keys));`),
     ).toBe(0);
   });
 

@@ -22,6 +22,7 @@ describe("sanitized database and transport failures", () => {
     ["22023", "EB_OCCURRENCE_NOT_FOUND", "not_found"],
     ["22023", "EB_QUANTITY_PRECISION", "excess_precision"],
     ["23503", "EB_DEPENDENCY_CONFLICT", "dependency_conflict"],
+    ["23514", "EB_BUDGET_HAS_COOWNERS", "budget_has_coowners"],
     ["23503", "EB_OCCURRENCE_CLOSED", "dependency_conflict"],
     ["23503", "EB_FILE_UNAVAILABLE", "file_unavailable"],
     ["23503", "EB_HISTORY_NOT_FOUND", "not_found"],

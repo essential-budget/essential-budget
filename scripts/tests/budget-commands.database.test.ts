@@ -31,6 +31,7 @@ const remove = {
   budgetId: budget,
   expectedVersion: 1,
 };
+const soleOwner = `UPDATE public.budget_access SET role='edit' WHERE budget_id='${budget}' AND user_id='${id(4)}';`;
 const save = (request: unknown) =>
   `SELECT set_config('synthetic.result', public.fn_budget_mutate(${json(request)})::text, true);`;
 const reject = (
@@ -364,6 +365,77 @@ describe("authorized budget commands and durable mutation receipts", () => {
     ).toBe("BHD");
   });
 
+  it.each([1, 4])(
+    "returns only current owner %s's authorized count snapshot",
+    async (actor) => {
+      const read = `SELECT set_config('synthetic.result',public.fn_budget_ownership_read(${json({ budgetId: budget })})::text,true);`;
+      expect(await run(read, undefined, actor)).toEqual({
+        budgetId: budget,
+        version: 1,
+        ownerCount: 2,
+      });
+      if (actor === 1)
+        expect(await run(read, undefined, actor, soleOwner)).toEqual({
+          budgetId: budget,
+          version: 1,
+          ownerCount: 1,
+        });
+    },
+  );
+  it("rejects malformed ownership requests and non-owner or foreign targets without disclosing counts", async () => {
+    for (const input of [
+      null,
+      {},
+      [],
+      { budgetId: "invalid" },
+      { budgetId: budget, userId: id(4) },
+    ]) {
+      await run(
+        `DO $test$ BEGIN
+        BEGIN PERFORM public.fn_budget_ownership_read(${json(input)});EXCEPTION WHEN invalid_parameter_value THEN IF SQLERRM='EB_INVALID_INPUT' THEN RETURN;END IF;RAISE;END;
+        RAISE EXCEPTION 'Expected ownership input rejection';END $test$;`,
+        "true",
+      );
+    }
+    for (const [actor, target] of [
+      [2, budget],
+      [3, budget],
+      [5, budget],
+      [6, budget],
+      [1, id(999)],
+    ] as const) {
+      await run(
+        `DO $test$ BEGIN
+        BEGIN PERFORM public.fn_budget_ownership_read(${json({ budgetId: target })});EXCEPTION WHEN insufficient_privilege THEN
+          IF SQLERRM='${actor === 3 ? "EB_MEMBERSHIP_REQUIRED" : "EB_DENIED"}' THEN RETURN;END IF;RAISE;END;
+        RAISE EXCEPTION 'Expected ownership denial';END $test$;`,
+        "true",
+        actor,
+      );
+    }
+  });
+
+  it.each([1, 4])(
+    "refuses deletion by owner %s while preserving every owner and mutation artifact",
+    async (actor) => {
+      const result = await run(
+        reject(remove, "check_violation", "EB_BUDGET_HAS_COOWNERS"),
+        `jsonb_build_object('name',(SELECT name FROM public.budgets WHERE id='${budget}'),'version',(SELECT version FROM public.budgets WHERE id='${budget}'),
+        'owners',(SELECT count(*) FROM public.budget_access WHERE budget_id='${budget}' AND role='owner'),
+        'receipts',(SELECT count(*) FROM public.mutation_receipts),'changes',(SELECT count(*) FROM public.scope_changes),'deliveries',(SELECT count(*) FROM public.change_delivery))`,
+        actor,
+      );
+      expect(result).toEqual({
+        name: "Synthetic original",
+        version: 1,
+        owners: 2,
+        receipts: 0,
+        changes: 0,
+        deliveries: 0,
+      });
+    },
+  );
+
   it("deletes an empty budget, versions cleared selection and retains replayable tombstones", async () => {
     const result = await run(
       `${save(remove)}
@@ -376,7 +448,8 @@ describe("authorized budget commands and durable mutation receipts", () => {
         'settingsVersion', (SELECT version FROM public.user_settings WHERE user_id = '${id(1)}'),
         'settingsEvents', (SELECT count(*) FROM public.scope_changes WHERE entity_kind = 'settings' AND entity_version = 2))`,
       1,
-      `UPDATE public.user_settings SET last_selected_budget_id = '${budget}' WHERE user_id = '${id(1)}';`,
+      soleOwner +
+        `UPDATE public.user_settings SET last_selected_budget_id = '${budget}' WHERE user_id = '${id(1)}';`,
     );
     expect(result).toEqual({
       result: {
@@ -408,7 +481,7 @@ describe("authorized budget commands and durable mutation receipts", () => {
           reject(remove, "foreign_key_violation", "EB_DEPENDENCY_CONFLICT"),
           "jsonb_build_object('budgets', (SELECT count(*) FROM public.budgets), 'receipts', (SELECT count(*) FROM public.mutation_receipts))",
           1,
-          setup,
+          soleOwner + setup,
         ),
       ).toEqual({ budgets: 1, receipts: 0 });
     }
@@ -433,7 +506,8 @@ describe("authorized budget commands and durable mutation receipts", () => {
       ],
       [
         remove,
-        `UPDATE public.user_settings SET last_selected_budget_id = '${budget}', version = 9007199254740991 WHERE user_id = '${id(1)}';`,
+        soleOwner +
+          `UPDATE public.user_settings SET last_selected_budget_id = '${budget}', version = 9007199254740991 WHERE user_id = '${id(1)}';`,
         "EB_VERSION_OVERFLOW",
       ],
     ] as const) {
@@ -523,6 +597,64 @@ describe("authorized budget commands and durable mutation receipts", () => {
             `SELECT version FROM public.budgets WHERE id = '${budget}'`,
           ),
         ).toBe("2");
+      } finally {
+        await isolated.dispose();
+      }
+    },
+  );
+
+  it.each(["READ COMMITTED", "REPEATABLE READ"] as const)(
+    "serializes deletion against a new co-owner under %s",
+    async (isolation) => {
+      const isolated = await DisposableDatabase.create();
+      try {
+        await isolated.sql(
+          readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
+        );
+        const { manifest, sources } = readMigrations(process.cwd());
+        await isolated.sql(migrationTransaction(manifest, "hosted", sources));
+        await isolated.sql(fixture + soleOwner);
+        const results = await synchronizedSql(isolated, isolation, [
+          {
+            prepare: `CREATE FUNCTION pg_temp.delete_budget() RETURNS text LANGUAGE plpgsql AS $test$
+              BEGIN PERFORM public.fn_budget_mutate(${json(remove)}); RETURN 'deleted';
+              EXCEPTION WHEN serialization_failure THEN RETURN 'stale-snapshot';
+                WHEN check_violation THEN IF SQLERRM='EB_BUDGET_HAS_COOWNERS' THEN RETURN 'co-owner';END IF;RAISE;
+              END $test$;GRANT EXECUTE ON FUNCTION pg_temp.delete_budget() TO authenticated;`,
+            run: `${claims()} SELECT pg_temp.delete_budget()`,
+          },
+          {
+            // Privileged fixture transition exercises the same identity triggers
+            // that every supported membership writer must hold before its write.
+            prepare: `CREATE FUNCTION pg_temp.add_owner() RETURNS text LANGUAGE plpgsql AS $test$
+              BEGIN UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(4)}';
+                IF FOUND THEN RETURN 'promoted';ELSE RETURN 'absent';END IF;
+              EXCEPTION WHEN serialization_failure THEN RETURN 'stale-snapshot';END $test$;`,
+            run: "SELECT pg_temp.add_owner()",
+          },
+        ]);
+        expect(
+          isolation === "READ COMMITTED"
+            ? [
+                ["deleted", "absent"],
+                ["co-owner", "promoted"],
+              ]
+            : [
+                ["deleted", "stale-snapshot"],
+                ["stale-snapshot", "promoted"],
+              ],
+        ).toContainEqual(results);
+        expect(
+          await isolated.sql(`SELECT jsonb_build_object(
+          'budgets',(SELECT count(*) FROM public.budgets),
+          'owners',(SELECT count(*) FROM public.budget_access WHERE budget_id='${budget}' AND role='owner'),
+          'receipts',(SELECT count(*) FROM public.mutation_receipts),
+          'changes',(SELECT count(*) FROM public.scope_changes))`),
+        ).toBe(
+          results[0] === "deleted"
+            ? '{"owners": 0, "budgets": 0, "changes": 5, "receipts": 1}'
+            : '{"owners": 2, "budgets": 1, "changes": 0, "receipts": 0}',
+        );
       } finally {
         await isolated.dispose();
       }

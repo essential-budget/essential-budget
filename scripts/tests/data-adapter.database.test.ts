@@ -25,7 +25,7 @@ import { dataConformance } from "../../packages/platform/probes/data-conformance
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
-import { fixture, claims, id, json } from "./mutation-fixture.js";
+import { fixture, claims, id, json, budget } from "./mutation-fixture.js";
 
 let database: DisposableDatabase;
 beforeAll(async () => {
@@ -64,6 +64,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget-navigation.read": "fn_budget_navigation_read",
           "budget-navigation.mutate": "fn_budget_navigation_mutate",
           "budget.list": "fn_budgets_read",
+          "budget-ownership.read": "fn_budget_ownership_read",
           "changes.read": "fn_changes_read",
           "account.mutate": "fn_account_mutate",
           "category.mutate": "fn_category_mutate",
@@ -125,6 +126,9 @@ it("runs every shared data method against actual committed SQL and independent f
     instanceId: session.instanceId,
     user: { id: session.userId },
   });
+  await expect(
+    adapter.readBudgetOwnership(session, { budgetId: budget }),
+  ).resolves.toMatchObject({ budgetId: budget, version: 1, ownerCount: 2 });
   const result = await dataConformance(adapter, session);
   expect(result.mutationFamilies).toBe(7);
   const queued = await adapter.requestReindex(session, {

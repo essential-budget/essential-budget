@@ -231,6 +231,14 @@ export const commonEn = {
     "<action>Retry My Changes</action> will attempt to save your changes again, which may overwrite the newer changes.",
   conflictWorking: "Checking your budget…",
   conflictReview: "Review conflict",
+  cannotDeleteBudget: "Cannot Delete Budget",
+  budgetOwnerCount: "This budget has {{count}} owners.",
+  budgetOnlyRemoveOwnAccess: "You can only remove your own access.",
+  budgetToDelete: "To delete this budget:",
+  budgetOtherOwnersLeave: "Other owners must remove themselves first",
+  budgetLastOwnerDelete:
+    "When you are the last owner, you can then delete the budget",
+  budgetCheckingOwners: "Checking budget ownership…",
   deleteBudget: "Delete Budget",
   refreshBudgets: "Refresh budgets",
   budgetName: "Budget name",
@@ -569,6 +577,15 @@ export const commonEs = {
     "<action>Reintentar mis cambios</action> intentará guardarlos de nuevo y podría sobrescribir los cambios más recientes.",
   conflictWorking: "Comprobando tu presupuesto…",
   conflictReview: "Revisar conflicto",
+  cannotDeleteBudget: "No se puede eliminar el presupuesto",
+  budgetOwnerCount: "Este presupuesto tiene {{count}} propietarios.",
+  budgetOnlyRemoveOwnAccess: "Solo puedes quitar tu propio acceso.",
+  budgetToDelete: "Para eliminar este presupuesto:",
+  budgetOtherOwnersLeave:
+    "Los otros propietarios deben quitar su propio acceso primero",
+  budgetLastOwnerDelete:
+    "Cuando seas el último propietario, podrás eliminar el presupuesto",
+  budgetCheckingOwners: "Comprobando la propiedad del presupuesto…",
   deleteBudget: "Eliminar presupuesto",
   refreshBudgets: "Actualizar presupuestos",
   budgetName: "Nombre del presupuesto",
@@ -705,6 +722,8 @@ export const errorsEn = {
     "This request was already used for a different change. Reload before trying again.",
   dependency_conflict:
     "Other items depend on this item. Review them before trying again.",
+  budget_has_coowners:
+    "This budget has other owners. They must remove their own access before you can delete it.",
   sample_budget_exists: "You already have a budget. Open it to continue.",
   cancelled: "The request was canceled.",
   membership_required: "You need access to this group to continue.",
@@ -767,6 +786,8 @@ export const errorsEs = {
     "Esta solicitud ya se usó para un cambio diferente. Vuelve a cargar antes de intentarlo de nuevo.",
   dependency_conflict:
     "Otros elementos dependen de este. Revísalos antes de intentarlo de nuevo.",
+  budget_has_coowners:
+    "Este presupuesto tiene otros propietarios. Deben quitar su propio acceso antes de que puedas eliminarlo.",
   sample_budget_exists: "Ya tienes un presupuesto. Ábrelo para continuar.",
   cancelled: "Se canceló la solicitud.",
   membership_required: "Necesitas acceso a este grupo para continuar.",

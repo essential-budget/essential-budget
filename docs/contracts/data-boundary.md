@@ -492,6 +492,23 @@ revoked access closes the edit/conflict consumers. See the
 [manual-form evidence](../plans/migration/evidence/06.2-budget-forms.md) for actual
 scope and remaining grid, appearance, sharing and co-owner deletion obligations.
 
+## Budget deletion ownership snapshots
+
+`budgetOwnershipRequestSchema` accepts only a budget ID. `budgetOwnershipSchema`
+requires that same target, a positive safe budget version and a positive safe owner
+count. `DataAdapter.readBudgetOwnership` owns validated scoped IO and request/result
+correlation. The read is current-owner-only and exposes no identities. Native UI
+mapping remains explicitly unavailable. A count snapshot is not deletion authority:
+row version does not change for every membership transition.
+
+The retained delete consumer loads the count before confirmation, displays a
+translated multi-owner warning, and exposes a retry for failed reads. SQL rechecks
+owners under the identity serialization row before deletion. A co-owner added after
+the read causes an atomic refusal and refreshed warning. A lost delete response
+retains the original request and uses exact replay without rereading its deleted
+target. Recovery keys survive a refusal and cascade only with a permitted deletion.
+See [ownership evidence](../plans/migration/evidence/06.2-budget-ownership.md).
+
 ## User job capability
 
 `DataAdapter.jobs` implements the existing `JobCapability` read/cancel contract;

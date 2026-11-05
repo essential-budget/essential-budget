@@ -2699,6 +2699,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_ownership_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budgets_read: {
         Args: {
           request: DatabaseJson | null;

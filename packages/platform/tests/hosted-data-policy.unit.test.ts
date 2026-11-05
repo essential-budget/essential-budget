@@ -44,6 +44,7 @@ describe("hosted data destination, identity and failure policies", () => {
       ["bootstrap", "fn_session_bootstrap"],
       ["bootstrap.refresh", "fn_session_bootstrap"],
       ["budget.list", "fn_budgets_read"],
+      ["budget-ownership.read", "fn_budget_ownership_read"],
       ["changes.read", "fn_changes_read"],
       ["budget.mutate", "fn_budget_mutate"],
       ["onboarding.mutate", "fn_onboarding_complete"],

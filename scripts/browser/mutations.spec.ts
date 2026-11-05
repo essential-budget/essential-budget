@@ -56,6 +56,7 @@ async function rpc(
   name:
     | "fn_session_bootstrap"
     | "fn_budgets_read"
+    | "fn_budget_ownership_read"
     | "fn_budget_mutate"
     | "fn_changes_read",
   request: unknown = {},
@@ -157,6 +158,7 @@ async function connect(page: Page, actor = 1) {
       ![
         "fn_session_bootstrap",
         "fn_budgets_read",
+        "fn_budget_ownership_read",
         "fn_budget_mutate",
         "fn_changes_read",
       ].includes(name) ||
@@ -180,6 +182,7 @@ async function connect(page: Page, actor = 1) {
       name as
         | "fn_session_bootstrap"
         | "fn_budgets_read"
+        | "fn_budget_ownership_read"
         | "fn_budget_mutate"
         | "fn_changes_read",
       request,

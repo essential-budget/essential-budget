@@ -2561,6 +2561,19 @@
         "instance-administrator",
         "local-app"
       ]
+    },
+    {
+      "name": "public.fn_budget_ownership_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
     }
   ]
 }

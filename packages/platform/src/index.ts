@@ -370,3 +370,5 @@ export {
   type BudgetNavigationCommand,
   type BudgetNavigationReceipt,
 } from "@essential-budget/core/budget-navigation";
+
+export * from "@essential-budget/core/budget-ownership";

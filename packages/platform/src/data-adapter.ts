@@ -1,4 +1,9 @@
 import {
+  budgetOwnershipRequestSchema,
+  budgetOwnershipSchema,
+  matchesBudgetOwnership,
+} from "@essential-budget/core/budget-ownership";
+import {
   budgetNavigationSchema,
   budgetNavigationCommandSchema,
   budgetNavigationReceiptSchema,
@@ -191,6 +196,7 @@ export function createDataAdapter(input: {
         (operation === "bootstrap.refresh" ||
           operation.startsWith("onboarding.") ||
           operation.startsWith("budget-navigation.") ||
+          operation === "budget-ownership.read" ||
           operation.startsWith("backup.") ||
           operation.startsWith("restore.") ||
           operation.startsWith("personal.export.") ||
@@ -233,6 +239,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "budget-ownership.read" &&
+        !matchesBudgetOwnership(request, result.data)
+      )
+        throw platformError("retry_later");
       if (
         operation === "budget-navigation.mutate" &&
         !matchesBudgetNavigationReceipt(request, result.data)
@@ -617,6 +628,22 @@ export function createDataAdapter(input: {
     },
     listBudgets: (context: SessionContext, options: OperationOptions = {}) =>
       run(context, "budget.list", {}, budgetListResultSchema, options),
+    readBudgetOwnership(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetOwnershipRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "budget-ownership.read",
+        parsed.data,
+        budgetOwnershipSchema,
+        options,
+      );
+    },
     readBudgetNavigation: (
       context: SessionContext,
       options: OperationOptions = {},
