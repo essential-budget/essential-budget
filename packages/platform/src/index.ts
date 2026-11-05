@@ -320,3 +320,6 @@ export {
 
 export { createHostedPersonalImageDownload } from "./hosted-personal-image-download.js";
 export type { PersonalImageDownloadsCapability } from "./capability-contracts.js";
+
+export { createBrowserArchiveDelivery } from "./browser-archive-delivery.js";
+export type { PersonalExportSetup } from "./personal-export-setup.js";

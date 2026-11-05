@@ -2,6 +2,30 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  personalExportTitle: "Export Settings and Personal Assets",
+  personalExportScope:
+    "Includes your saved settings, themes, icons, product information, and notifications. Budget data requires a separate budget backup.",
+  personalExportSheetTitle: "Personal export recovery sheet",
+  personalExportDevice:
+    "Include this device’s language, regional format, appearance, and text size.",
+  personalExportCreate: "Create encrypted export",
+  personalExportPreparing: "Preparing and verifying your encrypted export…",
+  personalExportSending: "Sending the download to your browser…",
+  personalExportCancelling: "Cancelling and cleaning up…",
+  personalExportReady:
+    "Your encrypted export is verified and ready. Select Save within one minute, or retry to prepare a new download.",
+  personalExportSave: "Save encrypted export",
+  personalExportRetry:
+    "The download did not finish. Retry to prepare a new export with the same passphrase.",
+  personalExportComplete:
+    "The download was sent to your browser. Check that the ZIP finished saving and keep it with your backups. Recovery requires this ZIP and its passphrase.",
+  personalExportCleanup:
+    "Temporary archive cleanup is not confirmed. It will be checked when temporary storage is recovered.",
+  personalExportCaptureCleanup:
+    "Temporary server capture cleanup is not confirmed. Automatic cleanup will remove it after it expires.",
+  personalExportStorageHelp:
+    "Keep a copy on another drive or in separately accessible storage. A backup stored only on this device does not protect against losing it.",
+
   pwa_update_ready: "A new version is ready. Save your changes, then reload.",
   pwa_setup_failed:
     "Offline setup could not finish. You can keep using the website and try again.",
@@ -148,6 +172,30 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  personalExportTitle: "Exportar ajustes y recursos personales",
+  personalExportScope:
+    "Incluye tus ajustes guardados, temas, iconos, información de productos y notificaciones. Los datos de presupuestos requieren una copia de seguridad aparte.",
+  personalExportSheetTitle: "Hoja de recuperación de la exportación personal",
+  personalExportDevice:
+    "Incluir el idioma, formato regional, apariencia y tamaño de texto de este dispositivo.",
+  personalExportCreate: "Crear exportación cifrada",
+  personalExportPreparing: "Preparando y verificando tu exportación cifrada…",
+  personalExportSending: "Enviando la descarga a tu navegador…",
+  personalExportCancelling: "Cancelando y limpiando…",
+  personalExportReady:
+    "Tu exportación cifrada está verificada y lista. Selecciona Guardar en un minuto o reintenta para preparar una descarga nueva.",
+  personalExportSave: "Guardar exportación cifrada",
+  personalExportRetry:
+    "La descarga no terminó. Reintenta para preparar otra exportación con la misma frase.",
+  personalExportComplete:
+    "La descarga se envió a tu navegador. Comprueba que el ZIP terminó de guardarse y consérvalo con tus copias de seguridad. Para recuperarlo necesitarás este ZIP y su frase.",
+  personalExportCleanup:
+    "No se ha confirmado la limpieza del archivo temporal. Se comprobará al recuperar el almacenamiento temporal.",
+  personalExportCaptureCleanup:
+    "No se ha confirmado la limpieza de la captura temporal del servidor. La limpieza automática la eliminará cuando caduque.",
+  personalExportStorageHelp:
+    "Guarda una copia en otra unidad o en un almacenamiento accesible por separado. Una copia guardada solo en este dispositivo no te protege si lo pierdes.",
+
   pwa_update_ready:
     "Hay una nueva versión disponible. Guarda tus cambios y vuelve a cargar.",
   pwa_setup_failed:

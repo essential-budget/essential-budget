@@ -1,3 +1,4 @@
+import { PersonalExportDialog } from "./PersonalExportDialog.js";
 import { useState } from "react";
 import { IonItem, IonLabel } from "@ionic/react";
 import { useTranslation } from "react-i18next";
@@ -16,12 +17,28 @@ export function BrowserMenuItems({
 }) {
   const state = useBrowserSnapshot(controller);
   const { t } = useTranslation();
+  const [exporting, setExporting] = useState(false);
+  const exportSetup =
+    state.status === "ready"
+      ? controller.ready().personalExportSetup
+      : undefined;
   const [error, setError] = useState<unknown>(null);
   return (
     <>
       <IonItem button onClick={() => open("/groups")}>
         <IonLabel>{t("groups")}</IonLabel>
       </IonItem>
+      {exportSetup && (
+        <IonItem button onClick={() => setExporting(true)}>
+          <IonLabel>{t("personalExportTitle")}</IonLabel>
+        </IonItem>
+      )}
+      {exporting && exportSetup && (
+        <PersonalExportDialog
+          create={exportSetup}
+          onClose={() => setExporting(false)}
+        />
+      )}
       {state.status !== "unselected" &&
         state.status !== "signed-out" &&
         state.status !== "checking-auth" && (

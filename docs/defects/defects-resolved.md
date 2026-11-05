@@ -1,5 +1,137 @@
 # Resolved defects
 
+## D899 — Registration can post after a synchronous controller-change cancellation
+
+The first personal export UI integration run passes six cases and fails four in
+6.13 seconds (8.33-second graph). A registration lookup dispatches controllerchange
+and resolves in the same turn. The lookup result wins the promise race, and the
+new registrar posts an offer despite cancellation. Recheck the deadline after
+lookup before validating or transferring ports. Preserve the no-post assertion.
+Original log: `.local/personal-export-ui-integrations-first.log`.
+
+## D900 — New download registrar maps schema refusals to generic storage failure
+
+The same first run refuses malformed acknowledgment fields and redundant workers,
+but maps Zod validation errors to recovery_failed instead of invalid_input. Preserve
+strict refusal and classify schema errors explicitly at the new registration
+boundary; do not expose validation diagnostics or payloads.
+
+## D901 — Retry fixture resolves the previous archive before its new handoff
+
+The same first run times out the expired-offer retry case at its unchanged
+five-second deadline. The fixture waits for the run call count, which advances
+before the new registration handoff installs its completion resolver. Wait for
+the observable ready state before completing the second archive. Do not increase
+the deadline or remove the same-key/fresh-capture assertions.
+
+## D902 — New browser recovery fixture widens captured row buffers
+
+The first static UI graph passes five tasks and fails root types in 12.343 seconds:
+the expected captured-row map uses Uint8Array with ArrayBufferLike while the
+independent recovery fixture requires owned ArrayBuffer bytes. Type the existing
+TextEncoder output precisely. No shared buffers or casts are introduced.
+Original log: `.local/personal-export-ui-static-first.log`.
+
+## D903 — Draft browser cleanup assertion checks the wrong identifier and level
+
+Review of the new UI browser test finds its initial absence assertion compares a
+capture ID with OPFS root children. Archive jobs have their own IDs under the
+owned staging namespace, so this cannot detect retained export files. Enumerate
+the actual staging namespace and require it to be empty after delivery. This is a
+review finding before the new browser run, not observed cleanup failure.
+
+D902 follow-up: the first replacement targeted a multiline declaration while the
+file used one line. The repeated static run still rejects the unchanged buffer
+type; `.local/personal-export-ui-static-corrected.log` is not corrected proof.
+Apply a checked replacement to the actual declaration before rerunning.
+
+## D904 — New registrar fixture uses a constructor value as an ambient type
+
+The package graph passes ten tasks and all 25 existing component cases, then
+platform test types reject MessageChannel as a type in the channel cleanup list
+(8.707-second graph). Use InstanceType of the native constructor, matching this
+package's ES-only ambient contract. Browser execution did not start because the
+sequential gate stopped on this failure. Original log:
+`.local/personal-export-ui-packages.log`.
+
+## D905 — WebKit export UI receives an unconfirmed transport result
+
+The first actual UI run passes both Chromium languages but fails both WebKit
+languages before the Save link appears (71.757-second graph). WebKit displays the
+retry form with transport_outcome_unknown. Preserve the unchanged twenty-second
+readiness assertion, the original log and copied browser results; collect bounded
+synthetic operation-stage diagnostics before assigning a root cause. This run does
+not prove a working WebKit UI or a production transport defect.
+Original log: `.local/personal-export-ui-browser-first.log`.
+
+D905 investigation: moving interception to the browser context still fails the
+unchanged WebKit case (31.036 seconds). Read-only fetch instrumentation records
+successful bootstrap before control, then network failures for change reads and
+personal export; only bootstrap reaches the synthetic handler. The diagnostic run
+fails in 33.73 seconds. Replace route interception with a disposable local HTTPS
+gateway accepting only the synthetic project and app origin. Keep real service
+worker code, destination validation, CORS and native response URLs. This is test
+infrastructure, not a production exception or hosted validation claim.
+
+## D906 — Native gateway fixture invokes an unlisted system certificate binary
+
+The gateway's first static graph passes four tasks, then unused-dependency checking
+rejects openssl as an unlisted binary (6.989 seconds). The repository already uses
+this system utility for local TLS verification. Declare the root fixture's exact
+system-binary dependency and document its disposable certificate purpose; retain
+all unused-source/dependency checks. No browser run began after the failed gate.
+Original log: `.local/personal-export-ui-gateway-static.log`.
+
+## D907 — Gateway socket cleanup assumes a narrower Node connection type
+
+The next static graph passes five tasks, then root types reject an HTTP connection
+stream in a Socket-only cleanup set (8.507 seconds). The fixture only needs the
+shared Duplex destroy/close surface, which also covers TLS and TCP sockets. Use
+that precise common type without casting or dropping any cleanup owner.
+Original log: `.local/personal-export-ui-gateway-static-corrected.log`.
+
+## D908 — Native gateway duplicates differently cased no-store response headers
+
+The first native-gateway WebKit run reaches seven RPC requests and captures rows,
+resolving the prior network interception failure, but rejects image signing before
+the byte download (31.854-second graph). The fixture combines an uppercase default
+Cache-Control with the handler's lowercase cache-control. A separate native HTTP
+counterexample returns the joined value "no-store, no-store", which the production
+image boundary correctly refuses. Merge via the case-insensitive Headers API;
+retain the strict production check. Original logs:
+`.local/personal-export-ui-gateway-browser.log` and
+`.local/personal-export-ui-header-counterexample.log`.
+
+D905/D908 verification: all four English/Spanish native UI flows pass in Chromium
+and WebKit in 32.8 seconds (39.363-second graph). Each uses actual local SQL,
+production crypto/archive workers, the production service worker, credential-free
+image bytes and a saved attachment recovered independently after capture removal.
+No runtime destination, header or deadline check was relaxed.
+
+## D909 — New gateway teardown can skip another owned resource after close failure
+
+Review finds sequential gateway listener cleanup can skip the second listener and
+certificate directory if the first close fails; the outer fixture can likewise
+skip its browser profile after gateway failure. Attempt both listener closures,
+always remove the owned certificate directory, and put profile removal in its own
+finally. This is a review finding, not an observed leaked resource in the passing
+browser run. Keep teardown failures visible.
+
+## D910 — Native cancellation fixture uses a browser option absent from Node ambient fetch
+
+Expanded cancellation controls fail root types at two direct browser fetch calls:
+Node's RequestInit ambient declaration omits cache (11.913-second graph, five tasks
+passed). Preserve the actual no-store requests with an explicitly inferred browser
+options object passed through the structural fetch boundary. No assertion or
+production cache behavior changes; browser execution had not begun.
+Original log: `.local/personal-export-ui-final-static.log`.
+
+D899–D910 resolution: all ten registrar/controller controls and all 144 affected
+integration cases pass. Final static and package types/lint/builds pass, and all
+eight expanded native Chromium/WebKit UI cases pass with unchanged deadlines,
+actual source equality, precise refusals and cleanup assertions. Original failed
+and unchanged runs remain separately identified above and in the UI evidence.
+
 ## D898 — Failed Worker notice accepts an unexpected transferred port
 
 Boundary review finds that failed notices bypass the port-count check, leaving an

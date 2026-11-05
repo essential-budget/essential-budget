@@ -1,4 +1,9 @@
 import {
+  createPersonalExportSetup,
+  type PersonalExportSetup,
+} from "./personal-export-setup.js";
+import type { createBrowserArchiveDelivery } from "./browser-archive-delivery.js";
+import {
   createBrowserPersonalExportWorker,
   type PersonalExportWorkerPort,
 } from "./browser-personal-export-worker.js";
@@ -59,6 +64,7 @@ export function createBrowserSession(
     now?: () => number;
     createRecoveryWorker?: () => RecoveryWorkerPort;
     createPersonalExportWorker?: () => PersonalExportWorkerPort;
+    archiveDelivery?: ReturnType<typeof createBrowserArchiveDelivery>;
     realtime?: {
       transport: WebSocketLikeConstructor;
       foreground?(listener: () => void): () => void;
@@ -83,6 +89,7 @@ export function createBrowserSession(
   let budgets: BudgetCollection | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
+  let personalExportSetup: (() => PersonalExportSetup) | undefined;
   let recoverySetup: ((budgetId: string) => RecoverySetup) | undefined;
   let convergence: CollectionConvergence | undefined;
   let subscriptions: ReturnType<typeof createHostedSubscriptions> | undefined;
@@ -115,6 +122,7 @@ export function createBrowserSession(
     personalArchive = undefined;
     recoveryCrypto = undefined;
     recoverySetup = undefined;
+    personalExportSetup = undefined;
     identity = null;
     scope.clear();
   }
@@ -272,6 +280,29 @@ export function createBrowserSession(
               lifetime,
               keys,
               crypto,
+            });
+          };
+        }
+        if (
+          snapshot.status === "ready" &&
+          recoveryCrypto &&
+          personalArchive &&
+          effects.archiveDelivery &&
+          !personalExportSetup
+        ) {
+          const captured = snapshot.context;
+          const crypto = recoveryCrypto;
+          const archive = personalArchive;
+          const delivery = effects.archiveDelivery;
+          const lifetime = scope.captureSession(captured).signal;
+          personalExportSetup = () => {
+            scope.captureSession(captured);
+            return createPersonalExportSetup({
+              context: captured,
+              lifetime,
+              crypto,
+              archive,
+              delivery,
             });
           };
         }
@@ -462,6 +493,7 @@ export function createBrowserSession(
         personalArchive,
         budgets,
         recoverySetup,
+        personalExportSetup,
         convergence,
         context: state.context,
         bootstrap: state.bootstrap,

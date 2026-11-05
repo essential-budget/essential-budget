@@ -1,6 +1,26 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1081 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1089 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Localized personal export and native delivery in 05.5
+
+The [localized personal export increment](../plans/migration/evidence/05.5-personal-export-ui.md)
+adds the signed-in English/Spanish export dialog, explicit device preferences,
+passphrase recovery preparation and bounded service-worker registration. Both
+browsers save actual encrypted attachments that independently recover all thirteen
+personal SQL kinds and images after capture removal. Retry, cancel and modal closure
+revoke native offers and release staging files. Full streamed restore, budget export
+controls and pending-job startup recovery remain required. Continue website/PWA work
+without GCP or desktop prerequisites.
+
+The existing archive-delivery pure module now checks exact app-worker scope,
+script and activation. Platform effects own registration and transient UI state.
+The fixture gateway uses the existing OpenSSL system utility for disposable local
+certificates; no package dependency or production TLS policy changes. Source
+inventory is 1,089; frontend is 0.0.87. All 1,180 units/139 files pass; 156 pure
+files retain per-file four-metric 100%, totaling 3,588 statements, 2,798 branches,
+769 functions and 3,309 lines. All 144 affected integrations/fourteen suites pass.
+Whole-phase acceptance remains open; final evidence records each gate.
 
 ## Disposable personal export Worker in 05.5
 

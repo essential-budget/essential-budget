@@ -4322,5 +4322,37 @@
   "packages/platform/tests/browser-personal-export-worker.integration.test.ts": {
     "kind": "test",
     "reason": "Real channel controls verify current-session Worker admission, exact read correlation, cancellation, late-image erasure, bounded lost-peer cleanup and retries"
+  },
+  "packages/platform/src/browser-archive-delivery.ts": {
+    "kind": "effect",
+    "reason": "Bounded current-service-worker registration and native message-port ownership; destination policy is measured in core"
+  },
+  "packages/platform/src/personal-export-setup.ts": {
+    "kind": "effect",
+    "reason": "Ephemeral session-scoped cryptographic preparation, capture, archive delivery and cancellation orchestration"
+  },
+  "apps/web/src/PersonalExportDialog.tsx": {
+    "kind": "component",
+    "reason": "Localized Ionic export form and modal lifecycle; separate component and browser verification"
+  },
+  "packages/platform/tests/browser-archive-delivery.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/platform/tests/personal-export-setup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "scripts/browser/pwa-app-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Isolated native browser fixture and synthetic SQL export recovery verification; no hosted credentials"
+  },
+  "scripts/browser/personal-export.spec.ts": {
+    "kind": "test",
+    "reason": "Isolated native browser fixture and synthetic SQL export recovery verification; no hosted credentials"
+  },
+  "scripts/browser/pwa-gateway-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Disposable loopback HTTPS proxy accepts only the synthetic project and isolated app origin for native service-worker network tests"
   }
 }

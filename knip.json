@@ -7,7 +7,8 @@
         "scripts/build-local-baseline.ts",
         "scripts/tests/**/*.unit.test.ts"
       ],
-      "project": ["scripts/**/*.{ts,mjs}", "*.{ts,mjs}"]
+      "project": ["scripts/**/*.{ts,mjs}", "*.{ts,mjs}"],
+      "ignoreBinaries": ["openssl"]
     },
     "apps/web": {
       "entry": ["tests/**/*.{ts,tsx}"],

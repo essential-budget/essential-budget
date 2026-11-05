@@ -6,6 +6,7 @@ import { setupIonicReact } from "@ionic/react";
 import {
   createPreferenceStore,
   createBrowserSession,
+  createBrowserArchiveDelivery,
   createBrowserConnections,
   previewLocale,
   runtimeSchema,
@@ -67,6 +68,15 @@ const browser =
         mutationStorage: localStorage,
         createRecoveryWorker,
         createPersonalExportWorker,
+        ...("serviceWorker" in navigator
+          ? {
+              archiveDelivery: createBrowserArchiveDelivery({
+                base: new URL(import.meta.env.BASE_URL, location.origin).href,
+                workers: navigator.serviceWorker,
+                createChannel: () => new MessageChannel(),
+              }),
+            }
+          : {}),
         realtime: {
           transport: WebSocket,
           foreground: (listener) => {

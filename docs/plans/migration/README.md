@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [localized personal export increment](evidence/05.5-personal-export-ui.md)
+adds the signed-in English/Spanish export dialog, explicit device preferences,
+passphrase recovery preparation and bounded service-worker registration. Both
+browsers save actual encrypted attachments that independently recover all thirteen
+personal SQL kinds and images after capture removal. Retry, cancel and modal closure
+revoke native offers and release staging files. Full streamed restore, budget export
+controls and pending-job startup recovery remain required. Continue website/PWA work
+without GCP or desktop prerequisites.
+
 The [disposable personal export Worker increment](evidence/05.5-personal-export-worker.md)
 connects active-session capture and image reads to a dedicated archive Worker.
 Only validated requests, image bytes and encrypted recovery material cross the

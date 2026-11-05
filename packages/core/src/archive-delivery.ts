@@ -195,3 +195,23 @@ export const archiveDeliveryClientSchema = z.object({
 export function archiveDeliveryPathPrefix(scope: string): string {
   return new URL(route, scopeUrl(scope)).pathname;
 }
+
+/** Only the activated worker installed by this app may own a download offer. */
+export function requireArchiveDeliveryWorker(
+  base: string,
+  value: unknown,
+): void {
+  const expected = scopeUrl(base);
+  const worker = z
+    .strictObject({
+      scope: z.string(),
+      scriptURL: z.string(),
+      state: z.literal("activated"),
+    })
+    .parse(value);
+  if (
+    worker.scope !== expected.href ||
+    worker.scriptURL !== new URL("sw.js", expected).href
+  )
+    throw new DomainError("invalid_input");
+}

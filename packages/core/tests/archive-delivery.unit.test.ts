@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  requireArchiveDeliveryWorker,
   archiveDeliveryClientSchema,
   archiveDeliveryPathPrefix,
   archiveDeliveryRegistrationSchema,
@@ -239,4 +240,22 @@ describe("bounded one-use archive delivery protocol", () => {
     ])
       expect(matchesArchiveDeliveryClient(scope, url)).toBe(false);
   });
+});
+
+it("binds download registration to the activated app worker and exact base", () => {
+  const base = "https://example.test/budget/";
+  const worker = { scope: base, scriptURL: base + "sw.js", state: "activated" };
+  expect(requireArchiveDeliveryWorker(base, worker)).toBeUndefined();
+  for (const value of [
+    { ...worker, scope: "https://example.test/" },
+    { ...worker, scriptURL: base + "other.js" },
+    { ...worker, scriptURL: base + "sw.js?token=private" },
+    { ...worker, state: "installing" },
+    { ...worker, state: "redundant" },
+    { ...worker, secret: "forbidden" },
+  ])
+    expect(() => requireArchiveDeliveryWorker(base, value)).toThrow();
+  expect(() =>
+    requireArchiveDeliveryWorker("http://example.test/", worker),
+  ).toThrow();
 });
