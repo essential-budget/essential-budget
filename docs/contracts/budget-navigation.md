@@ -97,3 +97,13 @@ not stored. Writes persist before publication and retain explicit retry on failu
 Personal export can capture the layout with other device preferences; restore adopts
 it only when the person selects that existing option. No budget authority derives
 from a device layout. See the [grid evidence](../plans/migration/evidence/06.2-budget-grid.md).
+
+## Responsive list actions
+
+Toolbar actions use actual measured widths and retained left-first priority.
+Overflow entries retain the same current permissions and pending-write guards.
+Hidden measurement buttons are inert. More Options supports keyboard and touch;
+choosing an action waits for the overflow modal's dismissal before opening the
+feature. Resizing away the menu restores focus to an enabled visible action.
+No action executes after unmount or after its latest permissions disable it.
+See the [toolbar evidence](../plans/migration/evidence/06.2-budget-toolbar.md).

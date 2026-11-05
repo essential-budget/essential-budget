@@ -51,8 +51,10 @@ visibility/order/sizing. Encrypted personal export and explicit restore include
 the device layout. Its SQL, platform, unit, browser, mutation and visual evidence
 is recorded separately; frontend advances to 0.0.98.
 
-Continue D1014 responsive toolbar overflow and actual financial Open readiness,
-then accounts/categories. Appearance/sharing and later creation modes remain
+The [responsive toolbar checkpoint](evidence/06.2-budget-toolbar.md) resolves
+D1014 with measured overflow, keyboard/touch access and modal/focus lifecycle.
+Its 42 native browser regressions pass; frontend advances to 0.0.99. Continue
+actual financial Open readiness, then accounts/categories. Appearance/sharing and later creation modes remain
 pending. No whole 06.2 acceptance is inferred.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
