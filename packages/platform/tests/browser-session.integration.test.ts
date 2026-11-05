@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { personalPortableKinds } from "@essential-budget/core/portable-manifest";
+import { personalExportRequestSchema } from "@essential-budget/core/personal-export";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createBrowserSession,
@@ -49,6 +51,71 @@ function fixture(
   return { controller, storage, fetch };
 }
 describe("real Auth client and browser session composition", () => {
+  it("supplies current credentials to personal capture and stops a retained export on sign-out", async () => {
+    const exportId = "00000000-0000-4000-8000-000000000031",
+      requestId = "00000000-0000-4000-8000-000000000032";
+    const operations: string[] = [];
+    const { controller } = fixture((url, init) => {
+      if (url.endsWith("/fn_personal_export")) {
+        expect(new Headers(init.headers).get("authorization")).toBe(
+          `Bearer ${authSession().access_token}`,
+        );
+        const request = personalExportRequestSchema.parse(
+          JSON.parse(String(init.body)).request,
+        );
+        operations.push(request.operation);
+        return authResponse(
+          url,
+          request.operation === "begin"
+            ? { operation: "begin", requestId, exportId }
+            : {
+                operation: "renew",
+                exportId,
+                sourceId: sessionUser,
+                scope: "personal-assets",
+                capturedAt: "2026-11-04T00:00:00.000Z",
+                expiresAt: "2026-11-04T01:00:00.000Z",
+                rowCount: 1,
+                byteCount: 2,
+                imageCount: 0,
+                contents: Object.fromEntries(
+                  personalPortableKinds.map((kind) => [
+                    kind,
+                    kind === "user-settings" ? 1 : 0,
+                  ]),
+                ),
+              },
+        );
+      }
+      return authResponse(
+        url,
+        url.includes("/token?")
+          ? authSession()
+          : url.includes("/logout?")
+            ? null
+            : readyBootstrap(),
+        url.includes("/logout?") ? 204 : 200,
+      );
+    });
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const current = controller.ready(),
+      work = vi.fn(() => new Promise<never>(() => {}));
+    const request = { operation: "begin", requestId, devicePreferences: null };
+    const checked = expect(
+      current.personalExport.run(current.context, request, work),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    await expect.poll(() => work.mock.calls.length).toBe(1);
+    expect(operations).toEqual(["begin", "renew"]);
+    await controller.signOut();
+    await checked;
+    expect(operations).toEqual(["begin", "renew"]);
+    await expect(
+      current.personalExport.run(current.context, request, work),
+    ).rejects.toMatchObject({ code: "cancelled" });
+  });
   it("supplies current Auth credentials to restored images and invalidates an in-flight upload on sign-out", async () => {
     let uploadSignal: AbortSignal | null | undefined;
     const { controller, fetch } = fixture((url, init) => {

@@ -4194,5 +4194,17 @@
   "packages/platform/tests/personal-export.integration.test.ts": {
     "kind": "fixture",
     "reason": "Synthetic personal export contract, framing and current-session transport controls"
+  },
+  "packages/platform/src/renewing-data-session.ts": {
+    "kind": "effect",
+    "reason": "Shared scoped lease lifetime, deadlines, cancellation and bounded cleanup orchestration"
+  },
+  "packages/platform/src/personal-export-session.ts": {
+    "kind": "effect",
+    "reason": "Current-user personal capture admission, validated renewal and bounded scheduled disposal composition"
+  },
+  "packages/platform/tests/personal-export-session.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic capture lifetime, current-session invalidation, exact retry, expiry and cleanup controls"
   }
 }

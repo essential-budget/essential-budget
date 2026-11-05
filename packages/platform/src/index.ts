@@ -312,3 +312,8 @@ export {
   type PersonalExportPart,
   type PersonalExportReadContext,
 } from "@essential-budget/core/personal-export";
+
+export {
+  createPersonalExportSession,
+  type HeldPersonalExport,
+} from "./personal-export-session.js";

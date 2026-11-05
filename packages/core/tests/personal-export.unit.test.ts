@@ -6,6 +6,7 @@ import {
   personalExportRequestSchema,
   personalExportResultSchema,
   requirePersonalExportResult,
+  requirePersonalExportRenewal,
   decodePersonalExportPart,
   type PersonalExportPart,
 } from "../src/personal-export.js";
@@ -59,6 +60,29 @@ const expectation = {
   offsets: {},
 };
 describe("personal export wire and immutable content boundaries", () => {
+  it("preserves every captured field across renewal and rejects a shorter lease", () => {
+    const next = { ...context, expiresAt: "2026-01-01T02:00:00.000Z" };
+    expect(requirePersonalExportRenewal(context, next)).toEqual(next);
+    expect(requirePersonalExportRenewal(context, context)).toEqual(context);
+    for (const change of [
+      { exportId: id(4) },
+      { sourceId: id(4) },
+      { capturedAt: "2026-01-01T00:00:00.001Z" },
+      { rowCount: 3, contents: { ...context.contents, notification: 2 } },
+      { byteCount: 5 },
+      {
+        imageCount: 1,
+        contents: { ...context.contents, notification: 0, "file-object": 1 },
+      },
+      { expiresAt: "2026-01-01T00:30:00.000Z" },
+      { contents: { ...context.contents, notification: 0, "product-name": 1 } },
+    ])
+      expect(() =>
+        requirePersonalExportRenewal(context, { ...context, ...change }),
+      ).toThrowError(expect.objectContaining({ code: "invalid_input" }));
+    expect(() => requirePersonalExportRenewal(null, next)).toThrow();
+    expect(() => requirePersonalExportRenewal(context, null)).toThrow();
+  });
   it("accepts strict capture choices and every correlated operation", () => {
     expect(personalExportRequestSchema.parse(begin)).toEqual(begin);
     expect(

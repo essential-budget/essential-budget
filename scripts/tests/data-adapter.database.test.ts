@@ -19,6 +19,7 @@ import {
 } from "./portable-restore-fixture.js";
 import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
 import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createPersonalExportSession } from "../../packages/platform/src/personal-export-session.js";
 import { databaseFailure } from "../../packages/platform/src/database-errors.js";
 import { dataConformance } from "../../packages/platform/probes/data-conformance.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
@@ -254,6 +255,33 @@ it("runs every shared data method against actual committed SQL and independent f
       "SELECT count(*) FROM eb_private.personal_export_sessions",
     ),
   ).toBe("0");
+  const exportSession = createPersonalExportSession({
+    connection,
+    scope,
+    exports: adapter.personalExports,
+  });
+  const heldExport = await exportSession.run(
+    session,
+    { ...personalRequest, requestId: id(9921) },
+    async (held) => {
+      held.assertActive();
+      expect(held.capture.sourceId).toBe(session.userId);
+      expect(held.capture.rowCount).toBe(captured.rowCount);
+      expect(
+        await adapter.personalExports.execute(session, {
+          operation: "context",
+          exportId: held.capture.exportId,
+        }),
+      ).toMatchObject({ ...held.capture, operation: "context" });
+      return held.capture.exportId;
+    },
+  );
+  expect(heldExport.release).toBe("confirmed");
+  expect(
+    await database.sql(
+      "SELECT (SELECT count(*) FROM eb_private.personal_export_sessions),(SELECT count(*) FROM public.object_pins),(SELECT count(*) FROM eb_private.personal_export_receipts)",
+    ),
+  ).toBe("0|0|2");
   const restore = restoreStageRequestSchema.parse({
     operation: "begin",
     requestId: id(9903),

@@ -62,6 +62,29 @@ export const personalExportContextSchema = z
     );
   });
 export type PersonalExportContext = z.infer<typeof personalExportContextSchema>;
+
+/** Renewal may extend only the lease, never replace captured contents or identity. */
+export function requirePersonalExportRenewal(
+  previous: unknown,
+  reply: unknown,
+): PersonalExportContext {
+  const before = personalExportContextSchema.parse(previous),
+    after = personalExportContextSchema.parse(reply);
+  if (
+    before.exportId !== after.exportId ||
+    before.sourceId !== after.sourceId ||
+    before.capturedAt !== after.capturedAt ||
+    before.rowCount !== after.rowCount ||
+    before.byteCount !== after.byteCount ||
+    before.imageCount !== after.imageCount ||
+    after.expiresAt < before.expiresAt ||
+    !personalPortableKinds.every(
+      (kind) => before.contents[kind] === after.contents[kind],
+    )
+  )
+    throw new DomainError("invalid_input");
+  return after;
+}
 export const personalExportPartSchema = snapshotFragmentSchema
   .extend({
     ...target,

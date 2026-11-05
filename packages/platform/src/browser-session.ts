@@ -1,4 +1,5 @@
 import { createHostedRestoreImages } from "./hosted-restore-images.js";
+import { createPersonalExportSession } from "./personal-export-session.js";
 import { createRecoverySetup, type RecoverySetup } from "./recovery-setup.js";
 import {
   createBrowserRecoveryCrypto,
@@ -67,6 +68,8 @@ export function createBrowserSession(
   let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
   let data: DataAdapter | undefined;
   let restoreImages: ReturnType<typeof createHostedRestoreImages> | undefined;
+  let personalExport:
+    ReturnType<typeof createPersonalExportSession> | undefined;
   let budgets: BudgetCollection | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
@@ -97,6 +100,7 @@ export function createBrowserSession(
     bootstrap = undefined;
     data = undefined;
     restoreImages = undefined;
+    personalExport = undefined;
     recoveryCrypto = undefined;
     recoverySetup = undefined;
     identity = null;
@@ -171,6 +175,11 @@ export function createBrowserSession(
             credentials: (signal) => currentAuth.credentials(signal),
           },
         ),
+      });
+      personalExport = createPersonalExportSession({
+        connection: context,
+        scope,
+        exports: data.personalExports,
       });
       restoreImages = createHostedRestoreImages({
         connection: context,
@@ -411,6 +420,7 @@ export function createBrowserSession(
         closed ||
         !data ||
         !restoreImages ||
+        !personalExport ||
         !budgets ||
         state.status !== "ready"
       )
@@ -419,6 +429,7 @@ export function createBrowserSession(
       return {
         data,
         restoreImages,
+        personalExport,
         budgets,
         recoverySetup,
         convergence,
