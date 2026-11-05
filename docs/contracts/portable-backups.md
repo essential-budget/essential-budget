@@ -10,6 +10,17 @@ device-preference adoption, complete recovery and budget export screens, and sta
 recovery of pending temporary jobs remain required. Metadata, CRC or authentication
 alone never establishes a verified domain restore.
 
+## Renewable staged restore coordination
+
+The active browser session creates one renewable owner per archive. Begin replay
+renews before use; later renewal retains immutable source identity and established
+selection. Session or connection loss invalidates work. The bounded writer verifies
+one part and appends exact 64 KiB chunks, confirms replies, seals rows and resumes
+projection from status. Selection totals describe the group; projection totals and
+positions belong to each stage. Every selected stage must finish projection before
+review. Known restore errors keep their specific product codes, and disposal reports
+uncertainty honestly. See [coordinator evidence](../plans/migration/evidence/05.5-restore-coordinator.md).
+
 ## Data and projection before images
 
 The selected archive owns an encrypted descriptor spool. Recovery validates every

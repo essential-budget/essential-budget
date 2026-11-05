@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1089 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1095 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Renewable restore coordination in 05.5
+
+The [renewable restore coordinator](../plans/migration/evidence/05.5-restore-coordinator.md) binds
+staged archives to the current session, appends exact bounded chunks and resumes
+per-stage projection from committed progress. Real local SQL composes a 130-account
+budget and personal settings into one durable atomic restore, confirmed by readback.
+Full Worker/group orchestration, verified image delivery and localized recovery
+remain required. Continue website/PWA implementation without GCP or desktop.
+
+Six new effect/fixture modules bring the inventory to 1,095. Pure policies extend
+existing measured modules; all 156 retain per-file four-metric 100%, with
+3,630/2,846/776/3,349 statements/branches/functions/lines. No dependency, database
+schema or UI version change is included.
 
 ## Ordered streamed recovery in 05.5
 

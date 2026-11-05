@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## Renewable restore coordination; continue disposable recovery flow (2026-11-04)
+
+Ordered recovery is committed as `7f6fd94`, documentation mirror `1d5b5f3`, with
+671 original non-document files and staged bytes preserved. The current increment
+adds current-session renewable staging, exact bounded appends, committed per-stage
+projection/resume and cooperative part progress. Real SQL composes a 130-account
+budget with personal settings, reviews both and confirms durable atomic publication.
+The incomplete-row refusal preserves live data. See the
+[coordinator evidence](evidence/05.5-restore-coordinator.md).
+
+All 21 SQL cases, 100 affected integrations and sixteen native browser cases pass.
+The final idle-consumer cleanup correction additionally passes all 32 targeted
+session/writer/browser cases. All 1,187 units/139 files pass; every one of 156 pure
+files meets per-file four-metric 100% (3,630/2,846/776/3,349). Final package builds,
+lint/types, web artifacts and all twenty mutation/recovery smoke cases pass.
+Inventory is 1,095; frontend remains 0.0.87 with no UI change; catalog/dependencies
+remain unchanged. Sixteen implementation and 156 actual pure hashes are bound under
+`.local/restore-coordinator-`. Complete formatting and final source/artifact hygiene
+pass with 1,449 sources/37 artifacts. All bound hashes and actual coverage match;
+owned temporary resources are absent. The final documentation edit receives another
+hygiene check before guarded commit/mirror with privacy/link and original-byte checks.
+D913–D919 preserve original failures and verified corrections. D920 next unused.
+
+Continue the disposable restore Worker and complete selected-file/group orchestration,
+verified images, durable completion and explicit device preference adoption, then
+localized recovery. Budget export controls and startup cleanup remain required.
+Phase 05 remains In progress. Continue without GCP or desktop prerequisites;
+checkpoints and compaction do not stop implementation.
+
 ## Ordered recovery; continue current-session restore composition (2026-11-04)
 
 Personal export UI is committed as `a5d9ca2`, documentation mirror `97d9d28`, with

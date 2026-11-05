@@ -1,5 +1,12 @@
 # Migration execution guide
 
+The [renewable restore coordinator](evidence/05.5-restore-coordinator.md) binds
+staged archives to the current session, appends exact bounded chunks and resumes
+per-stage projection from committed progress. Real local SQL composes a 130-account
+budget and personal settings into one durable atomic restore, confirmed by readback.
+Full Worker/group orchestration, verified image delivery and localized recovery
+remain required. Continue website/PWA implementation without GCP or desktop.
+
 The [ordered recovery increment](evidence/05.5-restore-image-order.md) validates
 all source rows before processing any image, using bounded encrypted descriptors.
 A cooperative projection boundary preserves cancellation and original failures.
