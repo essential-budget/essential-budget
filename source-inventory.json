@@ -4934,5 +4934,21 @@
   "scripts/tests/budget-contents.database.test.ts": {
     "kind": "test",
     "reason": "Actual SQL financial list authorization, scope, normalization, ordering and grants"
+  },
+  "packages/core/src/budget-entry.ts": {
+    "kind": "pure",
+    "reason": "Financial snapshot coherence and retained required-setup destination policy"
+  },
+  "packages/platform/src/budget-entry-session.ts": {
+    "kind": "effect",
+    "reason": "Concurrent scoped financial reads, bounded coherence retry, cancellation and budget-entry lifetime"
+  },
+  "packages/core/tests/budget-entry.unit.test.ts": {
+    "kind": "test",
+    "reason": "Required-setup destination, coherent financial reads and detached readonly snapshots"
+  },
+  "packages/platform/tests/budget-entry-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Concurrent entry reads, bounded coherence retry, failure cleanup, cancellation and reentrant lifecycle"
   }
 }

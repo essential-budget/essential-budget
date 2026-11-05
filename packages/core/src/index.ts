@@ -174,3 +174,4 @@ export {
   type ReconciliationState,
 } from "./reconciliation.js";
 export * from "./budget-contents.js";
+export * from "./budget-entry.js";

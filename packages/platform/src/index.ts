@@ -390,3 +390,8 @@ export {
 } from "@essential-budget/core/budget-navigation";
 
 export * from "@essential-budget/core/budget-ownership";
+export {
+  createBudgetEntrySession,
+  type BudgetEntrySession,
+} from "./budget-entry-session.js";
+export type { BudgetEntry } from "@essential-budget/core";

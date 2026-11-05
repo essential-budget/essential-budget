@@ -14187,3 +14187,48 @@ scope and no client execution, regenerate both read catalogs, then repeat the ex
 matrix and catalog checks. No privilege or comparison exception is authorized.
 
 D1027 resolution: Both catalogs regenerate from disposable databases. The prior hosted-only grid helper is explicitly private in both inventories. All twenty-four complete privilege/catalog cases pass in 15.734 seconds without cached tasks; client grants and exact comparisons remain unchanged.
+
+## D1028 — Entry fixture aliases all three read mocks
+
+The first entry checks pass both pure cases and seven of ten controller cases.
+Three call-count assertions fail because vi.fn applied to an existing mock retains
+that mock identity, so all three read names share implementations and counters.
+Preserve `.local/budget-entry-first-tests.log`. Build independent mocks from a plain
+async function and repeat concurrency, bounded-retry and reentrant-publication
+assertions without altering their counts or deadlines.
+
+D1028 resolution: Independent mocks are built from a plain async function. The original concurrency, coherence retry and reentrant call-count assertions pass; the full platform graph includes all thirteen final controller cases.
+
+## D1029 — Entry failure publication can reuse an already-aborted opening
+
+Review of the new entry controller finds that an explicit retry from an error
+subscriber can still see the failed opening before its finally block clears it.
+The same-budget coalescing check would return that aborted promise. Coalesce only
+live openings, and verify that a reentrant explicit retry receives a distinct
+promise and cannot be cleared by the prior opening's cleanup. This is a review
+finding; no production user failure or failed test run is asserted.
+
+D1029 resolution: Only a live opening can coalesce. A synchronous explicit retry receives a different promise, succeeds and survives cleanup from the failed opening; the regression passes in the full integration graph.
+
+## D1030 — Entry fixture leaves its signal parameter unused
+
+The first static entry graph passes seven tasks before lint rejects the fixture's
+unused final options parameter. Preserve `.local/budget-entry-static-first.log`.
+Make the ordinary fake read respect its supplied abort signal and keep the explicit
+ignores-cancellation test override separate; do not change lint rules.
+
+D1030 resolution: The ordinary fixture read consumes its signal and rejects if already aborted. Explicit late-response tests still override cancellation. The final seventeen static/build/component tasks pass with unchanged lint rules.
+
+## D1031 — Replacement entry reads race canceled adapter-slot cleanup
+
+A focused controller test over the real DataAdapter reproduces retry_later when
+switching budgets while three reads are pending. The old reads are aborted but
+still hold their slots until asynchronous cleanup runs, so immediate replacement
+reads hit the unchanged concurrency bound. Preserve
+`.local/budget-entry-adapter-switch-first.log`; its one selected case fails and
+also reports the skipped cleanup assertion after that failure. Wait for the
+canceled opening's settlement before replacement work, keep immediate state
+invalidation and cancellation, and verify the original concurrency limit. Do not
+add sleeps, increase the limit or discard the late-response checks.
+
+D1031 resolution: Replacement reads await the canceled opening settlement while financial state is invalidated immediately. Both direct budget switch and immediate close/reopen pass over the real DataAdapter with its original limit. All 937 platform cases pass; no sleep or limit change is introduced.

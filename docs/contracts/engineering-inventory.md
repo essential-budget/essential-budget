@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1234 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1238 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Budget-entry ownership in 06.2
+
+The [entry checkpoint](../plans/migration/evidence/06.2-budget-entry.md) separates
+pure snapshot/destination decisions from concurrent read and session lifecycle
+operations. It adds no dependency or stored data. The browser session owns one
+entry controller; switch/close/disposal cancel old work and preserve adapter-slot
+cleanup. All 176 pure files meet the four-metric gate, and all 937 platform cases
+pass. Retained financial route, mutation and convergence consumers remain next.
 
 ## Financial collections in 06.2
 

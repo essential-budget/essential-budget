@@ -37,3 +37,29 @@ They do not make grid selection a financial navigation action or declare an
 unimplemented destination complete. The next entry controller must start required
 reads concurrently, discard stale budget work and distinguish setup requirements
 from denied and retryable error states.
+
+## Budget-entry lifetime
+
+`BrowserSession.ready().budgetEntry` owns a single active financial opening for
+that instance and person. `open` starts account/category/flow reads concurrently;
+repeating the same pending opening coalesces. A coherent snapshot requires equal
+budget identifiers, permissions and revisions. One complete reread can reconcile
+an ordinary concurrent change; a second mismatch exposes a bounded retryable
+error. Required setup chooses the first empty Accounts, Categories or Flows
+segment, otherwise Planner.
+
+A budget switch clears the old snapshot and cancels its work immediately. New
+reads wait for the canceled opening to settle so it releases shared adapter slots.
+Close followed immediately by reopen follows the same rule. Errors abort unfinished
+siblings, clear financial data and preserve denied/authentication/membership states
+separately from retryable errors. Explicit retry cannot reuse a failed promise.
+Late responses and reentrant selection/disposal cannot publish into a newer
+opening. Sign-out, group changes and session teardown dispose the controller;
+a fresh sign-in receives a new idle controller.
+
+The entry result is parsed into detached data with a readonly root and readonly
+collection arrays. It does not persist budget selection, mutate financial records,
+or subscribe financial routes to live updates. Those consumers must use the
+existing navigation mutation, financial mutation pipeline and convergence boundary
+as their retained screens are implemented. No route placeholder is treated as a
+completed destination.

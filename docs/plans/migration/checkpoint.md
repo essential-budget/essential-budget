@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Budget-entry controller verified; continue account consumers (2026-11-05)
+
+Financial reads are committed as `7fae664`, with documents-only mirror `2f49bb3`;
+all 671 original non-document files and staged bytes were preserved. The current
+entry increment owns concurrent accounts/categories/flows reads for one active
+budget and session. Matching authority/revisions are required before publication;
+one bounded reread can repair ordinary concurrency. BrowserSession owns disposal.
+Frontend remains 0.0.99. See [entry evidence](evidence/06.2-budget-entry.md).
+
+All 937 platform integrations across ninety files, 1,277 units and seventeen
+static/build/component tasks pass. All 176 pure files meet per-file 100%
+statements/branches/functions/lines, totaling 4,108/3,291/877/3,800. The real adapter
+regression verifies slot release before replacement reads on both switch and
+immediate close/reopen. D1028–D1031 preserve original findings and scoped fixes.
+All twenty mutation/recovery smoke cases pass in 82.882 seconds, with three cached
+builds. Final formatting, source/coverage binding and owned-resource cleanup pass.
+Next unused defect ID is D1032.
+
+Record the guarded local implementation and documents-only mirror with
+`.local/budget-entry-commit-receipt.json`, then continue directly into account
+mutations and the retained account/category screens. The controller does not yet
+persist selection or subscribe financial routes to live updates. Use existing
+navigation mutation and collection-convergence boundaries when composing the
+actual screens; do not implement an alternate permission or data path.
+
+Reference AccountsView, AccountsGrid and AccountsToolbar have been inspected
+read-only. Port their retained SASS/components, editable metadata/balance controls,
+search/ordering and pending/conflict behavior. Do not retain commercial account
+quotas. Bank-linked account deletion remains owner-only because unlinking is an
+owner action. Account/category command unions still need replacement-on-delete
+and dependent cleanup, with hostile-client SQL proof. Shared mutation pipeline,
+optimistic state, committed receipt correlation and durable uncertain replay remain
+mandatory. The reference entry destination rule still chooses Accounts, Categories,
+Flows, then Planner according to real setup; do not substitute a placeholder or
+silently change that rule.
+
+Financial route UI, live convergence, selection, full 06.2/Phase 06, appearance/
+sharing and later destinations remain open. No GCP, desktop detour, new chat, final
+handoff or further permission is needed. Keep implementing after the local commit.
+
 ## Financial reads verified; continue budget-entry lifetime (2026-11-05)
 
 The toolbar prerequisite is committed as `7bae2d1`, with documents-only mirror

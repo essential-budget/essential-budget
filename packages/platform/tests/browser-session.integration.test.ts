@@ -930,3 +930,66 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
   await expect.poll(() => ready.budgets.getSnapshot().scopeRevision).toBe(5);
   expect(controller.ready().budgetNavigation).toBe(ready.budgetNavigation);
 });
+
+it("owns concurrent financial entry and clears retained snapshots and reads on sign-out", async () => {
+  const budgetId = sessionUser;
+  let blocked = false;
+  const hold = deferredAuth<void>(),
+    requests: string[] = [];
+  const { controller } = fixture(async (url, init) => {
+    if (
+      ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].some((name) =>
+        url.endsWith(name),
+      )
+    ) {
+      expect(JSON.parse(String(init.body))).toEqual({ request: { budgetId } });
+      requests.push(url);
+      if (blocked) await hold.promise;
+      return authResponse(url, {
+        budgetId,
+        permission: "view",
+        scopeRevision: 0,
+        items: [],
+      });
+    }
+    return authResponse(
+      url,
+      url.includes("/token?")
+        ? authSession()
+        : url.includes("/logout?")
+          ? null
+          : readyBootstrap(),
+      url.includes("/logout?") ? 204 : 200,
+    );
+  });
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const entry = controller.ready().budgetEntry;
+  await expect(entry.open(budgetId)).resolves.toMatchObject({
+    budgetId,
+    destination: "accounts",
+  });
+  expect(requests).toHaveLength(3);
+  blocked = true;
+  const pending = expect(entry.refresh()).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  await expect.poll(() => requests.length).toBe(6);
+  await controller.signOut();
+  await pending;
+  expect(entry.getSnapshot()).toMatchObject({
+    status: "closed",
+    budgetId: null,
+    entry: null,
+  });
+  hold.resolve(undefined);
+  await Promise.resolve();
+  expect(entry.getSnapshot().entry).toBeNull();
+  blocked = false;
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  expect(controller.ready().budgetEntry).not.toBe(entry);
+  expect(controller.ready().budgetEntry.getSnapshot().status).toBe("idle");
+});

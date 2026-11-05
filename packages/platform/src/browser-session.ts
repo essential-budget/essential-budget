@@ -1,4 +1,8 @@
 import {
+  createBudgetEntrySession,
+  type BudgetEntrySession,
+} from "./budget-entry-session.js";
+import {
   createBudgetBackupSetup,
   type BudgetBackupSetup,
 } from "./budget-backup-setup.js";
@@ -134,6 +138,7 @@ export function createBrowserSession(
     ReturnType<typeof createPersonalExportSession> | undefined;
   let budgets: BudgetCollection | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
+  let budgetEntry: BudgetEntrySession | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
   let personalExportSetup: (() => PersonalExportSetup) | undefined;
@@ -160,6 +165,8 @@ export function createBrowserSession(
     subscriptions = undefined;
     budgets?.dispose();
     budgets = undefined;
+    budgetEntry?.dispose();
+    budgetEntry = undefined;
     budgetNavigation?.dispose();
     budgetNavigation = undefined;
     unsubscribeBootstrap();
@@ -342,6 +349,11 @@ export function createBrowserSession(
           return;
         }
         if (snapshot.status === "ready" && !budgets && data) {
+          budgetEntry = createBudgetEntrySession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+          });
           budgetNavigation = createBudgetNavigationSession({
             context: snapshot.context,
             lifetime: scope.captureSession(snapshot.context).signal,
@@ -701,6 +713,7 @@ export function createBrowserSession(
         !personalExport ||
         !budgets ||
         !budgetNavigation ||
+        !budgetEntry ||
         state.status !== "ready"
       )
         throw platformError("unauthenticated");
@@ -715,6 +728,7 @@ export function createBrowserSession(
         personalArchive,
         budgets,
         budgetNavigation,
+        budgetEntry,
         recoverySetup,
         personalExportSetup,
         budgetBackupSetup,
