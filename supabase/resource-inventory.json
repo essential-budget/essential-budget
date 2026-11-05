@@ -1746,6 +1746,16 @@
       "name": "eb_private.fn_backup_capacity_required",
       "test": "scripts/tests/backup-capacity.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_onboarding_template",
+      "test": "scripts/tests/onboarding-sample.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_seed_sample_budget",
+      "test": "scripts/tests/onboarding-sample.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

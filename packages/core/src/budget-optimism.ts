@@ -21,7 +21,10 @@ export function optimisticBudgetRows(
     confirmed.rows.map((row) => [row.id, { ...row, pending: null }]),
   );
   for (const { command, status } of pending) {
-    if (command.command === "budget.create") {
+    if (
+      command.command === "budget.create" ||
+      command.command === "budget.sample"
+    ) {
       const id = `pending:${command.requestId}`;
       rows.set(id, {
         id,
@@ -48,7 +51,8 @@ export function optimisticBudgetRows(
 }
 
 export function budgetMutationResource(command: BudgetCommand): string {
-  return command.command === "budget.create"
+  return command.command === "budget.create" ||
+    command.command === "budget.sample"
     ? `create:${command.requestId}`
     : command.budgetId;
 }

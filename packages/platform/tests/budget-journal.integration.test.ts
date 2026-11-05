@@ -82,3 +82,44 @@ it("preserves corrupt storage rather than silently dropping unknown writes", () 
   vi.spyOn(data, "getItem").mockReturnValue(null);
   expect(journal.read()).toEqual([]);
 });
+
+it("retains the exact sample locale, currency and start date across reload and isolates users", () => {
+  const data = storage();
+  const scope = { instance: "sample-project", user: "sample-owner" };
+  const selected = budgetCommandSchema.parse({
+    command: "budget.sample",
+    requestId: command.requestId,
+    input: {
+      name: "Ejemplo",
+      currency: "BHD",
+      language: "es",
+      startDate: "2028-02-29",
+    },
+  });
+  if (selected.command !== "budget.sample")
+    throw new Error("Invalid synthetic sample");
+  const first = createBrowserBudgetJournal(data, scope);
+  first.put(selected);
+  const reloaded = createBrowserBudgetJournal(data, scope);
+  expect(reloaded.read()).toEqual([selected]);
+  expect(
+    createBrowserBudgetJournal(data, {
+      ...scope,
+      user: "another-owner",
+    }).read(),
+  ).toEqual([]);
+  expect(() =>
+    reloaded.put({
+      ...selected,
+      input: {
+        name: "Example",
+        currency: "USD",
+        language: "en",
+        startDate: "2029-01-01",
+      },
+    }),
+  ).toThrow();
+  expect(reloaded.read()).toEqual([selected]);
+  reloaded.remove(selected.requestId);
+  expect(first.read()).toEqual([]);
+});

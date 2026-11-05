@@ -69,3 +69,31 @@ it("layers presentation without changing confirmed versions or retaining mutable
   expect(budgetMutationResource(create)).toBe(`create:${requestId}`);
   expect(budgetMutationResource(rename)).toBe(id);
 });
+
+it("journals a sample as an optimistic create without inventing committed financial data", () => {
+  const sample = budgetCommandSchema.parse({
+    command: "budget.sample",
+    requestId,
+    input: {
+      name: "Presupuesto de ejemplo",
+      currency: "BHD",
+      language: "es",
+      startDate: "2026-11-05",
+    },
+  });
+  expect(
+    optimisticBudgetRows(initialBudgetRecords([]), [
+      { command: sample, status: "uncertain" },
+    ]),
+  ).toEqual([
+    {
+      id: `pending:${requestId}`,
+      name: "Presupuesto de ejemplo",
+      currency: "BHD",
+      permission: "owner",
+      version: 1,
+      pending: "uncertain",
+    },
+  ]);
+  expect(budgetMutationResource(sample)).toBe(`create:${requestId}`);
+});

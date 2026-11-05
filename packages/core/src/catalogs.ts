@@ -563,6 +563,7 @@ export const errorsEn = {
     "This request was already used for a different change. Reload before trying again.",
   dependency_conflict:
     "Other items depend on this item. Review them before trying again.",
+  sample_budget_exists: "You already have a budget. Open it to continue.",
   cancelled: "The request was canceled.",
   membership_required: "You need access to this group to continue.",
   recovery_required:
@@ -624,6 +625,7 @@ export const errorsEs = {
     "Esta solicitud ya se usó para un cambio diferente. Vuelve a cargar antes de intentarlo de nuevo.",
   dependency_conflict:
     "Otros elementos dependen de este. Revísalos antes de intentarlo de nuevo.",
+  sample_budget_exists: "Ya tienes un presupuesto. Ábrelo para continuar.",
   cancelled: "Se canceló la solicitud.",
   membership_required: "Necesitas acceso a este grupo para continuar.",
   recovery_required:

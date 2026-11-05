@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { entityNameSchema, storedEntityNameSchema } from "./entity-fields.js";
+import { languageSchema } from "./localization.js";
 import {
   currencySchema,
+  dateOnlySchema,
   countSchema,
   instantSchema,
   positionSchema,
@@ -52,6 +54,17 @@ export const budgetCommandSchema = z.discriminatedUnion("command", [
     command: z.literal("budget.create"),
     requestId: uuidSchema,
     input: createInput,
+  }),
+  z.strictObject({
+    command: z.literal("budget.sample"),
+    requestId: uuidSchema,
+    input: z.strictObject({
+      name: budgetNameSchema,
+      currency: currencySchema,
+      language: languageSchema,
+      // Annual examples need a representable December occurrence on or after this date.
+      startDate: dateOnlySchema.refine((value) => value <= "9999-12-01"),
+    }),
   }),
   z.strictObject({ command: z.literal("budget.update"), ...target, patch }),
   z.strictObject({ command: z.literal("budget.delete"), ...target }),
@@ -115,6 +128,15 @@ export function matchesBudgetReceipt(
       result.data.entities[0]?.entity.version === 1 &&
       result.data.entities[0].entity.permission === "owner"
     );
+  if (command.data.command === "budget.sample") {
+    const created = result.data.entities[0]?.entity;
+    return (
+      created?.version === 1 &&
+      created.permission === "owner" &&
+      created.name === command.data.input.name &&
+      created.currency === command.data.input.currency
+    );
+  }
   if (command.data.expectedVersion === Number.MAX_SAFE_INTEGER) return false;
   const version = command.data.expectedVersion + 1;
   if (command.data.command === "budget.delete")

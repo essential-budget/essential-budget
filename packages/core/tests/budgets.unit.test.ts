@@ -5,6 +5,7 @@ import {
   budgetMutationResultSchema,
   budgetListResultSchema,
   budgetNameSchema,
+  matchesBudgetReceipt,
 } from "../src/budgets.js";
 
 const id = "00000000-0000-4000-8000-000000000001";
@@ -204,4 +205,78 @@ it("validates authorized collection snapshots and rejects duplicate or malformed
     { scopeRevision: 0, budgets: [], secret: true },
   ])
     expect(budgetListResultSchema.safeParse(input).success).toBe(false);
+});
+
+describe("explicit sample budget admission", () => {
+  const sample = {
+    command: "budget.sample",
+    requestId,
+    input: {
+      name: "Synthetic sample",
+      currency: "JPY",
+      language: "es",
+      startDate: "2028-02-29",
+    },
+  };
+  const receipt = {
+    requestId,
+    entities: [
+      { kind: "budget", entity: { ...entity, name: "Synthetic sample" } },
+    ],
+    deleted: [],
+    scopeRevision: 2,
+  };
+  it("requires explicit valid language, currency and date with no caller-owned graph or identity", () => {
+    expect(budgetCommandSchema.parse(sample)).toEqual(sample);
+    for (const patch of [
+      { language: "fr" },
+      { startDate: "2027-02-29" },
+      { startDate: "9999-12-02" },
+      { startDate: "2028-02-29T00:00:00Z" },
+      { currency: "ZZZ" },
+      { balance: 1 },
+      { categories: [] },
+      { actorId: id },
+      { themeId: id },
+    ])
+      expect(
+        budgetCommandSchema.safeParse({
+          ...sample,
+          input: { ...sample.input, ...patch },
+        }).success,
+      ).toBe(false);
+    expect(
+      budgetCommandSchema.safeParse({
+        ...sample,
+        input: { name: "Synthetic sample", currency: "JPY" },
+      }).success,
+    ).toBe(false);
+  });
+  it("accepts only the correlated newly owned sample in the requested currency and name", () => {
+    expect(matchesBudgetReceipt(sample, receipt)).toBe(true);
+    for (const patch of [
+      { version: 2 },
+      { permission: "edit" },
+      { name: "Different" },
+      { currency: "USD" },
+    ])
+      expect(
+        matchesBudgetReceipt(sample, {
+          ...receipt,
+          entities: [
+            {
+              kind: "budget",
+              entity: { ...receipt.entities[0]!.entity, ...patch },
+            },
+          ],
+        }),
+      ).toBe(false);
+    expect(
+      matchesBudgetReceipt(sample, {
+        ...receipt,
+        entities: [],
+        deleted: [{ kind: "budget", id, version: 1 }],
+      }),
+    ).toBe(false);
+  });
 });

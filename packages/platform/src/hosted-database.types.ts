@@ -957,6 +957,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_onboarding_template: {
+        Args: {
+          language: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_open_occurrence_context: {
         Args: {
           target_budget: string | null;
@@ -1550,6 +1556,14 @@ export type Database = {
           input: DatabaseJson | null;
         };
         Returns: string | null;
+      };
+      fn_seed_sample_budget: {
+        Args: {
+          target_budget: string | null;
+          language: string | null;
+          start_date: string | null;
+        };
+        Returns: undefined | null;
       };
       fn_shopping_closeout_snapshot_valid: {
         Args: {

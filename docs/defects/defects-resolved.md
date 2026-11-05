@@ -1,5 +1,79 @@
 # Resolved defects
 
+## D962: Sample draft omits first-budget eligibility and atomic selection
+
+The final retained-route review establishes that sample creation requires no
+existing accepted budget and selects the new budget inside the same transaction.
+The draft permits later samples and leaves selection unchanged. Move eligibility
+under the existing identity lock after exact receipt replay, retain a translated
+refusal, and version selection/completion with its personal invalidation event.
+Add competing distinct-request, existing-access, overflow and bootstrap assertions.
+Earlier sample passes do not establish these requirements.
+
+All 29 final sample SQL cases pass in 19.32 seconds (19.58-second graph).
+Both isolation levels retain exactly one sample for competing request IDs; exact
+replay remains available. Bootstrap selection, one versioned personal settings
+event, late overflow rollback and existing view/edit/owner refusal are verified.
+
+## D961: Sample journal fixture lacks discriminated-union narrowing
+
+The first static graph passes fourteen of seventeen tasks but fails platform
+type checking with TS2345 (13.269 seconds). The new journal mismatch fixture
+spreads a parsed union without first checking the sample discriminator. Preserve
+`.local/onboarding-static.log`. Narrow the fixture by its actual command; retain
+strict command typing and all mismatch assertions.
+
+The corrected static graph passes all seventeen tasks in 16.047 seconds
+(four cached), including platform and root test typing. No schema was loosened.
+
+## D960: Sample draft omits retained descriptions and bank-match examples
+
+Review against the approved behavior finds the draft supplies null descriptions
+and bank-match text for every sample flow. The retained sample has descriptions
+for 27 flows and synthetic bank-match text for the first 24. Preserve those
+fields with new complete English/Spanish sample copy and explicit assertions;
+the previous structural SQL pass does not establish this field parity.
+
+All 29 final sample SQL cases pass in 19.32 seconds (19.58-second graph),
+including exact counts and localized examples for these fields, plus both
+portable recovery projections.
+
+## D959: Reload fixture sends a full budget entity to strict bootstrap summaries
+
+The first focused integration run passes 33 cases and fails the new sample reload
+case (948 milliseconds; 3.071-second graph). The fixture supplies fields that the
+existing bootstrap-summary schema correctly rejects before replay starts. Preserve
+`.local/onboarding-integration.log`. Supply the actual compact bootstrap shape,
+then retain the newer-version and exact-request replay assertions. All 34 focused integration cases pass across three suites in 892 milliseconds
+(3.019-second graph). The exact request survives reload and replay preserves the
+newer bootstrap version.
+
+## D958: Initial sample SQL fixtures fail currency and ownership boundaries
+
+The first onboarding SQL graph passes 47 cases and fails two across two suites
+(39.32 seconds; 39.581-second graph). The CLF four-digit case and ownership
+revocation case fail before their intended assertions. Preserve
+`.local/onboarding-sql-first.log`; inspect exact database diagnostics before
+changing fixtures. Exact diagnostics are `EB_UNSUPPORTED_CURRENCY` and
+`EB_LAST_BUDGET_OWNER`, preserved in `.local/onboarding-first-diagnostics.log`.
+Retain CLF rejection, exercise four-digit metadata only in the disposable catalog,
+and establish a replacement owner before testing revoked-authority replay.
+All other explicit creation, rollback, replay concurrency and
+existing budget-command cases pass. All 25 onboarding SQL cases pass in 16.98 seconds (17.241-second graph),
+including the corrected fixtures, both language recovery projections and the
+local recovery guard. The earlier 27 budget-command regressions also pass; no
+production authorization or currency rule changed.
+
+## D957: Onboarding category ranks do not match the shared decimal-string contract
+
+The first focused onboarding unit graph stops during the core build with TS2322
+before tests run (1.994 seconds). The new chart returns numeric positions while
+its schema correctly requires the existing decimal-string rank. Preserve
+`.local/onboarding-core-first.log`. Return string ranks and keep ordered-parent
+assertions numeric only at the test comparison boundary. All eleven focused cases pass across three files in 828 milliseconds
+(5.511-second graph), including both language charts and sample-command contracts.
+The shared string-rank schema is preserved.
+
 ## D956: Portable serializer inventory still reads the former inline function body
 
 After restoring the current codec, 151 SQL cases pass and one fails across ten

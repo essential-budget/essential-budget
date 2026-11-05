@@ -2508,6 +2508,16 @@
       "name": "eb_private.fn_backup_capacity_required",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_onboarding_template",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_seed_sample_budget",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

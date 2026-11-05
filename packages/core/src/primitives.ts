@@ -13,6 +13,7 @@ export const domainErrorCodeSchema = z.enum([
   "dependency_conflict",
   "cancelled",
   "membership_required",
+  "sample_budget_exists",
   "recovery_required",
   "recovery_invalid",
   "recovery_memory",

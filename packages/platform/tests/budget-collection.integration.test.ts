@@ -376,3 +376,91 @@ it("blocks dispatch on damaged recovery storage and preserves committed success 
   store.recover();
   expect(store.getSnapshot().recoveryError).toBe(false);
 });
+
+it("recovers a selected sample after a lost reply and preserves newer bootstrap data on replay", async () => {
+  const selected = budgetCommandSchema.parse({
+    command: "budget.sample",
+    requestId,
+    input: {
+      name: "Sample",
+      currency: "BHD",
+      language: "es",
+      startDate: "2028-02-29",
+    },
+  });
+  const created = {
+    ...entity,
+    id: nextRequestId,
+    name: "Sample",
+    currency: "BHD",
+  };
+  const committed: BudgetMutationResult = {
+    requestId,
+    scopeRevision: 76,
+    entities: [{ kind: "budget", entity: created }],
+    deleted: [],
+  };
+  const entries = new Map<string, unknown>();
+  const journal = {
+    read: () =>
+      [...entries.values()].map((value) => budgetCommandSchema.parse(value)),
+    put: (input: unknown) => {
+      const value = budgetCommandSchema.parse(input);
+      entries.set(value.requestId, value);
+    },
+    remove: (key: string) => {
+      entries.delete(key);
+    },
+  };
+  const first = fixture();
+  const store = createBudgetCollection({
+    context,
+    lifetime: first.lifetime.signal,
+    data: first.data,
+    initial: [],
+    scopeRevision: 0,
+    journal,
+  });
+  const operation = store.mutate(selected);
+  expect(store.getSnapshot().rows).toMatchObject([
+    { name: "Sample", currency: "BHD", pending: "saving" },
+  ]);
+  first.write.reject(platformError("transport_outcome_unknown"));
+  await expect(operation).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(entries.get(requestId)).toEqual(selected);
+  store.dispose();
+  const second = fixture();
+  const refreshed = {
+    id: created.id,
+    name: "Later owner edit",
+    currency: created.currency,
+    permission: created.permission,
+    version: 2,
+  };
+  const reloaded = createBudgetCollection({
+    context,
+    lifetime: second.lifetime.signal,
+    data: second.data,
+    initial: [refreshed],
+    scopeRevision: 2,
+    journal,
+  });
+  expect(second.data.mutateBudget).not.toHaveBeenCalled();
+  expect(reloaded.getSnapshot().pending).toMatchObject([
+    { operation: "budget.sample", requestId, status: "uncertain" },
+  ]);
+  second.data.mutateBudget.mockResolvedValue(committed);
+  await expect(reloaded.retry(requestId)).resolves.toEqual(committed);
+  expect(second.data.mutateBudget.mock.calls[0]?.[1]).toEqual(selected);
+  expect(entries.size).toBe(0);
+  expect(reloaded.getSnapshot().rows).toHaveLength(1);
+  expect(reloaded.getSnapshot().rows[0]).toMatchObject({
+    id: nextRequestId,
+    name: "Later owner edit",
+    version: 2,
+    pending: null,
+  });
+  reloaded.dispose();
+});

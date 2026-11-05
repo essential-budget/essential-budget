@@ -15,6 +15,12 @@ Status: slice 01.2 inventory established on 2026-10-16. Read-only implementation
 
 The manifest covers the inspected named test files, including excluded/infrastructure tests so they cannot disappear silently. Source-level inline tests or dynamically generated cases need examination when their consumer is ported; the manifest does not invent case counts. Named tests for realtime event publication remain runtime tests, and the personal recurring-expense subscriptions report remains budgeting behavior.
 
+The [06.1 sample checkpoint](../plans/migration/evidence/06.1-onboarding-sample.md)
+implements the shared/SQL part of B01 and A172 with exact graph and eligibility
+assertions replacing T0364/T0497. The original welcome UI, typography, gating and
+completion/skip consumers remain pending under T0524/T0587/T0588/T0677 and A173.
+No whole B01 or browser onboarding acceptance is inferred from the SQL checkpoint.
+
 ## Features, screens and acceptance owners
 
 Each row includes component interaction/accessibility/translation tests and both applicable adapter journeys in addition to its named regression focus. All dialogs use `StandardModalLayout`; all changes use the shared mutation surface. Local mode hides sharing and completes backup setup before financial entry. Route spelling is implementation detail; navigation must preserve these screens and deep-link identities.

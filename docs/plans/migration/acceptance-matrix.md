@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [explicit sample transaction](evidence/06.1-onboarding-sample.md) implements
+first-budget eligibility, complete English/Spanish sample data, atomic selection
+and welcome completion through shared mutations. Exact replay and concurrent
+selection are verified with current authority and all-or-nothing rollback. The
+final source passes 89 SQL cases, 873 platform integrations and 1,243 units; all
+166 pure files meet per-file four-metric 100%. Phase 06.1 and R18 remain In progress:
+bootstrap welcome state, persisted skip and the original welcome modal/browser
+journeys are next. Continue website/PWA work without GCP or desktop prerequisites.
+
 The [hosted capacity admission](evidence/05.4-hosted-capacity-admission.md) checks
 current database headroom and private bucket configuration before creating a
 snapshot. Exact claims, ownership, historical actors and previous generations are
@@ -949,7 +958,7 @@ required; no row becomes Passed from this increment.
 | R15 | SimpleFIN claim/link/sync, schedules, limits, error handling, secret isolation, matching, and Resolve pass fixtures and available live verification.                                                                                        | 09                          | Planned                          |
 | R16 | Every retained feature preserves the original UI through source ports and visual comparison, has behavioral coverage on each applicable adapter and a documented test disposition, and loses no capabilities silently.                      | 01, 06-12                   | In progress                      |
 | R17 | All retained features are available without commercial gates or usage-credit state.                                                                                                                                                         | 01, 06-12, 14               | Planned                          |
-| R18 | Skipping the optional sample leaves zero budgets; selecting it creates one localized sample after local recovery setup.                                                                                                                     | 06                          | Planned                          |
+| R18 | Skipping the optional sample leaves zero budgets; selecting it creates one localized sample after local recovery setup.                                                                                                                     | 06                          | In progress                      |
 | R19 | Reviewed repository-wide checks find no retired branding, obsolete product machinery, private identifiers, or development provenance; necessary third-party identifiers have narrow documented exceptions.                                  | 01, 14                      | In progress                      |
 | R20 | Architecture, platform/security/realtime contracts, provider/bank setup, platform setup, and every retained feature are documented and exercised.                                                                                           | All, 14                     | In progress                      |
 | R21 | Every AI entry point uses the shared disabled-state UI, shows the actual reason, opens settings, and re-enables without reload.                                                                                                             | 08, 10, 11                  | Planned                          |

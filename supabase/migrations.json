@@ -685,6 +685,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0114_hosted_backup_capacity.sql",
       "sha256": "9d3b3f7d246e4b2c4782d04458ed825fbee745da43646183d07e8fee552b2cbc"
+    },
+    {
+      "id": "0115_onboarding_sample",
+      "scope": "shared",
+      "file": "supabase/migrations/0115_onboarding_sample.sql",
+      "sha256": "716a684f75cfd0deb0df548b98a5b311d464c16ca699f51d3fa1ef91289a61a7"
     }
   ]
 }

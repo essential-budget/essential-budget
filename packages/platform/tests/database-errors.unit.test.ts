@@ -37,6 +37,7 @@ describe("sanitized database and transport failures", () => {
     ["42501", "EB_UNSAFE_LOCAL_ROLE", "capability_unavailable"],
     ["42501", "EB_WRONG_IDENTITY_MODE", "capability_unavailable"],
     ["55000", "EB_RECOVERY_REQUIRED", "recovery_required"],
+    ["55000", "EB_SAMPLE_BUDGET_EXISTS", "sample_budget_exists"],
     ["55000", "EB_JOB_KIND_UNAVAILABLE", "capability_unavailable"],
     ["P0001", "EB_SECRET_REQUIRED", "secret_required"],
     ["P0001", "EB_VERSION_CONFLICT", "version_conflict"],

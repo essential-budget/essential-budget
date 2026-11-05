@@ -81,6 +81,7 @@ const applicationCodes = new Map<string, DomainErrorCode>([
   ["22023:EB_RECOVERY_INVALID", "recovery_invalid"],
   ["55000:EB_RECOVERY_FAILED", "recovery_failed"],
   ["55000:EB_RECOVERY_REQUIRED", "recovery_required"],
+  ["55000:EB_SAMPLE_BUDGET_EXISTS", "sample_budget_exists"],
   ["55000:EB_SECRET_LOGGING_UNSAFE", "capability_unavailable"],
   ["55000:EB_SECRET_UNAVAILABLE", "capability_unavailable"],
   ["55000:EB_VAULT_GRANTS_UNAVAILABLE", "capability_unavailable"],
