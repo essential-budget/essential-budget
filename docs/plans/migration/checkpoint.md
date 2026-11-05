@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Grouping reads verified; continue retained grid (2026-11-05)
+
+Grouping storage is committed as `ff90561`, with documents-only mirror `986171e`;
+all 671 original non-document files and staged bytes remain preserved. The current
+read increment passes 46 selected SQL cases after its retained fixture correction,
+910 platform integrations, 1,260 units, seventeen static/build/component tasks and
+twenty mutation/recovery smoke cases. All 171 pure files meet the four-metric gate
+with 4,002/3,212/840/3,704 measured totals. See
+[read evidence](evidence/06.2-budget-sharing-reads.md). Frontend remains 0.0.97.
+
+D1004 and D1005 are corrected with their original findings retained; next unused
+ID is D1006. Verify formatting/privacy/links, source/coverage hashes and owned
+disposable-resource absence, then make the guarded implementation/documents-only
+commit with `.local/budget-sharing-reads-commit-receipt.json`. Continue immediately
+into the retained grouped grid, selection/order and scoped settings.
+
+Fresh budget reads require `sharingMode`; old receipt entities remain exact and
+strictly omit it. They update confirmed summaries but never invent grouping. The
+collection waits out stale reads before one bounded missing-details refresh.
+Current details remain immutable and monotonic. Sharing-mode changes/invitations
+still belong to the sharing lifecycle; names and other existing mutations preserve
+the stored mode.
+
+The current grid dependency review is private in `.local/grid-current-dependency-review.json`.
+AG Grid Community/React 36.3.0 fits the current
+[React/TypeScript baseline](https://www.ag-grid.com/react-data-grid/compatibility/);
+its [new container structure](https://www.ag-grid.com/react-data-grid/upgrading-to-ag-grid-36/)
+requires adapting retained SASS selectors and visual proof.
+No grid dependency is installed yet. Complete transitive advisory/license and
+bundle review during installation, preserve retained UI, then continue accounts
+and categories. No GCP, desktop work, handoff or additional permission is needed.
+
 ## Grouping storage verified; continue budget reads and grid (2026-11-05)
 
 Ownership is committed as `e699f74`, with documents-only mirror `8eeb63c`; all

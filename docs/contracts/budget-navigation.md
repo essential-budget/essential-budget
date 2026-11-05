@@ -5,11 +5,13 @@ implemented in 06.2. The retained budget grid is the next consumer. Packaged
 native operation mapping remains deferred; its adapter returns an explicit
 unavailable capability for these operations.
 
-Grouping uses the explicit `budgets.sharing_mode` setting. Storage and versioned
-recovery are implemented; connecting the setting to authorized budget reads,
-mutations and the retained grid is next. A Shared budget can have one current
+Grouping uses the explicit `budgets.sharing_mode` setting. Storage, versioned
+recovery and authorized read/new-receipt propagation are implemented. Current
+reads require the field; historical receipts remain exact and cause a bounded
+refresh when they lack complete details. A Shared budget can have one current
 member, so neither owner permission nor member count is a grouping rule. See
-[storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).
+[storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md) and
+[read compatibility](../plans/migration/evidence/06.2-budget-sharing-reads.md).
 
 `budget-navigation.read` accepts an empty request and returns the current person's
 selected budget, complete ordered budget IDs, settings version and personal
