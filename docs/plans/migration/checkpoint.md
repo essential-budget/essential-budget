@@ -1,5 +1,27 @@
 # Migration session checkpoint
 
+## Navigation controller verified; continue retained grid (2026-11-05)
+
+Navigation SQL is committed as `3cd34ee`, with documents-only mirror `5132f3b`;
+all 671 original non-document files and staged bytes are preserved. The current
+increment adds durable scoped navigation and a same-session transport refresh.
+See [controller evidence](evidence/06.2-budget-navigation-session.md). All 903
+platform integrations, 1,251 units, the actual SQL adapter scenario and seventeen
+static/build/component tasks pass. All 169 pure files meet the four-metric gate
+with 3,975/3,197/836/3,681 actual totals. All twenty mutation/recovery smoke, ten
+Auth and eighteen native-browser onboarding cases pass. D980–D983 preserve the
+corrected findings and failed logs. Bind source/coverage and verify formatting,
+privacy, links and resource absence, then record the local commit and documents-only mirror
+in `.local/navigation-session-commit-receipt.json`. Frontend remains 0.0.95.
+
+Continue directly into original grid/create/edit consumers and SASS. Full budget
+details and authorized sharing metadata must reach the grid; owner permission
+alone cannot classify personal/shared budgets. Grid preferences need scoped
+platform persistence. Complete the retained dependency review before installing
+its community grid packages. Preserve original selection, order, settings and
+navigation, then implement accounts/categories. Keep 06.2/Phase 06 open; no GCP,
+desktop work or chat handoff is needed. A checkpoint is a continuation point.
+
 ## Budget navigation data verified; continue retained grid (2026-11-05)
 
 Welcome is committed as `233b431`, with documents-only mirror `c444971`; all

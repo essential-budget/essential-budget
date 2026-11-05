@@ -38,8 +38,9 @@ Use bundled theme/icon defaults rather than a public gallery. Verify signed-out,
 
 The [navigation data checkpoint](evidence/06.2-budget-navigation.md) implements
 current-person selection/order, current rights, version conflicts, replay and
-portable-source compatibility. All twenty mutation/recovery smoke cases pass. Continue with
-the scoped durable controller and original budget grid/create/edit consumers,
+portable-source compatibility. All twenty mutation/recovery smoke cases pass. The [durable controller](evidence/06.2-budget-navigation-session.md) now covers
+scoped journals, optimistic state and concurrent refresh. Continue with
+the original budget grid/create/edit consumers,
 then accounts and categories. No whole 06.2 acceptance is inferred.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
