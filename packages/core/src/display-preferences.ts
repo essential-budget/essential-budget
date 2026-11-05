@@ -1,3 +1,4 @@
+import { gridLayoutsSchema } from "./grid-preferences.js";
 import { z } from "zod";
 import { DomainError } from "./primitives.js";
 
@@ -27,6 +28,7 @@ export const savedDisplayPreferencesSchema = z.union([
   z.strictObject({
     version: z.literal(1),
     fontScale: fontScaleSchema.optional(),
+    gridLayouts: gridLayoutsSchema.optional(),
     budgetDestination: budgetDestinationSchema.optional(),
   }),
 ]);

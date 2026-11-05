@@ -201,3 +201,38 @@ describe("session localization", () => {
     session.dispose();
   });
 });
+
+it("saves grid layouts in the current locale scope, preserves other preferences and leaves failed/disposed writes unapplied", async () => {
+  const { defaultBudgetGridLayout } =
+    await import("@essential-budget/platform");
+  const input = options();
+  const session = await createLocaleSession(input);
+  const listener = vi.fn();
+  const unsubscribe = session.subscribe(listener);
+  const layout = defaultBudgetGridLayout(false);
+  session.saveBudgetGrid(layout);
+  expect(session.getPreferences()).toMatchObject({
+    language: "en",
+    gridLayouts: { budgets: layout },
+  });
+  expect(listener).toHaveBeenCalledTimes(1);
+  await session.save(
+    { ...session.getPreferences(), language: "es", fontScale: 1.5 },
+    new AbortController().signal,
+  );
+  session.saveBudgetGrid(defaultBudgetGridLayout(true));
+  expect(session.getPreferences()).toMatchObject({
+    language: "es",
+    fontScale: 1.5,
+    gridLayouts: { budgets: { sizingMode: "autoSize" } },
+  });
+  const before = session.getPreferences();
+  input.store.write.mockImplementation(() => {
+    throw new Error("unavailable");
+  });
+  expect(() => session.saveBudgetGrid(layout)).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+  unsubscribe();
+  session.dispose();
+  expect(() => session.saveBudgetGrid(layout)).toThrow("preferences_save");
+});

@@ -88,6 +88,7 @@ async function routeService(
       if (
         ![
           "/rest/v1/rpc/fn_budgets_read",
+          "/rest/v1/rpc/fn_budget_navigation_read",
           "/rest/v1/rpc/fn_changes_read",
         ].includes(url.pathname)
       )
@@ -150,6 +151,13 @@ async function routeService(
             : request.afterRevision > current
               ? { state: "resync", reason: "revision-ahead" }
               : { state: "changes", changes: [] }),
+        };
+      } else if (url.pathname === "/rest/v1/rpc/fn_budget_navigation_read") {
+        body = {
+          selectedBudgetId: bootstrap.selectedBudgetId,
+          orderedBudgetIds: bootstrap.budgets.map((value) => value.id),
+          version: 1,
+          scopeRevision: 1,
         };
       } else if (url.pathname === "/rest/v1/rpc/fn_budgets_read") {
         budgetReads += 1;

@@ -99,6 +99,22 @@ test("registers the built application and opens its shell offline without cachin
   expect(cached).toContain(decoderAsset);
   const notices = decoder.notice.path.replace("apps/web/public", "");
   expect(cached).toContain(notices);
+  expect(cached).toContain("/grid-notices.txt");
+  expect(
+    await page.evaluate(async () => (await fetch("/grid-notices.txt")).text()),
+  ).toBe(readFileSync("apps/web/public/grid-notices.txt", "utf8"));
+  const gridAssets = cached.filter((path) =>
+    /\/BudgetsGrid-[\w-]+\.(js|css)$/.test(path),
+  );
+  expect(gridAssets).toHaveLength(2);
+  expect(
+    await page.evaluate(
+      async (paths) =>
+        Promise.all(paths.map(async (path) => (await fetch(path)).status)),
+      gridAssets,
+    ),
+  ).toEqual([200, 200]);
+
   expect(
     await page.evaluate(async (path) => {
       const response = await fetch(path),

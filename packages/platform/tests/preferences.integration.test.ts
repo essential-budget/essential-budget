@@ -39,3 +39,50 @@ it("isolates persisted settings, validates writes and reports corrupt or unavail
     corrupt.write({ language: "en", formatLocale: "en-US", theme: "system" }),
   ).toThrow("unavailable");
 });
+
+it("persists complete grid layouts across reload without crossing user or instance scopes", async () => {
+  const { defaultBudgetGridLayout } =
+    await import("@essential-budget/core/grid-preferences");
+  const values = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      values.set(key, value);
+    },
+  };
+  const scope = { instance: "grid-instance", user: "grid-person" };
+  const store = createPreferenceStore(storage, scope);
+  const layout = defaultBudgetGridLayout(true);
+  layout.columns[1]!.hide = true;
+  store.write({
+    language: "en",
+    formatLocale: "en-US",
+    theme: "system",
+    gridLayouts: { budgets: layout },
+  });
+  expect(createPreferenceStore(storage, scope).read()).toMatchObject({
+    gridLayouts: { budgets: layout },
+  });
+  expect(
+    createPreferenceStore(storage, { ...scope, user: "another-person" }).read(),
+  ).toBeUndefined();
+  expect(
+    createPreferenceStore(storage, {
+      ...scope,
+      instance: "another-instance",
+    }).read(),
+  ).toBeUndefined();
+  layout.columns[1]!.hide = false;
+  expect(createPreferenceStore(storage, scope).read()).toMatchObject({
+    gridLayouts: {
+      budgets: {
+        columns: [
+          { colId: "name", hide: false },
+          { colId: "theme", hide: true },
+          { colId: "iconSet", hide: false },
+          { colId: "sharing", hide: false },
+        ],
+      },
+    },
+  });
+});

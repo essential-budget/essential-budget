@@ -15,6 +15,8 @@ import { gateways } from "./pwa-app-fixture.js";
 const names = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
+  "fn_budget_navigation_read",
+  "fn_budget_navigation_mutate",
   "fn_budget_ownership_read",
   "fn_changes_read",
   "fn_budget_mutate",

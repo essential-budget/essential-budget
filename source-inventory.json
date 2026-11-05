@@ -4862,5 +4862,45 @@
   "supabase/migrations/0121_budget_sharing_reads.sql": {
     "kind": "effect",
     "reason": "Authorized projection of persisted budget grouping without rewriting historical receipts"
+  },
+  "packages/core/src/grid-preferences.ts": {
+    "kind": "pure",
+    "reason": "Closed portable grid layout validation and immutable column ordering/sizing decisions."
+  },
+  "packages/core/tests/grid-preferences.unit.test.ts": {
+    "kind": "test",
+    "reason": "Grid layout validation, sizing and immutable ordering boundary cases."
+  },
+  "supabase/migrations/0122_grid_preferences.sql": {
+    "kind": "effect",
+    "reason": "Private database validation and explicit export/restore of scoped device grid layouts."
+  },
+  "scripts/tests/grid-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Shared/SQL validation parity and explicit archived grid layout adoption."
+  },
+  "packages/core/src/budget-grid.ts": {
+    "kind": "pure",
+    "reason": "Confirmed sharing groups and permission-neutral personal ordering decisions."
+  },
+  "packages/core/tests/budget-grid.unit.test.ts": {
+    "kind": "test",
+    "reason": "Grouping, absent details, reorder boundaries, stale navigation and immutable inputs."
+  },
+  "apps/web/src/grid/BudgetsGrid.tsx": {
+    "kind": "component",
+    "reason": "Retained grid presentation and event/effect composition over validated platform preferences and budget records."
+  },
+  "apps/web/src/grid/GridSettingsDialog.tsx": {
+    "kind": "component",
+    "reason": "Retained grid presentation and event/effect composition over validated platform preferences and budget records."
+  },
+  "apps/web/src/grid/registerGridModules.ts": {
+    "kind": "wiring",
+    "reason": "Lazy grid feature module registration."
+  },
+  "scripts/browser/budget-grid.spec.ts": {
+    "kind": "test",
+    "reason": "Native browser grouping, selection and persisted settings with actual disposable SQL."
   }
 }

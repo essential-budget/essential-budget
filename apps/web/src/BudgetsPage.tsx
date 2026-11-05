@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { IonButton, IonContent, IonPage } from "@ionic/react";
 import {
   addOutline,
@@ -6,12 +13,16 @@ import {
   pencilOutline,
   keyOutline,
   refreshOutline,
+  optionsOutline,
   trashOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import {
   errorTranslationKey,
   type BudgetCollection,
+  type BudgetNavigationSession,
+  groupBudgetGridRows,
+  reorderBudgetGridRows,
   type BudgetViewRow,
   type BudgetEntity,
   type BrowserSession,
@@ -35,6 +46,8 @@ import "./BudgetsPage.scss";
 import { WelcomeModal } from "./WelcomeModal.js";
 import { BudgetBackupDialog } from "./BudgetBackupDialog.js";
 import { BudgetFormDialog } from "./BudgetFormDialog.js";
+
+const BudgetsGrid = lazy(() => import("./grid/BudgetsGrid.js"));
 
 type Dialog =
   | { mode: "create" }
@@ -64,6 +77,7 @@ function BudgetList({
   welcomeComplete,
   timezone,
   selectedBudgetId,
+  navigation,
   store,
   convergence,
   recoverySetup,
@@ -74,11 +88,20 @@ function BudgetList({
   timezone: string;
   selectedBudgetId: string | null;
   store: BudgetCollection;
+  navigation: BudgetNavigationSession;
   convergence: CollectionConvergence | undefined;
   recoverySetup?: (budgetId: string) => RecoverySetup;
   budgetBackupSetup?: (budgetId: string) => BudgetBackupScreen;
 }) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
+  const nav = useSyncExternalStore(
+    navigation.subscribe,
+    navigation.getSnapshot,
+  );
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  useEffect(() => {
+    void navigation.refresh().catch(() => {});
+  }, [navigation, state.readGeneration]);
   const { t } = useTranslation();
   const { request } = useApiRequest();
   const [selected, setSelected] = useState<string | null>(selectedBudgetId);
@@ -95,6 +118,14 @@ function BudgetList({
   }, [dialog, state.rows, state.pending, state.readGeneration]);
   const row = state.rows.find((value) => value.id === selected);
   const blocked = state.recoveryError || state.pending.length > 0;
+  const order =
+    nav.navigation?.orderedBudgetIds ?? state.rows.map((value) => value.id);
+  const reorderBlocked =
+    blocked ||
+    nav.refreshing ||
+    nav.recoveryError ||
+    nav.pending.length > 0 ||
+    !nav.confirmed;
   const editable = row?.permission === "owner" && !row.pending && !blocked;
   return (
     <>
@@ -103,6 +134,12 @@ function BudgetList({
         rightContent={
           <>
             <IconButton
+              ionIcon={optionsOutline}
+              ariaLabel={t("gridSettings")}
+              disabled={state.rows.length === 0}
+              onClick={() => setSettingsOpen(true)}
+            />
+            <IconButton
               ionIcon={refreshOutline}
               ariaLabel={t("refreshBudgets")}
               disabled={
@@ -110,7 +147,10 @@ function BudgetList({
                 state.pending.some((entry) => entry.status === "saving")
               }
               onClick={() => {
-                void request(store.refresh, { context: t("refreshBudgets") });
+                void request(
+                  () => Promise.all([store.refresh(), navigation.refresh()]),
+                  { context: t("refreshBudgets") },
+                );
               }}
             />
             <IconButton
@@ -159,7 +199,48 @@ function BudgetList({
           </>
         }
       />
-      <IonContent role="main">
+      <IonContent role="main" className="budgets-content">
+        {nav.error && (
+          <div role="alert" className="budget-notice">
+            <p>{t(errorTranslationKey(nav.error), { ns: "errors" })}</p>
+            <IonButton
+              disabled={
+                nav.refreshing ||
+                nav.pending.some((value) => value.status === "saving")
+              }
+              onClick={() => {
+                void request(navigation.refresh, {
+                  context: t("refreshBudgets"),
+                });
+              }}
+            >
+              {t("retry")}
+            </IonButton>
+          </div>
+        )}
+        {nav.recoveryError && (
+          <div role="alert" className="budget-notice">
+            <p>{t("budgetRecoveryError")}</p>
+            <IonButton onClick={navigation.recover}>{t("retry")}</IonButton>
+          </div>
+        )}
+        {nav.pending
+          .filter((value) => value.status === "uncertain")
+          .map((value) => (
+            <div role="status" className="budget-notice" key={value.requestId}>
+              <p>{t("budgetUnconfirmed")}</p>
+              <IonButton
+                disabled={nav.recoveryError}
+                onClick={() => {
+                  void request(() => navigation.retry(value.requestId), {
+                    context: t("retry"),
+                  });
+                }}
+              >
+                {t("retry")}
+              </IonButton>
+            </div>
+          ))}
         {convergence && <ConvergenceNotice convergence={convergence} />}
         {state.recoveryError && (
           <div role="alert" className="budget-notice">
@@ -196,54 +277,46 @@ function BudgetList({
             testId="empty-budgets"
           />
         ) : (
-          <table className="budgets-grid" aria-label={t("budgets")}>
-            <thead>
-              <tr>
-                <th scope="col">{t("budgetName")}</th>
-                <th scope="col">{t("budgetAccess")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {state.rows.map((value) => (
-                <tr
-                  key={value.id}
-                  className={selected === value.id ? "selected" : ""}
-                >
-                  <td>
-                    <button
-                      type="button"
-                      aria-pressed={selected === value.id}
-                      onClick={() => setSelected(value.id)}
-                      disabled={Boolean(value.pending)}
-                    >
-                      <strong>{value.name}</strong>
-                      <span>
-                        {value.pending
-                          ? t("budgetRowStatus", {
-                              currency: value.currency,
-                              status: t(
-                                value.pending === "saving"
-                                  ? "saving"
-                                  : "budgetPending",
-                              ),
-                            })
-                          : value.currency}
-                      </span>
-                    </button>
-                  </td>
-                  <td>
-                    {t(
-                      value.permission === "owner"
-                        ? "budgetOwner"
-                        : value.permission === "edit"
-                          ? "budgetEditor"
-                          : "budgetViewer",
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Suspense
+            fallback={
+              <p role="status" className="budget-notice">
+                {t("loading")}
+              </p>
+            }
+          >
+            <BudgetsGrid
+              rows={state.rows}
+              details={state.details}
+              order={order}
+              selected={selected}
+              onSelect={(id) =>
+                setSelected((value) => (value === id ? null : id))
+              }
+              disabled={Boolean(reorderBlocked)}
+              settingsOpen={settingsOpen}
+              onSettingsClose={() => setSettingsOpen(false)}
+              onReorder={(id, index) => {
+                if (reorderBlocked || !nav.confirmed) return;
+                const orderedBudgetIds = reorderBudgetGridRows(
+                  groupBudgetGridRows(state.rows, state.details, order),
+                  order,
+                  id,
+                  index,
+                );
+                if (!orderedBudgetIds) return;
+                void request(
+                  () =>
+                    navigation.mutate({
+                      command: "budget.reorder",
+                      requestId: crypto.randomUUID(),
+                      expectedVersion: nav.confirmed!.version,
+                      orderedBudgetIds,
+                    }),
+                  { context: t("gridReorder") },
+                );
+              }}
+            />
+          </Suspense>
         )}
       </IonContent>
       {welcome && (
@@ -324,6 +397,7 @@ function BudgetSession({ controller }: { controller: BrowserSession }) {
       timezone={ready.bootstrap.timezone}
       selectedBudgetId={ready.bootstrap.selectedBudgetId}
       store={ready.budgets}
+      navigation={ready.budgetNavigation}
       convergence={ready.convergence}
       {...(ready.recoverySetup ? { recoverySetup: ready.recoverySetup } : {})}
       {...(ready.budgetBackupSetup

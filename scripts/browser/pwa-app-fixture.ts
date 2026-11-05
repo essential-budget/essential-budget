@@ -39,7 +39,7 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
       for (const name of await readdir(root, { recursive: true })) {
         if (
           !/\.(?:js|css|html|svg|webmanifest|woff2?|png|wasm)$/.test(name) &&
-          name !== "image-decoder-notices.txt"
+          !["image-decoder-notices.txt", "grid-notices.txt"].includes(name)
         )
           continue;
         files.set("/" + name, await readFile(join(root, name)));

@@ -25,3 +25,13 @@ The save and close icons have keyboard-accessible labels.
 If saving fails, your previous preferences remain in effect. Try again. If
 Settings cannot load, select **Try again**. If your browser blocks or clears
 local storage, the application may use defaults on your next visit.
+
+On **Budgets**, open **Grid Settings** to show or hide columns, change their order,
+or choose flexible or fixed widths. Flexible columns fill the available space.
+With fixed columns, **Auto-Size Columns** fits their contents; you can also drag
+column edges. **Reset to Defaults** restores the layout for the current screen
+size. Changes save immediately for this instance and user. If saving fails, the
+previous layout stays in place and **Try again** retries your change.
+
+You can include the layout when [exporting device preferences](personal-export.md)
+and choose to adopt it when [restoring](restore.md).

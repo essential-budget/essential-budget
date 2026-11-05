@@ -185,11 +185,16 @@ for (const language of ["en", "es"] as const) {
       name: new RegExp(labels.welcomeSampleName),
     });
     await expect(row).toHaveAttribute("aria-pressed", "true");
-    await expect(row).toContainText(currency);
+    await expect(row).toHaveText(labels.welcomeSampleName);
     const committed = z
       .object({ selected: z.string().uuid() })
       .passthrough()
       .parse(await state.state());
+    expect(
+      await state.query(
+        `SELECT to_jsonb(currency) FROM public.budgets WHERE id='${committed.selected}';`,
+      ),
+    ).toBe(currency);
     expect(committed).toMatchObject({
       welcome: true,
       budgets: 1,
@@ -312,7 +317,7 @@ test("existing budgets bypass welcome even before introduction completion", asyn
   state = await createOnboardingFixture("en", true);
   await state.connect(page, origins.get(context)!);
   await expect(
-    page.getByRole("table", { name: commonEn.budgets }),
+    page.getByRole("grid", { name: commonEn.budgets }),
   ).toBeVisible();
   await expect(screen(page)).toHaveCount(0);
   expect(await state.state()).toMatchObject({
@@ -342,7 +347,7 @@ test("sign-out in another tab removes a pending welcome and ignores its late res
   );
   await expect(screen(page)).toHaveCount(0);
   state.release();
-  await expect(page.getByRole("table", { name: commonEn.budgets })).toHaveCount(
+  await expect(page.getByRole("grid", { name: commonEn.budgets })).toHaveCount(
     0,
   );
   await expect(

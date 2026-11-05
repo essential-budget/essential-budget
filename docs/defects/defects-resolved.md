@@ -13948,3 +13948,152 @@ production layout evidence. No application padding change is justified by this
 fixture issue.
 
 D998 resolution: All three fixtures now load all eleven actual Ionic global styles plus shared theme/global styles and the same Ionic mode, and wait for fonts. Sixteen manual-row, eight conflict-body and eight deletion-warning comparisons pass with inspected corrected screenshots. Initial partial-baseline measurements remain separately archived. No production stylesheet is altered to compensate for the fixture omission.
+
+## D1006 — Grid preference SQL fixture contains an extra closing parenthesis
+
+The first grid-preference SQL graph passes 33 cases and fails the new device-overlay fixture before its assertion because the generated SELECT contains an extra closing parenthesis. Preserve `.local/grid-preferences-database-first.log`.
+
+D1006 resolution: The corrected fixture executes all four grid-preference cases successfully; the other thirty selected restore/export cases already pass. No production SQL is changed to accommodate the fixture.
+
+## D1007 — Grid version adaptation changes retained geometry and exposes a diagnostic overlay
+
+Initial retained-grid comparisons find changed header measurement, row line height and duplicate borders under the current Community release. A preliminary zero-difference report also compares screens obscured by a grid diagnostic panel, so it cannot establish visual preservation. Preserve the initial comparison logs and screenshots.
+
+D1007 resolution: Adapted selectors exclude temporary header measurement rows, legacy border variables are valid, and the inner scrolling container does not duplicate the retained row border. The fourteenth comparison checks absence of diagnostics and passes sixteen matching viewport/theme/text-size scenarios with inspected screenshots. Earlier partial fixture imports and vendor resolution errors are retained as failed harness attempts. Initial empty SASS and optional column-width typing failures are corrected without weakening gates.
+
+## D1008 — Native grid row events toggle name-button selection twice
+
+The first form browser run after grid integration cannot edit the newly selected budget. Both the native grid row event and the React name button toggle selection from the same click. Preserve `.local/grid-browser-first.log` and its retained results.
+
+D1008 resolution: Row and keyboard handlers defer button-originated events to the button. All twenty-four form/ownership browser cases and both engines of the new selection/keyboard checks pass with one toggle per activation.
+
+## D1009 — New grid browser coverage is missing from explicit discovery
+
+The existing form browser pass does not include the new grid file because the PWA configuration uses an explicit testMatch list. Once registered, its initial synthetic SQL returns PostgreSQL boolean text to a JSON-only fixture parser. Preserve the original passes with their actual scope and the fourth browser failure.
+
+D1009 resolution: The new file is explicitly registered. Synthetic probes return JSON booleans, and all eight original grid cases execute and pass in both browser engines. No earlier form result is relabeled as grid-settings coverage.
+
+## D1010 — Grid settings save failure is obscured by its modal
+
+Review finds that the storage failure alert is behind the settings dialog. Ionic controls can also retain their internal proposed state after the persisted preference write is refused.
+
+D1010 resolution: Failure and explicit retry render within the active modal; refused checkbox/radio writes restore the prior value. Controlled reordering completes without an independent DOM reorder. Both engines prove visible failure, checkbox rollback, retry and persistence after reload.
+
+## D1011 — Decorative resize dots pollute column accessible names
+
+The fifth grid browser run finds the restored Theme header under an accessible name containing the resize dots. The header is visible, but the decorative CSS content becomes part of its name. Preserve `.local/grid-browser-fifth.log`.
+
+D1011 resolution: An empty alternative text for the decorative generated content preserves appearance and produces the intended exact header names. English and Spanish reset/visibility checks pass in Chromium and WebKit. The CSS generated-content alternative follows the current standards specification.
+
+## D1012 — Animated grid test equates DOM insertion order with displayed order
+
+The sixth grid browser run confirms the lost-response replay but its ordering assertion reads preserved DOM insertion order. The grid moves retained row nodes visually during animation. Preserve `.local/grid-browser-sixth.log`.
+
+D1012 resolution: The fixture polls row positions on screen and checks persistence after reload, while preserving exact retry-payload equality and cross-group refusal assertions. Both browser engines pass.
+
+## D1013 — Direct resize fixture starts before the modal dismissal ends
+
+The first two native column-width probes leave the width unchanged. The second
+probe identifies the hit target as the still-dismissing settings label, rather
+than the grid resize handle. Wait for actual modal dismissal before coordinate
+pointer operations, then repeat both browser engines without extending deadlines.
+Preserve `.local/grid-browser-columns-first.log` and the second diagnostic log.
+
+D1013 resolution: The probe waits for modal dismissal before resizing and checks
+actionability before settings dragging. WebKit also needs the Ionic animation-frame
+move to update the destination before pointer release; the test waits for that
+actual reorder style. Both browser engines pass native resize, header drag, settings
+reorder and persistence after reload. The third/fourth failures remain recorded;
+no timeout is raised and no application gesture is simulated by a synthetic event.
+
+## D1015 — Synthetic PWA server omits the new precached grid notice
+
+The first grid replacement-browser graph times out waiting for service-worker
+control before starting its backup. The production build contains and precaches
+`grid-notices.txt`, but the synthetic static server only permits the existing
+image notice among text files. Add the new distributed notice to that explicit
+fixture allowlist and repeat installation/recovery without weakening the service
+worker requirement or extending deadlines. Preserve
+`.local/grid-replacement-browser-first.log`.
+
+D1015 resolution: The explicit fixture allowlist includes the distributed notice.
+All eight replacement-browser recovery cases pass with the service worker installed,
+including source-profile/database destruction and explicit recovered grid choices.
+The separate offline runtime suite checks the notice bytes and lazy grid assets.
+
+## D1017 — An unconfirmed grouping uses the Shared icon in its sharing cell
+
+Final grid review finds that the updating group is correct, but its sharing cell
+falls through to the people icon and known permission label while complete saved
+sharing details are unavailable. That presentation could imply a confirmed Shared
+setting.
+
+D1017 resolution: The sharing cell explicitly renders the translated loading state
+for the unconfirmed group. It supplies neither a Personal/Shared icon nor a sharing
+action until complete details arrive. Pure grouping tests cover missing details;
+confirmed-row visual comparisons remain unchanged.
+
+## D1016 — Mutation smoke still targets the replaced table scaffold
+
+The first final smoke graph repeatedly fails its connection helper before any
+mutation because it requests the old table role and tbody rows. The new grid also
+needs its accessible name applied to the actual grid panel. Preserve
+`.local/grid-smoke-first.log`; the owned runner is interrupted after the repeated
+common failure so cleanup can run. Migrate the consumer selectors to the named
+grid, preserve SQL/authorization assertions, and rerun all twenty smoke cases.
+Private rows retain their stored grouping label; viewer rights must still disable
+mutations and match the database role.
+
+D1016 resolution: The actual grid receives its live localized accessible name.
+Fixtures target grid rows, explicitly include the obscured background only when
+checking an open conflict, retain the existing first-budget selection regardless
+of a preceding rename, and follow the Spanish name after restored settings.
+The four failed/interrupted smoke logs remain separate. All twenty mutation and
+recovery cases pass in an 87.357-second graph without cached tasks; SQL row/version,
+viewer-role, conflict, exact retry and revocation assertions remain enforced.
+
+## D1018 — Immediate reload races the grid's completed resize event
+
+The affected onboarding/grid rerun passes four cases, then the column test sees
+the widened header before reload but the original width afterward. The visual
+width assertion alone does not establish that the completed grid event has saved
+the preference. Preserve `.local/grid-onboarding-browser-first.log`. Verify initial
+auto-size completion and the validated durable layout before reload, retaining both
+geometry and persistence assertions; investigate a missing save if that new
+assertion fails. Do not remove the reload check or extend deadlines.
+
+D1018 resolution: The test now verifies initial auto-size completion and validated persisted widths/order before reload, while retaining before/after geometry assertions. Both engines pass native persistence. The initial failure did not capture storage at reload, so its exact event timing is not established beyond the missing acknowledgement in the fixture.
+
+## D1019 — Onboarding currency assertion targets removed scaffold text
+
+The second affected onboarding/grid graph passes six cases, then expects the
+chosen currency inside the sample budget's name button. The retained grid displays
+its name alone. Preserve `.local/grid-onboarding-browser-second.log`. Keep the
+name/selection and requested-currency assertions, and verify the actual committed
+budget currency in PostgreSQL. Do not add an unapproved currency label to the
+retained grid or drop financial verification.
+
+D1019 resolution: The name button retains the reference name-only presentation. Both languages in both engines verify the requested currency, actual committed PostgreSQL currency, complete sample graph and selected budget through reload.
+
+## D1020 — Fast pointer steps are coalesced before Ionic processes them
+
+The third onboarding/grid graph passes all fourteen Chromium cases and the first
+four WebKit grid cases. The WebKit settings drag acquires the row but moves it only
+a few pixels, leaving the first item unchanged. Inspection of the installed Ionic
+gesture code shows that it ignores additional moves while its first animation-frame
+move is queued. The fixture emits all sixteen steps before that frame on some runs.
+Preserve `.local/grid-onboarding-browser-third.log`. Wait for actual drag acquisition
+and deliver native pointer movement across animation frames, then verify the
+reordered DOM, saved columns and reload in both engines.
+
+D1020 resolution: The native gesture waits for the selected-row state and advances across animation frames. Both engines then pass the original destination, column-state and reload checks. No synthetic gesture event, deadline extension or assertion removal is used.
+
+## D1021 — Native gesture fixture omits its browser animation-frame declaration
+
+The final root analysis passes lint and library builds but rejects the new browser
+animation-frame callback because the script TypeScript project intentionally lacks
+the full DOM globals. Preserve `.local/grid-final-root-analysis-first.log`. Declare
+only the standard browser function used inside page.evaluate and repeat root
+analysis; do not broaden the script runtime or suppress the diagnostic.
+
+D1021 resolution: The explicit browser-only declaration is accepted without changing runtime code or compiler scope. All four final root analysis/build tasks pass in 9.034 seconds with no cached tasks.

@@ -1,3 +1,4 @@
+import { defaultBudgetGridLayout } from "../../packages/core/src/grid-preferences.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
@@ -51,6 +52,7 @@ const origin = `https://${connection.projectReference}.supabase.co`;
 const rpcNames = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
+  "fn_budget_navigation_read",
   "fn_changes_read",
   "fn_personal_export",
   "fn_image_pin",
@@ -301,6 +303,9 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
     },
   };
 }
+const archivedGridLayout = defaultBudgetGridLayout(false);
+archivedGridLayout.columns[1]!.hide = true;
+
 for (const language of ["en", "es"] as const) {
   for (const scenario of ["recovery", "refusals", "unsubmitted"] as const) {
     test(`personal export and restore ${language} ${scenario}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
@@ -313,6 +318,20 @@ for (const language of ["en", "es"] as const) {
         height: 900,
       });
       let state = await connect(page, origins.get(context)!, language);
+      if (language === "es") {
+        await page
+          .getByRole("button", { name: "Ajustes de la tabla", exact: true })
+          .click();
+        const settings = page.locator(
+          "ion-modal.grid-settings-dialog.show-modal",
+        );
+        await settings
+          .getByRole("checkbox", { name: "Tema", exact: true })
+          .click();
+        await settings
+          .getByRole("button", { name: "Cerrar", exact: true })
+          .click();
+      }
       const labels =
         language === "en"
           ? {
@@ -458,7 +477,12 @@ for (const language of ["en", "es"] as const) {
           begin.data.devicePreferences,
       ).toEqual(
         language === "es"
-          ? { language: "es", formatLocale: "en-US", theme: "system" }
+          ? {
+              language: "es",
+              formatLocale: "en-US",
+              theme: "system",
+              gridLayouts: { budgets: archivedGridLayout },
+            }
           : null,
       );
       expect(
@@ -626,8 +650,7 @@ for (const language of ["en", "es"] as const) {
               .map(([, value]) => JSON.parse(value) as unknown),
           id(1),
         );
-      if (scenario === "recovery")
-        expect(await devicePreferences()).toEqual([]);
+      const beforeDevicePreferences = await devicePreferences();
       await verifySelection();
       await expect(confirmRestore).toBeVisible({ timeout: 30000 });
       await expect(
@@ -719,8 +742,15 @@ for (const language of ["en", "es"] as const) {
         expect(state.capture()).toBeUndefined();
         expect(await devicePreferences()).toEqual(
           language === "es"
-            ? [{ language: "es", formatLocale: "en-US", theme: "system" }]
-            : [],
+            ? [
+                {
+                  language: "es",
+                  formatLocale: "en-US",
+                  theme: "system",
+                  gridLayouts: { budgets: archivedGridLayout },
+                },
+              ]
+            : beforeDevicePreferences,
         );
       }
       expect(state.restore.failures).toEqual([]);

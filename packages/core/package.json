@@ -339,6 +339,14 @@
     "./budget-ownership": {
       "types": "./dist/budget-ownership.d.ts",
       "default": "./dist/budget-ownership.js"
+    },
+    "./grid-preferences": {
+      "types": "./dist/grid-preferences.d.ts",
+      "default": "./dist/grid-preferences.js"
+    },
+    "./budget-grid": {
+      "types": "./dist/budget-grid.d.ts",
+      "default": "./dist/budget-grid.js"
     }
   },
   "scripts": {

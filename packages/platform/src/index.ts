@@ -1,3 +1,18 @@
+export {
+  groupBudgetGridRows,
+  reorderBudgetGridRows,
+  type BudgetGridRow,
+} from "@essential-budget/core/budget-grid";
+export { captureBudgetGridLayout } from "@essential-budget/core/grid-preferences";
+export {
+  budgetGridLayoutSchema,
+  defaultBudgetGridLayout,
+  reorderBudgetGridColumns,
+  resizeBudgetGrid,
+  type BudgetGridLayout,
+  type BudgetGridColumn,
+  type GridLayouts,
+} from "@essential-budget/core/grid-preferences";
 export { budgetFormNameIssue } from "@essential-budget/core/budget-form";
 // Features use typed platform contracts; composition selects the transport.
 export { runtimeSchema, type Runtime } from "@essential-budget/core";

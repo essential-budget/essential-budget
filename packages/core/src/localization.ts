@@ -1,3 +1,4 @@
+import { gridLayoutsSchema } from "./grid-preferences.js";
 import { z } from "zod";
 import { fontScaleSchema } from "./display-preferences.js";
 
@@ -34,6 +35,7 @@ export const preferencesSchema = z.strictObject({
   formatLocale: formatLocaleSchema,
   theme: z.enum(["system", "light", "dark"]),
   fontScale: fontScaleSchema.optional(),
+  gridLayouts: gridLayoutsSchema.optional(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
 export const preferenceScopeSchema = z.strictObject({

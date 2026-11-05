@@ -28,6 +28,7 @@ const origin = `https://${connection.projectReference}.supabase.co`;
 const rpcName = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
+  "fn_budget_navigation_read",
   "fn_changes_read",
   "fn_recovery_key_read",
   "fn_recovery_key_enroll",
@@ -165,7 +166,7 @@ async function connect(page: Page, actor = 1, language: "en" | "es" = "en") {
   });
   await page.goto("/budgets");
   await expect(
-    page.getByRole("table", {
+    page.getByRole("grid", {
       name: language === "en" ? "Budgets" : "Presupuestos",
     }),
   ).toBeVisible();
@@ -454,7 +455,7 @@ test("@mutation-smoke another tab signing out closes recovery setup and terminat
       (key) => localStorage.removeItem(key),
       `essential-budget:auth:${connection.projectReference}`,
     );
-    await expect(page.getByRole("table", { name: "Budgets" })).toHaveCount(0);
+    await expect(page.getByRole("grid", { name: "Budgets" })).toHaveCount(0);
     await expect(modal).not.toBeVisible();
     await expect(page.locator("ion-router-outlet")).not.toHaveAttribute(
       "aria-hidden",
@@ -498,7 +499,7 @@ test("@mutation-smoke owner revocation closes the recovery form and its transien
     "true",
   );
   await expect(page.locator("body")).not.toHaveClass(/backdrop-no-scroll/);
-  await expect(page.getByRole("table", { name: "Budgets" })).toBeVisible();
+  await expect(page.getByRole("grid", { name: "Budgets" })).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Backup Passphrase", exact: true }),
   ).toBeDisabled();

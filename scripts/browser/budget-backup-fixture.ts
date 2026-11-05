@@ -46,6 +46,7 @@ const origin = `https://${configuration.projectReference}.supabase.co`;
 const publicNames = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
+  "fn_budget_navigation_read",
   "fn_changes_read",
   "fn_recovery_key_read",
   "fn_recovery_key_enroll",

@@ -2,6 +2,26 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  gridSettings: "Grid Settings",
+  gridColumnLayout: "Column Layout",
+  gridFlexColumns: "Flex Columns",
+  gridFixedColumns: "Fixed Width Columns",
+  gridAutoSize: "Auto-Size Columns",
+  gridVisibleColumns: "Visible Columns",
+  gridReset: "Reset to Defaults",
+  gridMoveColumn: "Move {{name}} column",
+  gridBudget: "Budget",
+  gridTheme: "Theme",
+  gridIconSet: "Icon Set",
+  gridSharing: "Sharing",
+  gridPersonal: "Personal",
+  gridPrivate: "Private",
+  gridShared: "Shared",
+  gridUpdating: "Updating budgets",
+  gridCustom: "Custom",
+  gridDefault: "Default",
+  gridReorder: "Reorder budgets",
+
   welcomeTitle: "Welcome",
   welcomeHeading: "Welcome to Essential Budget!",
   welcomeSubtitle: "Your personal finance command center",
@@ -109,7 +129,7 @@ export const commonEn = {
   restoreNotifications:
     "Use notification preferences from the personal backup.",
   restoreDevice:
-    "Use this backup’s language, regional format, appearance, and text size on this device.",
+    "Use this backup’s language, regional format, appearance, text size, and grid layouts on this device.",
   restoreConfirm: "Restore selected backups",
   restoreSubmitting: "Submitting your restore…",
   restoreChecking: "Checking restore progress…",
@@ -130,7 +150,7 @@ export const commonEn = {
     "Includes your saved settings, themes, icons, product information, and notifications. Budget data requires a separate budget backup.",
   personalExportSheetTitle: "Personal export recovery sheet",
   personalExportDevice:
-    "Include this device’s language, regional format, appearance, and text size.",
+    "Include this device’s language, regional format, appearance, text size, and grid layouts.",
   personalExportCreate: "Create encrypted export",
   personalExportPreparing: "Preparing and verifying your encrypted export…",
   personalExportSending: "Sending the download to your browser…",
@@ -346,6 +366,26 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  gridSettings: "Ajustes de la tabla",
+  gridColumnLayout: "Diseño de columnas",
+  gridFlexColumns: "Columnas flexibles",
+  gridFixedColumns: "Columnas de ancho fijo",
+  gridAutoSize: "Ajustar ancho de columnas",
+  gridVisibleColumns: "Columnas visibles",
+  gridReset: "Restablecer valores predeterminados",
+  gridMoveColumn: "Mover columna {{name}}",
+  gridBudget: "Presupuesto",
+  gridTheme: "Tema",
+  gridIconSet: "Conjunto de iconos",
+  gridSharing: "Acceso compartido",
+  gridPersonal: "Personal",
+  gridPrivate: "Privado",
+  gridShared: "Compartido",
+  gridUpdating: "Actualizando presupuestos",
+  gridCustom: "Personalizado",
+  gridDefault: "Predeterminado",
+  gridReorder: "Reordenar presupuestos",
+
   welcomeTitle: "Bienvenida",
   welcomeHeading: "¡Te damos la bienvenida a Essential Budget!",
   welcomeSubtitle: "Tu centro de control de finanzas personales",
@@ -454,7 +494,7 @@ export const commonEs = {
   restoreNotifications:
     "Usar las preferencias de notificación de la copia personal.",
   restoreDevice:
-    "Usar el idioma, formato regional, apariencia y tamaño de texto de esta copia en este dispositivo.",
+    "Usar el idioma, formato regional, apariencia, tamaño de texto y diseño de tablas de esta copia en este dispositivo.",
   restoreConfirm: "Restaurar copias seleccionadas",
   restoreSubmitting: "Enviando tu restauración…",
   restoreChecking: "Consultando el progreso de la restauración…",
@@ -475,7 +515,7 @@ export const commonEs = {
     "Incluye tus ajustes guardados, temas, iconos, información de productos y notificaciones. Los datos de presupuestos requieren una copia de seguridad aparte.",
   personalExportSheetTitle: "Hoja de recuperación de la exportación personal",
   personalExportDevice:
-    "Incluir el idioma, formato regional, apariencia y tamaño de texto de este dispositivo.",
+    "Incluir el idioma, formato regional, apariencia, tamaño de texto y diseño de tablas de este dispositivo.",
   personalExportCreate: "Crear exportación cifrada",
   personalExportPreparing: "Preparando y verificando tu exportación cifrada…",
   personalExportSending: "Enviando la descarga a tu navegador…",

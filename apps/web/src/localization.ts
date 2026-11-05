@@ -9,6 +9,7 @@ import {
   preferencesSchema,
   pseudoCatalog,
   type PreferenceStore,
+  type BudgetGridLayout,
   type Preferences,
   type PreviewLocale,
   UiError,
@@ -140,6 +141,20 @@ export async function createLocaleSession(options: SessionOptions) {
       } finally {
         saving = false;
       }
+    },
+    saveBudgetGrid: (layout: BudgetGridLayout) => {
+      if (disposed || saving) throw new UiError("preferences_save");
+      const next = preferencesSchema.parse({
+        ...preferences,
+        gridLayouts: { ...preferences.gridLayouts, budgets: layout },
+      });
+      try {
+        options.store.write(next);
+      } catch {
+        throw new UiError("preferences_save");
+      }
+      preferences = next;
+      for (const listener of listeners) listener();
     },
     dispose: () => {
       disposed = true;

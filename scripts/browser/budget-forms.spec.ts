@@ -87,6 +87,10 @@ for (const language of ["en", "es"] as const) {
     await expect(modal).toHaveCount(0);
     const visibleRow = page.getByRole("row").filter({ hasText: name });
     await visibleRow.getByRole("button").click();
+    await expect(visibleRow.getByRole("button")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await page
       .getByRole("button", { name: labels.editBudget, exact: true })
       .click();

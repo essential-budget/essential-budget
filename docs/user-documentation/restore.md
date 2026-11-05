@@ -20,7 +20,7 @@ Choose **Verify backups**. After verification, review the number of budgets,
 records and images. You can independently choose whether to use saved settings,
 notification preferences and the backup's device preferences. Leave an option
 unchecked to keep its current value. Device preferences include language,
-regional format, appearance and text size.
+regional format, appearance, text size and budget grid layout.
 
 Choose **Restore selected backups**. Wait for the confirmed completion message.
 If submission or progress cannot be confirmed, use **Check restore** to check the

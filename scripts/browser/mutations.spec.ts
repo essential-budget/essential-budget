@@ -56,6 +56,7 @@ async function rpc(
   name:
     | "fn_session_bootstrap"
     | "fn_budgets_read"
+    | "fn_budget_navigation_read"
     | "fn_budget_ownership_read"
     | "fn_budget_mutate"
     | "fn_changes_read",
@@ -158,6 +159,7 @@ async function connect(page: Page, actor = 1) {
       ![
         "fn_session_bootstrap",
         "fn_budgets_read",
+        "fn_budget_navigation_read",
         "fn_budget_ownership_read",
         "fn_budget_mutate",
         "fn_changes_read",
@@ -182,6 +184,7 @@ async function connect(page: Page, actor = 1) {
       name as
         | "fn_session_bootstrap"
         | "fn_budgets_read"
+        | "fn_budget_navigation_read"
         | "fn_budget_ownership_read"
         | "fn_budget_mutate"
         | "fn_changes_read",
@@ -204,7 +207,7 @@ async function connect(page: Page, actor = 1) {
     if (name === "fn_session_bootstrap") bootstraps += 1;
   });
   await page.goto("/budgets");
-  await expect(page.getByRole("table", { name: "Budgets" })).toBeVisible();
+  await expect(page.getByRole("grid", { name: "Budgets" })).toBeVisible();
   expect(unexpected).toEqual([]);
   return {
     realtime,
@@ -219,7 +222,10 @@ async function connect(page: Page, actor = 1) {
   };
 }
 function row(page: Page, name: string) {
-  return page.locator(".budgets-grid tbody tr").filter({ hasText: name });
+  return page
+    .getByRole("grid", { name: /^(Budgets|Presupuestos)$/ })
+    .getByRole("row")
+    .filter({ hasText: name });
 }
 async function create(page: Page, name: string) {
   await page
@@ -244,7 +250,10 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
     "SELECT name || ':' || version::text FROM public.budgets WHERE name='Browser journey';",
   );
   expect(created).toBe("Browser journey:1");
-  await row(page, "Browser journey").getByRole("button").click();
+  const selectBrowserjourney = row(page, "Browser journey").getByRole("button");
+  if ((await selectBrowserjourney.getAttribute("aria-pressed")) !== "true")
+    await selectBrowserjourney.click();
+  await expect(selectBrowserjourney).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Edit Budget", exact: true }).click();
   const edit = page.locator("ion-modal.show-modal");
   await edit
@@ -259,7 +268,10 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
     ),
   ).toBe("Browser renamed:2");
   await page.reload();
-  await row(page, "Browser renamed").getByRole("button").click();
+  const selectBrowserrenamed = row(page, "Browser renamed").getByRole("button");
+  if ((await selectBrowserrenamed.getAttribute("aria-pressed")) !== "true")
+    await selectBrowserrenamed.click();
+  await expect(selectBrowserrenamed).toHaveAttribute("aria-pressed", "true");
   await page
     .getByRole("button", { name: "Delete Budget", exact: true })
     .click();
@@ -359,7 +371,12 @@ test("@mutation-smoke two writers preserve the winning edit and leave the stale 
   await expect(
     modal.getByRole("textbox", { name: "Budget name", exact: true }),
   ).toHaveValue("Stale edit");
-  await expect(row(page, "Other writer")).toBeVisible();
+  await expect(
+    page
+      .getByTestId("budgets-data-grid")
+      .getByRole("row", { includeHidden: true })
+      .filter({ hasText: "Other writer" }),
+  ).toBeVisible();
   expect(
     await database.sql(`SELECT name FROM public.budgets WHERE id='${budget}';`),
   ).toBe("Other writer");
@@ -372,18 +389,25 @@ test("@mutation-smoke viewer rights disable budget mutations on a narrow screen"
   const result = await rpc("fn_session_bootstrap", {}, 6);
   expect(result.ok).toBe(true);
   if (result.ok) bootstrapSchema.parse(result.result);
-  await page
-    .locator(".budgets-grid tbody tr")
-    .first()
-    .getByRole("button")
-    .click();
+  const firstBudget = page
+    .getByRole("grid", { name: "Budgets" })
+    .locator(".budget-name-cell")
+    .first();
+  await expect(firstBudget).toBeVisible();
+  await firstBudget.click();
+  await expect(firstBudget).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("button", { name: "Edit Budget", exact: true }),
   ).toBeDisabled();
   await expect(
     page.getByRole("button", { name: "Delete Budget", exact: true }),
   ).toBeDisabled();
-  await expect(page.getByRole("table")).toContainText("Can view");
+  await expect(page.getByRole("grid")).toContainText("Private");
+  expect(
+    await database.sql(
+      `SELECT role FROM public.budget_access WHERE budget_id='${budget}' AND user_id='${id(6)}';`,
+    ),
+  ).toBe("view");
   await page.screenshot({ path: ".local/budgets-phone.png", fullPage: true });
 });
 
@@ -457,7 +481,10 @@ test("@mutation-smoke an authorized refresh removes revoked budget access and cl
   const service = await connect(page);
   await expect.poll(service.realtime.count).toBe(1);
   await expect.poll(service.reads).toBeGreaterThan(0);
-  await row(page, "Other writer").getByRole("button").click();
+  const selectOtherwriter = row(page, "Other writer").getByRole("button");
+  if ((await selectOtherwriter.getAttribute("aria-pressed")) !== "true")
+    await selectOtherwriter.click();
+  await expect(selectOtherwriter).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Edit Budget", exact: true }).click();
   const modal = page.locator("ion-modal.show-modal");
   await expect(modal).toBeVisible();
@@ -488,7 +515,7 @@ test("@mutation-smoke revoked instance membership clears financial state and dis
     scope: { kind: "personal", id: id(6) },
     reason: "queue-overflow",
   });
-  await expect(page.getByRole("table", { name: "Budgets" })).toHaveCount(0);
+  await expect(page.getByRole("grid", { name: "Budgets" })).toHaveCount(0);
   await expect(page.getByRole("alert")).toBeVisible();
   await expect.poll(service.realtime.count).toBe(0);
   expect(service.mutations).toEqual([]);
@@ -557,6 +584,9 @@ for (const pruned of [false, true]) {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect.poll(service.bootstraps).toBe(baseline + 1);
     await expect.poll(service.realtime.count).toBe(1);
+    await expect(
+      page.getByRole("grid", { name: "Presupuestos", exact: true }),
+    ).toBeVisible();
     await expect(row(page, "Synthetic source").first()).toBeVisible();
     expect(
       service.cursors.some((cursor) =>

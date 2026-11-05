@@ -6419,6 +6419,38 @@
     },
     {
       "ecosystem": "npm",
+      "name": "ag-charts-types",
+      "version": "14.3.0",
+      "integrity": "sha512-6VtzUYBKN5mFY24/Eye3RUn1AAq7s+/B4hEu83ZOK/Pjqx26tHq2MoxiXlBE8F7oQO0VpjV5rZZaw6wxSpMNJg==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ag-grid-community",
+      "version": "36.3.0",
+      "integrity": "sha512-0JRaIwE82TuOcx+upA3OnTyhDAIUDqrMxLoBib6yVON0SyfICdpOnwD4QdiT0A1lgrC8SkzLBFRst73bTREF6Q==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ag-grid-react",
+      "version": "36.3.0",
+      "integrity": "sha512-Ttpb5J7b3oun8AdzTrLnXd5iMyh/G3R1esdG3nXnrfPC4kzFsM3sD0/h/wATE3dw7MH1oEKERa7xvQ+8QLuk1A==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ag-stack",
+      "version": "36.3.0",
+      "integrity": "sha512-KbX/b6cM0GIJ4cz6W3jk8YoDG/XpqOC4WurYl8CDuQtER2d4rihjPI4tOLN4LqS0yfVspZ31ED1273kfG+6m0w==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
       "name": "age-encryption",
       "version": "0.3.1",
       "integrity": "sha512-bYgd7lxM7tEANmb9bXf7xTFB3Qpq+JGKinVSdFh5MV+t2fJJZSTdKhWkvXTFJQGysZd+K9Dt3F+n+4DKazXlnQ==",

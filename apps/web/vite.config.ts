@@ -35,6 +35,7 @@ export function frontendConfig(runtime: Runtime, outDir: string): UserConfig {
                 globPatterns: [
                   "**/*.{js,css,html,ico,png,svg,webmanifest,wasm}",
                   "image-decoder-notices.txt",
+                  "grid-notices.txt",
                 ],
                 maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
               },
