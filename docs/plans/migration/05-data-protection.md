@@ -1,5 +1,13 @@
 # Phase 05: Backups, encryption, portable restore, and safe upgrades
 
+The [current-session personal image increment](evidence/05.5-personal-image-download.md)
+connects captured image reads to active Auth credentials, strict signed destinations,
+bounded verified bytes and session cancellation. An actual disposable SQL capture
+now composes all thirteen personal kinds and images into an encrypted archive, then
+independently recovers exact bytes after confirmed capture disposal. Worker delivery,
+streamed restore ordering and localized recovery UI remain required. Continue
+website/PWA implementation without GCP or desktop prerequisites.
+
 The [personal archive assembly increment](evidence/05.5-personal-archive-writer.md)
 composes captured personal rows and images into encrypted portable archives using
 bounded memory and encrypted temporary descriptors. Budget and personal exports

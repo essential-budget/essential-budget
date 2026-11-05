@@ -1,6 +1,24 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1068 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1071 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Current-session personal image reads in 05.5
+
+The [current-session personal image increment](../plans/migration/evidence/05.5-personal-image-download.md)
+connects captured image reads to active Auth credentials, strict signed destinations,
+bounded verified bytes and session cancellation. An actual disposable SQL capture
+now composes all thirteen personal kinds and images into an encrypted archive, then
+independently recovers exact bytes after confirmed capture disposal. Worker delivery,
+streamed restore ordering and localized recovery UI remain required. Continue
+website/PWA implementation without GCP or desktop prerequisites.
+
+Pure signed-response validation binds origin, object, captured metadata and expiry.
+Shared image verification clears its owned copy after signature/hash refusal while
+preserving caller ownership. All 155 pure files meet per-file 100% statements,
+branches, functions and lines: 3,546/2,750/762/3,268 covered units. All 1,175 unit
+cases across 138 files pass. Source inventory is 1,071; catalog remains 104 tables/
+1,051 columns; portable kinds/references 48/144; licenses 1,271; frontend 0.0.85.
+No new dependency, migration or product copy is introduced.
 
 ## Personal archive composition in 05.5
 

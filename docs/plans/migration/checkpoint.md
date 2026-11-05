@@ -1,5 +1,25 @@
 # Migration session checkpoint
 
+## Current-session image downloads; continue Worker delivery (2026-11-04)
+
+Personal archive composition is committed as `ade1863`, documentation mirror
+`22cdab4`, preserving 671 original non-document files and staged bytes. The current
+increment adds current-session image signing, exact credential-free byte downloads,
+strict source binding and failure cleanup. Actual disposable SQL capture and image
+pin/read operations now compose all thirteen personal kinds into an archive that
+independently recovers exact bytes after confirmed capture disposal.
+
+All 1,175 units/138 files and 135 affected integrations/eleven suites pass. All 155
+pure files meet per-file four-metric 100%: 3,546/2,750/762/3,268 statements, branches,
+functions and lines. Source inventory 1,071; catalog 104 tables/1,051 columns;
+portable kinds/references 48/144; licenses 1,271; frontend 0.0.85. D884–D892 retain
+original failures. Bindings and logs use `.local/personal-image-download-`.
+Finish the current full SQL, browser, artifact, mutation/recovery smoke and final
+format/privacy/hash/owned-resource checks, then guarded local commit/mirror.
+Continue disposable Worker delivery and localized export/recovery UI immediately.
+No GCP or desktop prerequisite. D893 next unused; phase 05 remains In progress.
+See [evidence](evidence/05.5-personal-image-download.md).
+
 ## Personal archive composition; continue service/UI connection (2026-11-04)
 
 The encrypted descriptor checkpoint is committed as `7a48cb2`, mirror `5adfa09`,
@@ -8913,3 +8933,29 @@ and storage. Use authorized test resources with synthetic data and keep
 Supabase on the free plan. Phones/tablets receive the PWA; no mobile store
 account is required of users. Resume this checkpoint without repeating 00.4
 or restarting the deferred keep-alive observations.
+
+The final actual SQL graph passes all 76 cases across five suites in 55.52 seconds
+(one uncached task, 55.789-second graph). It includes the composed archive recovery,
+all personal serializer/capture controls, real adapter round trips and existing image
+reference, pin, retirement, concurrency and cleanup boundaries. D884–D892 are resolved
+with original findings preserved. No hosted credentials or resources were used.
+
+All 22 affected Chromium/WebKit archive cases pass (about one minute; three
+uncached tasks, 65.660-second graph), including personal and budget recovery,
+257-part catalogs, held-release/session lifetimes, collision, cancellation and
+native quota controls. Web/image-service artifacts pass five tasks/four cached in
+5.971 seconds, inspecting 1,420 source inputs and 36 artifacts. Existing mutation/
+recovery smoke and final hygiene checks follow on the same bound implementation.
+
+All twenty existing mutation/recovery smoke cases pass (four tasks/three cached,
+78.039-second graph), including committed round trips, session/permission changes
+and English/Spanish recovery setup. Sixteen implementation hashes and 155 pure
+hashes remain bound to actual per-file coverage. Final hygiene, formatting,
+privacy/links and independent owned-resource absence precede the guarded commit.
+
+Final hygiene passes six tasks/four cached in 6.000 seconds with 1,420 source inputs
+and 36 artifacts. Complete formatting passes. Sixteen implementation hashes and
+155 pure hashes match actual per-file coverage. Owned disposable databases and
+browser profiles are independently absent. Guarded local commit/mirror verifies
+privacy, portable links and original non-document/staged-byte preservation. Continue
+Worker composition immediately after this checkpoint, including across compaction.
