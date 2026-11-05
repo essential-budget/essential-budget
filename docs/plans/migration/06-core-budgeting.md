@@ -5,7 +5,9 @@ Status: In progress for website/PWA slice 06.1. The
 continued onboarding/core-feature work over the implemented shared and hosted
 02–05 boundaries. Native parity and final production/upgrade gates remain open;
 the developer-directed website-first track does not require GCP or deferred
-desktop validation. The first onboarding implementation checkpoint is underway.
+desktop validation. The [explicit sample transaction](evidence/06.1-onboarding-sample.md) is verified
+at the shared/SQL boundaries. Bootstrap welcome state, persisted skip and the
+original welcome UI with browser evidence remain next; slice 06.1 is not complete.
 
 Decisions: L8, L15, L34, L36-L37, L40-L42, L46. Evidence: R5-R6, R16-R18, R20, R23, R28, R32.
 

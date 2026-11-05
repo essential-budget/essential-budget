@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## Sample transaction verified; continue welcome UI (2026-11-05)
+
+Capacity admission is committed as `4ce3d2a`, with documentation mirror `34f57b9`;
+671 original non-document files and staged bytes remain preserved. The next
+increment implements the strict explicit sample command and immutable bilingual
+chart, plus migration 0115's atomic graph, initial eligibility, selection and
+welcome completion. It reuses existing authorized entity mutations and journals.
+D957–D962 preserve all corrected type/fixture/parity findings; D963 is next unused.
+D944 remains open with its original timing cause unestablished.
+
+See [sample evidence](evidence/06.1-onboarding-sample.md) and the
+[onboarding contract](../../contracts/onboarding.md). Final production-source SQL
+passes 89 cases; all 873 platform integrations and 1,243 units pass. All 166 pure
+files meet per-file four-metric 100%, with actual 3,929/3,152/824/3,637 totals.
+Seventeen uncached build/static/component tasks pass in 18.797 seconds. Frontend
+is 0.0.94. The final 29-case sample assertion run and all twenty mutation/recovery smoke
+cases pass. Full formatting and eight uncached final root/source/artifact tasks
+pass, inspecting 1,556 sources and 42 artifacts. Exact source/coverage bindings,
+privacy and links guard the local implementation commit and documents-only mirror. No new dependency or hosted resource is introduced.
+
+Continue immediately with `welcome_complete` in centralized bootstrap, a scoped
+idempotent welcome-completion command that creates no budget, and the original
+welcome modal/SASS. Connect explicit sample/manual choices, durable uncertain
+retries, persisted skip, current selection and both-language browser journeys.
+Preserve the original visual layout; receipts-first and appearance consumers
+retain their later phase owners. Phase 06.1 and R18 remain In progress. Do not
+stop at this checkpoint, open a new chat, or resume GCP/desktop work.
+
 ## Capacity admission verified; continue website onboarding (2026-11-05)
 
 The provider reader is committed as `79f9c94`, with document mirror `12dace2` and

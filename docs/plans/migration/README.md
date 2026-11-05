@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [explicit sample transaction](evidence/06.1-onboarding-sample.md) implements
+first-budget eligibility, complete English/Spanish sample data, atomic selection
+and welcome completion through shared mutations. Exact replay and concurrent
+selection are verified with current authority and all-or-nothing rollback. The
+final source passes 89 SQL cases, 873 platform integrations and 1,243 units; all
+166 pure files meet per-file four-metric 100%. Phase 06.1 and R18 remain In progress:
+bootstrap welcome state, persisted skip and the original welcome modal/browser
+journeys are next. Continue website/PWA work without GCP or desktop prerequisites.
+
 The [hosted capacity admission](evidence/05.4-hosted-capacity-admission.md) checks
 current database headroom and private bucket configuration before creating a
 snapshot. Exact claims, ownership, historical actors and previous generations are
