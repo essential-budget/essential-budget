@@ -11,6 +11,10 @@ import {
   requireRestoreJobResult,
 } from "@essential-budget/core/restore-jobs";
 import {
+  restoreAdmissionSchema,
+  requireRestoreAdmission,
+} from "@essential-budget/core/restore-intent";
+import {
   restoreStageRequestSchema,
   restoreStageResultSchema,
   requireRestoreStageResult,
@@ -99,6 +103,7 @@ import type {
   BackupManagementCapability,
   RestoreStagingCapability,
   RestoreJobsCapability,
+  RestoreAdmissionCapability,
   PersonalExportsCapability,
   BackupDownloadLeaseCapability,
   BackupExportMetadataCapability,
@@ -260,6 +265,13 @@ export function createDataAdapter(input: {
           throw platformError("retry_later");
         }
       }
+      if (operation === "restore.admission.read") {
+        try {
+          requireRestoreAdmission(request, result.data);
+        } catch {
+          throw platformError("retry_later");
+        }
+      }
       if (operation === "restore.result.read") {
         try {
           requireRestoreJobResult(
@@ -383,6 +395,20 @@ export function createDataAdapter(input: {
         personalExportResultSchema,
         options,
         parsed.data.operation === "begin" ? parsed.data.requestId : undefined,
+      );
+    },
+  };
+  const restoreAdmission: RestoreAdmissionCapability = {
+    resolve(context, request, options = {}) {
+      const parsed = restoreCommitRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "restore.admission.read",
+        parsed.data,
+        restoreAdmissionSchema,
+        options,
       );
     },
   };
@@ -516,6 +542,7 @@ export function createDataAdapter(input: {
     backupExports,
     restoreStaging,
     restoreJobs,
+    restoreAdmission,
     personalExports,
     backups,
     recoveryKeys,

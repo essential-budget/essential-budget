@@ -2,6 +2,46 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  restoreTitle: "Restore Backups",
+  restoreNotSubmitted:
+    "This restore was not submitted, and its temporary preparation has ended. Continue to select and verify the backups again.",
+  restoreDependencies:
+    "Include the budget backups referenced by your personal settings and any personal export referenced by a budget. Select and verify the complete set again.",
+  restoreScope:
+    "Select complete encrypted ZIP backups to restore into your current group. You can select several budget backups and one export of settings and personal assets together.",
+  restoreFiles: "Backup ZIP files",
+  restorePassphraseHelp:
+    "Enter the exact passphrase for each backup. Spaces and capitalization matter. Passphrases are used for this restore only.",
+  restorePassphraseFor: "Passphrase for {{name}}",
+  restoreVerify: "Verify backups",
+  restorePreparing: "Verifying and preparing your backups…",
+  restoreProgress: "Backup {{current}} of {{total}}",
+  restoreReview:
+    "Your selected backups have been verified. Review the restore before continuing.",
+  restoreSummary:
+    "Budgets: {{budgets}}. Records: {{rows}}. Images: {{images}}.",
+  restoreReviewHelp:
+    "Keep these choices unchecked to retain your current settings. Device preferences are applied only after the restore succeeds.",
+  restoreSettings: "Use saved settings from the personal backup.",
+  restoreNotifications:
+    "Use notification preferences from the personal backup.",
+  restoreDevice:
+    "Use this backup’s language, regional format, appearance, and text size on this device.",
+  restoreConfirm: "Restore selected backups",
+  restoreSubmitting: "Submitting your restore…",
+  restoreChecking: "Checking restore progress…",
+  restorePendingHelp:
+    "Your restore is being tracked. You can close this dialog and return to Restore Backups to check it. Wait for a confirmed result before restoring these files again.",
+  restoreCheck: "Check restore {{number}}",
+  restoreFinishing: "Applying your choices and refreshing your budgets…",
+  restoreFinishRetry:
+    "Your data is restored. Retry to finish applying your device preferences and refreshing the screen.",
+  restoreComplete:
+    "Restore completed and verified. Your restored budgets and personal assets are ready.",
+  restoreFailed:
+    "The restore did not complete. Review the error before trying again.",
+  restoreAnother: "Continue",
+  restoreCleanup: "Temporary cleanup has not yet been confirmed.",
   personalExportTitle: "Export Settings and Personal Assets",
   personalExportScope:
     "Includes your saved settings, themes, icons, product information, and notifications. Budget data requires a separate budget backup.",
@@ -172,6 +212,46 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  restoreTitle: "Restaurar copias de seguridad",
+  restoreNotSubmitted:
+    "Esta restauración no se envió y su preparación temporal ha terminado. Continúa para seleccionar y verificar las copias de nuevo.",
+  restoreDependencies:
+    "Incluye las copias de los presupuestos vinculados a tus ajustes personales y las exportaciones personales vinculadas a un presupuesto. Selecciona y verifica de nuevo el conjunto completo.",
+  restoreScope:
+    "Selecciona copias ZIP cifradas completas para restaurarlas en tu grupo actual. Puedes seleccionar varias copias de presupuestos y una exportación de ajustes y recursos personales juntas.",
+  restoreFiles: "Archivos ZIP de respaldo",
+  restorePassphraseHelp:
+    "Escribe la frase exacta de cada copia. Los espacios y las mayúsculas importan. Las frases se usan solo para esta restauración.",
+  restorePassphraseFor: "Frase de {{name}}",
+  restoreVerify: "Verificar copias",
+  restorePreparing: "Verificando y preparando tus copias…",
+  restoreProgress: "Copia {{current}} de {{total}}",
+  restoreReview:
+    "Las copias seleccionadas se han verificado. Revisa la restauración antes de continuar.",
+  restoreSummary:
+    "Presupuestos: {{budgets}}. Registros: {{rows}}. Imágenes: {{images}}.",
+  restoreReviewHelp:
+    "Deja estas opciones desmarcadas para conservar tus ajustes actuales. Las preferencias del dispositivo se aplican solo después de una restauración exitosa.",
+  restoreSettings: "Usar los ajustes guardados en la copia personal.",
+  restoreNotifications:
+    "Usar las preferencias de notificación de la copia personal.",
+  restoreDevice:
+    "Usar el idioma, formato regional, apariencia y tamaño de texto de esta copia en este dispositivo.",
+  restoreConfirm: "Restaurar copias seleccionadas",
+  restoreSubmitting: "Enviando tu restauración…",
+  restoreChecking: "Consultando el progreso de la restauración…",
+  restorePendingHelp:
+    "Tu restauración está en seguimiento. Puedes cerrar este diálogo y volver a Restaurar copias de seguridad para consultarla. Espera un resultado confirmado antes de restaurar estos archivos otra vez.",
+  restoreCheck: "Consultar restauración {{number}}",
+  restoreFinishing: "Aplicando tus opciones y actualizando tus presupuestos…",
+  restoreFinishRetry:
+    "Tus datos se han restaurado. Reintenta para terminar de aplicar las preferencias del dispositivo y actualizar la pantalla.",
+  restoreComplete:
+    "Restauración completada y verificada. Tus presupuestos y recursos personales restaurados están listos.",
+  restoreFailed:
+    "La restauración no se completó. Revisa el error antes de volver a intentarlo.",
+  restoreAnother: "Continuar",
+  restoreCleanup: "La limpieza temporal aún no se ha confirmado.",
   personalExportTitle: "Exportar ajustes y recursos personales",
   personalExportScope:
     "Incluye tus ajustes guardados, temas, iconos, información de productos y notificaciones. Los datos de presupuestos requieren una copia de seguridad aparte.",

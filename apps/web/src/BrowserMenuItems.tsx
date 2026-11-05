@@ -1,4 +1,5 @@
 import { PersonalExportDialog } from "./PersonalExportDialog.js";
+import { RestoreDialog } from "./RestoreDialog.js";
 import { useState } from "react";
 import { IonItem, IonLabel } from "@ionic/react";
 import { useTranslation } from "react-i18next";
@@ -18,6 +19,9 @@ export function BrowserMenuItems({
   const state = useBrowserSnapshot(controller);
   const { t } = useTranslation();
   const [exporting, setExporting] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const restoreSetup =
+    state.status === "ready" ? controller.ready().restoreSetup : undefined;
   const exportSetup =
     state.status === "ready"
       ? controller.ready().personalExportSetup
@@ -37,6 +41,17 @@ export function BrowserMenuItems({
         <PersonalExportDialog
           create={exportSetup}
           onClose={() => setExporting(false)}
+        />
+      )}
+      {restoreSetup && (
+        <IonItem button onClick={() => setRestoring(true)}>
+          <IonLabel>{t("restoreTitle")}</IonLabel>
+        </IonItem>
+      )}
+      {restoring && restoreSetup && (
+        <RestoreDialog
+          create={restoreSetup}
+          onClose={() => setRestoring(false)}
         />
       )}
       {state.status !== "unselected" &&

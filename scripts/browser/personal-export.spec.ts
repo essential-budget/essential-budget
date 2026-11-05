@@ -19,6 +19,9 @@ import { personalPortableKinds } from "../../packages/core/src/portable-manifest
 import { scanPortableZip } from "../../packages/platform/src/portable-zip-read.js";
 import { recoverPersonalExportFixture } from "../../packages/platform/probes/personal-export-fixture.js";
 import { exportFixturePassphrase } from "../../packages/platform/probes/portable-export-fixture.js";
+import { initializeImageTestValidator } from "../../packages/platform/tests/image-validator-fixture.js";
+import { createRestoreUiFixture } from "./restore-ui-fixture.js";
+import { createRestoreBudgetFixture } from "./restore-budget-fixture.js";
 
 declare const navigator: {
   serviceWorker: { controller: object | null };
@@ -50,8 +53,12 @@ const rpcNames = z.enum([
 ]);
 test.use({ syntheticGateway: true });
 let database: DisposableDatabase;
+let companion: Buffer;
 test.beforeAll(async () => {
-  test.setTimeout(120000);
+  await initializeImageTestValidator();
+  companion = await createRestoreBudgetFixture();
+});
+async function prepareDatabase(personal = true) {
   database = await DisposableDatabase.create();
   await database.sql(
     readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
@@ -59,16 +66,33 @@ test.beforeAll(async () => {
   const { manifest, sources } = readMigrations(process.cwd());
   await database.sql(migrationTransaction(manifest, "hosted", sources));
   await database.sql(
-    fixture +
-      personalExportSeedWithImage({
-        sha256: createHash("sha256").update(image).digest("hex"),
-        byteSize: image.length,
-        width: 3,
-        height: 2,
-      }),
+    readFileSync("scripts/tests/hosted-dispatch-fixture.sql", "utf8") +
+      readFileSync("supabase/hosted-dispatch-setup.sql", "utf8"),
   );
+  await database.sql(`SET log_statement='none';SET log_min_duration_statement=-1;
+    SET log_min_duration_sample=-1;SET log_transaction_sample_rate=0;
+    SET log_parameter_max_length_on_error=0;SET pgaudit.log='none';
+    SET pgaudit.log_parameter='off';SET auto_explain.log_min_duration=-1;
+    SELECT eb_private.fn_hosted_dispatch_configure('${connection.projectReference}','${connection.publishableKey}','sb_secret_${"s".repeat(32)}');
+    SELECT eb_private.fn_hosted_dispatch_schedule(true);`);
+  await database.sql(
+    fixture +
+      (personal
+        ? personalExportSeedWithImage({
+            sha256: createHash("sha256").update(image).digest("hex"),
+            byteSize: image.length,
+            width: 3,
+            height: 2,
+          })
+        : "INSERT INTO public.user_settings(user_id) VALUES('" +
+          id(1) +
+          "') ON CONFLICT DO NOTHING;"),
+  );
+}
+test.beforeEach(async () => {
+  await prepareDatabase();
 });
-test.afterAll(async () => {
+test.afterEach(async () => {
   await database?.dispose();
 });
 async function query(sql: string): Promise<unknown> {
@@ -139,6 +163,16 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
   let downloads = 0,
     refuseCapture = false;
   const secretKey = "sb_secret_" + "s".repeat(32);
+  const restore = createRestoreUiFixture({
+    database,
+    configuration: {
+      projectReference: connection.projectReference,
+      publishableKey: connection.publishableKey,
+      secretKey,
+    },
+    token,
+    loseCommit: language === "en",
+  });
   const handler = createImageUserHandler(
     {
       projectReference: connection.projectReference,
@@ -179,6 +213,8 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
   if (!gateway) throw new Error("Missing native synthetic gateway");
   gateway.handle(async (request) => {
     const url = new URL(request.url);
+    const restored = await restore.handle(request);
+    if (restored) return restored;
     if (url.pathname.startsWith("/rest/v1/rpc/")) {
       expect(request.headers.get("authorization")).toBe("Bearer " + token);
       const name = rpcNames.parse(url.pathname.split("/").at(-1));
@@ -249,6 +285,7 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
     }),
   ).toBeVisible();
   return {
+    restore,
     plain,
     requests,
     unexpected,
@@ -260,168 +297,413 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
   };
 }
 for (const language of ["en", "es"] as const) {
-  test(`personal export ${language}: actual UI, SQL, encrypted Worker and browser attachment recover independently`, async ({
-    page,
-    context,
-  }, testInfo) => {
-    await page.setViewportSize({
-      width: language === "en" ? 360 : 1280,
-      height: 900,
-    });
-    const state = await connect(page, origins.get(context)!, language);
-    const labels =
-      language === "en"
-        ? {
-            menu: "Menu",
-            title: "Export Settings and Personal Assets",
-            pass: "Backup passphrase",
-            confirm: "Confirm backup passphrase",
-            independent: /I can retrieve this passphrase/,
-            device: /Include this device’s language/,
-            create: "Create encrypted export",
-            save: "Save encrypted export",
-            complete: /The download was sent to your browser/,
-          }
-        : {
-            menu: "Menú",
-            title: "Exportar ajustes y recursos personales",
-            pass: "Frase de acceso al respaldo",
-            confirm: "Confirma la frase de respaldo",
-            independent: /Puedo recuperar esta frase/,
-            device: /Incluir el idioma/,
-            create: "Crear exportación cifrada",
-            save: "Guardar exportación cifrada",
-            complete: /La descarga se envió a tu navegador/,
-          };
-    await page.getByRole("button", { name: labels.menu, exact: true }).click();
-    await page.getByRole("button", { name: labels.title, exact: true }).click();
-    const modal = page.locator("ion-modal.show-modal").last();
-    await modal
-      .getByLabel(labels.pass, { exact: true })
-      .fill(exportFixturePassphrase);
-    await modal
-      .getByLabel(labels.confirm, { exact: true })
-      .fill(exportFixturePassphrase);
-    await expect(
-      modal.getByRole("button", { name: labels.create, exact: true }),
-    ).toBeDisabled();
-    await modal.getByRole("checkbox", { name: labels.independent }).click();
-    if (language === "es")
-      await modal.getByRole("checkbox", { name: labels.device }).click();
-    await modal
-      .getByRole("button", { name: labels.create, exact: true })
-      .click();
-    const save = modal.getByRole("link", { name: labels.save, exact: true });
-    try {
-      await expect(save).toBeVisible({ timeout: 20000 });
-    } catch (error) {
-      console.info("Synthetic export boundary", {
-        requests: state.requests.length,
-        captured: Boolean(state.capture()),
-        downloads: state.downloads(),
-        unexpected: state.unexpected,
+  for (const scenario of ["recovery", "refusals", "unsubmitted"] as const) {
+    test(`personal export and restore ${language} ${scenario}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
+      page,
+      context,
+    }, testInfo) => {
+      await page.setViewportSize({
+        width: language === "en" ? 360 : 1280,
+        height: 900,
       });
-      await testInfo.attach("synthetic-export-boundary", {
-        contentType: "application/json",
-        body: JSON.stringify({
-          operations: state.requests
-            .map(
-              (body) =>
-                z
-                  .object({ request: z.unknown().optional() })
-                  .parse(JSON.parse(body)).request,
-            )
-            .map((value) => {
-              const p = personalExportRequestSchema.safeParse(value);
-              return p.success ? p.data.operation : "other";
-            }),
+      let state = await connect(page, origins.get(context)!, language);
+      const labels =
+        language === "en"
+          ? {
+              menu: "Menu",
+              title: "Export Settings and Personal Assets",
+              pass: "Backup passphrase",
+              confirm: "Confirm backup passphrase",
+              independent: /I can retrieve this passphrase/,
+              device: /Include this device’s language/,
+              create: "Create encrypted export",
+              save: "Save encrypted export",
+              complete: /The download was sent to your browser/,
+            }
+          : {
+              menu: "Menú",
+              title: "Exportar ajustes y recursos personales",
+              pass: "Frase de acceso al respaldo",
+              confirm: "Confirma la frase de respaldo",
+              independent: /Puedo recuperar esta frase/,
+              device: /Incluir el idioma/,
+              create: "Crear exportación cifrada",
+              save: "Guardar exportación cifrada",
+              complete: /La descarga se envió a tu navegador/,
+            };
+      await page
+        .getByRole("button", { name: labels.menu, exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: labels.title, exact: true })
+        .click();
+      const modal = page.locator("ion-modal.show-modal").last();
+      await modal
+        .getByLabel(labels.pass, { exact: true })
+        .fill(exportFixturePassphrase);
+      await modal
+        .getByLabel(labels.confirm, { exact: true })
+        .fill(exportFixturePassphrase);
+      await expect(
+        modal.getByRole("button", { name: labels.create, exact: true }),
+      ).toBeDisabled();
+      await modal.getByRole("checkbox", { name: labels.independent }).click();
+      if (language === "es")
+        await modal.getByRole("checkbox", { name: labels.device }).click();
+      await modal
+        .getByRole("button", { name: labels.create, exact: true })
+        .click();
+      const save = modal.getByRole("link", { name: labels.save, exact: true });
+      try {
+        await expect(save).toBeVisible({ timeout: 20000 });
+      } catch (error) {
+        console.info("Synthetic export boundary", {
+          requests: state.requests.length,
           captured: Boolean(state.capture()),
           downloads: state.downloads(),
           unexpected: state.unexpected,
-        }),
+        });
+        await testInfo.attach("synthetic-export-boundary", {
+          contentType: "application/json",
+          body: JSON.stringify({
+            operations: state.requests
+              .map(
+                (body) =>
+                  z
+                    .object({ request: z.unknown().optional() })
+                    .parse(JSON.parse(body)).request,
+              )
+              .map((value) => {
+                const p = personalExportRequestSchema.safeParse(value);
+                return p.success ? p.data.operation : "other";
+              }),
+            captured: Boolean(state.capture()),
+            downloads: state.downloads(),
+            unexpected: state.unexpected,
+          }),
+        });
+        throw error;
+      }
+      expect(await modal.locator("input").count()).toBe(0);
+      expect(
+        await query(
+          "SELECT count(*) FROM eb_private.personal_export_sessions;",
+        ),
+      ).toBe(0);
+      await page.screenshot({
+        path: testInfo.outputPath("verified-export.png"),
       });
-      throw error;
-    }
-    expect(await modal.locator("input").count()).toBe(0);
-    expect(
-      await query("SELECT count(*) FROM eb_private.personal_export_sessions;"),
-    ).toBe(0);
-    await page.screenshot({ path: testInfo.outputPath("verified-export.png") });
-    const pendingDownload = page.waitForEvent("download");
-    await save.click();
-    const download = await pendingDownload;
-    expect(download.suggestedFilename()).toBe("essential-budget-backup.zip");
-    const saved = testInfo.outputPath("synthetic-personal-export.zip");
-    await download.saveAs(saved);
-    expect(await download.failure()).toBeNull();
-    await expect(modal.getByText(labels.complete)).toBeVisible();
-    const bytes = new Uint8Array(readFileSync(saved));
-    expect(bytes.length).toBeLessThan(4 * 1024 * 1024);
-    const entries = new Map<string, Uint8Array>();
-    for await (const part of scanPortableZip({
-      source: {
-        byteLength: bytes.length,
-        async read(range) {
-          return bytes.slice(range.offset, range.offset + range.length);
+      const pendingDownload = page.waitForEvent("download");
+      await save.click();
+      const download = await pendingDownload;
+      expect(download.suggestedFilename()).toBe("essential-budget-backup.zip");
+      const saved = testInfo.outputPath("synthetic-personal-export.zip");
+      await download.saveAs(saved);
+      expect(await download.failure()).toBeNull();
+      await expect(modal.getByText(labels.complete)).toBeVisible();
+      const bytes = new Uint8Array(readFileSync(saved));
+      expect(bytes.length).toBeLessThan(4 * 1024 * 1024);
+      const entries = new Map<string, Uint8Array>();
+      for await (const part of scanPortableZip({
+        source: {
+          byteLength: bytes.length,
+          async read(range) {
+            return bytes.slice(range.offset, range.offset + range.length);
+          },
         },
-      },
-      signal: new AbortController().signal,
-      async reserveName(name) {
-        return !entries.has(name);
-      },
-    }))
-      entries.set(part.entry.name, await part.read());
-    const capture = state.capture();
-    if (!capture) throw new Error("Missing captured source");
-    const result = await recoverPersonalExportFixture(entries, {
-      held: {
-        capture,
         signal: new AbortController().signal,
-        assertActive() {},
-      },
-      plain: state.plain,
-      image,
-      imageObjectId: id(50001),
-    });
-    expect(result.images).toBe(1);
-    expect([...state.plain.keys()].sort()).toEqual(
-      [...personalPortableKinds].sort(),
-    );
-    expect(state.downloads()).toBe(1);
-    expect(state.unexpected).toEqual([]);
-    expect(gateways.get(context)?.failures).toEqual([]);
-    expect(state.requests.join("\n")).not.toContain(exportFixturePassphrase);
-    const begin = state.requests
-      .map(
-        (body) =>
-          z.object({ request: z.unknown().optional() }).parse(JSON.parse(body))
-            .request,
-      )
-      .map((value) => personalExportRequestSchema.safeParse(value))
-      .find((result) => result.success && result.data.operation === "begin");
-    expect(
-      begin?.success &&
-        begin.data.operation === "begin" &&
-        begin.data.devicePreferences,
-    ).toEqual(
-      language === "es"
-        ? { language: "es", formatLocale: "en-US", theme: "system" }
-        : null,
-    );
-    expect(
-      await page.evaluate(() => JSON.stringify(localStorage)),
-    ).not.toContain(exportFixturePassphrase);
-    const names = await page.evaluate(async () => {
-      const root = await navigator.storage.getDirectory();
-      const names: string[] = [];
-      const namespace = await root.getDirectoryHandle(
-        "essential-budget-archive-staging-v1",
+        async reserveName(name) {
+          return !entries.has(name);
+        },
+      }))
+        entries.set(part.entry.name, await part.read());
+      const capture = state.capture();
+      if (!capture) throw new Error("Missing captured source");
+      const result = await recoverPersonalExportFixture(entries, {
+        held: {
+          capture,
+          signal: new AbortController().signal,
+          assertActive() {},
+        },
+        plain: state.plain,
+        image,
+        imageObjectId: id(50001),
+      });
+      expect(result.images).toBe(1);
+      expect([...state.plain.keys()].sort()).toEqual(
+        [...personalPortableKinds].sort(),
       );
-      for await (const name of namespace.keys()) names.push(name);
-      return names;
+      expect(state.downloads()).toBe(1);
+      expect(state.unexpected).toEqual([]);
+      expect(gateways.get(context)?.failures).toEqual([]);
+      expect(state.requests.join("\n")).not.toContain(exportFixturePassphrase);
+      const begin = state.requests
+        .map(
+          (body) =>
+            z
+              .object({ request: z.unknown().optional() })
+              .parse(JSON.parse(body)).request,
+        )
+        .map((value) => personalExportRequestSchema.safeParse(value))
+        .find((result) => result.success && result.data.operation === "begin");
+      expect(
+        begin?.success &&
+          begin.data.operation === "begin" &&
+          begin.data.devicePreferences,
+      ).toEqual(
+        language === "es"
+          ? { language: "es", formatLocale: "en-US", theme: "system" }
+          : null,
+      );
+      expect(
+        await page.evaluate(() => JSON.stringify(localStorage)),
+      ).not.toContain(exportFixturePassphrase);
+      const names = await page.evaluate(async () => {
+        const root = await navigator.storage.getDirectory();
+        const names: string[] = [];
+        const namespace = await root.getDirectoryHandle(
+          "essential-budget-archive-staging-v1",
+        );
+        for await (const name of namespace.keys()) names.push(name);
+        return names;
+      });
+      expect(names).toEqual([]);
+      await modal
+        .getByRole("button", {
+          name: language === "en" ? "Close" : "Cerrar",
+          exact: true,
+        })
+        .click();
+      if (scenario !== "refusals") {
+        await database.dispose();
+        await prepareDatabase(false);
+        state = await connect(page, origins.get(context)!, language);
+        if (scenario === "unsubmitted") state.restore.refuseNextAdmission();
+        await page
+          .getByRole("button", { name: labels.menu, exact: true })
+          .click();
+      }
+      await page
+        .getByRole("button", {
+          name:
+            language === "en"
+              ? "Restore Backups"
+              : "Restaurar copias de seguridad",
+          exact: true,
+        })
+        .click();
+      const restoreModal = page.locator("ion-modal.show-modal").last();
+      const confirmRestore = restoreModal.getByRole("button", {
+        name:
+          language === "en"
+            ? "Restore selected backups"
+            : "Restaurar copias seleccionadas",
+        exact: true,
+      });
+      const verifySelection = async () => {
+        await restoreModal.locator('input[type="file"]').setInputFiles([
+          {
+            name: "synthetic-personal-export.zip",
+            mimeType: "application/zip",
+            buffer: Buffer.from(bytes),
+          },
+          {
+            name: "synthetic-budget.zip",
+            mimeType: "application/zip",
+            buffer: companion,
+          },
+        ]);
+        for (const filename of [
+          "synthetic-personal-export.zip",
+          "synthetic-budget.zip",
+        ])
+          await restoreModal
+            .getByLabel(
+              (language === "en" ? "Passphrase for " : "Frase de ") + filename,
+              { exact: true },
+            )
+            .fill(exportFixturePassphrase);
+        await restoreModal
+          .getByRole("button", {
+            name: language === "en" ? "Verify backups" : "Verificar copias",
+            exact: true,
+          })
+          .click();
+      };
+      if (scenario === "refusals") {
+        await restoreModal.locator('input[type="file"]').setInputFiles(saved);
+        await restoreModal
+          .getByLabel(
+            language === "en"
+              ? "Passphrase for synthetic-personal-export.zip"
+              : "Frase de synthetic-personal-export.zip",
+            { exact: true },
+          )
+          .fill(exportFixturePassphrase);
+        await restoreModal
+          .getByRole("button", {
+            name: language === "en" ? "Verify backups" : "Verificar copias",
+            exact: true,
+          })
+          .click();
+        await expect(restoreModal.getByRole("alert")).toHaveText(
+          language === "en"
+            ? "Other items depend on this item. Review them before trying again."
+            : "Otros elementos dependen de este. Revísalos antes de intentarlo de nuevo.",
+          { timeout: 30000 },
+        );
+        expect(state.restore.stored.size).toBe(0);
+        expect(state.restore.commits()).toBe(0);
+        await verifySelection();
+        await expect(restoreModal.getByRole("alert")).toHaveText(
+          language === "en"
+            ? "This item already exists."
+            : "Este elemento ya existe.",
+          { timeout: 30000 },
+        );
+        expect(state.restore.commits()).toBe(0);
+        expect(
+          await query(
+            "SELECT count(*) FROM public.jobs WHERE kind='backup.restore';",
+          ),
+        ).toBe(0);
+        expect(await query("SELECT count(*) FROM public.budgets;")).toBe(1);
+        expect(await query("SELECT count(*) FROM public.file_objects;")).toBe(
+          2,
+        );
+        expect(await absentStaging(page)).toEqual([]);
+        expect(state.restore.failures).toEqual([]);
+        console.info(
+          "Synthetic populated restore refusal",
+          state.restore.refusals,
+        );
+        return;
+      }
+      await verifySelection();
+      await expect(confirmRestore).toBeVisible({ timeout: 30000 });
+      await expect(
+        restoreModal.locator('input[type="password"], input[type="file"]'),
+      ).toHaveCount(0);
+      await expect(
+        restoreModal.getByRole("checkbox").first(),
+      ).not.toBeChecked();
+      if (language === "es")
+        await restoreModal
+          .getByRole("checkbox", { name: /Usar el idioma/ })
+          .click();
+      await confirmRestore.click();
+      if (language === "en" || scenario === "unsubmitted") {
+        const checkName =
+          language === "en" ? "Check restore 1" : "Consultar restauración 1";
+        await expect(
+          restoreModal.getByRole("button", { name: checkName, exact: true }),
+        ).toBeVisible();
+        await page.reload();
+        await expect(
+          page.getByRole("button", {
+            name: language === "en" ? "Create Budget" : "Crear presupuesto",
+            exact: true,
+          }),
+        ).toBeVisible();
+        await page
+          .getByRole("button", { name: labels.menu, exact: true })
+          .click();
+        await page
+          .getByRole("button", {
+            name:
+              language === "en"
+                ? "Restore Backups"
+                : "Restaurar copias de seguridad",
+            exact: true,
+          })
+          .click();
+        await restoreModal
+          .getByRole("button", { name: checkName, exact: true })
+          .click();
+        if (scenario === "unsubmitted") {
+          await expect(
+            restoreModal.getByText(
+              language === "en"
+                ? /This restore was not submitted/
+                : /Esta restauración no se envió/,
+            ),
+          ).toBeVisible();
+          expect(
+            await query(
+              "SELECT count(*) FROM public.jobs WHERE kind='backup.restore';",
+            ),
+          ).toBe(0);
+          expect(await query("SELECT count(*) FROM public.budgets;")).toBe(1);
+          expect(
+            await page.evaluate(
+              () =>
+                Object.keys(localStorage).filter((key) =>
+                  key.startsWith("essential-budget:restore:v1:"),
+                ).length,
+            ),
+          ).toBe(1);
+          await restoreModal
+            .getByRole("button", {
+              name: language === "en" ? "Continue" : "Continuar",
+              exact: true,
+            })
+            .click();
+          await verifySelection();
+          await expect(confirmRestore).toBeVisible({ timeout: 30000 });
+          if (language === "es")
+            await restoreModal
+              .getByRole("checkbox", { name: /Usar el idioma/ })
+              .click();
+          await confirmRestore.click();
+        }
+      }
+      const completed = page.locator("ion-modal.show-modal").last();
+      await expect(
+        completed.getByText(
+          language === "en"
+            ? /Restore completed and verified/
+            : /Restauración completada y verificada/,
+        ),
+      ).toBeVisible({ timeout: 20000 });
+      expect(state.restore.failures).toEqual([]);
+      expect(state.restore.stored.size).toBe(
+        scenario === "unsubmitted" ? 2 : 1,
+      );
+      for (const bytes of state.restore.stored.values())
+        expect(bytes).toEqual(image);
+      expect(state.restore.commits()).toBe(scenario === "unsubmitted" ? 2 : 1);
+      expect(JSON.stringify(state.restore.requests)).not.toContain(
+        exportFixturePassphrase,
+      );
+      const journalKeys = await page.evaluate(() =>
+        Object.keys(localStorage).filter((key) =>
+          key.startsWith("essential-budget:restore:v1:"),
+        ),
+      );
+      expect(journalKeys).toEqual([]);
+      expect(
+        await query(
+          "SELECT count(*) FROM public.jobs WHERE kind='backup.restore' AND state='succeeded';",
+        ),
+      ).toBe(1);
+      expect(
+        await query(
+          `SELECT to_jsonb(interface_language) FROM public.user_settings WHERE user_id='${id(1)}';`,
+        ),
+      ).toBe(language);
+      expect(await query("SELECT count(*) FROM public.budgets;")).toBe(2);
+      expect(
+        await query(
+          "SELECT to_jsonb(balance::text) FROM public.accounts WHERE name='Synthetic á🌲';",
+        ),
+      ).toBe("9007199254740991");
+      expect(await absentStaging(page)).toEqual([]);
+      expect(gateways.get(context)?.failures).toEqual([]);
+      await page.screenshot({
+        path: testInfo.outputPath("verified-restore.png"),
+      });
     });
-    expect(names).toEqual([]);
-  });
+  }
 }
 
 async function fillEnglishExport(page: Page) {

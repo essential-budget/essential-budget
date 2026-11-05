@@ -26,6 +26,7 @@ export const dataOperationSchema = z.enum([
   "restore.stage.mutate",
   "restore.commit.mutate",
   "restore.result.read",
+  "restore.admission.read",
   "recovery-key.read",
   "recovery-key.mutate",
 ]);

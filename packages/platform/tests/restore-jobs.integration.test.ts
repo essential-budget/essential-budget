@@ -102,6 +102,49 @@ function setup(
 }
 afterEach(() => vi.useRealTimers());
 describe("durable restore capability", () => {
+  it("resolves only correlated admission responses through the current session", async () => {
+    const result = {
+      state: "submitted",
+      requestId: request.requestId,
+      stageId: request.stageId,
+      receipt,
+    };
+    const h = setup(async (call) => {
+      call.dispatched();
+      return result;
+    });
+    expect(
+      await h.adapter.restoreAdmission.resolve(h.session, request),
+    ).toEqual(result);
+    expect(h.transport.execute.mock.calls[0]?.[0].operation).toBe(
+      "restore.admission.read",
+    );
+    for (const response of [
+      { ...result, requestId: id(90) },
+      { ...result, stageId: id(90) },
+      { ...result, receipt: { ...receipt, requestId: id(90) } },
+      { state: "absent" },
+    ]) {
+      h.transport.execute.mockResolvedValueOnce(response);
+      await expect(
+        h.adapter.restoreAdmission.resolve(h.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    await expect(
+      h.adapter.restoreAdmission.resolve(h.session, {
+        ...request,
+        stageId: "bad",
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    h.scope.clear();
+    await expect(
+      h.adapter.restoreAdmission.resolve(h.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    const local = setup(undefined, "local");
+    await expect(
+      local.adapter.restoreAdmission.resolve(local.session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+  });
   it("returns correlated admission and status while releasing request resources", async () => {
     const h = setup();
     expect(await h.adapter.restoreJobs.commit(h.session, request)).toEqual(

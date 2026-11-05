@@ -4,6 +4,54 @@ import { setup, deferred, id } from "./browser-portable-restore-fixture.js";
 
 afterEach(() => vi.useRealTimers());
 describe("sequential grouped portable restore", () => {
+  it("uses each file's passphrase for both passes and records exact admission before committing", async () => {
+    const fixture = setup(),
+      committing = vi.fn((submission) => {
+        expect(fixture.commit).not.toHaveBeenCalled();
+        expect(submission.summary).toMatchObject({ budgets: 1, images: 1 });
+      });
+    const passphrases = [
+      "synthetic first maple river lantern",
+      "synthetic second river lantern compass",
+    ];
+    const result = await fixture.controller.run(
+      fixture.context,
+      {
+        entries: fixture.files.map((file, index) => ({
+          file,
+          passphrase: passphrases[index],
+        })),
+      },
+      async () => fixture.choices,
+      { committing },
+    );
+    expect(
+      fixture.archive.mock.calls.map((call) => call[1].passphrase),
+    ).toEqual([passphrases[0], passphrases[1], passphrases[1]]);
+    expect(committing).toHaveBeenCalledExactlyOnceWith({
+      request: result.request,
+      summary: result.summary,
+      devicePreferences: result.devicePreferences,
+    });
+  });
+  it("does not submit when admission tracking fails and still releases every held archive", async () => {
+    const fixture = setup();
+    await expect(
+      fixture.controller.run(
+        fixture.context,
+        fixture.input,
+        async () => fixture.choices,
+        {
+          committing() {
+            throw platformError("recovery_storage");
+          },
+        },
+      ),
+    ).rejects.toMatchObject({ code: "recovery_storage" });
+    expect(fixture.commit).not.toHaveBeenCalled();
+    expect(fixture.workers()).toBe(0);
+    expect(fixture.held.every((signal) => signal.aborted)).toBe(true);
+  });
   it("verifies all files and projects every stage before uploading, reviewing and submitting", async () => {
     const fixture = setup();
     const choose = vi.fn(async (value) => {

@@ -66,7 +66,7 @@ export async function createPwaGateway(appOrigin: string) {
           const headers = {
             "Access-Control-Allow-Origin": appOrigin,
             "Access-Control-Allow-Headers":
-              "authorization,apikey,content-type,accept,x-client-info",
+              "authorization,apikey,content-type,accept,x-client-info,x-eb-restore-stage,x-eb-source-object",
             "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
             "Cache-Control": "no-store",
           };
@@ -89,7 +89,7 @@ export async function createPwaGateway(appOrigin: string) {
           const request = new Request("https://" + hostname + incoming.url, {
             method: incoming.method ?? "GET",
             headers: requestHeaders,
-            ...(body.length ? { body: body.toString("utf8") } : {}),
+            ...(body.length ? { body: new Uint8Array(body).buffer } : {}),
           });
           const response = await handler(request);
           const outgoingHeaders = new Headers(headers);

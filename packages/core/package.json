@@ -291,6 +291,10 @@
     "./restore-selection": {
       "types": "./dist/restore-selection.d.ts",
       "default": "./dist/restore-selection.js"
+    },
+    "./restore-intent": {
+      "types": "./dist/restore-intent.d.ts",
+      "default": "./dist/restore-intent.js"
     }
   },
   "scripts": {

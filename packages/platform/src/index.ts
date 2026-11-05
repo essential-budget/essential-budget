@@ -331,5 +331,12 @@ export { createBrowserPortableRestore } from "./browser-portable-restore.js";
 export type {
   PreparedPortableRestore,
   PortableRestoreProgress,
+  PortableRestoreSubmission,
 } from "./browser-portable-restore.js";
 export type { PortableRecoveryWorkerPort } from "./browser-portable-recovery-worker.js";
+export { createRestoreSetup } from "./restore-setup.js";
+export type {
+  RestoreSetup,
+  RestoreState,
+  RestoreDeviceAdoption,
+} from "./restore-setup.js";

@@ -44,9 +44,13 @@ import type { createBrowserPortableRecoveryWorker } from "./browser-portable-rec
 import { interruptible } from "./async-request.js";
 
 type Summary = ReturnType<typeof restoreSelectionSummary>;
-type Submission = ReturnType<typeof restoreSelectionSubmission> & {
-  receipt: ReturnType<typeof requireRestoreSelectionCommitReceipt>;
+export type PortableRestoreSubmission = ReturnType<
+  typeof restoreSelectionSubmission
+> & {
   summary: Summary;
+};
+type Submission = PortableRestoreSubmission & {
+  receipt: ReturnType<typeof requireRestoreSelectionCommitReceipt>;
 };
 export interface PreparedPortableRestore {
   summary: Summary;
@@ -96,13 +100,32 @@ export function createBrowserPortableRestore(input: {
       ) => Promise<unknown>,
       options: CapabilityOptions & {
         progress?(value: PortableRestoreProgress): void;
+        committing?(value: PortableRestoreSubmission): void;
       } = {},
     ) {
       const parsed = z
-        .strictObject({
-          files: z.array(z.instanceof(File)).min(1),
-          passphrase: recoveryPassphraseSchema,
-        })
+        .union([
+          z
+            .strictObject({
+              files: z.array(z.instanceof(File)).min(1),
+              passphrase: recoveryPassphraseSchema,
+            })
+            .transform(({ files, passphrase }) =>
+              files.map((file) => ({ file, passphrase })),
+            ),
+          z
+            .strictObject({
+              entries: z
+                .array(
+                  z.strictObject({
+                    file: z.instanceof(File),
+                    passphrase: recoveryPassphraseSchema,
+                  }),
+                )
+                .min(1),
+            })
+            .transform(({ entries }) => entries),
+        ])
         .safeParse(value);
       if (!parsed.success) throw platformError("invalid_input");
       input.scope.captureConnection(bound);
@@ -111,8 +134,7 @@ export function createBrowserPortableRestore(input: {
         throw platformError("cancelled");
       if (busy) throw platformError("retry_later");
       busy = true;
-      const files = [...parsed.data.files],
-        passphrase = parsed.data.passphrase,
+      const files = parsed.data,
         owner = new AbortController();
       const records: Array<{
         file: File;
@@ -219,7 +241,7 @@ export function createBrowserPortableRestore(input: {
             {
               phase: "images",
               file: record.file,
-              passphrase,
+              passphrase: files[index]!.passphrase,
               stageId: record.held.stageId,
               expected: record.manifest,
             },
@@ -331,6 +353,10 @@ export function createBrowserPortableRestore(input: {
           choices,
         );
         progress("submitting", files.length);
+        options.committing?.(
+          structuredClone({ ...submission, summary: reviewed.summary }),
+        );
+        active();
         const receipt = requireRestoreSelectionCommitReceipt(
           submission.request,
           await effect(
@@ -346,7 +372,7 @@ export function createBrowserPortableRestore(input: {
       async function prepare(index: number): Promise<Submission> {
         active();
         if (index === files.length) return finish();
-        const file = files[index]!,
+        const { file, passphrase } = files[index]!,
           admitted = deferred<HeldRestoreStage>(),
           verified = deferred<void>();
         let current: HeldRestoreStage | undefined;
@@ -452,6 +478,8 @@ export function createBrowserPortableRestore(input: {
         for (const signal of signals)
           signal.removeEventListener("abort", cancel);
         records.length = 0;
+        for (const entry of files) entry.passphrase = "";
+        files.length = 0;
         busy = false;
       }
     },

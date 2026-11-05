@@ -4470,5 +4470,57 @@
   "packages/platform/tests/static-asset-cache.integration.test.ts": {
     "kind": "test",
     "reason": "Exercise bounded static cache bytes, unrelated requests, failures and cancellation."
+  },
+  "packages/core/src/restore-intent.ts": {
+    "kind": "pure",
+    "reason": "Validate nonsecret restore tracking and exact durable publication correlation."
+  },
+  "packages/core/tests/restore-intent-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic restore intent, admission and publication controls."
+  },
+  "packages/core/tests/restore-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Reject inconsistent restore intent, source summaries and durable results."
+  },
+  "packages/platform/src/restore-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser persistence and restore lifecycle orchestration; portable admission and completion policy is measured in core."
+  },
+  "packages/platform/tests/restore-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic storage, interruption, review and durable-result boundary verification."
+  },
+  "packages/platform/src/restore-setup.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser persistence and restore lifecycle orchestration; portable admission and completion policy is measured in core."
+  },
+  "packages/platform/tests/restore-setup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic storage, interruption, review and durable-result boundary verification."
+  },
+  "packages/platform/tests/restore-setup-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic recovery admission and storage fixtures; no production or user data."
+  },
+  "apps/web/src/RestoreDialog.tsx": {
+    "kind": "component",
+    "reason": "Localized restore form, explicit review choices and durable job status rendered through the shared modal."
+  },
+  "scripts/browser/restore-ui-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Native browser gateway with actual restore SQL and production image validation, synthetic immutable storage and explicit scheduler wakeups."
+  },
+  "scripts/browser/restore-budget-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Complete encrypted synthetic budget companion with an exact safe-integer account balance and production archive primitives."
+  },
+  "supabase/migrations/0112_restore_admission_resolution.sql": {
+    "kind": "effect",
+    "reason": "Serialized current-session admission resolution with exact receipt identity, stage expiry fencing and immutable absence."
+  },
+  "scripts/tests/restore-admission.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable SQL admission, absence, authority, privilege and concurrent-commit controls."
   }
 }

@@ -1,4 +1,5 @@
 import type { ImageVerification } from "@essential-budget/core/files";
+import type { RestoreAdmission } from "@essential-budget/core/restore-intent";
 import type {
   PersonalExportRequest,
   PersonalExportResult,
@@ -314,6 +315,14 @@ export interface RestoreStagingCapability {
 }
 
 /** Durable restore submission and correlated completion under the current session. */
+export interface RestoreAdmissionCapability {
+  resolve(
+    context: SessionContext,
+    request: RestoreCommitRequest,
+    options?: CapabilityOptions,
+  ): Promise<RestoreAdmission>;
+}
+
 export interface RestoreJobsCapability {
   commit(
     context: SessionContext,

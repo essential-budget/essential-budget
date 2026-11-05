@@ -45,6 +45,12 @@ import {
   type CollectionConvergence,
 } from "./collection-convergence.js";
 import { createBrowserBudgetJournal } from "./budget-journal.js";
+import { createBrowserRestoreJournal } from "./restore-journal.js";
+import {
+  createRestoreSetup,
+  type RestoreSetup,
+  type RestoreDeviceAdoption,
+} from "./restore-setup.js";
 import type { AuthIdentity } from "./hosted-auth-policy.js";
 import {
   createBudgetCollection,
@@ -101,6 +107,8 @@ export function createBrowserSession(
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
   let personalExportSetup: (() => PersonalExportSetup) | undefined;
+  let restoreSetup:
+    ((adopt: RestoreDeviceAdoption) => RestoreSetup) | undefined;
   let recoverySetup: ((budgetId: string) => RecoverySetup) | undefined;
   let convergence: CollectionConvergence | undefined;
   let subscriptions: ReturnType<typeof createHostedSubscriptions> | undefined;
@@ -136,6 +144,7 @@ export function createBrowserSession(
     recoveryCrypto = undefined;
     recoverySetup = undefined;
     personalExportSetup = undefined;
+    restoreSetup = undefined;
     identity = null;
     scope.clear();
   }
@@ -295,6 +304,40 @@ export function createBrowserSession(
                 }
               : {}),
           });
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          portableRestore &&
+          budgets &&
+          effects.mutationStorage &&
+          !restoreSetup
+        ) {
+          const captured = snapshot.context,
+            lifetime = scope.captureSession(captured).signal,
+            archive = portableRestore,
+            jobs = data.restoreJobs,
+            admission = data.restoreAdmission,
+            collection = budgets,
+            journal = createBrowserRestoreJournal(
+              effects.mutationStorage,
+              hostedPreferenceScope(connection.projectReference, captured),
+            );
+          restoreSetup = (adopt) => {
+            scope.captureSession(captured);
+            return createRestoreSetup({
+              context: captured,
+              lifetime,
+              archive,
+              jobs,
+              admission,
+              journal,
+              adopt,
+              async published() {
+                await collection.refresh();
+              },
+            });
+          };
         }
         if (
           snapshot.status === "ready" &&
@@ -531,6 +574,7 @@ export function createBrowserSession(
         budgets,
         recoverySetup,
         personalExportSetup,
+        restoreSetup,
         convergence,
         context: state.context,
         bootstrap: state.bootstrap,
