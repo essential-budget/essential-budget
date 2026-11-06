@@ -43,7 +43,7 @@ export function createBudgetAccountSession(input: {
 }) {
   const events = new EventTarget(),
     listeners = new Set<() => void>();
-  const resets = new Set<string>();
+  const resets = new Map<string, number | null>();
   let active: Active | undefined;
   let closed = false;
   let draining = Promise.resolve();
@@ -164,10 +164,15 @@ export function createBudgetAccountSession(input: {
           });
           if (closed || active !== owner) throw platformError("cancelled");
           if (budgetEntryNeedsReload(cursor)) {
-            if (resets.has(entry.budgetId))
+            const resetRevision =
+              cursor.state === "resync" ? null : cursor.scopeRevision;
+            if (
+              resets.has(entry.budgetId) &&
+              resets.get(entry.budgetId) === resetRevision
+            )
               input.entry.invalidate(platformError("retry_later"));
             else {
-              resets.add(entry.budgetId);
+              resets.set(entry.budgetId, resetRevision);
               void input.entry.refresh().catch(() => {});
             }
             throw platformError("cancelled");

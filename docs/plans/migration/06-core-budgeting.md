@@ -90,8 +90,13 @@ and complete first-empty setup navigation remain required.
 The [current deletion impact](evidence/06.2-account-deletion-impact.md) now includes
 base and occurrence-only flow dependencies, partially detached schedule references,
 current versions and replacement self-transfer checks. SQL, platform, unit,
-static/build and mutation/recovery smoke gates pass; the transactional command
-and retained confirmation remain next.
+static/build and mutation/recovery smoke gates pass. The
+[transactional command](evidence/06.2-account-delete.md) now preserves history,
+payments and durable import identities, checks reviewed impact/versions and
+serializes competing operations. Real captured removal/replacement graphs
+materialize into new native rows with correct balances and associations.
+The retained bilingual confirmation and its browser/visual evidence remain next;
+then continue categories and complete financial navigation.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 

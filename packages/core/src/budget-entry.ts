@@ -63,6 +63,10 @@ export function combineBudgetContents(
 export function budgetEntryNeedsReload(cursor: ChangeReadResult): boolean {
   return (
     cursor.state === "resync" ||
-    cursor.changes.some((change) => change.entityKind === "restore")
+    cursor.changes.some(
+      (change) =>
+        change.entityKind === "restore" ||
+        (change.entityKind === "budget" && change.operation === "invalidate"),
+    )
   );
 }

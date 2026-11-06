@@ -14,6 +14,7 @@ export interface AccountRecords {
   readonly scopeRevision: number;
   readonly readRevision: number;
   readonly rows: readonly Readonly<AccountEntity>[];
+  readonly tombstones: Readonly<Record<string, number>>;
 }
 export type AccountPending = Readonly<{
   command: AccountCommand;
@@ -39,6 +40,7 @@ export type AccountViewRow = Readonly<
 function freeze(state: AccountRecords): AccountRecords {
   return Object.freeze({
     ...state,
+    tombstones: Object.freeze({ ...state.tombstones }),
     rows: Object.freeze(
       state.rows
         .map((row) => Object.freeze({ ...row }))
@@ -52,7 +54,12 @@ function freeze(state: AccountRecords): AccountRecords {
 }
 export function initialAccountRecords(input: unknown): AccountRecords {
   const { items, ...scope } = accountListResultSchema.parse(input);
-  return freeze({ ...scope, readRevision: scope.scopeRevision, rows: items });
+  return freeze({
+    ...scope,
+    readRevision: scope.scopeRevision,
+    rows: items,
+    tombstones: {},
+  });
 }
 export function applyAccountRead(
   state: AccountRecords,
@@ -68,15 +75,33 @@ export function applyAccountReceipt(
   input: unknown,
 ): AccountRecords {
   const result = accountMutationResultSchema.parse(input);
-  if (result.entities.some(({ entity }) => entity.budgetId !== state.budgetId))
+  if (
+    result.entities.some(({ entity }) => entity.budgetId !== state.budgetId) ||
+    result.deleted.some((entity) => entity.budgetId !== state.budgetId)
+  )
     throw new DomainError("invalid_input");
   if (state.permission === null || result.scopeRevision <= state.readRevision)
     return state;
   const rows = new Map(state.rows.map((row) => [row.id, row]));
+  const tombstones = { ...state.tombstones };
   let changed = false;
   for (const { entity } of result.entities) {
-    if (entity.version <= (rows.get(entity.id)?.version ?? 0)) continue;
+    if (
+      entity.version <=
+      Math.max(rows.get(entity.id)?.version ?? 0, tombstones[entity.id] ?? 0)
+    )
+      continue;
     rows.set(entity.id, entity);
+    changed = true;
+  }
+  for (const removed of result.deleted) {
+    if (
+      removed.version <=
+      Math.max(rows.get(removed.id)?.version ?? 0, tombstones[removed.id] ?? 0)
+    )
+      continue;
+    rows.delete(removed.id);
+    tombstones[removed.id] = removed.version;
     changed = true;
   }
   if (!changed) return state;
@@ -84,10 +109,11 @@ export function applyAccountReceipt(
     ...state,
     scopeRevision: Math.max(state.scopeRevision, result.scopeRevision),
     rows: [...rows.values()],
+    tombstones,
   });
 }
 export function revokeAccountRecords(state: AccountRecords): AccountRecords {
-  return freeze({ ...state, permission: null, rows: [] });
+  return freeze({ ...state, permission: null, rows: [], tombstones: {} });
 }
 export function accountMutationResource(command: AccountCommand): string {
   if (command.command === "account.reorder") return `order:${command.budgetId}`;
@@ -127,6 +153,8 @@ export function optimisticAccountRows(
               pending: status,
             });
         });
+      } else if (command.command === "account.delete") {
+        rows.delete(command.accountId);
       } else {
         const row = rows.get(command.accountId);
         if (row)

@@ -5106,5 +5106,21 @@
   "supabase/migrations/0127_account_deletion_impact.sql": {
     "kind": "effect",
     "reason": "Authoritative current deletion impact, budget authorization and private dependency enumeration; verified with disposable database tests"
+  },
+  "packages/core/tests/account-delete.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict delete command/receipt correlation, immutable deletion fences and optimistic state boundaries"
+  },
+  "scripts/tests/account-deletion-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic account, override, payment and archival dependencies for real SQL deletion tests"
+  },
+  "scripts/tests/account-delete.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL account deletion, reassignment, preservation, replay and rollback tests"
+  },
+  "supabase/migrations/0128_account_deletion.sql": {
+    "kind": "effect",
+    "reason": "Atomic authorized account deletion/replacement with current impact, preserved archival references, financial reassignment and grouped events"
   }
 }

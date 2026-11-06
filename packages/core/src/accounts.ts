@@ -7,6 +7,7 @@ import {
   storedEntityNameSchema,
 } from "./entity-fields.js";
 import {
+  countSchema,
   instantSchema,
   minorUnitsSchema,
   positionSchema,
@@ -57,6 +58,16 @@ export const accountOrderSchema = z
   );
 export type AccountOrder = z.infer<typeof accountOrderSchema>;
 export const accountCommandSchema = z.discriminatedUnion("command", [
+  z
+    .strictObject({
+      command: z.literal("account.delete"),
+      ...target,
+      expectedScopeRevision: countSchema,
+      replacement: z
+        .strictObject({ accountId: uuidSchema, expectedVersion: versionSchema })
+        .nullable(),
+    })
+    .refine((value) => value.replacement?.accountId !== value.accountId),
   z.strictObject({
     command: z.literal("account.reorder"),
     requestId: uuidSchema,
@@ -97,23 +108,44 @@ export const accountCommandSchema = z.discriminatedUnion("command", [
     input: z.strictObject({ balance: minorUnitsSchema }),
   }),
 ]);
-export const accountMutationResultSchema = z.strictObject({
-  requestId: uuidSchema,
-  entities: z
-    .array(
-      z.strictObject({
-        kind: z.literal("account"),
-        entity: accountEntitySchema,
-      }),
-    )
-    .min(1)
-    .refine(
-      (entries) =>
-        new Set(entries.map(({ entity }) => entity.id)).size === entries.length,
-    ),
-  deleted: z.array(z.never()).length(0),
-  scopeRevision: positionSchema,
-});
+export const accountMutationResultSchema = z
+  .strictObject({
+    requestId: uuidSchema,
+    entities: z
+      .array(
+        z.strictObject({
+          kind: z.literal("account"),
+          entity: accountEntitySchema,
+        }),
+      )
+      .refine(
+        (entries) =>
+          new Set(entries.map(({ entity }) => entity.id)).size ===
+          entries.length,
+      ),
+    deleted: z
+      .array(
+        z.strictObject({
+          kind: z.literal("account"),
+          id: uuidSchema,
+          budgetId: uuidSchema,
+          version: versionSchema,
+          bankAccountId: uuidSchema.nullable(),
+        }),
+      )
+      .max(1),
+    scopeRevision: positionSchema,
+  })
+  .refine((result) => {
+    const removed = result.deleted[0];
+    return removed
+      ? result.entities.length <= 1 &&
+          result.entities.every(
+            ({ entity }) =>
+              entity.id !== removed.id && entity.budgetId === removed.budgetId,
+          )
+      : result.entities.length > 0;
+  });
 export const accountTotalsSchema = z.strictObject({
   checking: minorUnitsSchema,
   savings: minorUnitsSchema,

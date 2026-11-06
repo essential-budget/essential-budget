@@ -142,4 +142,25 @@ it("reloads complete entry on every cursor resync and restore, retaining ordinar
       changes: [hint, { ...hint, entityKind: "restore" }],
     }),
   ).toBe(true);
+  expect(
+    check({
+      ...position,
+      state: "changes",
+      changes: [{ ...hint, entityKind: "budget", operation: "invalidate" }],
+    }),
+  ).toBe(true);
+  expect(
+    check({
+      ...position,
+      state: "changes",
+      changes: [{ ...hint, entityKind: "budget" }],
+    }),
+  ).toBe(false);
+  expect(
+    check({
+      ...position,
+      state: "changes",
+      changes: [{ ...hint, operation: "invalidate" }],
+    }),
+  ).toBe(false);
 });

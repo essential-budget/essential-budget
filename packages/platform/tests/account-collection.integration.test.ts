@@ -569,3 +569,61 @@ it("recovers an uncertain complete account order through the same journal and re
     after.dispose();
   }
 });
+
+it("recovers an uncertain deletion after reload without resurrecting the removed account", async () => {
+  const f = fixture();
+  const deletion = accountCommandSchema.parse({
+    command: "account.delete",
+    requestId: other,
+    budgetId: id,
+    accountId: id,
+    expectedVersion: 1,
+    expectedScopeRevision: 4,
+    replacement: null,
+  });
+  const committed: AccountMutationResult = {
+    requestId: other,
+    scopeRevision: 5,
+    entities: [],
+    deleted: [
+      { kind: "account", id, budgetId: id, version: 2, bankAccountId: null },
+    ],
+  };
+  const saving = f.store.mutate(deletion);
+  expect(f.store.getSnapshot().rows).toEqual([]);
+  expect(f.store.getSnapshot().confirmed).toEqual([entity]);
+  const unknown = expect(saving).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  await Promise.resolve();
+  f.write.reject(platformError("transport_outcome_unknown"));
+  await unknown;
+  expect(f.journal.read()).toEqual([deletion]);
+  f.lifetime.abort();
+  const lifetime = new AbortController();
+  const mutateAccount = vi.fn<DataAdapter["mutateAccount"]>(
+    async () => committed,
+  );
+  const restored = createAccountCollection({
+    context,
+    lifetime: lifetime.signal,
+    initial: { ...initial, scopeRevision: 5, items: [] },
+    journal: f.journal,
+    data: {
+      listAccounts: async () => ({ ...initial, scopeRevision: 5, items: [] }),
+      mutateAccount,
+    },
+  });
+  expect(restored.getSnapshot().rows).toEqual([]);
+  expect(restored.getSnapshot().pending).toMatchObject([
+    { operation: "account.delete", status: "uncertain" },
+  ]);
+  await expect(restored.retry(other)).resolves.toEqual(committed);
+  expect(mutateAccount.mock.calls[0]?.[1]).toEqual(deletion);
+  expect(f.data.mutateAccount).toHaveBeenCalledTimes(1);
+  expect(mutateAccount).toHaveBeenCalledTimes(1);
+  expect(restored.getSnapshot().confirmed).toEqual([]);
+  expect(restored.getSnapshot().pending).toEqual([]);
+  expect(f.journal.read()).toEqual([]);
+  lifetime.abort();
+});

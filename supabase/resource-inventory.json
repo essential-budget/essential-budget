@@ -1826,6 +1826,11 @@
       "name": "public.fn_account_deletion_read",
       "test": "scripts/tests/account-deletion-impact.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_account_delete",
+      "test": "scripts/tests/account-delete.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

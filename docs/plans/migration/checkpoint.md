@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## Account deletion command verified; continue retained dialog (2026-11-05)
+
+Impact is committed as `1768937`, with documents-only mirror `d153ce8`;
+all 671 original non-document files and staged bytes remain preserved. The new
+command checkpoint adds shared migration `0128`, strict deletion receipts and
+tombstone state, durable uncertain recovery and complete financial invalidation.
+Frontend remains 0.0.101. See [command evidence](evidence/06.2-account-delete.md).
+
+All 150 selected SQL cases plus two actual capture/staging/materialization cases,
+1,307 units and 984 platform integrations pass. All 183 pure files meet per-file
+four-metric 100%. Seventeen final static/build/component tasks and all twenty
+mutation/recovery smoke cases pass. Final
+formatting, privacy/link review, source/report binding and owned cleanup complete
+before the guarded local commit. Its private receipt is
+`.local/account-delete-commit-receipt.json`; logs use `.local/account-delete-*`.
+
+Continue directly into the retained account confirmation dialog. Read the current
+authorized impact through the platform boundary, fail closed on missing analysis,
+default to an eligible replacement, explain preserved history/payments and refuse
+self-transfers. Recheck after stale impact, keep the exact uncertain request and
+show bounded recovery after reload. Wire both the Accounts toolbar and retained
+editor deletion action, preserving current permission and bank-owner rules.
+Advance frontend for that visible change and verify actual Chromium/WebKit flows
+plus scoped reference visuals in English/Spanish, responsive themes and enlarged
+text. D1065 remains open until this proof. Next unused defect ID is D1071.
+
+Then implement category CRUD/tree ordering/replacement and complete first-empty
+financial navigation. GCP, desktop, a new chat, pushes and additional permission
+are not prerequisites. A guarded commit is a continuation point; keep implementing.
+
 ## Account deletion impact verified; continue the command (2026-11-05)
 
 Ordering is committed as `48e3fba`, with documents-only mirror `a587843`;

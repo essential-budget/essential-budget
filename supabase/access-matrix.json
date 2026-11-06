@@ -2651,6 +2651,11 @@
       "name": "eb_private.fn_account_affected_flows",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_account_delete",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

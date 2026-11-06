@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1277 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1281 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Transactional account deletion in 06.2
+
+The [deletion checkpoint](../plans/migration/evidence/06.2-account-delete.md)
+extends existing command/receipt/state contracts with strict tombstones and
+replacement semantics. Shared migration `0128` adds one private helper, preserving
+current public transport/grants and archive format. No dependencies or stored
+fields are added. All 183 pure files meet four-metric 100% across 1,307 units;
+984 platform cases, seventeen final static/build/component tasks and twenty
+mutation/recovery smoke cases pass. The
+150 selected SQL cases include fourteen synchronized races, and two additional
+captured graphs pass actual native recovery materialization. The retained UI
+remains next; frontend stays 0.0.101.
 
 ## Account deletion impact in 06.2
 

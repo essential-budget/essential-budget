@@ -663,3 +663,42 @@ it.each(["account", "cursor", "close-reopen"] as const)(
     write.resolve({});
   },
 );
+
+it("reopens complete financial contents for successive distinct deletion invalidations", async () => {
+  const f = fixture();
+  await f.entry.open(id);
+  for (const revision of [5, 6]) {
+    const previous = f.session.getSnapshot().collection!;
+    const categoriesBefore = f.data.listCategories.mock.calls.length;
+    const flowsBefore = f.data.listFlows.mock.calls.length;
+    f.records.set(id, {
+      budgetId: id,
+      permission: "owner",
+      scopeRevision: revision,
+      items: [],
+    });
+    f.data.readChanges.mockResolvedValueOnce({
+      state: "changes",
+      scope: { kind: "budget", id },
+      afterRevision: revision - 1,
+      scopeRevision: revision,
+      minimumRetainedRevision: 0,
+      changes: [
+        {
+          ...hint(revision).changes[0]!,
+          entityKind: "budget",
+          operation: "invalidate",
+        },
+      ],
+    });
+    for (const listener of f.foregroundListeners) listener();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(previous.getSnapshot().closed).toBe(true);
+    expect(f.entry.getSnapshot()).toMatchObject({
+      status: "ready",
+      entry: { scopeRevision: revision, destination: "accounts" },
+    });
+    expect(f.data.listCategories.mock.calls.length).toBe(categoriesBefore + 1);
+    expect(f.data.listFlows.mock.calls.length).toBe(flowsBefore + 1);
+  }
+});

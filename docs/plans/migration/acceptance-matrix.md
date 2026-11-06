@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [06.2 transactional account deletion](evidence/06.2-account-delete.md)
+now preserves history, payments and import identities through removal/replacement,
+with exact replay, reviewed-impact checks and financial refresh. All 150 selected
+SQL cases plus two actual backup-materialization cases, 1,307 units, 984 platform
+cases and seventeen final static/build/component tasks pass. All 183 pure files
+meet four-metric 100%; all twenty mutation/recovery smoke cases pass. Frontend
+remains 0.0.101. Continue the retained bilingual
+deletion dialog and browser/visual proof, then categories and financial navigation.
+Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
 The [06.2 account deletion impact](evidence/06.2-account-deletion-impact.md)
 adds current authorized dependency counts and replacement transfer checks through
 the platform boundary. All 1,302 units, 982 platform cases and seventeen static/
