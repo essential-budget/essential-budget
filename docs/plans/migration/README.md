@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.2 retained account deletion dialog](evidence/06.2-account-delete-ui.md)
+now supports current-impact review, eligible replacement, preserved financial
+history and exact uncertain-request recovery in English/Spanish. All 28 deletion
+browser cases, 38 account regressions, 24 reference visual pairs, 1,307 units and
+seventeen final static/build/component tasks pass. All 183 pure files meet
+four-metric 100%; all twenty mutation/recovery smoke cases pass. Frontend advances
+to 0.0.102. Continue category state, retained
+tree/editor, ordering and replacement deletion, then financial navigation.
+Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
 The [06.2 transactional account deletion](evidence/06.2-account-delete.md)
 now preserves history, payments and import identities through removal/replacement,
 with exact replay, reviewed-impact checks and financial refresh. All 150 selected

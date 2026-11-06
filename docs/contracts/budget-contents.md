@@ -53,8 +53,8 @@ through the affected live flow/schedule graph; detached history directly referri
 to the account also counts. Replacement eligibility rejects self-transfers from
 both base and effective override contexts, respecting explicit null destinations.
 This read does not authorize or commit a deletion. The command below rechecks
-the reviewed state. The retained confirmation remains required; D1065 tracks
-accurate impact/history copy.
+the reviewed state. The retained confirmation uses this snapshot and states historical retention
+explicitly.
 No stored field, event or recovery format changes with this read.
 
 ## Budget-entry lifetime
@@ -193,7 +193,7 @@ accept independent account columns in personal export and restore. It adds no
 object, grant or financial field and does not change the archive version. Shared
 grid schemas reject duplicate columns, invalid widths and
 unknown fields. Storage failure preserves the prior visible layout and offers
-retry. Replacement deletion, categories and
+retry. Categories and
 complete 06.2 acceptance remain open.
 
 ## Atomic account ordering
@@ -262,3 +262,24 @@ Real captured removal and replacement graphs pass staging, identity/history
 mapping, projection and materialization into native database rows. Restored
 balances, history, transaction/receipt/posting/source links and cancelled imports
 are independently checked. No stored field or archive format changes.
+
+## Retained account deletion confirmation
+
+The Accounts toolbar and editor open the retained `StandardModalLayout` with
+readable fonts, current authorized impact, a replacement selector and the bottom
+Delete Account action. Analysis failure blocks deletion and exposes a bounded
+retry. The first eligible replacement is selected when flows exist; self-transfer
+options are visibly disabled. Removing flows requires the explicit alternate
+choice whenever replacement is available. English/Spanish copy distinguishes
+removed definitions from retained payments/history and explains balance effects
+and unfinished imports.
+
+Confirmation binds the displayed account/replacement versions and complete scope
+revision. A version conflict fetches fresh impact, resets the choice to its safe
+default and requires another explicit confirmation. Definite failures keep a
+visible error. An unknown outcome pins the original command and choice; retry
+checks that request, and durable recovery remains available after dialog closure,
+financial reentry or browser reload. The account page uses deletion-specific
+recovery copy. Permission loss, budget replacement, target disappearance and
+sign-out close the dialog and cancel its observations. Loading analysis can be
+closed; an active write owns the modal busy state and guaranteed cleanup.
