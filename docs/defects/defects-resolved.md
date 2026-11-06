@@ -1,5 +1,100 @@
 # Resolved defects
 
+## D1122: Cross-tab sign-out fixture leaves the second tab's realtime socket unrouted
+
+The category/account regression run fails the WebKit account sign-out cleanup:
+the RPC fixture receives a request with no Authorization header. Its retained
+network trace identifies a WebSocket upgrade to `/realtime/v1/websocket`, not an
+unauthenticated RPC. The synthetic realtime peer is registered only on the first
+Page, so the second tab can race its subscription against sign-out and reach the
+RPC-only gateway. Route the peer for the entire owned browser context, preserve
+all authenticated private-join and RPC header assertions, and explicitly await the
+second tab's subscription in both deletion tests. Verify both engines and the
+existing onboarding cross-tab consumer without relaxing deadlines.
+
+Resolution: The synthetic peer now registers on the complete owned browser context. Both deletion sign-out tests wait for the additional tab subscription before removing the session. All eighteen repeated account/category/onboarding cases pass in both engines with authenticated private joins and RPC header checks intact. The 83 original passing regressions and this failure remain recorded.
+
+## D1121 — Editor glyph assertion searches the internal button instead of its host
+
+The final category-deletion browser run fails the new editor Trash assertion in
+both engines. The rendered Lucide glyph is slotted in the Ionic button host;
+`getByRole("button")` selects its internal shadow button, which does not contain
+that light-DOM SVG. Preserve the failed browser log and traces. Scope the glyph
+assertion to the corresponding `ion-button` host, retain the accessible button
+for clicking, and rerun every affected case without changing deadlines or glyph
+requirements. The toolbar assertion remains unchanged.
+
+Resolution: The glyph assertion now targets the corresponding Ionic host, while the accessible button still receives the click. All eight affected editor cases pass in both engines in a 53.116-second uncached graph. Original 34 passes and eight failures remain recorded.
+
+## D1120: Pending-choice test checks the custom element instead of its accessible button
+
+The expanded browser run passes forty cases and fails the pending-write fixture
+in both engines (251.408-second uncached graph): it expects
+`aria-disabled` on the `ion-select` host, but Ionic exposes its disabled state on
+the inner accessible button. The captured accessibility snapshot correctly shows
+“Replacement Category, Synthetic replacement” as disabled. Preserve the expanded
+run log and failure traces under `.local/category-delete-ui-expanded-failure`.
+Assert that actual button is disabled, keep the repeated
+confirmation and exactly-one-committed-receipt checks, and repeat both engines
+without changing the five-second assertion deadline.
+
+Resolution: The assertion now targets the accessible select button. Both engines pass the unchanged disabled-state, repeated-click and exactly-one-receipt assertions in the final complete run; no deadline is extended.
+
+## D1119: New category deletion entry points use a different trash glyph
+
+Read-only comparison of the retained toolbar and editor shows both deletion entry
+points use the shared outlined Trash glyph. The newly enabled controls currently
+use the Ionic trash outline, while the confirmation already uses the retained
+glyph. Preserve the established icon family in both entry points and verify its
+actual SVG plus the deletion journeys; do not change unrelated toolbar icons.
+
+Resolution: Both toolbar and editor now use the retained Lucide Trash through the existing icon wrapper. Actual SVG assertions and all 42 deletion journeys pass under the recorded combined scope; the confirmation glyph was already correct.
+
+## D1118: Stacked label modifier violates the existing selector naming rule
+
+The first post-visual static graph stops at Stylelint: the new stacked modifier
+uses a double hyphen, while the repository requires ordinary kebab-case class
+selectors. Preserve `.local/category-delete-ui-static-final.log` (1.423-second
+uncached graph). Rename the matching JSX/SCSS class without changing declarations
+or relaxing the rule, then repeat the static and retained visual checks.
+
+Resolution: Both JSX and SCSS now use field-label-stacked with identical declarations. Final Stylelint, all seventeen static/build/component tasks and all forty final reference comparisons pass.
+
+## D1117: Category replacement label uses horizontal spacing instead of the retained stacked layout
+
+The first forty-pair retained comparison reports 96 geometry differences across
+the replacement and selected states: the label is twelve pixels too narrow and
+four pixels too tall, while the select, hint and action sit eight pixels too low.
+Other text, colors, typography and composed opacity match. Preserve the complete
+`.local/category-delete-visual-baseline` measurements/screens and baseline logs.
+The retained replacement picker uses the shared label in stacked mode. Restore
+that optional shared presentation, leaving the default horizontal mode intact,
+and repeat every comparison without allowing position offsets or changing the
+one-pixel geometry tolerance.
+
+Resolution: The shared label now supports the retained optional stacked mode. All forty final pairs have zero differences for text, geometry, typography, color, borders and composed opacity under the unchanged one-pixel tolerance. Default-label account/category regressions retain their assertions.
+
+## D1116: Category editor deletion callback passes an explicit undefined optional prop
+
+After the punctuation correction, fourteen static tasks pass before strict web
+typing rejects the new editor callback. With exact optional properties enabled,
+`onDelete?: () => void` must be omitted for a create dialog, rather than passed as
+undefined. Preserve `.local/category-delete-ui-static-corrected.log` (14.264-second
+uncached graph). Conditionally spread the callback only for an existing category;
+retain the strict component contract and repeat the complete static gate.
+
+Resolution: The callback is conditionally supplied only for an existing category. All seventeen final tasks pass with the unchanged exact optional-property contract; create and editor deletion browser journeys pass.
+
+## D1115: Category deletion confirmation leaves its quote punctuation outside localization
+
+The first UI static graph stops at source localization: the new blocked-child
+message contains two literal quote nodes around the category name. Preserve
+`.local/category-delete-ui-static-initial.log` (1.403-second graph). Move the named
+quotation into a complete English/Spanish catalog key without changing the retained
+bold name or spacing, then rerun the unchanged localization and static gates.
+
+Resolution: Both catalogs now own the complete quoted-name string. Final localization, strict static checks, 42 deletion browser cases under the recorded combined scope and all forty final visual pairs pass.
+
 ## D1113: Initial category deletion schema excludes the initial scope revision
 
 The first focused unit run fails one of eighteen cases because the new deletion

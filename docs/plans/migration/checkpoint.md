@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Category deletion confirmation verified; continue real financial navigation (2026-11-06)
+
+The atomic deletion prerequisite is committed as `f0bcb56`, with documents-only
+mirror `de41ec5`. The [retained confirmation](evidence/06.2-category-delete-ui.md)
+now supplies bilingual current-impact review, explicit same-type replacement,
+failed/stale retry and exact durable uncertain recovery. It preserves the retained
+layout and glyphs, current authorization and owned cleanup. Frontend is 0.0.105.
+
+All 42 deletion cases and 84 category/account regressions pass under the evidence's
+combined-run scope; eighteen repeated corrected cross-tab cases and forty final
+reference pairs pass. All 1,350 units, 1,028 platform integrations, seventeen final
+static/build/component tasks, ten Auth cases and twenty mutation/recovery smoke
+cases pass. All 191 pure files meet four-metric 100%. D1115–D1122 preserve original
+findings and verified corrections. Private logs, bindings and the guarded commit
+receipt use `.local/category-delete-ui-*`. Preserve all 671 original non-document
+files and staged bytes; mirror documents only.
+
+Continue immediately toward first-empty financial navigation. The retained Open
+Budget toolbar and double-click behavior selects Accounts, Categories, Flows or
+Planner. `combineBudgetContents` and the bounded session entry already implement
+coherent concurrent readiness; only Accounts/Categories currently have real routes.
+Complete the Flows/Planner dependencies from 06.3/06.4 before presenting complete
+Open navigation. Keep 06.2 In progress for this integration, appearance/sharing,
+later creation modes and D1080 financial-use retyping. Do not route to a simulated
+working screen or silently substitute a different destination.
+
+Next install and verify strict flow receipt/state boundaries. The private
+`.local/flow-state-next/` contains preparation drafts, not accepted implementation:
+match normalized root fields and retained schedule IDs, consume anonymous new
+schedules as a multiset, require new child version one with empty position summaries,
+and deeply freeze aggregate data. Pending schedules have explicit presentation
+identities without invented committed IDs or versions. Preserve full-read fences
+against older replay resurrection. Existing atomic `flow.create`/`flow.update`,
+schedule dependency guards, SQL tests and backup contracts supply the write boundary.
+
+Then add durable scoped flow recovery and active lifetime. Reuse the account/category
+collection ownership through a typed shared strategy, preserving both existing
+public APIs and all tests; drafts retain each overlap policy. Bind the flow lifetime
+to the shared budget collection session, include it in session cleanup and the
+before-read drain, then port the retained flows/schedules screens. The reference
+remains read-only. Migration `0133` and defect D1123 are next available. GCP,
+desktop, a new chat, pushes and repeated permission are not prerequisites.
+Keep implementing directly after this checkpoint.
+
 ## Atomic category deletion verified; continue the retained confirmation (2026-11-06)
 
 The category impact prerequisite is committed as `71a5959`, with documents-only

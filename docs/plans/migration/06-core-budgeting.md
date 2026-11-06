@@ -1,5 +1,16 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.2 retained category deletion confirmation](evidence/06.2-category-delete-ui.md)
+adds explicit replacement, current-impact retry/review, preserved financial history
+and exact uncertain recovery in English/Spanish. All 42 deletion cases and 84
+existing category/account regressions pass under the recorded combined-run scope;
+eighteen corrected cross-tab executions and forty retained visual pairs pass.
+All 1,350 units, 1,028 platform integrations, seventeen final static/build/component
+tasks, ten Auth cases and twenty mutation/recovery smoke cases pass. All 191 pure
+files meet four-metric 100%. Frontend advances to 0.0.105. Continue first-empty
+financial navigation through its missing Flows/Planner consumers. Phase 06.2 and
+Phase 06 remain In progress; GCP and deferred desktop are not prerequisites.
+
 The [06.2 atomic category deletion checkpoint](evidence/06.2-category-delete.md)
 adds reviewed replacement, preserved definitions/history, coherent manual-payment
 balances, exact tombstones and durable replay. All 175 final SQL/privilege cases,
