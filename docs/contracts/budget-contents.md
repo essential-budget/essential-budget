@@ -85,6 +85,40 @@ deletion. The subsequent transaction must recheck its reviewed versions, budget
 revision, reference graph and current write permissions together. No stored field,
 financial value, event or archive format changes with this read.
 
+## Current flow deletion impact
+
+`readFlowDeletionImpact` accepts only `{ budgetId, flowId }`. Current budget
+owners/editors receive one stable authorized statement snapshot: the exact complete
+flow aggregate, budget revision, dependency counts, changed-attribute counts and
+ordered replacement summaries. Each replacement contains its ID, budget, name,
+category and version; other flows in the same budget are eligible product-mapping
+reassignment choices. The read excludes the target and foreign budgets. Missing
+and inaccessible targets share the denied result; instance administration does
+not confer budget access.
+
+Counts distinguish schedules, occurrence customizations, resolved/deleted markers,
+retained history, transactions, linked receipts, receipt postings, mapped products
+and receipt sync rules. History counts through live flow/schedule/change links or
+current schedule-position references, so detached live links do not hide retained
+marker history. Multiple paths count a historical row only once. Already detached
+records with no current reference are outside this impact snapshot; their absence
+does not authorize deleting them. Customization counts cover all ten supported
+override fields, including explicit null overrides. One customization can change
+several attributes, so attribute counts are not summed as a count of records.
+
+The strict shared schema validates safe nonnegative counts, exact schedule/marker
+counts against the aggregate, bounded per-attribute counts, and unique same-budget
+replacement identities. The adapter independently correlates the requested flow
+and budget and applies the existing session lease, cancellation, bounded deadline
+and guaranteed request-slot cleanup. Malformed or wrong-scope responses become
+retryable read errors. Deferred native dispatch remains explicitly unavailable;
+this boundary does not block website/PWA work or require GCP.
+
+This read changes no row, balance, revision, delivery record or archive format.
+It provides information for review, not a deletion authorization token. The later
+atomic deletion/reassignment command must recheck the current writer, reviewed
+versions, scope revision and dependencies together before changing anything.
+
 ## Budget-entry lifetime
 
 `BrowserSession.ready().budgetEntry` owns a single active financial opening for
