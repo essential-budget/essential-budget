@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1334 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1338 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained flow and schedule form contracts in 06.3
+
+Two pure modules own typed draft initialization, scope/reference and currency/date
+validation, immutable baseline selection and complete atomic command assembly.
+Shared editor schemas reuse the existing wire contract; local row keys and financial
+summaries never enter mutations. All 1,374 units pass and all 195 pure files meet
+four-metric 100%. Actual adapter/SQL tests assemble drafts through these helpers
+and preserve complete-save/lost-response replay assertions. All 33 SQL cases, 1,066
+platform integrations, seventeen static/build/component tasks and twenty mutation/
+recovery smoke cases pass. Frontend remains 0.0.105; retained screens remain open.
+See [form evidence](../plans/migration/evidence/06.3-flow-form.md).
 
 ## Active flow lifetime in 06.3
 
