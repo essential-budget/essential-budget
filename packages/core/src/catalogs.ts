@@ -144,6 +144,37 @@ export const commonEn = {
   editAccount: "Edit Account",
   viewAccount: "View Account",
   deleteAccount: "Delete Account",
+  accountDeleteAnalyzing: "Analyzing impact...",
+  accountDeleteAnalysisFailed:
+    'We could not check what deleting "{{name}}" would remove.',
+  accountDeleteAnalysisHelp:
+    "Check your connection and try again before continuing.",
+  accountDeleteChanged:
+    "The account or its related data changed. Review the updated details and choose again before deleting.",
+  accountDeleteWarning: 'You are about to delete "{{name}}".',
+  accountDeleteAffected:
+    "Budget flows: {{flows}}. Schedules: {{schedules}}. Scheduled changes: {{changes}}.",
+  accountDeleteThoseFlows: "Those flows",
+  accountDeleteChoice: "What happens to those flows",
+  accountDeleteMove: "Move them to {{name}}",
+  accountDeleteBlockedReplacement: "{{name}} (would transfer to itself)",
+  accountDeleteRemoveFlows: "Delete them too",
+  accountDeleteKeepFlows:
+    "The flows and their schedules are kept and will use the account you picked.",
+  accountDeleteRemoveHelp:
+    "The affected flows, schedules and scheduled changes will be permanently removed.",
+  accountDeleteHistoryKept:
+    "Recorded payments, receipts and history are kept, including their original historical details.",
+  accountDeleteMoveBalance:
+    "The effect of payments on active schedules moves to the selected account. Opening balances and archived payments are excluded.",
+  accountDeleteKeepBalances:
+    "Balances in your remaining accounts stay the same.",
+  accountDeleteImports:
+    "Unfinished imports for this account are canceled. Existing payment matches are kept.",
+  accountDeleteCannotUndo: "This deletion cannot be undone.",
+  accountDeleteUnconfirmed:
+    "Deletion needs confirmation. Retry checks the same request; it does not start another deletion.",
+  accountDeleting: "Deleting...",
   accountChangedSinceOpen: "This account changed since you opened it.",
   accountReorder: "Reorder accounts",
   accountOrderChanged:
@@ -660,6 +691,37 @@ export const commonEs = {
   editAccount: "Editar cuenta",
   viewAccount: "Ver cuenta",
   deleteAccount: "Eliminar cuenta",
+  accountDeleteAnalyzing: "Analizando el impacto...",
+  accountDeleteAnalysisFailed:
+    "No pudimos comprobar qué se eliminaría al borrar «{{name}}».",
+  accountDeleteAnalysisHelp:
+    "Comprueba tu conexión y vuelve a intentarlo antes de continuar.",
+  accountDeleteChanged:
+    "La cuenta o sus datos relacionados cambiaron. Revisa los detalles actualizados y vuelve a elegir antes de eliminarla.",
+  accountDeleteWarning: "Estás a punto de eliminar «{{name}}».",
+  accountDeleteAffected:
+    "Flujos del presupuesto: {{flows}}. Programaciones: {{schedules}}. Cambios programados: {{changes}}.",
+  accountDeleteThoseFlows: "Esos flujos",
+  accountDeleteChoice: "Qué ocurre con esos flujos",
+  accountDeleteMove: "Moverlos a {{name}}",
+  accountDeleteBlockedReplacement:
+    "{{name}} (crearía una transferencia a sí misma)",
+  accountDeleteRemoveFlows: "Eliminarlos también",
+  accountDeleteKeepFlows:
+    "Los flujos y sus programaciones se conservan y usarán la cuenta elegida.",
+  accountDeleteRemoveHelp:
+    "Los flujos afectados, sus programaciones y los cambios programados se eliminarán de forma permanente.",
+  accountDeleteHistoryKept:
+    "Los pagos registrados, los recibos y el historial se conservan, incluidos sus detalles históricos originales.",
+  accountDeleteMoveBalance:
+    "El efecto de los pagos de programaciones activas se traslada a la cuenta elegida. Se excluyen los saldos iniciales y los pagos archivados.",
+  accountDeleteKeepBalances: "Los saldos de las demás cuentas no cambian.",
+  accountDeleteImports:
+    "Las importaciones sin terminar de esta cuenta se cancelan. Se conservan las coincidencias de pagos existentes.",
+  accountDeleteCannotUndo: "Esta eliminación no se puede deshacer.",
+  accountDeleteUnconfirmed:
+    "Es necesario confirmar la eliminación. Reintentar comprueba la misma solicitud; no inicia otra eliminación.",
+  accountDeleting: "Eliminando...",
   accountChangedSinceOpen: "Esta cuenta cambió desde que la abriste.",
   accountReorder: "Reordenar cuentas",
   accountOrderChanged:

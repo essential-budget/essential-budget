@@ -19,10 +19,12 @@ import { DelayedSpinner } from "./components/DelayedSpinner.js";
 import { AccountsView } from "./AccountsView.js";
 
 function ActiveAccounts({
+  controller,
   ready,
   budgetId,
   active,
 }: {
+  controller: BrowserSession;
   ready: ReturnType<BrowserSession["ready"]>;
   budgetId: string;
   active: boolean;
@@ -184,6 +186,7 @@ function ActiveAccounts({
         )}
         {usable ? (
           <AccountsView
+            controller={controller}
             key={budgetId + ":" + entry.entry!.scopeRevision}
             store={owner.collection!}
             convergence={owner.convergence}
@@ -212,6 +215,7 @@ function AccountsSession({
   return state.status === "ready" ? (
     <ActiveAccounts
       key={budgetId}
+      controller={controller}
       ready={controller.ready()}
       budgetId={budgetId}
       active={active}

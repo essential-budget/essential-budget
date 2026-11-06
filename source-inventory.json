@@ -5122,5 +5122,13 @@
   "supabase/migrations/0128_account_deletion.sql": {
     "kind": "effect",
     "reason": "Atomic authorized account deletion/replacement with current impact, preserved archival references, financial reassignment and grouped events"
+  },
+  "apps/web/src/AccountDeleteDialog.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic deletion confirmation owns authorized impact loading, explicit choice, reviewed retry and scoped mutation cleanup; database and browser coverage verify financial behavior."
+  },
+  "scripts/browser/account-deletion.spec.ts": {
+    "kind": "test",
+    "reason": "Actual browser confirmation/retry/permission lifecycle against disposable transactional SQL with synthetic data."
   }
 }

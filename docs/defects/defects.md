@@ -1536,18 +1536,3 @@ directories. Subsequent checks cover both temporary roots. The earlier profile
 lifecycle cause remains unestablished; this increment changes no browser fixture
 or production storage code. Do not infer that removal fixes the underlying
 retention mechanism.
-
-## D1065 — Retained account deletion impact omits overrides and misstates history retention
-
-Read-only inspection of the retained financial account dialog shows that its
-count includes only base flow account and transfer references. An occurrence can
-instead select the account through an override, so that count is incomplete.
-Its removal warning also says transaction history is permanently removed, while
-the retained database behavior and current historical-snapshot contract preserve
-archival records after live flow/account deletion. Replacement options do not
-identify transfers that would collapse onto the same account.
-
-The 06.2 account deletion implementation must read a coherent authorized impact,
-include override-only dependencies, reject self-transfer replacements and state
-history retention accurately. Mutation, SQL, browser and retained visual evidence
-remain required before resolving this finding.

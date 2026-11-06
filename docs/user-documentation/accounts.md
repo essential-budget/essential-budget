@@ -25,8 +25,29 @@ the columns independently from your Budgets layout. Drag an account's icon to mo
 it in the list. You can also drag while searching; the other accounts keep their
 relative order. If the accounts changed, review the refreshed list and drag again.
 If an order needs confirmation, use the offered retry, including after reloading.
-View permission allows selection but does not allow dragging. Account deletion is
-not available yet.
+View permission allows selection but does not allow dragging.
+
+To remove an account, select it and choose **Delete Account**, or use that action
+in its editor. The dialog checks the current flows, schedules and scheduled
+changes first. If that check fails, reconnect and choose **Try again**.
+
+When affected flows can use another account, the dialog selects an eligible
+replacement. Accounts that would create a transfer to themselves are disabled.
+You can instead choose **Delete them too** to remove the affected flows and their
+schedules. Recorded payments, receipts and history are kept in either case.
+
+With a replacement, the effect of payments on active schedules moves to that
+account; opening balances and archived payments are excluded. Without a
+replacement, other accounts keep their balances. Unfinished imports for the
+removed account are canceled, while existing payment matches are retained.
+Removing an account linked to a bank requires budget ownership. The bank
+connection is kept.
+
+Review the updated details again if another change makes the confirmation stale.
+If deletion needs confirmation, use the offered retry to check the original
+request, including after reloading. Keep this browser's site data until it is
+confirmed. Deleting the last account returns to the empty account screen, where
+you can create another account.
 
 ## Cuentas
 
@@ -53,5 +74,28 @@ las columnas por separado de Presupuestos. Arrastra el icono de una cuenta para
 moverla, incluso durante una búsqueda; las demás conservan su orden relativo. Si
 las cuentas cambiaron, revisa la lista actualizada y vuelve a arrastrar. Usa el
 reintento ofrecido si falta confirmar el orden, incluso después de recargar. El
-permiso de lectura permite seleccionar cuentas pero no arrastrarlas. Aún no se
-pueden eliminar cuentas.
+permiso de lectura permite seleccionar cuentas pero no arrastrarlas.
+
+Para eliminar una cuenta, selecciónala y elige **Eliminar cuenta**, o usa esa
+acción en su editor. El diálogo comprueba primero los flujos, las programaciones
+y los cambios programados actuales. Si falla la comprobación, vuelve a conectarte
+y elige **Reintentar**.
+
+Si los flujos afectados pueden usar otra cuenta, el diálogo selecciona una
+sustituta válida. Las cuentas que crearían transferencias a sí mismas están
+deshabilitadas. También puedes elegir **Eliminarlos también** para borrar los
+flujos afectados y sus programaciones. Los pagos registrados, los recibos y el
+historial se conservan en ambos casos.
+
+Con una cuenta sustituta, el efecto de los pagos de programaciones activas se
+traslada a esa cuenta; se excluyen los saldos iniciales y los pagos archivados.
+Sin sustituta, las demás cuentas mantienen sus saldos. Las importaciones sin
+terminar de la cuenta eliminada se cancelan y las coincidencias de pagos
+existentes se conservan. Eliminar una cuenta vinculada a un banco requiere ser
+propietario del presupuesto. La conexión bancaria se conserva.
+
+Si otra modificación cambia los detalles, revísalos otra vez antes de confirmar.
+Si falta confirmar la eliminación, usa el reintento ofrecido para comprobar la
+solicitud original, incluso después de recargar. Conserva los datos del sitio
+hasta confirmarla. Al eliminar la última cuenta aparece la pantalla vacía, desde
+la que puedes crear otra.

@@ -14727,3 +14727,113 @@ readback of the retained override count; do not alter the production count or
 remove the conformance journey.
 
 Resolution: The expected description-override count is one, matching the explicit unchanged conformance journey. Independent SQL readback also asserts one retained override. All 42 final SQL cases pass in 38.35 seconds (38.653-second graph, no cached tasks).
+
+## D1071 — Deletion recovery notice uses an internal pending-command field
+
+The first deletion UI static graph passes fourteen tasks, then frontend typing
+rejects a notice condition that reads `pending.command`. Public collection
+snapshots intentionally expose only `operation`, request identity, resource and
+status; the full command remains private to the journal/collection. The graph
+fails in 22.085 seconds without cached tasks; browser checks have not run.
+Use the existing public operation discriminator for deletion-specific recovery
+copy and rerun the gate before considering the correction verified.
+
+Resolution: the notice now uses `pending.operation`. All seventeen repeated
+static/build/component tasks pass in 16.690 seconds with seven cached tasks,
+including frontend typing. No full command is exposed to the UI. Browser
+verification continues under the deletion UI checkpoint.
+
+## D1072 — Deletion browser fixture autocommits paired financial references
+
+All eighteen initial deletion browser cases fail before reaching the application,
+with the disposable SQL boundary rejecting fixture setup. The uncached graph
+fails in 84.047 seconds. The reused financial fixture intentionally creates
+bidirectional transaction/source links within a transaction; the new browser
+setup omitted BEGIN/COMMIT, causing its intermediate UPDATE to commit before the
+reciprocal link exists. Existing database tests seed the same graph atomically.
+Keep the deferred invariants, wrap the browser seed in one transaction and rerun
+actual application journeys before accepting the correction.
+
+Resolution: wrap the browser seed in one transaction. Direct diagnosis confirms
+`23503` from `fk_transactions_source_pair` at the intermediate transaction UPDATE.
+A focused actual-app replacement journey passes in Chromium and WebKit in
+16.2 seconds (24.367-second uncached graph). The broader run then reaches both
+removal dialogs; its separate selector failure is D1073. No database invariant
+or financial assertion is relaxed.
+
+## D1073 — Deletion option test selects an absent overlay class
+
+The second deletion browser graph passes both replacement languages, then both
+removal cases fail while looking for `ion-alert.show-alert`. The accessibility
+snapshot shows the actual named alert dialog and both self-transfer options
+correctly disabled, but the assumed class is absent. Twenty-four remaining cases
+are intentionally not run after the two-failure diagnostic stop. The graph fails
+in 42.634 seconds without cached tasks. Select the named alertdialog role and
+retain the exact disabled-option assertions before repeating the journeys.
+
+Resolution: select the exact named alertdialog role and keep the disabled-option
+assertions. All twenty-eight actual deletion browser cases pass across Chromium
+and WebKit in a 167.424-second uncached graph. The successful cases include both
+languages and both removal/replacement paths, failed analysis, late cancellation,
+stale review, uncertain replay after reload, offline confirmation, linked-owner
+restrictions, live revocation, sign-out and last-account empty navigation.
+
+## D1074 — Private retained deletion fixture recreates its service during render
+
+The first scoped visual run completes the loading pair, then its retained
+replacement dialog cannot finish analysis within the existing thirty-second
+bound. The private fixture returns a new nested budget service object on every
+render, repeatedly invalidating the original component's effect and producing
+maximum-depth diagnostics. The production dialog and actual-browser journeys
+are not implicated. Keep one stable synthetic service for the reference fixture
+and repeat the unchanged visual checks without increasing their timeout.
+
+Resolution: retain one stable synthetic service object. The second run completes
+all twenty-four reference/current pairs without the effect loop or timeout; it
+identifies a separate production spacing difference recorded as D1075. Reference
+source and time bounds remain unchanged.
+
+## D1075 — Deletion analysis spinner receives duplicate top padding
+
+The completed twenty-four-pair reference comparison finds eight unexpected
+geometry differences: the loading spinner is sixteen pixels too low at both
+widths, themes and text scales. The new outer padded wrapper and inner loading
+padding both contribute to its top offset. Other retained controls match within
+the existing one-pixel tolerance; thirty-two later vertical offsets reflect the
+explicitly corrected financial-retention copy. Use one padded loading container
+and repeat the unchanged comparison before accepting the layout.
+
+Resolution: the loading state now has a single padded container. All twenty-four
+reference/current pairs pass the unchanged one-pixel geometry/style tolerance
+at 393/1024 widths, light/dark themes and text scales 1/1.5. The corrected copy's
+thirty-two later vertical offsets are recorded separately. Loading placement,
+warning, selector, action and icon styling match; representative mobile/desktop
+screenshots were inspected. The private fixture is removed from the app tree.
+
+## D1065 — Retained account deletion impact omits overrides and misstates history retention
+
+Read-only inspection of the retained financial account dialog shows that its
+count includes only base flow account and transfer references. An occurrence can
+instead select the account through an override, so that count is incomplete.
+Its removal warning also says transaction history is permanently removed, while
+the retained database behavior and current historical-snapshot contract preserve
+archival records after live flow/account deletion. Replacement options do not
+identify transfers that would collapse onto the same account.
+
+The 06.2 account deletion implementation must read a coherent authorized impact,
+include override-only dependencies, reject self-transfer replacements and state
+history retention accurately. Mutation, SQL, browser and retained visual evidence
+remain required before resolving this finding.
+
+Resolution: the authorized impact includes base and occurrence-only references,
+including partially detached live schedule links, and marks self-transfer
+replacements. The transactional command preserves frozen history, payments and
+immutable import identities while validating the reviewed versions/revision.
+The retained bilingual dialog uses those actual counts, disables invalid choices
+and states history retention and balance effects accurately. The backend's
+150 selected SQL cases plus two actual recovery-materialization cases pass.
+All twenty-eight deletion browser cases, thirty-eight account regressions,
+twenty-four reference visual pairs and twenty mutation/recovery smoke cases pass
+under the recorded 06.2 deletion checkpoints. All 183 pure files retain four-
+metric 100%. Whole phase acceptance remains open for category consumers and
+financial navigation.

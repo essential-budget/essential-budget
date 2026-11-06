@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Retained account deletion verified; continue categories (2026-11-05)
+
+The transactional command is committed as `877c286`, with documents-only mirror
+`829662f`; all 671 original non-document files and staged bytes remain preserved.
+The new retained confirmation advances frontend to 0.0.102. It reads current
+impact, defaults eligible replacement, disables self-transfers and preserves
+exact unknown-request recovery. The toolbar/editor entry points and bilingual
+user documentation are wired. See [dialog evidence](evidence/06.2-account-delete-ui.md).
+
+All 28 deletion browser cases, 38 existing account regressions and 24 scoped
+reference/current visual pairs pass. All 1,307 units and seventeen final static/
+build/component tasks pass; all 183 pure files meet four-metric 100%. All twenty
+mutation/recovery smoke cases pass. Final
+formatting, privacy/portable links, source/report binding and owned cleanup
+complete before the guarded local commit. Private logs use `.local/account-delete-ui-*`;
+the commit receipt is `.local/account-delete-ui-commit-receipt.json`.
+D1065 and D1071–D1075 preserve original findings and verified corrections.
+Complete impact/command/UI/browser/visual evidence is recorded. Next unused ID
+is D1076.
+
+Continue directly into category state and retained category screens. Existing
+`category.create` and `category.update` already provide atomic metadata/parent/type
+writes, two-level same-budget hierarchy, dependent-retyping refusal and exact
+server receipts. Add strict request/result correlation and immutable scoped
+collection state, then durable journal/retry and active-budget convergence.
+Private unverified drafts for those boundaries are in `.local/category-state-next/`;
+review them and provide full source classification, unit coverage and platform/
+actual-SQL evidence before acceptance. They are not implementation evidence yet.
+
+Port the retained category tree and editor, including same-type top-level parent
+selection, inherited type for subcategories, search and stable selection. Preserve
+complete versions/drafts on conflicts and unknown outcomes. Then implement tree
+ordering and category replacement deletion, with current dependency analysis,
+financial/history safeguards and exact replay. Continue the first-empty financial
+routes. The original UI is inspected read-only; retired quotas and infrastructure
+are not retained. GCP, desktop, a new chat, pushes and further permission are not
+prerequisites. Keep implementing after the guarded commit.
+
 ## Account deletion command verified; continue retained dialog (2026-11-05)
 
 Impact is committed as `1768937`, with documents-only mirror `d153ce8`;

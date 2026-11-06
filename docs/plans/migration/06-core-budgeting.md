@@ -95,8 +95,12 @@ static/build and mutation/recovery smoke gates pass. The
 payments and durable import identities, checks reviewed impact/versions and
 serializes competing operations. Real captured removal/replacement graphs
 materialize into new native rows with correct balances and associations.
-The retained bilingual confirmation and its browser/visual evidence remain next;
-then continue categories and complete financial navigation.
+The [retained bilingual confirmation](evidence/06.2-account-delete-ui.md) now
+uses those contracts with failed-analysis retry, eligible replacement, explicit
+removal, stale review and durable uncertain recovery. All 28 deletion browser
+cases, 38 account regressions and 24 scoped reference pairs pass. Frontend advances
+to 0.0.102. Continue category state, retained tree/editor, ordering and replacement
+deletion, then complete financial navigation.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 

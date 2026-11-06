@@ -11,6 +11,7 @@ import {
   optionsOutline,
   pencilOutline,
   refreshOutline,
+  trashOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import {
@@ -18,9 +19,11 @@ import {
   filterAccountRows,
   moveAccountOrder,
   type AccountCollection,
+  type BrowserSession,
   type AccountEntity,
   type CollectionConvergence,
 } from "@essential-budget/platform";
+import { AccountDeleteDialog } from "./AccountDeleteDialog.js";
 import { AccountFormDialog } from "./AccountFormDialog.js";
 import { OverflowToolbar } from "./components/OverflowToolbar.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
@@ -43,12 +46,14 @@ function LiveStatus({ convergence }: { convergence: CollectionConvergence }) {
   ) : null;
 }
 export function AccountsView({
+  controller,
   store,
   currency,
   query,
   convergence,
   onFilteredCount,
 }: {
+  controller: BrowserSession;
   store: AccountCollection;
   currency: string;
   query: string;
@@ -62,6 +67,9 @@ export function AccountsView({
   const [dialog, setDialog] = useState<{
     account: Readonly<AccountEntity> | null;
   } | null>(null);
+  const [deleting, setDeleting] = useState<Readonly<AccountEntity> | null>(
+    null,
+  );
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [orderConflict, setOrderConflict] = useState(false);
   const [dark, setDark] = useState(() =>
@@ -115,6 +123,19 @@ export function AccountsView({
         ]}
         rightItems={[
           {
+            id: "delete",
+            ionIcon: trashOutline,
+            label: t("deleteAccount"),
+            disabled:
+              !writable ||
+              !row ||
+              blocked ||
+              Boolean(row.bankAccountId && state.permission !== "owner"),
+            onClick: () => {
+              if (row) setDeleting(row);
+            },
+          },
+          {
             id: "create",
             ionIcon: addOutline,
             label: t("createAccount"),
@@ -153,7 +174,13 @@ export function AccountsView({
         .filter((value) => value.status === "uncertain")
         .map((value) => (
           <div role="status" className="budget-notice" key={value.requestId}>
-            <p>{t("accountUnconfirmed")}</p>
+            <p>
+              {t(
+                value.operation === "account.delete"
+                  ? "accountDeleteUnconfirmed"
+                  : "accountUnconfirmed",
+              )}
+            </p>
             <IonButton
               disabled={state.recoveryError}
               onClick={() => {
@@ -223,6 +250,14 @@ export function AccountsView({
           </Suspense>
         </div>
       )}
+      {deleting && (
+        <AccountDeleteDialog
+          controller={controller}
+          store={store}
+          account={deleting}
+          onClose={() => setDeleting(null)}
+        />
+      )}
       {dialog && (
         <AccountFormDialog
           key={dialog.account?.id ?? "create"}
@@ -230,6 +265,14 @@ export function AccountsView({
           account={dialog.account}
           currency={currency}
           onClose={() => setDialog(null)}
+          {...(dialog.account
+            ? {
+                onDelete: () => {
+                  setDeleting(dialog.account);
+                  setDialog(null);
+                },
+              }
+            : {})}
         />
       )}
     </div>
