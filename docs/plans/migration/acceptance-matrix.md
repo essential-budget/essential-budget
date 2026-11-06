@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.2 atomic category ordering checkpoint](evidence/06.2-category-order.md)
+adds complete-group ordering and single-leaf reparenting with server-derived ranks,
+exact receipts and durable recovery. All 128 selected SQL cases plus sixteen
+privilege cases, 1,016 platform integrations, 1,339 units and seventeen static/
+build/component tasks pass. All 189 pure files meet four-metric 100%; all twenty
+mutation/recovery smoke cases pass. D1097 preserves the corrected nonmember-error
+expectation. Frontend remains 0.0.103. Continue immediately with retained pointer,
+touch and keyboard ordering controls, then category replacement deletion and
+first-empty financial navigation. Phase 06.2/Phase 06 remain In progress; GCP and
+deferred desktop validation are not website/PWA prerequisites.
+
 The [06.2 retained category screens](evidence/06.2-category-ui.md) now support the
 shared financial route, two-level forms/tree, explicit parent/child conflict review
 and durable exact retry in English/Spanish. All 36 category cases, 28 deletion

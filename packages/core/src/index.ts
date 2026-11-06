@@ -1,3 +1,4 @@
+export * from "./category-order.js";
 export * from "./category-color.js";
 export * from "./category-form.js";
 export * from "./category-tree.js";

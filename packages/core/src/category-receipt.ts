@@ -19,6 +19,24 @@ export function matchesCategoryReceipt(
   const requested = command.data;
   const entity = result.data.entities[0]!.entity;
   if (entity.budgetId !== requested.budgetId) return false;
+  if (requested.command === "category.reorder") {
+    const entities = new Map(
+      result.data.entities.map(({ entity }) => [entity.id, entity]),
+    );
+    return (
+      entities.size === requested.order.length &&
+      requested.order.every((entry, index) => {
+        const saved = entities.get(entry.categoryId);
+        return (
+          entry.expectedVersion < Number.MAX_SAFE_INTEGER &&
+          saved?.version === entry.expectedVersion + 1 &&
+          saved.type === requested.type &&
+          saved.parentId === entry.parentId &&
+          saved.sortOrder === String(index + 1)
+        );
+      })
+    );
+  }
   if (requested.command === "category.edit") {
     const entities = new Map(
       result.data.entities.map(({ entity }) => [entity.id, entity]),

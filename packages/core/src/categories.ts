@@ -37,7 +37,41 @@ export const categoryEntitySchema = z
     version: versionSchema,
   })
   .refine((value) => value.parentId !== value.id);
+export const categoryOrderSchema = z
+  .array(
+    z.strictObject({
+      categoryId: uuidSchema,
+      expectedVersion: versionSchema,
+      parentId: uuidSchema.nullable(),
+    }),
+  )
+  .min(1)
+  .refine((order) => {
+    const parents = new Map(
+      order.map((entry) => [entry.categoryId, entry.parentId]),
+    );
+    return (
+      parents.size === order.length &&
+      order.every(
+        (entry) =>
+          entry.parentId === null || parents.get(entry.parentId) === null,
+      )
+    );
+  });
+export type CategoryOrder = z.infer<typeof categoryOrderSchema>;
 export const categoryCommandSchema = z.discriminatedUnion("command", [
+  z
+    .strictObject({
+      command: z.literal("category.reorder"),
+      requestId: uuidSchema,
+      budgetId: uuidSchema,
+      categoryId: uuidSchema,
+      type: writable.type,
+      order: categoryOrderSchema,
+    })
+    .refine((value) =>
+      value.order.some((entry) => entry.categoryId === value.categoryId),
+    ),
   z
     .strictObject({
       command: z.literal("category.edit"),

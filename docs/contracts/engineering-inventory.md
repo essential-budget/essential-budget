@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1308 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1312 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic category ordering in 06.2
+
+The pure `category-order` projection joins the existing command, receipt and
+immutable state modules. Shared migration `0130` owns the complete-group transaction
+and single-category parent change. Existing collection/journal boundaries preserve
+scoped lifetime and exact recovery. Both catalog-derived type files, resource/access
+inventories and source classifications include the private helper. No dependency,
+stored field, public transport operation or archive format changes. Frontend remains
+0.0.103; retained ordering controls follow this command checkpoint. See the
+[ordering evidence](../plans/migration/evidence/06.2-category-order.md).
 
 ## Retained category screens in 06.2
 

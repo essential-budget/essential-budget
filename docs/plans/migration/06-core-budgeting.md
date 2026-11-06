@@ -1,5 +1,16 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.2 atomic category ordering checkpoint](evidence/06.2-category-order.md)
+adds complete-group ordering and single-leaf reparenting with server-derived ranks,
+exact receipts and durable recovery. All 128 selected SQL cases plus sixteen
+privilege cases, 1,016 platform integrations, 1,339 units and seventeen static/
+build/component tasks pass. All 189 pure files meet four-metric 100%; all twenty
+mutation/recovery smoke cases pass. D1097 preserves the corrected nonmember-error
+expectation. Frontend remains 0.0.103. Continue immediately with retained pointer,
+touch and keyboard ordering controls, then category replacement deletion and
+first-empty financial navigation. Phase 06.2/Phase 06 remain In progress; GCP and
+deferred desktop validation are not website/PWA prerequisites.
+
 Status: In progress for website/PWA slice 06.2; the 06.1 welcome checkpoint is verified. The
 [Phase 05 website dependency review](evidence/05-web-dependencies.md) permits
 continued onboarding/core-feature work over the implemented shared and hosted

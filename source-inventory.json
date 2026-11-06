@@ -5230,5 +5230,21 @@
   "scripts/browser/categories.spec.ts": {
     "kind": "test",
     "reason": "Actual SQL-backed retained category route, atomic subtree editing, conflicts, recovery, hierarchy selection and search browser regressions."
+  },
+  "packages/core/src/category-order.ts": {
+    "kind": "pure",
+    "reason": "Complete same-type category ordering and single-parent moves preserving hidden peers and immutable input."
+  },
+  "packages/core/tests/category-order.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict category order schema, receipt, state and complete-tree move unit boundaries."
+  },
+  "scripts/tests/category-order.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual category ordering transaction, grants, replay, complete membership, tree invariants and concurrent writers."
+  },
+  "supabase/migrations/0130_category_order.sql": {
+    "kind": "effect",
+    "reason": "Authoritative transactional category ordering and single-category reparenting under budget authorization and locks."
   }
 }

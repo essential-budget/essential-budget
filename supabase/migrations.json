@@ -775,6 +775,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0129_category_editor.sql",
       "sha256": "480b90c953281ff0b866118e7ed2e54e7c376e24f9f74503ca3e71bf9eb4aa48"
+    },
+    {
+      "id": "0130_category_order",
+      "scope": "shared",
+      "file": "supabase/migrations/0130_category_order.sql",
+      "sha256": "344d6d9c679f87acb741cb51856387e76db194e19bf21c118c84cfeaddf754a5"
     }
   ]
 }

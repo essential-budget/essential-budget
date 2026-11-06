@@ -344,7 +344,13 @@ it("runs every shared data method against actual committed SQL and independent f
   }
   let parentCategoryId: string | undefined;
   let childCategoryId: string | undefined;
-  for (const step of ["parent", "child", "edit", "detach"] as const) {
+  for (const step of [
+    "parent",
+    "child",
+    "edit",
+    "detach",
+    "reorder",
+  ] as const) {
     const currentCategories = await adapter.listCategories(session, {
       budgetId: result.budgetId,
     });
@@ -368,58 +374,75 @@ it("runs every shared data method against actual committed SQL and independent f
       },
     });
     const command = categoryCommandSchema.parse(
-      step === "edit"
+      step === "reorder"
         ? {
-            command: "category.edit",
-            requestId: id(9953),
+            command: "category.reorder",
+            requestId: id(9954),
             budgetId: result.budgetId,
-            categoryId: parentCategoryId,
-            expectedVersion: currentCategories.items.find(
-              (row) => row.id === parentCategoryId,
-            )!.version,
-            input: {
-              name: "Synthetic edited subtree",
-              description: "Atomic recovery",
-              iconName: "FolderKanban",
-              type: "income",
-              parentId: null,
-            },
-            children: [
-              {
-                categoryId: childCategoryId,
-                expectedVersion: currentCategories.items.find(
-                  (row) => row.id === childCategoryId,
-                )!.version,
-              },
-            ],
+            categoryId: childCategoryId,
+            type: "income",
+            order: currentCategories.items
+              .filter((row) => row.type === "income")
+              .reverse()
+              .map((row) => ({
+                categoryId: row.id,
+                expectedVersion: row.version,
+                parentId:
+                  row.id === childCategoryId ? parentCategoryId : row.parentId,
+              })),
           }
-        : step === "detach"
+        : step === "edit"
           ? {
-              command: "category.update",
-              requestId: id(9952),
+              command: "category.edit",
+              requestId: id(9953),
               budgetId: result.budgetId,
-              categoryId: childCategoryId,
+              categoryId: parentCategoryId,
               expectedVersion: currentCategories.items.find(
-                (row) => row.id === childCategoryId,
+                (row) => row.id === parentCategoryId,
               )!.version,
-              patch: {
-                name: "Synthetic independent income",
-                description: "Synthetic category editor detail",
+              input: {
+                name: "Synthetic edited subtree",
+                description: "Atomic recovery",
                 iconName: "FolderKanban",
                 type: "income",
                 parentId: null,
               },
+              children: [
+                {
+                  categoryId: childCategoryId,
+                  expectedVersion: currentCategories.items.find(
+                    (row) => row.id === childCategoryId,
+                  )!.version,
+                },
+              ],
             }
-          : {
-              command: "category.create",
-              requestId: id(step === "parent" ? 9950 : 9951),
-              budgetId: result.budgetId,
-              input: {
-                name: `Synthetic recovery ${step}`,
-                type: "expense",
-                parentId: step === "parent" ? null : parentCategoryId,
+          : step === "detach"
+            ? {
+                command: "category.update",
+                requestId: id(9952),
+                budgetId: result.budgetId,
+                categoryId: childCategoryId,
+                expectedVersion: currentCategories.items.find(
+                  (row) => row.id === childCategoryId,
+                )!.version,
+                patch: {
+                  name: "Synthetic independent income",
+                  description: "Synthetic category editor detail",
+                  iconName: "FolderKanban",
+                  type: "income",
+                  parentId: null,
+                },
+              }
+            : {
+                command: "category.create",
+                requestId: id(step === "parent" ? 9950 : 9951),
+                budgetId: result.budgetId,
+                input: {
+                  name: `Synthetic recovery ${step}`,
+                  type: "expense",
+                  parentId: step === "parent" ? null : parentCategoryId,
+                },
               },
-            },
     );
     await expect(categoryCollection.mutate(command)).rejects.toMatchObject({
       code: "transport_outcome_unknown",
@@ -454,19 +477,44 @@ it("runs every shared data method against actual committed SQL and independent f
     );
     expect(saved).toMatchObject(independentCategory);
     expect(independentCategory).toMatchObject(
-      command.command === "category.create"
-        ? { ...command.input, version: 1 }
-        : {
-            ...(command.command === "category.edit"
-              ? command.input
-              : command.patch),
-            version: command.expectedVersion + 1,
-          },
+      command.command === "category.reorder"
+        ? {
+            parentId: command.order[0]!.parentId,
+            sortOrder: "1",
+            version: command.order[0]!.expectedVersion + 1,
+          }
+        : command.command === "category.create"
+          ? { ...command.input, version: 1 }
+          : {
+              ...(command.command === "category.edit"
+                ? command.input
+                : command.patch),
+              version: command.expectedVersion + 1,
+            },
     );
     expect(
       (await adapter.listCategories(session, { budgetId: result.budgetId }))
         .scopeRevision,
     ).toBe(reloadedCategories.scopeRevision);
+    if (command.command === "category.reorder") {
+      expect(replay.entities).toHaveLength(command.order.length);
+      for (const [index, entry] of command.order.entries()) {
+        const before = currentCategories.items.find(
+          (row) => row.id === entry.categoryId,
+        )!;
+        const after = reloadedCategories.items.find(
+          (row) => row.id === entry.categoryId,
+        )!;
+        expect(after).toEqual({
+          ...before,
+          parentId: entry.parentId,
+          sortOrder: String(index + 1),
+          version: entry.expectedVersion + 1,
+          updatedAt: saved.updatedAt,
+        });
+        expect(replay.entities[index]!.entity).toEqual(after);
+      }
+    }
     if (step === "edit") {
       expect(replay.entities).toHaveLength(2);
       const savedChild = replay.entities.find(

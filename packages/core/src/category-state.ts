@@ -97,16 +97,23 @@ export function revokeCategoryRecords(state: CategoryRecords): CategoryRecords {
   return freeze({ ...state, permission: null, rows: [] });
 }
 export function categoryMutationResource(command: CategoryCommand): string {
+  if (command.command === "category.reorder")
+    return `order:${command.budgetId}:${command.type}`;
   return command.command === "category.create"
     ? `create:${command.requestId}`
     : command.categoryId;
 }
-/** A parent type change owns every submitted child until its outcome is known. */
+/** Tree ordering and parent type changes own their affected collection until confirmed. */
 export function categoryMutationsOverlap(
   left: CategoryCommand,
   right: CategoryCommand,
 ): boolean {
   if (left.budgetId !== right.budgetId) return false;
+  if (
+    left.command === "category.reorder" ||
+    right.command === "category.reorder"
+  )
+    return true;
   const resources = (command: CategoryCommand) => [
     categoryMutationResource(command),
     ...(command.command === "category.edit"
@@ -127,7 +134,18 @@ export function optimisticCategoryRows(
   if (state.permission === "owner" || state.permission === "edit") {
     for (const { command, status } of pending) {
       if (command.budgetId !== state.budgetId) continue;
-      if (command.command === "category.create") {
+      if (command.command === "category.reorder") {
+        command.order.forEach((entry, index) => {
+          const current = rows.get(entry.categoryId);
+          if (current)
+            rows.set(current.id, {
+              ...current,
+              parentId: entry.parentId,
+              sortOrder: String(index + 1),
+              pending: status,
+            });
+        });
+      } else if (command.command === "category.create") {
         const id = `pending:${command.requestId}`;
         rows.set(id, {
           ...command.input,

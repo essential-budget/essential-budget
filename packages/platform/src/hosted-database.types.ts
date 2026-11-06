@@ -715,6 +715,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_category_reorder: {
+        Args: {
+          normalized: DatabaseJson | null;
+          actor: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_category_snapshot: {
         Args: {
           target_budget: string | null;

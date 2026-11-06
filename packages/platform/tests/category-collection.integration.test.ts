@@ -588,3 +588,141 @@ it("refuses a root editor while one of its reviewed children is already saving",
   );
   f.store.dispose();
 });
+
+it("recovers a complete reordered tree after uncertain delivery without replaying stale optimism", async () => {
+  const child = {
+    ...entity,
+    id: other,
+    name: "Child",
+    parentId: id,
+    sortOrder: "2",
+  };
+  const order = categoryCommandSchema.parse({
+    command: "category.reorder",
+    requestId: third,
+    budgetId: id,
+    categoryId: other,
+    type: "expense",
+    order: [
+      { categoryId: other, expectedVersion: 1, parentId: null },
+      { categoryId: id, expectedVersion: 1, parentId: null },
+    ],
+  });
+  const items = [entity, child];
+  const f = fixture({ items });
+  const operation = f.store.mutate(order);
+  expect(
+    f.store
+      .getSnapshot()
+      .rows.map((row) => [
+        row.id,
+        row.parentId,
+        row.sortOrder,
+        row.version,
+        row.pending,
+      ]),
+  ).toEqual([
+    [other, null, "1", 1, "saving"],
+    [id, null, "2", 1, "saving"],
+  ]);
+  for (const competing of [
+    command,
+    {
+      command: "category.create",
+      requestId: id,
+      budgetId: id,
+      input: { name: "New", type: "expense" },
+    },
+  ])
+    await expect(f.store.mutate(competing)).rejects.toMatchObject({
+      code: "retry_later",
+    });
+  f.write.reject(platformError("transport_outcome_unknown"));
+  await expect(operation).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(f.journal.read()).toEqual([order]);
+  f.store.dispose();
+  const committed: CategoryMutationResult = {
+    requestId: third,
+    scopeRevision: 5,
+    deleted: [],
+    entities: [
+      {
+        kind: "category",
+        entity: { ...child, parentId: null, sortOrder: "1", version: 2 },
+      },
+      { kind: "category", entity: { ...entity, sortOrder: "2", version: 2 } },
+    ],
+  };
+  const reloaded = fixture({ storage: f.storage, items });
+  expect(
+    reloaded.store
+      .getSnapshot()
+      .rows.map((row) => [row.id, row.parentId, row.sortOrder, row.pending]),
+  ).toEqual([
+    [id, null, "1", null],
+    [other, id, "2", null],
+  ]);
+  reloaded.read.resolve({
+    ...initial,
+    scopeRevision: 5,
+    items: committed.entities.map((row) => row.entity),
+  });
+  await reloaded.store.refresh();
+  const replay = reloaded.store.retry(third);
+  reloaded.write.resolve(committed);
+  await replay;
+  expect(reloaded.data.mutateCategory).toHaveBeenCalledWith(
+    context,
+    order,
+    expect.anything(),
+  );
+  expect(
+    reloaded.store
+      .getSnapshot()
+      .rows.map((row) => [
+        row.id,
+        row.parentId,
+        row.sortOrder,
+        row.version,
+        row.pending,
+      ]),
+  ).toEqual([
+    [other, null, "1", 2, null],
+    [id, null, "2", 2, null],
+  ]);
+  expect(reloaded.journal.read()).toEqual([]);
+  reloaded.store.dispose();
+});
+
+it("blocks ordering during an existing save and rejects incomplete ordering receipts", async () => {
+  const order = {
+    command: "category.reorder",
+    requestId: third,
+    budgetId: id,
+    categoryId: id,
+    type: "expense",
+    order: [{ categoryId: id, expectedVersion: 1, parentId: null }],
+  };
+  const f = fixture();
+  const saving = f.store.mutate(command);
+  await expect(f.store.mutate(order)).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  f.write.resolve(receipt);
+  await saving;
+  f.store.dispose();
+  const malformed = fixture();
+  const operation = malformed.store.mutate(order);
+  malformed.write.resolve({ ...receipt, requestId: third, entities: [] });
+  await expect(operation).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(malformed.journal.read()).toEqual([order]);
+  expect(malformed.store.getSnapshot().rows[0]).toMatchObject({
+    version: 1,
+    pending: "uncertain",
+  });
+  malformed.store.dispose();
+});
