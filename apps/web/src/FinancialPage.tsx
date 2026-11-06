@@ -241,6 +241,7 @@ function ActiveFinancial({
             />
           ) : (
             <CategoriesView
+              controller={controller}
               key={budgetId + ":" + entry.entry!.scopeRevision}
               store={categoryOwner.collection!}
               convergence={categoryOwner.convergence}

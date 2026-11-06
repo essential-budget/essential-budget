@@ -5286,5 +5286,13 @@
   "supabase/migrations/0132_category_deletion.sql": {
     "kind": "effect",
     "reason": "Transactional category deletion and replacement with authoritative financial and permission checks."
+  },
+  "apps/web/src/CategoryDeleteDialog.tsx": {
+    "kind": "component",
+    "reason": "Scoped category deletion impact review, explicit replacement selection and exact uncertain mutation recovery UI."
+  },
+  "scripts/browser/category-deletion.spec.ts": {
+    "kind": "test",
+    "reason": "Actual SQL category deletion confirmation, explicit replacement, financial retention, conflict and scoped recovery browser checks."
   }
 }

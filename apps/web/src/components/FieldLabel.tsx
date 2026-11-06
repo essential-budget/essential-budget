@@ -5,13 +5,17 @@ import "./FieldLabel.scss";
 export function FieldLabel({
   label,
   required = false,
+  stacked = false,
 }: {
   label: string;
   required?: boolean;
+  stacked?: boolean;
 }) {
   const { t } = useTranslation();
   return (
-    <div className="field-label">
+    <div
+      className={stacked ? "field-label field-label-stacked" : "field-label"}
+    >
       <span>
         <span>
           {label}

@@ -16,7 +16,8 @@ import {
   IonSelect,
   IonSelectOption,
 } from "@ionic/react";
-import { trashOutline, chevronExpandOutline } from "ionicons/icons";
+import { chevronExpandOutline } from "ionicons/icons";
+import { Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   categoryFormCommand,
@@ -511,7 +512,7 @@ export function CategoryFormDialog({
             >
               <Icon
                 slot="start"
-                ionIcon={trashOutline}
+                icon={Trash}
                 style={{ color: "var(--ion-color-danger)" }}
               />
               {t("deleteCategory")}

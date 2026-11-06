@@ -32,6 +32,7 @@ When you are ready to keep financial records, configure and save your
 [budget backup passphrase and backups](budget-backups.md).
 
 To enter or update balances, select your budget and open [Accounts](accounts.md).
+Use [Categories](categories.md) to organize income, expenses and transfers.
 
 ## Comienza tu primer presupuesto
 
@@ -61,4 +62,5 @@ confirmación antes de iniciar otro presupuesto y conserva los datos del sitio e
 este navegador mientras haya una solicitud pendiente.
 
 Para introducir o actualizar saldos, selecciona el presupuesto y abre
-[Cuentas](accounts.md#cuentas).
+[Cuentas](accounts.md#cuentas). Usa [Categorías](categories.md#categorías) para
+organizar ingresos, gastos y transferencias.

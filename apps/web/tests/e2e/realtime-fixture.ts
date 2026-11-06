@@ -34,7 +34,9 @@ function parseFrame(input: unknown): Frame {
   };
 }
 /** A local protocol peer, never a managed-service authorization substitute. */
-export async function routeSyntheticRealtime(page: Page) {
+export async function routeSyntheticRealtime(
+  page: Pick<Page, "routeWebSocket">,
+) {
   const channels = new Map<WebSocketRoute, Set<string>>();
   const frames: Frame[] = [];
   await page.routeWebSocket(/wss:\/\/[^/]+\.supabase\.co\//, (socket) => {

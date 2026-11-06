@@ -416,13 +416,15 @@ test("sign-out closes a pending deletion analysis and ignores its late result", 
   context,
 }) => {
   await setup();
-  await open(page, origins.get(context)!);
+  const realtime = await open(page, origins.get(context)!);
   state!.holdNext("fn_account_deletion_read");
   await deletion(page);
   await expect.poll(() => state!.waiting()).toBe(true);
+  const primarySubscriptions = realtime.count();
   const second = await context.newPage();
   try {
     await second.goto(origins.get(context)! + "/preferences");
+    await expect.poll(realtime.count).toBeGreaterThan(primarySubscriptions);
     await second.evaluate(
       (reference) =>
         localStorage.removeItem(`essential-budget:auth:${reference}`),

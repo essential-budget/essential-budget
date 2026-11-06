@@ -1,6 +1,21 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1322 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1324 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained category deletion confirmation in 06.2
+
+The shared financial screen now binds the category deletion dialog to current
+platform impact, exact reviewed commands and durable collection recovery.
+`StandardModalLayout`, optional stacked `FieldLabel`, retained glyphs and complete
+English/Spanish copy preserve the approved presentation. New effectful dialog and
+browser test files are classified; no pure scope is excluded. All 191 pure files
+meet four-metric 100% across 1,350 units. The 42 deletion cases and 84 regressions
+pass under the recorded combined scope; eighteen corrected cross-tab cases and
+forty final visual pairs pass. Full platform, static/build/component, Auth and
+mutation/recovery smoke checks pass. The realtime test peer now owns all tabs in
+its fixture context with unchanged authenticated private-join/RPC assertions.
+Frontend advances to 0.0.105; no migration, archive or dependency changes. See
+[confirmation evidence](../plans/migration/evidence/06.2-category-delete-ui.md).
 
 ## Atomic category deletion in 06.2
 

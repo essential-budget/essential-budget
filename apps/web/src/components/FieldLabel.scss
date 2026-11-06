@@ -22,3 +22,13 @@
     gap: 6px;
   }
 }
+
+.field-label-stacked {
+  width: 100%;
+  white-space: normal;
+  flex-shrink: 1;
+  min-width: 0;
+  margin-inline-end: 0;
+  margin-bottom: 0;
+  padding-top: 4px;
+}

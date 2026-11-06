@@ -13,11 +13,13 @@ import {
   pencilOutline,
   refreshOutline,
 } from "ionicons/icons";
+import { Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   categoryTree,
   createDefaultCategoryColor,
   errorTranslationKey,
+  type BrowserSession,
   type CategoryCollection,
   type CategoryEntity,
   type CategoryViewRow,
@@ -28,6 +30,7 @@ import {
   CategoryDragGroup,
   CategoryDragRow,
 } from "./CategoryDragTree.js";
+import { CategoryDeleteDialog } from "./CategoryDeleteDialog.js";
 import { CategoryFormDialog } from "./CategoryFormDialog.js";
 import { OverflowToolbar } from "./components/OverflowToolbar.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
@@ -51,11 +54,13 @@ function LiveStatus({ convergence }: { convergence: CollectionConvergence }) {
 }
 
 export function CategoriesView({
+  controller,
   store,
   query,
   convergence,
   onFilteredCount,
 }: {
+  controller: BrowserSession;
   store: CategoryCollection;
   query: string;
   convergence: CollectionConvergence | null;
@@ -64,6 +69,9 @@ export function CategoriesView({
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const { t } = useTranslation();
   const { request } = useApiRequest();
+  const [deleting, setDeleting] = useState<Readonly<CategoryEntity> | null>(
+    null,
+  );
   const [selected, setSelected] = useState<string | null>(null);
   const [dialog, setDialog] = useState<{
     category: Readonly<CategoryEntity> | null;
@@ -149,7 +157,11 @@ export function CategoriesView({
             : {})}
           onClick={() => {
             // A touch opening can be followed by a compatibility click on the row.
-            if (!dialog && performance.now() > suppressInteractionUntil.current)
+            if (
+              !dialog &&
+              !deleting &&
+              performance.now() > suppressInteractionUntil.current
+            )
               toggle(category.id);
           }}
           onDoubleClick={() => open(category.id)}
@@ -292,6 +304,15 @@ export function CategoriesView({
               if (row) open(row.id);
             },
           },
+          {
+            id: "delete",
+            icon: Trash,
+            label: t("deleteCategory"),
+            disabled: !writable || !row || blocked,
+            onClick: () => {
+              if (row) setDeleting(row);
+            },
+          },
         ]}
       />
       {convergence && <LiveStatus convergence={convergence} />}
@@ -315,7 +336,13 @@ export function CategoriesView({
         .filter((value) => value.status === "uncertain")
         .map((value) => (
           <div role="status" className="budget-notice" key={value.requestId}>
-            <p>{t("categoryUnconfirmed")}</p>
+            <p>
+              {t(
+                value.operation === "category.delete"
+                  ? "categoryDeleteUnconfirmed"
+                  : "categoryUnconfirmed",
+              )}
+            </p>
             <IonButton
               disabled={state.recoveryError}
               onClick={() => {
@@ -366,7 +393,7 @@ export function CategoriesView({
       )}
       {tree.items.length > 0 && (
         <CategoryDragTree
-          key={`${query}:${state.permission}:${state.closed}:${Boolean(dialog)}`}
+          key={`${query}:${state.permission}:${state.closed}:${Boolean(dialog || deleting)}`}
           rows={state.confirmed}
           visibleIds={groups.flatMap((group) =>
             group.items.flatMap((item) => [
@@ -376,7 +403,9 @@ export function CategoriesView({
                 : []),
             ]),
           )}
-          disabled={!writable || Boolean(blocked) || Boolean(dialog)}
+          disabled={
+            !writable || Boolean(blocked) || Boolean(dialog || deleting)
+          }
           onInteraction={onDragInteraction}
           onOrder={(category, order) => {
             setOrderConflict(false);
@@ -468,6 +497,22 @@ export function CategoriesView({
           parent={dialog.parent}
           dark={dark}
           onClose={() => setDialog(null)}
+          {...(dialog.category
+            ? {
+                onDelete: () => {
+                  setDeleting(dialog.category);
+                  setDialog(null);
+                },
+              }
+            : {})}
+        />
+      )}
+      {deleting && (
+        <CategoryDeleteDialog
+          controller={controller}
+          store={store}
+          category={deleting}
+          onClose={() => setDeleting(null)}
         />
       )}
     </div>

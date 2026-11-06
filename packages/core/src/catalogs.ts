@@ -53,6 +53,40 @@ export const commonEn = {
   categoryNoChildren: "None",
   categoryUnconfirmed:
     "This category change needs confirmation. Retry to check the original save.",
+  categoryDeleteAnalyzing:
+    "Please wait while we analyze the impact of deleting this category...",
+  categoryDeleteAnalysisFailed:
+    'We could not check what deleting "{{name}}" would affect.',
+  categoryDeleteAnalysisHelp:
+    "Deleting a category moves the budget flows filed under it to another category, so it is not safe to continue without that list. Check your connection and try again.",
+  categoryDeleteChanged:
+    "The category or its references changed. Review the current impact and choose the replacement again before deleting.",
+  categoryDeleteChildren_one:
+    "has {{count}} subcategory. Please delete or move the subcategory first.",
+  categoryDeleteChildren_other:
+    "has {{count}} subcategories. Please delete or move the subcategories first.",
+  categoryDeleteNoCandidates_one:
+    "is used by {{count}} flow. Create another {{type}} category first, then delete this one and move the flow to it.",
+  categoryDeleteNoCandidates_other:
+    "is used by {{count}} flows. Create another {{type}} category first, then delete this one and move the flows to it.",
+  categoryDeleteQuestion:
+    'Are you sure you want to permanently delete "{{name}}"?',
+  categoryDeleteFlows_one: "{{count}} flow currently uses this category.",
+  categoryDeleteFlows_other: "{{count}} flows currently use this category.",
+  categoryDeleteQuotedName: '"{{name}}"',
+  categoryDeleteReplacement: "Replacement Category",
+  categoryDeleteSelect: "Select category",
+  categoryDeleteReassigned:
+    "Flows will be reassigned to the selected category.",
+  categoryDeleteOverrides_one:
+    "{{count}} occurrence override will return to its flow's category. Applied manual payments will follow that category's income or expense direction, which can change account balances.",
+  categoryDeleteOverrides_other:
+    "{{count}} occurrence overrides will return to their flows' categories. Applied manual payments will follow those categories' income or expense directions, which can change account balances.",
+  categoryDeleteHistory:
+    "Historical entries keep their original category labels and amounts. Entries that used this category cannot be reopened after it is deleted.",
+  categoryDeleteUnconfirmed:
+    "This category deletion needs confirmation. Retry to check the original deletion and replacement choice.",
+  categoryDeleting: "Deleting...",
   categoryOpening: "Opening Categories",
   noCategoryResults: "No categories match your search query.",
   categoriesEmptyTitle: "Organize with Categories",
@@ -667,6 +701,41 @@ export const commonEs = {
   categoryNoChildren: "Ninguna",
   categoryUnconfirmed:
     "Este cambio de categoría necesita confirmación. Vuelve a intentarlo para comprobar el guardado original.",
+  categoryDeleteAnalyzing:
+    "Espera mientras analizamos el impacto de eliminar esta categoría...",
+  categoryDeleteAnalysisFailed:
+    'No pudimos comprobar qué afectaría eliminar "{{name}}".',
+  categoryDeleteAnalysisHelp:
+    "Eliminar una categoría mueve los flujos del presupuesto que la usan a otra categoría, por lo que no es seguro continuar sin esa lista. Comprueba tu conexión y vuelve a intentarlo.",
+  categoryDeleteChanged:
+    "La categoría o sus referencias cambiaron. Revisa el impacto actual y elige de nuevo el reemplazo antes de eliminarla.",
+  categoryDeleteChildren_one:
+    "tiene {{count}} subcategoría. Primero elimina o mueve la subcategoría.",
+  categoryDeleteChildren_other:
+    "tiene {{count}} subcategorías. Primero elimina o mueve las subcategorías.",
+  categoryDeleteNoCandidates_one:
+    "se usa en {{count}} flujo. Primero crea otra categoría de tipo {{type}}; después elimina esta y mueve el flujo a la nueva categoría.",
+  categoryDeleteNoCandidates_other:
+    "se usa en {{count}} flujos. Primero crea otra categoría de tipo {{type}}; después elimina esta y mueve los flujos a la nueva categoría.",
+  categoryDeleteQuestion:
+    '¿Seguro que quieres eliminar permanentemente "{{name}}"?',
+  categoryDeleteFlows_one: "{{count}} flujo usa actualmente esta categoría.",
+  categoryDeleteFlows_other:
+    "{{count}} flujos usan actualmente esta categoría.",
+  categoryDeleteQuotedName: '"{{name}}"',
+  categoryDeleteReplacement: "Categoría de reemplazo",
+  categoryDeleteSelect: "Seleccionar categoría",
+  categoryDeleteReassigned:
+    "Los flujos se reasignarán a la categoría seleccionada.",
+  categoryDeleteOverrides_one:
+    "{{count}} modificación de ocurrencia volverá a la categoría de su flujo. Los pagos manuales aplicados seguirán el tipo de ingreso o gasto de esa categoría, lo que puede cambiar los saldos de las cuentas.",
+  categoryDeleteOverrides_other:
+    "{{count}} modificaciones de ocurrencia volverán a las categorías de sus flujos. Los pagos manuales aplicados seguirán el tipo de ingreso o gasto de esas categorías, lo que puede cambiar los saldos de las cuentas.",
+  categoryDeleteHistory:
+    "Las entradas históricas conservan los nombres originales de sus categorías y sus importes. Las entradas que usaron esta categoría no se pueden reabrir después de eliminarla.",
+  categoryDeleteUnconfirmed:
+    "Esta eliminación de categoría necesita confirmación. Vuelve a intentarlo para comprobar la eliminación original y el reemplazo elegido.",
+  categoryDeleting: "Eliminando...",
   categoryOpening: "Abriendo categorías",
   noCategoryResults: "Ninguna categoría coincide con tu búsqueda.",
   categoriesEmptyTitle: "Organiza con categorías",

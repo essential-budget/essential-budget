@@ -11,6 +11,7 @@ export default defineConfig({
     "accounts.spec.ts",
     "categories.spec.ts",
     "account-deletion.spec.ts",
+    "category-deletion.spec.ts",
     "archive-maintenance.spec.ts",
     "appearance-values.spec.ts",
     "personal-export.spec.ts",

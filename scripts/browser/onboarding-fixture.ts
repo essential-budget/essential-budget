@@ -91,7 +91,7 @@ export async function createOnboardingFixture(
     release: () => release(),
     waiting: () => waiting,
     async connect(page: Page, appOrigin: string) {
-      const realtime = await routeSyntheticRealtime(page);
+      const realtime = await routeSyntheticRealtime(page.context());
       await page.addInitScript(
         ({ connection, session }) => {
           localStorage.setItem(
