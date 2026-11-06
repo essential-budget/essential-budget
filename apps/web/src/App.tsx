@@ -14,6 +14,7 @@ import { PreferencesPage } from "./PreferencesPage.js";
 import "./home/HomePage.scss";
 import { useBrowserSession } from "./BrowserSessionProvider.js";
 import { SessionHome } from "./SessionHome.js";
+import { CategoriesPage } from "./CategoriesPage.js";
 import { AccountsPage } from "./AccountsPage.js";
 import { BudgetsPage } from "./BudgetsPage.js";
 import { GroupPage } from "./GroupPage.js";
@@ -63,6 +64,11 @@ export function App({
               exact
               path="/budgets/:budgetId/accounts"
               component={AccountsPage}
+            />
+            <Route
+              exact
+              path="/budgets/:budgetId/categories"
+              component={CategoriesPage}
             />
             <Route exact path="/budgets" component={BudgetsPage} />
             <Route exact path="/preferences" component={PreferencesPage} />

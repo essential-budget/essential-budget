@@ -133,6 +133,18 @@ Implement CRUD, currency selection, ownership, ordering, settings, validation, r
 
 Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.
 
+The [06.2 retained category screens](evidence/06.2-category-ui.md) now support the
+shared financial route, two-level forms/tree, explicit parent/child conflict review
+and durable exact retry in English/Spanish. All 36 category cases, 28 deletion
+regressions, 38 account regressions and forty scoped reference visual pairs pass.
+All 1,332 units and seventeen final static/build/component tasks pass; all 188 pure
+files meet four-metric 100%. Ten sign-in/session checks and twenty mutation/recovery
+smoke cases pass. D1084–D1096 preserve the corrected findings, including WebKit's
+post-touch compatibility click. Frontend advances to 0.0.103. Continue immediately
+with transactional category ordering/reparenting, replacement deletion and
+first-empty financial navigation. D1080 retains its financial-use retyping
+obligation; Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
 ### 06.3 Flows, schedules, and occurrence changes
 
 Implement creation/editing, recurring schedules, start/end bounds, local/date-only arithmetic, transfers, per-occurrence overrides, pause/resume where applicable, and calculation previews. Reuse existing pure calculators and retain regression fixtures for short months, leap years, DST, and recurrence boundaries.

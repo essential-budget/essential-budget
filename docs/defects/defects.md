@@ -21,6 +21,12 @@ full pure coverage and twenty mutation/recovery smoke cases. Retained screen and
 browser/visual evidence remain open; financial-use retyping retains its separate
 coherent posting obligation. See [editor evidence](../plans/migration/evidence/06.2-category-edit.md).
 
+The retained screen checkpoint now passes 36 category browser cases and forty
+scoped visual pairs, including parent/child type changes, complete conflict
+review, exact uncertain recovery and dependency refusal. Its editor obligation
+is implemented; D1080 remains open for financial-use retyping and its coherent
+posting protocol. See [screen evidence](../plans/migration/evidence/06.2-category-ui.md).
+
 ## D1079: Existing personal archive descriptor test exceeds its unchanged deadline
 
 The first full category-lifetime platform run passes 1,010 cases and fails the

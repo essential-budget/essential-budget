@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  type ReactNode,
+} from "react";
 import {
   IonHeader,
   IonList,
@@ -34,12 +40,14 @@ export function AppHeader({
   onSearch,
   searchQuery = "",
   filteredCount = 0,
+  additionalToolbar,
 }: {
   featureName?: string;
   contextName?: string | undefined;
   onSearch?: (query: string) => void;
   searchQuery?: string;
   filteredCount?: number;
+  additionalToolbar?: ReactNode;
 }) {
   const { t } = useTranslation();
   const browser = useBrowserSession();
@@ -254,6 +262,7 @@ export function AppHeader({
           />
         </Toolbar>
       )}
+      {additionalToolbar}
       {saveFailed && (
         <p role="alert">{t("preferences_save", { ns: "errors" })}</p>
       )}

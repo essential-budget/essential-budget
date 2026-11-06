@@ -9,6 +9,7 @@ export default defineConfig({
     "budget-grid.spec.ts",
     "budget-toolbar.spec.ts",
     "accounts.spec.ts",
+    "categories.spec.ts",
     "account-deletion.spec.ts",
     "archive-maintenance.spec.ts",
     "appearance-values.spec.ts",

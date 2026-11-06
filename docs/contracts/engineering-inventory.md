@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1296 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1308 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained category screens in 06.2
+
+Pure category form, tree and palette modules own editor mapping, complete review
+snapshots, name filtering and scoped colors. Shared financial route, retained
+modals/tree, icon controls and observers remain UI effects and use the platform
+public boundary. All executable additions are classified, and all 188 pure files
+meet four-metric 100% across 1,332 units. No dependency, migration or public
+transport operation changes. Frontend advances to 0.0.103. The
+[screen evidence](../plans/migration/evidence/06.2-category-ui.md) records final
+browser, visual, static, session and smoke results and corrected findings.
 
 ## Atomic category editor in 06.2
 

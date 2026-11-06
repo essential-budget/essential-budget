@@ -1,3 +1,18 @@
+export {
+  categoryTree,
+  filterCategoryNames,
+  defaultCategoryColor,
+  createDefaultCategoryColor,
+  categoryFormReview,
+  initialCategoryForm,
+  categoryFormInput,
+  categoryFormDirty,
+  categoryFormParents,
+  categoryFormParent,
+  categoryFormType,
+  categoryFormCommand,
+  type CategoryFormReview,
+} from "@essential-budget/core";
 export { defaultAccountColor, filterAccountRows } from "@essential-budget/core";
 export {
   accountGridLayoutSchema,

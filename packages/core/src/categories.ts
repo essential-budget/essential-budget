@@ -22,6 +22,10 @@ const writable = {
   type: categorySnapshotSchema.shape.type,
   parentId: uuidSchema.nullable(),
 };
+export const categoryEditorInputSchema = z
+  .strictObject(writable)
+  .omit({ sortOrder: true });
+export type CategoryEditorInput = z.infer<typeof categoryEditorInputSchema>;
 export const categoryEntitySchema = z
   .strictObject({
     id: uuidSchema,
@@ -41,7 +45,7 @@ export const categoryCommandSchema = z.discriminatedUnion("command", [
       budgetId: uuidSchema,
       categoryId: uuidSchema,
       expectedVersion: versionSchema,
-      input: z.strictObject(writable).omit({ sortOrder: true }),
+      input: categoryEditorInputSchema,
       children: z.array(
         z.strictObject({
           categoryId: uuidSchema,

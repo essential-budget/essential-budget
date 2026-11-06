@@ -15,6 +15,7 @@ import {
   refreshOutline,
   optionsOutline,
   walletOutline,
+  folderOutline,
   trashOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
@@ -189,6 +190,15 @@ function BudgetList({
       disabled: !row || Boolean(row.pending) || Boolean(blocked),
       onClick: () => {
         if (row) navigate(`/budgets/${row.id}/accounts`);
+      },
+    },
+    {
+      id: "categories",
+      ionIcon: folderOutline,
+      label: t("categories"),
+      disabled: !row || Boolean(row.pending) || Boolean(blocked),
+      onClick: () => {
+        if (row) navigate(`/budgets/${row.id}/categories`);
       },
     },
     {

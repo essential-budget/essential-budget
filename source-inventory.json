@@ -5182,5 +5182,53 @@
   "scripts/tests/category-edit.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL category editor atomicity, authority, replay, rollback and concurrent-write tests."
+  },
+  "packages/core/src/category-form.ts": {
+    "kind": "pure",
+    "reason": "Pure retained category editor defaults, pinned tree review, parent options and command mapping."
+  },
+  "packages/core/tests/category-form.unit.test.ts": {
+    "kind": "test",
+    "reason": "Behavioral tests for retained category editor defaults, pinned tree review, parent options and command mapping."
+  },
+  "packages/core/src/category-tree.ts": {
+    "kind": "pure",
+    "reason": "Pure exact-rank tree projection and retained name search with matching ancestors."
+  },
+  "packages/core/tests/category-tree.unit.test.ts": {
+    "kind": "test",
+    "reason": "Behavioral tests for exact-rank tree projection and retained name search with matching ancestors."
+  },
+  "packages/core/src/category-color.ts": {
+    "kind": "pure",
+    "reason": "Pure retained default category palette selection, scoped root identity and child contrast colors."
+  },
+  "packages/core/tests/category-color.unit.test.ts": {
+    "kind": "test",
+    "reason": "Default category color parity, exact ordered identity, scope and inherited child palette tests."
+  },
+  "apps/web/src/CategoriesPage.tsx": {
+    "kind": "effect",
+    "reason": "Thin retained Categories route using the shared financial opening lifetime."
+  },
+  "apps/web/src/FinancialPage.tsx": {
+    "kind": "effect",
+    "reason": "Shared retained financial route opening, current budget selection, cancellation and account/category ownership."
+  },
+  "apps/web/src/CategoriesView.tsx": {
+    "kind": "effect",
+    "reason": "Retained category tree, toolbar, selection, scoped mutation recovery and dialog lifecycle; domain projection and colors use core."
+  },
+  "apps/web/src/CategoryFormDialog.tsx": {
+    "kind": "effect",
+    "reason": "Retained category editor fields, reviewed subtree conflicts and exact uncertain retry through the scoped collection."
+  },
+  "apps/web/src/CategoryParentDialog.tsx": {
+    "kind": "effect",
+    "reason": "Retained parent selection modal with localized name search and lifecycle-bound focus."
+  },
+  "scripts/browser/categories.spec.ts": {
+    "kind": "test",
+    "reason": "Actual SQL-backed retained category route, atomic subtree editing, conflicts, recovery, hierarchy selection and search browser regressions."
   }
 }

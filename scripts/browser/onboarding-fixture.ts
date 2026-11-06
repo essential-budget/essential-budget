@@ -24,6 +24,7 @@ const names = z.enum([
   "fn_categories_read",
   "fn_flows_read",
   "fn_account_mutate",
+  "fn_category_mutate",
   "fn_budget_mutate",
   "fn_onboarding_complete",
 ]);

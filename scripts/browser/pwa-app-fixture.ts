@@ -58,7 +58,7 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
       const path = new URL(request.url ?? "/", "http://fixture.invalid")
         .pathname;
       const name =
-        /^\/(?:groups|budgets(?:\/[0-9a-f-]{36}\/accounts)?|preferences|user\/settings)?$/.test(
+        /^\/(?:groups|budgets(?:\/[0-9a-f-]{36}\/(?:accounts|categories))?|preferences|user\/settings)?$/.test(
           path,
         )
           ? "/index.html"
