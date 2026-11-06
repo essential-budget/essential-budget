@@ -2158,5 +2158,45 @@
   "scripts/check-windows-supervisor-controls.py": {
     "kind": "test",
     "reason": "Portable actual-child exit ordering, closed native stdin, confirmed failure preservation and unrelated-error refusal controls for the Windows supervisor fixture"
+  },
+  "scripts/windows-package-build.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/windows-packaged-scope.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/windows-packaged-session.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/windows-initializer-hold.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/check-windows-packaged-lifecycle.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/check-windows-initializer-hold-controls.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/windows-initializer-controls.py": {
+    "kind": "fixture",
+    "reason": "Actual synthetic initializer process/thread refusal and exact owned cleanup controls; nonproduction native fixture."
+  },
+  "scripts/check-windows-packaged-controls.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows refusal, original-root and failure-cleanup scenarios with separate native receipts."
+  },
+  "scripts/check-windows-packaged-cleanup-controls.py": {
+    "kind": "test",
+    "reason": "Portable independent cleanup failure preservation, exact process mutation refusal and terminal observation controls."
+  },
+  "apps/web/tests/e2e/packaged-probe.spec.ts": {
+    "kind": "test",
+    "reason": "Browser regression verifies the real packaged adapter probe under desktop CSP, asynchronous replies, held admission and malformed response rejection"
   }
 }

@@ -21,6 +21,54 @@ ROOT = Path(__file__).resolve().parents[1]
 SERVICE = "org.essentialbudget.desktop.local-postgres"
 PRODUCT = "Essential Budget Lifecycle Check"
 
+PROGRESS_TRANSPORT_OBSERVER = r"""
+window.__ebProgressNative = null;
+window.__ebDataPending = 0;
+window.__ebObservedInvoke = (command, args) => {
+  const progress = command === 'local_startup_progress';
+  if (!progress) window.__ebDataPending++;
+  const started = performance.now();
+  const record = {state:'pending', started, dataPending:window.__ebDataPending};
+  if (progress) window.__ebProgressNative = record;
+  const rejected = error => {
+    if (!progress) window.__ebDataPending--;
+    record.state = 'rejected'; record.elapsedMs = performance.now() - started;
+    record.code = ['retry_later','cancelled','invalid_input','capability_unavailable'].includes(error?.code) ? error.code : 'unclassified';
+    throw error;
+  };
+  let invocation;
+  try { invocation = window.__TAURI_INTERNALS__.invoke(command, args); }
+  catch (error) { return rejected(error); }
+  return invocation.then(value => {
+    if (!progress) window.__ebDataPending--;
+    record.state = 'fulfilled'; record.elapsedMs = performance.now() - started;
+    if (progress) {
+      record.stringReply = typeof value === 'string';
+      try {
+        const reply = JSON.parse(value);
+        record.jsonReply = true;
+        record.correlated = reply?.callId === JSON.parse(args.payload).callId;
+        record.protocolMatched = reply?.protocolVersion === 1;
+        record.status = ['ok','error'].includes(reply?.status) ? reply.status : 'unclassified';
+        const stage = reply?.value?.stage;
+        record.stage = ['waiting','preparing','credentials','initializing','recovering','schema','recovery-required','failed'].includes(stage) ? stage : 'unclassified';
+        record.code = ['retry_later','cancelled','invalid_input','capability_unavailable'].includes(reply?.error?.code) ? reply.error.code : 'unclassified';
+      } catch { record.jsonReply = false; }
+    }
+    return value;
+  }, rejected);
+};
+"""
+
+
+def adapter_injection_script(adapter_probe):
+    # Driver evaluation can bypass CSP synchronously. Initialize on an ordinary
+    # event turn so schema code generation detects the same policy as the app.
+    return ("const done = arguments[arguments.length - 1]; setTimeout(() => { try {\n"
+            + adapter_probe + "\n" + PROGRESS_TRANSPORT_OBSERVER
+            + "\nwindow.__ebLifecycleProbe = window.__EB_LOCAL_BOOTSTRAP_PROBE__({callId: () => crypto.randomUUID(), invoke: window.__ebObservedInvoke}); done(true);\n"
+            + "} catch { done(false); } }, 0);")
+
 
 def load(name, filename):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / filename)
@@ -200,10 +248,10 @@ class Fixture:
             pass
         (self.work / "execute-failure.json").write_text(json.dumps(observation) + "\n")
 
-    def probe(self, expression):
+    def probe(self, expression, timeout=70):
         return self.request(f"/session/{self.session}/execute/async", {
             "script": "const done = arguments[arguments.length - 1]; done(" + expression + ");",
-            "args": []})
+            "args": []}, timeout=timeout)
 
     def initializer_process(self, pid):
         result = subprocess.run(["ps", "-p", str(pid), "-o", "ppid=,pgid=,comm="],
@@ -238,14 +286,47 @@ class Fixture:
 
     def startup_progress(self, unrelated=False):
         method = "unrelatedProgress" if unrelated else "progress"
-        return self.request(f"/session/{self.session}/execute/async", {
-            "script": "const done = arguments[arguments.length - 1]; window.__ebLifecycleProbe." + method + "().then(done, () => done({failed:true}));",
+        started = time.monotonic()
+        result = self.request(f"/session/{self.session}/execute/async", {
+            "script": "const done = arguments[arguments.length - 1]; window.__ebLifecycleProbe." + method + "().then(done, error => done({failed:true, code:['retry_later','cancelled','invalid_input','capability_unavailable'].includes(error?.code) ? error.code : 'unclassified'}));",
             "args": []})
+        # Retain only recognized protocol values, never arbitrary native errors.
+        stages = {"waiting", "preparing", "credentials", "initializing", "recovering", "schema", "recovery-required", "failed"}
+        codes = {"retry_later", "cancelled", "invalid_input", "capability_unavailable", "unclassified"}
+        observation = {"unrelated": unrelated, "recognized": False, "seconds": round(time.monotonic() - started, 3)}
+        if isinstance(result, dict):
+            if set(result) == {"stage"} and isinstance(result["stage"], str) and result["stage"] in stages:
+                observation.update(recognized=True, stage=result["stage"])
+            elif set(result) == {"failed", "code"} and result["failed"] is True and isinstance(result["code"], str) and result["code"] in codes:
+                observation.update(recognized=True, failed=True, code=result["code"])
+        try:
+            native = self.probe("window.__ebProgressNative && ({...window.__ebProgressNative, elapsedMs: window.__ebProgressNative.elapsedMs ?? performance.now() - window.__ebProgressNative.started})", timeout=5)
+            if isinstance(native, dict) and native.get("state") in ("pending", "fulfilled", "rejected"):
+                bounded = {"state": native["state"]}
+                for key in ["stringReply", "jsonReply", "correlated", "protocolMatched"]:
+                    if type(native.get(key)) is bool: bounded[key] = native[key]
+                for key, allowed in [("status", {"ok", "error", "unclassified"}), ("stage", stages | {"unclassified"}), ("code", codes)]:
+                    if isinstance(native.get(key), str) and native[key] in allowed: bounded[key] = native[key]
+                if type(native.get("dataPending")) is int and 0 <= native["dataPending"] <= 8:
+                    bounded["dataPending"] = native["dataPending"]
+                elapsed = native.get("elapsedMs")
+                if type(elapsed) in (int, float) and 0 <= elapsed <= 120000:
+                    bounded["elapsedMs"] = round(elapsed, 3)
+                observation["native"] = bounded
+        except (OSError, ValueError, KeyError):
+            observation["nativeObservationUnavailable"] = True
+        with (self.work / "startup-progress-observations.jsonl").open("a") as stream:
+            stream.write(json.dumps(observation) + "\n")
+        return result
+
+    def initialize_probe(self):
+        initialized = self.request(f"/session/{self.session}/execute/async", {
+            "script": adapter_injection_script(self.adapter_probe), "args": []})
+        if initialized is not True:
+            raise RuntimeError("Shared adapter probe initialization failed")
 
     def slow_bootstrap(self):
-        self.request(f"/session/{self.session}/execute/async", {
-            "script": self.adapter_probe + "\nwindow.__ebLifecycleProbe = window.__EB_LOCAL_BOOTSTRAP_PROBE__({callId: () => crypto.randomUUID(), invoke: (command, args) => window.__TAURI_INTERNALS__.invoke(command, args)}); arguments[arguments.length - 1](true);",
-            "args": []})
+        self.initialize_probe()
         if self.probe("window.__ebLifecycleProbe.start()") != 0:
             raise RuntimeError("Unexpected adapter probe state")
         self.pause_initializer()

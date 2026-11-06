@@ -160,7 +160,11 @@
     "check:native": {
       "dependsOn": ["build"],
       "cache": false,
-      "passThroughEnv": ["CARGO_TARGET_DIR", "CARGO_NET_OFFLINE"]
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_BUILD_JOBS"
+      ]
     },
     "//#check:hygiene-artifacts": {
       "cache": false,
@@ -465,6 +469,20 @@
         "EB_DATABASE_MANIFEST_SHA256"
       ],
       "dependsOn": ["check:windows-ownership"]
+    },
+    "check:windows-packaged-lifecycle": {
+      "cache": false,
+      "dependsOn": ["^build"],
+      "passThroughEnv": [
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "CARGO_TARGET_DIR",
+        "EB_DATABASE_MANIFEST_SHA256",
+        "EB_WINDOWS_PE_READER",
+        "EB_WINDOWS_PACKAGE_MODE",
+        "EB_WINDOWS_PACKAGE_PLAN",
+        "CARGO_BUILD_JOBS"
+      ]
     }
   },
   "globalPassThroughEnv": [

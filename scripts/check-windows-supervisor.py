@@ -4,6 +4,7 @@ import ctypes
 from ctypes import wintypes
 import argparse
 import errno
+import hashlib
 import importlib.util
 import json
 import os
@@ -312,6 +313,40 @@ $a=[IO.File]::GetAccessControl($v.path)
                     self.assertNotEqual((restarted["pid"], restarted["creation"]), (ready["pid"], ready["creation"]))
                     self.assertEqual(self.record(scope).read_bytes(), metadata)
                     self.assertEqual(restarted["instance"], ready["instance"])
+
+    def test_restarted_owner_retains_exact_predecessor_bytes_for_only_one_observation(self):
+        with self.scope() as scope:
+            with self.running(scope) as (_, ready, _):
+                path = Path(ready["data"]) / "postmaster.pid"
+                stale = path.read_bytes()
+                metadata = self.record(scope).read_bytes()
+            self.assertFalse(path.exists())
+            path.write_bytes(stale)
+            self.own_record(path)
+            with server.socket.socket() as reservation:
+                reservation.bind(("127.0.0.1", 0))
+                port = reservation.getsockname()[1]
+            driver = Driver([str(self.restart_binary), str(scope[0]), str(scope[1]),
+                             str(self.resources), OPTIONS.manifest_sha256, str(port), "none", "existing"])
+            try:
+                self.assertTrue(driver.until("initialized")["initialized"])
+                driver.command(b"r")
+                started = driver.until("started")
+                with self.guard.held(started["pid"], ready["resources"], ready["data"],
+                                     expected_creation=started["creation"]):
+                    driver.command(b"p")
+                    self.assertEqual(driver.until("predecessorSha256"),
+                                     {"predecessorSha256": hashlib.sha256(stale).hexdigest()})
+                    driver.command(b"p")
+                    self.assertEqual(driver.until("predecessorSha256"), {"predecessorSha256": None})
+                    self.assertEqual(driver.finish(b"q"), (0, b""))
+            finally:
+                driver.finish(b"q")
+            self.assertEqual(self.record(scope).read_bytes(), metadata)
+            self.assertFalse(path.exists())
+            self.observations.append({"verifiedPredecessorBytesRetained": True,
+                                      "predecessorObservationConsumedOnce": True,
+                                      "committedIdentityPreserved": True})
 
     def test_live_foreign_pid_and_foreign_data_are_refused_without_record_replacement(self):
         with self.scope() as scope:

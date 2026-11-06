@@ -23,6 +23,8 @@ const UNAVAILABLE: &str = "Local database server unavailable";
 pub struct WindowsServerProcess<'a> {
     process: WindowsDatabaseProcess,
     initialization: Option<WindowsChildProcess>,
+    #[cfg(any(feature = "local-baseline", feature = "runtime-probe"))]
+    predecessor_record: Option<Vec<u8>>,
     resources: &'a WindowsPreparedResources,
     data: &'a WindowsDataDirectory<'a>,
     environment: &'a LocalEnvironment,
@@ -148,6 +150,8 @@ impl<'a> WindowsServerProcess<'a> {
             Self {
                 process,
                 initialization: None,
+                #[cfg(any(feature = "local-baseline", feature = "runtime-probe"))]
+                predecessor_record: None,
                 resources,
                 data,
                 environment,
@@ -298,6 +302,8 @@ impl<'a> WindowsServerProcess<'a> {
         let owner = Self {
             process,
             initialization,
+            #[cfg(any(feature = "local-baseline", feature = "runtime-probe"))]
+            predecessor_record: expected_record.map(Vec::from),
             resources,
             data,
             environment,
@@ -308,6 +314,14 @@ impl<'a> WindowsServerProcess<'a> {
             observe(owner.process.pid());
         }
         Ok(owner)
+    }
+
+    /// Consume the record whose process was positively absent before creation.
+    /// Its bytes can classify only the first preliminary startup observation;
+    /// they never authorize a connection, adoption, signal or post-failure retry.
+    #[cfg(any(feature = "local-baseline", feature = "runtime-probe"))]
+    pub(crate) fn take_predecessor_record(&mut self) -> Option<Vec<u8>> {
+        self.predecessor_record.take()
     }
 
     /// A newly initialized cluster keeps its creation-time job guard until
@@ -407,6 +421,11 @@ impl<'a> WindowsServerProcess<'a> {
             }
             std::thread::sleep(Duration::from_millis(20));
         }
+    }
+
+    #[cfg(feature = "runtime-probe")]
+    pub fn fixture_take_predecessor_record(&mut self) -> Option<Vec<u8>> {
+        self.take_predecessor_record()
     }
 
     #[cfg(feature = "runtime-probe")]

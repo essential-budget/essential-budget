@@ -13,7 +13,8 @@ use crate::{
     windows_server_process::WindowsServerProcess,
 };
 use essential_budget_native::{
-    windows_postmaster_observation, DatabaseSecret, DatabaseSecretPurpose, InitializationStage,
+    windows_postmaster_observation, windows_postmaster_retry_startup,
+    windows_postmaster_startup_phase, DatabaseSecret, DatabaseSecretPurpose, InitializationStage,
     LocalDatabaseIdentity, LocalInstallation, LocalProgress, LocalSocketName, PostmasterPhase,
     WindowsPostmasterRecord,
 };
@@ -210,10 +211,17 @@ impl<'a> WindowsSetup<'a> {
         let port = NonZeroU16::new(port).ok_or(UNAVAILABLE)?;
         let identity;
         {
+            let predecessor_record = process.take_predecessor_record();
+            let mut first_predecessor = predecessor_record.as_deref();
             let endpoint = WindowsLoopback::new(process.process(), port)?;
             let mut client = loop {
                 cancellation(cancelled)?;
-                process.process().verify_live()?;
+                let before = startup_phase(
+                    &self.data,
+                    process.process(),
+                    port,
+                    first_predecessor.take(),
+                )?;
                 match connect(
                     self.resources.resources(),
                     self.environment,
@@ -223,18 +231,10 @@ impl<'a> WindowsSetup<'a> {
                 ) {
                     Ok(client) => break client,
                     Err(error) => {
-                        if let Some(bytes) = self.data.read_postmaster_record()? {
-                            if let WindowsPostmasterRecord::Complete(observed) =
-                                windows_postmaster_observation(&bytes)?
-                            {
-                                self.data.verify_observed_path(&observed.data_directory)?;
-                                if observed.pid != process.process().pid()
-                                    || observed.port != port.get()
-                                    || observed.phase != PostmasterPhase::Starting
-                                {
-                                    return Err(error);
-                                }
-                            }
+                        cancellation(cancelled)?;
+                        let after = startup_phase(&self.data, process.process(), port, None)?;
+                        if !windows_postmaster_retry_startup(before, after) {
+                            return Err(error);
                         }
                         progress(LocalProgress::Recovering);
                         std::thread::sleep(Duration::from_millis(100));
@@ -298,6 +298,28 @@ impl<'a> WindowsSetup<'a> {
             port,
         })
     }
+}
+
+fn startup_phase(
+    data: &WindowsDataDirectory<'_>,
+    process: &WindowsDatabaseProcess,
+    port: NonZeroU16,
+    predecessor_record: Option<&[u8]>,
+) -> Result<Option<PostmasterPhase>, &'static str> {
+    process.verify_live()?;
+    if let Some(bytes) = data.read_postmaster_record()? {
+        if let WindowsPostmasterRecord::Complete(observed) = windows_postmaster_observation(&bytes)?
+        {
+            data.verify_observed_path(&observed.data_directory)?;
+            return windows_postmaster_startup_phase(
+                &observed,
+                process.pid(),
+                port.get(),
+                predecessor_record == Some(bytes.as_slice()),
+            );
+        }
+    }
+    Ok(None)
 }
 
 pub struct WindowsSupervisor<'a> {

@@ -1,11 +1,14 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod hosted_http;
-#[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+#[cfg(all(feature = "native-lifecycle-test", any(target_os = "macos", windows)))]
 mod lifecycle_fixture;
 mod request_slots;
-#[cfg(all(feature = "native-lifecycle-test", not(target_os = "macos")))]
-compile_error!("Packaged local lifecycle fixture currently requires macOS");
+#[cfg(all(
+    feature = "native-lifecycle-test",
+    not(any(target_os = "macos", windows))
+))]
+compile_error!("Packaged local lifecycle fixture currently requires macOS or Windows");
 use tauri::Manager;
 
 #[tauri::command]
@@ -66,7 +69,7 @@ async fn data_execute<R: tauri::Runtime>(
         Ok(request) => request,
         Err(reply) => return Ok(reply),
     };
-    #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+    #[cfg(all(feature = "bundled-database", any(target_os = "macos", windows)))]
     if let Some(runtime) =
         window.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>()
     {
@@ -101,7 +104,7 @@ async fn local_startup_progress<R: tauri::Runtime>(
         Ok(request) => request,
         Err(reply) => return Ok(reply),
     };
-    #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+    #[cfg(all(feature = "bundled-database", any(target_os = "macos", windows)))]
     if let Some(runtime) =
         window.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>()
     {
@@ -114,13 +117,13 @@ fn create_app<R: tauri::Runtime>(
     builder: tauri::Builder<R>,
 ) -> Result<tauri::App<R>, tauri::Error> {
     let context = tauri::generate_context!();
-    #[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+    #[cfg(all(feature = "native-lifecycle-test", any(target_os = "macos", windows)))]
     let builder = lifecycle_fixture::configure(builder, &context)?;
     builder
         .manage(request_slots::RequestSlots::default())
         .manage(hosted_http::client().ok())
         .setup(|_app| {
-            #[cfg(all(feature = "native-lifecycle-test", target_os = "macos"))]
+            #[cfg(all(feature = "native-lifecycle-test", any(target_os = "macos", windows)))]
             lifecycle_fixture::verify(_app)?;
             #[cfg(feature = "bundled-database")]
             {
@@ -133,13 +136,15 @@ fn create_app<R: tauri::Runtime>(
                             &directory.join("postgres"),
                         )
                     });
-                #[cfg(target_os = "macos")]
+                #[cfg(any(target_os = "macos", windows))]
                 if checked.is_ok() {
                     if let (Some(environment), Ok(resources), Ok(installation)) = (
                         _app.try_state::<essential_budget_desktop::local_environment::LocalEnvironment>(),
                         _app.path().resource_dir(),
                         _app.path().app_local_data_dir(),
                     ) {
+                        #[cfg(windows)]
+                        let installation = installation.join("database");
                         if let Ok(runtime) = essential_budget_desktop::local_runtime::LocalRuntime::new(
                             essential_budget_desktop::local_runtime::LocalRuntimeConfig {
                                 resources: resources.join("postgres"),
@@ -148,7 +153,13 @@ fn create_app<R: tauri::Runtime>(
                                 installation,
                             },
                             *environment,
-                            || essential_budget_desktop::local_keychain::MacDatabaseSecrets::open_default().map_err(|_| "Local credentials unavailable"),
+                            || {
+                                #[cfg(target_os = "macos")]
+                                use essential_budget_desktop::local_keychain::MacDatabaseSecrets as DatabaseSecrets;
+                                #[cfg(windows)]
+                                use essential_budget_desktop::windows_credentials::WindowsDatabaseSecrets as DatabaseSecrets;
+                                DatabaseSecrets::open_default().map_err(|_| "Local credentials unavailable")
+                            },
                         ) {
                             _app.manage(std::sync::Arc::new(runtime));
                         }
@@ -163,7 +174,7 @@ fn create_app<R: tauri::Runtime>(
 }
 
 fn main() {
-    #[cfg(all(feature = "bundled-database", unix))]
+    #[cfg(all(feature = "bundled-database", any(unix, windows)))]
     let environment =
         match essential_budget_desktop::local_environment::LocalEnvironment::at_process_entry() {
             Ok(environment) => environment,
@@ -173,12 +184,12 @@ fn main() {
             }
         };
     let builder = tauri::Builder::default();
-    #[cfg(all(feature = "bundled-database", unix))]
+    #[cfg(all(feature = "bundled-database", any(unix, windows)))]
     let builder = builder.manage(environment);
     create_app(builder)
         .expect("Desktop runtime failed")
         .run(|_app, _event| {
-            #[cfg(all(feature = "bundled-database", target_os = "macos"))]
+            #[cfg(all(feature = "bundled-database", any(target_os = "macos", windows)))]
             if matches!(_event, tauri::RunEvent::Exit) {
                 if let Some(runtime) = _app.try_state::<std::sync::Arc<essential_budget_desktop::local_runtime::LocalRuntime>>() {
                     if runtime.shutdown().is_err() { eprintln!("Local database shutdown incomplete"); }

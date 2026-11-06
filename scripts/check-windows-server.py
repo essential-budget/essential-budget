@@ -1,6 +1,8 @@
 """Opt-in persistent native Windows servers in exact owned synthetic scopes."""
 from contextlib import contextmanager
 import argparse
+import ctypes
+from ctypes import wintypes
 import importlib.util
 import json
 import os
@@ -113,27 +115,43 @@ class WindowsServerTests(unittest.TestCase):
         return self.response(child)
 
     @contextmanager
-    def held(self, pid, resources, data):
+    def held(self, pid, resources, data, *, expected_creation=None):
         # Retain this exact process object before crash or shutdown controls.
         # Cleanup uses PostgreSQL signaling, never forced postmaster termination.
         kernel = processes.kernel_api()
         handle = kernel.OpenProcess(0x100000 | 0x1000, False, pid)
         self.assertTrue(handle)
-        self.owned_processes.append(pid)
+        admitted = False
         try:
+            if expected_creation is not None:
+                kernel.GetProcessTimes.argtypes = [wintypes.HANDLE, *([ctypes.POINTER(wintypes.FILETIME)] * 4)]
+                kernel.GetProcessTimes.restype = wintypes.BOOL
+                times = [wintypes.FILETIME() for _ in range(4)]
+                self.assertTrue(kernel.GetProcessTimes(handle, *(ctypes.byref(value) for value in times)),
+                                "Owned server creation evidence unavailable")
+                self.assertEqual((times[0].dwHighDateTime << 32) | times[0].dwLowDateTime,
+                                 expected_creation, "Owned server creation identity changed")
+                self.assertEqual(kernel.WaitForSingleObject(handle, 0), 258,
+                                 "Owned server exited before cleanup admission")
+            self.owned_processes.append(pid)
+            admitted = True
             yield handle
         finally:
-            if kernel.WaitForSingleObject(handle, 0) == 258:
-                deadline = time.monotonic() + 60
-                while kernel.WaitForSingleObject(handle, 0) == 258:
-                    self.assertLess(time.monotonic(), deadline, "Exact owned server cleanup exceeded its deadline")
-                    subprocess.run([str(Path(resources) / "bin/pg_ctl.exe"), "kill", "INT", str(pid)],
-                                   capture_output=True, timeout=5)
-                    kernel.WaitForSingleObject(handle, 100)
-            self.assertEqual(kernel.WaitForSingleObject(handle, 0), 0)
-            self.assertTrue(kernel.CloseHandle(handle))
-            self.assertFalse((Path(data) / "postmaster.pid").exists(), "Supported server cleanup left its record")
-            self.observations.append({"heldProcessExited": True, "recordAbsent": True})
+            try:
+                if admitted:
+                    if kernel.WaitForSingleObject(handle, 0) == 258:
+                        deadline = time.monotonic() + 60
+                        while kernel.WaitForSingleObject(handle, 0) == 258:
+                            self.assertLess(time.monotonic(), deadline, "Exact owned server cleanup exceeded its deadline")
+                            subprocess.run([str(Path(resources) / "bin/pg_ctl.exe"), "kill", "INT", str(pid)],
+                                           capture_output=True, timeout=5)
+                            kernel.WaitForSingleObject(handle, 100)
+                    self.assertEqual(kernel.WaitForSingleObject(handle, 0), 0)
+            finally:
+                self.assertTrue(kernel.CloseHandle(handle))
+            if admitted:
+                self.assertFalse((Path(data) / "postmaster.pid").exists(), "Supported server cleanup left its record")
+                self.observations.append({"heldProcessExited": True, "recordAbsent": True})
 
     def ready(self, handle, pid, initialized, port, secret, settings=False):
         deadline = time.monotonic() + 40

@@ -1,11 +1,73 @@
 use super::{
-    windows_postmaster_observation, windows_postmaster_signal_argument,
+    windows_postmaster_observation, windows_postmaster_retry_startup,
+    windows_postmaster_signal_argument, windows_postmaster_startup_phase,
     WindowsPostmasterObservation, WindowsPostmasterRecord,
 };
 use crate::local_supervisor::PostmasterPhase;
 
 const RECORD: &[u8] = b"314\nQ:/Budget/data\n1792800000\n49152\n\n127.0.0.1\n\nready   \n";
 const INVALID: &str = "Invalid local database process state";
+
+#[test]
+fn only_the_verified_predecessor_is_ignored_before_the_first_connection() {
+    let WindowsPostmasterRecord::Complete(mut observed) =
+        windows_postmaster_observation(RECORD).unwrap()
+    else {
+        panic!("Complete predecessor record required");
+    };
+    for (pid, port) in [(314, 49152), (315, 49152), (314, 49153), (315, 49153)] {
+        // Includes both PID reuse by the replacement and reuse by another
+        // process. Neither changes the already-verified predecessor bytes.
+        assert_eq!(
+            windows_postmaster_startup_phase(&observed, pid, port, true),
+            Ok(None)
+        );
+        if (pid, port) != (314, 49152) {
+            assert_eq!(
+                windows_postmaster_startup_phase(&observed, pid, port, false),
+                Err(INVALID)
+            );
+        }
+    }
+    for phase in [
+        PostmasterPhase::Starting,
+        PostmasterPhase::Ready,
+        PostmasterPhase::Stopping,
+    ] {
+        observed.phase = phase;
+        assert_eq!(
+            windows_postmaster_startup_phase(&observed, 314, 49152, false),
+            Ok(Some(phase))
+        );
+    }
+    observed.phase = PostmasterPhase::Ready;
+    let subsequent = windows_postmaster_startup_phase(&observed, 314, 49152, false).unwrap();
+    assert!(!windows_postmaster_retry_startup(
+        subsequent,
+        Some(PostmasterPhase::Ready)
+    ));
+}
+
+#[test]
+fn startup_retries_cover_publication_transitions_without_retrying_ready_failures() {
+    use PostmasterPhase::{Ready, Starting, Stopping};
+    let phases = [None, Some(Starting), Some(Ready), Some(Stopping)];
+    let expected = [
+        [true, true, true, false],
+        [true, true, true, false],
+        [false, false, false, false],
+        [false, false, false, false],
+    ];
+    for (before_index, before) in phases.into_iter().enumerate() {
+        for (after_index, after) in phases.into_iter().enumerate() {
+            assert_eq!(
+                windows_postmaster_retry_startup(before, after),
+                expected[before_index][after_index],
+                "connection failure from {before:?} to {after:?}"
+            );
+        }
+    }
+}
 
 #[test]
 fn supported_signal_identifiers_have_canonical_signed_decimal_arguments() {
