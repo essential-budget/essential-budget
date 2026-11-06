@@ -175,6 +175,16 @@ pending category mutation in this budget blocks ordering, and ordering blocks ot
 category writes until resolved. Unknown commands survive journal reopening without
 applying stale optimism; explicit retry sends the exact stored request.
 
+The retained category tree exposes pointer, touch and keyboard dragging through
+its icon handle. The complete rows and visible neighbors are pinned at pickup;
+filtered and collapsed items stay in the complete command. Keyboard arrows change
+position/depth, Space drops and Escape cancels. Invalid nesting or cross-type
+moves leave data unchanged and explain the refusal. A conflict refreshes current
+rows and requires a new gesture. The pending save retains row identity and focus;
+authority, route, dialog and search changes cancel the gesture. Cleanup invalidates
+the pinned review so a late sensor release cannot dispatch a retired move. All instructions,
+announcements and warnings are available in English and Spanish.
+
 ## Atomic category editor
 
 `category.edit` submits complete name, description, icon, type and parent fields
@@ -262,8 +272,11 @@ periodic reads, foreground return and settled local writes refresh current rows;
 complete-read revisions remain separate from individual receipts. Restore and
 budget invalidation reopen all financial contents once through the shared entry,
 while successive new revisions can reopen again. Existing bounded repeated-resync
-and session-wide authority handling remain intact. The retained category screen
-consumes this session boundary in subsequent work.
+and session-wide authority handling remain intact. During a pending save, current
+cursor authorization still runs, while its complete collection read waits until
+settlement. The last complete-read revision remains unchanged; settlement retries
+the fresh read without reporting an ordinary save as a connection interruption.
+The retained category screen consumes this session boundary.
 
 ## Retained account route and editor
 
@@ -413,6 +426,6 @@ exists, while same-type metadata changes remain available.
 Name search retains matching ancestors, scoped palette colors use the complete
 collection, and collapse, keyboard/icon selection and touch opening retain the
 action target. A post-touch compatibility click cannot deselect the row while its
-editor is open. English/Spanish forms use the shared modal layout. Transactional
-ordering, deletion/replacement and first-empty navigation remain the next phase
-owners; no unimplemented destination is presented as completed.
+editor is open. English/Spanish forms use the shared modal layout. Retained ordering
+uses the complete transaction above. Deletion/replacement and first-empty navigation
+remain the next phase owners; no unimplemented destination is presented as completed.

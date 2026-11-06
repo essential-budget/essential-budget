@@ -1,5 +1,204 @@
 # Resolved defects
 
+## D1112: Account conflict fixture holds initial reconciliation instead of its explicit review
+
+The account regression passes 37 of 38 cases; Chromium's fresh post-conflict drag
+keeps the original order (253.847-second uncached graph). The trace shows the held
+initial account reconciliation times out after ten seconds before the explicit
+refresh proceeds. Its interruption notice then disappears between raw coordinate
+measurement and the second drag, shifting the target. The fixture arms holdNext
+before initial convergence settles. Await that initial read and the enabled refresh
+control before holding the deliberate stale review, and assert no interruption
+notice. Preserve every conflict, fresh-request, order, version and receipt check;
+do not extend deadlines or treat an initial reconciliation timeout as intended.
+
+Resolution: The fixture waits for initial convergence and its enabled refresh control before holding the deliberate stale review, and verifies no interruption notice. Both corrected browser cases pass while retaining every conflict/order/version/receipt assertion; the original 37-pass/one-failure full run remains recorded.
+
+## D1111: Enabled category handles remain dimmed through a more specific ancestor rule
+
+The first forty visual comparisons report zero differences in measured geometry,
+typography, colors and node-local opacity. Manual screenshot review nevertheless
+shows half-strength icons against the enabled retained tree. The existing nested
+category-tree-icon rule overrides the less specific new drag-handle opacity rule;
+the measured icon's own opacity does not include its ancestor's opacity. Keep the
+retained enabled icon strength, strengthen comparisons with exact composed ancestor
+opacity, and place the enabled modifier with the existing icon rule. Preserve the
+first screenshots and their narrower measurements instead of calling visual parity
+complete.
+The enhanced one-pair baseline correctly fails on the five icon effective-opacity
+values (0.5 instead of 1). The enabled modifier now shares the existing icon rule's
+scope; no typography, geometry, palette value or disabled opacity changes.
+
+Resolution: The enabled opacity modifier now shares the existing icon rule scope. The enhanced baseline rejects all five half-opacity icons; all forty final pairs match exact composed opacity and existing geometry/style checks. Representative manual screenshots confirm the correction.
+
+## D1110: Retired drag callbacks can retain a writable review
+
+The retained sensor installs document listeners until its gesture ends. Unmounting
+the drag owner clears visual state but its cleanup retains the reviewed snapshot.
+A late release after Owner becomes Edit could still reach the old write callback.
+Move the root before the authority refresh and end the retired gesture afterward;
+verify no request or version change before a fresh move. Invalidate the snapshot
+and reject callbacks from the retired owner before dispatch.
+The strengthened Chromium regression reproduces one unintended reorder request
+after the authority change in a 13.675-second uncached graph. Preserve that trace
+and the original zero-request assertion before validating the lifetime fence.
+
+Resolution: Cleanup clears the reviewed snapshot and marks the owner retired; later start/end/cancel callbacks cannot publish or write. The strengthened test moves a root, changes Owner to Edit, releases the old gesture and verifies zero requests/unchanged versions before one fresh committed move. Both engines pass.
+
+## D1109: Browser fixtures reference DOM globals outside their type boundary
+
+The final static graph passes fourteen tasks but rejects requestAnimationFrame
+and document references in browser-evaluated fixture callbacks (14.062 seconds,
+no cached tasks). Reuse the existing explicit browser callback declaration and
+the locator element's typed ownerDocument; retain the non-DOM scripts compiler
+configuration and all runtime assertions.
+
+Resolution: The fixture declares its browser-only animation callback consistently with the existing browser tests and creates TouchEvent through the typed locator ownerDocument. Final strict scripts type checks pass without adding DOM globals to the scripts compiler.
+
+## D1108: Writable permission change can retain the outer drag snapshot
+
+Review finds that the drag context resets on any permission change, while the
+outer pinned snapshot and active-row state reset only when dragging becomes
+disabled. An Owner-to-Edit change remains writable: a root picked up before that
+refresh can retain hidden descendants after its sensor context is replaced.
+Verify the retained subtree after this authority change, then reset the complete
+gesture owner on authority/dialog/search changes while preserving ordinary save
+identity and focus. Keep current SQL permissions and no-write assertions.
+The new Chromium regression reproduces the missing child after refresh, failing
+its unchanged five-second visibility check in a 19.256-second uncached graph.
+The complete gesture owner now resets on authority/dialog/search changes; the
+regression also verifies a fresh Edit gesture can commit after cancellation.
+In the complete rerun, Chromium passes restored-child, enabled-handle and zero-
+write assertions, then its fresh keyboard move meets D1100's queued-listener
+boundary. The shared pickup helper had not inherited the two-frame readiness
+synchronization already present in the standalone keyboard test. Apply the same
+readiness boundary to that helper and retain the fresh destination/SQL assertions.
+
+Resolution: Authority/dialog/search changes reset the complete gesture owner, restoring the hidden subtree even when Edit remains writable. Both engines pass restoration, zero-write and fresh-move assertions; D1110 separately protects late callbacks.
+
+## D1107: Reload recovery fixture reads request count before retry dispatch
+
+The first complete drag-interface category suite fails Chromium's existing
+reload-recovery case: the uncertain notice disappears, but the synchronous
+request-log assertion still sees one command instead of two. The trace and
+collection implementation show that retry changes its local state to saving
+before its asynchronous transport dispatch; disappearance of the uncertain notice
+is not committed recovery evidence. Await the second observed command and restored
+sortable handle before retaining exact-request equality and the independent
+single-receipt/version assertions. Preserve the failed run and its artifacts.
+The complete first run passes 53 of 54 cases in five minutes (305.151-second
+uncached graph). WebKit's equivalent reload case passes in that same run.
+
+Resolution: Recovery waits for the observed second command and committed handle, retaining exact-request equality and one SQL receipt with unchanged versions. Both reload cases pass in the complete rerun.
+
+## D1106: WebKit touch fixture uses an unavailable Touch constructor
+
+The same focused run fails WebKit before dispatch because `new Touch` throws
+`Illegal constructor`. Use its supported legacy TouchEvent creation boundary for
+the explicitly scoped DOM TouchSensor integration. Keep Chromium's native touch
+evidence and WebKit native double-tap proof separate; do not claim synthetic DOM
+events establish native swipe support.
+
+Resolution: WebKit uses its supported legacy TouchEvent construction boundary for the explicitly scoped DOM TouchSensor case. Chromium retains native CDP touch and both engines retain native double taps; physical Safari swipe acceptance is not claimed.
+
+## D1105: Immediate post-drag expand click meets the sensor ghost-click guard
+
+The first collapsed-subtree/touch run passes Chromium native touch dragging and
+WebKit subtree checks, but Chromium's immediate expand click leaves the row
+collapsed. The pinned pointer sensor retains its document click guard for fifty
+milliseconds after release. Exercise a normal pointer press through that cleanup
+window and retain the exact expansion, hierarchy and SQL assertions. The run
+passes two cases and fails two in 27.9 seconds (35.786-second uncached graph).
+
+Resolution: A normal 75-millisecond pointer press crosses the retained fifty-millisecond compatibility-click cleanup. Original expansion, hierarchy and SQL assertions pass in both engines; no deadline changes.
+
+## D1104: Financial reconciliation reports interruption during its own pending save
+
+Drag diagnostics show a `retry_later` live-update notice and layout shift during
+an ordinary category mutation. A deterministic collection-session regression
+confirms the cause: current cursor authorization succeeds, then the complete
+collection read intentionally refuses a pending save, which convergence treats
+as an interruption. The initial focused suite passes ten cases and fails the new
+healthy-convergence assertion in 1.17 seconds (3.585-second uncached graph).
+Preserve authorization reads while deferring only the complete collection read;
+keep its last complete revision until the save settles and the existing retry
+performs a fresh read. The companion pending-write revocation case already passes.
+
+Resolution: Current cursor authorization continues during saving, while the complete collection read waits for settlement without advancing its full-read revision. The deterministic regression and pending-write revocation pass; all 1,018 platform integrations and relevant category/account browser cases pass.
+
+## D1103: Category drag port adds an overlay absent from the retained tree
+
+Deeper reference inspection shows the retained tree deliberately has an empty
+drag overlay, selects the active row and measures droppable targets continuously.
+The initial port instead renders a clone and omits continuous measurement and
+drag-start selection. Restore these retained behaviors and verify gestures and
+visual parity. Diagnostic runs also reveal a `retry_later` live-update notice
+after a committed move; inspect that related convergence path independently.
+
+Resolution: The port restores the empty overlay, continuous target measurement and pickup selection. The enabled icon correction is also verified under D1111; twenty ordering cases and forty enhanced visual pairs pass.
+
+## D1102: Filtered drag search clearing leaves WebKit outside grouped results
+
+The expanded drag run passes thirteen cases but both WebKit languages fail after
+clearing search: the expected Expenses/Gastos tree is absent. Chromium filtered
+ordering passes, while D1100 also recurs in Chromium keyboard movement. The graph
+takes 106.530 seconds with no cached tasks. Preserve traces/screenshots and inspect
+actual search state, committed data and lifecycle ordering without weakening the
+hidden-sibling assertions.
+
+Resolution: Filtered tests use the actual clear control after committed handle readiness. Both languages preserve every hidden sibling and return to grouped results in the final ordering run.
+
+## D1101: Category save remounts the drag provider and loses keyboard focus
+
+The second focused keyboard run reaches committed reparenting and detachment in
+WebKit but fails the new focus-preservation assertion. The provider is keyed by
+all disabled states, so ordinary saving remounts every row. Key cancellation only
+to authority/lifetime/dialog changes, preserving row identity through pending
+writes. Chromium still fails the earlier target-readiness check (D1100). Both
+cases fail in a 28.864-second uncached graph; preserve these traces and rerun
+all gesture, SQL and focus assertions.
+
+Resolution: Ordinary saving no longer keys/remounts the gesture owner. Authority/dialog/search changes reset the complete owner instead. Final keyboard reparent/detach/cancel and focus assertions pass in both engines.
+
+## D1100: First Chromium keyboard category drag sends no command
+
+The first focused drag browser run passes both pointer cases and WebKit keyboard
+reparent/detach/cancel, but Chromium sends zero commands after Space, ArrowDown,
+Space. The unchanged five-second command assertion fails; three cases pass in
+27.2 seconds (35.002-second uncached graph). Preserve screenshots/trace and
+investigate gesture activation, measured targets and focus before concluding a
+fixture or production cause. Verify observable gesture readiness and retain all
+command and independent SQL assertions.
+
+The second trace shows the initial measured-target announcement only after the
+first movement key. Checking `aria-pressed` alone establishes sensor activation,
+not completed target measurement. Synchronize on the initial target announcement
+before arrow input; retain the subsequent destination and command assertions.
+The focused rerun passes both browsers, but the expanded run repeats Chromium's
+missing destination announcement. Initial target readiness alone does not resolve
+the cause; instrument the keyboard coordinate and collision lifecycle next.
+
+Resolution: Both standalone and shared keyboard pickups wait for initial target measurement and the queued listener attachment across two animation frames. Final twenty ordering cases pass with unchanged destination, SQL, focus and deadline assertions.
+
+## D1099: Category drag overlay passes a committed entity to a view-row palette
+
+The second drag static graph completes fourteen tasks but TypeScript rejects the
+overlay palette call because a committed category lacks the view row's `pending`
+field (14.244 seconds). The palette boundary expects an explicit presentation
+row. Supply the committed overlay with `pending: null`, retain strict types,
+and rerun static and pure coverage checks.
+
+Resolution: The interim palette call was typed explicitly; the final retained implementation has an empty overlay and no clone palette call. Final strict type/build checks pass.
+
+## D1098: Category drag styles omit required rule spacing
+
+The first drag-interface static graph fails Stylelint on two missing blank lines
+before sibling rules in `CategoriesPage.scss` (2.104 seconds; no task passes).
+Apply the existing formatter rule without changing styles or enforcement, then
+rerun the complete static graph and pure coverage.
+
+Resolution: The retained rule spacing is restored. Both final seventeen-task static graphs pass without changing Stylelint enforcement.
+
 ## D1097: Category ordering denial fixture expects budget denial for a nonmember
 
 The first expanded category-order SQL run passes 25 of 26 cases, including all

@@ -1,6 +1,35 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1312 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1315 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained category drag controls in 06.2
+
+The shared UI restores the retained drag libraries at
+exact versions: `@dnd-kit/core` 6.3.1, `@dnd-kit/sortable` 10.0.0 and
+`@dnd-kit/utilities` 3.2.2, with transitive accessibility 3.1.1. Registry metadata
+and installed license declarations identify MIT licenses and compatible React
+peer ranges. The existing React/Ionic/SASS stack remains in place. The official
+[sensor documentation](https://dndkit.com/legacy/api-documentation/sensors/) and
+[sortable documentation](https://dndkit.com/legacy/presets/sortable/overview/)
+now label these retained APIs Legacy; this is a deliberate compatibility choice
+for the retained UI. No migration to the replacement API is implied.
+
+The complete dependency audit still reports eight advisories across five existing
+tooling packages and none for the four added drag packages. D613 retains that
+existing audit scope. Exact lockfile integrity and license inventory include all
+four additions; the license inventory contains 1,279 entries. The final passing
+build grows the main bundle from 462.04 to 515.64 kB minified and 135.54 to 153.69 kB
+compressed. The twenty final ordering browser cases pass in both engines.
+
+The pure projection owns visible-neighbor depth and complete-tree mapping. Sensor
+measurements, drag lifecycle, focus and translated announcements remain UI effects.
+The retained icon handle, 50-pixel indentation and tree styles remain the UI
+contract. The complete rows/versions are pinned at drag start; uncertain recovery
+continues through the existing collection. Frontend advances to 0.0.104.
+All 190 pure TypeScript files meet four-metric 100%. The
+[dragging evidence](../plans/migration/evidence/06.2-category-drag.md) records the
+combined browser scope, enhanced visual comparisons, complete platform/static/
+unit/Auth/smoke results and original corrected findings.
 
 ## Atomic category ordering in 06.2
 
