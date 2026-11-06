@@ -1,5 +1,16 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.2 current category deletion-impact checkpoint](evidence/06.2-category-deletion-impact.md)
+adds an authorized stable read with separate child, base-flow, override and historical
+reference counts, eligible replacements and exact scoped correlation. All 95 final
+SQL/privilege cases, seventeen actual adapter/SQL cases, 1,023 platform integrations,
+1,345 units, seventeen static/build/component tasks and twenty mutation/recovery
+smoke cases pass. All 191 pure TypeScript files meet four-metric 100%. Frontend
+remains 0.0.104. Continue immediately with atomic category deletion/replacement,
+its retained confirmation and first-empty financial navigation. Phase 06.2/Phase 06
+remain In progress; GCP and deferred desktop validation are not website/PWA
+prerequisites.
+
 The [06.2 retained category dragging checkpoint](evidence/06.2-category-drag.md)
 adds pointer/touch/keyboard ordering, complete pinned reviews, translated conflict
 handling and exact uncertain recovery. Twenty final ordering cases and corrected
