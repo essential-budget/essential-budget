@@ -1,5 +1,181 @@
 # Resolved defects
 
+## D1096: New WebKit touch-opening check fails after raw coordinate taps
+
+The focused category controls pass three cases but fail the WebKit double-tap
+case before the editor appears (28.8 seconds; 36.237-second uncached graph).
+The test captures coordinates after visibility alone, while the route may still
+be moving; raw touchscreen actions do not wait for target stability. Preserve
+`.local/category-ui-browser-touch-corrected.log` and its trace/screenshots. Use
+ordinary locator touch actions that enforce stability and inspect the resulting
+events if the opening still fails. Do not force taps, extend the gesture interval
+or treat the unexecuted editor assertions as passing evidence.
+
+Stable-target touch actions open the correct editor in both engines. Chromium
+passes, but WebKit fails the new post-close selection assertion: the category is
+no longer selected (16.7 seconds; 24.180-second graph). Preserve
+`.local/category-ui-browser-touch-stable.log` and capture actual touch/pointer
+and compatibility-click delivery before changing the gesture handler.
+
+The diagnostic preserves the same failure (19.375-second graph) and captures two
+valid touch pointer-up events forty-five milliseconds apart, followed by a
+compatibility mouse click four milliseconds after the second pointer-up. No native
+double-click follows. The pointer handler opens the editor and selects its target,
+then the compatibility click toggles that selection off. Ignore row selection
+clicks while its editor is open; retain the original touch interval and keyboard
+and mouse behavior. Corrected cross-engine touch and complete browser proof remain
+required.
+
+Resolution: The preserved raw-tap screencast shows outgoing and incoming route
+content overlapping during the tap window, before the transition settles. Normal
+locator touch actions enforce stable hit targets. The production row ignores
+compatibility selection clicks while its editor is open. Both focused touch cases
+pass in 11.5 seconds (14.290-second graph with two cached builds), and all 64 final
+category/account-deletion cases pass, including post-close selection and unchanged
+parent readback. The original gesture interval, timeouts and assertions remain.
+
+## D1095: Category visual matrix finds parent-field wrapping and icon host differences
+
+The first complete forty-pair matrix reports 88 differences: eighty inherited
+font/line-height values on tree icons and eight dependent geometry values for the
+new-category parent field at mobile width and 150% text size. The parent selector
+applies its label flex rule to the chevron icon wrapper as well, making the label
+wrap; the tree uses a span where the retained icon has a button host. Preserve
+`.local/category-ui-visual-third.log` and its exact measurements/screenshots.
+Scope the label rule to its own class and retain a labeled selection button for
+the tree icon, preserving pointer and keyboard selection. Rerun the unchanged
+geometry/style assertions; do not loosen tolerances or exclude failing fields.
+
+Resolution: The parent label has its own flex class and the tree icon uses the retained button host with an accessible selection label. All forty pairs pass the same geometry, typography, color, border and opacity comparisons with zero differences; no metric or tolerance is removed.
+
+## D1094: Private retained tree fixture imports erased interfaces as runtime values
+
+The second category visual run compares four form pairs with zero differences,
+then fails before rendering the reference tree: its isolated module import treats
+`ActionProps` as a runtime export. The retained build previously erased this type
+import. Preserve `.local/category-ui-visual-second.log` and its server log. Mark
+only the copied fixture interfaces as type-only imports, retaining original
+source hashes and rendered behavior; rerun the complete visual matrix. No
+production dependency or runtime fix is inferred from this harness correction.
+
+Resolution: Only type import syntax in the private copied fixture changes. The complete forty-pair matrix executes and matches; the original retained source hashes and failure logs remain recorded. Production dependencies and module behavior are unchanged.
+
+## D1093: Initial category icon rendering repeatedly rebuilds the full tree
+
+Review finds each category icon calls a color lookup that rebuilds a tree, while
+tree construction scans the full collection for every root. Across all icons this
+can perform cubic work for a wide category list. Group children in one ordered
+pass and memoize one budget-scoped color resolver for each complete collection
+and theme. Preserve exact rank/identifier order, filtered-display stability,
+parent inheritance and draft fallbacks without adding a category limit. Verify
+independent budget palettes, full pure coverage and retained browser/visual output.
+
+Resolution: Tree children are grouped in one ordered pass, and each UI consumer memoizes a scoped color resolver. Pure tests verify independent budget palettes and draft fallbacks; all 188 pure sources meet four-metric 100% across 1,332 tests. All forty retained visual pairs match. No category quota or numerical performance claim is introduced.
+
+## D1092: Initial category view form changes retained type presentation
+
+Source review finds the new read-only root form uses plain inherited-type text,
+while the retained root uses a disabled type selector with its child-cascade note.
+Its read-only description also changes an explicit sixteen-pixel text size to a
+relative size. Restore the retained root/child distinction and description size,
+keeping write controls disabled. Verify the read-only form in browser and matched
+viewport/theme/text-size comparisons before claiming preservation.
+
+Resolution: Read-only roots retain the disabled selector and cascade note; children retain inherited type text. The original explicit description size is restored. Viewer browser controls pass and all forty matched form/tree visual pairs pass without increasing tolerance.
+
+## D1091: Retained visual fixture uses an unsupported category icon alias
+
+The first category visual comparison renders create/edit but fails while opening
+the child reference form: its parent fixture uses `Home`, outside the retained
+curated icon catalog, whose supported name is `House`. The isolated fixture
+correctly rejects the unexpected lazy-icon dependency. Preserve
+`.local/category-ui-visual-first.log` and its server log. Correct only the synthetic
+fixture icon to `House`, retain catalog rendering, and rerun all planned pairs.
+No complete visual preservation claim follows from the interrupted run.
+
+Resolution: The synthetic fixture uses the curated House identifier. The complete forty-pair comparison then passes for create, edit, child, view and tree presentation at two widths, two themes and two text sizes; original interrupted evidence remains preserved.
+
+## D1089: Category deep-link browser fixture returns 404 after reload
+
+The expanded category suite passes fourteen cases and fails four across Chromium
+and WebKit. Both reload failures request the new category URL, but the static
+fixture only rewrites account URLs to the application shell, returning 404 and a
+blank page. Preserve `.local/category-ui-browser-expanded.log` and the private
+failure traces. Include the category route in the same strict rewrite rule and
+rerun exact-request recovery against the actual database. Recovery remains
+unverified by this failed run.
+
+Resolution: The same strict static rewrite now serves category deep links. Both browser reload controls pass with identical original/retry commands, one database receipt and one version increment per affected root/child. All seventy expanded account/category cases pass.
+
+## D1090: Category navigation test targets an Ionic shadow button
+
+In the same expanded run, both navigation cases reach the Accounts segment but
+the Ionic host intercepts pointer events intended for its internal shadow button.
+The unchanged forty-five-second deadlines expire. Target the visible segment
+host with a normal click, retaining actual pointer actionability and destination
+assertions. Do not force clicks or infer a route-lifetime fix from this harness
+correction. Preserve the original four-failure run and rerun both engines.
+
+Resolution: The test uses a normal click on the visible Ionic segment host. Both Accounts/Categories transitions pass in Chromium and WebKit with destination content assertions; the seventy-case combined run also passes, without forced actions or deadline changes.
+
+## D1088: New category browser suite is absent from the explicit PWA test list
+
+The first focused category browser command builds all three dependencies but
+reports no tests found because the PWA configuration's explicit file list omits
+the new suite (7.479-second uncached graph). No browser case executes. Preserve
+`.local/category-ui-browser-first.log`. Add the category suite to both existing
+Chromium/WebKit projects through the shared configuration, retaining retries,
+deadlines and worker bounds. Actual browser verification remains pending.
+
+Resolution: The explicit PWA test list now includes categories for both existing browser projects. The expanded actual run executes seventy account/category cases and all pass, retaining retries, deadlines and worker bounds.
+
+## D1087: Category UI helpers are missing from the feature-facing export boundary
+
+The third category UI static graph completes ten tasks but fails the web bundle
+because the new core tree, color and form helpers are absent from the platform's
+explicit public exports (11.149-second uncached graph). Preserve
+`.local/category-ui-static-third.log`. Export the retained UI's required helpers
+through the existing platform boundary; do not bypass it with feature imports of
+private core or transport implementations. Full static verification is pending.
+
+Resolution: Required category helpers are exported through the platform public boundary. The complete seventeen-task closeout graph passes, including both shared package builds and the actual web bundle; feature imports do not bypass the boundary.
+
+## D1086: New category styles miss required declaration and rule spacing
+
+The second category UI static graph rejects 26 spacing errors in the two new SASS
+files (1.469 seconds, no completed tasks). Preserve
+`.local/category-ui-static-second.log`. Apply the existing style linter's local
+format correction to those files, retaining their declarations and every style
+rule. Corrected full static verification remains pending.
+
+Resolution: Only required formatting is corrected. The complete seventeen-task closeout graph passes style, static, type, build and component checks with all original declarations retained.
+
+## D1085: Category UI inventory includes unsupported stylesheet entries
+
+The first category UI static graph rejects two new SASS entries with an unsupported
+source-inventory classification before completing any task (212 milliseconds,
+zero successful tasks out of six started). Preserve
+`.local/category-ui-static-first.log`. The executable-source inventory does not
+classify SASS files; existing style checks own their verification. Remove those
+two entries and retain every new executable module and test, with React lifecycle
+modules classified consistently as effects. No gate or style check is removed.
+Corrected static verification remains pending.
+
+Resolution: Styles remain under the existing style gate and all executable additions remain classified. The corrected closeout graph passes all seventeen tasks with 1,308 classified sources; neither source nor stylesheet verification is weakened.
+
+## D1084: Retained category color lookup identifies roots only by rank
+
+Inspection of the retained category palette calculation finds that root selection
+uses the first equal sort value rather than category identity. The new database
+assigns ranks within each type/parent group, so an expense root and a transfer root
+can legitimately have equal ranks and must still have stable distinct palette
+positions. Resolve root identity after exact rank/identifier ordering, keep child
+colors inherited from their actual root, and use the complete scoped collection
+rather than a filtered display. Unit and retained visual/browser proof belong to
+the category UI checkpoint; no financial or stored rank semantics change.
+
+Resolution: The core palette resolves ordered root identity within each budget, with inherited child colors. All thirteen category helper units and the full 1,332-unit gate pass; all forty retained form/tree visual pairs match at both widths, themes and text sizes. Equal ranks across types retain distinct root positions without altering stored ranks.
+
 ## D1083: Private audit mistakes a portable home-component directory for a local path
 
 The first category editor privacy audit rejects the existing source-inventory

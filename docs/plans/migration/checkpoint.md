@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Retained category screens verified; continue atomic ordering (2026-11-05)
+
+The atomic editor is committed as `434189b`, with documents-only mirror `b378ebe`.
+That guarded commit preserves all 671 original non-document files and staged
+bytes. The current [category screen checkpoint](evidence/06.2-category-ui.md)
+adds the shared financial route, retained grouped tree and bilingual two-level
+editor with pinned child reviews, current parent choices, explicit conflict retry
+and exact unknown-outcome recovery. Frontend is 0.0.103; Phase 06.2 and Phase 06
+remain In progress.
+
+All 36 final category and 28 account-deletion cases pass in Chromium/WebKit;
+38 account regressions also pass. Forty scoped retained visual pairs match at
+both widths/themes/text sizes. All 1,332 units and seventeen final static/build/
+component tasks pass; all 188 pure files meet four-metric 100%. Ten sign-in/session
+checks and twenty mutation/recovery smoke cases pass. D1084–D1096 retain original
+findings and their corrections. D1080 remains open only for financial-use retyping
+until its coherent posting protocol exists. Logs, exact source/report bindings
+and the guarded local commit receipt use `.local/category-ui-*`.
+
+Continue directly with transactional category ordering/reparenting. The private
+`.local/category-order-next.txt` records the inspected retained behavior and
+current tree-trigger constraints. The two `category-order-helper-draft` files are
+unverified drafts, not accepted source. Start with a strict `category.reorder`
+contract for one dragged category and a complete versioned list of its type,
+including desired parent IDs. Require every other parent to stay unchanged,
+validate the complete current set and all versions under the existing budget lock,
+then assign exact server-derived ranks with one grouped receipt/revision. Preserve
+two levels, same-type parents, hidden siblings and root subtrees. Never replace
+this with floating midpoint arithmetic or sequential writes.
+
+Extend receipt correlation, immutable optimism, overlap exclusion and durable
+retry; prove actual SQL rollback, current permissions, exact replay, membership/
+version conflicts, overflow and both-isolation races. Then wire retained pointer,
+touch and keyboard ordering through the shared UI. Migration `0130` and defect
+ID D1097 are next available. Complete category replacement deletion and first-empty
+financial navigation afterward, followed by the remaining phase dependencies.
+GCP, desktop validation, a new chat, pushes and repeated permission are not
+prerequisites. A verified checkpoint is a continuation point; keep implementing.
+
 ## Atomic category editor verified; continue retained screen (2026-11-05)
 
 Category lifetime is committed as `9ee2015`, with documents-only mirror `6c09636`.

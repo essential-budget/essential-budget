@@ -366,3 +366,27 @@ financial reentry or browser reload. The account page uses deletion-specific
 recovery copy. Permission loss, budget replacement, target disappearance and
 sign-out close the dialog and cancel its observations. Loading analysis can be
 closed; an active write owns the modal busy state and guaranteed cleanup.
+
+## Retained category editor and financial route
+
+Accounts and Categories share route opening, confirmed budget selection and
+session-owned collection lifetimes. Navigation, read errors, denied state and
+uncertain selection remain distinct. Leaving or replacing the route drains stale
+reads; current viewer rights allow inspection and live write-access loss closes
+the editor and conflict review.
+
+The category form pins the complete root/child review at opening. Creating from
+a selected child uses its top-level parent and inherited type. Parent choices are
+same-budget, same-type roots excluding the category itself; a root with children
+cannot select a parent. Changing a root type reviews and commits its complete
+child set through the existing atomic command. Conflicts require a fresh explicit
+review; unknown outcomes preserve the exact original request through reload.
+Financial dependencies still refuse retyping until the coherent posting protocol
+exists, while same-type metadata changes remain available.
+
+Name search retains matching ancestors, scoped palette colors use the complete
+collection, and collapse, keyboard/icon selection and touch opening retain the
+action target. A post-touch compatibility click cannot deselect the row while its
+editor is open. English/Spanish forms use the shared modal layout. Transactional
+ordering, deletion/replacement and first-empty navigation remain the next phase
+owners; no unimplemented destination is presented as completed.

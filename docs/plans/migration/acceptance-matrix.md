@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.2 retained category screens](evidence/06.2-category-ui.md) now support the
+shared financial route, two-level forms/tree, explicit parent/child conflict review
+and durable exact retry in English/Spanish. All 36 category cases, 28 deletion
+regressions, 38 account regressions and forty scoped reference visual pairs pass.
+All 1,332 units and seventeen final static/build/component tasks pass; all 188 pure
+files meet four-metric 100%. Ten sign-in/session checks and twenty mutation/recovery
+smoke cases pass. D1084–D1096 preserve the corrected findings, including WebKit's
+post-touch compatibility click. Frontend advances to 0.0.103. Continue immediately
+with transactional category ordering/reparenting, replacement deletion and
+first-empty financial navigation. D1080 retains its financial-use retyping
+obligation; Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
 The [06.2 atomic category editor](evidence/06.2-category-edit.md) now commits a
 reviewed parent/child type change with exact multirow receipts and durable retry.
 All eighty selected SQL cases, 1,014 platform integrations, 1,319 units and seventeen
