@@ -14,10 +14,11 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
-  scheduleFormInput,
+  scheduleFormValidation,
   scheduleFormPreview,
   scheduleFormSelection,
   type ScheduleFormDraft,
+  type ScheduleFormIssue,
 } from "@essential-budget/platform";
 import { CurrencyInput } from "./components/CurrencyInput.js";
 import { DatePicker } from "./components/DatePicker.js";
@@ -107,8 +108,6 @@ export function ScheduleFields({
   const [touched, setTouched] = useState(false);
   const [custom, setCustom] = useState(false);
   const errorId = useId();
-  const positionRef = useInputAccessibility(t("scheduleFirstPayment"));
-  const intervalRef = useInputAccessibility(t("scheduleInterval"));
   const preset = presets.find(
     (value) =>
       value.kind === draft.kind && value.interval === draft.intervalText,
@@ -124,8 +123,50 @@ export function ScheduleFields({
     draft.kind === "weekly"
       ? draft.weekdays.length > 0
       : draft.monthDays.length > 0;
-  const valid =
-    scheduleFormInput(draft, currency, locale, spansPeriod) !== null;
+  const validation = scheduleFormValidation(
+    draft,
+    currency,
+    locale,
+    spansPeriod,
+  );
+  const messages: Record<ScheduleFormIssue, string> = {
+    form: t("scheduleCheckFields"),
+    amount: t("scheduleAmountNonnegative"),
+    startingPosition: t("schedulePositionInvalid"),
+    interval: t("scheduleIntervalInvalid"),
+    days: t(
+      draft.kind === "weekly"
+        ? "scheduleDaysRequired"
+        : "scheduleDatesRequired",
+    ),
+    oneTimeDate: t("scheduleDateRequired"),
+    startDate: t("scheduleStartRequired"),
+    startSelection: t("scheduleStartSelection"),
+    endDate: t("scheduleEndInvalid"),
+    endRequired: t("scheduleEndRequired"),
+    endOrder: t(
+      recurring ? "scheduleEndAfterStart" : "scheduleEndOnAfterStart",
+    ),
+  };
+  const fieldMessage = (...codes: ScheduleFormIssue[]) => {
+    const issue = codes.find((code) => validation.issues.includes(code));
+    return touched && !readOnly && issue ? messages[issue] : "";
+  };
+  const positionError = fieldMessage("startingPosition");
+  const intervalError = fieldMessage("interval");
+  const daysError = fieldMessage("days");
+  const startError = fieldMessage("oneTimeDate", "startDate", "startSelection");
+  const endError = fieldMessage("endRequired", "endDate", "endOrder");
+  const positionRef = useInputAccessibility(
+    t("scheduleFirstPayment"),
+    Boolean(positionError),
+    errorId + "-position",
+  );
+  const intervalRef = useInputAccessibility(
+    t("scheduleInterval"),
+    Boolean(intervalError),
+    errorId + "-interval",
+  );
   const patch = (value: Partial<ScheduleFormDraft>) => {
     if (disabled) return;
     setTouched(true);
@@ -163,17 +204,20 @@ export function ScheduleFields({
             {readOnly ? (
               <span>{draft.startingPosition}</span>
             ) : (
-              <IonInput
-                ref={positionRef}
-                className="schedule-first-payment"
-                type="number"
-                min={1}
-                value={draft.startingPosition}
-                disabled={disabled}
-                onIonInput={(event) =>
-                  patch({ startingPosition: Number(event.detail.value) })
-                }
-              />
+              <div className="schedule-field-value">
+                <IonInput
+                  ref={positionRef}
+                  className="schedule-first-payment"
+                  type="number"
+                  min={1}
+                  value={draft.startingPosition}
+                  disabled={disabled}
+                  onIonInput={(event) =>
+                    patch({ startingPosition: Number(event.detail.value) })
+                  }
+                />
+                <FormError id={errorId + "-position"} message={positionError} />
+              </div>
             )}
           </div>
         </IonItem>
@@ -195,6 +239,7 @@ export function ScheduleFields({
                 currency={currency}
                 locale={locale}
                 label={t("scheduleAmount")}
+                validationMessage={fieldMessage("amount")}
                 touched={touched}
                 disabled={disabled}
                 onValueChange={(amountText) => patch({ amountText })}
@@ -314,6 +359,7 @@ export function ScheduleFields({
                     )}
                   </>
                 )}
+                <FormError id={errorId + "-interval"} message={intervalError} />
               </div>
             </div>
           </IonItem>
@@ -340,6 +386,8 @@ export function ScheduleFields({
                 </div>
               ) : (
                 <IonSelect
+                  className={daysError ? "ion-invalid ion-touched" : ""}
+                  errorText={daysError}
                   multiple
                   value={
                     draft.kind === "weekly" ? draft.weekdays : draft.monthDays
@@ -416,21 +464,28 @@ export function ScheduleFields({
                     )}
               </div>
             ) : (
-              <DatePicker
-                value={startDate || null}
-                label={t(recurring ? "scheduleStartDate" : "scheduleOnDate")}
-                disabled={disabled}
-                clearable={false}
-                wide={draft.kind === "weekly"}
-                onFocus={() => setTouched(true)}
-                onChange={(value) =>
-                  patch(
-                    recurring
-                      ? { startDate: value ?? "" }
-                      : { oneTimeDate: value ?? "" },
-                  )
-                }
-              />
+              <div
+                className={`schedule-date-field${draft.kind === "weekly" ? " schedule-date-field-wide" : ""}`}
+              >
+                <DatePicker
+                  value={startDate || null}
+                  label={t(recurring ? "scheduleStartDate" : "scheduleOnDate")}
+                  invalid={Boolean(startError)}
+                  errorDescription={startError}
+                  disabled={disabled}
+                  clearable={false}
+                  wide={draft.kind === "weekly"}
+                  onFocus={() => setTouched(true)}
+                  onChange={(value) =>
+                    patch(
+                      recurring
+                        ? { startDate: value ?? "" }
+                        : { oneTimeDate: value ?? "" },
+                    )
+                  }
+                />
+                <FormError id={errorId + "-start"} message={startError} />
+              </div>
             )}
           </div>
         </IonItem>
@@ -459,6 +514,8 @@ export function ScheduleFields({
                   value={draft.endDate}
                   label={t("scheduleEndDate")}
                   placeholder={t("scheduleNoEndDate")}
+                  invalid={Boolean(endError)}
+                  errorDescription={endError}
                   disabled={disabled}
                   clearable={recurring}
                   onFocus={() => setTouched(true)}
@@ -473,15 +530,12 @@ export function ScheduleFields({
                     {t("scheduleCountTotal", { count: preview.count })}
                   </IonNote>
                 )}
+              <FormError id={errorId + "-end"} message={endError} />
             </div>
           </div>
         </IonItem>
       )}
-      <FormError
-        id={errorId}
-        message={t("scheduleCheckFields")}
-        show={touched && !valid}
-      />
+      <FormError id={errorId} message={fieldMessage("form")} />
     </IonList>
   );
 }

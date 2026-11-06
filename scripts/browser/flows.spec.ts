@@ -1118,3 +1118,191 @@ for (const language of ["en", "es"] as const) {
     ).toEqual({ kind: "weekly", every: 2, days: [6] });
   });
 }
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} schedule field errors block writes and describe the exact controls until corrected`, async ({
+    page,
+    context,
+  }, info) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    await page.setViewportSize({ width: 393, height: 852 });
+    await setup(page, origins.get(context)!, language);
+    await add(page, language);
+    await form(page)
+      .getByRole("textbox", { name: labels.flowName, exact: true })
+      .fill("Validated schedule");
+    await choose(page, labels.gridCategory, "Food");
+    await choose(page, labels.gridAccount, "Checking");
+    const save = form(page).getByRole("button", {
+      name: labels.save,
+      exact: true,
+    });
+    const amount = form(page).getByRole("textbox", {
+      name: labels.scheduleAmount,
+      exact: true,
+    });
+    await amount.fill("-1");
+    await expect(amount).toHaveAttribute("aria-invalid", "true");
+    await expect(amount).toHaveAccessibleDescription(
+      labels.scheduleAmountNonnegative,
+    );
+    await expect(save).toBeDisabled();
+    await amount.fill(language === "en" ? "1.25" : "1,25");
+    await expect(amount).toHaveAttribute("aria-invalid", "false");
+    await form(page).locator('ion-segment-button[value="recurring"]').click();
+    const days = form(page).getByRole("button", {
+      name: new RegExp("^" + labels.scheduleOnDates + "(?:,|$)"),
+    });
+    await expect(days).toHaveAttribute("aria-invalid", "true");
+    await expect(days).toHaveAccessibleDescription(
+      labels.scheduleDatesRequired,
+    );
+    await expect(save).toBeDisabled();
+    const position = form(page).getByRole("spinbutton", {
+      name: labels.scheduleFirstPayment,
+      exact: true,
+    });
+    await position.fill("0");
+    await expect(position).toHaveAttribute("aria-invalid", "true");
+    await expect(position).toHaveAccessibleDescription(
+      labels.schedulePositionInvalid,
+    );
+    await position.fill("2");
+    await expect(position).toHaveAttribute("aria-invalid", "false");
+    await selectOption(
+      page,
+      labels.scheduleOnDates,
+      labels.scheduleLastDay,
+      true,
+      language,
+    );
+    await expect(days).not.toHaveAttribute("aria-invalid", "true");
+    await selectOption(
+      page,
+      labels.scheduleFrequency,
+      labels.scheduleEvery,
+      false,
+      language,
+    );
+    const interval = form(page).getByRole("spinbutton", {
+      name: labels.scheduleInterval,
+      exact: true,
+    });
+    await interval.fill("10001");
+    await expect(interval).toHaveAttribute("aria-invalid", "true");
+    await expect(interval).toHaveAccessibleDescription(
+      labels.scheduleIntervalInvalid,
+    );
+    await expect(save).toBeDisabled();
+    expect(commands()).toHaveLength(0);
+    expect(
+      await state!.query("SELECT to_jsonb(count(*)) FROM public.flows;"),
+    ).toBe(0);
+    await interval.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath("invalid-interval.png") });
+    await interval.fill("2");
+    await expect(interval).toHaveAttribute("aria-invalid", "false");
+    await expect(form(page).getByRole("alert")).toHaveCount(0);
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect(form(page)).toHaveCount(0);
+    expect(
+      await state!.query(
+        "SELECT jsonb_build_object('amount',amount,'kind',kind,'interval',interval_every,'days',month_days,'position',starting_position) FROM public.schedules;",
+      ),
+    ).toEqual({
+      amount: 125,
+      kind: "monthly",
+      interval: 2,
+      days: [32],
+      position: 2,
+    });
+  });
+
+  test(`${language} schedule date errors identify required ends, mismatched starts and invalid end order`, async ({
+    page,
+    context,
+  }, info) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    await setup(page, origins.get(context)!, language);
+    await add(page, language);
+    await form(page)
+      .getByRole("textbox", { name: labels.flowName, exact: true })
+      .fill("Date validation");
+    await choose(page, labels.gridCategory, "Food");
+    await choose(page, labels.gridAccount, "Checking");
+    await form(page)
+      .getByRole("textbox", { name: labels.scheduleAmount, exact: true })
+      .fill(language === "en" ? "1.25" : "1,25");
+    await form(page)
+      .getByRole("switch", { name: labels.flowSpansPeriod, exact: true })
+      .click();
+    const save = form(page).getByRole("button", {
+      name: labels.save,
+      exact: true,
+    });
+    const end = form(page).getByRole("button", {
+      name: labels.scheduleEndDate,
+      exact: true,
+    });
+    await expect(end).toHaveAttribute("aria-invalid", "true");
+    await expect(end).toHaveAccessibleDescription(labels.scheduleEndRequired);
+    await expect(save).toBeDisabled();
+    await form(page).locator('ion-segment-button[value="recurring"]').click();
+    await selectOption(
+      page,
+      labels.scheduleOnDates,
+      labels.scheduleLastDay,
+      true,
+      language,
+    );
+    const start = form(page).getByRole("button", {
+      name: labels.scheduleStartDate,
+      exact: true,
+    });
+    const currentDays = () =>
+      calendar(page).locator(
+        '.calendar-month:not([aria-hidden="true"]) .calendar-day[data-day]:not([disabled])',
+      );
+    await start.click();
+    await currentDays().filter({ hasText: /^1$/ }).click();
+    await expect(calendar(page)).toHaveCount(0);
+    await expect(start).toHaveAttribute("aria-invalid", "true");
+    await expect(start).toHaveAccessibleDescription(
+      labels.scheduleStartSelection,
+    );
+    await expect(save).toBeDisabled();
+    await start.click();
+    await currentDays().last().click();
+    await expect(calendar(page)).toHaveCount(0);
+    await expect(start).toHaveAttribute("aria-invalid", "false");
+    await end.click();
+    await currentDays().filter({ hasText: /^1$/ }).click();
+    await expect(calendar(page)).toHaveCount(0);
+    await expect(end).toHaveAttribute("aria-invalid", "true");
+    await expect(end).toHaveAccessibleDescription(labels.scheduleEndAfterStart);
+    await end.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath("invalid-end-date.png") });
+    await expect(save).toBeDisabled();
+    expect(commands()).toHaveLength(0);
+    await end.click();
+    const month = calendar(page).locator(".calendar-month-year-toggle");
+    const prior = await month.innerText();
+    await calendar(page)
+      .getByRole("button", { name: labels.datePickerNextMonth, exact: true })
+      .click();
+    await expect(month).not.toHaveText(prior);
+    await currentDays().filter({ hasText: /^1$/ }).click();
+    await expect(calendar(page)).toHaveCount(0);
+    await expect(end).toHaveAttribute("aria-invalid", "false");
+    await expect(form(page).getByRole("alert")).toHaveCount(0);
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect(form(page)).toHaveCount(0);
+    expect(
+      await state!.query(
+        "SELECT jsonb_build_object('amount',amount,'ordered',end_date>start_date,'last',start_date=(date_trunc('month',start_date)+interval '1 month - 1 day')::date,'days',month_days) FROM public.schedules;",
+      ),
+    ).toEqual({ amount: 125, ordered: true, last: true, days: [32] });
+  });
+}

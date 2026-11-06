@@ -1,4 +1,28 @@
 .schedule-fields {
+  ion-select::part(error-text) {
+    font-size: 0.9rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .schedule-date-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    min-width: calc(130px * var(--user-font-scale-factor, 1));
+    max-width: 100%;
+
+    &.schedule-date-field-wide {
+      min-width: calc(170px * var(--user-font-scale-factor, 1));
+    }
+  }
+
+  .schedule-frequency-controls > .form-error,
+  .schedule-end-date > .form-error {
+    flex-basis: 100%;
+  }
+
   ion-select::part(label) {
     display: none;
   }

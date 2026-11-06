@@ -49,6 +49,121 @@ export function initialScheduleForm(
   });
 }
 
+export const scheduleFormIssueSchema = z.enum([
+  "form",
+  "amount",
+  "startingPosition",
+  "interval",
+  "days",
+  "oneTimeDate",
+  "startDate",
+  "startSelection",
+  "endDate",
+  "endRequired",
+  "endOrder",
+]);
+export type ScheduleFormIssue = z.infer<typeof scheduleFormIssueSchema>;
+
+/** One validator owns both field feedback and the complete normalized write input. */
+export function scheduleFormValidation(
+  input: ScheduleFormDraft,
+  currency: string,
+  locale: string,
+  spansPeriod: boolean,
+): { input: ScheduleEditorInput | null; issues: ScheduleFormIssue[] } {
+  const parsed = scheduleFormDraftSchema.safeParse(input);
+  if (!parsed.success) return { input: null, issues: ["form"] };
+  const draft = parsed.data;
+  const issues: ScheduleFormIssue[] = [];
+  if (spansPeriod && draft.kind === "one-time" && draft.endDate === null)
+    issues.push("endRequired");
+  const common = {
+    startingPosition: draft.startingPosition,
+    endDate: draft.endDate,
+  };
+  const timing =
+    draft.kind === "one-time"
+      ? { ...common, kind: draft.kind, oneTimeDate: draft.oneTimeDate }
+      : draft.kind === "weekly"
+        ? {
+            ...common,
+            kind: draft.kind,
+            startDate: draft.startDate,
+            intervalEvery: Number(draft.intervalText),
+            weekdays: [...draft.weekdays],
+          }
+        : {
+            ...common,
+            kind: draft.kind,
+            startDate: draft.startDate,
+            intervalEvery: Number(draft.intervalText),
+            monthDays: [...draft.monthDays],
+          };
+  let amount: number | null = null;
+  try {
+    amount = currencyToMinorUnits(draft.amountText, currency, locale);
+  } catch {
+    // An unparseable amount remains null so the shared schema identifies its field.
+  }
+  const result = scheduleEditorInputSchema.safeParse({
+    ...(draft.id === null ? {} : { id: draft.id }),
+    amount,
+    timing,
+  });
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      if (issue.path[0] === "amount") issues.push("amount");
+      else {
+        switch (issue.path[1]) {
+          case "startingPosition":
+            issues.push("startingPosition");
+            break;
+          case "intervalEvery":
+            issues.push("interval");
+            break;
+          case "weekdays":
+          case "monthDays":
+            issues.push("days");
+            break;
+          case "oneTimeDate":
+            issues.push("oneTimeDate");
+            break;
+          case "startDate":
+            issues.push("startDate");
+            break;
+          case "endDate":
+            issues.push("endDate");
+            break;
+          // The constructed identity/kind are already valid; the remaining
+          // timing-object refinement is the shared end-before-start rejection.
+          default:
+            issues.push("endOrder");
+        }
+      }
+    }
+    return { input: null, issues: [...new Set(issues)] };
+  }
+  const normalized = result.data.timing;
+  if (normalized.kind !== "one-time") {
+    if (
+      normalized.endDate !== null &&
+      normalized.endDate <= normalized.startDate
+    )
+      issues.push("endOrder");
+    const startsOnSelection =
+      normalized.kind === "weekly"
+        ? normalized.weekdays.includes(
+            dateOnlyToNoonUtc(normalized.startDate).getUTCDay() + 1,
+          )
+        : normalized.monthDays.some(
+            (day) =>
+              setDayOfMonth(normalized.startDate, day) === normalized.startDate,
+          );
+    if (!startsOnSelection) issues.push("startSelection");
+  }
+  return { input: issues.length ? null : result.data, issues };
+}
+
 /** Produce only a complete normalized child definition; financial summaries remain server-owned. */
 export function scheduleFormInput(
   input: ScheduleFormDraft,
@@ -56,61 +171,7 @@ export function scheduleFormInput(
   locale: string,
   spansPeriod: boolean,
 ): ScheduleEditorInput | null {
-  try {
-    const draft = scheduleFormDraftSchema.parse(input);
-    if (spansPeriod && draft.kind === "one-time" && draft.endDate === null)
-      return null;
-    const common = {
-      startingPosition: draft.startingPosition,
-      endDate: draft.endDate,
-    };
-    const timing =
-      draft.kind === "one-time"
-        ? { ...common, kind: draft.kind, oneTimeDate: draft.oneTimeDate }
-        : draft.kind === "weekly"
-          ? {
-              ...common,
-              kind: draft.kind,
-              startDate: draft.startDate,
-              intervalEvery: Number(draft.intervalText),
-              weekdays: [...draft.weekdays],
-            }
-          : {
-              ...common,
-              kind: draft.kind,
-              startDate: draft.startDate,
-              intervalEvery: Number(draft.intervalText),
-              monthDays: [...draft.monthDays],
-            };
-    const result = scheduleEditorInputSchema.safeParse({
-      ...(draft.id === null ? {} : { id: draft.id }),
-      amount: currencyToMinorUnits(draft.amountText, currency, locale),
-      timing,
-    });
-    if (!result.success) return null;
-    const normalized = result.data.timing;
-    if (normalized.kind !== "one-time") {
-      if (
-        normalized.endDate !== null &&
-        normalized.endDate <= normalized.startDate
-      )
-        return null;
-      const startsOnSelection =
-        normalized.kind === "weekly"
-          ? normalized.weekdays.includes(
-              dateOnlyToNoonUtc(normalized.startDate).getUTCDay() + 1,
-            )
-          : normalized.monthDays.some(
-              (day) =>
-                setDayOfMonth(normalized.startDate, day) ===
-                normalized.startDate,
-            );
-      if (!startsOnSelection) return null;
-    }
-    return result.data;
-  } catch {
-    return null;
-  }
+  return scheduleFormValidation(input, currency, locale, spansPeriod).input;
 }
 
 /** A new day selection starts on the next matching calendar date, including today. */

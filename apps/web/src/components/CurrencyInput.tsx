@@ -15,6 +15,7 @@ export function CurrencyInput({
   disabled,
   onValueChange,
   onTouched,
+  validationMessage = "",
 }: {
   value: string;
   currency: string;
@@ -24,17 +25,19 @@ export function CurrencyInput({
   disabled: boolean;
   onValueChange(value: string): void;
   onTouched(): void;
+  validationMessage?: string;
 }) {
   const { t } = useTranslation();
   const errorId = useId();
   const issue = NumberUtils.validateCurrency(value, currency, locale);
-  const message = !value.trim()
+  const inputMessage = !value.trim()
     ? t("amountRequired")
     : issue === null
       ? ""
       : issue === "invalid_input"
         ? t("amountInvalid")
         : t(issue, { ns: "errors" });
+  const message = inputMessage || validationMessage;
   const bindInput = useInputAccessibility(
     label,
     touched && Boolean(message),

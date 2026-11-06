@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import {
   initialScheduleForm,
   scheduleFormInput,
+  scheduleFormValidation,
   scheduleFormSelection,
 } from "../src/schedule-form.js";
 import { scheduleEntitySchema } from "../src/flows.js";
@@ -301,4 +302,105 @@ it("moves weekly/monthly selections to the next matching date and clears empty s
     ),
   ).toThrow();
   expect(w.startDate).toBe("2026-11-01");
+});
+
+it("returns field-specific issues from the same validator that gates a normalized save", () => {
+  const onceDraft = initialScheduleForm(
+    once,
+    "2026-11-06",
+    "USD",
+    "en-US",
+    "key",
+  );
+  const cases = [
+    [{ ...onceDraft, key: "" }, false, ["form"]],
+    [{ ...onceDraft, amountText: "not money" }, false, ["amount"]],
+    [{ ...onceDraft, amountText: "-1.25" }, false, ["amount"]],
+    [{ ...onceDraft, startingPosition: 0 }, false, ["startingPosition"]],
+    [{ ...onceDraft, oneTimeDate: "2025-02-29" }, false, ["oneTimeDate"]],
+    [{ ...onceDraft, endDate: "invalid" }, false, ["endDate"]],
+    [{ ...onceDraft, endDate: "2024-02-28" }, false, ["endOrder"]],
+    [onceDraft, true, ["endRequired"]],
+    [
+      { ...onceDraft, amountText: "", startingPosition: 0 },
+      true,
+      ["endRequired", "amount", "startingPosition"],
+    ],
+  ] as const;
+  for (const [draft, spansPeriod, issues] of cases) {
+    expect(scheduleFormValidation(draft, "USD", "en-US", spansPeriod)).toEqual({
+      input: null,
+      issues,
+    });
+    expect(scheduleFormInput(draft, "USD", "en-US", spansPeriod)).toBeNull();
+  }
+  const valid = scheduleFormValidation(onceDraft, "USD", "en-US", false);
+  expect(valid.issues).toEqual([]);
+  expect(valid.input).toEqual(
+    scheduleFormInput(onceDraft, "USD", "en-US", false),
+  );
+});
+
+it("identifies recurrence fields, deduplicates day issues and preserves selected-start and strict-end rules", () => {
+  const draft = initialScheduleForm(
+    weekly,
+    "2026-11-06",
+    "USD",
+    "en-US",
+    "key",
+  );
+  for (const [patch, issues] of [
+    [{ intervalText: "0" }, ["interval"]],
+    [{ intervalText: "10001" }, ["interval"]],
+    [{ weekdays: [0, 9, 9] }, ["days"]],
+    [{ startDate: "" }, ["startDate"]],
+    [{ startDate: "2026-11-02" }, ["startSelection"]],
+    [{ endDate: "2026-11-01" }, ["endOrder"]],
+    [{ endDate: "2026-10-31" }, ["endOrder"]],
+    [
+      { intervalText: "", weekdays: [], startingPosition: 0 },
+      ["startingPosition", "interval", "days"],
+    ],
+  ] as const) {
+    const input = {
+      ...draft,
+      ...patch,
+      weekdays: [...("weekdays" in patch ? patch.weekdays : draft.weekdays)],
+    };
+    const before = structuredClone(input);
+    expect(scheduleFormValidation(input, "USD", "en-US", false)).toEqual({
+      input: null,
+      issues,
+    });
+    expect(input).toEqual(before);
+  }
+  const month = initialScheduleForm(
+    monthly,
+    "2026-11-06",
+    "USD",
+    "en-US",
+    "key",
+  );
+  expect(
+    scheduleFormValidation({ ...month, monthDays: [] }, "USD", "en-US", false),
+  ).toEqual({ input: null, issues: ["days"] });
+  expect(
+    scheduleFormValidation(
+      { ...month, startDate: "2026-01-02" },
+      "USD",
+      "en-US",
+      false,
+    ),
+  ).toEqual({ input: null, issues: ["startSelection"] });
+  const valid = scheduleFormValidation(
+    { ...month, monthDays: [32, 1], endDate: "2026-04-01" },
+    "USD",
+    "en-US",
+    false,
+  );
+  expect(valid.issues).toEqual([]);
+  expect(valid.input?.timing).toMatchObject({
+    monthDays: [1, 32],
+    endDate: "2026-04-01",
+  });
 });

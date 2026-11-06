@@ -2,6 +2,19 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  scheduleAmountNonnegative: "Enter an amount of zero or more.",
+  schedulePositionInvalid: "Enter a valid positive whole payment number.",
+  scheduleIntervalInvalid: "Enter a whole interval from 1 to 10,000.",
+  scheduleDaysRequired: "Select at least one weekday.",
+  scheduleDatesRequired: "Select at least one date of the month.",
+  scheduleDateRequired: "Choose a valid payment date.",
+  scheduleStartRequired: "Choose a valid start date.",
+  scheduleStartSelection: "Choose a start date that matches the selected days.",
+  scheduleEndInvalid: "Choose a valid end date.",
+  scheduleEndRequired: "Choose an end date for this date range.",
+  scheduleEndAfterStart: "The end date must be after the start date.",
+  scheduleEndOnAfterStart: "The end date must be on or after the payment date.",
+
   flowNameHelp:
     "Name displayed in planner grid/calendar, history, charts, etc.",
   flowBankHelp:
@@ -785,6 +798,22 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  scheduleAmountNonnegative: "Ingresa un importe igual o mayor que cero.",
+  schedulePositionInvalid: "Ingresa un número de pago entero positivo válido.",
+  scheduleIntervalInvalid: "Ingresa un intervalo entero entre 1 y 10.000.",
+  scheduleDaysRequired: "Selecciona al menos un día de la semana.",
+  scheduleDatesRequired: "Selecciona al menos una fecha del mes.",
+  scheduleDateRequired: "Elige una fecha de pago válida.",
+  scheduleStartRequired: "Elige una fecha de inicio válida.",
+  scheduleStartSelection:
+    "Elige una fecha de inicio que coincida con los días seleccionados.",
+  scheduleEndInvalid: "Elige una fecha de fin válida.",
+  scheduleEndRequired: "Elige una fecha de fin para este intervalo de fechas.",
+  scheduleEndAfterStart:
+    "La fecha de fin debe ser posterior a la fecha de inicio.",
+  scheduleEndOnAfterStart:
+    "La fecha de fin debe ser igual o posterior a la fecha de pago.",
+
   flowNameHelp:
     "Nombre que se muestra en la cuadrícula o el calendario del planificador, el historial, los gráficos, etc.",
   flowBankHelp:

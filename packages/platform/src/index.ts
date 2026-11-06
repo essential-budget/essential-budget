@@ -485,6 +485,8 @@ export {
   flowFormCommand,
   initialScheduleForm,
   scheduleFormInput,
+  scheduleFormValidation,
+  type ScheduleFormIssue,
   scheduleFormPreview,
   scheduleFormSelection,
   type FlowFormDraft,

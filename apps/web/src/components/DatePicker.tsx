@@ -21,6 +21,8 @@ export function DatePicker({
   wide = false,
   onFocus,
   placeholder,
+  invalid = false,
+  errorDescription,
 }: {
   value: string | null;
   onChange(value: string | null): void;
@@ -30,6 +32,8 @@ export function DatePicker({
   wide?: boolean;
   onFocus?: () => void;
   placeholder?: string;
+  invalid?: boolean;
+  errorDescription?: string;
 }) {
   const { t } = useTranslation();
   const { session, preferences } = useLocaleSession();
@@ -55,6 +59,11 @@ export function DatePicker({
         const native = root.querySelector("button");
         if (!native) return;
         native.setAttribute("aria-label", label);
+        native.setAttribute("aria-invalid", String(invalid));
+        // The native button lives in a shadow root; outer error IDs cannot describe it.
+        if (invalid && errorDescription)
+          native.setAttribute("aria-description", errorDescription);
+        else native.removeAttribute("aria-description");
         if (restoreFocus.current) {
           restoreFocus.current = false;
           native.focus();
@@ -68,7 +77,7 @@ export function DatePicker({
       active = false;
       observer?.disconnect();
     };
-  }, [label, generation]);
+  }, [label, generation, invalid, errorDescription]);
   useEffect(() => {
     const element = datetime.current;
     const root = element?.shadowRoot;
