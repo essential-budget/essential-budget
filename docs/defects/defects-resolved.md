@@ -1,5 +1,52 @@
 # Resolved defects
 
+## D1131 — Flow recovery test compares presentation drafts with stored schedule rows
+
+The first executing flow lifetime selection passes seventy cases and fails one
+recovery assertion: presentation schedules intentionally contain identity, amount
+and timing, while the assertion expects stored metadata and position summaries.
+The confirmed aggregate separately retains all persisted fields. Assert the exact
+presentation timing and full confirmed aggregate independently, before and after
+replay, without removing the recovery or metadata guarantees.
+
+Status: corrected assertion awaiting the complete focused rerun.
+
+Resolution: Independent expected presentation timing and full stored aggregate assertions pass before and after exact replay. All 74 final focused cases and 1,066 full platform integrations pass; no metadata or recovery guarantee is dropped.
+
+## D1130 — Three-owner admission fixture exceeds the established four-request bound
+
+Review of the prepared flow lifetime case finds that it attempts three held reads
+and three simultaneous writes despite the adapter's four-request admission bound.
+This would test overload rejection instead of the intended replacement-entry drain.
+Keep the existing limit and test three held lists or cursors plus one flow write;
+replacement entry must still wait for all owners before its three concurrent reads.
+
+Status: corrected fixture awaiting the actual-adapter integration run. No operational
+limit or production behavior is changed.
+
+Resolution: All three actual-adapter scenarios pass with three held lists/cursors plus one flow write. Replacement entry drains all financial owners before three new reads. The four-request admission bound and deadlines remain unchanged.
+
+## D1129 — Flow lifetime fixture does not satisfy schedule and resync contracts
+
+The initial strict type graph rejects a spread from an unnarrowed schedule union
+and an unsupported cursor reason in the new flow lifetime fixture. Review also
+finds a zero starting position despite the positive position contract. The graph
+stops before integration execution after 9.116 seconds. This is verification-fixture
+scope; no production schema or check is relaxed.
+
+The first integration selection additionally stops during new-suite loading because
+the mutation timing omits required starting-position and end-date fields; all 56
+existing cases pass in a 7.051-second graph. The fixture must include the complete
+normalized schedule timing. A second selection repeats that loader failure
+(57 existing cases pass, 5.255-second graph) because the initial text edit missed
+the nested timing block; the exact block is then patched explicitly.
+
+Status: correction in progress. Preserve the weekly discriminant with `satisfies`,
+use position one and a valid history-pruned cursor with a current retention floor,
+then rerun strict types and all selected lifetime integrations.
+
+Resolution: The weekly fixture retains its discriminant with satisfies, uses positive starting position and complete normalized timing, and returns a valid history-pruned cursor. All 74 focused integrations and seventeen final static/build/component tasks pass; original failed type and loader logs remain preserved.
+
 ## D1128: Extracted collection wrappers retain pure overlap policy outside core coverage
 
 Final boundary review finds account and flow overlap comparisons left as inline

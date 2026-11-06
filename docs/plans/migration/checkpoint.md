@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Flow lifetime verified; continue retained Flows controls (2026-11-06)
+
+Flow state is committed as `87b19c2`, with documents-only mirror `e275506`.
+The [active flow lifetime](evidence/06.3-flow-lifetime.md) composes all three
+financial collections into BrowserSession and its before-read drain, current
+identity journal, disposal and ready capabilities. Preserve all 671 original
+non-document files and staged bytes. Frontend remains 0.0.105.
+
+All 74 focused and 1,066 full platform integrations, 1,358 units, seventeen static/
+build/component tasks, ten Auth cases, 26 financial browser regressions and twenty
+mutation/recovery smoke cases pass. All 193 pure files meet four-metric 100%.
+D1129–D1131 preserve fixture findings and verified corrections; private evidence,
+bindings and the guarded receipt use `.local/flow-lifetime-*`. No new SQL or UI
+presentation changes. The prior state checkpoint owns actual atomic-save SQL proof.
+
+Continue immediately with the retained Flows grid/editor and schedule forms.
+The reference grid has Flow, Type, Category, Account, Auto Pay and Date Range
+columns; rows use current account/category names and category icons/colors. Search
+includes flow, account and category names. The editor retains name, bank description,
+category/account selection, separate transfer accounts, Auto Pay, Spending Progress,
+Date Range, notes and schedule accordions. Reuse existing shared components and
+preserve the reference's visual structure and navigation.
+
+Next establish typed pure flow/schedule form drafts, pinned complete baselines,
+integer currency input, date-only timing validation and atomic command assembly.
+New flows start with a zero-amount one-time schedule on an explicitly supplied
+current date. Retain schedule IDs across edits, keep new local row keys separate
+from committed identity, and preserve protected resolution/history semantics.
+SQL already saves complete aggregates; never reproduce asynchronous child cleanup.
+Review the existing occurrence/schedule guards before exposing destructive edits.
+Then mount actual Flows routes, bilingual forms and retained grids; prove browser,
+conflict/recovery, date-picker and reference visual behavior before UI acceptance.
+
+Migration `0133` and defect D1132 are next available. Source inventory currently
+covers 1,334 files. Continue Planner dependencies before wiring Open Budget to all
+four real destinations. Appearance/sharing, later creation modes and D1080 financial
+category retyping remain open. GCP, deferred desktop, a new chat, pushes and repeated
+permission are not prerequisites. A verified commit is a continuation point.
+
 ## Flow state verified; continue active financial lifetime (2026-11-06)
 
 Category deletion confirmation is committed as `70ad714`, with documents-only

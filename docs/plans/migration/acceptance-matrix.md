@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [06.3 active flow lifetime](evidence/06.3-flow-lifetime.md) now binds accounts,
+categories and complete flow aggregates to one budget/session lifetime. All 74
+focused and 1,066 full platform integrations pass, including four-slot admission,
+exact recovery, current authority and bounded restore/grouped refresh. All 1,358
+units, seventeen static/build/component tasks, ten Auth cases, 26 financial browser
+regressions and twenty mutation/recovery smoke cases pass. All 193 pure files meet
+four-metric 100%. Frontend remains 0.0.105. Continue retained Flows/schedule controls,
+then Planner and complete first-empty Open Budget navigation. Phase 06.2, 06.3 and
+Phase 06 remain In progress; GCP and deferred desktop are not prerequisites.
+
 The [06.3 flow state dependency](evidence/06.3-flow-state.md) now validates complete
 aggregate receipts, preserves immutable schedule state and recovers exact uncertain
 writes through a scoped journal. Accounts, categories and flows share the tested
