@@ -102,6 +102,13 @@ cases, 38 account regressions and 24 scoped reference pairs pass. Frontend advan
 to 0.0.102. Continue category state, retained tree/editor, ordering and replacement
 deletion, then complete financial navigation.
 
+The [category-state checkpoint](evidence/06.2-category-state.md) now validates
+complete two-level trees, correlates committed create/update fields and versions,
+and persists exact uncertain commands across reload. SQL, platform, unit,
+static/build/component and mutation/recovery smoke gates pass. Category lifetime
+and convergence, retained tree/editor, ordering, replacement deletion and complete
+financial navigation remain open. Frontend remains 0.0.102.
+
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 
 Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.

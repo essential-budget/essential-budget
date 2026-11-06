@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Category state verified; continue active lifetime (2026-11-05)
+
+The retained account deletion dialog is committed as `d2c7694`, with documents-only
+mirror `99ed814`. All 671 original non-document files and staged bytes remain
+preserved. The category-state checkpoint now adds correlated create/update
+receipts, immutable validated trees, optimistic presentation and durable scoped
+journals. See [category evidence](evidence/06.2-category-state.md). Frontend
+remains 0.0.102; Phase 06.2 and Phase 06 remain In progress.
+
+All 31 selected SQL cases, 1,001 platform integrations, 1,313 units, seventeen
+final static/build/component tasks and twenty mutation/recovery smoke cases pass.
+All 185 pure files meet per-file four-metric 100%. The final adapter fixture run
+passes all 47 cases. D1076–D1078 preserve the original SQL/static fixture failures
+and their verified corrections. Next unused defect ID is D1079. Private logs,
+source/report bindings and guarded commit receipt use `.local/category-state-*`.
+Final formatting, privacy/link review and owned-resource cleanup precede commit.
+
+Continue directly with active-budget category composition. Private starting drafts
+in `.local/category-lifetime-next/` extract the existing account lifetime into a
+shared financial-collection controller plus thin typed account/category factories.
+Review those drafts, preserve all existing account lifecycle tests, bind both
+controllers to BrowserSession and await both canceled lifetimes before replacement
+entry reads. Verify combined adapter admission, independent durable journals,
+sign-out/denial, late replies, live/periodic repair and bounded restore reopening.
+The drafts are preparation, not passing implementation evidence.
+
+Then port the retained category tree/editor with same-type top-level parents,
+inherited subcategory type, search, stable selection, conflicts and exact uncertain
+recovery. Continue tree ordering and replacement deletion with financial/history
+safeguards, then first-empty financial navigation. Inspect the approved UI read-only;
+retired quotas and infrastructure remain excluded. GCP, desktop, a new chat, pushes
+and additional permission are not prerequisites. Keep implementing after commit.
+
 ## Retained account deletion verified; continue categories (2026-11-05)
 
 The transactional command is committed as `877c286`, with documents-only mirror
