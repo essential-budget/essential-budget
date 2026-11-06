@@ -1831,6 +1831,11 @@
       "name": "eb_private.fn_account_delete",
       "test": "scripts/tests/account-delete.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_category_edit",
+      "test": "scripts/tests/category-edit.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

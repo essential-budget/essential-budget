@@ -2656,6 +2656,11 @@
       "name": "eb_private.fn_account_delete",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_category_edit",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

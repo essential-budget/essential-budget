@@ -15,6 +15,12 @@ Track implementation, SQL races, pure coverage, recovery and browser proof under
 06.2. Ordinary category create/update and the current lifetime checkpoint retain
 their existing verified scope.
 
+The atomic command checkpoint now passes eighty SQL cases, including complete
+child sets/versions and both-isolation races, 1,014 platform cases, 1,319 units,
+full pure coverage and twenty mutation/recovery smoke cases. Retained screen and
+browser/visual evidence remain open; financial-use retyping retains its separate
+coherent posting obligation. See [editor evidence](../plans/migration/evidence/06.2-category-edit.md).
+
 ## D1079: Existing personal archive descriptor test exceeds its unchanged deadline
 
 The first full category-lifetime platform run passes 1,010 cases and fails the

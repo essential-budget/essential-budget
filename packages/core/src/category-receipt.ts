@@ -3,7 +3,7 @@ import {
   categoryMutationResultSchema,
 } from "./categories.js";
 
-/** Bind one committed category to its normalized fields, scope and reviewed version. */
+/** Bind committed categories to normalized fields, exact scope and reviewed versions. */
 export function matchesCategoryReceipt(
   commandInput: unknown,
   resultInput: unknown,
@@ -19,6 +19,32 @@ export function matchesCategoryReceipt(
   const requested = command.data;
   const entity = result.data.entities[0]!.entity;
   if (entity.budgetId !== requested.budgetId) return false;
+  if (requested.command === "category.edit") {
+    const entities = new Map(
+      result.data.entities.map(({ entity }) => [entity.id, entity]),
+    );
+    const root = entities.get(requested.categoryId);
+    if (
+      !root ||
+      requested.expectedVersion === Number.MAX_SAFE_INTEGER ||
+      root.version !== requested.expectedVersion + 1 ||
+      entities.size !== requested.children.length + 1 ||
+      !Object.entries(requested.input).every(
+        ([key, value]) => root[key as keyof typeof requested.input] === value,
+      )
+    )
+      return false;
+    return requested.children.every((child) => {
+      const saved = entities.get(child.categoryId);
+      return (
+        child.expectedVersion < Number.MAX_SAFE_INTEGER &&
+        saved?.version === child.expectedVersion + 1 &&
+        saved.parentId === requested.categoryId &&
+        saved.type === requested.input.type
+      );
+    });
+  }
+  if (result.data.entities.length !== 1) return false;
   if (requested.command === "category.create") {
     return (
       entity.version === 1 &&

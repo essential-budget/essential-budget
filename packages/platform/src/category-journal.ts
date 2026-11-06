@@ -36,7 +36,8 @@ export function createBrowserCategoryJournal(
       for (const key of keys) {
         const raw = storage.getItem(key);
         if (raw === null) continue;
-        if (raw.length > 16384) throw platformError("invalid_input");
+        if (new TextEncoder().encode(raw).byteLength > 8 * 1024 * 1024)
+          throw platformError("invalid_input");
         const command = validate(JSON.parse(raw));
         if (key !== prefix + command.requestId)
           throw platformError("invalid_input");
@@ -48,7 +49,8 @@ export function createBrowserCategoryJournal(
       const command = validate(input);
       const key = prefix + command.requestId;
       const serialized = JSON.stringify(command);
-      if (serialized.length > 16384) throw platformError("invalid_input");
+      if (new TextEncoder().encode(serialized).byteLength > 8 * 1024 * 1024)
+        throw platformError("invalid_input");
       const existing = storage.getItem(key);
       if (existing !== null && existing !== serialized)
         throw platformError("invalid_input");

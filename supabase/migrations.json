@@ -769,6 +769,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0128_account_deletion.sql",
       "sha256": "0dfe18b1ca07dd80b022ed3f22418ce4009ef8ca1577c47d0a8621e86f543f3d"
+    },
+    {
+      "id": "0129_category_editor",
+      "scope": "shared",
+      "file": "supabase/migrations/0129_category_editor.sql",
+      "sha256": "480b90c953281ff0b866118e7ed2e54e7c376e24f9f74503ca3e71bf9eb4aa48"
     }
   ]
 }

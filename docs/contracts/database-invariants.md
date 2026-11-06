@@ -344,6 +344,30 @@ isolation levels require one valid outcome without accepting deadlocks.
 Authorized list reads, dependent deletion, financial retyping and adapters remain
 with their existing feature/protocol owners.
 
+## Atomic category metadata and subtree editor
+
+Migration `0129_category_editor` adds `category.edit` to the existing public
+category mutation dispatcher and one private helper without application-role
+execution grants. Current identity and budget authority precede exact replay.
+The full root fields exclude rank and require explicit nullable values. On a type
+change, the submitted child identifiers and versions must equal the complete
+current child set under the budget guard. Missing, added, moved or edited children
+produce a version conflict; a same-type save cannot submit children.
+
+One statement updates the coherent parent/child tree under the existing immediate
+foreign keys and two-level guards. Each affected version advances once with the
+same timestamp. Root rank and every child's other metadata remain unchanged.
+The existing grouped event routine records one budget revision, one delivery
+intent and an identifier-only change for each updated row. The durable receipt
+contains the complete affected entities and replays without another write.
+
+Live flow or occurrence-only references on any affected category refuse type
+changes, preserving posted direction until the separate financial conversion
+protocol exists. Metadata edits remain allowed. Invalid hierarchy, duplicate
+names, version exhaustion and revision exhaustion roll back all rows, events and
+receipts. The earlier `category.update` command retains its single-row contract
+and dependent-type refusal. No stored column or archive representation changes.
+
 ## Authorized flow aggregates and stable schedules
 
 Migration `0028_flow_commands` exposes `public.fn_flow_mutate(request)` for

@@ -61,7 +61,11 @@ it("isolates exact requests across budgets, users and instances without replacin
         command: "category.create",
         requestId: other,
         budgetId: id,
-        input: { name: "Cash", type: "expense", iconName: "x".repeat(16384) },
+        input: {
+          name: "Cash",
+          type: "expense",
+          iconName: "é".repeat(4 * 1024 * 1024),
+        },
       }),
     ),
   ).toThrow();
@@ -77,7 +81,7 @@ it("preserves malformed, oversized, foreign and mismatched records for explicit 
   for (const raw of [
     "{",
     "{}",
-    "x".repeat(16385),
+    "x".repeat(8 * 1024 * 1024 + 1),
     JSON.stringify({ ...command, budgetId: other }),
     JSON.stringify({ ...command, requestId: other }),
   ]) {
@@ -86,5 +90,33 @@ it("preserves malformed, oversized, foreign and mismatched records for explicit 
     expect(storage.getItem(key)).toBe(raw);
   }
   vi.spyOn(storage, "getItem").mockReturnValue(null);
+  expect(journal.read()).toEqual([]);
+});
+
+it("retains large reviewed child sets without the former small single-entity bound", () => {
+  const storage = memoryStorage();
+  const journal = createBrowserCategoryJournal(storage, scope, id);
+  const edit = categoryCommandSchema.parse({
+    command: "category.edit",
+    requestId: other,
+    budgetId: id,
+    categoryId: id,
+    expectedVersion: 1,
+    input: {
+      name: "Synthetic parent",
+      description: null,
+      iconName: null,
+      type: "income",
+      parentId: null,
+    },
+    children: Array.from({ length: 512 }, (_, index) => ({
+      categoryId: `00000000-0000-4000-8000-${String(index + 10).padStart(12, "0")}`,
+      expectedVersion: 1,
+    })),
+  });
+  expect(JSON.stringify(edit).length).toBeGreaterThan(16384);
+  journal.put(edit);
+  expect(journal.read()).toEqual([edit]);
+  journal.remove(other);
   expect(journal.read()).toEqual([]);
 });

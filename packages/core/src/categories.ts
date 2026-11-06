@@ -34,6 +34,30 @@ export const categoryEntitySchema = z
   })
   .refine((value) => value.parentId !== value.id);
 export const categoryCommandSchema = z.discriminatedUnion("command", [
+  z
+    .strictObject({
+      command: z.literal("category.edit"),
+      requestId: uuidSchema,
+      budgetId: uuidSchema,
+      categoryId: uuidSchema,
+      expectedVersion: versionSchema,
+      input: z.strictObject(writable).omit({ sortOrder: true }),
+      children: z.array(
+        z.strictObject({
+          categoryId: uuidSchema,
+          expectedVersion: versionSchema,
+        }),
+      ),
+    })
+    .refine(
+      (value) =>
+        value.input.parentId !== value.categoryId &&
+        value.children.every(
+          (child) => child.categoryId !== value.categoryId,
+        ) &&
+        new Set(value.children.map((child) => child.categoryId)).size ===
+          value.children.length,
+    ),
   z.strictObject({
     command: z.literal("category.create"),
     requestId: uuidSchema,
@@ -62,19 +86,28 @@ export const categoryCommandSchema = z.discriminatedUnion("command", [
     })
     .refine((value) => value.patch.parentId !== value.categoryId),
 ]);
-export const categoryMutationResultSchema = z.strictObject({
-  requestId: uuidSchema,
-  entities: z
-    .array(
-      z.strictObject({
-        kind: z.literal("category"),
-        entity: categoryEntitySchema,
-      }),
-    )
-    .length(1),
-  deleted: z.array(z.never()).length(0),
-  scopeRevision: positionSchema,
-});
+export const categoryMutationResultSchema = z
+  .strictObject({
+    requestId: uuidSchema,
+    entities: z
+      .array(
+        z.strictObject({
+          kind: z.literal("category"),
+          entity: categoryEntitySchema,
+        }),
+      )
+      .min(1),
+    deleted: z.array(z.never()).length(0),
+    scopeRevision: positionSchema,
+  })
+  .refine(
+    (value) =>
+      new Set(value.entities.map(({ entity }) => entity.id)).size ===
+        value.entities.length &&
+      value.entities.every(
+        ({ entity }) => entity.budgetId === value.entities[0]!.entity.budgetId,
+      ),
+  );
 export type CategoryEntity = z.infer<typeof categoryEntitySchema>;
 export type CategoryCommand = z.infer<typeof categoryCommandSchema>;
 export type CategoryMutationResult = z.infer<

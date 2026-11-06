@@ -5,6 +5,7 @@ import {
   revokeCategoryRecords,
   optimisticCategoryRows,
   categoryMutationResource,
+  categoryMutationsOverlap,
   categoryCommandSchema,
   matchesCategoryReceipt,
   type CategoryListResult,
@@ -301,10 +302,8 @@ export function createCategoryCollection(input: {
         if (confirmed.permission !== "owner" && confirmed.permission !== "edit")
           throw platformError("denied");
         if (
-          [...pending.values()].some(
-            (value) =>
-              categoryMutationResource(value.command) ===
-              categoryMutationResource(command),
+          [...pending.values()].some((value) =>
+            categoryMutationsOverlap(value.command, command),
           )
         )
           throw platformError("retry_later");

@@ -62,6 +62,7 @@ function fixture(
     storage?: Storage;
     lifetime?: AbortController;
     permission?: CategoryListResult["permission"];
+    items?: CategoryListResult["items"];
   } = {},
 ) {
   const storage = options.storage ?? memoryStorage();
@@ -81,7 +82,11 @@ function fixture(
     context,
     lifetime: lifetime.signal,
     data,
-    initial: { ...initial, permission: options.permission ?? "owner" },
+    initial: {
+      ...initial,
+      items: options.items ?? initial.items,
+      permission: options.permission ?? "owner",
+    },
     journal,
   });
   return { storage, lifetime, journal, read, write, data, store };
@@ -462,5 +467,124 @@ it("installs write promises before notification and allows explicit retry after 
   await f.store.retry(other);
   expect(f.store.getSnapshot().pending).toEqual([]);
   expect(f.data.mutateCategory).toHaveBeenCalledTimes(2);
+  f.store.dispose();
+});
+
+it("locks every reviewed child during an atomic editor save and restores exact multirow replay", async () => {
+  const child = {
+    ...entity,
+    id: other,
+    name: "Child",
+    parentId: id,
+    sortOrder: "2",
+  };
+  const edit = categoryCommandSchema.parse({
+    command: "category.edit",
+    requestId: third,
+    budgetId: id,
+    categoryId: id,
+    expectedVersion: 1,
+    input: {
+      name: "Edited parent",
+      description: null,
+      iconName: null,
+      parentId: null,
+      type: "income",
+    },
+    children: [{ categoryId: other, expectedVersion: 1 }],
+  });
+  const f = fixture({ items: [entity, child] });
+  const operation = f.store.mutate(edit);
+  expect(
+    f.store
+      .getSnapshot()
+      .rows.map((row) => [row.type, row.version, row.pending]),
+  ).toEqual([
+    ["income", 1, "saving"],
+    ["income", 1, "saving"],
+  ]);
+  await expect(
+    f.store.mutate({ ...command, categoryId: other }),
+  ).rejects.toMatchObject({ code: "retry_later" });
+  f.write.reject(platformError("transport_outcome_unknown"));
+  await expect(operation).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  f.store.dispose();
+  const reloaded = fixture({ storage: f.storage, items: [entity, child] });
+  expect(reloaded.store.getSnapshot().rows.map((row) => row.type)).toEqual([
+    "expense",
+    "expense",
+  ]);
+  await expect(
+    reloaded.store.mutate({ ...command, categoryId: other }),
+  ).rejects.toMatchObject({ code: "retry_later" });
+  const replay = reloaded.store.retry(third);
+  reloaded.write.resolve({
+    requestId: third,
+    scopeRevision: 5,
+    deleted: [],
+    entities: [
+      {
+        kind: "category",
+        entity: {
+          ...entity,
+          name: "Edited parent",
+          type: "income",
+          version: 2,
+        },
+      },
+      { kind: "category", entity: { ...child, type: "income", version: 2 } },
+    ],
+  });
+  await replay;
+  expect(reloaded.data.mutateCategory).toHaveBeenCalledWith(
+    context,
+    edit,
+    expect.anything(),
+  );
+  expect(
+    reloaded.store
+      .getSnapshot()
+      .rows.map((row) => [row.type, row.version, row.pending]),
+  ).toEqual([
+    ["income", 2, null],
+    ["income", 2, null],
+  ]);
+  expect(reloaded.journal.read()).toEqual([]);
+  reloaded.store.dispose();
+});
+
+it("refuses a root editor while one of its reviewed children is already saving", async () => {
+  const child = { ...entity, id: other, name: "Child", parentId: id };
+  const f = fixture({ items: [entity, child] });
+  const saving = f.store.mutate({ ...command, categoryId: other });
+  await expect(
+    f.store.mutate({
+      command: "category.edit",
+      requestId: third,
+      budgetId: id,
+      categoryId: id,
+      expectedVersion: 1,
+      input: {
+        name: "Edited",
+        type: "income",
+        parentId: null,
+        iconName: null,
+        description: null,
+      },
+      children: [{ categoryId: other, expectedVersion: 1 }],
+    }),
+  ).rejects.toMatchObject({ code: "retry_later" });
+  f.write.resolve({
+    ...receipt,
+    entities: [
+      { kind: "category", entity: { ...child, name: "Renamed", version: 2 } },
+    ],
+  });
+  await saving;
+  expect(f.store.getSnapshot().rows.find((row) => row.id === id)?.type).toBe(
+    "expense",
+  );
   f.store.dispose();
 });

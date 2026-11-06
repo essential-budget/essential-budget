@@ -101,6 +101,21 @@ export function categoryMutationResource(command: CategoryCommand): string {
     ? `create:${command.requestId}`
     : command.categoryId;
 }
+/** A parent type change owns every submitted child until its outcome is known. */
+export function categoryMutationsOverlap(
+  left: CategoryCommand,
+  right: CategoryCommand,
+): boolean {
+  if (left.budgetId !== right.budgetId) return false;
+  const resources = (command: CategoryCommand) => [
+    categoryMutationResource(command),
+    ...(command.command === "category.edit"
+      ? command.children.map((child) => child.categoryId)
+      : []),
+  ];
+  const requested = new Set(resources(right));
+  return resources(left).some((resource) => requested.has(resource));
+}
 /** Pending drafts are presentation only; creates have no invented committed version. */
 export function optimisticCategoryRows(
   state: CategoryRecords,
@@ -124,16 +139,30 @@ export function optimisticCategoryRows(
         });
       } else {
         const row = rows.get(command.categoryId);
-        if (row)
+        if (row) {
           rows.set(row.id, {
             ...row,
             ...Object.fromEntries(
-              Object.entries(command.patch).filter(
-                ([, value]) => value !== undefined,
-              ),
+              Object.entries(
+                command.command === "category.edit"
+                  ? command.input
+                  : command.patch,
+              ).filter(([, value]) => value !== undefined),
             ),
             pending: status,
           });
+          if (command.command === "category.edit") {
+            for (const child of command.children) {
+              const current = rows.get(child.categoryId);
+              if (current)
+                rows.set(current.id, {
+                  ...current,
+                  type: command.input.type,
+                  pending: status,
+                });
+            }
+          }
+        }
       }
     }
   }

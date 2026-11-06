@@ -344,7 +344,7 @@ it("runs every shared data method against actual committed SQL and independent f
   }
   let parentCategoryId: string | undefined;
   let childCategoryId: string | undefined;
-  for (const step of ["parent", "child", "detach"] as const) {
+  for (const step of ["parent", "child", "edit", "detach"] as const) {
     const currentCategories = await adapter.listCategories(session, {
       budgetId: result.budgetId,
     });
@@ -368,33 +368,58 @@ it("runs every shared data method against actual committed SQL and independent f
       },
     });
     const command = categoryCommandSchema.parse(
-      step === "detach"
+      step === "edit"
         ? {
-            command: "category.update",
-            requestId: id(9952),
+            command: "category.edit",
+            requestId: id(9953),
             budgetId: result.budgetId,
-            categoryId: childCategoryId,
+            categoryId: parentCategoryId,
             expectedVersion: currentCategories.items.find(
-              (row) => row.id === childCategoryId,
+              (row) => row.id === parentCategoryId,
             )!.version,
-            patch: {
-              name: "Synthetic independent income",
-              description: "Synthetic category editor detail",
+            input: {
+              name: "Synthetic edited subtree",
+              description: "Atomic recovery",
               iconName: "FolderKanban",
               type: "income",
               parentId: null,
             },
+            children: [
+              {
+                categoryId: childCategoryId,
+                expectedVersion: currentCategories.items.find(
+                  (row) => row.id === childCategoryId,
+                )!.version,
+              },
+            ],
           }
-        : {
-            command: "category.create",
-            requestId: id(step === "parent" ? 9950 : 9951),
-            budgetId: result.budgetId,
-            input: {
-              name: `Synthetic recovery ${step}`,
-              type: "expense",
-              parentId: step === "parent" ? null : parentCategoryId,
+        : step === "detach"
+          ? {
+              command: "category.update",
+              requestId: id(9952),
+              budgetId: result.budgetId,
+              categoryId: childCategoryId,
+              expectedVersion: currentCategories.items.find(
+                (row) => row.id === childCategoryId,
+              )!.version,
+              patch: {
+                name: "Synthetic independent income",
+                description: "Synthetic category editor detail",
+                iconName: "FolderKanban",
+                type: "income",
+                parentId: null,
+              },
+            }
+          : {
+              command: "category.create",
+              requestId: id(step === "parent" ? 9950 : 9951),
+              budgetId: result.budgetId,
+              input: {
+                name: `Synthetic recovery ${step}`,
+                type: "expense",
+                parentId: step === "parent" ? null : parentCategoryId,
+              },
             },
-          },
     );
     await expect(categoryCollection.mutate(command)).rejects.toMatchObject({
       code: "transport_outcome_unknown",
@@ -431,12 +456,36 @@ it("runs every shared data method against actual committed SQL and independent f
     expect(independentCategory).toMatchObject(
       command.command === "category.create"
         ? { ...command.input, version: 1 }
-        : { ...command.patch, version: command.expectedVersion + 1 },
+        : {
+            ...(command.command === "category.edit"
+              ? command.input
+              : command.patch),
+            version: command.expectedVersion + 1,
+          },
     );
     expect(
       (await adapter.listCategories(session, { budgetId: result.budgetId }))
         .scopeRevision,
     ).toBe(reloadedCategories.scopeRevision);
+    if (step === "edit") {
+      expect(replay.entities).toHaveLength(2);
+      const savedChild = replay.entities.find(
+        (row) => row.entity.id === childCategoryId,
+      )!.entity;
+      expect(savedChild).toMatchObject({
+        type: "income",
+        parentId: parentCategoryId,
+        version: 2,
+      });
+      expect(
+        reloadedCategories.items.find((row) => row.id === childCategoryId),
+      ).toEqual(savedChild);
+      expect(
+        await database.sql(
+          `SELECT type||':'||version::text FROM public.categories WHERE id='${savedChild.id}'`,
+        ),
+      ).toBe("income:2");
+    }
     if (step === "parent") parentCategoryId = saved.id;
     if (step === "child") childCategoryId = saved.id;
     categoryLifetime.abort();

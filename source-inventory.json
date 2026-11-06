@@ -5170,5 +5170,17 @@
   "packages/platform/tests/budget-category-session.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral tests of paired financial lifetimes, real scoped adapter admission, category recovery and authority boundaries."
+  },
+  "packages/core/tests/category-edit.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral tests for atomic category editor schemas, exact subtree receipts, optimism and request overlap."
+  },
+  "supabase/migrations/0129_category_editor.sql": {
+    "kind": "effect",
+    "reason": "Atomic authorized category editor and reviewed child type changes inside PostgreSQL transactions."
+  },
+  "scripts/tests/category-edit.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL category editor atomicity, authority, replay, rollback and concurrent-write tests."
   }
 }
