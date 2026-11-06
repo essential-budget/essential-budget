@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## Category lifetime verified; continue atomic editor (2026-11-05)
+
+Category state is committed as `83c6283`, with documents-only mirror `f464b95`.
+All 671 original non-document files and staged bytes remain preserved. The active
+category checkpoint now exposes `budgetCategories`, shares the financial lifetime
+factory with accounts, and awaits both canceled collections before replacement
+entry reads. Both independent journals survive reentry/sign-out; late results,
+permission loss and invalid trees clear stale financial state. See
+[lifetime evidence](evidence/06.2-category-lifetime.md).
+
+All 1,011 platform cases pass with four workers, preserving every case and deadline.
+D1079 remains open for two default-concurrency archive timing failures; its isolated
+fourteen-case run passes and no unique cause is claimed. All 1,313 units, seventeen
+final static/build/component tasks, ten native Auth cases, sixteen selected
+Chromium/WebKit financial regressions and twenty mutation/recovery smoke cases
+pass. All 185 pure files meet four-metric 100%. D1081 records and resolves stopped
+local-runtime setup failures without application or deadline changes. Private
+logs, bindings and commit receipt use `.local/category-lifetime-*`. Formatting,
+source/report/privacy review, portable links and owned cleanup precede commit.
+Frontend remains 0.0.102; Phase 06.2 and Phase 06 remain In progress.
+
+Continue immediately with D1080, the retained parent-and-children category type
+change. The private `.local/category-editor-next.txt` preserves the inspected
+contracts and proposed next implementation. Add a strict atomic `category.edit`
+command with the root's complete editor fields and exact child IDs/versions when
+retyping. Validate the complete current child set under the budget lock, update
+the coherent tree in one transaction, retain rank/child metadata, emit one grouped
+revision and confirm every returned entity. Preserve current refusal of financial
+retyping with live flow or occurrence-only references until its coherent posting
+protocol is implemented; never silently change payment direction. Keep durable
+exact retries and prevent overlapping root/child local writes.
+
+The current category mutation is last replaced in migration `0030`; normalization
+is defined in `0027`. Migration `0129` is the next available migration. Classify
+new source, update checksums/catalogs/access matrix, prove current authorization,
+strict receipts, child membership/version conflicts, dependency refusal, rollback,
+overflow and synchronized races, then complete pure/platform/SQL/build/smoke gates.
+D1080 remains open until command and retained editor/browser proof are complete.
+Next unused defect ID is D1082.
+
+Then port the retained category tree/editor, parent selection and inherited type,
+search, stable selection, conflicts and uncertain recovery; continue ordering,
+replacement deletion and first-empty financial navigation. The reference remains
+read-only. GCP, desktop, a new chat, pushes and additional permission are not
+prerequisites. A verified commit is a continuation point; keep implementing.
+
 ## Category state verified; continue active lifetime (2026-11-05)
 
 The retained account deletion dialog is committed as `d2c7694`, with documents-only

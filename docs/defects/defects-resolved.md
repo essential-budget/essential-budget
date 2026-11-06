@@ -14891,3 +14891,22 @@ cached tasks. All 47 affected adapter cases pass in a 3.280-second uncached grap
 all 1,313 units and the 185-file four-metric 100% gate pass again in a
 9.755-second graph with two cached builds. Production contracts and assertions
 remain unchanged.
+
+## D1081: Category lifetime browser setup cannot reach the local database runtime
+
+All sixteen selected financial browser cases fail at disposable PostgreSQL
+container launch, before application execution. The graph takes 37.891 seconds
+without cached tasks. Preserve `.local/category-lifetime-browser.log`. Independent
+read-only diagnostics show the local Docker daemon is unreachable and approximately
+11 GiB remains free on the workspace volume. No application regression or unique
+shutdown cause is established. Restore the existing local runtime, positively
+identify any disposable leftovers, then rerun the unchanged browser and smoke
+cases without increasing deadlines or removing assertions.
+
+Resolution: the existing local runtime starts normally and responds to its API.
+Independent inventory confirms no owned disposable containers remain before
+rerunning. All sixteen unchanged financial browser cases pass in a 93.109-second
+graph with three cached builds, followed by all twenty mutation/recovery smoke
+cases in an 83.269-second graph with three cached builds. No application or
+deadline change is made. The original launch failures and uncertainty about the
+shutdown cause remain recorded.

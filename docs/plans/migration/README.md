@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [06.2 category lifetime](evidence/06.2-category-lifetime.md) now binds both
+financial collections to one shared lifetime implementation, drains canceled work
+before budget switches and preserves scoped uncertain category recovery. All 1,011
+platform cases pass with four workers, retaining every case/deadline; D1079 records
+two default-concurrency archive timing failures. All 1,313 units, seventeen final
+static/build/component tasks, ten Auth cases, sixteen financial browser regressions
+and twenty mutation/recovery smoke cases pass. All 185 pure files meet four-metric
+100%. Frontend remains 0.0.102. Continue the atomic category editor/type cascade
+(D1080), retained tree/editor, ordering, replacement deletion and financial navigation.
+Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
 The [06.2 category-state checkpoint](evidence/06.2-category-state.md) adds
 strict receipts, validated two-level trees and durable scoped recovery. All 31
 selected SQL cases, 1,001 platform integrations, 1,313 units and seventeen final
