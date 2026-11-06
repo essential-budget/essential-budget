@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D1165 — Native date-button description points outside its shadow root
+
+The first field-feedback graph passes the Chromium scalar-field case, then the
+date case finds an empty accessible description despite the visible end-required
+message. The native button points at an outer error ID that its shadow root cannot
+resolve, which also takes precedence over the supplied description text. Use the
+translated native description directly and remove the unresolved ID reference.
+Keep the actual accessible-description assertion. One case passes, one fails and
+six do not run in 27.570 seconds. Preserve `.local/schedule-feedback-browser.log`
+and its matching results directory.
+
+Status: shadow-boundary correction awaiting both-engine proof.
+
+Resolution: Native date buttons use the translated description text without an unresolved outer ID reference. All four date-validation executions and the complete 48-case Flows run pass in Chromium/WebKit with the original accessible-description assertions and deadlines. The failed run remains preserved. See [the schedule-feedback evidence](../plans/migration/evidence/06.3-schedule-feedback.md).
+
+## D1160 — Schedule editor gives generic feedback for invalid timing fields
+
+The new schedule editor correctly rejects incomplete definitions, but shows one
+generic validation message. The retained form identifies invalid starting payment,
+interval, selected days, start and end fields individually. Preserve the shared
+validation rules while returning typed field issues and translated, accessible
+feedback beside the relevant controls. Valid-draft browser and visual evidence does
+not establish this remaining invalid-input behavior.
+
+Status: required follow-up in 06.3 before the complete Flows gate.
+
+Resolution: The shared validator returns typed field issues alongside the normalized input. Complete bilingual native feedback and correction/save journeys pass in all eight new cases and the full 48-case Flows run; all 1,386 units and per-file four-metric coverage pass. The 32-pair valid-layout review has no new or unexplained differences. See [the schedule-feedback evidence](../plans/migration/evidence/06.3-schedule-feedback.md).
+
 ## D1163 — Enlarged-text fixture assumes a pointer click retains slider focus
 
 The end-label follow-up passes three of four enlarged-text journeys. The English

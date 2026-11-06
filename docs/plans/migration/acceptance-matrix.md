@@ -1,16 +1,17 @@
 # Acceptance and evidence matrix
 
-The [06.3 flow creation/editing checkpoint](evidence/06.3-flow-ui.md) adds the
-retained Flows grid, complete aggregate editor, translated schedule/calendar
-controls and exact recovery. All forty Flows browser cases, 37 actual SQL cases,
-1,069 platform integrations, 1,384 units, seventeen static/build/component tasks,
-26 financial regressions, ten Auth cases, five shared-modal cases and twenty mutation/recovery
-smoke cases pass. All 198 pure files meet four-metric 100%. The 80-pair visual
-review retains all unaffected geometry and explicitly records responsive fixes.
-Frontend is 0.0.106. Continue field-specific schedule feedback (D1160), flow ordering
-and deletion, dependent-schedule/history operations and Planner, then complete
-first-empty navigation. Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and
-deferred desktop are not prerequisites; this checkpoint is a continuation point.
+The [06.3 schedule-feedback checkpoint](evidence/06.3-schedule-feedback.md)
+adds field-specific English/Spanish validation and native accessible descriptions
+without changing valid schedule behavior. All 48 Flows browser cases, 33 actual
+SQL cases, 1,069 platform integrations, 1,386 units, seventeen static/build/component
+tasks, 26 financial regressions, five modal cases and twenty mutation/recovery smoke
+cases pass. All 198 pure files meet four-metric 100%. Thirty-two affected visual
+pairs retain the prior measured responsive corrections with no new or unexplained
+differences. Frontend is 0.0.107; D1160 and D1165 are resolved. Continue atomic flow
+ordering and its retained controls, deletion, dependent-schedule/history operations,
+occurrence changes and Planner, then complete first-empty navigation. Phase 06.2,
+06.3 and Phase 06 remain In progress. GCP and deferred desktop are not prerequisites;
+a passing checkpoint is a continuation point.
 
 Earlier checkpoints below retain their original scope and results; the continuation
 boundary above supersedes their next-action notes.
