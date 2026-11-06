@@ -1,4 +1,4 @@
-import { expect } from "@playwright/test";
+import { expect, type Locator } from "@playwright/test";
 import { preferencesSchema } from "../../packages/core/src/localization.js";
 import { test, origins, gateways } from "./pwa-app-fixture.js";
 import { toolbarControl, closeToolbarOverflow } from "./toolbar-fixture.js";
@@ -9,6 +9,17 @@ import { budget, id } from "../tests/mutation-fixture.js";
 declare function requestAnimationFrame(
   callback: (time: number) => void,
 ): number;
+
+async function settingsReady(modal: Locator) {
+  // The visible dialog can precede Ionic's asynchronous reorder-gesture import.
+  await expect
+    .poll(() =>
+      modal
+        .locator("ion-reorder-group")
+        .evaluate((group) => Boolean(Reflect.get(group, "gesture"))),
+    )
+    .toBe(true);
+}
 
 test.use({
   syntheticGateway: true,
@@ -76,6 +87,7 @@ for (const language of ["en", "es"] as const) {
       await toolbarControl(page, labels.gridSettings, labels.moreOptions)
     ).click();
     const modal = page.locator("ion-modal.grid-settings-dialog.show-modal");
+    await settingsReady(modal);
     await expect(
       modal.getByRole("radio", {
         name:
@@ -110,6 +122,7 @@ for (const language of ["en", "es"] as const) {
     await (
       await toolbarControl(page, labels.gridSettings, labels.moreOptions)
     ).click();
+    await settingsReady(modal);
     await modal
       .getByRole("radio", { name: labels.gridFixedColumns, exact: true })
       .click();
@@ -202,9 +215,20 @@ test("budget dragging stays within its group and a lost reorder response replays
   await expect(uncertain).toBeVisible();
   expect(writes()).toHaveLength(1);
   const original = writes()[0]!.request;
+  state.holdNext("fn_budget_navigation_mutate");
   await uncertain
     .getByRole("button", { name: commonEn.retry, exact: true })
     .click();
+  await expect.poll(state.waiting).toBe(true);
+  expect(writes()).toHaveLength(2);
+  expect(writes()[1]!.request).toEqual(original);
+  await expect(row("Second personal").locator(".drag-handle")).toHaveClass(
+    /disabled/,
+  );
+  state.release();
+  await expect(row("Second personal").locator(".drag-handle")).not.toHaveClass(
+    /disabled/,
+  );
   await expect(uncertain).toHaveCount(0);
   expect(writes()).toHaveLength(2);
   expect(writes()[1]!.request).toEqual(original);

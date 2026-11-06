@@ -1,5 +1,62 @@
 # Open defects
 
+## D1188: Narrow grid-settings fixture bypasses overflow and races reload cleanup
+
+Found 2026-11-06 during WebKit validation in `.local/remote-push/push-final.log`.
+The 393-pixel English persistence case waits directly for Grid Settings even
+when that action is in More Options. Use the existing `toolbarControl` helper
+for both settings entries, preserving the viewport and all sharing, selection,
+column visibility, sizing and persisted-state assertions.
+
+The first focused correction passes three of four cases but WebKit reports an
+unhandled gesture-module import during reload. Repetition reproduces it once
+in three cases. Waiting only for the modal to become hidden also reproduces it
+once in three clean repetitions; the trace records reload canceling the module
+request. An intervening repetition attempt collides with a dependency rebuild
+and fails before browser execution; that attempt is not product evidence.
+Preserve the `grid-settings-*` logs and private traces in `.local/remote-push/`.
+
+Resolution: require the settings modal to be completely removed before reloading
+or completing the interaction. Keep the empty page-error assertion unchanged.
+All three WebKit repetitions pass (31.4 seconds), followed by all four
+English/Spanish Chromium/WebKit cases on the final fixture (32.7 seconds).
+Script type/lint checks, final formatting, source/privacy checks and diff review
+pass. The change is limited to fixture navigation and lifecycle sequencing; no
+application code, assertion, deadline or browser requirement is relaxed.
+
+Reopened 2026-11-06: after D1190 corrects the independent overflow-menu race,
+all three narrow WebKit repetitions again report the gesture-module import error
+on reload. Nine of twelve cases pass; three fail the retained empty page-error
+assertion. Waiting for modal removal is insufficient to establish that its
+asynchronous initialization has settled. Preserve
+`.local/remote-push/toolbar-lifecycle-final.log` and its traces. Investigate the
+actual lifecycle before another full push; the earlier passing repetitions remain
+scoped historical evidence, not a resolution of this recurring failure.
+
+Final correction: after the settings modal is removed, require the underlying
+shared-budget row to be accessible and visible before reload. The earlier missing
+column assertion alone could succeed while the page remained hidden during
+cleanup. A diagnostic confirms the reorder gesture is initialized before Close;
+modal removal alone does not prove the page's dismissal lifecycle has settled.
+Three narrow WebKit repetitions pass in 29.6 seconds, then all eighteen complete
+grid/toolbar cases pass in 2.0 minutes across Chromium and WebKit. Preserve
+`grid-import-diagnostic.log`, `grid-unlock-recheck.log`, `grid-toolbar-final.log`
+and private traces in `.local/remote-push/`. The complete push gate remains pending.
+
+Reopened again after the uninterrupted full run on `68a58c7`: the narrow WebKit
+case still records an unhandled gesture-module import canceled by reload. The
+page-visible wait does not establish readiness of the dialog's asynchronous
+reorder initialization. Preserve `.local/remote-push/awake-full-results/`.
+The next focused correction observes the pinned Ionic reorder element's actual
+gesture initialization before operating and closing either settings dialog.
+The empty page-error assertion remains unchanged. All eight narrow WebKit
+repetitions pass in 1.4 minutes while the separate database diagnostic runs;
+no dependency build overlaps those repetitions. Preserve
+`.local/remote-push/grid-gesture-readiness.log`. All four English/Spanish
+Chromium/WebKit grouped-grid cases also pass in 33.4 seconds; preserve
+`.local/remote-push/grid-gesture-bilingual.log`. The final complete push gate
+remains pending, so this recurring finding stays open.
+
 ## D1189: Idle sleep interrupts the private-push browser gate
 
 Found 2026-11-06 on committed revision `fba2334`. All 179 Chromium cases pass,

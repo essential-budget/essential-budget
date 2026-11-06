@@ -2631,7 +2631,7 @@
     },
     {
       "name": "eb_private.fn_grid_layouts_valid",
-      "presentIn": ["hosted"],
+      "presentIn": ["local", "hosted"],
       "execute": []
     },
     {

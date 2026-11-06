@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## Complete awake diagnostic and remaining push blockers (2026-11-06)
+
+The uninterrupted ordinary push on `68a58c7` completes its initial graph in
+43m5.054s, with 29 of 30 tasks successful and no cached tasks. Its PWA suite
+passes 355 cases, fails two and retains the intentional WebKit installation skip
+(42.8 minutes). The failures are D1191's premature account retry-count assertion
+and the reopened D1188 grid-settings gesture import during reload. Both archive
+suites pass (222 storage and 30 delivery cases), and all 179 Chromium application
+cases pass. Preserve `.local/remote-push/push-awake.log` and the copied
+`.local/remote-push/awake-full-results/`. The push exits 1 before upload; `origin`
+still has no uploaded `main`. All owned disposable databases are absent at the
+end of that run.
+
+The conventional branch `fix/browser-recovery-readiness` now prepares explicit
+held-request/confirmation checks for related reorder recoveries and observes the
+actual pinned Ionic gesture initialization before dismissing grid settings.
+No application code, assertions, deadlines or test cases are removed. The earlier
+focused passes are retained as scoped evidence and do not resolve D1188's full-run
+recurrence. All eight narrow WebKit grid repetitions pass in 1.4 minutes, and
+all eighteen held-retry executions pass in 1.7 minutes across Chromium and WebKit.
+All four English/Spanish Chromium/WebKit grouped-grid cases pass in 33.4 seconds.
+D1191 is resolved for that focused scope. The complete push gate remains pending;
+keep D1188 open until that gate verifies it.
+
+Before another full push, run the later gate stages separately to expose any
+remaining blockers. The unit stage passes 1,395 cases in 183 files with all four
+coverage metrics at 100%; platform integrations pass 1,077 cases and feasibility
+integrations pass twenty. The complete database diagnostic reports 2,327 passing cases and six failures
+across 126 files in 1,925.31 seconds. D1192 records four cross-clock image-pin
+assertion failures; D1193 records two local privilege-matrix omissions. The
+corrected complete image/policy suites pass all sixty cases in 36.61 seconds.
+All forty-four general e2e cases pass in 28.1 seconds, all twenty mutation
+smoke cases pass in 1.4 minutes, and the portable report covers 200 pure files.
+All owned disposable databases are absent after these checks. Preserve
+`.local/remote-push/later-stages.log`, `database-fixtures-fixed.log` and
+`final-stages.log`. Script types,
+lint and source/privacy/license checks pass on the new fixture changes. Keep the
+temporary bounded idle-sleep assertion until work finishes, then remove it.
+
+The focused browser corrections and later-stage diagnostics are complete.
+Final formatting, script types/lint, source/privacy/license checks and diff review
+pass. Commit on the conventional branch, fast-forward `main`, and retry the
+complete ordinary push. Require remote/local SHA equality and a clean tree after success.
+Frontend **0.0.108**, migration `0136` and the developer-requested Phase 06.3 handoff
+remain unchanged. The next unused defect is `D1194`.
+
 ## Private-push retry after sleep and fixture lifecycle failures (2026-11-06)
 
 The ordinary push on `fba2334` passes all 179 Chromium cases, then encounters

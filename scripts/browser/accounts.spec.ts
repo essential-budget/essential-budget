@@ -755,9 +755,21 @@ test("a lost account order response survives reload and replays one complete tra
   expect(commands()).toHaveLength(1);
   await page.reload();
   await expect(uncertain()).toBeVisible();
+  state.holdNext("fn_account_mutate");
   await uncertain()
     .getByRole("button", { name: commonEn.retry, exact: true })
     .click();
+  await expect.poll(state.waiting).toBe(true);
+  expect(commands()).toHaveLength(2);
+  expect(commands()[0]).toEqual(commands()[1]);
+  const refresh = await toolbarControl(
+    page,
+    commonEn.refreshAccounts,
+    commonEn.moreOptions,
+  );
+  await expect(refresh).toBeDisabled();
+  state.release();
+  await expect(refresh).toBeEnabled();
   await expect(uncertain()).toHaveCount(0);
   await expect
     .poll(() => visibleAccountIds(page))

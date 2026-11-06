@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { z } from "zod";
 import {
   imageDownloadPinSchema,
   imageCleanupClaimsSchema,
@@ -162,12 +163,33 @@ describe("file references, bounded download pins and durable cleanup", () => {
   it.each([1, 2, 4, 6])(
     "pins confirmed budget reads for current reader %s",
     async (actor) => {
-      const result = imageDownloadPinSchema.parse(
-        await run(record(call("pin")), undefined, seed(false), actor),
-      );
+      const {
+        pin: result,
+        observedAt,
+        lifetimeMilliseconds,
+      } = z
+        .strictObject({
+          pin: imageDownloadPinSchema,
+          observedAt: z.iso.datetime({ offset: true }),
+          lifetimeMilliseconds: z.number(),
+        })
+        .parse(
+          await run(
+            record(call("pin")),
+            `jsonb_build_object(
+              'pin',current_setting('synthetic.result')::jsonb,
+              'observedAt',clock_timestamp(),
+              'lifetimeMilliseconds',(SELECT EXTRACT(epoch FROM expires_at-created_at)*1000
+                FROM public.object_pins WHERE id=(current_setting('synthetic.result')::jsonb->>'pinId')::uuid))`,
+            seed(false),
+            actor,
+          ),
+        );
       expect(result.image.objectId).toBe(objectId);
       expect(result.image.scope).toEqual({ kind: "budget", budgetId: budget });
-      const remaining = Date.parse(result.pinExpiresAt) - Date.now();
+      expect(lifetimeMilliseconds).toBe(120000);
+      const remaining =
+        Date.parse(result.pinExpiresAt) - Date.parse(observedAt);
       expect(remaining).toBeGreaterThan(110000);
       expect(remaining).toBeLessThanOrEqual(120000);
     },

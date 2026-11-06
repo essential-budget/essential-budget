@@ -1015,9 +1015,21 @@ test("category ordering lost response survives reload and retries the exact comp
   expect(commands()).toHaveLength(1);
   await page.reload();
   await expect(uncertain()).toBeVisible();
+  state.holdNext("fn_category_mutate");
   await uncertain()
     .getByRole("button", { name: commonEn.retry, exact: true })
     .click();
+  await expect.poll(state.waiting).toBe(true);
+  expect(commands()).toHaveLength(2);
+  expect(commands()[1]).toEqual(commands()[0]);
+  const refresh = await toolbarControl(
+    page,
+    commonEn.refreshCategories,
+    commonEn.moreOptions,
+  );
+  await expect(refresh).toBeDisabled();
+  state.release();
+  await expect(refresh).toBeEnabled();
   await expect(uncertain()).toHaveCount(0);
   expect(commands()).toHaveLength(2);
   expect(commands()[1]).toEqual(commands()[0]);

@@ -1,5 +1,61 @@
 # Resolved defects
 
+## D1193: Privilege matrix omits the locally installed grid-layout validator
+
+Found 2026-11-06 in `.local/remote-push/later-stages.log`. Installed-resource
+enumeration and local-app privilege checks find 139 local routines while the
+matrix lists 138. The missing entry is `eb_private.fn_grid_layouts_valid`.
+The two focused cases reproduce the same failures in 5.69 seconds; fourteen
+unrelated cases are excluded by that explicit diagnostic selection. Preserve
+`.local/remote-push/privilege-diagnostic.log`.
+
+Migration `0122` introduces the validator for hosted installations; shared
+migration `0133` also creates it locally through `CREATE OR REPLACE FUNCTION`.
+The existing matrix still describes it as hosted-only. Add local presence while
+retaining the empty execution-principal list. Actual local execution is already
+denied, so no SQL grant, routine or migration changes. All sixteen policy cases pass alongside all forty-four image-lifecycle cases
+in 36.61 seconds. Preserve `.local/remote-push/database-fixtures-fixed.log`.
+All principals, installed resources, direct grants and schema restrictions remain
+covered; no authorization assertion is removed.
+
+## D1192: Full database run fails four image download-pin reader cases
+
+Found 2026-11-06 in `.local/remote-push/later-stages.log`. The full image-lifecycle
+suite reports four failures for confirmed budget readers 1, 2, 4 and 6. The
+remaining forty cases in that file pass. The unchanged focused selection passes
+all four cases in 2.60 seconds; forty unrelated cases are excluded by that
+explicit diagnostic filter. Preserve `.local/remote-push/image-pin-diagnostic.log`.
+The completed report shows apparent remaining lifetimes of 120060, 120067,
+120064 and 120063 milliseconds, compared with the unchanged 120000-millisecond
+upper bound. The test subtracts the host clock from a database-generated timestamp;
+the two clocks are not identical. The function sets an exact two-minute lifetime
+using the database clock. Compare the returned expiry with a database-clock
+observation and independently require the stored lifetime to equal 120000
+milliseconds. Preserve both existing remaining-lifetime bounds. All forty-four image-lifecycle cases and sixteen policy cases pass together
+in 36.61 seconds. Preserve `.local/remote-push/database-fixtures-fixed.log`.
+No production deadline changes.
+
+## D1191: Reorder recovery assertions can finish before the retry request
+
+Found 2026-11-06 in `.local/remote-push/push-awake.log` on committed revision
+`68a58c7`. The WebKit account-order recovery case expects two commands but sees
+only the original request. Its trace shows Retry clearing the uncertainty notice
+before the asynchronous retry reaches the fixture. The already-committed order
+is present after reload, so that row assertion also does not prove completion.
+The run passes 355 PWA cases, fails this case and D1188, and retains the one
+intentional WebKit installation skip. The ordinary push exits 1 before upload.
+Preserve `.local/remote-push/awake-full-results/` and the complete failed log.
+
+The account, category and budget reorder-recovery cases share the same assumption.
+Use the existing fixture's held-request boundary to require the second exact
+command, assert controls are blocked while it is pending, then release it and
+wait for writable controls before checking final state. The flow-order recovery
+cases already use this boundary and need no change. Keep all request equality,
+version, receipt, event, balance and reload assertions. All eighteen focused executions pass in 1.7 minutes: each of the three recovery
+cases is repeated three times in both Chromium and WebKit. Preserve
+`.local/remote-push/reorder-replay-readiness.log`. Script types/lint, formatting
+and diff review pass. No deadline or product behavior changes.
+
 ## D1190: Toolbar fixture can skip closing a menu that is still opening
 
 Found 2026-11-06 in `.local/remote-push/awake-grid-recheck.log`. The awake
@@ -21,49 +77,6 @@ modal locator to become hidden after Close. All eighteen complete grid/toolbar
 cases pass in 2.0 minutes with the separately corrected D1188 page-readiness wait.
 Script type/lint checks, formatting, source/privacy/license checks and diff review
 pass. No assertion, timeout or product behavior is relaxed.
-
-## D1188: Narrow grid-settings fixture bypasses overflow and races reload cleanup
-
-Found 2026-11-06 during WebKit validation in `.local/remote-push/push-final.log`.
-The 393-pixel English persistence case waits directly for Grid Settings even
-when that action is in More Options. Use the existing `toolbarControl` helper
-for both settings entries, preserving the viewport and all sharing, selection,
-column visibility, sizing and persisted-state assertions.
-
-The first focused correction passes three of four cases but WebKit reports an
-unhandled gesture-module import during reload. Repetition reproduces it once
-in three cases. Waiting only for the modal to become hidden also reproduces it
-once in three clean repetitions; the trace records reload canceling the module
-request. An intervening repetition attempt collides with a dependency rebuild
-and fails before browser execution; that attempt is not product evidence.
-Preserve the `grid-settings-*` logs and private traces in `.local/remote-push/`.
-
-Resolution: require the settings modal to be completely removed before reloading
-or completing the interaction. Keep the empty page-error assertion unchanged.
-All three WebKit repetitions pass (31.4 seconds), followed by all four
-English/Spanish Chromium/WebKit cases on the final fixture (32.7 seconds).
-Script type/lint checks, final formatting, source/privacy checks and diff review
-pass. The change is limited to fixture navigation and lifecycle sequencing; no
-application code, assertion, deadline or browser requirement is relaxed.
-
-Reopened 2026-11-06: after D1190 corrects the independent overflow-menu race,
-all three narrow WebKit repetitions again report the gesture-module import error
-on reload. Nine of twelve cases pass; three fail the retained empty page-error
-assertion. Waiting for modal removal is insufficient to establish that its
-asynchronous initialization has settled. Preserve
-`.local/remote-push/toolbar-lifecycle-final.log` and its traces. Investigate the
-actual lifecycle before another full push; the earlier passing repetitions remain
-scoped historical evidence, not a resolution of this recurring failure.
-
-Final correction: after the settings modal is removed, require the underlying
-shared-budget row to be accessible and visible before reload. The earlier missing
-column assertion alone could succeed while the page remained hidden during
-cleanup. A diagnostic confirms the reorder gesture is initialized before Close;
-modal removal alone does not prove the page's dismissal lifecycle has settled.
-Three narrow WebKit repetitions pass in 29.6 seconds, then all eighteen complete
-grid/toolbar cases pass in 2.0 minutes across Chromium and WebKit. Preserve
-`grid-import-diagnostic.log`, `grid-unlock-recheck.log`, `grid-toolbar-final.log`
-and private traces in `.local/remote-push/`. The complete push gate remains pending.
 
 ## D1187: Offline grid check assumes a former CSS bundle name
 
