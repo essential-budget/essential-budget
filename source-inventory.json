@@ -5326,5 +5326,13 @@
   "packages/platform/tests/flow-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Flow aggregate receipt/state, scoped journal and financial collection recovery regressions."
+  },
+  "packages/platform/src/budget-flow-session.ts": {
+    "kind": "effect",
+    "reason": "Binds flow collection and durable recovery to the active budget lifetime."
+  },
+  "packages/platform/tests/budget-flow-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Verifies three-collection financial lifetime, durable flow recovery and adapter admission."
   }
 }

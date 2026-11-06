@@ -2,8 +2,10 @@ import { z } from "zod";
 import {
   subscriptionRequestSchema,
   categoryCommandSchema,
+  flowCommandSchema,
   hostedPreferenceScope,
 } from "@essential-budget/core";
+import { createBrowserFlowJournal } from "../src/flow-journal.js";
 import { createBrowserCategoryJournal } from "../src/category-journal.js";
 import { memoryStorage } from "./restore-setup-fixture.js";
 import { SyntheticSocket } from "./synthetic-realtime-fixture.js";
@@ -975,6 +977,8 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
   const entry = controller.ready().budgetEntry;
   const accounts = controller.ready().budgetAccounts;
   const categories = controller.ready().budgetCategories;
+  const flows = controller.ready().budgetFlows;
+  expect(flows.getSnapshot().collection).toBeNull();
   expect(categories.getSnapshot().collection).toBeNull();
   expect(accounts.getSnapshot().collection).toBeNull();
   await expect(entry.open(budgetId)).resolves.toMatchObject({
@@ -984,6 +988,12 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
   expect(requests).toHaveLength(3);
   const collection = accounts.getSnapshot().collection!;
   const categoryCollection = categories.getSnapshot().collection!;
+  const flowCollection = flows.getSnapshot().collection!;
+  expect(flowCollection.getSnapshot()).toMatchObject({
+    budgetId,
+    permission: "view",
+    closed: false,
+  });
   expect(categoryCollection.getSnapshot()).toMatchObject({
     budgetId,
     permission: "view",
@@ -1019,6 +1029,11 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
     closed: true,
     rows: [],
   });
+  expect(flows.getSnapshot()).toMatchObject({ closed: true, collection: null });
+  expect(flowCollection.getSnapshot()).toMatchObject({
+    closed: true,
+    rows: [],
+  });
   hold.resolve(undefined);
   await Promise.resolve();
   expect(entry.getSnapshot().entry).toBeNull();
@@ -1031,6 +1046,8 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
   ).toBeNull();
   expect(controller.ready().budgetAccounts).not.toBe(accounts);
   expect(controller.ready().budgetAccounts.getSnapshot().collection).toBeNull();
+  expect(controller.ready().budgetFlows).not.toBe(flows);
+  expect(controller.ready().budgetFlows.getSnapshot().collection).toBeNull();
   expect(controller.ready().budgetEntry).not.toBe(entry);
   expect(controller.ready().budgetEntry.getSnapshot().status).toBe("idle");
 });
@@ -1066,6 +1083,7 @@ it.each(["EB_MEMBERSHIP_REQUIRED", "EB_UNAUTHENTICATED"] as const)(
     await ready.budgetEntry.open(budgetId);
     const accountCollection = ready.budgetAccounts.getSnapshot().collection!;
     const categoryCollection = ready.budgetCategories.getSnapshot().collection!;
+    const flowCollection = ready.budgetFlows.getSnapshot().collection!;
     await expect.poll(() => controller.getSnapshot().status).toBe("auth-error");
     expect(controller.getSnapshot()).toMatchObject({
       status: "auth-error",
@@ -1081,6 +1099,10 @@ it.each(["EB_MEMBERSHIP_REQUIRED", "EB_UNAUTHENTICATED"] as const)(
       rows: [],
     });
     expect(categoryCollection.getSnapshot()).toMatchObject({
+      closed: true,
+      rows: [],
+    });
+    expect(flowCollection.getSnapshot()).toMatchObject({
       closed: true,
       rows: [],
     });
@@ -1125,6 +1147,7 @@ it("keeps the authenticated session usable after budget-specific access denial",
   expect(
     controller.ready().budgetCategories.getSnapshot().collection,
   ).toBeNull();
+  expect(controller.ready().budgetFlows.getSnapshot().collection).toBeNull();
   expect(controller.ready().budgetEntry).toBe(ready.budgetEntry);
 });
 
@@ -1260,3 +1283,221 @@ it("binds category recovery to the hosted person and instance across sign-out an
   expect(journal.read()).toEqual([]);
   expect(recovered.getSnapshot().confirmed).toEqual([saved]);
 });
+
+it("binds flow recovery to the hosted person and instance across sign-out and fresh sign-in", async () => {
+  const budgetId = sessionUser;
+  const requestId = "00000000-0000-4000-8000-000000000081";
+  const flowId = "00000000-0000-4000-8000-000000000082";
+  const command = flowCommandSchema.parse({
+    command: "flow.create",
+    requestId,
+    budgetId,
+    input: {
+      name: "Synthetic recovered flow",
+      accountId: budgetId,
+      categoryId: budgetId,
+      schedules: [],
+    },
+  });
+  const saved = {
+    id: flowId,
+    budgetId,
+    name: "Synthetic recovered flow",
+    accountId: budgetId,
+    categoryId: budgetId,
+    transferToAccountId: null,
+    autoPay: false,
+    showProgress: false,
+    spansPeriod: false,
+    bankDescription: null,
+    schedules: [],
+    description: null,
+    sortOrder: "1",
+    version: 1,
+    createdAt: "2026-11-05T00:00:00.000Z",
+    updatedAt: "2026-11-05T00:00:00.000Z",
+  };
+  const mutationStorage = memoryStorage();
+  const requests: unknown[] = [];
+  let committed = false;
+  const { controller } = fixture(
+    (url, init) => {
+      if (url.endsWith("fn_flow_mutate")) {
+        expect(new Headers(init.headers).get("authorization")).toBe(
+          `Bearer ${authSession().access_token}`,
+        );
+        requests.push(
+          flowCommandSchema.parse(JSON.parse(String(init.body)).request),
+        );
+        committed = true;
+        if (requests.length === 1) throw new Error("Synthetic lost response");
+        return authResponse(url, {
+          requestId,
+          entities: [{ kind: "flow", entity: saved }],
+          deleted: [],
+          scopeRevision: 1,
+        });
+      }
+      if (
+        ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].some(
+          (name) => url.endsWith(name),
+        )
+      )
+        return authResponse(url, {
+          budgetId,
+          permission: "owner",
+          scopeRevision: committed ? 1 : 0,
+          items: committed && url.endsWith("fn_flows_read") ? [saved] : [],
+        });
+      if (url.endsWith("fn_changes_read")) {
+        const request = subscriptionRequestSchema.parse(
+          JSON.parse(String(init.body)).request,
+        );
+        return authResponse(url, {
+          ...request,
+          state: "changes",
+          scopeRevision: committed ? 1 : 0,
+          minimumRetainedRevision: 0,
+          changes:
+            committed && request.afterRevision === 0
+              ? [
+                  {
+                    entityKind: "flow",
+                    entityId: flowId,
+                    entityVersion: 1,
+                    scopeRevision: 1,
+                    operation: "upsert",
+                    requestId,
+                  },
+                ]
+              : [],
+        });
+      }
+      return authResponse(
+        url,
+        url.includes("/token?")
+          ? authSession()
+          : url.includes("/logout?")
+            ? null
+            : readyBootstrap(),
+        url.includes("/logout?") ? 204 : 200,
+      );
+    },
+    { mutationStorage },
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const ready = controller.ready();
+  await ready.budgetEntry.open(budgetId);
+  const collection = ready.budgetFlows.getSnapshot().collection!;
+  await expect(collection.mutate(command)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  const journal = createBrowserFlowJournal(
+    mutationStorage,
+    hostedPreferenceScope(browserConnection.projectReference, ready.context),
+    budgetId,
+  );
+  expect(journal.read()).toEqual([command]);
+  expect(
+    createBrowserFlowJournal(
+      mutationStorage,
+      { instance: flowId, user: ready.context.userId },
+      budgetId,
+    ).read(),
+  ).toEqual([]);
+  expect(
+    createBrowserFlowJournal(
+      mutationStorage,
+      {
+        instance: hostedPreferenceScope(
+          browserConnection.projectReference,
+          ready.context,
+        ).instance,
+        user: flowId,
+      },
+      budgetId,
+    ).read(),
+  ).toEqual([]);
+  expect(
+    ready.budgetAccounts.getSnapshot().collection?.getSnapshot().pending,
+  ).toEqual([]);
+  expect(
+    ready.budgetCategories.getSnapshot().collection?.getSnapshot().pending,
+  ).toEqual([]);
+  await controller.signOut();
+  expect(collection.getSnapshot()).toMatchObject({ closed: true, rows: [] });
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  await controller.ready().budgetEntry.open(budgetId);
+  const recovered = controller.ready().budgetFlows.getSnapshot().collection!;
+  expect(recovered.getSnapshot()).toMatchObject({
+    confirmed: [saved],
+    pending: [{ requestId, status: "uncertain" }],
+  });
+  expect(recovered.getSnapshot().rows[0]?.pending).toBeNull();
+  await recovered.retry(requestId);
+  expect(requests).toEqual([command, command]);
+  expect(journal.read()).toEqual([]);
+  expect(recovered.getSnapshot().confirmed).toEqual([saved]);
+});
+
+it.each(["EB_MEMBERSHIP_REQUIRED", "EB_UNAUTHENTICATED"] as const)(
+  "retires the authenticated financial lifetime when the flow read returns %s",
+  async (message) => {
+    let denied = false;
+    const budgetId = sessionUser;
+    const { controller } = fixture((url) => {
+      if (denied && url.endsWith("fn_flows_read"))
+        return authResponse(url, { code: "42501", message }, 403);
+      if (
+        ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].some(
+          (name) => url.endsWith(name),
+        )
+      )
+        return authResponse(url, {
+          budgetId,
+          permission: "owner",
+          scopeRevision: 0,
+          items: [],
+        });
+      return authResponse(
+        url,
+        url.includes("/token?") ? authSession() : readyBootstrap(),
+      );
+    });
+    controller.select(browserConnection);
+    await signedOut(controller);
+    await controller.signIn(password);
+    await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+    const ready = controller.ready();
+    await ready.budgetEntry.open(budgetId);
+    const collections = [
+      ready.budgetAccounts,
+      ready.budgetCategories,
+      ready.budgetFlows,
+    ].map((owner) => owner.getSnapshot().collection!);
+    denied = true;
+    const code =
+      message === "EB_MEMBERSHIP_REQUIRED"
+        ? "membership_required"
+        : "unauthenticated";
+    await expect(
+      ready.budgetFlows.getSnapshot().collection!.refresh(),
+    ).rejects.toMatchObject({ code });
+    expect(controller.getSnapshot()).toMatchObject({
+      status: "auth-error",
+      error: { code },
+    });
+    for (const collection of collections)
+      expect(collection.getSnapshot()).toMatchObject({
+        closed: true,
+        rows: [],
+      });
+    expect(ready.budgetEntry.getSnapshot().status).toBe("closed");
+    expect(ready.budgets.getSnapshot().rows).toEqual([]);
+    expect(() => controller.ready()).toThrow();
+  },
+);

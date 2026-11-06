@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1332 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1334 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Active flow lifetime in 06.3
+
+The new effectful budget-flow owner delegates to the shared financial lifetime;
+BrowserSession composes all three collections with scoped journals, canceled-work
+drain, disposal and ready capabilities. Explicitly classified lifetime integrations
+exercise actual adapter admission, unknown schedule recovery, current authority and
+bounded full refresh. All 74 focused and 1,066 full platform integrations, 1,358
+units, seventeen static/build/component tasks, ten Auth cases, 26 financial browser
+regressions and twenty mutation/recovery smoke cases pass. All 193 pure files retain
+four-metric 100%. Frontend remains 0.0.105; SQL, storage and UI presentation are
+unchanged. See [flow lifetime evidence](../plans/migration/evidence/06.3-flow-lifetime.md).
 
 ## Flow aggregate state and shared financial ownership in 06.3
 

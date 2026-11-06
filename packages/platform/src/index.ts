@@ -472,3 +472,5 @@ export {
   type FlowViewRow,
   type FlowViewSchedule,
 } from "@essential-budget/core";
+
+export type { BudgetFlowSession } from "./budget-flow-session.js";
