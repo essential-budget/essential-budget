@@ -5450,5 +5450,9 @@
   "supabase/migrations/0134_flow_order.sql": {
     "kind": "effect",
     "reason": "Atomic complete versioned flow ordering with server-derived ranks and unchanged schedule history"
+  },
+  "scripts/browser/flow-order.spec.ts": {
+    "kind": "test",
+    "reason": "Native flow ordering pointer, keyboard, touch, scoped review, exact recovery and authority browser regressions"
   }
 }

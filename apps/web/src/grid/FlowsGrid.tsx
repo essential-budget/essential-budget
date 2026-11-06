@@ -27,19 +27,28 @@ import "ag-grid-community/styles/ag-grid.min.css";
 import "./DataGrid.scss";
 
 type Row = FlowGridRow & { color: string };
+type HandleFocus = { id: string; restore(handle: HTMLButtonElement): void };
 function FlowIconCell(
   props: ICellRendererParams<Row> & {
     disabled: boolean;
+    focusRequest: HandleFocus | null;
     onSelect(id: string): void;
+    onStep(id: string, delta: number): void;
   },
 ) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLButtonElement>(null);
+  const { t } = useTranslation();
   const data = props.data;
   const disabled = props.disabled || Boolean(data?.pending);
   useEffect(() => {
     if (ref.current && data && !disabled)
       props.registerRowDragger(ref.current, 4);
   }, [props, data, disabled]);
+  useEffect(() => {
+    const request = props.focusRequest;
+    if (ref.current && !disabled && request && data && request.id === data.id)
+      request.restore(ref.current);
+  }, [props.focusRequest, data?.id, disabled]);
   if (!data) return null;
   return (
     <div
@@ -51,9 +60,26 @@ function FlowIconCell(
         position: "relative",
       }}
     >
-      <div
+      <button
         ref={ref}
-        className={`drag-handle ${disabled ? "disabled" : ""} ${data.iconName ? "custom-icon" : "default-grip"}`}
+        type="button"
+        disabled={disabled}
+        data-flow-id={data.id}
+        aria-label={t("flowMove", { name: data.name })}
+        aria-description={t("flowMoveInstructions")}
+        aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+        onKeyDown={(event) => {
+          if (
+            !disabled &&
+            event.altKey &&
+            (event.key === "ArrowUp" || event.key === "ArrowDown")
+          ) {
+            event.preventDefault();
+            event.stopPropagation();
+            props.onStep(data.id, event.key === "ArrowUp" ? -1 : 1);
+          }
+        }}
+        className={`flow-order-handle drag-handle ${disabled ? "disabled" : ""} ${data.iconName ? "custom-icon" : "default-grip"}`}
         style={{
           cursor: disabled ? "default" : "grab",
           opacity: disabled ? 0.5 : 1,
@@ -62,15 +88,17 @@ function FlowIconCell(
           if (!disabled) props.onSelect(data.id);
         }}
       >
-        {data.iconName ? (
-          <BudgetIcon name={data.iconName} color={data.color} />
-        ) : (
-          <GripHorizontal
-            aria-hidden="true"
-            style={{ color: data.color, width: "1.2rem", height: "1.2rem" }}
-          />
-        )}
-      </div>
+        <span className="flow-order-touch-target">
+          {data.iconName ? (
+            <BudgetIcon name={data.iconName} color={data.color} />
+          ) : (
+            <GripHorizontal
+              aria-hidden="true"
+              style={{ color: data.color, width: "1.2rem", height: "1.2rem" }}
+            />
+          )}
+        </span>
+      </button>
     </div>
   );
 }
@@ -133,7 +161,7 @@ export default function FlowsGrid({
   selected: string | null;
   onSelect(id: string | null): void;
   onEdit(id: string): void;
-  onReorder?: (id: string, index: number) => void;
+  onReorder?: (id: string, index: number) => Promise<boolean>;
   disabled: boolean;
   settingsOpen: boolean;
   onSettingsClose(): void;
@@ -142,6 +170,20 @@ export default function FlowsGrid({
   const { session, preferences } = useLocaleSession();
   const [mobile] = useState(() => matchMedia("(max-width: 767px)").matches);
   const [dragging, setDragging] = useState(false);
+  const alive = useRef(true);
+  const [focusRequest, setFocusRequest] = useState<HandleFocus | null>(null);
+  const gesture = useRef<{
+    id: string;
+    ids: string[];
+    apply: NonNullable<typeof onReorder>;
+  } | null>(null);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      gesture.current = null;
+    };
+  }, []);
   const layout = useMemo(
     () => preferences.gridLayouts?.flows ?? defaultFlowGridLayout(mobile),
     [preferences.gridLayouts, mobile],
@@ -181,6 +223,30 @@ export default function FlowsGrid({
   }, [rows, categories, darkBackground]);
   const scale = preferences.fontScale ?? 1;
   const canDrag = !disabled && onReorder !== undefined;
+  useEffect(() => {
+    if (!canDrag) {
+      gesture.current = null;
+      setDragging(false);
+    }
+  }, [canDrag]);
+  const step = (id: string, delta: number) => {
+    if (!canDrag || !onReorder || !alive.current) return;
+    void onReorder(id, data.findIndex((row) => row.id === id) + delta).then(
+      (saved) => {
+        if (!saved || !alive.current) return;
+        onSelect(id);
+        let restored = false;
+        setFocusRequest({
+          id,
+          restore(handle) {
+            if (restored || !alive.current) return;
+            restored = true;
+            handle.focus();
+          },
+        });
+      },
+    );
+  };
   const labels: Record<FlowGridColumn, string> = {
     name: t("gridFlow"),
     type: t("categoryTypeField"),
@@ -214,10 +280,21 @@ export default function FlowsGrid({
       lockVisible: true,
       suppressMovable: true,
       suppressNavigable: true,
+      // Native grid key handling precedes React's delegated handle listener.
+      suppressKeyboardEvent: ({ event }) =>
+        event.altKey &&
+        (event.key === "ArrowUp" || event.key === "ArrowDown") &&
+        event.target instanceof Element &&
+        Boolean(event.target.closest(".flow-order-handle")),
       resizable: false,
       cellClass: "icon-cell",
       cellRenderer: FlowIconCell,
-      cellRendererParams: { disabled: !canDrag, onSelect },
+      cellRendererParams: {
+        disabled: !canDrag,
+        focusRequest,
+        onSelect,
+        onStep: step,
+      },
     },
     {
       colId: "name",
@@ -337,22 +414,45 @@ export default function FlowsGrid({
             }
           }}
           onRowDragEnter={(event) => {
-            if (canDrag && event.node.data && !event.node.data.pending) {
+            if (
+              canDrag &&
+              onReorder &&
+              alive.current &&
+              event.node.data &&
+              !event.node.data.pending
+            ) {
+              if (!gesture.current)
+                gesture.current = {
+                  id: event.node.data.id,
+                  ids: data.map((row) => row.id),
+                  apply: onReorder,
+                };
               setDragging(true);
               onSelect(event.node.data.id);
             }
           }}
-          onRowDragLeave={() => setDragging(false)}
-          onRowDragCancel={() => setDragging(false)}
+          onRowDragLeave={() => {
+            gesture.current = null;
+            if (alive.current) setDragging(false);
+          }}
+          onRowDragCancel={() => {
+            gesture.current = null;
+            if (alive.current) setDragging(false);
+          }}
           onRowDragEnd={(event) => {
+            const reviewed = gesture.current;
+            gesture.current = null;
+            if (!alive.current) return;
             setDragging(false);
             if (
               canDrag &&
-              event.node.data &&
-              !event.node.data.pending &&
-              event.overIndex >= 0
-            )
-              onReorder?.(event.node.data.id, event.overIndex);
+              reviewed &&
+              event.node.data?.id === reviewed.id &&
+              event.overNode?.data
+            ) {
+              const index = reviewed.ids.indexOf(event.overNode.data.id);
+              if (index >= 0) void reviewed.apply(reviewed.id, index);
+            }
           }}
           onColumnMoved={(event) => {
             if (event.finished && event.source === "uiColumnMoved") measured();

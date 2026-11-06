@@ -2,6 +2,12 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  flowReorder: "Reorder flows",
+  flowOrderChanged:
+    "Flows changed while you were moving them. Review the updated list, then move the flow again.",
+  flowMove: "Move {{name}}",
+  flowMoveInstructions:
+    "Hold Alt and press Up Arrow or Down Arrow to move this flow.",
   scheduleAmountNonnegative: "Enter an amount of zero or more.",
   schedulePositionInvalid: "Enter a valid positive whole payment number.",
   scheduleIntervalInvalid: "Enter a whole interval from 1 to 10,000.",
@@ -798,6 +804,12 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  flowReorder: "Reordenar flujos",
+  flowOrderChanged:
+    "Los flujos cambiaron mientras los movías. Revisa la lista actualizada y vuelve a mover el flujo.",
+  flowMove: "Mover {{name}}",
+  flowMoveInstructions:
+    "Mantén Alt y presiona Flecha arriba o Flecha abajo para mover este flujo.",
   scheduleAmountNonnegative: "Ingresa un importe igual o mayor que cero.",
   schedulePositionInvalid: "Ingresa un número de pago entero positivo válido.",
   scheduleIntervalInvalid: "Ingresa un intervalo entero entre 1 y 10.000.",

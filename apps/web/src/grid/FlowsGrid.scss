@@ -16,3 +16,24 @@
   mask-position: center;
   background-color: currentcolor;
 }
+
+button.flow-order-handle {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  touch-action: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--ion-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.flow-order-touch-target {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}

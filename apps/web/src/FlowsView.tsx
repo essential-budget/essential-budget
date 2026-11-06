@@ -17,6 +17,7 @@ import {
   errorTranslationKey,
   filterFlowRows,
   flowGridRows,
+  moveFlowOrder,
   type AccountCollection,
   type CategoryCollection,
   type FlowCollection,
@@ -77,6 +78,7 @@ export function FlowsView({
     flow: Readonly<FlowEntity> | null;
   } | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [orderConflict, setOrderConflict] = useState(false);
   const [dark, setDark] = useState(() =>
     document.documentElement.classList.contains("ion-palette-dark"),
   );
@@ -153,6 +155,11 @@ export function FlowsView({
         ]}
       />
       {convergence && <LiveStatus convergence={convergence} />}
+      {orderConflict && (
+        <p role="status" className="budget-notice">
+          {t("flowOrderChanged")}
+        </p>
+      )}
       {state.recoveryError && (
         <div role="alert" className="budget-notice">
           <p>{t("budgetRecoveryError")}</p>
@@ -201,6 +208,46 @@ export function FlowsView({
               selected={selected}
               onSelect={setSelected}
               onEdit={open}
+              onReorder={async (id, index) => {
+                // A drag retains this rendered review, but dispatch checks the live owner.
+                const current = store.getSnapshot();
+                if (
+                  current.closed ||
+                  current.recoveryError ||
+                  current.pending.length ||
+                  (current.permission !== "owner" &&
+                    current.permission !== "edit")
+                )
+                  return false;
+                const order = moveFlowOrder(
+                  state.confirmed,
+                  rows.map((row) => row.id),
+                  id,
+                  index,
+                );
+                if (!order) return false;
+                setOrderConflict(false);
+                const result = await request(
+                  () =>
+                    store.mutate({
+                      command: "flow.reorder",
+                      requestId: crypto.randomUUID(),
+                      budgetId: state.budgetId,
+                      order,
+                    }),
+                  {
+                    context: t("flowReorder"),
+                    onError: (error) => {
+                      if (error.code === "version_conflict") {
+                        setOrderConflict(true);
+                        // Refresh failures retain the collection's existing explicit retry state.
+                        void store.refresh().catch(() => {});
+                      }
+                    },
+                  },
+                );
+                return result.ok && !store.getSnapshot().closed;
+              }}
               disabled={blocked || !writable}
               settingsOpen={settingsOpen}
               onSettingsClose={() => setSettingsOpen(false)}
