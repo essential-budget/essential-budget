@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## Backup-startup failure during the complete push retry (2026-11-06)
+
+The ordinary push on `8878479` passes both archive suites (222 storage cases and
+30 delivery cases), including the previously intermittent large-file cleanup.
+The corrected English/Spanish WebKit grid cases and account retry case also
+pass. Chromium's Spanish backup-rotation case fails before key enrollment with
+a temporary status-service error; D1195 records the unknown cause. Its unchanged
+complete isolated case passes, followed by twenty passing initial-status checks.
+The full browser diagnostic finishes with 356 passing cases, one failure and
+one intentional WebKit installation skip in 42.3 minutes. The initial graph
+reports 29 of 30 tasks successful in 42m34.162s and exits 1 before upload; later
+gate stages do not run in that invocation. All owned disposable databases are
+absent afterward, and the private remote still has no `main` branch. No successful
+push or complete gate is claimed.
+
+The conventional branch `fix/backup-startup-diagnostics` adds failure-only trace
+retention and synthetic SQL/gateway diagnostics while preserving guaranteed
+fixture cleanup. Script types, lint, formatting and diff checks pass. No product
+code, deadline or assertion changes. The diagnostic edit occurs after the full
+run's failure, so that run cannot establish an exact-revision pass.
+The final diagnostic fixture passes the complete Spanish Chromium rotation case
+in 34.5 seconds total, and source/privacy/license checks pass. Preserve
+`.local/remote-push/backup-diagnostics-check.log`.
+
+Preserve this final diagnostic commit through the conventional branch and
+fast-forward it into `main`. The requested push remains blocked by the ordinary
+pre-push gate. The pending developer choice is to continue investigation and
+complete verification, or explicitly authorize a one-time push exception with
+these failures documented. Silence does not authorize bypassing the hook. Verify
+remote/local revision equality after a successful push. Remove the bounded
+idle-sleep assertion when handing off this blocked push. The next unused defect
+is `D1196`.
+Frontend **0.0.108**, migration `0136` and the Phase 06.3 handoff remain unchanged.
+Keep ignored logs, traces and synthetic artifacts under `.local/remote-push/`.
+
 ## Archive-cleanup interruption during the final push retry (2026-11-06)
 
 The ordinary push on `20f4762` stops after 2m35.91s when the WebKit large archive

@@ -34,14 +34,24 @@ declare const navigator: {
     }>;
   };
 };
-test.use({ syntheticGateway: true });
+test.use({ syntheticGateway: true, trace: "retain-on-failure" });
 let state: Awaited<ReturnType<typeof createBudgetBackupFixture>>;
 test.beforeAll(initializeImageTestValidator);
 test.beforeEach(async () => {
   state = await createBudgetBackupFixture();
 });
-test.afterEach(async () => {
-  await state?.dispose();
+test.afterEach(async ({ context }, info) => {
+  try {
+    if (info.status !== info.expectedStatus)
+      console.error("Synthetic backup failure evidence", {
+        failures: state?.failures.map(String),
+        refusals: state?.refusals,
+        requests: state?.requests.map((request) => request.name),
+        gateway: gateways.get(context)?.failures,
+      });
+  } finally {
+    await state?.dispose();
+  }
 });
 const modal = (page: Page) => page.locator("ion-modal.show-modal").last();
 async function open(page: Page, language: "en" | "es" = "en") {

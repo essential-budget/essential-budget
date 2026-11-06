@@ -1,5 +1,42 @@
 # Open defects
 
+## D1195: Backup status intermittently fails before key enrollment
+
+Found 2026-11-06 during the ordinary push on `8878479`, in
+`.local/remote-push/push-final-gate.log`. Chromium's Spanish rotation case fails
+after 8.6 seconds while opening the initial backup status, before key enrollment
+or rotation. Its unchanged five-second missing-key assertion sees a temporary
+service error instead. No backup-integrity failure is established. The original
+case did not retain a trace or print its synthetic gateway and SQL diagnostics.
+
+The unchanged complete rotation case passes in 33.9 seconds (34.7 seconds total),
+and twenty isolated initial-status repetitions pass in 1.3 minutes. Preserve
+`rotation-startup-diagnostic.log`, `startup-repetitions.log` and the original
+failure context under `.local/remote-push/`. These passing checks do not establish
+the original cause or erase the failure.
+
+The fixture now retains failed traces and reports synthetic SQL failures,
+refusals, request names and gateway failures before disposing its database.
+Cleanup remains in `finally`. No product code, assertion, timeout or retry bound
+changes. This diagnostic instrumentation was added during the already-failed
+full run; remaining results from that run are diagnostic evidence rather than a
+passing gate for a single committed revision. Keep this finding open pending a
+reproduced cause and complete verification.
+
+The final diagnostic fixture passes the complete Spanish Chromium rotation case
+in 33.5 seconds (34.5 seconds total); preserve
+`.local/remote-push/backup-diagnostics-check.log`. Both WebKit rotation cases also
+pass in the remaining full-run diagnostics, including Spanish in 32.0 seconds.
+Script types, lint, source/privacy/license checks and formatting pass. These
+results verify the diagnostic change's passing path, not the unknown original
+failure's cause.
+
+The full browser diagnostic finishes with 356 passing cases, this one failure
+and one intentional WebKit installation skip in 42.3 minutes. Its initial graph
+reports 29 of 30 tasks successful in 42m34.162s and exits 1 before upload. No
+subsequent gate stage runs in that invocation. All owned disposable databases
+are absent afterward; the private remote still has no `main` branch.
+
 ## D1194: WebKit archive cleanup intermittently retains an owned file lock
 
 Found 2026-11-06 during the ordinary push on `20f4762` in
