@@ -1,5 +1,27 @@
 # Open defects
 
+## D1164 — Settings range can retain an untranslated native accessible name
+
+The WebKit enlarged-flow trace exposes the existing settings range with native
+`aria-label="accessibility"` while the loaded visible section is translated. This
+may be another inherited-label initialization race; verify the actual settings
+lifecycle and both languages before correcting the settings component. The Flows
+controls have their own translated native labels and do not use this range.
+
+Status: candidate for the shared-settings work in 06.5; not changed in the flow UI
+checkpoint.
+
+## D1160 — Schedule editor gives generic feedback for invalid timing fields
+
+The new schedule editor correctly rejects incomplete definitions, but shows one
+generic validation message. The retained form identifies invalid starting payment,
+interval, selected days, start and end fields individually. Preserve the shared
+validation rules while returning typed field issues and translated, accessible
+feedback beside the relevant controls. Valid-draft browser and visual evidence does
+not establish this remaining invalid-input behavior.
+
+Status: required follow-up in 06.3 before the complete Flows gate.
+
 ## D1080: Retained category editor requires a parent-and-children type change
 
 Read-only inspection of the retained category editor shows that changing a root
