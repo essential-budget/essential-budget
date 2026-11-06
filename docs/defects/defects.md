@@ -1,5 +1,18 @@
 # Open defects
 
+## D1186: Flow touch setup intermittently leaves initial reads pending
+
+Found 2026-11-06 in `.local/remote-push/push-final.log`. The Chromium touch-order
+case fails before any gesture: its unchanged five-second initial-grid poll sees
+no rows. The private trace shows successful bootstrap/navigation responses while
+account, category and flow reads remain pending; the failure screenshot is blank.
+No unique cause is established. The unchanged focused case passes in 6.8 seconds,
+followed by five unchanged repetitions in 29.4 seconds. Preserve
+`.local/remote-push/flow-touch-diagnostic.log`, `flow-touch-repeat.log` and their
+private trace directories. The passing repetitions do not erase the full-run
+failure. No timeout, assertion or product behavior is changed. Keep this finding
+open and require an uninterrupted complete gate before upload.
+
 ## D1183: Interrupting the task runner allows the verification chain to continue
 
 Found 2026-11-06 during private-remote preparation. After an intentional interrupt

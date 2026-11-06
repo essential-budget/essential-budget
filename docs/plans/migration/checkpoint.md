@@ -25,6 +25,14 @@ finish as diagnostic evidence but cannot authorize upload, including after the
 fixture correction is applied. Commit and merge the correction, then require a
 fresh complete pre-push run against the resulting `main`.
 
+The next full run records D1186's unexplained initial flow-grid timeout; one
+unchanged focused rerun and five repetitions pass, leaving the finding open.
+It also finds D1187's obsolete offline CSS bundle name. The existing three
+current grid assets are each required in cache and fetched offline; both browser
+engines pass the corrected focused case. `fix/offline-grid-asset-check` carries
+that fixture correction and both findings. The failed full run continues only
+as diagnostic evidence, followed by a fresh complete gate on the merged revision.
+
 The next git action is the ordinary `git push -u origin main`, with the full
 pre-push hook enabled, followed by remote SHA and clean-worktree verification.
 Private logs are in `.local/remote-push/`. Historical author metadata remains
@@ -34,7 +42,7 @@ source-publication review. No new product acceptance is claimed.
 Application implementation remains at the developer-requested handoff: Phase
 06.3 atomic flow deletion and optional product-mapping reassignment, durable
 tombstone recovery and the retained bilingual confirmation. Frontend is
-**0.0.108**, migration `0136` and defect `D1186` are next, and the Phase 06
+**0.0.108**, migration `0136` and defect `D1188` are next, and the Phase 06
 website/PWA planning estimate remains approximately 45%. This checkpoint
 supersedes the earlier statement that a remote destination is still needed.
 

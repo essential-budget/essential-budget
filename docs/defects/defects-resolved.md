@@ -1,5 +1,24 @@
 # Resolved defects
 
+## D1187: Offline grid check assumes a former CSS bundle name
+
+Found 2026-11-06 during the full private-push gate. The offline cache assertion
+expects both JavaScript and CSS named `BudgetsGrid-*`; the current shared grid
+build contains `BudgetsGrid-*.js`, `DataGrid-*.js` and `DataGrid-*.css` instead.
+The budget grid imports the shared grid implementation and its stylesheet is
+emitted under the shared name. The old assertion finds only one of its two
+expected paths. Preserve `.local/remote-push/push-final.log` and the runtime
+failure context in `.local/pwa-browser-results/`.
+
+Resolution: independently require exactly one cached asset for each of those
+three current outputs and require all three fetches to return HTTP 200 while
+offline. Keep the financial-route cache exclusion, archive-route refusal,
+decoder integrity, notices and recovery-worker assertions. Both Chromium and
+WebKit pass the complete offline case (two cases in 6.3 seconds); script types,
+lint, formatting and diff review pass. Preserve
+`.local/remote-push/offline-grid-fixed.log` and `offline-grid-static.log`. No
+application bundle or cache policy changes, and no cache requirement is removed.
+
 ## D1185: Narrow budget-form test bypasses the responsive toolbar menu
 
 Found 2026-11-06 in both initial private-push logs. The English manual
