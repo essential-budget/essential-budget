@@ -187,3 +187,11 @@ export function optimisticAccountRows(
       .map((row) => Object.freeze(row)),
   );
 }
+
+/** Independent resource identities preserve the existing concurrent-write policy. */
+export function accountMutationsOverlap(
+  first: AccountCommand,
+  second: AccountCommand,
+): boolean {
+  return accountMutationResource(first) === accountMutationResource(second);
+}

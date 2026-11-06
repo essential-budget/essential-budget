@@ -1,3 +1,6 @@
+import { createFlowCollection } from "../../packages/platform/src/flow-collection.js";
+import { createBrowserFlowJournal } from "../../packages/platform/src/flow-journal.js";
+import { flowCommandSchema } from "../../packages/core/src/flows.js";
 import { createCategoryCollection } from "../../packages/platform/src/category-collection.js";
 import { createBrowserCategoryJournal } from "../../packages/platform/src/category-journal.js";
 import { categoryCommandSchema } from "../../packages/core/src/categories.js";
@@ -609,6 +612,185 @@ it("runs every shared data method against actual committed SQL and independent f
     if (step === "child") childCategoryId = saved.id;
     categoryLifetime.abort();
   }
+  const flowCreate = flowCommandSchema.parse({
+    command: "flow.create",
+    requestId: id(9970),
+    budgetId: result.budgetId,
+    input: {
+      name: " Synthetic aggregate receipt ",
+      accountId: result.accountId,
+      categoryId: flowCategory,
+      schedules: [
+        {
+          amount: 123,
+          timing: {
+            kind: "one-time",
+            oneTimeDate: "2024-02-29",
+            endDate: null,
+            startingPosition: 1,
+          },
+        },
+        {
+          amount: 456,
+          timing: {
+            kind: "weekly",
+            startDate: "2024-03-10",
+            endDate: null,
+            startingPosition: 1,
+            intervalEvery: 2,
+            weekdays: [7, 1],
+          },
+        },
+        {
+          amount: 789,
+          timing: {
+            kind: "monthly",
+            startDate: "2024-01-31",
+            endDate: null,
+            startingPosition: 1,
+            intervalEvery: 1,
+            monthDays: [32, 1],
+          },
+        },
+      ],
+    },
+  });
+  const createdFlow = await adapter.mutateFlow(session, flowCreate);
+  await expect(adapter.mutateFlow(session, flowCreate)).resolves.toEqual(
+    createdFlow,
+  );
+  const aggregate = createdFlow.entities[0]!.entity;
+  expect(aggregate).toMatchObject({
+    name: "Synthetic aggregate receipt",
+    version: 1,
+  });
+  const retained = aggregate.schedules.find(
+    (schedule) => schedule.kind === "weekly",
+  )!;
+  const flowUpdate = flowCommandSchema.parse({
+    command: "flow.update",
+    requestId: id(9971),
+    budgetId: result.budgetId,
+    flowId: aggregate.id,
+    expectedVersion: 1,
+    patch: {
+      name: "Synthetic complete schedule save",
+      schedules: [
+        {
+          amount: 456,
+          timing: {
+            kind: "weekly",
+            startDate: "2024-03-10",
+            endDate: null,
+            startingPosition: 1,
+            intervalEvery: 2,
+            weekdays: [1, 7],
+          },
+        },
+        {
+          id: retained.id,
+          amount: 456,
+          timing: {
+            kind: "weekly",
+            startDate: "2024-03-10",
+            endDate: null,
+            startingPosition: 1,
+            intervalEvery: 2,
+            weekdays: [7, 1],
+          },
+        },
+      ],
+    },
+  });
+  const flowJournal = createBrowserFlowJournal(
+    memoryStorage(),
+    { instance: session.instanceId, user: session.userId },
+    result.budgetId,
+  );
+  const flowLifetime = new AbortController();
+  const beforeFlowUpdate = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  const pendingFlows = createFlowCollection({
+    context: session,
+    lifetime: flowLifetime.signal,
+    initial: beforeFlowUpdate,
+    journal: flowJournal,
+    data: {
+      listFlows: adapter.listFlows,
+      async mutateFlow(context, command, options) {
+        await adapter.mutateFlow(context, command, options);
+        throw platformError("transport_outcome_unknown");
+      },
+    },
+  });
+  await expect(pendingFlows.mutate(flowUpdate)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(flowJournal.read()).toEqual([flowUpdate]);
+  pendingFlows.dispose();
+  const reloadedFlowState = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  const recoveredFlows = createFlowCollection({
+    context: session,
+    lifetime: flowLifetime.signal,
+    initial: reloadedFlowState,
+    journal: flowJournal,
+    data: adapter,
+  });
+  expect(recoveredFlows.getSnapshot().pending).toHaveLength(1);
+  const updatedFlow = await recoveredFlows.retry(flowUpdate.requestId);
+  expect(recoveredFlows.getSnapshot().pending).toEqual([]);
+  expect(flowJournal.read()).toEqual([]);
+  expect(recoveredFlows.getSnapshot().confirmed).toEqual(
+    reloadedFlowState.items,
+  );
+  await expect(adapter.mutateFlow(session, flowUpdate)).resolves.toEqual(
+    updatedFlow,
+  );
+  flowLifetime.abort();
+  const savedFlow = updatedFlow.entities[0]!.entity;
+  expect(savedFlow).toMatchObject({
+    id: aggregate.id,
+    version: 2,
+    name: "Synthetic complete schedule save",
+  });
+  expect(savedFlow.schedules).toHaveLength(2);
+  expect(
+    savedFlow.schedules.find((schedule) => schedule.id === retained.id),
+  ).toEqual(retained);
+  const added = savedFlow.schedules.find(
+    (schedule) => schedule.id !== retained.id,
+  )!;
+  expect(added).toMatchObject({
+    amount: 456,
+    version: 1,
+    weekdays: [1, 7],
+    resolvedPositions: [],
+    deletedPositions: [],
+  });
+  expect(
+    (
+      await adapter.listFlows(session, { budgetId: result.budgetId })
+    ).items.find((flow) => flow.id === aggregate.id),
+  ).toEqual(savedFlow);
+  expect(
+    JSON.parse(
+      await database.sql(`SELECT jsonb_build_object(
+    'rootVersion',(SELECT version FROM public.flows WHERE id='${aggregate.id}'),
+    'children',(SELECT count(*) FROM public.schedules WHERE flow_id='${aggregate.id}'),
+    'amounts',(SELECT sum(amount) FROM public.schedules WHERE flow_id='${aggregate.id}'),
+    'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE request_id IN ('${id(9970)}','${id(9971)}')),
+    'balance',(SELECT balance FROM public.accounts WHERE id='${result.accountId}'));`),
+    ),
+  ).toEqual({
+    rootVersion: 2,
+    children: 2,
+    amounts: 912,
+    receipts: 2,
+    balance: 1750,
+  });
   await database.sql(personalExportSeed);
   const personalRequest = {
     operation: "begin" as const,

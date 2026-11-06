@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## Flow state verified; continue active financial lifetime (2026-11-06)
+
+Category deletion confirmation is committed as `70ad714`, with documents-only
+mirror `b60c2af`; all 671 original non-document files and staged bytes remain
+preserved. The [flow state dependency](evidence/06.3-flow-state.md) adds strict
+aggregate receipts, deeply immutable schedules, explicit optimistic drafts and
+exact durable recovery. A shared financial collection implementation retains the
+existing account/category APIs and policies. Frontend remains 0.0.105; 06.2 and
+Phase 06 remain In progress while the 06.3 dependency has started.
+
+All 33 SQL cases, 1,048 final platform integrations, 1,358 units, seventeen final
+static/build/component tasks, 26 financial browser regressions and twenty mutation/
+recovery smoke cases pass. All 193 pure files meet four-metric 100%, with totals
+4,691/3,889/1,070/4,320. D1123–D1128 preserve their original findings and verified
+corrections. Private logs, bindings and the guarded commit receipt use
+`.local/flow-state-*`. The original collation test now installs all current schema
+after establishing C collation, preserving the backup view and original assertions.
+
+Continue directly into active flow composition. Preparation drafts in
+`.local/flow-lifetime-next/` add `budget-flow-session.ts` through the existing
+`createBudgetCollectionSession` and bind it to BrowserSession. Review those drafts;
+they are not passing implementation evidence. Add the flow owner to ready state,
+current identity journal, clear/dispose and the before-read settled drain. Validate
+three financial collections together within actual adapter admission limits, with
+held lists/cursors, close/immediate reopen and stale late results. Any current
+permission or session denial must invalidate the complete financial lifetime.
+
+Preserve independent journals across budget/user/instance changes and sign-out/
+fresh sign-in. Missing storage permits reads but blocks writes. Verify current
+cursor authority during a save, deferred full reads after settling, periodic/live
+repair and one bounded complete reopening for restore or grouped deletion events.
+Reuse existing account/category active-lifetime and browser-session scenarios;
+retain all previous tests. Classify the new owner and verification files. Migration
+`0133` and defect D1129 are next available; no new SQL mutation is assumed.
+
+Then port the retained Flows grid/editor and schedule interactions, including
+stable child identity, atomic complete saves, conflicts, explicit deletion effects,
+translation and reference comparison. Complete Planner dependencies before wiring
+Open Budget to all four real destinations. Appearance/sharing, later creation modes
+and D1080 financial-use category retyping remain open. The reference stays read-only.
+GCP, desktop, a new chat, pushes and repeated permission are not prerequisites.
+A verified commit is a continuation point; keep implementing.
+
 ## Category deletion confirmation verified; continue real financial navigation (2026-11-06)
 
 The atomic deletion prerequisite is committed as `f0bcb56`, with documents-only

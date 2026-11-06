@@ -102,6 +102,7 @@ import {
   matchesBudgetReceipt,
   matchesAccountReceipt,
   matchesCategoryReceipt,
+  matchesFlowReceipt,
   accountCommandSchema,
   accountMutationResultSchema,
   categoryCommandSchema,
@@ -299,6 +300,11 @@ export function createDataAdapter(input: {
       if (
         operation === "category.mutate" &&
         !matchesCategoryReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "flow.mutate" &&
+        !matchesFlowReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
       if (

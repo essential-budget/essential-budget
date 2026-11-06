@@ -450,3 +450,25 @@ export type { CategoryViewRow } from "@essential-budget/core";
 export type { BudgetCategorySession } from "./budget-category-session.js";
 
 export type { CategoryDeletionImpact } from "@essential-budget/core";
+
+export {
+  createFlowCollection,
+  type FlowCollection,
+} from "./flow-collection.js";
+export {
+  createBrowserFlowJournal,
+  type FlowMutationJournal,
+} from "./flow-journal.js";
+export {
+  matchesFlowReceipt,
+  initialFlowRecords,
+  applyFlowRead,
+  applyFlowReceipt,
+  revokeFlowRecords,
+  flowMutationResource,
+  optimisticFlowRows,
+  type FlowRecords,
+  type FlowPending,
+  type FlowViewRow,
+  type FlowViewSchedule,
+} from "@essential-budget/core";

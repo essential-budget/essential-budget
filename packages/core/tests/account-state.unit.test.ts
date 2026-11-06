@@ -8,6 +8,7 @@ import {
   revokeAccountRecords,
   optimisticAccountRows,
   accountMutationResource,
+  accountMutationsOverlap,
 } from "../src/account-state.js";
 const id = "00000000-0000-4000-8000-000000000001";
 const other = "00000000-0000-4000-8000-000000000002";
@@ -63,6 +64,15 @@ const read = (items = [entity], scopeRevision = 0) => ({
 });
 
 it("correlates every account action with scope, identity, version and normalized fields", () => {
+  expect(accountMutationsOverlap(create, create)).toBe(true);
+  expect(accountMutationsOverlap(create, update)).toBe(false);
+  expect(
+    accountMutationsOverlap(
+      update,
+      accountCommandSchema.parse({ ...update, requestId: other }),
+    ),
+  ).toBe(true);
+
   expect(matchesAccountReceipt(create, receipt())).toBe(true);
   for (const [command, result] of [
     [{}, receipt()],

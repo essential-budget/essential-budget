@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   budgetCommandSchema,
   categoryCommandSchema,
+  flowCommandSchema,
 } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
 import { createAdapterScope } from "../src/adapter-scope.js";
@@ -1334,4 +1335,125 @@ it("validates category deletion tombstones before accepting the committed mutati
     state.adapter.mutateCategory(state.session, command),
   ).resolves.toEqual(valid);
   state.scope.clear();
+});
+
+describe("flow aggregate receipt correlation", () => {
+  const timing = {
+    kind: "one-time",
+    oneTimeDate: "2024-02-29",
+    endDate: null,
+    startingPosition: 1,
+  };
+  const schedule = {
+    id: other,
+    budgetId: id,
+    flowId: id,
+    amount: 123,
+    kind: "one-time",
+    oneTimeDate: "2024-02-29",
+    startDate: null,
+    intervalEvery: null,
+    endDate: null,
+    startingPosition: 1,
+    weekdays: [],
+    monthDays: [],
+    resolvedPositions: [],
+    deletedPositions: [],
+    createdAt: "2026-11-06T00:00:00.000Z",
+    updatedAt: "2026-11-06T00:00:00.000Z",
+    version: 1,
+  };
+  const flow = {
+    id,
+    budgetId: id,
+    name: "Synthetic flow",
+    description: null,
+    accountId: id,
+    categoryId: id,
+    transferToAccountId: null,
+    autoPay: false,
+    showProgress: false,
+    spansPeriod: false,
+    bankDescription: null,
+    sortOrder: "1",
+    createdAt: schedule.createdAt,
+    updatedAt: schedule.updatedAt,
+    version: 1,
+    schedules: [schedule],
+  };
+  it.each(["create", "update"] as const)(
+    "keeps %s uncertain for foreign, stale, unapplied or malformed aggregate replies",
+    async (action) => {
+      const command = flowCommandSchema.parse(
+        action === "create"
+          ? {
+              command: "flow.create",
+              requestId: id,
+              budgetId: id,
+              input: {
+                name: "Synthetic flow",
+                accountId: id,
+                categoryId: id,
+                schedules: [{ amount: 123, timing }],
+              },
+            }
+          : {
+              command: "flow.update",
+              requestId: id,
+              budgetId: id,
+              flowId: id,
+              expectedVersion: 1,
+              patch: {
+                name: "Synthetic flow",
+                schedules: [{ id: other, amount: 123, timing }],
+              },
+            },
+      );
+      const saved = { ...flow, version: action === "create" ? 1 : 2 };
+      const receipt = {
+        requestId: id,
+        scopeRevision: 1,
+        entities: [{ kind: "flow", entity: saved }],
+        deleted: [],
+      };
+      let response: unknown = receipt;
+      const state = setup(async (call) => {
+        call.dispatched();
+        return response;
+      });
+      for (const entity of [
+        {
+          ...saved,
+          budgetId: other,
+          schedules: [{ ...schedule, budgetId: other }],
+        },
+        { ...saved, version: action === "create" ? 2 : 1 },
+        { ...saved, name: "Unapplied" },
+        { ...saved, schedules: [] },
+        { ...saved, schedules: [{ ...schedule, amount: 124 }] },
+        { ...saved, schedules: [{ ...schedule, oneTimeDate: "2024-03-01" }] },
+        { ...saved, schedules: [schedule, schedule] },
+      ]) {
+        response = { ...receipt, entities: [{ kind: "flow", entity }] };
+        await expect(
+          state.adapter.mutateFlow(state.session, command),
+        ).rejects.toMatchObject({
+          code: "transport_outcome_unknown",
+          requestId: id,
+        });
+      }
+      response = { ...receipt, requestId: other };
+      await expect(
+        state.adapter.mutateFlow(state.session, command),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+      response = receipt;
+      await expect(
+        state.adapter.mutateFlow(state.session, command),
+      ).resolves.toEqual(receipt);
+      state.scope.clear();
+    },
+  );
 });

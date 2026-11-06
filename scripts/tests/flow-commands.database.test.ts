@@ -682,15 +682,43 @@ describe("authorized flow aggregates and stable schedule commands", () => {
       ...create,
       input: { ...create.input, name: "Synthetic ÁRBOL" },
     };
-    expect(
-      await run(
-        `${save(first)} ${reject({ ...first, requestId: id(503), input: { ...first.input, name: "synthetic árbol" } }, "unique_violation", "EB_DUPLICATE_NAME")}`,
-        `(SELECT count(*) FROM public.flows)`,
-        1,
-        seed +
-          'ALTER TABLE public.flows ALTER COLUMN name TYPE text COLLATE "C";',
-      ),
-    ).toBe(2);
+    const isolated = await DisposableDatabase.create();
+    try {
+      await isolated.sql(
+        readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
+      );
+      const { manifest, sources } = readMigrations(process.cwd());
+      await isolated.sql(
+        migrationTransaction(
+          {
+            ...manifest,
+            migrations: manifest.migrations.filter(
+              (migration) => migration.id < "0114_",
+            ),
+          },
+          "hosted",
+          sources,
+        ),
+      );
+      await isolated.sql(
+        'ALTER TABLE public.flows ALTER COLUMN name TYPE text COLLATE "C";',
+      );
+      await isolated.sql(migrationTransaction(manifest, "hosted", sources));
+      expect(
+        await isolated.sql(
+          "SELECT attcollation::regcollation::text FROM pg_attribute WHERE attrelid='public.flows'::regclass AND attname='name';",
+        ),
+      ).toBe('"C"');
+      expect(
+        lastJson(
+          await isolated.sql(`BEGIN;${fixture}${seed}${claims()}
+        ${save(first)} ${reject({ ...first, requestId: id(503), input: { ...first.input, name: "synthetic árbol" } }, "unique_violation", "EB_DUPLICATE_NAME")}
+        RESET ROLE;SELECT to_jsonb((SELECT count(*) FROM public.flows));ROLLBACK;`),
+        ),
+      ).toBe(2);
+    } finally {
+      await isolated.dispose();
+    }
     const result = flowMutationResultSchema.parse(
       await run(
         save({
