@@ -46,7 +46,23 @@ export const accountEditorInputSchema = z
   .strictObject({ ...writable, balance: minorUnitsSchema })
   .omit({ sortOrder: true });
 export type AccountEditorInput = z.infer<typeof accountEditorInputSchema>;
+export const accountOrderSchema = z
+  .array(
+    z.strictObject({ accountId: uuidSchema, expectedVersion: versionSchema }),
+  )
+  .min(1)
+  .refine(
+    (order) =>
+      new Set(order.map((entry) => entry.accountId)).size === order.length,
+  );
+export type AccountOrder = z.infer<typeof accountOrderSchema>;
 export const accountCommandSchema = z.discriminatedUnion("command", [
+  z.strictObject({
+    command: z.literal("account.reorder"),
+    requestId: uuidSchema,
+    budgetId: uuidSchema,
+    order: accountOrderSchema,
+  }),
   z.strictObject({
     command: z.literal("account.create"),
     requestId: uuidSchema,
@@ -90,7 +106,11 @@ export const accountMutationResultSchema = z.strictObject({
         entity: accountEntitySchema,
       }),
     )
-    .length(1),
+    .min(1)
+    .refine(
+      (entries) =>
+        new Set(entries.map(({ entity }) => entity.id)).size === entries.length,
+    ),
   deleted: z.array(z.never()).length(0),
   scopeRevision: positionSchema,
 });

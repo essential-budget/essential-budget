@@ -17,6 +17,22 @@ export function matchesAccountReceipt(
   )
     return false;
   const requested = command.data;
+  if (requested.command === "account.reorder") {
+    return (
+      result.data.entities.length === requested.order.length &&
+      result.data.entities.every(({ entity }, index) => {
+        const expected = requested.order[index]!;
+        return (
+          entity.budgetId === requested.budgetId &&
+          expected.expectedVersion < Number.MAX_SAFE_INTEGER &&
+          entity.id === expected.accountId &&
+          entity.version === expected.expectedVersion + 1 &&
+          entity.sortOrder === String(index + 1)
+        );
+      })
+    );
+  }
+  if (result.data.entities.length !== 1) return false;
   const entity = result.data.entities[0]!.entity;
   if (entity.budgetId !== requested.budgetId) return false;
   if (requested.command === "account.create") {

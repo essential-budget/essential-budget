@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.2 account ordering checkpoint](evidence/06.2-account-order.md) adds one
+transactional complete-list reorder with current versions, server-derived ranks,
+exact replay and filtered dragging. All 91 selected SQL cases, 978 platform cases,
+1,300 units and seventeen final static/build/component tasks pass. All 182 pure
+files meet per-file four-metric 100%. All 38 account browser cases and eight
+enabled-grid reference comparisons and all twenty mutation/recovery smoke cases
+pass. Frontend is 0.0.101.
+Continue replacement deletion with dependent cleanup, then categories and complete
+financial navigation. Phase 06.2/Phase 06 remain In progress without GCP or desktop.
+
 The [06.2 retained account screens](evidence/06.2-account-ui.md) now support an
 actual Accounts route, exact currency editing, repeated-conflict review, durable
 uncertain-save recovery, name search and independent column preferences. All 28

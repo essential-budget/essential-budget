@@ -68,14 +68,18 @@ export function applyAccountReceipt(
   input: unknown,
 ): AccountRecords {
   const result = accountMutationResultSchema.parse(input);
-  const entity = result.entities[0]!.entity;
-  if (entity.budgetId !== state.budgetId)
+  if (result.entities.some(({ entity }) => entity.budgetId !== state.budgetId))
     throw new DomainError("invalid_input");
   if (state.permission === null || result.scopeRevision <= state.readRevision)
     return state;
   const rows = new Map(state.rows.map((row) => [row.id, row]));
-  if (entity.version <= (rows.get(entity.id)?.version ?? 0)) return state;
-  rows.set(entity.id, entity);
+  let changed = false;
+  for (const { entity } of result.entities) {
+    if (entity.version <= (rows.get(entity.id)?.version ?? 0)) continue;
+    rows.set(entity.id, entity);
+    changed = true;
+  }
+  if (!changed) return state;
   return freeze({
     ...state,
     scopeRevision: Math.max(state.scopeRevision, result.scopeRevision),
@@ -86,6 +90,7 @@ export function revokeAccountRecords(state: AccountRecords): AccountRecords {
   return freeze({ ...state, permission: null, rows: [] });
 }
 export function accountMutationResource(command: AccountCommand): string {
+  if (command.command === "account.reorder") return `order:${command.budgetId}`;
   return command.command === "account.create"
     ? `create:${command.requestId}`
     : command.accountId;
@@ -111,6 +116,16 @@ export function optimisticAccountRows(
           version: null,
           bankAccountId: null,
           pending: status,
+        });
+      } else if (command.command === "account.reorder") {
+        command.order.forEach((entry, index) => {
+          const row = rows.get(entry.accountId);
+          if (row)
+            rows.set(row.id, {
+              ...row,
+              sortOrder: String(index + 1),
+              pending: status,
+            });
         });
       } else {
         const row = rows.get(command.accountId);

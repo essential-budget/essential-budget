@@ -634,3 +634,232 @@ test("retrying a selection conflict refreshes its version before reopening the b
     expectedVersion: 2,
   });
 });
+
+async function seedOrder() {
+  await seed();
+  await state!.query(
+    `UPDATE public.accounts SET sort_order=1 WHERE id='${id(40)}';
+    INSERT INTO public.accounts(id,budget_id,name,type,balance,sort_order,icon_name) VALUES
+    ('${id(41)}','${budget}','Reserve','savings',4000,2,'PiggyBank'),
+    ('${id(42)}','${budget}','Cash travel','checking',100,3,'Wallet');SELECT to_jsonb(true);`,
+  );
+}
+async function dragAccount(page: Page, from: string, to: string) {
+  const row = (name: string) =>
+    grid(page)
+      .getByRole("row")
+      .filter({ has: page.getByRole("gridcell", { name, exact: true }) });
+  await expect(row(from).locator(".drag-handle")).not.toHaveClass(/disabled/);
+  const source = await row(from).locator(".drag-handle").boundingBox();
+  const target = await row(to).boundingBox();
+  if (!source || !target)
+    throw new Error("Visible synthetic account drag targets required");
+  await page.mouse.move(
+    source.x + source.width / 2,
+    source.y + source.height / 2,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    source.x + source.width / 2,
+    target.y + target.height / 2,
+    { steps: 12 },
+  );
+  await page.mouse.up();
+}
+const visibleAccountIds = (page: Page) =>
+  grid(page)
+    .locator(".ag-row")
+    .evaluateAll((rows) =>
+      [...rows]
+        .sort(
+          (a, b) =>
+            a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+        )
+        .map((row) => row.getAttribute("row-id")),
+    );
+for (const language of ["en", "es"] as const) {
+  test(`${language} filtered account dragging preserves hidden neighbors and survives reload`, async ({
+    page,
+    context,
+  }) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    state = await createOnboardingFixture(language, true);
+    await seedOrder();
+    await page.setViewportSize({ width: 1024, height: 852 });
+    await open(page, origins.get(context)!, language);
+    await expect
+      .poll(() => visibleAccountIds(page))
+      .toEqual([id(40), id(41), id(42)]);
+    await page
+      .getByRole("button", { name: labels.search, exact: true })
+      .click();
+    await page
+      .getByRole("searchbox", { name: labels.searchBar, exact: true })
+      .fill("Cash");
+    await expect.poll(() => visibleAccountIds(page)).toEqual([id(40), id(42)]);
+    await dragAccount(page, "Cash travel", "Cash");
+    await expect.poll(() => visibleAccountIds(page)).toEqual([id(42), id(40)]);
+    await expect(grid(page).locator(`.ag-row[row-id="${id(42)}"]`)).toHaveClass(
+      /ag-row-selected/,
+    );
+    await expect.poll(() => commands().length).toBe(1);
+    await expect
+      .poll(() =>
+        state!.query(
+          `SELECT jsonb_agg(id ORDER BY sort_order,id) FROM public.accounts;`,
+        ),
+      )
+      .toEqual([id(42), id(40), id(41)]);
+    expect(commands()[0]).toMatchObject({
+      command: "account.reorder",
+      order: [
+        { accountId: id(42), expectedVersion: 1 },
+        { accountId: id(40), expectedVersion: 1 },
+        { accountId: id(41), expectedVersion: 1 },
+      ],
+    });
+    await page.reload();
+    await expect
+      .poll(() => visibleAccountIds(page))
+      .toEqual([id(42), id(40), id(41)]);
+    expect(
+      await state.query(
+        "SELECT jsonb_build_object('versions',(SELECT jsonb_agg(version ORDER BY id) FROM public.accounts),'balances',(SELECT jsonb_agg(balance ORDER BY id) FROM public.accounts),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='account.reorder'));",
+      ),
+    ).toEqual({
+      versions: [2, 2, 2],
+      balances: [1234, 4000, 100],
+      receipts: 1,
+    });
+  });
+}
+
+test("a lost account order response survives reload and replays one complete transaction", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seedOrder();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  await expect
+    .poll(() => visibleAccountIds(page))
+    .toEqual([id(40), id(41), id(42)]);
+  state.loseNext("fn_account_mutate");
+  await dragAccount(page, "Cash travel", "Cash");
+  const uncertain = () =>
+    accountPage(page)
+      .getByRole("status")
+      .filter({ hasText: commonEn.accountUnconfirmed });
+  await expect(uncertain()).toBeVisible();
+  expect(commands()).toHaveLength(1);
+  await page.reload();
+  await expect(uncertain()).toBeVisible();
+  await uncertain()
+    .getByRole("button", { name: commonEn.retry, exact: true })
+    .click();
+  await expect(uncertain()).toHaveCount(0);
+  await expect
+    .poll(() => visibleAccountIds(page))
+    .toEqual([id(42), id(40), id(41)]);
+  expect(commands()).toHaveLength(2);
+  expect(commands()[0]).toEqual(commands()[1]);
+  expect(
+    await state.query(
+      "SELECT jsonb_build_object('versions',(SELECT jsonb_agg(version ORDER BY id) FROM public.accounts),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='account.reorder'),'events',(SELECT count(*) FROM public.scope_changes WHERE entity_kind='account'));",
+    ),
+  ).toEqual({ versions: [2, 2, 2], receipts: 1, events: 3 });
+});
+
+test("a stale account order refreshes current rows and only a new drag retries the reviewed order", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seedOrder();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  await expect
+    .poll(() => visibleAccountIds(page))
+    .toEqual([id(40), id(41), id(42)]);
+  state.holdNext("fn_accounts_read");
+  await action(page, commonEn.refreshAccounts);
+  await expect.poll(state.waiting).toBe(true);
+  await otherWrite(1, "Cash updated", 900);
+  state.release();
+  await expect(
+    page.getByRole("button", { name: commonEn.refreshAccounts, exact: true }),
+  ).toBeEnabled();
+  await dragAccount(page, "Cash travel", "Cash");
+  await expect(
+    accountPage(page)
+      .getByRole("alert")
+      .filter({ hasText: commonEn.accountOrderChanged }),
+  ).toBeVisible();
+  await expect(
+    grid(page).getByRole("gridcell", { name: "Cash updated", exact: true }),
+  ).toBeVisible();
+  expect(commands()).toHaveLength(1);
+  expect(
+    await state.query(
+      "SELECT jsonb_build_object('versions',(SELECT jsonb_agg(version ORDER BY id) FROM public.accounts),'order',(SELECT jsonb_agg(id ORDER BY sort_order,id) FROM public.accounts),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='account.reorder'));",
+    ),
+  ).toEqual({
+    versions: [2, 1, 1],
+    order: [id(40), id(41), id(42)],
+    receipts: 0,
+  });
+  await dragAccount(page, "Cash travel", "Cash updated");
+  await expect
+    .poll(() => visibleAccountIds(page))
+    .toEqual([id(42), id(40), id(41)]);
+  await expect
+    .poll(() =>
+      state!.query(
+        "SELECT jsonb_agg(version ORDER BY id) FROM public.accounts;",
+      ),
+    )
+    .toEqual([3, 2, 2]);
+  expect(commands()).toHaveLength(2);
+  expect(commands()[0]?.requestId).not.toBe(commands()[1]?.requestId);
+  expect(commands()[1]).toMatchObject({
+    order: [
+      { accountId: id(42), expectedVersion: 1 },
+      { accountId: id(40), expectedVersion: 2 },
+      { accountId: id(41), expectedVersion: 1 },
+    ],
+  });
+});
+
+test("account icon and keyboard selection remain stable while a permission downgrade disables dragging", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seedOrder();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  const row = grid(page).locator(`.ag-row[row-id="${id(42)}"]`);
+  const handle = row.locator(".drag-handle");
+  const name = row.getByRole("gridcell", { name: "Cash travel", exact: true });
+  await handle.click();
+  await expect(row).toHaveClass(/ag-row-selected/);
+  await handle.click();
+  await expect(row).toHaveClass(/ag-row-selected/);
+  await name.click();
+  await expect(row).not.toHaveClass(/ag-row-selected/);
+  await name.focus();
+  await page.keyboard.press("Enter");
+  await expect(row).toHaveClass(/ag-row-selected/);
+  await page.keyboard.press("Space");
+  await expect(row).not.toHaveClass(/ag-row-selected/);
+  expect(commands()).toEqual([]);
+  await state.query(
+    `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}';SELECT to_jsonb(true);`,
+  );
+  await action(page, commonEn.refreshAccounts);
+  await expect(handle).toHaveClass(/disabled/);
+  await name.click();
+  await expect(row).toHaveClass(/ag-row-selected/);
+  expect(commands()).toEqual([]);
+});

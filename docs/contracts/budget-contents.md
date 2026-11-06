@@ -98,7 +98,7 @@ writes coalesce. Closing the lifetime clears observers and financial state, canc
 work and rejects late publication without erasing durable uncertain requests.
 
 The collection delegates active lifetime and Realtime composition to the owner
-below. Account deletion and transactional ordering remain explicit 06.2 work.
+below. Account deletion remains explicit 06.2 work.
 The retained route, editor and grid consume this boundary as described below.
 
 ## Active budget accounts
@@ -172,5 +172,29 @@ accept independent account columns in personal export and restore. It adds no
 object, grant or financial field and does not change the archive version. Shared
 grid schemas reject duplicate columns, invalid widths and
 unknown fields. Storage failure preserves the prior visible layout and offers
-retry. Transactional account ordering, replacement deletion, categories and
+retry. Replacement deletion, categories and
 complete 06.2 acceptance remain open.
+
+## Atomic account ordering
+
+`account.reorder` carries a complete unique list of account identifiers and their
+expected versions. Shared migration `0126` checks current writer authority,
+complete same-budget membership and every expected version under the existing
+budget lock. Canonical integer ranks and all next versions commit together with
+one batch revision, delivery intent and durable receipt. Rebalancing handles ties
+and exhausted fractional precision. Financial fields and bank links stay unchanged;
+missing or stale members and version/revision overflow roll back the whole write.
+Replay checks current authority and returns the original normalized receipt.
+
+Multi-account receipts validate every identifier, next version and requested
+position. Existing single-account commands retain exact one-entity correlation.
+State merges each version independently while preserving the complete-read fence.
+The scoped journal, exact unknown-outcome retry and separate optimistic rows are
+shared with the editor. No archive field or event payload kind is added: existing
+account upserts carry each new version with a distinct ordinal in one revision.
+
+The grid maps filtered drop targets into the full confirmed order. Dragging and
+icon interaction select a row; ordinary row and keyboard activation toggle it.
+An uncertain order blocks further writes until explicit replay. A version conflict
+refreshes current rows and leaves a translated notice; another drag creates a new
+request with current versions. There is no automatic resubmission of a stale order.

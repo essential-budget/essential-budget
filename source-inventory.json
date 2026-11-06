@@ -5074,5 +5074,21 @@
   "scripts/browser/toolbar-fixture.ts": {
     "kind": "fixture",
     "reason": "Native browser interactions follow accessible toolbar overflow without changing viewport or force-clicking"
+  },
+  "packages/core/src/account-order.ts": {
+    "kind": "pure",
+    "reason": "Maps a filtered drop to a complete immutable versioned account order"
+  },
+  "packages/core/tests/account-order.unit.test.ts": {
+    "kind": "test",
+    "reason": "Account ordering contracts, filtered position and batch receipt reconciliation"
+  },
+  "supabase/migrations/0126_account_order.sql": {
+    "kind": "effect",
+    "reason": "Authoritative full-membership/version ordering transaction and durable receipt replay under existing privileges"
+  },
+  "scripts/tests/account-order.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable PostgreSQL ordering authorization, atomic rebalance, exact replay and overflow rollback"
   }
 }

@@ -100,7 +100,7 @@ export default function AccountsGrid({
   currency: string;
   darkBackground: boolean;
   selected: string | null;
-  onSelect(id: string): void;
+  onSelect(id: string | null): void;
   onEdit(id: string): void;
   onReorder?: (id: string, index: number) => void;
   disabled: boolean;
@@ -258,7 +258,14 @@ export default function AccountsGrid({
           onGridReady={(event) => initialize(event.api)}
           onNewColumnsLoaded={(event) => applyCurrent(event.api)}
           onRowClicked={(event) => {
-            if (event.data && !event.data.pending) onSelect(event.data.id);
+            if (event.data && !event.data.pending) {
+              const target = event.event?.target;
+              const handle =
+                target instanceof Element && target.closest(".drag-handle");
+              onSelect(
+                handle || selected !== event.data.id ? event.data.id : null,
+              );
+            }
           }}
           onRowDoubleClicked={(event) => {
             if (event.data && !event.data.pending) onEdit(event.data.id);
@@ -271,7 +278,7 @@ export default function AccountsGrid({
               !event.data.pending
             ) {
               event.event.preventDefault();
-              onSelect(event.data.id);
+              onSelect(selected === event.data.id ? null : event.data.id);
             }
           }}
           onRowDragEnter={(event) => {

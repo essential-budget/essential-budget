@@ -467,3 +467,105 @@ it("installs write promises before notification and allows explicit retry after 
   expect(f.data.mutateAccount).toHaveBeenCalledTimes(2);
   f.store.dispose();
 });
+
+it("recovers an uncertain complete account order through the same journal and receipt", async () => {
+  const storage = memoryStorage();
+  const journal = createBrowserAccountJournal(
+    storage,
+    { instance: id, user: id },
+    id,
+  );
+  const ordered = accountCommandSchema.parse({
+    command: "account.reorder",
+    requestId: third,
+    budgetId: id,
+    order: [
+      { accountId: other, expectedVersion: 1 },
+      { accountId: id, expectedVersion: 1 },
+    ],
+  });
+  const saved: AccountMutationResult = {
+    requestId: third,
+    scopeRevision: 5,
+    deleted: [],
+    entities: [
+      {
+        kind: "account",
+        entity: {
+          ...entity,
+          id: other,
+          name: "Reserve",
+          version: 2,
+          sortOrder: "1",
+        },
+      },
+      { kind: "account", entity: { ...entity, version: 2, sortOrder: "2" } },
+    ],
+  };
+  const data = {
+    listAccounts: vi.fn<DataAdapter["listAccounts"]>(),
+    mutateAccount: vi
+      .fn<DataAdapter["mutateAccount"]>()
+      .mockRejectedValueOnce(platformError("transport_outcome_unknown"))
+      .mockResolvedValue(saved),
+  };
+  const before = createAccountCollection({
+    context,
+    lifetime: new AbortController().signal,
+    data,
+    journal,
+    initial: {
+      ...initial,
+      items: [
+        entity,
+        { ...entity, id: other, name: "Reserve", sortOrder: "2" },
+      ],
+    },
+  });
+  await expect(before.mutate(ordered)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(before.getSnapshot().rows.map((row) => row.id)).toEqual([other, id]);
+  expect(before.getSnapshot().confirmed.map((row) => row.id)).toEqual([
+    id,
+    other,
+  ]);
+  before.dispose();
+  const after = createAccountCollection({
+    context,
+    lifetime: new AbortController().signal,
+    data,
+    journal: createBrowserAccountJournal(
+      storage,
+      { instance: id, user: id },
+      id,
+    ),
+    initial: {
+      ...initial,
+      scopeRevision: 5,
+      items: saved.entities.map((value) => value.entity),
+    },
+  });
+  try {
+    expect(after.getSnapshot().pending).toHaveLength(1);
+    expect(after.getSnapshot().rows.every((row) => row.pending === null)).toBe(
+      true,
+    );
+    await after.retry(third);
+    expect(after.getSnapshot().pending).toEqual([]);
+    expect(
+      after.getSnapshot().confirmed.map((row) => [row.id, row.version]),
+    ).toEqual([
+      [other, 2],
+      [id, 2],
+    ]);
+    expect(data.mutateAccount).toHaveBeenCalledTimes(2);
+    expect(data.mutateAccount.mock.calls.map((call) => call[1])).toEqual([
+      ordered,
+      ordered,
+    ]);
+    expect(journal.read()).toEqual([]);
+  } finally {
+    after.dispose();
+  }
+});

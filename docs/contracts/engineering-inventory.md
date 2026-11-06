@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1269 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1273 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic account ordering in 06.2
+
+The [ordering checkpoint](../plans/migration/evidence/06.2-account-order.md) adds
+one pure filtered-drop helper and extends existing command, receipt and immutable
+state contracts. Shared migration `0126` replaces existing routines without new
+identities, grants or stored fields. It derives ranks under the same locks and
+uses the existing batch event routine. All 182 pure files meet four-metric 100%
+across 1,300 units; 91 selected SQL and 978 platform cases pass. All 38 account
+browser cases and eight enabled-grid reference comparisons pass. Frontend advances
+to 0.0.101. Replacement deletion and categories retain their phase owners.
 
 ## Retained account UI in 06.2
 

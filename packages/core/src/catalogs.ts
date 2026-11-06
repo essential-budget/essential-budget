@@ -145,6 +145,9 @@ export const commonEn = {
   viewAccount: "View Account",
   deleteAccount: "Delete Account",
   accountChangedSinceOpen: "This account changed since you opened it.",
+  accountReorder: "Reorder accounts",
+  accountOrderChanged:
+    "The accounts changed. Review the current order, then drag again.",
   accountUnconfirmed:
     "Your save needs confirmation. Save again to check the same request before making other changes.",
   amountRequired: "Enter an amount.",
@@ -658,6 +661,9 @@ export const commonEs = {
   viewAccount: "Ver cuenta",
   deleteAccount: "Eliminar cuenta",
   accountChangedSinceOpen: "Esta cuenta cambió desde que la abriste.",
+  accountReorder: "Reordenar cuentas",
+  accountOrderChanged:
+    "Las cuentas cambiaron. Revisa el orden actual y vuelve a arrastrar.",
   accountUnconfirmed:
     "Es necesario confirmar el guardado. Guarda de nuevo para comprobar la misma solicitud antes de hacer otros cambios.",
   amountRequired: "Escribe un importe.",

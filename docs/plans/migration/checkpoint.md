@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## Account ordering verified; continue replacement deletion (2026-11-05)
+
+The account screen checkpoint is committed as `933a29c`, with documents-only
+mirror `2020fb4`; all 671 original non-document files and staged bytes remain
+preserved. The new ordering checkpoint advances frontend to 0.0.101. See
+[ordering evidence](evidence/06.2-account-order.md) and the resulting guarded
+receipt at `.local/account-order-commit-receipt.json`.
+
+All 91 selected SQL cases, 978 platform integrations and 1,300 units pass. All
+182 pure files meet four-metric 100%, totaling 4,253/3,421/930/3,926. All 38 account
+browser cases, eight enabled-grid visual pairs and seventeen final static/build/
+component tasks and all twenty mutation/recovery smoke cases pass. Source/coverage
+binding and owned-resource cleanup pass. D1064 preserves the review finding and verified selection
+correction. The strict result matcher keeps single-account commands at exactly
+one entity while complete order receipts reconcile every account version.
+
+Continue directly into replacement-on-delete and dependent cleanup. Inspect the
+retained deletion dialog and backend behavior read-only. Its impact count includes
+both source and transfer-destination flows, fails closed when unknown, and defaults
+to retaining flows in another account when a replacement is available. Preserve
+its layout and bilingual behavior without copying retired infrastructure.
+
+Create an authorized current-impact read and a strict transactional delete command.
+Recheck account/replacement versions, complete impact and current rights inside the
+write transaction. Preserve same-budget references, amount safety, bank ownership
+guards, exact uncertain replay, minimal events and backup recoverability. Count
+and mutate dependent flows, schedules/occurrence state and history deliberately;
+do not rely on foreign-key cascades to silently decide user-visible semantics.
+Review historical snapshots and immutable import/source guards before choosing
+replacement or deletion behavior. A replacement that would make a self-transfer
+needs explicit validated handling rather than silently losing that flow.
+
+Existing account references occur in flows, history, receipts, import batches,
+source identities and bank transactions. Their foreign-key nulling alone does not
+establish versions, events or preservation semantics. Linked bank-account removal
+requires the existing owner-only policy. Whole-budget deletion remains separate.
+
+Then continue category CRUD/tree ordering/replacement and real first-empty
+Accounts/Categories/Flows/Planner navigation. No GCP, desktop detour, new chat,
+push or additional permission is required. Keep implementing immediately after
+the guarded local commit. Next unused defect ID is D1065.
+
 ## Retained account screens verified; continue transactional ordering (2026-11-05)
 
 The prior atomic account edit is committed as `25fcc87`, with documents-only

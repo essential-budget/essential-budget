@@ -82,7 +82,9 @@ Existing metadata-only and balance-only contracts remain unchanged. The retained
 editor/grid now has an [account screen checkpoint](evidence/06.2-account-ui.md):
 an explicit Accounts route, exact currency input, repeated-conflict review,
 uncertain-write recovery, search and independent column preferences. Frontend
-advances to 0.0.100. Transactional row ordering, replacement-on-delete, categories
+advances to 0.0.100. The [transactional ordering checkpoint](evidence/06.2-account-order.md)
+then adds complete versioned account ordering, atomic rebalance, filtered dragging
+and durable replay, advancing frontend to 0.0.101. Replacement-on-delete, categories
 and complete first-empty setup navigation remain required.
 
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.

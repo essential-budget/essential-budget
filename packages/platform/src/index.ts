@@ -70,6 +70,8 @@ export {
   type BudgetEntity,
   type BudgetMutationResult,
   accountCommandSchema,
+  moveAccountOrder,
+  type AccountOrder,
   accountEntitySchema,
   accountMutationResultSchema,
   accountTotalsSchema,

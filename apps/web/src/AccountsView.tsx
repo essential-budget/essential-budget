@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next";
 import {
   errorTranslationKey,
   filterAccountRows,
+  moveAccountOrder,
   type AccountCollection,
   type AccountEntity,
   type CollectionConvergence,
@@ -62,6 +63,7 @@ export function AccountsView({
     account: Readonly<AccountEntity> | null;
   } | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [orderConflict, setOrderConflict] = useState(false);
   const [dark, setDark] = useState(() =>
     document.documentElement.classList.contains("ion-palette-dark"),
   );
@@ -131,6 +133,11 @@ export function AccountsView({
         ]}
       />
       {convergence && <LiveStatus convergence={convergence} />}
+      {orderConflict && (
+        <p role="alert" className="budget-notice">
+          {t("accountOrderChanged")}
+        </p>
+      )}
       {state.recoveryError && (
         <div role="alert" className="budget-notice">
           <p>{t("budgetRecoveryError")}</p>
@@ -177,10 +184,38 @@ export function AccountsView({
               currency={currency}
               darkBackground={dark}
               selected={selected}
-              onSelect={(id) =>
-                setSelected((prior) => (prior === id ? null : id))
-              }
+              onSelect={setSelected}
               onEdit={open}
+              onReorder={(id, index) => {
+                if (blocked || !writable) return;
+                const order = moveAccountOrder(
+                  state.confirmed,
+                  rows.map((row) => row.id),
+                  id,
+                  index,
+                );
+                if (!order) return;
+                setOrderConflict(false);
+                void request(
+                  () =>
+                    store.mutate({
+                      command: "account.reorder",
+                      requestId: crypto.randomUUID(),
+                      budgetId: state.budgetId,
+                      order,
+                    }),
+                  {
+                    context: t("accountReorder"),
+                    onError: (error) => {
+                      if (error.code === "version_conflict") {
+                        setOrderConflict(true);
+                        // The collection exposes a failed refresh with its retry control.
+                        void store.refresh().catch(() => {});
+                      }
+                    },
+                  },
+                );
+              }}
               disabled={blocked || !writable}
               settingsOpen={settingsOpen}
               onSettingsClose={() => setSettingsOpen(false)}
