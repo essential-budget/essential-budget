@@ -261,3 +261,24 @@ it("reports the deferred native collection read as unavailable before invoking I
   ).rejects.toMatchObject({ code: "capability_unavailable" });
   expect(state.effects.invoke).toHaveBeenCalledTimes(1);
 });
+
+it("refuses category impact at the native transport before preparing an IPC request", async () => {
+  const scope = createAdapterScope();
+  const connection = scope.select({ connectionId: id, mode: "local" });
+  const session = scope.bind(connection, ready);
+  const effects = { callId: vi.fn(() => id), invoke: vi.fn() };
+  const dispatched = vi.fn();
+  await expect(
+    createNativeDataTransport(effects).execute({
+      operation: "category-deletion.read",
+      context: session,
+      request: { budgetId: id, categoryId: other },
+      signal: new AbortController().signal,
+      dispatched,
+    }),
+  ).rejects.toMatchObject({ code: "capability_unavailable" });
+  expect(effects.callId).not.toHaveBeenCalled();
+  expect(effects.invoke).not.toHaveBeenCalled();
+  expect(dispatched).not.toHaveBeenCalled();
+  scope.clear();
+});

@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1315 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1319 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Current category deletion impact in 06.2
+
+A strict pure snapshot/correlation schema and the existing scoped data adapter
+expose current category deletion-impact reads. Shared
+migration `0131` adds one stable authorized read with separate child, base-flow,
+occurrence-override and retained-history counts. Replacement snapshots must be
+unique, same-budget and same-type, excluding self and children. This read never
+authorizes a write. No stored field, dependency or archive format changes; frontend
+remains 0.0.104. All 95 final SQL/privilege cases, seventeen actual adapter/SQL
+cases, 1,023 platform integrations, 1,345 units, seventeen static/build/component
+tasks and twenty mutation/recovery smoke cases pass. All 191 pure TypeScript files
+meet four-metric 100%. See the
+[impact evidence](../plans/migration/evidence/06.2-category-deletion-impact.md).
 
 ## Retained category drag controls in 06.2
 

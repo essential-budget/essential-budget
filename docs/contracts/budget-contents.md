@@ -57,6 +57,34 @@ the reviewed state. The retained confirmation uses this snapshot and states hist
 explicitly.
 No stored field, event or recovery format changes with this read.
 
+## Current category deletion impact
+
+`readCategoryDeletionImpact` accepts only `{ budgetId, categoryId }`. One stable
+statement checks the current session, instance membership and budget Edit/Owner
+permission, then returns the exact category, its current version, budget revision,
+separate reference counts and full eligible replacement snapshots. Viewers and
+unrelated instance administrators cannot inspect this deletion analysis. Missing
+and inaccessible targets share the denied result.
+
+Counts distinguish direct children, base flows filed under the category,
+occurrence changes explicitly overriding that category, and historical rows whose
+live category link still names it. Historical rows count even when their live flow
+or schedule link is detached. Override-only references never inflate the base-flow
+count. Replacement choices are unique, from the same budget and financial type,
+and exclude the target and its children; other roots and leaves remain eligible.
+
+The strict schema rejects unsafe counts, malformed entities and ineligible
+replacement snapshots. The adapter independently correlates the requested category
+and budget, scopes the read to the current session, cancels stale responses and
+releases bounded request slots after failure or timeout. Deferred native reads
+return capability unavailable before IPC. This is a website/PWA boundary and
+requires no GCP.
+
+These counts describe current references; they neither authorize nor perform a
+deletion. The subsequent transaction must recheck its reviewed versions, budget
+revision, reference graph and current write permissions together. No stored field,
+financial value, event or archive format changes with this read.
+
 ## Budget-entry lifetime
 
 `BrowserSession.ready().budgetEntry` owns a single active financial opening for

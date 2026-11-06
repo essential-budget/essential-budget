@@ -2792,6 +2792,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_category_deletion_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_category_mutate: {
         Args: {
           request: DatabaseJson | null;

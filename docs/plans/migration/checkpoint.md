@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Category deletion impact verified; continue atomic replacement deletion (2026-11-06)
+
+Retained dragging is committed as `974c1a3`, with documents-only mirror `10dd303`;
+its guarded receipt preserves all 671 original non-document files and staged bytes.
+The new [impact checkpoint](evidence/06.2-category-deletion-impact.md) adds
+`readCategoryDeletionImpact` and shared migration `0131`: one current-authority
+snapshot with exact category/version/revision, separate direct-child, base-flow,
+occurrence-override and historical-reference counts, and same-budget/type eligible
+replacements. The adapter validates/correlates every response and retains session
+leases, bounded reads and cleanup. Native reads remain explicitly unavailable
+before IPC; no stored financial field or archive format changes.
+
+All 95 final SQL/privilege cases, seventeen actual adapter/SQL cases, 1,023 platform
+integrations with four workers, 1,345 units, seventeen static/build/component tasks
+and twenty mutation/recovery smoke cases pass. All 191 pure TypeScript files meet
+four-metric 100%. Frontend remains 0.0.104. Logs, exact source/report bindings and
+the guarded local commit receipt use `.local/category-deletion-impact-*`.
+Phase 06.2 and Phase 06 remain In progress.
+
+Continue directly with `category.delete` and migration `0132`. Require exact target
+version and reviewed budget revision, plus a versioned explicit replacement when
+base flows need one. Recheck current authorization, children, current references,
+replacement type/budget and all version/financial bounds inside the existing
+budget-locked transaction. Preserve the current receipt/journal protocol, strict
+correlation, tombstones, financial refresh and exact unknown-outcome replay.
+
+The retained behavior moves base flows without deleting their schedules, payments
+or history; children block deletion. Historical labels stay in immutable snapshots.
+Occurrence category overrides clear to inheritance, so inspect effective occurrence
+contexts and payment/resolve/unresolve invariants before coding that mutation.
+A direction-changing override cannot silently change recorded account balances or
+make a later undo inconsistent. Document and test that coherence explicitly before
+accepting the command; D1080's financial-use retyping also remains open. The private
+`.local/category-deletion-next.txt` retains the reference review and earlier drafts;
+its impact drafts are now superseded by verified source.
+
+Prove rollback, current permission before replay, stale reviews, overflow, hostile
+input, dependent retention and synchronized races under both supported isolation
+levels. Then port the retained bilingual confirmation and complete first-empty
+financial navigation and remaining dependencies. Migration `0132` and defect ID
+D1113 are next available. GCP, desktop validation, a new chat, pushes and repeated
+permission are not prerequisites. This checkpoint is a continuation point; keep
+implementing.
+
 ## Retained category dragging verified; continue category deletion impact (2026-11-05)
 
 The atomic ordering command is committed as `faa99ec`, with documents-only mirror

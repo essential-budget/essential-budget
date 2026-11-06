@@ -21,6 +21,7 @@ const names = z.enum([
   "fn_changes_read",
   "fn_accounts_read",
   "fn_account_deletion_read",
+  "fn_category_deletion_read",
   "fn_categories_read",
   "fn_flows_read",
   "fn_account_mutate",

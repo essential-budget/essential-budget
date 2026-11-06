@@ -5258,5 +5258,21 @@
   "apps/web/src/CategoryDragTree.tsx": {
     "kind": "effect",
     "reason": "Retained category tree, toolbar, selection, scoped mutation recovery and dialog lifecycle; domain projection and colors use core."
+  },
+  "packages/core/src/category-deletion.ts": {
+    "kind": "pure",
+    "reason": "Strict category deletion-impact snapshots, eligible replacements and request correlation."
+  },
+  "packages/core/tests/category-deletion.unit.test.ts": {
+    "kind": "test",
+    "reason": "Category deletion-impact schema, replacement eligibility and request correlation unit tests."
+  },
+  "scripts/tests/category-deletion-impact.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL category deletion-impact counts, permission boundaries and routine privileges."
+  },
+  "supabase/migrations/0131_category_deletion_impact.sql": {
+    "kind": "effect",
+    "reason": "Authorized stable category deletion-impact read and application-role execution grants."
   }
 }

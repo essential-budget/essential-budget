@@ -278,6 +278,129 @@ describe("authorized account deletion impact", () => {
   });
 });
 
+describe("authorized category deletion impact", () => {
+  const request = { budgetId: id, categoryId: other };
+  const ownership = {
+    budgetId: id,
+    permission: "owner",
+    scopeRevision: 2,
+    category: {
+      id: other,
+      budgetId: id,
+      version: 2,
+      name: "Synthetic category",
+      type: "expense",
+      parentId: null,
+      description: null,
+      iconName: null,
+      sortOrder: "1",
+      createdAt: "2026-10-18T00:00:00.000Z",
+      updatedAt: "2026-10-18T00:00:00.000Z",
+    },
+    affected: {
+      subcategories: 0,
+      flows: 0,
+      occurrenceChanges: 0,
+      history: 0,
+    },
+    replacements: [],
+  };
+  it("validates its target before dispatch and rejects malformed or foreign snapshots", async () => {
+    let response: unknown = ownership;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.readCategoryDeletionImpact(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readCategoryDeletionImpact(state.session, request),
+    ).resolves.toEqual(ownership);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "category-deletion.read",
+      request,
+    });
+    for (const invalid of [
+      {
+        ...ownership,
+        budgetId: other,
+        category: { ...ownership.category, budgetId: other },
+      },
+      { ...ownership, category: { ...ownership.category, id } },
+      { ...ownership, affected: { ...ownership.affected, flows: -1 } },
+      { ...ownership, owners: [id] },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readCategoryDeletionImpact(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    state.scope.clear();
+  });
+  it("fences a late deletion impact read when the session closes", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const result = expect(
+      state.adapter.readCategoryDeletionImpact(state.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    state.scope.clear();
+    await result;
+    pending.resolve(ownership);
+  });
+  it("bounds slow impact analysis and releases its slot for retry", async () => {
+    vi.useFakeTimers();
+    const pending = deferred();
+    let slow = true;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return slow ? pending.promise : ownership;
+    });
+    const outcome = expect(
+      state.adapter.readCategoryDeletionImpact(state.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    slow = false;
+    await expect(
+      state.adapter.readCategoryDeletionImpact(state.session, request),
+    ).resolves.toEqual(ownership);
+    pending.resolve(ownership);
+    state.scope.clear();
+  });
+  it("keeps deferred native deletion impact reads explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readCategoryDeletionImpact(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
 describe("personal budget navigation adapter", () => {
   const navigation = {
     selectedBudgetId: id,

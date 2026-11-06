@@ -448,3 +448,5 @@ export type { AccountDeletionImpact } from "@essential-budget/core";
 export type { CategoryCollection } from "./category-collection.js";
 export type { CategoryViewRow } from "@essential-budget/core";
 export type { BudgetCategorySession } from "./budget-category-session.js";
+
+export type { CategoryDeletionImpact } from "@essential-budget/core";
