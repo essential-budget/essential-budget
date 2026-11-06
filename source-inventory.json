@@ -2206,5 +2206,13 @@
   "scripts/check-linux-initializer-controls.py": {
     "kind": "test",
     "reason": "Actual Linux child-process controls reject wrong parents, process groups, resource identity, retired processes and argv impersonation under native and explicit emulation modes"
+  },
+  "scripts/linux-appimage.py": {
+    "kind": "effect",
+    "reason": "Digest-pinned build tool staging, filesystem containment audits, preservation of verified database resources and atomic AppImage artifact publication"
+  },
+  "scripts/check-linux-appimage-controls.py": {
+    "kind": "test",
+    "reason": "Actual filesystem and tool-trust refusal controls for contained links, artifact preservation, changed bytes and bundler-version review"
   }
 }

@@ -84,6 +84,30 @@
     },
     {
       "rule": "github-account-url",
+      "path": "config/linux-appimage-tools.json",
+      "lineSha256": "e432e63e1ebaad476cee52910989c43058782d9a875e95b1051d5c84a22ca858",
+      "reason": "Exact pinned AppImage build/runtime asset URL from a verified upstream organization; identifies a supported packaging input and no developer account."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "config/linux-appimage-tools.json",
+      "lineSha256": "2f869b80cac654b378db485e6694df7186e7699079d53d01446ee5a5e6260602",
+      "reason": "Exact pinned AppImage build/runtime asset URL from a verified upstream organization; identifies a supported packaging input and no developer account."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "config/linux-appimage-tools.json",
+      "lineSha256": "ce81798366ea82c5acdbc68c2f69d94915e81b8a3a5d215f98487066ab6d92ab",
+      "reason": "Exact pinned AppImage build/runtime asset URL from a verified upstream organization; identifies a supported packaging input and no developer account."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "config/linux-appimage-tools.json",
+      "lineSha256": "0e46045b592d6b615207c17d04a3dc63a1c602dafe32f2be003578f66f674dd1",
+      "reason": "Exact pinned AppImage build/runtime asset URL from a verified upstream organization; identifies a supported packaging input and no developer account."
+    },
+    {
+      "rule": "github-account-url",
       "path": "docs/defects/defects.md",
       "lineSha256": "11f408f940b0236bbf69648404593790615a186d0511b8a0c35ec61ef76b2eb8",
       "reason": "Exact upstream organization issue documents the observed AppImage binary-format incompatibility; no developer account is identified."
