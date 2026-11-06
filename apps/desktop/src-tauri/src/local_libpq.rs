@@ -408,6 +408,28 @@ impl<'a> LocalClient<'a> {
         }
     }
 
+    /// Read builtin relocation metadata before loading extension or language
+    /// modules. A resource-path handover never authorizes a server upgrade.
+    #[cfg(unix)]
+    pub fn resource_location_matches(
+        &mut self,
+        resources: &Path,
+        version: &str,
+    ) -> Result<bool, &'static str> {
+        let root = resources.canonicalize().map_err(|_| UNAVAILABLE)?;
+        let version = CString::new(version).map_err(|_| INVALID)?;
+        let binary = CString::new(root.join("bin").as_os_str().as_bytes()).map_err(|_| INVALID)?;
+        let library = CString::new(root.join("lib/postgresql").as_os_str().as_bytes())
+            .map_err(|_| INVALID)?;
+        let share = CString::new(root.join("share/postgresql").as_os_str().as_bytes())
+            .map_err(|_| INVALID)?;
+        match self.scalar(c"SELECT CASE WHEN current_setting('server_version') <> $1 OR count(*) <> 3 THEN 'incompatible' WHEN bool_and(setting = CASE name WHEN 'BINDIR' THEN $2 WHEN 'PKGLIBDIR' THEN $3 WHEN 'SHAREDIR' THEN $4 END) THEN 'matched' ELSE 'relocated' END FROM pg_catalog.pg_config WHERE name IN ('BINDIR', 'PKGLIBDIR', 'SHAREDIR')", &[&version, &binary, &library, &share])?.as_str() {
+            "matched" => Ok(true),
+            "relocated" => Ok(false),
+            _ => Err(UNAVAILABLE),
+        }
+    }
+
     /// The connected endpoint already proves native process ownership before
     /// authentication. Verify server policy and physical data identity before
     /// granting adoption authority to a surviving Windows server.

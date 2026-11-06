@@ -5470,5 +5470,53 @@
   "packages/core/src/flow-deletion.ts": {
     "kind": "pure",
     "reason": "Strict flow deletion impact schema and exact scope correlation"
+  },
+  "apps/desktop/src-tauri/src/linux_credentials.rs": {
+    "kind": "effect",
+    "reason": "Secret Service and owned cross-process credential orchestration; representation and native error policy remain in the measured native library"
+  },
+  "apps/desktop/src-tauri/src/linux_secret_call.rs": {
+    "kind": "effect",
+    "reason": "Cancellable native-call lifetime, actual deadlines and joined observer ownership"
+  },
+  "apps/desktop/src-tauri/src/linux_secret_items.rs": {
+    "kind": "effect",
+    "reason": "Synchronous native ABI calls and explicit allocation ownership; stored values use the measured shared credential validator"
+  },
+  "scripts/check-linux-secrets.py": {
+    "kind": "fixture",
+    "reason": "Opt-in isolated Linux Secret Service integration, owned native faults and complete result accounting"
+  },
+  "packages/native-probe/linux-secret-service.c": {
+    "kind": "fixture",
+    "reason": "Disposable native D-Bus failure fixture with no host keyring or stored secret"
+  },
+  "scripts/run-linux-secrets.py": {
+    "kind": "fixture",
+    "reason": "Opt-in owned Linux session bus, synthetic keyring isolation, bounded native fixture execution and guarded cleanup"
+  },
+  "scripts/check-linux-secrets-controls.py": {
+    "kind": "test",
+    "reason": "Portable controls execute unchanged Linux fixture entry points to reject missing authorization and incomplete outcomes while preserving earlier receipts"
+  },
+  "apps/desktop/src-tauri/probes/linux-runtime-secrets.rs": {
+    "kind": "fixture",
+    "reason": "Actual Linux worker shutdown cancels a deliberately stalled native credential operation and joins its worker and caller without starting PostgreSQL"
+  },
+  "apps/web/tests/e2e/packaged-probe.spec.ts": {
+    "kind": "test",
+    "reason": "Browser regression verifies the real packaged adapter probe under desktop CSP, asynchronous replies, held admission and malformed response rejection"
+  },
+  "scripts/check-linux-packaged-lifecycle.py": {
+    "kind": "fixture",
+    "reason": "Actual Linux Debian package, isolated Secret Service and shared WebView database lifecycle with exact owned credential/filesystem cleanup"
+  },
+  "scripts/linux-initializer.py": {
+    "kind": "test",
+    "reason": "Opt-in lifecycle fixture verifies native or explicitly emulated initializer parent, group and kernel executable identity before signalling"
+  },
+  "scripts/check-linux-initializer-controls.py": {
+    "kind": "test",
+    "reason": "Actual Linux child-process controls reject wrong parents, process groups, resource identity, retired processes and argv impersonation under native and explicit emulation modes"
   }
 }

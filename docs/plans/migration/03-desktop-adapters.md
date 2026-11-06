@@ -563,6 +563,12 @@ Take a cross-process lock before accessing the data directory. Handle second lau
 
 Test non-ASCII/space/long paths, port conflicts, insufficient permissions, disk-full errors, initialization failure, and recovery. Implement a verified owner-only ASCII fallback on Windows if the measured build requires it. Never initialize over existing data.
 
+The [Linux credential prerequisite](evidence/03.3-linux-credentials.md) now has
+actual ARM64/x64 Secret Service and worker-cancellation evidence at glibc 2.34.
+Both final twelve-method runs per architecture pass with independent credential
+and container absence. Application composition, packaged lifecycle and D216
+remain pending; 03.4/03.5 and all product acceptance rows retain their dependencies.
+
 ### 03.4 Secrets and native UX
 
 Implement OS keychain storage through maintained native APIs, plus the disclosed owner-only Linux fallback outside data/backup directories. Migrate fallback secrets when a keychain becomes available. Test permission/ACL restrictions and cleanup.

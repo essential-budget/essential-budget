@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## Local main consolidation (2026-11-06)
+
+The developer requested consolidating the branches into `main` before pushing.
+The [consolidation evidence](evidence/branch-consolidation.md) records the merged
+PWA, Windows and Linux committed histories, conflict resolutions, actual checks
+and D1180's corrected exact desktop artifact registration. All 35 earlier branch
+tips are included without rewriting history. Frontend remains **0.0.108**.
+
+The consolidated checkout is `.local/main-worktree` on `main`. Start future
+implementation on a new conventional branch from `main`, rather than continuing
+from one of the older branch tips. The original Windows and Linux worktrees still
+contain their preserved uncommitted drafts; the original PWA worktree is also
+unchanged. Those drafts were not staged or committed by this consolidation.
+
+The immediate next action is to configure the developer-provided repository
+destination and push the consolidated branch. No remote is configured yet.
+Application implementation remains at the developer-requested handoff below:
+Phase 06.3, atomic flow deletion and optional product-mapping reassignment,
+durable tombstone recovery and the retained bilingual confirmation. Phase 06
+website/PWA completion remains the earlier approximate 45% planning estimate.
+Migration `0136` and defect `D1181` are next available. Desktop validation remains
+separate from website/PWA completion.
+
+This consolidation supersedes the older workspace/branch instructions below;
+their implementation scope, evidence and pending product requirements remain.
+
 ## Developer-requested session handoff (2026-11-06)
 
 Stop here for the next session, as explicitly requested by the developer. The

@@ -1,5 +1,25 @@
 # Resolved defects
 
+## D1180: Combined artifact scan lacks the desktop image-decoder destination
+
+Found 2026-11-06 during branch consolidation. The first
+`bun run check:hygiene-artifacts` fails with `Binary artifact requires the
+native/image privacy review`. The desktop build emits
+`apps/desktop/dist/assets/magick-pLLSPENt.wasm`, while the pinned package review
+registers only the web build's equivalent output path. The failed scan is retained
+in `.local/consolidation/artifact-hygiene.log` in the integration checkout.
+
+Review verifies that the desktop binary is byte-identical to the existing web
+output and the reviewed `@imagemagick/magick-wasm` 0.0.44 package: 15,447,097 bytes,
+SHA-256 `b7d6710436b150dc5bd1ca04d80b6b7614c54854d7470f888f7e69a2a41b00e4`.
+Add only that exact desktop destination to the existing review. The package,
+digest, size, notice, lock integrity and rejection policies remain enforced.
+
+Resolution: the corrected scan passes all 103 build artifacts and all nineteen
+hygiene/license rejection controls pass, including changed bytes and unreviewed
+destinations. Source/license verification passes. No broader binary exception or
+new product acceptance is inferred.
+
 ## D1179 — Flow-deletion history count may omit a retained position's history
 
 Review finds the new impact query counts history through live flow, live schedule

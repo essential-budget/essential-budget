@@ -1,5 +1,10 @@
 # Migration execution guide
 
+Committed branch histories are now consolidated into local `main`; see the
+[consolidation evidence](evidence/branch-consolidation.md) for checks and limits.
+Future implementation branches start from `main`. Existing desktop drafts remain
+in their original worktrees, and a remote destination is still needed to push.
+
 Execution stopped at the developer's request after the verified flow-deletion
 impact checkpoint. See the [current session handoff](checkpoint.md) before resuming.
 The active work is Phase 06.3; estimated website/PWA completion of Phase 06 is

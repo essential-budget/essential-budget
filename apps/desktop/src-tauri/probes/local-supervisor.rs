@@ -100,6 +100,55 @@ fn run(
         return Err("Invalid supervisor fixture");
     }
     let resources = PathBuf::from(&arguments[1]);
+    #[cfg(target_os = "linux")]
+    if arguments.get(5).map(String::as_str) == Some("resource-location-controls") {
+        use essential_budget_desktop::{
+            local_installation::{self, InstallationObservation},
+            local_libpq::{LocalClient, LocalCredentials},
+            local_sockets::LocalSocketDirectory,
+        };
+        let lease = LocalStorageLock::acquire(&fixture.join("Synthetic installation ñ 数据"))?;
+        let InstallationObservation::Committed(record) = local_installation::inspect(&lease)?
+        else {
+            return Err("Invalid fixture installation");
+        };
+        let socket = LocalSocketDirectory::reopen(&lease, record.socket())?;
+        let password = SyntheticStore(fixture.join("credentials"))
+            .read(record.installation(), DatabaseSecretPurpose::Supervisor)
+            .map_err(|_| "Fixture credential unavailable")?
+            .ok_or("Fixture credential missing")?;
+        let mut client = LocalClient::connect(
+            LocalDatabaseResources {
+                root: &resources,
+                target: &arguments[0],
+                manifest_sha256: &arguments[2],
+            },
+            &environment,
+            socket.storage(),
+            LocalCredentials {
+                role: c"eb_supervisor",
+                database: c"postgres",
+                password: password.as_c_str(),
+            },
+        )?;
+        client.verify_server(&lease.directory().join("data"), socket.directory())?;
+        client.verify_installation(&record)?;
+        let plan = essential_budget_native::resource_plan(
+            essential_budget_native::POSTGRES_RESOURCE_POLICY,
+            &arguments[0],
+        )?;
+        let matched = client.resource_location_matches(&resources, &plan.version)?;
+        let relocated = !client
+            .resource_location_matches(&fixture.join("resource-location-control"), &plan.version)?;
+        let incompatible = client.resource_location_matches(&resources, "0.0")
+            == Err("Local database unavailable");
+        client.check_ready()?;
+        if !matched || !relocated || !incompatible {
+            return Err("Fixture resource location control failed");
+        }
+        println!("{{\"resourceLocationVerified\":true,\"versionMismatchRefused\":true}}");
+        return Ok(());
+    }
     #[cfg(target_os = "macos")]
     if let Some(operation) = arguments
         .get(5)

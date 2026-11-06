@@ -3482,3 +3482,55 @@ SQL and 213 platform integration cases pass. Full regression and runtime scope
 are recorded in [delivery evidence](../plans/migration/evidence/04.4-change-delivery.md).
 No dependency or frontend-version change is introduced. HTTP publication,
 retention, managed execution and deferred native dispatch remain required.
+
+## Linux database credential prerequisite
+
+The isolated Linux implementation adds three effect owners: `linux_credentials.rs`
+for serialized native operations, `linux_secret_call.rs` for cancellable work and
+joined thread ownership, and `linux_secret_items.rs` for owned native attributes
+and values. The existing `DatabaseSecretStore`, Unix storage lease, scoped
+credential representation and pure error policy are reused. `LocalRuntime` gains
+a cancellation-aware store factory; existing callers retain their API.
+
+Native fixtures cover actual Secret Service operations, an isolated C fault
+service, worker shutdown, private session orchestration and portable entry
+refusals/completeness. All new source files are classified; source discovery
+includes C and the foundation gate rejects an unclassified C fixture.
+`verify:linux-credentials` dispatches an uncached opt-in task; default checks run
+portable controls without accessing a keyring.
+
+New target-only dependencies are libsecret/libsecret-sys 0.8.0 and gio 0.21.5,
+with existing glib 0.21.5 reused. Exact MIT license entries cover all 1,271 locked
+versions. Native libsecret development headers are included in Linux toolchains.
+Rust 1.91.1 and glibc 2.34 remain unchanged. The expanded policy passes 98 unit
+tests, and all 22 pure native files retain per-file 100% across all four LLVM
+metrics. Effectful operations have actual ARM64/x64 integration evidence rather
+than unit-only coverage claims. See the [credential evidence](../plans/migration/evidence/03.3-linux-credentials.md)
+for failure history, repeated runs, worker cancellation and cleanup. Packaged
+application, minimum GUI, fallback UX and durability remain separate obligations.
+
+## Linux packaged application composition
+
+Linux application wiring supplies the existing `LocalRuntime` with the native
+credential implementation and shared shutdown signal. The database lease owns
+a private `database` child of the OS application data directory, keeping WebKit's
+own entries separate; credential coordination uses a sibling owned directory.
+The shared command, progress, resource validation and exit paths are reused.
+This adds effectful composition, not a second business-logic implementation or
+a new pure policy. The 22-file pure native coverage scope remains unchanged.
+
+`scripts/check-linux-packaged-lifecycle.py` reuses the shared lifecycle scenario
+and substitutes Linux package extraction, process identity and actual native
+credential operations. Its owned session bus/keyring/display are explicit opt-in
+fixtures; they never use the ordinary desktop keyring. The shared fixture now
+dispatches credential effects through its existing fixture instance. The browser
+probe has a scheduled initialization regression under desktop CSP. Source
+classification covers both new fixture/test files.
+
+The isolated session wrapper preserves failed package scopes pending verified
+native cleanup. Its actual thirteen-method credential suite checks that retention
+and successful-command removal. Container package validation requires a reaping
+init; an intentionally unreaped process is preserved as failed evidence rather
+than weakening immediate recovery assertions. See the
+[packaged Linux evidence](../plans/migration/evidence/03.3-linux-packaged-lifecycle.md)
+for exact source, executed results and remaining platform gates.

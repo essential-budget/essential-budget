@@ -159,7 +159,27 @@ impl<'a> LocalSupervisor<'a> {
         lease: &'a mut LocalStorageLock,
         secrets: &(impl DatabaseSecretStore + ?Sized),
         cancelled: &AtomicBool,
+        progress: impl FnMut(LocalProgress),
+    ) -> Result<Self, &'static str> {
+        Self::start_with_handover(
+            resources,
+            environment,
+            lease,
+            secrets,
+            cancelled,
+            progress,
+            true,
+        )
+    }
+
+    fn start_with_handover(
+        resources: LocalDatabaseResources<'a>,
+        environment: &'a LocalEnvironment,
+        lease: &'a mut LocalStorageLock,
+        secrets: &(impl DatabaseSecretStore + ?Sized),
+        cancelled: &AtomicBool,
         mut progress: impl FnMut(LocalProgress),
+        allow_handover: bool,
     ) -> Result<Self, &'static str> {
         environment.verify()?;
         let plan = essential_budget_native::resource_plan(
@@ -376,6 +396,32 @@ impl<'a> LocalSupervisor<'a> {
             }
             // Only now can a surviving server be stopped through pg_ctl.
             process.authenticated = true;
+            if cfg!(target_os = "linux")
+                && running
+                && !client.resource_location_matches(resources.root, &plan.version)?
+            {
+                if !allow_handover {
+                    return Err(UNAVAILABLE);
+                }
+                // AppImage mounts and relocated packages can leave the old
+                // server alive with unavailable module paths. Authenticate
+                // physical and installation identity before supported shutdown;
+                // keep the installation lease and permit one fresh start only.
+                drop(client);
+                process.stop()?;
+                drop(process);
+                drop(socket);
+                progress(LocalProgress::Recovering);
+                return Self::start_with_handover(
+                    resources,
+                    environment,
+                    lease,
+                    secrets,
+                    cancelled,
+                    progress,
+                    false,
+                );
+            }
             progress(LocalProgress::Schema);
             identity = client.initialize_database(&record, &application)?;
             if record

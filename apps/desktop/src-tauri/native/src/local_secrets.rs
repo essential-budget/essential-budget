@@ -92,6 +92,36 @@ pub fn windows_secret_failure(code: u32) -> LocalSecretFailure {
     }
 }
 
+/// Native error domains are registered at runtime, so their observed identifiers
+/// are explicit inputs. Missing is established only by a complete empty search.
+pub fn linux_secret_failure(
+    domain: u32,
+    code: i32,
+    secret_domain: u32,
+    io_domain: u32,
+    dbus_domain: u32,
+) -> LocalSecretFailure {
+    if domain == secret_domain {
+        match code {
+            2 => LocalSecretFailure::InteractionRequired,
+            4 => LocalSecretFailure::AlreadyExists,
+            _ => LocalSecretFailure::Unavailable,
+        }
+    } else if domain == io_domain {
+        match code {
+            14 | 19 => LocalSecretFailure::Denied,
+            _ => LocalSecretFailure::Unavailable,
+        }
+    } else if domain == dbus_domain {
+        match code {
+            9 | 10 => LocalSecretFailure::Denied,
+            _ => LocalSecretFailure::Unavailable,
+        }
+    } else {
+        LocalSecretFailure::Unavailable
+    }
+}
+
 pub fn windows_database_secret_target(
     installation: &str,
     purpose: DatabaseSecretPurpose,

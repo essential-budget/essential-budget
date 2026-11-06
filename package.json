@@ -89,7 +89,8 @@
     "test:recovery-keys": "python3 packages/feasibility/probes/prepare-age.py && node scripts/run-local.mjs test:recovery --filter=@essential-budget/platform",
     "check:archive-storage": "playwright test --config playwright.archive-storage.config.ts",
     "check:archive-delivery": "playwright test --config playwright.archive-delivery.config.ts",
-    "check:pwa": "playwright test --config playwright.pwa.config.ts"
+    "check:pwa": "playwright test --config playwright.pwa.config.ts",
+    "verify:linux-credentials": "node scripts/run-local.mjs check:linux-credentials --filter=@essential-budget/desktop"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -172,7 +172,10 @@
       "export": "./magick.wasm",
       "sha256": "b7d6710436b150dc5bd1ca04d80b6b7614c54854d7470f888f7e69a2a41b00e4",
       "byteSize": 15447097,
-      "artifactPaths": ["apps/web/dist/assets/magick-pLLSPENt.wasm"],
+      "artifactPaths": [
+        "apps/web/dist/assets/magick-pLLSPENt.wasm",
+        "apps/desktop/dist/assets/magick-pLLSPENt.wasm"
+      ],
       "reason": "Pinned upstream image decoder WASM; exact lock integrity, installed bytes and bundled destination verified without embedding local data.",
       "notice": {
         "path": "apps/web/public/image-decoder-notices.txt",
