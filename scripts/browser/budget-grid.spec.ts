@@ -97,6 +97,9 @@ for (const language of ["en", "es"] as const) {
     await expect(
       grid.getByRole("columnheader", { name: labels.gridTheme, exact: true }),
     ).toHaveCount(0);
+    await expect(
+      grid.getByRole("button", { name: "Synthetic shared", exact: true }),
+    ).toBeVisible();
     await page.reload();
     await expect(
       grid.getByRole("button", { name: "Synthetic shared", exact: true }),

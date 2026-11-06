@@ -1,5 +1,25 @@
 # Open defects
 
+## D1189: Idle sleep interrupts the private-push browser gate
+
+Found 2026-11-06 on committed revision `fba2334`. All 179 Chromium cases pass,
+including D1186's flow-touch case and the corrected offline asset check. WebKit
+then records 16.3- and 16.7-minute grid-case failures against the unchanged
+45-second deadline, followed by a disabled drag-handle failure. Local power events
+confirm idle sleep at 20:44 UTC, with maintenance sleep/wake activity through
+21:17 UTC. The failed push is explicitly stopped before upload; this is not a
+completed gate. Preserve `.local/remote-push/push-final-revision.log` and
+`.local/remote-push/sleep-interrupted-results/`.
+
+A temporary, bounded idle-sleep assertion is enabled for further verification.
+Only the unused, ignored native build cache in the earlier integration checkout
+is removed, restoring free disk space from approximately 1 GiB to 3.2 GiB. The
+unchanged awake three-case recheck passes the Spanish grid and drag cases but
+fails the English case; D1190 records that independently observed fixture race.
+Sleep explains the extended elapsed intervals but does not establish a unique
+cause for every earlier failure. Require an uninterrupted complete gate and
+remove the temporary sleep assertion afterward. No deadline or test is relaxed.
+
 ## D1186: Flow touch setup intermittently leaves initial reads pending
 
 Found 2026-11-06 in `.local/remote-push/push-final.log`. The Chromium touch-order

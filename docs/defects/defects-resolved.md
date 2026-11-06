@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D1190: Toolbar fixture can skip closing a menu that is still opening
+
+Found 2026-11-06 in `.local/remote-push/awake-grid-recheck.log`. The awake
+three-case check passes Spanish grid persistence and budget dragging but fails
+English grid persistence at the unchanged 45-second deadline. The trace shows
+Edit Budget becoming visible and enabled before the overflow modal receives
+`show-modal`. The close helper's immediate visibility query returns false and
+skips Close; the covered grid is then unavailable to the next row selection.
+
+The correction awaits the opened overflow modal before returning its control and
+checks the stable modal locator through dismissal. An initial diagnostic wrongly
+requires removal of the persistent toolbar modal: two Chromium cases fail, one
+passes, one is interrupted and eight do not run. That rejected check is preserved
+in `.local/remote-push/toolbar-lifecycle-fixed.log`. The toolbar keeps its hidden
+modal mounted, unlike the conditional grid-settings dialog. Require actual
+hidden state after Close; preserve all product assertions and existing deadlines.
+Resolution: the corrected helper waits for the opened menu and for its stable
+modal locator to become hidden after Close. All eighteen complete grid/toolbar
+cases pass in 2.0 minutes with the separately corrected D1188 page-readiness wait.
+Script type/lint checks, formatting, source/privacy/license checks and diff review
+pass. No assertion, timeout or product behavior is relaxed.
+
 ## D1188: Narrow grid-settings fixture bypasses overflow and races reload cleanup
 
 Found 2026-11-06 during WebKit validation in `.local/remote-push/push-final.log`.
@@ -23,6 +45,25 @@ English/Spanish Chromium/WebKit cases on the final fixture (32.7 seconds).
 Script type/lint checks, final formatting, source/privacy checks and diff review
 pass. The change is limited to fixture navigation and lifecycle sequencing; no
 application code, assertion, deadline or browser requirement is relaxed.
+
+Reopened 2026-11-06: after D1190 corrects the independent overflow-menu race,
+all three narrow WebKit repetitions again report the gesture-module import error
+on reload. Nine of twelve cases pass; three fail the retained empty page-error
+assertion. Waiting for modal removal is insufficient to establish that its
+asynchronous initialization has settled. Preserve
+`.local/remote-push/toolbar-lifecycle-final.log` and its traces. Investigate the
+actual lifecycle before another full push; the earlier passing repetitions remain
+scoped historical evidence, not a resolution of this recurring failure.
+
+Final correction: after the settings modal is removed, require the underlying
+shared-budget row to be accessible and visible before reload. The earlier missing
+column assertion alone could succeed while the page remained hidden during
+cleanup. A diagnostic confirms the reorder gesture is initialized before Close;
+modal removal alone does not prove the page's dismissal lifecycle has settled.
+Three narrow WebKit repetitions pass in 29.6 seconds, then all eighteen complete
+grid/toolbar cases pass in 2.0 minutes across Chromium and WebKit. Preserve
+`grid-import-diagnostic.log`, `grid-unlock-recheck.log`, `grid-toolbar-final.log`
+and private traces in `.local/remote-push/`. The complete push gate remains pending.
 
 ## D1187: Offline grid check assumes a former CSS bundle name
 

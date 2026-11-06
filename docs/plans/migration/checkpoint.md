@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## Private-push retry after sleep and fixture lifecycle failures (2026-11-06)
+
+The ordinary push on `fba2334` passes all 179 Chromium cases, then encounters
+sleep-interrupted WebKit failures. D1189 preserves the power-event evidence,
+failed run and safe cancellation before upload. A temporary bounded idle-sleep
+assertion is active for subsequent verification. Only an unused ignored native
+build cache from the earlier integration checkout is removed to restore space.
+The private remote still has no uploaded `main` at this checkpoint.
+
+An awake focused check exposes D1190's overflow-menu opening race. Correcting the
+menu lifecycle reveals the recurring D1188 import error during immediate reload:
+three narrow WebKit repetitions fail while nine other cases pass. That finding is
+reopened rather than treating earlier scoped passes as a complete resolution.
+The fixture now also requires the underlying shared-budget row to become visible
+after modal dismissal and before reload. Three unchanged-deadline WebKit
+repetitions pass in 29.6 seconds, followed by all eighteen complete grid/toolbar
+cases in 2.0 minutes across Chromium and WebKit. Script type/lint, formatting,
+source/privacy/license checks and diff review pass. D1188 and D1190 are resolved
+for that verified scope; retain all private diagnostics under `.local/remote-push/`.
+
+Commit the fixture corrections on the conventional branch and fast-forward
+`main`. Then run the ordinary `git push -u origin main`
+with its complete hook enabled and temporary idle-sleep prevention. Require a
+successful full gate, matching remote/local revision and clean working tree;
+remove the temporary sleep assertion afterward. No push or public release is
+claimed yet. Frontend **0.0.108**, migration `0136` and the developer-requested
+Phase 06.3 handoff remain unchanged. The next unused defect is `D1191`.
+
 ## Complete diagnostic before the private push (2026-11-06)
 
 The completed diagnostic records 353 passing PWA cases, four failures and one
