@@ -1,3 +1,6 @@
+import { createCategoryCollection } from "../../packages/platform/src/category-collection.js";
+import { createBrowserCategoryJournal } from "../../packages/platform/src/category-journal.js";
+import { categoryCommandSchema } from "../../packages/core/src/categories.js";
 import { createAccountCollection } from "../../packages/platform/src/account-collection.js";
 import { createBrowserAccountJournal } from "../../packages/platform/src/account-journal.js";
 import { memoryStorage } from "../../packages/platform/tests/restore-setup-fixture.js";
@@ -338,6 +341,105 @@ it("runs every shared data method against actual committed SQL and independent f
         .rows.find((row) => row.id === result.accountId),
     ).toMatchObject(independentlyReadAccount);
     accountLifetime.abort();
+  }
+  let parentCategoryId: string | undefined;
+  let childCategoryId: string | undefined;
+  for (const step of ["parent", "child", "detach"] as const) {
+    const currentCategories = await adapter.listCategories(session, {
+      budgetId: result.budgetId,
+    });
+    const categoryJournal = createBrowserCategoryJournal(
+      memoryStorage(),
+      { instance: session.instanceId, user: session.userId },
+      result.budgetId,
+    );
+    const categoryLifetime = new AbortController();
+    const categoryCollection = createCategoryCollection({
+      context: session,
+      lifetime: categoryLifetime.signal,
+      initial: currentCategories,
+      journal: categoryJournal,
+      data: {
+        listCategories: adapter.listCategories,
+        async mutateCategory(context, command, options) {
+          await adapter.mutateCategory(context, command, options);
+          throw platformError("transport_outcome_unknown");
+        },
+      },
+    });
+    const command = categoryCommandSchema.parse(
+      step === "detach"
+        ? {
+            command: "category.update",
+            requestId: id(9952),
+            budgetId: result.budgetId,
+            categoryId: childCategoryId,
+            expectedVersion: currentCategories.items.find(
+              (row) => row.id === childCategoryId,
+            )!.version,
+            patch: {
+              name: "Synthetic independent income",
+              description: "Synthetic category editor detail",
+              iconName: "FolderKanban",
+              type: "income",
+              parentId: null,
+            },
+          }
+        : {
+            command: "category.create",
+            requestId: id(step === "parent" ? 9950 : 9951),
+            budgetId: result.budgetId,
+            input: {
+              name: `Synthetic recovery ${step}`,
+              type: "expense",
+              parentId: step === "parent" ? null : parentCategoryId,
+            },
+          },
+    );
+    await expect(categoryCollection.mutate(command)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(categoryJournal.read()).toEqual([command]);
+    categoryCollection.dispose();
+    const reloadedCategories = await adapter.listCategories(session, {
+      budgetId: result.budgetId,
+    });
+    expect(reloadedCategories.scopeRevision).toBe(
+      currentCategories.scopeRevision + 1,
+    );
+    const recoveredCategories = createCategoryCollection({
+      context: session,
+      lifetime: categoryLifetime.signal,
+      initial: reloadedCategories,
+      journal: categoryJournal,
+      data: adapter,
+    });
+    expect(recoveredCategories.getSnapshot().pending).toHaveLength(1);
+    const replay = await recoveredCategories.retry(command.requestId);
+    const saved = replay.entities[0]!.entity;
+    expect(replay.scopeRevision).toBe(reloadedCategories.scopeRevision);
+    expect(recoveredCategories.getSnapshot().pending).toEqual([]);
+    expect(categoryJournal.read()).toEqual([]);
+    expect(recoveredCategories.getSnapshot().confirmed).toEqual(
+      reloadedCategories.items,
+    );
+    const independentCategory = JSON.parse(
+      await database.sql(`\\set QUIET on
+    SELECT jsonb_build_object('id',id,'budgetId',budget_id,'version',version,'name',name,'type',type,'description',description,'iconName',icon_name,'parentId',parent_id,'sortOrder',trim_scale(sort_order)::text) FROM public.categories WHERE id='${saved.id}';`),
+    );
+    expect(saved).toMatchObject(independentCategory);
+    expect(independentCategory).toMatchObject(
+      command.command === "category.create"
+        ? { ...command.input, version: 1 }
+        : { ...command.patch, version: command.expectedVersion + 1 },
+    );
+    expect(
+      (await adapter.listCategories(session, { budgetId: result.budgetId }))
+        .scopeRevision,
+    ).toBe(reloadedCategories.scopeRevision);
+    if (step === "parent") parentCategoryId = saved.id;
+    if (step === "child") childCategoryId = saved.id;
+    categoryLifetime.abort();
   }
   await database.sql(personalExportSeed);
   const personalRequest = {

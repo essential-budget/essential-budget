@@ -425,15 +425,45 @@ describe("authorized category metadata and tree commands", () => {
       requestId: id(409),
       input: { name: "synthetic árbol ñ", type: "income", parentId: income },
     };
-    expect(
-      await run(
-        `${save(first)} ${reject(duplicate, "unique_violation", "EB_DUPLICATE_NAME")}`,
-        `(SELECT count(*) FROM public.categories)`,
-        1,
-        seed +
-          'ALTER TABLE public.categories ALTER COLUMN name TYPE text COLLATE "C";',
-      ),
-    ).toBe(5);
+    const isolated = await DisposableDatabase.create();
+    try {
+      await isolated.sql(
+        readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
+      );
+      const { manifest, sources } = readMigrations(process.cwd());
+      // Vary the column before dependent backup views exist, then install the
+      // complete original checksum-verified schema without dropping any object.
+      await isolated.sql(
+        migrationTransaction(
+          {
+            ...manifest,
+            migrations: manifest.migrations.filter(
+              (migration) => migration.id < "0114_",
+            ),
+          },
+          "hosted",
+          sources,
+        ),
+      );
+      await isolated.sql(
+        `ALTER TABLE public.categories ALTER COLUMN name TYPE text COLLATE "C";`,
+      );
+      await isolated.sql(migrationTransaction(manifest, "hosted", sources));
+      expect(
+        await isolated.sql(
+          `SELECT attcollation::regcollation::text FROM pg_attribute WHERE attrelid='public.categories'::regclass AND attname='name';`,
+        ),
+      ).toBe('"C"');
+      expect(
+        lastJson(
+          await isolated.sql(`BEGIN; ${fixture} ${seed} ${claims()}
+        ${save(first)} ${reject(duplicate, "unique_violation", "EB_DUPLICATE_NAME")}
+        RESET ROLE; SELECT to_jsonb((SELECT count(*) FROM public.categories)); ROLLBACK;`),
+        ),
+      ).toBe(5);
+    } finally {
+      await isolated.dispose();
+    }
     await run(
       reject(
         { ...update, patch: { name: "SYNTHETIC CHILD" } },

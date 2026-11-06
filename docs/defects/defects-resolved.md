@@ -14837,3 +14837,57 @@ twenty-four reference visual pairs and twenty mutation/recovery smoke cases pass
 under the recorded 06.2 deletion checkpoints. All 183 pure files retain four-
 metric 100%. Whole phase acceptance remains open for category consumers and
 financial navigation.
+
+## D1076: Category collation fixture alters a column after dependent backup views exist
+
+The first category-state SQL run rejects the existing Unicode name uniqueness
+fixture at its column-collation alteration, before testing duplicate names.
+The account command suite already handles this dependency by varying collation
+before migration `0114` installs backup source views. Preserve
+`.local/category-state-sql.log`. Apply the same isolated-database arrangement to
+the category fixture, retain every original checksum-verified migration, and
+assert the actual collation plus duplicate rejection and independent row count.
+Production category SQL and the name-uniqueness expectation remain unchanged.
+
+The original run passes 30 cases and fails that fixture in 46.78 seconds
+(47.048-second graph). Resolution: the isolated fixture now sets and independently
+asserts C collation before installing the complete dependent schema, then verifies
+Unicode duplicate refusal across category types/parents and the exact row count.
+All 31 selected category/adapter SQL cases pass in 49.03 seconds
+(49.287-second graph, no cached task). No production SQL or test assertion is
+weakened; the original failure remains recorded.
+
+## D1077: Category receipt test widens a complete entity through an optional patch
+
+The first category-state static graph passes twelve tasks before core typing
+rejects a synthetic saved entity assembled from a partial command patch. Optional
+patch fields remain possibly undefined in TypeScript although the test supplies
+all fields. Preserve `.local/category-state-static.log`; the failed graph takes
+12.220 seconds with two cached tasks. Validate the assembled complete fixture
+with `categoryEntitySchema` before passing it to the receipt helper. Keep strict
+production types and all runtime assertions unchanged, then repeat the affected
+unit and static gates.
+
+Resolution: the fixture now respects the existing schema and transport types.
+All seventeen static/build/component tasks pass in 17.658 seconds with four
+cached tasks. All 47 affected adapter cases pass in a 3.280-second uncached graph;
+all 1,313 units and the 185-file four-metric 100% gate pass again in a
+9.755-second graph with two cached builds. Production contracts and assertions
+remain unchanged.
+
+## D1078: Category adapter test infers an overly narrow mutable transport fixture
+
+The second category-state static graph passes thirteen tasks before platform
+typing rejects the adapter test: its command category type widens to string,
+while the mutable response fixture incorrectly excludes null parents. Preserve
+`.local/category-state-static-final.log`; the graph takes 14.319 seconds with one
+cached task. Parse the command with the existing command schema and retain the
+transport response as unknown, matching that actual trust boundary. All malicious
+receipt variations and expected rejections remain unchanged.
+
+Resolution: the fixture now respects the existing schema and transport types.
+All seventeen static/build/component tasks pass in 17.658 seconds with four
+cached tasks. All 47 affected adapter cases pass in a 3.280-second uncached graph;
+all 1,313 units and the 185-file four-metric 100% gate pass again in a
+9.755-second graph with two cached builds. Production contracts and assertions
+remain unchanged.

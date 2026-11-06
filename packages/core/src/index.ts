@@ -182,3 +182,5 @@ export * from "./budget-entry.js";
 export * from "./account-receipt.js";
 export * from "./account-state.js";
 export * from "./account-deletion.js";
+export * from "./category-receipt.js";
+export * from "./category-state.js";

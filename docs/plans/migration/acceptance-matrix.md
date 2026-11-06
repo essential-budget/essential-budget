@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [06.2 category-state checkpoint](evidence/06.2-category-state.md) adds
+strict receipts, validated two-level trees and durable scoped recovery. All 31
+selected SQL cases, 1,001 platform integrations, 1,313 units and seventeen final
+static/build/component tasks pass. All 185 pure files meet per-file four-metric
+100%; all twenty mutation/recovery smoke cases pass. Frontend remains 0.0.102.
+Continue category lifetime/convergence, retained tree/editor, ordering and
+replacement deletion, then complete financial navigation. Phase 06.2/Phase 06
+remain In progress without GCP or desktop prerequisites.
+
 The [06.2 retained account deletion dialog](evidence/06.2-account-delete-ui.md)
 now supports current-impact review, eligible replacement, preserved financial
 history and exact uncertain-request recovery in English/Spanish. All 28 deletion

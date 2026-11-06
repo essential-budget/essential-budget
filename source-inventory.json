@@ -5130,5 +5130,33 @@
   "scripts/browser/account-deletion.spec.ts": {
     "kind": "test",
     "reason": "Actual browser confirmation/retry/permission lifecycle against disposable transactional SQL with synthetic data."
+  },
+  "packages/core/src/category-receipt.ts": {
+    "kind": "pure",
+    "reason": "Portable category receipt and immutable scoped state policies; unit-only per-file coverage."
+  },
+  "packages/core/src/category-state.ts": {
+    "kind": "pure",
+    "reason": "Portable category receipt and immutable scoped state policies; unit-only per-file coverage."
+  },
+  "packages/platform/src/category-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped category mutation persistence, cancellation and committed-receipt orchestration through shared data/mutation capabilities."
+  },
+  "packages/platform/tests/category-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Category journal and collection recovery, authority, cancellation and concurrency regressions."
+  },
+  "packages/platform/src/category-collection.ts": {
+    "kind": "effect",
+    "reason": "Scoped category mutation persistence, cancellation and committed-receipt orchestration through shared data/mutation capabilities."
+  },
+  "packages/platform/tests/category-collection.integration.test.ts": {
+    "kind": "test",
+    "reason": "Category journal and collection recovery, authority, cancellation and concurrency regressions."
+  },
+  "packages/core/tests/category-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict category receipt binding, immutable hierarchy state and optimistic display boundaries."
   }
 }

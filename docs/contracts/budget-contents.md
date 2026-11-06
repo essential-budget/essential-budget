@@ -120,6 +120,35 @@ The collection delegates active lifetime and Realtime composition to the owner
 below. Account deletion uses the same durable mutation transport.
 The retained route, editor and grid consume this boundary as described below.
 
+## Category mutation state
+
+The scoped category collection applies the same shared mutation pipeline to
+`category.create` and `category.update`. A committed result must match the exact
+request, budget, target, next safe version and every normalized submitted field,
+including type, parent, icon and precise rank. Creation requires version one.
+Malformed or unrelated receipts remain uncertain writes. The adapter enforces
+this correlation before releasing the result to consumers.
+
+Complete reads require unique same-budget categories in a valid two-level tree.
+Every non-root category references an existing top-level parent of the same type;
+missing parents, cycles and grandchildren are rejected before publication. Exact
+rank and identifier ordering is stable. Individual receipts reconcile versions
+without assuming a preceding parent receipt has already arrived. Complete-read
+and latest-receipt revisions remain separate, fencing stale reads and replay of
+categories removed by a newer complete read.
+
+Optimistic creation and metadata/parent changes remain presentation-only. New
+rows have no invented committed version, and viewer or revoked authority never
+produces writable drafts. The browser journal scopes each atomic request to its
+instance, person and budget, persists before dispatch and preserves exact uncertain
+commands across reload. Recovery publishes confirmed reads without replaying old
+optimistic drafts. Corrupt storage, conflicting saved request identity and failed
+cleanup block new writes until explicit recovery. Definite denial clears financial
+rows; closing the lifetime cancels work and rejects late publication while keeping
+durable recovery records. Reads/writes coalesce and read generations fence old
+responses. Active-budget composition and retained tree/editor consumers follow
+this collection boundary in the next checkpoint.
+
 ## Active budget accounts
 
 `BrowserSession.ready().budgetAccounts` follows the entry controller independently

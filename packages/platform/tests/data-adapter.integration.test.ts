@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { budgetCommandSchema } from "@essential-budget/core";
+import {
+  budgetCommandSchema,
+  categoryCommandSchema,
+} from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
 import { createAdapterScope } from "../src/adapter-scope.js";
 import { createDataAdapter, type DataTransport } from "../src/data-adapter.js";
@@ -1106,6 +1109,63 @@ describe("account receipt correlation", () => {
     await expect(
       state.adapter.mutateAccount(state.session, update),
     ).resolves.toMatchObject({ entities: [{ entity: account }] });
+    state.scope.clear();
+  });
+});
+
+describe("category receipt correlation", () => {
+  const update = categoryCommandSchema.parse({
+    command: "category.update" as const,
+    requestId: id,
+    budgetId: id,
+    categoryId: id,
+    expectedVersion: 1,
+    patch: { name: "Renamed", parentId: other, type: "expense" },
+  });
+  const category = {
+    id,
+    budgetId: id,
+    name: "Renamed",
+    description: null,
+    iconName: null,
+    type: "expense",
+    sortOrder: "1",
+    parentId: other,
+    createdAt: "2026-11-05T00:00:00.000Z",
+    updatedAt: "2026-11-05T00:00:00.000Z",
+    version: 2,
+  };
+  it("refuses unrelated category, budget, version or unapplied fields even with a matching request ID", async () => {
+    let entity: unknown = category;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return {
+        requestId: id,
+        entities: [{ kind: "category", entity }],
+        deleted: [],
+        scopeRevision: 1,
+      };
+    });
+    for (const patch of [
+      { id: other },
+      { budgetId: other },
+      { version: 1 },
+      { name: "Unchanged" },
+      { parentId: null },
+      { type: "income" },
+    ]) {
+      entity = { ...category, ...patch };
+      await expect(
+        state.adapter.mutateCategory(state.session, update),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    entity = category;
+    await expect(
+      state.adapter.mutateCategory(state.session, update),
+    ).resolves.toMatchObject({ entities: [{ entity: category }] });
     state.scope.clear();
   });
 });

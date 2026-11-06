@@ -98,6 +98,7 @@ import {
   isDataMutation,
   matchesBudgetReceipt,
   matchesAccountReceipt,
+  matchesCategoryReceipt,
   accountCommandSchema,
   accountMutationResultSchema,
   categoryCommandSchema,
@@ -284,6 +285,11 @@ export function createDataAdapter(input: {
       if (
         operation === "account.mutate" &&
         !matchesAccountReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "category.mutate" &&
+        !matchesCategoryReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
       if (
