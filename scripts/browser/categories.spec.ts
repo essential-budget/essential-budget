@@ -6,6 +6,10 @@ import { commonEn, commonEs } from "../../packages/core/src/catalogs.js";
 import { categoryCommandSchema } from "../../packages/core/src/categories.js";
 import { budget, claims, id, json } from "../tests/mutation-fixture.js";
 
+declare function requestAnimationFrame(
+  callback: (timestamp: number) => void,
+): number;
+
 test.use({
   syntheticGateway: true,
   trace: "retain-on-failure",
@@ -286,6 +290,10 @@ for (const reload of [false, true])
         .getByRole("status")
         .filter({ hasText: commonEn.categoryUnconfirmed }),
     ).toHaveCount(0);
+    await expect.poll(() => commands().length).toBe(2);
+    await expect(
+      page.getByRole("button", { name: "Select Housing", exact: true }),
+    ).toHaveAttribute("aria-roledescription", commonEn.categoryDragRole);
     expect(commands()).toHaveLength(2);
     expect(commands()[0]).toEqual(commands()[1]);
     expect(
@@ -768,4 +776,568 @@ test.describe("touch category tree", () => {
       .click();
     await expect(row).toHaveAttribute("aria-selected", "true");
   });
+});
+
+async function dragCategory(
+  page: Page,
+  from: string,
+  to: string,
+  horizontalOffset = 0,
+) {
+  const handle = page
+    .getByRole("treeitem", { name: from, exact: true })
+    .locator(".category-tree-icon");
+  await handle.click({ trial: true });
+  const source = await handle.boundingBox();
+  const target = await page
+    .getByRole("treeitem", { name: to, exact: true })
+    .boundingBox();
+  if (!source || !target)
+    throw new Error("Visible synthetic category drag targets required");
+  await page.mouse.move(
+    source.x + source.width / 2,
+    source.y + source.height / 2,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    source.x + source.width / 2 + horizontalOffset,
+    target.y + target.height / 2,
+    { steps: 12 },
+  );
+  await page.mouse.up();
+}
+
+test("category pointer ordering moves a complete subtree and preserves other types after reload", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seed();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  await dragCategory(page, "Food", "Housing");
+  await expect.poll(() => commands().length).toBe(1);
+  expect(commands()[0]).toMatchObject({
+    command: "category.reorder",
+    categoryId: id(42),
+    type: "expense",
+    order: [
+      { categoryId: id(42), expectedVersion: 1, parentId: null },
+      { categoryId: id(40), expectedVersion: 1, parentId: null },
+      { categoryId: id(41), expectedVersion: 1, parentId: id(40) },
+    ],
+  });
+  await expect
+    .poll(() =>
+      state!.query(
+        `SELECT jsonb_agg(jsonb_build_object('id',id,'parent',parent_id,'version',version,'rank',sort_order::text) ORDER BY sort_order,id) FROM public.categories WHERE type='expense';`,
+      ),
+    )
+    .toEqual([
+      { id: id(42), parent: null, version: 2, rank: "1" },
+      { id: id(40), parent: null, version: 2, rank: "2" },
+      { id: id(41), parent: id(40), version: 2, rank: "3" },
+    ]);
+  expect(
+    await state.query(
+      `SELECT jsonb_build_object('version',version,'rank',sort_order::text) FROM public.categories WHERE id='${id(43)}';`,
+    ),
+  ).toEqual({ version: 1, rank: "30" });
+  await page.reload();
+  await expect(
+    page
+      .getByRole("tree", { name: commonEn.categoryExpenseGroup })
+      .getByRole("treeitem"),
+  ).toHaveText(["Food", "Housing", "Rent"]);
+  expect(commands()).toHaveLength(1);
+});
+
+test("category keyboard ordering reparents and detaches a leaf and cancels without a write", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seed();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  const handle = () =>
+    page
+      .getByRole("treeitem", { name: "Rent", exact: true })
+      .locator(".category-tree-icon");
+  await handle().click({ trial: true });
+  await handle().focus();
+  await page.keyboard.press("Space");
+  await expect(handle()).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Moving Rent over Rent." }),
+  ).toHaveCount(1);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await page.keyboard.press("ArrowDown");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Moving Rent over Food." }),
+  ).toHaveCount(1);
+  await page.keyboard.press("Space");
+  await expect.poll(() => commands().length).toBe(1);
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: commonEn.liveUpdatesInterrupted }),
+  ).toHaveCount(0);
+  await expect
+    .poll(() =>
+      state!.query(
+        `SELECT to_jsonb(parent_id) FROM public.categories WHERE id='${id(41)}';`,
+      ),
+    )
+    .toBe(id(42));
+  await expect(handle()).toHaveAttribute(
+    "aria-roledescription",
+    commonEn.categoryDragRole,
+  );
+  await handle().focus();
+  await page.keyboard.press("Space");
+  await expect(handle()).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Moving Rent over Rent." }),
+  ).toHaveCount(1);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await page.keyboard.press("ArrowLeft");
+  await expect(
+    page.getByRole("treeitem", { name: "Rent", exact: true }),
+  ).toHaveAttribute("aria-level", "1");
+  await page.keyboard.press("Space");
+  await expect.poll(() => commands().length).toBe(2);
+  await expect
+    .poll(() =>
+      state!.query(
+        `SELECT jsonb_build_object('parent',parent_id,'version',version) FROM public.categories WHERE id='${id(41)}';`,
+      ),
+    )
+    .toEqual({ parent: null, version: 3 });
+  await expect(handle()).toHaveAttribute(
+    "aria-roledescription",
+    commonEn.categoryDragRole,
+  );
+  await expect(handle()).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(handle()).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Moving Rent over Rent." }),
+  ).toHaveCount(1);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".category-dragging")).toHaveCount(0);
+  expect(commands()).toHaveLength(2);
+});
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} category filtered ordering preserves hidden siblings and complete root subtrees`, async ({
+    page,
+    context,
+  }) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    state = await createOnboardingFixture(language, true);
+    await seed();
+    await state.query(
+      `UPDATE public.categories SET name='Group Housing' WHERE id='${id(40)}'; UPDATE public.categories SET name='Group Food' WHERE id='${id(42)}'; INSERT INTO public.categories(id,budget_id,name,type,sort_order) VALUES ('${id(44)}','${budget}','Hidden root','expense',15); SELECT to_jsonb(true);`,
+    );
+    await page.setViewportSize({ width: 1024, height: 852 });
+    await open(page, origins.get(context)!, language);
+    await page
+      .getByRole("button", { name: labels.search, exact: true })
+      .click();
+    await page
+      .getByRole("searchbox", { name: labels.searchBar, exact: true })
+      .fill("Group");
+    await expect(page.getByRole("treeitem")).toHaveCount(2);
+    await dragCategory(page, "Group Food", "Group Housing");
+    await expect.poll(() => commands().length).toBe(1);
+    expect(commands()[0]).toMatchObject({
+      command: "category.reorder",
+      order: [
+        { categoryId: id(42), expectedVersion: 1, parentId: null },
+        { categoryId: id(40), expectedVersion: 1, parentId: null },
+        { categoryId: id(41), expectedVersion: 1, parentId: id(40) },
+        { categoryId: id(44), expectedVersion: 1, parentId: null },
+      ],
+    });
+    await expect(
+      page
+        .getByRole("treeitem", { name: "Group Food", exact: true })
+        .locator(".category-tree-icon"),
+    ).toHaveAttribute("aria-roledescription", labels.categoryDragRole);
+    await page.locator("ion-searchbar .searchbar-clear-button").click();
+    await expect(
+      page.getByRole("searchbox", { name: labels.searchBar, exact: true }),
+    ).toHaveValue("");
+    await expect(
+      page
+        .getByRole("tree", { name: labels.categoryExpenseGroup })
+        .getByRole("treeitem"),
+    ).toHaveText(["Group Food", "Group Housing", "Rent", "Hidden root"]);
+    expect(
+      await state.query(
+        `SELECT jsonb_agg(version ORDER BY id) FROM public.categories WHERE type='expense';`,
+      ),
+    ).toEqual([2, 2, 2, 2]);
+  });
+}
+
+test("category ordering lost response survives reload and retries the exact complete transaction", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seed();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  state.loseNext("fn_category_mutate");
+  await dragCategory(page, "Food", "Housing");
+  const uncertain = () =>
+    page.getByRole("status").filter({ hasText: commonEn.categoryUnconfirmed });
+  await expect(uncertain()).toBeVisible();
+  expect(commands()).toHaveLength(1);
+  await page.reload();
+  await expect(uncertain()).toBeVisible();
+  await uncertain()
+    .getByRole("button", { name: commonEn.retry, exact: true })
+    .click();
+  await expect(uncertain()).toHaveCount(0);
+  expect(commands()).toHaveLength(2);
+  expect(commands()[1]).toEqual(commands()[0]);
+  expect(
+    await state.query(
+      `SELECT jsonb_build_object('versions',(SELECT jsonb_agg(version ORDER BY id) FROM public.categories WHERE type='expense'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='category.reorder'),'events',(SELECT count(*) FROM public.scope_changes WHERE entity_kind='category'));`,
+    ),
+  ).toEqual({ versions: [2, 2, 2], receipts: 1, events: 3 });
+});
+
+async function pickUpCategory(page: Page, name: string) {
+  const handle = page
+    .getByRole("treeitem", { name, exact: true })
+    .locator(".category-tree-icon");
+  await handle.click({ trial: true });
+  await handle.focus();
+  await page.keyboard.press("Space");
+  await expect(handle).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: `Moving ${name} over ${name}.` }),
+  ).toHaveCount(1);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+}
+
+test("category ordering pins the drag review through a refreshed concurrent edit and requires a new move", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seed();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  await pickUpCategory(page, "Rent");
+  await editChild(1, "Changed rent");
+  await action(page, commonEn.refreshCategories);
+  await expect(
+    page.getByRole("treeitem", { name: "Changed rent", exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: "Moving Changed rent over Food." }),
+  ).toHaveCount(1);
+  await page.keyboard.press("Space");
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: commonEn.categoryOrderConflict }),
+  ).toBeVisible();
+  expect(commands()).toHaveLength(1);
+  expect(commands()[0]).toMatchObject({
+    command: "category.reorder",
+    order: expect.arrayContaining([
+      { categoryId: id(41), expectedVersion: 1, parentId: id(42) },
+    ]),
+  });
+  expect(
+    await state.query(
+      `SELECT jsonb_build_object('parent',parent_id,'version',version) FROM public.categories WHERE id='${id(41)}';`,
+    ),
+  ).toEqual({ parent: id(40), version: 2 });
+  await dragCategory(page, "Changed rent", "Food");
+  await expect.poll(() => commands().length).toBe(2);
+  expect(commands()[1]?.requestId).not.toBe(commands()[0]?.requestId);
+  expect(commands()[1]).toMatchObject({
+    order: expect.arrayContaining([
+      { categoryId: id(41), expectedVersion: 2, parentId: id(42) },
+    ]),
+  });
+  await expect
+    .poll(() =>
+      state!.query(
+        `SELECT jsonb_build_object('parent',parent_id,'version',version) FROM public.categories WHERE id='${id(41)}';`,
+      ),
+    )
+    .toEqual({ parent: id(42), version: 3 });
+});
+
+test("category ordering cancels an active gesture when refresh revokes write permission", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seed();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  await pickUpCategory(page, "Rent");
+  await state.query(
+    `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}'; SELECT to_jsonb(true);`,
+  );
+  await action(page, commonEn.refreshCategories);
+  await expect(page.locator(".category-dragging")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: commonEn.createCategory, exact: true }),
+  ).toBeDisabled();
+  await expect(page.locator(".category-drag-handle")).toHaveCount(0);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Space");
+  expect(commands()).toHaveLength(0);
+  expect(
+    await state.query(
+      `SELECT jsonb_agg(version ORDER BY id) FROM public.categories;`,
+    ),
+  ).toEqual([1, 1, 1, 1]);
+});
+
+test("category ordering carries collapsed subtrees and refuses nesting and cross-type drops", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seed();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  await page
+    .getByRole("button", { name: "Collapse Housing", exact: true })
+    .click();
+  await expect(
+    page.getByRole("treeitem", { name: "Rent", exact: true }),
+  ).toHaveCount(0);
+  await dragCategory(page, "Housing", "Food");
+  await expect.poll(() => commands().length).toBe(1);
+  await expect(
+    page
+      .getByRole("treeitem", { name: "Housing", exact: true })
+      .locator(".category-tree-icon"),
+  ).toHaveAttribute("aria-roledescription", commonEn.categoryDragRole);
+  expect(commands()[0]).toMatchObject({
+    categoryId: id(40),
+    order: [
+      { categoryId: id(42), expectedVersion: 1, parentId: null },
+      { categoryId: id(40), expectedVersion: 1, parentId: null },
+      { categoryId: id(41), expectedVersion: 1, parentId: id(40) },
+    ],
+  });
+  await dragCategory(page, "Housing", "Housing", 50);
+  await expect(page.locator("ion-toast")).toContainText(
+    commonEn.categoryDragRefused,
+  );
+  expect(commands()).toHaveLength(1);
+  await dragCategory(page, "Housing", "Salary");
+  expect(commands()).toHaveLength(1);
+  await page
+    .getByRole("button", { name: "Expand Housing", exact: true })
+    // The retained sensor suppresses compatibility clicks for 50 ms after release.
+    .click({ delay: 75 });
+  await expect(
+    page
+      .getByRole("tree", { name: commonEn.categoryExpenseGroup })
+      .getByRole("treeitem"),
+  ).toHaveText(["Food", "Housing", "Rent"]);
+  expect(
+    await state.query(
+      `SELECT jsonb_build_object('parent',parent_id,'version',version) FROM public.categories WHERE id='${id(41)}';`,
+    ),
+  ).toEqual({ parent: id(40), version: 2 });
+});
+
+test.describe("touch category ordering", () => {
+  test.use({ hasTouch: true, viewport: { width: 393, height: 852 } });
+  test("touch dragging reparents a leaf without opening its editor", async ({
+    page,
+    context,
+    browserName,
+  }) => {
+    state = await createOnboardingFixture("en", true);
+    await seed();
+    await open(page, origins.get(context)!);
+    const handle = page
+      .getByRole("treeitem", { name: "Rent", exact: true })
+      .locator(".category-tree-icon");
+    await handle.click({ trial: true });
+    const source = await handle.boundingBox(),
+      target = await page
+        .getByRole("treeitem", { name: "Food", exact: true })
+        .boundingBox();
+    if (!source || !target)
+      throw new Error("Visible synthetic touch targets required");
+    const x = source.x + source.width / 2,
+      startY = source.y + source.height / 2,
+      endY = target.y + target.height / 2;
+    if (browserName === "chromium") {
+      const session = await context.newCDPSession(page);
+      try {
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ x, y: startY }],
+        });
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x, y: startY + 10 }],
+        });
+        await expect(handle).toHaveAttribute("aria-pressed", "true");
+        for (let step = 1; step <= 8; step++)
+          await session.send("Input.dispatchTouchEvent", {
+            type: "touchMove",
+            touchPoints: [
+              { x, y: startY + 10 + ((endY - startY - 10) * step) / 8 },
+            ],
+          });
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+      } finally {
+        await session.detach();
+      }
+    } else {
+      // WebKit exposes native taps, but no public native swipe API. Exercise its
+      // actual TouchSensor with DOM touch events; native double taps are separate.
+      const touch = async (
+        type: "touchstart" | "touchmove" | "touchend",
+        y: number,
+      ) =>
+        handle.evaluate(
+          (element, { type, x, y }) => {
+            const point = {
+              identifier: 1,
+              target: element,
+              clientX: x,
+              clientY: y,
+              pageX: x,
+              pageY: y,
+              screenX: x,
+              screenY: y,
+            };
+            const event = element.ownerDocument.createEvent("TouchEvent");
+            event.initEvent(type, true, true);
+            Object.defineProperties(event, {
+              touches: { value: type === "touchend" ? [] : [point] },
+              targetTouches: { value: type === "touchend" ? [] : [point] },
+              changedTouches: { value: [point] },
+            });
+            element.dispatchEvent(event);
+          },
+          { type, x, y },
+        );
+      await touch("touchstart", startY);
+      await expect(handle).toHaveAttribute("aria-pressed", "true");
+      for (let step = 1; step <= 8; step++)
+        await touch("touchmove", startY + ((endY - startY) * step) / 8);
+      await touch("touchend", endY);
+    }
+    await expect.poll(() => commands().length).toBe(1);
+    await expect
+      .poll(() =>
+        state!.query(
+          `SELECT jsonb_build_object('parent',parent_id,'version',version) FROM public.categories WHERE id='${id(41)}';`,
+        ),
+      )
+      .toEqual({ parent: id(42), version: 2 });
+    await expect(form(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("treeitem", { name: "Rent", exact: true }),
+    ).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+test("category ordering cancels a root gesture when authority changes but remains writable", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await seed();
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await open(page, origins.get(context)!);
+  await pickUpCategory(page, "Housing");
+  await page.keyboard.press("ArrowDown");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Moving Housing over Food." }),
+  ).toHaveCount(1);
+  await expect(
+    page.getByRole("treeitem", { name: "Rent", exact: true }),
+  ).toHaveCount(0);
+  await state.query(
+    `UPDATE public.budget_access SET role='edit' WHERE budget_id='${budget}' AND user_id='${id(1)}'; SELECT to_jsonb(true);`,
+  );
+  await action(page, commonEn.refreshCategories);
+  await expect(page.locator(".category-dragging")).toHaveCount(0);
+  await expect(
+    page.getByRole("treeitem", { name: "Rent", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: commonEn.createCategory, exact: true }),
+  ).toBeEnabled();
+  await expect(page.locator(".category-drag-handle")).toHaveCount(4);
+  // Finish the retired sensor after authority changed; it must never submit its review.
+  await page.keyboard.press("Space");
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  expect(commands()).toHaveLength(0);
+  expect(
+    await state.query(
+      `SELECT jsonb_agg(version ORDER BY id) FROM public.categories;`,
+    ),
+  ).toEqual([1, 1, 1, 1]);
+  await pickUpCategory(page, "Rent");
+  await page.keyboard.press("ArrowDown");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Moving Rent over Food." }),
+  ).toHaveCount(1);
+  await page.keyboard.press("Space");
+  await expect.poll(() => commands().length).toBe(1);
+  await expect
+    .poll(() =>
+      state!.query(
+        `SELECT to_jsonb(parent_id) FROM public.categories WHERE id='${id(41)}';`,
+      ),
+    )
+    .toBe(id(42));
 });

@@ -4,6 +4,8 @@ export {
   defaultCategoryColor,
   createDefaultCategoryColor,
   moveCategoryOrder,
+  projectCategoryOrder,
+  type CategoryProjection,
   categoryOrderSchema,
   type CategoryOrder,
   categoryFormReview,

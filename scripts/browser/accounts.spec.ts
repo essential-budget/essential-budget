@@ -782,6 +782,22 @@ test("a stale account order refreshes current rows and only a new drag retries t
   await expect
     .poll(() => visibleAccountIds(page))
     .toEqual([id(40), id(41), id(42)]);
+  // Let the initial convergence read settle before holding the explicit review.
+  await expect
+    .poll(
+      () =>
+        state!.requests.filter((value) => value.name === "fn_accounts_read")
+          .length,
+    )
+    .toBe(2);
+  await expect(
+    page.getByRole("button", { name: commonEn.refreshAccounts, exact: true }),
+  ).toBeEnabled();
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: commonEn.liveUpdatesInterrupted }),
+  ).toHaveCount(0);
   state.holdNext("fn_accounts_read");
   await action(page, commonEn.refreshAccounts);
   await expect.poll(state.waiting).toBe(true);

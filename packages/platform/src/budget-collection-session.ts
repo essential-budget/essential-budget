@@ -175,7 +175,9 @@ export function createBudgetCollectionSession<
             }
             throw platformError("cancelled");
           }
-          await collection.refresh();
+          // Cursor authorization remains current while a save owns the collection.
+          // Its settling notification retries the complete read without a false outage.
+          if (!saving) await collection.refresh();
           if (closed || active !== owner) throw platformError("cancelled");
           return collection.getSnapshot().scopeRevision;
         },

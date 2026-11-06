@@ -135,6 +135,10 @@
 
     .category-tree-icon {
       opacity: 0.5;
+
+      &.category-drag-handle {
+        opacity: 1;
+      }
     }
 
     .collapse {
@@ -151,5 +155,16 @@
         transform: rotate(-90deg);
       }
     }
+  }
+}
+
+.categories-page-layout {
+  .category-dragging {
+    opacity: 0.5;
+  }
+
+  .category-drag-handle {
+    cursor: grab;
+    touch-action: none;
   }
 }

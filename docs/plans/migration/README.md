@@ -1,5 +1,18 @@
 # Migration execution guide
 
+The [06.2 retained category dragging checkpoint](evidence/06.2-category-drag.md)
+adds pointer/touch/keyboard ordering, complete pinned reviews, translated conflict
+handling and exact uncertain recovery. Twenty final ordering cases and corrected
+category/account regressions pass under the recorded combined scope. Forty enhanced
+retained visual pairs, 1,343 units, 1,018 platform integrations, seventeen final
+static/build/component tasks, ten Auth cases and twenty mutation/recovery smoke
+cases pass. All 190 pure TypeScript files meet four-metric 100%. D1098–D1112 preserve
+the corrected implementation and fixture findings, including retired drag callbacks
+and ancestor opacity. Frontend advances to 0.0.104. Continue immediately with current
+category deletion impact, atomic replacement deletion and the retained confirmation,
+then first-empty financial navigation. Phase 06.2/Phase 06 remain In progress;
+GCP and deferred desktop validation are not website/PWA prerequisites.
+
 The [06.2 atomic category ordering checkpoint](evidence/06.2-category-order.md)
 adds complete-group ordering and single-leaf reparenting with server-derived ranks,
 exact receipts and durable recovery. All 128 selected SQL cases plus sixteen

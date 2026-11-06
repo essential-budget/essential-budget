@@ -5,6 +5,7 @@ import {
   budgetContentsRequestSchema,
   subscriptionRequestSchema,
   type CategoryEntity,
+  type CategoryMutationResult,
   type CategoryListResult,
   type SessionContext,
 } from "@essential-budget/core";
@@ -515,3 +516,105 @@ it.each(["lists", "cursors", "close-reopen"] as const)(
     ).toHaveLength(1);
   },
 );
+
+it("keeps convergence healthy while a category save defers its complete read", async () => {
+  const f = fixture();
+  await f.entry.open(id);
+  await vi.advanceTimersByTimeAsync(100);
+  const current = f.categories.getSnapshot(),
+    collection = current.collection!;
+  const held = deferredAuth<CategoryMutationResult>();
+  f.data.mutateCategory.mockImplementationOnce(() => held.promise);
+  const command = categoryCommandSchema.parse({
+    command: "category.update",
+    requestId,
+    budgetId: id,
+    categoryId: other,
+    expectedVersion: 1,
+    patch: { name: "Saved child" },
+  });
+  const saved = { ...child, name: "Saved child", version: 2 };
+  const writing = collection.mutate(command);
+  void writing.catch(() => {});
+  const reads = f.data.listCategories.mock.calls.length,
+    cursors = f.data.readChanges.mock.calls.length;
+  try {
+    f.observers[1]!.reconcile("reconnect");
+    await vi.advanceTimersByTimeAsync(100);
+    expect(f.data.readChanges.mock.calls.length).toBe(cursors + 1);
+    expect(f.data.listCategories.mock.calls.length).toBe(reads);
+    expect(current.convergence!.getSnapshot()).toMatchObject({
+      error: null,
+      revision: 4,
+    });
+    expect(collection.getSnapshot()).toMatchObject({
+      scopeRevision: 4,
+      pending: [{ status: "saving" }],
+    });
+  } finally {
+    f.setRecords({
+      budgetId: id,
+      permission: "owner",
+      scopeRevision: 5,
+      items: [parent, saved],
+    });
+    held.resolve({
+      requestId,
+      scopeRevision: 5,
+      deleted: [],
+      entities: [{ kind: "category", entity: saved }],
+    });
+    await writing;
+  }
+  await vi.advanceTimersByTimeAsync(100);
+  expect(f.data.listCategories.mock.calls.length).toBe(reads + 1);
+  expect(current.convergence!.getSnapshot()).toMatchObject({
+    error: null,
+    revision: 5,
+  });
+  expect(collection.getSnapshot()).toMatchObject({
+    scopeRevision: 5,
+    pending: [],
+    confirmed: [parent, saved],
+  });
+});
+
+it("still checks current cursor authority while a category write is pending", async () => {
+  const f = fixture();
+  await f.entry.open(id);
+  await vi.advanceTimersByTimeAsync(100);
+  const collection = f.categories.getSnapshot().collection!;
+  const held = deferredAuth<CategoryMutationResult>();
+  f.data.mutateCategory.mockImplementationOnce(() => held.promise);
+  const command = categoryCommandSchema.parse({
+    command: "category.update",
+    requestId,
+    budgetId: id,
+    categoryId: other,
+    expectedVersion: 1,
+    patch: { name: "Saved child" },
+  });
+  const writing = collection.mutate(command).catch(() => undefined);
+  f.data.readChanges.mockRejectedValueOnce(platformError("denied"));
+  f.observers[1]!.reconcile("reconnect");
+  await vi.advanceTimersByTimeAsync(100);
+  expect(f.entry.getSnapshot()).toMatchObject({
+    status: "denied",
+    entry: null,
+  });
+  expect(collection.getSnapshot()).toMatchObject({ closed: true, rows: [] });
+  held.resolve({
+    requestId,
+    scopeRevision: 5,
+    deleted: [],
+    entities: [
+      {
+        kind: "category",
+        entity: { ...child, name: "Saved child", version: 2 },
+      },
+    ],
+  });
+  await writing;
+  expect(collection.getSnapshot()).toMatchObject({ closed: true, rows: [] });
+  expect(f.categoryJournal(id).read()).toEqual([command]);
+});

@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -22,6 +23,11 @@ import {
   type CategoryViewRow,
   type CollectionConvergence,
 } from "@essential-budget/platform";
+import {
+  CategoryDragTree,
+  CategoryDragGroup,
+  CategoryDragRow,
+} from "./CategoryDragTree.js";
 import { CategoryFormDialog } from "./CategoryFormDialog.js";
 import { OverflowToolbar } from "./components/OverflowToolbar.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
@@ -67,6 +73,15 @@ export function CategoriesView({
   const [dark, setDark] = useState(() =>
     document.documentElement.classList.contains("ion-palette-dark"),
   );
+  const [orderConflict, setOrderConflict] = useState(false);
+  const suppressInteractionUntil = useRef(0);
+  const onDragInteraction = useCallback((active: boolean, id?: string) => {
+    suppressInteractionUntil.current = active
+      ? Infinity
+      : performance.now() + 350;
+    if (active && id) setSelected(id);
+    lastTap.current = null;
+  }, []);
   const lastTap = useRef<{ id: string; at: number } | null>(null);
   useEffect(() => {
     const root = document.documentElement;
@@ -115,107 +130,115 @@ export function CategoriesView({
     depth: number,
     hasChildren: boolean,
   ) => (
-    <li
+    <CategoryDragRow
       key={category.id}
-      className="tree-wrapper"
-      role="none"
-      style={{ paddingLeft: depth * 50 }}
+      id={category.id}
+      depth={depth}
+      disabled={!writable || Boolean(blocked)}
     >
-      <div
-        className={`tree-item${selected === category.id ? " selected" : ""}`}
-        role="treeitem"
-        tabIndex={0}
-        aria-label={category.name}
-        aria-level={depth + 1}
-        aria-selected={selected === category.id}
-        {...(hasChildren
-          ? { "aria-expanded": !collapsed.has(category.id) }
-          : {})}
-        onClick={() => {
-          // A touch opening can be followed by a compatibility click on the row.
-          if (!dialog) toggle(category.id);
-        }}
-        onDoubleClick={() => open(category.id)}
-        onPointerUp={(event) => {
-          if (event.pointerType !== "touch") return;
-          const now = performance.now();
-          if (
-            lastTap.current?.id === category.id &&
-            now - lastTap.current.at < 350
-          ) {
-            lastTap.current = null;
-            open(category.id);
-          } else lastTap.current = { id: category.id, at: now };
-        }}
-        onKeyDown={(event) => {
-          if (event.target !== event.currentTarget) return;
-          if (event.key === "Enter") {
-            event.preventDefault();
-            open(category.id);
-          }
-          if (event.key === " ") {
-            event.preventDefault();
-            toggle(category.id);
-          }
-          if (
-            hasChildren &&
-            ((event.key === "ArrowRight" && collapsed.has(category.id)) ||
-              (event.key === "ArrowLeft" && !collapsed.has(category.id)))
-          ) {
-            event.preventDefault();
-            collapse(category.id);
-          }
-          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-            event.preventDefault();
-            const items = [
-              ...(event.currentTarget
-                .closest(".tree-container")
-                ?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? []),
-            ];
-            items[
-              items.indexOf(event.currentTarget) +
-                (event.key === "ArrowDown" ? 1 : -1)
-            ]?.focus();
-          }
-        }}
-      >
-        <button
-          type="button"
-          className="tree-action category-tree-icon"
-          aria-label={t("selectCategory", { name: category.name })}
-        >
-          <BudgetIcon
-            name={category.iconName ?? "FolderKanban"}
-            color={color(category)}
-          />
-        </button>
-        {hasChildren && (
-          <button
-            type="button"
-            className={`tree-action collapse${collapsed.has(category.id) ? " collapsed" : ""}`}
-            aria-label={t(
-              collapsed.has(category.id)
-                ? "expandCategory"
-                : "collapseCategory",
-              { name: category.name },
-            )}
-            onClick={(event) => {
-              event.stopPropagation();
+      {(handle) => (
+        <div
+          className={`tree-item${selected === category.id ? " selected" : ""}`}
+          role="treeitem"
+          tabIndex={0}
+          aria-label={category.name}
+          aria-level={depth + 1}
+          aria-selected={selected === category.id}
+          {...(hasChildren
+            ? { "aria-expanded": !collapsed.has(category.id) }
+            : {})}
+          onClick={() => {
+            // A touch opening can be followed by a compatibility click on the row.
+            if (!dialog && performance.now() > suppressInteractionUntil.current)
+              toggle(category.id);
+          }}
+          onDoubleClick={() => open(category.id)}
+          onPointerUp={(event) => {
+            if (
+              event.pointerType !== "touch" ||
+              performance.now() < suppressInteractionUntil.current
+            )
+              return;
+            const now = performance.now();
+            if (
+              lastTap.current?.id === category.id &&
+              now - lastTap.current.at < 350
+            ) {
+              lastTap.current = null;
+              open(category.id);
+            } else lastTap.current = { id: category.id, at: now };
+          }}
+          onKeyDown={(event) => {
+            if (event.target !== event.currentTarget) return;
+            if (event.key === "Enter") {
+              event.preventDefault();
+              open(category.id);
+            }
+            if (event.key === " ") {
+              event.preventDefault();
+              toggle(category.id);
+            }
+            if (
+              hasChildren &&
+              ((event.key === "ArrowRight" && collapsed.has(category.id)) ||
+                (event.key === "ArrowLeft" && !collapsed.has(category.id)))
+            ) {
+              event.preventDefault();
               collapse(category.id);
-            }}
-            onPointerUp={(event) => event.stopPropagation()}
+            }
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              const items = [
+                ...(event.currentTarget
+                  .closest(".tree-container")
+                  ?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? []),
+              ];
+              items[
+                items.indexOf(event.currentTarget) +
+                  (event.key === "ArrowDown" ? 1 : -1)
+              ]?.focus();
+            }
+          }}
+        >
+          <button
+            {...handle}
+            type="button"
+            className={`tree-action category-tree-icon${writable && !blocked ? " category-drag-handle" : ""}`}
+            aria-label={t("selectCategory", { name: category.name })}
           >
-            <svg width="10" viewBox="0 0 70 41" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M30.76 39.2402C31.885 40.3638 33.41 40.995 35 40.995C36.59 40.995 38.115 40.3638 39.24 39.2402L68.24 10.2402C69.2998 9.10284 69.8768 7.59846 69.8494 6.04406C69.822 4.48965 69.1923 3.00657 68.093 1.90726C66.9937 0.807959 65.5106 0.178263 63.9562 0.150837C62.4018 0.123411 60.8974 0.700397 59.76 1.76024L35 26.5102L10.24 1.76024C9.10259 0.700397 7.59822 0.123411 6.04381 0.150837C4.4894 0.178263 3.00632 0.807959 1.90702 1.90726C0.807714 3.00657 0.178019 4.48965 0.150593 6.04406C0.123167 7.59846 0.700153 9.10284 1.75999 10.2402L30.76 39.2402Z"
-              />
-            </svg>
+            <BudgetIcon
+              name={category.iconName ?? "FolderKanban"}
+              color={color(category)}
+            />
           </button>
-        )}
-        <span className="text">{category.name}</span>
-      </div>
-    </li>
+          {hasChildren && (
+            <button
+              type="button"
+              className={`tree-action collapse${collapsed.has(category.id) ? " collapsed" : ""}`}
+              aria-label={t(
+                collapsed.has(category.id)
+                  ? "expandCategory"
+                  : "collapseCategory",
+                { name: category.name },
+              )}
+              onClick={(event) => {
+                event.stopPropagation();
+                collapse(category.id);
+              }}
+              onPointerUp={(event) => event.stopPropagation()}
+            >
+              <svg width="10" viewBox="0 0 70 41" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M30.76 39.2402C31.885 40.3638 33.41 40.995 35 40.995C36.59 40.995 38.115 40.3638 39.24 39.2402L68.24 10.2402C69.2998 9.10284 69.8768 7.59846 69.8494 6.04406C69.822 4.48965 69.1923 3.00657 68.093 1.90726C66.9937 0.807959 65.5106 0.178263 63.9562 0.150837C62.4018 0.123411 60.8974 0.700397 59.76 1.76024L35 26.5102L10.24 1.76024C9.10259 0.700397 7.59822 0.123411 6.04381 0.150837C4.4894 0.178263 3.00632 0.807959 1.90702 1.90726C0.807714 3.00657 0.178019 4.48965 0.150593 6.04406C0.123167 7.59846 0.700153 9.10284 1.75999 10.2402L30.76 39.2402Z"
+                />
+              </svg>
+            </button>
+          )}
+          <span className="text">{category.name}</span>
+        </div>
+      )}
+    </CategoryDragRow>
   );
   const groups = query.trim()
     ? [{ label: "searchResults" as const, items: tree.items, header: false }]
@@ -272,6 +295,11 @@ export function CategoriesView({
         ]}
       />
       {convergence && <LiveStatus convergence={convergence} />}
+      {orderConflict && (
+        <p role="status" className="budget-notice">
+          {t("categoryOrderConflict")}
+        </p>
+      )}
       {state.recoveryError && (
         <div role="alert" className="budget-notice">
           <p>{t("budgetRecoveryError")}</p>
@@ -337,35 +365,100 @@ export function CategoriesView({
         />
       )}
       {tree.items.length > 0 && (
-        <div className="tree-container">
-          {groups
-            .filter((group) => group.items.length > 0)
-            .map((group) => (
-              <div className="category-tree-section" key={group.label}>
-                <div
-                  className={`sortable-tree-wrapper ${dark ? "dark-theme" : "light-theme"}`}
-                >
-                  {group.header && (
-                    <div className="sortable-tree-header">
-                      <div className="sortable-tree-header-text">
-                        {t(group.label)}
-                      </div>
+        <CategoryDragTree
+          key={`${query}:${state.permission}:${state.closed}:${Boolean(dialog)}`}
+          rows={state.confirmed}
+          visibleIds={groups.flatMap((group) =>
+            group.items.flatMap((item) => [
+              item.row.id,
+              ...(!collapsed.has(item.row.id)
+                ? item.children.map((child) => child.id)
+                : []),
+            ]),
+          )}
+          disabled={!writable || Boolean(blocked) || Boolean(dialog)}
+          onInteraction={onDragInteraction}
+          onOrder={(category, order) => {
+            setOrderConflict(false);
+            void request(
+              () =>
+                store.mutate({
+                  command: "category.reorder",
+                  requestId: crypto.randomUUID(),
+                  budgetId: state.budgetId,
+                  categoryId: category.id,
+                  type: category.type,
+                  order,
+                }),
+              {
+                context: t("categoryReorder"),
+                onError: (error) => {
+                  if (error.code === "version_conflict") {
+                    setOrderConflict(true);
+                    void request(store.refresh, {
+                      context: t("refreshCategories"),
+                    });
+                  }
+                },
+              },
+            );
+          }}
+        >
+          {(activeId, projectedDepth) => (
+            <div className="tree-container">
+              {groups
+                .filter((group) => group.items.length > 0)
+                .map((group) => (
+                  <div className="category-tree-section" key={group.label}>
+                    <div
+                      className={`sortable-tree-wrapper ${dark ? "dark-theme" : "light-theme"}`}
+                    >
+                      {group.header && (
+                        <div className="sortable-tree-header">
+                          <div className="sortable-tree-header-text">
+                            {t(group.label)}
+                          </div>
+                        </div>
+                      )}
+                      <CategoryDragGroup
+                        ids={group.items.flatMap((item) => [
+                          item.row.id,
+                          ...(!collapsed.has(item.row.id) &&
+                          item.row.id !== activeId
+                            ? item.children.map((child) => child.id)
+                            : []),
+                        ])}
+                      >
+                        <ul role="tree" aria-label={t(group.label)}>
+                          {group.items.flatMap((item) => [
+                            renderRow(
+                              item.row,
+                              item.row.id === activeId
+                                ? (projectedDepth ?? 0)
+                                : 0,
+                              item.children.length > 0,
+                            ),
+                            ...(!collapsed.has(item.row.id) &&
+                            item.row.id !== activeId
+                              ? item.children.map((child) =>
+                                  renderRow(
+                                    child,
+                                    child.id === activeId
+                                      ? (projectedDepth ?? 1)
+                                      : 1,
+                                    false,
+                                  ),
+                                )
+                              : []),
+                          ])}
+                        </ul>
+                      </CategoryDragGroup>
                     </div>
-                  )}
-                  <ul role="tree" aria-label={t(group.label)}>
-                    {group.items.flatMap((item) => [
-                      renderRow(item.row, 0, item.children.length > 0),
-                      ...(!collapsed.has(item.row.id)
-                        ? item.children.map((child) =>
-                            renderRow(child, 1, false),
-                          )
-                        : []),
-                    ])}
-                  </ul>
-                </div>
-              </div>
-            ))}
-        </div>
+                  </div>
+                ))}
+            </div>
+          )}
+        </CategoryDragTree>
       )}
       {dialog && (
         <CategoryFormDialog

@@ -5246,5 +5246,17 @@
   "supabase/migrations/0130_category_order.sql": {
     "kind": "effect",
     "reason": "Authoritative transactional category ordering and single-category reparenting under budget authorization and locks."
+  },
+  "packages/core/src/category-projection.ts": {
+    "kind": "pure",
+    "reason": "Complete same-type category ordering and single-parent moves preserving hidden peers and immutable input."
+  },
+  "packages/core/tests/category-projection.unit.test.ts": {
+    "kind": "test",
+    "reason": "Strict category order schema, receipt, state and complete-tree move unit boundaries."
+  },
+  "apps/web/src/CategoryDragTree.tsx": {
+    "kind": "effect",
+    "reason": "Retained category tree, toolbar, selection, scoped mutation recovery and dialog lifecycle; domain projection and colors use core."
   }
 }

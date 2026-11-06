@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Retained category dragging verified; continue category deletion impact (2026-11-05)
+
+The atomic ordering command is committed as `faa99ec`, with documents-only mirror
+`9d1f678`. The current [drag checkpoint](evidence/06.2-category-drag.md) adds retained
+pointer/touch/keyboard controls with complete pickup snapshots, exact unknown retry,
+conflict review, focus preservation and retired-callback isolation. The shared
+financial lifetime checks current cursor authority while deferring full reads during
+its own saves. Enabled icon strength matches the retained tree. Frontend is 0.0.104;
+Phase 06.2 and Phase 06 remain In progress.
+
+Twenty final ordering cases and the recorded corrected category/account regression
+scope pass. Forty enhanced visual pairs, 1,343 units, 1,018 platform integrations
+with four workers, seventeen final static/build/component tasks, ten Auth cases and
+twenty mutation/recovery smoke cases pass. All 190 pure TypeScript files meet four-
+metric 100%. D1098–D1112 preserve original findings and corrections. Logs, exact
+source/report bindings and the guarded local commit receipt use
+`.local/category-drag-*`. Preserve all 671 original non-document files and staged
+bytes; the guarded helper verifies both while mirroring documents only.
+
+Continue directly with `readCategoryDeletionImpact` and shared migration `0131`.
+The private `.local/category-deletion-next.txt` records read-only reference findings;
+its impact/schema/unit/database/adapter drafts are unverified starting material.
+Use one current-authority statement snapshot with separate child, base-flow,
+occurrence-override and historical-reference counts, exact category/version/revision
+and same-type, same-budget replacement choices excluding self and descendants.
+Validate and correlate at the platform boundary; preserve bounded read retry and
+session disposal. Prove actual SQL/privileges, adapter behavior, pure coverage and
+all applicable local gates before committing that prerequisite.
+
+Then implement atomic category deletion/replacement and the retained confirmation.
+The retained behavior moves base flows to an explicit replacement, refuses children,
+clears occurrence category overrides to inheritance and retains historical labels.
+Inspect current posting/payment invariants before defining the write so that
+historical balances cannot change silently. D1080's coherent financial-use retyping
+remains open. Complete first-empty financial navigation and remaining dependencies
+afterward. Defect ID D1113 is next available. GCP, desktop validation, a new chat,
+pushes and repeated permission are not prerequisites. This checkpoint is a
+continuation point; keep implementing.
+
 ## Atomic category ordering verified; continue retained drag controls (2026-11-05)
 
 The retained category UI is committed as `a5bbbc9`, with documents-only mirror

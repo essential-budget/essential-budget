@@ -188,3 +188,4 @@ export * from "./account-state.js";
 export * from "./account-deletion.js";
 export * from "./category-receipt.js";
 export * from "./category-state.js";
+export * from "./category-projection.js";

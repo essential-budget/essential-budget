@@ -2,6 +2,20 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  categoryDragRefused:
+    "This category cannot move here. Keep categories within the same type and use at most two levels.",
+  categoryReorder: "Reorder categories",
+  categoryOrderConflict:
+    "Categories changed while you were moving this item. Review the refreshed list and move it again.",
+  categoryDragRole: "Sortable category",
+  categoryDragInstructions:
+    "Press Space to pick up a category. Use Up and Down to move, Left and Right to change its level. Press Space to drop or Escape to cancel.",
+  categoryDragStarted: "Picked up {{name}}.",
+  categoryDragOver: "Moving {{name}} over {{target}}.",
+  categoryDragInvalid: "This position is unavailable.",
+  categoryDragEnded: "Finished moving {{name}}.",
+  categoryDragCancelled: "Category move canceled.",
+
   categoryTypeField: "Type",
   flows: "Flows",
   categories: "Categories",
@@ -601,6 +615,20 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  categoryDragRefused:
+    "Esta categoría no se puede mover aquí. Mantén las categorías dentro del mismo tipo y usa como máximo dos niveles.",
+  categoryReorder: "Reordenar categorías",
+  categoryOrderConflict:
+    "Las categorías cambiaron mientras movías este elemento. Revisa la lista actualizada y vuelve a moverlo.",
+  categoryDragRole: "Categoría ordenable",
+  categoryDragInstructions:
+    "Pulsa Espacio para tomar una categoría. Usa Arriba y Abajo para moverla, e Izquierda y Derecha para cambiar su nivel. Pulsa Espacio para soltarla o Escape para cancelar.",
+  categoryDragStarted: "Tomaste {{name}}.",
+  categoryDragOver: "Moviendo {{name}} sobre {{target}}.",
+  categoryDragInvalid: "Esta posición no está disponible.",
+  categoryDragEnded: "Terminaste de mover {{name}}.",
+  categoryDragCancelled: "Movimiento de categoría cancelado.",
+
   categoryTypeField: "Tipo",
   flows: "Flujos",
   categories: "Categorías",
