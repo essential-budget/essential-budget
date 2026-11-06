@@ -1,5 +1,95 @@
 # Migration session checkpoint
 
+## Developer-requested session handoff (2026-11-06)
+
+Stop here for the next session, as explicitly requested by the developer. The
+current verified implementation is `6fc157a` (current flow-deletion impact), with
+documents-only mirror `2446ab9`. The preceding retained ordering controls are
+`42915de`, with mirror `3d9e2d1`. Frontend is **0.0.108**. No atomic flow-deletion
+command or deletion confirmation has been implemented yet.
+
+### Phase and estimated progress
+
+We are in **Phase 06: Core budgeting and onboarding**, actively implementing
+**06.3: Flows, schedules, and occurrence changes**. Estimated completion of the
+website/PWA scope of Phase 06 is **approximately 45%**. This is a rough planning
+estimate across the five phase slices, not a requirement-weighted measurement,
+a test-pass percentage, or a release-readiness claim. Website onboarding has its
+verified checkpoint; budgets/accounts/categories are substantially implemented
+but retain open obligations; Flows/schedules are partly complete. History/Planner/
+reports and dashboard/shared-settings acceptance remain ahead. Deferred desktop
+validation is excluded from this website/PWA estimate.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress. Preserve the website/PWA priority
+when resuming. GCP and desktop validation are not prerequisites. The standing
+continuous-implementation authorization resumes with the next session's instruction
+to continue; this session stops at the developer's explicit request.
+
+### Verified state
+
+- [Current flow-deletion impact](evidence/06.3-flow-deletion-impact.md): 82 SQL
+  cases, 1,077 platform integrations, 1,394 units, seventeen static/build/component
+  tasks and twenty mutation/recovery smoke cases pass. All 200 pure files meet
+  per-file 100% statements/branches/functions/lines, including unimported source.
+  Totals are 4,897/4,111/1,141/4,505. Both generated catalogs reproduce. D1178–D1179
+  retain the initial failures and verified corrections.
+- [Retained flow ordering](evidence/06.3-flow-order-ui.md): seventy unique Flows
+  browser cases pass under the recorded combined scope, plus six final native-input
+  cases, sixteen exact visual pairs and the documented financial/smoke checks.
+  D1170–D1177 preserve the implementation, fixture and dismissed findings. This is
+  not a claim that the interrupted seventy-case graph passed in one run.
+- Formatting, documentation/privacy review, implementation/coverage bindings and
+  owned disposable-resource cleanup pass. No verification process remains running.
+  No push, public deployment or release publication occurred.
+
+### Workspace and exact resumption step
+
+The implementation is in the existing `.local/pwa-worktree` worktree on
+`feature/pwa-runtime`. Work there; do not continue application implementation in
+the original desktop branch. At this checkpoint the implementation worktree is
+clean. The original worktree still contains pre-existing desktop changes; all 671
+original non-document files and staged bytes were preserved by the guarded commits.
+Do not reset, overwrite, stage or commit that unrelated work.
+
+Read the engineering standards, migration guide, product contract, acceptance
+matrix and active Phase 06 plan, then inspect the committed implementation. Begin
+**atomic flow deletion and optional product-mapping reassignment**. The new
+`readFlowDeletionImpact` contract is in `packages/core/src/flow-deletion.ts`,
+`packages/platform/src/data-adapter.ts`, shared migration `0135`, and
+`docs/contracts/budget-contents.md`. The next migration number is `0136`; the next
+permanent defect ID is `D1180`.
+
+Add a strict `flow.delete` command under the existing flow mutation transport.
+Recheck current writer authority, reviewed root/scope versions, replacement and
+complete dependencies in the same transaction. Preserve historical snapshots,
+stable payment identities, financial contributions and unrelated import guards.
+Inspect the retained deletion behavior and the existing account/category deletion
+commands before choosing the exact dependent cleanup. Detach required live
+references, reassign mapped products only by explicit choice, and publish one
+coherent change batch with an exact replayable deletion receipt. Register every
+new routine in both reviewed catalog inventories from the start.
+
+Then extend strict tombstone correlation, collection reconciliation, durable
+unknown-outcome recovery and current-authority replay. Implement the retained
+bilingual confirmation with current-impact retry/review through `StandardModalLayout`,
+advance the frontend version for its UI changes, and verify actual browser and
+retained visual behavior. Follow with dependent-schedule/history operations,
+occurrence changes, Planner and complete first-empty Open Budget navigation.
+Keep D1080 financial-use category retyping and D1164 shared-settings labeling with
+their recorded owners; do not silently drop those obligations.
+
+Private logs, source/report bindings and guarded commit receipts use
+`.local/flow-order-ui-*` and `.local/flow-deletion-impact-*` in the implementation
+worktree. Those apply/record scripts are completed one-time controllers; do not
+rerun them. In particular, the earlier `.local/flow-deletion-prepared` files are
+superseded by the committed correction for detached marker history. Resume from
+tracked source, not from that preparation directory. The approved external
+reference remains read-only. No new permission request is needed for the next
+local implementation slice.
+
+The historical checkpoints below retain their original evidence. This handoff
+supersedes their next-action notes, migration numbers and defect numbers.
+
 ## Flow form contracts verified; continue retained screen implementation (2026-11-06)
 
 Active flow lifetime is committed as `9891392`, with documents-only mirror `5f76e84`.
