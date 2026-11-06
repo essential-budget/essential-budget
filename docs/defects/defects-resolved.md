@@ -1,5 +1,152 @@
 # Resolved defects
 
+## D1177 — WebKit touch-capability assertion relies on an unsupported indicator
+
+The first complete Flows graph passes 45 cases, then its added positive
+maxTouchPoints assertion fails before the WebKit touch case starts; 24 cases
+remain unrun (4m55.048s, no task cache hits). Preserve
+`.local/flow-order-ui-final-browser-first.log` and its matching results directory.
+An isolated two-context check shows this installed WebKit reports maxTouchPoints
+zero both with and without touch emulation. Only the enabled context accepts a
+native tap, reports a coarse pointer and dispatches trusted pointer/touch events.
+Replace the inaccurate indicator with the actual coarse-pointer environment and
+a trusted native touchstart observed on the real handle before dragging. Keep the
+explicit viewport, edge hit-testing, exact SQL mutation and preservation assertions.
+
+Status: actual native-event capability check added; browser proof pending.
+
+Resolution: A coarse-pointer check and an observed trusted native touchstart replace the unsupported WebKit metric. The corrected cases pass in both engines, including the final six-case run with the original fixture; exact SQL counts and stored schedules/balances remain asserted. See [retained flow-order evidence](../plans/migration/evidence/06.3-flow-order-ui.md).
+
+## D1176 — Touch hit-testing uses an undeclared global in the Node test project
+
+The second final static graph completes fourteen of seventeen tasks in 9.988s
+with seven cached tasks, then rejects the new browser callback's global `document`
+under the script project's Node-only library. Preserve
+`.local/flow-order-ui-static-second.log`. Obtain the hit-testing document from the
+already typed handle element inside `evaluateHandle`, retaining the same browser
+behavior without broadening the script project's runtime libraries.
+
+Repeated checks also expose the companion `navigator.maxTouchPoints` reference
+against Node's narrower Navigator interface. The latest repeated failure completes
+fourteen tasks in 6.247s with eleven cache hits; it is preserved in
+`.local/flow-order-ui-static-third.log`. Read this capability through the rendered
+element's document/window too, retaining the positive touch-capability assertion.
+
+The native-event diagnostic callback then exposes an implicit-any parameter in
+this same Node-only fixture project (three of four script tasks, 9.67s, no cache
+hits). Preserve `.local/flow-order-ui-script-types-first.log`. Give the callback
+its required readonly `isTrusted: boolean` event shape explicitly. No runtime or
+assertion changes accompany this type correction.
+
+Status: browser references and callback shape corrected; final checks pending.
+
+Resolution: Browser references come from the rendered element and its document/window; the native-event callback has an explicit readonly boolean property. The final four-task script graph passes with strict types and unchanged runtime assertions. See [retained flow-order evidence](../plans/migration/evidence/06.3-flow-order-ui.md).
+
+## D1175 — Flow focus guard compares two possibly absent identities
+
+The first final static graph reports TS18047 in the enabled-cell focus effect:
+the request remains nullable after comparing its optional ID with an optional row
+ID. Both missing IDs would compare equal. Fourteen of seventeen tasks complete in
+16.159s before the type gate stops the graph. Preserve
+`.local/flow-order-ui-static-first.log`. Require the request and row explicitly
+before comparing their IDs and restoring focus; do not assert away nullability.
+
+Status: explicit guard corrected; final checks pending.
+
+Resolution: The focus effect explicitly requires both the request and row before matching IDs. The complete static graph and later final script graph pass without non-null assertions or relaxed compiler settings. See [retained flow-order evidence](../plans/migration/evidence/06.3-flow-order-ui.md).
+
+## D1174 — The PWA context fixture ignores declared touch and viewport options
+
+Reviewing the new touch failure finds that the custom persistent-context fixture
+passes locale but omits the declared `hasTouch` and `viewport` options. A test's
+mobile touch declaration therefore does not establish the requested environment.
+Pass both options through to the owned persistent context, including replacement
+contexts. Defaults retain the original desktop geometry. Recheck the ordering
+cases and relevant retained category touch cases under the actual requested options.
+
+Follow-up review disproves the missing-option inference. The installed runner's
+`runBeforeCreateBrowserContext` hook supplies combined test options whenever the
+caller omits them. The preserved pre-change touch failure screenshots are already
+393 by 852, independently confirming viewport propagation. Explicitly repeating
+these options is redundant and will be removed. The real touch failure is D1173;
+the separate maxTouchPoints indicator issue is D1177.
+
+Status: candidate dismissed by runner-source and pre-change screenshot evidence;
+remove the redundant edit and verify actual native input with the original fixture.
+
+Resolution: Dismissed. The runner already applies declared context options before context creation; original failure screenshots have the requested mobile dimensions. The redundant fixture change is removed. All six final category/flow touch cases pass with the original fixture, including explicit native-event and viewport checks. See [retained flow-order evidence](../plans/migration/evidence/06.3-flow-order-ui.md).
+
+## D1173 — Touches on the native flow handle's edge do not start dragging
+
+The third ordering UI graph passes 21 cases, including both languages' keyboard
+moves, then WebKit's simulated touch fails to start dragging within five seconds.
+The graph takes 2m12.166s with two reused build prerequisites. Preserve
+`.local/flow-order-ui-browser-third.log` and `.local/flow-order-ui-third-results/`.
+Inspection of the installed grid implementation shows that its touch drag service
+rejects a native form-control target. The fixture dispatches directly to the
+button, while a real touch on its icon targets the child. The uncovered edge of
+the taller button is also a real affected hit area. Cover the handle with a
+non-form child retaining the exact icon geometry; keep the native accessible
+button and focus behavior. Exercise a touch two pixels inside its upper edge.
+The WebKit fixture must retain the actual hit-tested target through the gesture;
+its DOM touch path is not a claim of a native swipe API.
+
+Status: handle hit target and fixture corrected; browser proof pending.
+
+Resolution: The full-height non-form child makes the entire retained handle a valid touch target. Both engines pass a touch starting two pixels inside its upper edge; Chromium uses native input and WebKit exercises actual touch listeners with a stable hit-tested target. Native taps are independently verified in both engines. See [retained flow-order evidence](../plans/migration/evidence/06.3-flow-order-ui.md).
+
+## D1172 — Prepared flow-order visual comparison tolerates all opacity differences
+
+Review before the first ordering visual run finds that its new effective-opacity
+measurement shares the one-pixel numeric tolerance. Since opacity lies between
+zero and one, this would accept even completely invisible controls. Give opacity
+a separate numerical tolerance, retain the geometry tolerance only for measured
+coordinates and dimensions, include the native handle itself, and require exact
+non-geometric numeric values. A negative control must reject opacity 1 versus
+0.5. No ordering visual pass is claimed from the uncorrected fixture.
+
+Status: stricter comparison prepared; retained-grid measurement pending.
+
+Resolution: The comparator rejects the opacity negative control and gives only geometry a one-pixel tolerance. All sixteen enabled/disabled retained-grid pairs match exactly, including handle bounds and effective opacity. See [retained flow-order evidence](../plans/migration/evidence/06.3-flow-order-ui.md).
+
+## D1171 — Flow-order focus restoration precedes the enabled handle
+
+The second ordering UI graph passes twelve cases, then WebKit loses focus after
+a successful keyboard move; nine cases remain unrun in 1m24.976s. Preserve
+`.local/flow-order-ui-browser-second.log` and `.local/flow-order-ui-second-results/`.
+A focused native-event diagnostic fails within the same five-second assertion:
+the handle becomes disabled, focus leaves it, and it becomes enabled only later.
+No subsequent focus event occurs. The animation-frame callback can run before the
+committed row has rendered its enabled handle. Preserve the diagnostic log and
+results under `.local/flow-order-keyboard-diagnostic*`; its graph takes 19.303s.
+Restore focus once from the actual enabled cell effect, scoped to the successful
+keyboard request and the live grid lifetime, rather than guessing a paint frame.
+
+Status: lifecycle correction awaiting browser proof.
+
+Resolution: Successful keyboard requests restore focus once from the actual enabled cell effect and live lifetime. Both engines pass consecutive down/up moves with focus preserved, without frame guesses or extended deadlines. See [retained flow-order evidence](../plans/migration/evidence/06.3-flow-order-ui.md).
+
+## D1170 — A boundary keyboard move refreshes the flow handle before the next key
+
+The first ordering UI graph passes the pointer case, then the first keyboard case
+sends no mutation after attempting to move above the first row and then down. The
+handler changes selection before discovering the initial move is invalid; that
+selection refresh recreates the focused native handle. Select the row after a
+successful keyboard move and preserve focus when a boundary move does nothing.
+Add an explicit focus assertion after the boundary key without changing the
+movement or write expectations. The initial graph has one pass, one failure and
+twenty unrun cases in 25.847s. Preserve `.local/flow-order-ui-browser.log` and
+`.local/flow-order-ui-first-results/`.
+
+Review also finds native grid arrow handling runs before the delegated handle
+listener. The failure screenshot shows focus on the first header. Suppress native
+grid handling specifically for the Alt+Arrow keys owned by the handle, preserving
+all other grid keys. Retain the added boundary-focus assertion.
+
+Status: keyboard lifecycle correction awaiting browser proof.
+
+Resolution: Boundary moves issue no write or selection update; native grid handling excludes only the handle-owned Alt+Arrow shortcuts. Both languages pass boundary, repeated movement, accessible-name and focus checks in both engines. See [retained flow-order evidence](../plans/migration/evidence/06.3-flow-order-ui.md).
+
 ## D1169 — Account deletion recovery test treats a hidden notice as a completed retry
 
 The first ordering financial regression graph passes all thirteen Chromium cases,

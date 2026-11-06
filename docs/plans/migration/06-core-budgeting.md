@@ -1,15 +1,16 @@
 # Phase 06: Core budgeting and onboarding
 
-The [06.3 atomic flow-order checkpoint](evidence/06.3-flow-order.md) adds complete
-versioned ordering, exact multi-aggregate receipts and durable recovery while
-preserving schedules, history and balances. All 64 SQL cases, 1,072 platform
-integrations, 1,391 units, seventeen static/build/component tasks, sixteen Flows
-browser regressions, 26 financial regressions and twenty mutation/recovery smoke
-cases pass. All 199 pure files meet four-metric 100%. Frontend remains 0.0.107.
-Continue immediately with retained flow ordering controls and their browser/visual
-proof, then deletion, dependent-schedule/history operations, occurrence changes
-and Planner, followed by complete first-empty navigation. Phase 06.2, 06.3 and
-Phase 06 remain In progress. GCP and deferred desktop are not prerequisites;
+The [06.3 retained flow-order checkpoint](evidence/06.3-flow-order-ui.md) adds
+pointer/touch/keyboard controls, pinned complete reviews, translated conflicts and
+exact recovery. All seventy Flows browser cases pass under the recorded combined
+scope, with six final category/flow touch cases, sixteen exact visual pairs,
+26 financial regressions and twenty mutation/recovery smoke cases. All 1,391 units,
+seventeen static/build/component tasks and the final script checks pass. All 199
+pure files meet four-metric 100%. Frontend advances to 0.0.108. Continue immediately
+with current authorized flow-deletion impact, atomic deletion/reassignment and the
+retained confirmation, then dependent-schedule/history operations, occurrence
+changes and Planner, followed by complete first-empty navigation. Phase 06.2, 06.3
+and Phase 06 remain In progress. GCP and deferred desktop are not prerequisites;
 a passing checkpoint is a continuation point.
 
 Earlier checkpoints below retain their original scope and results; the continuation
