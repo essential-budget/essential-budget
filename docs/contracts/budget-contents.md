@@ -123,7 +123,7 @@ The retained route, editor and grid consume this boundary as described below.
 ## Category mutation state
 
 The scoped category collection applies the same shared mutation pipeline to
-`category.create`, `category.update` and `category.edit`. A committed result must match the exact
+`category.create`, `category.update`, `category.edit` and `category.reorder`. A committed result must match the exact
 request, budget, target, next safe version and every normalized submitted field,
 including type, parent, icon and precise rank. Creation requires version one.
 Malformed or unrelated receipts remain uncertain writes. The adapter enforces
@@ -148,6 +148,32 @@ rows; closing the lifetime cancels work and rejects late publication while keepi
 durable recovery records. Reads/writes coalesce and read generations fence old
 responses. Active-budget composition and retained tree/editor consumers follow
 this collection boundary in the next checkpoint.
+
+## Atomic category ordering
+
+`category.reorder` moves one identified category within its current financial type.
+Its complete ordered list carries every category identifier, expected version and
+desired parent in that type group. The server requires exact current membership
+and versions under the budget lock. Only the dragged category may change parent;
+every parent must be a same-type root in the reviewed group. Root subtrees can move
+as a unit, but roots with children cannot become children. Hidden search siblings
+remain in the complete command.
+
+One SQL statement assigns integer ranks from list position and advances all group
+versions. Names, descriptions, icons, financial type, creation times and other type
+groups remain unchanged. Existing flows, occurrence overrides and balances remain
+intact. Current authority precedes exact replay. Invalid membership, stale versions,
+invalid parents and overflow leave no partial ranks, parent changes, events or
+receipts. One grouped revision/delivery confirms the complete affected entity set.
+The private helper has no application execution grants.
+
+The pure move projection derives the complete tree from confirmed rows, preserving
+hidden neighbors and avoiding floating midpoint ranks. Receipts must match every
+requested identity, next safe version, parent, type and derived rank regardless of
+response order. Optimism changes ranks/parents without inventing versions. Any
+pending category mutation in this budget blocks ordering, and ordering blocks other
+category writes until resolved. Unknown commands survive journal reopening without
+applying stale optimism; explicit retry sends the exact stored request.
 
 ## Atomic category editor
 

@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## Atomic category ordering verified; continue retained drag controls (2026-11-05)
+
+The retained category UI is committed as `a5bbbc9`, with documents-only mirror
+`9780ae0`; its guarded receipt preserves all 671 original non-document files and
+staged bytes. The [ordering transaction checkpoint](evidence/06.2-category-order.md)
+now provides a strict complete-type-group command, one dragged category's parent
+change, exact server-derived ranks, current-version/membership checks and one
+transactional receipt/revision. Hidden siblings, complete root subtrees, financial
+types, flows, occurrence overrides and balances remain intact. Scope/row overflow,
+invalid trees and stale reviews roll back completely. Exact unknown commands
+recover through the actual adapter and scoped journal.
+
+All 128 selected SQL cases plus sixteen privilege cases, 1,016 platform cases with
+four workers, 1,339 units, seventeen static/build/component tasks and twenty
+mutation/recovery smoke cases pass. All 189 pure files meet four-metric 100%.
+D1097 preserves the corrected nonmember-error expectation; D1079 retains its prior
+default-concurrency limitation. Frontend remains 0.0.103. Logs, source/report
+bindings and the guarded local commit receipt use `.local/category-order-*`.
+
+Continue directly with retained pointer, touch and keyboard category ordering.
+The private `.local/category-drag-next.txt` records inspected reference behavior,
+reviewed dependency metadata and concrete component/projection work. Retain the
+existing icon handle and tree styles. Pin the complete reviewed rows at drag start;
+a concurrent change must require a fresh move after explicit conflict review.
+Preserve exact uncertain retry, cancel gestures on authority/lifetime loss and
+keep hidden siblings when filtering. Advance the frontend for the UI, complete
+English/Spanish announcements and prove Chromium/WebKit behavior and retained
+visual parity. Migration `0131` and defect ID D1098 are next available.
+
+Then complete category replacement deletion and first-empty financial navigation,
+followed by the remaining phase dependencies. D1080's coherent financial-use
+retyping remains open. GCP, desktop validation, a new chat, pushes and repeated
+permission are not prerequisites. This verified checkpoint is a continuation
+point; keep implementing.
+
 ## Retained category screens verified; continue atomic ordering (2026-11-05)
 
 The atomic editor is committed as `434189b`, with documents-only mirror `b378ebe`.

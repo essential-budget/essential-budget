@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D1097: Category ordering denial fixture expects budget denial for a nonmember
+
+The first expanded category-order SQL run passes 25 of 26 cases, including all
+twelve synchronized races, but actor 3 fails its exact error assertion. The
+fixture authenticates this actor without instance membership. Existing category
+commands require `EB_MEMBERSHIP_REQUIRED` before budget authorization; the new
+ordering fixture incorrectly expects `EB_DENIED`. Preserve both boundaries and
+correct the actor-specific expectation, then rerun the unchanged race suite.
+
+Resolution: the nonmember case now requires `EB_MEMBERSHIP_REQUIRED`, while the
+unrelated administrator and viewer still require `EB_DENIED`. The final selected
+SQL run passes all 128 cases, including all 26 ordering cases and twelve ordering
+races. Production authorization and every existing assertion remain intact.
+
 ## D1096: New WebKit touch-opening check fails after raw coordinate taps
 
 The focused category controls pass three cases but fail the WebKit double-tap
