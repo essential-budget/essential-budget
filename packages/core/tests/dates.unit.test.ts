@@ -193,3 +193,9 @@ describe("date-only and instant boundaries", () => {
     );
   });
 });
+
+it("formats calendar weekdays with the same date in English and Spanish", () => {
+  expect(D.formatWeekdayDate("2024-02-29", "en-US")).toBe("Thu, Feb 29, 2024");
+  expect(D.formatWeekdayDate("2024-02-29", "es-ES")).toBe("jue, 29 feb 2024");
+  expect(() => D.formatWeekdayDate("2025-02-29", "en-US")).toThrow();
+});

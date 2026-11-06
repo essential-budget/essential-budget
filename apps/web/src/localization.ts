@@ -11,6 +11,7 @@ import {
   type PreferenceStore,
   type BudgetGridLayout,
   type AccountGridLayout,
+  type FlowGridLayout,
   type Preferences,
   type PreviewLocale,
   UiError,
@@ -72,8 +73,8 @@ export async function createLocaleSession(options: SessionOptions) {
   let settings: Promise<void> | undefined;
   let cancelLoad = () => {};
   function saveGrid(
-    kind: "budgets" | "accounts",
-    layout: BudgetGridLayout | AccountGridLayout,
+    kind: "budgets" | "accounts" | "flows",
+    layout: BudgetGridLayout | AccountGridLayout | FlowGridLayout,
   ) {
     if (disposed || saving) throw new UiError("preferences_save");
     const next = preferencesSchema.parse({
@@ -163,6 +164,7 @@ export async function createLocaleSession(options: SessionOptions) {
     saveBudgetGrid: (layout: BudgetGridLayout) => saveGrid("budgets", layout),
     saveAccountGrid: (layout: AccountGridLayout) =>
       saveGrid("accounts", layout),
+    saveFlowGrid: (layout: FlowGridLayout) => saveGrid("flows", layout),
     dispose: () => {
       disposed = true;
       cancelLoad();

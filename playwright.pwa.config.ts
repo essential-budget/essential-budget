@@ -10,6 +10,7 @@ export default defineConfig({
     "budget-toolbar.spec.ts",
     "accounts.spec.ts",
     "categories.spec.ts",
+    "flows.spec.ts",
     "account-deletion.spec.ts",
     "category-deletion.spec.ts",
     "archive-maintenance.spec.ts",

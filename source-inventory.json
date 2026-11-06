@@ -5350,5 +5350,89 @@
   "packages/core/tests/schedule-form.unit.test.ts": {
     "kind": "test",
     "reason": "Verifies retained form identity, money/date input, scope and complete command boundaries."
+  },
+  "supabase/migrations/0133_flow_grid_preferences.sql": {
+    "kind": "effect",
+    "reason": "Validates six-column flow layouts alongside existing archived device grid preferences."
+  },
+  "packages/core/src/date-picker.ts": {
+    "kind": "pure",
+    "reason": "Validates selected calendar dates and explicit date-picker bounds without ambient time."
+  },
+  "packages/core/tests/date-picker.unit.test.ts": {
+    "kind": "test",
+    "reason": "Checks calendar browsing, date normalization, range retention and calendar boundaries."
+  },
+  "apps/web/src/components/DatePicker.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "packages/core/src/flow-grid.ts": {
+    "kind": "pure",
+    "reason": "Joins scoped financial labels and filters retained flow/selection rows."
+  },
+  "packages/core/tests/flow-grid.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies same-budget related labels, absent references and retained search."
+  },
+  "apps/web/src/components/SelectionDialog.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "apps/web/src/grid/FlowsGrid.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "apps/web/src/ScheduleFields.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "apps/web/src/FlowFields.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "apps/web/src/FlowFormDialog.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "apps/web/src/FlowsView.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "apps/web/src/FlowsPage.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "apps/web/src/components/FlowsEmptyState.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React flow controls with owned lifecycle and browser verification."
+  },
+  "scripts/browser/flows.spec.ts": {
+    "kind": "test",
+    "reason": "Actual SQL browser flow and calendar regression journeys."
+  },
+  "packages/core/src/schedule-preview.ts": {
+    "kind": "pure",
+    "reason": "Validated schedule preview and bounded recurrence counts with explicit locale inputs."
+  },
+  "packages/core/tests/schedule-preview.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit coverage for complete, invalid and bounded schedule previews."
+  },
+  "apps/web/src/ScheduleSummary.tsx": {
+    "kind": "component",
+    "reason": "Localized retained schedule accordion summaries from shared draft previews."
+  },
+  "packages/platform/src/financial-refresh.ts": {
+    "kind": "effect",
+    "reason": "Concurrent related collection reads with one bounded transient retry and caller cancellation."
+  },
+  "packages/platform/tests/financial-refresh.integration.test.ts": {
+    "kind": "test",
+    "reason": "Concurrent admission, bounded retry, denial and cancellation checks for related collection refresh."
+  },
+  "apps/web/tests/schedule-summary.component.test.tsx": {
+    "kind": "test",
+    "reason": "Retained recurrence labels, ordinal pluralization, finite counts and Spanish schedule summary rendering."
   }
 }

@@ -203,8 +203,11 @@ describe("session localization", () => {
 });
 
 it("saves grid layouts in the current locale scope, preserves other preferences and leaves failed/disposed writes unapplied", async () => {
-  const { defaultBudgetGridLayout, defaultAccountGridLayout } =
-    await import("@essential-budget/platform");
+  const {
+    defaultBudgetGridLayout,
+    defaultAccountGridLayout,
+    defaultFlowGridLayout,
+  } = await import("@essential-budget/platform");
   const input = options();
   const session = await createLocaleSession(input);
   const listener = vi.fn();
@@ -237,6 +240,15 @@ it("saves grid layouts in the current locale scope, preserves other preferences 
     budgets: layout,
     accounts,
   });
+  const flows = defaultFlowGridLayout(true);
+  session.saveFlowGrid(flows);
+  expect(session.getPreferences().gridLayouts).toEqual({
+    budgets: layout,
+    accounts,
+    flows,
+  });
+  session.saveAccountGrid(accounts);
+  expect(session.getPreferences().gridLayouts?.flows).toEqual(flows);
   const before = session.getPreferences();
   input.store.write.mockImplementation(() => {
     throw new Error("unavailable");
@@ -245,9 +257,13 @@ it("saves grid layouts in the current locale scope, preserves other preferences 
   expect(() => session.saveAccountGrid(defaultAccountGridLayout(true))).toThrow(
     "preferences_save",
   );
+  expect(() => session.saveFlowGrid(defaultFlowGridLayout(false))).toThrow(
+    "preferences_save",
+  );
   expect(session.getPreferences()).toBe(before);
   unsubscribe();
   session.dispose();
   expect(() => session.saveBudgetGrid(layout)).toThrow("preferences_save");
   expect(() => session.saveAccountGrid(accounts)).toThrow("preferences_save");
+  expect(() => session.saveFlowGrid(flows)).toThrow("preferences_save");
 });

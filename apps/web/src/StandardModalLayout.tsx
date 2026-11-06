@@ -25,6 +25,8 @@ interface ModalProps {
   busy?: boolean;
   timeoutMs?: number;
   className?: string;
+  variant?: "sheet" | "calendar";
+  keepContentsMounted?: boolean;
 }
 
 // React can remove an open overlay before Ionic runs its dismissal lifecycle.
@@ -59,6 +61,8 @@ export function StandardModalLayout({
   busy = false,
   timeoutMs = 15_000,
   className = "",
+  variant = "sheet",
+  keepContentsMounted = false,
 }: ModalProps) {
   const { t } = useTranslation();
   const modal = useRef<HTMLIonModalElement>(null);
@@ -169,6 +173,7 @@ export function StandardModalLayout({
     <IonModal
       ref={modal}
       isOpen={isOpen}
+      keepContentsMounted={keepContentsMounted}
       aria-label={title}
       canDismiss={canDismiss}
       backdropDismiss={!busy && !pending && !confirming}
@@ -202,8 +207,9 @@ export function StandardModalLayout({
         releasePageAfterModalRemoval();
         onClose();
       }}
-      breakpoints={[0, 1]}
-      initialBreakpoint={1}
+      {...(variant === "sheet"
+        ? { breakpoints: [0, 1], initialBreakpoint: 1 }
+        : {})}
       className={`standard-modal-layout ${className}`}
     >
       <Toolbar
@@ -239,53 +245,57 @@ export function StandardModalLayout({
           </>
         }
       />
-      <IonContent>
-        <div className="modal-content" aria-busy={busy || pending}>
-          <fieldset
-            disabled={busy || pending || confirming}
-            inert={busy || pending || confirming}
-          >
-            {children}
-          </fieldset>
-          {error && <p role="alert">{t(error, { ns: "errors" })}</p>}
-          {confirming && (
-            <div
-              role="alertdialog"
-              aria-label={t("unsaved")}
-              onKeyDown={(event) => {
-                if (event.key !== "Tab") return;
-                event.preventDefault();
-                const keep = confirmButton.current;
-                const next =
-                  keep && event.nativeEvent.composedPath().includes(keep)
-                    ? discardButton.current
-                    : keep;
-                next?.shadowRoot?.querySelector("button")?.focus();
-              }}
+      {variant === "calendar" ? (
+        <div className="calendar-modal-content">{children}</div>
+      ) : (
+        <IonContent>
+          <div className="modal-content" aria-busy={busy || pending}>
+            <fieldset
+              disabled={busy || pending || confirming}
+              inert={busy || pending || confirming}
             >
-              <p>{t("unsaved")}</p>
-              <IonButton ref={confirmButton} onClick={() => confirm(false)}>
-                {t("keepEditing")}
-              </IonButton>
-              <IonButton
-                ref={discardButton}
-                fill="outline"
-                onClick={() => confirm(true)}
+              {children}
+            </fieldset>
+            {error && <p role="alert">{t(error, { ns: "errors" })}</p>}
+            {confirming && (
+              <div
+                role="alertdialog"
+                aria-label={t("unsaved")}
+                onKeyDown={(event) => {
+                  if (event.key !== "Tab") return;
+                  event.preventDefault();
+                  const keep = confirmButton.current;
+                  const next =
+                    keep && event.nativeEvent.composedPath().includes(keep)
+                      ? discardButton.current
+                      : keep;
+                  next?.shadowRoot?.querySelector("button")?.focus();
+                }}
               >
-                {t("discard")}
-              </IonButton>
+                <p>{t("unsaved")}</p>
+                <IonButton ref={confirmButton} onClick={() => confirm(false)}>
+                  {t("keepEditing")}
+                </IonButton>
+                <IonButton
+                  ref={discardButton}
+                  fill="outline"
+                  onClick={() => confirm(true)}
+                >
+                  {t("discard")}
+                </IonButton>
+              </div>
+            )}
+          </div>
+          {pending && (
+            <div
+              className="standard-modal-layout-loading-overlay"
+              aria-hidden="true"
+            >
+              <IonSpinner name="crescent" />
             </div>
           )}
-        </div>
-        {pending && (
-          <div
-            className="standard-modal-layout-loading-overlay"
-            aria-hidden="true"
-          >
-            <IonSpinner name="crescent" />
-          </div>
-        )}
-      </IonContent>
+        </IonContent>
+      )}
     </IonModal>
   );
 }

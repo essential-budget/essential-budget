@@ -793,6 +793,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0132_category_deletion.sql",
       "sha256": "426f0779c9921206f75f08d4913d9aff39da878fd7f3ae0cee44d4265a47d09e"
+    },
+    {
+      "id": "0133_flow_grid_preferences",
+      "scope": "shared",
+      "file": "supabase/migrations/0133_flow_grid_preferences.sql",
+      "sha256": "b400c0b33fb29d8667c776dc12b53bf5704f92b415274c49e40da7daf724af1b"
     }
   ]
 }

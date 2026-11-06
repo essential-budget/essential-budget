@@ -12,6 +12,14 @@ export const accountGridColumnSchema = z.enum([
   "description",
   "balance",
 ]);
+export const flowGridColumnSchema = z.enum([
+  "name",
+  "type",
+  "category",
+  "account",
+  "autoPay",
+  "spansPeriod",
+]);
 const columnSchema = z.strictObject({
   colId: z.string(),
   hide: z.boolean(),
@@ -23,10 +31,12 @@ const layoutSchema = z
     version: z.literal(2),
     sizingMode: z.enum(["flex", "autoSize"]),
     autoSizedOnce: z.boolean(),
-    columns: z.array(columnSchema).length(4),
+    columns: z.array(columnSchema),
   })
   .refine(
-    (layout) => new Set(layout.columns.map((item) => item.colId)).size === 4,
+    (layout) =>
+      new Set(layout.columns.map((item) => item.colId)).size ===
+      layout.columns.length,
   )
   .refine(
     (layout) =>
@@ -43,16 +53,24 @@ export const accountGridLayoutSchema = layoutSchema.safeExtend({
     .array(columnSchema.safeExtend({ colId: accountGridColumnSchema }))
     .length(4),
 });
+export const flowGridLayoutSchema = layoutSchema.safeExtend({
+  columns: z
+    .array(columnSchema.safeExtend({ colId: flowGridColumnSchema }))
+    .length(6),
+});
 export const gridLayoutsSchema = z.strictObject({
   budgets: budgetGridLayoutSchema.optional(),
   accounts: accountGridLayoutSchema.optional(),
+  flows: flowGridLayoutSchema.optional(),
 });
 export type BudgetGridLayout = z.infer<typeof budgetGridLayoutSchema>;
 export type AccountGridLayout = z.infer<typeof accountGridLayoutSchema>;
+export type FlowGridLayout = z.infer<typeof flowGridLayoutSchema>;
 export type BudgetGridColumn = z.infer<typeof budgetGridColumnSchema>;
 export type AccountGridColumn = z.infer<typeof accountGridColumnSchema>;
+export type FlowGridColumn = z.infer<typeof flowGridColumnSchema>;
 export type GridLayouts = z.infer<typeof gridLayoutsSchema>;
-export type GridLayout = BudgetGridLayout | AccountGridLayout;
+export type GridLayout = BudgetGridLayout | AccountGridLayout | FlowGridLayout;
 
 function defaultLayout(mobile: boolean, columns: readonly string[]) {
   return {
@@ -72,6 +90,11 @@ export function defaultAccountGridLayout(mobile: boolean): AccountGridLayout {
     defaultLayout(mobile, accountGridColumnSchema.options),
   );
 }
+export function defaultFlowGridLayout(mobile: boolean): FlowGridLayout {
+  return flowGridLayoutSchema.parse(
+    defaultLayout(mobile, flowGridColumnSchema.options),
+  );
+}
 
 /** Invalid positions leave the layout untouched; the drag handle is never persisted. */
 function reorderColumns(layout: GridLayout, from: number, to: number) {
@@ -80,8 +103,8 @@ function reorderColumns(layout: GridLayout, from: number, to: number) {
     !Number.isInteger(to) ||
     from < 0 ||
     to < 0 ||
-    from >= 4 ||
-    to >= 4
+    from >= layout.columns.length ||
+    to >= layout.columns.length
   )
     return layout;
   const columns: z.infer<typeof columnSchema>[] = [...layout.columns];
@@ -105,6 +128,15 @@ export function reorderAccountGridColumns(
 ): AccountGridLayout {
   return accountGridLayoutSchema.parse(
     reorderColumns(accountGridLayoutSchema.parse(input), from, to),
+  );
+}
+export function reorderFlowGridColumns(
+  input: FlowGridLayout,
+  from: number,
+  to: number,
+): FlowGridLayout {
+  return flowGridLayoutSchema.parse(
+    reorderColumns(flowGridLayoutSchema.parse(input), from, to),
   );
 }
 
@@ -131,6 +163,14 @@ export function resizeAccountGrid(
 ): AccountGridLayout {
   return accountGridLayoutSchema.parse(
     resizeGrid(accountGridLayoutSchema.parse(input), mode),
+  );
+}
+export function resizeFlowGrid(
+  input: FlowGridLayout,
+  mode: FlowGridLayout["sizingMode"],
+): FlowGridLayout {
+  return flowGridLayoutSchema.parse(
+    resizeGrid(flowGridLayoutSchema.parse(input), mode),
   );
 }
 export interface MeasuredGridColumn {
@@ -178,6 +218,18 @@ export function captureAccountGridLayout(
       accountGridLayoutSchema.parse(input),
       columns,
       accountGridColumnSchema.options,
+    ),
+  );
+}
+export function captureFlowGridLayout(
+  input: FlowGridLayout,
+  columns: readonly MeasuredGridColumn[],
+): FlowGridLayout {
+  return flowGridLayoutSchema.parse(
+    captureLayout(
+      flowGridLayoutSchema.parse(input),
+      columns,
+      flowGridColumnSchema.options,
     ),
   );
 }

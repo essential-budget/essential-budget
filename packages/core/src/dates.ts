@@ -203,6 +203,15 @@ export function formatDateSafe(
   const result = dateOnlySchema.safeParse(value);
   return result.success ? formatDate(result.data, locale) : fallback;
 }
+export function formatWeekdayDate(value: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    weekday: "short",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(dateOnlyToNoonUtc(value));
+}
 export function formatDateTime(
   value: string,
   locale: string,
@@ -277,6 +286,7 @@ export const DateUtils = {
   parseUserInput,
   formatDate,
   formatDateSafe,
+  formatWeekdayDate,
   formatDateTime,
   formatDateRange,
   formatCompactDateRange,

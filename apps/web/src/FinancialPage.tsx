@@ -24,6 +24,7 @@ import { SessionHome } from "./SessionHome.js";
 import { AppHeader } from "./components/AppHeader.js";
 import { DelayedSpinner } from "./components/DelayedSpinner.js";
 import { CategoriesView } from "./CategoriesView.js";
+import { FlowsView } from "./FlowsView.js";
 import { AccountsView } from "./AccountsView.js";
 
 function ActiveFinancial({
@@ -37,12 +38,13 @@ function ActiveFinancial({
   ready: ReturnType<BrowserSession["ready"]>;
   budgetId: string;
   active: boolean;
-  kind: "accounts" | "categories";
+  kind: "accounts" | "categories" | "flows";
 }) {
   const {
     budgetEntry,
     budgetAccounts,
     budgetCategories,
+    budgetFlows,
     budgetNavigation,
     budgets,
   } = ready;
@@ -58,7 +60,16 @@ function ActiveFinancial({
     budgetCategories.subscribe,
     budgetCategories.getSnapshot,
   );
-  const owner = kind === "accounts" ? accountOwner : categoryOwner;
+  const flowOwner = useSyncExternalStore(
+    budgetFlows.subscribe,
+    budgetFlows.getSnapshot,
+  );
+  const owner =
+    kind === "accounts"
+      ? accountOwner
+      : kind === "categories"
+        ? categoryOwner
+        : flowOwner;
   const nav = useSyncExternalStore(
     budgetNavigation.subscribe,
     budgetNavigation.getSnapshot,
@@ -142,6 +153,9 @@ function ActiveFinancial({
     entry.status === "ready" &&
     owner.budgetId === budgetId &&
     owner.collection &&
+    accountOwner.collection &&
+    categoryOwner.collection &&
+    flowOwner.collection &&
     budget;
   return (
     <>
@@ -157,7 +171,9 @@ function ActiveFinancial({
             onIonChange={(event) => {
               const next = event.detail.value;
               if (
-                (next === "accounts" || next === "categories") &&
+                (next === "accounts" ||
+                  next === "categories" ||
+                  next === "flows") &&
                 next !== kind
               )
                 navigate(`/budgets/${budgetId}/${next}`);
@@ -169,7 +185,7 @@ function ActiveFinancial({
             <IonSegmentButton value="categories">
               <IonLabel>{t("categories")}</IonLabel>
             </IonSegmentButton>
-            <IonSegmentButton value="flows" disabled>
+            <IonSegmentButton value="flows">
               <IonLabel>{t("flows")}</IonLabel>
             </IonSegmentButton>
           </IonSegment>
@@ -239,12 +255,23 @@ function ActiveFinancial({
               query={query}
               onFilteredCount={setFilteredCount}
             />
-          ) : (
+          ) : kind === "categories" ? (
             <CategoriesView
               controller={controller}
               key={budgetId + ":" + entry.entry!.scopeRevision}
               store={categoryOwner.collection!}
               convergence={categoryOwner.convergence}
+              query={query}
+              onFilteredCount={setFilteredCount}
+            />
+          ) : (
+            <FlowsView
+              key={budgetId + ":" + entry.entry!.scopeRevision}
+              store={flowOwner.collection!}
+              accountStore={accountOwner.collection!}
+              categoryStore={categoryOwner.collection!}
+              convergence={flowOwner.convergence}
+              currency={budget.currency}
               query={query}
               onFilteredCount={setFilteredCount}
             />
@@ -254,7 +281,11 @@ function ActiveFinancial({
             <DelayedSpinner
               inline
               message={t(
-                kind === "accounts" ? "accountOpening" : "categoryOpening",
+                kind === "accounts"
+                  ? "accountOpening"
+                  : kind === "categories"
+                    ? "categoryOpening"
+                    : "flowOpening",
               )}
             />
           )
@@ -272,7 +303,7 @@ function FinancialSession({
   controller: BrowserSession;
   budgetId: string;
   active: boolean;
-  kind: "accounts" | "categories";
+  kind: "accounts" | "categories" | "flows";
 }) {
   const state = useBrowserSnapshot(controller);
   const { t } = useTranslation();
@@ -294,7 +325,11 @@ function FinancialSession({
     </>
   );
 }
-export function FinancialPage({ kind }: { kind: "accounts" | "categories" }) {
+export function FinancialPage({
+  kind,
+}: {
+  kind: "accounts" | "categories" | "flows";
+}) {
   const browser = useBrowserSession();
   const { budgetId } = useParams<{ budgetId: string }>();
   const location = useLocation();

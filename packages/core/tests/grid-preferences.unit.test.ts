@@ -228,3 +228,96 @@ it("keeps account columns independent while sharing exact layout operations and 
   expect(accounts).toEqual(defaultAccountGridLayout(false));
   expect(() => captureAccountGridLayout(accounts, [])).toThrow();
 });
+
+it("preserves all six flow columns, independent layout state and exact portable validation", async () => {
+  const {
+    defaultFlowGridLayout,
+    flowGridLayoutSchema,
+    reorderFlowGridColumns,
+    resizeFlowGrid,
+    captureFlowGridLayout,
+  } = await import("../src/grid-preferences.js");
+  const flows = defaultFlowGridLayout(false);
+  expect(flows.columns.map((column) => column.colId)).toEqual([
+    "name",
+    "type",
+    "category",
+    "account",
+    "autoPay",
+    "spansPeriod",
+  ]);
+  expect(
+    reorderFlowGridColumns(flows, 5, 0).columns.map((column) => column.colId),
+  ).toEqual(["spansPeriod", "name", "type", "category", "account", "autoPay"]);
+  expect(
+    reorderFlowGridColumns(flows, 0, 5).columns.map((column) => column.colId),
+  ).toEqual(["type", "category", "account", "autoPay", "spansPeriod", "name"]);
+  for (const [from, to] of [
+    [-1, 0],
+    [0, -1],
+    [6, 0],
+    [0, 6],
+    [0.5, 0],
+    [0, NaN],
+  ])
+    expect(reorderFlowGridColumns(flows, from!, to!)).toEqual(flows);
+  const fixed = captureFlowGridLayout(defaultFlowGridLayout(true), [
+    { colId: "icon", width: 70 },
+    { colId: "spansPeriod", width: 70.6, hide: true },
+    { colId: "autoPay", width: 20 },
+    { colId: "account", width: 10001 },
+    { colId: "category", width: null },
+    { colId: "type" },
+    { colId: "name", width: 300 },
+  ]);
+  expect(fixed.columns).toEqual([
+    { colId: "spansPeriod", width: 71, hide: true },
+    { colId: "autoPay", width: 60, hide: false },
+    { colId: "account", width: 10000, hide: false },
+    { colId: "category", hide: false },
+    { colId: "type", hide: false },
+    { colId: "name", width: 300, hide: false },
+  ]);
+  expect(resizeFlowGrid(fixed, "flex")).toMatchObject({
+    sizingMode: "flex",
+    autoSizedOnce: false,
+    columns: fixed.columns.map(({ colId, hide }) => ({ colId, hide })),
+  });
+  expect(
+    captureFlowGridLayout(
+      flows,
+      fixed.columns.map((column) => ({
+        colId: column.colId,
+        hide: column.hide,
+        width: column.width ?? null,
+      })),
+    ).columns.every((column) => column.width === undefined),
+  ).toBe(true);
+  const grids = {
+    budgets: defaultBudgetGridLayout(false),
+    accounts: defaultAccountGridLayout(false),
+    flows: fixed,
+  };
+  expect(
+    requireSavedDisplayPreferences({ version: 1, gridLayouts: grids }),
+  ).toEqual({ version: 1, gridLayouts: grids });
+  expect(gridLayoutsSchema.parse(grids)).toEqual(grids);
+  for (const invalid of [
+    defaultAccountGridLayout(false),
+    { ...flows, columns: flows.columns.slice(1) },
+    { ...flows, columns: [...flows.columns, flows.columns[0]] },
+    {
+      ...flows,
+      columns: [flows.columns[0], flows.columns[0], ...flows.columns.slice(2)],
+    },
+    { ...fixed, sizingMode: "flex" },
+    {
+      ...flows,
+      columns: [{ colId: "url", hide: false }, ...flows.columns.slice(1)],
+    },
+  ])
+    expect(flowGridLayoutSchema.safeParse(invalid).success).toBe(false);
+  expect(accountGridLayoutSchema.safeParse(flows).success).toBe(false);
+  expect(() => captureFlowGridLayout(flows, [])).toThrow();
+  expect(flows).toEqual(defaultFlowGridLayout(false));
+});

@@ -41,7 +41,7 @@ it("isolates persisted settings, validates writes and reports corrupt or unavail
 });
 
 it("persists complete grid layouts across reload without crossing user or instance scopes", async () => {
-  const { defaultBudgetGridLayout } =
+  const { defaultBudgetGridLayout, defaultFlowGridLayout } =
     await import("@essential-budget/core/grid-preferences");
   const values = new Map<string, string>();
   const storage = {
@@ -53,15 +53,17 @@ it("persists complete grid layouts across reload without crossing user or instan
   const scope = { instance: "grid-instance", user: "grid-person" };
   const store = createPreferenceStore(storage, scope);
   const layout = defaultBudgetGridLayout(true);
+  const flows = defaultFlowGridLayout(true);
+  flows.columns[5]!.hide = true;
   layout.columns[1]!.hide = true;
   store.write({
     language: "en",
     formatLocale: "en-US",
     theme: "system",
-    gridLayouts: { budgets: layout },
+    gridLayouts: { budgets: layout, flows },
   });
   expect(createPreferenceStore(storage, scope).read()).toMatchObject({
-    gridLayouts: { budgets: layout },
+    gridLayouts: { budgets: layout, flows },
   });
   expect(
     createPreferenceStore(storage, { ...scope, user: "another-person" }).read(),
@@ -73,8 +75,19 @@ it("persists complete grid layouts across reload without crossing user or instan
     }).read(),
   ).toBeUndefined();
   layout.columns[1]!.hide = false;
+  flows.columns[5]!.hide = false;
   expect(createPreferenceStore(storage, scope).read()).toMatchObject({
     gridLayouts: {
+      flows: {
+        columns: [
+          { colId: "name" },
+          { colId: "type" },
+          { colId: "category" },
+          { colId: "account" },
+          { colId: "autoPay" },
+          { colId: "spansPeriod", hide: true },
+        ],
+      },
       budgets: {
         columns: [
           { colId: "name", hide: false },

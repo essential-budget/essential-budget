@@ -5,9 +5,9 @@ import {
   type ScheduleEditorInput,
   type ScheduleEntity,
 } from "./flows.js";
-import { dateOnlySchema, uuidSchema } from "./primitives.js";
+import { dateOnlySchema, uuidSchema, DomainError } from "./primitives.js";
 import { currencyToMinorUnits, formatCurrency } from "./money.js";
-import { dateOnlyToNoonUtc, setDayOfMonth } from "./dates.js";
+import { dateOnlyToNoonUtc, setDayOfMonth, addTime } from "./dates.js";
 
 export const scheduleFormDraftSchema = z.strictObject({
   key: z.string().min(1),
@@ -111,4 +111,40 @@ export function scheduleFormInput(
   } catch {
     return null;
   }
+}
+
+/** A new day selection starts on the next matching calendar date, including today. */
+export function scheduleFormSelection(
+  draft: ScheduleFormDraft,
+  selection: unknown,
+  today: string,
+): ScheduleFormDraft {
+  const parsed = scheduleFormDraftSchema.parse(draft);
+  const day = dateOnlySchema.parse(today);
+  if (parsed.kind === "one-time") throw new DomainError("invalid_schedule");
+  const days = z
+    .array(
+      z
+        .number()
+        .int()
+        .min(1)
+        .max(parsed.kind === "weekly" ? 7 : 32),
+    )
+    .refine((values) => new Set(values).size === values.length)
+    .parse(selection);
+  const selected = {
+    ...parsed,
+    weekdays: parsed.kind === "weekly" ? days : [],
+    monthDays: parsed.kind === "monthly" ? days : [],
+  };
+  if (days.length === 0) return { ...selected, startDate: "", endDate: null };
+  const offset = Array.from({ length: 32 }, (_, index) => index).find(
+    (index) => {
+      const candidate = addTime(day, index, "day");
+      return parsed.kind === "weekly"
+        ? days.includes(dateOnlyToNoonUtc(candidate).getUTCDay() + 1)
+        : days.some((value) => setDayOfMonth(candidate, value) === candidate);
+    },
+  )!;
+  return { ...selected, startDate: addTime(day, offset, "day") };
 }

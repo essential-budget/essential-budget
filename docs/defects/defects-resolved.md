@@ -1,5 +1,441 @@
 # Resolved defects
 
+## D1163 — Enlarged-text fixture assumes a pointer click retains slider focus
+
+The end-label follow-up passes three of four enlarged-text journeys. The English
+WebKit case fails its unchanged five-second focus assertion immediately after a
+slider click, before editing Flows. Wait for settings save settlement and focus the
+visible slider explicitly before keyboard input, preserving the focus assertion
+and every saved-value check. The graph takes 52.855 seconds. Preserve
+`.local/flow-ui-end-label-mobile.log` and its matching results directory.
+
+Status: fixture focus correction awaiting both-engine proof.
+
+Resolution: The fixture waits for settings settlement and explicitly focuses the visible slider before keyboard input. All four bilingual enlarged-text cases pass in Chromium and WebKit with the original focus, saved-value, hit-target and SQL assertions. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1162 — Empty schedule end date loses its retained contextual label
+
+Expanded-schedule screenshot review finds that the native date button uses the
+generic None placeholder while the retained end-date control says No end date.
+Allow a translated contextual placeholder, supply it for the optional end date,
+and verify the displayed slot after clearing a recurring end. The selected date
+and calendar behavior remain unchanged.
+
+Status: label correction awaiting final static, coverage, browser and visual checks.
+
+Resolution: The shared date picker accepts a contextual placeholder and reuses the existing bilingual no-end-date catalog key. Both end-clearing browser cases, all four enlarged mobile cases and all sixteen affected visual pairs pass. Final static/build/component and complete pure-coverage graphs pass again. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1161 — Transfer reference fixture binds the destination to the wrong legacy field
+
+The expanded visual run measures 80 pairs. Sixty match exactly and twelve have
+130 explained containment/hit-target adjustments. Eight transfer pairs fail the
+node-count check because the private reference fixture supplies `to` while the
+retained component reads `xfr`; it also omits the untouched `xfr` flag. The current
+form correctly shows Savings while the reference shows a missing destination.
+Correct only the synthetic reference binding and rerun the eight transfer pairs.
+Preserve `.local/flow-ui-visual-eleventh.log` and `.local/flow-visual-eleventh/`.
+
+The twelfth run reaches the newly populated destination branch and identifies its
+missing `selectedTransferAccountColor` fixture binding before completing a pair.
+Use the retained variable name for the existing synthetic destination color;
+preserve `.local/flow-ui-visual-twelfth.log` and its Vite log.
+
+Status: reference bindings corrected; transfer visual proof pending.
+
+Resolution: The private reference fixture supplies the retained destination field, untouched flag and destination color binding. All eight transfer comparisons pass; the final set explicitly replaces only the eight invalid fixture pairs and preserves the failed runs. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1159 — Enlarged flow help buttons overlap scaled toggles
+
+The 48-pair visual run has zero unexplained differences, but screenshot review
+finds a retained usability defect: at 150% text, the 44 px toggle transforms to
+66 px while layout still reserves 44 px. Help controls overlap it by 22 px.
+Reserve the scaled width plus an 8 px interaction gap in the flow form, and verify
+that opening both help dialogs does not change either toggle in English or Spanish.
+Preserve `.local/flow-ui-toggle-audit.log` and the tenth visual screenshots.
+
+The first focused mobile run sets and retains 150% text, then times out because
+its locator searches for a switch descendant of the toggle host. Installed Ionic
+exposes the host itself as the accessible switch. Select that role directly and
+preserve the hit-target assertions. The 55.746-second graph has one failed case;
+retain `.local/flow-ui-mobile-first.log` and its matching results directory.
+
+Status: measured correction awaiting browser and visual proof.
+
+Resolution: The form reserves the transformed toggle width plus an eight-pixel gap. Bilingual mobile tests verify separate help hit targets, actual dialog opening and unchanged switch values; the final visual review records the measured correction. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1158 — Enlarged mobile fixture seeks desktop-only text-size settings
+
+The second new-path graph passes three Chromium cases, then the enlarged-text
+case reaches its unchanged 45-second deadline waiting for a slider. The retained
+settings intentionally hide that section at phone width. Set text scale through
+the real desktop settings, await each saved preference, then resize to phone width
+and verify persistence. Do not alter that retained settings behavior. The graph
+takes 1 minute 18.262 seconds, with one failed case and six not run. Preserve
+`.local/flow-ui-final-paths-second.log` and its matching results directory.
+
+The third run passes the same three cases, then the first arrow key leaves the
+slider at 100%. The fixture focused a merely attached control during page entry;
+the screenshot shows no focused knob. Await visibility, use a real click to focus,
+and target each key at the slider while asserting saved values. Preserve
+`.local/flow-ui-final-paths-third.log` and its matching results directory. The
+41.692-second graph has three passes, one failure and six unrun cases.
+
+Status: fixture corrected; both-engine proof pending.
+
+Resolution: The fixture saves real desktop text-size settings, verifies each keyboard value, then resizes to phone width. English and Spanish 150% editing/save journeys pass in both engines. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1157 — Range fixture captures the retiring month before navigation finishes
+
+The new-path graph passes sign-out, then reaches the unchanged 45-second range-case
+deadline while waiting on the previous month first-day button. The trace shows that
+button becoming disabled after navigation; the fixture captured it before the
+month transition completed. Wait for the displayed month to change and select the
+enabled first day of the current month. Preserve the actual calendar animation and
+deadlines. One case passes, one fails and eight do not run in 60.820 seconds. Retain
+`.local/flow-ui-final-paths.log` and `.local/flow-ui-final-paths-results`.
+
+Status: calendar fixture synchronization awaiting both-engine proof.
+
+Resolution: The fixture waits for the displayed month transition and selects an enabled current-month day. Both range journeys pass without extending deadlines. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1156 — Retained-form style refinements omit required rule spacing
+
+The second static graph stops after 1.430 seconds on eleven Stylelint rule-spacing
+errors in the flow/schedule styles. Apply the existing formatting rule without
+changing presentation, then rerun the graph. Preserve
+`.local/flow-ui-static-second.log`; interrupted tasks are not passing checks.
+
+Status: spacing corrected; final static/component/build gates pending.
+
+Resolution: Spacing follows the existing Stylelint rules. All seventeen final static/build/component tasks pass. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1155 — First complete flow visual comparison exposes retained detail differences
+
+The sixth private run measures six mobile/light/default-text pairs and reports
+eleven raw differences. The reference view formats a date-only value one day early
+in a negative UTC offset; preserve the new date-only display and use matching UTC
+for baseline geometry, with separate date assertions. Restore ordinal month options
+and abbreviated weekdays, the retained delete glyph and auto-pay size. Screenshot
+review additionally finds the broad selection span rule growing its chevron wrapper;
+limit flex growth to the value label. Measure icons and native selected text rather
+than hidden option text. Custom-frequency sizing still needs responsive review.
+Preserve `.local/flow-ui-visual-sixth.log` and `.local/flow-visual-sixth/`.
+
+The seventh run includes actual icons and native selected labels. Zero-size hidden
+calendar icons incorrectly enter its measurements, while help-wrapper typography
+and custom-frequency sizing still differ. Exclude only zero-size targets, retain
+all visible icon metrics, restore help-wrapper styles and wrap custom controls when
+they exceed the available row width. The source reference bleeds the custom period
+control beyond its content inset; the responsive correction must be recorded
+explicitly rather than accepted as an unexplained visual difference. Preserve
+`.local/flow-ui-visual-seventh.log` and `.local/flow-visual-seventh/`.
+
+The eighth run measures 48 pairs and retains 208 raw differences. Several come
+from intentional mobile containment: the reference merchant input reaches 431 px
+inside a 329 px content region, and enlarged date/custom controls overflow their
+rows. The remaining audit identifies stale compiled catalog text in the standalone
+visual server and a two-pixel day-selector alignment. Rebuild shared libraries
+before the next visual run, compare actual icon colors rather than inherited
+wrapper colors, and align day labels with the retained implementation. Preserve
+`.local/flow-ui-visual-eighth.log` and `.local/flow-visual-eighth/`.
+
+The ninth run measures 48 pairs and reports 225 raw differences. Its color metric
+incorrectly reads a hidden descendant calendar icon for parent rows; restrict nested
+icon-color measurement to visible icon wrappers. The frequency row has the day-row
+alignment class while the day row lacks it; attach each style to its intended row.
+One reference grid captures equal column widths before later sizing; wait for
+bounded, stable rendered header geometry and investigate any remaining difference.
+Preserve `.local/flow-ui-visual-ninth.log` and `.local/flow-visual-ninth/`.
+
+Status: detail corrections and expanded visual scope pending.
+
+Resolution: Visible icon/native-selection measurements exclude hidden elements; sizing waits for bounded stable geometry. Final measured review covers 80 scenarios with zero unexplained differences, preserving the one-pixel bound and explicit mobile correction reasons. Date-only browser assertions remain correct in a negative UTC offset. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1154 — Private visual fixture adds presentation fields to confirmed flow entities
+
+The fifth visual run renders grid/create pairs and the reference edit form, then
+the current editor correctly rejects a fixture aggregate containing pending flags
+in confirmed roots and schedules. Keep committed entities free of presentation
+metadata and add pending flags only to view rows. Preserve the strict aggregate
+schema. Retain `.local/flow-ui-visual-fifth.log`, its Vite log and
+`.local/flow-visual-fifth/`.
+
+Status: synthetic confirmed/view separation awaiting complete visual proof.
+
+Resolution: Confirmed aggregates contain only strict entity fields; view pending flags remain separate. The reference/current grid and editor set passes without weakening entity schemas. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1153 — Reference flow fixture binds account color and untouched fields incorrectly
+
+The fourth visual run captures grid/create pairs, then the reference edit form
+fails because the isolated binding passes an entity/list to the retained account
+color helper instead of its index/context contract. Its create fixture also omits
+explicit false touched flags, allowing the reference error component default to
+show initial errors. Correct only the fixture bindings. Remove calendar-container
+text from parent-row text measurements so hidden retained calendar markup does not
+count as visible row copy; measure date controls separately. Preserve
+`.local/flow-ui-visual-fourth.log`, its Vite log and `.local/flow-visual-fourth/`.
+
+Status: corrected bindings awaiting complete visual comparison.
+
+Resolution: Synthetic palette arguments and untouched flags match the retained contracts. Current/reference grid and editor pairs pass the final comparison. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1152 — Reference help dependency resolves a second React runtime
+
+The second private visual run captures the grid pair, then the reference help
+component fails with a null useId dispatcher. Its external presentation dependency
+resolves the reference installation React while the fixture uses the current shared
+shell runtime. Deduplicate React and React DOM in the private visual server only;
+retain the actual help component and source hashes. Preserve
+`.local/flow-ui-visual-second.log`, its Vite log and `.local/flow-visual-second/`.
+
+A third startup fails before the browser opens because the private config sits
+outside the frontend package and cannot resolve its Vite dependency. Keep the
+config within the moved private fixture so it inherits frontend module resolution.
+Preserve `.local/flow-ui-visual-vite-third.log`.
+
+Status: isolated runtime binding awaiting reference-form comparison.
+
+Resolution: The private fixture uses the application React instance and package-local configuration. The complete reference/current set renders successfully. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1151 — Retained visual fixture imports a grid type as a runtime export
+
+The first private Flows visual run stops before rendering the reference grid: its
+retained renderer imports ICellRendererParams as a value, which the installed ESM
+module does not export. Mark reference-fixture type imports explicitly without
+changing retained presentation or production code. Preserve
+`.local/flow-ui-visual-first.log` and its Vite log. No visual result is claimed.
+
+Status: fixture import correction awaiting comparison.
+
+Resolution: Reference-only type imports are erased. The final 80-pair set renders with no uncaught errors. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1150 — Draft flow forms omit retained layout and view-mode details
+
+Read-only reference inspection identifies the original inset list, full row borders,
+name and merchant help labels, plain schedule labels and plain values in view mode.
+The draft implementation instead uses a flush list, shorter labels, heading-style
+schedule labels and disabled inputs for read-only values. Restore the retained
+presentation and verify matched viewports/themes/text sizes. Keep long translated
+labels and date controls usable at enlarged mobile text without adding nested content
+insets. No matched visual acceptance has yet been recorded for Flows.
+
+Status: retained presentation corrections in progress.
+
+Resolution: Retained forms, view values, labels, borders and controls are restored. Final 80-pair review has 66 exact measured pairs and fourteen pairs with 134 specifically explained responsive/hit-target adjustments; no unexplained differences remain. Field-specific invalid timing guidance is tracked separately in D1160. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1149 — Complete flow conflict review collides with concurrent navigation reads
+
+The first conflict/help graph fails its first Chromium case with a transient review
+error; nine cases do not run (19.407 seconds). The trace shows two navigation reads
+occupying shared slots while the conflict starts three related collection reads.
+Flow/account reads are admitted; the category read is refused before dispatch.
+Retain the four-request bound, start independent reads together, then retry only
+transient refusals once after all admitted review reads settle. Preserve
+`.local/flow-ui-conflicts-help.log` and `.local/flow-ui-conflicts-help-results`.
+
+Status: bounded refresh coordination and regression coverage awaiting verification.
+
+Resolution: Related reads start concurrently; only retry_later refusals retry once after admitted reads settle. Three coordination integrations, repeated browser conflicts and all 1,069 platform integrations pass without changing the four-slot bound. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1148 — Schedule-summary wiring misses the public currency utility and optional help contract
+
+The first preview type graph passes four tasks but rejects the frontend import of a
+non-exported currency function and an explicitly undefined optional help property.
+Use the existing public NumberUtils boundary and omit absent optional help. Preserve
+`.local/flow-ui-preview-types.log` (10.513 seconds).
+
+Status: wiring corrected; complete preview validation pending.
+
+Resolution: The preview uses the public currency utility and omits absent optional help. Three preview units, two bilingual summary component cases and final strict checks pass. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1147 — Fixture navigation cancels initial module imports before opening Flows
+
+Six focused Chromium scenarios pass. The following WebKit recurring case completes
+its SQL assertions but fails the uncaught-error guard with two module-import
+rejections. Trace timing places both errors during the immediate second document
+navigation from the fixture default Budgets URL to Flows. Let the fixture open the
+requested app route in its first navigation; retain the uncaught-error guard and
+direct-route behavior instead of ignoring errors or adding a delay. Six cases
+pass, one fails and five do not run in 61.276 seconds. Preserve
+`.local/flow-ui-recurring-third.log` and its matching results directory.
+
+Status: single-navigation fixture awaiting both-engine verification.
+
+Resolution: The fixture opens the requested route on its first navigation. All forty cases pass with strict uncaught-error checks. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1146 — Nested-account fixture omits the required opening balance
+
+The corrected recurring diagnostic passes weekly/monthly schedules, transfer
+validation and both exact lost-response recovery cases in Chromium. Its nested
+account case then waits on a correctly disabled Save button because the fixture
+filled only the name. Assert that boundary, enter an explicit zero opening
+balance, and continue the pending-dialog check without changing product defaults
+or deadlines. Four cases pass, one fails and seven do not run in 84.036 seconds.
+Preserve `.local/flow-ui-recurring-second.log` and its matching results directory.
+
+Status: fixture input corrected; pending-dialog and remaining browser proof open.
+
+Resolution: The nested account test verifies disabled Save, supplies zero balance, holds the write and selects the committed account. Both engines pass. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1145 — Schedule selection relies on an inherited, nonreactive host label
+
+The expanded browser graph passes three Chromium cases, then the recurring
+fixture waits for a host aria-label that the installed selector consumes during
+initialization. Source and trace inspection also show its original monthly label
+remaining on the native control after switching to weekly. Use the selector
+label property for a reactive accessible name while retaining the external
+visible field label, and drive the expanded schedule through that native
+accessible control. Do not extend the 45-second case deadline. Three cases pass,
+one fails and fourteen do not run in 75.905 seconds. Preserve
+`.local/flow-ui-browser-expanded.log` and its matching results directory.
+
+A focused diagnostic is interrupted after 43.978 seconds when inspection finds
+that the day selector still has the inherited attribute and the native transparent
+button is covered by its intended clickable label. Complete the day-label change
+and select the host by its native accessible name, then click its actual hit area.
+One case is interrupted and eleven do not run; preserve `.local/flow-ui-recurring.log`
+and `.local/flow-ui-recurring-first-results`. No passing evidence is claimed.
+
+Status: accessibility and fixture corrections awaiting recurring validation.
+
+Resolution: Reactive native labels follow weekly/monthly selections. Preset, custom, day and bilingual enlarged-text journeys pass under the original deadlines. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1144 — Calendar test captures empty native innerText instead of its slotted displayed date
+
+The fourth graph passes both Chromium save journeys, then compares the displayed
+date against an empty string captured from the shadow button. The date now comes
+from the controlled date-target slot; native innerText does not read that slot
+consistently. Assert that the displayed slot is nonempty before capturing it,
+compare that same display after navigation/cancellation, and additionally require
+keyboard focus restoration. Add explicit uncaught browser error assertions.
+Preserve `.local/flow-ui-browser-fourth.log` and its matching results directory;
+two cases pass, one fails and three do not run in 30.333 seconds.
+
+Status: fixture correction awaiting unchanged calendar behavior checks.
+
+Resolution: Tests require a nonempty controlled date slot and compare its displayed value; keyboard focus, cancellation and uncaught-error assertions pass. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1143 — Hidden calendar animation changes the reopened month after cancellation
+
+The third browser graph passes both Chromium create/edit journeys, then the
+calendar reopens in October after cancellation from an initial November view.
+Calling reset after dismissal still lets hidden navigation animation state affect
+the reopened calendar. Recreate the linked button/calendar together only after
+dismissal, keep the displayed date bound to the form, restore keyboard focus to
+the new button, and ignore events from retired elements. Keep the immediate
+navigation/cancellation assertion and existing deadlines. The graph has two
+passes, one failure and three unrun cases in 29.435 seconds; preserve
+`.local/flow-ui-browser-third.log` and `.local/flow-ui-browser-third-results`.
+
+Status: lifecycle correction awaiting the same browser regression.
+
+Resolution: Dismissal recreates the linked native pair and restores focus. Immediate month/year cancellation, reopening and day commit pass in both engines. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1142 — Date button readiness assumes a runtime method absent from the installed components
+
+The second browser graph reaches Add Flow, then the calendar accessibility effect
+throws because the installed direct custom-element runtime has no componentOnReady
+method on the date button. Strict declarations did not reveal that runtime
+difference. Wait for the element definition and observe its mounted shadow root
+for the actual native button, with cancellation and observer cleanup. One case
+fails and five do not run in 18.598 seconds. Preserve
+`.local/flow-ui-browser-second.log` and `.local/flow-ui-browser-second-results`.
+
+Status: lifecycle correction awaiting browser verification.
+
+Resolution: Mounted custom-element definitions and scoped observers replace the absent runtime method. Browser calendar interactions pass in both engines with the uncaught-error guard intact. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1141 — The isolated browser server does not serve the new Flows route
+
+The first flow browser graph fails its initial empty-state assertion because a
+direct Flows URL receives HTTP 404 from the fixture server. The fixture serves
+only the previously implemented account/category routes. Extend its explicit
+route list for the new implemented screen, preserving missing-resource failures.
+One case fails, five do not run; the graph takes 17.819 seconds. Preserve
+`.local/flow-ui-browser-first.log` and `.local/flow-ui-browser-first-results`.
+
+Status: fixture route corrected; browser rerun pending.
+
+Resolution: The isolated server serves the implemented Flows route. All forty browser executions pass without missing-resource or uncaught-error allowances. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1140 — New flow styles and schedule summary do not satisfy the shared static gates
+
+The first full static graph stops after 1.509 seconds with 26 style violations
+and an untranslated interpolated schedule summary. Normalize the new styles to
+the established rules and move the full summary into both catalogs. Preserve
+the original log at `.local/flow-ui-static-first.log`; no browser acceptance is
+inferred from this failed graph.
+
+The second graph stops after 1.737 seconds because prefix normalization leaves
+three identical appearance declarations. Retain one declaration and rerun; the
+second failed log is `.local/flow-ui-static-second.log`.
+
+Evidence review finds that the same private log name was later reused for D1156.
+The original 1.737-second second-run output is unavailable; retain this original
+finding and duration without claiming its raw log survives. Subsequent runs use
+unique names. The first failure and later passing graphs remain available.
+
+Status: corrections in progress.
+
+Resolution: Final styles, lint, types and all seventeen static/build/component tasks pass without exceptions. The original first failure and final passing reports survive; the overwritten early second log remains explicitly unavailable. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1139 — Flow category selection passes optimistic view rows into a confirmed entity contract
+
+The corrected catalog graph reaches the new selection handler and fails strict
+types after 10.269 seconds. Display rows omit server metadata and cannot serve as
+confirmed categories. Read the current confirmed collection at selection time,
+check the budget and closed scope, and retain the complete entity contract.
+
+Status: handler corrected; strict and browser validation pending.
+
+Resolution: Selection reads current confirmed same-budget entities. Strict types, nested creation, current-reference conflict review and complete SQL saves pass. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1138 — Related collection writes can unmount a nested creation dialog
+
+Review of the new Flows form finds that including account/category pending writes
+in the entire editor disable condition would remove an open nested creation
+dialog as soon as that dialog starts saving. Keep related pending writes as a
+Flow-save gate, while the nested dialog owns its own pending request and cleanup.
+Closed scopes and recovery failures still disable the parent controls.
+
+Status: condition corrected before browser validation; verify nested creation.
+
+Resolution: Related pending writes block the parent save without removing the nested editor. Both account and category held-write journeys pass in Chromium and WebKit and select the committed SQL entity. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1137 — Flow catalog insertion assumes a declaration shape that differs from the existing catalog
+
+The first screen type graph fails after 11.686 seconds because the catalog writer
+expects an annotated Spanish declaration, while the existing catalog uses a
+trailing satisfies check. The writer exits before saving either language. Correct
+the insertion marker, retain the complete typed bilingual catalog contract, and
+rerun the graph. The failed log is `.local/flow-ui-screen-types-first.log`.
+
+Status: catalog insertion corrected; screen verification pending.
+
+Resolution: Both typed catalogs are complete. Final static checks, 28 component cases and bilingual browser journeys pass. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1136 — Calendar binding uses undefined instead of the installed nullable value contract
+
+The first control type graph fails after 10.046 seconds because the new picker
+passes explicit undefined to the installed calendar's nullable value property.
+Bind the controlled empty state as null, keeping the shared draft's date-only/null
+contract and exact optional property checking intact.
+
+Status: corrected binding awaiting strict and browser control verification.
+
+Resolution: Empty dates bind as null. Final strict checks and both-engine calendar save/cancel/reopen journeys pass. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
+## D1135 — Flow grid measurement fixture does not normalize optional widths
+
+The initial flow-grid type graph fails after 5.391 seconds because the fixture
+passes stored optional widths directly to the measurement contract under exact
+optional property types. Mirror the existing account test's explicit null for an
+unmeasured width; preserve the distinction in production types and rerun the gate.
+
+Status: fixture corrected; verification pending.
+
+Resolution: Optional measured widths use explicit null. All four preference SQL cases and the complete grid units pass; strict types remain enforced. See [the verified flow UI checkpoint](../plans/migration/evidence/06.3-flow-ui.md).
+
 ## D1134 — Form projections leave unused destructuring bindings
 
 The initial full static graph stops at lint after 7.536 seconds because the dirty

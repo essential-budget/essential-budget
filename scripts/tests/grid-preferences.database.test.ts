@@ -4,6 +4,7 @@ import { DisposableDatabase } from "../../packages/feasibility/src/disposable-da
 import {
   defaultBudgetGridLayout,
   defaultAccountGridLayout,
+  defaultFlowGridLayout,
   gridLayoutsSchema,
 } from "../../packages/core/src/grid-preferences.js";
 import { restoreStageResultSchema } from "../../packages/core/src/restore-staging.js";
@@ -38,7 +39,19 @@ const accountLayout = {
     { colId: "type", hide: false },
   ],
 };
-const grids = { budgets: layout, accounts: accountLayout };
+const flowLayout = {
+  ...defaultFlowGridLayout(true),
+  autoSizedOnce: true,
+  columns: [
+    { colId: "spansPeriod", hide: true, width: 60 },
+    { colId: "autoPay", hide: false, width: 10000 },
+    { colId: "account", hide: true, width: 150 },
+    { colId: "category", hide: false },
+    { colId: "type", hide: false, width: 200 },
+    { colId: "name", hide: false, width: 300 },
+  ],
+};
+const grids = { budgets: layout, accounts: accountLayout, flows: flowLayout };
 const device = {
   language: "es",
   formatLocale: "es-MX",
@@ -94,6 +107,39 @@ describe("archived grid layouts", () => {
       { budgets: flex },
       { accounts: defaultAccountGridLayout(false) },
       { accounts: accountLayout },
+      { flows: defaultFlowGridLayout(false) },
+      { flows: flowLayout },
+      { flows: null },
+      { flows: accountLayout },
+      { budgets: flowLayout },
+      { accounts: flowLayout },
+      { flows: { ...flowLayout, sizingMode: "flex" } },
+      { flows: { ...flowLayout, columns: flowLayout.columns.slice(1) } },
+      {
+        flows: {
+          ...flowLayout,
+          columns: [...flowLayout.columns, flowLayout.columns[0]],
+        },
+      },
+      {
+        flows: {
+          ...flowLayout,
+          columns: [
+            flowLayout.columns[0],
+            flowLayout.columns[0],
+            ...flowLayout.columns.slice(2),
+          ],
+        },
+      },
+      ...[null, "60", 59, 10001, 60.5].map((width) => ({
+        flows: {
+          ...flowLayout,
+          columns: [
+            { colId: "spansPeriod", hide: true, width },
+            ...flowLayout.columns.slice(1),
+          ],
+        },
+      })),
       { accounts: null },
       { accounts: layout },
       { budgets: accountLayout },

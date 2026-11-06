@@ -24,6 +24,7 @@ const names = z.enum([
   "fn_category_deletion_read",
   "fn_categories_read",
   "fn_flows_read",
+  "fn_flow_mutate",
   "fn_account_mutate",
   "fn_category_mutate",
   "fn_budget_mutate",
@@ -90,7 +91,7 @@ export async function createOnboardingFixture(
     },
     release: () => release(),
     waiting: () => waiting,
-    async connect(page: Page, appOrigin: string) {
+    async connect(page: Page, appOrigin: string, path = "/budgets") {
       const realtime = await routeSyntheticRealtime(page.context());
       await page.addInitScript(
         ({ connection, session }) => {
@@ -159,7 +160,7 @@ export async function createOnboardingFixture(
           throw error;
         }
       });
-      await page.goto(appOrigin + "/budgets");
+      await page.goto(appOrigin + path);
       return realtime;
     },
     async state() {

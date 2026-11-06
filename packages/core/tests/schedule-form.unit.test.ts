@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import {
   initialScheduleForm,
   scheduleFormInput,
+  scheduleFormSelection,
 } from "../src/schedule-form.js";
 import { scheduleEntitySchema } from "../src/flows.js";
 import { formatCurrency } from "../src/money.js";
@@ -262,4 +263,42 @@ it("matches last-day and clamped monthly starts across leap and short months", (
       false,
     ),
   ).toBeNull();
+});
+
+it("moves weekly/monthly selections to the next matching date and clears empty selections", () => {
+  const w = initialScheduleForm(weekly, "2026-11-06", "USD", "en-US", "key");
+  expect(scheduleFormSelection(w, [6], "2026-11-06")).toMatchObject({
+    weekdays: [6],
+    monthDays: [],
+    startDate: "2026-11-06",
+  });
+  expect(scheduleFormSelection(w, [1], "2026-11-06").startDate).toBe(
+    "2026-11-08",
+  );
+  expect(scheduleFormSelection(w, [], "2026-11-06")).toMatchObject({
+    weekdays: [],
+    startDate: "",
+    endDate: null,
+  });
+  const m = initialScheduleForm(monthly, "2026-11-06", "USD", "en-US", "key");
+  expect(scheduleFormSelection(m, [31, 32], "2024-02-02")).toMatchObject({
+    monthDays: [31, 32],
+    weekdays: [],
+    startDate: "2024-02-29",
+  });
+  expect(scheduleFormSelection(m, [1], "2026-01-02").startDate).toBe(
+    "2026-02-01",
+  );
+  for (const days of [[0], [33], [1, 1], [1.5], "1"])
+    expect(() => scheduleFormSelection(m, days, "2026-11-06")).toThrow();
+  expect(() => scheduleFormSelection(w, [8], "2026-11-06")).toThrow();
+  expect(() => scheduleFormSelection(m, [1], "bad-date")).toThrow();
+  expect(() =>
+    scheduleFormSelection(
+      initialScheduleForm(once, "2026-11-06", "USD", "en-US", "key"),
+      [1],
+      "2026-11-06",
+    ),
+  ).toThrow();
+  expect(w.startDate).toBe("2026-11-01");
 });
