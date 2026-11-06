@@ -1,5 +1,45 @@
 # Open defects
 
+## D1080: Retained category editor requires a parent-and-children type change
+
+Read-only inspection of the retained category editor shows that changing a root
+category type also changes its descendants and presents that behavior in the
+form. The current `category.update` contract deliberately refuses dependent
+retyping and returns exactly one entity. Porting only its single-category save
+would silently omit retained behavior. Before accepting the category editor,
+provide a reviewed atomic editor/retype boundary with complete expected versions,
+current tree validation, exact multi-entity receipts and durable retry. Inspect
+existing financial dependencies before defining conversion behavior; preserve
+flow, payment and historical invariants rather than cascading independent writes.
+Track implementation, SQL races, pure coverage, recovery and browser proof under
+06.2. Ordinary category create/update and the current lifetime checkpoint retain
+their existing verified scope.
+
+## D1079: Existing personal archive descriptor test exceeds its unchanged deadline
+
+The first full category-lifetime platform run passes 1,010 cases and fails the
+existing full/partial descriptor-page recovery test at its five-second deadline
+(5,186 milliseconds). The suite takes 51.96 seconds, with a 52.251-second graph
+and one cached build. Category/session cases pass. Neither that archive test nor
+its production implementation changes in this checkpoint. Preserve
+`.local/category-lifetime-platform.log`. Repeat the unchanged affected suite and
+full platform gate in isolation; do not lengthen the deadline, weaken assertions
+or infer a unique cause from a passing rerun.
+
+The unchanged affected suite passes all fourteen cases in 4.91 seconds
+(7.574-second uncached graph); the original timed case takes 2,017 milliseconds.
+The second default-concurrency full run again passes 1,010 and times out in the
+same case, in 51.47 seconds (51.837-second graph, one cached build). Preserve
+`.local/category-lifetime-archive-recheck.log` and
+`.local/category-lifetime-platform-final.log`. Run the complete suite with four
+workers to bound test-process contention, retaining every case and its unchanged
+deadline. Default-concurrency reliability and a unique timing cause remain open.
+
+All 1,011 cases across 96 files pass with `--maxWorkers=4` in 50.03 seconds
+(52.746-second uncached graph). This verifies the unchanged assertions under
+bounded process concurrency; it does not erase the two original failures or
+establish their unique cause. Preserve `.local/category-lifetime-platform-bounded.log`.
+
 ## D944: Existing restore chunk unit case exceeds its deadline during combined closeout
 
 The first combined closeout graph passes 16 of 18 tasks, but the existing bounded

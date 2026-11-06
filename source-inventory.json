@@ -5158,5 +5158,17 @@
   "packages/core/tests/category-state.unit.test.ts": {
     "kind": "test",
     "reason": "Strict category receipt binding, immutable hierarchy state and optimistic display boundaries."
+  },
+  "packages/platform/src/budget-collection-session.ts": {
+    "kind": "effect",
+    "reason": "Session-owned financial collection lifecycle, scoped cancellation and authorized cursor/read convergence; delegates pure policy to core."
+  },
+  "packages/platform/src/budget-category-session.ts": {
+    "kind": "effect",
+    "reason": "Session-owned financial collection lifecycle, scoped cancellation and authorized cursor/read convergence; delegates pure policy to core."
+  },
+  "packages/platform/tests/budget-category-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral tests of paired financial lifetimes, real scoped adapter admission, category recovery and authority boundaries."
   }
 }

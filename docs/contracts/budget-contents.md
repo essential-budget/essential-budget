@@ -185,6 +185,33 @@ codes, never raw transport or storage diagnostics.
 The entry snapshot remains the opening baseline; account UI subscribes to the
 active collection for current rows and permissions.
 
+## Active budget categories and shared financial lifetime
+
+`BrowserSession.ready().budgetCategories` follows the same coherent entry as
+`budgetAccounts`. Both delegate lifetime ownership to one shared platform factory;
+their typed constructors supply collection validation and scoped journals. Ready
+capabilities include both controllers. Loading another budget, closing financial
+entry, access denial, sign-out or disposal immediately clears both collections and
+cancels their subscriptions, foreground observers, timers and requests.
+
+Replacement entry awaits settlement from both canceled collections and their
+cursor reads before admitting its three independent reads. The existing four-call
+adapter bound remains unchanged. Exact uncertain account and category commands
+survive independently in their own scoped journals, including after sign-out and
+fresh sign-in. Late responses cannot publish into a replacement budget. Missing
+mutation storage permits reads while blocking new category writes before dispatch.
+An invalid complete category tree invalidates financial entry and exposes explicit
+retry after corrected data arrives.
+
+Each collection reconciles authorized complete reads through the existing
+convergence controller. Hosted observers share the private budget channel. Hints,
+periodic reads, foreground return and settled local writes refresh current rows;
+complete-read revisions remain separate from individual receipts. Restore and
+budget invalidation reopen all financial contents once through the shared entry,
+while successive new revisions can reopen again. Existing bounded repeated-resync
+and session-wide authority handling remain intact. The retained category screen
+consumes this session boundary in subsequent work.
+
 ## Retained account route and editor
 
 The Budgets toolbar's Accounts action opens `/budgets/:budgetId/accounts` after

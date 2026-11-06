@@ -1,5 +1,11 @@
 import { z } from "zod";
-import { subscriptionRequestSchema } from "@essential-budget/core";
+import {
+  subscriptionRequestSchema,
+  categoryCommandSchema,
+  hostedPreferenceScope,
+} from "@essential-budget/core";
+import { createBrowserCategoryJournal } from "../src/category-journal.js";
+import { memoryStorage } from "./restore-setup-fixture.js";
 import { SyntheticSocket } from "./synthetic-realtime-fixture.js";
 import { readFileSync } from "node:fs";
 import { personalPortableKinds } from "@essential-budget/core/portable-manifest";
@@ -40,7 +46,7 @@ function fixture(
   responder?: (url: string, init: RequestInit) => Response | Promise<Response>,
   effects: Pick<
     Parameters<typeof createBrowserSession>[0],
-    "createPortableRecoveryWorker" | "realtime"
+    "createPortableRecoveryWorker" | "realtime" | "mutationStorage"
   > = {},
 ) {
   const storage = memoryBrowserStorage();
@@ -968,6 +974,8 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
   await expect.poll(() => controller.getSnapshot().status).toBe("ready");
   const entry = controller.ready().budgetEntry;
   const accounts = controller.ready().budgetAccounts;
+  const categories = controller.ready().budgetCategories;
+  expect(categories.getSnapshot().collection).toBeNull();
   expect(accounts.getSnapshot().collection).toBeNull();
   await expect(entry.open(budgetId)).resolves.toMatchObject({
     budgetId,
@@ -975,6 +983,12 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
   });
   expect(requests).toHaveLength(3);
   const collection = accounts.getSnapshot().collection!;
+  const categoryCollection = categories.getSnapshot().collection!;
+  expect(categoryCollection.getSnapshot()).toMatchObject({
+    budgetId,
+    permission: "view",
+    closed: false,
+  });
   expect(collection.getSnapshot()).toMatchObject({
     budgetId,
     permission: "view",
@@ -997,12 +1011,24 @@ it("owns concurrent financial entry and clears retained snapshots and reads on s
     collection: null,
   });
   expect(collection.getSnapshot()).toMatchObject({ closed: true, rows: [] });
+  expect(categories.getSnapshot()).toMatchObject({
+    closed: true,
+    collection: null,
+  });
+  expect(categoryCollection.getSnapshot()).toMatchObject({
+    closed: true,
+    rows: [],
+  });
   hold.resolve(undefined);
   await Promise.resolve();
   expect(entry.getSnapshot().entry).toBeNull();
   blocked = false;
   await controller.signIn(password);
   await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  expect(controller.ready().budgetCategories).not.toBe(categories);
+  expect(
+    controller.ready().budgetCategories.getSnapshot().collection,
+  ).toBeNull();
   expect(controller.ready().budgetAccounts).not.toBe(accounts);
   expect(controller.ready().budgetAccounts.getSnapshot().collection).toBeNull();
   expect(controller.ready().budgetEntry).not.toBe(entry);
@@ -1039,6 +1065,7 @@ it.each(["EB_MEMBERSHIP_REQUIRED", "EB_UNAUTHENTICATED"] as const)(
     const ready = controller.ready();
     await ready.budgetEntry.open(budgetId);
     const accountCollection = ready.budgetAccounts.getSnapshot().collection!;
+    const categoryCollection = ready.budgetCategories.getSnapshot().collection!;
     await expect.poll(() => controller.getSnapshot().status).toBe("auth-error");
     expect(controller.getSnapshot()).toMatchObject({
       status: "auth-error",
@@ -1050,6 +1077,10 @@ it.each(["EB_MEMBERSHIP_REQUIRED", "EB_UNAUTHENTICATED"] as const)(
       },
     });
     expect(accountCollection.getSnapshot()).toMatchObject({
+      closed: true,
+      rows: [],
+    });
+    expect(categoryCollection.getSnapshot()).toMatchObject({
       closed: true,
       rows: [],
     });
@@ -1091,5 +1122,141 @@ it("keeps the authenticated session usable after budget-specific access denial",
     .toBe("denied");
   expect(controller.getSnapshot().status).toBe("ready");
   expect(controller.ready().budgetAccounts.getSnapshot().collection).toBeNull();
+  expect(
+    controller.ready().budgetCategories.getSnapshot().collection,
+  ).toBeNull();
   expect(controller.ready().budgetEntry).toBe(ready.budgetEntry);
+});
+
+it("binds category recovery to the hosted person and instance across sign-out and fresh sign-in", async () => {
+  const budgetId = sessionUser;
+  const requestId = "00000000-0000-4000-8000-000000000081";
+  const categoryId = "00000000-0000-4000-8000-000000000082";
+  const command = categoryCommandSchema.parse({
+    command: "category.create",
+    requestId,
+    budgetId,
+    input: { name: "Synthetic recovered category", type: "expense" },
+  });
+  const saved = {
+    id: categoryId,
+    budgetId,
+    name: "Synthetic recovered category",
+    type: "expense",
+    parentId: null,
+    description: null,
+    iconName: null,
+    sortOrder: "1",
+    version: 1,
+    createdAt: "2026-11-05T00:00:00.000Z",
+    updatedAt: "2026-11-05T00:00:00.000Z",
+  };
+  const mutationStorage = memoryStorage();
+  const requests: unknown[] = [];
+  let committed = false;
+  const { controller } = fixture(
+    (url, init) => {
+      if (url.endsWith("fn_category_mutate")) {
+        expect(new Headers(init.headers).get("authorization")).toBe(
+          `Bearer ${authSession().access_token}`,
+        );
+        requests.push(
+          categoryCommandSchema.parse(JSON.parse(String(init.body)).request),
+        );
+        committed = true;
+        if (requests.length === 1) throw new Error("Synthetic lost response");
+        return authResponse(url, {
+          requestId,
+          entities: [{ kind: "category", entity: saved }],
+          deleted: [],
+          scopeRevision: 1,
+        });
+      }
+      if (
+        ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].some(
+          (name) => url.endsWith(name),
+        )
+      )
+        return authResponse(url, {
+          budgetId,
+          permission: "owner",
+          scopeRevision: committed ? 1 : 0,
+          items: committed && url.endsWith("fn_categories_read") ? [saved] : [],
+        });
+      if (url.endsWith("fn_changes_read")) {
+        const request = subscriptionRequestSchema.parse(
+          JSON.parse(String(init.body)).request,
+        );
+        return authResponse(url, {
+          ...request,
+          state: "changes",
+          scopeRevision: committed ? 1 : 0,
+          minimumRetainedRevision: 0,
+          changes:
+            committed && request.afterRevision === 0
+              ? [
+                  {
+                    entityKind: "category",
+                    entityId: categoryId,
+                    entityVersion: 1,
+                    scopeRevision: 1,
+                    operation: "upsert",
+                    requestId,
+                  },
+                ]
+              : [],
+        });
+      }
+      return authResponse(
+        url,
+        url.includes("/token?")
+          ? authSession()
+          : url.includes("/logout?")
+            ? null
+            : readyBootstrap(),
+        url.includes("/logout?") ? 204 : 200,
+      );
+    },
+    { mutationStorage },
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const ready = controller.ready();
+  await ready.budgetEntry.open(budgetId);
+  const collection = ready.budgetCategories.getSnapshot().collection!;
+  await expect(collection.mutate(command)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  const journal = createBrowserCategoryJournal(
+    mutationStorage,
+    hostedPreferenceScope(browserConnection.projectReference, ready.context),
+    budgetId,
+  );
+  expect(journal.read()).toEqual([command]);
+  expect(
+    createBrowserCategoryJournal(
+      mutationStorage,
+      { instance: categoryId, user: ready.context.userId },
+      budgetId,
+    ).read(),
+  ).toEqual([]);
+  await controller.signOut();
+  expect(collection.getSnapshot()).toMatchObject({ closed: true, rows: [] });
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  await controller.ready().budgetEntry.open(budgetId);
+  const recovered = controller
+    .ready()
+    .budgetCategories.getSnapshot().collection!;
+  expect(recovered.getSnapshot()).toMatchObject({
+    confirmed: [saved],
+    pending: [{ requestId, status: "uncertain" }],
+  });
+  expect(recovered.getSnapshot().rows[0]?.pending).toBeNull();
+  await recovered.retry(requestId);
+  expect(requests).toEqual([command, command]);
+  expect(journal.read()).toEqual([]);
+  expect(recovered.getSnapshot().confirmed).toEqual([saved]);
 });

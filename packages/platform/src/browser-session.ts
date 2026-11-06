@@ -1,4 +1,9 @@
 import {
+  createBudgetCategorySession,
+  type BudgetCategorySession,
+} from "./budget-category-session.js";
+import { createBrowserCategoryJournal } from "./category-journal.js";
+import {
   createBudgetAccountSession,
   type BudgetAccountSession,
 } from "./budget-account-session.js";
@@ -145,6 +150,7 @@ export function createBrowserSession(
   let budgetNavigation: BudgetNavigationSession | undefined;
   let budgetEntry: BudgetEntrySession | undefined;
   let budgetAccounts: BudgetAccountSession | undefined;
+  let budgetCategories: BudgetCategorySession | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
   let personalExportSetup: (() => PersonalExportSetup) | undefined;
@@ -165,6 +171,8 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    budgetCategories?.dispose();
+    budgetCategories = undefined;
     budgetAccounts?.dispose();
     budgetAccounts = undefined;
     convergence?.dispose();
@@ -358,7 +366,12 @@ export function createBrowserSession(
         }
         if (snapshot.status === "ready" && !budgets && data) {
           budgetEntry = createBudgetEntrySession({
-            beforeRead: () => budgetAccounts?.settled() ?? Promise.resolve(),
+            beforeRead: async () => {
+              await Promise.all([
+                budgetAccounts?.settled(),
+                budgetCategories?.settled(),
+              ]);
+            },
             context: snapshot.context,
             lifetime: scope.captureSession(snapshot.context).signal,
             data,
@@ -659,6 +672,41 @@ export function createBrowserSession(
               : {}),
           });
         }
+        if (
+          snapshot.status === "ready" &&
+          !budgetCategories &&
+          budgetEntry &&
+          data
+        ) {
+          budgetCategories = createBudgetCategorySession({
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            entry: budgetEntry,
+            data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: (budgetId: string) =>
+                    createBrowserCategoryJournal(
+                      effects.mutationStorage!,
+                      hostedPreferenceScope(
+                        connection.projectReference,
+                        snapshot.context,
+                      ),
+                      budgetId,
+                    ),
+                }
+              : {}),
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
         publish({ ...snapshot, connection, identity: selectedIdentity });
       };
       unsubscribeBootstrap = currentBootstrap.subscribe(update);
@@ -759,6 +807,7 @@ export function createBrowserSession(
         !budgetNavigation ||
         !budgetEntry ||
         !budgetAccounts ||
+        !budgetCategories ||
         state.status !== "ready"
       )
         throw platformError("unauthenticated");
@@ -775,6 +824,7 @@ export function createBrowserSession(
         budgetNavigation,
         budgetEntry,
         budgetAccounts,
+        budgetCategories,
         recoverySetup,
         personalExportSetup,
         budgetBackupSetup,

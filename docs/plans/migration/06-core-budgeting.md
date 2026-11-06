@@ -109,6 +109,16 @@ static/build/component and mutation/recovery smoke gates pass. Category lifetime
 and convergence, retained tree/editor, ordering, replacement deletion and complete
 financial navigation remain open. Frontend remains 0.0.102.
 
+The [active category lifetime](evidence/06.2-category-lifetime.md) now shares the
+account/session implementation, preserves scoped journals across sign-out and waits
+for both canceled collections before replacement reads. Platform, unit, static,
+Auth, financial-browser and smoke checks pass under the recorded concurrency scope;
+D1079 retains default-concurrency archive timing failures. D1080 identifies the
+retained parent-and-children type change. Implement its atomic command and strict
+multi-entity receipts before accepting the category editor, preserving existing
+financial dependency safeguards. Then continue tree/editor, ordering, replacement
+deletion and complete financial navigation. Frontend remains 0.0.102.
+
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 
 Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.
