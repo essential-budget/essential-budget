@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Account deletion impact verified; continue the command (2026-11-05)
+
+Ordering is committed as `48e3fba`, with documents-only mirror `a587843`;
+all 671 original non-document files and staged bytes remain preserved. The
+current impact increment adds shared migration `0127`, strict portable schemas
+and the existing platform read boundary. Frontend remains 0.0.101.
+See [impact evidence](evidence/06.2-account-deletion-impact.md).
+
+All 1,302 units, 982 platform cases and seventeen static/build/component tasks
+pass; 183 pure files meet per-file four-metric 100%. All 42 final SQL cases,
+five final root checks and twenty mutation/recovery smoke cases pass. Final
+source/coverage binding, formatting, privacy/portable links and owned cleanup
+complete before the guarded local commit. Private evidence uses
+`.local/account-delete-impact-*`; its commit receipt identifies the final revision.
+D1066–D1070 are resolved with preserved findings. D1065 remains open for the
+complete deletion command and corrected retained dialog.
+
+Continue directly into a strict `account.delete` command under the existing
+account mutation transport. Compare the reviewed account/replacement versions
+and impact revision under the same identity/budget locks, reject stale or foreign
+requests, and enforce owner-only bank unlinking before effects. Preserve exact
+replay after the account disappears while checking current authority first.
+
+D1065 records the retained dialog's incomplete override count and inaccurate
+history-removal warning. The read now includes override-only flows, live schedule
+references after partial detachment, retained history and replacement self-transfer
+eligibility. The mutation must preserve archival snapshots and durable import
+namespaces, update or detach all live dependencies with versions/events, and
+validate surviving account totals. Inspect financial posting/reversal semantics
+before choosing how open payments move or detach; never silently reassign a
+payment's reversal context or rely on cascading FKs to decide product behavior.
+
+Then port the retained confirmation with English/Spanish copy, failed-analysis
+retry, explicit destructive choice, stale-impact refresh and exact uncertain
+request recovery. Complete native-browser/visual evidence before accepting it.
+Follow with categories and first-empty financial navigation. GCP, desktop, a new
+chat, pushes and additional permission are not prerequisites. Keep implementing
+after the guarded commit. Next unused defect ID is D1071.
+
 ## Account ordering verified; continue replacement deletion (2026-11-05)
 
 The account screen checkpoint is committed as `933a29c`, with documents-only

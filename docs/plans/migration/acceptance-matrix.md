@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [06.2 account deletion impact](evidence/06.2-account-deletion-impact.md)
+adds current authorized dependency counts and replacement transfer checks through
+the platform boundary. All 1,302 units, 982 platform cases and seventeen static/
+build/component tasks pass; all 183 pure files meet four-metric 100%. All 42 final SQL cases, five final root checks and twenty mutation/recovery
+smoke cases pass. Frontend remains 0.0.101.
+Continue the transactional delete/replacement command and retained confirmation,
+then categories and complete financial navigation. Phase 06.2/Phase 06 remain
+In progress; GCP and desktop validation are not website/PWA prerequisites.
+
 The [06.2 account ordering checkpoint](evidence/06.2-account-order.md) adds one
 transactional complete-list reorder with current versions, server-derived ranks,
 exact replay and filtered dragging. All 91 selected SQL cases, 978 platform cases,

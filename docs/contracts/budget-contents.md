@@ -38,6 +38,24 @@ unimplemented destination complete. The next entry controller must start require
 reads concurrently, discard stale budget work and distinguish setup requirements
 from denied and retryable error states.
 
+## Current account deletion impact
+
+`readAccountDeletionImpact` accepts only `{ budgetId, accountId }`. Current budget
+owners/editors receive the exact account, scope revision, counts and ordered
+replacement accounts from one stable statement snapshot. Linked-bank accounts
+require ownership. The strict schema checks complete nonnegative safe counts,
+same-budget unique replacements and request correlation; the normal session
+lease, deadline, cancellation and cleanup apply.
+
+Flows count once when the account is their source, destination or an occurrence
+override. Schedules, occurrence changes, transactions and retained history count
+through the affected live flow/schedule graph; detached history directly referring
+to the account also counts. Replacement eligibility rejects self-transfers from
+both base and effective override contexts, respecting explicit null destinations.
+This read does not authorize or commit a deletion. The transactional command and
+retained confirmation remain required; D1065 tracks accurate impact/history copy.
+No stored field, event or recovery format changes with this read.
+
 ## Budget-entry lifetime
 
 `BrowserSession.ready().budgetEntry` owns a single active financial opening for

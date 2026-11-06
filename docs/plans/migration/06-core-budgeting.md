@@ -87,6 +87,12 @@ then adds complete versioned account ordering, atomic rebalance, filtered draggi
 and durable replay, advancing frontend to 0.0.101. Replacement-on-delete, categories
 and complete first-empty setup navigation remain required.
 
+The [current deletion impact](evidence/06.2-account-deletion-impact.md) now includes
+base and occurrence-only flow dependencies, partially detached schedule references,
+current versions and replacement self-transfer checks. SQL, platform, unit,
+static/build and mutation/recovery smoke gates pass; the transactional command
+and retained confirmation remain next.
+
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 
 Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.
