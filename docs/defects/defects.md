@@ -1,5 +1,17 @@
 # Open defects
 
+## D1183: Interrupting the task runner allows the verification chain to continue
+
+Found 2026-11-06 during private-remote preparation. After an intentional interrupt
+to the preliminary parallel task runner, browser output explicitly reports
+interrupted tests, but the surrounding verification command continues into unit
+coverage and platform integration. The command chain is then stopped explicitly.
+Preserve `.local/remote-push/verify-clean-retry.log`. The interrupted graph is not
+accepted as passing evidence. Investigate signal propagation and the runner's
+exit status before claiming cancellation reliably prevents later gate commands.
+The ordinary push must complete the entire gate without interruption; no hook or
+test requirement is bypassed. This candidate does not change application behavior.
+
 ## D1164 — Settings range can retain an untranslated native accessible name
 
 The WebKit enlarged-flow trace exposes the existing settings range with native
@@ -1419,6 +1431,16 @@ values are reproduced. Preserve those commits and include them in the existing
 publication privacy review. Subsequent commits must explicitly set both neutral
 author and committer identities; matching the configured prior identity is not
 sufficient verification. No history is rewritten or published.
+
+The 2026-11-06 private-remote preparation reviews all 512 reachable commits and
+6,543 historical blobs at the consolidated main revision. Ten commits retain
+non-neutral author/committer metadata. No credential or machine-path pattern is
+found in that scan; its one attribution-pattern candidate is ordinary verification
+prose, not development provenance. These pattern checks are not proof of the
+absence of every possible secret. The developer explicitly requests a remote
+push; its new repository is private and history remains intact. D091 remains
+open for the separate public source-publication gate. No identifying values are
+recorded in this evidence.
 
 ## D090: Apple pressure setup can permit a complete near-1 GB archive
 

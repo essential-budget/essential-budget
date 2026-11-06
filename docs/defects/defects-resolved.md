@@ -1,5 +1,41 @@
 # Resolved defects
 
+## D1182: Parallel unit and component runs compete for the test cache
+
+Found 2026-11-06 while preparing the first private remote push. The complete
+verification graph stops at component startup with `ENOTEMPTY` while removing
+`node_modules/.vitest-cache`; unit coverage starts concurrently against the same
+cache. Preserve `.local/remote-push/verify.log`. The first retry also encounters
+the interrupted archive probe still listening on its test port; its exact command
+and repository ownership are verified before stopping that process. Preserve
+`.local/remote-push/verify-serial-coverage.log`.
+
+Resolution: run the unchanged unit-coverage task after the initial parallel graph,
+so it cannot overlap component startup. All previous verification tasks, assertions
+and coverage thresholds remain. The clean preliminary run passes all 28 component
+cases and the separate coverage phase passes 1,395 tests across 183 files, with
+all 200 pure TypeScript files at 100% statements/branches/functions/lines. Native
+coverage and its rejection controls also pass. The preliminary browser graph is
+intentionally interrupted before committing; it is not a full-gate pass. The
+ordinary pre-push hook must run the complete gate against the committed revision.
+See D1183 for the interruption-status finding.
+
+## D1181: Pre-push verification changes the revision being checked
+
+Found 2026-11-06 while preparing the developer-requested private remote push.
+`.githooks/pre-push` invokes `bun run verify`, which unconditionally advances
+`apps/web/version.json` before building. A clean committed revision therefore
+becomes dirty during verification, and the checked version differs from the
+version being pushed.
+
+Resolution: remove version advancement from `verify`; retain it in the explicit
+build and website implementation commands. Comparison with the preceding command
+confirms that every verification task remains, with only the separate D1182
+scheduling correction. The preliminary checks leave the committed frontend
+version **0.0.108** byte-identical. No automatic bump is reverted and the pre-push
+hook remains enabled. Full-gate completion is determined by the actual push run,
+not inferred from this preliminary evidence.
+
 ## D1180: Combined artifact scan lacks the desktop image-decoder destination
 
 Found 2026-11-06 during branch consolidation. The first

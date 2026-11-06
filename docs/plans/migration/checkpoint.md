@@ -1,5 +1,29 @@
 # Migration session checkpoint
 
+## Private remote push preparation (2026-11-06)
+
+The developer supplies the organization repository destination and explicitly
+requests pushing the consolidated `main`. The new `essential-budget` repository
+is private and configured as `origin`; public launch remains outside this task.
+The verification correction is prepared on `fix/read-only-push-verification`
+before fast-forwarding `main`. It preserves all checks, removes the pre-push
+version mutation and sequences unit coverage after the parallel graph. D1181 and
+D1182 record the findings and preliminary proof; D1183 records the interrupted
+runner's unexpected continuation. No interrupted run counts as a complete pass.
+
+The next git action is the ordinary `git push -u origin main`, with the full
+pre-push hook enabled, followed by remote SHA and clean-worktree verification.
+Private logs are in `.local/remote-push/`. Historical author metadata remains
+unchanged under the no-history-rewrite agreement; D091 stays open for public
+source-publication review. No new product acceptance is claimed.
+
+Application implementation remains at the developer-requested handoff: Phase
+06.3 atomic flow deletion and optional product-mapping reassignment, durable
+tombstone recovery and the retained bilingual confirmation. Frontend is
+**0.0.108**, migration `0136` and defect `D1184` are next, and the Phase 06
+website/PWA planning estimate remains approximately 45%. This checkpoint
+supersedes the earlier statement that a remote destination is still needed.
+
 ## Pending desktop changes committed and merged (2026-11-06)
 
 The developer explicitly requested committing the pending changes and merging
