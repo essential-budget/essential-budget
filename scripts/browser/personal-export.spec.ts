@@ -287,7 +287,7 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
   );
   await expect(
     page.getByRole("button", {
-      name: language === "en" ? "Create Budget" : "Crear presupuesto",
+      name: "Synthetic original",
       exact: true,
     }),
   ).toBeVisible();
@@ -673,7 +673,7 @@ for (const language of ["en", "es"] as const) {
         await page.reload();
         await expect(
           page.getByRole("button", {
-            name: language === "en" ? "Create Budget" : "Crear presupuesto",
+            name: "Synthetic original",
             exact: true,
           }),
         ).toBeVisible();

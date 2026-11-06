@@ -1,5 +1,28 @@
 # Resolved defects
 
+## D1184: Archive browser fixtures assume a visible toolbar action and early PWA readiness
+
+Found 2026-11-06 during the first private push's full pre-push gate. Budget backup
+and personal-export setup wait for `Create Budget` to be directly visible, although
+the retained responsive toolbar moves it into More Options on narrow screens.
+The backup fixture also returns before a controlling service worker exists;
+immediate backup entry reports temporary service unavailability before sending
+the expected backup RPCs. The focused unchanged lost-receipt case reproduces the
+failure in 8.8 seconds. Preserve `.local/remote-push/push.log` and the diagnostic
+trace under `.local/remote-push/backup-diagnostic/`.
+
+Resolution: wait for the exact synthetic budget row, which is visible at both
+viewport widths, and require an actual controlling service worker before returning
+from backup setup. Personal-export startup and reload use the same stable row
+instead of a responsive toolbar action; its existing worker wait remains. Product
+code, backup assertions, browser engines, timeouts and recovery requirements are
+unchanged. The narrow-screen budget recovery case passes after destroying its
+source database and browser profile; the lost-receipt case passes with exact
+single-job recovery (two cases, 37.6 seconds). The narrow-screen personal-export
+recovery case passes its real UI/SQL/Worker/image round trip (27.0-second run).
+Script types, lint, formatting and diff review pass. The original push is stopped
+after the failures; the complete gate remains required on the corrected commit.
+
 ## D1182: Parallel unit and component runs compete for the test cache
 
 Found 2026-11-06 while preparing the first private remote push. The complete

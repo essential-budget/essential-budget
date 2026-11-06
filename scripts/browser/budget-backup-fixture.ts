@@ -28,6 +28,10 @@ import { backupExportContextSchema } from "../../packages/core/src/backup-export
 import { createRestoreUiFixture } from "./restore-ui-fixture.js";
 import { gateways } from "./pwa-app-fixture.js";
 
+declare const navigator: {
+  serviceWorker: { controller: object | null };
+};
+
 export const backupImage = new Uint8Array(
   readFileSync("packages/platform/tests/fixtures/images/rgb.png"),
 );
@@ -479,10 +483,13 @@ export async function createBudgetBackupFixture(withData = true) {
       await page.goto(appOrigin + "/budgets");
       await expect(
         page.getByRole("button", {
-          name: language === "en" ? "Create Budget" : "Crear presupuesto",
+          name: "Synthetic original",
           exact: true,
         }),
       ).toBeVisible();
+      await page.waitForFunction(
+        () => navigator.serviceWorker.controller !== null,
+      );
       return realtime;
     },
   };
