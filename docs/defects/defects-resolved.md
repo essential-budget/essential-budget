@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D1185: Narrow budget-form test bypasses the responsive toolbar menu
+
+Found 2026-11-06 in both initial private-push logs. The English manual
+create/edit/delete case waits for `Create Budget` directly at a 393-pixel viewport
+and reaches its unchanged 45-second deadline. The action is correctly retained
+inside More Options. The initial failure was overlooked while inspecting the
+later archive failures; `.local/remote-push/push.log` and `push-retry.log` preserve
+both observations. Neither run is accepted as a complete passing gate.
+
+Resolution: use the existing `toolbarControl` helper for creation, as the same
+case already does for editing. Keep the narrow viewport, menu interaction,
+validation, currency selection, exact committed versions and deletion assertions.
+The complete English/Spanish create/edit/delete cases pass in Chromium and WebKit:
+four cases in 41.4 seconds, with formatting and diff review passing. Preserve
+`.local/remote-push/budget-form-fixed.log`. The already-failed full run continues
+only as diagnostic evidence; a fresh complete pre-push gate remains required on
+the final committed revision.
+
 ## D1184: Archive browser fixtures assume a visible toolbar action and early PWA readiness
 
 Found 2026-11-06 during the first private push's full pre-push gate. Budget backup

@@ -18,6 +18,13 @@ with unchanged product code and recovery assertions. The failed push is stopped
 before upload. Merge that verified correction into `main`, then retry the full
 ordinary push. D1184 preserves the exact preliminary evidence and limitations.
 
+The retry also exposes D1185's overlooked narrow budget-form fixture failure.
+`fix/budget-form-overflow-fixture` uses the existing menu-aware action helper;
+all four English/Spanish Chromium/WebKit cases pass. The failed full run may
+finish as diagnostic evidence but cannot authorize upload, including after the
+fixture correction is applied. Commit and merge the correction, then require a
+fresh complete pre-push run against the resulting `main`.
+
 The next git action is the ordinary `git push -u origin main`, with the full
 pre-push hook enabled, followed by remote SHA and clean-worktree verification.
 Private logs are in `.local/remote-push/`. Historical author metadata remains
@@ -27,7 +34,7 @@ source-publication review. No new product acceptance is claimed.
 Application implementation remains at the developer-requested handoff: Phase
 06.3 atomic flow deletion and optional product-mapping reassignment, durable
 tombstone recovery and the retained bilingual confirmation. Frontend is
-**0.0.108**, migration `0136` and defect `D1185` are next, and the Phase 06
+**0.0.108**, migration `0136` and defect `D1186` are next, and the Phase 06
 website/PWA planning estimate remains approximately 45%. This checkpoint
 supersedes the earlier statement that a remote destination is still needed.
 

@@ -50,9 +50,9 @@ for (const language of ["en", "es"] as const) {
       height: 852,
     });
     await state.connect(page, origins.get(context)!);
-    await page
-      .getByRole("button", { name: labels.createBudget, exact: true })
-      .click();
+    await (
+      await toolbarControl(page, labels.createBudget, labels.moreOptions)
+    ).click();
     const modal = form(page);
     await expect(
       modal.getByRole("button", { name: labels.save, exact: true }),
