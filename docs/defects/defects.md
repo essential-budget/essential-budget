@@ -13,6 +13,11 @@ private trace directories. The passing repetitions do not erase the full-run
 failure. No timeout, assertion or product behavior is changed. Keep this finding
 open and require an uninterrupted complete gate before upload.
 
+The completed diagnostic retains this failure alongside D1187 and D1188: 353
+PWA cases pass, four fail and the existing Chromium-installation case is skipped
+in WebKit. Its original trace and screenshots are copied to
+`.local/remote-push/full-diagnostic-results/` before the next full run.
+
 ## D1183: Interrupting the task runner allows the verification chain to continue
 
 Found 2026-11-06 during private-remote preparation. After an intentional interrupt

@@ -34,6 +34,10 @@ emitted under the shared name. The old assertion finds only one of its two
 expected paths. Preserve `.local/remote-push/push-final.log` and the runtime
 failure context in `.local/pwa-browser-results/`.
 
+The completed diagnostic also retains the same old assertion in WebKit. Original
+contexts are copied to `.local/remote-push/full-diagnostic-results/` before fresh
+browser output replaces the ordinary results directory.
+
 Resolution: independently require exactly one cached asset for each of those
 three current outputs and require all three fetches to return HTTP 200 while
 offline. Keep the financial-route cache exclusion, archive-route refusal,

@@ -1,5 +1,27 @@
 # Migration session checkpoint
 
+## Complete diagnostic before the private push (2026-11-06)
+
+The completed diagnostic records 353 passing PWA cases, four failures and one
+intentional WebKit skip for Chromium installation validation (43.7 minutes).
+The failures are D1186's initial flow-grid timeout, D1187's former asset-name
+assertion in both engines, and D1188's narrow settings-menu assumption. The
+later fixture corrections are verified separately and merged through `f3b0f19`;
+they do not turn that earlier mixed-revision diagnostic into a passing gate.
+
+The initial graph reports 29 of 30 tasks successful in 44m1.042s. Both archive
+suites pass, with 222 storage and 30 delivery cases. Later verification phases
+do not run because the PWA task fails. Preserve `.local/remote-push/push-final.log`
+and the copied `.local/remote-push/full-diagnostic-results/` before fresh results
+replace the ordinary browser output directory. All owned disposable databases
+are absent after the run, and the working tree is clean before this evidence update.
+
+The next action is a fresh ordinary `git push -u origin main` against the final
+committed revision, with its complete hook enabled, then remote SHA and clean-tree
+verification. The private `origin` is already configured. No push has completed;
+no public release is authorized. D1186 remains open, and the implementation handoff,
+frontend **0.0.108**, migration `0136` and next defect `D1189` remain unchanged.
+
 ## Private remote push preparation (2026-11-06)
 
 The developer supplies the organization repository destination and explicitly
