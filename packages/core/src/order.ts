@@ -44,3 +44,31 @@ export function generateSortValues(
   }
   return values;
 }
+
+/** A filtered drop moves its target inside the complete order and retains hidden neighbors. */
+export function moveEntityOrder<T extends Readonly<{ id: string }>>(
+  rows: readonly T[],
+  visibleIds: readonly string[],
+  draggedId: string,
+  toIndex: number,
+): T[] | null {
+  const from = visibleIds.indexOf(draggedId);
+  const ids = new Set(rows.map((row) => row.id));
+  if (
+    !Number.isInteger(toIndex) ||
+    toIndex < 0 ||
+    toIndex >= visibleIds.length ||
+    from < 0 ||
+    from === toIndex ||
+    ids.size !== rows.length ||
+    new Set(visibleIds).size !== visibleIds.length ||
+    visibleIds.some((id) => !ids.has(id))
+  )
+    return null;
+  const next = [...rows];
+  const sourceIndex = next.findIndex((row) => row.id === draggedId);
+  const [source] = next.splice(sourceIndex, 1);
+  const targetIndex = next.findIndex((row) => row.id === visibleIds[toIndex]);
+  next.splice(targetIndex + (from < toIndex ? 1 : 0), 0, source!);
+  return next;
+}

@@ -96,21 +96,23 @@ export function applyFlowReceipt(
   input: unknown,
 ): FlowRecords {
   const receipt = flowMutationResultSchema.parse(input);
-  const entity = receipt.entities[0]!.entity;
-  if (entity.budgetId !== state.budgetId)
+  if (receipt.entities.some(({ entity }) => entity.budgetId !== state.budgetId))
     throw new DomainError("invalid_input");
   if (state.permission === null || receipt.scopeRevision <= state.readRevision)
     return state;
   const rows = new Map(state.rows.map((row) => [row.id, row]));
-  if (entity.version <= (rows.get(entity.id)?.version ?? 0)) return state;
-  const otherSchedules = new Set(
-    state.rows
-      .filter((row) => row.id !== entity.id)
-      .flatMap((row) => row.schedules.map((schedule) => schedule.id)),
+  let changed = false;
+  for (const { entity } of receipt.entities) {
+    if (entity.version <= (rows.get(entity.id)?.version ?? 0)) continue;
+    rows.set(entity.id, entity);
+    changed = true;
+  }
+  if (!changed) return state;
+  const schedules = [...rows.values()].flatMap((row) =>
+    row.schedules.map((schedule) => schedule.id),
   );
-  if (entity.schedules.some((schedule) => otherSchedules.has(schedule.id)))
+  if (new Set(schedules).size !== schedules.length)
     throw new DomainError("invalid_input");
-  rows.set(entity.id, entity);
   return freeze({
     ...state,
     scopeRevision: Math.max(state.scopeRevision, receipt.scopeRevision),
@@ -121,6 +123,7 @@ export function revokeFlowRecords(state: FlowRecords): FlowRecords {
   return freeze({ ...state, permission: null, rows: [] });
 }
 export function flowMutationResource(command: FlowCommand): string {
+  if (command.command === "flow.reorder") return `order:${command.budgetId}`;
   return command.command === "flow.create"
     ? `create:${command.requestId}`
     : command.flowId;
@@ -172,6 +175,16 @@ export function optimisticFlowRows(
             id: null,
           })),
         });
+      } else if (command.command === "flow.reorder") {
+        command.order.forEach((entry, index) => {
+          const row = rows.get(entry.flowId);
+          if (row)
+            rows.set(row.id, {
+              ...row,
+              sortOrder: String(index + 1),
+              pending: status,
+            });
+        });
       } else {
         const row = rows.get(command.flowId);
         if (row) {
@@ -215,10 +228,14 @@ export function optimisticFlowRows(
   );
 }
 
-/** Independent resource identities preserve the existing concurrent-write policy. */
+/** A complete order owns this collection until its exact outcome is known. */
 export function flowMutationsOverlap(
   first: FlowCommand,
   second: FlowCommand,
 ): boolean {
-  return flowMutationResource(first) === flowMutationResource(second);
+  return (
+    first.command === "flow.reorder" ||
+    second.command === "flow.reorder" ||
+    flowMutationResource(first) === flowMutationResource(second)
+  );
 }

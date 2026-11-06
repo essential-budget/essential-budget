@@ -225,6 +225,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_grid_layouts_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_history_json: {
         Args: {
           target_budget_id: string | null;

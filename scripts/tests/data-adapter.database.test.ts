@@ -881,6 +881,71 @@ it("runs every shared data method against actual committed SQL and independent f
     receipts: 2,
     balance: 1750,
   });
+  const beforeOrder = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  const flowOrder = flowCommandSchema.parse({
+    command: "flow.reorder",
+    requestId: id(9972),
+    budgetId: result.budgetId,
+    order: [...beforeOrder.items]
+      .reverse()
+      .map((row) => ({ flowId: row.id, expectedVersion: row.version })),
+  });
+  const orderLifetime = new AbortController();
+  const orderJournal = createBrowserFlowJournal(
+    memoryStorage(),
+    { instance: session.instanceId, user: session.userId },
+    result.budgetId,
+  );
+  const pendingOrder = createFlowCollection({
+    context: session,
+    lifetime: orderLifetime.signal,
+    initial: beforeOrder,
+    journal: orderJournal,
+    data: {
+      listFlows: adapter.listFlows,
+      mutateFlow: async (...args) => {
+        await adapter.mutateFlow(...args);
+        throw platformError("transport_outcome_unknown");
+      },
+    },
+  });
+  await expect(pendingOrder.mutate(flowOrder)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(orderJournal.read()).toEqual([flowOrder]);
+  pendingOrder.dispose();
+  const afterOrder = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  const recoveredOrder = createFlowCollection({
+    context: session,
+    lifetime: orderLifetime.signal,
+    initial: afterOrder,
+    journal: orderJournal,
+    data: adapter,
+  });
+  const orderReceipt = await recoveredOrder.retry(flowOrder.requestId);
+  expect(orderReceipt.entities.map(({ entity }) => entity.id)).toEqual(
+    [...beforeOrder.items].reverse().map((row) => row.id),
+  );
+  expect(recoveredOrder.getSnapshot().confirmed).toEqual(afterOrder.items);
+  expect(orderJournal.read()).toEqual([]);
+  for (const { entity } of orderReceipt.entities) {
+    const before = beforeOrder.items.find((row) => row.id === entity.id)!;
+    expect(entity.version).toBe(before.version + 1);
+    expect(entity.schedules).toEqual(before.schedules);
+  }
+  await expect(adapter.mutateFlow(session, flowOrder)).resolves.toEqual(
+    orderReceipt,
+  );
+  expect(
+    await database.sql(
+      `SELECT balance FROM public.accounts WHERE id='${result.accountId}'`,
+    ),
+  ).toBe("1750");
+  orderLifetime.abort();
   await database.sql(personalExportSeed);
   const personalRequest = {
     operation: "begin" as const,

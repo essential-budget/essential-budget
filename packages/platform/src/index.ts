@@ -512,3 +512,9 @@ export {
   filterSelectionOptions,
   type FlowGridRow,
 } from "@essential-budget/core";
+
+export {
+  flowOrderSchema,
+  moveFlowOrder,
+  type FlowOrder,
+} from "@essential-budget/core";

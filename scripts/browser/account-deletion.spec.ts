@@ -323,12 +323,22 @@ test("an uncertain deletion survives reload and checks the exact original reques
   await expect(notice).toBeVisible();
   await page.reload();
   await expect(notice).toBeVisible();
+  state!.holdNext("fn_account_mutate");
   await notice
     .getByRole("button", { name: commonEn.retry, exact: true })
     .click();
-  await expect(notice).toHaveCount(0);
+  await expect.poll(() => state!.waiting()).toBe(true);
   expect(commands()).toHaveLength(2);
   expect(commands()[0]).toEqual(commands()[1]);
+  const refresh = await toolbarControl(
+    page,
+    commonEn.refreshAccounts,
+    commonEn.moreOptions,
+  );
+  await expect(refresh).toBeDisabled();
+  state!.release();
+  await expect(refresh).toBeEnabled();
+  await expect(notice).toHaveCount(0);
   expect(
     await state!.query(
       `SELECT jsonb_build_array((SELECT count(*) FROM public.accounts),(SELECT balance FROM public.accounts WHERE id='${id(33)}'),(SELECT count(*) FROM public.mutation_receipts WHERE command='account.delete'));`,

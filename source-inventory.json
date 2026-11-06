@@ -5434,5 +5434,21 @@
   "apps/web/tests/schedule-summary.component.test.tsx": {
     "kind": "test",
     "reason": "Retained recurrence labels, ordinal pluralization, finite counts and Spanish schedule summary rendering."
+  },
+  "packages/core/src/flow-order.ts": {
+    "kind": "pure",
+    "reason": "Binds filtered flow movement to a complete immutable versioned order using the shared helper"
+  },
+  "packages/core/tests/flow-order.unit.test.ts": {
+    "kind": "test",
+    "reason": "Complete flow ordering contracts, filtered movement, correlated multi-aggregate receipts and immutable state"
+  },
+  "scripts/tests/flow-order.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL complete flow ordering, authority, concurrent writes, history preservation and exact replay"
+  },
+  "supabase/migrations/0134_flow_order.sql": {
+    "kind": "effect",
+    "reason": "Atomic complete versioned flow ordering with server-derived ranks and unchanged schedule history"
   }
 }

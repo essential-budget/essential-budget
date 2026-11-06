@@ -1,16 +1,15 @@
 # Migration execution guide
 
-The [06.3 schedule-feedback checkpoint](evidence/06.3-schedule-feedback.md)
-adds field-specific English/Spanish validation and native accessible descriptions
-without changing valid schedule behavior. All 48 Flows browser cases, 33 actual
-SQL cases, 1,069 platform integrations, 1,386 units, seventeen static/build/component
-tasks, 26 financial regressions, five modal cases and twenty mutation/recovery smoke
-cases pass. All 198 pure files meet four-metric 100%. Thirty-two affected visual
-pairs retain the prior measured responsive corrections with no new or unexplained
-differences. Frontend is 0.0.107; D1160 and D1165 are resolved. Continue atomic flow
-ordering and its retained controls, deletion, dependent-schedule/history operations,
-occurrence changes and Planner, then complete first-empty navigation. Phase 06.2,
-06.3 and Phase 06 remain In progress. GCP and deferred desktop are not prerequisites;
+The [06.3 atomic flow-order checkpoint](evidence/06.3-flow-order.md) adds complete
+versioned ordering, exact multi-aggregate receipts and durable recovery while
+preserving schedules, history and balances. All 64 SQL cases, 1,072 platform
+integrations, 1,391 units, seventeen static/build/component tasks, sixteen Flows
+browser regressions, 26 financial regressions and twenty mutation/recovery smoke
+cases pass. All 199 pure files meet four-metric 100%. Frontend remains 0.0.107.
+Continue immediately with retained flow ordering controls and their browser/visual
+proof, then deletion, dependent-schedule/history operations, occurrence changes
+and Planner, followed by complete first-empty navigation. Phase 06.2, 06.3 and
+Phase 06 remain In progress. GCP and deferred desktop are not prerequisites;
 a passing checkpoint is a continuation point.
 
 Earlier checkpoints below retain their original scope and results; the continuation

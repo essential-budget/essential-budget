@@ -74,6 +74,7 @@ const receipt: FlowMutationResult = {
 function fixture(
   options: {
     storage?: Storage;
+    items?: FlowEntity[];
     lifetime?: AbortController;
     permission?: FlowListResult["permission"];
   } = {},
@@ -95,7 +96,11 @@ function fixture(
     context,
     lifetime: lifetime.signal,
     data,
-    initial: { ...initial, permission: options.permission ?? "owner" },
+    initial: {
+      ...initial,
+      items: options.items ?? initial.items,
+      permission: options.permission ?? "owner",
+    },
     journal,
   });
   return { storage, lifetime, journal, read, write, data, store };
@@ -490,4 +495,149 @@ it("preserves each public collection's exact operation discriminator", () => {
   expectTypeOf<
     ReturnType<FlowCollection["getSnapshot"]>["pending"][number]["operation"]
   >().toEqualTypeOf<FlowCommand["command"]>();
+});
+
+it("holds complete flow ordering against concurrent mutations and publishes the entire confirmed receipt", async () => {
+  const second = { ...entity, id: third, name: "Second", sortOrder: "2" };
+  const f = fixture({ items: [entity, second] });
+  const reorder = flowCommandSchema.parse({
+    command: "flow.reorder",
+    requestId: other,
+    budgetId: id,
+    order: [
+      { flowId: third, expectedVersion: 1 },
+      { flowId: id, expectedVersion: 1 },
+    ],
+  });
+  const operation = f.store.mutate(reorder);
+  expect(f.store.mutate(reorder)).toBe(operation);
+  expect(f.journal.read()).toEqual([reorder]);
+  expect(
+    f.store
+      .getSnapshot()
+      .rows.map((row) => [row.id, row.sortOrder, row.pending]),
+  ).toEqual([
+    [third, "1", "saving"],
+    [id, "2", "saving"],
+  ]);
+  await expect(
+    f.store.mutate({ ...command, requestId: third }),
+  ).rejects.toMatchObject({ code: "retry_later" });
+  await expect(
+    f.store.mutate({
+      command: "flow.create",
+      requestId: third,
+      budgetId: id,
+      input: { name: "New", accountId: id, categoryId: id },
+    }),
+  ).rejects.toMatchObject({ code: "retry_later" });
+  f.write.resolve({
+    ...receipt,
+    entities: [
+      { kind: "flow", entity: { ...second, version: 2, sortOrder: "1" } },
+      { kind: "flow", entity: { ...entity, version: 2, sortOrder: "2" } },
+    ],
+  });
+  await operation;
+  expect(
+    f.store
+      .getSnapshot()
+      .confirmed.map((row) => [row.id, row.version, row.sortOrder]),
+  ).toEqual([
+    [third, 2, "1"],
+    [id, 2, "2"],
+  ]);
+  expect(f.store.getSnapshot().pending).toEqual([]);
+  expect(f.journal.read()).toEqual([]);
+  f.store.dispose();
+});
+it("recovers an exact uncertain order after reload without reviving optimism or regressing a newer read", async () => {
+  const second = { ...entity, id: third, name: "Second", sortOrder: "2" };
+  const reorder = flowCommandSchema.parse({
+    command: "flow.reorder",
+    requestId: other,
+    budgetId: id,
+    order: [
+      { flowId: third, expectedVersion: 1 },
+      { flowId: id, expectedVersion: 1 },
+    ],
+  });
+  const f = fixture({ items: [entity, second] });
+  f.write.reject(platformError("transport_outcome_unknown"));
+  await expect(f.store.mutate(reorder)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(f.store.getSnapshot().rows.map((row) => row.pending)).toEqual([
+    "uncertain",
+    "uncertain",
+  ]);
+  f.store.dispose();
+  const recovered = fixture({ storage: f.storage, items: [entity, second] });
+  expect(
+    recovered.store.getSnapshot().rows.map((row) => [row.id, row.pending]),
+  ).toEqual([
+    [id, null],
+    [third, null],
+  ]);
+  const newer = {
+    ...initial,
+    scopeRevision: 6,
+    items: [
+      { ...entity, version: 3, name: "Current", sortOrder: "2" },
+      { ...second, version: 2, sortOrder: "1" },
+    ],
+  };
+  recovered.read.resolve(newer);
+  await recovered.store.refresh();
+  const retry = recovered.store.retry(other);
+  recovered.write.resolve({
+    ...receipt,
+    entities: [
+      { kind: "flow", entity: { ...second, version: 2, sortOrder: "1" } },
+      { kind: "flow", entity: { ...entity, version: 2, sortOrder: "2" } },
+    ],
+  });
+  await retry;
+  expect(recovered.data.mutateFlow).toHaveBeenCalledWith(
+    context,
+    reorder,
+    expect.anything(),
+  );
+  expect(
+    recovered.store.getSnapshot().confirmed.find((row) => row.id === id),
+  ).toMatchObject({ name: "Current", version: 3 });
+  expect(recovered.journal.read()).toEqual([]);
+  recovered.store.dispose();
+});
+it("rejects incomplete order receipts as uncertain and refuses ordering while a flow edit is pending", async () => {
+  const reorder = flowCommandSchema.parse({
+    command: "flow.reorder",
+    requestId: third,
+    budgetId: id,
+    order: [{ flowId: id, expectedVersion: 1 }],
+  });
+  const f = fixture();
+  const edit = f.store.mutate(command);
+  await expect(f.store.mutate(reorder)).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  f.write.resolve(receipt);
+  await edit;
+  f.store.dispose();
+  const uncertain = fixture();
+  const complete = flowCommandSchema.parse({
+    ...reorder,
+    requestId: other,
+    order: [
+      { flowId: id, expectedVersion: 1 },
+      { flowId: third, expectedVersion: 1 },
+    ],
+  });
+  uncertain.write.resolve(receipt);
+  await expect(uncertain.store.mutate(complete)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(uncertain.journal.read()).toEqual([complete]);
+  expect(uncertain.store.getSnapshot().confirmed[0]!.version).toBe(1);
+  uncertain.store.dispose();
 });

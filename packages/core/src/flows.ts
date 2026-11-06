@@ -149,7 +149,21 @@ export const flowEntitySchema = z
       new Set(value.schedules.map((schedule) => schedule.id)).size ===
       value.schedules.length,
   );
+export const flowOrderSchema = z
+  .array(z.strictObject({ flowId: uuidSchema, expectedVersion: versionSchema }))
+  .min(1)
+  .refine(
+    (order) =>
+      new Set(order.map((entry) => entry.flowId)).size === order.length,
+  );
+export type FlowOrder = z.infer<typeof flowOrderSchema>;
 export const flowCommandSchema = z.discriminatedUnion("command", [
+  z.strictObject({
+    command: z.literal("flow.reorder"),
+    requestId: uuidSchema,
+    budgetId: uuidSchema,
+    order: flowOrderSchema,
+  }),
   z.strictObject({
     command: z.literal("flow.create"),
     requestId: uuidSchema,
@@ -193,7 +207,17 @@ export const flowMutationResultSchema = z.strictObject({
     .array(
       z.strictObject({ kind: z.literal("flow"), entity: flowEntitySchema }),
     )
-    .length(1),
+    .min(1)
+    .refine(
+      (entries) =>
+        new Set(entries.map(({ entity }) => entity.id)).size === entries.length,
+    )
+    .refine((entries) => {
+      const ids = entries.flatMap(({ entity }) =>
+        entity.schedules.map((schedule) => schedule.id),
+      );
+      return new Set(ids).size === ids.length;
+    }),
   deleted: z.array(z.never()).length(0),
   scopeRevision: positionSchema,
 });

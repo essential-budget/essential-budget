@@ -1,5 +1,65 @@
 # Resolved defects
 
+## D1169 — Account deletion recovery test treats a hidden notice as a completed retry
+
+The first ordering financial regression graph passes all thirteen Chromium cases,
+then WebKit observes one request when the existing deletion-recovery case expects
+two immediately after the uncertain notice disappears. Twelve cases do not run;
+the graph fails in 1m23.731s. The trace places the length assertion about eighteen
+milliseconds after the disappearance check. The view hides that notice as soon as
+the entry returns to saving, before transport confirmation. Its disappearance is
+therefore not a completion signal. Preserve `.local/flow-order-final-financial.log`
+and `.local/flow-order-financial-first-results/`.
+
+Hold the retry response, require the second exact request and disabled refresh
+while saving, release it, then require the refreshed ready state and unchanged
+single committed deletion. Keep all counts, financial assertions and deadlines.
+No account deletion implementation change is justified by this fixture race.
+
+Status: deterministic retry synchronization and full both-engine proof pending.
+
+Resolution: The test holds the retry response, requires the exact second request and disabled refresh while saving, then releases the response and verifies readiness and the single committed deletion. All 26 financial regressions pass in both engines in the second run, retaining original deadlines and counts. Application deletion code is unchanged. See [atomic flow-order evidence](../plans/migration/evidence/06.3-flow-order.md).
+
+## D1168 — Ordering history fixture omits the required resolved-position link
+
+The first combined SQL graph passes 62 cases and fails the new history-preservation
+case while installing its synthetic fixture. The fixture inserts a resolved
+schedule position without its required history ID and before the referenced history
+exists. Supply the actual synthetic history identity after creating that history;
+retain the complete before/after comparisons and aggregate resolved-position checks.
+The graph also finds the independent catalog mismatch recorded in D1167. Preserve
+`.local/flow-order-sql.log` (1m33.950s).
+
+Status: fixture correction awaiting full SQL proof.
+
+Resolution: The fixture creates the synthetic history first and supplies its ID to the resolved position. The complete before/after financial and history comparisons and returned resolved-position assertion pass in the final 64-case graph, with no invariant or assertion weakened. See [atomic flow-order evidence](../plans/migration/evidence/06.3-flow-order.md).
+
+## D1167 — Shared flow-grid validator is missing from the local raw catalog
+
+The first flow-order SQL graph reproduces hosted types but the local catalog
+comparison finds `fn_grid_layouts_valid` absent from the committed raw declaration.
+Shared migration 0133 introduced that existing hosted validator into the shared
+migration set. Regenerate both declarations from actual disposable catalogs and
+retain only the demonstrated difference. This is shared migration consistency;
+it does not require packaged desktop or GCP validation. Preserve the exact catalog
+assertion in `.local/flow-order-sql.log`; no generated type check is weakened.
+
+Status: catalog refresh and both-mode comparison pending.
+
+Resolution: Both declarations were regenerated from disposable catalogs. The only resulting change is the missing six-line local validator declaration. All eight baseline cases, including both exact catalog comparisons and default privilege checks, pass in the final 64-case SQL graph. See [atomic flow-order evidence](../plans/migration/evidence/06.3-flow-order.md).
+
+## D1166 — Flow-order classification update rewrites existing inventory order
+
+Review of the first ordering diff finds that the inventory update alphabetizes
+all existing entries, producing thousands of unrelated changed lines despite
+only four new source classifications. Preserve the existing entries and order,
+then append the four required classifications. The initial seven-task type/source
+graph passes in 11.659 seconds, but does not justify the unrelated rewrite.
+
+Status: inventory order restored; final source/diff verification pending.
+
+Resolution: The final inventory adds exactly four classifications and preserves every prior entry and its order. All seventeen static/build/component tasks pass; no unrelated inventory rewrite remains. See [atomic flow-order evidence](../plans/migration/evidence/06.3-flow-order.md).
+
 ## D1165 — Native date-button description points outside its shadow root
 
 The first field-feedback graph passes the Chromium scalar-field case, then the
