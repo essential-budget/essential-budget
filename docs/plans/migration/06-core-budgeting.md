@@ -119,6 +119,16 @@ multi-entity receipts before accepting the category editor, preserving existing
 financial dependency safeguards. Then continue tree/editor, ordering, replacement
 deletion and complete financial navigation. Frontend remains 0.0.102.
 
+The [06.2 atomic category editor](evidence/06.2-category-edit.md) now commits a
+reviewed parent/child type change with exact multirow receipts and durable retry.
+All eighty selected SQL cases, 1,014 platform integrations, 1,319 units and seventeen
+static/build/component tasks pass. All 185 pure files meet four-metric 100%; all
+twenty mutation/recovery smoke cases pass. D1082 preserves the corrected duplicate
+race assertion; D1079 retains its earlier default-concurrency timing limitation.
+Frontend remains 0.0.102. Continue the retained category tree/editor, ordering,
+replacement deletion and financial navigation. D1080 and Phase 06.2/Phase 06 remain
+In progress. GCP and desktop checks are not website/PWA prerequisites.
+
 Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
 
 Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.

@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [06.2 atomic category editor](evidence/06.2-category-edit.md) now commits a
+reviewed parent/child type change with exact multirow receipts and durable retry.
+All eighty selected SQL cases, 1,014 platform integrations, 1,319 units and seventeen
+static/build/component tasks pass. All 185 pure files meet four-metric 100%; all
+twenty mutation/recovery smoke cases pass. D1082 preserves the corrected duplicate
+race assertion; D1079 retains its earlier default-concurrency timing limitation.
+Frontend remains 0.0.102. Continue the retained category tree/editor, ordering,
+replacement deletion and financial navigation. D1080 and Phase 06.2/Phase 06 remain
+In progress. GCP and desktop checks are not website/PWA prerequisites.
+
 The [06.2 category lifetime](evidence/06.2-category-lifetime.md) now binds both
 financial collections to one shared lifetime implementation, drains canceled work
 before budget switches and preserves scoped uncertain category recovery. All 1,011

@@ -123,7 +123,7 @@ The retained route, editor and grid consume this boundary as described below.
 ## Category mutation state
 
 The scoped category collection applies the same shared mutation pipeline to
-`category.create` and `category.update`. A committed result must match the exact
+`category.create`, `category.update` and `category.edit`. A committed result must match the exact
 request, budget, target, next safe version and every normalized submitted field,
 including type, parent, icon and precise rank. Creation requires version one.
 Malformed or unrelated receipts remain uncertain writes. The adapter enforces
@@ -148,6 +148,33 @@ rows; closing the lifetime cancels work and rejects late publication while keepi
 durable recovery records. Reads/writes coalesce and read generations fence old
 responses. Active-budget composition and retained tree/editor consumers follow
 this collection boundary in the next checkpoint.
+
+## Atomic category editor
+
+`category.edit` submits complete name, description, icon, type and parent fields
+under the root's current version. Rank remains unchanged. Changing the type
+requires every current child's identifier and version; unchanged-type saves
+require an empty child list. The SQL transaction validates the complete current
+child set, updates the root and children together and emits one grouped revision.
+Child names, descriptions, icons, ranks and creation times remain intact. Live
+flow and occurrence-only dependencies still refuse retyping until their coherent
+financial reposting protocol is implemented.
+
+A receipt must contain exactly the requested root and reviewed children, each at
+its next safe version and in the same budget. Every root field must match, and
+every child must retain the root parent and acquire the requested type. Receipt
+order does not determine identity. Existing create/update receipts remain strictly
+single-entity. A parent edit owns every reviewed child's mutation resource until
+its outcome is known, preventing overlapping local edits in either direction.
+Optimistic rows present the full type change without inventing committed versions;
+reopening retains current confirmed rows and exact uncertain recovery.
+
+The scoped category journal uses the transport's eight-MiB UTF-8 byte bound for
+both reads and writes. This is an operational payload bound, not a category-count
+quota. Storage failure still blocks dispatch; corrupt records are retained for
+explicit recovery. No new transport operation, stored field or backup format is
+introduced. The retained category screen consumes this boundary in the next
+checkpoint.
 
 ## Active budget accounts
 

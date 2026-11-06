@@ -1,5 +1,37 @@
 # Resolved defects
 
+## D1083: Private audit mistakes a portable home-component directory for a local path
+
+The first category editor privacy audit rejects the existing source-inventory
+entry for the home component because its broad substring pattern also matches a
+portable repository-relative directory. The source binding and owned-resource
+audit pass, but that does not make the failed privacy step passing evidence.
+
+Resolution: The private check now distinguishes an absolute path boundary from
+a directory inside a repository-relative path. All 27 changed files pass portable
+path/link, added-content privacy and migration checksum checks. All seventeen
+implementation hashes and 185 measured pure-source/report hashes match, and owned
+disposable databases, browser profiles and gateways are absent. No project source
+or privacy requirement is changed. Dependent audit commands now stop on failure.
+
+## D1082: Duplicate category editor race assumes which request commits
+
+The first expanded category editor SQL run passes 25 cases and fails one new
+repeatable-read duplicate-request assertion. The second identical request commits
+and the first reports a stale snapshot, but the final type assertion expects the
+first participant to win. Both outcome assertions and the complete committed tree
+are correct. Preserve `.local/category-edit-sql-expanded.log`: 54.59 seconds,
+54.959-second uncached graph. Make independent readback recognize either identical
+winner while retaining exactly one receipt, one successful repeatable-read writer,
+the stale-snapshot outcome and the complete parent/child type check. Production
+code and race synchronization remain unchanged; verification is pending.
+
+Resolution: Independent readback now recognizes either identical winner. All
+80 final SQL cases pass, including all ten synchronized category editor races,
+in 103.41 seconds (103.694-second uncached graph). Production code, barriers,
+required outcomes and deadlines remain unchanged. The original finding and failed
+run remain preserved.
+
 ## D1064 — Enabling account drag repeats a toggle selection during one gesture
 
 Ordering review finds that the icon's mouse-down and row-drag entry both call the

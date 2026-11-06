@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Atomic category editor verified; continue retained screen (2026-11-05)
+
+Category lifetime is committed as `9ee2015`, with documents-only mirror `6c09636`.
+All 671 original non-document files and staged bytes remain preserved. The new
+[atomic category editor](evidence/06.2-category-edit.md) now validates the exact
+current child set and versions, commits one coherent type change and confirms
+complete correlated receipts. Local overlapping root/child writes are excluded;
+unknown outcomes survive reopening and replay the exact command. Financial-use
+retyping remains refused pending the coherent posting protocol. No stored fields,
+archive formats, dependencies or public transport operations change.
+
+All eighty selected SQL cases, 1,014 platform cases with four workers, 1,319 units,
+seventeen static/build/component tasks and twenty mutation/recovery smoke cases
+pass. All 185 pure files meet four-metric 100%. D1082 records the corrected duplicate
+race assertion; D1079 retains the earlier default-concurrency archive timing limit.
+Frontend remains 0.0.102; Phase 06.2 and Phase 06 remain In progress. Private logs,
+bindings and guarded commit receipt use `.local/category-edit-*`. Formatting,
+privacy/portable-link review and owned cleanup complete before commit.
+
+Continue directly with the retained category tree/editor. Start with pure form
+mapping and a pinned root/child review snapshot, parent options/defaults, tree
+search preserving matching ancestors and retained colors. Compose the existing
+modal, typed English/Spanish catalogs, scoped collection and exact retry. The
+account route currently owns financial opening/selection; extract its shared route
+lifetime before adding Categories so transitions cannot cancel replacement work.
+Preserve reference grouping (Income, Transfers, Expenses), geometry, selection,
+collapse, icons, create-subcategory behavior, inherited type and modal lifecycle.
+Inspect reference components read-only and compare synthetic screens at matched
+viewports/themes/text sizes; do not redesign or copy retired quotas/transports.
+
+D1080 remains open until retained editor/browser proof is complete. Complete
+ordering, replacement deletion and first-empty financial navigation afterward.
+Next unused defect ID is D1084; migration `0130` is next available. GCP, deferred
+desktop validation, a new chat, pushes or repeated permission are not prerequisites.
+A verified checkpoint is a continuation point; keep implementing.
+
 ## Category lifetime verified; continue atomic editor (2026-11-05)
 
 Category state is committed as `83c6283`, with documents-only mirror `f464b95`.
