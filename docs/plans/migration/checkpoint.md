@@ -33,6 +33,13 @@ engines pass the corrected focused case. `fix/offline-grid-asset-check` carries
 that fixture correction and both findings. The failed full run continues only
 as diagnostic evidence, followed by a fresh complete gate on the merged revision.
 
+WebKit then exposes D1188's narrow grid-settings fixture assumptions. The
+`fix/grid-settings-overflow-fixture` correction follows the retained overflow
+menu and requires complete modal removal before reload. The final fixture passes
+all four bilingual/browser cases and three additional WebKit repetitions, keeping
+page-error and persistence assertions intact. Commit and merge this correction,
+retain the failed diagnostic run and require the complete hook on final `main`.
+
 The next git action is the ordinary `git push -u origin main`, with the full
 pre-push hook enabled, followed by remote SHA and clean-worktree verification.
 Private logs are in `.local/remote-push/`. Historical author metadata remains
@@ -42,7 +49,7 @@ source-publication review. No new product acceptance is claimed.
 Application implementation remains at the developer-requested handoff: Phase
 06.3 atomic flow deletion and optional product-mapping reassignment, durable
 tombstone recovery and the retained bilingual confirmation. Frontend is
-**0.0.108**, migration `0136` and defect `D1188` are next, and the Phase 06
+**0.0.108**, migration `0136` and defect `D1189` are next, and the Phase 06
 website/PWA planning estimate remains approximately 45%. This checkpoint
 supersedes the earlier statement that a remote destination is still needed.
 

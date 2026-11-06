@@ -72,9 +72,9 @@ for (const language of ["en", "es"] as const) {
       await toolbarControl(page, labels.editBudget, labels.moreOptions),
     ).toBeDisabled();
     await closeToolbarOverflow(page, labels.close);
-    await page
-      .getByRole("button", { name: labels.gridSettings, exact: true })
-      .click();
+    await (
+      await toolbarControl(page, labels.gridSettings, labels.moreOptions)
+    ).click();
     const modal = page.locator("ion-modal.grid-settings-dialog.show-modal");
     await expect(
       modal.getByRole("radio", {
@@ -93,6 +93,7 @@ for (const language of ["en", "es"] as const) {
     await modal
       .getByRole("button", { name: labels.close, exact: true })
       .click();
+    await expect(page.locator("ion-modal.grid-settings-dialog")).toHaveCount(0);
     await expect(
       grid.getByRole("columnheader", { name: labels.gridTheme, exact: true }),
     ).toHaveCount(0);
@@ -103,9 +104,9 @@ for (const language of ["en", "es"] as const) {
     await expect(
       grid.getByRole("columnheader", { name: labels.gridTheme, exact: true }),
     ).toHaveCount(0);
-    await page
-      .getByRole("button", { name: labels.gridSettings, exact: true })
-      .click();
+    await (
+      await toolbarControl(page, labels.gridSettings, labels.moreOptions)
+    ).click();
     await modal
       .getByRole("radio", { name: labels.gridFixedColumns, exact: true })
       .click();
@@ -121,6 +122,7 @@ for (const language of ["en", "es"] as const) {
     await modal
       .getByRole("button", { name: labels.close, exact: true })
       .click();
+    await expect(page.locator("ion-modal.grid-settings-dialog")).toHaveCount(0);
     await expect(
       grid.getByRole("columnheader", { name: labels.gridTheme, exact: true }),
     ).toBeVisible();

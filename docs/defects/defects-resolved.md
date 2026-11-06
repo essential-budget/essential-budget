@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D1188: Narrow grid-settings fixture bypasses overflow and races reload cleanup
+
+Found 2026-11-06 during WebKit validation in `.local/remote-push/push-final.log`.
+The 393-pixel English persistence case waits directly for Grid Settings even
+when that action is in More Options. Use the existing `toolbarControl` helper
+for both settings entries, preserving the viewport and all sharing, selection,
+column visibility, sizing and persisted-state assertions.
+
+The first focused correction passes three of four cases but WebKit reports an
+unhandled gesture-module import during reload. Repetition reproduces it once
+in three cases. Waiting only for the modal to become hidden also reproduces it
+once in three clean repetitions; the trace records reload canceling the module
+request. An intervening repetition attempt collides with a dependency rebuild
+and fails before browser execution; that attempt is not product evidence.
+Preserve the `grid-settings-*` logs and private traces in `.local/remote-push/`.
+
+Resolution: require the settings modal to be completely removed before reloading
+or completing the interaction. Keep the empty page-error assertion unchanged.
+All three WebKit repetitions pass (31.4 seconds), followed by all four
+English/Spanish Chromium/WebKit cases on the final fixture (32.7 seconds).
+Script type/lint checks, final formatting, source/privacy checks and diff review
+pass. The change is limited to fixture navigation and lifecycle sequencing; no
+application code, assertion, deadline or browser requirement is relaxed.
+
 ## D1187: Offline grid check assumes a former CSS bundle name
 
 Found 2026-11-06 during the full private-push gate. The offline cache assertion
