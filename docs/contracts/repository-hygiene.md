@@ -18,9 +18,11 @@ Ordinary financial credit, technology subscription, model and planning words
 remain valid. Product identifiers are scoped to implementation paths; retired
 dependencies are checked in manifests and the lockfile. Unknown account URLs
 are rejected. Reviewed upstream organization identifiers and one exact
-date-format diagnostic URL are allowed by the policy. One necessary upstream
-release-download URL has an exception bound to its rule, relative path and
-exact line digest. Missing, duplicate or ambiguous exceptions fail.
+date-format diagnostic URL are allowed by the policy. Necessary upstream URLs
+have exceptions bound to their rule, relative path and exact line digest. These
+cover the recovery CLI asset, four AppImage output/runtime assets and the
+existing reviewed evidence links. The AppImage controls reject moved or changed
+URL lines. Missing, duplicate or ambiguous exceptions fail.
 
 Source symlinks and unreviewed binary/non-UTF-8 files fail. Four synthetic
 desktop/probe PNG/ICO assets have exact SHA-256 review receipts; changed bytes

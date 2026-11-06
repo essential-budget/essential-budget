@@ -78,6 +78,16 @@ Unchanged standalone coverage passes all 1,209 units/142 files in 7.66 seconds
 four-metric 100%. Original timing cause remains unestablished; retain this finding.
 See `.local/restore-ui-coverage.log`.
 
+The 2026-11-06 pending-desktop merge reproduces the same five-second timeout
+in the unchanged chunk case during its combined graph: 23 of 24 tasks pass,
+with 1,394 unit passes and one failure. The separate unchanged coverage gate
+then passes all 1,395 units across 183 files in a 10.953-second graph, with two
+cached build dependencies. All 200 pure files meet per-file four-metric 100%.
+Neither the test deadline, assertions nor production chunk code changes. Retain
+`.local/pending-desktop/static-build-unit.log` and `coverage-isolated.log` in the
+consolidated checkout. This recurrence does not establish a unique timing cause;
+D944 remains open.
+
 ## D687: retirement SQL validation encounters long timeouts and leaves a disposable container
 
 Found 2026-11-01 in the first retirement SQL run: nine cases fail, 42 pass and
@@ -376,6 +386,12 @@ predecessor bytes and yields them only once. All ninety-nine policy tests,
 four-metric coverage and both feature sets on both Windows compiler targets pass;
 the complete thirteen-method native suite and corrected packaged matrix remain
 pending. The earlier three-case controlled proof retains its prior inputs.
+
+The developer-requested 2026-11-06 pending-work consolidation commits the reviewed
+Windows correction as `a404a04`. The combined implementation passes 100 native
+policy cases, per-file four-metric coverage and both Windows compiler targets.
+Actual execution of the complete thirteen-method native suite and corrected
+packaged matrix remains pending; committing the work does not close D499.
 
 ## D496: Unix startup retry observes readiness only after a failed connection
 

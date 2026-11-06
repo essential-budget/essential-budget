@@ -1,9 +1,11 @@
 # Migration execution guide
 
-Committed branch histories are now consolidated into local `main`; see the
-[consolidation evidence](evidence/branch-consolidation.md) for checks and limits.
-Future implementation branches start from `main`. Existing desktop drafts remain
-in their original worktrees, and a remote destination is still needed to push.
+Committed branch histories and the subsequently authorized pending desktop work
+are now consolidated into local `main`. See the
+[pending-work merge evidence](evidence/pending-desktop-merge.md) for checks and
+limits. The primary checkout is on `main`, and all working checkouts are clean.
+Future implementation branches start from `main`; a remote destination is still
+needed to push.
 
 Execution stopped at the developer's request after the verified flow-deletion
 impact checkpoint. See the [current session handoff](checkpoint.md) before resuming.

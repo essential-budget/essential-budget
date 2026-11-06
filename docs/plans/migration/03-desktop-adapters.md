@@ -1,8 +1,10 @@
 # Phase 03: Native desktop runtime and platform adapters
 
 Status: Remaining native implementation and verification explicitly deferred by
-developer on 2026-10-31 until website/PWA completion. Prior work remains on
-`feature/windows-database-resources` after `d44cdd8`.
+developer on 2026-10-31 until website/PWA completion. The developer-requested
+[pending-work consolidation](evidence/pending-desktop-merge.md) on 2026-11-06
+commits the existing Windows/Linux drafts and includes them in local `main`.
+Its portable/compiler checks do not complete the actual packaged gates below.
 Windows installation, persistent server, supervisor and shared worker ownership
 are verified; packaged application composition remains in progress.
 Windows preparation and its full actual Windows scenario pass. D279 and D281

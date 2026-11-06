@@ -1,5 +1,30 @@
 # Migration session checkpoint
 
+## Pending desktop changes committed and merged (2026-11-06)
+
+The developer explicitly requested committing the pending changes and merging
+them into `main`. Windows draft commit `a404a04` and Linux draft commit `67debfe`
+are now included through the verified integration branch. Both original drafts
+were committed with their exact pending contents; all working checkouts are clean.
+See [the pending-work merge evidence](evidence/pending-desktop-merge.md) for conflict
+resolutions, commands, passing checks and the preserved D944 timeout.
+
+The primary repository checkout is now on `main`. The validation checkout
+`.local/main-worktree` remains on `feature/pending-desktop-integration` with its
+private logs under `.local/pending-desktop/`. Start future implementation on a new
+conventional branch from `main`; the earlier instructions to leave the desktop
+drafts uncommitted are superseded by the developer's latest request.
+
+Actual Windows/Linux packaged acceptance remains pending. Phase 06.3 is unchanged:
+next implement atomic flow deletion and optional product-mapping reassignment,
+durable tombstone recovery and the retained bilingual confirmation. Frontend stays
+**0.0.108**, migration `0136` and defect `D1181` are next, and the prior Phase 06
+website/PWA planning estimate remains approximately 45%. The immediate remaining
+git task is pushing once the developer supplies a remote repository destination.
+
+This checkpoint supersedes the workspace and pending-file descriptions below;
+their historical evidence and outstanding product requirements remain intact.
+
 ## Local main consolidation (2026-11-06)
 
 The developer requested consolidating the branches into `main` before pushing.

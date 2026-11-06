@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [pending desktop work consolidation](evidence/pending-desktop-merge.md)
+commits the existing Windows/Linux drafts and integrates them into local `main`.
+Portable checks, coverage, compiler targets and browser smoke pass within the
+recorded scope; D944 preserves the combined-run timeout and unchanged successful
+rerun. Actual platform/package obligations remain pending, and no acceptance row
+advances because the work is now committed.
+
 The [06.3 current flow-deletion impact checkpoint](evidence/06.3-flow-deletion-impact.md)
 adds an authorized stable dependency snapshot, retained-history counts, eligible
 replacement summaries and exact scoped correlation. All 82 SQL cases, 1,077 platform

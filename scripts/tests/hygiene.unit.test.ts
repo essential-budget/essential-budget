@@ -127,6 +127,43 @@ it("binds bundled package bytes to the exact lock, workspace pin and artifact pa
     ).toBe(false);
 });
 
+it("limits AppImage upstream artifact exceptions to their reviewed file and exact URLs", () => {
+  const path = "config/linux-appimage-tools.json";
+  const source = readFileSync(path, "utf8");
+  const actual = hygienePolicySchema.parse(
+    JSON.parse(readFileSync("hygiene-policy.json", "utf8")),
+  );
+  const reviewed = {
+    ...actual,
+    exceptions: actual.exceptions.filter((entry) => entry.path === path),
+  };
+  expect(reviewed.exceptions).toHaveLength(4);
+  const findings = scanHygiene(path, source, reviewed);
+  expect(findings).toHaveLength(4);
+  expect(applyHygieneExceptions(findings, reviewed)).toEqual({
+    findings: [],
+    issues: [],
+  });
+  const relocated = scanHygiene(
+    "config/unreviewed-tools.json",
+    source,
+    reviewed,
+  );
+  expect(applyHygieneExceptions(relocated, reviewed).findings).toHaveLength(4);
+  const changed = scanHygiene(
+    path,
+    source.replaceAll(
+      "continuous/runtime-aarch64",
+      "unreviewed/runtime-aarch64",
+    ),
+    reviewed,
+  );
+  expect(applyHygieneExceptions(changed, reviewed)).toMatchObject({
+    findings: [expect.objectContaining({ rule: "github-account-url" })],
+    issues: ["stale-exception"],
+  });
+});
+
 it("requires an exact artifact destination and reviewed bytes for public binary assets", () => {
   const reviewed = hygienePolicySchema.parse({
     ...policy,

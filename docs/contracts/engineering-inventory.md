@@ -3534,3 +3534,36 @@ init; an intentionally unreaped process is preserved as failed evidence rather
 than weakening immediate recovery assertions. See the
 [packaged Linux evidence](../plans/migration/evidence/03.3-linux-packaged-lifecycle.md)
 for exact source, executed results and remaining platform gates.
+
+## Linux production package verification
+
+`scripts/build-desktop-resources.py` extends the existing macOS verifier to Linux
+DEB and AppImage artifacts. It reuses database manifest verification, native
+resource audits, compiled trust, privacy checks and tamper controls. Production
+dependency graphs and executables must exclude the test driver. Linux executable
+architecture and direct glibc requirements are checked; resolved-library metadata
+explicitly does not replace execution on the supported minimum GUI runtime.
+
+`scripts/linux-appimage.py` is an effectful packaging boundary. Its pinned tool
+configuration binds exact target, size, digest and bundler version before copying
+tools into an owned cache. It restores only the already verified PostgreSQL tree
+after dependency staging, preserves the original image, verifies every unrelated
+entry, and uses the image's actual filesystem metadata for mode/hash/link checks.
+Publication is atomic and refuses an existing output. The source inventory adds
+one effect owner and one actual-filesystem test owner; no pure production source
+or business policy is added. Three shared checksum controls cover the actual
+Python 3.10 worker compatibility correction.
+
+AppImage tools are acquired separately into ignored storage from the exact URLs
+in `config/linux-appimage-tools.json`. The verifier never substitutes a newer
+asset for a mismatched digest. AppImage output requires `unsquashfs` alongside
+the existing distribution inspection tools. Use the existing verified database
+target/manifest with `--bundle deb` or `--bundle appimage`; the latter also needs
+`--appimage-tools` pointing to the reviewed inputs. Both debug and release modes
+write their private verification evidence below `.local/`. Actual matrix status
+and preserved failures are in the [package evidence](../plans/migration/evidence/03.3-linux-packaged-lifecycle.md).
+
+The runtime and AppRun enter the AppImage payload; dependency deployment also
+adds platform libraries. Their exact licenses, notices, corresponding-source
+obligations and final redistribution review remain phases 13/14 requirements.
+Build-tool acquisition and a private artifact pass do not complete that review.
