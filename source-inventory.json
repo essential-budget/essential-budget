@@ -5274,5 +5274,17 @@
   "supabase/migrations/0131_category_deletion_impact.sql": {
     "kind": "effect",
     "reason": "Authorized stable category deletion-impact read and application-role execution grants."
+  },
+  "packages/core/tests/category-delete.unit.test.ts": {
+    "kind": "test",
+    "reason": "Category deletion contract, receipt and immutable tombstone unit checks."
+  },
+  "scripts/tests/category-delete.database.test.ts": {
+    "kind": "test",
+    "reason": "Transactional category deletion authorization, financial integrity and rollback checks."
+  },
+  "supabase/migrations/0132_category_deletion.sql": {
+    "kind": "effect",
+    "reason": "Transactional category deletion and replacement with authoritative financial and permission checks."
   }
 }

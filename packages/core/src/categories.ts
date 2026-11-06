@@ -7,6 +7,7 @@ import {
   storedEntityNameSchema,
 } from "./entity-fields.js";
 import {
+  countSchema,
   instantSchema,
   positionSchema,
   uuidSchema,
@@ -60,6 +61,22 @@ export const categoryOrderSchema = z
   });
 export type CategoryOrder = z.infer<typeof categoryOrderSchema>;
 export const categoryCommandSchema = z.discriminatedUnion("command", [
+  z
+    .strictObject({
+      command: z.literal("category.delete"),
+      requestId: uuidSchema,
+      budgetId: uuidSchema,
+      categoryId: uuidSchema,
+      expectedVersion: versionSchema,
+      expectedScopeRevision: countSchema,
+      replacement: z
+        .strictObject({
+          categoryId: uuidSchema,
+          expectedVersion: versionSchema,
+        })
+        .nullable(),
+    })
+    .refine((value) => value.replacement?.categoryId !== value.categoryId),
   z
     .strictObject({
       command: z.literal("category.reorder"),
@@ -127,19 +144,29 @@ export const categoryCommandSchema = z.discriminatedUnion("command", [
 export const categoryMutationResultSchema = z
   .strictObject({
     requestId: uuidSchema,
-    entities: z
+    entities: z.array(
+      z.strictObject({
+        kind: z.literal("category"),
+        entity: categoryEntitySchema,
+      }),
+    ),
+    deleted: z
       .array(
         z.strictObject({
           kind: z.literal("category"),
-          entity: categoryEntitySchema,
+          id: uuidSchema,
+          budgetId: uuidSchema,
+          version: versionSchema,
         }),
       )
-      .min(1),
-    deleted: z.array(z.never()).length(0),
+      .max(1),
     scopeRevision: positionSchema,
   })
   .refine(
     (value) =>
+      (value.deleted.length === 1
+        ? value.entities.length === 0
+        : value.entities.length > 0) &&
       new Set(value.entities.map(({ entity }) => entity.id)).size ===
         value.entities.length &&
       value.entities.every(

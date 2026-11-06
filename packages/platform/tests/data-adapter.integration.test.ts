@@ -1292,3 +1292,46 @@ describe("category receipt correlation", () => {
     state.scope.clear();
   });
 });
+
+it("validates category deletion tombstones before accepting the committed mutation", async () => {
+  const command = categoryCommandSchema.parse({
+    command: "category.delete",
+    requestId: id,
+    budgetId: id,
+    categoryId: other,
+    expectedVersion: 1,
+    expectedScopeRevision: 4,
+    replacement: null,
+  });
+  const valid = {
+    requestId: id,
+    scopeRevision: 5,
+    entities: [],
+    deleted: [{ kind: "category", id: other, budgetId: id, version: 2 }],
+  };
+  let reply: unknown = valid;
+  const state = setup(async (call) => {
+    call.dispatched();
+    return reply;
+  });
+  for (const response of [
+    { ...valid, scopeRevision: 4 },
+    { ...valid, deleted: [] },
+    { ...valid, deleted: [{ ...valid.deleted[0], id }] },
+    { ...valid, deleted: [{ ...valid.deleted[0], budgetId: other }] },
+    { ...valid, deleted: [{ ...valid.deleted[0], version: 1 }] },
+  ]) {
+    reply = response;
+    await expect(
+      state.adapter.mutateCategory(state.session, command),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+  }
+  reply = valid;
+  await expect(
+    state.adapter.mutateCategory(state.session, command),
+  ).resolves.toEqual(valid);
+  state.scope.clear();
+});

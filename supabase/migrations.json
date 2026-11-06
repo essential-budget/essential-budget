@@ -787,6 +787,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0131_category_deletion_impact.sql",
       "sha256": "faf413ebf147de51f33014565614bc47566631ed0be9f4005d1cb649d6ece104"
+    },
+    {
+      "id": "0132_category_deletion",
+      "scope": "shared",
+      "file": "supabase/migrations/0132_category_deletion.sql",
+      "sha256": "426f0779c9921206f75f08d4913d9aff39da878fd7f3ae0cee44d4265a47d09e"
     }
   ]
 }

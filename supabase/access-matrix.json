@@ -2679,6 +2679,11 @@
       "name": "eb_private.fn_category_reorder",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_category_delete",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

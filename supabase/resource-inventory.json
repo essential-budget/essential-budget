@@ -1846,6 +1846,11 @@
       "name": "eb_private.fn_category_reorder",
       "test": "scripts/tests/category-order.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_category_delete",
+      "test": "scripts/tests/category-delete.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.2 atomic category deletion checkpoint](evidence/06.2-category-delete.md)
+adds reviewed replacement, preserved definitions/history, coherent manual-payment
+balances, exact tombstones and durable replay. All 175 final SQL/privilege cases,
+61 expanded deletion/actual-adapter cases, 1,028 platform integrations, 1,350 units,
+seventeen static/build/component tasks and twenty mutation/recovery smoke cases
+pass. All 191 pure TypeScript files meet four-metric 100%. Frontend remains
+0.0.104. Continue immediately with the retained bilingual deletion confirmation,
+then first-empty financial navigation. Phase 06.2 and Phase 06 remain In progress;
+GCP and deferred desktop validation are not website/PWA prerequisites.
+
 The [06.2 current category deletion-impact checkpoint](evidence/06.2-category-deletion-impact.md)
 adds an authorized stable read with separate child, base-flow, override and historical
 reference counts, eligible replacements and exact scoped correlation. All 95 final

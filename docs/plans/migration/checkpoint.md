@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Atomic category deletion verified; continue the retained confirmation (2026-11-06)
+
+The category impact prerequisite is committed as `71a5959`, with documents-only
+mirror `7b61844`. The new [deletion checkpoint](evidence/06.2-category-delete.md)
+adds `category.delete` and shared migration `0132`: reviewed target/replacement
+versions and budget revision, child refusal, preserved definitions/history and
+coherent manual-payment direction changes. Protected financial dependencies and
+invalid transfer inheritance refuse atomically. One exact category tombstone and
+budget invalidation reconcile all financial contents; durable replay survives an
+uncertain committed response without duplicating the deletion.
+
+All 175 final SQL/privilege cases, 61 expanded deletion/actual-adapter cases,
+1,028 platform integrations, 1,350 units, seventeen static/build/component tasks
+and twenty mutation/recovery smoke cases pass. All 191 pure TypeScript files meet
+four-metric 100%. D1113 and D1114 preserve the corrected schema/fixture findings.
+Frontend remains 0.0.104; Phase 06.2 and Phase 06 remain In progress. Logs,
+source/report bindings and the guarded commit receipt use `.local/category-delete-*`.
+Preserve all 671 original non-document files and staged bytes; mirror documents only.
+
+Continue directly with `CategoryDeleteDialog` and the retained Categories toolbar
+and editor actions. Pass the existing browser session through `FinancialPage`.
+Use `StandardModalLayout`, retained text/choice/button presentation and complete
+English/Spanish catalogs. The impact read must remain bounded, current and scoped;
+errors are unknown, never zero references. Children and missing candidates block
+confirmation. Base flows require an explicit same-type replacement, with no
+preselection. A stale review clears the choice and requires another review; an
+uncertain write retains its exact original command and request ID. Explain actual
+override/history effects when present. Retire requests and drag callbacks on
+session, authority, budget, dialog and route changes. Advance the frontend version
+for this UI slice.
+
+The private `.local/category-delete-ui-next.txt` records the reviewed retained
+presentation, existing composition points and browser/visual verification plan.
+Use actual local SQL/gateway browser tests in Chromium/WebKit, retained visual
+comparisons including composed opacity, full applicable gates and mutation smoke.
+Then complete first-empty financial navigation and remaining phase dependencies;
+D1080 financial-use retyping remains open. Migration `0133` and defect D1115 are
+next available. GCP, desktop validation, a new chat, pushes and repeated permission
+are not prerequisites. This checkpoint is a continuation point; keep implementing.
+
 ## Category deletion impact verified; continue atomic replacement deletion (2026-11-06)
 
 Retained dragging is committed as `974c1a3`, with documents-only mirror `10dd303`;

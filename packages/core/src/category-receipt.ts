@@ -17,6 +17,19 @@ export function matchesCategoryReceipt(
   )
     return false;
   const requested = command.data;
+  if (requested.command === "category.delete") {
+    const removed = result.data.deleted[0];
+    return (
+      removed !== undefined &&
+      requested.expectedVersion < Number.MAX_SAFE_INTEGER &&
+      requested.expectedScopeRevision < Number.MAX_SAFE_INTEGER &&
+      removed.budgetId === requested.budgetId &&
+      removed.id === requested.categoryId &&
+      removed.version === requested.expectedVersion + 1 &&
+      result.data.scopeRevision === requested.expectedScopeRevision + 1
+    );
+  }
+  if (result.data.deleted.length !== 0) return false;
   const entity = result.data.entities[0]!.entity;
   if (entity.budgetId !== requested.budgetId) return false;
   if (requested.command === "category.reorder") {

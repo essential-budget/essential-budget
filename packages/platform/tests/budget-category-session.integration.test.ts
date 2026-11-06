@@ -618,3 +618,102 @@ it("still checks current cursor authority while a category write is pending", as
   expect(collection.getSnapshot()).toMatchObject({ closed: true, rows: [] });
   expect(f.categoryJournal(id).read()).toEqual([command]);
 });
+
+it("refreshes complete financial contents after a committed category deletion invalidation", async () => {
+  const f = fixture();
+  let balance = 100;
+  let revision = 4;
+  f.data.listAccounts.mockImplementation(async () => ({
+    budgetId: id,
+    permission: "owner",
+    scopeRevision: revision,
+    items: [
+      {
+        id,
+        budgetId: id,
+        name: "Synthetic checking",
+        type: "checking",
+        description: null,
+        iconName: null,
+        sortOrder: "1",
+        balance,
+        bankAccountId: null,
+        lastModifiedBy: null,
+        version: revision - 3,
+        createdAt: parent.createdAt,
+        updatedAt: parent.updatedAt,
+      },
+    ],
+  }));
+  await f.entry.open(id);
+  await vi.advanceTimersByTimeAsync(100);
+  const previousCategory = f.categories.getSnapshot().collection!,
+    previousAccount = f.accounts.getSnapshot().collection!;
+  const flowsBefore = f.data.listFlows.mock.calls.length;
+  f.data.mutateCategory.mockImplementationOnce(async () => {
+    revision = 5;
+    balance = 120;
+    f.setRecords({
+      budgetId: id,
+      permission: "owner",
+      scopeRevision: 5,
+      items: [parent],
+    });
+    return {
+      requestId,
+      scopeRevision: 5,
+      entities: [],
+      deleted: [{ kind: "category", id: other, budgetId: id, version: 2 }],
+    };
+  });
+  f.data.readChanges.mockImplementation(async (_context, raw) => {
+    const request = subscriptionRequestSchema.parse(raw);
+    return {
+      ...request,
+      state: "changes",
+      scopeRevision: revision,
+      minimumRetainedRevision: 0,
+      changes:
+        request.afterRevision < revision
+          ? [
+              {
+                entityKind: "budget",
+                entityId: id,
+                entityVersion: 1,
+                scopeRevision: revision,
+                operation: "invalidate",
+                requestId,
+              },
+            ]
+          : [],
+    };
+  });
+  await previousCategory.mutate({
+    command: "category.delete",
+    requestId,
+    budgetId: id,
+    categoryId: other,
+    expectedVersion: 1,
+    expectedScopeRevision: 4,
+    replacement: null,
+  });
+  await vi.advanceTimersByTimeAsync(100);
+  expect(previousCategory.getSnapshot().closed).toBe(true);
+  expect(previousAccount.getSnapshot().closed).toBe(true);
+  expect(f.entry.getSnapshot()).toMatchObject({
+    status: "ready",
+    entry: {
+      scopeRevision: 5,
+      accounts: [{ balance: 120 }],
+      categories: [parent],
+    },
+  });
+  expect(
+    f.accounts.getSnapshot().collection!.getSnapshot().confirmed,
+  ).toMatchObject([{ balance: 120 }]);
+  expect(
+    f.categories.getSnapshot().collection!.getSnapshot().confirmed,
+  ).toEqual([parent]);
+  expect(f.data.listFlows).toHaveBeenCalledTimes(flowsBefore + 1);
+  expect(f.categoryJournal(id).read()).toEqual([]);
+});

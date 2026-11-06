@@ -367,6 +367,8 @@ it("runs every shared data method against actual committed SQL and independent f
     "edit",
     "detach",
     "reorder",
+    "delete-child",
+    "delete-parent",
   ] as const) {
     const currentCategories = await adapter.listCategories(session, {
       budgetId: result.budgetId,
@@ -391,75 +393,92 @@ it("runs every shared data method against actual committed SQL and independent f
       },
     });
     const command = categoryCommandSchema.parse(
-      step === "reorder"
+      step === "delete-child" || step === "delete-parent"
         ? {
-            command: "category.reorder",
-            requestId: id(9954),
+            command: "category.delete",
+            requestId: id(step === "delete-child" ? 9955 : 9956),
             budgetId: result.budgetId,
-            categoryId: childCategoryId,
-            type: "income",
-            order: currentCategories.items
-              .filter((row) => row.type === "income")
-              .reverse()
-              .map((row) => ({
-                categoryId: row.id,
-                expectedVersion: row.version,
-                parentId:
-                  row.id === childCategoryId ? parentCategoryId : row.parentId,
-              })),
+            categoryId:
+              step === "delete-child" ? childCategoryId : parentCategoryId,
+            expectedVersion: currentCategories.items.find(
+              (row) =>
+                row.id ===
+                (step === "delete-child" ? childCategoryId : parentCategoryId),
+            )!.version,
+            expectedScopeRevision: currentCategories.scopeRevision,
+            replacement: null,
           }
-        : step === "edit"
+        : step === "reorder"
           ? {
-              command: "category.edit",
-              requestId: id(9953),
+              command: "category.reorder",
+              requestId: id(9954),
               budgetId: result.budgetId,
-              categoryId: parentCategoryId,
-              expectedVersion: currentCategories.items.find(
-                (row) => row.id === parentCategoryId,
-              )!.version,
-              input: {
-                name: "Synthetic edited subtree",
-                description: "Atomic recovery",
-                iconName: "FolderKanban",
-                type: "income",
-                parentId: null,
-              },
-              children: [
-                {
-                  categoryId: childCategoryId,
-                  expectedVersion: currentCategories.items.find(
-                    (row) => row.id === childCategoryId,
-                  )!.version,
-                },
-              ],
+              categoryId: childCategoryId,
+              type: "income",
+              order: currentCategories.items
+                .filter((row) => row.type === "income")
+                .reverse()
+                .map((row) => ({
+                  categoryId: row.id,
+                  expectedVersion: row.version,
+                  parentId:
+                    row.id === childCategoryId
+                      ? parentCategoryId
+                      : row.parentId,
+                })),
             }
-          : step === "detach"
+          : step === "edit"
             ? {
-                command: "category.update",
-                requestId: id(9952),
+                command: "category.edit",
+                requestId: id(9953),
                 budgetId: result.budgetId,
-                categoryId: childCategoryId,
+                categoryId: parentCategoryId,
                 expectedVersion: currentCategories.items.find(
-                  (row) => row.id === childCategoryId,
+                  (row) => row.id === parentCategoryId,
                 )!.version,
-                patch: {
-                  name: "Synthetic independent income",
-                  description: "Synthetic category editor detail",
+                input: {
+                  name: "Synthetic edited subtree",
+                  description: "Atomic recovery",
                   iconName: "FolderKanban",
                   type: "income",
                   parentId: null,
                 },
+                children: [
+                  {
+                    categoryId: childCategoryId,
+                    expectedVersion: currentCategories.items.find(
+                      (row) => row.id === childCategoryId,
+                    )!.version,
+                  },
+                ],
               }
-            : {
-                command: "category.create",
-                requestId: id(step === "parent" ? 9950 : 9951),
-                budgetId: result.budgetId,
-                input: {
-                  name: `Synthetic recovery ${step}`,
-                  type: "expense",
-                  parentId: step === "parent" ? null : parentCategoryId,
+            : step === "detach"
+              ? {
+                  command: "category.update",
+                  requestId: id(9952),
+                  budgetId: result.budgetId,
+                  categoryId: childCategoryId,
+                  expectedVersion: currentCategories.items.find(
+                    (row) => row.id === childCategoryId,
+                  )!.version,
+                  patch: {
+                    name: "Synthetic independent income",
+                    description: "Synthetic category editor detail",
+                    iconName: "FolderKanban",
+                    type: "income",
+                    parentId: null,
+                  },
+                }
+              : {
+                  command: "category.create",
+                  requestId: id(step === "parent" ? 9950 : 9951),
+                  budgetId: result.budgetId,
+                  input: {
+                    name: `Synthetic recovery ${step}`,
+                    type: "expense",
+                    parentId: step === "parent" ? null : parentCategoryId,
+                  },
                 },
-              },
     );
     await expect(categoryCollection.mutate(command)).rejects.toMatchObject({
       code: "transport_outcome_unknown",
@@ -481,6 +500,41 @@ it("runs every shared data method against actual committed SQL and independent f
     });
     expect(recoveredCategories.getSnapshot().pending).toHaveLength(1);
     const replay = await recoveredCategories.retry(command.requestId);
+    if (command.command === "category.delete") {
+      expect(replay).toEqual({
+        requestId: command.requestId,
+        scopeRevision: currentCategories.scopeRevision + 1,
+        entities: [],
+        deleted: [
+          {
+            kind: "category",
+            id: command.categoryId,
+            budgetId: result.budgetId,
+            version: command.expectedVersion + 1,
+          },
+        ],
+      });
+      expect(
+        reloadedCategories.items.some((row) => row.id === command.categoryId),
+      ).toBe(false);
+      expect(recoveredCategories.getSnapshot().confirmed).toEqual(
+        reloadedCategories.items,
+      );
+      expect(recoveredCategories.getSnapshot().pending).toEqual([]);
+      expect(categoryJournal.read()).toEqual([]);
+      expect(
+        await database.sql(
+          `SELECT count(*) FROM public.categories WHERE id='${command.categoryId}'`,
+        ),
+      ).toBe("0");
+      expect(
+        await database.sql(
+          `SELECT count(*) FROM public.mutation_receipts WHERE request_id='${command.requestId}'`,
+        ),
+      ).toBe("1");
+      categoryLifetime.abort();
+      continue;
+    }
     const saved = replay.entities[0]!.entity;
     expect(replay.scopeRevision).toBe(reloadedCategories.scopeRevision);
     expect(recoveredCategories.getSnapshot().pending).toEqual([]);

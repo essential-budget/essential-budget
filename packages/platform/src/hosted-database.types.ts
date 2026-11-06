@@ -701,6 +701,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_category_delete: {
+        Args: {
+          request: DatabaseJson | null;
+          actor: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_category_edit: {
         Args: {
           normalized: DatabaseJson | null;
