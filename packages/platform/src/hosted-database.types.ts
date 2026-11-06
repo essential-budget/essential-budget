@@ -315,6 +315,13 @@ export type Database = {
       };
     };
     Functions: {
+      fn_account_affected_flows: {
+        Args: {
+          target_budget: string | null;
+          target_account: string | null;
+        };
+        Returns: (string | null)[];
+      };
       fn_account_command_input: {
         Args: {
           request: DatabaseJson | null;
@@ -2608,6 +2615,12 @@ export type Database = {
       };
     };
     Functions: {
+      fn_account_deletion_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_account_mutate: {
         Args: {
           request: DatabaseJson | null;

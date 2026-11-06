@@ -1816,6 +1816,16 @@
       "name": "eb_private.fn_grid_layouts_valid",
       "test": "scripts/tests/grid-preferences.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_account_affected_flows",
+      "test": "scripts/tests/account-deletion-impact.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_account_deletion_read",
+      "test": "scripts/tests/account-deletion-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

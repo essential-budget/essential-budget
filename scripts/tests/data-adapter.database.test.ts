@@ -70,6 +70,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget-navigation.mutate": "fn_budget_navigation_mutate",
           "budget.list": "fn_budgets_read",
           "account.list": "fn_accounts_read",
+          "account-deletion.read": "fn_account_deletion_read",
           "category.list": "fn_categories_read",
           "flow.list": "fn_flows_read",
           "budget-ownership.read": "fn_budget_ownership_read",
@@ -162,6 +163,25 @@ it("runs every shared data method against actual committed SQL and independent f
     ]).size,
   ).toBe(1);
 
+  const impact = await adapter.readAccountDeletionImpact(session, {
+    budgetId: result.budgetId,
+    accountId: result.accountId,
+  });
+  expect(impact).toMatchObject({
+    budgetId: result.budgetId,
+    permission: "owner",
+    scopeRevision: accounts.scopeRevision,
+    account: { id: result.accountId, balance: 1000 },
+    affected: {
+      flows: 1,
+      schedules: 1,
+      occurrenceChanges: 1,
+      transactions: 0,
+      history: 0,
+    },
+    replacements: [],
+  });
+
   const queued = await adapter.requestReindex(session, {
     requestId: id(9901),
     scope: { kind: "personal" },
@@ -211,11 +231,13 @@ it("runs every shared data method against actual committed SQL and independent f
     SELECT jsonb_build_object(
       'balance',(SELECT balance FROM public.accounts WHERE id=(${json(result.accountId)}#>>'{}')::uuid),
       'flowVersion',(SELECT version FROM public.flows WHERE id=(${json(result.flowId)}#>>'{}')::uuid),
+      'occurrenceChanges',(SELECT count(*) FROM public.occurrence_changes WHERE budget_id=(${json(result.budgetId)}#>>'{}')::uuid),
       'history',(SELECT count(*) FROM public.history WHERE budget_id=(${json(result.budgetId)}#>>'{}')::uuid),
       'transactions',(SELECT count(*) FROM public.transactions WHERE budget_id=(${json(result.budgetId)}#>>'{}')::uuid));`);
   expect(JSON.parse(readback)).toEqual({
     balance: 1000,
     flowVersion: 6,
+    occurrenceChanges: 1,
     history: 0,
     transactions: 0,
   });

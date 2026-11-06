@@ -424,3 +424,4 @@ export type { BudgetEntry } from "@essential-budget/core";
 export type { AccountCollection } from "./account-collection.js";
 export type { AccountViewRow } from "@essential-budget/core";
 export type { BudgetAccountSession } from "./budget-account-session.js";
+export type { AccountDeletionImpact } from "@essential-budget/core";

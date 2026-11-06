@@ -5090,5 +5090,21 @@
   "scripts/tests/account-order.database.test.ts": {
     "kind": "test",
     "reason": "Real disposable PostgreSQL ordering authorization, atomic rebalance, exact replay and overflow rollback"
+  },
+  "packages/core/src/account-deletion.ts": {
+    "kind": "pure",
+    "reason": "Strict scoped account deletion impact validation and request correlation"
+  },
+  "packages/core/tests/account-deletion.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction account deletion impact boundary tests"
+  },
+  "scripts/tests/account-deletion-impact.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable database deletion impact and current-authority tests"
+  },
+  "supabase/migrations/0127_account_deletion_impact.sql": {
+    "kind": "effect",
+    "reason": "Authoritative current deletion impact, budget authorization and private dependency enumeration; verified with disposable database tests"
   }
 }

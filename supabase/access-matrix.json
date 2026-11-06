@@ -2633,6 +2633,24 @@
       "name": "eb_private.fn_grid_layouts_valid",
       "presentIn": ["hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_account_deletion_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_account_affected_flows",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

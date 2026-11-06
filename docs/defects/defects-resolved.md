@@ -14665,3 +14665,65 @@ responds and independently reports no disposable test containers. No database
 image or project source is removed. Corrected smoke verification remains pending.
 
 D1044 resolution (2026-11-05): The stopped local runtime is recovered without deleting images or source. The unchanged smoke suite passes all twenty cases in an 82.672-second graph with three cached builds. Independent owned-resource absence is checked before commit. The original setup failures and uncertainty about the precise shutdown cause remain recorded; no application fix or deadline change is inferred.
+
+## D1066 — Account deletion impact routines omitted from the access matrix
+
+The first deletion-impact SQL graph passes its sixteen impact cases and eight
+baseline/catalog cases, but ten of sixteen installed-privilege cases fail because
+the reviewed access matrix omits the two new routines. The actual migration
+restricts their grants correctly; the matrix must still enumerate every installed
+routine and principal. Preserve `.local/account-delete-impact-sql-first.log`
+(30 pass, 10 fail; 20.425-second graph). Add the private dependency helper with no
+client execution and the public read with the existing authenticated/local read
+grants, then rerun the unchanged matrix assertions. Do not weaken enumeration.
+
+Resolution: The explicit access matrix now enumerates both routines with no private-helper grant and only the existing authenticated/local public-read execution. The final 42-case SQL graph includes all sixteen unchanged privilege-matrix assertions and both effective catalog checks.
+
+## D1067 — Account deletion impact migration missing from source classification
+
+The first static graph stops at source inventory enforcement because migration
+`0127` was not classified, although its TypeScript module and tests were listed.
+Preserve `.local/account-delete-impact-static.log` (zero successful tasks before
+the 250-millisecond graph failure). Classify the authoritative SQL migration in
+the existing SQL effect category and rerun the full static graph. Runtime and
+coverage tasks following this failed step did not run.
+
+Resolution: Migration 0127 is classified as an authoritative SQL effect. All seventeen static/build/component tasks pass, and final root checks again classify all 1,277 source files after the last database regression.
+
+## D1068 — SQL adapter conformance transport lacks deletion-impact operation
+
+The second static graph passes fifteen tasks, but root typing rejects the new
+operation because the synthetic SQL adapter transport's exhaustive routine map
+has no deletion-impact entry. Preserve
+`.local/account-delete-impact-static-second.log` (19.445 seconds, no cached
+tasks). Add the explicit routine mapping and exercise the actual adapter read
+against the committed synthetic financial fixture. Coverage and platform runs
+scheduled after this failure did not execute.
+
+Resolution: The exhaustive synthetic transport map now includes the public deletion-impact read. Root typing passes, and the final SQL graph exercises the real adapter read against committed data with independent readback.
+
+## D1069 — Deletion impact can miss records retaining only a live schedule link
+
+Review of the initial deletion-impact SQL finds that transaction counts join only
+through `flow_id`, while valid stored records can retain `live_schedule_id` after
+the live flow reference is detached. History can likewise retain a schedule link
+without a live flow or account link. The confirmation would undercount those
+records even though deleting the affected schedule detaches them. Include the
+same-budget live schedule path in both counts and verify partially detached
+transaction/history rows in the real database. No accepted checkpoint contains
+this incomplete read.
+
+Resolution: Both counts now include same-budget live schedule references as well as direct flow/account paths. The partially detached transaction/history regression passes in the final 42-case SQL graph; immutable history fields and the stored rows remain intact.
+
+## D1070 — Adapter impact fixture overlooks the retained occurrence override
+
+The expanded SQL graph passes 41 of 42 cases, including the partially detached
+reference regression, but the newly added adapter assertion expects no occurrence
+changes. The existing conformance journey explicitly creates a description override
+and preserves it through resolve/unresolve; the actual impact correctly reports
+one. Preserve `.local/account-delete-impact-sql-final.log` (27.022-second graph).
+Correct the independently specified fixture expectation to one and add direct SQL
+readback of the retained override count; do not alter the production count or
+remove the conformance journey.
+
+Resolution: The expected description-override count is one, matching the explicit unchanged conformance journey. Independent SQL readback also asserts one retained override. All 42 final SQL cases pass in 38.35 seconds (38.653-second graph, no cached tasks).

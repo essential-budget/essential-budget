@@ -757,6 +757,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0126_account_order.sql",
       "sha256": "05e211accd301d9aa426ed13796420255bb7ccc6585ee04952656f91447be98c"
+    },
+    {
+      "id": "0127_account_deletion_impact",
+      "scope": "shared",
+      "file": "supabase/migrations/0127_account_deletion_impact.sql",
+      "sha256": "19a03b67d023ad80eb103fb52b109fb7092cb9251e1d7ae336ccac402690e42a"
     }
   ]
 }
