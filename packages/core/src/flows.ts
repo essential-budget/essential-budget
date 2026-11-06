@@ -99,8 +99,12 @@ const scheduleInputSchema = z.strictObject({
   amount: nonnegativeMinorUnitsSchema,
   timing: scheduleTimingSchema,
 });
+export const scheduleEditorInputSchema = scheduleInputSchema.extend({
+  id: uuidSchema.optional(),
+});
+export type ScheduleEditorInput = z.infer<typeof scheduleEditorInputSchema>;
 const updatedSchedulesSchema = z
-  .array(scheduleInputSchema.extend({ id: uuidSchema.optional() }))
+  .array(scheduleEditorInputSchema)
   .refine((values) => {
     const ids = values.flatMap((value) =>
       value.id === undefined ? [] : [value.id],
@@ -119,6 +123,13 @@ const writable = {
   sortOrder: sortRankSchema,
   bankDescription: databaseTextSchema.nullable(),
 };
+export const flowEditorInputSchema = z
+  .strictObject({
+    ...writable,
+    schedules: updatedSchedulesSchema,
+  })
+  .omit({ sortOrder: true });
+export type FlowEditorInput = z.infer<typeof flowEditorInputSchema>;
 export const flowEntitySchema = z
   .strictObject({
     ...metadata,

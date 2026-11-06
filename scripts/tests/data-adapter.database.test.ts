@@ -1,3 +1,9 @@
+import {
+  initialFlowForm,
+  flowFormBaseline,
+  flowFormInput,
+  flowFormCommand,
+} from "../../packages/core/src/flow-form.js";
 import { createFlowCollection } from "../../packages/platform/src/flow-collection.js";
 import { createBrowserFlowJournal } from "../../packages/platform/src/flow-journal.js";
 import { flowCommandSchema } from "../../packages/core/src/flows.js";
@@ -612,7 +618,7 @@ it("runs every shared data method against actual committed SQL and independent f
     if (step === "child") childCategoryId = saved.id;
     categoryLifetime.abort();
   }
-  const flowCreate = flowCommandSchema.parse({
+  const expectedFlowCreate = flowCommandSchema.parse({
     command: "flow.create",
     requestId: id(9970),
     budgetId: result.budgetId,
@@ -655,6 +661,58 @@ it("runs every shared data method against actual committed SQL and independent f
       ],
     },
   });
+  const [formAccounts, formCategories] = await Promise.all([
+    adapter.listAccounts(session, { budgetId: result.budgetId }),
+    adapter.listCategories(session, { budgetId: result.budgetId }),
+  ]);
+  const createDraft = initialFlowForm(
+    null,
+    "2024-02-29",
+    "USD",
+    "en-US",
+    "first",
+  );
+  createDraft.name = " Synthetic aggregate receipt ";
+  createDraft.accountId = result.accountId;
+  createDraft.categoryId = flowCategory;
+  const firstDraft = createDraft.schedules[0]!;
+  createDraft.schedules = [
+    { ...firstDraft, amountText: "1.23" },
+    {
+      ...firstDraft,
+      key: "weekly",
+      amountText: "4.56",
+      kind: "weekly",
+      startDate: "2024-03-10",
+      intervalText: "2",
+      weekdays: [7, 1],
+    },
+    {
+      ...firstDraft,
+      key: "monthly",
+      amountText: "7.89",
+      kind: "monthly",
+      startDate: "2024-01-31",
+      intervalText: "1",
+      monthDays: [32, 1],
+    },
+  ];
+  const createFields = flowFormInput(
+    createDraft,
+    result.budgetId,
+    formAccounts.items,
+    formCategories.items,
+    "USD",
+    "en-US",
+  );
+  expect(createFields).not.toBeNull();
+  const flowCreate = flowFormCommand(
+    id(9970),
+    result.budgetId,
+    null,
+    createFields!,
+  );
+  expect(flowCreate).toEqual(expectedFlowCreate);
   const createdFlow = await adapter.mutateFlow(session, flowCreate);
   await expect(adapter.mutateFlow(session, flowCreate)).resolves.toEqual(
     createdFlow,
@@ -667,7 +725,7 @@ it("runs every shared data method against actual committed SQL and independent f
   const retained = aggregate.schedules.find(
     (schedule) => schedule.kind === "weekly",
   )!;
-  const flowUpdate = flowCommandSchema.parse({
+  const expectedFlowUpdate = flowCommandSchema.parse({
     command: "flow.update",
     requestId: id(9971),
     budgetId: result.budgetId,
@@ -702,6 +760,38 @@ it("runs every shared data method against actual committed SQL and independent f
       ],
     },
   });
+  const reviewedFlow = flowFormBaseline(aggregate, [aggregate]);
+  const editDraft = initialFlowForm(
+    reviewedFlow,
+    "2024-03-10",
+    "USD",
+    "en-US",
+    "unused",
+  );
+  const retainedDraft = editDraft.schedules.find(
+    (schedule) => schedule.id === retained.id,
+  )!;
+  editDraft.name = "Synthetic complete schedule save";
+  editDraft.schedules = [
+    { ...retainedDraft, id: null, key: "new-identical", weekdays: [1, 7] },
+    { ...retainedDraft, weekdays: [7, 1] },
+  ];
+  const updateFields = flowFormInput(
+    editDraft,
+    result.budgetId,
+    formAccounts.items,
+    formCategories.items,
+    "USD",
+    "en-US",
+  );
+  expect(updateFields).not.toBeNull();
+  const flowUpdate = flowFormCommand(
+    id(9971),
+    result.budgetId,
+    reviewedFlow,
+    updateFields!,
+  );
+  expect(flowUpdate).toMatchObject(expectedFlowUpdate);
   const flowJournal = createBrowserFlowJournal(
     memoryStorage(),
     { instance: session.instanceId, user: session.userId },

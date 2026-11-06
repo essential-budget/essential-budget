@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## Flow form contracts verified; continue retained screen implementation (2026-11-06)
+
+Active flow lifetime is committed as `9891392`, with documents-only mirror `5f76e84`.
+The [form contract checkpoint](evidence/06.3-flow-form.md) adds complete immutable
+baselines, typed flow/schedule drafts and atomic command assembly. Local row keys
+never become stored identities; child IDs remain owned by the pinned aggregate.
+Keep all 671 original non-document files and staged bytes intact. Frontend remains
+0.0.105; no new screen is accepted by this checkpoint.
+
+All 33 SQL cases, 1,066 platform integrations, 1,374 units, seventeen static/build/
+component tasks and twenty mutation/recovery smoke cases pass. All 195 pure files
+meet four-metric 100% (4,767/4,006/1,095/4,387). D1132–D1134 preserve original findings and verified
+corrections. The actual adapter now obtains create/edit commands from complete form
+drafts and retains all independent SQL, identity, balance and exact replay assertions.
+Private logs, bindings and the guarded receipt use `.local/flow-form-*`.
+
+Continue immediately with retained Flows screens. `flow-form.ts` and
+`schedule-form.ts` expose the validated contracts through the platform package.
+Additional schedule rows use a fresh local key and the retained monthly/every-one
+empty selection defaults; the first new-flow row remains one-time today. Existing
+zero-schedule flows stay empty. Recurring start must match selected day(s), including
+clamped last-month days; recurring end must be later. One-time date ranges need an
+explicit end. Keep all date arithmetic in shared date-only utilities.
+
+Port the retained selection and date controls before wiring the complete editor.
+Current web code has selection/toggle styles and `CategoryParentDialog`, but no
+general SelectionModal or DatePicker component. The retained picker source uses a
+nested DatePicker directory. Adapt it to `StandardModalLayout`, preserve calendar
+appearance and T1018 behavior: month/year browsing neither commits nor closes,
+a day commits and closes only the calendar, and cancel restores value and month.
+Inspect the installed Ionic implementation for its month/year navigation signal.
+No unchecked types or copied infrastructure/comments belong in the port.
+
+Then implement retained grid columns (Flow, Type, Category, Account, Auto Pay, Date
+Range), current account/category lookup and icon/color presentation, search, exact
+conflict/unknown-save behavior and bilingual schedule controls. Existing shared
+schedule classifiers, impact analysis and pattern formatting are available; reuse
+them. SQL rejects dependency-bearing schedule edits/removals with dependency_conflict.
+Do not copy asynchronous child cleanup or silently bypass that protection. Provide
+explicit authorized operations before accepting destructive schedule/history edits.
+Advance the frontend version for shipped UI and verify matching reference states.
+
+Migration `0133` and defect D1135 are next available. Inventory covers 1,338 files.
+Planner, complete first-empty Open Budget, appearance/sharing, later creation modes
+and D1080 financial category retyping remain open. GCP, desktop, a new chat, pushes
+and repeated permission are not prerequisites. Keep implementing after the commit.
+
 ## Flow lifetime verified; continue retained Flows controls (2026-11-06)
 
 Flow state is committed as `87b19c2`, with documents-only mirror `e275506`.

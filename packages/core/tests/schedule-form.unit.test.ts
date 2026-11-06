@@ -1,0 +1,265 @@
+import { expect, it } from "vitest";
+import {
+  initialScheduleForm,
+  scheduleFormInput,
+} from "../src/schedule-form.js";
+import { scheduleEntitySchema } from "../src/flows.js";
+import { formatCurrency } from "../src/money.js";
+const id = (n: number) =>
+  `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const metadata = {
+  id: id(1),
+  budgetId: id(2),
+  flowId: id(3),
+  version: 4,
+  amount: 125,
+  createdAt: "2026-11-06T00:00:00.000Z",
+  updatedAt: "2026-11-06T00:00:00.000Z",
+  resolvedPositions: [2],
+  deletedPositions: [3],
+  startingPosition: 1,
+};
+const once = scheduleEntitySchema.parse({
+  ...metadata,
+  kind: "one-time",
+  oneTimeDate: "2024-02-29",
+  startDate: null,
+  intervalEvery: null,
+  weekdays: [],
+  monthDays: [],
+  endDate: null,
+});
+const weekly = scheduleEntitySchema.parse({
+  ...metadata,
+  kind: "weekly",
+  oneTimeDate: null,
+  startDate: "2026-11-01",
+  intervalEvery: 2,
+  weekdays: [7, 1],
+  monthDays: [],
+  endDate: "2026-12-31",
+});
+const monthly = scheduleEntitySchema.parse({
+  ...metadata,
+  kind: "monthly",
+  oneTimeDate: null,
+  startDate: "2026-01-01",
+  intervalEvery: 3,
+  weekdays: [],
+  monthDays: [32, 1],
+  endDate: null,
+});
+it.each([
+  ["USD", "en-US"],
+  ["JPY", "en-US"],
+  ["BHD", "es-ES"],
+])(
+  "preserves exact %s/%s amounts, retained identity and explicit one-time dates",
+  (currency, locale) => {
+    for (const amount of [0, 125, Number.MAX_SAFE_INTEGER]) {
+      const draft = initialScheduleForm(
+        { ...once, amount },
+        "2026-11-06",
+        currency!,
+        locale!,
+        "ignored-local-key",
+      );
+      expect(draft).toMatchObject({
+        key: id(1),
+        id: id(1),
+        amountText: formatCurrency(amount, currency!, locale!),
+        kind: "one-time",
+        oneTimeDate: "2024-02-29",
+        startingPosition: 1,
+        endDate: null,
+      });
+      expect(scheduleFormInput(draft, currency!, locale!, false)).toEqual({
+        id: id(1),
+        amount,
+        timing: {
+          kind: "one-time",
+          oneTimeDate: "2024-02-29",
+          startingPosition: 1,
+          endDate: null,
+        },
+      });
+    }
+  },
+);
+it("creates one explicit zero-amount one-time row without inventing a stored identity", () => {
+  const draft = initialScheduleForm(
+    null,
+    "2026-11-06",
+    "USD",
+    "en-US",
+    "local-row",
+  );
+  expect(draft).toEqual({
+    key: "local-row",
+    id: null,
+    amountText: "$0.00",
+    kind: "one-time",
+    oneTimeDate: "2026-11-06",
+    startDate: "",
+    intervalText: "1",
+    weekdays: [],
+    monthDays: [],
+    endDate: null,
+    startingPosition: 1,
+  });
+  expect(scheduleFormInput(draft, "USD", "en-US", false)).toEqual({
+    amount: 0,
+    timing: {
+      kind: "one-time",
+      oneTimeDate: "2026-11-06",
+      endDate: null,
+      startingPosition: 1,
+    },
+  });
+  expect(() =>
+    initialScheduleForm(null, "2025-02-29", "USD", "en-US", "key"),
+  ).toThrow();
+  expect(() =>
+    initialScheduleForm(null, "2026-11-06", "USD", "en-US", ""),
+  ).toThrow();
+});
+it("copies weekly/monthly selections and normalizes complete timing while omitting financial summaries", () => {
+  const w = initialScheduleForm(weekly, "2026-11-06", "USD", "en-US", "key");
+  const m = initialScheduleForm(monthly, "2026-11-06", "USD", "en-US", "key");
+  expect(scheduleFormInput(w, "USD", "en-US", false)).toEqual({
+    id: id(1),
+    amount: 125,
+    timing: {
+      kind: "weekly",
+      startDate: "2026-11-01",
+      intervalEvery: 2,
+      weekdays: [1, 7],
+      startingPosition: 1,
+      endDate: "2026-12-31",
+    },
+  });
+  expect(scheduleFormInput(m, "USD", "en-US", true)).toEqual({
+    id: id(1),
+    amount: 125,
+    timing: {
+      kind: "monthly",
+      startDate: "2026-01-01",
+      intervalEvery: 3,
+      monthDays: [1, 32],
+      startingPosition: 1,
+      endDate: null,
+    },
+  });
+  w.weekdays.push(3);
+  m.monthDays.push(10);
+  expect(weekly.weekdays).toEqual([1, 7]);
+  expect(monthly.monthDays).toEqual([1, 32]);
+});
+it("requires an explicit one-time date range and keeps recurrence bounds ordered", () => {
+  const draft = initialScheduleForm(once, "2026-11-06", "USD", "en-US", "key");
+  expect(scheduleFormInput(draft, "USD", "en-US", true)).toBeNull();
+  expect(
+    scheduleFormInput({ ...draft, endDate: "2024-02-29" }, "USD", "en-US", true)
+      ?.timing,
+  ).toEqual({
+    kind: "one-time",
+    oneTimeDate: "2024-02-29",
+    endDate: "2024-02-29",
+    startingPosition: 1,
+  });
+  for (const patch of [
+    { endDate: "2024-02-28" },
+    { endDate: "" },
+    { oneTimeDate: "2025-02-29" },
+    { oneTimeDate: "2026-11-06T00:00:00Z" },
+    { startingPosition: 0 },
+    { startingPosition: Number.MAX_SAFE_INTEGER + 1 },
+  ])
+    expect(
+      scheduleFormInput({ ...draft, ...patch }, "USD", "en-US", false),
+    ).toBeNull();
+});
+it("rejects invalid money and recurrence without coercing incomplete input into a valid schedule", () => {
+  const draft = initialScheduleForm(
+    weekly,
+    "2026-11-06",
+    "USD",
+    "en-US",
+    "key",
+  );
+  for (const patch of [
+    { amountText: "" },
+    { amountText: "-0.01" },
+    { amountText: "0.001" },
+    { amountText: "90071992547409.92" },
+    { startDate: "" },
+    { endDate: "2026-10-31" },
+    { intervalText: "0" },
+    { intervalText: "1.5" },
+    { intervalText: "10001" },
+    { intervalText: "invalid" },
+    { weekdays: [] },
+    { weekdays: [1, 1] },
+    { weekdays: [8] },
+    { id: "bad" },
+    { key: "" },
+  ])
+    expect(
+      scheduleFormInput({ ...draft, ...patch }, "USD", "en-US", false),
+    ).toBeNull();
+  const m = initialScheduleForm(monthly, "2026-11-06", "USD", "en-US", "key");
+  for (const monthDays of [[], [0], [33], [1, 1]])
+    expect(
+      scheduleFormInput({ ...m, monthDays }, "USD", "en-US", false),
+    ).toBeNull();
+  expect(scheduleFormInput(draft, "invalid", "en-US", false)).toBeNull();
+});
+
+it("requires recurring starts on the selected day and recurring ends strictly after the start", () => {
+  const w = initialScheduleForm(weekly, "2026-11-06", "USD", "en-US", "key");
+  expect(
+    scheduleFormInput({ ...w, startDate: "2026-11-02" }, "USD", "en-US", false),
+  ).toBeNull();
+  expect(
+    scheduleFormInput({ ...w, endDate: "2026-11-01" }, "USD", "en-US", false),
+  ).toBeNull();
+  expect(
+    scheduleFormInput({ ...w, endDate: null }, "USD", "en-US", false),
+  ).not.toBeNull();
+  const m = initialScheduleForm(monthly, "2026-11-06", "USD", "en-US", "key");
+  expect(
+    scheduleFormInput({ ...m, startDate: "2026-01-02" }, "USD", "en-US", false),
+  ).toBeNull();
+  expect(
+    scheduleFormInput({ ...m, endDate: "2026-01-01" }, "USD", "en-US", false),
+  ).toBeNull();
+  expect(
+    scheduleFormInput({ ...m, endDate: "2026-01-02" }, "USD", "en-US", false),
+  ).not.toBeNull();
+});
+it("matches last-day and clamped monthly starts across leap and short months", () => {
+  const m = initialScheduleForm(monthly, "2026-11-06", "USD", "en-US", "key");
+  for (const startDate of [
+    "2024-02-29",
+    "2025-02-28",
+    "2026-04-30",
+    "2026-01-31",
+  ])
+    for (const day of [31, 32])
+      expect(
+        scheduleFormInput(
+          { ...m, startDate, monthDays: [day] },
+          "USD",
+          "en-US",
+          false,
+        )?.timing,
+      ).toMatchObject({ startDate, monthDays: [day] });
+  expect(
+    scheduleFormInput(
+      { ...m, startDate: "2024-02-28", monthDays: [31, 32] },
+      "USD",
+      "en-US",
+      false,
+    ),
+  ).toBeNull();
+});

@@ -5334,5 +5334,21 @@
   "packages/platform/tests/budget-flow-session.integration.test.ts": {
     "kind": "test",
     "reason": "Verifies three-collection financial lifetime, durable flow recovery and adapter admission."
+  },
+  "packages/core/src/flow-form.ts": {
+    "kind": "pure",
+    "reason": "Deterministic retained financial editor drafts, validation and atomic command assembly."
+  },
+  "packages/core/tests/flow-form.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies retained form identity, money/date input, scope and complete command boundaries."
+  },
+  "packages/core/src/schedule-form.ts": {
+    "kind": "pure",
+    "reason": "Deterministic retained financial editor drafts, validation and atomic command assembly."
+  },
+  "packages/core/tests/schedule-form.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies retained form identity, money/date input, scope and complete command boundaries."
   }
 }

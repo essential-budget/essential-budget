@@ -1,5 +1,14 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 flow/schedule form contracts](evidence/06.3-flow-form.md) now pin complete
+baselines, validate exact currency/date input and current references, and assemble
+atomic saves with retained child identities. All 33 actual SQL cases, 1,066 platform
+integrations, 1,374 units, seventeen static/build/component tasks and twenty mutation/
+recovery smoke cases pass. All 195 pure files meet four-metric 100%. Frontend remains
+0.0.105. Continue the retained Flows grid/editor and date controls, then Planner and
+complete first-empty navigation. Phase 06.2, 06.3 and Phase 06 remain In progress;
+GCP and deferred desktop are not prerequisites.
+
 The [06.3 active flow lifetime](evidence/06.3-flow-lifetime.md) now binds accounts,
 categories and complete flow aggregates to one budget/session lifetime. All 74
 focused and 1,066 full platform integrations pass, including four-slot admission,

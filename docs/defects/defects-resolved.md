@@ -1,5 +1,42 @@
 # Resolved defects
 
+## D1134 — Form projections leave unused destructuring bindings
+
+The initial full static graph stops at lint after 7.536 seconds because the dirty
+comparison discards a local row key through an unused binding and a fixture drops
+stored identity the same way. Use an explicit serialization omission for the local
+key and explicit amount/timing projection for a new child. Keep lint enforcement
+unchanged; rerun the complete graph and bind coverage to the final source.
+
+Status: corrected projections awaiting full verification.
+
+Resolution: Dirty comparison omits the local key explicitly during serialization, and the new-child fixture projects amount/timing explicitly. Final lint and all seventeen static/build/component tasks pass. Final measured coverage remains 100% in every metric for all 195 pure files.
+
+## D1133 — Draft timing validation omits retained recurring start and end rules
+
+Reference review after the first passing form coverage run finds two UI-specific
+rules absent from the new helper: a recurring start must fall on a selected weekday
+or clamped month day, and an explicit recurring end must be later than its start.
+The existing portable timing schema intentionally permits broader recurrence bounds;
+do not change that stored-data contract. Apply the retained editor rules in the
+form boundary and cover short months, leap years and equal-date rejection.
+
+Status: correction and boundary cases in progress. The initial 1,372-unit,
+195-pure-file coverage result remains preserved as preceding this correction.
+
+Resolution: The form boundary now enforces selected weekday/clamped month-day starts and strictly later recurring ends. Added regression cases cover mismatches, equal ends, last-day selection, short months and leap years. All 1,374 units and all 195 per-file four-metric coverage gates pass; the stored timing schema remains unchanged.
+
+## D1132 — Immutable flow baseline fixture needs schedule discriminant narrowing
+
+The first flow-form strict graph fails after 5.396 seconds because a fixture tries
+to mutate weekdays on the full schedule union, whose one-time/monthly variants
+intentionally prohibit weekdays. Narrow the fixture's weekly discriminant before
+testing detachment; retain strict types and the original immutability assertion.
+
+Status: corrected fixture awaiting focused units and complete coverage.
+
+Resolution: The fixture narrows its weekly schedule before mutation. The original deep-detachment assertion passes, all five corrected type/build tasks pass, and all seventeen final static/build/component tasks pass without type suppression.
+
 ## D1131 — Flow recovery test compares presentation drafts with stored schedule rows
 
 The first executing flow lifetime selection passes seventy cases and fails one

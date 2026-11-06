@@ -50,7 +50,7 @@ export type FlowViewRow = Readonly<
     pending: FlowPending["status"] | null;
   }
 >;
-function freezeEntity(input: unknown): Readonly<FlowEntity> {
+export function freezeFlowEntity(input: unknown): Readonly<FlowEntity> {
   const entity = flowEntitySchema.parse(input);
   for (const schedule of entity.schedules) {
     Object.freeze(schedule.weekdays);
@@ -67,7 +67,7 @@ function freeze(state: FlowRecords): FlowRecords {
     ...state,
     rows: Object.freeze(
       state.rows
-        .map(freezeEntity)
+        .map(freezeFlowEntity)
         .sort(
           (a, b) =>
             compareSortRanks(a.sortOrder, b.sortOrder) ||

@@ -1,0 +1,114 @@
+import { z } from "zod";
+import {
+  scheduleEditorInputSchema,
+  scheduleEntitySchema,
+  type ScheduleEditorInput,
+  type ScheduleEntity,
+} from "./flows.js";
+import { dateOnlySchema, uuidSchema } from "./primitives.js";
+import { currencyToMinorUnits, formatCurrency } from "./money.js";
+import { dateOnlyToNoonUtc, setDayOfMonth } from "./dates.js";
+
+export const scheduleFormDraftSchema = z.strictObject({
+  key: z.string().min(1),
+  id: uuidSchema.nullable(),
+  amountText: z.string(),
+  kind: z.enum(["one-time", "weekly", "monthly"]),
+  oneTimeDate: z.string(),
+  startDate: z.string(),
+  intervalText: z.string(),
+  weekdays: z.array(z.number()),
+  monthDays: z.array(z.number()),
+  endDate: z.string().nullable(),
+  startingPosition: z.number(),
+});
+export type ScheduleFormDraft = z.infer<typeof scheduleFormDraftSchema>;
+
+/** Local row keys never become stored schedule identities. Today is supplied by the caller. */
+export function initialScheduleForm(
+  schedule: Readonly<ScheduleEntity> | null,
+  today: string,
+  currency: string,
+  locale: string,
+  key: string,
+): ScheduleFormDraft {
+  const day = dateOnlySchema.parse(today);
+  const saved = schedule === null ? null : scheduleEntitySchema.parse(schedule);
+  return scheduleFormDraftSchema.parse({
+    key: saved?.id ?? key,
+    id: saved?.id ?? null,
+    amountText: formatCurrency(saved?.amount ?? 0, currency, locale),
+    kind: saved?.kind ?? "one-time",
+    oneTimeDate: saved?.oneTimeDate ?? day,
+    startDate: saved?.startDate ?? "",
+    intervalText: String(saved?.intervalEvery ?? 1),
+    weekdays: [...(saved?.weekdays ?? [])],
+    monthDays: [...(saved?.monthDays ?? [])],
+    endDate: saved?.endDate ?? null,
+    startingPosition: saved?.startingPosition ?? 1,
+  });
+}
+
+/** Produce only a complete normalized child definition; financial summaries remain server-owned. */
+export function scheduleFormInput(
+  input: ScheduleFormDraft,
+  currency: string,
+  locale: string,
+  spansPeriod: boolean,
+): ScheduleEditorInput | null {
+  try {
+    const draft = scheduleFormDraftSchema.parse(input);
+    if (spansPeriod && draft.kind === "one-time" && draft.endDate === null)
+      return null;
+    const common = {
+      startingPosition: draft.startingPosition,
+      endDate: draft.endDate,
+    };
+    const timing =
+      draft.kind === "one-time"
+        ? { ...common, kind: draft.kind, oneTimeDate: draft.oneTimeDate }
+        : draft.kind === "weekly"
+          ? {
+              ...common,
+              kind: draft.kind,
+              startDate: draft.startDate,
+              intervalEvery: Number(draft.intervalText),
+              weekdays: [...draft.weekdays],
+            }
+          : {
+              ...common,
+              kind: draft.kind,
+              startDate: draft.startDate,
+              intervalEvery: Number(draft.intervalText),
+              monthDays: [...draft.monthDays],
+            };
+    const result = scheduleEditorInputSchema.safeParse({
+      ...(draft.id === null ? {} : { id: draft.id }),
+      amount: currencyToMinorUnits(draft.amountText, currency, locale),
+      timing,
+    });
+    if (!result.success) return null;
+    const normalized = result.data.timing;
+    if (normalized.kind !== "one-time") {
+      if (
+        normalized.endDate !== null &&
+        normalized.endDate <= normalized.startDate
+      )
+        return null;
+      const startsOnSelection =
+        normalized.kind === "weekly"
+          ? normalized.weekdays.includes(
+              dateOnlyToNoonUtc(normalized.startDate).getUTCDay() + 1,
+            )
+          : normalized.monthDays.some(
+              (day) =>
+                setDayOfMonth(normalized.startDate, day) ===
+                normalized.startDate,
+            );
+      if (!startsOnSelection) return null;
+    }
+    return result.data;
+  } catch {
+    return null;
+  }
+}
