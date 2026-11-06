@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D1113: Initial category deletion schema excludes the initial scope revision
+
+The first focused unit run fails one of eighteen cases because the new deletion
+command uses a positive occurrence position for `expectedScopeRevision`; a newly
+created budget legitimately has revision zero. Five of forty-two initial SQL
+cases also fail receipt correlation for this same schema mismatch. Use the shared
+nonnegative count schema while preserving safe-integer bounds, then rerun the
+unchanged zero-revision and receipt assertions. Preserve the initial logs under
+`.local/category-delete-initial-*`.
+
+Resolution: the command now uses the existing nonnegative count schema. All
+eighteen focused units, 62 final deletion SQL cases, actual-adapter exact replay
+and the 1,350-unit full pure coverage gate pass. Initial revision zero is accepted
+without weakening safe-integer bounds or receipt correlation.
+
+## D1114: Aggregate overflow fixture remains inside the safe bound
+
+The first category deletion SQL run also fails its aggregate balance overflow
+case: the synthetic opening amount plus existing balances and the twenty-unit
+adjustment still remain below the maximum safe integer. Correct the independently
+calculated fixture to place the final total four units above the bound. Retain the
+rollback and exact overflow expectations and repeat the SQL gate.
+
+Resolution: the corrected aggregate fixture produces a final total four units
+above the safe bound while each account remains individually representable. The
+unchanged overflow and complete rollback assertions pass in the 42-case corrected
+run and all 62 final deletion cases. All 175 final SQL/privilege cases pass.
+
 ## D1112: Account conflict fixture holds initial reconciliation instead of its explicit review
 
 The account regression passes 37 of 38 cases; Chromium's fresh post-conflict drag

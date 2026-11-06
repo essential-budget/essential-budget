@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1319 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1322 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic category deletion in 06.2
+
+Shared migration `0132` adds a private deletion helper and extends the current
+category dispatcher/normalizer. Reviewed versions/revision, child refusal and
+same-type replacement retain definitions, histories and linked financial evidence.
+Open manual-payment direction changes reconcile balances atomically; existing
+protected-evidence and historical-undo boundaries remain. Pure command/receipt
+schemas and immutable tombstones feed the existing scoped collection/journal;
+grouped budget invalidation refreshes all financial contents. No stored field,
+archive format or dependency changes. Both catalog type files and privilege
+inventories include the private routine. All 175 final SQL/privilege cases,
+1,028 platform integrations, 1,350 units, seventeen static/build/component tasks
+and twenty mutation/recovery smoke cases pass. All 191 pure files meet four-metric
+100%. Frontend remains 0.0.104. See
+[deletion evidence](../plans/migration/evidence/06.2-category-delete.md).
 
 ## Current category deletion impact in 06.2
 
