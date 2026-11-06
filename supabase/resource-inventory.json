@@ -1833,6 +1833,11 @@
       "hostedExecute": ["authenticated"]
     },
     {
+      "name": "public.fn_flow_deletion_read",
+      "test": "scripts/tests/flow-deletion-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
       "name": "eb_private.fn_account_delete",
       "test": "scripts/tests/account-delete.database.test.ts",
       "hostedExecute": []

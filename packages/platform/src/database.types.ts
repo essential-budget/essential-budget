@@ -1639,6 +1639,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_deletion_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flow_mutate: {
         Args: {
           request: DatabaseJson | null;

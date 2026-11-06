@@ -84,6 +84,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "account.list": "fn_accounts_read",
           "account-deletion.read": "fn_account_deletion_read",
           "category-deletion.read": "fn_category_deletion_read",
+          "flow-deletion.read": "fn_flow_deletion_read",
           "category.list": "fn_categories_read",
           "flow.list": "fn_flows_read",
           "budget-ownership.read": "fn_budget_ownership_read",
@@ -191,6 +192,31 @@ it("runs every shared data method against actual committed SQL and independent f
       occurrenceChanges: 1,
       transactions: 0,
       history: 0,
+    },
+    replacements: [],
+  });
+
+  const flowImpact = await adapter.readFlowDeletionImpact(session, {
+    budgetId: result.budgetId,
+    flowId: result.flowId,
+  });
+  expect(flowImpact.flow).toEqual(
+    flows.items.find((row) => row.id === result.flowId),
+  );
+  expect(flowImpact).toMatchObject({
+    permission: "owner",
+    scopeRevision: flows.scopeRevision,
+    affected: {
+      schedules: 1,
+      occurrenceChanges: 1,
+      resolvedOccurrences: 0,
+      deletedOccurrences: 0,
+      history: 0,
+      transactions: 0,
+      linkedReceipts: 0,
+      receiptPostings: 0,
+      mappedProducts: 0,
+      receiptSyncRules: 0,
     },
     replacements: [],
   });

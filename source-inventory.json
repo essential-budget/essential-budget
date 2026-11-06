@@ -5454,5 +5454,21 @@
   "scripts/browser/flow-order.spec.ts": {
     "kind": "test",
     "reason": "Native flow ordering pointer, keyboard, touch, scoped review, exact recovery and authority browser regressions"
+  },
+  "supabase/migrations/0135_flow_deletion_impact.sql": {
+    "kind": "effect",
+    "reason": "Stable authorized flow deletion dependency and replacement snapshot"
+  },
+  "scripts/tests/flow-deletion-impact.database.test.ts": {
+    "kind": "test",
+    "reason": "Flow deletion impact validation and authorized current dependency regression coverage"
+  },
+  "packages/core/tests/flow-deletion.unit.test.ts": {
+    "kind": "test",
+    "reason": "Flow deletion impact validation and authorized current dependency regression coverage"
+  },
+  "packages/core/src/flow-deletion.ts": {
+    "kind": "pure",
+    "reason": "Strict flow deletion impact schema and exact scope correlation"
   }
 }

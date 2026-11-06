@@ -1,5 +1,39 @@
 # Resolved defects
 
+## D1179 — Flow-deletion history count may omit a retained position's history
+
+Review finds the new impact query counts history through live flow, live schedule
+or occurrence-change links. A schedule-position marker also retains an explicit
+history reference whose live links can be null while its stable identity remains.
+Add a real-SQL case that detaches both live links but retains the marker, and
+require that historical row to remain in the confirmation count.
+
+The focused disposable-SQL case confirms the defect: the valid detached row
+remains referenced by its resolved marker, but history counts one rather than two.
+The diagnostic runs only this case (seventeen excluded by its explicit name filter)
+and fails in 3.108s with no cache hits. Preserve
+`.local/flow-deletion-impact-detached.log`. Include history reached through the
+same budget's current schedule-position references as well as the original live
+links. Count rows once when multiple paths refer to the same history.
+
+Status: history-reference query corrected; complete SQL verification pending.
+
+Resolution: History reached through the current schedule positions remains counted even with both live links detached. The real-SQL regression and duplicate-path checks pass within all eighteen impact cases and the final 82-case graph. See [flow-deletion impact evidence](../plans/migration/evidence/06.3-flow-deletion-impact.md).
+
+## D1178 — New deletion-impact routine is absent from the reviewed catalog inventories
+
+The first impact SQL graph passes 79 of 81 cases, including all seventeen new
+impact cases, the actual-adapter round trip and the existing flow commands. Two
+baseline checks reject the missing routine/test-owner inventory entry and its
+missing authenticated execution entry (1m37.347s, no cache hits). Preserve
+`.local/flow-deletion-impact-sql.log`. Add the new shared read to the resource
+inventory and access matrix with the same execution-role contract as the other
+writer-only impact reads. Retain the strict complete-catalog and grant comparisons.
+
+Status: inventories reconciled; baseline verification pending.
+
+Resolution: The exact public read and its test owner are added to both reviewed inventories. All eight baseline cases and both catalog reproductions pass within the final 82-case graph; no grant comparison is weakened. See [flow-deletion impact evidence](../plans/migration/evidence/06.3-flow-deletion-impact.md).
+
 ## D1177 — WebKit touch-capability assertion relies on an unsupported indicator
 
 The first complete Flows graph passes 45 cases, then its added positive

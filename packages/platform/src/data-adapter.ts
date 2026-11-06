@@ -1,4 +1,7 @@
 import {
+  flowDeletionRequestSchema,
+  flowDeletionImpactSchema,
+  matchesFlowDeletionImpact,
   categoryDeletionRequestSchema,
   categoryDeletionImpactSchema,
   matchesCategoryDeletionImpact,
@@ -215,6 +218,7 @@ export function createDataAdapter(input: {
           operation === "budget-ownership.read" ||
           operation === "account-deletion.read" ||
           operation === "category-deletion.read" ||
+          operation === "flow-deletion.read" ||
           operation === "account.list" ||
           operation === "category.list" ||
           operation === "flow.list" ||
@@ -260,6 +264,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "flow-deletion.read" &&
+        !matchesFlowDeletionImpact(request, result.data)
+      )
+        throw platformError("retry_later");
       if (
         operation === "category-deletion.read" &&
         !matchesCategoryDeletionImpact(request, result.data)
@@ -726,6 +735,22 @@ export function createDataAdapter(input: {
         "flow.list",
         parsed.data,
         flowListResultSchema,
+        options,
+      );
+    },
+    readFlowDeletionImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = flowDeletionRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "flow-deletion.read",
+        parsed.data,
+        flowDeletionImpactSchema,
         options,
       );
     },
