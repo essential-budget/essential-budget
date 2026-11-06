@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.3 flow state dependency](evidence/06.3-flow-state.md) now validates complete
+aggregate receipts, preserves immutable schedule state and recovers exact uncertain
+writes through a scoped journal. Accounts, categories and flows share the tested
+request/journal owner while retaining their domain policies and public types.
+All 33 SQL cases, 1,048 final platform integrations, 1,358 units, seventeen final
+static/build/component tasks, 26 financial browser regressions and twenty smoke
+cases pass. All 193 pure files meet four-metric 100%. Frontend remains 0.0.105.
+Continue active flow lifetime, retained Flows/Planner consumers and complete
+first-empty navigation. Phase 06.2 and Phase 06 remain In progress; 06.3 has started.
+GCP and deferred desktop are not website/PWA prerequisites.
+
 The [06.2 retained category deletion confirmation](evidence/06.2-category-delete-ui.md)
 adds explicit replacement, current-impact retry/review, preserved financial history
 and exact uncertain recovery in English/Spanish. All 42 deletion cases and 84

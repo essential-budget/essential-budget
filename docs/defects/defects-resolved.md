@@ -1,5 +1,73 @@
 # Resolved defects
 
+## D1128: Extracted collection wrappers retain pure overlap policy outside core coverage
+
+Final boundary review finds account and flow overlap comparisons left as inline
+callbacks in the effectful collection wrappers. Their behavior matches the prior
+account policy, but those deterministic domain decisions belong in the existing
+pure state modules and their unit-only coverage scope. Move both comparisons into
+named core policies, keep the exact resource-equality behavior, and verify matching
+and independent resources under the unchanged per-file coverage gate.
+
+Resolution: Named account/flow overlap policies now live in their existing pure core state modules. The wrappers pass those policies directly. Direct resource-identity assertions, all 1,358 units and all 193 per-file four-metric coverage gates pass, with complete final platform/static/smoke verification and unchanged concurrency behavior.
+
+## D1127: Shared collection inference widens pending operation discriminators
+
+Review of the emitted declarations after the shared financial collection
+extraction finds `pending[].operation` inferred as `string`, losing each
+account/category command union. Runtime regressions pass, but this weakens the
+existing public type contract. Declare the mapped snapshot entry with the generic
+command discriminator and add compile-time checks for account, category and flow
+collections. Preserve their operation unions without casts or runtime changes,
+and repeat strict declarations and affected consumer checks.
+
+Resolution: The mapped pending entry declares Command["command"] explicitly, preserving the concrete public unions without a cast or runtime change. Compile-time checks for all three collections and the final strict declaration/build gates pass; all 1,048 platform integrations pass.
+
+## D1126: Source inventory omits the three new flow verification files
+
+The first full flow-state static graph stops at source classification after
+215 milliseconds: the new core state unit file and platform collection/journal
+integration files are unclassified. Runtime pure and effectful additions are
+already listed. Preserve `.local/flow-state-static-initial.log`. Classify the
+three verification files as tests, retain every pure production file in the
+193-file coverage scope, and repeat the unchanged static gate.
+
+Resolution: All three verification files are explicitly classified as tests. The inventory covers 1,332 handwritten files, keeps all 193 pure files in coverage and passes the final source/static gate.
+
+## D1125: Flow collation regression changes a column after its backup view is installed
+
+The flow-state SQL selection passes 32 cases, including the actual adapter's
+complete schedule replay, but the existing Unicode/precision case fails during
+fixture setup. An owned diagnostic returns SQLSTATE `0A000` and identifies
+`eb_private.backup_source_rows` as the dependent view. The test changes the flow
+name collation after every migration, which PostgreSQL now refuses. Preserve the
+49.028-second failed graph and private diagnostic logs. Use the existing account/
+category regression pattern: establish C collation before migration 0114, install
+the complete current schema, verify the actual column collation and run the same
+Unicode duplicate-name and precision assertions. Do not remove the view or weaken
+its production definition.
+
+Resolution: The isolated fixture now establishes C collation before migration 0114, then installs the entire current schema and verifies the actual column collation. All original duplicate-name and precision assertions pass. All 33 SQL cases pass in a 51.691-second uncached graph; no production view or database rule changes.
+
+## D1124: Flow draft ordering lacks a late explicit-rank coverage case
+
+All 1,358 units pass in the first flow-state coverage run, but `flow-state.ts`
+reaches 98% branch coverage because no explicitly ranked optimistic creation
+arrives after an unranked draft. Preserve the original 12.811-second graph and
+coverage summary. Add an independently expected order for that arrival sequence;
+keep per-file 100% thresholds and all existing behavior.
+
+Resolution: An explicitly ranked creation arriving after an unranked draft now has an independent expected-order assertion. All 1,358 units pass and all 193 pure files meet every per-file 100% metric; the original 98% branch report remains preserved.
+
+## D1123: Flow state unit fixture retains an unused schema import
+
+The twelve focused flow units pass, but the initial strict type graph rejects an
+unused `flowEntitySchema` import in the new test file. Preserve the failed
+`.local/flow-state-types-initial.log` (5.006-second graph). Remove the unused
+fixture import and repeat the unchanged strict type and full verification gates.
+
+Resolution: The unused fixture import is removed. Six corrected strict tasks and all seventeen final static/build/component tasks pass without suppressions; all 1,358 units retain full scope.
+
 ## D1122: Cross-tab sign-out fixture leaves the second tab's realtime socket unrouted
 
 The category/account regression run fails the WebKit account sign-out cleanup:

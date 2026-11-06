@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1324 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1332 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Flow aggregate state and shared financial ownership in 06.3
+
+Two new pure core modules correlate complete flow/schedule receipts and reconcile
+deeply immutable scoped state with explicit optimistic drafts. They join the
+193-file unit-only four-metric 100% scope; all 1,358 units pass. Effectful collection
+and journal modules reuse one typed request/journal owner shared with accounts and
+categories, preserving existing public APIs and policies. New verification files
+are classified explicitly. All 33 SQL cases, 1,048 final platform integrations,
+seventeen final static/build/component tasks, 26 financial browser regressions and
+twenty mutation/recovery smoke cases pass. Actual SQL proves complete schedule
+save, lost-response reload/replay, retained child metadata and independent balances.
+Frontend remains 0.0.105; no SQL runtime, stored field, archive format or dependency
+changes. See [flow state evidence](../plans/migration/evidence/06.3-flow-state.md).
 
 ## Retained category deletion confirmation in 06.2
 
