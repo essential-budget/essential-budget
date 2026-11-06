@@ -21,8 +21,12 @@ check that same request. The retry also remains available after reloading; keep
 this browser's site data while confirmation is pending.
 
 Use **Search** in the header to find accounts by name. **Grid Settings** controls
-the columns independently from your Budgets layout. Account row reordering and
-deletion are not available yet.
+the columns independently from your Budgets layout. Drag an account's icon to move
+it in the list. You can also drag while searching; the other accounts keep their
+relative order. If the accounts changed, review the refreshed list and drag again.
+If an order needs confirmation, use the offered retry, including after reloading.
+View permission allows selection but does not allow dragging. Account deletion is
+not available yet.
 
 ## Cuentas
 
@@ -45,5 +49,9 @@ confirmar un guardado, usa el reintento ofrecido, incluso después de recargar.
 Conserva los datos del sitio mientras la confirmación esté pendiente.
 
 **Buscar** encuentra cuentas por nombre. **Ajustes de la tabla** guarda
-las columnas por separado de Presupuestos. Aún no se pueden reordenar ni eliminar
-cuentas.
+las columnas por separado de Presupuestos. Arrastra el icono de una cuenta para
+moverla, incluso durante una búsqueda; las demás conservan su orden relativo. Si
+las cuentas cambiaron, revisa la lista actualizada y vuelve a arrastrar. Usa el
+reintento ofrecido si falta confirmar el orden, incluso después de recargar. El
+permiso de lectura permite seleccionar cuentas pero no arrastrarlas. Aún no se
+pueden eliminar cuentas.

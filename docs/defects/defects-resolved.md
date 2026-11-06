@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D1064 — Enabling account drag repeats a toggle selection during one gesture
+
+Ordering review finds that the icon's mouse-down and row-drag entry both call the
+parent's toggle callback. One gesture can therefore clear the selection it just
+made; a simple icon click can also toggle twice. Make selection explicit at the
+grid boundary: drag/icon interaction selects the row, while ordinary row and
+keyboard activation preserve their toggle behavior. Assert selected-row state
+through the actual filtered drag journey. The first seventeen static tasks and
+pure coverage pass before this UI correction; affected UI checks must run again.
+
+Resolution: Selection is explicit at the grid boundary. All 38 native account
+cases pass, including repeated icon clicks, keyboard toggling, selected filtered
+dragging and permission downgrade. All eight enabled-grid visual comparisons and
+seventeen final static/build/component tasks pass. See
+[account ordering evidence](../plans/migration/evidence/06.2-account-order.md).
+
 ## D1063 — Budget creation test matches both the departing draft and committed row
 
 The second combined browser run passes fifty cases, including all twenty-eight
