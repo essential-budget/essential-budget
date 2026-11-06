@@ -1,10 +1,11 @@
 //! Opt-in packaged WebDriver fixture. Never compiled into production packages.
 //! The compiled synthetic app identifier must match pre-reserved installation
 //! metadata before the real lifecycle may run in its normal OS app-data path.
-use essential_budget_desktop::{
-    local_installation::{self, InstallationObservation},
-    local_storage::LocalStorageLock,
-};
+use essential_budget_desktop::local_installation::InstallationObservation;
+#[cfg(windows)]
+use essential_budget_desktop::windows_locations::WindowsInstallationLocations;
+#[cfg(any(target_os = "macos", target_os = "linux"))]
+use essential_budget_desktop::{local_installation, local_storage::LocalStorageLock};
 use essential_budget_native::{database_secret_account, DatabaseSecretPurpose};
 use tauri::Manager;
 
@@ -37,10 +38,17 @@ pub fn verify<R: tauri::Runtime>(app: &tauri::App<R>) -> Result<(), Box<dyn std:
         .strip_prefix(PREFIX)
         .ok_or(INVALID)?;
     let directory = app.path().app_local_data_dir()?;
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", windows))]
     let directory = directory.join("database");
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
     let lease = LocalStorageLock::acquire(&directory)?;
-    match local_installation::inspect(&lease)? {
+    #[cfg(windows)]
+    let mut lease = WindowsInstallationLocations::acquire(&directory)?;
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    let observation = local_installation::inspect(&lease)?;
+    #[cfg(windows)]
+    let observation = lease.access().inspect()?;
+    match observation {
         InstallationObservation::Committed(record) if record.installation() == installation => (),
         _ => return Err(INVALID.into()),
     }

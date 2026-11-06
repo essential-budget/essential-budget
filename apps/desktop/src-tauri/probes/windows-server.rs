@@ -9,6 +9,7 @@ fn run() -> Result<(), &'static str> {
         windows_resources::WindowsPreparedResources, windows_server_process::WindowsServerProcess,
     };
     use essential_budget_native::DatabaseSecret;
+    use sha2::{Digest, Sha256};
     use std::{
         io::{Read, Write},
         path::Path,
@@ -120,6 +121,12 @@ fn run() -> Result<(), &'static str> {
     )?;
     loop {
         match command()? {
+            b'p' => {
+                let fingerprint = server
+                    .fixture_take_predecessor_record()
+                    .map(|record| format!("{:x}", Sha256::digest(record)));
+                emit(serde_json::json!({"predecessorSha256":fingerprint}))?;
+            }
             #[cfg(feature = "local-baseline")]
             b'i' => {
                 use essential_budget_desktop::{

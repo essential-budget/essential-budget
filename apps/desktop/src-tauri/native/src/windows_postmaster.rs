@@ -4,6 +4,36 @@ use crate::{local_supervisor::PostmasterPhase, windows_storage::windows_storage_
 const INVALID: &str = "Invalid local database process state";
 const MAX_SIGNAL_PID: u32 = i32::MAX as u32;
 
+/// An exact predecessor record supplies no phase for the newly held server.
+/// The caller may grant that exception only once, from the absent predecessor
+/// record verified before process creation, and must still verify its path.
+pub fn windows_postmaster_startup_phase(
+    observed: &WindowsPostmasterObservation,
+    pid: u32,
+    port: u16,
+    predecessor_matches: bool,
+) -> Result<Option<PostmasterPhase>, &'static str> {
+    if predecessor_matches {
+        return Ok(None);
+    }
+    if observed.pid != pid || observed.port != port {
+        return Err(INVALID);
+    }
+    Ok(Some(observed.phase))
+}
+
+/// A failed connection may overlap readiness publication. Retry only if the
+/// attempt began before readiness, and the later observation is not stopping.
+/// A subsequent attempt observed ready before connecting must fail immediately.
+/// Both observations still require the caller's held process and path checks.
+pub fn windows_postmaster_retry_startup(
+    before: Option<PostmasterPhase>,
+    after: Option<PostmasterPhase>,
+) -> bool {
+    matches!(before, None | Some(PostmasterPhase::Starting))
+        && after != Some(PostmasterPhase::Stopping)
+}
+
 /// PostgreSQL's Windows signal helper parses a positive signed identifier.
 /// Numeric validity alone never grants authority to signal a process.
 pub fn windows_postmaster_signal_argument(pid: u32) -> Result<String, &'static str> {

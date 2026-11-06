@@ -5518,5 +5518,41 @@
   "scripts/check-linux-initializer-controls.py": {
     "kind": "test",
     "reason": "Actual Linux child-process controls reject wrong parents, process groups, resource identity, retired processes and argv impersonation under native and explicit emulation modes"
+  },
+  "scripts/windows-package-build.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/windows-packaged-scope.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/windows-packaged-session.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/windows-initializer-hold.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/check-windows-packaged-lifecycle.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/check-windows-initializer-hold-controls.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows build, native process ownership, real WebView lifecycle or failure-boundary verification; excluded from production packages."
+  },
+  "scripts/windows-initializer-controls.py": {
+    "kind": "fixture",
+    "reason": "Actual synthetic initializer process/thread refusal and exact owned cleanup controls; nonproduction native fixture."
+  },
+  "scripts/check-windows-packaged-controls.py": {
+    "kind": "fixture",
+    "reason": "Opt-in packaged Windows refusal, original-root and failure-cleanup scenarios with separate native receipts."
+  },
+  "scripts/check-windows-packaged-cleanup-controls.py": {
+    "kind": "test",
+    "reason": "Portable independent cleanup failure preservation, exact process mutation refusal and terminal observation controls."
   }
 }

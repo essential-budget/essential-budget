@@ -139,7 +139,7 @@ class CompleteNativeResults(unittest.TestCase):
                     inspected += 1
                 elif call.endswith("NativeTestRunner"):
                     inspected += 1
-        self.assertEqual(inspected, 12)
+        self.assertEqual(inspected, 14)
 
 
 if __name__ == "__main__":
