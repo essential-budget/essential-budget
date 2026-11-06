@@ -1,5 +1,28 @@
 # Open defects
 
+## D1194: WebKit archive cleanup intermittently retains an owned file lock
+
+Found 2026-11-06 during the ordinary push on `20f4762` in
+`.local/remote-push/push-verified.log`. The WebKit large selected-file recovery
+case reaches its existing bounded cleanup attempts with a pending result; its
+strict final check fails after 29.7 seconds. Teardown also reports
+`NoModificationAllowedError`. The storage suite reports an unavailable storage
+object while the task runner shuts down sibling work, and the application suite
+is interrupted after twenty-two passing cases. The graph reports 27 of 30 tasks
+successful in 2m35.91s and exits 1 before upload. Preserve the copied
+`archive-delivery-interrupted-results/` and `archive-storage-interrupted-results/`
+in `.local/remote-push/`.
+
+The unchanged isolated large recovery case passes in 10.0 seconds. Preserve
+`.local/remote-push/archive-cleanup-diagnostic.log`. No unique cause is established;
+a passing rerun does not erase the original cleanup failure. The inactive,
+ignored repository task cache is removed to restore local disk headroom, retaining
+source and diagnostic evidence. No deadline, cleanup retry bound, assertion or
+production code changes. All three unchanged WebKit repetitions pass in 29.5
+seconds after cache removal; preserve `.local/remote-push/archive-cleanup-repeat.log`.
+Free disk space is approximately 4.5 GiB. The complete push gate remains pending;
+keep this finding open.
+
 ## D1188: Narrow grid-settings fixture bypasses overflow and races reload cleanup
 
 Found 2026-11-06 during WebKit validation in `.local/remote-push/push-final.log`.

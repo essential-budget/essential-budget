@@ -1,5 +1,24 @@
 # Migration session checkpoint
 
+## Archive-cleanup interruption during the final push retry (2026-11-06)
+
+The ordinary push on `20f4762` stops after 2m35.91s when the WebKit large archive
+recovery case cannot confirm owned cleanup. D1194 preserves the primary file-lock
+failure, teardown error and interrupted sibling output. This is not a complete
+gate, and no upload occurs. The unchanged isolated case passes in 10.0 seconds;
+all three further repetitions pass in 29.5 seconds without changing product code,
+deadlines, assertions or cleanup bounds. The inactive ignored task cache is
+removed, restoring approximately 4.5 GiB of disk headroom. Preserve all private
+logs and copied contexts under `.local/remote-push/`.
+
+Record the focused results on the conventional branch, fast-forward `main`, then
+retry the ordinary push with its entire hook and bounded idle-sleep prevention.
+The last complete diagnostics and all corrected focused/later-stage evidence below
+remain valid for their stated scope. D1188 and D1194 remain open pending the
+complete gate; no new product acceptance is claimed. The next unused defect is
+`D1195`. Frontend **0.0.108**, migration `0136` and the Phase 06.3 handoff remain
+unchanged. Stop the temporary sleep assertion once the push work finishes.
+
 ## Complete awake diagnostic and remaining push blockers (2026-11-06)
 
 The uninterrupted ordinary push on `68a58c7` completes its initial graph in
