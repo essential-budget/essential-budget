@@ -52,8 +52,9 @@ override. Schedules, occurrence changes, transactions and retained history count
 through the affected live flow/schedule graph; detached history directly referring
 to the account also counts. Replacement eligibility rejects self-transfers from
 both base and effective override contexts, respecting explicit null destinations.
-This read does not authorize or commit a deletion. The transactional command and
-retained confirmation remain required; D1065 tracks accurate impact/history copy.
+This read does not authorize or commit a deletion. The command below rechecks
+the reviewed state. The retained confirmation remains required; D1065 tracks
+accurate impact/history copy.
 No stored field, event or recovery format changes with this read.
 
 ## Budget-entry lifetime
@@ -116,7 +117,7 @@ writes coalesce. Closing the lifetime clears observers and financial state, canc
 work and rejects late publication without erasing durable uncertain requests.
 
 The collection delegates active lifetime and Realtime composition to the owner
-below. Account deletion remains explicit 06.2 work.
+below. Account deletion uses the same durable mutation transport.
 The retained route, editor and grid consume this boundary as described below.
 
 ## Active budget accounts
@@ -139,10 +140,12 @@ settlement requests reconciliation as well. Convergence advances only from the
 collection's complete-read revision, preserving unrelated concurrent accounts.
 Without Realtime, the same authorized periodic/foreground reads still run.
 
-A restore hint or any cursor resync requires a new coherent account/category/flow
-entry. Missing history may conceal a restore, so account-only refresh is
-insufficient. One automatic reopen is allowed per budget in the session; another
-reset exposes explicit retry. The durable journal survives reopening.
+A restore hint, explicit budget invalidation or any cursor resync requires a new
+coherent account/category/flow entry. Missing history may conceal a restore, so
+account-only refresh is insufficient. Repeated resync without progress exposes
+explicit retry. Explicit invalidations may reopen at successive revisions, while
+a repeated invalidation at the same revision remains bounded. The durable journal
+survives reopening.
 
 A budget-specific denial invalidates that financial entry while retaining the
 usable authenticated shell. Unauthenticated and membership-required results also
@@ -216,3 +219,46 @@ icon interaction select a row; ordinary row and keyboard activation toggle it.
 An uncertain order blocks further writes until explicit replay. A version conflict
 refreshes current rows and leaves a translated notice; another drag creates a new
 request with current versions. There is no automatic resubmission of a stale order.
+
+## Transactional account deletion
+
+`account.delete` requires the reviewed account version, full budget scope revision
+and an explicit nullable replacement `{ accountId, expectedVersion }`. It accepts
+no actor, client-derived amounts or counts. Shared migration `0128` performs
+current identity/writer checks and acquires the existing budget lock before exact
+replay or mutation. A linked target requires current ownership, including replay
+after deletion. Versions and replacement eligibility are rechecked before effects.
+
+Replacement moves base and occurrence-only account references while keeping flow
+and schedule identities. Only the stored contribution of live, applied, unarchived
+payments follows the replacement, so later payment reversal remains correct.
+Opening balance and archived effects do not transfer. A zero net contribution
+does not increment the replacement account. All surviving totals stay within safe
+integer bounds; any failure rolls back every effect.
+
+Without replacement, affected flows, schedules, occurrence changes, positions and
+flow mappings/rules are removed. Recorded transactions, historical snapshots,
+receipts and postings remain, with obsolete live references detached. Surviving
+account balances do not change: deleting a definition does not reverse payments.
+Both paths retain frozen history labels, dates, amounts and occurrence identity.
+
+The removed account is detached from receipts, source identities, import batches
+and bank transactions. Pending/review/committing imports become cancelled; finished
+imports keep their state. Immutable source namespaces/keys and matching/payment
+associations survive, preventing duplicate imports. The linked bank account and
+connection remain. Every affected version is checked and incremented once where
+needed. One revision/delivery carries account deletion, dependent changes and a
+budget invalidation for complete financial/receipt/bank consumer refresh.
+
+The strict committed receipt contains one account tombstone and at most one
+surviving replacement row. Its target, versions and reviewed revision are bound
+to the request. The tombstone retains the bank link only for current-owner replay
+checks; scope events do not expose it. Immutable per-account tombstone versions
+reject late upsert receipts until a newer complete read. Optimistic removal hides
+the target without inventing replacement balances. Exact uncertain-request
+recovery works after reopening an empty account collection.
+
+Real captured removal and replacement graphs pass staging, identity/history
+mapping, projection and materialization into native database rows. Restored
+balances, history, transaction/receipt/posting/source links and cancelled imports
+are independently checked. No stored field or archive format changes.
