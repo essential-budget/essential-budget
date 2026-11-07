@@ -679,3 +679,12 @@ This read is preparation for an explicit operation. It does not clear historical
 guards, rewrite payment context, authorize a write or permit existing dependent
 amount/timing edits. Atomic operations and their retained editor review remain
 required. No stored field, event, archive format or UI changes in this read slice.
+
+## Mixed flow edits preserve pre-edit archive labels
+
+Migration `0141` archives removed schedules' open payments before the same complete
+save updates root labels. A payment retains the effective inherited or overridden
+name/description from the reviewed definition, while the surviving flow receives
+its edited labels. The original authority, reference, version and revision checks
+still apply. A later root constraint failure rolls back archival and all dependent
+cleanup. Financial values, existing frozen history and exact replay are unchanged.

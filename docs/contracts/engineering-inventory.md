@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1403 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1415 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Pre-edit archival ordering in 06.3
+
+Migration `0141` moves reviewed schedule removal before root metadata updates in
+the existing complete-save dispatcher. No public shape, privilege or catalog
+signature changes. The inventory covers 1,415 handwritten files; all 203 pure
+source/report bindings exactly match the earlier verified 1,420-unit coverage
+result. Both catalogs regenerate unchanged. All 144 selected SQL cases, 36 final
+context cases, seventeen static tasks and twelve selected browser cases pass.
+All twenty mutation/recovery smoke cases pass. No UI change; frontend remains
+0.0.110.
+See [archival-order evidence](../plans/migration/evidence/06.3-flow-archive-order.md).
 
 ## Current timing-impact review in 06.3
 

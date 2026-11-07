@@ -167,6 +167,71 @@ describe("deleted definitions retain open payment context", () => {
       expect(historyEntitySchema.safeParse(result.history).success).toBe(true);
     },
   );
+  it.each([false, true])(
+    "mixed root labels preserve pre-edit payment context with overrides %s",
+    async (keepOverride) => {
+      const request = {
+        ...removals[0]!.request,
+        patch: {
+          schedules: [],
+          name: "Synthetic next name",
+          description: "Synthetic next description",
+        },
+      };
+      const result = await run(
+        `SELECT public.fn_flow_mutate(${json(request)});`,
+        `jsonb_build_object(
+          'history',(SELECT jsonb_build_array(name,description,amount,budgeted_amount) FROM public.history WHERE schedule_id='${id(64)}'),
+          'flow',(SELECT jsonb_build_array(name,description,version) FROM public.flows WHERE id='${id(54)}'),
+          'unchanged',current_setting('synthetic.before')::jsonb=${preserved})`,
+        `UPDATE public.flows SET description='Synthetic previous description' WHERE id='${id(54)}';
+        ${keepOverride ? "" : `UPDATE public.occurrence_changes SET patch=patch-ARRAY['name','description'] WHERE schedule_id='${id(64)}';`}`,
+      );
+      expect(result).toEqual({
+        history: [
+          keepOverride ? "Synthetic effective name" : "Synthetic unrelated",
+          keepOverride
+            ? "Synthetic effective description"
+            : "Synthetic previous description",
+          -10,
+          10,
+        ],
+        flow: ["Synthetic next name", "Synthetic next description", 3],
+        unchanged: true,
+      });
+    },
+  );
+  it("rolls back archival when a mixed root rename later violates uniqueness", async () => {
+    const request = {
+      ...removals[0]!.request,
+      patch: { schedules: [], name: "Synthetic source" },
+    };
+    const tables = [
+      "accounts",
+      "categories",
+      "flows",
+      "schedules",
+      "occurrence_changes",
+      "schedule_positions",
+      "history",
+      "transactions",
+      "receipts",
+      "receipt_postings",
+      "source_identities",
+      "scope_revisions",
+      "scope_changes",
+      "change_delivery",
+      "mutation_receipts",
+    ];
+    const snapshot = `jsonb_build_object(${tables.map((table) => `'${table}',(SELECT jsonb_agg(to_jsonb(r) ORDER BY to_jsonb(r)::text) FROM public.${table} r)`).join(",")})`;
+    expect(
+      await run(
+        `DO $test$ BEGIN BEGIN PERFORM public.fn_flow_mutate(${json(request)});EXCEPTION WHEN unique_violation THEN IF SQLERRM='EB_DUPLICATE_NAME' THEN RETURN;END IF;RAISE;END;RAISE EXCEPTION 'Duplicate flow name accepted';END $test$;`,
+        `current_setting('synthetic.complete_before')::jsonb=${snapshot}`,
+        `SELECT set_config('synthetic.complete_before',(${snapshot})::text,true);`,
+      ),
+    ).toBe(true);
+  });
   it.each(removals)(
     "$name replay retains one archive, receipt and authoritative history hint",
     async ({ rpc, request }) => {

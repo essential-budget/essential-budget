@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D1224: Mixed flow edits may archive replacement labels for removed payments
+
+The complete flow-save dispatcher updates root metadata before invoking reviewed
+schedule removal. If the same save changes name/description, the 0139 archival
+helper may record replacement labels instead of the payment's pre-edit effective
+context. Existing occurrence label overrides should remain authoritative. Add
+permanent mixed-save regressions for both inherited and overridden labels before
+wiring the explicit timing operation, which also needs old context before root
+or schedule changes. The permanent negative run against 0140 finishes 1/2: inherited labels are
+replaced with the new flow labels, while explicit occurrence overrides remain
+correct. Financial values and the final flow are unchanged. Preserve
+`.local/schedule-timing/mixed-labels-before.log`.
+
+Resolution: migration 0141 archives removed payments before the complete save updates root metadata. Both inherited and overridden label cases pass without changing final flow labels or financial values. All 144 selected SQL cases pass, followed by all 36 payment-context cases after adding exact rollback proof for a later duplicate-name failure. See [archival-order evidence](../plans/migration/evidence/06.3-flow-archive-order.md).
+
 ## D1223: Timing parity fixture freezes an array required by the inferred schema
 
 The first static graph finishes 15/17 with root type checking rejected: the shared

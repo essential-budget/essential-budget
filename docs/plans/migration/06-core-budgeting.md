@@ -1,5 +1,21 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 archival-order correction](evidence/06.3-flow-archive-order.md) fixes
+D1224: a complete flow save now archives removed payments before changing inherited
+root labels. Original effective labels and financial values survive while the
+flow receives its edited labels. Shared migration is 0141; frontend remains
+0.0.110. All 144 selected SQL cases and all 36 final payment-context cases pass,
+as do seventeen static tasks and twelve retained removal/recovery browser cases.
+All twenty mutation/recovery smoke cases pass; final review is recorded in the
+linked evidence.
+
+Continue immediately with explicit reviewed timing writes in migration 0142,
+including stable closed guards and safe undo for unaffected positions. Dependent
+amount editing, retained confirmation, occurrence consumers, Planner and first-empty
+Open Budget remain required. Phase 06.2, 06.3 and Phase 06 remain In progress.
+Follow the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+prerequisites. Historical entries retain their earlier evidence scope.
+
 The [06.3 current timing-impact checkpoint](evidence/06.3-schedule-timing-impact.md)
 adds exact proposed-timing review, current writer authority and position-scoped
 counts without changing existing dependent-write refusal. Shared migration is

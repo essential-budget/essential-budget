@@ -5654,5 +5654,9 @@
   "scripts/tests/schedule-timing-impact.database.test.ts": {
     "kind": "test",
     "reason": "Timing impact authority, calendar parity, position isolation, detached references and read-only SQL proof"
+  },
+  "supabase/migrations/0141_flow_archive_order.sql": {
+    "kind": "effect",
+    "reason": "Archive removed payment context before complete flow saves update inherited labels"
   }
 }

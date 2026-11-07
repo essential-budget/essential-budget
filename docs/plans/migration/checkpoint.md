@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Archival order verified; implement timing writes (2026-11-07)
+
+Shared migration **0141** is committed with this checkpoint on
+**feature/schedule-timing**, based on
+**a6daa3a**. D1224's mixed inherited-label regression fails before correction;
+reviewed removal now archives old effective payment labels before updating root
+metadata. All **144** selected SQL cases and **36** final payment-context cases
+pass, including exact rollback after a later duplicate-name failure. Seventeen
+static tasks, twelve Chromium/WebKit removal/recovery cases and twenty
+mutation/recovery smoke cases pass. Frontend remains **0.0.110**.
+See [archival-order evidence](evidence/06.3-flow-archive-order.md).
+
+Private evidence uses `.local/schedule-timing/mixed-labels-` and `archive-order-`
+prefixes. Both raw catalogs reproduce unchanged. All 203 pure source hashes and
+the coverage report exactly match the earlier 1,420-unit four-metric 100% result;
+that suite and the earlier 1,097 platform cases are not described as rerun here.
+The new rollback case also passes final root type/lint checks. Next unused defect
+**D1225**.
+
+**Next action:** implement explicit reviewed timing operations in migration
+**0142**, using the unapplied private preparation
+at `.local/schedule-timing/timing-write-contract.md` and `operation-design.md`.
+Bind exact proposals, current schedule versions and one scope revision; compose
+disjoint removals and timing targets in a complete save. Keep independent amount
+editing refusal until its explicit semantics are implemented. Capture context
+before root or schedule writes and preserve balances, stable historical keys,
+source/receipt identities, exact replay and full rollback.
+
+The existing resolution writer compares the full frozen schedule definition.
+Extend that compatibility check only for timing changes leaving the particular
+historical position unaffected, with every existing live/identity/guard/version/
+financial/protected-payment check intact. Prove actual undo after safe extension,
+cleared bounds and retained truncation positions. Never reattach affected history
+after a reset or shortening/re-extension. Existing missing historical guards must
+not allow old keys to become actionable. Current pure optimistic flow summaries
+are presentation drafts, not a complete historical event source.
+
+Then continue dependent amount editing, retained bilingual timing confirmation,
+history-aware occurrence consumers, Planner and first-empty Open Budget.
+Phase 06.2, 06.3 and Phase 06 remain In progress. No complete feature-browser or
+pre-push gate, real hosted service, packaged desktop, push or launch is claimed.
+Continuous website/PWA authorization persists through checkpoints and compaction;
+GCP and deferred desktop are not prerequisites.
+
 ## Timing-impact review verified; implement atomic operations (2026-11-07)
 
 Shared migration **0140** is committed with this checkpoint on
