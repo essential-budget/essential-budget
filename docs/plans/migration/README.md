@@ -1,5 +1,19 @@
 # Migration execution guide
 
+The [06.3 timing-classification dependency](evidence/06.3-schedule-timing-classification.md)
+corrects D1214: changed starting positions now require reset analysis before
+end-date shortcuts. Five permanent negative cases reproduce the old behavior.
+All 1,414 units and seventeen static tasks pass; all 202 pure files meet per-file
+four-metric 100%. All twenty mutation/recovery smoke cases pass. Shared migration remains
+0139 and frontend remains 0.0.110. Existing dependent-edit refusal is unchanged.
+
+Continue immediately with current timing-impact
+review and explicit atomic operations with stable historical guards. Continue
+occurrence consumers, Planner and first-empty Open Budget. Phase 06.2, 06.3 and
+Phase 06 remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md). GCP and deferred desktop are not prerequisites.
+Historical entries below retain their earlier scope.
+
 The [06.3 payment-context correction](evidence/06.3-deleted-payment-context.md)
 archives open payments' effective financial context before schedule, flow or
 non-replacement account cleanup. Existing history and financial contributions

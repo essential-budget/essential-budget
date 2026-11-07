@@ -1,5 +1,30 @@
 # Resolved defects
 
+## D1214: Starting-position changes can bypass schedule timing classification
+
+Found while reviewing the next explicit timing-operation dependency in 06.3.
+`classifyScheduleTimingChange` removes `startingPosition` before comparing cadence
+and returns `unchanged` when the end date is equal, extended or cleared. A monthly
+schedule with the same dates and cadence but starting position 1 changed to 2
+therefore returns `unchanged`, although the first occurrence's stable position
+changes from 1 to 2. The read-only diagnostic is preserved in
+`.local/schedule-timing/classifier-probe.log`; this is not a unit-gate result.
+
+Assign correction and negative regression coverage to the explicit timing slice.
+Review equal, extended and cleared end dates, recurring and one-time definitions,
+and historical position guards before enabling dependent timing writes. Current
+SQL still refuses dependent schedule definition edits, so this finding does not
+establish a committed financial corruption or weaken that refusal. Do not change
+the classifier during the schedule-confirmation verification run.
+
+Resolution: the classifier now checks starting-position changes alongside cadence
+before end-date shortcuts. Five permanent regressions fail before correction;
+all 1,414 units then pass, including six added cases and existing calendar/property
+fixtures. All 202 pure files meet per-file four-metric 100%; seventeen static tasks
+and twenty mutation/recovery smoke cases pass. The analysis is not a persisted
+guard replacement, and the existing SQL refusal remains unchanged. See
+[classification evidence](../plans/migration/evidence/06.3-schedule-timing-classification.md).
+
 ## D1219: Existing deletion assertions assumed no added payment archives
 
 - Found: 2026-11-07, first broader migration-0139 deletion run: 201/226 passing.

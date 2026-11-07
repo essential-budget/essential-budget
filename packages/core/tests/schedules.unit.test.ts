@@ -209,6 +209,70 @@ describe("stable calendar schedules", () => {
 });
 
 describe("position-scoped schedule edits", () => {
+  it.each([
+    [null, null],
+    ["2026-05-01", "2026-05-01"],
+    ["2026-05-01", "2026-06-01"],
+    ["2026-05-01", null],
+    ["2026-05-01", "2026-02-01"],
+  ] as const)(
+    "resets immutable positions when start changes with end %s to %s",
+    (oldEnd, newEnd) => {
+      for (const make of [monthly, weekly]) {
+        for (const [before, after] of [
+          [1, 2],
+          [4, 2],
+        ] as const) {
+          const old = freeze(
+            make({ startingPosition: before, endDate: oldEnd }),
+          );
+          const next = freeze(
+            make({ startingPosition: after, endDate: newEnd }),
+          );
+          expect(classify(old, next)).toEqual({ kind: "reset" });
+        }
+      }
+      const once = freeze({
+        kind: "one-time",
+        oneTimeDate: "2026-01-01",
+        startingPosition: 1,
+        endDate: oldEnd,
+      } as const);
+      expect(
+        classify(once, { ...once, startingPosition: 2, endDate: newEnd }),
+      ).toEqual({ kind: "reset" });
+    },
+  );
+  it("reviews every dependent position when an extended schedule changes its starting position", () => {
+    const old = freeze(
+      schedule({
+        timing: monthly({ endDate: "2026-05-01" }),
+        resolvedPositions: [1, 4],
+        deletedPositions: [2, 5],
+      }),
+    );
+    const changes = freeze([
+      { scheduleId: id(2), position: 1, transactionAmounts: [100] },
+      { scheduleId: id(2), position: 4, transactionAmounts: [-200, 300] },
+      { scheduleId: id(99), position: 4, transactionAmounts: [999] },
+    ]);
+    const result = analyzeScheduleChange(
+      old,
+      monthly({ startingPosition: 2, endDate: "2026-06-01" }),
+      changes,
+    );
+    expect(result).toMatchObject({
+      timing: { kind: "reset" },
+      affectedResolved: [1, 4],
+      affectedDeleted: [2, 5],
+      keptResolved: [],
+      keptDeleted: [],
+      requiresClearing: true,
+      transactionCount: 3,
+      transactionTotal: 600,
+    });
+    expect(result.affectedChanges).toEqual(changes.slice(0, 2));
+  });
   it("distinguishes cadence resets, extensions and truncation", () => {
     expect(classify(monthly(), monthly({ monthDays: [15, 1] }))).toEqual({
       kind: "unchanged",

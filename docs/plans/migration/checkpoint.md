@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## Starting-position correction verified; implement timing review (2026-11-07)
+
+The D1214 correction is committed with this checkpoint on **feature/schedule-timing**,
+based on **fc65c53**. Only the shared classifier and permanent schedule unit suite
+change runtime/test source. Five new regressions first fail (12/17 total); all
+**1,414** units then pass, with all **202** pure files at per-file four-metric 100%.
+Seventeen static tasks and twenty mutation/recovery smoke cases pass. D1214 is
+resolved with its original finding retained. Exact source/report bindings, the
+negative run and final evidence use `.local/schedule-timing/classifier-` prefixes.
+See [classification evidence](evidence/06.3-schedule-timing-classification.md).
+
+**Next action:** implement the current timing-impact read with migration **0140**.
+Normalize and correlate exact proposed timing, current budget/flow/schedule
+identity, writer authority, versions/revision and position-scoped consequence
+counts. Reuse authoritative calendar lookup; verify bounded last-position lookup
+against existing pure fixtures before relying on the unimplemented SQL sketch.
+Add strict pure schemas, adapter/RPC mapping, both catalogs, cancellation/deadline
+and current-authority SQL tests, and exact per-file coverage. No write is authorized
+by a read result alone. Current dependent-edit refusal remains until reviewed
+atomic operation, recovery/security and projection proof exist.
+
+Preparation in `.local/schedule-timing/operation-design.md`, `read-design.md` and
+`timing-classification.sql` is unapplied and unverified. Preserve recorded
+schedule/position identities and closed guards through resets and shortening/
+re-extension; do not make old payments or source matches actionable again.
+Dependent amount editing remains required work. Then continue occurrence
+consumers, Planner and first-empty Open Budget. Next unused defect **D1221**.
+
+Migration remains **0139** and frontend **0.0.110**. The 439 SQL, 112 deletion
+browser and 1,091 platform results remain scoped to `fc65c53`; they were not rerun
+for this isolated pure correction. No full pre-push, hosted service, packaged
+desktop, push or launch is claimed. Phase 06.2, 06.3 and Phase 06 remain In progress.
+Continuous website/PWA authorization persists through checkpoints and compaction;
+GCP and deferred desktop are not prerequisites.
+
 ## Payment context preserved; continue timing classification (2026-11-07)
 
 Migration **0139** is committed with this checkpoint on

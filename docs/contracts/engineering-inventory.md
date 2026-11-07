@@ -2,6 +2,16 @@
 
 Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1403 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
+## Starting-position classification in 06.3
+
+The existing pure schedule classifier now treats changed starting positions as
+resets before unchanged/extended/cleared end bounds. No source ownership or
+classification changes: the inventory remains 1,410 files and 202 pure files.
+All 1,414 units meet per-file four-metric 100%; seventeen static tasks pass.
+All twenty mutation/recovery smoke cases pass. No schema, adapter, dependency or UI changes;
+frontend remains 0.0.110 and migration remains 0139. See
+[classification evidence](../plans/migration/evidence/06.3-schedule-timing-classification.md).
+
 ## Deleted-payment context correction in 06.3
 
 Shared migration `0139` owns one private archival helper reused by schedule,

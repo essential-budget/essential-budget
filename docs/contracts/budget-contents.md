@@ -189,6 +189,16 @@ changes no stored field or archive format. The read is review information only.
 The explicit schedule operation rechecks authority, versions, revision and
 dependencies in its complete flow transaction, as described below.
 
+## Schedule timing classification dependency
+
+Shared pure classification treats every changed starting position as a reset,
+before considering equal, extended or cleared end bounds. The affected-record
+analysis therefore includes all target positions for that change, while excluding
+other schedules. Existing cadence, inclusive truncation and unchanged-extension
+semantics remain. This is analysis only: it does not authorize dependent edits or
+replace persisted historical guards with the analysis's filtered marker arrays.
+Explicit reviewed timing operations and a history-aware projection remain required.
+
 ## Atomic reviewed schedule removal
 
 `flow.update` accepts optional `scheduleRemovals` containing the reviewed budget

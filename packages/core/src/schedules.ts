@@ -211,7 +211,10 @@ export function classifyScheduleTimingChange(
     startingPosition: newStart,
     ...newCadence
   } = newSchedule;
-  if (JSON.stringify(oldCadence) !== JSON.stringify(newCadence))
+  if (
+    oldStart !== newStart ||
+    JSON.stringify(oldCadence) !== JSON.stringify(newCadence)
+  )
     return { kind: "reset" };
   if (
     oldEnd === newEnd ||
@@ -219,8 +222,7 @@ export function classifyScheduleTimingChange(
     (oldEnd !== null && newEnd > oldEnd)
   )
     return { kind: "unchanged" };
-  if (oldSchedule.kind === "one-time" || oldStart !== newStart)
-    return { kind: "reset" };
+  if (oldSchedule.kind === "one-time") return { kind: "reset" };
   return {
     kind: "truncate",
     cutoff: newEnd,
