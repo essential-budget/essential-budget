@@ -478,6 +478,7 @@ export {
 } from "@essential-budget/core";
 
 export type { BudgetFlowSession } from "./budget-flow-session.js";
+export { readFlowRemovalImpacts } from "./flow-removal-impacts.js";
 
 export {
   flowFormBaseline,
@@ -486,6 +487,8 @@ export {
   flowFormInput,
   flowFormDirty,
   flowFormCommand,
+  flowFormRemovedSchedules,
+  flowFormRemovalReview,
   initialScheduleForm,
   scheduleFormInput,
   scheduleFormValidation,

@@ -1,5 +1,28 @@
 # Resolved defects
 
+## D1213: Schedule browser fixture counts an earlier onboarding receipt
+
+The first schedule-confirmation browser run finishes 3/4. Removal, financial
+preservation, staged cancellation and both conflict paths succeed, but the
+single-removal case expects one receipt across the entire fixture and observes
+two. The fixture also creates onboarding state before the flow operation.
+Preserve `.local/schedule-delete-ui/browser-initial.log` and
+`initial-browser-results/`. Scope the receipt assertion to the reviewed flow
+command and budget, while retaining the exact single command, revision, preserved
+links and final aggregate assertions. No runtime or deadline change is required.
+
+Diagnostic clarification: the retained trace shows `fn_budget_navigation_mutate`
+before `fn_flow_mutate`. The extra receipt is from budget navigation during setup;
+the initial onboarding label above is imprecise. No duplicate flow save appears.
+
+Resolution: the receipt assertion now counts only `flow.update` in the selected
+budget. The complete 36-case Chromium/WebKit suite passes in the 4m58.751s graph,
+including all original single-command, exact revision and financial-link assertions.
+D1213 changes only fixture scope. Preserve `browser-complete.log` alongside the
+initial failed run under `.local/schedule-delete-ui/`. Final review subsequently
+adds three browser scenarios and aligns the English action capitalization with
+the retained dialog; this passing run retains its preceding source scope.
+
 ## D1212: Schedule-removal replay assertion omits the operation signal
 
 The initial platform run passes 1,086 of 1,087 cases. The new durable-removal

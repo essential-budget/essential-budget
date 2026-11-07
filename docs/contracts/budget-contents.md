@@ -224,6 +224,29 @@ scoped collection/journal recovery retries the same complete command after a los
 response, including when a reload already observes the removed child absent.
 No stored financial field, archive format, public RPC or dependency is added.
 
+## Retained schedule deletion review
+
+The flow editor reads current schedule impact before staging a persisted child
+removal. The readable bilingual dialog shows the affected customization/history,
+payment and receipt records, explains staging until Save and keeps unknown reads
+distinct from empty counts. Unsaved children need no stored read. Canceling before
+Save changes no financial row; the complete save owns reviewed cleanup.
+
+The pure review helper requires the exact omitted child set, unique reviews and
+matching budget, flow, root version, child versions and scope revision. Mixed
+reviews enter explicit conflict review before dispatch. A SQL conflict refreshes
+related collections and reads every current persisted omission in concurrent
+batches of three. The shared retry owner retries transient admission refusal once
+after admitted reads settle. A newly observed child absent from the draft is shown
+in that review before retry. Failure keeps retry disabled until a complete fresh
+review succeeds.
+
+The nested dialog owns the parent Save/close controls. Session and permission
+changes retire both dialog ownership and outstanding reads, and late results
+cannot alter another draft child. An uncertain save preserves the original command
+and request ID for journal recovery in the editor or after reload. Its cancellation
+does not imply undoing a potentially committed write.
+
 ## Budget-entry lifetime
 
 `BrowserSession.ready().budgetEntry` owns a single active financial opening for

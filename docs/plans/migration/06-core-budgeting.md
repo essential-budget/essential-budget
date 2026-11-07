@@ -1,5 +1,24 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 retained schedule confirmation checkpoint](evidence/06.3-schedule-delete-ui.md)
+adds bilingual current-impact review, staged cancellation, coherent complete saves,
+explicit conflict review and exact uncertain recovery. All 90 schedule/editor
+browser cases, sixteen entry/order regressions, 38 session cases, twenty mutation
+smoke cases and sixty retained render pairs pass. Seventeen static tasks, 1,408
+units and 1,091 platform cases pass; all 202 pure files meet per-file four-metric
+100%. Frontend advances to 0.0.110; shared migration remains 0138.
+
+Continue immediately with D1215: preserve effective financial context for open
+payments when definitions and overrides are deleted, including permanent SQL and
+portable-restore regression evidence. The diagnostic confirms preserved payment
+values and balances but missing overridden account context. This UI checkpoint
+does not establish complete retained-history acceptance. Then correct D1214 and
+continue explicit timing operations, occurrence consumers, Planner and first-empty
+Open Budget navigation. Phase 06.2, 06.3 and Phase 06 remain In progress. No whole
+acceptance row, complete browser/pre-push gate or launch advances. GCP and deferred
+desktop checks are not prerequisites. Follow the [current session handoff](checkpoint.md).
+Historical checkpoints below retain their original scope.
+
 The [06.3 atomic schedule-removal checkpoint](evidence/06.3-schedule-removal.md)
 adds explicit reviewed removal within complete flow saves. Current authority,
 versions and revision are checked together; history, financial contributions,

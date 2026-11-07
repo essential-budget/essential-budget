@@ -10,6 +10,11 @@ import {
   flowFormDirty,
   flowFormCommand,
 } from "../src/flow-form.js";
+import {
+  flowFormRemovedSchedules,
+  flowFormRemovalReview,
+} from "../src/flow-removal-review.js";
+import type { ScheduleDeletionImpact } from "../src/schedule-deletion.js";
 const id = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const metadata = {
@@ -392,4 +397,121 @@ it("assembles exact create/update commands from a pinned root version and owned 
   expect(
     flowFormCommand(id(10), id(1), baseline, { ...fields, schedules: [] }),
   ).toMatchObject({ patch: { schedules: [] } });
+});
+
+const pair = {
+  ...flow,
+  schedules: [flow.schedules[0]!, { ...flow.schedules[0]!, id: id(8) }],
+};
+const impact = (scheduleId: string): ScheduleDeletionImpact => ({
+  budgetId: flow.budgetId,
+  permission: "owner",
+  scopeRevision: 7,
+  flow: pair,
+  scheduleId,
+  affected: {
+    occurrenceChanges: 1,
+    resolvedOccurrences: 1,
+    deletedOccurrences: 1,
+    history: 2,
+    transactions: 1,
+    linkedReceipts: 1,
+    receiptPostings: 1,
+  },
+});
+it("reviews precisely the persisted omissions, ignoring new draft schedules and retaining child order", () => {
+  const fields = input()!;
+  const proposed = {
+    ...fields,
+    schedules: [
+      ...fields.schedules,
+      { amount: 3, timing: fields.schedules[0]!.timing },
+    ],
+  };
+  expect(flowFormRemovedSchedules(pair, proposed).map((row) => row.id)).toEqual(
+    [id(8)],
+  );
+  const reviews = [impact(id(8))];
+  const before = structuredClone({ pair, proposed, reviews });
+  const reviewed = flowFormRemovalReview(pair, proposed, reviews);
+  expect(reviewed).toEqual({
+    state: "ready",
+    review: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(8), expectedVersion: 2 }],
+    },
+  });
+  expect(
+    flowFormCommand(id(10), flow.budgetId, pair, proposed, reviewed.review!),
+  ).toMatchObject({ scheduleRemovals: reviewed.review });
+  expect({ pair, proposed, reviews }).toEqual(before);
+  expect(
+    flowFormRemovalReview(pair, { ...fields, schedules: [] }, [
+      impact(id(8)),
+      impact(id(7)),
+    ]),
+  ).toEqual({
+    state: "ready",
+    review: {
+      expectedScopeRevision: 7,
+      schedules: [
+        { scheduleId: id(7), expectedVersion: 2 },
+        { scheduleId: id(8), expectedVersion: 2 },
+      ],
+    },
+  });
+});
+it("needs no removal review when all persisted children remain or the current flow has none", () => {
+  const fields = input()!;
+  expect(flowFormRemovalReview(flow, fields, [])).toEqual({
+    state: "ready",
+    review: null,
+  });
+  expect(
+    flowFormRemovalReview(
+      { ...flow, schedules: [] },
+      { ...fields, schedules: [] },
+      [impact(id(7))],
+    ),
+  ).toEqual({ state: "ready", review: null });
+  expect(() =>
+    flowFormCommand(
+      id(10),
+      flow.budgetId,
+      null,
+      { ...fields, schedules: [] },
+      {
+        expectedScopeRevision: 7,
+        schedules: [{ scheduleId: id(7), expectedVersion: 2 }],
+      },
+    ),
+  ).toThrow("invalid_input");
+});
+it("requires a coherent current review after missing, duplicate, foreign or stale schedule snapshots", () => {
+  const fields = { ...input()!, schedules: [] };
+  const original = impact(id(7));
+  const sibling = impact(id(8));
+  for (const reviews of [
+    [],
+    [original],
+    [original, original],
+    [{ ...original, scheduleId: id(9) }, sibling],
+    [{ ...original, budgetId: id(9) }, sibling],
+    [{ ...original, flow: { ...pair, budgetId: id(9) } }, sibling],
+    [{ ...original, flow: { ...pair, id: id(9) } }, sibling],
+    [{ ...original, flow: { ...pair, version: 3 } }, sibling],
+    [original, { ...sibling, scopeRevision: 8 }],
+    [{ ...original, flow: { ...pair, schedules: [] } }, sibling],
+    [
+      {
+        ...original,
+        flow: { ...pair, schedules: [{ ...pair.schedules[0]!, version: 3 }] },
+      },
+      sibling,
+    ],
+  ])
+    expect(flowFormRemovalReview(pair, fields, reviews)).toEqual({
+      state: "changed",
+      review: null,
+    });
 });

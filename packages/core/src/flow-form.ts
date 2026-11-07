@@ -5,6 +5,7 @@ import {
   type FlowCommand,
   type FlowEditorInput,
   type FlowEntity,
+  type FlowScheduleRemovalReview,
 } from "./flows.js";
 import { freezeFlowEntity } from "./flow-state.js";
 import type { AccountEntity } from "./accounts.js";
@@ -154,9 +155,12 @@ export function flowFormCommand(
   budgetId: string,
   baseline: Readonly<FlowEntity> | null,
   input: FlowEditorInput,
+  scheduleRemovals?: FlowScheduleRemovalReview,
 ): FlowCommand {
   const fields = flowEditorInputSchema.parse(input);
   if (baseline && baseline.budgetId !== budgetId)
+    throw new DomainError("invalid_input");
+  if (!baseline && scheduleRemovals !== undefined)
     throw new DomainError("invalid_input");
   const retained = new Set(baseline?.schedules.map((schedule) => schedule.id));
   if (
@@ -174,6 +178,7 @@ export function flowFormCommand(
           flowId: baseline.id,
           expectedVersion: baseline.version,
           patch: fields,
+          ...(scheduleRemovals === undefined ? {} : { scheduleRemovals }),
         }
       : { command: "flow.create", requestId, budgetId, input: fields },
   );

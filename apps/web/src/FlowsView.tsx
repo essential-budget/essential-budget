@@ -279,6 +279,7 @@ export function FlowsView({
       {dialog && (
         <FlowFormDialog
           key={dialog.flow?.id ?? "create"}
+          controller={controller}
           store={store}
           accountStore={accountStore}
           categoryStore={categoryStore}

@@ -216,9 +216,33 @@ export const commonEn = {
     "Each event covers the days up to the next occurrence.",
   scheduleLabel: "Schedule {{number}}",
   scheduleAdd: "Add Schedule",
-  scheduleRemove: "Delete schedule",
+  scheduleRemove: "Delete Schedule",
   scheduleRemoveQuestion:
     "Remove this schedule from your draft? The change takes effect when you save the flow.",
+  scheduleDeleteQuestion:
+    "Are you sure you want to delete Schedule #{{number}}?",
+  scheduleDeleteStaged:
+    "This change takes effect when you save the flow. Canceling the flow editor keeps the schedule.",
+  scheduleDeleteAnalyzing: "Checking this schedule's current records…",
+  scheduleDeleteReadFailed:
+    "This schedule's current records could not be checked.",
+  scheduleDeleteReadHelp: "Retry the review before deleting the schedule.",
+  scheduleDeletePermanent: "This will permanently delete:",
+  scheduleDeleteChanges_one: "{{count}} event customization",
+  scheduleDeleteChanges_other: "{{count}} event customizations",
+  scheduleDeleteHistory_one:
+    "{{count}} recorded event stays in History, but it can no longer be undone once this schedule is gone.",
+  scheduleDeleteHistory_other:
+    "{{count}} recorded events stay in History, but they can no longer be undone once this schedule is gone.",
+  scheduleDeletePayments_one:
+    "{{count}} recorded payment and its effect on your balance are preserved.",
+  scheduleDeletePayments_other:
+    "{{count}} recorded payments and their effects on your balances are preserved.",
+  scheduleDeleteReceipts_one:
+    "{{count}} receipt remains in Receipts. Any live link to this schedule is removed.",
+  scheduleDeleteReceipts_other:
+    "{{count}} receipts remain in Receipts. Any live links to this schedule are removed.",
+  scheduleDeleteReview: "Schedules to delete when you retry this save",
   selectionAddNew: "Add new",
   datePickerNone: "NONE",
   clearDate: "Clear {{field}}",
@@ -1092,6 +1116,33 @@ export const commonEs = {
   scheduleRemove: "Eliminar programación",
   scheduleRemoveQuestion:
     "¿Quitar esta programación del borrador? El cambio se aplica al guardar el flujo.",
+  scheduleDeleteQuestion:
+    "¿Seguro que quieres eliminar la programación n.º {{number}}?",
+  scheduleDeleteStaged:
+    "Este cambio se aplica al guardar el flujo. Si cancelas el editor del flujo, se conserva la programación.",
+  scheduleDeleteAnalyzing:
+    "Comprobando los registros actuales de esta programación…",
+  scheduleDeleteReadFailed:
+    "No se pudieron comprobar los registros actuales de esta programación.",
+  scheduleDeleteReadHelp:
+    "Vuelve a intentar la revisión antes de eliminar la programación.",
+  scheduleDeletePermanent: "Esto eliminará permanentemente:",
+  scheduleDeleteChanges_one: "{{count}} personalización de evento",
+  scheduleDeleteChanges_other: "{{count}} personalizaciones de eventos",
+  scheduleDeleteHistory_one:
+    "{{count}} evento registrado permanece en Historial, pero ya no se podrá deshacer cuando se elimine esta programación.",
+  scheduleDeleteHistory_other:
+    "{{count}} eventos registrados permanecen en Historial, pero ya no se podrán deshacer cuando se elimine esta programación.",
+  scheduleDeletePayments_one:
+    "Se conservan {{count}} pago registrado y su efecto en el saldo.",
+  scheduleDeletePayments_other:
+    "Se conservan {{count}} pagos registrados y sus efectos en los saldos.",
+  scheduleDeleteReceipts_one:
+    "{{count}} recibo permanece en Recibos. Se elimina cualquier vínculo activo con esta programación.",
+  scheduleDeleteReceipts_other:
+    "{{count}} recibos permanecen en Recibos. Se eliminan los vínculos activos con esta programación.",
+  scheduleDeleteReview:
+    "Programaciones que se eliminarán al reintentar el guardado",
   selectionAddNew: "Agregar nuevo",
   datePickerNone: "NINGUNA",
   clearDate: "Borrar {{field}}",

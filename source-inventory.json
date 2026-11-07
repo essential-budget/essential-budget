@@ -5610,5 +5610,25 @@
   "scripts/tests/schedule-removal.database.test.ts": {
     "kind": "test",
     "reason": "Atomic schedule removal authority, full rollback, financial preservation, replay and restore coverage"
+  },
+  "packages/core/src/flow-removal-review.ts": {
+    "kind": "pure",
+    "reason": "Deterministic persisted omission and coherent review correlation for complete flow saves."
+  },
+  "packages/platform/src/flow-removal-impacts.ts": {
+    "kind": "effect",
+    "reason": "Bounded scoped schedule-impact reads and shared retry/cancellation orchestration."
+  },
+  "packages/platform/tests/flow-removal-impacts.integration.test.ts": {
+    "kind": "test",
+    "reason": "Review admission, cancellation, transient refusal and target isolation integration evidence."
+  },
+  "apps/web/src/ScheduleDeleteDialog.tsx": {
+    "kind": "effect",
+    "reason": "Retained scoped schedule-removal review and staged confirmation UI lifecycle."
+  },
+  "scripts/browser/schedule-deletion.spec.ts": {
+    "kind": "test",
+    "reason": "SQL-backed staged schedule removal, current impact, conflicts, recovery, authority and lifecycle browser evidence."
   }
 }

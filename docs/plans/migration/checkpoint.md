@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Retained schedule confirmation verified; preserve payment context (2026-11-07)
+
+The UI checkpoint is committed on `feature/schedule-deletion` after atomic-removal
+commit `796f9df`. Frontend is **0.0.110**; shared migration remains **0138**. Current
+impact confirmation stages removal; complete Save carries coherent child/root/
+revision reviews. Conflicts reread all current omissions in bounded batches,
+including newly observed children. Unknown commands retain exact journal replay.
+See [confirmation evidence](evidence/06.3-schedule-delete-ui.md).
+
+All seventeen static tasks, 1,408 units, 1,091 platform cases, ninety schedule/
+editor browser cases, sixteen entry/order regressions, 38 session cases, twenty
+mutation/recovery smoke cases and sixty retained render pairs pass. All 202 pure
+files meet per-file four-metric 100%. D1213 preserves the initial 3/4 fixture
+failure and corrected 36-case scope. Final logs and source/report bindings are
+under `.local/schedule-delete-ui/`; the final sequential graph completed. No full
+pre-push gate, real hosted service, packaged desktop, push or launch is claimed.
+
+**Next action:** add a permanent failing SQL regression for D1215, then preserve
+open payments' effective financial context before deletion clears their overrides
+or parent definitions. The owned disposable diagnostic in
+`.local/schedule-timing/payment-context-probe.ts` and its log reproduce an actual
+occurrence override followed by reviewed schedule removal: payment values and
+balances survive, but overridden account context does not. Cover schedule, flow,
+account and category deletion, existing history immutability, financial/source
+links, complete rollback, authoritative hints and independent portable restore.
+Reuse existing snapshot contracts and keep one atomic mutation/revision/receipt;
+do not invent context for already detached rows. Investigate archival history
+reuse before adding a new portable field. Current timing refusals stay enabled.
+Next migration **0139**; next unused defect **D1216**.
+
+Then correct D1214's starting-position classifier and implement explicit timing
+operations, occurrence consumers, Planner and first-empty Open Budget navigation.
+Its `.local/schedule-timing/classifier-probe.mjs` is diagnostic evidence, not a unit
+gate. Preserve D1208/D1209 and all other assigned findings. Phase 06.2, 06.3 and
+Phase 06 remain In progress. Continuous website/PWA authorization remains active
+through commits and compaction; GCP and desktop checks are not prerequisites.
+
 ## Atomic schedule removal verified; continue retained confirmation (2026-11-07)
 
 The reviewed removal command is committed with this checkpoint on

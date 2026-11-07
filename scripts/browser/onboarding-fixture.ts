@@ -68,6 +68,7 @@ export async function createOnboardingFixture(
     [];
   const failures: unknown[] = [];
   let lose: z.infer<typeof names> | undefined;
+  let lostRepliesRemaining = 0;
   let hold: z.infer<typeof names> | undefined;
   let release: () => void = () => {};
   let waiting = false;
@@ -82,8 +83,9 @@ export async function createOnboardingFixture(
     failures,
     query,
     dispose: () => database.dispose(),
-    loseNext: (name: z.infer<typeof names>) => {
+    loseNext: (name: z.infer<typeof names>, count: 1 | 2 = 1) => {
       lose = name;
+      lostRepliesRemaining = count;
     },
     holdNext: (name: z.infer<typeof names>) => {
       hold = name;
@@ -148,7 +150,8 @@ export async function createOnboardingFixture(
             waiting = false;
           }
           if (value.ok && name === lose) {
-            lose = undefined;
+            lostRepliesRemaining -= 1;
+            if (lostRepliesRemaining === 0) lose = undefined;
             return Response.json(
               { message: "Synthetic lost response" },
               { status: 503 },

@@ -21,6 +21,8 @@ import {
   flowFormCommand,
   flowFormDirty,
   flowFormInput,
+  flowFormRemovalReview,
+  readFlowRemovalImpacts,
   initialFlowForm,
   initialScheduleForm,
   scheduleFormInput,
@@ -32,6 +34,8 @@ import {
   type FlowCollection,
   type FlowCommand,
   type FlowEntity,
+  type BrowserSession,
+  type ScheduleDeletionImpact,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "./LocaleProvider.js";
 import { useApiRequest } from "./useApiRequest.js";
@@ -40,12 +44,17 @@ import { VersionConflictModal } from "./VersionConflictModal.js";
 import { FlowFields } from "./FlowFields.js";
 import { ScheduleFields } from "./ScheduleFields.js";
 import { ScheduleSummary } from "./ScheduleSummary.js";
+import {
+  ScheduleDeleteDialog,
+  ScheduleDeletionSummary,
+} from "./ScheduleDeleteDialog.js";
 import { Icon } from "./components/Icon.js";
 import { IconButton } from "./components/IconButton.js";
 import "./FlowFormDialog.scss";
 
 /** One mounted editor owns one complete baseline and one exact uncertain command. */
 export function FlowFormDialog({
+  controller,
   store,
   accountStore,
   categoryStore,
@@ -55,6 +64,7 @@ export function FlowFormDialog({
   onClose,
   onDelete,
 }: {
+  controller: BrowserSession;
   store: FlowCollection;
   accountStore: AccountCollection;
   categoryStore: CategoryCollection;
@@ -101,6 +111,12 @@ export function FlowFormDialog({
     initial.schedules.length === 1 ? [initial.schedules[0]!.key] : [],
   );
   const [removeKey, setRemoveKey] = useState<string | null>(null);
+  const [removalImpacts, setRemovalImpacts] = useState<
+    ScheduleDeletionImpact[]
+  >([]);
+  const [conflictRemovalImpacts, setConflictRemovalImpacts] = useState<
+    ScheduleDeletionImpact[]
+  >([]);
   const [pinned, setPinned] = useState(false);
   const [conflictEpoch, setConflictEpoch] = useState(0);
   const [showConflict, setShowConflict] = useState(false);
@@ -125,6 +141,7 @@ export function FlowFormDialog({
     accounts.pending.length > 0 ||
     categories.pending.length > 0;
   const disabled =
+    removeKey !== null ||
     pinned ||
     conflict ||
     readOnly ||
@@ -162,6 +179,13 @@ export function FlowFormDialog({
       entry.requestId === command.current?.requestId &&
       entry.status === "saving",
   );
+  const removing = draft.schedules.find(
+    (schedule) => schedule.key === removeKey,
+  );
+  const beginConflict = () => {
+    setConflictEpoch((epoch) => epoch + 1);
+    setShowConflict(true);
+  };
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -194,6 +218,7 @@ export function FlowFormDialog({
     const owner = new AbortController();
     setReadingConflict(true);
     setConflictFlow(null);
+    setConflictRemovalImpacts([]);
     setConflictError(null);
     void requestOrThrow(
       () =>
@@ -207,7 +232,7 @@ export function FlowFormDialog({
         showErrorToast: false,
       },
     )
-      .then(() => {
+      .then(async () => {
         if (owner.signal.aborted) return;
         const snapshot = store.getSnapshot();
         const current = snapshot.confirmed.find(
@@ -218,6 +243,27 @@ export function FlowFormDialog({
           (snapshot.permission !== "owner" && snapshot.permission !== "edit")
         )
           throw platformError("denied");
+        const fields = flowFormInput(
+          draft,
+          snapshot.budgetId,
+          accountStore.getSnapshot().confirmed,
+          categoryStore.getSnapshot().confirmed,
+          format.currency,
+          format.locale,
+        );
+        if (!fields) throw platformError("invalid_input");
+        const ready = controller.ready();
+        const reviews = await readFlowRemovalImpacts(
+          ready.data,
+          ready.context,
+          current,
+          fields,
+          owner.signal,
+        );
+        if (owner.signal.aborted) return;
+        if (flowFormRemovalReview(current, fields, reviews).state === "changed")
+          throw platformError("version_conflict");
+        setConflictRemovalImpacts(reviews);
         setConflictFlow(current);
       })
       .catch((error: unknown) => {
@@ -233,10 +279,17 @@ export function FlowFormDialog({
     store,
     accountStore,
     categoryStore,
+    controller,
+    draft,
+    format,
     requestOrThrow,
     t,
   ]);
-  const save = async (signal: AbortSignal, reviewed?: Readonly<FlowEntity>) => {
+  const save = async (
+    signal: AbortSignal,
+    reviewed?: Readonly<FlowEntity>,
+    reviewedImpacts?: ScheduleDeletionImpact[],
+  ) => {
     if (!writable || state.closed) throw platformError("denied");
     if (conflict && reviewed === undefined)
       throw platformError("version_conflict");
@@ -253,11 +306,24 @@ export function FlowFormDialog({
         )
       )
         throw platformError("version_conflict");
+      const target = reviewed ?? baseline;
+      const review = target
+        ? flowFormRemovalReview(
+            target,
+            input,
+            reviewedImpacts ?? removalImpacts,
+          )
+        : { state: "ready" as const, review: null };
+      if (review.state === "changed") {
+        beginConflict();
+        throw platformError("version_conflict");
+      }
       command.current = flowFormCommand(
         crypto.randomUUID(),
         state.budgetId,
-        reviewed ?? baseline,
+        target,
         input,
+        review.review ?? undefined,
       );
       setPinned(true);
     }
@@ -288,10 +354,7 @@ export function FlowFormDialog({
         signal,
         showErrorToast: false,
         optimistic: true,
-        onVersionConflict: () => {
-          setConflictEpoch((epoch) => epoch + 1);
-          setShowConflict(true);
-        },
+        onVersionConflict: beginConflict,
         onError: (error) => {
           if (error.code !== "transport_outcome_unknown") {
             command.current = null;
@@ -314,7 +377,7 @@ export function FlowFormDialog({
     setRetrying(true);
     setConflictError(null);
     try {
-      await save(owner.signal, conflictFlow);
+      await save(owner.signal, conflictFlow, conflictRemovalImpacts);
       if (!owner.signal.aborted) onClose();
     } catch (error) {
       if (!owner.signal.aborted) setConflictError(error);
@@ -333,10 +396,11 @@ export function FlowFormDialog({
         onPresented={() => {
           if (!readOnly) void nameInput.current?.setFocus();
         }}
-        busy={showConflict || retrying}
+        busy={showConflict || retrying || removeKey !== null}
         dirty={!readOnly && flowFormDirty(initial, draft)}
         {...(writable ? { onSave: (signal: AbortSignal) => save(signal) } : {})}
         saveDisabled={
+          removeKey !== null ||
           conflict ||
           pending ||
           state.recoveryError ||
@@ -507,33 +571,35 @@ export function FlowFormDialog({
           </div>
         )}
       </StandardModalLayout>
-      {removeKey && !disabled && (
-        <StandardModalLayout
-          isOpen
-          title={t("scheduleRemove")}
+      {removing && !pinned && !conflict && !readOnly && (
+        <ScheduleDeleteDialog
+          key={removing.key}
+          controller={controller}
+          store={store}
+          flow={baseline}
+          scheduleId={removing.id ?? null}
+          number={draft.schedules.indexOf(removing) + 1}
           onClose={() => setRemoveKey(null)}
-        >
-          <div className="ion-padding">
-            <p>{t("scheduleRemoveQuestion")}</p>
-            <IonButton
-              color="danger"
-              onClick={() => {
-                setDraft((value) => ({
-                  ...value,
-                  schedules: value.schedules.filter(
-                    (row) => row.key !== removeKey,
-                  ),
-                }));
-                setRemoveKey(null);
-              }}
-            >
-              {t("scheduleRemove")}
-            </IonButton>
-            <IonButton fill="clear" onClick={() => setRemoveKey(null)}>
-              {t("cancel")}
-            </IonButton>
-          </div>
-        </StandardModalLayout>
+          onConfirm={(impact) => {
+            if (impact)
+              setRemovalImpacts((values) => [
+                ...values.filter(
+                  (value) => value.scheduleId !== impact.scheduleId,
+                ),
+                impact,
+              ]);
+            setDraft((value) => ({
+              ...value,
+              schedules: value.schedules.filter(
+                (row) => row.key !== removing.key,
+              ),
+            }));
+            setExpanded((values) =>
+              values.filter((key) => key !== removing.key),
+            );
+            setRemoveKey(null);
+          }}
+        />
       )}
       {showConflict && baseline && (
         <VersionConflictModal
@@ -622,6 +688,29 @@ export function FlowFormDialog({
                     </dd>
                   </div>
                 ))}
+                {conflictRemovalImpacts.length > 0 && (
+                  <>
+                    <dt>{t("scheduleDeleteReview")}</dt>
+                    <dd className="readable-fonts">
+                      {conflictRemovalImpacts.map((impact) => (
+                        <div key={impact.scheduleId}>
+                          <p>
+                            <strong>
+                              {t("scheduleLabel", {
+                                number:
+                                  conflictFlow.schedules.findIndex(
+                                    (schedule) =>
+                                      schedule.id === impact.scheduleId,
+                                  ) + 1,
+                              })}
+                            </strong>
+                          </p>
+                          <ScheduleDeletionSummary impact={impact} />
+                        </div>
+                      ))}
+                    </dd>
+                  </>
+                )}
               </dl>
             )
           }

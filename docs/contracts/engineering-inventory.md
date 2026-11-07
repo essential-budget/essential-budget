@@ -2,6 +2,20 @@
 
 Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1403 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
+## Retained schedule confirmation in 06.3
+
+Core owns the pure persisted-omission and coherent review helper; platform owns
+bounded concurrent impact reads and their cancellation/retry lifecycle. The
+shared flow editor owns staged review and bilingual confirmation through the
+existing modal and mutation contracts. The handwritten inventory covers 1,408
+files; all 202 pure files meet per-file four-metric 100% across 1,408 units.
+All 1,091 platform cases, seventeen static tasks, 90 schedule/editor browser cases,
+sixteen entry/order regressions, 38 session cases, twenty smoke cases and sixty
+retained render pairs pass. No migration, archive format or dependency changes;
+frontend advances to 0.0.110. D1215 effective payment-context preservation remains
+a required backend correction before complete historical acceptance. See
+[confirmation evidence](../plans/migration/evidence/06.3-schedule-delete-ui.md).
+
 ## Atomic reviewed schedule removal in 06.3
 
 Existing pure flow schemas and receipt correlation now support an explicit
