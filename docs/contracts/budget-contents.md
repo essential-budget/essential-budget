@@ -159,6 +159,37 @@ It provides information for review, not a deletion authorization token. The late
 atomic deletion/reassignment command must recheck the current writer, reviewed
 versions, scope revision and dependencies together before changing anything.
 
+## Current schedule deletion impact
+
+`readScheduleDeletionImpact` accepts only `{ budgetId, flowId, scheduleId }` and
+routes through `schedule-deletion.read` to `fn_schedule_deletion_read`. Current
+budget owners/editors receive one stable authorized snapshot of the complete
+flow aggregate, budget revision, exact schedule identity and its dependency
+counts. Missing, foreign and mismatched targets share the denied result;
+instance administration alone provides no budget access.
+
+Counts cover target-schedule occurrence changes, resolved/deleted markers,
+history, transactions, linked receipts and receipt postings. Other schedules in
+the same flow are excluded from these counts. Historical and financial records
+are identified by immutable budget/schedule identity, so partially or fully
+detached live links do not hide them. A row reached by several links is counted
+once. These retained-record counts do not imply deletion or balance reversal.
+Flow-wide product mappings and receipt sync rules are not schedule dependencies.
+
+The strict shared schema validates nonnegative safe counts, aggregate ownership,
+target presence and exact marker counts. The adapter correlates all three request
+identities and retains session fencing, caller cancellation, bounded deadlines
+and guaranteed request-slot cleanup. Malformed or mismatched snapshots become
+retryable read errors. Deferred native dispatch remains explicitly unavailable;
+the shared SQL function exists in both catalogs.
+
+Shared migration `0137` adds this read with explicit execution grants and a fixed
+search path. It writes no financial, reference, revision or delivery row and
+changes no stored field or archive format. The read is review information only.
+The subsequent explicit schedule operation must recheck authority, versions,
+revision and dependencies in its complete flow transaction. Existing refusal of
+dependent schedule removal remains until that command is implemented and verified.
+
 ## Budget-entry lifetime
 
 `BrowserSession.ready().budgetEntry` owns a single active financial opening for

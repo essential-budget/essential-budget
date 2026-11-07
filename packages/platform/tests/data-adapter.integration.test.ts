@@ -548,6 +548,192 @@ describe("authorized flow deletion impact", () => {
   });
 });
 
+describe("authorized schedule deletion impact", () => {
+  const scheduleId = "00000000-0000-4000-8000-000000000003";
+  const request = { budgetId: id, flowId: other, scheduleId };
+  const ownership = {
+    budgetId: id,
+    permission: "owner",
+    scopeRevision: 2,
+    flow: {
+      id: other,
+      budgetId: id,
+      version: 2,
+      name: "Synthetic flow",
+      description: null,
+      accountId: id,
+      categoryId: id,
+      transferToAccountId: null,
+      autoPay: false,
+      showProgress: false,
+      spansPeriod: false,
+      bankDescription: null,
+      sortOrder: "1",
+      schedules: [
+        {
+          id: scheduleId,
+          budgetId: id,
+          flowId: other,
+          amount: 125,
+          kind: "one-time",
+          oneTimeDate: "2026-10-18",
+          startDate: null,
+          intervalEvery: null,
+          endDate: null,
+          startingPosition: 1,
+          weekdays: [],
+          monthDays: [],
+          resolvedPositions: [],
+          deletedPositions: [],
+          createdAt: "2026-10-18T00:00:00.000Z",
+          updatedAt: "2026-10-18T00:00:00.000Z",
+          version: 1,
+        },
+      ],
+      createdAt: "2026-10-18T00:00:00.000Z",
+      updatedAt: "2026-10-18T00:00:00.000Z",
+    },
+    scheduleId,
+    affected: {
+      occurrenceChanges: 0,
+      resolvedOccurrences: 0,
+      deletedOccurrences: 0,
+      history: 0,
+      transactions: 0,
+      linkedReceipts: 0,
+      receiptPostings: 0,
+    },
+  };
+  it("validates its target before dispatch and rejects malformed or foreign snapshots", async () => {
+    let response: unknown = ownership;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.readScheduleDeletionImpact(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request),
+    ).resolves.toEqual(ownership);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "schedule-deletion.read",
+      request,
+    });
+    for (const target of [
+      { ...request, flowId: id },
+      { ...request, scheduleId: other },
+    ])
+      await expect(
+        state.adapter.readScheduleDeletionImpact(state.session, target),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    for (const invalid of [
+      {
+        ...ownership,
+        budgetId: other,
+        flow: {
+          ...ownership.flow,
+          budgetId: other,
+          schedules: ownership.flow.schedules.map((row) => ({
+            ...row,
+            budgetId: other,
+          })),
+        },
+      },
+      { ...ownership, flow: { ...ownership.flow, id } },
+      { ...ownership, affected: { ...ownership.affected, history: -1 } },
+      { ...ownership, owners: [id] },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readScheduleDeletionImpact(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    state.scope.clear();
+  });
+  it("fences a late deletion impact read when the session closes", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const result = expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    state.scope.clear();
+    await result;
+    pending.resolve(ownership);
+  });
+  it("bounds slow impact analysis and releases its slot for retry", async () => {
+    vi.useFakeTimers();
+    const pending = deferred();
+    let slow = true;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return slow ? pending.promise : ownership;
+    });
+    const outcome = expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    slow = false;
+    await expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request),
+    ).resolves.toEqual(ownership);
+    pending.resolve(ownership);
+    state.scope.clear();
+  });
+  it("cancels an admitted review without accepting a late snapshot", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const controller = new AbortController();
+    const outcome = expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request, {
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    controller.abort();
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    pending.resolve(ownership);
+    state.scope.clear();
+  });
+  it("keeps deferred native deletion impact reads explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readScheduleDeletionImpact(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
 describe("personal budget navigation adapter", () => {
   const navigation = {
     selectedBudgetId: id,

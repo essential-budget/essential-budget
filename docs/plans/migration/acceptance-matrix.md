@@ -1,29 +1,27 @@
 # Acceptance and evidence matrix
 
-Website/PWA implementation resumed on 2026-11-07 on `feature/flow-deletion`
-from consolidated `main`. The earlier private-push diagnostics remain separate;
-no push, deployment or complete pre-push gate is claimed here.
+The [06.3 current schedule-deletion impact checkpoint](evidence/06.3-schedule-deletion-impact.md)
+adds a stable authorized read with exact budget/flow/schedule correlation,
+target-only dependency counts and complete current versions. All 77 selected SQL
+cases, 1,403 units, 1,086 platform integrations, seventeen static/build/component
+tasks and twenty mutation/recovery smoke cases pass. All 201 pure files meet
+per-file four-metric 100%; both raw catalogs reproduce. Shared migration is 0137,
+and frontend remains 0.0.109. Work continues on `feature/schedule-deletion`, based
+on the retained deletion UI checkpoint `5eb2938`.
 
-The [06.3 retained flow-deletion confirmation](evidence/06.3-flow-delete-ui.md)
-connects current-impact review, explicit optional product reassignment and exact
-uncertain recovery to the toolbar and editor in English/Spanish. All 42 deletion
-browser cases and forty retained visual pairs pass. All 1,400 units, 1,080 platform
-integrations, seventeen static/build/component tasks, ten Auth/session cases and
-twenty mutation/recovery smoke cases pass. All 200 pure files meet per-file
-four-metric 100%. Frontend advances to 0.0.109.
+Continue immediately with explicit atomic schedule removal in complete flow
+updates, then its retained editor confirmation, timing operations, occurrence
+changes, Planner and first-empty Open Budget navigation. Keep existing dependent
+schedule refusal until the reviewed operation and recovery/security proof exist.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+GCP and deferred desktop validation are not prerequisites. Passing checkpoints
+remain continuation points. Follow the [current session handoff](checkpoint.md).
 
-The broader browser graph finishes 108/112; D1207/D1209 retain the settings-session
-findings and D1208 retains the repeated WebKit reload page error. The evidence
-records focused follow-up results without relabeling either failed invocation or
-claiming a complete browser gate. The earlier atomic command's 155 distinct SQL
-cases retain their original scope.
-
-Continue immediately with the schedule-deletion impact read, then explicit atomic
-schedule/history operations, occurrence changes, Planner and complete first-empty
-navigation. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole product
-acceptance row advances. GCP and deferred desktop validation are not prerequisites.
-Passing checkpoints remain continuation points. Follow the
-[current session handoff](checkpoint.md).
+The [retained flow-deletion UI](evidence/06.3-flow-delete-ui.md) retains its 42
+passing deletion cases and forty visual pairs. Its broader failed browser runs
+remain failed; D1208's WebKit reload error and D1209's settings bootstrap finding
+remain open. No complete browser/pre-push gate, push, deployment or launch is
+claimed here. Earlier private-push diagnostics retain their separate scope.
 
 Earlier checkpoints below retain their original scope and results; the continuation
 boundary above supersedes their next-action notes.

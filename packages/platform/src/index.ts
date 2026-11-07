@@ -452,6 +452,7 @@ export type { BudgetCategorySession } from "./budget-category-session.js";
 
 export type { CategoryDeletionImpact } from "@essential-budget/core";
 export type { FlowDeletionImpact } from "@essential-budget/core";
+export type { ScheduleDeletionImpact } from "@essential-budget/core";
 
 export {
   createFlowCollection,

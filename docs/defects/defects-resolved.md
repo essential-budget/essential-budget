@@ -1,5 +1,30 @@
 # Resolved defects
 
+## D1210: Schedule impact omits financial history after every live link is detached
+
+Found during final review of the uncommitted schedule-impact read. The existing
+`fn_schedule_has_dependencies` checks stable `schedule_id` references in history,
+transactions, receipts and postings. The new review instead counts live links
+and selected history change/marker paths, so fully detached records of the same
+schedule can disappear from the warning while still blocking ordinary deletion.
+Add explicit fully detached history and financial-link cases, then use the
+same immutable budget/schedule identity for these counts. Keep authorization,
+sibling exclusion and all financial rows unchanged. Initial 75-case SQL and other
+passing graphs retain their earlier source scope. Both new regressions fail as
+expected against the original read: history, payment, receipt and posting counts
+are zero instead of one. Preserve `detached-regression.log`. The read now counts
+these records by immutable budget/schedule identity; final verification is pending.
+
+Resolution: the read uses immutable budget/schedule identity for retained
+history, transactions, receipts and postings. The two original negative cases
+remain in the suite and pass alongside all 77 final selected SQL cases, including
+read-only snapshots, sibling isolation, privilege matrix and both catalogs.
+All seventeen final static/build/component tasks and twenty final mutation smoke
+cases pass. The 201 pure sources and platform implementation/tests match their
+passing coverage/integration bindings. No financial row, assertion, deadline or
+quota changed; no new hygiene exclusion was added. Preserve the failed targeted
+regression and initial/final logs under `.local/schedule-delete-impact/`.
+
 ## D1207: Existing enlarged-text setup intermittently loses settings-slider focus
 
 The flow-deletion regression graph fails Chromium's Spanish enlarged-text case

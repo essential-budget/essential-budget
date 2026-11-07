@@ -5586,5 +5586,21 @@
   "scripts/browser/flow-deletion.spec.ts": {
     "kind": "test",
     "reason": "Browser deletion review, authorization, conflict, recovery and financial preservation checks against disposable SQL."
+  },
+  "packages/core/src/schedule-deletion.ts": {
+    "kind": "pure",
+    "reason": "Strict schedule deletion impact schema, aggregate consistency and exact target correlation"
+  },
+  "packages/core/tests/schedule-deletion.unit.test.ts": {
+    "kind": "test",
+    "reason": "Schedule impact schema and request correlation boundary coverage"
+  },
+  "supabase/migrations/0137_schedule_deletion_impact.sql": {
+    "kind": "effect",
+    "reason": "Stable authorized selected-schedule dependency snapshot"
+  },
+  "scripts/tests/schedule-deletion-impact.database.test.ts": {
+    "kind": "test",
+    "reason": "Current schedule impact authority, sibling isolation, detached history and read-only SQL proof"
   }
 }

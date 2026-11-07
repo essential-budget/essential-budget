@@ -303,3 +303,24 @@ it("refuses flow impact at the native transport before preparing an IPC request"
   expect(dispatched).not.toHaveBeenCalled();
   scope.clear();
 });
+
+it("refuses schedule impact at the native transport before preparing an IPC request", async () => {
+  const scope = createAdapterScope();
+  const connection = scope.select({ connectionId: id, mode: "local" });
+  const session = scope.bind(connection, ready);
+  const effects = { callId: vi.fn(() => id), invoke: vi.fn() };
+  const dispatched = vi.fn();
+  await expect(
+    createNativeDataTransport(effects).execute({
+      operation: "schedule-deletion.read",
+      context: session,
+      request: { budgetId: id, flowId: other, scheduleId: id },
+      signal: new AbortController().signal,
+      dispatched,
+    }),
+  ).rejects.toMatchObject({ code: "capability_unavailable" });
+  expect(effects.callId).not.toHaveBeenCalled();
+  expect(effects.invoke).not.toHaveBeenCalled();
+  expect(dispatched).not.toHaveBeenCalled();
+  scope.clear();
+});

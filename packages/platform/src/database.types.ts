@@ -1774,6 +1774,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_schedule_deletion_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_search_reindex: {
         Args: {
           request: DatabaseJson | null;

@@ -817,6 +817,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0136_flow_deletion.sql",
       "sha256": "851526162a182a34ac54907704e71ddb208b79ff89951075382ff3162d8ae238"
+    },
+    {
+      "id": "0137_schedule_deletion_impact",
+      "scope": "shared",
+      "file": "supabase/migrations/0137_schedule_deletion_impact.sql",
+      "sha256": "bb4508a340c7ea06f3ef99d25c3a637b3972289c88ce9d8c45d6881f6fee3cc2"
     }
   ]
 }

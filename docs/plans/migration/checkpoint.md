@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Schedule deletion impact verified; continue atomic removal (2026-11-07)
+
+The schedule-impact dependency is committed with this checkpoint on
+`feature/schedule-deletion`, based on retained flow-deletion UI commit `5eb2938`.
+Shared migration **0137** adds the stable authorized read; strict schemas,
+exact target correlation, adapter/RPC mapping and both generated catalogs are
+included. Frontend remains **0.0.109**. See
+[the impact evidence](evidence/06.3-schedule-deletion-impact.md).
+
+All 77 selected SQL cases, 1,403 units, 1,086 platform integrations, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass.
+All 201 pure TypeScript files meet per-file four-metric 100%; both catalogs
+reproduce. Current authority, exact child versions/revision, target-only counts,
+partially/fully detached history, read-only behavior and canceled/expired reads have
+executed coverage. Private logs and exact source/report bindings are under
+`.local/schedule-delete-impact/`. The compiled local baseline has its own fixture
+scope; no packaged desktop, real hosted service, complete browser/pre-push gate,
+push or launch is claimed. D1210 is resolved after two failing original
+regressions and the final 77-case pass; initial results retain their source scope.
+No new unresolved slice finding remains.
+
+Continue immediately with explicit schedule removal inside complete `flow.update`
+transactions, using migration **0138**. Add optional reviewed scope revision and
+unique removed child versions; require those children absent from the complete
+schedule patch. Preserve ordinary commands and their existing dependency refusal
+when no explicit review is supplied. Keep current metadata eligibility checks
+before cleanup so removal cannot bypass financial reference rules. Remove only
+reviewed definitions/changes/markers, detach obsolete live links and preserve
+historical identities, existing flow links, financial effects, receipt/source
+associations, sibling schedules and matching guards. One revision/delivery and
+one exact receipt must include the complete save and cleanup. Verify rollback,
+current-authority replay, exact unknown recovery and restored financial links
+before adding the retained editor confirmation. Portable design is in `.local/schedule-delete-impact/next-slice.md` and an
+unapplied helper draft is `.local/schedule-removal/helper.sql`; neither is passing
+operation evidence. Use only supported occurrence/history/transaction hints,
+complete flow aggregates for schedules, and budget invalidation for receipt data.
+
+Then implement timing operations, occurrence-change consumers, Planner and
+first-empty Open Budget navigation. The next unused defect is **D1211**. Preserve
+D1080, D1164, D1198, D1208 and D1209's assigned findings; the previous failed
+browser runs retain their original scope. Phase 06.2, 06.3 and Phase 06 remain
+In progress. Continuous website/PWA implementation remains authorized through
+passing checkpoints and compaction; GCP and desktop checks are not prerequisites.
+
 ## Retained flow deletion verified; continue schedule impact (2026-11-07)
 
 The retained bilingual confirmation, toolbar/editor entry points, current-impact
