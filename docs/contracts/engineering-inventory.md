@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1401 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1403 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic reviewed schedule removal in 06.3
+
+Existing pure flow schemas and receipt correlation now support an explicit
+removal review within complete flow updates. Shared migration `0138` extends the
+normalizer/dispatcher and adds a private helper; current collection/journal effect
+ownership remains unchanged. Both catalogs, routine inventories and 1,403-file
+source classification include this boundary. All 201 pure files retain per-file
+four-metric 100% across 1,405 units. All 332 selected SQL cases, 1,087 platform
+integrations, seventeen static/build/component tasks and twenty mutation/recovery
+smoke cases pass. No UI, stored field, archive or dependency changes;
+frontend remains 0.0.109. See
+[removal evidence](../plans/migration/evidence/06.3-schedule-removal.md).
 
 ## Current schedule deletion impact in 06.3
 

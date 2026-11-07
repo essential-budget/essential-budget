@@ -158,6 +158,25 @@ export const flowOrderSchema = z
       new Set(order.map((entry) => entry.flowId)).size === order.length,
   );
 export type FlowOrder = z.infer<typeof flowOrderSchema>;
+export const flowScheduleRemovalReviewSchema = z.strictObject({
+  expectedScopeRevision: countSchema,
+  schedules: z
+    .array(
+      z.strictObject({
+        scheduleId: uuidSchema,
+        expectedVersion: versionSchema,
+      }),
+    )
+    .min(1)
+    .refine(
+      (entries) =>
+        new Set(entries.map((entry) => entry.scheduleId)).size ===
+        entries.length,
+    ),
+});
+export type FlowScheduleRemovalReview = z.infer<
+  typeof flowScheduleRemovalReviewSchema
+>;
 export const flowCommandSchema = z.discriminatedUnion("command", [
   z
     .strictObject({
@@ -199,24 +218,37 @@ export const flowCommandSchema = z.discriminatedUnion("command", [
       })
       .refine((value) => value.accountId !== value.transferToAccountId),
   }),
-  z.strictObject({
-    command: z.literal("flow.update"),
-    requestId: uuidSchema,
-    budgetId: uuidSchema,
-    flowId: uuidSchema,
-    expectedVersion: versionSchema,
-    patch: z
-      .strictObject({ ...writable, schedules: updatedSchedulesSchema })
-      .partial()
-      .refine((value) =>
-        Object.values(value).some((field) => field !== undefined),
-      )
-      .refine(
-        (value) =>
-          value.accountId === undefined ||
-          value.accountId !== value.transferToAccountId,
-      ),
-  }),
+  z
+    .strictObject({
+      command: z.literal("flow.update"),
+      requestId: uuidSchema,
+      budgetId: uuidSchema,
+      flowId: uuidSchema,
+      expectedVersion: versionSchema,
+      scheduleRemovals: flowScheduleRemovalReviewSchema.optional(),
+      patch: z
+        .strictObject({ ...writable, schedules: updatedSchedulesSchema })
+        .partial()
+        .refine((value) =>
+          Object.values(value).some((field) => field !== undefined),
+        )
+        .refine(
+          (value) =>
+            value.accountId === undefined ||
+            value.accountId !== value.transferToAccountId,
+        ),
+    })
+    .refine(
+      (value) =>
+        value.scheduleRemovals === undefined ||
+        (value.patch.schedules !== undefined &&
+          value.scheduleRemovals.schedules.every(
+            (removed) =>
+              !value.patch.schedules!.some(
+                (retained) => retained.id === removed.scheduleId,
+              ),
+          )),
+    ),
 ]);
 export const flowMutationResultSchema = z
   .strictObject({

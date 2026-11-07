@@ -186,9 +186,43 @@ the shared SQL function exists in both catalogs.
 Shared migration `0137` adds this read with explicit execution grants and a fixed
 search path. It writes no financial, reference, revision or delivery row and
 changes no stored field or archive format. The read is review information only.
-The subsequent explicit schedule operation must recheck authority, versions,
-revision and dependencies in its complete flow transaction. Existing refusal of
-dependent schedule removal remains until that command is implemented and verified.
+The explicit schedule operation rechecks authority, versions, revision and
+dependencies in its complete flow transaction, as described below.
+
+## Atomic reviewed schedule removal
+
+`flow.update` accepts optional `scheduleRemovals` containing the reviewed budget
+revision and a nonempty unique list of schedule IDs with expected child versions.
+Every reviewed child must be absent from the complete `patch.schedules` array.
+Ordinary updates retain their existing dependency refusal. No removal review is
+accepted on another command or without the complete schedule patch.
+
+Shared migration `0138` keeps authorization, the budget lock, root version and
+financial metadata eligibility checks in the existing transaction. The private
+helper checks the current scope revision and exact same-budget, same-flow child
+membership and versions. Current authority is checked before exact receipt replay;
+changed request contents cannot reuse an earlier request ID.
+
+Only reviewed definitions, occurrence customizations and position markers are
+removed. History loses obsolete live-schedule and customization links; payments,
+receipts and postings lose their obsolete live-schedule links. Changed surviving
+rows advance once. Immutable schedule/position identities, existing flow links,
+historical snapshots, financial contributions, source/import associations and
+receipt-posting relationships survive. Fully detached records remain unchanged.
+Sibling schedules and flow-wide product mappings and matching rules survive.
+
+Cleanup and the complete remaining save commit together. A later invalid child,
+unreviewed dependent omission, stale review, permission refusal or overflow rolls
+back every prepared change, including revision, delivery and receipt rows. Timing
+changes to retained dependent schedules still refuse; this operation does not
+implement reviewed timing resets or truncation.
+
+One revision carries supported occurrence-change, history and transaction hints,
+the complete flow aggregate and budget invalidation for receipt consumers. The
+exact receipt contains the saved aggregate at the next reviewed revision. Existing
+scoped collection/journal recovery retries the same complete command after a lost
+response, including when a reload already observes the removed child absent.
+No stored financial field, archive format, public RPC or dependency is added.
 
 ## Budget-entry lifetime
 

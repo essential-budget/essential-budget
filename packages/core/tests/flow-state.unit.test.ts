@@ -490,3 +490,43 @@ it("owns immutable weekly and monthly optimistic timing arrays", () => {
     expect(Object.isFrozen(selection)).toBe(false);
   }
 });
+
+it("binds a reviewed schedule removal to its complete committed aggregate and next scope revision", () => {
+  const command = flowCommandSchema.parse({
+    ...update,
+    patch: { name: "Synthetic saved", schedules: [] },
+    scheduleRemovals: {
+      expectedScopeRevision: 7,
+      schedules: [
+        { scheduleId: schedule.id, expectedVersion: schedule.version },
+      ],
+    },
+  });
+  const saved = { ...flow, name: "Synthetic saved", version: 2, schedules: [] };
+  const committed = receipt(saved, 8);
+  expect(matchesFlowReceipt(command, committed)).toBe(true);
+  expect(matchesFlowReceipt(command, receipt(saved, 7))).toBe(false);
+  expect(matchesFlowReceipt(command, receipt(saved, 9))).toBe(false);
+  expect(
+    matchesFlowReceipt(
+      {
+        ...command,
+        scheduleRemovals: {
+          expectedScopeRevision: Number.MAX_SAFE_INTEGER,
+          schedules: [{ scheduleId: schedule.id, expectedVersion: 1 }],
+        },
+      },
+      committed,
+    ),
+  ).toBe(false);
+  expect(
+    matchesFlowReceipt(
+      command,
+      receipt({ ...saved, schedules: [schedule] }, 8),
+    ),
+  ).toBe(false);
+  const before = initialFlowRecords(read([flow], 7));
+  const after = applyFlowReceipt(before, committed);
+  expect(after.rows[0]?.schedules).toEqual([]);
+  expect(applyFlowRead(after, read([flow], 7))).toEqual(after);
+});

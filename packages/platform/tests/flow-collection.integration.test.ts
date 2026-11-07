@@ -735,3 +735,68 @@ it("keeps a deletion uncertain when the transport returns another flow's tombsto
   ]);
   f.store.dispose();
 });
+
+it("recovers the exact reviewed schedule removal after reload with the child already absent", async () => {
+  const used: FlowEntity = {
+    ...entity,
+    schedules: [
+      {
+        id: third,
+        budgetId: id,
+        flowId: id,
+        amount: 125,
+        kind: "one-time",
+        oneTimeDate: "2026-11-06",
+        startDate: null,
+        intervalEvery: null,
+        endDate: null,
+        startingPosition: 1,
+        weekdays: [],
+        monthDays: [],
+        resolvedPositions: [1],
+        deletedPositions: [],
+        version: 1,
+        createdAt: entity.createdAt,
+        updatedAt: entity.updatedAt,
+      },
+    ],
+  };
+  const reviewed = flowCommandSchema.parse({
+    ...command,
+    patch: { name: "Renamed", schedules: [] },
+    scheduleRemovals: {
+      expectedScopeRevision: 4,
+      schedules: [{ scheduleId: third, expectedVersion: 1 }],
+    },
+  });
+  const f = fixture({ items: [used] });
+  const pending = f.store.mutate(reviewed);
+  expect(f.journal.read()).toEqual([reviewed]);
+  f.write.reject(platformError("transport_outcome_unknown"));
+  await expect(pending).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  f.store.dispose();
+  const reloaded = fixture({ storage: f.storage, items: [used] });
+  reloaded.read.resolve({
+    ...initial,
+    items: [receipt.entities[0]!.entity],
+    scopeRevision: 5,
+  });
+  await reloaded.store.refresh();
+  expect(reloaded.store.getSnapshot().confirmed[0]!.schedules).toEqual([]);
+  const retry = reloaded.store.retry(other);
+  reloaded.write.resolve(receipt);
+  await retry;
+  expect(reloaded.data.mutateFlow).toHaveBeenCalledExactlyOnceWith(
+    context,
+    reviewed,
+    { signal: expect.any(AbortSignal) },
+  );
+  expect(reloaded.data.mutateFlow.mock.calls[0]?.[2]?.signal?.aborted).toBe(
+    true,
+  );
+  expect(reloaded.store.getSnapshot().confirmed[0]!.schedules).toEqual([]);
+  expect(reloaded.journal.read()).toEqual([]);
+  reloaded.store.dispose();
+});

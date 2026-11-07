@@ -76,6 +76,15 @@ export function matchesFlowReceipt(
     entity.version !== requested.expectedVersion + 1
   )
     return false;
+  if (
+    requested.command === "flow.update" &&
+    requested.scheduleRemovals !== undefined &&
+    (requested.scheduleRemovals.expectedScopeRevision ===
+      Number.MAX_SAFE_INTEGER ||
+      result.data.scopeRevision !==
+        requested.scheduleRemovals.expectedScopeRevision + 1)
+  )
+    return false;
   const fields =
     requested.command === "flow.create" ? requested.input : requested.patch;
   const { schedules, ...metadata } = fields;

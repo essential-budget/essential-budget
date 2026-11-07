@@ -5602,5 +5602,13 @@
   "scripts/tests/schedule-deletion-impact.database.test.ts": {
     "kind": "test",
     "reason": "Current schedule impact authority, sibling isolation, detached history and read-only SQL proof"
+  },
+  "supabase/migrations/0138_schedule_removal.sql": {
+    "kind": "effect",
+    "reason": "Reviewed transactional schedule removal inside complete flow saves with preserved financial and historical identities"
+  },
+  "scripts/tests/schedule-removal.database.test.ts": {
+    "kind": "test",
+    "reason": "Atomic schedule removal authority, full rollback, financial preservation, replay and restore coverage"
   }
 }

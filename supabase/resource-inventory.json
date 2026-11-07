@@ -1866,6 +1866,11 @@
       "name": "eb_private.fn_flow_delete",
       "test": "scripts/tests/flow-delete.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_remove",
+      "test": "scripts/tests/schedule-removal.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

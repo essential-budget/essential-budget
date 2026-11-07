@@ -1,5 +1,22 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 atomic schedule-removal checkpoint](evidence/06.3-schedule-removal.md)
+adds explicit reviewed removal within complete flow saves. Current authority,
+versions and revision are checked together; history, financial contributions,
+source/receipt associations, sibling schedules and flow matching rules survive.
+All 332 selected SQL cases, 1,405 units, 1,087 platform integrations, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass. All
+201 pure files meet per-file four-metric 100%; both catalogs reproduce. Shared
+migration is 0138 and frontend remains 0.0.109.
+
+Continue immediately with the retained editor confirmation and staged review,
+then explicit timing operations, occurrence consumers, Planner and first-empty
+Open Budget navigation. Existing timing/dependency safeguards remain in place.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+GCP and deferred desktop validation are not prerequisites. No full browser or
+pre-push gate, push or launch is claimed. Follow the [current session handoff](checkpoint.md).
+Historical checkpoints below retain their earlier scope and next-action notes.
+
 The [06.3 current schedule-deletion impact checkpoint](evidence/06.3-schedule-deletion-impact.md)
 adds a stable authorized read with exact budget/flow/schedule correlation,
 target-only dependency counts and complete current versions. All 77 selected SQL

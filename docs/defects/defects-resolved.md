@@ -1,5 +1,38 @@
 # Resolved defects
 
+## D1212: Schedule-removal replay assertion omits the operation signal
+
+The initial platform run passes 1,086 of 1,087 cases. The new durable-removal
+replay case expects only context and command arguments, while the existing
+collection correctly supplies its third operation-options argument. The captured
+call contains the exact reviewed command and the completed operation's aborted
+signal. Preserve `.local/schedule-removal/platform.log`. Correct the assertion
+to require the complete call and cleanup state; keep exact command, committed
+aggregate and empty-journal checks. No runtime signature change is needed.
+
+Resolution: the final complete platform graph passes all 1,087 cases across
+100 files in 40.15 seconds. The corrected assertion requires exactly one call,
+the exact context and reviewed command, an AbortSignal, and its completed cleanup
+state. The existing aggregate and journal assertions remain. No production code,
+assertion deadline or retry policy changes. Preserve `platform-final.log` and
+the initial failed run under `.local/schedule-removal/`.
+
+## D1211: Schedule-removal overflow test expects the wrong error contract
+
+The initial atomic-removal database run passes 55 of 56 cases. Its scope-revision
+overflow case expects `EB_VERSION_OVERFLOW`, but the shared revision recorder
+raises `EB_REVISION_OVERFLOW` with SQLSTATE `22003`, as existing flow-deletion
+coverage requires. The private SQL diagnostic confirms that exact error after
+cleanup is prepared. Preserve `.local/schedule-removal/database-initial.log` and
+the original SQL diagnostic. Correct only the expected revision error and rerun
+the full rollback assertion; no production error or rollback rule changes.
+
+Resolution: the corrected 62-case database run passes, including the full
+revision-overflow rollback snapshot and six added financial/scope races. Only
+the expected error name changes; SQLSTATE, complete row comparison and production
+code remain unchanged. Preserve `database-corrected.log` alongside the original
+failed invocation under `.local/schedule-removal/`.
+
 ## D1210: Schedule impact omits financial history after every live link is detached
 
 Found during final review of the uncommitted schedule-impact read. The existing

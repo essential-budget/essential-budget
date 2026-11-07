@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## Atomic schedule removal verified; continue retained confirmation (2026-11-07)
+
+The reviewed removal command is committed with this checkpoint on
+`feature/schedule-deletion`, following impact read `bd4fe65`. Shared migration
+**0138** adds the private cleanup helper and extends the existing normalizer and
+complete flow-save transaction. Frontend remains **0.0.109**. See
+[the removal evidence](evidence/06.3-schedule-removal.md).
+
+All 332 selected SQL cases, 1,405 units, 1,087 platform integrations, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass. All
+201 pure TypeScript files meet per-file four-metric 100%; both catalogs reproduce.
+The 63 removal cases cover exact replay and actual durable recovery, preserved
+financial/history/source links, restored data, complete rollback and concurrent
+writers under both isolation levels. D1211/D1212 preserve the initial fixture
+failures and their corrected gates; neither required a runtime change. Private
+logs and exact relative-path source/report bindings are under
+`.local/schedule-removal/`. No real hosted service, packaged desktop, complete
+browser/pre-push gate, push or launch is claimed.
+
+Continue immediately with the retained schedule-deletion confirmation. Pass the
+existing BrowserSession into the flow editor, read current target impact with
+bounded retry and scoped cancellation, and retain readable bilingual warnings.
+Confirming removal changes only the draft; the complete flow Save carries the
+explicit review and commits cleanup atomically. Editor cancellation must send
+no removal command. New unsaved schedules remain local draft operations.
+
+Combine exact removed-child reviews only at one coherent revision/root. On
+conflict, reread all current persisted omissions concurrently and show updated
+impacts before explicit retry, including newly observed children. Keep uncertain
+commands pinned for exact journal replay. Retire stale callbacks on permission,
+session or dialog changes and preserve nested-modal lifecycle. Advance the
+frontend version and verify real SQL-backed browser journeys plus retained visual
+comparisons. Portable preparation is in `.local/schedule-removal/next-slice.md`;
+`flow-removal-review.ts` in that directory is an unapplied, unverified helper
+sketch, not UI evidence.
+
+Then continue timing operations, occurrence consumers, Planner and first-empty
+Open Budget navigation. Next migration: **0139**; next unused defect: **D1213**.
+Preserve D1080, D1164, D1198, D1208 and D1209 and all unrelated assigned findings.
+Phase 06.2, 06.3 and Phase 06 remain In progress. Continuous website/PWA work
+remains authorized through commits and compaction; GCP and desktop checks are not
+prerequisites. Historical checkpoints below retain their earlier scope.
+
 ## Schedule deletion impact verified; continue atomic removal (2026-11-07)
 
 The schedule-impact dependency is committed with this checkpoint on

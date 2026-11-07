@@ -114,6 +114,7 @@ export {
   scheduleEntitySchema,
   scheduleEntityToProjection,
   type FlowCommand,
+  type FlowScheduleRemovalReview,
   type FlowEntity,
   type FlowListResult,
   type FlowMutationResult,

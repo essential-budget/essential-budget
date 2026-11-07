@@ -259,3 +259,75 @@ describe("flow aggregate and schedule command contracts", () => {
       ).toBe(false);
   });
 });
+
+it("requires an explicit unique review disjoint from the complete retained schedule patch", () => {
+  const review = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(4), expectedVersion: 1 }],
+  };
+  const command = {
+    ...update,
+    patch: { schedules: [] },
+    scheduleRemovals: review,
+  };
+  expect(flowCommandSchema.parse(command)).toEqual(command);
+  expect(
+    flowCommandSchema.parse({
+      ...command,
+      patch: {
+        schedules: [
+          { id: id(8), amount: 123, timing },
+          { amount: 5, timing },
+        ],
+      },
+    }),
+  ).toMatchObject({ scheduleRemovals: review });
+  for (const invalid of [
+    { ...command, patch: { name: "Synthetic only metadata" } },
+    { ...command, patch: { schedules: [{ id: id(4), amount: 123, timing }] } },
+    { ...command, scheduleRemovals: null },
+    { ...command, scheduleRemovals: {} },
+    { ...command, scheduleRemovals: { ...review, schedules: [] } },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        schedules: [...review.schedules, ...review.schedules],
+      },
+    },
+    { ...command, scheduleRemovals: { ...review, expectedScopeRevision: -1 } },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        expectedScopeRevision: Number.MAX_SAFE_INTEGER + 1,
+      },
+    },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        schedules: [{ scheduleId: "invalid", expectedVersion: 1 }],
+      },
+    },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        schedules: [{ scheduleId: id(4), expectedVersion: 0 }],
+      },
+    },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        schedules: [
+          { scheduleId: id(4), expectedVersion: 1, transactionAmount: 0 },
+        ],
+      },
+    },
+    { ...command, scheduleRemovals: { ...review, actorId: id(7) } },
+    { ...create, scheduleRemovals: review },
+  ])
+    expect(flowCommandSchema.safeParse(invalid).success).toBe(false);
+});
