@@ -5578,5 +5578,13 @@
   "supabase/migrations/0136_flow_deletion.sql": {
     "kind": "effect",
     "reason": "Atomic reviewed flow deletion with current authority, explicit product reassignment, preserved financial history and exact replay."
+  },
+  "apps/web/src/FlowDeleteDialog.tsx": {
+    "kind": "component",
+    "reason": "Retained flow deletion confirmation with scoped impact reads, explicit mapping choice and durable exact recovery."
+  },
+  "scripts/browser/flow-deletion.spec.ts": {
+    "kind": "test",
+    "reason": "Browser deletion review, authorization, conflict, recovery and financial preservation checks against disposable SQL."
   }
 }

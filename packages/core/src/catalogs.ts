@@ -71,6 +71,71 @@ export const commonEn = {
   flowShowProgress: "Show Spending Progress",
   flowPending: "Awaiting confirmation",
   refreshFlows: "Refresh Flows",
+  deleteFlow: "Delete Flow",
+  flowDeleting: "Deleting...",
+  flowDeleteAnalyzing: "Analyzing flow...",
+  flowDeleteAnalysisFailed:
+    'We could not check what deleting "{{name}}" would affect.',
+  flowDeleteAnalysisHelp:
+    "Check your connection and retry before deleting this flow.",
+  flowDeleteChanged:
+    "The flow or its references changed. Review the current impact and choose any product reassignment again before deleting.",
+  flowDeleteQuestion: 'Are you sure you want to permanently delete "{{name}}"?',
+  flowDeleteSchedules_one:
+    "This will delete {{count}} schedule and all future planner events.",
+  flowDeleteSchedules_other:
+    "This will delete {{count}} schedules and all future planner events.",
+  flowDeleteSchedulesWithChanges_one:
+    "This will delete {{count}} schedule and all future planner events, along with {{changes}}.",
+  flowDeleteSchedulesWithChanges_other:
+    "This will delete {{count}} schedules and all future planner events, along with {{changes}}.",
+  flowDeleteCustomChanges_one: "{{count}} custom event change",
+  flowDeleteCustomChanges_other: "{{count}} custom event changes",
+  flowDeleteNote: "Note:",
+  flowDeleteHistory:
+    "Your payment history ({{resolved}} resolved, {{deleted}} deleted events) will be preserved.",
+  flowDeletePayments:
+    "Existing payments, receipt links and account balances will be preserved.",
+  flowDeleteSyncRules_one:
+    "{{count}} receipt sync rule for this flow will be removed.",
+  flowDeleteSyncRules_other:
+    "{{count}} receipt sync rules for this flow will be removed.",
+  flowDeleteMappedProducts_one:
+    "<strong>{{count}}</strong> shopping product is mapped to this flow and will be unmapped. To keep it, reassign to another flow first.",
+  flowDeleteMappedProducts_other:
+    "<strong>{{count}}</strong> shopping products are mapped to this flow and will be unmapped. To keep them, reassign to another flow first.",
+  flowDeleteReassignHelp_one:
+    "Choose another flow to keep this product mapped. Reassignment and deletion will be saved together.",
+  flowDeleteReassignHelp_other:
+    "Choose another flow to keep these {{count}} products mapped. Reassignment and deletion will be saved together.",
+  flowDeleteReassign: "Reassign to another flow",
+  flowDeleteRemoveMappings: "Remove mappings instead",
+  flowDeleteReplacement: "Replacement flow",
+  flowDeleteSelect: "Select a flow",
+  flowDeleteNoReplacements:
+    "There are no other flows in this budget. Deleting this flow will remove its product mappings.",
+  flowDeleteUnconfirmed:
+    "This flow deletion needs confirmation. Retry to check the original deletion and product reassignment choice.",
+  flowDeleteChangeName_one: "{{count}} name change",
+  flowDeleteChangeName_other: "{{count}} name changes",
+  flowDeleteChangeDescription_one: "{{count}} description change",
+  flowDeleteChangeDescription_other: "{{count}} description changes",
+  flowDeleteChangeAmount_one: "{{count}} amount change",
+  flowDeleteChangeAmount_other: "{{count}} amount changes",
+  flowDeleteChangePaymentDate_one: "{{count}} payment date change",
+  flowDeleteChangePaymentDate_other: "{{count}} payment date changes",
+  flowDeleteChangeStatus_one: "{{count}} status change",
+  flowDeleteChangeStatus_other: "{{count}} status changes",
+  flowDeleteChangeCategory_one: "{{count}} category change",
+  flowDeleteChangeCategory_other: "{{count}} category changes",
+  flowDeleteChangeAccount_one: "{{count}} account change",
+  flowDeleteChangeAccount_other: "{{count}} account changes",
+  flowDeleteChangeTransfer_one: "{{count}} destination account change",
+  flowDeleteChangeTransfer_other: "{{count}} destination account changes",
+  flowDeleteChangeOrder_one: "{{count}} order change",
+  flowDeleteChangeOrder_other: "{{count}} order changes",
+  flowDeleteChangePaidDate_one: "{{count}} paid date change",
+  flowDeleteChangePaidDate_other: "{{count}} paid date changes",
   createFlow: "Add Flow",
   editFlow: "Edit Flow",
   viewFlow: "View Flow",
@@ -877,6 +942,73 @@ export const commonEs = {
   flowShowProgress: "Mostrar progreso de gastos",
   flowPending: "Esperando confirmación",
   refreshFlows: "Actualizar flujos",
+  deleteFlow: "Eliminar flujo",
+  flowDeleting: "Eliminando...",
+  flowDeleteAnalyzing: "Analizando el flujo...",
+  flowDeleteAnalysisFailed:
+    'No pudimos comprobar qué afectaría eliminar "{{name}}".',
+  flowDeleteAnalysisHelp:
+    "Comprueba tu conexión y vuelve a intentarlo antes de eliminar este flujo.",
+  flowDeleteChanged:
+    "El flujo o sus referencias cambiaron. Revisa el impacto actual y vuelve a elegir cualquier reasignación de productos antes de eliminarlo.",
+  flowDeleteQuestion:
+    '¿Seguro que quieres eliminar permanentemente "{{name}}"?',
+  flowDeleteSchedules_one:
+    "Esta acción eliminará {{count}} programación y todos los eventos futuros del planificador.",
+  flowDeleteSchedules_other:
+    "Esta acción eliminará {{count}} programaciones y todos los eventos futuros del planificador.",
+  flowDeleteSchedulesWithChanges_one:
+    "Esta acción eliminará {{count}} programación y todos los eventos futuros del planificador, junto con {{changes}}.",
+  flowDeleteSchedulesWithChanges_other:
+    "Esta acción eliminará {{count}} programaciones y todos los eventos futuros del planificador, junto con {{changes}}.",
+  flowDeleteCustomChanges_one: "{{count}} cambio personalizado de evento",
+  flowDeleteCustomChanges_other: "{{count}} cambios personalizados de eventos",
+  flowDeleteNote: "Nota:",
+  flowDeleteHistory:
+    "Se conservará tu historial de pagos ({{resolved}} eventos resueltos y {{deleted}} eliminados).",
+  flowDeletePayments:
+    "Se conservarán los pagos existentes, sus vínculos con recibos y los saldos de las cuentas.",
+  flowDeleteSyncRules_one:
+    "Se eliminará {{count}} regla de sincronización de recibos de este flujo.",
+  flowDeleteSyncRules_other:
+    "Se eliminarán {{count}} reglas de sincronización de recibos de este flujo.",
+  flowDeleteMappedProducts_one:
+    "<strong>{{count}}</strong> producto está asignado a este flujo y perderá su asignación. Para conservarla, reasígnalo a otro flujo.",
+  flowDeleteMappedProducts_other:
+    "<strong>{{count}}</strong> productos están asignados a este flujo y perderán su asignación. Para conservarla, reasígnalos a otro flujo.",
+  flowDeleteReassignHelp_one:
+    "Elige otro flujo para conservar la asignación de este producto. La reasignación y la eliminación se guardarán juntas.",
+  flowDeleteReassignHelp_other:
+    "Elige otro flujo para conservar la asignación de estos {{count}} productos. La reasignación y la eliminación se guardarán juntas.",
+  flowDeleteReassign: "Reasignar a otro flujo",
+  flowDeleteRemoveMappings: "Eliminar las asignaciones",
+  flowDeleteReplacement: "Flujo de reemplazo",
+  flowDeleteSelect: "Seleccionar flujo",
+  flowDeleteNoReplacements:
+    "No hay otros flujos en este presupuesto. Al eliminar este flujo se quitarán sus asignaciones de productos.",
+  flowDeleteUnconfirmed:
+    "Esta eliminación de flujo necesita confirmación. Vuelve a intentarlo para comprobar la eliminación original y la reasignación de productos elegida.",
+  flowDeleteChangeName_one: "{{count}} cambio de nombre",
+  flowDeleteChangeName_other: "{{count}} cambios de nombre",
+  flowDeleteChangeDescription_one: "{{count}} cambio de descripción",
+  flowDeleteChangeDescription_other: "{{count}} cambios de descripción",
+  flowDeleteChangeAmount_one: "{{count}} cambio de importe",
+  flowDeleteChangeAmount_other: "{{count}} cambios de importe",
+  flowDeleteChangePaymentDate_one: "{{count}} cambio de fecha de pago",
+  flowDeleteChangePaymentDate_other: "{{count}} cambios de fecha de pago",
+  flowDeleteChangeStatus_one: "{{count}} cambio de estado",
+  flowDeleteChangeStatus_other: "{{count}} cambios de estado",
+  flowDeleteChangeCategory_one: "{{count}} cambio de categoría",
+  flowDeleteChangeCategory_other: "{{count}} cambios de categoría",
+  flowDeleteChangeAccount_one: "{{count}} cambio de cuenta",
+  flowDeleteChangeAccount_other: "{{count}} cambios de cuenta",
+  flowDeleteChangeTransfer_one: "{{count}} cambio de cuenta de destino",
+  flowDeleteChangeTransfer_other: "{{count}} cambios de cuenta de destino",
+  flowDeleteChangeOrder_one: "{{count}} cambio de orden",
+  flowDeleteChangeOrder_other: "{{count}} cambios de orden",
+  flowDeleteChangePaidDate_one: "{{count}} cambio de fecha del pago realizado",
+  flowDeleteChangePaidDate_other:
+    "{{count}} cambios de fecha del pago realizado",
   createFlow: "Agregar flujo",
   editFlow: "Editar flujo",
   viewFlow: "Ver flujo",

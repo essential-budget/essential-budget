@@ -1,5 +1,38 @@
 # Open defects
 
+## D1209: Reloaded Preferences can accept input before its scoped session settles
+
+The D1207 repeated browser traces show an enabled settings range changing from
+1 to 1.05, then resetting to 1 while its rendered label or subtree changes.
+`BrowserApplication` initially supplies guest preferences while loading the
+scoped session, and `PreferencesPage` renders and accepts changes during that
+transition. The trace is consistent with this lifecycle replacing the early
+preference change. This is outside flow deletion and remains assigned to 06.5:
+verify the early-input path directly and retain changes or withhold controls
+until the relevant preference session is ready. Do not call the flow fixture's
+menu-navigation correction a product fix. Preserve the failed repeated traces
+under `.local/flow-delete-ui/repeated-browser-results/`.
+
+## D1208: WebKit ordering replay records a cursor-read access-control error on reload
+
+The flow-deletion regression graph completes the existing uncertain flow-order
+reload journey and its exact-command, single-receipt, order, schedule and balance
+assertions, then fails the retained empty page-error assertion. WebKit reports
+`fn_changes_read` failing an access-control check during reload. The transport,
+convergence owner and this ordering fixture are unchanged. Preserve
+`.local/flow-delete-ui/final-browser.log` and the ordering trace. Inspect network
+and cancellation evidence and repeat the unchanged case with its page-error
+assertion intact. Do not infer a cause from the browser's error wording or treat
+a passing repetition as a root-cause fix.
+
+Trace follow-up: the error is emitted about 67 milliseconds after reload begins.
+Recorded cursor responses have HTTP 200 and the allowed synthetic application
+origin; no server authorization refusal is observed in those entries. This does
+not identify the failing request's unique cause or establish a production CORS
+problem. No page-error filter or transport change is introduced. Six unchanged
+ordering repetitions finish 5/6, with the same WebKit page error in the failed
+case. Preserve both the initial and repeated traces; the cause remains open.
+
 ## D1198: Local task runner forwards its cache option into test filters
 
 Found 2026-11-07 when running platform integrations with forwarded worker options.

@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1395 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1397 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained flow deletion confirmation in 06.3
+
+The new effectful dialog owns a scoped impact review and delegates writes and
+exact uncertain recovery to the existing collection/journal. It uses retained
+components and SASS, explicit product replacement, typed bilingual copy and
+retired drag gestures while dialogs are open. The source inventory contains
+1,397 classified files; all 200 pure files retain four-metric 100% across 1,400
+units. All 42 deletion browser cases and forty visual pairs pass, with full
+platform, static/build/component, Auth and mutation/recovery smoke checks passing.
+The broader 108/112 browser graph and repeated regression failures remain recorded
+under D1207–D1209; these are not a complete passing browser gate. Frontend advances
+to 0.0.109. No migration, archive format or dependency changes. See
+[confirmation evidence](../plans/migration/evidence/06.3-flow-delete-ui.md).
 
 ## Atomic flow deletion in 06.3
 

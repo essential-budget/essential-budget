@@ -53,6 +53,7 @@ export function FlowFormDialog({
   currency,
   dark,
   onClose,
+  onDelete,
 }: {
   store: FlowCollection;
   accountStore: AccountCollection;
@@ -61,6 +62,7 @@ export function FlowFormDialog({
   currency: string;
   dark: boolean;
   onClose(): void;
+  onDelete?: () => void;
 }) {
   const { t } = useTranslation();
   const { preferences, session } = useLocaleSession();
@@ -473,6 +475,23 @@ export function FlowFormDialog({
             <Icon ionIcon={addOutline} slot="start" />
             <IonLabel>{t("scheduleAdd")}</IonLabel>
           </IonItem>
+        )}
+        {baseline && onDelete && !readOnly && (
+          <div className="modal-delete-button-container">
+            <IonButton
+              fill="clear"
+              color="danger"
+              onClick={onDelete}
+              disabled={disabled}
+            >
+              <Icon
+                slot="start"
+                icon={Trash}
+                style={{ color: "var(--ion-color-danger)" }}
+              />
+              {t("deleteFlow")}
+            </IonButton>
+          </div>
         )}
         {pinned && !pending && (
           <p role="status" className="flow-form-caption">

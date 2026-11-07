@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Retained flow deletion verified; continue schedule impact (2026-11-07)
+
+The retained bilingual confirmation, toolbar/editor entry points, current-impact
+review, explicit optional product reassignment and exact uncertain recovery are
+committed with this checkpoint on `feature/flow-deletion`, following atomic command
+`d24d5b7`. Frontend is **0.0.109**. See
+[the deletion UI evidence](evidence/06.3-flow-delete-ui.md).
+
+All 42 deletion browser cases and forty retained visual pairs pass. Seventeen
+static/build/component tasks, 1,400 units, 1,080 platform integrations, ten
+Auth/session cases and twenty mutation/recovery smoke cases pass. All 200 pure
+files meet per-file four-metric 100%. The broader browser graph finishes 108/112,
+and its first repeated diagnostic finishes 12/18. These failed runs remain failed.
+The corrected settings fixture passes all twelve final language/engine repetitions;
+D1207 is resolved for fixture lifecycle only. D1208's repeated WebKit cursor-read
+page error and D1209's preference-session bootstrap behavior remain open. No full
+browser or pre-push gate, hosted service, packaged desktop or public launch is
+claimed. Exact source/report bindings and retained diagnostics are under
+`.local/flow-delete-ui/`.
+
+Continue immediately with the schedule-deletion impact read. Private unverified
+schema, unit, SQL, adapter-test and SQL-test drafts under
+`.local/schedule-delete-impact/` are preparation only. Wire the read through the
+existing adapter/RPC boundary, classify sources, generate both catalogs and verify
+current authority, exact target correlation, sibling exclusion, history linked
+only by changes or markers, and read-only behavior. Then add explicit atomic
+schedule/history operations, occurrence changes, Planner and first-empty Open
+Budget navigation. Do not relax existing dependent-schedule write refusal before
+the reviewed command is implemented and proven.
+
+The next migration is **0137** and next unused defect is **D1210**. Preserve D1080,
+D1164 and D1209's assigned follow-ups and D1198's runner option-order limitation.
+Phase 06.2, 06.3 and Phase 06 remain In progress. Continuous website/PWA work remains
+authorized; GCP, desktop validation, pushes and a new chat are not prerequisites.
+Historical checkpoints below retain their earlier evidence scope.
+
 ## Atomic flow deletion verified; continue the retained confirmation (2026-11-07)
 
 Implementation has resumed on `feature/flow-deletion`, created from consolidated

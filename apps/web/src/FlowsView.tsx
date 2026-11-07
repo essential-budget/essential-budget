@@ -6,6 +6,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { IonButton } from "@ionic/react";
+import { Trash } from "lucide-react";
 import {
   addOutline,
   optionsOutline,
@@ -23,8 +24,10 @@ import {
   type FlowCollection,
   type FlowEntity,
   type CollectionConvergence,
+  type BrowserSession,
 } from "@essential-budget/platform";
 import { FlowFormDialog } from "./FlowFormDialog.js";
+import { FlowDeleteDialog } from "./FlowDeleteDialog.js";
 import { OverflowToolbar } from "./components/OverflowToolbar.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
 import { FlowsEmptyState } from "./components/FlowsEmptyState.js";
@@ -46,6 +49,7 @@ function LiveStatus({ convergence }: { convergence: CollectionConvergence }) {
   ) : null;
 }
 export function FlowsView({
+  controller,
   accountStore,
   categoryStore,
   store,
@@ -54,6 +58,7 @@ export function FlowsView({
   convergence,
   onFilteredCount,
 }: {
+  controller: BrowserSession;
   accountStore: AccountCollection;
   categoryStore: CategoryCollection;
   store: FlowCollection;
@@ -74,6 +79,7 @@ export function FlowsView({
   const { t } = useTranslation();
   const { request } = useApiRequest();
   const [selected, setSelected] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<Readonly<FlowEntity> | null>(null);
   const [dialog, setDialog] = useState<{
     flow: Readonly<FlowEntity> | null;
   } | null>(null);
@@ -152,6 +158,15 @@ export function FlowsView({
               if (row) open(row.id);
             },
           },
+          {
+            id: "delete",
+            icon: Trash,
+            label: t("deleteFlow"),
+            disabled: !row || !writable || blocked,
+            onClick: () => {
+              if (row) setDeleting(row);
+            },
+          },
         ]}
       />
       {convergence && <LiveStatus convergence={convergence} />}
@@ -175,7 +190,13 @@ export function FlowsView({
         .filter((value) => value.status === "uncertain")
         .map((value) => (
           <div role="status" className="budget-notice" key={value.requestId}>
-            <p>{t("flowUnconfirmed")}</p>
+            <p>
+              {t(
+                value.operation === "flow.delete"
+                  ? "flowDeleteUnconfirmed"
+                  : "flowUnconfirmed",
+              )}
+            </p>
             <IonButton
               disabled={state.recoveryError}
               onClick={() => {
@@ -248,7 +269,7 @@ export function FlowsView({
                 );
                 return result.ok && !store.getSnapshot().closed;
               }}
-              disabled={blocked || !writable}
+              disabled={blocked || !writable || Boolean(dialog || deleting)}
               settingsOpen={settingsOpen}
               onSettingsClose={() => setSettingsOpen(false)}
             />
@@ -265,6 +286,21 @@ export function FlowsView({
           flow={dialog.flow}
           currency={currency}
           onClose={() => setDialog(null)}
+          onDelete={() => {
+            if (dialog.flow) {
+              setDeleting(dialog.flow);
+              setDialog(null);
+            }
+          }}
+        />
+      )}
+      {deleting && (
+        <FlowDeleteDialog
+          key={deleting.id}
+          controller={controller}
+          store={store}
+          flow={deleting}
+          onClose={() => setDeleting(null)}
         />
       )}
     </div>

@@ -1,5 +1,102 @@
 # Resolved defects
 
+## D1207: Existing enlarged-text setup intermittently loses settings-slider focus
+
+The flow-deletion regression graph fails Chromium's Spanish enlarged-text case
+before opening the flow editor. After waiting for the settings page to report
+`aria-busy=false`, the fixture explicitly focuses its native range handle; the
+unchanged five-second focus assertion still sees it inactive. The English case
+passes. This recurs after D1163's earlier fixture correction and is separate from
+D1164's translated accessible-name finding. The deletion change does not modify
+the settings range or this test. Preserve `.local/flow-delete-ui/final-browser.log`
+and the retained trace. Inspect the focus lifecycle and rerun unchanged coverage
+before making any root-cause claim; do not remove the assertion, extend its
+deadline or treat an isolated pass as a fix. Shared-settings corrections retain
+their 06.5 owner unless evidence identifies a regression in this slice.
+
+Trace follow-up: the page reports `aria-busy=false` while the native slider still
+has `aria-disabled=true` and `tabindex=-1`. The fixture focuses during that gap;
+the later enabled handle is unfocused. Await the native handle's enabled state
+before initial focus and after each save, keeping every existing focus, keyboard,
+saved-value and SQL assertion and all deadlines. This changes test lifecycle
+coordination only; no settings implementation or D1164 behavior is changed.
+The first repetition with native enabled waits finishes 12/18: five settings
+cases still fail and one ordering case repeats D1208. The settings traces show
+value reset during the preference-session transition (D1209). Open Preferences
+through the existing menu from the already-established flow session, preserving
+all focus, keyboard, saved-value, layout and SQL assertions. Verification of
+this fixture correction remains pending; no product settings fix is included.
+
+Resolution: the real menu preserves the established scoped preference session,
+and the fixture waits for the native handle to be enabled before initial focus
+and after each save. All twelve final English/Spanish Chromium/WebKit repetitions
+pass in 2m53.553s, including every original keyboard step, saved scale, reloaded
+150% layout and SQL assertion. Script typing and lint pass. D1207 is resolved only
+for fixture lifecycle coordination; D1209 retains the product bootstrap finding,
+D1164 retains native label translation, and D1208 remains open. The earlier failed
+runs and their retained traces remain failed evidence.
+
+## D1204: Flow review does not retire an existing order gesture
+
+Review finds that the new deletion dialog leaves the underlying flow grid's order
+handles enabled until mutation dispatch. An existing gesture can therefore retain
+its captured order while deletion impact is being reviewed. Pass current editor
+and deletion ownership into the grid's existing disabled lifecycle, so it retires
+the gesture and prevents keyboard order changes. Add a browser case that opens
+review during an actual drag, releases it and closes without writing. No shared
+grid algorithm or existing order assertion needs to change.
+
+Resolution: Both Chromium and WebKit pass the new actual-drag ownership case. Opening review retires the gesture, disables its handles, and re-enables them after closing without any order or deletion command. Existing keyboard, pointer, conflict and recovery order regressions retain their assertions.
+
+## D1205: Reopening the browser deletion fixture toggles off its selected flow
+
+The first complete flow-deletion run times out reopening review after a held
+analysis was closed. The retained trace shows that closure and late-result
+fencing pass, then the helper clicks the already selected row and waits on the
+now-disabled Delete Flow action. The grid deliberately toggles selection on click.
+Read the row's accessible selection state before clicking; preserve the second
+opening, fresh-impact and no-write assertions and the original deadline. Keep
+`.local/flow-delete-ui/browser-complete.log` and its failed trace.
+
+Resolution: The corrected reopening case passes in both engines with the original deadline. Closing a held read, releasing its late result and reopening current impact complete without dispatching any write. The original two failures remain recorded.
+
+## D1206: Browser review screenshot precedes replacement-alert dismissal
+
+Inspecting the successful Spanish reassignment screenshot shows the selected
+replacement alert still fading out. SQL and mutation assertions pass, but that
+capture is not evidence of the unobstructed confirmation. Await the accessible
+alert's dismissal before returning from the replacement helper; keep the same
+interaction and deadlines. Recreate the affected captures in the final browser
+run. The independent forty-pair retained visual comparison is unaffected.
+
+Resolution: Both languages now wait for the accessible replacement alert to disappear before capture. The final replacement screenshots show the unobstructed confirmation and selected flow; the Spanish narrow capture was inspected. All four financial preservation and mapping-choice cases pass in both engines.
+
+## D1203: Anchored browser title selection executes no cases
+
+The first focused flow-deletion browser invocation uses a title expression
+anchored to `en`. Browser titles include the file and project prefix, so the
+runner reports no tests after three builds pass. No browser case executes and
+this run is not acceptance evidence. Preserve
+`.local/flow-delete-ui/initial-browser.log`. Select the feature file directly or
+match the language inside the full title, then rerun unchanged assertions.
+
+Resolution: an unanchored feature-title filter executes both intended Chromium
+cases. Both pass against disposable SQL; the original zero-case run remains
+recorded and is excluded from browser acceptance.
+
+## D1202: New deletion styles were incorrectly added to the executable source inventory
+
+Found 2026-11-07 in `.local/flow-delete-ui/initial-static.log`. The source gate
+rejects `FlowDeleteDialog.scss` as stale because SASS belongs to the existing
+Stylelint/build gates, not the executable-source classifier. Remove that
+inapplicable entry while retaining the new component classification and all
+style checks. No pure source or test is excluded. The initial graph passes no
+tasks; the corrected static graph is pending.
+
+Resolution: only the executable component is classified in this inventory. The
+stylesheet is covered by style lint and the production build. The corrected graph
+passes all seventeen tasks, including 28 component tests, with no new exception.
+
 ## D1201: Flow deletion migration is missing from the source classification
 
 Found 2026-11-07 in `.local/flow-delete/root-static.log`. The source gate rejects

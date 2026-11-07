@@ -266,6 +266,7 @@ function ActiveFinancial({
             />
           ) : (
             <FlowsView
+              controller={controller}
               key={budgetId + ":" + entry.entry!.scopeRevision}
               store={flowOwner.collection!}
               accountStore={accountOwner.collection!}

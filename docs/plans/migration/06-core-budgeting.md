@@ -4,19 +4,26 @@ Website/PWA implementation resumed on 2026-11-07 on `feature/flow-deletion`
 from consolidated `main`. The earlier private-push diagnostics remain separate;
 no push, deployment or complete pre-push gate is claimed here.
 
-The [06.3 atomic flow-deletion checkpoint](evidence/06.3-flow-delete.md) adds
-reviewed atomic deletion, explicit product-mapping reassignment, preserved financial
-history and durable exact tombstone recovery. All 155 distinct SQL cases, 1,080
-platform integrations, 1,400 units, seventeen static/build/component tasks and
+The [06.3 retained flow-deletion confirmation](evidence/06.3-flow-delete-ui.md)
+connects current-impact review, explicit optional product reassignment and exact
+uncertain recovery to the toolbar and editor in English/Spanish. All 42 deletion
+browser cases and forty retained visual pairs pass. All 1,400 units, 1,080 platform
+integrations, seventeen static/build/component tasks, ten Auth/session cases and
 twenty mutation/recovery smoke cases pass. All 200 pure files meet per-file
-four-metric 100%. Frontend remains 0.0.108.
+four-metric 100%. Frontend advances to 0.0.109.
 
-Continue immediately with the retained bilingual deletion confirmation and actual
-browser/visual proof, then dependent schedule/history operations, occurrence
-changes, Planner and complete first-empty navigation. Phase 06.2, 06.3 and Phase 06
-remain In progress; no whole product acceptance row advances. GCP and deferred
-desktop validation are not prerequisites. Passing checkpoints remain continuation
-points. Follow the [current session handoff](checkpoint.md).
+The broader browser graph finishes 108/112; D1207/D1209 retain the settings-session
+findings and D1208 retains the repeated WebKit reload page error. The evidence
+records focused follow-up results without relabeling either failed invocation or
+claiming a complete browser gate. The earlier atomic command's 155 distinct SQL
+cases retain their original scope.
+
+Continue immediately with the schedule-deletion impact read, then explicit atomic
+schedule/history operations, occurrence changes, Planner and complete first-empty
+navigation. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole product
+acceptance row advances. GCP and deferred desktop validation are not prerequisites.
+Passing checkpoints remain continuation points. Follow the
+[current session handoff](checkpoint.md).
 
 Earlier checkpoints below retain their original scope and results; the continuation
 boundary above supersedes their next-action notes.
