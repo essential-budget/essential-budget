@@ -120,6 +120,68 @@ describe("stable calendar schedules", () => {
       ),
     ).toThrow("amount_overflow");
   });
+  it("counts long calendar ranges without materializing a projection", () => {
+    const timing = monthly({
+      startDate: "0001-01-01",
+      monthDays: Array.from({ length: 32 }, (_, index) => index + 1),
+    });
+    expect(lastPositionOnOrBefore(timing, "9999-12-31")).toBe(9999 * 12 * 32);
+    expect(classify(timing, { ...timing, endDate: "9999-12-31" })).toEqual({
+      kind: "truncate",
+      cutoff: "9999-12-31",
+      lastKeptPosition: 9999 * 12 * 32,
+    });
+  });
+  it("matches generated cutoffs across partial periods, cadence gaps and both calendar edges", () => {
+    const cases = [
+      monthly({
+        startDate: "2024-01-15",
+        monthDays: [1, 15, 31, 32],
+        intervalEvery: 3,
+        startingPosition: 7,
+      }),
+      monthly({ startDate: "2024-01-31", monthDays: [1], intervalEvery: 3 }),
+      weekly({ startDate: "2026-01-10", weekdays: [2], intervalEvery: 2 }),
+      weekly({
+        startDate: "0001-01-01",
+        weekdays: [1, 2, 7],
+        intervalEvery: 3,
+      }),
+      weekly({ startDate: "9999-12-29", weekdays: [1, 2, 3, 4, 5, 6, 7] }),
+      monthly({ startDate: "9999-01-01", intervalEvery: 10000 }),
+    ];
+    for (const timing of cases) {
+      const year = timing.startDate.slice(0, 4);
+      for (const cutoff of [
+        `${year}-01-01`,
+        `${year}-01-10`,
+        `${year}-01-31`,
+        `${year}-02-01`,
+        `${year}-02-28`,
+        `${year}-04-01`,
+        `${year}-12-31`,
+      ]) {
+        expect(lastPositionOnOrBefore(timing, cutoff)).toBe(
+          timing.startingPosition + dueDates(timing, cutoff).length - 1,
+        );
+      }
+    }
+    const once = {
+      kind: "one-time",
+      oneTimeDate: "2026-01-15",
+      startingPosition: 7,
+      endDate: null,
+    } as const;
+    expect(lastPositionOnOrBefore(once, "2026-01-14")).toBe(6);
+    expect(lastPositionOnOrBefore(once, "2026-01-15")).toBe(7);
+    expect(
+      lastPositionOnOrBefore(
+        monthly({ startingPosition: Number.MAX_SAFE_INTEGER, monthDays: [1] }),
+        "2026-01-01",
+      ),
+    ).toBe(Number.MAX_SAFE_INTEGER);
+    expect(() => lastPositionOnOrBefore(monthly(), "invalid")).toThrow();
+  });
   it("bounds accidental huge projections", () => {
     expect(() =>
       dueDates(

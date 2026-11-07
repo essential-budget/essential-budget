@@ -4,6 +4,8 @@ import {
   addHours,
   addMonths,
   addWeeks,
+  differenceInCalendarMonths,
+  differenceInCalendarWeeks,
   getDaysInMonth,
   setDate,
   startOfMonth,
@@ -142,11 +144,58 @@ export function generateScheduleDueDates(
   return result;
 }
 export function lastPositionOnOrBefore(
+  input: ScheduleTiming,
+  cutoff: string,
+): number {
+  const schedule = scheduleTimingSchema.parse(input);
+  dateOnlySchema.parse(cutoff);
+  const count = countSchedulePositions(schedule, cutoff);
+  return safeInteger(BigInt(schedule.startingPosition) + BigInt(count) - 1n);
+}
+/** Only the first and last active periods need inspection, even across centuries. */
+function countSchedulePositions(
   schedule: ScheduleTiming,
   cutoff: string,
 ): number {
-  const count = generateScheduleDueDates(schedule, cutoff).length;
-  return safeInteger(BigInt(schedule.startingPosition) + BigInt(count) - 1n);
+  if (schedule.kind === "one-time")
+    return schedule.oneTimeDate <= cutoff ? 1 : 0;
+  const end = dateOnlyToNoonUtc(
+    schedule.endDate === null || schedule.endDate > cutoff
+      ? cutoff
+      : schedule.endDate,
+  );
+  const start = dateOnlyToNoonUtc(schedule.startDate);
+  if (end < start) return 0;
+  const weekly = schedule.kind === "weekly";
+  const anchor = addHours(
+    weekly ? startOfWeek(start, { weekStartsOn: 0 }) : startOfMonth(start),
+    12,
+  );
+  const selected = weekly ? schedule.weekdays : schedule.monthDays;
+  const dates = (period: typeof anchor) =>
+    selected.map((day) =>
+      weekly
+        ? addDays(period, day - 1)
+        : setDate(period, Math.min(day, getDaysInMonth(period))),
+    );
+  const first = dates(anchor).filter((day) => day >= start);
+  const nextStep = first.length === 0 ? 1 : schedule.intervalEvery;
+  const distance = weekly
+    ? differenceInCalendarWeeks(end, anchor, { weekStartsOn: 0 })
+    : differenceInCalendarMonths(end, anchor);
+  if (distance < nextStep) return first.filter((day) => day <= end).length;
+  const fullPeriods = Math.floor(
+    (distance - nextStep) / schedule.intervalEvery,
+  );
+  const lastStep = nextStep + fullPeriods * schedule.intervalEvery;
+  const last = weekly
+    ? addWeeks(anchor, lastStep)
+    : addMonths(anchor, lastStep);
+  return (
+    first.length +
+    fullPeriods * selected.length +
+    dates(last).filter((day) => day <= end).length
+  );
 }
 export function calculateEventDateRange(
   input: ScheduleTiming,

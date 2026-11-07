@@ -2725,6 +2725,29 @@
       "name": "eb_private.fn_archive_removed_payments",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_schedule_timing_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_last_schedule_position",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_timing_change",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

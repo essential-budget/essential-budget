@@ -2,6 +2,18 @@
 
 Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1403 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
+## Current timing-impact review in 06.3
+
+Shared migration `0140` adds a stable authorized timing review and two private
+calendar helpers. Core owns canonical request/response validation, bounded scalar
+cutoff counting and exact proposal correlation; platform owns deadline, admission
+and cancellation. Both catalogs and complete privilege inventories reproduce.
+The handwritten inventory covers 1,414 files; all 203 pure files meet per-file
+four-metric 100% across 1,420 units. All 109 selected SQL cases, 1,097 platform
+cases, seventeen static tasks and twenty mutation/recovery smoke cases pass.
+No stored field, archive, dependency or UI changes; frontend remains 0.0.110.
+See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
 ## Starting-position classification in 06.3
 
 The existing pure schedule classifier now treats changed starting positions as

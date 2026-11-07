@@ -1876,6 +1876,21 @@
       "name": "eb_private.fn_archive_removed_payments",
       "test": "scripts/tests/deletion-payment-context.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_schedule_timing_read",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_last_schedule_position",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_timing_change",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

@@ -36,6 +36,7 @@ const rpcNames = {
   "category-deletion.read": "fn_category_deletion_read",
   "flow-deletion.read": "fn_flow_deletion_read",
   "schedule-deletion.read": "fn_schedule_deletion_read",
+  "schedule-timing.read": "fn_schedule_timing_read",
   "category.list": "fn_categories_read",
   "flow.list": "fn_flows_read",
   "budget-ownership.read": "fn_budget_ownership_read",

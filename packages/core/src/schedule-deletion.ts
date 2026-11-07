@@ -2,6 +2,16 @@ import { z } from "zod";
 import { flowEntitySchema } from "./flows.js";
 import { countSchema, uuidSchema } from "./primitives.js";
 
+export const scheduleDependencyCountsSchema = z.strictObject({
+  occurrenceChanges: countSchema,
+  resolvedOccurrences: countSchema,
+  deletedOccurrences: countSchema,
+  history: countSchema,
+  transactions: countSchema,
+  linkedReceipts: countSchema,
+  receiptPostings: countSchema,
+});
+
 export const scheduleDeletionRequestSchema = z.strictObject({
   budgetId: uuidSchema,
   flowId: uuidSchema,
@@ -15,15 +25,7 @@ export const scheduleDeletionImpactSchema = z
     scopeRevision: countSchema,
     flow: flowEntitySchema,
     scheduleId: uuidSchema,
-    affected: z.strictObject({
-      occurrenceChanges: countSchema,
-      resolvedOccurrences: countSchema,
-      deletedOccurrences: countSchema,
-      history: countSchema,
-      transactions: countSchema,
-      linkedReceipts: countSchema,
-      receiptPostings: countSchema,
-    }),
+    affected: scheduleDependencyCountsSchema,
   })
   .refine((value) => value.flow.budgetId === value.budgetId)
   .refine((value) => {

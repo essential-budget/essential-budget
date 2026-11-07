@@ -368,6 +368,13 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_last_schedule_position: {
+        Args: {
+          timing_input: DatabaseJson | null;
+          cutoff: string | null;
+        };
+        Returns: string | null;
+      };
       fn_lock_budget: {
         Args: {
           target_budget_id: string | null;
@@ -519,6 +526,13 @@ export type Database = {
           occurrence_position: DatabaseJson | null;
         };
         Returns: string | null;
+      };
+      fn_schedule_timing_change: {
+        Args: {
+          old_input: DatabaseJson | null;
+          new_input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_schedule_timing_input: {
         Args: {
@@ -1792,6 +1806,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_schedule_deletion_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_schedule_timing_read: {
         Args: {
           request: DatabaseJson | null;
         };

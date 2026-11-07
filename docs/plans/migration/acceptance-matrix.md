@@ -1,5 +1,21 @@
 # Acceptance and evidence matrix
 
+The [06.3 current timing-impact checkpoint](evidence/06.3-schedule-timing-impact.md)
+adds exact proposed-timing review, current writer authority and position-scoped
+counts without changing existing dependent-write refusal. Shared migration is
+0140; frontend remains 0.0.110. All 109 selected SQL cases, 1,420 units, 1,097
+platform integrations, seventeen static tasks and twenty mutation/recovery smoke
+cases pass. All 203 pure files meet per-file four-metric 100%; both catalogs
+reproduce. D1221–D1223 retain their original failed evidence and are resolved.
+
+Continue immediately with explicit atomic timing operations, preserving historical
+identities and capturing payment context before changing definitions or labels.
+Dependent amount editing, occurrence consumers, Planner and first-empty Open
+Budget remain required. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md).
+GCP and deferred desktop are not prerequisites. Historical entries retain their
+original scope; no complete pre-push, publication or launch is claimed.
+
 The [06.3 timing-classification dependency](evidence/06.3-schedule-timing-classification.md)
 corrects D1214: changed starting positions now require reset analysis before
 end-date shortcuts. Five permanent negative cases reproduce the old behavior.

@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## Timing-impact review verified; implement atomic operations (2026-11-07)
+
+Shared migration **0140** is committed with this checkpoint on
+**feature/schedule-timing**, based on **917aac5**. The read returns exact canonical
+proposed timing, current authority/versions/revision, recomputed classification
+and position-scoped dependency counts. Scalar calendar counting is bounded and
+preserves safe integer refusal and materialized projection limits. No existing
+mutation safeguard is relaxed. Frontend remains **0.0.110**.
+
+All **109** selected SQL cases pass; all **39** timing cases pass again after the
+fixture-only type correction. All **1,420** units, **1,097** platform integrations,
+seventeen static tasks and twenty mutation/recovery smoke cases pass. All **203**
+pure files meet per-file four-metric 100%, including unimported source. Both raw
+catalogs reproduce. D1221–D1223 are resolved with original findings and negative
+runs retained. See [timing-impact evidence](evidence/06.3-schedule-timing-impact.md).
+Private logs/bindings use `.local/schedule-timing/read-` and `cutoff-` prefixes.
+
+**Next action:** implement explicit reviewed timing operations in complete flow
+saves with migration **0141**. Bind exact proposed timing, target schedule version
+and current scope revision; compose disjoint timing and removal targets at one
+revision. Preserve existing resolved/deleted guards, frozen history, payment
+contributions and receipt/source associations. Archive affected open payments and
+close their immutable positions before clearing affected customizations or live
+links. Recheck authority, full membership and versions transactionally; preserve
+exact replay, full rollback and portable restore coverage.
+
+Before wiring the dispatcher, probe mixed root-label edits with schedule removal:
+its current order updates root metadata before archival. Establish and retain
+pre-edit context for newly archived payments when definitions and labels change
+together. This candidate is unverified and not a read-slice fix. Next unused
+defect **D1224**. Keep amount changes independently refused until their explicit
+operation is defined; dependent amount editing remains required work.
+
+Then implement retained bilingual timing confirmation, history-aware occurrence
+consumers, Planner and first-empty Open Budget. Never turn old historical keys
+into actionable projected events or relabel old history with a new cadence date.
+Preparation remains in `.local/schedule-timing/operation-design.md`; its write and
+projection sections are unimplemented. Existing pure analysis arrays are not a
+persisted historical-guard replacement.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress. No new feature-browser run,
+complete pre-push, real hosted service, packaged desktop, push or launch is
+claimed. Continuous website/PWA authorization persists through checkpoints and
+compaction. GCP and deferred desktop are not prerequisites.
+
 ## Starting-position correction verified; implement timing review (2026-11-07)
 
 The D1214 correction is committed with this checkpoint on **feature/schedule-timing**,

@@ -5638,5 +5638,21 @@
   "scripts/tests/deletion-payment-context.database.test.ts": {
     "kind": "test",
     "reason": "Nonproduction actual SQL deletion, financial-context and restore regression boundary"
+  },
+  "packages/core/src/schedule-timing-impact.ts": {
+    "kind": "pure",
+    "reason": "Strict canonical timing review, position count consistency and exact target correlation"
+  },
+  "packages/core/tests/schedule-timing-impact.unit.test.ts": {
+    "kind": "test",
+    "reason": "Timing review trust boundary, classification and correlation coverage"
+  },
+  "supabase/migrations/0140_schedule_timing_impact.sql": {
+    "kind": "effect",
+    "reason": "Bounded authoritative classification and stable authorized timing dependency snapshot"
+  },
+  "scripts/tests/schedule-timing-impact.database.test.ts": {
+    "kind": "test",
+    "reason": "Timing impact authority, calendar parity, position isolation, detached references and read-only SQL proof"
   }
 }

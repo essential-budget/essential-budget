@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D1223: Timing parity fixture freezes an array required by the inferred schema
+
+The first static graph finishes 15/17 with root type checking rejected: the shared
+monthly fixture uses `as const`, making its day selection readonly when a parity
+case requires the inferred `ScheduleTiming` array type. Use `satisfies
+ScheduleTiming` to check the unchanged literal without imposing readonly arrays.
+No runtime value or SQL assertion changes. Preserve the failed static output at
+`.local/schedule-timing/read-static-initial.log` and rerun the required checks.
+
+Resolution: the same fixture literal now uses `satisfies ScheduleTiming`, preserving every runtime value and assertion. All seventeen static/build/component tasks pass (23.571-second graph), including 28 component cases. The earlier 109-case SQL result retains its exact executed runtime scope. See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
+## D1222: Initial timing response refinement compares different property orders
+
+The first 0140 unit run finishes 30/31 because a valid truncation is rejected.
+The classifier emits cutoff before position, while the parsed response emits
+position before cutoff. Comparing their raw JSON text treats that property order
+as a semantic difference. Canonicalize both classification objects through the
+same strict schema before comparison. Keep the valid truncation regression and
+all forged cutoff/position rejection cases. The initial failed run is retained
+at `.local/schedule-timing/read-unit-initial.log`.
+
+Resolution: expected and returned classifications share the same strict canonical schema before comparison. The valid truncation and every forged response regression pass in the full 1,420-case coverage run. All 203 pure files meet per-file four-metric 100%. See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
+## D1221: Timing cutoff counting inherits a projection-size refusal
+
+The current `lastPositionOnOrBefore` materializes every prior occurrence and
+therefore rejects valid timing reviews that span more than 100,000 selected
+positions. A full-range monthly fixture has a finite safe count of 3,839,616
+positions, but cannot be classified through this projection helper. The current
+projection bound remains useful; the scalar cutoff calculation needs bounded
+calendar arithmetic, parity with authoritative SQL dates, and unchanged safe
+integer rejection. This is a prerequisite for the 06.3 timing-impact read.
+
+Resolution: scalar calendar arithmetic now inspects only first/last active periods and counts intervening periods. The unchanged long-range regression passes; the projection limit and safe integer refusal remain intact. All 1,420 units and 203 pure files meet per-file four-metric 100%, and the timing SQL parity suite passes. See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
 ## D1214: Starting-position changes can bypass schedule timing classification
 
 Found while reviewing the next explicit timing-operation dependency in 06.3.

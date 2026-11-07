@@ -1,4 +1,7 @@
 import {
+  scheduleTimingRequestSchema,
+  scheduleTimingImpactSchema,
+  matchesScheduleTimingImpact,
   scheduleDeletionRequestSchema,
   scheduleDeletionImpactSchema,
   matchesScheduleDeletionImpact,
@@ -223,6 +226,7 @@ export function createDataAdapter(input: {
           operation === "category-deletion.read" ||
           operation === "flow-deletion.read" ||
           operation === "schedule-deletion.read" ||
+          operation === "schedule-timing.read" ||
           operation === "account.list" ||
           operation === "category.list" ||
           operation === "flow.list" ||
@@ -268,6 +272,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "schedule-timing.read" &&
+        !matchesScheduleTimingImpact(request, result.data)
+      )
+        throw platformError("retry_later");
       if (
         operation === "schedule-deletion.read" &&
         !matchesScheduleDeletionImpact(request, result.data)
@@ -744,6 +753,22 @@ export function createDataAdapter(input: {
         "flow.list",
         parsed.data,
         flowListResultSchema,
+        options,
+      );
+    },
+    readScheduleTimingImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = scheduleTimingRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "schedule-timing.read",
+        parsed.data,
+        scheduleTimingImpactSchema,
         options,
       );
     },

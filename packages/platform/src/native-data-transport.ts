@@ -24,6 +24,7 @@ export function createNativeDataTransport(effects: {
           "category-deletion.read",
           "flow-deletion.read",
           "schedule-deletion.read",
+          "schedule-timing.read",
           "category.list",
           "flow.list",
           "job.read",

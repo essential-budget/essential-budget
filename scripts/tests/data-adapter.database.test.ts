@@ -86,6 +86,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "category-deletion.read": "fn_category_deletion_read",
           "flow-deletion.read": "fn_flow_deletion_read",
           "schedule-deletion.read": "fn_schedule_deletion_read",
+          "schedule-timing.read": "fn_schedule_timing_read",
           "category.list": "fn_categories_read",
           "flow.list": "fn_flows_read",
           "budget-ownership.read": "fn_budget_ownership_read",
@@ -243,6 +244,21 @@ it("runs every shared data method against actual committed SQL and independent f
       receiptPostings: 0,
     },
   });
+
+  const timing = {
+    kind: "one-time",
+    oneTimeDate: "2026-12-31",
+    endDate: null,
+    startingPosition: 1,
+  } as const;
+  expect(
+    await adapter.readScheduleTimingImpact(session, {
+      budgetId: result.budgetId,
+      flowId: result.flowId,
+      scheduleId: scheduleImpact.scheduleId,
+      timing,
+    }),
+  ).toEqual({ ...scheduleImpact, timing, change: { kind: "reset" } });
 
   const flowCategory = flows.items.find(
     (row) => row.id === result.flowId,

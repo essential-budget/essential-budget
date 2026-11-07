@@ -657,3 +657,25 @@ action target. A post-touch compatibility click cannot deselect the row while it
 editor is open. English/Spanish forms use the shared modal layout. Retained ordering
 uses the complete transaction above. Deletion/replacement and first-empty navigation
 remain the next phase owners; no unimplemented destination is presented as completed.
+
+## Current schedule timing review
+
+`readScheduleTimingImpact` accepts `{ budgetId, flowId, scheduleId, timing }`.
+Shared migration `0140` reads current writer authority, scope revision and the
+complete flow aggregate with child versions in one stable statement snapshot.
+The canonical proposal and its reset/truncate/unchanged classification are
+returned with counts of affected customizations, resolved/deleted markers,
+history, transactions, receipts and postings. Reset affects every stable position;
+truncation affects only positions beyond the inclusive cutoff; unchanged timing
+reports zero affected records. Detached records retain schedule/position identity.
+
+The strict response recomputes classification, validates target membership and
+marker counts, and correlates the exact canonical proposal. Calendar counts are
+bounded without enumerating a projection, retain duplicate clamped dates and
+reject unsafe position totals. Materialized projection limits remain unchanged.
+The adapter retains session cancellation, deadlines and admission cleanup.
+
+This read is preparation for an explicit operation. It does not clear historical
+guards, rewrite payment context, authorize a write or permit existing dependent
+amount/timing edits. Atomic operations and their retained editor review remain
+required. No stored field, event, archive format or UI changes in this read slice.
