@@ -1,5 +1,61 @@
 # Resolved defects
 
+## D1201: Flow deletion migration is missing from the source classification
+
+Found 2026-11-07 in `.local/flow-delete/root-static.log`. The source gate rejects
+`0136_flow_deletion.sql` as unclassified and stops the graph before any task passes.
+The migration already has manifest, resource and access inventory entries; its
+effect classification is now added. Rerun the unchanged static graph.
+
+Resolution: The required effect classification is added. All seventeen final static/build/component tasks and the final direct source gate pass with 1,395 classified files. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
+## D1200: Overlapping verification graphs replace live build inputs
+
+Found 2026-11-07 in `.local/flow-delete/platform-ready.log`: 1,068 integrations
+pass, while four suites fail to import core exports during a concurrent static
+graph rebuild. Both graphs own the same core output directory. The static graph
+passes eleven tasks, including 28 components. Run build-owning graphs sequentially
+and rerun the complete integration task. No product code or test bound changes.
+
+Resolution: The complete sequential integration graph passes all 1,080 cases. Its build owner completes before any dependent test runs; no test, timeout or product behavior changes. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
+## D1199: Initial flow deletion batch includes unsupported hint kinds
+
+Found 2026-11-07 during source review before accepting the deletion checkpoint.
+The draft command emits schedule, receipt, posting, mapping and sync-rule kinds
+absent from the shared hint allowlist, so strict change reads would fail. Schedules
+belong to flow aggregates; receipt and mapping consumers use the grouped budget
+invalidation, as in existing account deletion. The command now emits supported
+flow, occurrence, history and transaction hints plus that invalidation. Added SQL
+hint-schema and actual-adapter change-read checks preserve the protocol boundary.
+No event allowlist is broadened; verification is pending.
+
+Resolution: All final deletion cases validate the supported hint schema, and the actual adapter reads the committed deletion/invalidation batch successfully. No unsupported hint kind or relaxed allowlist remains. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
+## D1197: New flow deletion fixtures violate existing financial link constraints
+
+Found 2026-11-07 in `.local/flow-delete/sql-ready.log`: 58 cases pass and thirteen
+fail in 52.24 seconds. A focused diagnostic reproduces both setup defects. The
+change-only history fixture points to a customization of a different occurrence,
+violating `fk_history_change`. The race fixtures seed reciprocal source/payment
+links outside one transaction, violating `fk_transactions_source_pair` before
+racing. Preserve `sql-diagnostic.log` and private `sql-errors.log` in the same
+directory. The corrected fixtures use a matching occurrence and transactional
+seed setup. No product constraint, assertion or timeout is relaxed. Verification
+is pending.
+
+Resolution: The corrected matching-occurrence fixture and transactional race setup pass all 57 final deletion cases, including twelve synchronized races and both restore choices. No financial link constraint is relaxed. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
+## D1196: Flow deletion SQL verification initially lacks a running local database service
+
+Found 2026-11-07 while validating the new flow deletion command. The first
+selected SQL run fails both suite setup hooks before executing any of 71 cases
+because the local Docker service is stopped. No product SQL result is inferred.
+The service was started using its installed application; the unchanged selected
+run is being repeated. Preserve `.local/flow-delete/sql-initial.log`.
+
+Resolution: The installed local service was started and all selected suites then executed. The final graphs pass 155 distinct SQL cases; the failed startup is not counted as product evidence. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
 ## D1193: Privilege matrix omits the locally installed grid-layout validator
 
 Found 2026-11-06 in `.local/remote-push/later-stages.log`. Installed-resource

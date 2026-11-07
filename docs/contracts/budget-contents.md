@@ -85,6 +85,46 @@ deletion. The subsequent transaction must recheck its reviewed versions, budget
 revision, reference graph and current write permissions together. No stored field,
 financial value, event or archive format changes with this read.
 
+## Atomic flow deletion
+
+`flow.delete` requires the reviewed flow version and budget revision, and an
+explicit nullable replacement containing a different same-budget flow ID and its
+reviewed version. A replacement moves only product mappings; it never moves
+schedules, history, payments or receipt sync rules. Null explicitly removes those
+mappings. The unchanged replacement does not acquire a new version.
+
+The existing public dispatcher checks the current session, instance membership and
+budget Edit/Owner authority before receipt replay or mutation. Under the identity
+and budget guards, the private deletion helper checks the reviewed versions and
+current references, locks affected rows in stable order and refuses exhausted
+versions. Missing or inaccessible targets are denied. A missing replacement is a
+missing-reference error. Any changed review, constraint failure or revision
+exhaustion rolls back the entire operation.
+
+Schedules, occurrence customizations, resolved/deleted position markers and
+flow-specific sync rules are removed. History, transactions, receipts and postings
+retain their immutable occurrence keys, financial amounts, source identities,
+archived links and snapshots. Only their live references detach, with one version
+and timestamp update for each changed row. Already detached marker history stays
+byte-for-byte unchanged. Account balances and their applied contributions remain
+unchanged. Existing protected transaction and historical undo boundaries continue
+to apply; deletion does not introduce a new way to reverse detached payments.
+
+One committed revision contains supported flow, occurrence-change, history and
+transaction hints and a budget invalidation. The aggregate flow deletion covers
+its schedules; the invalidation covers receipt and mapping consumers without
+inventing unsupported hint kinds. The flow collection receives exactly one
+scoped tombstone and no unrelated financial entities. The durable receipt binds
+the request, flow, budget, next root version and next reviewed revision. Current
+authority is checked again when replaying an already committed request.
+
+Immutable collection tombstones fence delayed upserts until a complete current
+read replaces them. Optimistic deletion hides only the target and reserves the
+flow collection while its outcome is pending. The existing scoped journal stores
+the complete request before dispatch and retains uncertain outcomes across reload.
+Recovery retries that exact command without replaying stale optimism. No stored
+field, archive format, table DML privilege or external capability is added.
+
 ## Current flow deletion impact
 
 `readFlowDeletionImpact` accepts only `{ budgetId, flowId }`. Current budget

@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1338 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1395 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic flow deletion in 06.3
+
+Existing pure flow schemas, receipt correlation and immutable state now support
+reviewed deletion and scoped tombstones. The current financial collection and
+journal retain their effect ownership, with additional lost-response recovery
+checks. Shared migration `0136` adds a private transactional helper and extends
+the existing normalizer/dispatcher; generated types and both routine inventories
+include it. No new pure module, stored field, archive format or dependency is added.
+The source inventory covers 1,395 classified files. All 200 pure files meet the
+four-metric 100% gate, with 1,400 passing units. All 155 distinct SQL cases, 1,080
+platform integrations, seventeen static/build/component tasks and twenty mutation/
+recovery smoke cases pass. Frontend remains 0.0.108; the retained confirmation is
+next. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
 
 ## Retained flow and schedule form contracts in 06.3
 

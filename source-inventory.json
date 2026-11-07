@@ -5562,5 +5562,21 @@
   "scripts/check-linux-appimage-controls.py": {
     "kind": "test",
     "reason": "Actual filesystem and tool-trust refusal controls for contained links, artifact preservation, changed bytes and bundler-version review"
+  },
+  "packages/core/tests/flow-delete.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit contracts for reviewed flow deletion, tombstone correlation and immutable collection recovery."
+  },
+  "scripts/tests/flow-delete.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL deletion, authority, financial preservation, rollback, concurrency and restore verification."
+  },
+  "scripts/tests/flow-deletion-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic flow dependency graph shared by deletion impact and command database verification."
+  },
+  "supabase/migrations/0136_flow_deletion.sql": {
+    "kind": "effect",
+    "reason": "Atomic reviewed flow deletion with current authority, explicit product reassignment, preserved financial history and exact replay."
   }
 }

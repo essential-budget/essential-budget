@@ -1,23 +1,22 @@
 # Acceptance and evidence matrix
 
-The [pending desktop work consolidation](evidence/pending-desktop-merge.md)
-commits the existing Windows/Linux drafts and integrates them into local `main`.
-Portable checks, coverage, compiler targets and browser smoke pass within the
-recorded scope; D944 preserves the combined-run timeout and unchanged successful
-rerun. Actual platform/package obligations remain pending, and no acceptance row
-advances because the work is now committed.
+Website/PWA implementation resumed on 2026-11-07 on `feature/flow-deletion`
+from consolidated `main`. The earlier private-push diagnostics remain separate;
+no push, deployment or complete pre-push gate is claimed here.
 
-The [06.3 current flow-deletion impact checkpoint](evidence/06.3-flow-deletion-impact.md)
-adds an authorized stable dependency snapshot, retained-history counts, eligible
-replacement summaries and exact scoped correlation. All 82 SQL cases, 1,077 platform
-integrations, 1,394 units, seventeen static/build/component tasks and twenty
-mutation/recovery smoke cases pass. All 200 pure files meet four-metric 100%.
-Frontend remains 0.0.108. Continue immediately with atomic flow deletion and
-product-mapping reassignment, durable tombstone recovery and the retained bilingual
-confirmation, then dependent-schedule/history operations, occurrence changes and
-Planner, followed by complete first-empty navigation. Phase 06.2, 06.3 and Phase 06
-remain In progress. GCP and deferred desktop are not prerequisites; a passing
-checkpoint is a continuation point.
+The [06.3 atomic flow-deletion checkpoint](evidence/06.3-flow-delete.md) adds
+reviewed atomic deletion, explicit product-mapping reassignment, preserved financial
+history and durable exact tombstone recovery. All 155 distinct SQL cases, 1,080
+platform integrations, 1,400 units, seventeen static/build/component tasks and
+twenty mutation/recovery smoke cases pass. All 200 pure files meet per-file
+four-metric 100%. Frontend remains 0.0.108.
+
+Continue immediately with the retained bilingual deletion confirmation and actual
+browser/visual proof, then dependent schedule/history operations, occurrence
+changes, Planner and complete first-empty navigation. Phase 06.2, 06.3 and Phase 06
+remain In progress; no whole product acceptance row advances. GCP and deferred
+desktop validation are not prerequisites. Passing checkpoints remain continuation
+points. Follow the [current session handoff](checkpoint.md).
 
 Earlier checkpoints below retain their original scope and results; the continuation
 boundary above supersedes their next-action notes.

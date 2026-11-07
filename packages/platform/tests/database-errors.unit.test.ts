@@ -86,6 +86,7 @@ describe("sanitized database and transport failures", () => {
           "ACCOUNT_NOT_FOUND",
           "BUDGET_NOT_FOUND",
           "CATEGORY_NOT_FOUND",
+          "FLOW_NOT_FOUND",
           "CATEGORY_PARENT_NOT_FOUND",
           "SCHEDULE_NOT_FOUND",
         ],

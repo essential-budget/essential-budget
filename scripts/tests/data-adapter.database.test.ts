@@ -972,6 +972,110 @@ it("runs every shared data method against actual committed SQL and independent f
     ),
   ).toBe("1750");
   orderLifetime.abort();
+  const deletionImpact = await adapter.readFlowDeletionImpact(session, {
+    budgetId: result.budgetId,
+    flowId: aggregate.id,
+  });
+  const removeFlow = flowCommandSchema.parse({
+    command: "flow.delete",
+    requestId: id(9973),
+    budgetId: result.budgetId,
+    flowId: aggregate.id,
+    expectedVersion: deletionImpact.flow.version,
+    expectedScopeRevision: deletionImpact.scopeRevision,
+    replacement: null,
+  });
+  const deleteLifetime = new AbortController();
+  const deleteJournal = createBrowserFlowJournal(
+    memoryStorage(),
+    { instance: session.instanceId, user: session.userId },
+    result.budgetId,
+  );
+  const pendingDelete = createFlowCollection({
+    context: session,
+    lifetime: deleteLifetime.signal,
+    initial: afterOrder,
+    journal: deleteJournal,
+    data: {
+      listFlows: adapter.listFlows,
+      mutateFlow: async (...args) => {
+        await adapter.mutateFlow(...args);
+        throw platformError("transport_outcome_unknown");
+      },
+    },
+  });
+  await expect(pendingDelete.mutate(removeFlow)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(deleteJournal.read()).toEqual([removeFlow]);
+  pendingDelete.dispose();
+  const afterDelete = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  expect(afterDelete.items.some((flow) => flow.id === aggregate.id)).toBe(
+    false,
+  );
+  const recoveredDelete = createFlowCollection({
+    context: session,
+    lifetime: deleteLifetime.signal,
+    initial: afterDelete,
+    journal: deleteJournal,
+    data: adapter,
+  });
+  const deleteReceipt = await recoveredDelete.retry(removeFlow.requestId);
+  expect(deleteReceipt).toEqual({
+    requestId: removeFlow.requestId,
+    scopeRevision: deletionImpact.scopeRevision + 1,
+    entities: [],
+    deleted: [
+      {
+        kind: "flow",
+        budgetId: result.budgetId,
+        id: aggregate.id,
+        version: deletionImpact.flow.version + 1,
+      },
+    ],
+  });
+  expect(recoveredDelete.getSnapshot().confirmed).toEqual(afterDelete.items);
+  expect(recoveredDelete.getSnapshot().pending).toEqual([]);
+  expect(deleteJournal.read()).toEqual([]);
+  await expect(adapter.mutateFlow(session, removeFlow)).resolves.toEqual(
+    deleteReceipt,
+  );
+  expect(
+    JSON.parse(
+      await database.sql(`SELECT jsonb_build_object(
+    'flows',(SELECT count(*) FROM public.flows WHERE id='${aggregate.id}'),
+    'schedules',(SELECT count(*) FROM public.schedules WHERE flow_id='${aggregate.id}'),
+    'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE request_id='${id(9973)}'),
+    'balance',(SELECT balance FROM public.accounts WHERE id='${result.accountId}'));`),
+    ),
+  ).toEqual({ flows: 0, schedules: 0, receipts: 1, balance: 1750 });
+  const deletionChanges = await adapter.readChanges(session, {
+    scope: { kind: "budget", id: result.budgetId },
+    afterRevision: deletionImpact.scopeRevision,
+  });
+  expect(deletionChanges).toMatchObject({
+    state: "changes",
+    scopeRevision: deletionImpact.scopeRevision + 1,
+  });
+  if (deletionChanges.state !== "changes")
+    throw new Error("Expected committed flow deletion hints");
+  expect(deletionChanges.changes).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        entityKind: "flow",
+        entityId: aggregate.id,
+        operation: "delete",
+      }),
+      expect.objectContaining({
+        entityKind: "budget",
+        entityId: result.budgetId,
+        operation: "invalidate",
+      }),
+    ]),
+  );
+  deleteLifetime.abort();
   await database.sql(personalExportSeed);
   const personalRequest = {
     operation: "begin" as const,

@@ -211,6 +211,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_delete: {
+        Args: {
+          request: DatabaseJson | null;
+          actor: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flow_json: {
         Args: {
           target_budget_id: string | null;

@@ -1,5 +1,14 @@
 # Open defects
 
+## D1198: Local task runner forwards its cache option into test filters
+
+Found 2026-11-07 when running platform integrations with forwarded worker options.
+`run-local.mjs` appends `--cache=local:rw` after the caller's `--`, so the test
+runner treats `local:rw` as a file filter and executes no cases. Preserve
+`.local/flow-delete/platform-initial.log`. Verification is rerun through the same
+Turborepo task and network guard with the cache argument before `--`; no tests or
+deadlines change. The general runner correction is outside this feature slice.
+
 ## D1195: Backup status intermittently fails before key enrollment
 
 Found 2026-11-06 during the ordinary push on `8878479`, in

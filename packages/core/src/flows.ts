@@ -7,6 +7,7 @@ import {
   storedEntityNameSchema,
 } from "./entity-fields.js";
 import {
+  countSchema,
   instantSchema,
   nonnegativeMinorUnitsSchema,
   positionSchema,
@@ -158,6 +159,22 @@ export const flowOrderSchema = z
   );
 export type FlowOrder = z.infer<typeof flowOrderSchema>;
 export const flowCommandSchema = z.discriminatedUnion("command", [
+  z
+    .strictObject({
+      command: z.literal("flow.delete"),
+      requestId: uuidSchema,
+      budgetId: uuidSchema,
+      flowId: uuidSchema,
+      expectedVersion: versionSchema,
+      expectedScopeRevision: countSchema,
+      replacement: z
+        .strictObject({
+          flowId: uuidSchema,
+          expectedVersion: versionSchema,
+        })
+        .nullable(),
+    })
+    .refine((value) => value.replacement?.flowId !== value.flowId),
   z.strictObject({
     command: z.literal("flow.reorder"),
     requestId: uuidSchema,
@@ -201,26 +218,41 @@ export const flowCommandSchema = z.discriminatedUnion("command", [
       ),
   }),
 ]);
-export const flowMutationResultSchema = z.strictObject({
-  requestId: uuidSchema,
-  entities: z
-    .array(
-      z.strictObject({ kind: z.literal("flow"), entity: flowEntitySchema }),
-    )
-    .min(1)
-    .refine(
-      (entries) =>
-        new Set(entries.map(({ entity }) => entity.id)).size === entries.length,
-    )
-    .refine((entries) => {
-      const ids = entries.flatMap(({ entity }) =>
-        entity.schedules.map((schedule) => schedule.id),
-      );
-      return new Set(ids).size === ids.length;
-    }),
-  deleted: z.array(z.never()).length(0),
-  scopeRevision: positionSchema,
-});
+export const flowMutationResultSchema = z
+  .strictObject({
+    requestId: uuidSchema,
+    entities: z
+      .array(
+        z.strictObject({ kind: z.literal("flow"), entity: flowEntitySchema }),
+      )
+      .refine(
+        (entries) =>
+          new Set(entries.map(({ entity }) => entity.id)).size ===
+          entries.length,
+      )
+      .refine((entries) => {
+        const ids = entries.flatMap(({ entity }) =>
+          entity.schedules.map((schedule) => schedule.id),
+        );
+        return new Set(ids).size === ids.length;
+      }),
+    deleted: z
+      .array(
+        z.strictObject({
+          kind: z.literal("flow"),
+          id: uuidSchema,
+          budgetId: uuidSchema,
+          version: versionSchema,
+        }),
+      )
+      .max(1),
+    scopeRevision: positionSchema,
+  })
+  .refine((value) =>
+    value.deleted.length === 1
+      ? value.entities.length === 0
+      : value.entities.length > 0,
+  );
 export type FlowEntity = z.infer<typeof flowEntitySchema>;
 export type FlowCommand = z.infer<typeof flowCommandSchema>;
 export type FlowMutationResult = z.infer<typeof flowMutationResultSchema>;

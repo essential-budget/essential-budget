@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Atomic flow deletion verified; continue the retained confirmation (2026-11-07)
+
+Implementation has resumed on `feature/flow-deletion`, created from consolidated
+`main` at `25c8155`. The command source is committed with this checkpoint and
+[its evidence](evidence/06.3-flow-delete.md). Frontend remains **0.0.108**;
+shared migration **0136** adds atomic deletion and optional product-mapping
+reassignment. Do not return to the historical implementation worktrees.
+
+All 155 distinct SQL cases, 1,080 platform integrations, 1,400 units, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass.
+All 200 pure files meet per-file 100% statements/branches/functions/lines. Both
+catalogs reproduce. D1196, D1197 and D1199–D1201 are resolved for their recorded
+scopes. D1198 retains the general task-runner forwarding issue: put Turborepo
+cache options before `--` when forwarding test arguments. No unrelated defect
+or private-push blocker is silently resolved. No full pre-push gate, push or
+public launch is claimed. The next unused defect ID is **D1202**, and the next
+migration number is **0137**.
+
+Continue immediately with `FlowDeleteDialog`, using the retained confirmation
+presentation and `StandardModalLayout`. Bind current-impact reads through the
+BrowserSession platform capability, refuse confirmation while impact is unknown,
+retain explicit optional product reassignment, and handle version-conflict rereads,
+current authority and exact uncertain retry. Connect the Flows toolbar and existing
+editor deletion entry, including controller wiring in `FinancialPage`. Complete
+English/Spanish typed copy, native browser journeys and matching retained visual
+comparisons. Advance the frontend version for those UI changes.
+
+Then continue dependent schedule/history operations, occurrence changes, Planner
+and complete first-empty Open Budget navigation. Preserve D1080's financial-use
+category retyping and D1164's shared-settings labeling obligations. Phase 06.2,
+06.3 and Phase 06 remain In progress. GCP and desktop validation are not website/PWA
+prerequisites. Standing continuous implementation remains active through passing
+checkpoints and context compaction; no renewed permission is needed.
+
+Private logs and exact relative-path source/report bindings are under
+`.local/flow-delete/`. The earlier corrected 74-case SQL diagnostic passed before
+the final hint regression; only the final recorded graphs establish the current
+command evidence. The approved external reference remains read-only. Historical
+checkpoints below retain their original evidence and are superseded for next steps.
+
 ## Backup-startup failure during the complete push retry (2026-11-06)
 
 The ordinary push on `8878479` passes both archive suites (222 storage cases and
