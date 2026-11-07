@@ -1,5 +1,22 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 payment-context correction](evidence/06.3-deleted-payment-context.md)
+archives open payments' effective financial context before schedule, flow or
+non-replacement account cleanup. Existing history and financial contributions
+remain unchanged; new archives and payment links share the operation's one
+revision, delivery and receipt. Shared migration is 0139; frontend remains 0.0.110.
+All 439 SQL cases, 1,408 units, 1,091 platform cases and seventeen static tasks
+pass. All 202 pure files meet per-file four-metric 100%. All 112 deletion browser
+cases and twenty mutation/recovery smoke cases pass. D1215/D1219 are resolved;
+original failed runs retain their scope. No data is invented for previously
+detached payments whose old context is no longer stored.
+
+Continue immediately with D1214 and explicit timing
+operations, occurrence consumers, Planner and first-empty Open Budget. Phase 06.2,
+06.3 and Phase 06 remain In progress; no whole acceptance row advances. GCP and
+deferred desktop are not prerequisites. Follow the [current checkpoint](checkpoint.md).
+Historical entries below retain their earlier scope.
+
 The [06.3 retained schedule confirmation checkpoint](evidence/06.3-schedule-delete-ui.md)
 adds bilingual current-impact review, staged cancellation, coherent complete saves,
 explicit conflict review and exact uncertain recovery. All 90 schedule/editor

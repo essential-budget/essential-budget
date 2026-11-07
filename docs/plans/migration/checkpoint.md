@@ -1,5 +1,89 @@
 # Migration session checkpoint
 
+## Payment context preserved; continue timing classification (2026-11-07)
+
+Migration **0139** is committed with this checkpoint on
+`feature/schedule-deletion`, following UI commit **c8c601a**. Frontend remains
+**0.0.110**. The shared private helper archives open payments' effective financial
+context before schedule, flow and non-replacement account cleanup. Existing
+history, balances, payment values and source/receipt links remain intact. One
+revision/delivery/receipt includes new archives and single-version payment links.
+See [the correction evidence](evidence/06.3-deleted-payment-context.md).
+
+All **439 SQL cases**, **112 deletion browser cases**, **1,408 units**, **1,091
+platform integrations**, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. All **202 pure files** meet per-file four-metric 100%. Both
+catalogs reproduce; actual portable materialization preserves remapped context.
+D1215/D1219 are resolved. D1216–D1218/D1220 retain corrected helper/fixture findings;
+all initial failed runs preserve their original scope. Logs, original fixtures,
+source/report bindings and final cleanup evidence are under `.local/payment-context/`.
+No hosted service, packaged desktop, complete pre-push, push or launch is claimed.
+
+**Next action:** correct D1214. Add the prepared starting-position regression
+cases from `.local/schedule-timing/classifier-tests.ts` to the permanent schedule
+unit suite and run them against the unchanged classifier first. Move the
+starting-position comparison into the initial reset condition, preserving all
+other cadence/end-date semantics. Verify complete pure coverage and affected
+contracts, document actual results and commit the verified dependency.
+
+Then implement current timing-impact review and explicit atomic timing operations,
+keeping ordinary dependent-write refusal until their proof exists. Preparation in
+`.local/schedule-timing/operation-design.md`, `read-design.md` and
+`timing-classification.sql` is unapplied and unverified. Preserve historical
+schedule/position identities and closed guards; no cadence change may reopen a
+recorded payment or recreate a source match. Review history-aware projection
+before enabling a complete Planner consumer. Dependent amount editing remains
+required work; do not silently drop its current refusal or its future operation.
+Next migration **0140**; next unused defect **D1221**.
+
+Continue occurrence consumers, Planner and first-empty Open Budget, then the
+remaining website/PWA track. Preserve D1208/D1209 and all other assigned findings.
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop checks
+are not prerequisites; passing checkpoints and compaction are continuation points.
+Historical entries below retain their original scope.
+
+## Payment context correction under verification (2026-11-07)
+
+Continue on `feature/schedule-deletion`, after UI commit **c8c601a**. Frontend
+remains **0.0.110**. Uncommitted migration **0139** adds one private archival helper
+used before schedule, flow and non-replacement account cleanup. Existing history
+is unchanged; newly detached open payments receive a fully detached deleted
+history snapshot of their effective account/category/transfer context, labels,
+dates and schedule. Applied amounts determine the archived financial magnitude;
+unapplied payment values and states remain intact. No balances, public command
+shape or portable archive format changes. Each outer transaction owns one version
+advance, revision, delivery and exact receipt, including the new history hint.
+
+D1215 has three permanent failing regressions against 0138. All **33** expanded
+SQL cases now pass, including actual capture/materialization for each deletion
+family, exact replay, distinct occurrence contexts, existing closed history,
+imported receipt links, income/transfer context, rollback and access denial.
+D1216–D1218/D1220 preserve corrected helper/fixture failures. Both raw catalogs
+regenerate. All seventeen static tasks, 1,408 units and 1,091 platform cases pass;
+all 202 pure files meet per-file four-metric 100%. These are scoped results.
+
+The initial broader SQL graph finishes **201/226**. D1219 records old assertions
+that assumed history could not grow. Updated assertions pass **178** focused
+cases, with **48 concurrency cases excluded** only from that focused run. New
+archives, links and hints are explicit; all original snapshots/financial values
+and complete rollback comparisons remain protected. A final new fixture's
+Thursday literal was corrected from Sunday-first weekday 4 to 5; runtime logic
+and expected dates did not change. Repeat script lint/types after the full graph.
+
+**Next action:** inspect the running `.local/payment-context/verify-final.sh`
+sequential graph. Static, coverage and full platform stages pass. All **439** SQL cases across
+fourteen files pass, including every deletion concurrency case. All **112** account/flow/schedule deletion browser cases pass in both engines.
+Twenty mutation/recovery smoke cases are running. Logs, original fixtures and
+exact source/report bindings are under `.local/payment-context/`. Complete the
+final evidence, phase/acceptance/inventory updates, formatting/privacy/link checks
+and disposable cleanup before committing. Keep D1215/D1219 open until final proof.
+See [the evidence draft](evidence/06.3-deleted-payment-context.md). Next unused
+migration **0140**, defect **D1221**. Do not change frozen implementation/test
+sources while these final graphs run without preserving the previous scope.
+Then correct D1214 and continue timing operations, occurrence consumers, Planner
+and first-empty Open Budget. All continuous website/PWA authorization persists;
+GCP, deferred desktop and passing checkpoints are not stopping points.
+
 ## Retained schedule confirmation verified; preserve payment context (2026-11-07)
 
 The UI checkpoint is committed on `feature/schedule-deletion` after atomic-removal

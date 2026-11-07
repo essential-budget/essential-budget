@@ -2720,6 +2720,11 @@
       "name": "eb_private.fn_flow_schedule_remove",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_archive_removed_payments",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

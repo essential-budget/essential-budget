@@ -81,7 +81,7 @@ const tables = [
   "mutation_receipts",
 ];
 const snapshot = `jsonb_build_object(${tables.map((table) => `'${table}',(SELECT jsonb_agg(to_jsonb(r) ORDER BY to_jsonb(r)::text) FROM public.${table} r)`).join(",")})`;
-const financial = `jsonb_build_object(${["accounts", "categories", "source_identities", "bank_transactions", "import_batches", "product_mappings", "receipt_sync_rules", "history", "transactions", "receipts", "receipt_postings"].map((table) => `'${table}',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['live_schedule_id','change_id','version','updated_at'] ORDER BY r.id) FROM public.${table} r)`).join(",")})`;
+const financial = `jsonb_build_object(${["accounts", "categories", "source_identities", "bank_transactions", "import_batches", "product_mappings", "receipt_sync_rules", "history", "transactions", "receipts", "receipt_postings"].map((table) => `'${table}',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['live_schedule_id','change_id','version','updated_at']${table === "transactions" ? "-ARRAY['history_id']" : ""} ORDER BY r.id) FROM public.${table} r${table === "history" ? ` WHERE id IN ('${id(90)}','${id(91)}','${id(280)}','${id(281)}')` : ""})`).join(",")})`;
 const save = (value: unknown = request) =>
   `SELECT set_config('synthetic.result',public.fn_flow_mutate(${json(value)})::text,true);`;
 const reject = (
@@ -169,6 +169,7 @@ describe("atomic reviewed schedule removal in complete flow updates", () => {
           save(command(removed)),
           `jsonb_build_object(
       'financial',current_setting('synthetic.financial')::jsonb=${financial},
+      'archived',(SELECT count(*) FROM public.transactions t JOIN public.history h ON h.id=t.history_id WHERE t.id='${id(80)}' AND h.status='deleted' AND h.amount=-10 AND h.account_snapshot->>'id'='${id(30)}' AND h.category_snapshot->>'id'='${id(40)}'),
       'schedules',(SELECT count(*) FROM public.schedules WHERE flow_id='${id(50)}'),
       'flow',(SELECT count(*) FROM public.flows WHERE id='${id(50)}'),
       'receipts',(SELECT count(*) FROM public.mutation_receipts),
@@ -178,6 +179,7 @@ describe("atomic reviewed schedule removal in complete flow updates", () => {
         ),
       ).toEqual({
         financial: true,
+        archived: removed.includes(60) ? 1 : 0,
         schedules: 4 - removed.length,
         flow: 1,
         receipts: 1,
@@ -189,7 +191,7 @@ describe("atomic reviewed schedule removal in complete flow updates", () => {
     const unchanged = `jsonb_build_object('flows',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.flows r WHERE id<>'${id(50)}'),
       'schedules',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.schedules r WHERE id<>'${id(60)}'),
       'changes',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.occurrence_changes r WHERE id<>'${id(70)}'),
-      'history',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.history r),
+      'history',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.history r WHERE id IN ('${id(90)}','${id(91)}','${id(280)}','${id(281)}')),
       'positions',(SELECT jsonb_agg(to_jsonb(r) ORDER BY schedule_id) FROM public.schedule_positions r),
       'transactions',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.transactions r WHERE id<>'${id(80)}'),
       'accounts',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.accounts r))`;
@@ -294,6 +296,12 @@ describe("atomic reviewed schedule removal in complete flow updates", () => {
           entityKind: "transaction",
           entityId: id(80),
           entityVersion: 2,
+          operation: "upsert",
+        },
+        {
+          entityKind: "history",
+          entityId: expect.stringMatching(/^[0-9a-f-]{36}$/),
+          entityVersion: 1,
           operation: "upsert",
         },
         {
@@ -616,7 +624,7 @@ describe("atomic reviewed schedule removal in complete flow updates", () => {
       schedules: 5,
       transactions: 2,
       detachedPayments: 1,
-      history: 4,
+      history: 5,
       historyFlowLinks: 3,
       linked: 1,
       mappings: 1,

@@ -143,7 +143,7 @@ async function online(page: Page, value: boolean) {
       value,
     );
 }
-const preservation = `SELECT jsonb_build_object('accounts',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.accounts r),'history',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','change_id','version','updated_at'] ORDER BY id) FROM public.history r),'payments',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','version','updated_at'] ORDER BY id) FROM public.transactions r),'receipts',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['live_schedule_id','version','updated_at'] ORDER BY id) FROM public.receipts r),'postings',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','version','updated_at'] ORDER BY id) FROM public.receipt_postings r),'identities',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.source_identities r),'bank',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.bank_transactions r),'imports',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.import_batches r),'neighbors',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.flows r WHERE id<>'${id(50)}'));`;
+const preservation = `SELECT jsonb_build_object('accounts',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.accounts r),'history',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','change_id','version','updated_at'] ORDER BY id) FROM public.history r WHERE id IN ('${id(90)}','${id(91)}','${id(280)}','${id(281)}')),'payments',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','history_id','version','updated_at'] ORDER BY id) FROM public.transactions r),'receipts',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['live_schedule_id','version','updated_at'] ORDER BY id) FROM public.receipts r),'postings',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','version','updated_at'] ORDER BY id) FROM public.receipt_postings r),'identities',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.source_identities r),'bank',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.bank_transactions r),'imports',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.import_batches r),'neighbors',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.flows r WHERE id<>'${id(50)}'));`;
 for (const language of ["en", "es"] as const) {
   for (const move of [false, true]) {
     test(`${language} ${move ? "reassignment" : "mapping removal"} preserves historical records and balances`, async ({
@@ -198,6 +198,20 @@ for (const language of ["en", "es"] as const) {
       await expect(modal(page)).toHaveCount(0);
       await expect(row(page)).toHaveCount(0);
       expect(await state!.query(preservation)).toEqual(before);
+      expect(
+        await state!
+          .query(`SELECT jsonb_build_array(h.status,h.amount,h.account_snapshot->>'id',h.category_snapshot->>'id',t.amount,t.source,t.receipt_id,t.source_identity)
+        FROM public.transactions t JOIN public.history h ON h.id=t.history_id WHERE t.id='${id(80)}';`),
+      ).toEqual([
+        "deleted",
+        -10,
+        id(30),
+        id(40),
+        10,
+        "bank-reconciled",
+        id(230),
+        id(220),
+      ]);
       expect(
         await state!.query(
           `SELECT jsonb_build_object('flows',(SELECT count(*) FROM public.flows),'schedules',(SELECT count(*) FROM public.schedules),'changes',(SELECT count(*) FROM public.occurrence_changes),'positions',(SELECT count(*) FROM public.schedule_positions),'rules',(SELECT count(*) FROM public.receipt_sync_rules),'mapping',(SELECT flow_id FROM public.product_mappings WHERE id='${id(240)}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='flow.delete'));`,
@@ -452,6 +466,20 @@ for (const reload of [false, true]) {
     await expect(modal(page)).toHaveCount(0);
     expect(commands()[0]).toEqual(commands()[1]);
     expect(await state!.query(preservation)).toEqual(before);
+    expect(
+      await state!
+        .query(`SELECT jsonb_build_array(h.status,h.amount,h.account_snapshot->>'id',h.category_snapshot->>'id',t.amount,t.source,t.receipt_id,t.source_identity)
+        FROM public.transactions t JOIN public.history h ON h.id=t.history_id WHERE t.id='${id(80)}';`),
+    ).toEqual([
+      "deleted",
+      -10,
+      id(30),
+      id(40),
+      10,
+      "bank-reconciled",
+      id(230),
+      id(220),
+    ]);
     expect(
       await state!.query(
         "SELECT to_jsonb(count(*)) FROM public.mutation_receipts WHERE command='flow.delete';",

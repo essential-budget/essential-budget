@@ -120,7 +120,7 @@ async function online(page: Page, value: boolean) {
       value,
     );
 }
-const preservation = `SELECT jsonb_build_object(${["accounts", "categories", "source_identities", "bank_transactions", "import_batches", "product_mappings", "receipt_sync_rules", "history", "transactions", "receipts", "receipt_postings"].map((table) => `'${table}',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['live_schedule_id','change_id','version','updated_at'] ORDER BY id) FROM public.${table} r)`).join(",")},'neighbors',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM public.schedules s WHERE flow_id<>'${id(50)}'));`;
+const preservation = `SELECT jsonb_build_object(${["accounts", "categories", "source_identities", "bank_transactions", "import_batches", "product_mappings", "receipt_sync_rules", "history", "transactions", "receipts", "receipt_postings"].map((table) => `'${table}',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['live_schedule_id','change_id','version','updated_at']${table === "transactions" ? "-ARRAY['history_id']" : ""} ORDER BY id) FROM public.${table} r${table === "history" ? ` WHERE id IN ('${id(90)}','${id(91)}','${id(280)}','${id(281)}')` : ""})`).join(",")},'neighbors',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM public.schedules s WHERE flow_id<>'${id(50)}'));`;
 const reconcile = {
   protocolVersion: 1,
   scope: { kind: "budget", id: budget },
@@ -173,6 +173,20 @@ for (const language of ["en", "es"] as const) {
       await save(page, language);
       await expect(form(page)).toHaveCount(0);
       expect(await state!.query(preservation)).toEqual(before);
+      expect(
+        await state!
+          .query(`SELECT jsonb_build_array(h.status,h.amount,h.account_snapshot->>'id',h.category_snapshot->>'id',t.amount,t.source,t.receipt_id,t.source_identity)
+        FROM public.transactions t JOIN public.history h ON h.id=t.history_id WHERE t.id='${id(80)}';`),
+      ).toEqual([
+        "deleted",
+        -10,
+        id(30),
+        id(40),
+        10,
+        "bank-reconciled",
+        id(230),
+        id(220),
+      ]);
       expect(commands()).toHaveLength(1);
       expect(commands()[0]).toMatchObject({
         command: "flow.update",
@@ -386,6 +400,20 @@ for (const reload of [false, true]) {
     await expect(form(page)).toHaveCount(0);
     expect(commands()[0]).toEqual(commands()[1]);
     expect(await state!.query(preservation)).toEqual(before);
+    expect(
+      await state!
+        .query(`SELECT jsonb_build_array(h.status,h.amount,h.account_snapshot->>'id',h.category_snapshot->>'id',t.amount,t.source,t.receipt_id,t.source_identity)
+        FROM public.transactions t JOIN public.history h ON h.id=t.history_id WHERE t.id='${id(80)}';`),
+    ).toEqual([
+      "deleted",
+      -10,
+      id(30),
+      id(40),
+      10,
+      "bank-reconciled",
+      id(230),
+      id(220),
+    ]);
     expect(
       await state!.query(
         "SELECT to_jsonb(count(*)) FROM public.mutation_receipts WHERE command='flow.update';",

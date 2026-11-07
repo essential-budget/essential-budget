@@ -12,7 +12,9 @@ mappings before allowing deletion. If the check fails, reconnect and choose
 
 Deletion removes the flow, its schedules, future planner events, custom event
 changes and receipt sync rules. Resolved and deleted event history remains.
-Existing payments, receipt links and account balances are preserved.
+Existing payments, receipt links and account balances are preserved. Payments
+from events that were still open keep a historical copy of their account,
+category and transfer details, including any event-specific changes.
 
 If shopping products are mapped to this flow, deleting it removes those mappings.
 To keep them, choose **Reassign to another flow** and explicitly select a
@@ -64,7 +66,9 @@ elimina nada.
 La eliminación quita el flujo, sus programaciones, los eventos futuros del
 planificador, los cambios de eventos y las reglas de sincronización de recibos.
 Se conserva el historial de eventos resueltos y eliminados, así como los pagos
-existentes, sus vínculos con recibos y los saldos de las cuentas.
+existentes, sus vínculos con recibos y los saldos de las cuentas. Los pagos de
+eventos que seguían abiertos conservan una copia histórica de sus datos de
+cuenta, categoría y transferencia, incluidos los cambios específicos del evento.
 
 Si hay productos asignados al flujo, al eliminarlo se quitan esas asignaciones.
 Para conservarlas, elige **Reasignar a otro flujo** y selecciona explícitamente

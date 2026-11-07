@@ -1,5 +1,144 @@
 # Resolved defects
 
+## D1219: Existing deletion assertions assumed no added payment archives
+
+- Found: 2026-11-07, first broader migration-0139 deletion run: 201/226 passing.
+- Original finding: 25 account, flow and schedule cases compared complete history
+  collections, null payment history links or event counts from before archival
+  was added. The observed new snapshot, link and hint violated those expectations.
+  Category deletion passed unchanged. All original 0138 results retain their scope.
+- Next action: compare every pre-existing immutable snapshot and financial value,
+  and separately assert the new archive, payment link and one authoritative hint.
+  Preserve complete unfiltered rollback and already-detached-row comparisons.
+  Update restore, concurrency and browser expectations without removing guards,
+  deadlines or financial checks; rerun affected suites.
+- Evidence: `.local/payment-context/deletion-regressions-initial.log` and retained
+  original test files. This expected-contract update does not excuse any unrelated
+  failure or establish a passing final gate.
+
+Resolution: migration 0139 preserves authoritative open-payment context through
+existing historical snapshots and payment links before destructive cleanup.
+Existing snapshots, financial values and source associations remain intact.
+All 439 final SQL cases, 112 complete deletion browser cases and twenty mutation/
+recovery smoke cases pass. The 33 dedicated cases include independent portable
+materialization, exact replay, signed contexts, per-position isolation, rollback
+and denial. Updated regression expectations explicitly check added archives and
+hints without filtering complete rollback or already-detached comparisons.
+Original failures retain their source scope. Already detached rows are preserved
+without fabricating context that is no longer stored. See
+[the correction evidence](../plans/migration/evidence/06.3-deleted-payment-context.md).
+
+## D1215: Detached open payments may lose their effective financial context
+
+Found during review of the next retained-history and timing dependency. A manual
+transaction stores its stable schedule/position, amount and date, but no account
+or category snapshot. Before resolution, its effective context comes from the
+live flow and occurrence customization. Deletion helpers remove customizations
+and detach the live schedule while retaining the payment and its balance effect.
+For an open payment with an account/category override, the remaining row may no
+longer identify that effective context; flow deletion also removes the base flow.
+Source-linked payments can retain additional context through their source or
+receipt, and resolved payments retain their history snapshot.
+
+This is a schema/code-review candidate, not an observed amount/balance loss or a
+passing recovery test. Add a disposable regression with an open manual payment
+and overridden financial references, then inspect its surviving records and
+portable restore. Review the deletion family and upcoming timing cleanup together
+before enabling destructive timing support or claiming complete retained-history
+acceptance. Do not infer a missing context from current base-flow values or erase
+the payment's existing financial contribution. No correction is included in the
+schedule-confirmation UI checkpoint.
+
+Disposable diagnostic follow-up: an actual occurrence command moves an open
+manual payment to an overridden account, then the reviewed schedule-removal RPC
+commits. The payment and balances survive, but the customization is gone, the
+remaining flow points to a different account, and no history, source or receipt
+row preserves the effective context. The owned database is disposed. Preserve
+`.local/schedule-timing/payment-context-probe.log`. This reproduces the context
+gap; portable restore and a permanent failing regression still need to be added.
+Prioritize the correction before destructive timing support and complete
+retained-history acceptance, without reversing existing contributions.
+
+Resolution: migration 0139 preserves authoritative open-payment context through
+existing historical snapshots and payment links before destructive cleanup.
+Existing snapshots, financial values and source associations remain intact.
+All 439 final SQL cases, 112 complete deletion browser cases and twenty mutation/
+recovery smoke cases pass. The 33 dedicated cases include independent portable
+materialization, exact replay, signed contexts, per-position isolation, rollback
+and denial. Updated regression expectations explicitly check added archives and
+hints without filtering complete rollback or already-detached comparisons.
+Original failures retain their source scope. Already detached rows are preserved
+without fabricating context that is no longer stored. See
+[the correction evidence](../plans/migration/evidence/06.3-deleted-payment-context.md).
+
+## D1220: Multiple-position fixture used the wrong weekday numbering
+
+- Found: 2026-11-07, grouped context run: 32/33 passing.
+- Original finding: the new two-position fixture selected weekday `4` but expected
+  Thursday dates. The retained schedule contract is Sunday=`1`, so the stored
+  value selected Wednesday and correctly produced October 7/14 rather than 1/8.
+- Next action: select Thursday=`5`, retain the independently specified dates and
+  financial expectations, and verify both occurrence contexts in the final gate.
+- Evidence: `.local/payment-context/grouped-final.log`. Runtime scheduling and
+  archival logic remain unchanged; this is a synthetic setup correction.
+
+Resolution: selected Thursday using the retained Sunday-first contract. All 33
+focused SQL cases pass in the 13.687-second graph, including distinct positions'
+independent dates, account/category context and payment amounts. Runtime code and
+expected dates remain unchanged.
+
+## D1218: Direction fixtures attempted a forbidden direct table read
+
+- Found: 2026-11-07 in the 30/32 expanded payment-context regression run.
+- Original finding: the two newly added direction cases attempted to read the
+  occurrence version directly as an authenticated client. The table correctly
+  denies direct reads, so both failed before their second occurrence command.
+- Next action: supply the independently known first committed version, `1`, in
+  those commands and rerun. Preserve `.local/payment-context/expanded-final.log`.
+- Scope: fixture setup only; do not grant table access or derive expected versions
+  from the implementation under test.
+
+Resolution: corrected without changing runtime grants, constraints or acceptance
+criteria. All 32 expanded SQL cases pass in the 12.036-second graph, including
+original context regressions, independent grant checks and both direction cases.
+The original failed runs remain preserved under their recorded scope.
+
+## D1217: Archive-helper privilege fixture expected the later denial boundary
+
+- Found: 2026-11-07 in the first expanded D1215 regression run, 20/23 passing.
+- Original finding: owner, editor and viewer private-helper calls correctly
+  returned SQLSTATE `42501` at private-schema access. The new fixture expected
+  the function-level permission message, so those three cases failed.
+- Next action: assert the actual schema denial and independently verify no
+  supported client role has function execution permission. Keep unchanged-row
+  assertions and the original failed log `.local/payment-context/expanded-initial.log`.
+- Scope: fixture expectation only; no runtime grant change is required.
+
+Resolution: corrected without changing runtime grants, constraints or acceptance
+criteria. All 32 expanded SQL cases pass in the 12.036-second graph, including
+original context regressions, independent grant checks and both direction cases.
+The original failed runs remain preserved under their recorded scope.
+
+## D1216: New archival helper omitted the schedule snapshot flow identity
+
+- Found: 2026-11-07 while correcting D1215 in uncommitted migration 0139.
+- Original finding: all three permanent regressions failed after the first helper
+  implementation. The disposable database rejected each archive with
+  `ck_history_schedule_snapshot`; the schedule definition mapper does not include
+  the history snapshot's required `flowId` field.
+- Scope: unpublished helper only. Each failed transaction rolled back; the
+  original D1215 regression remains separately evidenced against migration 0138.
+- Next action: add the authoritative parent identity as the existing resolution
+  writer does, rerun all three cases and broaden preservation/restore checks.
+- Evidence: `.local/payment-context/regression-corrected.log` and
+  `.local/payment-context/regression-diagnostic.log`; raw SQL diagnostics remain
+  private. No constraint or schema weakening is authorized.
+
+Resolution: corrected without changing runtime grants, constraints or acceptance
+criteria. All 32 expanded SQL cases pass in the 12.036-second graph, including
+original context regressions, independent grant checks and both direction cases.
+The original failed runs remain preserved under their recorded scope.
+
 ## D1213: Schedule browser fixture counts an earlier onboarding receipt
 
 The first schedule-confirmation browser run finishes 3/4. Removal, financial

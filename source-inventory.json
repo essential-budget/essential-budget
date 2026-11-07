@@ -5630,5 +5630,13 @@
   "scripts/browser/schedule-deletion.spec.ts": {
     "kind": "test",
     "reason": "SQL-backed staged schedule removal, current impact, conflicts, recovery, authority and lifecycle browser evidence."
+  },
+  "supabase/migrations/0139_deleted_payment_context.sql": {
+    "kind": "effect",
+    "reason": "Transactional private archival of current payment context before deletion; actual database regressions own verification"
+  },
+  "scripts/tests/deletion-payment-context.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction actual SQL deletion, financial-context and restore regression boundary"
   }
 }

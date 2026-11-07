@@ -375,6 +375,14 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_archive_removed_payments: {
+        Args: {
+          target_budget: string | null;
+          transaction_ids: (string | null)[] | null;
+          written_at: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_assert_identity_removal: {
         Args: {
           target_user_id: string | null;

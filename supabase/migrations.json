@@ -829,6 +829,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0138_schedule_removal.sql",
       "sha256": "1ade6b760842732dc74bf3821918581c15e17847f40ef58b053d665c97d4578a"
+    },
+    {
+      "id": "0139_deleted_payment_context",
+      "scope": "shared",
+      "file": "supabase/migrations/0139_deleted_payment_context.sql",
+      "sha256": "dc7e47c8daa59a9a11bad4513530a80edce4e5130c1d0770eacf84dd74d9ce90"
     }
   ]
 }

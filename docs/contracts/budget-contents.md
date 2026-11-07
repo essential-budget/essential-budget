@@ -224,6 +224,34 @@ scoped collection/journal recovery retries the same complete command after a los
 response, including when a reload already observes the removed child absent.
 No stored financial field, archive format, public RPC or dependency is added.
 
+## Preserved open-payment context during removal
+
+Shared migration `0139` archives open payments before schedule, flow or
+non-replacement account removal clears their live definitions and customizations.
+One private helper reuses the authoritative occurrence context, schedule definition
+and category snapshot contracts. Each affected open occurrence receives one fully
+detached deleted-history row, retaining its effective source/category/transfer
+identities and labels, name, description, due/payment dates and original schedule.
+The existing transaction gains its history link; source, receipt, immutable
+occurrence identity, date, amount and balance state remain unchanged.
+
+The archive's signed amount reflects applied contributions only. Deferred/inert
+values remain on their payment rows without inventing a balance effect. Multiple
+payments share one occurrence archive; different positions retain separate
+contexts. Safe aggregate bounds are checked before insertion. No balance is
+reversed, applied again or moved. Existing closed history remains authoritative;
+already detached payments are preserved without inventing missing old context.
+No new reopenable marker is created for a removed definition.
+
+Callers retain their existing budget authorization, guard, stable locks, complete
+rollback and one version advance for each affected payment. Each new history row
+starts at version one and adds exactly one supported hint to the same operation's
+revision/delivery/receipt. The helper grants no client execution rights. Account
+replacement and category deletion retain their established live-reference and
+contribution rules; deleting a category later cannot alter the detached snapshot.
+Existing portable history/transaction profiles capture and restore these archives,
+including identity remapping, without changing the archive format.
+
 ## Retained schedule deletion review
 
 The flow editor reads current schedule impact before staging a persisted child

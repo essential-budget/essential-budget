@@ -1871,6 +1871,11 @@
       "name": "eb_private.fn_flow_schedule_remove",
       "test": "scripts/tests/schedule-removal.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_archive_removed_payments",
+      "test": "scripts/tests/deletion-payment-context.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

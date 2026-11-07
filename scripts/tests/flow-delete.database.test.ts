@@ -177,7 +177,7 @@ describe("atomic flow deletion and explicit product reassignment", () => {
     ).toBe(0);
   });
   it("preserves immutable history, financial contributions and source links", async () => {
-    const preserved = `jsonb_build_object('accounts',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.accounts r),'history',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','change_id','version','updated_at'] ORDER BY id) FROM public.history r),'payments',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','version','updated_at'] ORDER BY id) FROM public.transactions r),'receipts',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['live_schedule_id','version','updated_at'] ORDER BY id) FROM public.receipts r),'postings',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','version','updated_at'] ORDER BY id) FROM public.receipt_postings r),'identities',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.source_identities r),'bank',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.bank_transactions r),'imports',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.import_batches r))`;
+    const preserved = `jsonb_build_object('accounts',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.accounts r),'history',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','change_id','version','updated_at'] ORDER BY id) FROM public.history r WHERE id IN ('${id(90)}','${id(91)}','${id(280)}','${id(281)}')),'payments',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','history_id','version','updated_at'] ORDER BY id) FROM public.transactions r),'receipts',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['live_schedule_id','version','updated_at'] ORDER BY id) FROM public.receipts r),'postings',(SELECT jsonb_agg(to_jsonb(r)-ARRAY['flow_id','live_schedule_id','version','updated_at'] ORDER BY id) FROM public.receipt_postings r),'identities',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.source_identities r),'bank',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.bank_transactions r),'imports',(SELECT jsonb_agg(to_jsonb(r) ORDER BY id) FROM public.import_batches r))`;
     expect(
       await run(
         save(),
@@ -239,6 +239,7 @@ describe("atomic flow deletion and explicit product reassignment", () => {
         ["flow", id(50), 2, "delete"],
         ["history", id(280), 2, "upsert"],
         ["history", id(281), 2, "upsert"],
+        ["history", expect.stringMatching(/^[0-9a-f-]{36}$/), 1, "upsert"],
         ["occurrence-change", id(70), 2, "delete"],
         ["occurrence-change", id(71), 2, "delete"],
         ["transaction", id(80), 2, "upsert"],
@@ -254,7 +255,7 @@ describe("atomic flow deletion and explicit product reassignment", () => {
           `(SELECT jsonb_agg(jsonb_build_object('entityKind',entity_kind,'entityId',entity_id,'entityVersion',entity_version,'scopeRevision',revision,'operation',operation,'requestId',request_id) ORDER BY ordinal) FROM public.scope_changes)`,
         ),
       );
-    expect(hints).toHaveLength(7);
+    expect(hints).toHaveLength(8);
     expect(hints.at(-1)).toMatchObject({
       entityKind: "budget",
       entityId: budget,
@@ -462,6 +463,7 @@ describe("atomic flow deletion and explicit product reassignment", () => {
         history: [
           ["Synthetic deleted event", -13],
           ["Synthetic detached history", -20],
+          ["Synthetic override", -10],
           ["Synthetic resolved event", -12],
           ["Synthetic retained history", -10],
         ],

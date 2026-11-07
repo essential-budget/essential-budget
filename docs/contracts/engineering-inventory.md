@@ -2,6 +2,19 @@
 
 Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1403 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
+## Deleted-payment context correction in 06.3
+
+Shared migration `0139` owns one private archival helper reused by schedule,
+flow and non-replacement account deletion. It reads authoritative occurrence,
+schedule and category contracts and stores context through existing history and
+transaction profiles. No new portable field, public command, dependency or UI
+version is introduced. Both raw catalogs and private privilege inventories include
+the helper. The handwritten source inventory covers 1,410 files; all 202 pure
+files retain per-file four-metric 100% across 1,408 units. All 439 SQL cases,
+1,091 platform cases, seventeen static tasks, 112 deletion browser cases and twenty
+mutation/recovery smoke cases pass. D1215/D1219 are resolved without changing the
+immutable snapshot or financial-value expectations. See [correction evidence](../plans/migration/evidence/06.3-deleted-payment-context.md).
+
 ## Retained schedule confirmation in 06.3
 
 Core owns the pure persisted-omission and coherent review helper; platform owns

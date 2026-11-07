@@ -1,36 +1,5 @@
 # Open defects
 
-## D1215: Detached open payments may lose their effective financial context
-
-Found during review of the next retained-history and timing dependency. A manual
-transaction stores its stable schedule/position, amount and date, but no account
-or category snapshot. Before resolution, its effective context comes from the
-live flow and occurrence customization. Deletion helpers remove customizations
-and detach the live schedule while retaining the payment and its balance effect.
-For an open payment with an account/category override, the remaining row may no
-longer identify that effective context; flow deletion also removes the base flow.
-Source-linked payments can retain additional context through their source or
-receipt, and resolved payments retain their history snapshot.
-
-This is a schema/code-review candidate, not an observed amount/balance loss or a
-passing recovery test. Add a disposable regression with an open manual payment
-and overridden financial references, then inspect its surviving records and
-portable restore. Review the deletion family and upcoming timing cleanup together
-before enabling destructive timing support or claiming complete retained-history
-acceptance. Do not infer a missing context from current base-flow values or erase
-the payment's existing financial contribution. No correction is included in the
-schedule-confirmation UI checkpoint.
-
-Disposable diagnostic follow-up: an actual occurrence command moves an open
-manual payment to an overridden account, then the reviewed schedule-removal RPC
-commits. The payment and balances survive, but the customization is gone, the
-remaining flow points to a different account, and no history, source or receipt
-row preserves the effective context. The owned database is disposed. Preserve
-`.local/schedule-timing/payment-context-probe.log`. This reproduces the context
-gap; portable restore and a permanent failing regression still need to be added.
-Prioritize the correction before destructive timing support and complete
-retained-history acceptance, without reversing existing contributions.
-
 ## D1214: Starting-position changes can bypass schedule timing classification
 
 Found while reviewing the next explicit timing-operation dependency in 06.3.
