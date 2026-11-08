@@ -1,4 +1,6 @@
 import { defaultBudgetGridLayout } from "../../packages/core/src/grid-preferences.js";
+import { preferencesSchema } from "../../packages/core/src/localization.js";
+import { account as companionAccount } from "../tests/portable-restore-fixture.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
@@ -39,6 +41,7 @@ declare const navigator: {
     }>;
   };
 };
+declare const window: Pick<EventTarget, "addEventListener">;
 const image = new Uint8Array(
   readFileSync("packages/platform/tests/fixtures/images/rgb.png"),
 );
@@ -58,7 +61,11 @@ const rpcNames = z.enum([
   "fn_image_pin",
   "fn_image_read",
 ]);
-test.use({ syntheticGateway: true });
+test.use({
+  syntheticGateway: true,
+  trace: "retain-on-failure",
+  screenshot: "only-on-failure",
+});
 let database: DisposableDatabase;
 let companion: Buffer;
 test.beforeAll(async () => {
@@ -305,6 +312,41 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
 }
 const archivedGridLayout = defaultBudgetGridLayout(false);
 archivedGridLayout.columns[1]!.hide = true;
+const archivedPlanner = {
+  version: 1,
+  viewMode: "calendar",
+  forecastYears: 4,
+  grid: {
+    sizingMode: "autoSize",
+    autoSizedOnce: true,
+    columns: [
+      {
+        kind: "field",
+        field: "name",
+        hidden: null,
+        width: 171.25,
+        flex: null,
+        pinned: "left",
+        sort: null,
+        sortIndex: null,
+      },
+      {
+        kind: "account",
+        budgetId: companionAccount.budget_id,
+        accountId: companionAccount.id,
+        hidden: false,
+        width: 189.75,
+      },
+      {
+        kind: "historical-account",
+        budgetId: companionAccount.budget_id,
+        accountId: id(89001),
+        hidden: true,
+        flex: 2.5,
+      },
+    ],
+  },
+};
 
 for (const language of ["en", "es"] as const) {
   for (const scenario of ["recovery", "refusals", "unsubmitted"] as const) {
@@ -331,6 +373,25 @@ for (const language of ["en", "es"] as const) {
         await settings
           .getByRole("button", { name: "Cerrar", exact: true })
           .click();
+        await page.evaluate((plannerPreferences) => {
+          const entry = Object.entries(localStorage).find(([key]) =>
+            key.startsWith("preferences:v1:"),
+          );
+          if (!entry) throw new Error("Expected scoped synthetic preferences");
+          localStorage.setItem(
+            entry[0],
+            JSON.stringify({
+              ...JSON.parse(entry[1]),
+              plannerPreferences,
+              plannerHeaderType: 3,
+              maxEventsPerDay: null,
+            }),
+          );
+        }, archivedPlanner);
+        await page.reload();
+        await expect(
+          page.getByRole("button", { name: "Synthetic original", exact: true }),
+        ).toBeVisible();
       }
       const labels =
         language === "en"
@@ -409,6 +470,16 @@ for (const language of ["en", "es"] as const) {
         });
         throw error;
       }
+      if (language === "en" && scenario === "recovery") {
+        // Saving an attachment must not start document navigation or retire reads.
+        await page.locator("html").evaluate((element) => {
+          window.addEventListener(
+            "beforeunload",
+            () => element.setAttribute("data-export-beforeunload", "true"),
+            { once: true },
+          );
+        });
+      }
       expect(await modal.locator("input").count()).toBe(0);
       expect(
         await query(
@@ -425,6 +496,11 @@ for (const language of ["en", "es"] as const) {
       const saved = testInfo.outputPath("synthetic-personal-export.zip");
       await download.saveAs(saved);
       expect(await download.failure()).toBeNull();
+      if (language === "en" && scenario === "recovery")
+        await expect(page.locator("html")).not.toHaveAttribute(
+          "data-export-beforeunload",
+          "true",
+        );
       await expect(modal.getByText(labels.complete)).toBeVisible();
       const bytes = new Uint8Array(readFileSync(saved));
       expect(bytes.length).toBeLessThan(4 * 1024 * 1024);
@@ -482,6 +558,9 @@ for (const language of ["en", "es"] as const) {
               formatLocale: "en-US",
               theme: "system",
               gridLayouts: { budgets: archivedGridLayout },
+              plannerPreferences: archivedPlanner,
+              plannerHeaderType: 3,
+              maxEventsPerDay: null,
             }
           : null,
       );
@@ -748,10 +827,60 @@ for (const language of ["en", "es"] as const) {
                   formatLocale: "en-US",
                   theme: "system",
                   gridLayouts: { budgets: archivedGridLayout },
+                  plannerPreferences: {
+                    ...archivedPlanner,
+                    grid: {
+                      ...archivedPlanner.grid,
+                      columns: [
+                        archivedPlanner.grid.columns[0],
+                        {
+                          ...archivedPlanner.grid.columns[1],
+                          budgetId: expect.any(String),
+                          accountId: expect.any(String),
+                        },
+                        {
+                          ...archivedPlanner.grid.columns[2],
+                          budgetId: expect.any(String),
+                          accountId: expect.any(String),
+                        },
+                      ],
+                    },
+                  },
+                  plannerHeaderType: 3,
+                  maxEventsPerDay: null,
                 },
               ]
             : beforeDevicePreferences,
         );
+        if (language === "es") {
+          const adopted = preferencesSchema.parse(
+            (await devicePreferences())[0],
+          );
+          const planner = adopted.plannerPreferences;
+          if (!planner || !("grid" in planner) || !planner.grid)
+            throw new Error("Expected restored Planner layout");
+          const live = planner.grid.columns[1]!;
+          const historical = planner.grid.columns[2]!;
+          if (
+            live.kind !== "account" ||
+            historical.kind !== "historical-account"
+          )
+            throw new Error("Expected live and inactive restored references");
+          expect(live.accountId).not.toBe(companionAccount.id);
+          expect(live.budgetId).not.toBe(companionAccount.budget_id);
+          expect(historical.budgetId).toBe(live.budgetId);
+          expect(historical.accountId).not.toBe(id(89001));
+          expect(
+            await query(
+              `SELECT to_jsonb(count(*)) FROM public.accounts WHERE id='${live.accountId}' AND budget_id='${live.budgetId}';`,
+            ),
+          ).toBe(1);
+          expect(
+            await query(
+              `SELECT to_jsonb(count(*)) FROM public.accounts WHERE id='${historical.accountId}';`,
+            ),
+          ).toBe(0);
+        }
       }
       expect(state.restore.failures).toEqual([]);
       expect(state.restore.stored.size).toBe(
@@ -794,7 +923,7 @@ for (const language of ["en", "es"] as const) {
   }
 }
 
-async function fillEnglishExport(page: Page) {
+async function fillEnglishExport(page: Page, includeDevice = false) {
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page
     .getByRole("button", {
@@ -812,6 +941,8 @@ async function fillEnglishExport(page: Page) {
   await modal
     .getByRole("checkbox", { name: /I can retrieve this passphrase/ })
     .click();
+  if (includeDevice)
+    await modal.getByRole("checkbox", { name: /Include this device/ }).click();
   await modal
     .getByRole("button", { name: "Create encrypted export", exact: true })
     .click();
@@ -835,7 +966,7 @@ test("personal export retries a transient capture refusal, then cancels the nati
 }) => {
   const state = await connect(page, origins.get(context)!, "en");
   state.refuseNextCapture();
-  const modal = await fillEnglishExport(page);
+  const modal = await fillEnglishExport(page, true);
   await expect(modal.getByText(/The download did not finish/)).toBeVisible();
   await expect(modal.locator("input")).toHaveCount(0);
   await modal.getByRole("button", { name: "Try again", exact: true }).click();
@@ -844,6 +975,21 @@ test("personal export retries a transient capture refusal, then cancels the nati
     exact: true,
   });
   await expect(save).toBeVisible({ timeout: 20000 });
+  const begin = state.requests
+    .map((body) =>
+      z.object({ request: z.unknown().optional() }).parse(JSON.parse(body)),
+    )
+    .map((body) => personalExportRequestSchema.safeParse(body.request))
+    .find((result) => result.success && result.data.operation === "begin");
+  expect(
+    begin?.success &&
+      begin.data.operation === "begin" &&
+      begin.data.devicePreferences,
+  ).toMatchObject({
+    plannerPreferences: {},
+    plannerHeaderType: 1,
+    maxEventsPerDay: 5,
+  });
   const url = await save.getAttribute("href");
   if (!url) throw new Error("Missing offered download URL");
   await modal.getByRole("button", { name: "Cancel", exact: true }).click();
@@ -886,6 +1032,9 @@ test("personal export modal closure revokes a ready attachment and releases temp
   const url = await save.getAttribute("href");
   if (!url) throw new Error("Missing offered download URL");
   await modal.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(page.locator('iframe[name^="archive-download-"]')).toHaveCount(
+    0,
+  );
   await expect(
     page.getByRole("link", { name: "Save encrypted export", exact: true }),
   ).toHaveCount(0);

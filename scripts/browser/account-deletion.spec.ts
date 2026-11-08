@@ -172,6 +172,7 @@ for (const language of ["en", "es"] as const)
       'accounts',(SELECT count(*) FROM public.accounts),'flows',(SELECT count(*) FROM public.flows),
       'balance',(SELECT balance FROM public.accounts WHERE id='${id(33)}'),
       'payments',(SELECT count(*) FROM public.transactions),'history',(SELECT count(*) FROM public.history),
+      'archived',(SELECT jsonb_build_array(h.status,h.amount,h.account_snapshot->>'id',h.category_snapshot->>'id',t.source,t.receipt_id,t.source_identity) FROM public.transactions t JOIN public.history h ON h.id=t.history_id WHERE t.id='${id(80)}'),
       'source',(SELECT source_account_key FROM public.source_identities WHERE id='${id(220)}'),
       'batch',(SELECT state FROM public.import_batches WHERE id='${id(210)}'),
       'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='account.delete'));`),
@@ -180,7 +181,18 @@ for (const language of ["en", "es"] as const)
         flows: moving ? 6 : 1,
         balance: moving ? -10 : 0,
         payments: 2,
-        history: 2,
+        history: moving ? 2 : 3,
+        archived: moving
+          ? null
+          : [
+              "deleted",
+              -10,
+              id(30),
+              id(40),
+              "bank-reconciled",
+              id(230),
+              id(220),
+            ],
         source: "synthetic-original-namespace",
         batch: "cancelled",
         receipts: 1,

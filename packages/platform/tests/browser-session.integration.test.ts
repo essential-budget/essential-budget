@@ -809,7 +809,7 @@ it("loads navigation only on demand, preserves it across prerequisite refresh an
   expect(controller.getSnapshot().status).toBe("signed-out");
 });
 
-it("converges loaded navigation, prerequisites and budget rows concurrently on a settings hint", async () => {
+it("refreshes changed prerequisites before concurrently reconciling navigation and budget rows", async () => {
   const baseline = readyBootstrap();
   if (baseline.state !== "ready")
     throw new Error("Expected ready synthetic bootstrap");
@@ -843,6 +843,13 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
       "fn_budget_navigation_read",
     ].map((name) => [name, deferredAuth<Response>()]),
   );
+  const financial = new Map(
+    ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].map((name) => [
+      name,
+      deferredAuth<Response>(),
+    ]),
+  );
+  const financialStarted = new Set<string>();
   const started = new Set<string>();
   let hold = false;
   const hint = {
@@ -856,6 +863,11 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
   const { controller } = fixture(
     (url, init) => {
       const name = new URL(url).pathname.split("/").at(-1) ?? "";
+      const blockedFinancial = financial.get(name);
+      if (hold && blockedFinancial) {
+        financialStarted.add(name);
+        return blockedFinancial.promise;
+      }
       const wait = waits.get(name);
       if (hold && wait) {
         started.add(name);
@@ -898,6 +910,15 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
   expect(ready.budgetNavigation.getSnapshot().confirmed).toBeNull();
   await ready.budgetNavigation.refresh();
   hold = true;
+  const target = { budgetId: baseline.budgets[0]!.id };
+  const held = Promise.allSettled([
+    ready.data.listAccounts(ready.context, target),
+    ready.data.listCategories(ready.context, target),
+    ready.data.listFlows(ready.context, target),
+  ]);
+  await expect
+    .poll(() => [...financialStarted].sort())
+    .toEqual([...financial.keys()].sort());
   const socket = SyntheticSocket.sockets[0];
   if (!socket) throw new Error("Expected synthetic subscription peer");
   socket.receive({
@@ -915,6 +936,29 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
       },
     },
   });
+  await expect.poll(() => [...started]).toEqual(["fn_session_bootstrap"]);
+  expect(controller.getSnapshot().status).toBe("ready");
+  for (const [name, wait] of financial)
+    wait.resolve(
+      authResponse(browserOrigin + "/rest/v1/rpc/" + name, {
+        ...target,
+        permission: "owner",
+        scopeRevision: 4,
+        items: [],
+      }),
+    );
+  expect((await held).map((result) => result.status)).toEqual([
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+  ]);
+  waits.get("fn_session_bootstrap")!.resolve(
+    authResponse(browserOrigin + "/rest/v1/rpc/fn_session_bootstrap", {
+      ...baseline,
+      selectedBudgetId: null,
+      scopeRevision: 5,
+    }),
+  );
   await expect
     .poll(() => [...started].sort())
     .toEqual([...waits.keys()].sort());

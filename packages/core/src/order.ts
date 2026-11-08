@@ -1,6 +1,16 @@
 import { Decimal } from "decimal.js";
 import { z } from "zod";
 import { decimalStringSchema, DomainError } from "./primitives.js";
+import { sortRankSchema } from "./entity-fields.js";
+
+/** Retained date moves place an occurrence one half-step before its first peer. */
+export function precedingSortRank(upper: string): string {
+  const Exact = Decimal.clone({ precision: 200 });
+  const value = new Exact(sortRankSchema.parse(upper)).minus("0.5").toFixed();
+  if (!sortRankSchema.safeParse(value).success)
+    throw new DomainError("excess_precision");
+  return value;
+}
 
 export function compareSortRanks(left: string, right: string): number {
   const Exact = Decimal.clone({ precision: 200 });

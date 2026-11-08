@@ -1,9 +1,25 @@
 export { refreshFinancialCollections } from "./financial-refresh.js";
 export {
+  resolvePlannerGridPreferences,
+  capturePlannerGridPreferences,
+  plannerGridColumnKey,
+  plannerGridColumns,
+  capturePlannerGridMeasurements,
+  reorderPlannerGridColumns,
+  resetPlannerGridLayout,
+  plannerHeaderGroups,
+  type SavedPlannerPreferences,
+  type SavedPlannerGrid,
+  type SavedPlannerColumn,
+  type PlannerGridScope,
+  type ResolvedPlannerGrid,
+} from "@essential-budget/core/planner-preferences";
+export {
   categoryTree,
   filterCategoryNames,
   defaultCategoryColor,
   createDefaultCategoryColor,
+  categoryTileTextColor,
   moveCategoryOrder,
   projectCategoryOrder,
   type CategoryProjection,
@@ -67,6 +83,7 @@ export {
   errorsEn,
   errorsEs,
   initialPreferences,
+  captureDevicePreferences,
   preferencesSchema,
   preferenceKey,
   previewLocale,
@@ -114,6 +131,7 @@ export {
   scheduleEntitySchema,
   scheduleEntityToProjection,
   type FlowCommand,
+  type FlowScheduleRemovalReview,
   type FlowEntity,
   type FlowListResult,
   type FlowMutationResult,
@@ -131,6 +149,14 @@ export {
   type OccurrenceChangeEntity,
   type OccurrenceMutationResult,
   plannerGroupingSchema,
+  createPlannerView,
+  filterPlannerRows,
+  plannerAccountBalance,
+  plannerOccurrenceId,
+  plannerForecastEnd,
+  type PlannerView,
+  type PlannerViewRow,
+  type PlannerOccurrenceRow,
   type ScheduleTiming,
   type PlannerGrouping,
   type Preferences,
@@ -452,6 +478,7 @@ export type { BudgetCategorySession } from "./budget-category-session.js";
 
 export type { CategoryDeletionImpact } from "@essential-budget/core";
 export type { FlowDeletionImpact } from "@essential-budget/core";
+export type { ScheduleDeletionImpact } from "@essential-budget/core";
 
 export {
   createFlowCollection,
@@ -476,6 +503,7 @@ export {
 } from "@essential-budget/core";
 
 export type { BudgetFlowSession } from "./budget-flow-session.js";
+export { readFlowRemovalImpacts } from "./flow-removal-impacts.js";
 
 export {
   flowFormBaseline,
@@ -484,8 +512,15 @@ export {
   flowFormInput,
   flowFormDirty,
   flowFormCommand,
+  flowFormRemovedSchedules,
+  flowFormRemovalReview,
+  flowFormAmountReview,
+  flowFormTimingTargets,
+  flowFormTimingReview,
+  flowFormReviewedSchedules,
   initialScheduleForm,
   scheduleFormInput,
+  scheduleFormTiming,
   scheduleFormValidation,
   type ScheduleFormIssue,
   scheduleFormPreview,
@@ -519,3 +554,31 @@ export {
   moveFlowOrder,
   type FlowOrder,
 } from "@essential-budget/core";
+export type { ScheduleTimingImpact } from "@essential-budget/core";
+export type { FlowScheduleOverview } from "@essential-budget/core";
+export {
+  projectBudgetOccurrences,
+  type BudgetOccurrences,
+} from "@essential-budget/core";
+export { readFlowScheduleImpacts } from "./flow-schedule-impacts.js";
+export {
+  createBudgetOccurrenceCollection,
+  type BudgetOccurrenceCollection,
+} from "./budget-occurrence-collection.js";
+export {
+  createBudgetOccurrenceSession,
+  type BudgetOccurrenceSession,
+} from "./budget-occurrence-session.js";
+export {
+  readPlannerRoute,
+  plannerViewPath,
+  resolvePlannerViewMode,
+  advancePlannerNavigation,
+  type PlannerNavigationMemory,
+  type PlannerFocusRequest,
+} from "@essential-budget/core/planner-navigation";
+
+export {
+  createBrowserOccurrenceJournal,
+  type OccurrenceMutationJournal,
+} from "./occurrence-journal.js";

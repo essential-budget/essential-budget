@@ -2674,6 +2674,19 @@
       ]
     },
     {
+      "name": "public.fn_schedule_deletion_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
       "name": "eb_private.fn_account_affected_flows",
       "presentIn": ["local", "hosted"],
       "execute": []
@@ -2695,6 +2708,85 @@
     },
     {
       "name": "eb_private.fn_category_delete",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_flow_delete",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_remove",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_archive_removed_payments",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_schedule_timing_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_last_schedule_position",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_timing_change",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_timing",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_amount",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_flow_schedule_overview_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_budget_occurrences_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_budget_occurrence_ids",
       "presentIn": ["local", "hosted"],
       "execute": []
     }

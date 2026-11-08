@@ -19,6 +19,7 @@ export interface FlowRecords {
   readonly scopeRevision: number;
   readonly readRevision: number;
   readonly rows: readonly Readonly<FlowEntity>[];
+  readonly tombstones: Readonly<Record<string, number>>;
 }
 export type FlowPending = Readonly<{
   command: FlowCommand;
@@ -65,6 +66,7 @@ export function freezeFlowEntity(input: unknown): Readonly<FlowEntity> {
 function freeze(state: FlowRecords): FlowRecords {
   return Object.freeze({
     ...state,
+    tombstones: Object.freeze({ ...state.tombstones }),
     rows: Object.freeze(
       state.rows
         .map(freezeFlowEntity)
@@ -83,7 +85,12 @@ export function initialFlowRecords(input: unknown): FlowRecords {
   );
   if (new Set(schedules).size !== schedules.length)
     throw new DomainError("invalid_input");
-  return freeze({ ...scope, readRevision: scope.scopeRevision, rows: items });
+  return freeze({
+    ...scope,
+    readRevision: scope.scopeRevision,
+    rows: items,
+    tombstones: {},
+  });
 }
 export function applyFlowRead(state: FlowRecords, input: unknown): FlowRecords {
   const next = initialFlowRecords(input);
@@ -96,15 +103,33 @@ export function applyFlowReceipt(
   input: unknown,
 ): FlowRecords {
   const receipt = flowMutationResultSchema.parse(input);
-  if (receipt.entities.some(({ entity }) => entity.budgetId !== state.budgetId))
+  if (
+    receipt.entities.some(({ entity }) => entity.budgetId !== state.budgetId) ||
+    receipt.deleted.some((entity) => entity.budgetId !== state.budgetId)
+  )
     throw new DomainError("invalid_input");
   if (state.permission === null || receipt.scopeRevision <= state.readRevision)
     return state;
   const rows = new Map(state.rows.map((row) => [row.id, row]));
+  const tombstones = { ...state.tombstones };
   let changed = false;
   for (const { entity } of receipt.entities) {
-    if (entity.version <= (rows.get(entity.id)?.version ?? 0)) continue;
+    if (
+      entity.version <=
+      Math.max(rows.get(entity.id)?.version ?? 0, tombstones[entity.id] ?? 0)
+    )
+      continue;
     rows.set(entity.id, entity);
+    changed = true;
+  }
+  for (const removed of receipt.deleted) {
+    if (
+      removed.version <=
+      Math.max(rows.get(removed.id)?.version ?? 0, tombstones[removed.id] ?? 0)
+    )
+      continue;
+    rows.delete(removed.id);
+    tombstones[removed.id] = removed.version;
     changed = true;
   }
   if (!changed) return state;
@@ -117,10 +142,11 @@ export function applyFlowReceipt(
     ...state,
     scopeRevision: Math.max(state.scopeRevision, receipt.scopeRevision),
     rows: [...rows.values()],
+    tombstones,
   });
 }
 export function revokeFlowRecords(state: FlowRecords): FlowRecords {
-  return freeze({ ...state, permission: null, rows: [] });
+  return freeze({ ...state, permission: null, rows: [], tombstones: {} });
 }
 export function flowMutationResource(command: FlowCommand): string {
   if (command.command === "flow.reorder") return `order:${command.budgetId}`;
@@ -185,6 +211,8 @@ export function optimisticFlowRows(
               pending: status,
             });
         });
+      } else if (command.command === "flow.delete") {
+        rows.delete(command.flowId);
       } else {
         const row = rows.get(command.flowId);
         if (row) {
@@ -234,6 +262,8 @@ export function flowMutationsOverlap(
   second: FlowCommand,
 ): boolean {
   return (
+    first.command === "flow.delete" ||
+    second.command === "flow.delete" ||
     first.command === "flow.reorder" ||
     second.command === "flow.reorder" ||
     flowMutationResource(first) === flowMutationResource(second)

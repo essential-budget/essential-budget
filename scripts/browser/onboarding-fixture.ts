@@ -23,6 +23,10 @@ const names = z.enum([
   "fn_account_deletion_read",
   "fn_category_deletion_read",
   "fn_flow_deletion_read",
+  "fn_schedule_deletion_read",
+  "fn_schedule_timing_read",
+  "fn_flow_schedule_overview_read",
+  "fn_budget_occurrences_read",
   "fn_categories_read",
   "fn_flows_read",
   "fn_flow_mutate",
@@ -67,6 +71,7 @@ export async function createOnboardingFixture(
     [];
   const failures: unknown[] = [];
   let lose: z.infer<typeof names> | undefined;
+  let lostRepliesRemaining = 0;
   let hold: z.infer<typeof names> | undefined;
   let release: () => void = () => {};
   let waiting = false;
@@ -81,8 +86,9 @@ export async function createOnboardingFixture(
     failures,
     query,
     dispose: () => database.dispose(),
-    loseNext: (name: z.infer<typeof names>) => {
+    loseNext: (name: z.infer<typeof names>, count: 1 | 2 = 1) => {
       lose = name;
+      lostRepliesRemaining = count;
     },
     holdNext: (name: z.infer<typeof names>) => {
       hold = name;
@@ -147,7 +153,8 @@ export async function createOnboardingFixture(
             waiting = false;
           }
           if (value.ok && name === lose) {
-            lose = undefined;
+            lostRepliesRemaining -= 1;
+            if (lostRepliesRemaining === 0) lose = undefined;
             return Response.json(
               { message: "Synthetic lost response" },
               { status: 503 },

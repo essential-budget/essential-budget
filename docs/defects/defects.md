@@ -1,5 +1,182 @@
 # Open defects
 
+## D1332: Unpublished ancestry contains personal author metadata
+
+The initial remote-publication audit identifies configured personal author
+metadata in ten older commits. The remote is empty. Publishing that ancestry would
+violate the project's identity privacy requirement; rewriting existing local
+history is also prohibited. Prepare neutral snapshot commits from the exact
+reviewed base and feature trees for the requested draft PR. Preserve all original
+local branches and history without force-pushing. Verify snapshot privacy, tree
+identity and the remote PR ancestry before publication. The original ancestry
+remains local; do not later push it without a separate privacy decision.
+
+## D1331: Full local volume interrupts verification evidence preparation
+
+Evidence preparation fails with `ENOSPC` while writing a private implementation
+binding, leaving that file empty. The next-note/document command fails before
+execution; tracked documents are unchanged by that attempt. Available capacity
+is 118 MiB. Remove only identified rebuildable ignored task-cache entries, retain
+all source and original verification evidence, recreate/validate the binding and
+review the running smoke result before claiming completion.
+
+Cleanup removes 2,805 local cache files older than one hour (1,120,830,008 bytes),
+restoring about 1.2 GiB. Current cache entries and all test evidence remain. The ten
+implementation hashes are rewritten and parsed successfully; final gates and
+resource audit remain required. Private recovery details are under
+`.local/occurrence-intent/disk-recovery.txt`.
+
+The full smoke graph finishes 16 passed, two failed and two not run in 2m47.057s.
+Cancellation reports a disposable Docker execution failure and explicit `ENOSPC`
+while creating its result directory; teardown inspection also fails. The next
+worker cannot launch its disposable database. Preserve `smoke-final.log` and
+`smoke-first-results/` in the same private evidence directory. Result context is
+available; no original trace archive was produced. Verify daemon readiness and
+owned disposable cleanup, then rerun the unchanged full smoke graph with capacity
+restored. Do not treat the initial incomplete graph as passing or infer that a
+passing repeat alone diagnoses every sanitized Docker error.
+
+## D1301: Reopened Spanish Planner date picker does not reach dependency readiness
+
+The first complete Planner graph finishes 36/38 in 5m7.938s. In addition to D1299,
+the existing Spanish WebKit picker case passes its first opening, wheel browsing
+and cancellation, then the reopened datetime remains hydrated without the
+dependency's `datetime-ready` class for the five-second assertion deadline.
+The modal presentation event was observed. Preserve the full graph and trace in
+`.local/planner-preferences/full-planner-results/`. The exact lifecycle cause is
+not established; keep the original date/cancellation assertions and deadlines.
+Do not infer a correction from an unchanged repeat or attribute it to saved
+Planner preferences without evidence.
+
+The next complete route graph repeats the same readiness symptom on the first
+Spanish WebKit opening: 49 of 50 cases pass, while the presented datetime stays
+hydrated without `datetime-ready` for the original five-second deadline
+(`.local/planner-routes/planner-final.log`, 6m52.105s). Preserve this trace and
+original failure; the route changes do not establish the cause or a correction.
+
+## D1289: Realtime dependency retains anonymous window lifecycle listeners
+
+Read-only inspection of the installed socket dependency finds three anonymous
+window lifecycle listeners registered by each constructor, with no corresponding
+removal in disconnect. The application now prevents retired callbacks from
+opening a native transport or requesting credentials, but does not remove those
+vendor listeners. Cumulative memory retention across repeated sessions remains
+unmeasured. Keep this existing dependency cleanup candidate separate from the
+verified application-owner cleanup; review it before claiming complete SDK
+listener disposal. No unrelated dependency patch is included in this slice.
+
+## D1284: Retained month calendar headings show unrelated day-of-month numbers
+
+The full-screen narrow Spanish review shows day numbers in weekday headings for
+the month view. Read-only reference inspection confirms the same global numeric
+day-header format. Record this existing presentation candidate separately; no
+unrelated behavior correction is included in the retained Planner port.
+
+## D1248: Restore-after-pruning smoke reports a disposable database execution failure
+
+The final timing-editor smoke graph passes nineteen of twenty cases and fails
+the existing restore-after-cursor-pruning case with `Disposable database: docker
+exec failed`. The case stops after 2.6 seconds; the complete graph takes 1m40.722s.
+The sanitized failure does not identify its SQL statement or establish a cause.
+Preserve `.local/schedule-timing-ui/smoke.log`, copied initial results and private
+command-error evidence. Repeat the unchanged complete gate with private operation,
+exit and output-size diagnostics. Keep assertions, deadlines and source intact;
+a passing repeat would not establish a root-cause fix. No timing-related database
+change or financial-preservation failure has been established.
+
+Follow-up: the unchanged complete diagnostic repeat passes all twenty cases in
+1m40.983s. Its 510 disposable Docker operations all exit zero; the largest stdout
+is 8,480 bytes. Existing assertions, deadlines and test sources remain intact.
+Preserve `smoke-repeat.log`, `docker-diagnostic.jsonl` and
+`verification-completion.json` in the same private evidence directory. The initial
+cause remains unestablished; keep this finding open rather than calling the
+passing repeat a fix.
+
+Planner continuation, 2026-11-08: the complete smoke graph again passes nineteen
+cases and fails restore after pruning in 1m40.291s. Private Docker diagnostics
+identify exit 128 with an OCI process-start failure while writing initialization
+configuration to a pipe. This occurs before the SQL process starts and narrows
+this repeat's failure boundary; it does not establish why the container runtime
+failed or explain the original run. Preserve `verified-smoke.log`, its copied
+results and `docker-diagnostic.jsonl` under `.local/occurrence-browser/`. Keep
+D1248 open and repeat the unchanged gate without weakening assertions or deadlines.
+
+The unchanged Planner continuation repeat passes all twenty smoke cases in
+1m40.294s. Original assertions, deadlines and smoke test sources remain intact.
+This is current verification, not a correction of the intermittent OCI failure;
+D1248 remains open.
+
+After the active-tab resize correction, the final smoke run again passes nineteen
+cases and fails the same restore-after-pruning case in 1m41.501s. Diagnostics
+again identify exit 128 and an OCI initialization-pipe failure before SQL starts.
+Preserve `active-tab-smoke.log` and `active-tab-smoke-failure-results/` under the
+same private evidence directory. The unchanged complete repeat is required;
+no failure is erased and no root-cause fix is inferred.
+
+The next unchanged complete repeat again finishes 19/20 in 1m39.864s, with the
+same OCI exit 128 boundary. Preserve `active-tab-smoke-second.log` and its copied
+results. Three isolated diagnostic executions then pass in 23.4s: all 57 SQL calls
+complete. The private diagnostic adds only operation hashes, function names,
+byte counts and timings; it does not change SQL, assertions or deadlines. This
+narrows the failure to an intermittent or sequence-dependent execution condition
+without establishing which. Check the original isolated case and the full
+instrumented mutation sequence before deciding the remaining evidence scope.
+
+The unchanged original isolated case passes all three repetitions in a 31.229s
+four-task graph. The full instrumented eleven-case mutation sequence also passes
+in 1.1m without any failed SQL call. These results do not reproduce a specific
+sequence-dependent SQL failure or establish an application regression. The next
+check uses the ordinary local smoke command without the optional Docker logging
+wrapper; assertions, deadlines and application bytes remain unchanged.
+
+The standard complete local smoke command passes all twenty cases in 1m24.154s
+(three cached build tasks), without the optional Docker logging wrapper. The
+same application, tests, assertions and deadlines are retained. This closes the
+current verification scope, while D1248 stays open: a passing ordinary run and
+passing diagnostic controls do not establish the earlier OCI failure cause.
+
+## D1209: Reloaded Preferences can accept input before its scoped session settles
+
+The D1207 repeated browser traces show an enabled settings range changing from
+1 to 1.05, then resetting to 1 while its rendered label or subtree changes.
+`BrowserApplication` initially supplies guest preferences while loading the
+scoped session, and `PreferencesPage` renders and accepts changes during that
+transition. The trace is consistent with this lifecycle replacing the early
+preference change. This is outside flow deletion and remains assigned to 06.5:
+verify the early-input path directly and retain changes or withhold controls
+until the relevant preference session is ready. Do not call the flow fixture's
+menu-navigation correction a product fix. Preserve the failed repeated traces
+under `.local/flow-delete-ui/repeated-browser-results/`.
+
+## D1208: WebKit ordering replay records a cursor-read access-control error on reload
+
+The flow-deletion regression graph completes the existing uncertain flow-order
+reload journey and its exact-command, single-receipt, order, schedule and balance
+assertions, then fails the retained empty page-error assertion. WebKit reports
+`fn_changes_read` failing an access-control check during reload. The transport,
+convergence owner and this ordering fixture are unchanged. Preserve
+`.local/flow-delete-ui/final-browser.log` and the ordering trace. Inspect network
+and cancellation evidence and repeat the unchanged case with its page-error
+assertion intact. Do not infer a cause from the browser's error wording or treat
+a passing repetition as a root-cause fix.
+
+Trace follow-up: the error is emitted about 67 milliseconds after reload begins.
+Recorded cursor responses have HTTP 200 and the allowed synthetic application
+origin; no server authorization refusal is observed in those entries. This does
+not identify the failing request's unique cause or establish a production CORS
+problem. No page-error filter or transport change is introduced. Six unchanged
+ordering repetitions finish 5/6, with the same WebKit page error in the failed
+case. Preserve both the initial and repeated traces; the cause remains open.
+
+## D1198: Local task runner forwards its cache option into test filters
+
+Found 2026-11-07 when running platform integrations with forwarded worker options.
+`run-local.mjs` appends `--cache=local:rw` after the caller's `--`, so the test
+runner treats `local:rw` as a file filter and executes no cases. Preserve
+`.local/flow-delete/platform-initial.log`. Verification is rerun through the same
+Turborepo task and network guard with the cache argument before `--`; no tests or
+deadlines change. The general runner correction is outside this feature slice.
+
 ## D1195: Backup status intermittently fails before key enrollment
 
 Found 2026-11-06 during the ordinary push on `8878479`, in

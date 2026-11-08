@@ -641,3 +641,162 @@ it("rejects incomplete order receipts as uncertain and refuses ordering while a 
   expect(uncertain.store.getSnapshot().confirmed[0]!.version).toBe(1);
   uncertain.store.dispose();
 });
+
+it("journals flow deletion, hides only its target and restores the confirmed row after refusal", async () => {
+  const f = fixture();
+  const remove = flowCommandSchema.parse({
+    command: "flow.delete",
+    requestId: other,
+    budgetId: id,
+    flowId: id,
+    expectedVersion: 1,
+    expectedScopeRevision: 4,
+    replacement: null,
+  });
+  const saving = f.store.mutate(remove);
+  expect(f.store.getSnapshot().rows).toEqual([]);
+  expect(f.store.getSnapshot().confirmed).toEqual([entity]);
+  expect(f.journal.read()).toEqual([remove]);
+  await expect(
+    f.store.mutate({ ...command, requestId: third, flowId: third }),
+  ).rejects.toMatchObject({ code: "retry_later" });
+  f.write.reject(platformError("version_conflict"));
+  await expect(saving).rejects.toMatchObject({ code: "version_conflict" });
+  expect(f.store.getSnapshot().rows).toMatchObject([entity]);
+  expect(f.journal.read()).toEqual([]);
+  f.store.dispose();
+});
+it("replays an uncertain deletion after a new collection lifetime without restoring a removed flow", async () => {
+  const f = fixture();
+  const remove = flowCommandSchema.parse({
+    command: "flow.delete",
+    requestId: other,
+    budgetId: id,
+    flowId: id,
+    expectedVersion: 1,
+    expectedScopeRevision: 4,
+    replacement: null,
+  });
+  const saving = f.store.mutate(remove);
+  f.write.reject(platformError("transport_outcome_unknown"));
+  await expect(saving).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  f.store.dispose();
+  const recovered = fixture({ storage: f.storage, items: [] });
+  expect(recovered.store.getSnapshot().rows).toEqual([]);
+  const retry = recovered.store.retry(other);
+  recovered.write.resolve({
+    requestId: other,
+    entities: [],
+    deleted: [{ kind: "flow", id, budgetId: id, version: 2 }],
+    scopeRevision: 5,
+  });
+  await retry;
+  expect(recovered.data.mutateFlow).toHaveBeenCalledWith(
+    context,
+    remove,
+    expect.objectContaining({ signal: expect.any(AbortSignal) }),
+  );
+  expect(recovered.store.getSnapshot()).toMatchObject({
+    rows: [],
+    confirmed: [],
+    pending: [],
+    latestRevision: 5,
+  });
+  expect(recovered.journal.read()).toEqual([]);
+  recovered.store.dispose();
+});
+it("keeps a deletion uncertain when the transport returns another flow's tombstone", async () => {
+  const f = fixture();
+  const remove = flowCommandSchema.parse({
+    command: "flow.delete",
+    requestId: other,
+    budgetId: id,
+    flowId: id,
+    expectedVersion: 1,
+    expectedScopeRevision: 4,
+    replacement: null,
+  });
+  const saving = f.store.mutate(remove);
+  f.write.resolve({
+    requestId: other,
+    entities: [],
+    deleted: [{ kind: "flow", id: third, budgetId: id, version: 2 }],
+    scopeRevision: 5,
+  });
+  await expect(saving).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(f.store.getSnapshot().confirmed).toEqual([entity]);
+  expect(f.journal.read()).toEqual([remove]);
+  expect(f.store.getSnapshot().pending).toMatchObject([
+    { requestId: other, operation: "flow.delete", status: "uncertain" },
+  ]);
+  f.store.dispose();
+});
+
+it("recovers the exact reviewed schedule removal after reload with the child already absent", async () => {
+  const used: FlowEntity = {
+    ...entity,
+    schedules: [
+      {
+        id: third,
+        budgetId: id,
+        flowId: id,
+        amount: 125,
+        kind: "one-time",
+        oneTimeDate: "2026-11-06",
+        startDate: null,
+        intervalEvery: null,
+        endDate: null,
+        startingPosition: 1,
+        weekdays: [],
+        monthDays: [],
+        resolvedPositions: [1],
+        deletedPositions: [],
+        version: 1,
+        createdAt: entity.createdAt,
+        updatedAt: entity.updatedAt,
+      },
+    ],
+  };
+  const reviewed = flowCommandSchema.parse({
+    ...command,
+    patch: { name: "Renamed", schedules: [] },
+    scheduleRemovals: {
+      expectedScopeRevision: 4,
+      schedules: [{ scheduleId: third, expectedVersion: 1 }],
+    },
+  });
+  const f = fixture({ items: [used] });
+  const pending = f.store.mutate(reviewed);
+  expect(f.journal.read()).toEqual([reviewed]);
+  f.write.reject(platformError("transport_outcome_unknown"));
+  await expect(pending).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  f.store.dispose();
+  const reloaded = fixture({ storage: f.storage, items: [used] });
+  reloaded.read.resolve({
+    ...initial,
+    items: [receipt.entities[0]!.entity],
+    scopeRevision: 5,
+  });
+  await reloaded.store.refresh();
+  expect(reloaded.store.getSnapshot().confirmed[0]!.schedules).toEqual([]);
+  const retry = reloaded.store.retry(other);
+  reloaded.write.resolve(receipt);
+  await retry;
+  expect(reloaded.data.mutateFlow).toHaveBeenCalledExactlyOnceWith(
+    context,
+    reviewed,
+    { signal: expect.any(AbortSignal) },
+  );
+  expect(reloaded.data.mutateFlow.mock.calls[0]?.[2]?.signal?.aborted).toBe(
+    true,
+  );
+  expect(reloaded.store.getSnapshot().confirmed[0]!.schedules).toEqual([]);
+  expect(reloaded.journal.read()).toEqual([]);
+  reloaded.store.dispose();
+});

@@ -155,6 +155,201 @@ These are read projections. They do not authorize writes, validate budget
 membership or replace transactional PostgreSQL enforcement in phases 02/04.
 The input schemas intentionally omit complete persisted entity metadata.
 
+### Durable occurrence mutation intent
+
+The strict internal `occurrenceMutationIntentSchema` extends ordinary commands
+with the original pinned change. Budget, flow, schedule, position and expected
+version must agree. Creation requires null baseline/version; reset requires the
+existing change. Non-incrementable versions and own undefined properties are
+refused so JSON persistence cannot erase a receipt-matching presence distinction.
+Explicit null remains valid.
+
+`occurrenceIntentCommand` removes internal recovery context and revalidates the
+public command. `matchesOccurrenceIntent` retains the original baseline even after
+a later complete read removes the reset row. Resource/overlap policy serializes
+the parent flow across schedules and positions, since every write versions it.
+These helpers do not grant write authority or replace transactional SQL invariants.
+
+Flow and occurrence journals share per-request storage isolated by instance,
+person, budget and family. Flow keys/serialization remain unchanged. Conflicting
+request reuse, foreign/malformed or oversized records and storage failures surface
+without discarding the original record. Mutation ownership and browser integration
+remain required consumers.
+
+### Pinned occurrence editor forms
+
+`occurrenceFormBaseline` validates a complete budget snapshot and the original
+budget/flow/schedule/position/due-date identity. It rejects closed or stale targets
+and pins detached, deeply immutable flow/schedule data plus the original change
+and read revision. Shared bounded date-position counting handles the first
+calendar date and multiple clipped month-end selections without regenerating the
+full forecast. Call this once when opening; later reads must not replace a dirty
+draft's baseline.
+
+Drafts initialize from planned schedule/override amounts rather than payment
+summaries. Shared currency utilities parse localized input, enforce integer minor
+units and preserve zero. Name/description normalization, current same-budget
+accounts and the locked effective category are checked before save. Explicit null
+descriptions/destinations retain their meaning; transfer destinations must be
+present and distinct from the source.
+
+Commands keep original versions, inherit reverted overrides and preserve untouched
+fields. Description clearing remains an explicit empty-string override. Returning
+to scheduled removes the paid-date override. Category and transaction IDs are
+never rewritten by this form. A clean effective form produces no write; existing
+redundant overrides can be removed by a save. Reset exists only for a pinned change.
+
+A changed payment date uses the earliest eligible peer's exact decimal rank minus
+one half-step. Current identity, other dates and closed events are excluded. Empty
+dates inherit the base rank. Returning to the original due date removes a differing
+rank override while retaining an already matching rank. `precedingSortRank` uses
+shared exact decimal arithmetic and rejects unrepresentable values. The form does
+not authorize writes or calculate committed balances. Durable intent, mutation
+ownership and actual browser lifecycle remain separate required dependencies.
+
+### Occurrence receipt correlation
+
+`matchesOccurrenceReceipt` validates the ordinary update/reset command, committed
+result and pinned existing change (or null). It binds request, budget, flow,
+schedule, position and exact next flow/change versions without safe-integer
+wrapping. The result schema validates related account identities and budgets;
+the matcher does not recompute or authorize financial effects.
+
+Set actions must return their normalized values. Inherit actions must remove the
+property, including explicit-undefined properties. Unmentioned overrides retain
+both presence and value from the pinned baseline, preserving nulls, zeros, empty
+strings and exact sort ranks. New customizations require version one and cannot
+introduce unrequested overrides. Reset requires the pinned deleted identity and
+next version. Ordering of returned entities is irrelevant; inputs remain unchanged.
+
+The baseline describes the original mutation intent. It must survive durable
+unknown-outcome recovery, because a later complete read may already omit a reset
+change or contain its newer version. A later snapshot cannot replace that baseline.
+Mutation ownership, the internal durable intent and editor composition remain
+subsequent dependencies; this helper alone does not expose an editable browser action.
+
+### Open occurrences and frozen history
+
+`projectFlowOccurrences` accepts a budget identity, one authorized current
+calculation snapshot and its supplied history records. It returns separate
+`openOccurrences` and `history` arrays. The existing calculator still owns open
+amounts, date generation, overrides and ordering. No historical amount becomes a
+future payment or a new balance contribution.
+
+Before calculation, the composition excludes every resolved/deleted marker,
+closed change and supplied historical `(scheduleId, position)` identity. Exclusion
+uses local calculation copies; persisted markers and caller-owned inputs remain
+unchanged. A timing reset can therefore remove a customization without requiring
+an invented actual amount or recreating the closed position from the new cadence.
+Matching positions on different schedules remain independent.
+
+History retains its complete original snapshots, dates, amounts, transaction IDs,
+nullable live references and metadata. Deleted-payment archives retain their
+recorded amounts without treating those values as open spending. Missing live
+accounts, categories, schedules or flows do not prevent historical display. The
+composition does not fabricate absent history for a closed marker.
+
+Current `from`/`until` retain the calculator's inclusive **due-date** bounds.
+All supplied history is returned, even when its original due/payment dates fall
+outside that current window. Consumers apply their own explicit historical
+date/filter semantics; the composition does not claim a payment-date range query.
+History sorts by frozen payment date, original flow identity, schedule identity
+and position, independently of mutable live labels and ranks.
+
+Strict parsing rejects foreign-budget history, duplicate historical IDs or keys,
+duplicate archived payment ownership, live schedule/archived parent disagreement,
+contradictory closed states and payment reassignment to another occurrence. The
+existing calculator still rejects malformed or duplicate current identities.
+This function cannot establish authorization, snapshot completeness or revision
+coherence; the platform read owner must supply those guarantees.
+
+`budgetOccurrencesSchema` validates the complete persisted read composition:
+same-budget unique entity IDs, current schedule parents, unique closed keys and
+archived payment ownership, matching history for every current closed marker,
+and no archived payment in open inputs. `projectBudgetOccurrences` selects strict
+calculation fields and combines active payments with optional customizations.
+Payment-only occurrences are retained; inert contributions are excluded. Existing
+calculators and frozen-history composition retain all money and date semantics.
+
+`budgetOccurrencePageSchema` validates six distinct families with at most 100 rows,
+ascending canonical IDs, echoed/next cursors and exact safe counts.
+`advanceBudgetOccurrencePage` requires progress consistent with the cursor and
+unchanged total, refusing missing tails, overflow and nonadvancing traversal.
+`assembleBudgetOccurrencePages` requires complete chains for every family at one
+permission and revision, then applies the complete persisted schema. These pure
+contracts neither perform IO nor grant authority. The
+[platform read](budget-contents.md#coherent-occurrence-snapshot) owns authorized
+bounded paging and cancellation.
+
+`initialBudgetOccurrenceRecords` validates entry authority and revision while
+keeping data absent. `applyBudgetOccurrenceRead` accepts only a complete same-budget
+snapshot at or beyond that revision, copies and deeply freezes its nested JSON,
+and replaces current permission and all financial families atomically.
+`revokeBudgetOccurrenceRecords` removes data and permission; applying another read
+to revoked records is refused. These pure operations own no requests, subscriptions,
+financial mutations or new calculation policy.
+
+### Planner display projection
+
+`createPlannerView` validates a complete occurrence snapshot, reuses history-aware
+projection and calculates running balances before search. Group headers retain
+whole-forecast totals. `filterPlannerRows` matches localized names, descriptions,
+accounts, categories and due/payment dates, removing headers without matching
+children without recalculating financial values. Account balance lookup uses
+stable account identity, including transfer destinations.
+
+Display facts preserve planned versus remaining amounts, payment progress,
+original versus moved dates and exact inclusive date ranges. Progress width is
+capped at 100%; income reaching its goal is successful, while expense overages
+are dangerous. `plannerPeriodUnits` supplies approximate badge units only; it
+does not change financial date arithmetic. `plannerForecastEnd` accepts one
+through five years and ends on December 31 of the corresponding future year.
+`categoryTileTextColor` validates opaque six-digit hexadecimal colors before
+choosing contrast text. These utilities own no preference persistence or writes.
+
+### Planner navigation
+
+`readPlannerRoute` validates the scoped budget path and retains its optional raw
+view segment. `plannerViewPath` validates identity and mode before producing a
+canonical route. `resolvePlannerViewMode` validates saved preferences, gives a
+supported URL mode precedence, and otherwise uses the saved choice or grid.
+`plannerNavigationPattern` supplies the narrow offline-shell path allowlist; it
+never matches archive or API routes.
+
+`readPlannerTarget` requires exactly one lowercase UUID flow identifier and one
+valid original due date. Duplicate, missing and malformed target values are
+ignored. `advancePlannerNavigation` returns copied navigation memory and an
+optional selection/payment-date focus request. It waits for coherent rows, keeps
+unmatched links pending, tracks every changed query and avoids replaying applied
+links on ordinary reads. A new matching link wins over selection retained across
+a mode change. Deferred mode focus survives loading and uses current committed
+rows. These pure functions own no history, storage, calendar or grid effects.
+
+### Saved Planner layout
+
+`savedPlannerPreferencesSchema` validates duplicate column identities and sort
+priorities for every consumer, including scoped device preferences. Header
+numbers retain the existing none/month/week/pay-period/quarter/year mapping;
+calendar limits accept null or positive signed 32-bit integers.
+`captureDevicePreferences` validates and copies the explicit export choice, filling
+untouched Planner defaults while preserving explicit zero/null and saved layouts.
+It does not write device preferences or change legacy API omission semantics.
+
+`resolvePlannerGridPreferences` validates the saved record and current budget's
+unique account identities. Missing static fields become hidden when a saved grid
+exists; newly introduced accounts remain visible. Historical identities remain
+inactive even when they match a current account. Explicit sizing wins over the
+mobile default. Resolution copies source values without rewriting optional/null
+metadata or fractional sizes.
+
+`capturePlannerGridPreferences` requires a complete, unique set of active columns
+and preserves inactive columns near their saved neighbors. Stale, foreign,
+duplicate and reactivated historical captures fail validation. Library state is
+derived separately; column moves preserve widths, while fixed-size measurements
+change sizes without erasing flex, pinning or sorting facts. Reset affects only
+active columns and cannot reactivate history. These pure operations own no browser
+storage, grid instance or financial mutations.
+
 ## Canonical identity
 
 `uuidSchema`, `isValidUuid` and `areValidUuids` validate canonical lowercase

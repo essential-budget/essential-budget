@@ -15,6 +15,8 @@ import "./home/HomePage.scss";
 import { useBrowserSession } from "./BrowserSessionProvider.js";
 import { SessionHome } from "./SessionHome.js";
 import { FlowsPage } from "./FlowsPage.js";
+import { BudgetOpenPage } from "./BudgetOpenPage.js";
+import { PlannerPage } from "./PlannerPage.js";
 import { CategoriesPage } from "./CategoriesPage.js";
 import { AccountsPage } from "./AccountsPage.js";
 import { BudgetsPage } from "./BudgetsPage.js";
@@ -76,7 +78,13 @@ export function App({
               path="/budgets/:budgetId/flows"
               component={FlowsPage}
             />
+            <Route
+              exact
+              path="/budgets/:budgetId/open"
+              component={BudgetOpenPage}
+            />
             <Route exact path="/budgets" component={BudgetsPage} />
+            <Route path="/budgets/:budgetId/planner" component={PlannerPage} />
             <Route exact path="/preferences" component={PreferencesPage} />
             <Route exact path="/user/settings" component={PreferencesPage} />
             <Redirect to="/" />

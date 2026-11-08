@@ -1,21 +1,392 @@
 # Phase 06: Core budgeting and onboarding
 
-Execution stopped at the developer's request after the verified flow-deletion
-impact checkpoint. See the [current session handoff](checkpoint.md) before resuming.
-The active work is Phase 06.3; estimated website/PWA completion of Phase 06 is
-approximately **45%**, a planning estimate rather than measured acceptance.
+The [06.3 durable occurrence intent](evidence/06.3-occurrence-intent.md)
+retains the original customization across recovery and strips internal context
+before the strict public command. Journals share scoped storage with unchanged
+flow keys. All **1,586 units**, **1,176 platform cases**, seventeen static/build
+tasks, nine root checks and formatting pass; **215 pure files** meet per-file
+four-metric 100%. Source/privacy audit passes; runtime-resource audit is pending.
 
-The [06.3 current flow-deletion impact checkpoint](evidence/06.3-flow-deletion-impact.md)
-adds an authorized stable dependency snapshot, retained-history counts, eligible
-replacement summaries and exact scoped correlation. All 82 SQL cases, 1,077 platform
-integrations, 1,394 units, seventeen static/build/component tasks and twenty
-mutation/recovery smoke cases pass. All 200 pure files meet four-metric 100%.
-Frontend remains 0.0.108. Continue immediately with atomic flow deletion and
-product-mapping reassignment, durable tombstone recovery and the retained bilingual
-confirmation, then dependent-schedule/history operations, occurrence changes and
-Planner, followed by complete first-empty navigation. Phase 06.2, 06.3 and Phase 06
-remain In progress. GCP and deferred desktop are not prerequisites; a passing
-checkpoint is a continuation point.
+The smoke graph is **16 passed, two failed and two not run** after local disk
+exhaustion and disposable Docker failures (D1331). Old rebuildable cache cleanup
+restores capacity; Docker readiness and the unchanged smoke repeat remain pending.
+Frontend/migrations stay **0.0.115 / 0147 / 0146**. Phase 06.2, 06.3 and Phase 06
+remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md), finish this dependency's gates, then continue
+scoped mutation ownership, real editor/resolution, history and encrypted reports.
+The developer requested a private draft PR before personally restarting Docker.
+The pending smoke result remains explicit; publication does not complete the gate.
+Earlier evidence retains its scope; continuous website/PWA authorization persists.
+
+The [06.3 occurrence editor form contract](evidence/06.3-occurrence-form.md)
+pins a validated open occurrence from one complete read, preserves dirty drafts
+and builds minimal override commands with exact money/date/rank handling. Category
+stays read-only. All **1,572 units** pass; all **214 pure files** meet per-file
+four-metric 100%. Seventeen static/build tasks, 53 SQL cases, twenty mutation/
+recovery smoke cases and nine root checks pass. Formatting and the final privacy/
+resource audit pass. Frontend/migrations remain **0.0.115 / 0147 / 0146**.
+
+Durable original intent, scoped mutation ownership and browser editor composition
+remain subsequent dependencies. Then continue actual resolution, history and
+encrypted reports. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md) and
+continue through local commits. Earlier evidence retains its original scope.
+
+The [06.3 occurrence receipt contract](evidence/06.3-occurrence-receipts.md)
+now correlates actual update/reset replies with the original pinned change,
+normalized fields and exact next versions. Unrelated overrides, explicit null/zero
+values and reset identity are preserved. All **1,531 units** and **53 occurrence
+SQL cases** pass; all **213 pure files** meet per-file four-metric 100%. Seventeen
+static/build tasks, nine root checks and twenty mutation/recovery smoke cases pass.
+Final formatting and privacy/resource audit pass. Frontend/migrations remain **0.0.115 / 0147 / 0146**.
+
+The helper is not yet wired into a mutation owner or browser editor. Continue
+pinned editor form/baseline contracts and the durable original intent, then shared
+mutation ownership, real occurrence editing/resolution, history and encrypted
+reports. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row
+advances. Follow the [current checkpoint](checkpoint.md). Continue through local
+commits; no push or publication is authorized. Earlier entries retain their scope.
+
+The [06.3 Planner route/focus dependency](evidence/06.3-planner-navigation.md)
+is locally verified. Explicit/fallback views, coherent late/repeated event links,
+selected-event focus after retried saves and virtualized grid reveal are retained.
+Calendar daily limits include 20/30 and a selected marker. Narrow offline Planner
+navigation preserves API/archive exclusions and native encrypted recovery.
+Frontend is **0.0.115**; hosted/shared migrations remain **0147/0146**.
+
+All **1,508 units**, **1,167 platform integrations**, **52 Planner cases**, twelve
+affected shared-grid cases, eleven PWA runtime cases, four native recovery cases,
+twenty smoke cases and seventeen static/build tasks pass. The PWA installation
+case has its existing WebKit skip. All **212 pure files** meet per-file four-metric
+100%. Twelve retained daily-limit pairs have zero differences; eight final layout
+profiles/48 captures pass and are reviewed. D1312–D1323 are resolved with original
+findings preserved. D1301 remains open after the earlier 49/50 graph repeats its
+unexplained datetime readiness symptom; unchanged passing repeats do not resolve it.
+
+Continue immediately with pure occurrence receipt/editor contracts, mutation
+ownership and real occurrence editing/resolution, then history and reports.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Follow the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+website/PWA blockers. No push, publication or hosted/packaged result is claimed.
+Earlier entries below retain their historical scope.
+
+The [06.3 saved Planner preferences](evidence/06.3-planner-preferences.md) are
+locally verified. Scoped layouts, grid/calendar mode, forecast, row grouping and
+daily limits survive reload, explicit encrypted personal export and replacement
+profile recovery. Inactive account references remain inactive after remapping.
+Frontend is **0.0.114**; hosted migration **0147** extends private device helpers;
+shared migration remains 0146.
+
+All **1,502 units**, **1,167 platform cases**, **45 selected SQL cases**, eleven
+migration regressions, twenty mutation/recovery smoke cases and seventeen static/
+build tasks pass. All **211 pure files** meet per-file four-metric 100%. Complete
+browser graphs pass **38 Planner**, **twelve shared-grid** and **sixteen personal
+export/recovery** cases. Six rapid viewport repetitions and twelve resize
+repetitions pass. Twelve retained English header pairs have zero differences;
+48 final English/Spanish settings captures pass across widths, themes and text
+sizes. Four owner budget native-download/recovery cases also pass. Archive links use an owned frame for native streaming, keeping early session
+unload cancellation intact. The final mixed graph passes all sixteen personal
+recovery and eight first-empty reload cases together. Original failures remain preserved. D1301's earlier date-picker readiness
+failure is unexplained and stays open alongside earlier unrelated findings.
+D1312 records the reviewed retry-focus gap for the immediate route dependency.
+
+Continue immediately with Planner toolbar and route view-mode/deep links, then
+occurrence editing/resolution, history and reports. Phase 06.2, 06.3 and Phase 06
+remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md). GCP and deferred desktop validation are not
+website/PWA blockers. No hosted-service, packaged desktop, full pre-push, push or
+publication result is claimed. Earlier entries retain their historical scope.
+
+The [06.3 browser Planner](evidence/06.3-planner-browser.md) now composes scoped
+occurrence data with an initial retained grid/calendar and first-empty Open Budget.
+Financial cells, selection, search, date picking, existing account/flow editors,
+stale retry and revocation are verified locally. Frontend is 0.0.113; shared
+migration remains 0146.
+
+All 1,485 units, 1,166 platform cases, 32 selected SQL cases, twenty mutation/
+recovery smoke cases and seventeen static/build tasks pass. All 211 pure TypeScript
+files meet per-file four-metric 100%. All thirty Planner browser cases pass in the final complete run, including the
+active-tab resize regression. The earlier navigation correction also passes six
+repetitions. Thirty-six retained cell pairs, thirty-six Spanish layouts
+and 48 final whole-screen captures pass their scoped checks. Original failed runs
+remain preserved; D1248, D1284 and D1289 remain open.
+
+Continue immediately with saved Planner preferences/layout, complete toolbar and
+deep links, then occurrence editing/resolution, history and reports. Phase 06.2,
+06.3 and Phase 06 remain In progress; no whole acceptance row advances. Follow
+the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+prerequisites. No complete UI/action parity, live hosted, packaged desktop, full
+pre-push, push or publication result is claimed. Earlier entries retain their scope.
+
+The [06.3 retained occurrence state](evidence/06.3-occurrence-state.md) is locally
+verified. Complete financial reads are copied and deeply frozen, revisions cannot
+move backward, and revoked or obsolete lifetimes clear their data. A read-only
+collection reuses existing financial entry and convergence ownership for scoped
+Planner inputs. Frontend remains 0.0.112; shared migration remains 0146.
+
+All 1,476 units, 1,146 platform cases, 32 selected SQL cases, twenty mutation/
+recovery smoke cases and seventeen static/build tasks pass. All 210 pure TypeScript
+files meet per-file four-metric 100%. D1257–D1259 preserve corrected build/test
+typing failures; D1248 remains open with its earlier cause unestablished.
+
+Continue immediately with browser-session wiring, retained Planner UI and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md). GCP and
+deferred desktop are not prerequisites. No new feature-browser/visual, real hosted,
+packaged desktop, complete pre-push, push or publication result is claimed. Earlier
+entries retain their original scope.
+
+The [06.3 coherent occurrence read](evidence/06.3-budget-occurrences.md) is
+locally verified. Reader-authorized bounded pages assemble current financial rows
+and frozen history at one permission/revision before publication. Payment-only
+occurrences remain included, while archived and inert contributions cannot become
+new spending. Shared migration is 0146; frontend remains 0.0.112.
+
+All 1,471 units, 1,129 platform cases, 100 selected SQL cases, twenty mutation/
+recovery smoke cases and seventeen static/build tasks pass. All 209 pure TypeScript
+files meet per-file four-metric 100%. Both raw catalogs reproduce. D1252–D1256
+preserve the original capacity finding, corrected fixture/type failures and review
+control correction. D1248 remains open with its earlier cause unestablished.
+
+Continue immediately with scoped occurrence/Planner state, retained Planner UI and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md). GCP and
+deferred desktop are not prerequisites. No new feature-browser/visual, real hosted,
+packaged desktop, complete pre-push, push or publication result is claimed. Earlier
+entries retain their original scope.
+
+The [06.3 history-aware projection](evidence/06.3-occurrence-projection.md) is
+locally verified. Open occurrences reuse existing financial calculations while
+closed identities are excluded before calculation. Complete frozen history keeps
+its original dates, labels, amounts and payment links after timing, amount or
+removal operations. Frontend remains 0.0.112; shared migration remains 0145.
+
+All 1,450 units, 1,107 platform cases, 166 selected SQL cases, twenty mutation/
+recovery smoke cases and seventeen static tasks pass. All 207 TypeScript pure
+files meet per-file four-metric 100%. D1250/D1251 preserve corrected fixture
+failures; D1248 remains open with its original cause unestablished.
+
+Continue immediately with a reader-authorized coherent financial snapshot through
+the platform boundary, scoped Planner consumers and first-empty Open Budget.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Follow the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+prerequisites. No new feature-browser/visual, real hosted, packaged desktop,
+complete pre-push, push or publication result is claimed. Earlier entries retain
+their scope.
+
+The [06.3 inline timing editor](evidence/06.3-schedule-timing-ui.md) is locally
+verified. Current reader counts and exact writer consequences appear inline;
+mixed reviews keep one accepted revision, uncertain retries keep the original
+command, and current-version recovery remains available when a draft cannot retry.
+Frontend is 0.0.112; shared migration remains 0145.
+
+All 1,436 units, 1,107 platform cases, 251 selected SQL cases,
+40 retained browser cases, twenty mutation/recovery smoke cases and seventeen
+static tasks pass. All 206 TypeScript pure files meet per-file four-metric 100%.
+The fifty new browser cases pass across the 46-case expanded run and four added
+failure-boundary cases. Thirty-six inline reference pairs and thirty-six Spanish
+layouts pass. D1240–D1247 and D1249 retain original failed-run evidence in resolved findings.
+The first smoke graph failed one disposable database operation; its unchanged
+full repeat passes, while D1248 remains open with the cause unestablished.
+
+Continue immediately with history-aware occurrence projection, Planner and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md). GCP and
+deferred desktop are not prerequisites. No real hosted, packaged desktop, complete
+pre-push, push or launch result is claimed. Earlier entries retain their scope.
+
+The [06.3 informational schedule overview](evidence/06.3-schedule-overview.md)
+is locally verified. Migration 0145 returns exact current customization counts,
+closed markers, permission and scope to budget readers, including viewers, without
+broadening writer-only timing/deletion review authority. Frontend remains 0.0.111.
+All 1,431 units, 1,103 platform cases, 156 SQL cases, seventeen static tasks and
+twenty mutation/recovery smoke cases pass. All 205 pure files meet per-file
+four-metric 100%; both raw catalogs reproduce. No new defect was found in these
+gates; next unused defect is D1240.
+
+Continue immediately with inline bilingual timing review, preserving current
+informational counts, exact coherent proposals and explicit conflict/uncertain
+recovery. Then continue history-aware occurrence consumers, Planner and first-empty
+Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance
+row advances. Follow the [current checkpoint](checkpoint.md). GCP and deferred
+desktop are not prerequisites. No new feature-browser/visual parity, real hosted,
+packaged desktop, full pre-push, push or launch result is claimed. Earlier entries
+retain their historical scope.
+
+The [06.3 retained amount editor](evidence/06.3-schedule-amount-ui.md)
+now builds exact changed-amount reviews while preserving current conflict review
+and uncertain retry. Migration 0144 corrects ordinary reviewed saves to refresh
+collections without discarding an open editor. Frontend advances to 0.0.111.
+All 1,427 units, 1,097 platform cases, 220 SQL cases, 38 retained browser regressions,
+twenty mutation/recovery smoke cases and seventeen static tasks pass. All 204 pure
+files meet per-file four-metric 100%. The 32 new browser cases are verified across
+the 30-case expanded passing subset and two corrected touch cases; the original
+failed graphs retain their scope. Both catalogs reproduce. D1232–D1239 are resolved
+with original findings and failed-run evidence preserved.
+
+Continue immediately with the reader-authorized overview needed for unchanged
+schedule customization counts, then inline bilingual timing review, history-aware
+occurrence consumers, Planner and first-empty Open Budget. Keep informational
+counts separate from writer-only review authority. Phase 06.2, 06.3 and Phase 06
+remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md). GCP and deferred desktop are not prerequisites.
+No complete feature-browser/pre-push, hosted, packaged desktop, push or launch is
+claimed. Earlier entries retain their historical scope.
+
+The [06.3 reviewed amount operation](evidence/06.3-schedule-amount-operations.md)
+adds exact amount reviews to complete flow saves. Planned amounts can change
+without rewriting history, payments or balances, and safe undo uses frozen
+contributions before reopening with the current plan. Shared migration is 0143;
+frontend remains 0.0.110. All 44 amount cases, 48 timing cases, 51 resolution cases
+and 318 remaining SQL regressions pass. All 1,424 units, 1,097 platform cases,
+seventeen static tasks and twenty mutation/recovery smoke cases pass; all 203 pure
+files meet per-file four-metric 100%. Both catalogs reproduce. D1230/D1231 retain
+original findings and failed-run scope in resolved evidence.
+
+Continue immediately with retained amount-editor wiring and inline bilingual
+current timing review, history-aware occurrence consumers, Planner and first-empty
+Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance
+row advances. Follow the [current checkpoint](checkpoint.md). GCP and deferred
+desktop are not prerequisites. No complete feature-browser/pre-push, hosted,
+packaged desktop, push or launch is claimed. Earlier entries retain their scope.
+
+The [06.3 reviewed timing operation](evidence/06.3-schedule-timing-operations.md)
+adds exact timing reviews inside complete flow saves, preserving frozen history,
+closed positions, financial values and safe undo for unaffected positions.
+Shared migration is 0142; frontend remains 0.0.110. All 48 operation cases and
+369 selected SQL regressions pass. All 1,422 units, 1,097 platform integrations,
+seventeen static tasks and twenty mutation/recovery smoke cases pass. All 203 pure
+files meet per-file four-metric 100%; both catalogs reproduce. D1225–D1228 retain
+original findings and failed-run scope in resolved evidence.
+
+Continue immediately with dependent amount editing, retained bilingual timing
+review, history-aware occurrence consumers, Planner and first-empty Open Budget.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Follow the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+prerequisites. No complete feature-browser/pre-push, hosted, packaged desktop,
+push or launch is claimed. Historical entries retain their original scope.
+
+The [06.3 archival-order correction](evidence/06.3-flow-archive-order.md) fixes
+D1224: a complete flow save now archives removed payments before changing inherited
+root labels. Original effective labels and financial values survive while the
+flow receives its edited labels. Shared migration is 0141; frontend remains
+0.0.110. All 144 selected SQL cases and all 36 final payment-context cases pass,
+as do seventeen static tasks and twelve retained removal/recovery browser cases.
+All twenty mutation/recovery smoke cases pass; final review is recorded in the
+linked evidence.
+
+Continue immediately with explicit reviewed timing writes in migration 0142,
+including stable closed guards and safe undo for unaffected positions. Dependent
+amount editing, retained confirmation, occurrence consumers, Planner and first-empty
+Open Budget remain required. Phase 06.2, 06.3 and Phase 06 remain In progress.
+Follow the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+prerequisites. Historical entries retain their earlier evidence scope.
+
+The [06.3 current timing-impact checkpoint](evidence/06.3-schedule-timing-impact.md)
+adds exact proposed-timing review, current writer authority and position-scoped
+counts without changing existing dependent-write refusal. Shared migration is
+0140; frontend remains 0.0.110. All 109 selected SQL cases, 1,420 units, 1,097
+platform integrations, seventeen static tasks and twenty mutation/recovery smoke
+cases pass. All 203 pure files meet per-file four-metric 100%; both catalogs
+reproduce. D1221–D1223 retain their original failed evidence and are resolved.
+
+Continue immediately with explicit atomic timing operations, preserving historical
+identities and capturing payment context before changing definitions or labels.
+Dependent amount editing, occurrence consumers, Planner and first-empty Open
+Budget remain required. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md).
+GCP and deferred desktop are not prerequisites. Historical entries retain their
+original scope; no complete pre-push, publication or launch is claimed.
+
+The [06.3 timing-classification dependency](evidence/06.3-schedule-timing-classification.md)
+corrects D1214: changed starting positions now require reset analysis before
+end-date shortcuts. Five permanent negative cases reproduce the old behavior.
+All 1,414 units and seventeen static tasks pass; all 202 pure files meet per-file
+four-metric 100%. All twenty mutation/recovery smoke cases pass. Shared migration remains
+0139 and frontend remains 0.0.110. Existing dependent-edit refusal is unchanged.
+
+Continue immediately with current timing-impact
+review and explicit atomic operations with stable historical guards. Continue
+occurrence consumers, Planner and first-empty Open Budget. Phase 06.2, 06.3 and
+Phase 06 remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md). GCP and deferred desktop are not prerequisites.
+Historical entries below retain their earlier scope.
+
+The [06.3 payment-context correction](evidence/06.3-deleted-payment-context.md)
+archives open payments' effective financial context before schedule, flow or
+non-replacement account cleanup. Existing history and financial contributions
+remain unchanged; new archives and payment links share the operation's one
+revision, delivery and receipt. Shared migration is 0139; frontend remains 0.0.110.
+All 439 SQL cases, 1,408 units, 1,091 platform cases and seventeen static tasks
+pass. All 202 pure files meet per-file four-metric 100%. All 112 deletion browser
+cases and twenty mutation/recovery smoke cases pass. D1215/D1219 are resolved;
+original failed runs retain their scope. No data is invented for previously
+detached payments whose old context is no longer stored.
+
+Continue immediately with D1214 and explicit timing
+operations, occurrence consumers, Planner and first-empty Open Budget. Phase 06.2,
+06.3 and Phase 06 remain In progress; no whole acceptance row advances. GCP and
+deferred desktop are not prerequisites. Follow the [current checkpoint](checkpoint.md).
+Historical entries below retain their earlier scope.
+
+The [06.3 retained schedule confirmation checkpoint](evidence/06.3-schedule-delete-ui.md)
+adds bilingual current-impact review, staged cancellation, coherent complete saves,
+explicit conflict review and exact uncertain recovery. All 90 schedule/editor
+browser cases, sixteen entry/order regressions, 38 session cases, twenty mutation
+smoke cases and sixty retained render pairs pass. Seventeen static tasks, 1,408
+units and 1,091 platform cases pass; all 202 pure files meet per-file four-metric
+100%. Frontend advances to 0.0.110; shared migration remains 0138.
+
+Continue immediately with D1215: preserve effective financial context for open
+payments when definitions and overrides are deleted, including permanent SQL and
+portable-restore regression evidence. The diagnostic confirms preserved payment
+values and balances but missing overridden account context. This UI checkpoint
+does not establish complete retained-history acceptance. Then correct D1214 and
+continue explicit timing operations, occurrence consumers, Planner and first-empty
+Open Budget navigation. Phase 06.2, 06.3 and Phase 06 remain In progress. No whole
+acceptance row, complete browser/pre-push gate or launch advances. GCP and deferred
+desktop checks are not prerequisites. Follow the [current session handoff](checkpoint.md).
+Historical checkpoints below retain their original scope.
+
+The [06.3 atomic schedule-removal checkpoint](evidence/06.3-schedule-removal.md)
+adds explicit reviewed removal within complete flow saves. Current authority,
+versions and revision are checked together; history, financial contributions,
+source/receipt associations, sibling schedules and flow matching rules survive.
+All 332 selected SQL cases, 1,405 units, 1,087 platform integrations, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass. All
+201 pure files meet per-file four-metric 100%; both catalogs reproduce. Shared
+migration is 0138 and frontend remains 0.0.109.
+
+Continue immediately with the retained editor confirmation and staged review,
+then explicit timing operations, occurrence consumers, Planner and first-empty
+Open Budget navigation. Existing timing/dependency safeguards remain in place.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+GCP and deferred desktop validation are not prerequisites. No full browser or
+pre-push gate, push or launch is claimed. Follow the [current session handoff](checkpoint.md).
+Historical checkpoints below retain their earlier scope and next-action notes.
+
+The [06.3 current schedule-deletion impact checkpoint](evidence/06.3-schedule-deletion-impact.md)
+adds a stable authorized read with exact budget/flow/schedule correlation,
+target-only dependency counts and complete current versions. All 77 selected SQL
+cases, 1,403 units, 1,086 platform integrations, seventeen static/build/component
+tasks and twenty mutation/recovery smoke cases pass. All 201 pure files meet
+per-file four-metric 100%; both raw catalogs reproduce. Shared migration is 0137,
+and frontend remains 0.0.109. Work continues on `feature/schedule-deletion`, based
+on the retained deletion UI checkpoint `5eb2938`.
+
+Continue immediately with explicit atomic schedule removal in complete flow
+updates, then its retained editor confirmation, timing operations, occurrence
+changes, Planner and first-empty Open Budget navigation. Keep existing dependent
+schedule refusal until the reviewed operation and recovery/security proof exist.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+GCP and deferred desktop validation are not prerequisites. Passing checkpoints
+remain continuation points. Follow the [current session handoff](checkpoint.md).
+
+The [retained flow-deletion UI](evidence/06.3-flow-delete-ui.md) retains its 42
+passing deletion cases and forty visual pairs. Its broader failed browser runs
+remain failed; D1208's WebKit reload error and D1209's settings bootstrap finding
+remain open. No complete browser/pre-push gate, push, deployment or launch is
+claimed here. Earlier private-push diagnostics retain their separate scope.
 
 Earlier checkpoints below retain their original scope and results; the continuation
 boundary above supersedes their next-action notes.

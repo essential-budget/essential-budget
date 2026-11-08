@@ -585,7 +585,7 @@ describe("scoped resolution, archival and restoration", () => {
   });
   it("refuses restoration when live definitions, original financial references or markers disagree", async () => {
     for (const suffix of [
-      `UPDATE public.schedules SET amount=1 WHERE id='${schedule}';`,
+      `UPDATE public.schedules SET one_time_date='2011-12-31' WHERE id='${schedule}';`,
       `UPDATE public.flows SET category_id='${income}' WHERE id='${flow}';`,
       `UPDATE public.history SET account_id=NULL;`,
       `DELETE FROM public.schedule_positions;`,

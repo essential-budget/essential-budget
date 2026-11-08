@@ -57,6 +57,59 @@ async function waiting(page: Page, context: BrowserContext) {
     Boolean((await navigator.serviceWorker.getRegistration())?.waiting),
   );
 }
+test("opens Planner mode and target links offline using only the static shell", async ({
+  page,
+  context,
+}) => {
+  await context.setOffline(true);
+  const budget = "00000000-0000-4000-8000-000000000020";
+  for (const suffix of [
+    "/grid",
+    "/calendar?itemId=00000000-0000-4000-8000-000000000051&dueDate=2026-11-09",
+  ]) {
+    const response = await page.goto(
+      `${origins.get(context)!}/budgets/${budget}/planner${suffix}`,
+    );
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("#root ion-app")).toBeVisible();
+  }
+  expect(
+    await page.evaluate(async () => {
+      const archive = await fetch(
+        "/__eb_archive__/00000000-0000-4000-8000-000000000001",
+      );
+      let api = "unexpected response";
+      try {
+        await fetch("/rest/v1/budgets");
+      } catch {
+        api = "network unavailable";
+      }
+      const stored: string[] = [];
+      for (const name of await caches.keys())
+        for (const request of await (await caches.open(name)).keys())
+          stored.push(new URL(request.url).pathname);
+      return {
+        archive: {
+          status: archive.status,
+          type: archive.headers.get("content-type"),
+          cache: archive.headers.get("cache-control"),
+        },
+        api,
+        financialPaths: stored.filter(
+          (path) =>
+            path.startsWith("/budgets/") ||
+            path.startsWith("/rest/") ||
+            path.startsWith("/__eb_archive__/"),
+        ),
+      };
+    }),
+  ).toEqual({
+    archive: { status: 404, type: null, cache: "no-store" },
+    api: "network unavailable",
+    financialPaths: [],
+  });
+});
+
 test("registers the built application and opens its shell offline without caching financial routes", async ({
   page,
   context,

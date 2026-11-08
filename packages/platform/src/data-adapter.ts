@@ -1,4 +1,16 @@
 import {
+  budgetOccurrencesRequestSchema,
+  budgetOccurrencePageSchema,
+  matchesBudgetOccurrencePage,
+  flowScheduleOverviewRequestSchema,
+  flowScheduleOverviewSchema,
+  matchesFlowScheduleOverview,
+  scheduleTimingRequestSchema,
+  scheduleTimingImpactSchema,
+  matchesScheduleTimingImpact,
+  scheduleDeletionRequestSchema,
+  scheduleDeletionImpactSchema,
+  matchesScheduleDeletionImpact,
   flowDeletionRequestSchema,
   flowDeletionImpactSchema,
   matchesFlowDeletionImpact,
@@ -130,6 +142,7 @@ import {
   platformErrorSchema,
 } from "@essential-budget/core/errors";
 import { interruptible } from "./async-request.js";
+import { readBudgetOccurrenceSnapshot } from "./budget-occurrence-read.js";
 import { transportFailure } from "./database-errors.js";
 import {
   dataRequestTimeout,
@@ -219,6 +232,10 @@ export function createDataAdapter(input: {
           operation === "account-deletion.read" ||
           operation === "category-deletion.read" ||
           operation === "flow-deletion.read" ||
+          operation === "schedule-deletion.read" ||
+          operation === "schedule-timing.read" ||
+          operation === "flow-schedule-overview.read" ||
+          operation === "budget-occurrences.read" ||
           operation === "account.list" ||
           operation === "category.list" ||
           operation === "flow.list" ||
@@ -264,6 +281,26 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "budget-occurrences.read" &&
+        !matchesBudgetOccurrencePage(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "flow-schedule-overview.read" &&
+        !matchesFlowScheduleOverview(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "schedule-timing.read" &&
+        !matchesScheduleTimingImpact(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "schedule-deletion.read" &&
+        !matchesScheduleDeletionImpact(request, result.data)
+      )
+        throw platformError("retry_later");
       if (
         operation === "flow-deletion.read" &&
         !matchesFlowDeletionImpact(request, result.data)
@@ -735,6 +772,76 @@ export function createDataAdapter(input: {
         "flow.list",
         parsed.data,
         flowListResultSchema,
+        options,
+      );
+    },
+    async readBudgetOccurrences(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetOccurrencesRequestSchema.safeParse(request);
+      if (!parsed.success) throw platformError("invalid_input");
+      const result = await readBudgetOccurrenceSnapshot(
+        parsed.data.budgetId,
+        (request, signal) =>
+          run(
+            context,
+            "budget-occurrences.read",
+            request,
+            budgetOccurrencePageSchema,
+            { ...options, signal },
+          ),
+        options.signal,
+      );
+      scope.captureSession(sessionContextSchema.parse(context));
+      return result;
+    },
+    readFlowScheduleOverview(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = flowScheduleOverviewRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "flow-schedule-overview.read",
+        parsed.data,
+        flowScheduleOverviewSchema,
+        options,
+      );
+    },
+    readScheduleTimingImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = scheduleTimingRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "schedule-timing.read",
+        parsed.data,
+        scheduleTimingImpactSchema,
+        options,
+      );
+    },
+    readScheduleDeletionImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = scheduleDeletionRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "schedule-deletion.read",
+        parsed.data,
+        scheduleDeletionImpactSchema,
         options,
       );
     },

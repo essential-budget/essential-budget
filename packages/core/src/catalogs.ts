@@ -2,6 +2,66 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  plannerOpenAccount: "Open account {{name}}",
+  plannerPaid: "Paid",
+  plannerNetFlow: "Net Flow",
+  plannerNetTotal: "Net Flow: <amount>{{amount}}</amount>",
+  plannerAmountHelp:
+    "Top: the amount you planned. Bottom: what is left after the transactions recorded on this event. A receipt the bank has not posted is still in the running balance.",
+  plannerPeriod_day_one: "{{count}} day",
+  plannerPeriod_day_other: "{{count}} days",
+  plannerPeriod_week_one: "{{count}} week",
+  plannerPeriod_week_other: "{{count}} weeks",
+  plannerPeriod_month_one: "{{count}} month",
+  plannerPeriod_month_other: "{{count}} months",
+  plannerPeriod_quarter_one: "{{count}} quarter",
+  plannerPeriod_quarter_other: "{{count}} quarters",
+  plannerPeriod_year_one: "{{count}} year",
+  plannerPeriod_year_other: "{{count}} years",
+  plannerBadge: "{{position}} {{period}}",
+  plannerProgressLabel: "{{amount}} ({{percent}})",
+  plannerIncomeAmount: "+{{amount}}",
+  planner: "Planner",
+  plannerOpening: "Opening planner...",
+  plannerRefresh: "Refresh planner",
+  plannerStale:
+    "This forecast may be out of date. Retry to load current financial data.",
+  plannerCalendarView: "Switch to Calendar View",
+  plannerGridView: "Switch to Grid View",
+  plannerForecast: "Forecast Period",
+  plannerForecastYears_one: "Forecast: {{count}} year",
+  plannerForecastYears_other: "Forecast: {{count}} years",
+  plannerGrouping: "Group Events",
+  plannerGroup_none: "None",
+  plannerGroup_week: "Week",
+  plannerGroup_month: "Month",
+  plannerGroup_quarter: "Quarter",
+  plannerGroup_year: "Year",
+  "plannerGroup_pay-period": "Pay Period",
+  plannerCalendarOptions: "Calendar Options",
+  plannerView_dayGridMonth: "Month",
+  plannerView_dayGridWeek: "Week",
+  plannerView_dayGridDay: "Day",
+  plannerPrevious: "Previous Period",
+  plannerNext: "Next Period",
+  plannerToday: "Go to Today",
+  plannerGoToDate: "Go to Date",
+  plannerEventsPerDay_one: "{{count}} event per day",
+  plannerEventsPerDay_other: "{{count}} events per day",
+  plannerAllEvents: "All events per day",
+  plannerMoreEvents_one: "+{{count}} more",
+  plannerMoreEvents_other: "+{{count}} more",
+  plannerSelectEvent: "Select {{name}} on {{date}}",
+  plannerNoResults: "No events match your search.",
+  plannerNoEvents: "No Flow Events",
+  plannerEventsDescription: "Events are generated from your flow schedules.",
+  plannerProgress: "Spending progress",
+  plannerIncomeTotal: "Income: {{amount}}",
+  plannerExpenseTotal: "Expenses: {{amount}}",
+  plannerDue: "Due",
+  plannerStatus: "Status",
+  plannerPending: "Pending",
+  plannerScheduled: "Scheduled",
   flowReorder: "Reorder flows",
   flowOrderChanged:
     "Flows changed while you were moving them. Review the updated list, then move the flow again.",
@@ -71,6 +131,71 @@ export const commonEn = {
   flowShowProgress: "Show Spending Progress",
   flowPending: "Awaiting confirmation",
   refreshFlows: "Refresh Flows",
+  deleteFlow: "Delete Flow",
+  flowDeleting: "Deleting...",
+  flowDeleteAnalyzing: "Analyzing flow...",
+  flowDeleteAnalysisFailed:
+    'We could not check what deleting "{{name}}" would affect.',
+  flowDeleteAnalysisHelp:
+    "Check your connection and retry before deleting this flow.",
+  flowDeleteChanged:
+    "The flow or its references changed. Review the current impact and choose any product reassignment again before deleting.",
+  flowDeleteQuestion: 'Are you sure you want to permanently delete "{{name}}"?',
+  flowDeleteSchedules_one:
+    "This will delete {{count}} schedule and all future planner events.",
+  flowDeleteSchedules_other:
+    "This will delete {{count}} schedules and all future planner events.",
+  flowDeleteSchedulesWithChanges_one:
+    "This will delete {{count}} schedule and all future planner events, along with {{changes}}.",
+  flowDeleteSchedulesWithChanges_other:
+    "This will delete {{count}} schedules and all future planner events, along with {{changes}}.",
+  flowDeleteCustomChanges_one: "{{count}} custom event change",
+  flowDeleteCustomChanges_other: "{{count}} custom event changes",
+  flowDeleteNote: "Note:",
+  flowDeleteHistory:
+    "Your payment history ({{resolved}} resolved, {{deleted}} deleted events) will be preserved.",
+  flowDeletePayments:
+    "Existing payments, receipt links and account balances will be preserved.",
+  flowDeleteSyncRules_one:
+    "{{count}} receipt sync rule for this flow will be removed.",
+  flowDeleteSyncRules_other:
+    "{{count}} receipt sync rules for this flow will be removed.",
+  flowDeleteMappedProducts_one:
+    "<strong>{{count}}</strong> shopping product is mapped to this flow and will be unmapped. To keep it, reassign to another flow first.",
+  flowDeleteMappedProducts_other:
+    "<strong>{{count}}</strong> shopping products are mapped to this flow and will be unmapped. To keep them, reassign to another flow first.",
+  flowDeleteReassignHelp_one:
+    "Choose another flow to keep this product mapped. Reassignment and deletion will be saved together.",
+  flowDeleteReassignHelp_other:
+    "Choose another flow to keep these {{count}} products mapped. Reassignment and deletion will be saved together.",
+  flowDeleteReassign: "Reassign to another flow",
+  flowDeleteRemoveMappings: "Remove mappings instead",
+  flowDeleteReplacement: "Replacement flow",
+  flowDeleteSelect: "Select a flow",
+  flowDeleteNoReplacements:
+    "There are no other flows in this budget. Deleting this flow will remove its product mappings.",
+  flowDeleteUnconfirmed:
+    "This flow deletion needs confirmation. Retry to check the original deletion and product reassignment choice.",
+  flowDeleteChangeName_one: "{{count}} name change",
+  flowDeleteChangeName_other: "{{count}} name changes",
+  flowDeleteChangeDescription_one: "{{count}} description change",
+  flowDeleteChangeDescription_other: "{{count}} description changes",
+  flowDeleteChangeAmount_one: "{{count}} amount change",
+  flowDeleteChangeAmount_other: "{{count}} amount changes",
+  flowDeleteChangePaymentDate_one: "{{count}} payment date change",
+  flowDeleteChangePaymentDate_other: "{{count}} payment date changes",
+  flowDeleteChangeStatus_one: "{{count}} status change",
+  flowDeleteChangeStatus_other: "{{count}} status changes",
+  flowDeleteChangeCategory_one: "{{count}} category change",
+  flowDeleteChangeCategory_other: "{{count}} category changes",
+  flowDeleteChangeAccount_one: "{{count}} account change",
+  flowDeleteChangeAccount_other: "{{count}} account changes",
+  flowDeleteChangeTransfer_one: "{{count}} destination account change",
+  flowDeleteChangeTransfer_other: "{{count}} destination account changes",
+  flowDeleteChangeOrder_one: "{{count}} order change",
+  flowDeleteChangeOrder_other: "{{count}} order changes",
+  flowDeleteChangePaidDate_one: "{{count}} paid date change",
+  flowDeleteChangePaidDate_other: "{{count}} paid date changes",
   createFlow: "Add Flow",
   editFlow: "Edit Flow",
   viewFlow: "View Flow",
@@ -151,9 +276,52 @@ export const commonEn = {
     "Each event covers the days up to the next occurrence.",
   scheduleLabel: "Schedule {{number}}",
   scheduleAdd: "Add Schedule",
-  scheduleRemove: "Delete schedule",
+  scheduleRemove: "Delete Schedule",
   scheduleRemoveQuestion:
     "Remove this schedule from your draft? The change takes effect when you save the flow.",
+  scheduleDeleteQuestion:
+    "Are you sure you want to delete Schedule #{{number}}?",
+  scheduleDeleteStaged:
+    "This change takes effect when you save the flow. Canceling the flow editor keeps the schedule.",
+  scheduleDeleteAnalyzing: "Checking this schedule's current records…",
+  scheduleDeleteReadFailed:
+    "This schedule's current records could not be checked.",
+  scheduleDeleteReadHelp: "Retry the review before deleting the schedule.",
+  scheduleDeletePermanent: "This will permanently delete:",
+  scheduleDeleteChanges_one: "{{count}} event customization",
+  scheduleDeleteChanges_other: "{{count}} event customizations",
+  scheduleDeleteHistory_one:
+    "{{count}} recorded event stays in History, but it can no longer be undone once this schedule is gone.",
+  scheduleDeleteHistory_other:
+    "{{count}} recorded events stay in History, but they can no longer be undone once this schedule is gone.",
+  scheduleDeletePayments_one:
+    "{{count}} recorded payment and its effect on your balance are preserved.",
+  scheduleDeletePayments_other:
+    "{{count}} recorded payments and their effects on your balances are preserved.",
+  scheduleDeleteReceipts_one:
+    "{{count}} receipt remains in Receipts. Any live link to this schedule is removed.",
+  scheduleDeleteReceipts_other:
+    "{{count}} receipts remain in Receipts. Any live links to this schedule are removed.",
+  scheduleDeleteReview: "Schedules to delete when you retry this save",
+  scheduleReviewLoading: "Checking current schedule records…",
+  scheduleCustomizations_one: "{{count}} customization.",
+  scheduleCustomizations_other: "{{count}} customizations.",
+  scheduleClosedCounts: "{{resolved}} resolved, {{deleted}} deleted",
+  scheduleTimingUnchanged:
+    "This timing change keeps existing customizations and recorded occurrences.",
+  scheduleTimingTruncate: "Only occurrences after {{date}} are affected.",
+  scheduleTimingRemove_one:
+    "Saving this timing change removes {{count}} event customization.",
+  scheduleTimingRemove_other:
+    "Saving this timing change removes {{count}} event customizations.",
+  scheduleTimingAffected:
+    "Affected records: History: {{history}}; payments: {{payments}}; receipts: {{receipts}}.",
+  scheduleTimingClosed:
+    "Affected closed occurrences stay closed: {{resolved}} resolved, {{deleted}} deleted.",
+  scheduleTimingPreserved:
+    "History, payments, balances, and receipt associations are preserved. Affected records keep their original context and lose obsolete links to this schedule.",
+  scheduleTimingReview: "Timing changes when you retry this save",
+
   selectionAddNew: "Add new",
   datePickerNone: "NONE",
   clearDate: "Clear {{field}}",
@@ -274,6 +442,8 @@ export const commonEn = {
   accountOpening: "Opening Accounts",
   backToBudgets: "Back to Budgets",
   badgeOverflow: "99+",
+  openBudget: "Open Budget",
+  budgetOpening: "Opening budget…",
   accounts: "Accounts",
   gridAccount: "Account",
   gridAccountType: "Type",
@@ -446,6 +616,14 @@ export const commonEn = {
   gridFixedColumns: "Fixed Width Columns",
   gridAutoSize: "Auto-Size Columns",
   gridVisibleColumns: "Visible Columns",
+  gridColumnsTab: "Columns",
+  plannerRowHeaders: "Row Headers",
+  plannerHeader_none: "No Headers",
+  plannerHeader_week: "Week Headers",
+  plannerHeader_month: "Month Headers",
+  plannerHeader_quarter: "Quarterly Headers",
+  plannerHeader_year: "Yearly Headers",
+  "plannerHeader_pay-period": "Pay Period Headers",
   gridReset: "Reset to Defaults",
   gridMoveColumn: "Move {{name}} column",
   gridBudget: "Budget",
@@ -567,7 +745,7 @@ export const commonEn = {
   restoreNotifications:
     "Use notification preferences from the personal backup.",
   restoreDevice:
-    "Use this backup’s language, regional format, appearance, text size, and grid layouts on this device.",
+    "Use this backup’s language, regional format, appearance, text size, grid layouts, and Planner choices on this device.",
   restoreConfirm: "Restore selected backups",
   restoreSubmitting: "Submitting your restore…",
   restoreChecking: "Checking restore progress…",
@@ -588,7 +766,7 @@ export const commonEn = {
     "Includes your saved settings, themes, icons, product information, and notifications. Budget data requires a separate budget backup.",
   personalExportSheetTitle: "Personal export recovery sheet",
   personalExportDevice:
-    "Include this device’s language, regional format, appearance, text size, and grid layouts.",
+    "Include this device’s language, regional format, appearance, text size, grid layouts, and Planner choices.",
   personalExportCreate: "Create encrypted export",
   personalExportPreparing: "Preparing and verifying your encrypted export…",
   personalExportSending: "Sending the download to your browser…",
@@ -794,16 +972,77 @@ export const commonEn = {
   monthly_other: "Every {{count}} months on {{days}}",
   lastDay: "last day",
   group_none: "All dates",
-  group_week: "Week of {{date}}",
-  group_month: "Month of {{date}}",
-  group_quarter: "Quarter starting {{date}}",
-  group_year: "Year starting {{date}}",
-  "group_pay-period": "Pay period starting {{date}}",
+  group_week: "Start of Week: {{date}}",
+  group_month: "Start of Month: {{date}}",
+  group_quarter: "Start of Quarter: {{date}}",
+  group_year: "Start of Year: {{date}}",
+  "group_pay-period": "Start of Pay Period: {{date}}",
   plannerAvailable: "Available",
   plannerPlanned: "Planned",
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  plannerOpenAccount: "Abrir cuenta {{name}}",
+  plannerPaid: "Pagado",
+  plannerNetFlow: "Flujo neto",
+  plannerNetTotal: "Flujo neto: <amount>{{amount}}</amount>",
+  plannerAmountHelp:
+    "Arriba: el importe previsto. Abajo: lo que queda después de las transacciones registradas en este evento. Un recibo que el banco no ha contabilizado sigue incluido en el saldo proyectado.",
+  plannerPeriod_day_one: "{{count}} día",
+  plannerPeriod_day_other: "{{count}} días",
+  plannerPeriod_week_one: "{{count}} semana",
+  plannerPeriod_week_other: "{{count}} semanas",
+  plannerPeriod_month_one: "{{count}} mes",
+  plannerPeriod_month_other: "{{count}} meses",
+  plannerPeriod_quarter_one: "{{count}} trimestre",
+  plannerPeriod_quarter_other: "{{count}} trimestres",
+  plannerPeriod_year_one: "{{count}} año",
+  plannerPeriod_year_other: "{{count}} años",
+  plannerBadge: "{{position}} {{period}}",
+  plannerProgressLabel: "{{amount}} ({{percent}})",
+  plannerIncomeAmount: "+{{amount}}",
+  planner: "Planificador",
+  plannerOpening: "Abriendo el planificador...",
+  plannerRefresh: "Actualizar el planificador",
+  plannerStale:
+    "Esta previsión puede estar desactualizada. Reintenta para cargar los datos financieros actuales.",
+  plannerCalendarView: "Cambiar a vista de calendario",
+  plannerGridView: "Cambiar a vista de tabla",
+  plannerForecast: "Período de previsión",
+  plannerForecastYears_one: "Previsión: {{count}} año",
+  plannerForecastYears_other: "Previsión: {{count}} años",
+  plannerGrouping: "Agrupar eventos",
+  plannerGroup_none: "Sin agrupación",
+  plannerGroup_week: "Semana",
+  plannerGroup_month: "Mes",
+  plannerGroup_quarter: "Trimestre",
+  plannerGroup_year: "Año",
+  "plannerGroup_pay-period": "Período de pago",
+  plannerCalendarOptions: "Opciones del calendario",
+  plannerView_dayGridMonth: "Mes",
+  plannerView_dayGridWeek: "Semana",
+  plannerView_dayGridDay: "Día",
+  plannerPrevious: "Período anterior",
+  plannerNext: "Período siguiente",
+  plannerToday: "Ir a hoy",
+  plannerGoToDate: "Ir a la fecha",
+  plannerEventsPerDay_one: "{{count}} evento por día",
+  plannerEventsPerDay_other: "{{count}} eventos por día",
+  plannerAllEvents: "Todos los eventos por día",
+  plannerMoreEvents_one: "+{{count}} más",
+  plannerMoreEvents_other: "+{{count}} más",
+  plannerSelectEvent: "Seleccionar {{name}} el {{date}}",
+  plannerNoResults: "Ningún evento coincide con tu búsqueda.",
+  plannerNoEvents: "No hay eventos de flujos",
+  plannerEventsDescription:
+    "Los eventos se generan a partir de las programaciones de tus flujos.",
+  plannerProgress: "Progreso del gasto",
+  plannerIncomeTotal: "Ingresos: {{amount}}",
+  plannerExpenseTotal: "Gastos: {{amount}}",
+  plannerDue: "Vencimiento",
+  plannerStatus: "Estado",
+  plannerPending: "Pendiente",
+  plannerScheduled: "Programado",
   flowReorder: "Reordenar flujos",
   flowOrderChanged:
     "Los flujos cambiaron mientras los movías. Revisa la lista actualizada y vuelve a mover el flujo.",
@@ -877,6 +1116,73 @@ export const commonEs = {
   flowShowProgress: "Mostrar progreso de gastos",
   flowPending: "Esperando confirmación",
   refreshFlows: "Actualizar flujos",
+  deleteFlow: "Eliminar flujo",
+  flowDeleting: "Eliminando...",
+  flowDeleteAnalyzing: "Analizando el flujo...",
+  flowDeleteAnalysisFailed:
+    'No pudimos comprobar qué afectaría eliminar "{{name}}".',
+  flowDeleteAnalysisHelp:
+    "Comprueba tu conexión y vuelve a intentarlo antes de eliminar este flujo.",
+  flowDeleteChanged:
+    "El flujo o sus referencias cambiaron. Revisa el impacto actual y vuelve a elegir cualquier reasignación de productos antes de eliminarlo.",
+  flowDeleteQuestion:
+    '¿Seguro que quieres eliminar permanentemente "{{name}}"?',
+  flowDeleteSchedules_one:
+    "Esta acción eliminará {{count}} programación y todos los eventos futuros del planificador.",
+  flowDeleteSchedules_other:
+    "Esta acción eliminará {{count}} programaciones y todos los eventos futuros del planificador.",
+  flowDeleteSchedulesWithChanges_one:
+    "Esta acción eliminará {{count}} programación y todos los eventos futuros del planificador, junto con {{changes}}.",
+  flowDeleteSchedulesWithChanges_other:
+    "Esta acción eliminará {{count}} programaciones y todos los eventos futuros del planificador, junto con {{changes}}.",
+  flowDeleteCustomChanges_one: "{{count}} cambio personalizado de evento",
+  flowDeleteCustomChanges_other: "{{count}} cambios personalizados de eventos",
+  flowDeleteNote: "Nota:",
+  flowDeleteHistory:
+    "Se conservará tu historial de pagos ({{resolved}} eventos resueltos y {{deleted}} eliminados).",
+  flowDeletePayments:
+    "Se conservarán los pagos existentes, sus vínculos con recibos y los saldos de las cuentas.",
+  flowDeleteSyncRules_one:
+    "Se eliminará {{count}} regla de sincronización de recibos de este flujo.",
+  flowDeleteSyncRules_other:
+    "Se eliminarán {{count}} reglas de sincronización de recibos de este flujo.",
+  flowDeleteMappedProducts_one:
+    "<strong>{{count}}</strong> producto está asignado a este flujo y perderá su asignación. Para conservarla, reasígnalo a otro flujo.",
+  flowDeleteMappedProducts_other:
+    "<strong>{{count}}</strong> productos están asignados a este flujo y perderán su asignación. Para conservarla, reasígnalos a otro flujo.",
+  flowDeleteReassignHelp_one:
+    "Elige otro flujo para conservar la asignación de este producto. La reasignación y la eliminación se guardarán juntas.",
+  flowDeleteReassignHelp_other:
+    "Elige otro flujo para conservar la asignación de estos {{count}} productos. La reasignación y la eliminación se guardarán juntas.",
+  flowDeleteReassign: "Reasignar a otro flujo",
+  flowDeleteRemoveMappings: "Eliminar las asignaciones",
+  flowDeleteReplacement: "Flujo de reemplazo",
+  flowDeleteSelect: "Seleccionar flujo",
+  flowDeleteNoReplacements:
+    "No hay otros flujos en este presupuesto. Al eliminar este flujo se quitarán sus asignaciones de productos.",
+  flowDeleteUnconfirmed:
+    "Esta eliminación de flujo necesita confirmación. Vuelve a intentarlo para comprobar la eliminación original y la reasignación de productos elegida.",
+  flowDeleteChangeName_one: "{{count}} cambio de nombre",
+  flowDeleteChangeName_other: "{{count}} cambios de nombre",
+  flowDeleteChangeDescription_one: "{{count}} cambio de descripción",
+  flowDeleteChangeDescription_other: "{{count}} cambios de descripción",
+  flowDeleteChangeAmount_one: "{{count}} cambio de importe",
+  flowDeleteChangeAmount_other: "{{count}} cambios de importe",
+  flowDeleteChangePaymentDate_one: "{{count}} cambio de fecha de pago",
+  flowDeleteChangePaymentDate_other: "{{count}} cambios de fecha de pago",
+  flowDeleteChangeStatus_one: "{{count}} cambio de estado",
+  flowDeleteChangeStatus_other: "{{count}} cambios de estado",
+  flowDeleteChangeCategory_one: "{{count}} cambio de categoría",
+  flowDeleteChangeCategory_other: "{{count}} cambios de categoría",
+  flowDeleteChangeAccount_one: "{{count}} cambio de cuenta",
+  flowDeleteChangeAccount_other: "{{count}} cambios de cuenta",
+  flowDeleteChangeTransfer_one: "{{count}} cambio de cuenta de destino",
+  flowDeleteChangeTransfer_other: "{{count}} cambios de cuenta de destino",
+  flowDeleteChangeOrder_one: "{{count}} cambio de orden",
+  flowDeleteChangeOrder_other: "{{count}} cambios de orden",
+  flowDeleteChangePaidDate_one: "{{count}} cambio de fecha del pago realizado",
+  flowDeleteChangePaidDate_other:
+    "{{count}} cambios de fecha del pago realizado",
   createFlow: "Agregar flujo",
   editFlow: "Editar flujo",
   viewFlow: "Ver flujo",
@@ -960,6 +1266,54 @@ export const commonEs = {
   scheduleRemove: "Eliminar programación",
   scheduleRemoveQuestion:
     "¿Quitar esta programación del borrador? El cambio se aplica al guardar el flujo.",
+  scheduleDeleteQuestion:
+    "¿Seguro que quieres eliminar la programación n.º {{number}}?",
+  scheduleDeleteStaged:
+    "Este cambio se aplica al guardar el flujo. Si cancelas el editor del flujo, se conserva la programación.",
+  scheduleDeleteAnalyzing:
+    "Comprobando los registros actuales de esta programación…",
+  scheduleDeleteReadFailed:
+    "No se pudieron comprobar los registros actuales de esta programación.",
+  scheduleDeleteReadHelp:
+    "Vuelve a intentar la revisión antes de eliminar la programación.",
+  scheduleDeletePermanent: "Esto eliminará permanentemente:",
+  scheduleDeleteChanges_one: "{{count}} personalización de evento",
+  scheduleDeleteChanges_other: "{{count}} personalizaciones de eventos",
+  scheduleDeleteHistory_one:
+    "{{count}} evento registrado permanece en Historial, pero ya no se podrá deshacer cuando se elimine esta programación.",
+  scheduleDeleteHistory_other:
+    "{{count}} eventos registrados permanecen en Historial, pero ya no se podrán deshacer cuando se elimine esta programación.",
+  scheduleDeletePayments_one:
+    "Se conservan {{count}} pago registrado y su efecto en el saldo.",
+  scheduleDeletePayments_other:
+    "Se conservan {{count}} pagos registrados y sus efectos en los saldos.",
+  scheduleDeleteReceipts_one:
+    "{{count}} recibo permanece en Recibos. Se elimina cualquier vínculo activo con esta programación.",
+  scheduleDeleteReceipts_other:
+    "{{count}} recibos permanecen en Recibos. Se eliminan los vínculos activos con esta programación.",
+  scheduleDeleteReview:
+    "Programaciones que se eliminarán al reintentar el guardado",
+  scheduleReviewLoading:
+    "Comprobando los registros actuales de la programación…",
+  scheduleCustomizations_one: "{{count}} personalización.",
+  scheduleCustomizations_other: "{{count}} personalizaciones.",
+  scheduleClosedCounts: "{{resolved}} resueltos, {{deleted}} eliminados",
+  scheduleTimingUnchanged:
+    "Este cambio conserva las personalizaciones y las ocurrencias registradas.",
+  scheduleTimingTruncate:
+    "Solo se ven afectadas las ocurrencias posteriores al {{date}}.",
+  scheduleTimingRemove_one:
+    "Guardar este cambio elimina {{count}} personalización de evento.",
+  scheduleTimingRemove_other:
+    "Guardar este cambio elimina {{count}} personalizaciones de eventos.",
+  scheduleTimingAffected:
+    "Registros afectados: Historial: {{history}}; pagos: {{payments}}; recibos: {{receipts}}.",
+  scheduleTimingClosed:
+    "Las ocurrencias cerradas afectadas siguen cerradas: {{resolved}} resueltas, {{deleted}} eliminadas.",
+  scheduleTimingPreserved:
+    "Se conservan el historial, los pagos, los saldos y las asociaciones con recibos. Los registros afectados mantienen su contexto original y pierden los vínculos obsoletos con esta programación.",
+  scheduleTimingReview: "Cambios de programación al reintentar el guardado",
+
   selectionAddNew: "Agregar nuevo",
   datePickerNone: "NINGUNA",
   clearDate: "Borrar {{field}}",
@@ -1083,6 +1437,8 @@ export const commonEs = {
   accountOpening: "Abriendo cuentas",
   backToBudgets: "Volver a presupuestos",
   badgeOverflow: "99+",
+  openBudget: "Abrir presupuesto",
+  budgetOpening: "Abriendo presupuesto…",
   accounts: "Cuentas",
   gridAccount: "Cuenta",
   gridAccountType: "Tipo",
@@ -1255,6 +1611,14 @@ export const commonEs = {
   gridFixedColumns: "Columnas de ancho fijo",
   gridAutoSize: "Ajustar ancho de columnas",
   gridVisibleColumns: "Columnas visibles",
+  gridColumnsTab: "Columnas",
+  plannerRowHeaders: "Encabezados de filas",
+  plannerHeader_none: "Sin encabezados",
+  plannerHeader_week: "Encabezados semanales",
+  plannerHeader_month: "Encabezados mensuales",
+  plannerHeader_quarter: "Encabezados trimestrales",
+  plannerHeader_year: "Encabezados anuales",
+  "plannerHeader_pay-period": "Encabezados por período de pago",
   gridReset: "Restablecer valores predeterminados",
   gridMoveColumn: "Mover columna {{name}}",
   gridBudget: "Presupuesto",
@@ -1377,7 +1741,7 @@ export const commonEs = {
   restoreNotifications:
     "Usar las preferencias de notificación de la copia personal.",
   restoreDevice:
-    "Usar el idioma, formato regional, apariencia, tamaño de texto y diseño de tablas de esta copia en este dispositivo.",
+    "Usar el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas y opciones del Planificador de esta copia en este dispositivo.",
   restoreConfirm: "Restaurar copias seleccionadas",
   restoreSubmitting: "Enviando tu restauración…",
   restoreChecking: "Consultando el progreso de la restauración…",
@@ -1398,7 +1762,7 @@ export const commonEs = {
     "Incluye tus ajustes guardados, temas, iconos, información de productos y notificaciones. Los datos de presupuestos requieren una copia de seguridad aparte.",
   personalExportSheetTitle: "Hoja de recuperación de la exportación personal",
   personalExportDevice:
-    "Incluir el idioma, formato regional, apariencia, tamaño de texto y diseño de tablas de este dispositivo.",
+    "Incluir el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas y opciones del Planificador de este dispositivo.",
   personalExportCreate: "Crear exportación cifrada",
   personalExportPreparing: "Preparando y verificando tu exportación cifrada…",
   personalExportSending: "Enviando la descarga a tu navegador…",
@@ -1610,11 +1974,11 @@ export const commonEs = {
   monthly_other: "Cada {{count}} meses los días {{days}}",
   lastDay: "último día",
   group_none: "Todas las fechas",
-  group_week: "Semana del {{date}}",
-  group_month: "Mes del {{date}}",
-  group_quarter: "Trimestre desde el {{date}}",
-  group_year: "Año desde el {{date}}",
-  "group_pay-period": "Período de pago desde el {{date}}",
+  group_week: "Inicio de semana: {{date}}",
+  group_month: "Inicio de mes: {{date}}",
+  group_quarter: "Inicio de trimestre: {{date}}",
+  group_year: "Inicio de año: {{date}}",
+  "group_pay-period": "Inicio del período de pago: {{date}}",
   plannerAvailable: "Disponible",
   plannerPlanned: "Planificado",
   plannerRemaining: "Restante",

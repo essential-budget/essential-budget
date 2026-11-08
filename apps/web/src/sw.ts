@@ -7,6 +7,7 @@ import {
 } from "workbox-precaching";
 import { imageValidatorUrl } from "@essential-budget/platform/browser/image-validator-url";
 import { bufferStaticAssetResponse } from "@essential-budget/platform/static-asset-cache";
+import { plannerNavigationPattern } from "@essential-budget/platform/planner-navigation";
 import { NavigationRoute, registerRoute } from "workbox-routing";
 import {
   installArchiveDeliveryWorker,
@@ -35,7 +36,10 @@ clientsClaim();
 // authentication callbacks and arbitrary server paths never become cached HTML.
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL("index.html"), {
-    allowlist: [/^\/(?:groups|budgets|preferences|user\/settings)?(?:\?.*)?$/],
+    allowlist: [
+      /^\/(?:groups|budgets|preferences|user\/settings)?(?:\?.*)?$/,
+      plannerNavigationPattern,
+    ],
   }),
 );
 self.addEventListener("message", (event) => {

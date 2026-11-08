@@ -1,3 +1,8 @@
+import { createReadBatches } from "./read-batches.js";
+import {
+  createBudgetOccurrenceSession,
+  type BudgetOccurrenceSession,
+} from "./budget-occurrence-session.js";
 import {
   createBudgetFlowSession,
   type BudgetFlowSession,
@@ -130,6 +135,7 @@ export function createBrowserSession(
   },
 ) {
   const scope = createAdapterScope();
+  const readBatches = createReadBatches();
   const events = new EventTarget();
   const listeners = new Set<() => void>();
   let state: BrowserSessionState = Object.freeze({ status: "unselected" });
@@ -157,6 +163,7 @@ export function createBrowserSession(
   let budgetAccounts: BudgetAccountSession | undefined;
   let budgetCategories: BudgetCategorySession | undefined;
   let budgetFlows: BudgetFlowSession | undefined;
+  let budgetOccurrences: BudgetOccurrenceSession | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
   let personalExportSetup: (() => PersonalExportSetup) | undefined;
@@ -177,6 +184,8 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    budgetOccurrences?.dispose();
+    budgetOccurrences = undefined;
     budgetFlows?.dispose();
     budgetFlows = undefined;
     budgetCategories?.dispose();
@@ -374,11 +383,13 @@ export function createBrowserSession(
         }
         if (snapshot.status === "ready" && !budgets && data) {
           budgetEntry = createBudgetEntrySession({
+            readBatches,
             beforeRead: async () => {
               await Promise.all([
                 budgetAccounts?.settled(),
                 budgetCategories?.settled(),
                 budgetFlows?.settled(),
+                budgetOccurrences?.settled(),
               ]);
             },
             context: snapshot.context,
@@ -581,61 +592,68 @@ export function createBrowserSession(
             scope: { kind: "personal", id: snapshot.context.userId },
             revision: snapshot.bootstrap.scopeRevision,
             subscriptions,
-            refresh: async () => {
-              const cursor = await activeData.readChanges(
-                snapshot.context,
-                {
-                  scope: { kind: "personal", id: snapshot.context.userId },
-                  afterRevision: collection.getSnapshot().scopeRevision,
-                },
-                { signal: lifetime },
-              );
-              if (closed || bootstrap !== currentBootstrap)
-                throw platformError("cancelled");
-              if (
-                cursor.state === "resync" &&
-                cursor.reason === "revision-ahead"
-              ) {
-                // An older server generation needs a fresh bootstrap baseline.
-                // Permit one automatic reset; recurring inconsistency requires
-                // an explicit bounded retry. The persistent write journal stays.
-                if (automaticResetUsed) {
-                  clearData();
-                  publish({
-                    status: "auth-error",
-                    connection,
-                    error: platformError("retry_later"),
-                  });
-                } else selectConnection(connection, true);
-                throw platformError("cancelled");
-              }
-              if (
-                cursor.state === "resync" ||
-                cursor.changes.some((change) => change.entityKind === "restore")
-              ) {
-                // Restore can change session prerequisites as well as budgets.
-                // Missing cursor history may contain the same invalidation.
-                // The new bootstrap starts at the committed current revision.
-                selectConnection(connection, true);
-                throw platformError("cancelled");
-              }
-              // Hints contain no financial rows. Always use the existing mapped
-              // snapshot read, including empty windows, to recheck revocation and
-              // reconcile uncertain optimistic state without retiring its journal.
-              const prerequisitesChanged =
-                cursor.state === "changes" &&
-                cursor.changes.some(
-                  (change) => change.entityKind === "settings",
+            refresh: (signal) =>
+              readBatches.run(async () => {
+                const cursor = await activeData.readChanges(
+                  snapshot.context,
+                  {
+                    scope: { kind: "personal", id: snapshot.context.userId },
+                    afterRevision: collection.getSnapshot().scopeRevision,
+                  },
+                  { signal },
                 );
-              await Promise.all([
-                collection.refresh(),
-                ...(navigation.getSnapshot().confirmed
-                  ? [navigation.refresh()]
-                  : []),
-                ...(prerequisitesChanged ? [currentBootstrap.refresh()] : []),
-              ]);
-              return collection.getSnapshot().scopeRevision;
-            },
+                if (closed || bootstrap !== currentBootstrap)
+                  throw platformError("cancelled");
+                if (
+                  cursor.state === "resync" &&
+                  cursor.reason === "revision-ahead"
+                ) {
+                  // An older server generation needs a fresh bootstrap baseline.
+                  // Permit one automatic reset; recurring inconsistency requires
+                  // an explicit bounded retry. The persistent write journal stays.
+                  if (automaticResetUsed) {
+                    clearData();
+                    publish({
+                      status: "auth-error",
+                      connection,
+                      error: platformError("retry_later"),
+                    });
+                  } else selectConnection(connection, true);
+                  throw platformError("cancelled");
+                }
+                if (
+                  cursor.state === "resync" ||
+                  cursor.changes.some(
+                    (change) => change.entityKind === "restore",
+                  )
+                ) {
+                  // Restore can change session prerequisites as well as budgets.
+                  // Missing cursor history may contain the same invalidation.
+                  // The new bootstrap starts at the committed current revision.
+                  selectConnection(connection, true);
+                  throw platformError("cancelled");
+                }
+                // Hints contain no financial rows. Always use the existing mapped
+                // snapshot read, including empty windows, to recheck revocation and
+                // reconcile uncertain optimistic state without retiring its journal.
+                const prerequisitesChanged =
+                  cursor.state === "changes" &&
+                  cursor.changes.some(
+                    (change) => change.entityKind === "settings",
+                  );
+                // Changed session prerequisites must settle before dependent reads.
+                // Their fan-out must not consume the bootstrap's admission slot.
+                if (prerequisitesChanged) await currentBootstrap.refresh();
+                if (closed || bootstrap !== currentBootstrap)
+                  throw platformError("cancelled");
+                await Promise.all([
+                  collection.refresh(),
+                  ...(navigation.getSnapshot().confirmed
+                    ? [navigation.refresh()]
+                    : []),
+                ]);
+                return collection.getSnapshot().scopeRevision;
+              }, signal),
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
               clearData();
@@ -653,6 +671,7 @@ export function createBrowserSession(
           data
         ) {
           budgetAccounts = createBudgetAccountSession({
+            readBatches,
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
               clearData();
@@ -688,6 +707,7 @@ export function createBrowserSession(
           data
         ) {
           budgetCategories = createBudgetCategorySession({
+            readBatches,
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
               clearData();
@@ -723,6 +743,7 @@ export function createBrowserSession(
           data
         ) {
           budgetFlows = createBudgetFlowSession({
+            readBatches,
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
               clearData();
@@ -745,6 +766,29 @@ export function createBrowserSession(
                     ),
                 }
               : {}),
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          !budgetOccurrences &&
+          budgetEntry &&
+          data
+        ) {
+          budgetOccurrences = createBudgetOccurrenceSession({
+            readBatches,
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            entry: budgetEntry,
+            data,
             ...(subscriptions ? { subscriptions } : {}),
             ...(effects.realtime?.foreground
               ? { foreground: effects.realtime.foreground }
@@ -853,6 +897,7 @@ export function createBrowserSession(
         !budgetAccounts ||
         !budgetCategories ||
         !budgetFlows ||
+        !budgetOccurrences ||
         state.status !== "ready"
       )
         throw platformError("unauthenticated");
@@ -871,6 +916,7 @@ export function createBrowserSession(
         budgetAccounts,
         budgetCategories,
         budgetFlows,
+        budgetOccurrences,
         recoverySetup,
         personalExportSetup,
         budgetBackupSetup,

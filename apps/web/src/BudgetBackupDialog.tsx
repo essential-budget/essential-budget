@@ -10,6 +10,7 @@ import {
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { useLocaleSession } from "./LocaleProvider.js";
+import { useArchiveDownloadTarget } from "./components/useArchiveDownloadTarget.js";
 import "./BudgetBackupDialog.scss";
 
 type BackupJob = NonNullable<BudgetBackupState["activeJob"]>;
@@ -81,6 +82,7 @@ function BackupForm({
   const { t } = useTranslation(),
     { session, preferences } = useLocaleSession(),
     { request } = useApiRequest();
+  const download = useArchiveDownloadTarget(t("personalExportSave"));
   const state = useSyncExternalStore(
       screen.management.subscribe,
       screen.management.getSnapshot,
@@ -164,6 +166,7 @@ function BackupForm({
       onClose={onClose}
     >
       <div className="budget-backup-fields" aria-busy={busy || exportBusy}>
+        {download.frame}
         <p>
           <strong>{t("recoveryBudget", { name })}</strong>
         </p>
@@ -298,6 +301,7 @@ function BackupForm({
             <p role="status">{t("personalExportReady")}</p>
             <IonButton
               href={archive.url}
+              target={download.target}
               onClick={(event) => {
                 if (!screen.archive.beginDownload()) event.preventDefault();
               }}

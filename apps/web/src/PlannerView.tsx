@@ -1,0 +1,611 @@
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { IonButton, IonItem, IonLabel, IonList } from "@ionic/react";
+import {
+  addOutline,
+  calendarOutline,
+  gridOutline,
+  optionsOutline,
+  pencilOutline,
+  refreshOutline,
+  timeOutline,
+  chevronBackOutline,
+  chevronForwardOutline,
+  todayOutline,
+  checkmarkOutline,
+} from "ionicons/icons";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import {
+  DateUtils,
+  createPlannerView,
+  filterPlannerRows,
+  plannerForecastEnd,
+  plannerHeaderGroups,
+  readPlannerRoute,
+  resolvePlannerViewMode,
+  plannerViewPath,
+  advancePlannerNavigation,
+  type PlannerNavigationMemory,
+  type PlannerFocusRequest,
+  errorTranslationKey,
+  type BudgetOccurrenceCollection,
+  type AccountCollection,
+  type AccountEntity,
+  type CategoryCollection,
+  type FlowCollection,
+  type FlowEntity,
+  type BrowserSession,
+  type CollectionConvergence,
+} from "@essential-budget/platform";
+import { useLocaleSession } from "./LocaleProvider.js";
+import { useApiRequest } from "./useApiRequest.js";
+import { useNavigation } from "./useNavigation.js";
+import {
+  OverflowToolbar,
+  type ToolbarItem,
+} from "./components/OverflowToolbar.js";
+import { EmptyListMessage } from "./components/EmptyListMessage.js";
+import { DelayedSpinner } from "./components/DelayedSpinner.js";
+import { Icon } from "./components/Icon.js";
+import { DatePicker } from "./components/DatePicker.js";
+import { StandardModalLayout } from "./StandardModalLayout.js";
+import { AccountFormDialog } from "./AccountFormDialog.js";
+import { FlowFormDialog } from "./FlowFormDialog.js";
+import type { PlannerCalendarHandle } from "./planner/PlannerCalendar.js";
+import "./planner/PlannerPage.scss";
+const PlannerGrid = lazy(() => import("./grid/PlannerGrid.js"));
+const PlannerCalendar = lazy(() => import("./planner/PlannerCalendar.js"));
+
+function LiveStatus({ convergence }: { convergence: CollectionConvergence }) {
+  const state = useSyncExternalStore(
+    convergence.subscribe,
+    convergence.getSnapshot,
+  );
+  const { t } = useTranslation();
+  return state.error ? (
+    <div role="status" className="budget-notice">
+      <p>{t("liveUpdatesInterrupted")}</p>
+      <IonButton onClick={convergence.retry}>{t("retry")}</IonButton>
+    </div>
+  ) : null;
+}
+
+export function PlannerView({
+  controller,
+  store,
+  accountStore,
+  categoryStore,
+  flowStore,
+  currency,
+  query,
+  convergence,
+  onFilteredCount,
+}: {
+  controller: BrowserSession;
+  store: BudgetOccurrenceCollection;
+  accountStore: AccountCollection;
+  categoryStore: CategoryCollection;
+  flowStore: FlowCollection;
+  currency: string;
+  query: string;
+  convergence: CollectionConvergence | null;
+  onFilteredCount(count: number): void;
+}) {
+  const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
+  const flows = useSyncExternalStore(
+    flowStore.subscribe,
+    flowStore.getSnapshot,
+  );
+  const accounts = useSyncExternalStore(
+    accountStore.subscribe,
+    accountStore.getSnapshot,
+  );
+  const [accountDialog, setAccountDialog] =
+    useState<Readonly<AccountEntity> | null>(null);
+  const { session, preferences } = useLocaleSession();
+  const { t } = useTranslation();
+  const { request } = useApiRequest();
+  const location = useLocation();
+  const { navigate } = useNavigation();
+  const [today, setToday] = useState(() =>
+    DateUtils.toDateOnlyString(new Date(), session.timeZone),
+  );
+  const saved = preferences.plannerPreferences ?? {};
+  const mode = resolvePlannerViewMode(
+    readPlannerRoute(location.pathname)?.viewMode,
+    saved,
+  );
+  const years = "forecastYears" in saved ? (saved.forecastYears ?? 1) : 1;
+  const grouping = plannerHeaderGroups[preferences.plannerHeaderType ?? 1]!;
+  const [preferenceFailure, setPreferenceFailure] = useState<{
+    retry(): void;
+  } | null>(null);
+  function persistChoice(action: () => void) {
+    try {
+      action();
+      setPreferenceFailure(null);
+      return true;
+    } catch {
+      setPreferenceFailure({
+        retry: () => {
+          persistChoice(action);
+        },
+      });
+      return false;
+    }
+  }
+  const [selected, setSelected] = useState<string | null>(null);
+  const [focus, setFocus] = useState<PlannerFocusRequest | null>(null);
+  const navigationMemory = useRef<PlannerNavigationMemory>({
+    search: null,
+    applied: false,
+    mode: null,
+    focusPending: false,
+  });
+  const [settings, setSettings] = useState<
+    "forecast" | "grid" | "calendar" | null
+  >(null);
+  const [title, setTitle] = useState("");
+  const [calendarView, setCalendarView] = useState<
+    "dayGridMonth" | "dayGridWeek" | "dayGridDay"
+  >("dayGridMonth");
+  const maxEvents =
+    preferences.maxEventsPerDay === undefined ? 5 : preferences.maxEventsPerDay;
+  const [calendarDate, setCalendarDate] = useState(today);
+  const [dialog, setDialog] = useState<{
+    flow: Readonly<FlowEntity> | null;
+  } | null>(null);
+  const [editorClosed, setEditorClosed] = useState(0);
+  useEffect(() => {
+    if (editorClosed === 0) return;
+    // Reconcile after React and Ionic finish removing the dismissed overlay.
+    const frame = requestAnimationFrame(() => {
+      void request(store.refresh, { context: t("plannerRefresh") });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [editorClosed, request, store, t]);
+  const calendar = useRef<PlannerCalendarHandle>(null);
+  const [dark, setDark] = useState(() =>
+    document.documentElement.classList.contains("ion-palette-dark"),
+  );
+  useEffect(() => {
+    const root = document.documentElement;
+    const observer = new MutationObserver(() =>
+      setDark(root.classList.contains("ion-palette-dark")),
+    );
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    const updateDay = () =>
+      setToday(DateUtils.toDateOnlyString(new Date(), session.timeZone));
+    document.addEventListener("visibilitychange", updateDay);
+    const timer = setInterval(updateDay, 60_000);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updateDay);
+      clearInterval(timer);
+    };
+  }, [session.timeZone]);
+  const projection = useMemo(() => {
+    try {
+      return {
+        view: state.data
+          ? createPlannerView(
+              state.data,
+              {
+                from: null,
+                until: plannerForecastEnd(today, years),
+                locale: preferences.formatLocale,
+              },
+              grouping,
+            )
+          : null,
+        error: null,
+      };
+    } catch (error) {
+      return { view: null, error };
+    }
+  }, [state.data, today, years, preferences.formatLocale, grouping]);
+  const rows = useMemo(
+    () =>
+      filterPlannerRows(
+        projection.view?.rows ?? [],
+        query,
+        preferences.formatLocale,
+      ),
+    [projection.view, query, preferences.formatLocale],
+  );
+  const events = useMemo(
+    () => rows.filter((row) => row.kind === "occurrence"),
+    [rows],
+  );
+  const chosen = events.find((row) => row.id === selected);
+  useEffect(() => {
+    const next = advancePlannerNavigation(navigationMemory.current, {
+      search: location.search,
+      mode,
+      ready: state.status === "ready" && projection.error === null,
+      selected,
+      rows:
+        projection.view?.rows.filter((row) => row.kind === "occurrence") ?? [],
+    });
+    navigationMemory.current = next.memory;
+    const target = next.focus;
+    if (!target) return;
+    setSelected(target.id);
+    setFocus((prior) => ({ ...target, revision: (prior?.revision ?? 0) + 1 }));
+  }, [location.search, mode, state.status, projection, selected]);
+  useEffect(() => {
+    onFilteredCount(query.trim() ? events.length : 0);
+  }, [query, events.length, onFilteredCount]);
+  const blocked =
+    state.status !== "ready" ||
+    flows.closed ||
+    flows.permission === null ||
+    flows.recoveryError ||
+    flows.pending.length > 0;
+  const writable = flows.permission === "owner" || flows.permission === "edit";
+  const openFlow = (id: string) => {
+    const flow = flowStore.getSnapshot().confirmed.find((row) => row.id === id);
+    if (flow && !blocked) setDialog({ flow });
+  };
+  const changeMode = () => {
+    const next = mode === "grid" ? "calendar" : "grid";
+    persistChoice(() => {
+      session.savePlannerPreferences({
+        ...session.getPreferences().plannerPreferences,
+        version: 1,
+        viewMode: next,
+      });
+      navigate(plannerViewPath(state.budgetId, next), true);
+    });
+  };
+  const left: ToolbarItem[] = [
+    {
+      id: "view",
+      ionIcon: mode === "grid" ? calendarOutline : gridOutline,
+      label: t(mode === "grid" ? "plannerCalendarView" : "plannerGridView"),
+      disabled: false,
+      onClick: changeMode,
+    },
+    {
+      id: "forecast",
+      ionIcon: timeOutline,
+      label: t("plannerForecastYears", { count: years }),
+      disabled: false,
+      onClick: () => setSettings("forecast"),
+    },
+    {
+      id: "settings",
+      ionIcon: optionsOutline,
+      label: t(mode === "grid" ? "gridSettings" : "plannerCalendarOptions"),
+      disabled: false,
+      onClick: () => setSettings(mode === "grid" ? "grid" : "calendar"),
+    },
+    {
+      id: "refresh",
+      ionIcon: refreshOutline,
+      label: t("plannerRefresh"),
+      disabled: state.refreshing,
+      onClick: () => {
+        void request(store.refresh, { context: t("plannerRefresh") });
+      },
+    },
+  ];
+  if (mode === "calendar")
+    left.push(
+      {
+        id: "previous",
+        ionIcon: chevronBackOutline,
+        label: t("plannerPrevious"),
+        disabled: false,
+        onClick: () => calendar.current?.previous(),
+      },
+      {
+        id: "today",
+        ionIcon: todayOutline,
+        label: t("plannerToday"),
+        disabled: false,
+        onClick: () => calendar.current?.gotoDate(today),
+      },
+      {
+        id: "next",
+        ionIcon: chevronForwardOutline,
+        label: t("plannerNext"),
+        disabled: false,
+        onClick: () => calendar.current?.next(),
+      },
+    );
+  const error = projection.error ?? state.error;
+  const preferenceNotice = preferenceFailure && (
+    <div role="alert" className="budget-notice">
+      <p>{t("preferences_save", { ns: "errors" })}</p>
+      <IonButton onClick={preferenceFailure.retry}>{t("retry")}</IonButton>
+    </div>
+  );
+  return (
+    <div className="page-layout planner-page-layout">
+      <OverflowToolbar
+        leftItems={left}
+        rightItems={[
+          {
+            id: "create",
+            ionIcon: addOutline,
+            label: t("createFlow"),
+            disabled: !writable || blocked,
+            onClick: () => setDialog({ flow: null }),
+          },
+          {
+            id: "edit",
+            ionIcon: pencilOutline,
+            label: t(writable ? "editFlow" : "viewFlow"),
+            disabled: !chosen || blocked,
+            onClick: () => {
+              if (chosen) openFlow(chosen.occurrence.flowId);
+            },
+          },
+        ]}
+      />
+      {mode === "calendar" && (
+        <button
+          type="button"
+          className="planner-calendar-title"
+          onClick={() => setSettings("calendar")}
+          aria-label={t("plannerCalendarOptions")}
+        >
+          {title}
+        </button>
+      )}
+      {convergence && <LiveStatus convergence={convergence} />}
+      {!settings && preferenceNotice}
+      {error && (
+        <div role="alert" className="budget-notice">
+          <p>
+            {state.data
+              ? t("plannerStale")
+              : t(errorTranslationKey(error), { ns: "errors" })}
+          </p>
+          <IonButton
+            disabled={state.refreshing}
+            onClick={() => {
+              void request(store.refresh, { context: t("plannerRefresh") });
+            }}
+          >
+            {t("retry")}
+          </IonButton>
+        </div>
+      )}
+      {!projection.view ? (
+        !error && <DelayedSpinner inline message={t("plannerOpening")} />
+      ) : mode === "grid" && !events.length && settings !== "grid" ? (
+        <EmptyListMessage
+          title={t(query.trim() ? "plannerNoResults" : "plannerNoEvents")}
+          description={t("plannerEventsDescription")}
+          testId="planner-empty"
+        />
+      ) : (
+        <div className="grid-container">
+          <Suspense
+            fallback={<DelayedSpinner inline message={t("plannerOpening")} />}
+          >
+            {mode === "grid" ? (
+              <PlannerGrid
+                budgetId={state.data!.budgetId}
+                rows={rows}
+                accounts={projection.view.accounts}
+                categories={state.data!.categories}
+                dark={dark}
+                currency={currency}
+                selected={chosen?.id ?? null}
+                focus={focus?.id === chosen?.id ? focus : null}
+                onSelect={setSelected}
+                onOpenFlow={openFlow}
+                settingsOpen={settings === "grid"}
+                onSettingsClose={() => setSettings(null)}
+                headerSettings={
+                  <>
+                    {preferenceNotice}
+                    <IonList inset>
+                      {([0, 3, 2, 1, 4, 5] as const).map((index) => (
+                        <IonItem
+                          key={plannerHeaderGroups[index]}
+                          button
+                          detail={false}
+                          aria-current={
+                            plannerHeaderGroups[index] === grouping
+                              ? "true"
+                              : undefined
+                          }
+                          onClick={() => {
+                            persistChoice(() =>
+                              session.savePlannerHeaderType(index),
+                            );
+                          }}
+                        >
+                          <IonLabel>
+                            {t(`plannerHeader_${plannerHeaderGroups[index]}`)}
+                          </IonLabel>
+                          {plannerHeaderGroups[index] === grouping && (
+                            <Icon
+                              ionIcon={checkmarkOutline}
+                              slot="end"
+                              style={{ color: "var(--ion-color-primary)" }}
+                            />
+                          )}
+                        </IonItem>
+                      ))}
+                    </IonList>
+                  </>
+                }
+                accountsDisabled={
+                  state.status !== "ready" ||
+                  accounts.closed ||
+                  accounts.permission === null ||
+                  accounts.recoveryError ||
+                  accounts.pending.length > 0
+                }
+                onOpenAccount={(id) => {
+                  const current = accountStore.getSnapshot();
+                  if (
+                    current.closed ||
+                    current.permission === null ||
+                    current.recoveryError ||
+                    current.pending.length
+                  )
+                    return;
+                  const account = current.confirmed.find(
+                    (row) => row.id === id,
+                  );
+                  if (account) setAccountDialog(account);
+                }}
+              />
+            ) : (
+              <PlannerCalendar
+                ref={calendar}
+                rows={events}
+                categories={state.data!.categories}
+                currency={currency}
+                dark={dark}
+                selected={chosen?.id ?? null}
+                focus={focus?.id === chosen?.id ? focus : null}
+                initialDate={calendarDate}
+                today={today}
+                viewMode={calendarView}
+                onDateChange={setCalendarDate}
+                maxEventsPerDay={maxEvents}
+                onSelect={setSelected}
+                onTitleChange={setTitle}
+              />
+            )}
+          </Suspense>
+        </div>
+      )}
+      {settings && settings !== "grid" && (
+        <StandardModalLayout
+          isOpen
+          title={t(
+            settings === "forecast"
+              ? "plannerForecast"
+              : "plannerCalendarOptions",
+          )}
+          onClose={() => setSettings(null)}
+        >
+          {preferenceNotice}
+          <IonList inset>
+            {settings === "forecast" &&
+              [1, 2, 3, 4, 5].map((value) => (
+                <IonItem
+                  key={value}
+                  button
+                  onClick={() => {
+                    if (
+                      persistChoice(() =>
+                        session.savePlannerPreferences({
+                          ...session.getPreferences().plannerPreferences,
+                          version: 1,
+                          forecastYears: value,
+                        }),
+                      )
+                    )
+                      setSettings(null);
+                  }}
+                  aria-current={value === years ? "true" : undefined}
+                >
+                  <IonLabel>
+                    {t("plannerForecastYears", { count: value })}
+                  </IonLabel>
+                </IonItem>
+              ))}
+            {settings === "calendar" && (
+              <>
+                {(["dayGridMonth", "dayGridWeek", "dayGridDay"] as const).map(
+                  (value) => (
+                    <IonItem
+                      key={value}
+                      button
+                      onClick={() => {
+                        setCalendarView(value);
+                        calendar.current?.changeView(value);
+                        setSettings(null);
+                      }}
+                      aria-current={value === calendarView ? "true" : undefined}
+                    >
+                      <IonLabel>{t(`plannerView_${value}`)}</IonLabel>
+                    </IonItem>
+                  ),
+                )}
+                <IonItem>
+                  <DatePicker
+                    value={calendarDate}
+                    label={t("plannerGoToDate")}
+                    clearable={false}
+                    onChange={(value) => {
+                      if (value) {
+                        setCalendarDate(value);
+                        calendar.current?.gotoDate(value);
+                      }
+                    }}
+                  />
+                </IonItem>
+                {[3, 5, 10, 20, 30, null].map((value) => (
+                  <IonItem
+                    key={value ?? "all"}
+                    button
+                    onClick={() => {
+                      if (
+                        persistChoice(() => session.savePlannerMaxEvents(value))
+                      )
+                        setSettings(null);
+                    }}
+                    aria-current={value === maxEvents ? "true" : undefined}
+                  >
+                    <IonLabel>
+                      {value === null
+                        ? t("plannerAllEvents")
+                        : t("plannerEventsPerDay", { count: value })}
+                    </IonLabel>
+                    {value === maxEvents && (
+                      <Icon ionIcon={checkmarkOutline} slot="end" />
+                    )}
+                  </IonItem>
+                ))}
+              </>
+            )}
+          </IonList>
+        </StandardModalLayout>
+      )}
+      {accountDialog && (
+        <AccountFormDialog
+          store={accountStore}
+          account={accountDialog}
+          currency={currency}
+          onClose={() => {
+            setAccountDialog(null);
+            setEditorClosed((value) => value + 1);
+          }}
+        />
+      )}
+      {dialog && (
+        <FlowFormDialog
+          controller={controller}
+          store={flowStore}
+          accountStore={accountStore}
+          categoryStore={categoryStore}
+          flow={dialog.flow}
+          currency={currency}
+          dark={dark}
+          onClose={() => {
+            setDialog(null);
+            setEditorClosed((value) => value + 1);
+          }}
+        />
+      )}
+    </div>
+  );
+}

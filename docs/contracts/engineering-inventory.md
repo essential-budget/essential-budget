@@ -1,6 +1,322 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1338 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1481 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Durable occurrence intent and storage in 06.3
+
+A new pure intent module, shared journal IO owner, occurrence wiring and focused
+unit/integration controls extend existing contracts. The flow wrapper is now
+wiring with unchanged keys and behavior. Inventory is 1,481 handwritten files and
+215 pure TypeScript files. All 1,586 units, 1,176 platform cases and seventeen
+static/build tasks pass; pure files meet every per-file 100% metric. Smoke remains
+16 passed/two failed/two not run after D1331 local disk/Docker failures; its repeat
+and runtime-resource audit are pending. Formatting, nine root checks and the
+source/privacy audit pass. Final hygiene covers 1,952 sources and 62 artifacts. No UI, RPC or migration change.
+See [intent evidence](../plans/migration/evidence/06.3-occurrence-intent.md).
+
+## Occurrence editor forms in 06.3
+
+One new pure form module and one unit file add pinned open-occurrence baselines,
+retained minimal commands and current-reference validation. The shared exact-rank
+module adds the retained half-step placement helper. Inventory is 1,476 handwritten
+files and 214 pure TypeScript files. All 1,572 units and seventeen static/build
+tasks pass; every pure file meets all four per-file 100% metrics. All 53 SQL cases,
+twenty smoke cases, nine root checks, formatting and privacy/resource audit pass.
+Final hygiene covers 1,946 sources, 62 artifacts and seven documented exceptions;
+license inventory remains 1,287. No UI, public RPC or migration changes.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## Occurrence receipt correlation in 06.3
+
+The new pure `occurrence-receipt.ts` composes existing schemas and validates exact
+committed replies against the original pinned change. One new unit file and eight
+additional real SQL cases cover normalization, inheritance, untouched fields,
+versions, reset identity, applied-payment reassignment and idempotent replay.
+No RPC, schema, migration or UI behavior changes. Durable intent and editor
+composition remain subsequent dependencies.
+
+Inventory is 1,474 handwritten files and 213 pure TypeScript files. All 1,531 units,
+53 occurrence SQL cases and seventeen static/build tasks pass. Every pure file
+meets all four per-file 100% metrics. Nine root checks, twenty mutation/recovery
+smoke cases, final formatting and the privacy/resource audit pass. Hygiene covers
+1,943 source files, 62 built artifacts and seven documented exceptions; the
+license inventory remains 1,287.
+See [receipt evidence](../plans/migration/evidence/06.3-occurrence-receipts.md).
+
+## Planner navigation in 06.3
+
+One new pure module owns strict route/query parsing, view precedence and immutable
+selection-focus decisions. The narrow platform export supplies the shared offline
+path policy. Browser history, calendar/grid mounting and scroll APIs remain
+explicit effects. A new unit fixture includes failure and deferred-data controls.
+Inventory is 1,472 handwritten files and 212 pure TypeScript files.
+
+All 1,508 units pass; every pure file meets all four per-file 100% metrics.
+All 1,167 platform cases, 52 Planner cases, twelve affected shared-grid cases,
+eleven PWA runtime cases, four native recovery cases, twenty smoke cases and
+seventeen static/build tasks pass. The installation case retains its WebKit skip.
+Twelve retained daily-limit pairs and 48 whole-calendar captures pass. D1301 remains
+open with its earlier/repeated cause unknown. See
+[route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## Saved Planner preferences in 06.3
+
+The existing pure `planner-preferences.ts` owns scoped layout resolution, complete
+capture, measurement, reorder and reset. Device schemas compose its validation;
+no pure module is removed from coverage. The shared grid hook and locale session
+own grid/storage effects. New unit and database fixtures plus hosted migration
+0147 and the owned archive-target hook increase the inventory to 1,469 handwritten files; the pure TypeScript scope
+remains 211 files. The migration extends existing private export/adoption helpers
+without a new archive format, table or public function signature.
+
+All 1,502 units pass with all 211 pure files at per-file four-metric 100%.
+All 1,167 platform cases, 45 selected SQL cases, eleven migration regressions,
+38 Planner browser cases, twelve shared-grid cases, sixteen personal export/
+recovery cases, twenty smoke cases and seventeen static/build tasks pass.
+Twelve retained header pairs and 48 final settings captures pass their scoped
+checks. The static graphs include a complete seventeen-task uncached pass and a
+final rerun after the owned archive-target correction. D1301 remains open with its cause unknown.
+See [saved Planner evidence](../plans/migration/evidence/06.3-planner-preferences.md).
+The prior entries retain their historical scope.
+
+## Initial browser Planner in 06.3
+
+The new pure `planner-view.ts` composes complete occurrence projection, running
+balances, whole-forecast groups, search and retained financial display facts.
+Existing category color utilities add validated tile contrast. Platform effects
+install occurrence ownership in browser sessions and coordinate bounded read
+batches without increasing transport limits. Manual refresh and convergence share
+admission; exact-client realtime guards isolate retired connections. Browser
+pages, grid/calendar rendering, date/overlay lifecycles and first-empty navigation
+remain effect/UI responsibilities.
+
+The inventory covers 1,465 handwritten files. All 211 pure TypeScript files meet
+per-file four-metric 100% across 1,485 units. All 1,166 platform integrations,
+32 selected SQL cases, seventeen static/build tasks, 28 component cases and twenty
+mutation/recovery smoke cases pass. Frontend advances to 0.0.113; migration remains 0146. The first smoke attempt's OCI process-start failure remains open as D1248.
+FullCalendar core/React/day-grid/interaction 6.1.22 and Preact 10.12.1 use MIT
+licenses, are pinned in the 1,287-version inventory and ship full notices in the
+existing offline asset. The dated compatibility/advisory review and lazy-chunk/
+precache measurements are in [Planner evidence](../plans/migration/evidence/06.3-planner-browser.md).
+Saved preferences/layout, complete toolbar/deep links and occurrence actions remain
+required; initial retained cells do not establish full screen/action parity.
+
+## Retained occurrence state in 06.3
+
+One new pure module retains strict copied/frozen financial snapshots, enforces
+monotonic complete reads and clears revoked data. Two platform effect owners
+manage read lifecycle and reuse existing financial entry/convergence ownership.
+The inventory covers 1,452 handwritten files; all 210 pure TypeScript files meet
+per-file four-metric 100% across 1,476 units. All 32 selected SQL cases, 1,146
+platform integrations, seventeen static/build tasks and twenty mutation/recovery
+smoke cases pass. Frontend remains 0.0.112 and migration remains 0146. Browser
+composition and retained Planner UI remain required. See
+[state evidence](../plans/migration/evidence/06.3-occurrence-state.md).
+
+## Coherent occurrence reads in 06.3
+
+Two new pure modules validate complete persisted snapshots, project open payments
+through existing financial utilities, and enforce exact paged counts/cursors and
+complete same-revision assembly. Platform owns three concurrent family traversals,
+one coherent restart and cancellation cleanup. Shared migration 0146 provides
+current reader authority and bounded UUID-ordered pages through existing mappers.
+The inventory covers 1,445 handwritten files; all 209 pure TypeScript files meet
+per-file four-metric 100% across 1,471 units. All 100 selected SQL cases, 1,129
+platform integrations, seventeen static/build tasks and twenty mutation/recovery
+smoke cases pass. Both catalogs reproduce. Frontend remains 0.0.112; scoped Planner
+state and retained UI remain required. See
+[read evidence](../plans/migration/evidence/06.3-budget-occurrences.md).
+
+## History-aware occurrence composition in 06.3
+
+One new pure module composes existing open-event calculations with immutable
+history, excluding closed schedule/position keys before current context is used.
+It preserves detached archives without creating future spending. The inventory
+covers 1,436 handwritten files; all 207 pure TypeScript files meet per-file
+four-metric 100% across 1,450 units. All 166 selected SQL cases, 1,107 platform
+integrations, seventeen static tasks and twenty mutation/recovery smoke cases
+pass. Frontend remains 0.0.112 and shared migration remains 0145. Coherent
+feature reads and Planner consumers remain required. See
+[projection evidence](../plans/migration/evidence/06.3-occurrence-projection.md).
+
+## Retained inline schedule review in 06.3
+
+One new pure module binds exact canonical timing targets and combines current
+removal/timing/amount reviews at a coherent scope. Platform owns bounded mixed
+reads and cancellation; the mounted editor owns informational/proposal lifetimes.
+The inline notes use complete typed English/Spanish catalogs. Current aggregate
+recovery is independent of whether the draft can retry. Frontend is 0.0.112 and
+shared migration remains 0145. The inventory covers 1,433 sources; all 206
+pure TypeScript files meet per-file four-metric 100% across 1,436 units.
+All 1,107 platform cases, 251 SQL cases, 40 retained browser cases,
+twenty mutation/recovery smoke cases and seventeen static tasks pass. Fifty new
+browser cases and scoped inline presentation evidence retain their exact passing
+run scope. See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## Reader-authorized schedule overview in 06.3
+
+One new pure module validates complete informational counts and request/result
+correlation. Platform owns the read lifecycle and explicit native refusal; shared
+migration 0145 owns the stable current reader authorization and SQL counts. Both
+raw catalogs and complete grant/resource inventories reproduce. The handwritten
+inventory covers 1,426 files, including 205 pure files with per-file four-metric
+100% across 1,431 units. All 1,103 platform cases, 156 SQL cases, seventeen static
+tasks and twenty mutation/recovery smoke cases pass. No UI behavior changes;
+frontend remains 0.0.111. See
+[overview evidence](../plans/migration/evidence/06.3-schedule-overview.md).
+
+## Retained amount editing and scoped refresh in 06.3
+
+One new pure module assembles exact changed persisted amount reviews. The form
+command accepts one schema-derived review object; the retained editor preserves
+accepted removal revisions and pinned uncertain commands. Migration 0144 changes
+only the ordinary reviewed-flow budget refresh hint, preserving active drafts
+without weakening restore, explicit invalidation or cursor resync. Both catalogs
+reproduce unchanged. Frontend is 0.0.111 and the inventory covers 1,422 sources.
+All 1,427 units pass; all 204 pure files meet per-file four-metric 100%. All 220 SQL
+cases, 1,097 platform integrations, seventeen static tasks, 38 retained browser
+regressions and twenty mutation/recovery smoke cases pass. The 32 new browser cases
+retain their split run scope and corrected touch evidence.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## Reviewed schedule amount operations in 06.3
+
+Shared migration `0143` adds private current amount review and missing historical
+marker repair. Public preflight checks amount and timing eligibility independently
+before cleanup. Core validates coherent reviews and one child version advance;
+existing platform collections and journals preserve exact replay. The inventory
+covers 1,419 handwritten files. All 203 pure files meet per-file four-metric 100%
+across 1,424 units. The final 44 amount cases, 48 timing/51 resolution regressions,
+318 remaining SQL cases, 1,097 platform integrations, seventeen static tasks
+and twenty mutation/recovery smoke cases pass. Both catalogs reproduce. No UI
+change; frontend remains 0.0.110.
+See [amount operation evidence](../plans/migration/evidence/06.3-schedule-amount-operations.md).
+
+## Reviewed schedule timing operations in 06.3
+
+Shared migration `0142` adds private position-aware cleanup and exact complete-save
+reviews. Core validates reviewed proposals and receipt revision/child advances;
+the existing platform flow pipeline owns scoped replay and journal recovery.
+The inventory covers 1,417 handwritten files. All 203 pure files meet four-metric
+100% across 1,422 units. All 48 timing SQL cases, 369 selected SQL regressions,
+1,097 platform integrations, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. Both raw catalogs reproduce. No UI change; frontend remains
+0.0.110. See [timing operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## Pre-edit archival ordering in 06.3
+
+Migration `0141` moves reviewed schedule removal before root metadata updates in
+the existing complete-save dispatcher. No public shape, privilege or catalog
+signature changes. The inventory covers 1,415 handwritten files; all 203 pure
+source/report bindings exactly match the earlier verified 1,420-unit coverage
+result. Both catalogs regenerate unchanged. All 144 selected SQL cases, 36 final
+context cases, seventeen static tasks and twelve selected browser cases pass.
+All twenty mutation/recovery smoke cases pass. No UI change; frontend remains
+0.0.110.
+See [archival-order evidence](../plans/migration/evidence/06.3-flow-archive-order.md).
+
+## Current timing-impact review in 06.3
+
+Shared migration `0140` adds a stable authorized timing review and two private
+calendar helpers. Core owns canonical request/response validation, bounded scalar
+cutoff counting and exact proposal correlation; platform owns deadline, admission
+and cancellation. Both catalogs and complete privilege inventories reproduce.
+The handwritten inventory covers 1,414 files; all 203 pure files meet per-file
+four-metric 100% across 1,420 units. All 109 selected SQL cases, 1,097 platform
+cases, seventeen static tasks and twenty mutation/recovery smoke cases pass.
+No stored field, archive, dependency or UI changes; frontend remains 0.0.110.
+See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
+## Starting-position classification in 06.3
+
+The existing pure schedule classifier now treats changed starting positions as
+resets before unchanged/extended/cleared end bounds. No source ownership or
+classification changes: the inventory remains 1,410 files and 202 pure files.
+All 1,414 units meet per-file four-metric 100%; seventeen static tasks pass.
+All twenty mutation/recovery smoke cases pass. No schema, adapter, dependency or UI changes;
+frontend remains 0.0.110 and migration remains 0139. See
+[classification evidence](../plans/migration/evidence/06.3-schedule-timing-classification.md).
+
+## Deleted-payment context correction in 06.3
+
+Shared migration `0139` owns one private archival helper reused by schedule,
+flow and non-replacement account deletion. It reads authoritative occurrence,
+schedule and category contracts and stores context through existing history and
+transaction profiles. No new portable field, public command, dependency or UI
+version is introduced. Both raw catalogs and private privilege inventories include
+the helper. The handwritten source inventory covers 1,410 files; all 202 pure
+files retain per-file four-metric 100% across 1,408 units. All 439 SQL cases,
+1,091 platform cases, seventeen static tasks, 112 deletion browser cases and twenty
+mutation/recovery smoke cases pass. D1215/D1219 are resolved without changing the
+immutable snapshot or financial-value expectations. See [correction evidence](../plans/migration/evidence/06.3-deleted-payment-context.md).
+
+## Retained schedule confirmation in 06.3
+
+Core owns the pure persisted-omission and coherent review helper; platform owns
+bounded concurrent impact reads and their cancellation/retry lifecycle. The
+shared flow editor owns staged review and bilingual confirmation through the
+existing modal and mutation contracts. The handwritten inventory covers 1,408
+files; all 202 pure files meet per-file four-metric 100% across 1,408 units.
+All 1,091 platform cases, seventeen static tasks, 90 schedule/editor browser cases,
+sixteen entry/order regressions, 38 session cases, twenty smoke cases and sixty
+retained render pairs pass. No migration, archive format or dependency changes;
+frontend advances to 0.0.110. D1215 effective payment-context preservation remains
+a required backend correction before complete historical acceptance. See
+[confirmation evidence](../plans/migration/evidence/06.3-schedule-delete-ui.md).
+
+## Atomic reviewed schedule removal in 06.3
+
+Existing pure flow schemas and receipt correlation now support an explicit
+removal review within complete flow updates. Shared migration `0138` extends the
+normalizer/dispatcher and adds a private helper; current collection/journal effect
+ownership remains unchanged. Both catalogs, routine inventories and 1,403-file
+source classification include this boundary. All 201 pure files retain per-file
+four-metric 100% across 1,405 units. All 332 selected SQL cases, 1,087 platform
+integrations, seventeen static/build/component tasks and twenty mutation/recovery
+smoke cases pass. No UI, stored field, archive or dependency changes;
+frontend remains 0.0.109. See
+[removal evidence](../plans/migration/evidence/06.3-schedule-removal.md).
+
+## Current schedule deletion impact in 06.3
+
+One new pure module owns the strict schedule-impact schema, aggregate consistency
+and exact request correlation. The platform method uses the existing scoped read
+owner and named RPC mapping; shared migration `0137` adds a stable authorized read
+with explicit grants and hardened search path. Both catalogs and routine inventories
+include it, and the source inventory covers 1,401 files. All 201 pure TypeScript
+files meet per-file four-metric 100% across 1,403 units. All 77 selected SQL cases,
+1,086 platform integrations, seventeen static/build/component tasks and twenty
+mutation/recovery smoke cases pass. No UI, stored field, archive or dependency
+changes; frontend remains 0.0.109. See
+[impact evidence](../plans/migration/evidence/06.3-schedule-deletion-impact.md).
+
+## Retained flow deletion confirmation in 06.3
+
+The new effectful dialog owns a scoped impact review and delegates writes and
+exact uncertain recovery to the existing collection/journal. It uses retained
+components and SASS, explicit product replacement, typed bilingual copy and
+retired drag gestures while dialogs are open. The source inventory contains
+1,397 classified files; all 200 pure files retain four-metric 100% across 1,400
+units. All 42 deletion browser cases and forty visual pairs pass, with full
+platform, static/build/component, Auth and mutation/recovery smoke checks passing.
+The broader 108/112 browser graph and repeated regression failures remain recorded
+under D1207–D1209; these are not a complete passing browser gate. Frontend advances
+to 0.0.109. No migration, archive format or dependency changes. See
+[confirmation evidence](../plans/migration/evidence/06.3-flow-delete-ui.md).
+
+## Atomic flow deletion in 06.3
+
+Existing pure flow schemas, receipt correlation and immutable state now support
+reviewed deletion and scoped tombstones. The current financial collection and
+journal retain their effect ownership, with additional lost-response recovery
+checks. Shared migration `0136` adds a private transactional helper and extends
+the existing normalizer/dispatcher; generated types and both routine inventories
+include it. No new pure module, stored field, archive format or dependency is added.
+The source inventory covers 1,395 classified files. All 200 pure files meet the
+four-metric 100% gate, with 1,400 passing units. All 155 distinct SQL cases, 1,080
+platform integrations, seventeen static/build/component tasks and twenty mutation/
+recovery smoke cases pass. Frontend remains 0.0.108; the retained confirmation is
+next. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
 
 ## Retained flow and schedule form contracts in 06.3
 

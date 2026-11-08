@@ -3,6 +3,7 @@ import { IonButton, IonCheckbox, IonInput, IonSpinner } from "@ionic/react";
 import { useTranslation } from "react-i18next";
 import {
   errorTranslationKey,
+  captureDevicePreferences,
   type PersonalExportSetup,
   type PlatformError,
 } from "@essential-budget/platform";
@@ -10,6 +11,7 @@ import { StandardModalLayout } from "./StandardModalLayout.js";
 import { useLocaleSession } from "./LocaleProvider.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { openRecoverySheet } from "./recovery-sheet.js";
+import { useArchiveDownloadTarget } from "./components/useArchiveDownloadTarget.js";
 import "./RecoveryKeyDialog.scss";
 
 export function PersonalExportDialog({
@@ -54,6 +56,7 @@ function PersonalExportForm({
 }) {
   const { t } = useTranslation();
   const { preferences } = useLocaleSession();
+  const download = useArchiveDownloadTarget(t("personalExportSave"));
   const state = useSyncExternalStore(setup.subscribe, setup.getSnapshot);
   const { request } = useApiRequest();
   const [passphrase, setPassphrase] = useState("");
@@ -106,6 +109,7 @@ function PersonalExportForm({
       dirty={Boolean(passphrase || confirmation)}
     >
       <div className="recovery-fields" aria-busy={busy}>
+        {download.frame}
         <p>{t("personalExportScope")}</p>
         <p>{t("recoveryCompleteSetHelp")}</p>
         {state.phase === "input" && (
@@ -184,7 +188,12 @@ function PersonalExportForm({
                 };
                 clearSecret();
                 void run(() =>
-                  setup.start(enrollment, includeDevice ? preferences : null),
+                  setup.start(
+                    enrollment,
+                    includeDevice
+                      ? captureDevicePreferences(preferences)
+                      : null,
+                  ),
                 );
               }}
             >
@@ -213,6 +222,7 @@ function PersonalExportForm({
             <p role="status">{t("personalExportReady")}</p>
             <IonButton
               href={state.url}
+              target={download.target}
               onClick={(event) => {
                 if (!setup.beginDownload()) event.preventDefault();
               }}

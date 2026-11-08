@@ -1838,6 +1838,11 @@
       "hostedExecute": ["authenticated"]
     },
     {
+      "name": "public.fn_schedule_deletion_read",
+      "test": "scripts/tests/schedule-deletion-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
       "name": "eb_private.fn_account_delete",
       "test": "scripts/tests/account-delete.database.test.ts",
       "hostedExecute": []
@@ -1855,6 +1860,61 @@
     {
       "name": "eb_private.fn_category_delete",
       "test": "scripts/tests/category-delete.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_delete",
+      "test": "scripts/tests/flow-delete.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_remove",
+      "test": "scripts/tests/schedule-removal.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_archive_removed_payments",
+      "test": "scripts/tests/deletion-payment-context.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_schedule_timing_read",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_last_schedule_position",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_timing_change",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_timing",
+      "test": "scripts/tests/schedule-timing-operations.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_amount",
+      "test": "scripts/tests/schedule-amount-operations.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_flow_schedule_overview_read",
+      "test": "scripts/tests/flow-schedule-overview.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_occurrences_read",
+      "test": "scripts/tests/budget-occurrences.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_budget_occurrence_ids",
+      "test": "scripts/tests/budget-occurrences.database.test.ts",
       "hostedExecute": []
     }
   ]

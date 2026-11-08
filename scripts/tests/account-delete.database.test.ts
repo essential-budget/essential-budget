@@ -89,15 +89,24 @@ describe("transactional account deletion and replacement", () => {
         history: [
           [id(90), null, null, null, 2, "Synthetic original label", -10],
           [id(91), null, null, null, 2, "Synthetic older label", -20],
+          [
+            expect.stringMatching(/^[0-9a-f-]{36}$/),
+            null,
+            null,
+            null,
+            1,
+            "Synthetic original",
+            -10,
+          ],
         ],
         payments: [
-          [id(80), null, null, null, 2, 10],
+          [id(80), null, null, expect.stringMatching(/^[0-9a-f-]{36}$/), 2, 10],
           [id(84), id(54), id(64), null, 1, 10],
         ],
         revision: 1,
         receipts: 1,
         deliveries: 1,
-        events: 13,
+        events: 14,
       });
       const result = accountMutationResultSchema.parse(
         await run(save(), undefined, actor),
@@ -172,7 +181,7 @@ describe("transactional account deletion and replacement", () => {
         body,
         `jsonb_build_object('receipts',(SELECT count(*) FROM public.mutation_receipts),'events',(SELECT count(*) FROM public.scope_changes),'revision',(SELECT revision FROM public.scope_revisions WHERE kind='budget' AND id='${budget}'))`,
       ),
-    ).toEqual({ receipts: 1, events: 13, revision: 1 });
+    ).toEqual({ receipts: 1, events: 14, revision: 1 });
     await run(
       save() +
         reject(
@@ -439,6 +448,7 @@ describe("transactional account deletion and replacement", () => {
         history: [
           [null, "Synthetic older label", -20],
           [null, "Synthetic original label", -10],
+          ...(!moving ? [[null, "Synthetic original", -10]] : []),
         ],
         transaction: [10, "bank-reconciled", "applied", true, true, !moving],
         source: [null, "synthetic-original-namespace", "synthetic-row-1", true],
@@ -449,7 +459,7 @@ describe("transactional account deletion and replacement", () => {
     },
   );
   it("preserves every historical snapshot field while detaching live references", async () => {
-    const frozen = `(SELECT jsonb_agg(to_jsonb(h)-ARRAY['account_id','transfer_to_account_id','flow_id','live_schedule_id','change_id','version','updated_at'] ORDER BY id) FROM public.history h)`;
+    const frozen = `(SELECT jsonb_agg(to_jsonb(h)-ARRAY['account_id','transfer_to_account_id','flow_id','live_schedule_id','change_id','version','updated_at'] ORDER BY id) FROM public.history h WHERE id IN ('${id(90)}','${id(91)}'))`;
     await run(`RESET ROLE;SELECT set_config('synthetic.frozen',${frozen}::text,true);${claims(1)}${save()}
       RESET ROLE;DO $assert$ BEGIN IF current_setting('synthetic.frozen')::jsonb<>${frozen} THEN RAISE EXCEPTION 'Historical facts changed';END IF;END $assert$;`);
   });
@@ -629,10 +639,10 @@ for (const isolation of ["READ COMMITTED", "REPEATABLE READ"] as const) {
       ).toEqual({
         accounts: 3,
         flows: 1,
-        history: 2,
+        history: 3,
         payments: 2,
         receipts: 1,
-        events: 13,
+        events: 14,
         deliveries: 1,
       });
     } finally {
@@ -779,7 +789,7 @@ for (const isolation of ["READ COMMITTED", "REPEATABLE READ"] as const) {
                 : "-125",
         );
         expect(await database.sql("SELECT count(*) FROM public.history")).toBe(
-          "2",
+          deleted ? "3" : "2",
         );
       } finally {
         await database.dispose();
@@ -824,7 +834,7 @@ for (const isolation of ["READ COMMITTED", "REPEATABLE READ"] as const) {
           await database.sql("SELECT count(*) FROM public.transactions"),
         ).toBe("2");
         expect(await database.sql("SELECT count(*) FROM public.history")).toBe(
-          "2",
+          deleted ? "3" : "2",
         );
       } finally {
         await database.dispose();

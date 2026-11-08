@@ -7,6 +7,7 @@ import {
   storedEntityNameSchema,
 } from "./entity-fields.js";
 import {
+  countSchema,
   instantSchema,
   nonnegativeMinorUnitsSchema,
   positionSchema,
@@ -157,7 +158,82 @@ export const flowOrderSchema = z
       new Set(order.map((entry) => entry.flowId)).size === order.length,
   );
 export type FlowOrder = z.infer<typeof flowOrderSchema>;
+export const flowScheduleRemovalReviewSchema = z.strictObject({
+  expectedScopeRevision: countSchema,
+  schedules: z
+    .array(
+      z.strictObject({
+        scheduleId: uuidSchema,
+        expectedVersion: versionSchema,
+      }),
+    )
+    .min(1)
+    .refine(
+      (entries) =>
+        new Set(entries.map((entry) => entry.scheduleId)).size ===
+        entries.length,
+    ),
+});
+export type FlowScheduleRemovalReview = z.infer<
+  typeof flowScheduleRemovalReviewSchema
+>;
+export const flowScheduleTimingReviewSchema = z.strictObject({
+  expectedScopeRevision: countSchema,
+  schedules: z
+    .array(
+      z.strictObject({
+        scheduleId: uuidSchema,
+        expectedVersion: versionSchema,
+        timing: scheduleTimingSchema,
+      }),
+    )
+    .min(1)
+    .refine(
+      (entries) =>
+        new Set(entries.map((entry) => entry.scheduleId)).size ===
+        entries.length,
+    ),
+});
+export type FlowScheduleTimingReview = z.infer<
+  typeof flowScheduleTimingReviewSchema
+>;
+export const flowScheduleAmountReviewSchema = z.strictObject({
+  expectedScopeRevision: countSchema,
+  schedules: z
+    .array(
+      z.strictObject({
+        scheduleId: uuidSchema,
+        expectedVersion: versionSchema,
+        amount: nonnegativeMinorUnitsSchema,
+      }),
+    )
+    .min(1)
+    .refine(
+      (entries) =>
+        new Set(entries.map((entry) => entry.scheduleId)).size ===
+        entries.length,
+    ),
+});
+export type FlowScheduleAmountReview = z.infer<
+  typeof flowScheduleAmountReviewSchema
+>;
 export const flowCommandSchema = z.discriminatedUnion("command", [
+  z
+    .strictObject({
+      command: z.literal("flow.delete"),
+      requestId: uuidSchema,
+      budgetId: uuidSchema,
+      flowId: uuidSchema,
+      expectedVersion: versionSchema,
+      expectedScopeRevision: countSchema,
+      replacement: z
+        .strictObject({
+          flowId: uuidSchema,
+          expectedVersion: versionSchema,
+        })
+        .nullable(),
+    })
+    .refine((value) => value.replacement?.flowId !== value.flowId),
   z.strictObject({
     command: z.literal("flow.reorder"),
     requestId: uuidSchema,
@@ -182,45 +258,122 @@ export const flowCommandSchema = z.discriminatedUnion("command", [
       })
       .refine((value) => value.accountId !== value.transferToAccountId),
   }),
-  z.strictObject({
-    command: z.literal("flow.update"),
+  z
+    .strictObject({
+      command: z.literal("flow.update"),
+      requestId: uuidSchema,
+      budgetId: uuidSchema,
+      flowId: uuidSchema,
+      expectedVersion: versionSchema,
+      scheduleRemovals: flowScheduleRemovalReviewSchema.optional(),
+      scheduleTimings: flowScheduleTimingReviewSchema.optional(),
+      scheduleAmounts: flowScheduleAmountReviewSchema.optional(),
+      patch: z
+        .strictObject({ ...writable, schedules: updatedSchedulesSchema })
+        .partial()
+        .refine((value) =>
+          Object.values(value).some((field) => field !== undefined),
+        )
+        .refine(
+          (value) =>
+            value.accountId === undefined ||
+            value.accountId !== value.transferToAccountId,
+        ),
+    })
+    .refine(
+      (value) =>
+        value.scheduleRemovals === undefined ||
+        (value.patch.schedules !== undefined &&
+          value.scheduleRemovals.schedules.every(
+            (removed) =>
+              !value.patch.schedules!.some(
+                (retained) => retained.id === removed.scheduleId,
+              ),
+          )),
+    )
+    .refine((value) => {
+      const review = value.scheduleTimings;
+      if (review === undefined) return true;
+      if (
+        value.patch.schedules === undefined ||
+        (value.scheduleRemovals !== undefined &&
+          value.scheduleRemovals.expectedScopeRevision !==
+            review.expectedScopeRevision)
+      )
+        return false;
+      return review.schedules.every((entry) => {
+        const proposed = value.patch.schedules!.find(
+          (schedule) => schedule.id === entry.scheduleId,
+        );
+        return (
+          proposed !== undefined &&
+          JSON.stringify(proposed.timing) === JSON.stringify(entry.timing)
+        );
+      });
+    })
+    .refine((value) => {
+      const review = value.scheduleAmounts;
+      if (review === undefined) return true;
+      if (
+        value.patch.schedules === undefined ||
+        ![value.scheduleRemovals, value.scheduleTimings].every(
+          (other) =>
+            other === undefined ||
+            other.expectedScopeRevision === review.expectedScopeRevision,
+        )
+      )
+        return false;
+      return review.schedules.every((entry) => {
+        const proposed = value.patch.schedules!.find(
+          (schedule) => schedule.id === entry.scheduleId,
+        );
+        const timing = value.scheduleTimings?.schedules.find(
+          (schedule) => schedule.scheduleId === entry.scheduleId,
+        );
+        return (
+          proposed !== undefined &&
+          proposed.amount === entry.amount &&
+          (timing === undefined ||
+            timing.expectedVersion === entry.expectedVersion)
+        );
+      });
+    }),
+]);
+export const flowMutationResultSchema = z
+  .strictObject({
     requestId: uuidSchema,
-    budgetId: uuidSchema,
-    flowId: uuidSchema,
-    expectedVersion: versionSchema,
-    patch: z
-      .strictObject({ ...writable, schedules: updatedSchedulesSchema })
-      .partial()
-      .refine((value) =>
-        Object.values(value).some((field) => field !== undefined),
+    entities: z
+      .array(
+        z.strictObject({ kind: z.literal("flow"), entity: flowEntitySchema }),
       )
       .refine(
-        (value) =>
-          value.accountId === undefined ||
-          value.accountId !== value.transferToAccountId,
-      ),
-  }),
-]);
-export const flowMutationResultSchema = z.strictObject({
-  requestId: uuidSchema,
-  entities: z
-    .array(
-      z.strictObject({ kind: z.literal("flow"), entity: flowEntitySchema }),
-    )
-    .min(1)
-    .refine(
-      (entries) =>
-        new Set(entries.map(({ entity }) => entity.id)).size === entries.length,
-    )
-    .refine((entries) => {
-      const ids = entries.flatMap(({ entity }) =>
-        entity.schedules.map((schedule) => schedule.id),
-      );
-      return new Set(ids).size === ids.length;
-    }),
-  deleted: z.array(z.never()).length(0),
-  scopeRevision: positionSchema,
-});
+        (entries) =>
+          new Set(entries.map(({ entity }) => entity.id)).size ===
+          entries.length,
+      )
+      .refine((entries) => {
+        const ids = entries.flatMap(({ entity }) =>
+          entity.schedules.map((schedule) => schedule.id),
+        );
+        return new Set(ids).size === ids.length;
+      }),
+    deleted: z
+      .array(
+        z.strictObject({
+          kind: z.literal("flow"),
+          id: uuidSchema,
+          budgetId: uuidSchema,
+          version: versionSchema,
+        }),
+      )
+      .max(1),
+    scopeRevision: positionSchema,
+  })
+  .refine((value) =>
+    value.deleted.length === 1
+      ? value.entities.length === 0
+      : value.entities.length > 0,
+  );
 export type FlowEntity = z.infer<typeof flowEntitySchema>;
 export type FlowCommand = z.infer<typeof flowCommandSchema>;
 export type FlowMutationResult = z.infer<typeof flowMutationResultSchema>;

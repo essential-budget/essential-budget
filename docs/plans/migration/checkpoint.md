@@ -1,5 +1,969 @@
 # Migration session checkpoint
 
+## Durable occurrence intent; restore local verification runtime (2026-11-08)
+
+Pinned forms are committed as **13a40f3** on **feature/schedule-timing**. Durable
+intent/journal support is prepared for the developer-requested draft PR. Frontend remains **0.0.115**,
+hosted/shared migrations **0147/0146**. Phase 06 stays In progress. Do not rerun the
+preceding form or receipt audit commit commands.
+
+**Exact next action:** open the requested draft PR before the developer restarts
+Docker. Publish privacy-reviewed neutral snapshots of the existing local base and
+feature trees to the empty private remote, preserving all original local branches
+and history. The pre-push hook invokes the Docker-dependent full gate; this draft
+publication uses a one-command hook override under the explicit requested ordering.
+Keep CI, tests and permanent hook configuration intact, and disclose the incomplete
+smoke result. After the developer restarts Docker, positively identify/clean only
+owned disposable resources and rerun the unchanged complete smoke graph. Formatting, all nine root checks (9.448s,
+four cached) and source/privacy audit pass. The audit covers nineteen changed
+files, 1,473 portable links, ten implementation hashes, all 215 pure source/report
+bindings and unchanged catalogs/manifests. Runtime-resource verification remains
+unavailable. The smoke graph is 16 passed, two failed and two not run in 2m47.057s:
+local `ENOSPC` prevents result-directory creation and Docker exec/inspect/run fail.
+D1331 preserves the complete log and copied result contexts. Old rebuildable cache
+cleanup restores about 1.2 GiB; source and all evidence remain. The interrupted
+private implementation binding has been recreated and parsed (ten files).
+Docker API readiness times out after fifteen seconds. The developer will restart Docker after the PR opens; leave the unrelated
+container and runtime under their control. Preserve existing source, assertions and
+deadlines for the eventual full smoke repeat, then audit owned-resource cleanup.
+
+All **1,586 units/198 files** pass (17.281s, uncached), with **215 pure files** at
+four-metric 100%. All **1,176 platform cases/109 files** pass alone (41.771s,
+uncached); seventeen static/build tasks pass (18.28s, three cached). D1329 and
+D1330 retain original findings and verified resolutions. Next unused defect
+**D1334**. Private logs, original failures, bindings and `next.md` are under
+`.local/occurrence-intent/`. `audit-source.py` passes without a commit option;
+final smoke and runtime-resource audit remain pending after the draft publication.
+The new draft commit is not a claim that this dependency's gate is complete. No unavailable
+check is claimed as passing.
+
+Continue scoped occurrence mutation state/ownership with the shared financial
+pipeline after this dependency. Strip durable baseline before the strict RPC;
+match replies against original intent after reload. Keep complete-read data and
+revisions separate from committed-unread and optimistic presentation. Do not
+invent persisted identities or committed balances. Preserve transactions, denial,
+conflicts, storage recovery and retired-scope cleanup. Then wire real editor/
+resolution, history and encrypted reports. Continue through checkpoints/commits;
+GCP and deferred desktop are not website/PWA blockers. The requested private draft PR is authorized; merge, release and production
+publication remain developer-controlled.
+
+## Pinned occurrence editor form verification (2026-11-08)
+
+Occurrence receipt correlation is committed locally as **6338425** on
+**feature/schedule-timing**. The pure editor dependency is implemented; frontend
+remains **0.0.115**, hosted/shared migrations **0147/0146**. Phase 06 remains
+In progress. Do not rerun the preceding receipt audit commit command.
+
+**Exact next action:** commit this verified form dependency locally, then
+immediately continue the validated durable mutation intent and scoped mutation
+owner, using the existing shared pipeline. Full coverage passes **1,572 units in
+197 files**, with all **214 pure files** at four-metric 100% (17.509s, uncached).
+Seventeen static/build tasks pass in 21.101s, three cached. All 53 SQL cases
+(35.802s), twenty smoke cases (1m23.166s), nine root tasks (9.366s) and formatting
+pass. The audit verifies thirteen changed files, 1,454 portable links, exact
+source/report bindings, privacy, unchanged catalogs/manifests and zero owned
+disposable resources. The initial unit/static failures remain preserved under
+`.local/occurrence-form/`; D1324–D1328 retain original findings and verified
+resolutions. Next unused defect **D1329**.
+
+Follow private `next.md` in that evidence directory. A complete read may already
+omit a reset change after an unknown outcome, so recovery must retain its original
+validated baseline. Strip internal intent fields before the strict public RPC.
+Keep complete-read revisions distinct from committed write revisions and explicit
+optimistic views. Preserve transaction identities, account results, denial,
+conflicts and retired-scope cleanup. Then wire real editor/resolution behavior,
+history and encrypted reports. Category stays read-only; dirty forms remain pinned.
+Continue through checkpoints/commits; GCP and deferred desktop are not website/PWA
+blockers. No push or publication is authorized.
+
+## Occurrence receipt correlation in progress (2026-11-08)
+
+Planner routes and selection focus are committed locally as **7c29135** on
+**feature/schedule-timing**. The final 52-case Planner graph, seventeen static/build
+tasks, nine root checks and privacy/resource audit pass. All preceding scoped
+evidence is in [route evidence](evidence/06.3-planner-navigation.md). Do not rerun
+its one-shot finalizer or audit commit command. Frontend remains **0.0.115**;
+hosted/shared migrations remain **0147/0146**. Phase 06 remains In progress.
+
+**Exact next action:** commit the verified receipt contract locally, then
+immediately continue pinned editor form/baseline contracts and durable mutation
+intent. All 23 focused units pass. The full graph passes **1,531 units/196 files**
+in 18.063s with all **213 pure files** at per-file four-metric 100%; all seventeen
+static/build tasks pass in 24.683s, two cached. All **53 occurrence SQL cases** pass
+in 36.012s, including eight new actual reply/replay controls. Final formatting,
+nine uncached root checks (18.301s) and twenty mutation/recovery smoke cases
+(1m22.055s) pass. Inventory is 1,474 handwritten files. The audit passes twelve
+changed files, 1,080 portable links, exact bindings, privacy, unchanged catalogs/
+manifests and zero owned disposable resources. Private evidence/bindings are
+under `.local/occurrence-receipts/`; next unused defect **D1324**. No failed gate
+or new defect candidate has arisen in this scope.
+
+The matcher binds update/reset replies to request, budget, flow, schedule, position,
+exact next versions and a pinned existing change. Set/inherit actions retain
+unrelated overrides and explicit null/zero values. Reset deletion identity requires
+the pinned baseline, which must survive unknown-outcome recovery in a validated
+internal mutation intent. Review that integration before wiring the existing shared
+mutation owner; do not infer baseline identity from a later snapshot where the
+change may already be absent. The existing authorized RPC and SQL invariants remain.
+
+After receipt correlation, continue pinned editor form/baseline contracts, scoped
+mutation ownership, real occurrence editing/resolution, history and encrypted
+reports. Preserve committed-response confirmation, optimistic behavior, durable
+recovery, conflicts and scope cleanup. Do not expose actions without their real
+behavior. Continue through checkpoints/commits; GCP and desktop validation are not
+website/PWA blockers. No push or publication is authorized.
+
+## Planner routes verified; finalize local commit, continue occurrence editing (2026-11-08)
+
+Current branch is **feature/schedule-timing**, based on **9b5cf92**. Frontend is
+**0.0.115**; hosted/shared migrations remain **0147/0146**. Scoped route/focus
+runtime verification is complete; [evidence](evidence/06.3-planner-navigation.md)
+retains every failed attempt. The initial full Planner run is 49/50; the final
+complete run is 52/52. D1301 remains open. D1312–D1323 are resolved. Next unused
+defect **D1324**.
+
+**Exact next action:** commit the verified slice locally, then immediately begin
+the occurrence receipt/editor dependency below. Final formatting passes; all nine
+root tasks pass in 10.319s, four cached. The audit verifies thirty changed files,
+1,445 portable links, bound sources/coverage/captures, privacy, unchanged catalogs
+and manifests, and zero owned disposable databases or browser profiles. The new
+route finalizer has run once; do not rerun it or the earlier saved-preferences
+finalizer. Bound implementation, pure coverage, reviewed captures and gate logs
+are under `.local/planner-routes/`. All 1,508 units, 1,167 platform cases, 52 Planner
+cases, twelve shared-grid cases, eleven PWA runtime cases, four native recovery
+cases, twenty smoke cases and seventeen static/build tasks pass. All 212 pure
+files meet per-file four-metric 100%. The PWA installation case retains its existing
+WebKit skip. Twelve retained daily-limit pairs and eight profiles/48 captures pass.
+
+After the local commit, immediately follow private `occurrence-next.md`: implement
+pure occurrence receipt correlation and pinned editor form/baseline behavior using
+the existing strict commands and authorized RPC. Then add scoped mutation
+ownership with the shared pipeline, durable recovery, optimistic state, conflicts
+and exact committed response confirmation. Preserve complete-read revisions and
+retired-scope cleanup. Wire actual occurrence editing/resolution before exposing
+its toolbar actions, then continue history and encrypted reports.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA implementation continues through checkpoints and commits.
+GCP and deferred desktop are not blockers. Serialize build owners and compiled
+consumers; platform integrations run alone. No push/publication or unrelated
+resource changes are authorized.
+
+## Saved Planner preferences verified; continue toolbar and route behavior (2026-11-08)
+
+Branch is **feature/schedule-timing**, based on **c672225** before the new local
+commit. Frontend is **0.0.114**, hosted migration **0147**, shared migration 0146.
+Saved Planner choices, exact scoped layouts and explicit encrypted device recovery
+are locally verified. See [complete evidence](evidence/06.3-planner-preferences.md).
+
+All 1,502 units, 1,167 platform cases, 45 selected SQL cases, eleven migration
+regressions, 38 Planner cases, twelve shared-grid cases, sixteen personal export/
+recovery cases, twenty smoke cases and seventeen static/build tasks pass.
+All 211 pure files meet per-file four-metric 100%. Twelve resize repetitions,
+six viewport repetitions, twelve retained header pairs and 48 final settings
+captures pass. D1293–D1300 and D1302–D1311 are resolved with original findings
+preserved. D1301 remains open: unchanged passing repeats do not explain its
+original datetime readiness failure. Earlier unrelated findings retain scope.
+Next unused defect is **D1313**. D1312 records the selected-event focus gap on
+a retried view-mode save and belongs to the immediate route/focus dependency.
+
+**Exact next action:** commit this verified slice locally, then immediately
+implement Planner route
+view-mode/deep links and the remaining toolbar choices. Retained route behavior
+is recorded in private `toolbar-next.md`: explicit grid/calendar path overrides
+saved mode; invalid or absent mode uses the saved/default mode. Valid item/date
+links select only after coherent events arrive, can reapply for later queries,
+and never revive another budget's state. View changes persist before route
+replacement and reveal selection using mounted grid/calendar lifecycle signals.
+Occurrence editing/resolution, history and reports follow their dependencies.
+
+Private exact source, pure coverage and unchanged catalog bindings are under
+`.local/planner-preferences/`. `final-verification-progress.json` preserves the first recovery failure;
+`lifetime-verification-progress.json` preserves the failed pagehide-only graph;
+`frame-verification-progress.json` records the final sequential pass. `finalize-docs.py` has run once; do not rerun it.
+The final `audit.py` checks source bindings, all logs, portable links, privacy,
+whitespace, defect dispositions and zero owned disposable resources before commit.
+Do not run obsolete slice finalizers. Serialize build owners/compiled consumers;
+platform integrations run alone. Do not restart Docker or touch unrelated resources.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA implementation continues through checkpoints, commits and
+compaction. No push or publication is authorized. GCP and deferred desktop
+validation are not blockers.
+
+## Initial Planner browser verified; complete saved layouts (2026-11-08)
+
+This checkpoint is on **feature/schedule-timing**, based on **142fff5**. Frontend
+is **0.0.113**; shared migration remains **0146**. Scoped browser occurrence
+ownership, bounded manual/convergence batches, retained initial grid/calendar and
+first-empty navigation are implemented. See [Planner evidence](evidence/06.3-planner-browser.md).
+
+All **1,485 units**, **1,166 platform cases**, **32 selected SQL cases**, **twenty
+mutation/recovery smoke cases** and seventeen static/build tasks pass. All **211
+pure TypeScript files** meet per-file four-metric 100%. All thirty Planner
+browser cases pass in the final complete run, including active-tab resize. The
+earlier keyboard correction also passes six repetitions. Thirty-six retained cell pairs, thirty-six Spanish layouts
+and 48 final whole-screen captures pass their scoped checks. Original failures
+remain preserved. D1260–D1283, D1285–D1288 and D1290–D1292 are resolved; D1248, D1284 and
+D1289 stay open. Next unused defect **D1293**.
+
+Private evidence and exact bindings are under `.local/occurrence-browser/`.
+Do not rerun one-shot finalization after this checkpoint. Build owners and compiled
+consumers run sequentially; platform integrations run alone. The earlier complete
+browser graph remains 29/30; the trace-backed fixture correction passes three
+repetitions in each engine, followed by the complete final 30-case pass after
+the active-tab viewport correction.
+The standard complete smoke command passes after repeated diagnostic-wrapper
+OCI process-start failures; isolated and instrumented controls also pass. The
+underlying cause remains open. Final cleanup checks require no owned disposable databases.
+
+**Exact next action:** follow `.local/occurrence-browser/preferences-next.md` and
+implement pure active Planner layout resolution/capture against the existing
+`savedPlannerPreferencesSchema`. Preserve explicit budget/account identity,
+other-budget saved columns and permanently inactive historical references even
+when a later live ID matches. Verify retained missing-column and sizing behavior
+from the approved read-only reference before binding controls.
+
+Then wire scoped persistence, storage-failure recovery, export and explicit device
+preference adoption through existing boundaries. Complete the retained toolbar and
+route view-mode/deep links before occurrence editing/resolution, history and reports.
+Current mode/grouping/layout choices remain component-local. Phase 06.2, 06.3 and
+Phase 06 remain In progress; no whole acceptance row advances. Continuous
+website/PWA authorization persists through commits and compaction. GCP and deferred
+desktop are not prerequisites. No push or publication is authorized.
+
+## Retained occurrence state verified; wire browser Planner lifetime (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **6efdc60**. Frontend
+remains **0.0.112** and shared migration remains **0146**. The read-only collection
+retains deeply immutable complete snapshots, refuses older revisions and clears
+data on revocation or obsolete scope. It reuses the existing financial entry and
+convergence owner. See [state evidence](evidence/06.3-occurrence-state.md).
+
+All **1,476 units**, **1,146 platform cases**, **32 selected SQL cases**, **twenty
+mutation/recovery smoke cases** and seventeen static/build tasks pass. All **210
+pure TypeScript files** meet per-file four-metric 100%. D1257–D1259 retain original
+failed-run evidence and verified corrections. D1248 remains open with its earlier
+cause unestablished. Next unused defect **D1260**. No browser composition or UI is
+included in this dependency.
+
+Private evidence is under `.local/occurrence-state/`. Use final source/coverage
+bindings and passing logs; initial failures retain their earlier scope. Do not
+rerun one-shot finalization over completed documents. Serialize build owners and
+compiled consumers; platform integrations run alone. Audit tracked/new-file
+whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/occurrence-state/planner-next.md` and wire
+`createBudgetOccurrenceSession` into the existing browser-session creation,
+shutdown, draining and ready capability boundaries. Verify instance/person/budget
+switching and denial through real session composition. Extend the disposable
+browser SQL fixture's allowlist for the occurrence endpoint when it is consumed.
+
+Then implement retained Planner presentation and navigation using the complete
+snapshot, existing projections, running balances, date/grouping utilities and
+scoped preferences. Keep loading, empty, refreshing, stale error and denied states
+distinct. Preserve list/calendar behavior, selection, filtering, financial actions,
+date-picker lifecycle and complete English/Spanish copy. Advance the frontend
+version for UI changes. Complete first-empty Open Budget only after its destination
+exists. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row
+advances. Continuous website/PWA authorization persists through commits and
+compaction. GCP and deferred desktop are not prerequisites. No push or publication
+is authorized.
+
+## Coherent occurrence reads verified; implement scoped Planner state (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **1f30cea**. Frontend
+remains **0.0.112** and shared migration is **0146**. The platform assembles all six
+financial families from bounded reader-authorized pages before exposing one
+permission/revision snapshot. Frozen history, closed guards and payment-only
+occurrences remain complete. See [read evidence](evidence/06.3-budget-occurrences.md).
+
+All **1,471 units**, **1,129 platform cases**, **100 SQL cases**, **twenty mutation/
+recovery smoke cases** and seventeen static/build tasks pass. All **209 pure
+TypeScript files** meet per-file four-metric 100%; both catalogs reproduce.
+D1252–D1256 retain original findings and corrected evidence. D1248 remains open
+with its earlier cause unestablished. Next unused defect **D1257**. No UI or
+localization change is included.
+
+Private evidence is under `.local/budget-occurrences/`. Final paging coverage,
+implementation and catalog bindings describe the verified source; initial
+whole-response evidence retains its earlier scope. Do not rerun one-shot document
+finalization. Serialize build owners and compiled consumers; platform integrations
+run alone. Audit tracked/new-file whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/budget-occurrences/planner-next.md` and
+implement scoped occurrence/Planner state behind the platform boundary. Reuse
+budget-entry, financial-session and convergence lifetimes where appropriate.
+Expose loading, empty, denied and retryable failure distinctly; bind all work to
+instance/person/budget, replace complete reads monotonically and fence stale
+responses. Project only complete snapshots using the shared financial/date
+utilities. Current financial mutations retain their existing journals and receipts.
+
+Then wire retained Planner UI and complete first-empty Open Budget navigation.
+Preserve list/calendar behavior, filters, selection, financial actions and actual
+date-picker/layout lifecycles with complete English/Spanish copy and frontend
+version advancement for UI changes. Phase 06.2, 06.3 and Phase 06 remain In progress;
+no whole acceptance row advances. Continuous website/PWA authorization persists
+through commits and compaction. GCP and deferred desktop are not prerequisites.
+No push or publication is authorized.
+
+## Frozen occurrence history verified; implement coherent reads (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **f167a61**. Frontend
+remains **0.0.112** and shared migration remains **0145**. The pure composition
+excludes closed identities before current calculation and returns complete frozen
+history separately. Current due-date bounds and historical dates remain distinct.
+See [projection evidence](evidence/06.3-occurrence-projection.md).
+
+All **1,450 units**, **1,107 platform cases**, **166 SQL cases**, **twenty mutation/
+recovery smoke cases** and seventeen static tasks pass. All **207 pure TypeScript
+files** meet per-file four-metric 100%. D1250/D1251 preserve corrected new fixture
+failures; D1248 remains open with its earlier cause unestablished. Next unused
+defect **D1252**. No new feature UI or localization change is included.
+
+Private evidence is under `.local/occurrence-projection/`. Use its final
+implementation and coverage bindings. Do not rerun one-shot finalization scripts.
+Serialize build owners and compiled consumers; platform integrations run alone.
+Audit tracked/new-file whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/occurrence-projection/read-next.md` and
+implement a reader-authorized coherent financial snapshot through the existing
+platform boundary. Current accounts/categories/flows, open changes/payments and
+history must share authority and revision. Preserve payments that have no
+customization row; distinguish live open payments from detached or inert records.
+Use existing entity mappers, safe financial utilities and strict result correlation.
+Verify reader/viewer authority, foreign scopes, revocation, malformed responses,
+coherence, cancellation and no financial mutation with actual SQL and adapters.
+
+Then wire scoped Planner state and retained UI, and complete first-empty Open
+Budget navigation. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Continuous website/PWA authorization persists through
+commits and compaction. GCP and deferred desktop are not prerequisites. No push
+or publication is authorized.
+
+## Inline timing review verified; continue history-aware projection (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **365b9f5**. Frontend
+is **0.0.112** and shared migration remains **0145**. Current reader counts and
+exact writer consequences are inline. Mixed reviews preserve one scope, uncertain
+commands retain their exact requests, and explicit current-version recovery remains
+available when a draft cannot retry. See [timing evidence](evidence/06.3-schedule-timing-ui.md).
+
+All **1,436** units, **1,107** platform cases, **251** SQL cases,
+**40** retained browser cases, **20** mutation/recovery smoke cases and
+seventeen static tasks pass. All **206** pure TypeScript files meet per-file
+four-metric 100%. Fifty new browser cases pass in the 46-case expanded run plus
+four added failure-boundary cases. Thirty-six reference note pairs and thirty-six
+Spanish layouts pass. Both catalogs reproduce. D1240–D1247 and D1249 preserve original
+findings and failed evidence in resolved records. D1248 remains open after a
+19/20 smoke failure and unchanged 20/20 diagnostic repeat; the original cause is
+unestablished. Next unused defect **D1250**.
+
+Private evidence is under `.local/schedule-timing-ui/`. Use current final bindings;
+earlier logs and bindings retain their original source scope. Do not rerun one-shot
+preparation/finalization scripts over finished files. Build owners and compiled
+consumers must remain sequential; platform integration runs alone. Audit new-file
+whitespace and use one checked staging/commit process.
+
+**Exact next action:** inspect the current occurrence/history projection boundary,
+following `.local/schedule-timing-ui/occurrence-next.md`, and implement a strict
+history-aware pure projection with authoritative regression fixtures. Current
+schedule dates and labels must not replace frozen historical context or regenerate
+closed positions after timing changes. Preserve detached payments, archived labels,
+stable identities, safe amounts, range semantics and deterministic ordering.
+
+Then expose scoped current/history data through the existing platform boundary,
+wire retained Planner consumers and complete first-empty Open Budget navigation.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA authorization persists across commits and compaction. GCP
+and deferred desktop are not prerequisites. No push or publication is authorized.
+
+## Schedule overview verified; wire inline timing review (2026-11-07)
+
+This checkpoint is committed on **feature/schedule-timing**, based on **560643b**.
+Shared migration **0145** adds current reader-authorized flow schedule counts,
+including viewers and real zeros. Core binds the exact complete child/count set;
+platform owns cancellation, deadlines and target correlation. Existing timing and
+deletion impact reads keep writer-only authority. Frontend remains **0.0.111**.
+
+All **1,431** units, **1,103** platform cases, **156** SQL cases, seventeen static
+tasks and **20** mutation/recovery smoke cases pass. All **205** pure files meet
+per-file four-metric 100%; both raw catalogs reproduce. No new defect was found in
+these gates. Next unused defect **D1240**. See
+[overview evidence](evidence/06.3-schedule-overview.md).
+
+Private evidence, exact commands and current source/report bindings are under
+`.local/schedule-overview/`. Earlier bindings describe earlier source. Do not rerun
+preparation scripts over finalized files. Serialize build owners with compiled
+consumers, audit untracked whitespace and commit through one checked process.
+
+**Exact next action:** wire inline bilingual timing review, following
+`.local/schedule-overview/timing-next.md`. Use one overview read for truthful
+informational customization/closed counts, with failure distinct from zero. Keep
+timing consequences inline after the range note and before starting-position
+controls; final Save accepts the displayed current proposal. No separate timing
+confirmation modal.
+
+Extract pure exact-proposal/coherent-review helpers. Bind root/child versions and
+one scope shared with removals; amount review uses that accepted scope. Extensions
+or cleared end bounds still need review when canonical timing changes. Cancel
+obsolete reads, fence late results and block stale/pending/error reviews. A newer
+root discovered during review leads to the existing explicit fresh conflict flow.
+Pinned uncertain commands retain their original requests and reviews. Preserve
+history/payments/balances and closed guards in both behavior and explanatory copy.
+
+Advance the frontend for shipped UI behavior. Verify actual SQL-backed browser
+journeys and retained synthetic render comparisons, including locales, viewer/edit
+roles, stale proposals/root/scope, mixed edits, revocation, cancellation and exact
+uncertain recovery. Then continue history-aware occurrence consumers, Planner and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and
+deferred desktop are not prerequisites. Continuous website/PWA authorization
+persists through commits and compaction. No push or publication is authorized.
+
+## Retained amounts verified; implement informational schedule overview (2026-11-07)
+
+This checkpoint is committed on **feature/schedule-timing**, based on **279e517**.
+Frontend is **0.0.111** and shared migration **0144** corrects the ordinary reviewed
+flow refresh hint. Exact changed amount reviews now use selected child versions,
+a coherent accepted removal revision or the known latest scope, and pinned
+uncertain commands. D1236's concurrent conflict reset is corrected at the producer;
+restore, explicit invalidation and cursor resync keep their full-entry lifecycle.
+
+All **1,427** units, **1,097** platform cases, **220** SQL cases, **38** retained
+browser regressions, **20** mutation/recovery smoke cases and seventeen static
+tasks pass. All **204** pure files meet per-file four-metric 100%. New browser
+coverage is **32 distinct cases**: thirty unchanged cases from the expanded run
+and two corrected touch cases. That expanded graph failed the original two touch
+cases; preserve its scope. Both catalogs reproduce. D1232–D1239 are resolved with
+original findings retained. Next unused defect **D1240**.
+See [amount editor evidence](evidence/06.3-schedule-amount-ui.md).
+
+Private evidence and bindings are under `.local/schedule-amount-ui/`. Use its
+current `implementation-binding.json` and `coverage-binding.json`; older bindings
+describe earlier sources. `verification-results.json` preserves the failed
+expanded browser graph and omitted policy selector; `verification-completion.json`
+and `touch-correction.log` record the corrected scope. Do not rerun preparation or
+finalization scripts over finalized files. Serialize build owners with compiled
+consumers, audit untracked whitespace and commit through one checked process.
+
+**Exact next action:** implement a reader-authorized current flow schedule
+overview for unchanged customization counts, using the design in
+`.local/schedule-amount-ui/timing-next.md`. Existing deletion/timing impact reads
+require writer authority; do not broaden them or fabricate viewer counts. Return
+an exact schedule/count set with the current complete aggregate, permission and
+scope from one stable authorized snapshot. Preserve explicit native capability
+refusal where the current financial adapter is deferred. Verify request/result
+correlation, scope/authorization, catalog/grant inventories and current counts.
+
+Then wire the retained inline bilingual timing warning, without a separate modal.
+Bind exact canonical proposals, root/child versions and one shared scope; block
+stale/pending/error review, cancel obsolete reads, retain fresh explicit conflict
+review and exact uncertain recovery. Preserve unchanged counters and the reference
+presentation, and explain preserved history/payments/closed guards correctly.
+Advance the frontend for that UI behavior and verify real browser/visual evidence.
+Continue history-aware occurrence consumers, Planner and first-empty Open Budget.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop are not
+prerequisites. Continuous website/PWA authorization persists through commits and
+compaction. No push or publication is authorized.
+
+## Amount operations verified; wire retained editors (2026-11-07)
+
+Shared migration **0143** is committed with this checkpoint on
+**feature/schedule-timing**, based on **4821544**. All **44** final amount cases,
+**48** timing cases, **51** resolution cases and **318** remaining SQL cases
+pass. Actual recovery, portable restore, concurrent writers, revocation and
+frozen-contribution undo are covered. All **1,424** units across 186 files,
+**1,097** platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. All **203** pure files meet per-file four-metric 100%. Both
+catalogs reproduce; frontend remains **0.0.110**. D1230/D1231 are resolved with
+original findings and failed-run scope preserved. Next unused defect **D1232**.
+See [amount operation evidence](evidence/06.3-schedule-amount-operations.md).
+
+Private logs, preparation and source/report bindings are under
+`.local/schedule-amount/`. Use its `coverage-binding.json` and
+`implementation-binding.json`; earlier timing bindings describe earlier source.
+Do not rerun initial preparation scripts over final files. Keep every build owner
+strictly sequential with compiled-output consumers, including SQL tests using the
+actual adapter. Audit untracked whitespace before staging and gate commits in one
+checked process that stops after any failed check.
+
+**Next action:** wire retained amount editing and inline bilingual timing review,
+starting with `.local/schedule-amount/ui-next.md`. Build amount reviews only for
+changed persisted amounts and bind them to the selected baseline/child versions.
+Use the coherent already accepted removal/timing scope, or the known latest
+revision for amount-only changes. Keep uncertain commands pinned; stale-state
+review creates a fresh coherent request only after explicit review.
+
+Read-only reference inspection locates timing warnings inline in ScheduleForm,
+not in a separate timing modal. Preserve that presentation and existing fields.
+The final flow Save accepts displayed current consequences; block it while required
+impact reads are pending, failed or stale. Use the existing conflict-review modal
+for refreshed consequences. Preserve informational customization/closed counts
+through current owned data; do not fabricate them from projections. A changed
+bound classified as unchanged still requires its exact timing review. Translate
+copy and advance the frontend when UI behavior ships. Verify real browser journeys
+for history/payments/receipts, mixed saves, cancellation, conflicts, revocation,
+exact uncertain recovery, locales and keyboard/touch.
+
+Then implement history-aware occurrence consumers, Planner and first-empty Open
+Budget. Current projections alone must not relabel history or reopen closed keys.
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop are not
+prerequisites. Continuous website/PWA authorization persists through commits and
+compaction. No push or publication is authorized.
+
+## Timing operations verified; implement dependent amount editing (2026-11-07)
+
+Shared migration **0142** is committed with this checkpoint on
+**feature/schedule-timing**, based on **ece73a4**. All **48** operation SQL cases
+and **369** selected SQL regressions pass, including actual adapter/journal
+recovery, portable restoration, concurrent financial writers and permission
+revocation under both isolation levels. All **1,422** units, **1,097** platform
+integrations, seventeen static tasks and twenty mutation/recovery smoke cases
+pass. All **203** pure files meet per-file four-metric 100%. Both catalogs
+reproduce; frontend remains **0.0.110**. D1225–D1228 are resolved with original
+findings and failed-run scope preserved. Timing implementation is **a96ffc1**.
+D1229 records an extra EOF blank line and a commit sequence that continued after
+staged whitespace refusal. This follow-up removes exactly one trailing byte,
+updates the unpublished checksum and regenerates both catalogs unchanged. All 29
+baseline/privilege cases pass in 29.2 seconds; original behavioral runs retain
+their scope. Exact corrected hashes use `write-eof-` bindings, while pure coverage
+retains `write-coverage-binding.json`. Commit only from a checked process that
+stops after any staged validation failure. Next unused defect **D1230**.
+See [operation evidence](evidence/06.3-schedule-timing-operations.md).
+
+Private final logs and source/report bindings use `.local/schedule-timing/write-`
+prefixes. Do not rerun `create-write-migration.py`: it predates the qualified alias
+correction and would append duplicate manifest/inventory entries. Current committed
+SQL is authoritative. Earlier read coverage bindings no longer match the new core
+source; use `write-coverage-binding.json` for this checkpoint.
+
+**Next action:** implement explicit dependent schedule amount editing, beginning
+with `.local/schedule-timing/amount-operation-design.md`. Read-only reference
+behavior preserves closed positions when changing only amount; its undo hash
+excludes amount. Verify actual undo using the frozen contribution and reopen with
+the current plan, retaining financial/receipt protection. Define exact complete-save
+review and mixed amount/timing semantics before changing the existing refusal.
+Preserve overrides, immutable history, source/receipt links and all balances.
+Prove authorization, rollback, replay/recovery, restore and concurrent writers.
+Then wire retained amount behavior and bilingual timing review, advancing the
+frontend when UI behavior ships. Keep exact uncertain commands and fresh coherent
+conflict review for mixed edits.
+
+Continue history-aware occurrence consumers, Planner and first-empty Open Budget.
+Raw current projections alone must not relabel historical events or reopen their
+keys. Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop
+validation are not prerequisites. Continuous website/PWA authorization persists
+through commits and compaction. No push or publication is authorized.
+
+## Archival order verified; implement timing writes (2026-11-07)
+
+Shared migration **0141** is committed with this checkpoint on
+**feature/schedule-timing**, based on
+**a6daa3a**. D1224's mixed inherited-label regression fails before correction;
+reviewed removal now archives old effective payment labels before updating root
+metadata. All **144** selected SQL cases and **36** final payment-context cases
+pass, including exact rollback after a later duplicate-name failure. Seventeen
+static tasks, twelve Chromium/WebKit removal/recovery cases and twenty
+mutation/recovery smoke cases pass. Frontend remains **0.0.110**.
+See [archival-order evidence](evidence/06.3-flow-archive-order.md).
+
+Private evidence uses `.local/schedule-timing/mixed-labels-` and `archive-order-`
+prefixes. Both raw catalogs reproduce unchanged. All 203 pure source hashes and
+the coverage report exactly match the earlier 1,420-unit four-metric 100% result;
+that suite and the earlier 1,097 platform cases are not described as rerun here.
+The new rollback case also passes final root type/lint checks. Next unused defect
+**D1225**.
+
+**Next action:** implement explicit reviewed timing operations in migration
+**0142**, using the unapplied private preparation
+at `.local/schedule-timing/timing-write-contract.md` and `operation-design.md`.
+Bind exact proposals, current schedule versions and one scope revision; compose
+disjoint removals and timing targets in a complete save. Keep independent amount
+editing refusal until its explicit semantics are implemented. Capture context
+before root or schedule writes and preserve balances, stable historical keys,
+source/receipt identities, exact replay and full rollback.
+
+The existing resolution writer compares the full frozen schedule definition.
+Extend that compatibility check only for timing changes leaving the particular
+historical position unaffected, with every existing live/identity/guard/version/
+financial/protected-payment check intact. Prove actual undo after safe extension,
+cleared bounds and retained truncation positions. Never reattach affected history
+after a reset or shortening/re-extension. Existing missing historical guards must
+not allow old keys to become actionable. Current pure optimistic flow summaries
+are presentation drafts, not a complete historical event source.
+
+Then continue dependent amount editing, retained bilingual timing confirmation,
+history-aware occurrence consumers, Planner and first-empty Open Budget.
+Phase 06.2, 06.3 and Phase 06 remain In progress. No complete feature-browser or
+pre-push gate, real hosted service, packaged desktop, push or launch is claimed.
+Continuous website/PWA authorization persists through checkpoints and compaction;
+GCP and deferred desktop are not prerequisites.
+
+## Timing-impact review verified; implement atomic operations (2026-11-07)
+
+Shared migration **0140** is committed with this checkpoint on
+**feature/schedule-timing**, based on **917aac5**. The read returns exact canonical
+proposed timing, current authority/versions/revision, recomputed classification
+and position-scoped dependency counts. Scalar calendar counting is bounded and
+preserves safe integer refusal and materialized projection limits. No existing
+mutation safeguard is relaxed. Frontend remains **0.0.110**.
+
+All **109** selected SQL cases pass; all **39** timing cases pass again after the
+fixture-only type correction. All **1,420** units, **1,097** platform integrations,
+seventeen static tasks and twenty mutation/recovery smoke cases pass. All **203**
+pure files meet per-file four-metric 100%, including unimported source. Both raw
+catalogs reproduce. D1221–D1223 are resolved with original findings and negative
+runs retained. See [timing-impact evidence](evidence/06.3-schedule-timing-impact.md).
+Private logs/bindings use `.local/schedule-timing/read-` and `cutoff-` prefixes.
+
+**Next action:** implement explicit reviewed timing operations in complete flow
+saves with migration **0141**. Bind exact proposed timing, target schedule version
+and current scope revision; compose disjoint timing and removal targets at one
+revision. Preserve existing resolved/deleted guards, frozen history, payment
+contributions and receipt/source associations. Archive affected open payments and
+close their immutable positions before clearing affected customizations or live
+links. Recheck authority, full membership and versions transactionally; preserve
+exact replay, full rollback and portable restore coverage.
+
+Before wiring the dispatcher, probe mixed root-label edits with schedule removal:
+its current order updates root metadata before archival. Establish and retain
+pre-edit context for newly archived payments when definitions and labels change
+together. This candidate is unverified and not a read-slice fix. Next unused
+defect **D1224**. Keep amount changes independently refused until their explicit
+operation is defined; dependent amount editing remains required work.
+
+Then implement retained bilingual timing confirmation, history-aware occurrence
+consumers, Planner and first-empty Open Budget. Never turn old historical keys
+into actionable projected events or relabel old history with a new cadence date.
+Preparation remains in `.local/schedule-timing/operation-design.md`; its write and
+projection sections are unimplemented. Existing pure analysis arrays are not a
+persisted historical-guard replacement.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress. No new feature-browser run,
+complete pre-push, real hosted service, packaged desktop, push or launch is
+claimed. Continuous website/PWA authorization persists through checkpoints and
+compaction. GCP and deferred desktop are not prerequisites.
+
+## Starting-position correction verified; implement timing review (2026-11-07)
+
+The D1214 correction is committed with this checkpoint on **feature/schedule-timing**,
+based on **fc65c53**. Only the shared classifier and permanent schedule unit suite
+change runtime/test source. Five new regressions first fail (12/17 total); all
+**1,414** units then pass, with all **202** pure files at per-file four-metric 100%.
+Seventeen static tasks and twenty mutation/recovery smoke cases pass. D1214 is
+resolved with its original finding retained. Exact source/report bindings, the
+negative run and final evidence use `.local/schedule-timing/classifier-` prefixes.
+See [classification evidence](evidence/06.3-schedule-timing-classification.md).
+
+**Next action:** implement the current timing-impact read with migration **0140**.
+Normalize and correlate exact proposed timing, current budget/flow/schedule
+identity, writer authority, versions/revision and position-scoped consequence
+counts. Reuse authoritative calendar lookup; verify bounded last-position lookup
+against existing pure fixtures before relying on the unimplemented SQL sketch.
+Add strict pure schemas, adapter/RPC mapping, both catalogs, cancellation/deadline
+and current-authority SQL tests, and exact per-file coverage. No write is authorized
+by a read result alone. Current dependent-edit refusal remains until reviewed
+atomic operation, recovery/security and projection proof exist.
+
+Preparation in `.local/schedule-timing/operation-design.md`, `read-design.md` and
+`timing-classification.sql` is unapplied and unverified. Preserve recorded
+schedule/position identities and closed guards through resets and shortening/
+re-extension; do not make old payments or source matches actionable again.
+Dependent amount editing remains required work. Then continue occurrence
+consumers, Planner and first-empty Open Budget. Next unused defect **D1221**.
+
+Migration remains **0139** and frontend **0.0.110**. The 439 SQL, 112 deletion
+browser and 1,091 platform results remain scoped to `fc65c53`; they were not rerun
+for this isolated pure correction. No full pre-push, hosted service, packaged
+desktop, push or launch is claimed. Phase 06.2, 06.3 and Phase 06 remain In progress.
+Continuous website/PWA authorization persists through checkpoints and compaction;
+GCP and deferred desktop are not prerequisites.
+
+## Payment context preserved; continue timing classification (2026-11-07)
+
+Migration **0139** is committed with this checkpoint on
+`feature/schedule-deletion`, following UI commit **c8c601a**. Frontend remains
+**0.0.110**. The shared private helper archives open payments' effective financial
+context before schedule, flow and non-replacement account cleanup. Existing
+history, balances, payment values and source/receipt links remain intact. One
+revision/delivery/receipt includes new archives and single-version payment links.
+See [the correction evidence](evidence/06.3-deleted-payment-context.md).
+
+All **439 SQL cases**, **112 deletion browser cases**, **1,408 units**, **1,091
+platform integrations**, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. All **202 pure files** meet per-file four-metric 100%. Both
+catalogs reproduce; actual portable materialization preserves remapped context.
+D1215/D1219 are resolved. D1216–D1218/D1220 retain corrected helper/fixture findings;
+all initial failed runs preserve their original scope. Logs, original fixtures,
+source/report bindings and final cleanup evidence are under `.local/payment-context/`.
+No hosted service, packaged desktop, complete pre-push, push or launch is claimed.
+
+**Next action:** correct D1214. Add the prepared starting-position regression
+cases from `.local/schedule-timing/classifier-tests.ts` to the permanent schedule
+unit suite and run them against the unchanged classifier first. Move the
+starting-position comparison into the initial reset condition, preserving all
+other cadence/end-date semantics. Verify complete pure coverage and affected
+contracts, document actual results and commit the verified dependency.
+
+Then implement current timing-impact review and explicit atomic timing operations,
+keeping ordinary dependent-write refusal until their proof exists. Preparation in
+`.local/schedule-timing/operation-design.md`, `read-design.md` and
+`timing-classification.sql` is unapplied and unverified. Preserve historical
+schedule/position identities and closed guards; no cadence change may reopen a
+recorded payment or recreate a source match. Review history-aware projection
+before enabling a complete Planner consumer. Dependent amount editing remains
+required work; do not silently drop its current refusal or its future operation.
+Next migration **0140**; next unused defect **D1221**.
+
+Continue occurrence consumers, Planner and first-empty Open Budget, then the
+remaining website/PWA track. Preserve D1208/D1209 and all other assigned findings.
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop checks
+are not prerequisites; passing checkpoints and compaction are continuation points.
+Historical entries below retain their original scope.
+
+## Payment context correction under verification (2026-11-07)
+
+Continue on `feature/schedule-deletion`, after UI commit **c8c601a**. Frontend
+remains **0.0.110**. Uncommitted migration **0139** adds one private archival helper
+used before schedule, flow and non-replacement account cleanup. Existing history
+is unchanged; newly detached open payments receive a fully detached deleted
+history snapshot of their effective account/category/transfer context, labels,
+dates and schedule. Applied amounts determine the archived financial magnitude;
+unapplied payment values and states remain intact. No balances, public command
+shape or portable archive format changes. Each outer transaction owns one version
+advance, revision, delivery and exact receipt, including the new history hint.
+
+D1215 has three permanent failing regressions against 0138. All **33** expanded
+SQL cases now pass, including actual capture/materialization for each deletion
+family, exact replay, distinct occurrence contexts, existing closed history,
+imported receipt links, income/transfer context, rollback and access denial.
+D1216–D1218/D1220 preserve corrected helper/fixture failures. Both raw catalogs
+regenerate. All seventeen static tasks, 1,408 units and 1,091 platform cases pass;
+all 202 pure files meet per-file four-metric 100%. These are scoped results.
+
+The initial broader SQL graph finishes **201/226**. D1219 records old assertions
+that assumed history could not grow. Updated assertions pass **178** focused
+cases, with **48 concurrency cases excluded** only from that focused run. New
+archives, links and hints are explicit; all original snapshots/financial values
+and complete rollback comparisons remain protected. A final new fixture's
+Thursday literal was corrected from Sunday-first weekday 4 to 5; runtime logic
+and expected dates did not change. Repeat script lint/types after the full graph.
+
+**Next action:** inspect the running `.local/payment-context/verify-final.sh`
+sequential graph. Static, coverage and full platform stages pass. All **439** SQL cases across
+fourteen files pass, including every deletion concurrency case. All **112** account/flow/schedule deletion browser cases pass in both engines.
+Twenty mutation/recovery smoke cases are running. Logs, original fixtures and
+exact source/report bindings are under `.local/payment-context/`. Complete the
+final evidence, phase/acceptance/inventory updates, formatting/privacy/link checks
+and disposable cleanup before committing. Keep D1215/D1219 open until final proof.
+See [the evidence draft](evidence/06.3-deleted-payment-context.md). Next unused
+migration **0140**, defect **D1221**. Do not change frozen implementation/test
+sources while these final graphs run without preserving the previous scope.
+Then correct D1214 and continue timing operations, occurrence consumers, Planner
+and first-empty Open Budget. All continuous website/PWA authorization persists;
+GCP, deferred desktop and passing checkpoints are not stopping points.
+
+## Retained schedule confirmation verified; preserve payment context (2026-11-07)
+
+The UI checkpoint is committed on `feature/schedule-deletion` after atomic-removal
+commit `796f9df`. Frontend is **0.0.110**; shared migration remains **0138**. Current
+impact confirmation stages removal; complete Save carries coherent child/root/
+revision reviews. Conflicts reread all current omissions in bounded batches,
+including newly observed children. Unknown commands retain exact journal replay.
+See [confirmation evidence](evidence/06.3-schedule-delete-ui.md).
+
+All seventeen static tasks, 1,408 units, 1,091 platform cases, ninety schedule/
+editor browser cases, sixteen entry/order regressions, 38 session cases, twenty
+mutation/recovery smoke cases and sixty retained render pairs pass. All 202 pure
+files meet per-file four-metric 100%. D1213 preserves the initial 3/4 fixture
+failure and corrected 36-case scope. Final logs and source/report bindings are
+under `.local/schedule-delete-ui/`; the final sequential graph completed. No full
+pre-push gate, real hosted service, packaged desktop, push or launch is claimed.
+
+**Next action:** add a permanent failing SQL regression for D1215, then preserve
+open payments' effective financial context before deletion clears their overrides
+or parent definitions. The owned disposable diagnostic in
+`.local/schedule-timing/payment-context-probe.ts` and its log reproduce an actual
+occurrence override followed by reviewed schedule removal: payment values and
+balances survive, but overridden account context does not. Cover schedule, flow,
+account and category deletion, existing history immutability, financial/source
+links, complete rollback, authoritative hints and independent portable restore.
+Reuse existing snapshot contracts and keep one atomic mutation/revision/receipt;
+do not invent context for already detached rows. Investigate archival history
+reuse before adding a new portable field. Current timing refusals stay enabled.
+Next migration **0139**; next unused defect **D1216**.
+
+Then correct D1214's starting-position classifier and implement explicit timing
+operations, occurrence consumers, Planner and first-empty Open Budget navigation.
+Its `.local/schedule-timing/classifier-probe.mjs` is diagnostic evidence, not a unit
+gate. Preserve D1208/D1209 and all other assigned findings. Phase 06.2, 06.3 and
+Phase 06 remain In progress. Continuous website/PWA authorization remains active
+through commits and compaction; GCP and desktop checks are not prerequisites.
+
+## Atomic schedule removal verified; continue retained confirmation (2026-11-07)
+
+The reviewed removal command is committed with this checkpoint on
+`feature/schedule-deletion`, following impact read `bd4fe65`. Shared migration
+**0138** adds the private cleanup helper and extends the existing normalizer and
+complete flow-save transaction. Frontend remains **0.0.109**. See
+[the removal evidence](evidence/06.3-schedule-removal.md).
+
+All 332 selected SQL cases, 1,405 units, 1,087 platform integrations, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass. All
+201 pure TypeScript files meet per-file four-metric 100%; both catalogs reproduce.
+The 63 removal cases cover exact replay and actual durable recovery, preserved
+financial/history/source links, restored data, complete rollback and concurrent
+writers under both isolation levels. D1211/D1212 preserve the initial fixture
+failures and their corrected gates; neither required a runtime change. Private
+logs and exact relative-path source/report bindings are under
+`.local/schedule-removal/`. No real hosted service, packaged desktop, complete
+browser/pre-push gate, push or launch is claimed.
+
+Continue immediately with the retained schedule-deletion confirmation. Pass the
+existing BrowserSession into the flow editor, read current target impact with
+bounded retry and scoped cancellation, and retain readable bilingual warnings.
+Confirming removal changes only the draft; the complete flow Save carries the
+explicit review and commits cleanup atomically. Editor cancellation must send
+no removal command. New unsaved schedules remain local draft operations.
+
+Combine exact removed-child reviews only at one coherent revision/root. On
+conflict, reread all current persisted omissions concurrently and show updated
+impacts before explicit retry, including newly observed children. Keep uncertain
+commands pinned for exact journal replay. Retire stale callbacks on permission,
+session or dialog changes and preserve nested-modal lifecycle. Advance the
+frontend version and verify real SQL-backed browser journeys plus retained visual
+comparisons. Portable preparation is in `.local/schedule-removal/next-slice.md`;
+`flow-removal-review.ts` in that directory is an unapplied, unverified helper
+sketch, not UI evidence.
+
+Then continue timing operations, occurrence consumers, Planner and first-empty
+Open Budget navigation. Next migration: **0139**; next unused defect: **D1213**.
+Preserve D1080, D1164, D1198, D1208 and D1209 and all unrelated assigned findings.
+Phase 06.2, 06.3 and Phase 06 remain In progress. Continuous website/PWA work
+remains authorized through commits and compaction; GCP and desktop checks are not
+prerequisites. Historical checkpoints below retain their earlier scope.
+
+## Schedule deletion impact verified; continue atomic removal (2026-11-07)
+
+The schedule-impact dependency is committed with this checkpoint on
+`feature/schedule-deletion`, based on retained flow-deletion UI commit `5eb2938`.
+Shared migration **0137** adds the stable authorized read; strict schemas,
+exact target correlation, adapter/RPC mapping and both generated catalogs are
+included. Frontend remains **0.0.109**. See
+[the impact evidence](evidence/06.3-schedule-deletion-impact.md).
+
+All 77 selected SQL cases, 1,403 units, 1,086 platform integrations, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass.
+All 201 pure TypeScript files meet per-file four-metric 100%; both catalogs
+reproduce. Current authority, exact child versions/revision, target-only counts,
+partially/fully detached history, read-only behavior and canceled/expired reads have
+executed coverage. Private logs and exact source/report bindings are under
+`.local/schedule-delete-impact/`. The compiled local baseline has its own fixture
+scope; no packaged desktop, real hosted service, complete browser/pre-push gate,
+push or launch is claimed. D1210 is resolved after two failing original
+regressions and the final 77-case pass; initial results retain their source scope.
+No new unresolved slice finding remains.
+
+Continue immediately with explicit schedule removal inside complete `flow.update`
+transactions, using migration **0138**. Add optional reviewed scope revision and
+unique removed child versions; require those children absent from the complete
+schedule patch. Preserve ordinary commands and their existing dependency refusal
+when no explicit review is supplied. Keep current metadata eligibility checks
+before cleanup so removal cannot bypass financial reference rules. Remove only
+reviewed definitions/changes/markers, detach obsolete live links and preserve
+historical identities, existing flow links, financial effects, receipt/source
+associations, sibling schedules and matching guards. One revision/delivery and
+one exact receipt must include the complete save and cleanup. Verify rollback,
+current-authority replay, exact unknown recovery and restored financial links
+before adding the retained editor confirmation. Portable design is in `.local/schedule-delete-impact/next-slice.md` and an
+unapplied helper draft is `.local/schedule-removal/helper.sql`; neither is passing
+operation evidence. Use only supported occurrence/history/transaction hints,
+complete flow aggregates for schedules, and budget invalidation for receipt data.
+
+Then implement timing operations, occurrence-change consumers, Planner and
+first-empty Open Budget navigation. The next unused defect is **D1211**. Preserve
+D1080, D1164, D1198, D1208 and D1209's assigned findings; the previous failed
+browser runs retain their original scope. Phase 06.2, 06.3 and Phase 06 remain
+In progress. Continuous website/PWA implementation remains authorized through
+passing checkpoints and compaction; GCP and desktop checks are not prerequisites.
+
+## Retained flow deletion verified; continue schedule impact (2026-11-07)
+
+The retained bilingual confirmation, toolbar/editor entry points, current-impact
+review, explicit optional product reassignment and exact uncertain recovery are
+committed with this checkpoint on `feature/flow-deletion`, following atomic command
+`d24d5b7`. Frontend is **0.0.109**. See
+[the deletion UI evidence](evidence/06.3-flow-delete-ui.md).
+
+All 42 deletion browser cases and forty retained visual pairs pass. Seventeen
+static/build/component tasks, 1,400 units, 1,080 platform integrations, ten
+Auth/session cases and twenty mutation/recovery smoke cases pass. All 200 pure
+files meet per-file four-metric 100%. The broader browser graph finishes 108/112,
+and its first repeated diagnostic finishes 12/18. These failed runs remain failed.
+The corrected settings fixture passes all twelve final language/engine repetitions;
+D1207 is resolved for fixture lifecycle only. D1208's repeated WebKit cursor-read
+page error and D1209's preference-session bootstrap behavior remain open. No full
+browser or pre-push gate, hosted service, packaged desktop or public launch is
+claimed. Exact source/report bindings and retained diagnostics are under
+`.local/flow-delete-ui/`.
+
+Continue immediately with the schedule-deletion impact read. Private unverified
+schema, unit, SQL, adapter-test and SQL-test drafts under
+`.local/schedule-delete-impact/` are preparation only. Wire the read through the
+existing adapter/RPC boundary, classify sources, generate both catalogs and verify
+current authority, exact target correlation, sibling exclusion, history linked
+only by changes or markers, and read-only behavior. Then add explicit atomic
+schedule/history operations, occurrence changes, Planner and first-empty Open
+Budget navigation. Do not relax existing dependent-schedule write refusal before
+the reviewed command is implemented and proven.
+
+The next migration is **0137** and next unused defect is **D1210**. Preserve D1080,
+D1164 and D1209's assigned follow-ups and D1198's runner option-order limitation.
+Phase 06.2, 06.3 and Phase 06 remain In progress. Continuous website/PWA work remains
+authorized; GCP, desktop validation, pushes and a new chat are not prerequisites.
+Historical checkpoints below retain their earlier evidence scope.
+
+## Atomic flow deletion verified; continue the retained confirmation (2026-11-07)
+
+Implementation has resumed on `feature/flow-deletion`, created from consolidated
+`main` at `25c8155`. The command source is committed with this checkpoint and
+[its evidence](evidence/06.3-flow-delete.md). Frontend remains **0.0.108**;
+shared migration **0136** adds atomic deletion and optional product-mapping
+reassignment. Do not return to the historical implementation worktrees.
+
+All 155 distinct SQL cases, 1,080 platform integrations, 1,400 units, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass.
+All 200 pure files meet per-file 100% statements/branches/functions/lines. Both
+catalogs reproduce. D1196, D1197 and D1199–D1201 are resolved for their recorded
+scopes. D1198 retains the general task-runner forwarding issue: put Turborepo
+cache options before `--` when forwarding test arguments. No unrelated defect
+or private-push blocker is silently resolved. No full pre-push gate, push or
+public launch is claimed. The next unused defect ID is **D1202**, and the next
+migration number is **0137**.
+
+Continue immediately with `FlowDeleteDialog`, using the retained confirmation
+presentation and `StandardModalLayout`. Bind current-impact reads through the
+BrowserSession platform capability, refuse confirmation while impact is unknown,
+retain explicit optional product reassignment, and handle version-conflict rereads,
+current authority and exact uncertain retry. Connect the Flows toolbar and existing
+editor deletion entry, including controller wiring in `FinancialPage`. Complete
+English/Spanish typed copy, native browser journeys and matching retained visual
+comparisons. Advance the frontend version for those UI changes.
+
+Then continue dependent schedule/history operations, occurrence changes, Planner
+and complete first-empty Open Budget navigation. Preserve D1080's financial-use
+category retyping and D1164's shared-settings labeling obligations. Phase 06.2,
+06.3 and Phase 06 remain In progress. GCP and desktop validation are not website/PWA
+prerequisites. Standing continuous implementation remains active through passing
+checkpoints and context compaction; no renewed permission is needed.
+
+Private logs and exact relative-path source/report bindings are under
+`.local/flow-delete/`. The earlier corrected 74-case SQL diagnostic passed before
+the final hint regression; only the final recorded graphs establish the current
+command evidence. The approved external reference remains read-only. Historical
+checkpoints below retain their original evidence and are superseded for next steps.
+
 ## Backup-startup failure during the complete push retry (2026-11-06)
 
 The ordinary push on `8878479` passes both archive suites (222 storage cases and

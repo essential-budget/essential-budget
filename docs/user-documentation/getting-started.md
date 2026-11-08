@@ -33,6 +33,8 @@ When you are ready to keep financial records, configure and save your
 
 To enter or update balances, select your budget and open [Accounts](accounts.md).
 Use [Categories](categories.md) to organize income, expenses and transfers.
+Use [Flows](flows.md) to manage planned entries and their schedules.
+Choose **Open Budget** to continue setup or enter [Planner](planner.md).
 
 ## Comienza tu primer presupuesto
 
@@ -64,3 +66,7 @@ este navegador mientras haya una solicitud pendiente.
 Para introducir o actualizar saldos, selecciona el presupuesto y abre
 [Cuentas](accounts.md#cuentas). Usa [Categorías](categories.md#categorías) para
 organizar ingresos, gastos y transferencias.
+Usa [Flujos](flows.md#flujos) para administrar los movimientos previstos y sus
+programaciones.
+Elige **Abrir presupuesto** para continuar la configuración o entrar al
+[Planificador](planner.md#planificador).

@@ -100,6 +100,14 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_archive_removed_payments: {
+        Args: {
+          target_budget: string | null;
+          transaction_ids: (string | null)[] | null;
+          written_at: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_assert_identity_removal: {
         Args: {
           target_user_id: string | null;
@@ -130,6 +138,13 @@ export type Database = {
           actor: string | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_budget_occurrence_ids: {
+        Args: {
+          target: string | null;
+          family: string | null;
+        };
+        Returns: (string | null)[];
       };
       fn_category_command_input: {
         Args: {
@@ -211,6 +226,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_delete: {
+        Args: {
+          request: DatabaseJson | null;
+          actor: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flow_json: {
         Args: {
           target_budget_id: string | null;
@@ -218,10 +240,37 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_schedule_amount: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          review: DatabaseJson | null;
+        };
+        Returns: undefined | null;
+      };
       fn_flow_schedule_input: {
         Args: {
           input: DatabaseJson | null;
           allow_identity: boolean | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_schedule_remove: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          review: DatabaseJson | null;
+          written_at: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_schedule_timing: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          review: DatabaseJson | null;
+          definitions: DatabaseJson | null;
+          written_at: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -343,6 +392,13 @@ export type Database = {
           input: DatabaseJson | null;
         };
         Returns: boolean | null;
+      };
+      fn_last_schedule_position: {
+        Args: {
+          timing_input: DatabaseJson | null;
+          cutoff: string | null;
+        };
+        Returns: string | null;
       };
       fn_lock_budget: {
         Args: {
@@ -495,6 +551,13 @@ export type Database = {
           occurrence_position: DatabaseJson | null;
         };
         Returns: string | null;
+      };
+      fn_schedule_timing_change: {
+        Args: {
+          old_input: DatabaseJson | null;
+          new_input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_schedule_timing_input: {
         Args: {
@@ -1585,6 +1648,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_occurrences_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budget_ownership_read: {
         Args: {
           request: DatabaseJson | null;
@@ -1646,6 +1715,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_flow_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_schedule_overview_read: {
         Args: {
           request: DatabaseJson | null;
         };
@@ -1762,6 +1837,18 @@ export type Database = {
         Returns: string | null;
       };
       fn_resolution_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_schedule_deletion_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_schedule_timing_read: {
         Args: {
           request: DatabaseJson | null;
         };

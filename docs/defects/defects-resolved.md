@@ -1,5 +1,1996 @@
 # Resolved defects
 
+## D1333: Publication audit confuses canonical product identifiers with account attribution
+
+The private base-tree scanner adds the authenticated account login as an
+unconditional substring identity rule. When that token equals the canonical product
+identifier, eighteen legitimate reverse-domain identifiers are rejected. Existing
+repository hygiene has no findings. Retain configured personal identity checks,
+explicit account-link policy and separate commit metadata review; do not classify
+supported product identifiers as account attribution. Keep the original candidate
+locations and verify the exact base tree again without changing product identifiers.
+
+Resolved (2026-11-08): The corrected audit passes the exact base snapshot:
+1,832 files, thirteen reviewed binaries and seven exact exceptions. Product
+identifiers remain unchanged; personal metadata is isolated through neutral
+publication snapshots and explicit account references stay prohibited.
+
+## D1330: Optional undefined baseline properties can disappear during durable serialization
+
+Review finds that the intent schema composes optional change fields that accept
+an own undefined value. The receipt matcher distinguishes field presence, but
+JSON persistence drops that property. A reloaded intent can therefore differ
+from the original matcher baseline. Reject non-JSON undefined baseline properties
+at the durable intent boundary, preserving explicit null and absent overrides.
+First reproduce the candidate with a focused boundary test; keep public RPC and
+receipt contracts unchanged.
+
+The focused control reproduces the candidate: 13/14 pass and the undefined-value
+rejection fails in 751ms. Preserve `.local/occurrence-intent/undefined-baseline-red.log`.
+The intent refinement now rejects any own undefined baseline value before persistence.
+
+Resolved (2026-11-08): The control reproduces the undefined-property loss before correction. The intent now rejects own undefined values while preserving null/absent fields; all 1,586 units and 1,176 platform cases pass.
+See [intent evidence](../plans/migration/evidence/06.3-occurrence-intent.md).
+
+## D1329: Occurrence journal fixture assumes the empty read fixture contains entities
+
+The first selected journal graph passes the three unchanged flow-journal cases
+but all nine new occurrence cases fail before storage operations. The shared
+`occurrenceSnapshot` deliberately returns empty arrays; the new fixture dereferences
+its missing flow and change. The graph takes 3.488s with no cached tasks. Preserve
+`.local/occurrence-intent/journal-first.log`. Add an explicitly populated, strict
+synthetic snapshot for journal and subsequent mutation-owner controls while keeping
+the existing empty fixture and its read-collection tests unchanged.
+
+Resolved (2026-11-08): A separate populated strict fixture now supplies actual flow/change identities. The existing empty fixture stays unchanged. All twelve selected journal cases and the complete 1,176-case platform graph pass.
+See [intent evidence](../plans/migration/evidence/06.3-occurrence-intent.md).
+
+## D1328: Baseline immutability control mutates a sibling fixture instead of its source
+
+Review finds that the new baseline test passes a frozen clone into the constructor
+but later mutates its unfrozen sibling. That does not directly prove detachment
+from the actual constructor input. Build the checked baseline from the mutable
+source, assert distinct nested identities, mutate that same source and separately
+compare construction from deeply frozen input. Keep the original immutable-state
+expectations and full pure coverage gate.
+
+Resolved (2026-11-08): The checked baseline now receives the same mutable source that is later changed. Distinct nested identities, unchanged pinned values and separate frozen-input construction pass in the complete unit graph.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1327: Form test helper infers only open statuses for ordering controls
+
+The first static graph passes eleven of seventeen tasks in 13.311s, with two
+cached tasks, before core typing rejects the closed-event exclusion fixture.
+Its convenience helper inferred peers from the open projection, narrowing statuses
+to scheduled/pending although the production command accepts the full occurrence
+contract and explicitly excludes closed rows. Type that helper parameter from the
+actual command signature and retain both closed-status assertions. Preserve
+`.local/occurrence-form/static-first.log`; production types remain unchanged.
+
+Resolved (2026-11-08): The helper parameter now uses the production command signature. Both closed-status controls remain; all seventeen final static/build tasks pass in 21.101s with three cached tasks.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1326: Date-placement fixture assumes the second monthly occurrence is next month
+
+The same first focused run fails the exact-rank case because its selected peer
+is January 15: the shared schedule generates both the first and fifteenth of
+each month. The form correctly finds no peer on the requested February 1 date.
+Select the peer by its explicit payment date, assert that fixture identity, and
+retain the exact large decimal rank expectation and exclusion controls.
+
+Resolved (2026-11-08): The fixture selects February 1 explicitly and independently asserts occurrence position three. Exact rank and closed/current/other-date exclusions pass without production changes.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1325: Locked-category fixture projects before installing its referenced category
+
+The same first focused run fails the new transfer-category case during fixture
+projection, before the form validator runs. Its override names a category added
+only after setup returns. Construct the complete current-reference fixture before
+projection and baseline creation, then exercise valid, missing and same-account
+transfer destinations. Preserve the original failed run.
+
+Resolved (2026-11-08): The locked-category fixture installs its referenced category before constructing the baseline. Valid, missing, null and same-account transfer destinations pass in the complete unit graph.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1324: New occurrence form tests import a nonexistent freeze helper
+
+The first focused form/money run passes 60 of 64 cases in 5.15s. Two new
+immutability cases call `deepFreeze`, while the existing shared fixture exports
+`freeze`. Preserve `.local/occurrence-form/units-first.log`. Use the existing
+helper and retain deep immutability assertions; no production change is needed.
+
+Resolved (2026-11-08): The existing recursive freeze helper is used. The corrected focused run passes all 64 form/money cases; the final complete graph passes 1,572 units, including the later added explicit-null case.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1323: Prepared route documentation finalizer contains an unescaped line break
+
+A syntax-only check rejects the prepared private finalizer after the D1322 finding
+is added: an ordinary quoted replacement string contains literal line breaks.
+The finalizer has not run and has changed no documents. Escape those breaks and
+require compilation plus the existing passing-gate assertions before its one-shot
+execution. Preserve the original runtime evidence and keep final documentation,
+formatting and privacy audits pending until they actually execute.
+
+Resolved (2026-11-08): The prepared finalizer now compiles before execution. No documentation was finalized by the rejected preparation; final artifact checks and the one-shot guard remain required.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1322: Calendar may replay a consumed link focus after manual reselection
+
+Review of the new focus prop finds that Planner passes null whenever selection
+moves away from the last linked event, then passes the same prior focus object
+if that event is selected again. The calendar effect depends on that prop but,
+unlike the grid, does not remember the consumed revision. It can therefore call
+`gotoDate` again without a new query or mode change, potentially moving from the
+user's browsed month when selecting an adjacent-month event. This is a scoped
+review candidate, not a reproduced failure. Finish the running source-bound
+graph unchanged, then add an actual linked-event, browsed-month, alternate-
+selection and reselection regression before changing the lifecycle. Preserve
+new query and actual mode-change focus behavior.
+
+The private actual-browser probe reproduces the candidate before correction:
+after selecting Payday and reselecting the linked adjacent-month Groceries event,
+the calendar moves to December and loses `fc-day-other` at the original assertion
+(`consumed-focus-red.log`, one failed case). Add the same assertions to the
+permanent query lifecycle case. Remember the consumed revision in the mounted
+calendar, while allowing a new query revision or actual remount to focus normally.
+
+Resolved (2026-11-08): The actual-browser control reproduces an unintended jump after manual reselection. The calendar now consumes each revision once per mount. Both permanent engine cases and the complete final Planner graph pass while new-query and mode focus remain active.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1321: Private calendar layout fixture ambiguously selects the options action
+
+The first whole-calendar visual graph fails before capture because the new
+fixture uses the global toolbar helper for Calendar Options. Both the toolbar
+button and calendar-title button have that accessible name, so the helper's
+visibility check violates strict locator uniqueness. Preserve
+`calendar-layout-final.log` and its traces. Use the existing calendar-title
+control, as the permanent route tests do, and retain normal actionability,
+translations, settled-animation checks, all layout profiles and bounds assertions.
+No production control or shared helper change is required by this fixture finding.
+
+Resolved (2026-11-08): The fixture uses the existing calendar-title action with normal actionability. All eight profiles and 48 captures pass after the original eight failed preparations; no production or shared-helper change was made.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1320: New scroll bounds fixture targets an obsolete grid viewport class
+
+After registering the missing scrolling module, both browsers now find the
+selected target, but the new bounds predicate still times out (`scroll-fixed.log`,
+33.153s). Private instrumentation confirms the grid moves from scroll position 0
+to 2719 and renders selected row 62. The fixture awaits `.ag-body-viewport`, which
+does not exist in the installed grid; its mounted scroll viewport is
+`.ag-grid-viewport`. Preserve the failed predicates and private probe traces,
+correct only the fixture selector, and retain full row bounds and repeated-query
+assertions. No additional production lifecycle change is justified by this failure.
+
+Resolved (2026-11-08): The fixture now measures and scrolls the installed grid viewport. Both engines pass full selected-row bounds and returning-query assertions, then the complete Planner graph passes.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1319: Private scroll diagnostic retains a relative import from its original location
+
+The first temporary instrumentation build succeeds, but its copied browser fixture
+still resolves `../tests/mutation-fixture.js` from the private directory. The
+runner reports a missing module and no tests run (`scroll-probe.log`). Restore
+production source in the checked cleanup, correct the private fixture import,
+and reuse only the explicitly instrumented build for diagnostics. This attempt
+establishes no runtime result and cannot count as final verification.
+
+Resolved (2026-11-08): The corrected private import reaches the intended runtime probe. Diagnostic source is restored and all final gates use uninstrumented production code. The earlier no-test attempt remains preserved.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1318: Planner virtualized selection cannot scroll without the registered grid API module
+
+The new sixty-row deep-link regression fails in both engines at the original
+five-second selected-row assertion. The target remains outside the rendered
+viewport even though the toolbar reflects a selection (`scroll-final.log`,
+33.648s). Installed dependency inspection shows `ensureNodeVisible` belongs to
+`ScrollApiModule`, absent from the shared registration list. The production
+module API therefore cannot perform the requested reveal; small three-row
+cases cannot establish scrolling. Register the dependency module before grid
+creation, preserve both failed traces, and rerun the unchanged actual bounds/
+selection/repeated-query assertions plus affected shared-grid consumers.
+The first corrected run reaches the selected row in both engines, then exposes
+the separate D1320 fixture bounds selector. Instrumentation confirms native
+scrolling; remove all probes before final gates.
+
+Resolved (2026-11-08): Registering ScrollApiModule enables native row reveal. The sixty-row controls pass both engines with complete viewport bounds and repeated-query focus. The final complete Planner and affected shared-grid graphs pass.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1317: Calendar daily-limit choices omit the retained visible selected marker
+
+Review of the completed 20/30 daily-limit controls finds that the current rows
+expose `aria-current` but render only their labels. The read-only retained control
+renders a checkmark beside the selected limit. Without it, reopening Calendar
+Options gives sighted users no indication of the saved value. This belongs to the
+current daily-choice completion scope. Add a permanent selected-row marker
+assertion, reproduce before correction, restore the existing shared icon, and
+compare retained row geometry at matching widths, themes and text scales.
+Keep the mandated shared modal and translated labels.
+
+The permanent marker assertion fails before correction with zero icons in the
+selected row (`limit-marker-red.log`, 23.766s). The shared retained checkmark is
+now rendered for the saved daily limit; browser, static and layout verification
+remain pending for this final presentation change.
+
+Resolved (2026-11-08): The shared visible checkmark passes the permanent marker assertion. Twelve retained row pairs have zero differences, and all eight whole-calendar profiles/48 captures pass and are reviewed.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1316: New route fixture waits inside a calendar-options dialog after saving closes it
+
+Both language controls reach the native route/search/selection/back-forward and
+mounted-page assertions, then the first targeted run times out selecting 30 events
+per day. The trace shows that selecting 20 already closed Calendar Options, as
+implemented and retained; the fixture never reopened it. Preserve
+`routes-targeted.log` (two failed, one interrupted, ten not run, one passed;
+1m51.844s). The exact browser process was interrupted gracefully after both
+identical failures, and the checked chain stopped with exit 130.
+
+Reopen options for each saved choice, verify dismissal and persistence, and reopen
+for the selected-state capture. Keep production behavior, deadlines and all prior
+route assertions unchanged. The interrupted deep-link case is not passing
+or failing evidence for its behavior. Correct D1315's reviewed empty-calendar
+assertion before rerunning the entire targeted graph.
+
+Resolved (2026-11-08): The fixture reopens options after each saved limit and checks dismissal and persistence. Both languages and engines pass in the complete graph.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1315: New cross-budget route fixture expects the grid-only empty message in calendar mode
+
+Preparation review of the new held-read route case finds an incorrect empty-state
+assertion: it opens an explicit calendar route but waits for `planner-empty`, which
+is rendered only by grid mode. The intended replacement did not match the formatted
+fixture text before the checked graph started. Preserve the first targeted graph;
+do not edit consumed source while it runs. Correct the assertion to require the
+empty calendar and absence of selected/financial events, retaining the held-read,
+other-budget isolation, malformed-route and empty page-error checks. This fixture
+finding does not establish a production defect or passing browser evidence.
+
+Resolved (2026-11-08): The empty-calendar assertion retains held-read scope replacement and absence of selected financial events. Both engines pass in the final complete graph.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1314: Planner mode units omit an explicitly undefined optional property
+
+The first route coverage graph passes all 1,508 units but correctly fails the
+per-file gate: `planner-navigation.ts` has 97.36% branch coverage at its saved-mode
+fallback. The fixture covered an absent property, not an own optional property
+whose value is undefined. Preserve `.local/planner-routes/coverage-first.log`.
+Add the valid explicit-undefined case with the independent expected grid default;
+retain the schema, fallback and all four 100% thresholds. Static checks did not
+run because the checked chain stopped at coverage.
+
+Resolved (2026-11-08): The explicit undefined-property case passes in the complete 1,508-unit graph. All 212 pure files meet each unchanged 100% metric, bound to the final pure sources.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1313: Initial retry-focus probe accepts an adjacent-month calendar cell
+
+The first D1312 probe passes while asserting only the selected event's date-cell
+attribute. Its December 9 target also appears in November's six-week calendar
+under an adjacent-month cell, so that assertion does not establish month focus.
+Preserve `.local/planner-routes/retry-focus-red.log` as an insufficient initial
+control, not a reproduced failure or a correction. Strengthen the unchanged
+journey to require the target cell to belong to the active month, then run the
+control before modifying production behavior. Keep native calendar rendering and
+original deadlines.
+
+Resolved (2026-11-08): The permanent control requires the December cell to belong to the active month. The insufficient first probe remains recorded; the strengthened regression and correction pass without deadline changes.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1312: Retried Planner view changes skip selected-event date focus
+
+Code review during saved-preference verification finds that `changeMode` updates
+the selected event's calendar date only after its first successful synchronous
+save. If storage refuses that save, the retry closure reruns only the preference
+write. A successful retry can therefore switch to calendar while retaining the
+previous viewed date instead of revealing the selected event's payment date.
+Selection identity remains stored; this finding concerns visible focus. The
+existing persistence retry case has no selected event and does not cover it.
+
+Complete the shared selection-focus lifecycle in the immediately following
+Planner view-route/deep-link dependency. Add an actual refused-save/retry case
+with a selected event outside the currently viewed month, retain storage-before-
+publication, and coordinate mounting and late query targets without timers.
+This is a code-review candidate, not a reproduced browser failure or a passing
+check. Keep it open until the focused regression and correction establish both.
+
+The strengthened active-month control reproduces this candidate before any
+production change: `retry-focus-month-red.log` fails at the original five-second
+assertion with the target still marked `fc-day-other` (20.028s graph). The earlier
+passing probe is insufficient under D1313. Implement and verify shared mounted
+focus across actual mode changes, retries and deep links.
+
+Resolved (2026-11-08): The active-month control reproduces before correction and passes both engines after shared mounted focus. The complete final 52-case graph covers refused storage, successful retry and payment-date focus.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1311: Native download attribute does not use the registered streamed attachment
+
+The explicit-download attempt passes all eight first-empty reload cases but fails
+both personal recovery cases at the original filename assertion. Each browser
+offers an opaque UUID with a `.js` suffix instead of `essential-budget-backup.zip`.
+Preserve `native-targeted.log` (8/10, 1m21.069s) and its traces. No encrypted archive
+or successful recovery is established by that attempt. Keep the fixed filename,
+native event and full archive assertions; do not add a fetch/Blob fallback.
+
+The first owned-frame attempt keeps the target mounted throughout the dialog but
+blocks scripts in its sandbox. Chromium recovery passes; WebKit's archive request
+bypasses the service worker and reaches the static server's 404. Preserve
+`frame-targeted.log` (1/2) and its trace. This is distinct from D1308's producer
+cancellation: the response has the static server headers, not the worker refusal.
+
+The current frame is unsandboxed and starts at about:blank; only the existing
+validated same-origin, one-use archive URL is targeted. The worker supplies an
+attachment ZIP with nosniff, or an empty refusal, never script or HTML. Both dialogs
+retain early page-unload cleanup and the original streaming/encryption boundaries.
+Both dialog-closure controls pass with a new assertion that the owned frame is
+removed. Actual native recovery in both engines remains under verification.
+
+**Resolution (2026-11-08):** The HTML download attribute and the script-sandboxed frame both bypassed streamed delivery in at least one engine. The final owned about:blank frame is unsandboxed and targets only the existing validated same-origin one-use archive URL. Worker responses remain encrypted ZIP attachments with nosniff or empty refusals; no arbitrary content is embedded. The frame persists through delivery and is removed with the dialog. The final mixed browser graph passes both engines, including frame disposal, native filename, no parent beforeunload, encrypted recovery and reload page-error assertions.
+
+## D1310: Pagehide-only correction restores the known WebKit unload-read race
+
+After the first D1308 correction, the full personal recovery graph passes 16/16,
+but Planner finishes 36/38. Two WebKit first-empty reload cases reach the correct
+content, then fail the unchanged empty page-error assertion on `fn_changes_read`.
+Preserve `planner-lifetime-final.log` and its traces. The error occurs 70–83 ms
+after reload starts. D1276's retained diagnostic already establishes that WebKit
+cancels fetches between beforeunload and pagehide, allowing reconciliation to
+restart unless the owner is retired early. Do not undo that read protection or
+filter the browser errors.
+
+The native download link currently lacks the HTML download attribute. Verify a
+native-click regression that records whether the actual attachment action emits
+beforeunload, then make both archive Save links explicit downloads and preserve
+the existing early session retirement. Replace the new synthetic unload-while-ready
+probe with this actual-action assertion; keep native download, encrypted recovery,
+reload and page-error assertions unchanged. Do not infer success before executing
+both paths. The preceding pagehide-only change is a failed intermediate approach.
+
+The native-action regression fails in `native-download-red.log` (25.849s): the
+attachment downloads under the intermediate lifecycle, but actual Save emits
+beforeunload. Both archive Save buttons now carry the native download attribute.
+The entire `main.tsx` file is restored byte-for-byte to the earlier passing
+38-case implementation, preserving early read cancellation and page restoration.
+Verify native downloads and all first-empty reload paths together before the
+remaining recovery and integration gates.
+
+**Resolution (2026-11-08):** The pagehide-only experiment is reverted: main.tsx exactly matches the earlier complete 38-case Planner pass. The final correction confines archive navigation to its owned frame and retains beforeunload read retirement. An actual native-action assertion replaces the new synthetic probe; the final 24-case mixed recovery/reload graph passes with original deadlines and page-error assertions.
+
+## D1309: Private offer diagnostic creates a different output directory
+
+The offer-lifetime diagnostic reproduces D1308 and retrieves worker records, then
+its afterEach JSON write fails because the prepared output directory still uses
+the first diagnostic name. Preserve `export-offer-diagnostic.log` and its trace.
+The trace retains the complete evaluate result: registration is followed by a
+producer cancellation and offer removal. Decode that result into private evidence;
+correct the diagnostic directory before any further use. This does not change
+production behavior or turn the failed recovery run into passing evidence.
+
+**Resolution (2026-11-08):** The diagnostic output directory is corrected. The original failed trace retains the complete worker evaluate result; decoding it recovers registration, producer cancellation and removal times. This preserves the evidence despite the secondary JSON-write failure, without claiming the diagnostic recovery journey passed.
+
+## D1308: Personal export Save does not produce a native download event
+
+The full personal-export graph reaches a ready encrypted export in its first two
+Chromium cases, but both time out at the existing native download-event wait
+after clicking Save. The isolated database source capture has already completed;
+archive recovery and the new preference-adoption assertions have not run yet.
+The graph is interrupted after these identical failures; preserve
+`.local/planner-preferences/personal-export.log` and its results. Inspect the actual
+click, anchor lifetime, navigation and service-worker delivery before assigning a
+cause. Do not extend deadlines or replace the native download assertion with a
+programmatic fetch. Platform and smoke steps have not run.
+
+The first isolated trace reproduces the timeout. The native request does occur;
+the service worker returns 404 with its no-store refusal headers, and the page
+then navigates to the browser error document. This excludes a missing click or
+missing native navigation as the immediate cause. Instrument offer registration,
+removal and worker lifetime before changing delivery behavior.
+
+The offer diagnostic records registration followed 424 milliseconds later by a
+producer `cancelled` message and removal. Source review traces the preceding
+Planner lifetime change: `beforeunload` now disconnects the browser session, even
+though attachment navigation can leave the current page active. Add a regression
+that dispatches this cancelable navigation signal while the offered link remains
+visible, then retain the original native click/download and recovery assertions.
+Keep actual `pagehide` retirement and persisted-page restoration coverage.
+
+The permanent canceled-navigation regression fails before the correction: the
+ready Save link disappears after `beforeunload` without leaving the page.
+Preserve `export-lifetime-red.log` (25.445s). Maintenance still cancels on unload
+announcement; browser-session retirement now belongs to actual `pagehide`, with
+the original persisted `pageshow` reconnection unchanged. Native-download and
+complete recovery verification remain pending.
+
+**Resolution (2026-11-08):** The archive attachment was announcing top-level beforeunload, which disconnected its producer before the download request. The final owned dialog frame contains attachment navigation while preserving the original early read cancellation. Both engines pass actual native download without a parent unload event; all sixteen personal recovery cases, eight first-empty reload cases and four owner budget recovery cases pass. The intermediate pagehide-only attempt remains failed evidence under D1310.
+
+## D1307: New Planner guide describes preference scope as a group
+
+Documentation review finds the new English and Spanish guide saying saved Planner
+choices belong to the account and group. The actual existing preference key uses
+the connected instance and person; hosted scope additionally distinguishes the
+project origin. Replace the group wording with connected instance in both
+languages. The current instance/person isolation regression remains unchanged;
+no preference scope or storage migration is required.
+
+**Resolution (2026-11-08):** Both guide languages now state the connected-instance and account scope. Review matches the existing preference key and hosted-origin binding; the unchanged person/instance isolation case passes in the complete platform suite. No runtime behavior or storage scope changes.
+
+## D1306: Rapid viewport return leaves the active financial tab outside view
+
+The complete Planner rerun fails its existing Chromium active-tab bounds assertion
+before the new settings assertions execute. The trace records viewport changes
+393 to 1024 to 393 within about sixteen milliseconds; the final narrow capture
+shows Planner clipped on the right. The current reveal handler observes element
+size only. A coalesced return to the same observed size may miss the intermediate
+scroll reset, but callback evidence is needed before declaring that the cause.
+Preserve `full-planner-fixed.log` and its trace. Instrument actual resize/observer
+delivery without changing assertions, then verify an owned viewport-resize signal
+if the evidence confirms that missing path. No fixed delay or relaxed bound.
+
+The native-callback diagnostic reproduces one failure in three runs. The failed
+run records the final viewport resize at width 393 with scrollLeft zero, and no
+corresponding element-size callback after the initial narrow measurements. An
+owned window resize listener now invokes the same animation-frame reveal handler
+and is removed with the observer on cleanup. Original assertions remain unchanged;
+repeated browser and full-suite verification are pending.
+
+**Resolution (2026-11-08):** The native-callback diagnostic reproduces a viewport resize with scrollLeft zero and no new element-size callback. An owned window resize listener invokes the existing frame-based reveal and is removed on cleanup. All six unchanged rapid-resize repetitions and all 38 Planner cases pass without delays or relaxed bounds.
+
+## D1305: Enlarged Spanish Planner settings tab text clips on narrow screens
+
+The first complete settings capture run passes six cases and fails both Spanish
+150% text cases. At width 393 the Row Headers label has scroll width 216 pixels
+inside a 165-pixel label box, and the screenshot clips the final words. Preserve
+`settings-layout.log`, `settings-layout-results/` and the partial captures in
+`.local/planner-preferences/`. Allow the retained segment labels to wrap, add the
+same bounds assertion to the permanent enlarged Spanish Planner journey, and
+repeat full layouts and English retained comparisons. No label is shortened.
+
+**Resolution (2026-11-08):** Settings tab labels wrap without shortening text. The permanent enlarged Spanish journey, six repetitions and all 48 final layout captures pass; twelve retained English header pairs remain equal.
+
+## D1304: New export assertion assumes every captured RPC uses a request envelope
+
+The first D1303 browser control reaches the encrypted download offer, then its
+request inspection fails before the intended default assertion. The trace log
+contains other RPC bodies without a `request` key. Match the existing fixture's
+optional-envelope parser before filtering for the strict personal-export begin
+operation. Preserve `device-defaults-red.log`; it does not reproduce the product
+candidate yet. Rerun the exact default assertion before changing production code.
+
+**Resolution (2026-11-08):** Request inspection permits unrelated RPC bodies without a request envelope before filtering the strict export operation. The corrected control first reproduces missing defaults, then passes in both engines and the complete recovery graph.
+
+## D1303: Explicit device export omits untouched Planner defaults
+
+Review finds that the current export UI forwards optional scoped preferences
+unchanged. Fresh Planner defaults are month grouping, five daily events and an
+unspecified default layout, while omitted export fields deliberately preserve
+older server choices. Explicitly including this device can therefore archive
+different effective Planner choices if the person has never changed them here.
+Add an actual UI capture regression before correcting the current export boundary;
+keep backward-compatible omission semantics for older API payloads.
+
+The corrected control reproduces the missing three fields in
+`device-defaults-red-second.log`. Current explicit export now captures validated
+effective defaults without modifying scoped stored preferences; explicit zero,
+null and saved layouts remain unchanged. Older direct API omission semantics
+remain covered by SQL controls. Final unit, browser and recovery checks are pending.
+
+**Resolution (2026-11-08):** Explicit current-device capture validates and copies effective Planner defaults before export, preserving explicit zero/null and saved layouts without writing local storage. The new refusal reproduces before correction; units, both-engine default-export controls, SQL omission compatibility and all sixteen encrypted recovery cases pass.
+
+## D1302: Retained settings comparison samples tab colors during transition
+
+The first twelve paired header comparisons match words, fonts and geometry but
+record 21 color differences on the two segment labels. The values are intermediate
+alpha/color blends after tab selection, sampled at different transition frames.
+Preserve `reference-layout.log`, `reference-controller.log` and `reference-layout/`
+under `.local/planner-preferences/`. Wait for the actual running CSS animations to
+finish before measurement; keep exact color and 0.1-pixel geometry comparisons.
+No production style change or passing visual comparison is established yet.
+
+The second comparison still records 25 transition-color differences; its wait
+checks light-DOM animations and misses native buttons inside segment shadow roots.
+Preserve the second log and capture directory. Observe those actual shadow button
+animations as well before measuring; do not disable animation or relax comparison.
+
+All twelve paired comparisons then pass, including the repeat after label wrapping.
+The whole-layout bounds run also passes eight cases, but manual screenshot review
+finds some captures during segment color/ripple transitions. Preserve those bounds
+results and captures; apply the same actual-animation readiness recursively through
+shadow roots before final whole-screen capture. No assertion or product behavior
+changes are needed for this remaining evidence correction.
+
+**Resolution (2026-11-08):** The capture fixtures wait for actual running animations through light and shadow DOM without disabling animation. All twelve exact retained pairs and 48 final whole-settings captures pass. Reviewed narrow enlarged English/Spanish and light/dark captures show settled tab colors and complete labels.
+
+## D1300: Private settings comparison preparation duplicates imports and exposes return ASI
+
+Pre-execution review of the new private settings fixtures finds three imports
+already supplied by the copied current test prefix. It also finds extracted
+multiline JSX following an unparenthesized return, which would trigger automatic
+semicolon insertion. Remove only the redundant imports and parenthesize the
+expression before running the comparison. No product source or assertion changes;
+no failed runtime or visual pass is claimed from this preparation review.
+
+**Resolution (2026-11-08):** Duplicate fixture imports were removed and the extracted multiline JSX return was parenthesized before execution. Twelve retained header pairs ultimately pass; no failed product runtime is attributed to these preparation errors.
+
+## D1299: Planner resize fixture samples coordinates while grid columns are moving
+
+The first complete Planner graph fails its English Chromium persistence case:
+the intended 70-pixel resize leaves the name column at 248 rather than 318 pixels.
+The trace shows `ag-column-moving` immediately before mouse-down and an account
+header drag during the gesture. The fixture reads raw coordinates immediately
+after modal dismissal without waiting for the resize target to become stable.
+Preserve `full-planner.log` and its trace under `.local/planner-preferences/`.
+Wait for actual target actionability before measuring and dragging, retain the
+exact 70-pixel/storage/reload assertions, and verify repeated browser runs.
+No product resize correction or complete graph pass is established yet.
+
+**Resolution (2026-11-08):** The fixture waits for resize-handle actionability before sampling coordinates. Exact 70-pixel, storage and reload assertions pass twelve repetitions and in the complete 38-case Planner graph.
+
+## D1298: New Planner migration fails local catalog regeneration
+
+The first current catalog regeneration exits after 1.746 seconds with the
+disposable boundary's sanitized `docker exec failed` error. Preserve
+`.local/planner-preferences/catalogs.log`; no catalog pass is claimed. Review
+finds migration 0147 marked shared despite replacing helpers introduced by hosted
+migration 0122 and referring to hosted roles. Confirm the failing SQL boundary
+with private diagnostics before correcting the migration scope; the hosted-only
+45-case SQL pass does not verify local migration selection.
+
+The diagnostic repeat confirms PostgreSQL exit 3: role `anon` does not exist
+in the local catalog. Mark 0147 hosted, matching the helpers and roles it extends,
+then regenerate both catalogs and run the existing migration regression suite.
+The original failures remain preserved; no local role or permission is added.
+
+**Resolution (2026-11-08):** Migration 0147 is hosted, matching the existing private helpers and role boundary. Both local and hosted catalogs regenerate unchanged; all eleven migration regressions pass. No local hosted role is introduced.
+
+## D1297: Device adoption accepts a projected Planner object instead of serialized JSON
+
+Review of the new adoption helper identifies that JSON text extraction also
+serializes objects. A synthetic projected `{ version: 1 }` object passes the
+schema after extraction even though the archive column requires a JSON string.
+The new refusal test fails while five cases pass; preserve
+`.local/planner-preferences/device-sql-string-type-red.log`. Require the projected
+field to be a string before parsing, retaining malformed text, null, array and
+schema refusal controls. This finding concerns the new Planner adoption field;
+it does not establish a defect in the unchanged display-preference handling.
+
+**Resolution (2026-11-08):** Adoption requires serialized Planner JSON before parsing and refuses objects, arrays, null and malformed text. All 45 selected SQL cases and sixteen personal export/recovery browser cases pass, including remapped live and inactive references.
+
+## D1296: Planner settings fixture clicks the covered shadow tab button
+
+The first eight-case persistence browser graph passes four cases and times out
+in the four English/Spanish reload cases. The trace shows the visible Ionic
+segment host intercepting pointer events intended for its shadow tab button;
+the page remains responsive. Preserve `layout-browser-first.log` and its trace
+results under `.local/planner-preferences/`. Click the actual segment host and
+verify its accessible tab selection, without forced clicks or longer deadlines.
+
+**Resolution (2026-11-08):** The fixture clicks the segment host and verifies accessible tab selection. All eight targeted persistence cases and all 38 final Planner cases pass without forced clicks or longer deadlines.
+
+## D1295: Retained header checkmark uses an unsupported icon property
+
+The third layout UI static graph completes fifteen of seventeen tasks and
+rejects the new header checkmark: the shared Icon accepts color through its
+style property, not a color prop. Preserve
+`.local/planner-preferences/layout-ui-static-third.log`; use the existing typed
+style API and rerun the gate without changing the intended color or layout.
+
+**Resolution (2026-11-08):** The checkmark uses the shared typed style property. Static/build checks, retained header comparisons and final settings layouts pass with the original color and position.
+
+## D1294: Grid presentation typing incorrectly narrows library measurement input
+
+The first layout UI static graph completes fourteen of seventeen tasks, then
+rejects the shared grid hook types. Stored schema widths can explicitly be
+undefined, while the library pinning type also allows boolean and undefined.
+The new measurement interface incorrectly requires the stricter presentation
+shape. Keep raw measurements limited to the fields consumed by capture; type
+applied pin/sort state separately against the library contract. Preserve
+`.local/planner-preferences/layout-ui-static-first.log` and rerun the static gate
+without casts or suppressed errors. The 1,501-case coverage pass is separate.
+
+The second static attempt stops in core fixture typing: inferred presentation
+values are narrower than the deliberately nullable/optional raw measurements
+under test. Annotate that fixture as `MeasuredGridColumn[]`; preserve
+`layout-ui-static-second.log`. Runtime validation and assertions stay unchanged.
+
+**Resolution (2026-11-08):** Raw measured widths accept the library optional shape, while applied pin/sort state remains separately typed. The nullable fixture uses the measurement type. All seventeen static/build tasks pass without casts or suppressed errors; coverage remains complete.
+
+## D1293: Initial Planner layout fixtures assume the wrong active column position
+
+The first layout coverage run passes 1,493 cases and fails two new fixtures.
+A newly introduced account follows its saved historical predecessor before that
+predecessor is filtered out, so it precedes the static columns in this fixture.
+The expected order incorrectly placed it last. A second fixture takes the last
+resolved column as the account and instead duplicates a static field. Preserve
+`.local/planner-preferences/layout-coverage-first.log`; compare retained insertion
+behavior, correct the independent expected order and select the fixture account
+by explicit identity. Historical non-reactivation and all metadata assertions
+remain required. No implementation correction is established by these failures.
+
+The later measurement fixtures repeat the positional assumption for a static name
+column after missing columns are inserted: 1,500 cases pass and one fails in
+`layout-ui-coverage-first.log`. Select that assertion's column by its stable field
+identity as well; retain the independent complete reversed-order assertion.
+
+**Resolution (2026-11-08):** The independent retained insertion expectation and identity-based fixture lookups are corrected. All 1,502 units pass; all 211 pure files meet 100% statements, branches, functions and lines, with original complete-order and non-reactivation assertions retained.
+
+## D1292: Whole-repository formatting catches an unformatted session fixture
+
+The final format check flags `browser-session.integration.test.ts`, after the
+complete runtime gates pass. The checked chain stops before final root analysis;
+the audit correctly refuses the missing formatting pass. Preserve
+`.local/occurrence-browser/format-final-first.log` and the original fixture bytes.
+Apply the formatter, verify that the parsed TypeScript structure is unchanged,
+then repeat formatting and final root checks. No test or assertion may be removed.
+**Resolution (2026-11-08):** Applied the formatter only. The complete parsed
+TypeScript node/token structure matches the preserved fixture exactly, including
+all assertions. Whole-repository formatting passes; final root types, lint,
+source, licenses and artifact checks pass in an eight-task graph (one cached,
+15.501s). Hygiene covers 1,931 source files and 64 build artifacts. The private
+syntax/source binding preserves this relationship to the 1,166-case platform pass.
+
+## D1291: Resizing financial navigation can leave the active tab outside its viewport
+
+Review of the final 393-pixel enlarged Spanish captures finds the selected
+Planner tab partly outside the horizontal segment viewport. Its text fits its
+own button and the segment can scroll, so the existing label-width checks pass.
+The installed segment scrolls on initial load/value change but does not observe
+subsequent width changes. Add active-tab viewport checks across narrow/wide/narrow
+resize, then coordinate scrolling with mounted button/container measurements.
+Preserve deliberate user scrolling, keyboard focus and cleanup of observers and
+scheduled frames. The previous 48 captures retain their limited assertion scope.
+
+The new narrow/wide/narrow browser assertion fails before the correction in a
+23.154s graph, confirming the viewport regression independently of screenshots.
+The correction observes mounted segment/buttons, schedules bounded frame work
+and scrolls only when the active button falls outside the measured container.
+Resize does not mutate financial state; disposal removes the observer and frame.
+Final verification remains required.
+
+Resolution: Mounted segment/button size observation now reveals the active tab after viewport or font changes and cancels its scheduled frame on disposal. The new narrow/wide/narrow assertion fails before the correction, then passes in the complete 30-case browser run and all eight final layout profiles. Deliberate user scrolling remains available.
+
+## D1290: Enlarged-navigation replay loses its return-to-Planner keyboard action
+
+The complete 30-case browser replay passes its first fourteen Chromium cases,
+then the enlarged Spanish navigation case reaches Categories but remains there
+after the next Enter press. All four label-width assertions pass. Preserve
+`verified-browser.log` and the navigation trace under `.local/occurrence-browser/`.
+Inspect the actual Ionic transition, focused element and page readiness before
+assigning a product or fixture cause. Keep keyboard activation, both URL checks,
+complete-label bounds and the final financial-content assertion intact.
+
+Trace follow-up: the second focus resolves to the Planner tab with
+`aria-selected="true"` from the outgoing page, only milliseconds after the URL
+changes. The Categories header mounts afterward. This establishes that URL
+readiness alone lets the fixture target the outgoing tab. Wait for the incoming
+Categories content and selected tab before focusing its unselected Planner tab;
+retain the same Enter action and final route/content assertions.
+
+Resolution: The incoming Categories tree and selected tab must be ready before focusing its unselected Planner tab. The same Enter, URL, full-label and final financial-content assertions pass three repetitions in each engine. No product behavior or deadline changes.
+
+## D1288: Batch cancellation masked the authorization failure that caused teardown
+
+Routing manual refresh through the shared queue fixes the held-batch regression,
+but five existing authority cases receive cancellation instead of denied,
+membership-required or unauthenticated; 64 cases pass. A collection publishes its
+terminal failure before rejecting, and that publication synchronously retires
+the owner. Let these self-interrupting collection reads settle their own running
+operation while queued work still cancels immediately. Generic effects retain
+immediate active cancellation. Preserve the original authority assertions.
+
+Resolution: Queued work still cancels immediately; self-interrupting collections retain their own terminal authorization result. Generic active effects preserve immediate cancellation. All original authority assertions and the new denied-after-abort case pass in the 1,166-case suite.
+
+## D1287: Expected held-batch regression failure left a test promise unobserved
+
+The first manual-batch regression correctly fails because a manual read starts
+while another batch is held; nine other cases pass. Its early assertion failure
+also leaves the held promise unobserved when fixture cleanup aborts the session.
+Attach a rejection observer immediately and release the held gate during cleanup,
+while retaining the awaited assertions on the successful path. Preserve the
+original failed graph and its separate unhandled cancellation diagnostic.
+
+Resolution: The fixture observes the held promise immediately and releases its gate during cleanup. Its regression still proves manual reads wait for admission, and the corrected complete platform graph has no unhandled cancellation.
+
+## D1286: Manual Planner refresh bypasses session read batching
+
+The complete 28-case browser run passes 27 cases but Chromium retains a stale
+alert after manual retry. The trace contains only the initial six successful
+occurrence requests; neither refresh reaches a new occurrence endpoint. Manual
+collection refresh bypasses the session batches used by convergence and can
+contend with other admitted work. Establish a deterministic held-batch regression
+and route public refresh through the same bounded owner without nested waits.
+The initial alternative hypothesis about two synthetic lost responses remains
+unestablished; do not treat it as a production diagnosis or weaken retry checks.
+
+Resolution: Public manual refresh and convergence now share the coalesced bounded read owner, and cursor admission releases before joining refresh. The deterministic held-batch tests, all 1,166 platform cases and both-engine stale retry cases pass. The earlier fixture-response hypothesis remains unestablished.
+
+## D1285: Four financial tabs clip labels at enlarged Spanish text
+
+The eight whole-screen cases produce 48 captures without page overflow, but
+manual review at 393 pixels and 150% Spanish text finds clipped category and
+Planner tab labels. The new fourth tab exposes insufficient navigation width.
+Preserve filled wide-screen tabs while allowing narrow navigation to scroll,
+and check complete labels and keyboard navigation before committing. The original
+layout assertions establish container bounds, not unclipped tab contents.
+
+Resolution: Narrow financial navigation scrolls at natural label width while wide tabs still fill their row. Complete-label checks and keyboard navigation pass three repetitions in each engine; all 48 refreshed screen captures pass and the enlarged narrow layouts are reviewed.
+
+## D1283: Planner lifecycle tests omitted their browser-global type declarations
+
+The final static graph passes fourteen tasks, including all 28 component cases,
+but the Node-library script type check rejects `window` and `PageTransitionEvent`
+inside the new browser evaluation callbacks. Add narrow local declarations as
+used by the existing browser runner; keep the actual page events and assertions.
+The preceding 1,485-unit, 211-file coverage graph passed and retains its scope.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1282: Retired realtime clients can still request credentials within an active session
+
+The expanded real-SDK restoration test passes socket retirement but observes a
+fourth credential request after the last subscriber closes, where only the three
+admitted calls are expected. Session activity alone does not establish connection
+ownership. Review also finds that an old credential failure or malformed frame
+can notify entries belonging to a replacement connection. Fence transport and
+credential callbacks by their exact client, scope failure notification to that
+client, and retain immediate/delayed restoration plus fresh admission assertions.
+
+Resolution: Credential admission, decoding and failure fan-out now require the exact current client. Real-SDK replacement/restoration and late-credential regression tests pass within the complete 1,166-case platform suite.
+
+## D1281: Planner headings lost retained wording, net-flow color and small cell geometry
+
+The first mounted retained-cell comparison exposes missing positive/negative
+net-flow color, a three-pixel mobile statistics height difference, a missing
+four-pixel gap and the unneeded line-height wrapper on amounts without payments.
+Review of the original title formatter also shows that both the current month
+label and the initial private fixture title differ from its start-of-period
+wording. Restore translated retained titles, semantic amount coloring and the
+measured spacing; correct the isolated fixture from the actual formatter.
+Recheck all states, widths, themes and enlarged text before claiming parity.
+
+Resolution: Retained start-of-period labels, semantic net-flow colors and measured mobile/amount spacing are restored. All 36 paired cell comparisons pass text, font/color, word geometry and progress width/color; Spanish layouts and final screen captures also pass their scoped checks.
+
+## D1280: Isolated Planner visual fixture imported a type as a runtime value
+
+The first retained-cell comparison cannot mount because its private source
+adaptation preserved a non-type AG Grid interface import under the current Vite
+transform. No comparison passed in that attempt. Mark the isolated interface
+imports as type-only, retain the original failure and rerun the actual renderers.
+The product imports already distinguish the interface correctly.
+
+The second isolated attempt reaches rendering but fails because the shared
+currency formatter requires an explicit locale while the retained renderer
+previously supplied two arguments. Adapt that private binding to the English
+comparison locale; the current renderer keeps its actual localized formatter.
+Neither failed attempt supplies visual evidence.
+
+The next measured comparison passes twelve narrow pairs, then its raw DOM-text
+node count differs on desktop: the retained labels and interpolated labels have
+different text-node boundaries. Compare rendered word ranges, styling and
+geometry instead of framework node partitioning; preserve the failed assertion.
+
+Resolution: The private renderer adaptation uses type-only imports, explicit English currency locale and rendered-word geometry instead of framework text-node boundaries. All 36 retained cell pairs and 36 Spanish layouts pass; original fixture failures remain preserved.
+
+## D1279: A disposed realtime session can be reopened by a retained page-show callback
+
+The persisted-page journey restores the grid correctly but both browser engines
+report an uncaught cancellation object. The actual realtime SDK retains a
+page-show callback after disconnect and attempts to construct the old scoped
+transport. Its authorization guard throws outside subscription admission.
+Retired sessions must remain unable to open sockets or dispatch credentials
+without throwing from that retained callback. Verify the real SDK lifecycle,
+new subscription rejection and both browser restoration journeys.
+
+Resolution: Retired clients receive an inert closed transport and cannot admit new subscription work. Real-SDK immediate/delayed restoration integrations and both-engine persisted-page journeys pass. Vendor listener retention remains separately open as D1289.
+
+## D1278: Intended calendar correction did not match the actual callback source
+
+The first lifecycle replay still fails the day-selection assertion because the
+edit searched for an ISO-string expression while the actual callback uses the
+shared date-only formatter. No production date correction was applied in that
+replay. Preserve its failures, replace the exact inspected expression with an
+asserted single match, and verify the resulting diff before repeating the picker
+journeys. Other lifecycle results retain their own executed scope.
+
+Resolution: The inspected current-date expression is replaced directly and verified in the diff. Both-language, both-engine picker cases pass the original selected-day assertion; the ineffective first attempt remains failed evidence.
+
+## D1277: Revocation test assumes a refresh button survives background denial
+
+The WebKit stale-read case passes failed-read retention and retry, then waits on
+a disabled/detached refresh button after authority is removed. Background reads
+can revoke the owner first. Trigger the real foreground reconciliation event after
+removing authority and assert the denied view with no financial rows; keep the
+manual failed-read/retry assertions. The complete original graph passes fourteen
+and fails twelve cases, completing three of four tasks in 5m36.183s. Original
+artifacts remain under `.local/occurrence-browser/`; no failed case is counted as
+a pass. The focused overlay diagnostic also fails, as expected.
+
+Resolution: The revocation fixture now triggers actual foreground reconciliation and asserts authority removal without depending on a button that may already disappear. Both engines pass manual failed-read retention/retry and revocation.
+
+## D1276: Page reload leaves reconciliation work active during document unload
+
+Three WebKit Open Budget cases reach the correct destination and reload, then
+record fetch access-control page errors. Traces show old-document change reads
+starting during reload. React unmount cleanup does not run for document navigation.
+Retire the browser session on page hide and reestablish the remembered session on
+persisted page show. Preserve credential storage and verify reload and restoration
+without filtering browser errors.
+
+The instrumented replay confirms WebKit cancels fetches after `beforeunload`
+but before `pagehide`; those caught failures can start further reconciliation
+reads while the document is departing. No `unhandledrejection` event accompanies
+these native access-control diagnostics. Cancel owned work at `beforeunload` as
+well as `pagehide`, retaining the real reload and error assertions.
+
+Resolution: Owned work is canceled at before-unload and page-hide, and persisted page-show reestablishes the remembered connection. Both engines pass all first-empty reload and persisted-restoration journeys with the original page-error assertions.
+
+## D1275: Calendar date callback overwrites a chosen day with the range start
+
+All four real Planner picker cases browse, cancel and reopen correctly, but
+selecting November 19 leaves the displayed date at November 1. The calendar
+callback publishes `view.currentStart`, which is the month boundary, immediately
+after `gotoDate` receives the selected day. Publish the calendar current date,
+keeping the explicit today value separate, then repeat the actual picker journeys.
+
+Resolution: The date callback publishes the calendar current date rather than the visible range start. Both-language, both-engine picker journeys preserve browsing/cancel behavior and commit the selected day only.
+
+## D1274: Synchronous Planner refresh races dismissed overlay removal
+
+Four account-header save cases in the 26-case browser graph fail with React DOM
+removal errors after committed account edits. A focused diagnostic preserves the
+error and identifies an already detached account `ion-modal` that React attempts
+to remove from its portal parent. Planner closes the editor and synchronously
+publishes a refresh from the dismissal callback. Reconcile from the committed
+React lifecycle after overlay removal, for both reused financial editors, and
+verify the same saves without hiding page errors.
+
+Resolution: Editor dismissal updates React state before scheduling reconciliation after overlay removal. Both languages in both engines pass account-header saves and refreshed committed balances with no page errors.
+
+## D1273: Outlined badge styles need canonical keyword casing and declaration spacing
+
+The third presentation static graph finds three mechanical SASS violations in
+the new outlined badge rule: two `currentColor` keyword cases and one missing
+blank line after custom properties. It stops after seven cached tasks of sixteen
+in 1.859s. Apply the style fixer without changing the inherited text color or
+border. Canceled concurrent tasks are not passing evidence.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1272: Planner port passes optional props and icon styles outside current contracts
+
+The second presentation static graph completes fifteen of seventeen tasks in
+17.142s and fails web type checking. Optional search/style props explicitly pass
+undefined, an icon uses an obsolete color prop, a known category lookup remains
+optional to TypeScript, and badge CSS variables are outside the plain React style
+type. Omit absent search props, use the current icon style contract, express badge
+variants in SASS and retain the snapshot-established category lookup invariant.
+Do not weaken exact optional checking or add unsafe casts.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1271: Read-batch inventory uses an unsupported classification spelling
+
+The first presentation static graph stops at source classification: the new
+read-batch coordinator was labeled `effectful`, while the inventory enum uses
+`effect`. Correct the classification name without changing coverage scope. The
+failed graph completes two cached tasks of sixteen in 433ms. The preceding
+independent coverage graph passes; that does not make this static graph passing.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1270: Planner range assertion expects ordinary spaces instead of ICU thin spaces
+
+The presentation coverage run passes 1,484 cases and fails one moved-range
+assertion. The shared formatter correctly returns localized thin spaces around
+the range dash; the independently specified January date endpoints match. Use
+explicit Unicode thin spaces in the expected English range, retaining exact
+endpoints and the shared formatter. The failed graph completes two of three tasks
+in 19.815s; no coverage pass is inferred from that run.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1269: Initial Planner cells omit retained financial presentation
+
+Reference review finds planned-only amount cells, unadjusted due dates, plain
+status labels and generic badges/progress in the initial grid. Group headings
+also use a different arrangement. Port the retained amount/date/progress/header
+components with typed bilingual labels and scoped visual evidence before claiming
+Planner presentation parity. Income progress must become successful when its goal
+is met; the inspected threshold ordering selects warning first at that boundary.
+
+Resolution: Retained financial display facts and cells now show original/remaining amounts, moved dates/ranges, progress and group statistics. Income at its goal is successful. All 211 pure files reach per-file four-metric 100%; both-engine financial cases and 36 measured retained cell pairs pass.
+
+## D1268: Financial reconciliation batches compete for bounded transport slots
+
+The expanded sixteen-case Planner/Open Budget browser graph passes fifteen cases
+and fails the last WebKit case before the grid loads. It finishes three of four
+tasks in 2m36.997s. The trace shows four budget cursor reads starting together,
+then separate account/category/flow refreshes. The three-worker occurrence read
+competes with those batches and personal reconciliation for the four shared data
+slots. Its bounded automatic retry begins near the browser assertion deadline.
+Preserve the original trace and failure. Coordinate these session-owned read
+batches, retain concurrent reads within each batch, keep transport admission and
+retry bounds, and verify cancellation, overload and actual browser startup.
+
+Resolution: One active bounded session batch coordinates personal, entry, cursor and collection reads while retaining concurrent independent reads inside each batch. All 1,166 platform cases and both-engine startup journeys pass; transport and retry bounds are unchanged.
+
+## D1267: Calendar remount conflates its viewed date with today's date
+
+Review finds the initial calendar passes its selected/viewed date as `now` and
+always mounts the month view, even after a different view was selected. This can
+highlight a selected future day as today and reset week/day mode after switching
+through the grid. Keep the explicit session-local current date separate from the
+viewed date, pass the chosen view on mount, and synchronize the visible range
+through the calendar lifecycle. Verify both behaviors in browser tests.
+
+Resolution: Explicit session-local today, selected view and viewed date are separate. Both engines pass grid/calendar remount, day-view and Today assertions.
+
+## D1266: Planner remount loses grid selection and calendar overflow ignores Enter
+
+Three initial browser cases reach the grid and calendar with the expected
+financial values, then lose selected-row state after returning to the grid.
+Selection synchronization runs before the new grid API is ready and has no
+readiness dependency. Both overflow cases reach the more-events link, but Enter
+invokes the library's key handler without the outer click-capture path, so the
+shared modal does not open. Preserve the original six-case graph and diagnostic
+traces under `.local/occurrence-browser/`. Synchronize selection on grid readiness
+and route keyboard activation through the same validated overflow handler.
+
+Resolution: Grid readiness now synchronizes retained selection, and overflow Enter/Space uses the same validated handler as click. Both engines pass selection round trips and shared overflow modal assertions.
+
+## D1265: Initial Planner browser journeys enter a session retry state
+
+All six initial Planner browser cases fail before the grid becomes available;
+the graph completes three of four tasks in 1m33.137s. Both engines return the
+bootstrap, financial prerequisites and all six occurrence pages successfully,
+but render the session-level retry state. Preserve
+`.local/occurrence-browser/browser-initial.log` and `browser-initial-results/`.
+Trace the actual state transition and caught exception before assigning cause;
+do not weaken readiness, balance, page-error or cleanup assertions.
+
+Triage correction: the initial statement that all cases stop before the grid is
+incorrect. Examination of every case establishes one initial Chromium session
+failure, three return-to-grid selection failures and two keyboard overflow
+failures. The original claim is retained here with this correction. The initial
+English Chromium trace contains no occurrence-page request; the earlier aggregate
+request inspection used a different case. Its personal settings invalidation
+arrives while all three financial prerequisite reads hold adapter slots. Personal
+convergence starts budget/navigation and bootstrap refresh together, exceeding
+the unchanged four-call admission bound. A local admission failure during
+bootstrap refresh retires the session. Sequence the changed session prerequisites
+before the dependent personal reads, keeping those independent reads concurrent.
+Private diagnostic runs reach the grid without establishing a fix: the first
+launcher found no tests, and the two real diagnostic attempts fail on selection.
+Their logs and traces remain in the same private evidence directory.
+
+Resolution: Changed session prerequisites settle before dependent personal reads; bounded session batches prevent reconciliation fan-out contention. The actual delayed browser-composition integrations and both engines pass without increasing transport admission.
+
+## D1264: Calendar badge localization edit omits a closing JSX delimiter
+
+The third Planner static graph passes nine of sixteen tasks, then lint rejects
+the calendar badge expression at its closing element (9.868s). The earlier
+formatting attempts also recorded this syntax failure; their shell orchestration
+incorrectly continued into the next command. Preserve
+`.local/occurrence-browser/localization-format.log`, `style-format.log` and
+`static-third.log`. Restore the missing delimiter and use checked sequential
+subprocesses so formatting failures stop the verification chain. No runtime
+acceptance is inferred from any interrupted graph.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1263: Retained calendar SASS needs the current style conventions
+
+The second Planner static graph stops at forty style findings before any task
+completes (1.233s). Preserve `.local/occurrence-browser/static-second.log`.
+Thirty-seven findings are mechanical syntax/spacing conventions; three selectors
+refer to the calendar library's camel-case view classes. Apply the current SASS
+format and use equivalent class-token attribute selectors for those vendor-owned
+names. Preserve colors, dimensions, specificity and the unchanged style gate.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1262: Calendar overflow callback names an unsupported navigation view
+
+Review of the pinned calendar implementation shows that returning `none` from
+`moreLinkClick` requests a view named `none`; it does not suppress the built-in
+popover. The initial Planner draft would attempt unsupported navigation while
+opening its shared modal. Handle the actual overflow-link click before the
+calendar's handler, retain native keyboard activation and use the mounted day's
+validated date. Verify overflow selection and dismissal in both browser engines.
+
+Resolution: Overflow now intercepts validated click and keyboard activation before the vendor handler, then opens the standard modal. Both browser-engine overflow cases pass without an unsupported view name.
+
+## D1261: Planner badge and progress punctuation bypass typed catalogs
+
+The first Planner static graph stops at the localization gate with five literal
+findings in grid badges/progress and calendar amounts/badges. Four of sixteen
+tasks pass (two cached), in 3.89s; the graph does not establish build or component
+success. Preserve `.local/occurrence-browser/static-initial.log`. Put complete
+badge, progress and signed display patterns in the English/Spanish catalogs and
+format their numeric parameters with the explicit formatting locale. Keep the
+localization gate unchanged.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1260: Planner header imports a nonexistent grid renderer parameter type
+
+The first Planner UI type graph passes both shared library builds, then rejects
+`IFullWidthCellRendererParams`, which the pinned grid package does not export.
+Preserve `.local/occurrence-browser/ui-types-initial.log` (two of three tasks pass,
+10.416s). Use the supported typed cell-renderer parameters for full-width rows;
+keep the discriminated row checks and rerun the static gate. No runtime or visual
+result is inferred from the partial graph.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1259: Cursor-gap fixture uses the changes shape for a resync result
+
+The second occurrence-state static graph passes fifteen of seventeen tasks, then
+platform test typing rejects the new resync fixture's `changes` field. The actual
+resync variant requires a reason and has no changes array. Preserve
+`.local/occurrence-state/static-second.log` and the initial passing session test's
+limited fixture scope. Parse the corrected history-pruned result through the
+strict shared schema, preserving the entry reload and stale-data assertions.
+
+Follow-up: the next static graph passes thirteen of seventeen tasks but the
+corrected fixture imports its validator from the package root, which does not
+export it. Preserve `static-third.log` in the same private evidence directory.
+Use the existing public `change-cursor` subpath; no production export or schema
+change is needed. The original fixture contract correction remains required.
+
+Resolution: the final seventeen-task static/build graph passes in 18.116s. All 1,146 platform cases pass with the corrected strict cursor fixture, and all 1,476 units retain per-file four-metric 100% coverage. Original failed graphs remain preserved; no schema, assertion or deadline was weakened.
+
+## D1258: Nested freeze assertion does not narrow its schedule union
+
+The first occurrence-state static graph passes ten of seventeen tasks before
+the core test type check refuses inserting a monthly day into an unnarrowed
+schedule union. The complete unit coverage graph had passed; this is a test-source
+type failure, not runtime verification of the remaining static tasks. Preserve
+`.local/occurrence-state/static-initial.log`. Narrow the synthetic schedule to its
+actual monthly variant before asserting that its frozen array rejects mutation.
+Keep the mutation assertion and all schema variants, then rerun the required gates.
+
+Resolution: the final seventeen-task static/build graph passes in 18.116s. All 1,146 platform cases pass with the corrected strict cursor fixture, and all 1,476 units retain per-file four-metric 100% coverage. Original failed graphs remain preserved; no schema, assertion or deadline was weakened.
+
+## D1257: Recursive snapshot freezing overconstrains the built-in values overload
+
+The first occurrence-state unit graph stops in the core build before any tests.
+The explicit `Object.values<unknown>` overload requires an index signature even
+after an unknown value is narrowed to an object. Preserve
+`.local/occurrence-state/units-initial.log`. Normalize built-in object values into
+an explicitly unknown array before recursion, without casts or weakening persisted
+snapshot validation. Verify copied nested records, arrays and primitive leaves
+after the corrected build; no runtime result is claimed from the failed graph.
+
+Resolution: the corrected core/platform build and focused unit graph passes all
+five state cases and all three tasks in 6.078 seconds. Nested current/historical
+objects, arrays, primitive leaves and copied input independence remain tested.
+
+## D1256: Oversized-response control can fail on an absent sibling fixture
+
+Review finds that the retained oversized whole-snapshot control supplies one
+response after paging begins three concurrent families. An unexpected sibling
+request could produce the same `retry_later` result before the body limit is
+observed. The former whole-snapshot shape also fails the new raw-page contract
+independently of its size. Preserve earlier passing runs with that limited scope.
+Use six strictly valid family pages, with one oversized historical record and
+five empty families. Assert that the oversized page is reached and every request
+has a response. Keep the existing transport limit, the separate successful
+8,000-record traversal and exact request counts, then rerun the platform gate.
+
+Resolution: all 1,129 platform cases pass with the corrected control. Every raw family page is strictly valid and supplied, the oversized historical page is observed, and exactly seven HTTP calls occur including bootstrap. A relaxed body limit would allow this complete snapshot and fail the expected-refusal assertion. The independent 8,000-record positive traversal still passes. Final platform lint and type checking pass after this review correction.
+
+## D1252: Complete occurrence snapshots can exceed the existing transport bound
+
+The new reader returns all current financial inputs and frozen history in one
+response. A strict, valid synthetic snapshot with 8,000 detached historical
+records exceeds the existing 8 MiB hosted data-response limit. The actual shared
+transport refuses it with `retry_later`; all 1,118 platform integration cases
+pass, including this capacity-boundary reproduction. This is safe refusal, not
+usable large-budget delivery. Preserve `.local/budget-occurrences/platform-initial.log`
+and the synthetic regression in `hosted-data-transport.integration.test.ts`.
+
+Add bounded pages and complete same-revision assembly before Planner consumes
+this read. Preserve the transport limit, authoritative budget permissions,
+invalidation/cancellation, exact entity identities and complete-history guards.
+Do not truncate a successful snapshot, invent a resource quota or call current
+small-fixture SQL evidence proof of large-budget delivery. The current migration
+and read contract are uncommitted; their initial verification retains that scope.
+
+Resolution: bounded family pages and strict complete assembly now deliver all 8,000 synthetic historical records through the actual shared HTTP transport. Real disposable SQL verifies record and UTF-8 page bounds, individual-record refusal, current authority and stale committed revisions. All 100 selected SQL cases and 1,129 platform integrations pass. The existing 8 MiB transport limit remains; complete history and exact counts are required. Initial whole-response refusal is preserved as the original defect evidence.
+
+## D1255: SQL paging fixtures violate existing names and misidentify retained history
+
+The initial expanded paging database graph passes 22 of 24 cases. Its generated
+accounts share one name, violating the existing per-budget unique-name constraint
+before the read begins. The UTF-8 paging case delivers all seven rows but expects
+two historical IDs that differ from the shared fixture's actual 280/281 identities.
+Preserve `.local/budget-occurrences/paging-boundaries-initial.log` and its private
+Docker diagnostic. Give synthetic accounts unique names and assert the actual
+retained identities; keep all byte, count, ordering and completeness boundaries.
+
+Resolution: the corrected expanded database graph passes all 24 cases in
+20.262 seconds. Record and UTF-8 paging, exact identities, count/byte bounds,
+authority and committed-revision refusal remain enforced.
+
+## D1254: Large-page transport fixture supplies only its first page response
+
+The first paged adapter graph passes 107 of 108 cases. Its new 8,000-record
+delivery case fails with `retry_later` because the HTTP harness consumes response
+callbacks, while the fixture supplies only one page callback for 85 page requests.
+Preserve `.local/budget-occurrences/paging-adapter-initial.log`. Supply all expected
+responses and retain exact page-count, complete-data and byte-bound assertions;
+do not infer delivery success until the corrected case runs.
+
+Resolution: the corrected focused adapter graph passes all 108 cases in 2.166
+seconds, including complete 8,000-record delivery through 85 bounded pages.
+No production limit or completeness assertion changed.
+
+## D1253: Heterogeneous page assembly needs its inferred row union explicitly
+
+The initial paging type-check graph fails at the final family-array flattening:
+TypeScript infers account rows for a callback that can also return the other five
+strict row types. No runtime verification passes from this graph. Preserve
+`.local/budget-occurrences/paging-types-initial.log`. Supply the existing inferred
+page-item union to `flatMap`, retaining final strict complete-snapshot parsing and
+without introducing a cast or weakening any entity schema. Resolution: the corrected core/platform type-check graph passes all three tasks
+in 9.388 seconds. The explicit type is inferred from the page schema; final
+complete-snapshot validation remains intact. Runtime paging verification continues.
+
+## D1251: New deferred and inert payment fixtures fail during database setup
+
+The first history-aware projection database graph passes four of six cases. The
+new deferred and inert variants fail with the sanitized disposable database
+execution error. Their setup changes a previously reconciled receipt payment to
+a manual payment. Preserve `.local/occurrence-projection/database-initial.log`
+and inspect private operation diagnostics before changing assertions or production
+code. The initial output does not establish which database invariant refused the
+fixture. The private diagnostic identifies `fk_source_identities_transaction`:
+the fixture changed one half of a mutual source link with immediate constraints.
+Defer the fixture's mutually dependent updates and enforce all constraints again
+before taking the snapshot. Production behavior and assertions remain intact.
+The first diagnostic wrapper was shadowed by the existing local runner; its
+existing private error capture supplies the exact constraint. Resolution: the corrected six-case database graph passes with all constraints
+enforced before the command and after its result. The four previously passing
+cases, all financial assertions and original failures remain preserved.
+
+## D1250: New projection fixture expected the wrong running-balance shape
+
+The initial occurrence-projection unit run passed twelve cases and failed the
+transfer case because its new assertion expected an ID-to-balance object. The
+existing running-total contract returns complete account snapshots in an array;
+both observed balances were correct. Correct the assertion to compare the complete
+unchanged input account snapshots, retaining the archived maximum-safe amount and
+zero future transfer controls. Original log:
+`.local/occurrence-projection/units-initial.log`.
+
+Resolution: the corrected focused run passes all thirteen tests. The complete
+unchanged account snapshots and maximum-safe archive remain asserted.
+
+## D1249: Final formatting finds an unformatted mixed-review integration fixture
+
+The first final `format:check` refuses one file,
+`packages/platform/tests/flow-schedule-impacts.integration.test.ts`, after all
+functional gates finish. Preserve `.local/schedule-timing-ui/format-initial.log`
+and the pre-format fixture. Apply the formatter, verify the exact TypeScript token
+sequence is unchanged, update the final implementation binding and rerun formatting.
+No runtime, assertion, deadline or pure-source change is intended.
+
+The first private lexical check scans a template literal without parser context
+and misclassifies the rest of the file as literal text. Preserve its failed
+`format-token-initial.log` and checker. Use the actual TypeScript parser to compare
+syntax-leaf kinds and exact token text, with zero parse diagnostics on both files.
+This verification correction must not bypass the full formatting gate.
+
+Resolution: The formatted fixture passes its formatting check. Both parsed files
+have zero diagnostics and identical sequences of all 1,821 syntax-leaf token kinds
+and exact token texts. Only this test file's final implementation hash changes;
+production and all pure-source/report bindings remain unchanged. The original
+format failure, initial scanner diagnostic and parser-based proof are preserved.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1247: Inline visual fixture misidentifies the amount control and its offset
+
+The initial comparison renders all 36 note pairs and 36 Spanish layouts without
+horizontal overflow or page errors, then reports 24 differences, all the vertical
+coordinate of the control labeled Amount. The selector actually captures the
+first-payment number, and its position follows the intentionally taller corrected
+warning copy. Preserve `.local/schedule-timing-ui/visual-initial/` and the initial
+log. Select the actual text amount input and require both following controls to
+move by exactly the measured note-height difference. Keep every other geometry,
+style, overflow and focus assertion; no product layout change is warranted.
+
+Resolution: The fixture selects the actual amount input and verifies following offsets against the exact measured note-height delta. All 36 corrected pairs have zero differences, and 36 Spanish layouts pass. No application layout changed.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1246: Missing retained child blocks both retry and current-version recovery
+
+A concurrent reviewed removal deletes a child still present in the open draft.
+The stale save is refused correctly, but current conflict preparation rejects
+the missing identity before retaining the refreshed aggregate, so Use Server
+Version stays disabled. Both focused browser cases fail the unchanged five-second
+enabled assertion. Preserve `.local/schedule-timing-ui/browser-missing-child.log`
+and its copied results. Keep the current aggregate available for explicit discard
+while independently withholding retry until all proposed identities and reviews
+are valid. Never recreate a missing child or silently remove it from the draft.
+
+Resolution: Current aggregate availability is independent of complete retry review. Both removed-child cases pass, and both failed-current-review cases retain Use Server Version while withholding retry until fresh consequences succeed. Missing identities remain forbidden.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1245: Calendar lifecycle fixture roots its relative filter outside the candidate
+
+The lifecycle diagnostic cannot install its presentation listener because the
+`has` filter includes the outer form and accordion selectors while resolving
+inside each date-picker container. The first two Chromium cases reach the original
+45-second deadline before any calendar click. The graph is interrupted after
+confirming the locator error; preserve `browser-lifecycle.log` and copied results
+under `.local/schedule-timing-ui/`. Use a relative accessible-button locator inside
+the candidate container; do not change application behavior or deadlines.
+
+Resolution: The relative accessible-button filter resolves inside each candidate. The corrected twelve-case graph passes; the original interrupted graph retains two failures, one pass, one interruption and eight cases not run.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1244: Timing browser journeys select an unexpected date or miss the WebKit calendar
+
+The first timing browser graph passes all six Chromium cases and three WebKit
+cases, then reports three WebKit failures. The English reset commits November 14
+for two children after a fixture action targeting October 10. The Spanish reset
+and mixed-save cases cannot find the calendar after clicking its date control.
+Preserve `.local/schedule-timing-ui/browser-initial.log` and
+`.local/schedule-timing-ui/browser-initial-results/`. The failed graph has nine
+passes out of twelve in 2m1.004s. Inspect lifecycle, hit targeting and trace
+evidence before assigning a cause; retain exact selected-date, immutable finance
+and empty-error assertions and the original deadlines.
+
+Trace inspection shows October changing to November between click retries while
+the retained virtualized day element changes identity. The installed calendar
+recenters its scroll position during renders, and the wrapper supplies a new
+format-options object on every parent render. A stable formatting object is being
+verified as a focused correction; this inference does not yet explain or resolve
+the two missing-calendar failures.
+
+The stable-format repeat still fails three WebKit cases (nine passes, 1m55.514s),
+so that candidate alone is insufficient and is removed. Preserve
+`.local/schedule-timing-ui/browser-stable-format.log` and its copied results.
+The timing fixture starts clicking before accordion expansion and calendar
+presentation have completed; its day locator also omits month and year. A focused
+fixture correction waits for the native expanded state, presentation event and
+calendar readiness, and identifies the exact year/month/day. It retains pointer
+interaction, exact results and existing deadlines. The corrected lifecycle graph
+passes all twelve original journeys across Chromium and WebKit in 2m7.797s with
+no application calendar change. Additional pending coverage exercises a late
+overview arriving while the calendar is already open.
+
+Resolution: The stable-format candidate was removed. Waiting for native expanded/presented/ready states and selecting the full year/month/day passes all twelve original cases and the expanded journeys, including late overview delivery during an open calendar in both engines. No production calendar change remains.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1243: Timing note explicitly supplies an undefined optional Ionic color
+
+The fourth timing-editor static graph passes fifteen of seventeen tasks, then
+the web type gate refuses `color={undefined}` on the warning note under exact
+optional property checking. Preserve
+`.local/schedule-timing-ui/static-fixture-corrected.log`. Omit the optional color
+prop on warnings and retain the normal text color from SASS; keep the existing
+Ionic type definitions and compiler checks.
+
+Resolution: Warnings omit the optional color prop and retain their SASS text color. Final web type checking and all static tasks pass.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1242: Timing review fixture uses a readonly day tuple at a mutable schema boundary
+
+The second timing-editor static graph stops after five successful tasks out of
+ten reported. The new core review fixture copies an `as const` monthly proposal,
+so its readonly day tuple cannot satisfy the inferred writable schedule input
+type. Runtime unit and coverage results do not establish type correctness. Keep
+`.local/schedule-timing-ui/static-corrected.log`; narrow only the discriminant
+and preserve a mutable fixture day array, without changing production schemas
+or weakening the type gate.
+
+Follow-up: narrowing the proposal fixes its readonly tuple errors, but the third
+static graph stops with six successful tasks out of sixteen reported because a
+monthly-only field was spread onto an unnarrowed schedule union in the bounded
+fixture. Preserve `.local/schedule-timing-ui/static-types-corrected.log`. Parse
+that synthetic aggregate through the existing entity schema to establish its
+valid discriminated shape; keep every production type and assertion intact.
+
+Resolution: The proposal narrows only its discriminant and the bounded aggregate is schema-parsed. Final type/static gates and all pure coverage pass with the original writable schemas.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1241: Inline customization separator bypasses the translation catalog
+
+The first timing-editor static graph stops at source localization with four
+successful tasks out of sixteen reported: the inline customization note emits
+its sentence separator as a JSX literal. Preserve
+`.local/schedule-timing-ui/static-initial.log`. Move the punctuation into both
+typed locale entries and rerun the unchanged localization/static gate; no new
+exception or relaxed text rule is allowed.
+
+Resolution: Both typed catalogs own sentence punctuation. Final localization, source and all seventeen static tasks pass without a new exception.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1240: Mixed schedule review cancellation leaks an internal interruption error
+
+The initial mixed-impact integration graph passes three of four cases and fails
+the cancellation case: aborting during an admitted read returns the internal
+`request_interrupted` error from the shared interruptible wait instead of the
+public `cancelled` platform error. Preserve
+`.local/schedule-timing-ui/impacts-initial.log`. Normalize aborted waits at the
+new mixed-review boundary while preserving other failures and existing retry
+bounds; keep the exact cancellation assertion. This is within the timing editor
+slice and must be verified before completion.
+
+Resolution: Aborted mixed waits now return the public cancellation code while preserving other failures. All four focused cases and all 1,107 final platform integrations pass.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1239: Touch fixture resolves a transient input clone during scroll assistance
+
+The expanded amount browser graph reaches the Chromium touch case and fails
+before submission: immediately after tapping Amount, Ionic's scroll assistance
+temporarily exposes the original input and a `cloned-input` with `tabindex=-1`.
+The next strict textbox fill therefore finds two elements. Preserve
+`.local/schedule-amount-ui/browser-final.log` and its touch trace. Wait for the
+single real control after that lifecycle transition, retaining exact value,
+touch, committed-command and financial-preservation assertions and the existing
+deadline. Remaining run scope and corrected verification are pending.
+
+Resolution: The expanded graph passes 30/32 and fails both touch cases. Waiting for one input after scroll assistance, then asserting focus and exact entered value, passes the two corrected touch journeys in Chromium and WebKit in 19.4 seconds. Financial, exact-command and deadline assertions remain intact; the other thirty cases are unchanged.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1238: Final SQL selection misspells the privilege suite filename
+
+The selected final SQL graph passes 204 cases across seven files, but the requested
+`policy.database.test.ts` filter matches no file; the actual suite is
+`policies.database.test.ts`. The other requested cases run normally. Preserve
+`.local/schedule-amount-ui/sql-final.log` and the recorded command. Do not count
+privilege coverage from that run. Execute the sixteen policy cases separately
+after the running sequential graph finishes. Final correction remains pending.
+
+Resolution: The correctly selected policies.database.test.ts passes all sixteen cases separately. The earlier 204-case graph retains its seven-file scope.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1237: New cursor fixture mutates shared synthetic timing
+
+Pre-run review finds that the new timing cursor case assigns into a timing object
+shared with the base schedule definitions. Replace that assignment with a detached
+object so later cases retain their original synthetic dates. No SQL suite has run
+with this draft mutation. Final sequential verification remains pending.
+
+Resolution: All 47 amount SQL cases pass with detached timing proposals, including all three ordinary-refresh cursor cases. Base synthetic definitions remain unchanged.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1236: Concurrent amount conflict loses its visible review before retry
+
+The initial Chromium stale-amount browser case reaches an enabled explicit
+conflict retry control, then its locator disappears before the click and the
+45-second test deadline expires. The failure screenshot is blank. Stale root and
+scope cases and in-editor/reload amount recovery pass in the same run. Preserve
+`.local/schedule-amount-ui/browser-initial.log` and the stale-amount trace. The trace
+shows the expected mutation refusal and successful follow-up reads; it does not
+yet establish why the page disappeared. Reproduce with the existing deadline,
+assertions and lifecycle intact before claiming a fix.
+
+The WebKit case reproduces the disappearing review. The public reviewed flow
+writer emits a `budget/invalidate` hint, whose documented meaning is to retire
+all financial collections and reopen the complete budget entry. Conflict
+settlement starts cursor reconciliation and receives that hint, so the mounted
+editor and its draft are discarded. Ordinary amount, timing and removal saves
+need collection refetch, not restore-style entry replacement. Correct the
+producer's refresh hint while retaining complete-entry invalidation for restore,
+explicit invalidation and cursor resync. Verify real SQL cursor output plus
+the same concurrent-edit browser journeys before resolving this finding.
+
+Resolution: Migration 0144 changes only the reviewed complete-flow budget refresh hint to upsert. The same concurrent-amount cases pass in both engines; exact amount/timing/removal cursor cases, all 1,097 platform cases and 38 retained editor/removal regressions pass. Restore, explicit budget invalidation and cursor resync still replace the complete entry.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1235: Amount viewer fixture expects a disabled textbox instead of retained text
+
+Review of the new browser fixture finds that its view-only assertion expects a
+disabled textbox. `ScheduleFields` deliberately renders a readable currency value
+for viewers and no amount input. Correct the assertion to require the exact
+readable value and the absence of the editable textbox; no product presentation
+change is needed. Initial run scope and final verification remain pending.
+
+Resolution: Both view-only journeys require the exact readable currency value and zero editable amount textboxes, and pass.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1234: Reopened amount browser assertion omits currency formatting
+
+The first new Chromium amount journey commits successfully and passes exact
+command, all financial-row preservation and single-receipt assertions, then fails
+when reopening the field: it expects `0`, while the retained JPY field correctly
+displays `¥0`. Preserve `.local/schedule-amount-ui/browser-initial.log` and its
+failed trace. Correct the new fixture's localized display expectation, retaining
+exact value assertions and existing deadlines. Remaining run scope and corrected
+verification are pending.
+
+Resolution: All eight localized reopened-field cases pass with exact retained currency formatting; no product formatting changes.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1233: Amount browser receipt query uses a nonexistent entity column
+
+Pre-run review finds that the new browser result query filters mutation receipts
+by `entity_id`, but receipts are keyed by actor, request and scope. No browser run
+has used this draft query. Bind the count to the synthetic budget's `scope_id`;
+retain the exact single-receipt assertion. Final verification remains pending.
+
+Resolution: The scope-bound receipt query passes the financial-preservation and exact recovery browser cases with the single-receipt assertion intact.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1232: Amount editor source gate runs before the browser source is written
+
+The initial static graph stops before completing any task because its source
+inventory already lists `scripts/browser/schedule-amount.spec.ts` while that
+new test file has not yet been written. Preserve
+`.local/schedule-amount-ui/static-initial.log`. Complete the planned source before
+rerunning the unchanged gate; no inventory exclusion or check relaxation is
+needed. Final verification remains pending.
+
+Resolution: The completed source passes all seventeen final static tasks, including source classification, with no inventory exclusion.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1231: Amount SQL verification overlaps replacement of compiled imports
+
+The final amount SQL run fails during module loading and executes zero tests.
+Its real adapter imports compiled core modules while the concurrent static graph
+runs the core build, which clears and replaces that output directory. The failure
+reports a missing `packages/core/dist/account-grid.js` import. Preserve
+`.local/schedule-amount/final-operation-sql.log` and `static-initial.log`. The
+seventeen static tasks pass. Rerun the unchanged SQL suite after the build graph
+finishes; serialize every build-owning graph with consumers of compiled output,
+including SQL suites using the real adapter. No runtime change or relaxed check
+is proposed. Final sequential verification remains pending.
+
+Resolution: the corrected verification sequence passes all 44 final amount cases,
+48 timing cases, 51 resolution cases and 318 remaining SQL regressions.
+All 1,424 units meet per-file four-metric 100%; 1,097 platform cases, seventeen
+static tasks and twenty mutation/recovery smoke cases pass. No runtime authority,
+deadline or assertion is relaxed. Original failed evidence retains its scope.
+See [amount operation evidence](../plans/migration/evidence/06.3-schedule-amount-operations.md).
+
+## D1230: Amount authorization fixture expects budget denial for missing membership
+
+The first amount-operation SQL graph passes 16/17. Actor 3 has no approved
+instance membership, so the existing actor boundary correctly returns
+`EB_MEMBERSHIP_REQUIRED` before budget permission checks. The new fixture expects
+`EB_DENIED`. Correct only that expected boundary, preserving the exact denial and
+full rollback assertions for actors 5 and 6. Keep
+`.local/schedule-amount/initial-sql.log`; expanded verification remains pending.
+
+Resolution: the corrected verification sequence passes all 44 final amount cases,
+48 timing cases, 51 resolution cases and 318 remaining SQL regressions.
+All 1,424 units meet per-file four-metric 100%; 1,097 platform cases, seventeen
+static tasks and twenty mutation/recovery smoke cases pass. No runtime authority,
+deadline or assertion is relaxed. Original failed evidence retains its scope.
+See [amount operation evidence](../plans/migration/evidence/06.3-schedule-amount-operations.md).
+
+## D1229: Final timing staging check finds an extra migration EOF blank line
+
+The untracked migration was absent from the earlier ordinary diff whitespace
+check. The staged check correctly rejects its extra EOF blank line, but a shell
+sequence continues to commit after that check fails. Local commit `a96ffc1`
+therefore contains the whitespace issue despite the earlier audit statement.
+Remove only that blank line in a follow-up commit, update its unpublished migration
+checksum and regenerate/verify the catalogs and local/hosted baselines. Preserve
+history and the original behavioral evidence; no SQL semantics change. Gate the
+commit in the same checked process as staging validation, and include new files
+in whitespace audits. Final corrected verification is pending.
+
+Resolution: the follow-up removes exactly one trailing byte and updates the
+unpublished manifest checksum without changing SQL behavior. Both raw catalogs
+regenerate unchanged; all 29 local/hosted baseline and privilege cases pass in
+29.2 seconds. Original behavioral suites retain their recorded scope. The final
+commit runs only after successful staging and staged whitespace validation in the
+same checked process. New-file whitespace audits now check each untracked file
+against an empty file as well as checking the tracked diff. Original diagnostic
+and exact one-byte comparison are retained under `.local/schedule-timing/write-eof-`.
+
+## D1228: Restore date expectation includes the wrong historical statuses
+
+The expanded timing graph passes 43/44 cases. Its restore assertion expects dates
+from the wrong seeded rows: the query selects resolved history, whose original
+dates are October 1, October 1 and October 2. The October 3 entry is deleted.
+Correct the independently checked fixture expectation without changing restore
+or filtering away a returned row. Preserve `.local/schedule-timing/write-recovery-sql.log`
+and verify the expanded suite before resolving this finding.
+
+Resolution: corrected in the verified 0142 timing operation. All 48 final timing
+cases, 369 selected SQL regressions, 1,422 units with per-file four-metric
+100%, 1,097 platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. The original finding and failed run above retain their scope.
+See [operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## D1227: New undo fixtures select the leading flow entity as history
+
+All four newly added undo/re-extension cases pass the wrong history identifier:
+they select entity zero from the resolution receipt, whose leading entity is the
+updated flow. The correct `EB_HISTORY_NOT_FOUND` refusal prevents reaching the
+undo behavior under test. Select the entity with kind `history`, preserving the
+public receipt and runtime identity checks. The 34-case timing portion finishes
+30/34 in `.local/schedule-timing/write-undo-sql.log`; the existing resolution
+suite retains its separate result in that graph. Final verification is pending.
+
+Resolution: corrected in the verified 0142 timing operation. All 48 final timing
+cases, 369 selected SQL regressions, 1,422 units with per-file four-metric
+100%, 1,097 platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. The original finding and failed run above retain their scope.
+See [operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## D1226: Timing overflow fixtures retain stale expected versions
+
+After qualifying the normalizer alias, the next SQL run finishes 28/30. The two
+remaining failures set the stored root/child version to the safe maximum while
+still requesting version 1, so the correct stale-version check runs first. Supply
+the matching maximum expected version to reach the intended overflow boundary.
+Keep production check order and the independent stale-version cases unchanged.
+Preserve `.local/schedule-timing/write-sql-corrected.log`. Final verification
+remains pending.
+
+Resolution: corrected in the verified 0142 timing operation. All 48 final timing
+cases, 369 selected SQL regressions, 1,422 units with per-file four-metric
+100%, 1,097 platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. The original finding and failed run above retain their scope.
+See [operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## D1225: Initial timing normalizer leaves a JSON alias ambiguous
+
+The first 0142 SQL graph finishes 2/30: the proposal membership subquery refers
+to `item`, which is both a PL/pgSQL local and its JSON row alias. PostgreSQL
+rejects the operation before authorization assertions can reach their intended
+boundaries. A focused diagnostic confirms the exact ambiguity. Qualify both
+proposal column references; preserve the original 28 failures and their scope
+at `.local/schedule-timing/write-sql-initial.log` and the focused diagnostic.
+The migration is unpublished and its correction remains under verification.
+
+Resolution: corrected in the verified 0142 timing operation. All 48 final timing
+cases, 369 selected SQL regressions, 1,422 units with per-file four-metric
+100%, 1,097 platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. The original finding and failed run above retain their scope.
+See [operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## D1224: Mixed flow edits may archive replacement labels for removed payments
+
+The complete flow-save dispatcher updates root metadata before invoking reviewed
+schedule removal. If the same save changes name/description, the 0139 archival
+helper may record replacement labels instead of the payment's pre-edit effective
+context. Existing occurrence label overrides should remain authoritative. Add
+permanent mixed-save regressions for both inherited and overridden labels before
+wiring the explicit timing operation, which also needs old context before root
+or schedule changes. The permanent negative run against 0140 finishes 1/2: inherited labels are
+replaced with the new flow labels, while explicit occurrence overrides remain
+correct. Financial values and the final flow are unchanged. Preserve
+`.local/schedule-timing/mixed-labels-before.log`.
+
+Resolution: migration 0141 archives removed payments before the complete save updates root metadata. Both inherited and overridden label cases pass without changing final flow labels or financial values. All 144 selected SQL cases pass, followed by all 36 payment-context cases after adding exact rollback proof for a later duplicate-name failure. See [archival-order evidence](../plans/migration/evidence/06.3-flow-archive-order.md).
+
+## D1223: Timing parity fixture freezes an array required by the inferred schema
+
+The first static graph finishes 15/17 with root type checking rejected: the shared
+monthly fixture uses `as const`, making its day selection readonly when a parity
+case requires the inferred `ScheduleTiming` array type. Use `satisfies
+ScheduleTiming` to check the unchanged literal without imposing readonly arrays.
+No runtime value or SQL assertion changes. Preserve the failed static output at
+`.local/schedule-timing/read-static-initial.log` and rerun the required checks.
+
+Resolution: the same fixture literal now uses `satisfies ScheduleTiming`, preserving every runtime value and assertion. All seventeen static/build/component tasks pass (23.571-second graph), including 28 component cases. The earlier 109-case SQL result retains its exact executed runtime scope. See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
+## D1222: Initial timing response refinement compares different property orders
+
+The first 0140 unit run finishes 30/31 because a valid truncation is rejected.
+The classifier emits cutoff before position, while the parsed response emits
+position before cutoff. Comparing their raw JSON text treats that property order
+as a semantic difference. Canonicalize both classification objects through the
+same strict schema before comparison. Keep the valid truncation regression and
+all forged cutoff/position rejection cases. The initial failed run is retained
+at `.local/schedule-timing/read-unit-initial.log`.
+
+Resolution: expected and returned classifications share the same strict canonical schema before comparison. The valid truncation and every forged response regression pass in the full 1,420-case coverage run. All 203 pure files meet per-file four-metric 100%. See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
+## D1221: Timing cutoff counting inherits a projection-size refusal
+
+The current `lastPositionOnOrBefore` materializes every prior occurrence and
+therefore rejects valid timing reviews that span more than 100,000 selected
+positions. A full-range monthly fixture has a finite safe count of 3,839,616
+positions, but cannot be classified through this projection helper. The current
+projection bound remains useful; the scalar cutoff calculation needs bounded
+calendar arithmetic, parity with authoritative SQL dates, and unchanged safe
+integer rejection. This is a prerequisite for the 06.3 timing-impact read.
+
+Resolution: scalar calendar arithmetic now inspects only first/last active periods and counts intervening periods. The unchanged long-range regression passes; the projection limit and safe integer refusal remain intact. All 1,420 units and 203 pure files meet per-file four-metric 100%, and the timing SQL parity suite passes. See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
+## D1214: Starting-position changes can bypass schedule timing classification
+
+Found while reviewing the next explicit timing-operation dependency in 06.3.
+`classifyScheduleTimingChange` removes `startingPosition` before comparing cadence
+and returns `unchanged` when the end date is equal, extended or cleared. A monthly
+schedule with the same dates and cadence but starting position 1 changed to 2
+therefore returns `unchanged`, although the first occurrence's stable position
+changes from 1 to 2. The read-only diagnostic is preserved in
+`.local/schedule-timing/classifier-probe.log`; this is not a unit-gate result.
+
+Assign correction and negative regression coverage to the explicit timing slice.
+Review equal, extended and cleared end dates, recurring and one-time definitions,
+and historical position guards before enabling dependent timing writes. Current
+SQL still refuses dependent schedule definition edits, so this finding does not
+establish a committed financial corruption or weaken that refusal. Do not change
+the classifier during the schedule-confirmation verification run.
+
+Resolution: the classifier now checks starting-position changes alongside cadence
+before end-date shortcuts. Five permanent regressions fail before correction;
+all 1,414 units then pass, including six added cases and existing calendar/property
+fixtures. All 202 pure files meet per-file four-metric 100%; seventeen static tasks
+and twenty mutation/recovery smoke cases pass. The analysis is not a persisted
+guard replacement, and the existing SQL refusal remains unchanged. See
+[classification evidence](../plans/migration/evidence/06.3-schedule-timing-classification.md).
+
+## D1219: Existing deletion assertions assumed no added payment archives
+
+- Found: 2026-11-07, first broader migration-0139 deletion run: 201/226 passing.
+- Original finding: 25 account, flow and schedule cases compared complete history
+  collections, null payment history links or event counts from before archival
+  was added. The observed new snapshot, link and hint violated those expectations.
+  Category deletion passed unchanged. All original 0138 results retain their scope.
+- Next action: compare every pre-existing immutable snapshot and financial value,
+  and separately assert the new archive, payment link and one authoritative hint.
+  Preserve complete unfiltered rollback and already-detached-row comparisons.
+  Update restore, concurrency and browser expectations without removing guards,
+  deadlines or financial checks; rerun affected suites.
+- Evidence: `.local/payment-context/deletion-regressions-initial.log` and retained
+  original test files. This expected-contract update does not excuse any unrelated
+  failure or establish a passing final gate.
+
+Resolution: migration 0139 preserves authoritative open-payment context through
+existing historical snapshots and payment links before destructive cleanup.
+Existing snapshots, financial values and source associations remain intact.
+All 439 final SQL cases, 112 complete deletion browser cases and twenty mutation/
+recovery smoke cases pass. The 33 dedicated cases include independent portable
+materialization, exact replay, signed contexts, per-position isolation, rollback
+and denial. Updated regression expectations explicitly check added archives and
+hints without filtering complete rollback or already-detached comparisons.
+Original failures retain their source scope. Already detached rows are preserved
+without fabricating context that is no longer stored. See
+[the correction evidence](../plans/migration/evidence/06.3-deleted-payment-context.md).
+
+## D1215: Detached open payments may lose their effective financial context
+
+Found during review of the next retained-history and timing dependency. A manual
+transaction stores its stable schedule/position, amount and date, but no account
+or category snapshot. Before resolution, its effective context comes from the
+live flow and occurrence customization. Deletion helpers remove customizations
+and detach the live schedule while retaining the payment and its balance effect.
+For an open payment with an account/category override, the remaining row may no
+longer identify that effective context; flow deletion also removes the base flow.
+Source-linked payments can retain additional context through their source or
+receipt, and resolved payments retain their history snapshot.
+
+This is a schema/code-review candidate, not an observed amount/balance loss or a
+passing recovery test. Add a disposable regression with an open manual payment
+and overridden financial references, then inspect its surviving records and
+portable restore. Review the deletion family and upcoming timing cleanup together
+before enabling destructive timing support or claiming complete retained-history
+acceptance. Do not infer a missing context from current base-flow values or erase
+the payment's existing financial contribution. No correction is included in the
+schedule-confirmation UI checkpoint.
+
+Disposable diagnostic follow-up: an actual occurrence command moves an open
+manual payment to an overridden account, then the reviewed schedule-removal RPC
+commits. The payment and balances survive, but the customization is gone, the
+remaining flow points to a different account, and no history, source or receipt
+row preserves the effective context. The owned database is disposed. Preserve
+`.local/schedule-timing/payment-context-probe.log`. This reproduces the context
+gap; portable restore and a permanent failing regression still need to be added.
+Prioritize the correction before destructive timing support and complete
+retained-history acceptance, without reversing existing contributions.
+
+Resolution: migration 0139 preserves authoritative open-payment context through
+existing historical snapshots and payment links before destructive cleanup.
+Existing snapshots, financial values and source associations remain intact.
+All 439 final SQL cases, 112 complete deletion browser cases and twenty mutation/
+recovery smoke cases pass. The 33 dedicated cases include independent portable
+materialization, exact replay, signed contexts, per-position isolation, rollback
+and denial. Updated regression expectations explicitly check added archives and
+hints without filtering complete rollback or already-detached comparisons.
+Original failures retain their source scope. Already detached rows are preserved
+without fabricating context that is no longer stored. See
+[the correction evidence](../plans/migration/evidence/06.3-deleted-payment-context.md).
+
+## D1220: Multiple-position fixture used the wrong weekday numbering
+
+- Found: 2026-11-07, grouped context run: 32/33 passing.
+- Original finding: the new two-position fixture selected weekday `4` but expected
+  Thursday dates. The retained schedule contract is Sunday=`1`, so the stored
+  value selected Wednesday and correctly produced October 7/14 rather than 1/8.
+- Next action: select Thursday=`5`, retain the independently specified dates and
+  financial expectations, and verify both occurrence contexts in the final gate.
+- Evidence: `.local/payment-context/grouped-final.log`. Runtime scheduling and
+  archival logic remain unchanged; this is a synthetic setup correction.
+
+Resolution: selected Thursday using the retained Sunday-first contract. All 33
+focused SQL cases pass in the 13.687-second graph, including distinct positions'
+independent dates, account/category context and payment amounts. Runtime code and
+expected dates remain unchanged.
+
+## D1218: Direction fixtures attempted a forbidden direct table read
+
+- Found: 2026-11-07 in the 30/32 expanded payment-context regression run.
+- Original finding: the two newly added direction cases attempted to read the
+  occurrence version directly as an authenticated client. The table correctly
+  denies direct reads, so both failed before their second occurrence command.
+- Next action: supply the independently known first committed version, `1`, in
+  those commands and rerun. Preserve `.local/payment-context/expanded-final.log`.
+- Scope: fixture setup only; do not grant table access or derive expected versions
+  from the implementation under test.
+
+Resolution: corrected without changing runtime grants, constraints or acceptance
+criteria. All 32 expanded SQL cases pass in the 12.036-second graph, including
+original context regressions, independent grant checks and both direction cases.
+The original failed runs remain preserved under their recorded scope.
+
+## D1217: Archive-helper privilege fixture expected the later denial boundary
+
+- Found: 2026-11-07 in the first expanded D1215 regression run, 20/23 passing.
+- Original finding: owner, editor and viewer private-helper calls correctly
+  returned SQLSTATE `42501` at private-schema access. The new fixture expected
+  the function-level permission message, so those three cases failed.
+- Next action: assert the actual schema denial and independently verify no
+  supported client role has function execution permission. Keep unchanged-row
+  assertions and the original failed log `.local/payment-context/expanded-initial.log`.
+- Scope: fixture expectation only; no runtime grant change is required.
+
+Resolution: corrected without changing runtime grants, constraints or acceptance
+criteria. All 32 expanded SQL cases pass in the 12.036-second graph, including
+original context regressions, independent grant checks and both direction cases.
+The original failed runs remain preserved under their recorded scope.
+
+## D1216: New archival helper omitted the schedule snapshot flow identity
+
+- Found: 2026-11-07 while correcting D1215 in uncommitted migration 0139.
+- Original finding: all three permanent regressions failed after the first helper
+  implementation. The disposable database rejected each archive with
+  `ck_history_schedule_snapshot`; the schedule definition mapper does not include
+  the history snapshot's required `flowId` field.
+- Scope: unpublished helper only. Each failed transaction rolled back; the
+  original D1215 regression remains separately evidenced against migration 0138.
+- Next action: add the authoritative parent identity as the existing resolution
+  writer does, rerun all three cases and broaden preservation/restore checks.
+- Evidence: `.local/payment-context/regression-corrected.log` and
+  `.local/payment-context/regression-diagnostic.log`; raw SQL diagnostics remain
+  private. No constraint or schema weakening is authorized.
+
+Resolution: corrected without changing runtime grants, constraints or acceptance
+criteria. All 32 expanded SQL cases pass in the 12.036-second graph, including
+original context regressions, independent grant checks and both direction cases.
+The original failed runs remain preserved under their recorded scope.
+
+## D1213: Schedule browser fixture counts an earlier onboarding receipt
+
+The first schedule-confirmation browser run finishes 3/4. Removal, financial
+preservation, staged cancellation and both conflict paths succeed, but the
+single-removal case expects one receipt across the entire fixture and observes
+two. The fixture also creates onboarding state before the flow operation.
+Preserve `.local/schedule-delete-ui/browser-initial.log` and
+`initial-browser-results/`. Scope the receipt assertion to the reviewed flow
+command and budget, while retaining the exact single command, revision, preserved
+links and final aggregate assertions. No runtime or deadline change is required.
+
+Diagnostic clarification: the retained trace shows `fn_budget_navigation_mutate`
+before `fn_flow_mutate`. The extra receipt is from budget navigation during setup;
+the initial onboarding label above is imprecise. No duplicate flow save appears.
+
+Resolution: the receipt assertion now counts only `flow.update` in the selected
+budget. The complete 36-case Chromium/WebKit suite passes in the 4m58.751s graph,
+including all original single-command, exact revision and financial-link assertions.
+D1213 changes only fixture scope. Preserve `browser-complete.log` alongside the
+initial failed run under `.local/schedule-delete-ui/`. Final review subsequently
+adds three browser scenarios and aligns the English action capitalization with
+the retained dialog; this passing run retains its preceding source scope.
+
+## D1212: Schedule-removal replay assertion omits the operation signal
+
+The initial platform run passes 1,086 of 1,087 cases. The new durable-removal
+replay case expects only context and command arguments, while the existing
+collection correctly supplies its third operation-options argument. The captured
+call contains the exact reviewed command and the completed operation's aborted
+signal. Preserve `.local/schedule-removal/platform.log`. Correct the assertion
+to require the complete call and cleanup state; keep exact command, committed
+aggregate and empty-journal checks. No runtime signature change is needed.
+
+Resolution: the final complete platform graph passes all 1,087 cases across
+100 files in 40.15 seconds. The corrected assertion requires exactly one call,
+the exact context and reviewed command, an AbortSignal, and its completed cleanup
+state. The existing aggregate and journal assertions remain. No production code,
+assertion deadline or retry policy changes. Preserve `platform-final.log` and
+the initial failed run under `.local/schedule-removal/`.
+
+## D1211: Schedule-removal overflow test expects the wrong error contract
+
+The initial atomic-removal database run passes 55 of 56 cases. Its scope-revision
+overflow case expects `EB_VERSION_OVERFLOW`, but the shared revision recorder
+raises `EB_REVISION_OVERFLOW` with SQLSTATE `22003`, as existing flow-deletion
+coverage requires. The private SQL diagnostic confirms that exact error after
+cleanup is prepared. Preserve `.local/schedule-removal/database-initial.log` and
+the original SQL diagnostic. Correct only the expected revision error and rerun
+the full rollback assertion; no production error or rollback rule changes.
+
+Resolution: the corrected 62-case database run passes, including the full
+revision-overflow rollback snapshot and six added financial/scope races. Only
+the expected error name changes; SQLSTATE, complete row comparison and production
+code remain unchanged. Preserve `database-corrected.log` alongside the original
+failed invocation under `.local/schedule-removal/`.
+
+## D1210: Schedule impact omits financial history after every live link is detached
+
+Found during final review of the uncommitted schedule-impact read. The existing
+`fn_schedule_has_dependencies` checks stable `schedule_id` references in history,
+transactions, receipts and postings. The new review instead counts live links
+and selected history change/marker paths, so fully detached records of the same
+schedule can disappear from the warning while still blocking ordinary deletion.
+Add explicit fully detached history and financial-link cases, then use the
+same immutable budget/schedule identity for these counts. Keep authorization,
+sibling exclusion and all financial rows unchanged. Initial 75-case SQL and other
+passing graphs retain their earlier source scope. Both new regressions fail as
+expected against the original read: history, payment, receipt and posting counts
+are zero instead of one. Preserve `detached-regression.log`. The read now counts
+these records by immutable budget/schedule identity; final verification is pending.
+
+Resolution: the read uses immutable budget/schedule identity for retained
+history, transactions, receipts and postings. The two original negative cases
+remain in the suite and pass alongside all 77 final selected SQL cases, including
+read-only snapshots, sibling isolation, privilege matrix and both catalogs.
+All seventeen final static/build/component tasks and twenty final mutation smoke
+cases pass. The 201 pure sources and platform implementation/tests match their
+passing coverage/integration bindings. No financial row, assertion, deadline or
+quota changed; no new hygiene exclusion was added. Preserve the failed targeted
+regression and initial/final logs under `.local/schedule-delete-impact/`.
+
+## D1207: Existing enlarged-text setup intermittently loses settings-slider focus
+
+The flow-deletion regression graph fails Chromium's Spanish enlarged-text case
+before opening the flow editor. After waiting for the settings page to report
+`aria-busy=false`, the fixture explicitly focuses its native range handle; the
+unchanged five-second focus assertion still sees it inactive. The English case
+passes. This recurs after D1163's earlier fixture correction and is separate from
+D1164's translated accessible-name finding. The deletion change does not modify
+the settings range or this test. Preserve `.local/flow-delete-ui/final-browser.log`
+and the retained trace. Inspect the focus lifecycle and rerun unchanged coverage
+before making any root-cause claim; do not remove the assertion, extend its
+deadline or treat an isolated pass as a fix. Shared-settings corrections retain
+their 06.5 owner unless evidence identifies a regression in this slice.
+
+Trace follow-up: the page reports `aria-busy=false` while the native slider still
+has `aria-disabled=true` and `tabindex=-1`. The fixture focuses during that gap;
+the later enabled handle is unfocused. Await the native handle's enabled state
+before initial focus and after each save, keeping every existing focus, keyboard,
+saved-value and SQL assertion and all deadlines. This changes test lifecycle
+coordination only; no settings implementation or D1164 behavior is changed.
+The first repetition with native enabled waits finishes 12/18: five settings
+cases still fail and one ordering case repeats D1208. The settings traces show
+value reset during the preference-session transition (D1209). Open Preferences
+through the existing menu from the already-established flow session, preserving
+all focus, keyboard, saved-value, layout and SQL assertions. Verification of
+this fixture correction remains pending; no product settings fix is included.
+
+Resolution: the real menu preserves the established scoped preference session,
+and the fixture waits for the native handle to be enabled before initial focus
+and after each save. All twelve final English/Spanish Chromium/WebKit repetitions
+pass in 2m53.553s, including every original keyboard step, saved scale, reloaded
+150% layout and SQL assertion. Script typing and lint pass. D1207 is resolved only
+for fixture lifecycle coordination; D1209 retains the product bootstrap finding,
+D1164 retains native label translation, and D1208 remains open. The earlier failed
+runs and their retained traces remain failed evidence.
+
+## D1204: Flow review does not retire an existing order gesture
+
+Review finds that the new deletion dialog leaves the underlying flow grid's order
+handles enabled until mutation dispatch. An existing gesture can therefore retain
+its captured order while deletion impact is being reviewed. Pass current editor
+and deletion ownership into the grid's existing disabled lifecycle, so it retires
+the gesture and prevents keyboard order changes. Add a browser case that opens
+review during an actual drag, releases it and closes without writing. No shared
+grid algorithm or existing order assertion needs to change.
+
+Resolution: Both Chromium and WebKit pass the new actual-drag ownership case. Opening review retires the gesture, disables its handles, and re-enables them after closing without any order or deletion command. Existing keyboard, pointer, conflict and recovery order regressions retain their assertions.
+
+## D1205: Reopening the browser deletion fixture toggles off its selected flow
+
+The first complete flow-deletion run times out reopening review after a held
+analysis was closed. The retained trace shows that closure and late-result
+fencing pass, then the helper clicks the already selected row and waits on the
+now-disabled Delete Flow action. The grid deliberately toggles selection on click.
+Read the row's accessible selection state before clicking; preserve the second
+opening, fresh-impact and no-write assertions and the original deadline. Keep
+`.local/flow-delete-ui/browser-complete.log` and its failed trace.
+
+Resolution: The corrected reopening case passes in both engines with the original deadline. Closing a held read, releasing its late result and reopening current impact complete without dispatching any write. The original two failures remain recorded.
+
+## D1206: Browser review screenshot precedes replacement-alert dismissal
+
+Inspecting the successful Spanish reassignment screenshot shows the selected
+replacement alert still fading out. SQL and mutation assertions pass, but that
+capture is not evidence of the unobstructed confirmation. Await the accessible
+alert's dismissal before returning from the replacement helper; keep the same
+interaction and deadlines. Recreate the affected captures in the final browser
+run. The independent forty-pair retained visual comparison is unaffected.
+
+Resolution: Both languages now wait for the accessible replacement alert to disappear before capture. The final replacement screenshots show the unobstructed confirmation and selected flow; the Spanish narrow capture was inspected. All four financial preservation and mapping-choice cases pass in both engines.
+
+## D1203: Anchored browser title selection executes no cases
+
+The first focused flow-deletion browser invocation uses a title expression
+anchored to `en`. Browser titles include the file and project prefix, so the
+runner reports no tests after three builds pass. No browser case executes and
+this run is not acceptance evidence. Preserve
+`.local/flow-delete-ui/initial-browser.log`. Select the feature file directly or
+match the language inside the full title, then rerun unchanged assertions.
+
+Resolution: an unanchored feature-title filter executes both intended Chromium
+cases. Both pass against disposable SQL; the original zero-case run remains
+recorded and is excluded from browser acceptance.
+
+## D1202: New deletion styles were incorrectly added to the executable source inventory
+
+Found 2026-11-07 in `.local/flow-delete-ui/initial-static.log`. The source gate
+rejects `FlowDeleteDialog.scss` as stale because SASS belongs to the existing
+Stylelint/build gates, not the executable-source classifier. Remove that
+inapplicable entry while retaining the new component classification and all
+style checks. No pure source or test is excluded. The initial graph passes no
+tasks; the corrected static graph is pending.
+
+Resolution: only the executable component is classified in this inventory. The
+stylesheet is covered by style lint and the production build. The corrected graph
+passes all seventeen tasks, including 28 component tests, with no new exception.
+
+## D1201: Flow deletion migration is missing from the source classification
+
+Found 2026-11-07 in `.local/flow-delete/root-static.log`. The source gate rejects
+`0136_flow_deletion.sql` as unclassified and stops the graph before any task passes.
+The migration already has manifest, resource and access inventory entries; its
+effect classification is now added. Rerun the unchanged static graph.
+
+Resolution: The required effect classification is added. All seventeen final static/build/component tasks and the final direct source gate pass with 1,395 classified files. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
+## D1200: Overlapping verification graphs replace live build inputs
+
+Found 2026-11-07 in `.local/flow-delete/platform-ready.log`: 1,068 integrations
+pass, while four suites fail to import core exports during a concurrent static
+graph rebuild. Both graphs own the same core output directory. The static graph
+passes eleven tasks, including 28 components. Run build-owning graphs sequentially
+and rerun the complete integration task. No product code or test bound changes.
+
+Resolution: The complete sequential integration graph passes all 1,080 cases. Its build owner completes before any dependent test runs; no test, timeout or product behavior changes. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
+## D1199: Initial flow deletion batch includes unsupported hint kinds
+
+Found 2026-11-07 during source review before accepting the deletion checkpoint.
+The draft command emits schedule, receipt, posting, mapping and sync-rule kinds
+absent from the shared hint allowlist, so strict change reads would fail. Schedules
+belong to flow aggregates; receipt and mapping consumers use the grouped budget
+invalidation, as in existing account deletion. The command now emits supported
+flow, occurrence, history and transaction hints plus that invalidation. Added SQL
+hint-schema and actual-adapter change-read checks preserve the protocol boundary.
+No event allowlist is broadened; verification is pending.
+
+Resolution: All final deletion cases validate the supported hint schema, and the actual adapter reads the committed deletion/invalidation batch successfully. No unsupported hint kind or relaxed allowlist remains. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
+## D1197: New flow deletion fixtures violate existing financial link constraints
+
+Found 2026-11-07 in `.local/flow-delete/sql-ready.log`: 58 cases pass and thirteen
+fail in 52.24 seconds. A focused diagnostic reproduces both setup defects. The
+change-only history fixture points to a customization of a different occurrence,
+violating `fk_history_change`. The race fixtures seed reciprocal source/payment
+links outside one transaction, violating `fk_transactions_source_pair` before
+racing. Preserve `sql-diagnostic.log` and private `sql-errors.log` in the same
+directory. The corrected fixtures use a matching occurrence and transactional
+seed setup. No product constraint, assertion or timeout is relaxed. Verification
+is pending.
+
+Resolution: The corrected matching-occurrence fixture and transactional race setup pass all 57 final deletion cases, including twelve synchronized races and both restore choices. No financial link constraint is relaxed. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
+## D1196: Flow deletion SQL verification initially lacks a running local database service
+
+Found 2026-11-07 while validating the new flow deletion command. The first
+selected SQL run fails both suite setup hooks before executing any of 71 cases
+because the local Docker service is stopped. No product SQL result is inferred.
+The service was started using its installed application; the unchanged selected
+run is being repeated. Preserve `.local/flow-delete/sql-initial.log`.
+
+Resolution: The installed local service was started and all selected suites then executed. The final graphs pass 155 distinct SQL cases; the failed startup is not counted as product evidence. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
+
 ## D1193: Privilege matrix omits the locally installed grid-layout validator
 
 Found 2026-11-06 in `.local/remote-push/later-stages.log`. Installed-resource

@@ -23,7 +23,7 @@ export function createCollectionConvergence(input: {
   revision: number;
   lifetime: AbortSignal;
   subscriptions: SubscriptionCapability;
-  refresh(): Promise<number>;
+  refresh(signal: AbortSignal): Promise<number>;
   invalidated(error: PlatformError): void;
   foreground?(listener: () => void): () => void;
 }) {
@@ -84,7 +84,10 @@ export function createCollectionConvergence(input: {
     reading = true;
     requested = false;
     try {
-      const revision = await interruptible(input.refresh(), lifetime.signal);
+      const revision = await interruptible(
+        input.refresh(lifetime.signal),
+        lifetime.signal,
+      );
       if (closed) return;
       queue = advanceReconciliation(queue, revision);
       if (connection === "connected") error = null;

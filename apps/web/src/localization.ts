@@ -12,6 +12,7 @@ import {
   type BudgetGridLayout,
   type AccountGridLayout,
   type FlowGridLayout,
+  type SavedPlannerPreferences,
   type Preferences,
   type PreviewLocale,
   UiError,
@@ -72,22 +73,30 @@ export async function createLocaleSession(options: SessionOptions) {
   });
   let settings: Promise<void> | undefined;
   let cancelLoad = () => {};
+  function savePresentation(input: Preferences) {
+    if (disposed || saving) throw new UiError("preferences_save");
+    const next = preferencesSchema.safeParse(input);
+    if (!next.success) throw new UiError("invalid_input");
+    saving = true;
+    try {
+      options.store.write(next.data);
+      if (disposed) throw new UiError("preferences_save");
+      preferences = next.data;
+      for (const listener of listeners) listener();
+    } catch {
+      throw new UiError("preferences_save");
+    } finally {
+      saving = false;
+    }
+  }
   function saveGrid(
     kind: "budgets" | "accounts" | "flows",
     layout: BudgetGridLayout | AccountGridLayout | FlowGridLayout,
   ) {
-    if (disposed || saving) throw new UiError("preferences_save");
-    const next = preferencesSchema.parse({
+    savePresentation({
       ...preferences,
       gridLayouts: { ...preferences.gridLayouts, [kind]: layout },
     });
-    try {
-      options.store.write(next);
-    } catch {
-      throw new UiError("preferences_save");
-    }
-    preferences = next;
-    for (const listener of listeners) listener();
   }
   const session = {
     i18n,
@@ -165,6 +174,12 @@ export async function createLocaleSession(options: SessionOptions) {
     saveAccountGrid: (layout: AccountGridLayout) =>
       saveGrid("accounts", layout),
     saveFlowGrid: (layout: FlowGridLayout) => saveGrid("flows", layout),
+    savePlannerPreferences: (plannerPreferences: SavedPlannerPreferences) =>
+      savePresentation({ ...preferences, plannerPreferences }),
+    savePlannerHeaderType: (plannerHeaderType: number) =>
+      savePresentation({ ...preferences, plannerHeaderType }),
+    savePlannerMaxEvents: (maxEventsPerDay: number | null) =>
+      savePresentation({ ...preferences, maxEventsPerDay }),
     dispose: () => {
       disposed = true;
       cancelLoad();

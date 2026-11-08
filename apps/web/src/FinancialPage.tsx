@@ -1,4 +1,5 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import "./FinancialPage.scss";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   IonButton,
   IonContent,
@@ -7,11 +8,12 @@ import {
   IonSegmentButton,
   IonLabel,
 } from "@ionic/react";
-import { useLocation, useParams } from "react-router-dom";
+import { Redirect, useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   errorTranslationKey,
   platformError,
+  readPlannerRoute,
   type BrowserSession,
 } from "@essential-budget/platform";
 import {
@@ -25,6 +27,7 @@ import { AppHeader } from "./components/AppHeader.js";
 import { DelayedSpinner } from "./components/DelayedSpinner.js";
 import { CategoriesView } from "./CategoriesView.js";
 import { FlowsView } from "./FlowsView.js";
+import { PlannerView } from "./PlannerView.js";
 import { AccountsView } from "./AccountsView.js";
 
 function ActiveFinancial({
@@ -38,13 +41,14 @@ function ActiveFinancial({
   ready: ReturnType<BrowserSession["ready"]>;
   budgetId: string;
   active: boolean;
-  kind: "accounts" | "categories" | "flows";
+  kind: "accounts" | "categories" | "flows" | "planner" | "open";
 }) {
   const {
     budgetEntry,
     budgetAccounts,
     budgetCategories,
     budgetFlows,
+    budgetOccurrences,
     budgetNavigation,
     budgets,
   } = ready;
@@ -64,12 +68,18 @@ function ActiveFinancial({
     budgetFlows.subscribe,
     budgetFlows.getSnapshot,
   );
+  const occurrenceOwner = useSyncExternalStore(
+    budgetOccurrences.subscribe,
+    budgetOccurrences.getSnapshot,
+  );
   const owner =
     kind === "accounts"
       ? accountOwner
       : kind === "categories"
         ? categoryOwner
-        : flowOwner;
+        : kind === "flows"
+          ? flowOwner
+          : occurrenceOwner;
   const nav = useSyncExternalStore(
     budgetNavigation.subscribe,
     budgetNavigation.getSnapshot,
@@ -86,6 +96,46 @@ function ActiveFinancial({
   const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState<unknown>(null);
   const [opening, setOpening] = useState(false);
+  const navigation = useRef<HTMLIonSegmentElement>(null);
+  useEffect(() => {
+    const segment = navigation.current;
+    if (!active || !segment) return;
+    const buttons = Array.from(segment.querySelectorAll("ion-segment-button"));
+    let frame = 0;
+    const revealActive = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const button = buttons.find((item) => item.value === kind);
+        if (!button) return;
+        const bounds = segment.getBoundingClientRect();
+        const selected = button.getBoundingClientRect();
+        if (bounds.width === 0) return;
+        const offset =
+          selected.left < bounds.left
+            ? selected.left - bounds.left
+            : selected.right > bounds.right
+              ? selected.right - bounds.right
+              : 0;
+        if (offset !== 0)
+          segment.scrollTo({
+            left: segment.scrollLeft + offset,
+            behavior: "auto",
+          });
+      });
+    };
+    // Ionic handles value changes; mounted measurements also cover resize/fonts.
+    const observer = new ResizeObserver(revealActive);
+    observer.observe(segment);
+    buttons.forEach((button) => observer.observe(button));
+    // A rapid viewport return can reset scrolling without changing observed sizes.
+    window.addEventListener("resize", revealActive);
+    revealActive();
+    return () => {
+      window.removeEventListener("resize", revealActive);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [active, kind]);
   const budget = collection.rows.find(
     (row) => row.id === budgetId && !row.pending,
   );
@@ -145,6 +195,18 @@ function ActiveFinancial({
       if (budgetEntry.getSnapshot().budgetId === budgetId) budgetEntry.close();
     };
   }, [active, budgetId, budgetEntry, budgetNavigation, budgets, attempt]);
+  useEffect(() => {
+    if (
+      active &&
+      kind === "open" &&
+      !opening &&
+      !error &&
+      entry.status === "ready" &&
+      entry.budgetId === budgetId &&
+      entry.entry
+    )
+      navigate(`/budgets/${budgetId}/${entry.entry.destination}`, true);
+  }, [active, kind, opening, error, entry, budgetId, navigate]);
   const retry = () => setAttempt((value) => value + 1);
   if (!active) return null;
   const failure = error ?? entry.error;
@@ -160,35 +222,44 @@ function ActiveFinancial({
   return (
     <>
       <AppHeader
-        featureName={t(kind)}
+        featureName={t(kind === "open" ? "openBudget" : kind)}
         contextName={budget?.name}
-        onSearch={setQuery}
+        {...(kind === "open" ? {} : { onSearch: setQuery })}
         searchQuery={query}
         filteredCount={filteredCount}
         additionalToolbar={
-          <IonSegment
-            value={kind}
-            onIonChange={(event) => {
-              const next = event.detail.value;
-              if (
-                (next === "accounts" ||
-                  next === "categories" ||
-                  next === "flows") &&
-                next !== kind
-              )
-                navigate(`/budgets/${budgetId}/${next}`);
-            }}
-          >
-            <IonSegmentButton value="accounts">
-              <IonLabel>{t("accounts")}</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="categories">
-              <IonLabel>{t("categories")}</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="flows">
-              <IonLabel>{t("flows")}</IonLabel>
-            </IonSegmentButton>
-          </IonSegment>
+          kind !== "open" && (
+            <IonSegment
+              ref={navigation}
+              className="financial-navigation"
+              scrollable
+              value={kind}
+              onIonChange={(event) => {
+                const next = event.detail.value;
+                if (
+                  (next === "accounts" ||
+                    next === "categories" ||
+                    next === "flows" ||
+                    next === "planner") &&
+                  next !== kind
+                )
+                  navigate(`/budgets/${budgetId}/${next}`);
+              }}
+            >
+              <IonSegmentButton value="accounts">
+                <IonLabel>{t("accounts")}</IonLabel>
+              </IonSegmentButton>
+              <IonSegmentButton value="categories">
+                <IonLabel>{t("categories")}</IonLabel>
+              </IonSegmentButton>
+              <IonSegmentButton value="flows">
+                <IonLabel>{t("flows")}</IonLabel>
+              </IonSegmentButton>
+              <IonSegmentButton value="planner">
+                <IonLabel>{t("planner")}</IonLabel>
+              </IonSegmentButton>
+            </IonSegment>
+          )
         }
       />
       <IonContent role="main">
@@ -244,7 +315,7 @@ function ActiveFinancial({
             </IonButton>
           </div>
         )}
-        {usable ? (
+        {kind !== "open" && usable ? (
           kind === "accounts" ? (
             <AccountsView
               controller={controller}
@@ -264,13 +335,27 @@ function ActiveFinancial({
               query={query}
               onFilteredCount={setFilteredCount}
             />
-          ) : (
+          ) : kind === "flows" ? (
             <FlowsView
+              controller={controller}
               key={budgetId + ":" + entry.entry!.scopeRevision}
               store={flowOwner.collection!}
               accountStore={accountOwner.collection!}
               categoryStore={categoryOwner.collection!}
               convergence={flowOwner.convergence}
+              currency={budget.currency}
+              query={query}
+              onFilteredCount={setFilteredCount}
+            />
+          ) : (
+            <PlannerView
+              controller={controller}
+              key={budgetId + ":" + entry.entry!.scopeRevision}
+              store={occurrenceOwner.collection!}
+              accountStore={accountOwner.collection!}
+              categoryStore={categoryOwner.collection!}
+              flowStore={flowOwner.collection!}
+              convergence={occurrenceOwner.convergence}
               currency={budget.currency}
               query={query}
               onFilteredCount={setFilteredCount}
@@ -281,11 +366,15 @@ function ActiveFinancial({
             <DelayedSpinner
               inline
               message={t(
-                kind === "accounts"
-                  ? "accountOpening"
-                  : kind === "categories"
-                    ? "categoryOpening"
-                    : "flowOpening",
+                kind === "open"
+                  ? "budgetOpening"
+                  : kind === "accounts"
+                    ? "accountOpening"
+                    : kind === "categories"
+                      ? "categoryOpening"
+                      : kind === "flows"
+                        ? "flowOpening"
+                        : "plannerOpening",
               )}
             />
           )
@@ -303,7 +392,7 @@ function FinancialSession({
   controller: BrowserSession;
   budgetId: string;
   active: boolean;
-  kind: "accounts" | "categories" | "flows";
+  kind: "accounts" | "categories" | "flows" | "planner" | "open";
 }) {
   const state = useBrowserSnapshot(controller);
   const { t } = useTranslation();
@@ -318,7 +407,7 @@ function FinancialSession({
     />
   ) : (
     <>
-      <AppHeader contextName={t(kind)} />
+      <AppHeader contextName={t(kind === "open" ? "openBudget" : kind)} />
       <IonContent role="main">
         <SessionHome controller={controller} />
       </IonContent>
@@ -328,12 +417,23 @@ function FinancialSession({
 export function FinancialPage({
   kind,
 }: {
-  kind: "accounts" | "categories" | "flows";
+  kind: "accounts" | "categories" | "flows" | "planner" | "open";
 }) {
   const browser = useBrowserSession();
   const { budgetId } = useParams<{ budgetId: string }>();
   const location = useLocation();
-  const active = location.pathname === `/budgets/${budgetId}/${kind}`;
+  const plannerRoute = readPlannerRoute(location.pathname);
+  const active =
+    kind === "planner"
+      ? plannerRoute?.budgetId === budgetId
+      : location.pathname === `/budgets/${budgetId}/${kind}`;
+  if (
+    kind === "planner" &&
+    (location.pathname === `/budgets/${budgetId}/planner` ||
+      location.pathname.startsWith(`/budgets/${budgetId}/planner/`)) &&
+    !plannerRoute
+  )
+    return <Redirect to="/budgets" />;
   return (
     <IonPage>
       {browser && (

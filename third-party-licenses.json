@@ -4867,6 +4867,38 @@
     },
     {
       "ecosystem": "npm",
+      "name": "@fullcalendar/core",
+      "version": "6.1.22",
+      "integrity": "sha512-ju5PJUE++zr8XXCGtlXlrodF6doUy9BDfzx+VmE0B+XDBM2A5cUi/aU3M1ANfw/StmKhwqew7Ps7bXMiv/JREg==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@fullcalendar/daygrid",
+      "version": "6.1.22",
+      "integrity": "sha512-cpom5+bAvsGG5nX+snsCtpMIyyhAr+QlseD9mhz5Vq7rMBTzx43mSkz6IBvQ3vz5h2idbDmT1cggEn/dzZwt9Q==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@fullcalendar/interaction",
+      "version": "6.1.22",
+      "integrity": "sha512-r8Njw8aPNFGRwDjVAh9NTh3ZJib5tcUoLi/BM4uYJt5Cs9tDiirmImaqxhx56hclVFX7ktd5CdaMX0+ArSbm5A==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@fullcalendar/react",
+      "version": "6.1.22",
+      "integrity": "sha512-H7woM4nhvXjyM4Up2D3iSp5f8o3pRPGkiHRixvxxvIMdSMBxboGTqCI7T/vjnAfz5TCxXdeX5HxmSHeANsa6gg==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
       "name": "@humanfs/core",
       "version": "0.19.2",
       "integrity": "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==",
@@ -8910,6 +8942,14 @@
       "name": "postcss",
       "version": "8.5.30",
       "integrity": "sha512-zkd+e9S1AQHhmaBKye9zlFHWjOwVgqXl1q3ECYy8561K7qxR2cREf/STLskulBFd78k6AOFeA+ff1TtEzk9bAA==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "preact",
+      "version": "10.12.1",
+      "integrity": "sha512-l8386ixSsBdbreOAkqtrwqHwdvR35ID8c3rKPa8lCWuO86dBi32QWHV4vfsZK1utLLFMvw+Z5Ad4XLkZzchscg==",
       "declaredLicense": "MIT",
       "source": "package-manifest"
     },

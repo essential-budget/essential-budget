@@ -5312,8 +5312,8 @@
     "reason": "Scoped financial collection persistence, cancellation and committed-receipt orchestration through shared data/mutation capabilities."
   },
   "packages/platform/src/flow-journal.ts": {
-    "kind": "effect",
-    "reason": "Scoped financial collection persistence, cancellation and committed-receipt orchestration through shared data/mutation capabilities."
+    "kind": "wiring",
+    "reason": "Binds the existing flow command schema and unchanged namespace to shared financial journal storage"
   },
   "packages/core/tests/flow-state.unit.test.ts": {
     "kind": "test",
@@ -5562,5 +5562,365 @@
   "scripts/check-linux-appimage-controls.py": {
     "kind": "test",
     "reason": "Actual filesystem and tool-trust refusal controls for contained links, artifact preservation, changed bytes and bundler-version review"
+  },
+  "packages/core/tests/flow-delete.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit contracts for reviewed flow deletion, tombstone correlation and immutable collection recovery."
+  },
+  "scripts/tests/flow-delete.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL deletion, authority, financial preservation, rollback, concurrency and restore verification."
+  },
+  "scripts/tests/flow-deletion-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic flow dependency graph shared by deletion impact and command database verification."
+  },
+  "supabase/migrations/0136_flow_deletion.sql": {
+    "kind": "effect",
+    "reason": "Atomic reviewed flow deletion with current authority, explicit product reassignment, preserved financial history and exact replay."
+  },
+  "apps/web/src/FlowDeleteDialog.tsx": {
+    "kind": "component",
+    "reason": "Retained flow deletion confirmation with scoped impact reads, explicit mapping choice and durable exact recovery."
+  },
+  "scripts/browser/flow-deletion.spec.ts": {
+    "kind": "test",
+    "reason": "Browser deletion review, authorization, conflict, recovery and financial preservation checks against disposable SQL."
+  },
+  "packages/core/src/schedule-deletion.ts": {
+    "kind": "pure",
+    "reason": "Strict schedule deletion impact schema, aggregate consistency and exact target correlation"
+  },
+  "packages/core/tests/schedule-deletion.unit.test.ts": {
+    "kind": "test",
+    "reason": "Schedule impact schema and request correlation boundary coverage"
+  },
+  "supabase/migrations/0137_schedule_deletion_impact.sql": {
+    "kind": "effect",
+    "reason": "Stable authorized selected-schedule dependency snapshot"
+  },
+  "scripts/tests/schedule-deletion-impact.database.test.ts": {
+    "kind": "test",
+    "reason": "Current schedule impact authority, sibling isolation, detached history and read-only SQL proof"
+  },
+  "supabase/migrations/0138_schedule_removal.sql": {
+    "kind": "effect",
+    "reason": "Reviewed transactional schedule removal inside complete flow saves with preserved financial and historical identities"
+  },
+  "scripts/tests/schedule-removal.database.test.ts": {
+    "kind": "test",
+    "reason": "Atomic schedule removal authority, full rollback, financial preservation, replay and restore coverage"
+  },
+  "packages/core/src/flow-removal-review.ts": {
+    "kind": "pure",
+    "reason": "Deterministic persisted omission and coherent review correlation for complete flow saves."
+  },
+  "packages/core/src/flow-amount-review.ts": {
+    "kind": "pure",
+    "reason": "Exact changed persisted amount reviews bound to the selected child versions and coherent scope."
+  },
+  "scripts/browser/schedule-amount.spec.ts": {
+    "kind": "test",
+    "reason": "Real SQL-backed retained amount editor preservation, mixed saves, conflict, permission and exact recovery journeys."
+  },
+  "packages/platform/src/flow-removal-impacts.ts": {
+    "kind": "effect",
+    "reason": "Bounded scoped schedule-impact reads and shared retry/cancellation orchestration."
+  },
+  "packages/platform/tests/flow-removal-impacts.integration.test.ts": {
+    "kind": "test",
+    "reason": "Review admission, cancellation, transient refusal and target isolation integration evidence."
+  },
+  "apps/web/src/ScheduleDeleteDialog.tsx": {
+    "kind": "effect",
+    "reason": "Retained scoped schedule-removal review and staged confirmation UI lifecycle."
+  },
+  "scripts/browser/schedule-deletion.spec.ts": {
+    "kind": "test",
+    "reason": "SQL-backed staged schedule removal, current impact, conflicts, recovery, authority and lifecycle browser evidence."
+  },
+  "supabase/migrations/0139_deleted_payment_context.sql": {
+    "kind": "effect",
+    "reason": "Transactional private archival of current payment context before deletion; actual database regressions own verification"
+  },
+  "scripts/tests/deletion-payment-context.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction actual SQL deletion, financial-context and restore regression boundary"
+  },
+  "packages/core/src/schedule-timing-impact.ts": {
+    "kind": "pure",
+    "reason": "Strict canonical timing review, position count consistency and exact target correlation"
+  },
+  "packages/core/tests/schedule-timing-impact.unit.test.ts": {
+    "kind": "test",
+    "reason": "Timing review trust boundary, classification and correlation coverage"
+  },
+  "supabase/migrations/0140_schedule_timing_impact.sql": {
+    "kind": "effect",
+    "reason": "Bounded authoritative classification and stable authorized timing dependency snapshot"
+  },
+  "scripts/tests/schedule-timing-impact.database.test.ts": {
+    "kind": "test",
+    "reason": "Timing impact authority, calendar parity, position isolation, detached references and read-only SQL proof"
+  },
+  "supabase/migrations/0141_flow_archive_order.sql": {
+    "kind": "effect",
+    "reason": "Archive removed payment context before complete flow saves update inherited labels"
+  },
+  "supabase/migrations/0142_schedule_timing_operations.sql": {
+    "kind": "effect",
+    "reason": "Reviewed atomic timing updates preserve historical identities and safe unaffected undo"
+  },
+  "scripts/tests/schedule-timing-operations.database.test.ts": {
+    "kind": "test",
+    "reason": "Transactional timing review, historical identity, cleanup, refusal and replay boundary evidence"
+  },
+  "supabase/migrations/0143_schedule_amount_operations.sql": {
+    "kind": "effect",
+    "reason": "Reviewed amount edits preserve frozen values, stable history guards and safe undo"
+  },
+  "scripts/tests/schedule-amount-operations.database.test.ts": {
+    "kind": "test",
+    "reason": "Amount review, immutable financial history, mixed timing and atomic refusal boundaries"
+  },
+  "supabase/migrations/0144_flow_review_refresh.sql": {
+    "kind": "effect",
+    "reason": "Reviewed flow collection refresh hints preserve active drafts without changing restore or explicit invalidation semantics."
+  },
+  "packages/core/src/flow-schedule-overview.ts": {
+    "kind": "pure",
+    "reason": "Strict reader overview and exact complete flow schedule/count correlation."
+  },
+  "packages/core/tests/flow-schedule-overview.unit.test.ts": {
+    "kind": "test",
+    "reason": "Complete count-set, scope, safe integer and informational authority contract coverage."
+  },
+  "supabase/migrations/0145_flow_schedule_overview.sql": {
+    "kind": "effect",
+    "reason": "Current reader-authorized stable flow customization counts without mutation review authority."
+  },
+  "scripts/tests/flow-schedule-overview.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL viewer/owner scope, count isolation, unchanged rows and writer-review separation coverage."
+  },
+  "packages/core/src/flow-timing-review.ts": {
+    "kind": "pure",
+    "reason": "Exact canonical timing targets and coherent complete-save removal/timing/amount review assembly."
+  },
+  "packages/core/tests/flow-timing-review.unit.test.ts": {
+    "kind": "test",
+    "reason": "Timing target identity, proposal and version correlation, stale sets, and shared revision review coverage."
+  },
+  "packages/platform/src/flow-schedule-impacts.ts": {
+    "kind": "effect",
+    "reason": "Owned bounded mixed schedule impact reads with cancellation and shared transient retry."
+  },
+  "packages/platform/tests/flow-schedule-impacts.integration.test.ts": {
+    "kind": "test",
+    "reason": "Mixed read admission, exact proposal dispatch, bounded retry and cancellation lifecycle coverage."
+  },
+  "apps/web/src/useFlowScheduleReview.ts": {
+    "kind": "effect",
+    "reason": "Mounted editor ownership, stable proposal keys, bounded reads, cancellation and stale-render fencing for current schedule information."
+  },
+  "apps/web/src/ScheduleReviewNote.tsx": {
+    "kind": "effect",
+    "reason": "Translated inline current counts, timing consequences and explicit read retry/conflict actions."
+  },
+  "scripts/browser/schedule-timing.spec.ts": {
+    "kind": "test",
+    "reason": "Actual SQL-backed inline timing review, immutable financial values, exact mixed saves, viewer counts and stale/cancel lifecycle journeys."
+  },
+  "packages/core/src/occurrence-projection.ts": {
+    "kind": "pure",
+    "reason": "Compose current open occurrences and immutable history without regenerating closed identities; per-file unit coverage."
+  },
+  "packages/core/tests/occurrence-projection.unit.test.ts": {
+    "kind": "test",
+    "reason": "Frozen history, closed identity, scope, ordering and financial projection boundaries."
+  },
+  "scripts/tests/occurrence-projection.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL timing, amount and removal results preserve frozen context and suppress closed occurrence projection."
+  },
+  "packages/core/src/budget-occurrences.ts": {
+    "kind": "pure",
+    "reason": "Strict coherent occurrence snapshot validation and shared projection of open payments and frozen history; per-file unit coverage."
+  },
+  "supabase/migrations/0146_budget_occurrences.sql": {
+    "kind": "effect",
+    "reason": "Reader-authorized coherent current and historical financial snapshot without writes."
+  },
+  "packages/core/tests/budget-occurrences.unit.test.ts": {
+    "kind": "test",
+    "reason": "Coherent snapshot scopes, complete closed history, payment-only projection, inert inputs and malformed identity boundaries."
+  },
+  "scripts/tests/budget-occurrences.database.test.ts": {
+    "kind": "test",
+    "reason": "Authorized coherent financial reads, open and detached payment semantics, SQL snapshot concurrency and no writes."
+  },
+  "packages/core/src/budget-occurrence-pages.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded occurrence pages, exact cursor/count progress and complete coherent snapshot assembly; per-file unit coverage."
+  },
+  "packages/platform/src/budget-occurrence-read.ts": {
+    "kind": "effect",
+    "reason": "Bounded concurrent page IO, cancellation and coherent restart orchestration; pure contracts own cursor and assembly decisions."
+  },
+  "packages/core/tests/budget-occurrence-pages.unit.test.ts": {
+    "kind": "test",
+    "reason": "Bounded page identity/count/cursor correlation, safe progress and complete coherent family assembly."
+  },
+  "packages/core/tests/budget-occurrences-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic strict current and historical rows shared by occurrence snapshot and paging unit tests."
+  },
+  "packages/platform/tests/budget-occurrence-read.integration.test.ts": {
+    "kind": "test",
+    "reason": "Bounded family concurrency, complete-only publication, coherent retry limits, first failure preservation and noncooperative cancellation cleanup."
+  },
+  "packages/core/src/budget-occurrence-state.ts": {
+    "kind": "pure",
+    "reason": "Strict complete snapshot retention, deep immutable copies, monotonic revision replacement and terminal revocation; per-file unit coverage."
+  },
+  "packages/core/tests/budget-occurrence-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Complete versus absent snapshots, copied nested financial history, revision/authority boundaries and revocation."
+  },
+  "packages/platform/src/budget-occurrence-collection.ts": {
+    "kind": "effect",
+    "reason": "Complete read lifecycle, coalesced refresh, cancellation, safe errors and scoped cleanup."
+  },
+  "packages/platform/src/budget-occurrence-session.ts": {
+    "kind": "effect",
+    "reason": "Compose occurrence collection with the existing active financial lifetime and convergence owner."
+  },
+  "packages/platform/tests/budget-occurrence-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic scoped complete snapshots and session metadata for occurrence collection and lifetime tests."
+  },
+  "packages/platform/tests/budget-occurrence-collection.integration.test.ts": {
+    "kind": "test",
+    "reason": "Complete read coalescing, immutable state, stale/foreign refusal, transient retry, revocation and ignored-cancellation cleanup."
+  },
+  "packages/platform/tests/budget-occurrence-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Existing financial lifetime integration, scope switches, stale reads, revocation, cursor-gap reload and silent-loss reconciliation with cleanup."
+  },
+  "packages/platform/tests/browser-occurrence-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real Auth client and paged hosted transport through browser ownership, budget/person/instance switches, cancellation and authority loss."
+  },
+  "packages/core/src/planner-view.ts": {
+    "kind": "pure",
+    "reason": "Coherent occurrence presentation, pre-search running balances and grouped filtering; explicit inputs only"
+  },
+  "packages/core/tests/planner-view.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "apps/web/src/PlannerPage.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic/React Planner render lifecycle; calculations remain in shared measured pure modules"
+  },
+  "apps/web/src/PlannerView.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic/React Planner render lifecycle; calculations remain in shared measured pure modules"
+  },
+  "apps/web/src/grid/PlannerGrid.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic/React Planner render lifecycle; calculations remain in shared measured pure modules"
+  },
+  "apps/web/src/planner/PlannerCalendar.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic/React Planner render lifecycle; calculations remain in shared measured pure modules"
+  },
+  "scripts/browser/planner.spec.ts": {
+    "kind": "test",
+    "reason": "Actual SQL-backed Planner browser balance, bilingual selection and calendar overflow scenarios"
+  },
+  "apps/web/src/BudgetOpenPage.tsx": {
+    "kind": "component",
+    "reason": "Ionic route for coherent first-empty budget entry through shared financial lifetime ownership"
+  },
+  "packages/platform/src/read-batches.ts": {
+    "kind": "effect",
+    "reason": "Bounded cancellable FIFO for browser reconciliation and entry batches; transport admission remains unchanged"
+  },
+  "packages/platform/tests/read-batches.integration.test.ts": {
+    "kind": "test",
+    "reason": "Admission bound, concurrent reads within a batch, FIFO, rejection, cancellation and retained active ownership"
+  },
+  "apps/web/src/planner/PlannerPositionBadge.tsx": {
+    "kind": "component",
+    "reason": "Retained ordinal and period badge with typed bilingual labels; period units calculated in the shared pure projection"
+  },
+  "packages/platform/tests/hosted-subscription-restoration.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real SDK page-restoration callbacks cannot reopen a disposed authenticated session"
+  },
+  "packages/core/tests/planner-layout.unit.test.ts": {
+    "kind": "test",
+    "reason": "Scoped Planner column identity, inactive history retention, exact layout facts and invalid capture boundaries"
+  },
+  "supabase/migrations/0147_planner_device_preferences.sql": {
+    "kind": "effect",
+    "reason": "Private SQL export overlay and validated explicit recovery adoption reuse projected Planner identities; verified against disposable PostgreSQL"
+  },
+  "scripts/tests/planner-device-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL device capture, exact bounds, omission/reset, remapped recovery adoption, corruption and helper privilege boundaries"
+  },
+  "apps/web/src/components/useArchiveDownloadTarget.tsx": {
+    "kind": "effect",
+    "reason": "React-owned hidden attachment target preserves service-worker streaming without navigating the financial page; released with its dialog"
+  },
+  "packages/core/src/planner-navigation.ts": {
+    "kind": "pure",
+    "reason": "Strict Planner route/query parsing and deterministic selection/focus decisions; per-file unit coverage"
+  },
+  "packages/platform/src/planner-navigation.ts": {
+    "kind": "wiring",
+    "reason": "Narrow public service-worker route policy re-export"
+  },
+  "packages/core/tests/planner-navigation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Planner route/query refusal, late/repeated target and mode-focus lifecycle controls"
+  },
+  "packages/core/src/occurrence-receipt.ts": {
+    "kind": "pure",
+    "reason": "Exact occurrence update/reset receipt correlation against the pinned target and override baseline; per-file unit coverage"
+  },
+  "packages/core/tests/occurrence-receipt.unit.test.ts": {
+    "kind": "test",
+    "reason": "Committed occurrence identity/version, normalized set/inherit, unchanged override and invalid-response correlation controls"
+  },
+  "packages/core/src/occurrence-form.ts": {
+    "kind": "pure",
+    "reason": "Pinned occurrence editor baselines, localized drafts, retained override commands and date placement; per-file unit coverage"
+  },
+  "packages/core/tests/occurrence-form.unit.test.ts": {
+    "kind": "test",
+    "reason": "Occurrence form identity, immutable baselines, current references, exact money/ranks and retained command behavior"
+  },
+  "packages/core/src/occurrence-intent.ts": {
+    "kind": "pure",
+    "reason": "Strict durable occurrence command and pinned baseline validation, receipt correlation and overlap policy; per-file unit coverage"
+  },
+  "packages/core/tests/occurrence-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Durable original occurrence intent, strict RPC stripping, version/identity refusal and recovered receipt controls"
+  },
+  "packages/platform/src/financial-journal.ts": {
+    "kind": "effect",
+    "reason": "Shared scoped per-request browser storage reads/writes and bounded recovery for flow and occurrence intents"
+  },
+  "packages/platform/src/occurrence-journal.ts": {
+    "kind": "wiring",
+    "reason": "Binds the strict occurrence intent schema and namespace to shared financial journal storage"
+  },
+  "packages/platform/tests/occurrence-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Occurrence durable storage isolation, exact original replay, malformed records and storage failure recovery controls"
   }
 }

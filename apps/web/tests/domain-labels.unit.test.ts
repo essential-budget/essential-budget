@@ -53,10 +53,10 @@ it("binds date-only schedules and planner facts to fixed English/Spanish transla
     scheduleLabel({ ...monthly, intervalEvery: 2 }, es, "es", "en-US"),
   ).toBe("Cada 2 meses los días 1 y último día");
   expect(plannerHeaderLabel("week", "2026-10-12", en, "en-US")).toBe(
-    "Week of Oct 12, 2026",
+    "Start of Week: Oct 12, 2026",
   );
   expect(plannerHeaderLabel("pay-period", "2026-10-17", es, "es-ES")).toBe(
-    "Período de pago desde el 17 oct 2026",
+    "Inicio del período de pago: 17 oct 2026",
   );
   expect(plannerHeaderLabel("none", "2026-10-17", en, "en-US")).toBe(
     "All dates",

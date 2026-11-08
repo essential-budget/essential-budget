@@ -81,11 +81,20 @@ describe("explicit archived device preference review", () => {
       });
       if (parsed.operation !== "device-preferences")
         throw new Error("Unexpected synthetic reply");
-      expect(Object.keys(parsed.preferences!).sort()).toEqual(
-        "fontScale" in display
-          ? ["fontScale", "formatLocale", "language", "theme"]
-          : ["formatLocale", "language", "theme"],
-      );
+      expect(Object.keys(parsed.preferences!).sort()).toEqual([
+        ...("fontScale" in display ? ["fontScale"] : []),
+        "formatLocale",
+        "language",
+        "maxEventsPerDay",
+        "plannerHeaderType",
+        "plannerPreferences",
+        "theme",
+      ]);
+      expect(parsed.preferences).toMatchObject({
+        plannerPreferences: {},
+        plannerHeaderType: 0,
+        maxEventsPerDay: null,
+      });
       expect(parsed.preferences?.fontScale).toBe(
         "fontScale" in display ? display.fontScale : undefined,
       );

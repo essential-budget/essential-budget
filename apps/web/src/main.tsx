@@ -126,29 +126,41 @@ const maintenance =
         createId: () => crypto.randomUUID(),
       })
     : undefined;
-const pauseMaintenance = () => maintenance?.cancel();
-const resumeMaintenance = (event: PageTransitionEvent) => {
-  if (event.persisted) void maintenance?.start();
+const pauseMaintenance = () => {
+  maintenance?.cancel();
+  // Page navigation does not unmount React; cancel owned reads before unloading.
+  browser?.disconnect();
 };
+const resumeMaintenance = (event: PageTransitionEvent) => {
+  if (event.persisted) {
+    restoreRememberedConnection();
+    void maintenance?.start();
+  }
+};
+window.addEventListener("beforeunload", pauseMaintenance);
 window.addEventListener("pagehide", pauseMaintenance);
 window.addEventListener("pageshow", resumeMaintenance);
 void maintenance?.start();
 const connections = createBrowserConnections(storage);
+function restoreRememberedConnection() {
+  if (!browser) return;
+  try {
+    const remembered = connections.read();
+    const selected = remembered.connections.find(
+      (entry) => entry.id === remembered.selectedId,
+    );
+    if (selected) browser.select(selected);
+  } catch {
+    // The group screen exposes corrupt or inaccessible browser storage.
+  }
+}
 let incomingLink: string | null = null;
 if (browser) {
   if (location.hash.startsWith("#connect=")) {
     incomingLink = location.href;
     history.replaceState(null, "", "/groups");
   } else {
-    try {
-      const remembered = connections.read();
-      const selected = remembered.connections.find(
-        (entry) => entry.id === remembered.selectedId,
-      );
-      if (selected) browser.select(selected);
-    } catch {
-      // The group screen exposes corrupt or inaccessible browser storage.
-    }
+    restoreRememberedConnection();
   }
 }
 createRoot(container).render(
@@ -170,6 +182,7 @@ createRoot(container).render(
 );
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
+    window.removeEventListener("beforeunload", pauseMaintenance);
     window.removeEventListener("pagehide", pauseMaintenance);
     window.removeEventListener("pageshow", resumeMaintenance);
     maintenance?.dispose();
