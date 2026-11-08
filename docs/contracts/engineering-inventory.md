@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1476 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1481 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Durable occurrence intent and storage in 06.3
+
+A new pure intent module, shared journal IO owner, occurrence wiring and focused
+unit/integration controls extend existing contracts. The flow wrapper is now
+wiring with unchanged keys and behavior. Inventory is 1,481 handwritten files and
+215 pure TypeScript files. All 1,586 units, 1,176 platform cases and seventeen
+static/build tasks pass; pure files meet every per-file 100% metric. Smoke remains
+16 passed/two failed/two not run after D1331 local disk/Docker failures; its repeat
+and runtime-resource audit are pending. Formatting, nine root checks and the
+source/privacy audit pass. Final hygiene covers 1,952 sources and 62 artifacts. No UI, RPC or migration change.
+See [intent evidence](../plans/migration/evidence/06.3-occurrence-intent.md).
 
 ## Occurrence editor forms in 06.3
 

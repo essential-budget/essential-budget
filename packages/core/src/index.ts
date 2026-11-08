@@ -202,6 +202,7 @@ export * from "./category-projection.js";
 
 export * from "./flow-form.js";
 export * from "./occurrence-form.js";
+export * from "./occurrence-intent.js";
 export * from "./flow-removal-review.js";
 export * from "./flow-amount-review.js";
 export * from "./schedule-form.js";

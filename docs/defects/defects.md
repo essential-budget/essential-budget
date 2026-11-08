@@ -1,5 +1,41 @@
 # Open defects
 
+## D1332: Unpublished ancestry contains personal author metadata
+
+The initial remote-publication audit identifies configured personal author
+metadata in ten older commits. The remote is empty. Publishing that ancestry would
+violate the project's identity privacy requirement; rewriting existing local
+history is also prohibited. Prepare neutral snapshot commits from the exact
+reviewed base and feature trees for the requested draft PR. Preserve all original
+local branches and history without force-pushing. Verify snapshot privacy, tree
+identity and the remote PR ancestry before publication. The original ancestry
+remains local; do not later push it without a separate privacy decision.
+
+## D1331: Full local volume interrupts verification evidence preparation
+
+Evidence preparation fails with `ENOSPC` while writing a private implementation
+binding, leaving that file empty. The next-note/document command fails before
+execution; tracked documents are unchanged by that attempt. Available capacity
+is 118 MiB. Remove only identified rebuildable ignored task-cache entries, retain
+all source and original verification evidence, recreate/validate the binding and
+review the running smoke result before claiming completion.
+
+Cleanup removes 2,805 local cache files older than one hour (1,120,830,008 bytes),
+restoring about 1.2 GiB. Current cache entries and all test evidence remain. The ten
+implementation hashes are rewritten and parsed successfully; final gates and
+resource audit remain required. Private recovery details are under
+`.local/occurrence-intent/disk-recovery.txt`.
+
+The full smoke graph finishes 16 passed, two failed and two not run in 2m47.057s.
+Cancellation reports a disposable Docker execution failure and explicit `ENOSPC`
+while creating its result directory; teardown inspection also fails. The next
+worker cannot launch its disposable database. Preserve `smoke-final.log` and
+`smoke-first-results/` in the same private evidence directory. Result context is
+available; no original trace archive was produced. Verify daemon readiness and
+owned disposable cleanup, then rerun the unchanged full smoke graph with capacity
+restored. Do not treat the initial incomplete graph as passing or infer that a
+passing repeat alone diagnoses every sanitized Docker error.
+
 ## D1301: Reopened Spanish Planner date picker does not reach dependency readiness
 
 The first complete Planner graph finishes 36/38 in 5m7.938s. In addition to D1299,

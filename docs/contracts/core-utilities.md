@@ -155,6 +155,27 @@ These are read projections. They do not authorize writes, validate budget
 membership or replace transactional PostgreSQL enforcement in phases 02/04.
 The input schemas intentionally omit complete persisted entity metadata.
 
+### Durable occurrence mutation intent
+
+The strict internal `occurrenceMutationIntentSchema` extends ordinary commands
+with the original pinned change. Budget, flow, schedule, position and expected
+version must agree. Creation requires null baseline/version; reset requires the
+existing change. Non-incrementable versions and own undefined properties are
+refused so JSON persistence cannot erase a receipt-matching presence distinction.
+Explicit null remains valid.
+
+`occurrenceIntentCommand` removes internal recovery context and revalidates the
+public command. `matchesOccurrenceIntent` retains the original baseline even after
+a later complete read removes the reset row. Resource/overlap policy serializes
+the parent flow across schedules and positions, since every write versions it.
+These helpers do not grant write authority or replace transactional SQL invariants.
+
+Flow and occurrence journals share per-request storage isolated by instance,
+person, budget and family. Flow keys/serialization remain unchanged. Conflicting
+request reuse, foreign/malformed or oversized records and storage failures surface
+without discarding the original record. Mutation ownership and browser integration
+remain required consumers.
+
 ### Pinned occurrence editor forms
 
 `occurrenceFormBaseline` validates a complete budget snapshot and the original

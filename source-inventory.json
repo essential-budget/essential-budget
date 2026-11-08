@@ -5312,8 +5312,8 @@
     "reason": "Scoped financial collection persistence, cancellation and committed-receipt orchestration through shared data/mutation capabilities."
   },
   "packages/platform/src/flow-journal.ts": {
-    "kind": "effect",
-    "reason": "Scoped financial collection persistence, cancellation and committed-receipt orchestration through shared data/mutation capabilities."
+    "kind": "wiring",
+    "reason": "Binds the existing flow command schema and unchanged namespace to shared financial journal storage"
   },
   "packages/core/tests/flow-state.unit.test.ts": {
     "kind": "test",
@@ -5902,5 +5902,25 @@
   "packages/core/tests/occurrence-form.unit.test.ts": {
     "kind": "test",
     "reason": "Occurrence form identity, immutable baselines, current references, exact money/ranks and retained command behavior"
+  },
+  "packages/core/src/occurrence-intent.ts": {
+    "kind": "pure",
+    "reason": "Strict durable occurrence command and pinned baseline validation, receipt correlation and overlap policy; per-file unit coverage"
+  },
+  "packages/core/tests/occurrence-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Durable original occurrence intent, strict RPC stripping, version/identity refusal and recovered receipt controls"
+  },
+  "packages/platform/src/financial-journal.ts": {
+    "kind": "effect",
+    "reason": "Shared scoped per-request browser storage reads/writes and bounded recovery for flow and occurrence intents"
+  },
+  "packages/platform/src/occurrence-journal.ts": {
+    "kind": "wiring",
+    "reason": "Binds the strict occurrence intent schema and namespace to shared financial journal storage"
+  },
+  "packages/platform/tests/occurrence-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Occurrence durable storage isolation, exact original replay, malformed records and storage failure recovery controls"
   }
 }

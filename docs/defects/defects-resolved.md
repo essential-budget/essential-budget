@@ -1,5 +1,50 @@
 # Resolved defects
 
+## D1333: Publication audit confuses canonical product identifiers with account attribution
+
+The private base-tree scanner adds the authenticated account login as an
+unconditional substring identity rule. When that token equals the canonical product
+identifier, eighteen legitimate reverse-domain identifiers are rejected. Existing
+repository hygiene has no findings. Retain configured personal identity checks,
+explicit account-link policy and separate commit metadata review; do not classify
+supported product identifiers as account attribution. Keep the original candidate
+locations and verify the exact base tree again without changing product identifiers.
+
+Resolved (2026-11-08): The corrected audit passes the exact base snapshot:
+1,832 files, thirteen reviewed binaries and seven exact exceptions. Product
+identifiers remain unchanged; personal metadata is isolated through neutral
+publication snapshots and explicit account references stay prohibited.
+
+## D1330: Optional undefined baseline properties can disappear during durable serialization
+
+Review finds that the intent schema composes optional change fields that accept
+an own undefined value. The receipt matcher distinguishes field presence, but
+JSON persistence drops that property. A reloaded intent can therefore differ
+from the original matcher baseline. Reject non-JSON undefined baseline properties
+at the durable intent boundary, preserving explicit null and absent overrides.
+First reproduce the candidate with a focused boundary test; keep public RPC and
+receipt contracts unchanged.
+
+The focused control reproduces the candidate: 13/14 pass and the undefined-value
+rejection fails in 751ms. Preserve `.local/occurrence-intent/undefined-baseline-red.log`.
+The intent refinement now rejects any own undefined baseline value before persistence.
+
+Resolved (2026-11-08): The control reproduces the undefined-property loss before correction. The intent now rejects own undefined values while preserving null/absent fields; all 1,586 units and 1,176 platform cases pass.
+See [intent evidence](../plans/migration/evidence/06.3-occurrence-intent.md).
+
+## D1329: Occurrence journal fixture assumes the empty read fixture contains entities
+
+The first selected journal graph passes the three unchanged flow-journal cases
+but all nine new occurrence cases fail before storage operations. The shared
+`occurrenceSnapshot` deliberately returns empty arrays; the new fixture dereferences
+its missing flow and change. The graph takes 3.488s with no cached tasks. Preserve
+`.local/occurrence-intent/journal-first.log`. Add an explicitly populated, strict
+synthetic snapshot for journal and subsequent mutation-owner controls while keeping
+the existing empty fixture and its read-collection tests unchanged.
+
+Resolved (2026-11-08): A separate populated strict fixture now supplies actual flow/change identities. The existing empty fixture stays unchanged. All twelve selected journal cases and the complete 1,176-case platform graph pass.
+See [intent evidence](../plans/migration/evidence/06.3-occurrence-intent.md).
+
 ## D1328: Baseline immutability control mutates a sibling fixture instead of its source
 
 Review finds that the new baseline test passes a frozen clone into the constructor

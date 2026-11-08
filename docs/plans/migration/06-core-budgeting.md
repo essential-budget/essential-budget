@@ -1,5 +1,23 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 durable occurrence intent](evidence/06.3-occurrence-intent.md)
+retains the original customization across recovery and strips internal context
+before the strict public command. Journals share scoped storage with unchanged
+flow keys. All **1,586 units**, **1,176 platform cases**, seventeen static/build
+tasks, nine root checks and formatting pass; **215 pure files** meet per-file
+four-metric 100%. Source/privacy audit passes; runtime-resource audit is pending.
+
+The smoke graph is **16 passed, two failed and two not run** after local disk
+exhaustion and disposable Docker failures (D1331). Old rebuildable cache cleanup
+restores capacity; Docker readiness and the unchanged smoke repeat remain pending.
+Frontend/migrations stay **0.0.115 / 0147 / 0146**. Phase 06.2, 06.3 and Phase 06
+remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md), finish this dependency's gates, then continue
+scoped mutation ownership, real editor/resolution, history and encrypted reports.
+The developer requested a private draft PR before personally restarting Docker.
+The pending smoke result remains explicit; publication does not complete the gate.
+Earlier evidence retains its scope; continuous website/PWA authorization persists.
+
 The [06.3 occurrence editor form contract](evidence/06.3-occurrence-form.md)
 pins a validated open occurrence from one complete read, preserves dirty drafts
 and builds minimal override commands with exact money/date/rank handling. Category

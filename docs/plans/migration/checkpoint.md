@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## Durable occurrence intent; restore local verification runtime (2026-11-08)
+
+Pinned forms are committed as **13a40f3** on **feature/schedule-timing**. Durable
+intent/journal support is prepared for the developer-requested draft PR. Frontend remains **0.0.115**,
+hosted/shared migrations **0147/0146**. Phase 06 stays In progress. Do not rerun the
+preceding form or receipt audit commit commands.
+
+**Exact next action:** open the requested draft PR before the developer restarts
+Docker. Publish privacy-reviewed neutral snapshots of the existing local base and
+feature trees to the empty private remote, preserving all original local branches
+and history. The pre-push hook invokes the Docker-dependent full gate; this draft
+publication uses a one-command hook override under the explicit requested ordering.
+Keep CI, tests and permanent hook configuration intact, and disclose the incomplete
+smoke result. After the developer restarts Docker, positively identify/clean only
+owned disposable resources and rerun the unchanged complete smoke graph. Formatting, all nine root checks (9.448s,
+four cached) and source/privacy audit pass. The audit covers nineteen changed
+files, 1,473 portable links, ten implementation hashes, all 215 pure source/report
+bindings and unchanged catalogs/manifests. Runtime-resource verification remains
+unavailable. The smoke graph is 16 passed, two failed and two not run in 2m47.057s:
+local `ENOSPC` prevents result-directory creation and Docker exec/inspect/run fail.
+D1331 preserves the complete log and copied result contexts. Old rebuildable cache
+cleanup restores about 1.2 GiB; source and all evidence remain. The interrupted
+private implementation binding has been recreated and parsed (ten files).
+Docker API readiness times out after fifteen seconds. The developer will restart Docker after the PR opens; leave the unrelated
+container and runtime under their control. Preserve existing source, assertions and
+deadlines for the eventual full smoke repeat, then audit owned-resource cleanup.
+
+All **1,586 units/198 files** pass (17.281s, uncached), with **215 pure files** at
+four-metric 100%. All **1,176 platform cases/109 files** pass alone (41.771s,
+uncached); seventeen static/build tasks pass (18.28s, three cached). D1329 and
+D1330 retain original findings and verified resolutions. Next unused defect
+**D1334**. Private logs, original failures, bindings and `next.md` are under
+`.local/occurrence-intent/`. `audit-source.py` passes without a commit option;
+final smoke and runtime-resource audit remain pending after the draft publication.
+The new draft commit is not a claim that this dependency's gate is complete. No unavailable
+check is claimed as passing.
+
+Continue scoped occurrence mutation state/ownership with the shared financial
+pipeline after this dependency. Strip durable baseline before the strict RPC;
+match replies against original intent after reload. Keep complete-read data and
+revisions separate from committed-unread and optimistic presentation. Do not
+invent persisted identities or committed balances. Preserve transactions, denial,
+conflicts, storage recovery and retired-scope cleanup. Then wire real editor/
+resolution, history and encrypted reports. Continue through checkpoints/commits;
+GCP and deferred desktop are not website/PWA blockers. The requested private draft PR is authorized; merge, release and production
+publication remain developer-controlled.
+
 ## Pinned occurrence editor form verification (2026-11-08)
 
 Occurrence receipt correlation is committed locally as **6338425** on

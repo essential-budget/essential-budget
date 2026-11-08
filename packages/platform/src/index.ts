@@ -577,3 +577,8 @@ export {
   type PlannerNavigationMemory,
   type PlannerFocusRequest,
 } from "@essential-budget/core/planner-navigation";
+
+export {
+  createBrowserOccurrenceJournal,
+  type OccurrenceMutationJournal,
+} from "./occurrence-journal.js";
