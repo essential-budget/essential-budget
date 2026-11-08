@@ -10,7 +10,14 @@ revocation under both isolation levels. All **1,422** units, **1,097** platform
 integrations, seventeen static tasks and twenty mutation/recovery smoke cases
 pass. All **203** pure files meet per-file four-metric 100%. Both catalogs
 reproduce; frontend remains **0.0.110**. D1225–D1228 are resolved with original
-findings and failed-run scope preserved. Next unused defect **D1229**.
+findings and failed-run scope preserved. Timing implementation is **a96ffc1**.
+D1229 records an extra EOF blank line and a commit sequence that continued after
+staged whitespace refusal. This follow-up removes exactly one trailing byte,
+updates the unpublished checksum and regenerates both catalogs unchanged. All 29
+baseline/privilege cases pass in 29.2 seconds; original behavioral runs retain
+their scope. Exact corrected hashes use `write-eof-` bindings, while pure coverage
+retains `write-coverage-binding.json`. Commit only from a checked process that
+stops after any staged validation failure. Next unused defect **D1230**.
 See [operation evidence](evidence/06.3-schedule-timing-operations.md).
 
 Private final logs and source/report bindings use `.local/schedule-timing/write-`

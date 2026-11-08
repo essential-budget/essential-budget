@@ -1,5 +1,26 @@
 # Resolved defects
 
+## D1229: Final timing staging check finds an extra migration EOF blank line
+
+The untracked migration was absent from the earlier ordinary diff whitespace
+check. The staged check correctly rejects its extra EOF blank line, but a shell
+sequence continues to commit after that check fails. Local commit `a96ffc1`
+therefore contains the whitespace issue despite the earlier audit statement.
+Remove only that blank line in a follow-up commit, update its unpublished migration
+checksum and regenerate/verify the catalogs and local/hosted baselines. Preserve
+history and the original behavioral evidence; no SQL semantics change. Gate the
+commit in the same checked process as staging validation, and include new files
+in whitespace audits. Final corrected verification is pending.
+
+Resolution: the follow-up removes exactly one trailing byte and updates the
+unpublished manifest checksum without changing SQL behavior. Both raw catalogs
+regenerate unchanged; all 29 local/hosted baseline and privilege cases pass in
+29.2 seconds. Original behavioral suites retain their recorded scope. The final
+commit runs only after successful staging and staged whitespace validation in the
+same checked process. New-file whitespace audits now check each untracked file
+against an empty file as well as checking the tracked diff. Original diagnostic
+and exact one-byte comparison are retained under `.local/schedule-timing/write-eof-`.
+
 ## D1228: Restore date expectation includes the wrong historical statuses
 
 The expanded timing graph passes 43/44 cases. Its restore assertion expects dates

@@ -485,4 +485,3 @@ BEGIN
     VALUES(actor,mutation_request_id,'budget',target_budget,command_name,fingerprint,result,revision,written_at);
   RETURN result;
 END $function$;
-
