@@ -5970,5 +5970,13 @@
   "packages/core/tests/resolution-receipt.unit.test.ts": {
     "kind": "test",
     "reason": "Unit-only receipt correlation boundaries, archival identity, version overflow, zero/payment posting and exact replay controls."
+  },
+  "packages/core/src/resolution-intent.ts": {
+    "kind": "pure",
+    "reason": "Durable original history and payment context validation, strict public-command extraction and exact archival/restoration receipt correlation."
+  },
+  "packages/core/tests/resolution-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit-only durable resolution context, stable payment identities and values, reload and balance reversal receipt boundaries."
   }
 }

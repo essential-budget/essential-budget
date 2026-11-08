@@ -1,5 +1,18 @@
 # Resolved defects
 
+## D1353: Focused resolution intent run selects an unowned root task
+
+The first focused invocation requests `test:unit` in the root workspace, where
+that task has no implementation. The runner exits zero but explicitly reports
+zero executed tasks in 27ms. Preserve `.local/resolution-intent/unit-first.log`.
+This is not passing test evidence. Use the root's existing `check:unit` task and
+require actual executed test counts before accepting the dependency.
+
+Correction verified: the existing `check:unit` gate executes 38 passing cases
+and three tasks in 6.595s. The complete coverage gate then executes 1,671 units
+across 202 files with every pure file at four-metric 100%. The original zero-task
+log remains preserved and is excluded from passing test claims.
+
 ## D1352: Binding audit starts before formatting completes
 
 The first receipt binding audit checks the formatting success marker while the

@@ -1,5 +1,18 @@
 # Migration execution guide
 
+The [06.4 durable resolution intent](evidence/06.4-resolution-intent.md)
+retains complete original payment entities and undo history, strips internal
+context from public commands and verifies stable payment values and exact reversal
+accounts. All **1,671 units**, **1,207 platform cases**, **84 resolution SQL cases**,
+twenty smoke cases and seventeen static/build tasks pass. All **219 pure files**
+meet per-file four-metric 100%. D1353 preserves the initial zero-task invocation
+and corrected executed tests. Frontend/migrations remain **0.0.117 / 0147 / 0146**.
+Continue shared occurrence ownership/journal and committed presentation; undo also
+needs an authorized archived-payment read before UI submission. Then implement
+recorded transactions, retained resolution/history UI and encrypted reports.
+Phase 06 remains In progress with no whole acceptance advance. GCP and desktop
+remain outside the website/PWA critical path.
+
 The [06.4 resolution receipt dependency](evidence/06.4-resolution-receipts.md)
 binds resolve, skip and undo replies to their exact command, archival transition
 and account-posting shape. Mismatched replies remain uncertain for exact retry.

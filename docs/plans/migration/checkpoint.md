@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Resolution intent verified; continue shared ownership (2026-11-08)
+
+This dependency is based on **98093f1** on **feature/schedule-timing**. All **1,671
+units/202 files**, **1,207 platform cases/110 files**, **84 resolution SQL cases**,
+twenty smoke cases and seventeen static/build tasks pass. All **219 pure files**
+meet per-file four-metric 100%. D1353 preserves the original zero-task invocation
+and verified executed tests. Frontend/migrations remain **0.0.117 / 0147 / 0146**.
+Phase 06 remains In progress; next unused defect is **D1354**. Evidence, five
+implementation hashes and complete pure/report bindings are under
+`.local/resolution-intent/`.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,973
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies thirteen changed files, 1,508 portable links, five implementation hashes,
+all 219 pure source/report bindings and zero owned disposable databases. Privacy
+checks pass. Next unused defect is D1354.
+
+**Exact next action:** commit the verified pure dependency locally, then immediately
+extend the existing occurrence owner and journal with resolution intent/results.
+Follow private `next.md`. Preserve old keys and editor contracts, parent-flow
+overlap, exact durable retry and complete reads. Extend committed presentation
+with actual history, restored/archived payments and per-kind tombstones. Pending
+resolution must not invent financial entities or account balances.
+
+Undo intent now requires complete original archived payment entities. The current
+occurrence read supplies only their IDs in history; implement an authorized
+bounded archived-payment/complete-target read before browser undo submission.
+Do not invent missing entities. Continue recorded transactions, retained
+resolution/history UI and encrypted reports. GCP and desktop remain outside the
+website/PWA critical path; checkpoints and local commits are continuation points.
+No remote update is included; original ancestry remains unpublished.
+
 ## Resolution receipts verified; continue durable intent (2026-11-08)
 
 This dependency is based on **a12a72c** on **feature/schedule-timing**. All **1,633

@@ -1,5 +1,10 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
+import {
+  resolutionMutationIntent,
+  matchesResolutionIntent,
+} from "../../packages/core/src/resolution-intent.js";
+import { transactionEntitySchema } from "../../packages/core/src/transactions.js";
 import { matchesResolutionReceipt } from "../../packages/core/src/resolution-receipt.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
@@ -883,35 +888,65 @@ describe("scoped resolution, archival and restoration", () => {
     ).toBe(0);
     expect(await run(save(resolve), balances, setup)).toEqual([100, 200]);
   });
-  for (const action of [resolve, skip]) {
-    for (const withPayment of [false, true]) {
-      it.each([false, true])(
-        `correlates ${action.command} restoration with payments=${withPayment} and reverseBalance=%s`,
-        async (reverseBalance) => {
-          const exchange = z
-            .strictObject({
-              command: resolutionCommandSchema,
-              first: resolutionMutationResultSchema,
-              replay: resolutionMutationResultSchema,
-            })
-            .parse(
-              await run(
-                `${save(action)} SELECT set_config('synthetic.undo_input',(${undoInput({ reverseBalance })})::text,true);
-             SELECT set_config('synthetic.undone',public.fn_resolution_mutate(current_setting('synthetic.undo_input')::jsonb)::text,true);
-             SELECT set_config('synthetic.replay',public.fn_resolution_mutate(current_setting('synthetic.undo_input')::jsonb)::text,true);`,
-                `jsonb_build_object('command',current_setting('synthetic.undo_input')::jsonb,'first',current_setting('synthetic.undone')::jsonb,'replay',current_setting('synthetic.replay')::jsonb)`,
-                seed + (withPayment ? payment : ""),
-              ),
+  for (const profile of ["expense", "zero", "income", "transfer"] as const) {
+    const setup =
+      seed +
+      (profile === "zero"
+        ? `UPDATE public.schedules SET amount=0 WHERE id='${schedule}';`
+        : profile === "income"
+          ? `UPDATE public.flows SET category_id='${income}' WHERE id='${flow}';`
+          : profile === "transfer"
+            ? `UPDATE public.flows SET category_id='${transfer}',transfer_to_account_id='${destination}' WHERE id='${flow}';`
+            : "");
+    for (const action of [resolve, skip]) {
+      for (const withPayment of [false, true]) {
+        it.each([false, true])(
+          `correlates ${profile} ${action.command} restoration with payments=${withPayment} and reverseBalance=%s`,
+          async (reverseBalance) => {
+            const exchange = z
+              .strictObject({
+                originalTransactions: z.array(transactionEntitySchema),
+                archived: resolutionMutationResultSchema,
+                command: resolutionCommandSchema,
+                first: resolutionMutationResultSchema,
+                replay: resolutionMutationResultSchema,
+              })
+              .parse(
+                await run(
+                  `${save(action)} SELECT set_config('synthetic.undo_input',(${undoInput({ reverseBalance })})::text,true);
+                  SELECT set_config('synthetic.undone',public.fn_resolution_mutate(current_setting('synthetic.undo_input')::jsonb)::text,true);
+                  SELECT set_config('synthetic.replay',public.fn_resolution_mutate(current_setting('synthetic.undo_input')::jsonb)::text,true);`,
+                  `jsonb_build_object('originalTransactions',current_setting('synthetic.original_payments')::jsonb,'archived',current_setting('synthetic.result')::jsonb,'command',current_setting('synthetic.undo_input')::jsonb,'first',current_setting('synthetic.undone')::jsonb,'replay',current_setting('synthetic.replay')::jsonb)`,
+                  setup +
+                    (withPayment ? payment : "") +
+                    `SELECT set_config('synthetic.original_payments',(SELECT COALESCE(jsonb_agg(eb_private.fn_transaction_json(budget_id,id) ORDER BY id),'[]'::jsonb) FROM public.transactions WHERE budget_id='${budget}' AND schedule_id='${schedule}')::text,true);`,
+                ),
+              );
+            expect(exchange.replay).toEqual(exchange.first);
+            const original = resolutionMutationIntent(action, {
+              history: null,
+              transactions: exchange.originalTransactions,
+            });
+            expect(matchesResolutionIntent(original, exchange.archived)).toBe(
+              true,
             );
-          expect(exchange.replay).toEqual(exchange.first);
-          expect(
-            matchesResolutionReceipt(exchange.command, exchange.first),
-          ).toBe(true);
-          expect(
-            matchesResolutionReceipt(exchange.command, exchange.replay),
-          ).toBe(true);
-        },
-      );
+            const undoIntent = resolutionMutationIntent(exchange.command, {
+              history: exchange.archived.entities.find(
+                (row) => row.kind === "history",
+              )!.entity,
+              transactions: exchange.archived.entities
+                .filter((row) => row.kind === "transaction")
+                .map((row) => row.entity),
+            });
+            for (const receipt of [exchange.first, exchange.replay]) {
+              expect(matchesResolutionReceipt(exchange.command, receipt)).toBe(
+                true,
+              );
+              expect(matchesResolutionIntent(undoIntent, receipt)).toBe(true);
+            }
+          },
+        );
+      }
     }
   }
 });

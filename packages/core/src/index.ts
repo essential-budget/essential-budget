@@ -221,3 +221,4 @@ export * from "./flow-timing-review.js";
 export * from "./planner-navigation.js";
 export * from "./occurrence-receipt.js";
 export * from "./resolution-receipt.js";
+export * from "./resolution-intent.js";

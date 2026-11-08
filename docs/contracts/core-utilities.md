@@ -301,6 +301,27 @@ durable intent must retain that history/payment context for further correlation.
 Unrelated account mutations can advance account versions and balances, so stale
 baseline arithmetic is not an authoritative receipt expectation.
 
+### Durable resolution intent
+
+`resolutionMutationIntentSchema` retains original payment entities and optional
+original history for exact archival/restoration recovery. It requires unique,
+complete same-target applied manual payments, correct archive/open links, no
+protected identities, incrementable versions and exact undo history membership.
+`resolutionMutationIntent` returns detached validated context;
+`resolutionIntentCommand` removes the baseline and validates the strict public RPC.
+
+`matchesResolutionIntent` adds full original payment value/identity/next-version
+checks to command receipt correlation. Only archival links and update timestamps
+may change. Undo account membership comes from the original history; skipped,
+zero, no-reversal and restored-payment cases require no account postings. Current
+account balances and versions are authoritative reply values, never reconstructed
+from stale context. These functions neither read storage nor authorize writes.
+
+Current complete occurrence reads contain open payment entities, but archived
+history contains only their IDs. Undo needs an authorized complete archived-payment
+read before submission. Supplying only IDs fails the context contract. Shared
+journal/owner and presentation adoption remain separate implementation work.
+
 ### Open occurrences and frozen history
 
 `projectFlowOccurrences` accepts a budget identity, one authorized current
