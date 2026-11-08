@@ -1,5 +1,48 @@
 # Resolved defects
 
+## D1259: Cursor-gap fixture uses the changes shape for a resync result
+
+The second occurrence-state static graph passes fifteen of seventeen tasks, then
+platform test typing rejects the new resync fixture's `changes` field. The actual
+resync variant requires a reason and has no changes array. Preserve
+`.local/occurrence-state/static-second.log` and the initial passing session test's
+limited fixture scope. Parse the corrected history-pruned result through the
+strict shared schema, preserving the entry reload and stale-data assertions.
+
+Follow-up: the next static graph passes thirteen of seventeen tasks but the
+corrected fixture imports its validator from the package root, which does not
+export it. Preserve `static-third.log` in the same private evidence directory.
+Use the existing public `change-cursor` subpath; no production export or schema
+change is needed. The original fixture contract correction remains required.
+
+Resolution: the final seventeen-task static/build graph passes in 18.116s. All 1,146 platform cases pass with the corrected strict cursor fixture, and all 1,476 units retain per-file four-metric 100% coverage. Original failed graphs remain preserved; no schema, assertion or deadline was weakened.
+
+## D1258: Nested freeze assertion does not narrow its schedule union
+
+The first occurrence-state static graph passes ten of seventeen tasks before
+the core test type check refuses inserting a monthly day into an unnarrowed
+schedule union. The complete unit coverage graph had passed; this is a test-source
+type failure, not runtime verification of the remaining static tasks. Preserve
+`.local/occurrence-state/static-initial.log`. Narrow the synthetic schedule to its
+actual monthly variant before asserting that its frozen array rejects mutation.
+Keep the mutation assertion and all schema variants, then rerun the required gates.
+
+Resolution: the final seventeen-task static/build graph passes in 18.116s. All 1,146 platform cases pass with the corrected strict cursor fixture, and all 1,476 units retain per-file four-metric 100% coverage. Original failed graphs remain preserved; no schema, assertion or deadline was weakened.
+
+## D1257: Recursive snapshot freezing overconstrains the built-in values overload
+
+The first occurrence-state unit graph stops in the core build before any tests.
+The explicit `Object.values<unknown>` overload requires an index signature even
+after an unknown value is narrowed to an object. Preserve
+`.local/occurrence-state/units-initial.log`. Normalize built-in object values into
+an explicitly unknown array before recursion, without casts or weakening persisted
+snapshot validation. Verify copied nested records, arrays and primitive leaves
+after the corrected build; no runtime result is claimed from the failed graph.
+
+Resolution: the corrected core/platform build and focused unit graph passes all
+five state cases and all three tasks in 6.078 seconds. Nested current/historical
+objects, arrays, primitive leaves and copied input independence remain tested.
+
 ## D1256: Oversized-response control can fail on an absent sibling fixture
 
 Review finds that the retained oversized whole-snapshot control supplies one

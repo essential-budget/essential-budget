@@ -536,3 +536,11 @@ export {
   type BudgetOccurrences,
 } from "@essential-budget/core";
 export { readFlowScheduleImpacts } from "./flow-schedule-impacts.js";
+export {
+  createBudgetOccurrenceCollection,
+  type BudgetOccurrenceCollection,
+} from "./budget-occurrence-collection.js";
+export {
+  createBudgetOccurrenceSession,
+  type BudgetOccurrenceSession,
+} from "./budget-occurrence-session.js";

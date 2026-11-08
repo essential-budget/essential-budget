@@ -5778,5 +5778,33 @@
   "packages/platform/tests/budget-occurrence-read.integration.test.ts": {
     "kind": "test",
     "reason": "Bounded family concurrency, complete-only publication, coherent retry limits, first failure preservation and noncooperative cancellation cleanup."
+  },
+  "packages/core/src/budget-occurrence-state.ts": {
+    "kind": "pure",
+    "reason": "Strict complete snapshot retention, deep immutable copies, monotonic revision replacement and terminal revocation; per-file unit coverage."
+  },
+  "packages/core/tests/budget-occurrence-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Complete versus absent snapshots, copied nested financial history, revision/authority boundaries and revocation."
+  },
+  "packages/platform/src/budget-occurrence-collection.ts": {
+    "kind": "effect",
+    "reason": "Complete read lifecycle, coalesced refresh, cancellation, safe errors and scoped cleanup."
+  },
+  "packages/platform/src/budget-occurrence-session.ts": {
+    "kind": "effect",
+    "reason": "Compose occurrence collection with the existing active financial lifetime and convergence owner."
+  },
+  "packages/platform/tests/budget-occurrence-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic scoped complete snapshots and session metadata for occurrence collection and lifetime tests."
+  },
+  "packages/platform/tests/budget-occurrence-collection.integration.test.ts": {
+    "kind": "test",
+    "reason": "Complete read coalescing, immutable state, stale/foreign refusal, transient retry, revocation and ignored-cancellation cleanup."
+  },
+  "packages/platform/tests/budget-occurrence-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Existing financial lifetime integration, scope switches, stale reads, revocation, cursor-gap reload and silent-loss reconciliation with cleanup."
   }
 }

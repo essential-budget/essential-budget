@@ -1,5 +1,23 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 retained occurrence state](evidence/06.3-occurrence-state.md) is locally
+verified. Complete financial reads are copied and deeply frozen, revisions cannot
+move backward, and revoked or obsolete lifetimes clear their data. A read-only
+collection reuses existing financial entry and convergence ownership for scoped
+Planner inputs. Frontend remains 0.0.112; shared migration remains 0146.
+
+All 1,476 units, 1,146 platform cases, 32 selected SQL cases, twenty mutation/
+recovery smoke cases and seventeen static/build tasks pass. All 210 pure TypeScript
+files meet per-file four-metric 100%. D1257–D1259 preserve corrected build/test
+typing failures; D1248 remains open with its earlier cause unestablished.
+
+Continue immediately with browser-session wiring, retained Planner UI and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md). GCP and
+deferred desktop are not prerequisites. No new feature-browser/visual, real hosted,
+packaged desktop, complete pre-push, push or publication result is claimed. Earlier
+entries retain their original scope.
+
 The [06.3 coherent occurrence read](evidence/06.3-budget-occurrences.md) is
 locally verified. Reader-authorized bounded pages assemble current financial rows
 and frozen history at one permission/revision before publication. Payment-only

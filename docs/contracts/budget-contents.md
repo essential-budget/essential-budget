@@ -42,6 +42,29 @@ own the financial behavior. Due-date bounds apply to open occurrences; all suppl
 history remains separate for explicit consumer filtering. This read and projection
 are prerequisites for scoped Planner state and retained UI.
 
+## Retained occurrence lifetime
+
+`createBudgetOccurrenceCollection` begins with current entry authority and revision
+but no financial snapshot. Loading therefore differs from a complete empty read.
+Concurrent refresh callers share one request. A successful read replaces all six
+families together after strict validation; it cannot move behind the entry or last
+complete revision. The copied result is deeply frozen before retention.
+
+Refreshing retains the previous complete snapshot with an explicit refreshing
+flag. Transient failure retains it with an error status and sanitized error; it
+does not represent fresh successful data. An explicit refresh can retry. Denied,
+unauthenticated or membership-required results remove financial data and authority;
+the revoked collection cannot be restored by a late reply. Disposal interrupts
+noncooperative requests, clears data and listeners, and drains pending work.
+
+`createBudgetOccurrenceSession` reuses the existing budget collection lifetime and
+convergence owner. Entry replacement, budget switch or session shutdown retires the
+old collection and subscription. Cursor gaps reestablish the entry baseline before
+a new complete read. Existing bounded subscription/read retries, foreground refresh
+and periodic reconciliation repair silent event loss. Read-only occurrence state
+owns no mutations or journal entries. Browser-session composition and retained
+Planner UI remain separate implementation dependencies.
+
 ## Independent financial collections
 
 The platform exposes `listAccounts`, `listCategories` and `listFlows` for the

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
 import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createBudgetOccurrenceCollection } from "../../packages/platform/src/budget-occurrence-collection.js";
 import { projectBudgetOccurrences } from "../../packages/core/src/budget-occurrences.js";
 import {
   assembleBudgetOccurrencePages,
@@ -139,7 +140,7 @@ describe("coherent reader occurrence snapshots", () => {
       history: [],
     });
   });
-  it("reads and projects actual SQL through the scoped shared adapter", async () => {
+  it("reads, retains and projects actual SQL through the scoped shared adapter", async () => {
     const db = await createDatabase();
     const scope = createAdapterScope();
     try {
@@ -176,7 +177,21 @@ describe("coherent reader occurrence snapshots", () => {
       const result = await adapter.readBudgetOccurrences(context, request);
       expect(result.permission).toBe("view");
       expect(result.scopeRevision).toBe(0);
-      const projection = projectBudgetOccurrences(result, {
+      const collection = createBudgetOccurrenceCollection({
+        context,
+        lifetime: scope.captureSession(context).signal,
+        data: adapter,
+        initial: { budgetId: budget, permission: "view", scopeRevision: 0 },
+      });
+      expect(collection.getSnapshot().data).toBeNull();
+      await collection.refresh();
+      const retained = collection.getSnapshot().data;
+      if (retained === null)
+        throw new Error("Expected complete SQL occurrence snapshot");
+      expect(retained).toEqual(result);
+      expect(Object.isFrozen(retained.history[0]?.scheduleSnapshot)).toBe(true);
+      expect(Object.isFrozen(retained.flows[0]?.schedules)).toBe(true);
+      const projection = projectBudgetOccurrences(retained, {
         from: null,
         until: "2026-10-31",
         locale: "es-ES",
@@ -185,6 +200,12 @@ describe("coherent reader occurrence snapshots", () => {
         projection.openOccurrences.find((row) => row.scheduleId === id(64)),
       ).toMatchObject({ transactionTotal: 10, projectedAmount: 0 });
       expect(projection.history).toHaveLength(4);
+      scope.clear();
+      await collection.settled();
+      expect(collection.getSnapshot()).toMatchObject({
+        status: "closed",
+        data: null,
+      });
     } finally {
       scope.clear();
       await db.dispose();

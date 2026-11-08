@@ -208,6 +208,14 @@ contracts neither perform IO nor grant authority. The
 [platform read](budget-contents.md#coherent-occurrence-snapshot) owns authorized
 bounded paging and cancellation.
 
+`initialBudgetOccurrenceRecords` validates entry authority and revision while
+keeping data absent. `applyBudgetOccurrenceRead` accepts only a complete same-budget
+snapshot at or beyond that revision, copies and deeply freezes its nested JSON,
+and replaces current permission and all financial families atomically.
+`revokeBudgetOccurrenceRecords` removes data and permission; applying another read
+to revoked records is refused. These pure operations own no requests, subscriptions,
+financial mutations or new calculation policy.
+
 ## Canonical identity
 
 `uuidSchema`, `isValidUuid` and `areValidUuids` validate canonical lowercase

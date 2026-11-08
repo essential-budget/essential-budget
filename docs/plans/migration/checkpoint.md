@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Retained occurrence state verified; wire browser Planner lifetime (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **6efdc60**. Frontend
+remains **0.0.112** and shared migration remains **0146**. The read-only collection
+retains deeply immutable complete snapshots, refuses older revisions and clears
+data on revocation or obsolete scope. It reuses the existing financial entry and
+convergence owner. See [state evidence](evidence/06.3-occurrence-state.md).
+
+All **1,476 units**, **1,146 platform cases**, **32 selected SQL cases**, **twenty
+mutation/recovery smoke cases** and seventeen static/build tasks pass. All **210
+pure TypeScript files** meet per-file four-metric 100%. D1257–D1259 retain original
+failed-run evidence and verified corrections. D1248 remains open with its earlier
+cause unestablished. Next unused defect **D1260**. No browser composition or UI is
+included in this dependency.
+
+Private evidence is under `.local/occurrence-state/`. Use final source/coverage
+bindings and passing logs; initial failures retain their earlier scope. Do not
+rerun one-shot finalization over completed documents. Serialize build owners and
+compiled consumers; platform integrations run alone. Audit tracked/new-file
+whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/occurrence-state/planner-next.md` and wire
+`createBudgetOccurrenceSession` into the existing browser-session creation,
+shutdown, draining and ready capability boundaries. Verify instance/person/budget
+switching and denial through real session composition. Extend the disposable
+browser SQL fixture's allowlist for the occurrence endpoint when it is consumed.
+
+Then implement retained Planner presentation and navigation using the complete
+snapshot, existing projections, running balances, date/grouping utilities and
+scoped preferences. Keep loading, empty, refreshing, stale error and denied states
+distinct. Preserve list/calendar behavior, selection, filtering, financial actions,
+date-picker lifecycle and complete English/Spanish copy. Advance the frontend
+version for UI changes. Complete first-empty Open Budget only after its destination
+exists. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row
+advances. Continuous website/PWA authorization persists through commits and
+compaction. GCP and deferred desktop are not prerequisites. No push or publication
+is authorized.
+
 ## Coherent occurrence reads verified; implement scoped Planner state (2026-11-07)
 
 This checkpoint is on **feature/schedule-timing**, based on **1f30cea**. Frontend
