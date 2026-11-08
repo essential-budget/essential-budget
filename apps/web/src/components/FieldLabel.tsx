@@ -4,6 +4,7 @@ import { informationCircleOutline } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import { StandardModalLayout } from "../StandardModalLayout.js";
 import { IconButton } from "./IconButton.js";
+import { Icon } from "./Icon.js";
 import "./FieldLabel.scss";
 
 export function FieldLabel({
@@ -11,11 +12,13 @@ export function FieldLabel({
   required = false,
   stacked = false,
   info,
+  icon,
 }: {
   label: string;
   required?: boolean;
   stacked?: boolean;
   info?: string;
+  icon?: string;
 }) {
   const { t } = useTranslation();
   const [showInfo, setShowInfo] = useState(false);
@@ -35,6 +38,13 @@ export function FieldLabel({
             </>
           )}
         </span>
+        {icon && (
+          <Icon
+            ionIcon={icon}
+            size="1rem"
+            style={{ color: "var(--ion-color-medium)" }}
+          />
+        )}
       </span>
       {info && (
         <>

@@ -1,5 +1,19 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 retained occurrence editor](evidence/06.3-occurrence-editor.md) now
+supports bilingual event fields, pinned drafts, reviewed conflicts, exact durable
+retry and immutable inspection through the shared platform owner. Applied manual
+payment identities and amounts remain unchanged; committed account moves are
+verified against SQL. All **1,616 units**, **1,204 platform cases**, **34 editor
+cases**, **52 Planner cases**, twenty smoke cases and seventeen static/build tasks
+pass. All **217 pure files** meet per-file four-metric 100%. Thirty-six retained
+visual pairs have zero measured differences; 36 Spanish layout checks pass.
+Original D1340–D1349 findings and corrections remain recorded. Frontend/migrations
+are **0.0.117 / 0147 / 0146**. Continue resolution/skip/undo contracts and ownership,
+recorded transactions, history and encrypted reports. Phase 06.2, 06.3 and Phase 06
+remain In progress; no whole acceptance row advances. GCP and desktop remain
+outside the website/PWA critical path.
+
 The [06.3 browser occurrence ownership](evidence/06.3-occurrence-adoption.md)
 now connects the shared mutation owner and scoped durable journal to active browser
 sessions. Planner uses explicit pending/committed presentation while complete reads

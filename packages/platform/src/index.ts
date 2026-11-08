@@ -560,6 +560,17 @@ export {
   projectBudgetOccurrences,
   type BudgetOccurrences,
 } from "@essential-budget/core";
+export {
+  occurrenceFormBaseline,
+  initialOccurrenceForm,
+  occurrenceFormInput,
+  occurrenceFormDirty,
+  occurrenceFormCommand,
+  occurrenceMutationIntent,
+  type OccurrenceFormBaseline,
+  type OccurrenceFormDraft,
+  type OccurrenceMutationIntent,
+} from "@essential-budget/core";
 export { readFlowScheduleImpacts } from "./flow-schedule-impacts.js";
 export {
   createBudgetOccurrenceCollection,

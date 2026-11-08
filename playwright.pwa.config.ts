@@ -12,6 +12,7 @@ export default defineConfig({
     "categories.spec.ts",
     "flows.spec.ts",
     "planner.spec.ts",
+    "occurrences.spec.ts",
     "flow-order.spec.ts",
     "flow-deletion.spec.ts",
     "schedule-deletion.spec.ts",

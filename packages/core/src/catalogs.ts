@@ -2,6 +2,27 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  editOccurrenceAction: "Edit Event",
+  viewOccurrenceAction: "View Event",
+  editOccurrence: "Edit Flow Event",
+  viewOccurrence: "View Flow Event",
+  occurrenceName: "Name",
+  occurrenceNamePlaceholder: "Enter name",
+  occurrenceNameRequired: "Enter an event name.",
+  occurrencePayOn: "Pay On",
+  occurrencePaid: "Paid/Spent",
+  occurrenceStatusHelp:
+    "Scheduled: The event is upcoming or past due and not yet paid.\n\nPaid/Spent: You have marked the event as paid, but the bank has not moved your account balance yet. It stays in Planner with a paid checkmark and remains in your projection.",
+  occurrenceReferenceMissing: "No longer available",
+  occurrenceSearchOptions: "Search options...",
+  occurrenceNoOptions: "No options available",
+  occurrencePayment: "Payment #{{position}}",
+  occurrencePaymentPeriod: "Payment #{{position}} ({{period}})",
+  occurrenceParent: "Go to parent flow",
+  occurrenceChangedSinceOpen:
+    "This event changed after you opened it. Review its current values before applying your draft.",
+  occurrenceUnconfirmed:
+    "An event change has not been confirmed. Retry to check the original request.",
   plannerOpenAccount: "Open account {{name}}",
   plannerPaid: "Paid",
   plannerNetFlow: "Net Flow",
@@ -982,6 +1003,27 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  editOccurrenceAction: "Editar evento",
+  viewOccurrenceAction: "Ver evento",
+  editOccurrence: "Editar evento de flujo",
+  viewOccurrence: "Ver evento de flujo",
+  occurrenceName: "Nombre",
+  occurrenceNamePlaceholder: "Ingresa el nombre",
+  occurrenceNameRequired: "Ingresa el nombre del evento.",
+  occurrencePayOn: "Pagar el",
+  occurrencePaid: "Pagado/Gastado",
+  occurrenceStatusHelp:
+    "Programado: El evento es futuro o está vencido y aún no se ha pagado.\n\nPagado/Gastado: Marcaste el evento como pagado, pero el banco aún no ha cambiado el saldo de tu cuenta. Permanece en el planificador con una marca de pago y sigue en tu proyección.",
+  occurrenceReferenceMissing: "Ya no está disponible",
+  occurrenceSearchOptions: "Buscar opciones...",
+  occurrenceNoOptions: "No hay opciones disponibles",
+  occurrencePayment: "Pago n.º {{position}}",
+  occurrencePaymentPeriod: "Pago n.º {{position}} ({{period}})",
+  occurrenceParent: "Ir al flujo principal",
+  occurrenceChangedSinceOpen:
+    "Este evento cambió después de abrirlo. Revisa sus valores actuales antes de aplicar tu borrador.",
+  occurrenceUnconfirmed:
+    "No se ha confirmado un cambio del evento. Vuelve a intentar para comprobar la solicitud original.",
   plannerOpenAccount: "Abrir cuenta {{name}}",
   plannerPaid: "Pagado",
   plannerNetFlow: "Flujo neto",

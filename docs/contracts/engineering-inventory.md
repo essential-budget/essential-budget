@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1487 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1490 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained occurrence editor in 06.3
+
+Two Ionic/React components own occurrence field interaction and modal lifecycle;
+their form, validation, intent and financial decisions reuse measured core helpers.
+One new browser suite exercises actual disposable SQL through the existing fixture.
+Shared field labels gain an optional retained lock icon. Planner opens event
+baselines and preserves mounted grid cells through selection by retaining renderer
+parameters. No dependency, RPC, migration or pure module is added. Inventory is
+1,490 handwritten files and 217 pure TypeScript files, with all four per-file
+metrics at 100%. All 1,616 units, 1,204 platform cases, 34 editor cases, 52 Planner
+cases, twenty smoke cases and seventeen static/build tasks pass. Frontend is
+0.0.117. See [editor evidence](../plans/migration/evidence/06.3-occurrence-editor.md).
 
 ## Browser occurrence ownership in 06.3
 

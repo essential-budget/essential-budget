@@ -33,7 +33,13 @@ stable calculation inputs across lifecycle-only notifications. The original
 read-only controls remain intact. Browser sessions supply an instance/person/group/
 budget-scoped durable journal; absent storage explicitly refuses writes while
 allowing reads. Planner consumes the explicit presentation; complete data alone
-remains available for new editor baselines. Actual editor controls follow.
+remains available for new editor baselines. The bilingual occurrence editor now
+pins that complete baseline and uses the existing form/intent helpers. Dirty
+drafts survive refresh; conflicts require a fresh complete read and explicit retry.
+An uncertain command remains unchanged until its exact receipt is recovered.
+Date moves reuse shared projection and exact placement helpers. Category stays
+locked; view access uses immutable fields. No alternate mutation owner or financial
+calculation is introduced.
 
 The shared financial owner retains the actual authority error when read/write
 responses revoke access, including a late read after the mutation epoch changes.

@@ -1,6 +1,7 @@
 import {
   lazy,
   Suspense,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -33,6 +34,9 @@ import {
   resolvePlannerViewMode,
   plannerViewPath,
   advancePlannerNavigation,
+  occurrenceFormBaseline,
+  type OccurrenceFormBaseline,
+  type PlannerOccurrenceRow,
   type PlannerNavigationMemory,
   type PlannerFocusRequest,
   errorTranslationKey,
@@ -59,6 +63,7 @@ import { DatePicker } from "./components/DatePicker.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { AccountFormDialog } from "./AccountFormDialog.js";
 import { FlowFormDialog } from "./FlowFormDialog.js";
+import { OccurrenceFormDialog } from "./OccurrenceFormDialog.js";
 import type { PlannerCalendarHandle } from "./planner/PlannerCalendar.js";
 import "./planner/PlannerPage.scss";
 const PlannerGrid = lazy(() => import("./grid/PlannerGrid.js"));
@@ -110,6 +115,21 @@ export function PlannerView({
   );
   const [accountDialog, setAccountDialog] =
     useState<Readonly<AccountEntity> | null>(null);
+  const openAccount = useCallback(
+    (id: string) => {
+      const current = accountStore.getSnapshot();
+      if (
+        current.closed ||
+        current.permission === null ||
+        current.recoveryError ||
+        current.pending.length
+      )
+        return;
+      const account = current.confirmed.find((row) => row.id === id);
+      if (account) setAccountDialog(account);
+    },
+    [accountStore],
+  );
   const { session, preferences } = useLocaleSession();
   const { t } = useTranslation();
   const { request } = useApiRequest();
@@ -164,6 +184,10 @@ export function PlannerView({
     flow: Readonly<FlowEntity> | null;
   } | null>(null);
   const [editorClosed, setEditorClosed] = useState(0);
+  const [occurrenceDialog, setOccurrenceDialog] = useState<{
+    baseline: OccurrenceFormBaseline;
+    period: PlannerOccurrenceRow["badgePeriod"];
+  } | null>(null);
   useEffect(() => {
     if (editorClosed === 0) return;
     // Reconcile after React and Ionic finish removing the dismissed overlay.
@@ -255,6 +279,33 @@ export function PlannerView({
     const flow = flowStore.getSnapshot().confirmed.find((row) => row.id === id);
     if (flow && !blocked) setDialog({ flow });
   };
+  const occurrenceBlocked =
+    state.status !== "ready" ||
+    state.recoveryError ||
+    state.pending.length > 0 ||
+    state.scopeRevision < state.latestRevision;
+  const occurrenceWritable =
+    state.permission === "owner" || state.permission === "edit";
+  const openOccurrence = (id: string) => {
+    if (occurrenceBlocked) return;
+    const row = projection.view?.occurrences.find((value) => value.id === id);
+    if (!row) return;
+    void request(
+      async () => {
+        const current = store.getSnapshot();
+        const occurrence = row.occurrence;
+        const baseline = occurrenceFormBaseline(current.data, {
+          budgetId: current.budgetId,
+          flowId: occurrence.flowId,
+          scheduleId: occurrence.scheduleId,
+          position: occurrence.position,
+          dueDate: occurrence.dueDate,
+        });
+        setOccurrenceDialog({ baseline, period: row.badgePeriod });
+      },
+      { context: t(occurrenceWritable ? "editOccurrence" : "viewOccurrence") },
+    );
+  };
   const changeMode = () => {
     const next = mode === "grid" ? "calendar" : "grid";
     persistChoice(() => {
@@ -344,10 +395,14 @@ export function PlannerView({
           {
             id: "edit",
             ionIcon: pencilOutline,
-            label: t(writable ? "editFlow" : "viewFlow"),
-            disabled: !chosen || blocked,
+            label: t(
+              occurrenceWritable
+                ? "editOccurrenceAction"
+                : "viewOccurrenceAction",
+            ),
+            disabled: !chosen || occurrenceBlocked,
             onClick: () => {
-              if (chosen) openFlow(chosen.occurrence.flowId);
+              if (chosen) openOccurrence(chosen.id);
             },
           },
         ]}
@@ -363,6 +418,29 @@ export function PlannerView({
         </button>
       )}
       {convergence && <LiveStatus convergence={convergence} />}
+      {state.recoveryError && (
+        <div role="alert" className="budget-notice">
+          <p>{t("budgetRecoveryError")}</p>
+          <IonButton onClick={store.recover}>{t("retry")}</IonButton>
+        </div>
+      )}
+      {state.pending
+        .filter((value) => value.status === "uncertain")
+        .map((value) => (
+          <div role="status" className="budget-notice" key={value.requestId}>
+            <p>{t("occurrenceUnconfirmed")}</p>
+            <IonButton
+              disabled={state.recoveryError}
+              onClick={() => {
+                void request(() => store.retry(value.requestId), {
+                  context: t("retry"),
+                });
+              }}
+            >
+              {t("retry")}
+            </IonButton>
+          </div>
+        ))}
       {!settings && preferenceNotice}
       {error && (
         <div role="alert" className="budget-notice">
@@ -405,7 +483,7 @@ export function PlannerView({
                 selected={chosen?.id ?? null}
                 focus={focus?.id === chosen?.id ? focus : null}
                 onSelect={setSelected}
-                onOpenFlow={openFlow}
+                onOpenOccurrence={openOccurrence}
                 settingsOpen={settings === "grid"}
                 onSettingsClose={() => setSettings(null)}
                 headerSettings={
@@ -450,20 +528,7 @@ export function PlannerView({
                   accounts.recoveryError ||
                   accounts.pending.length > 0
                 }
-                onOpenAccount={(id) => {
-                  const current = accountStore.getSnapshot();
-                  if (
-                    current.closed ||
-                    current.permission === null ||
-                    current.recoveryError ||
-                    current.pending.length
-                  )
-                    return;
-                  const account = current.confirmed.find(
-                    (row) => row.id === id,
-                  );
-                  if (account) setAccountDialog(account);
-                }}
+                onOpenAccount={openAccount}
               />
             ) : (
               <PlannerCalendar
@@ -604,6 +669,19 @@ export function PlannerView({
             setDialog(null);
             setEditorClosed((value) => value + 1);
           }}
+        />
+      )}
+      {occurrenceDialog && (
+        <OccurrenceFormDialog
+          store={store}
+          baseline={occurrenceDialog.baseline}
+          period={occurrenceDialog.period}
+          currency={currency}
+          onClose={() => {
+            setOccurrenceDialog(null);
+            setEditorClosed((value) => value + 1);
+          }}
+          onParent={() => openFlow(occurrenceDialog.baseline.flowId)}
         />
       )}
     </div>

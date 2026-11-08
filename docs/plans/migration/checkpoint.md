@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Retained occurrence editor verified; continue resolution (2026-11-08)
+
+This dependency is based on **dd5e2e3** on **feature/schedule-timing**. All **1,616
+units/200 files**, **1,204 platform cases/110 files**, **34 editor cases**, **52
+Planner cases**, twenty smoke cases and seventeen static/build tasks pass. All
+**217 pure files** meet per-file four-metric 100%. Thirty-six retained visual pairs
+have zero differences; all 36 Spanish checks pass. D1340–D1349 retain original
+findings and verified corrections. Frontend/migrations are **0.0.117 / 0147 / 0146**.
+Phase 06 stays In progress; next unused defect **D1350**. Evidence and bindings are
+under `.local/occurrence-editor/`; do not rerun its one-shot document finalizer.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,966
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies 22 changed files, 1,500 portable links, thirteen implementation hashes,
+all 217 pure source/report bindings, 57 exact browser artifact hashes and zero
+owned disposable databases. Privacy checks pass. All original failures and
+intermediate passing graphs remain preserved with their actual scope.
+
+**Exact next action:** commit the verified editor locally, then immediately
+implement resolution/skip/undo receipt correlation using the existing command,
+history and SQL contracts. Follow `resolution-next.md` in the private evidence
+directory. Migration 0143 contains the current resolution implementation; preserve
+stable payment identities, protected import/receipt refusal, explicit undo balance
+choice and exact replay. Then bind durable intent/state to the shared financial
+owner, add recorded transactions and retained resolution/history UI, and continue
+encrypted reports. Keep complete reads as new baseline sources and pending display
+separate from committed financial values.
+
+No whole acceptance row advances. GCP and deferred desktop remain outside the
+website/PWA critical path. Checkpoints and local commits are continuation points.
+No new remote update is implied; original local ancestry must remain unpublished.
+
 ## Browser occurrence ownership verified; implement retained editor (2026-11-08)
 
 This dependency is based on **21904e2** on **feature/schedule-timing**. All **1,616

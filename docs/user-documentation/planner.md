@@ -28,10 +28,29 @@ limits of 3, 5, 10, 20, 30 or all events. A checkmark identifies the saved limit
 **+N more** opens that day's events. Browsing the date picker's month and year wheels
 does not commit a date. Select a day to commit, or cancel to keep the original date.
 
-Use **Create Flow** or select an event and choose **Edit Flow** to work with its
-underlying flow and schedules. View access permits inspection only. If Planner
-says the forecast may be out of date, choose **Try again**. Losing budget access
-removes its financial data from the screen.
+Use **Add Flow** to add a flow and its schedules. To change one event, select
+it and choose **Edit Event**, or double-click its name in the grid. You can change
+its name, planned amount, payment date, account, status and notes. The amount field
+shows the plan before recorded payments. The category stays locked. Returning a
+field to its underlying flow's value removes that field's customization.
+
+**Scheduled** means the event is not yet paid. **Paid/Spent** marks it as paid while
+keeping it in Planner and its projection. Changing this status alone does not
+update an account balance.
+Changing the account of an event with already applied manual payments moves those
+amounts between the accounts. The recorded payments keep their amounts and dates.
+
+Choose **Go to parent flow** to work with the underlying flow and schedules. Closing
+or going to the parent asks before discarding a changed draft. Refreshes preserve
+your draft. If another edit conflicts, review the current event values and choose
+whether to use the server version or retry your changes. A changed original
+schedule date may require closing the draft and reopening the current event.
+
+If a save cannot be confirmed, retry the original request from the editor or the
+notice in Planner after reopening it. A storage error must be resolved before a
+new save can be sent. View access permits inspection only. If Planner says the
+forecast may be out of date, choose **Try again**. Losing budget access removes
+its financial data from the screen.
 
 **Grid Settings** also lets you show, hide and reorder columns, choose flexible
 or fixed widths, automatically size columns, and reset the current layout.
@@ -43,8 +62,8 @@ and month/week/day views apply to the current visit.
 Personal backups can include these device preferences when you select that
 option. After restoring, adopting the archived preferences is a separate choice.
 Account columns follow the restored accounts; columns for deleted accounts stay
-inactive. Individual event editing, resolving events and history screens are
-still being implemented.
+inactive. Resolving events, editing recorded transactions and history screens
+are still being implemented.
 
 ## Planificador
 
@@ -78,10 +97,32 @@ eventos. Una marca identifica el límite guardado.
 guarda una fecha. Selecciona un día para confirmar o cancela para conservar la
 fecha original.
 
-**Crear flujo** y **Editar flujo** permiten trabajar con el flujo y sus
-programaciones. El acceso de lectura permite consultarlos. Si la previsión puede
-estar desactualizada, elige **Reintentar**. Al perder acceso al presupuesto, sus
-datos financieros desaparecen de la pantalla.
+**Agregar flujo** permite añadir un flujo y sus programaciones. Para cambiar un
+solo evento, selecciónalo y elige **Editar evento**, o haz doble clic en su nombre
+en la tabla. Puedes cambiar el nombre, el importe previsto, la fecha de pago, la
+cuenta, el estado y las notas. El campo de importe muestra el plan antes de los
+pagos registrados. La categoría permanece bloqueada. Devolver un campo al valor
+del flujo principal elimina la personalización de ese campo.
+
+**Programado** indica que el evento aún no está pagado. **Pagado/Gastado** lo marca
+como pagado y lo mantiene en el planificador y su proyección. Cambiar solo este
+estado no actualiza el saldo de una cuenta.
+Cambiar la cuenta de un evento con pagos manuales ya aplicados mueve esos importes
+entre las cuentas. Los pagos registrados conservan sus importes y fechas.
+
+**Ir al flujo principal** permite editar el flujo y sus programaciones. Al cerrar
+o ir al flujo principal, se pide confirmación antes de descartar un borrador con
+cambios. Las actualizaciones conservan tu borrador. Si otra edición causa un
+conflicto, revisa los valores actuales y elige usar la versión del servidor o
+volver a intentar tus cambios. Si cambió la fecha original de la programación,
+puede ser necesario cerrar el borrador y abrir el evento actual.
+
+Si no se puede confirmar un guardado, vuelve a intentar la solicitud original
+desde el editor o desde el aviso del planificador al volver a abrirlo. Un error de
+almacenamiento debe resolverse antes de enviar un nuevo guardado. El acceso de
+lectura permite consultar el evento. Si la previsión puede estar desactualizada,
+elige **Reintentar**. Al perder acceso al presupuesto, sus datos financieros
+desaparecen de la pantalla.
 
 **Ajustes de la tabla** también permite mostrar, ocultar y ordenar columnas,
 elegir anchos flexibles o fijos, ajustar los anchos automáticamente y restablecer
@@ -94,5 +135,6 @@ semana o día se aplican a la visita actual.
 Las copias personales pueden incluir estas preferencias del dispositivo si
 seleccionas esa opción. Después de restaurar, puedes elegir por separado si
 adoptas las preferencias archivadas. Las columnas de cuentas siguen a las cuentas
-restauradas; las de cuentas eliminadas permanecen inactivas. La edición de eventos
-individuales, su resolución y las pantallas de historial siguen en desarrollo.
+restauradas; las de cuentas eliminadas permanecen inactivas. La resolución de
+eventos, la edición de transacciones registradas y las pantallas de historial
+siguen en desarrollo.

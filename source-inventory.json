@@ -5946,5 +5946,17 @@
   "packages/core/tests/occurrence-presentation.unit.test.ts": {
     "kind": "test",
     "reason": "Unit controls for pending and committed occurrence displays, receipt ordering, transaction preservation, null/inherit/reset, authority and immutable inputs."
+  },
+  "apps/web/src/OccurrenceFields.tsx": {
+    "kind": "component",
+    "reason": "Retained occurrence form controls and owned dialog lifecycle with SQL browser verification."
+  },
+  "apps/web/src/OccurrenceFormDialog.tsx": {
+    "kind": "component",
+    "reason": "Retained occurrence form controls and owned dialog lifecycle with SQL browser verification."
+  },
+  "scripts/browser/occurrences.spec.ts": {
+    "kind": "test",
+    "reason": "Actual disposable-SQL event editing, conflict, authority and durable recovery browser journeys."
   }
 }

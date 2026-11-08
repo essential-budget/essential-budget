@@ -293,7 +293,7 @@ export default function PlannerGrid({
   selected,
   focus,
   onSelect,
-  onOpenFlow,
+  onOpenOccurrence,
   onOpenAccount,
   accountsDisabled,
   settingsOpen,
@@ -309,7 +309,7 @@ export default function PlannerGrid({
   selected: string | null;
   focus: PlannerFocusRequest | null;
   onSelect(id: string | null): void;
-  onOpenFlow(id: string): void;
+  onOpenOccurrence(id: string): void;
   onOpenAccount(id: string): void;
   accountsDisabled: boolean;
   settingsOpen: boolean;
@@ -319,6 +319,19 @@ export default function PlannerGrid({
   const { t } = useTranslation();
   const { session, preferences } = useLocaleSession();
   const grid = useRef<AgGridReact<PlannerViewRow>>(null);
+  const rowData = useMemo(() => [...rows], [rows]);
+  const headerRendererParams = useMemo(() => ({ currency }), [currency]);
+  const defaultColDef = useMemo<ColDef<PlannerViewRow>>(
+    () => ({
+      minWidth: 100,
+      wrapHeaderText: true,
+      autoHeaderHeight: true,
+      sortable: false,
+      resizable: true,
+      suppressHeaderMenuButton: true,
+    }),
+    [],
+  );
   const focusedRevision = useRef<number | null>(null);
   function revealSelection(api: GridApi<PlannerViewRow>) {
     if (
@@ -582,16 +595,9 @@ export default function PlannerGrid({
           onRowDataUpdated={({ api }) => revealSelection(api)}
           ref={grid}
           theme="legacy"
-          rowData={[...rows]}
+          rowData={rowData}
           columnDefs={columns}
-          defaultColDef={{
-            minWidth: 100,
-            wrapHeaderText: true,
-            autoHeaderHeight: true,
-            sortable: false,
-            resizable: true,
-            suppressHeaderMenuButton: true,
-          }}
+          defaultColDef={defaultColDef}
           getRowId={({ data }) => data.id}
           rowHeight={48 * scale}
           headerHeight={48 * scale}
@@ -600,7 +606,7 @@ export default function PlannerGrid({
           }
           isFullWidthRow={({ rowNode }) => rowNode.data?.kind === "header"}
           fullWidthCellRenderer={GroupHeader}
-          fullWidthCellRendererParams={{ currency }}
+          fullWidthCellRendererParams={headerRendererParams}
           getRowClass={({ data }) =>
             data?.kind === "header" ? "header-row" : ""
           }
@@ -617,7 +623,7 @@ export default function PlannerGrid({
             if (data?.kind === "occurrence") onSelect(data.id);
           }}
           onRowDoubleClicked={({ data }) => {
-            if (data?.kind === "occurrence") onOpenFlow(data.occurrence.flowId);
+            if (data?.kind === "occurrence") onOpenOccurrence(data.id);
           }}
           onCellKeyDown={({ event, data }) => {
             if (

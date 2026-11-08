@@ -1,5 +1,145 @@
 # Resolved defects
 
+## D1349: Final change audit expects a net change to the open defect registry
+
+The preliminary editor audit rejects its exact changed-file set because it expects
+the open defect registry to remain modified. All nine new findings have already
+been moved, with their original text and corrections, to the resolved registry;
+the open file therefore correctly matches the prior commit. Preserve
+`.local/occurrence-editor/audit-first-failed.log`. Require that file to remain
+unchanged while still checking its content, and require the exact remaining
+implementation/document set. Do not bypass file-set verification.
+
+Correction verified: the audit requires the open registry to match the prior commit, continues scanning its content and links, and requires the exact remaining changed-file set. All original implementation, coverage, browser artifact, visual, failure and disposable-resource checks remain enforced.
+
+## D1348: Copy comparison starts against a stale compiled translation catalog
+
+The first copy comparison detects the literal new translation key in place of
+the event name label. The application component reads current source, but package
+exports still point to the preceding compiled catalog. Stop that comparison and
+its owned server, preserve its partial measurements and log under
+`.local/occurrence-editor/visual-copy/` and `visual-copy.log`, then rebuild shared
+packages before repeating. Do not treat the incomplete mixed-artifact run as
+product evidence or add a translation fallback to conceal the setup error.
+
+Correction verified: The mixed-artifact run retains 36 English pairs and 36 literal-key mismatches; it stops before completing Spanish checks and has no final summary. Shared packages are rebuilt before the owned comparison server starts. The complete corrected run passes all 36 pairs, now also comparing exact field-label text, and all 36 Spanish checks. No runtime fallback is added.
+
+## D1347: Event name field reuses the parent-flow label and placeholder
+
+Final copy comparison finds the event editor uses “Flow Name” and “Enter flow name”
+from the parent-flow form, while the retained event field uses “Name” and “Enter
+name.” This can imply that changing one event renames its parent. Preserve the
+current source and passing graphs, add typed English/Spanish occurrence labels,
+and update the form, conflict preview and accessible browser assertions. Keep
+the parent-flow form's own labels and behavior unchanged.
+
+Correction verified: The event field and conflict preview now use the typed Name/Nombre label and retained placeholder. Parent-flow labels remain unchanged. All 34 browser cases pass with the corrected accessible labels, and the stronger visual comparison verifies exact English field text alongside geometry and typography.
+
+## D1346: Long occurrence account labels expand the field beyond the modal
+
+A final narrow-screen control replaces the selected account label with a valid
+200-character unbroken name at 150% text. The current selection button expands to
+2,700.8125 pixels inside a 393-pixel viewport, placing its icon outside the modal.
+The field's intrinsic minimum width and unbounded label differ from the retained
+select's clipped text. Preserve `long-label-before.json` and its screenshot under
+`.local/occurrence-editor/`. Constrain the field and use retained single-line
+ellipsis while keeping the full accessible control label and selection dialog.
+Verify actual long account data, normal reference comparisons and both browsers.
+
+The first label/field shrinking change alone still measures 2,700.8125 pixels.
+Inspection identifies the inherited visible overflow in Ionic's two shadow
+wrappers, whose automatic minimum widths retain the long text. Scope hidden
+overflow to the occurrence selection rows, preserving the surrounding form's
+existing behavior. The final private control measures 329 pixels with the icon
+inside its bounds. Keep both intermediate and corrected captures.
+
+Correction verified: The field and its selector text now permit shrinking, and only the selection rows restore hidden overflow through the existing Ionic shadow wrappers. The intermediate label-only change remains insufficient and is preserved. The final control is 329 pixels wide with its icon inside the modal. An actual 200-character SQL account name is verified in both engines at 393 pixels and 150% Spanish text, including access to the full option. All 34 final editor cases and the repeated 36-pair/36-Spanish visual graph pass.
+
+## D1345: Occurrence selection controls shift retained form geometry
+
+The initial visual comparison completes 36 English reference/current pairs and
+36 Spanish current-screen checks, then rejects 300 measured differences. Editable
+account and status buttons are 38 pixels high at normal text size and 49 pixels
+at 150%, while retained selection controls remain 44 pixels high. Later rows
+shift accordingly; immutable views match. Preserve the original measurements,
+screenshots and log under `.local/occurrence-editor/visual-first/` and
+`visual-first.log`. Match the retained control height without changing comparison
+tolerances, dropping viewports or reducing text scaling.
+
+Correction verified: Selection buttons now have the retained 44-pixel minimum height with no extra vertical padding. The unchanged comparison passes all 36 pairs with zero differences, plus all 36 Spanish checks, across three widths, both themes and 100%/150% text. No tolerance or viewport is removed.
+
+## D1344: WebKit double-click selects an event without opening its dialog
+
+The first two-engine editor graph passes 29/30 cases in 4m15.636s. One WebKit
+uncertain-response case fails before any mutation: its double-click completes on
+the event name cell, the row becomes selected, but no editor appears within the
+existing five-second assertion deadline. Other uncertain-response cases pass.
+Preserve `.local/occurrence-editor/both-first.log` and `both-first-results/`.
+Inspect selection/render and pointer lifetime before claiming a correction; do
+not extend the deadline, add action retries or weaken the original journey.
+
+Final-log reconciliation: the initial count above was recorded before the complete
+failure summary was reconciled. The finished graph is **28 passed/two failed**:
+the sign-out/held-write case also fails at the same initial double-click, before
+its write begins. Both original traces remain preserved. The final 32-case graph
+must retain both journeys as well as the new mounted-cell control.
+
+The added mounted-cell control reproduces detachment after selection. Stabilizing
+other inputs alone leaves it failing; all intermediate runs remain preserved.
+Temporary diagnostics show only selection changes while row data and columns stay
+stable. Inspection of the installed grid renderer identifies the direct trigger:
+changing `fullWidthCellRendererParams` calls `redrawRows` for the whole grid. The
+inline currency object is recreated on every render. Retain it by currency, remove
+the temporary diagnostics, and require the original pointer and retention controls
+to pass before claiming resolution.
+
+Correction verified: The currency renderer parameters, row-data copy, default columns and account-opening callback now retain stable identities. The mounted name-cell regression initially fails before the correction, then six repeated WebKit pointer/identity cases pass in 52.553s. All temporary diagnostics are removed. The final 34 editor and 52 Planner cases pass without retries or deadline changes. Intermediate failed stabilization attempts remain preserved.
+
+## D1343: Read-only occurrence date uses a disabled picker instead of retained text
+
+Review against the approved editor finds that the new read-only occurrence form
+renders a disabled date picker, while the retained view renders the localized
+payment date as text. Preserve the initial editor source and browser evidence.
+Render the shared date formatter in the read-only value style, and verify that
+the immutable view has no date interaction. Keep editable picker behavior and
+its existing cancellation/day-selection controls intact.
+
+Correction verified: The immutable date now uses the shared localized formatter as text. Browser controls assert absence of a date interaction. Editable cancellation/reopening and day selection still pass. All 36 retained visual pairs match within the unchanged one-pixel tolerance.
+
+## D1342: Account-move browser expectation subtracts the applied payment twice
+
+The initial executing Chromium editor graph fails its account-move display check:
+the expected balance is 3,250 minor units while the actual balance is 3,750. The
+preceding independent SQL assertion passes with committed balances 10,500/4,500
+and the original 500-unit payment unchanged. The remaining forecast is 750, so
+the correct displayed balance is 4,500 minus 750. Preserve the original assertion,
+trace and screenshot under `.local/occurrence-editor/chromium-second-results/`
+and the complete `chromium-second.log`. Correct only the expected value and add
+an explicit held-response assertion that pending display uses the old committed
+balance; do not alter the calculation or account-delta rules.
+
+Correction verified: The correct committed forecast is 3,750. A held-response control additionally verifies the pending projection of 4,250 against the old committed balance, then SQL confirms 10,500/4,500 balances and the unchanged payment. The original Chromium graph was 12/13 in 1m52.78s. All 34 final editor cases pass; no production calculation changed.
+
+## D1341: New occurrence browser suite is absent from the explicit test registry
+
+The first selected browser graph builds successfully, then reports no tests found
+because the new suite is not in the PWA configuration's explicit `testMatch` list.
+The graph ends with 3/4 tasks in 8.553 seconds; no browser cases execute. Preserve
+`.local/occurrence-editor/chromium-first.log`. Register the actual suite while
+retaining all existing entries, engines, deadlines and zero retries.
+
+Correction verified: The explicit registry now includes the new suite alongside every existing entry. All 34 final cases execute and pass in Chromium and WebKit with the original deadlines and zero retries.
+
+## D1340: Occurrence conflict preview uses an obsolete date-format signature
+
+The first editor static graph passes 15/17 tasks in 18.62 seconds. The new conflict
+preview references a nonexistent date-format preference and passes the locale as
+the shared formatter's style argument. Preserve
+`.local/occurrence-editor/static-first.log`. Use the current locale-based shared
+date formatter; do not add a duplicate date preference or bypass the type boundary.
+
+Correction verified: The preview uses the current locale-based formatter. All seventeen final static/build tasks pass; no preference or type bypass is added.
+
 ## D1339: Session cursor assertion accesses an unvalidated adapter input
 
 The first adoption static graph stops with 13/17 tasks successful in 15.989 seconds.
