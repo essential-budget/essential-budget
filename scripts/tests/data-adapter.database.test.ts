@@ -1,5 +1,9 @@
 import { occurrenceSaveCommandSchema } from "../../packages/core/src/occurrence-save.js";
 import {
+  occurrenceSaveIntent,
+  matchesOccurrenceSaveIntent,
+} from "../../packages/core/src/occurrence-save-intent.js";
+import {
   initialFlowForm,
   flowFormBaseline,
   flowFormInput,
@@ -1439,7 +1443,18 @@ it("runs every shared data method against actual committed SQL and independent f
       },
     ],
   });
+  const originalSaveRead = await adapter.readBudgetOccurrences(session, {
+    budgetId: saveBudget,
+  });
+  const saveIntent = occurrenceSaveIntent(saveCommand, {
+    flow: originalSaveRead.flows[0],
+    change: null,
+    transactions: originalSaveRead.openTransactions,
+    accounts: originalSaveRead.accounts,
+    categories: originalSaveRead.categories,
+  });
   const saved = await adapter.mutateOccurrenceSave(session, saveCommand);
+  expect(matchesOccurrenceSaveIntent(saveIntent, saved)).toBe(true);
   await expect(
     adapter.mutateOccurrenceSave(session, saveCommand),
   ).resolves.toEqual(saved);
@@ -1472,10 +1487,21 @@ it("runs every shared data method against actual committed SQL and independent f
       },
     ],
   });
+  const savedRead = await adapter.readBudgetOccurrences(session, {
+    budgetId: saveBudget,
+  });
+  const cancelIntent = occurrenceSaveIntent(cancelCreated, {
+    flow: savedRead.flows[0],
+    change: savedRead.changes[0],
+    transactions: savedRead.openTransactions,
+    accounts: savedRead.accounts,
+    categories: savedRead.categories,
+  });
   const deletedCreated = await adapter.mutateOccurrenceSave(
     session,
     cancelCreated,
   );
+  expect(matchesOccurrenceSaveIntent(cancelIntent, deletedCreated)).toBe(true);
   expect(deletedCreated.deleted.map((row) => row.kind).toSorted()).toEqual([
     "occurrence-change",
     "transaction",
@@ -1483,6 +1509,12 @@ it("runs every shared data method against actual committed SQL and independent f
   await expect(
     adapter.mutateOccurrenceSave(session, saveCommand),
   ).resolves.toEqual(saved);
+  expect(
+    matchesOccurrenceSaveIntent(
+      saveIntent,
+      await adapter.mutateOccurrenceSave(session, saveCommand),
+    ),
+  ).toBe(true);
   expect(
     JSON.parse(
       await database.sql(

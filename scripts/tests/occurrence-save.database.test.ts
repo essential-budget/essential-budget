@@ -2,6 +2,10 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
+  occurrenceSaveIntent,
+  matchesOccurrenceSaveIntent,
+} from "../../packages/core/src/occurrence-save-intent.js";
+import {
   occurrenceSaveCommandSchema,
   occurrenceSaveResultSchema,
 } from "../../packages/core/src/occurrence-save.js";
@@ -120,6 +124,32 @@ describe("atomic occurrence field and payment saves", () => {
         setup,
       ),
     ).toBe(true);
+  };
+  const matched = async (command: unknown, setup = seed) => {
+    const baseline = `jsonb_build_object('flow',eb_private.fn_flow_json('${budget}','${flow}'),
+      'change',eb_private.fn_occurrence_change_json('${budget}','${id(70)}'),
+      'transactions',(SELECT jsonb_agg(eb_private.fn_transaction_json('${budget}',id) ORDER BY id) FROM public.transactions WHERE flow_id='${flow}' AND schedule_id='${schedule}' AND position=1 AND history_id IS NULL),
+      'accounts',(SELECT jsonb_agg(eb_private.fn_account_json('${budget}',id) ORDER BY id) FROM public.accounts WHERE budget_id='${budget}'),
+      'categories',(SELECT jsonb_agg(eb_private.fn_category_json('${budget}',id) ORDER BY id) FROM public.categories WHERE budget_id='${budget}'))`;
+    const execution = z
+      .strictObject({
+        baseline: z.unknown(),
+        results: z.array(occurrenceSaveResultSchema).length(2),
+      })
+      .parse(
+        await run(
+          `${save(command)} SELECT set_config('synthetic.first',current_setting('synthetic.result'),true); ${save(command)}`,
+          `jsonb_build_object('baseline',current_setting('synthetic.baseline')::jsonb,'results',jsonb_build_array(current_setting('synthetic.first')::jsonb,current_setting('synthetic.result')::jsonb))`,
+          1,
+          setup +
+            `SELECT set_config('synthetic.baseline',(${baseline})::text,true);`,
+        ),
+      );
+    const intent = occurrenceSaveIntent(command, execution.baseline);
+    expect(execution.results[1]).toEqual(execution.results[0]);
+    for (const actual of execution.results)
+      expect(matchesOccurrenceSaveIntent(intent, actual)).toBe(true);
+    return execution.results[0]!;
   };
 
   it("commits field, create, update and deletion effects in one version and revision", async () => {
@@ -301,9 +331,7 @@ describe("atomic occurrence field and payment saves", () => {
         { ...update, transactionId: id(80), patch: { amount: maximum - 51 } },
       ],
     };
-    const result = occurrenceSaveResultSchema.parse(
-      await run(save(value), undefined, 1, setup),
-    );
+    const result = await matched(value, setup);
     expect(result.entities.filter((row) => row.kind === "account")).toEqual([]);
     expect(
       result.entities.find((row) => row.kind === "flow")!.entity.version,
@@ -368,7 +396,7 @@ describe("atomic occurrence field and payment saves", () => {
       change: { operation: "reset", expectedVersion: 1 },
       transactions: [remove],
     };
-    const result = occurrenceSaveResultSchema.parse(await run(save(value)));
+    const result = await matched(value);
     expect(result.deleted).toEqual([
       { kind: "occurrence-change", id: id(70), version: 2 },
       { kind: "transaction", id: id(80), version: 2 },
@@ -391,9 +419,7 @@ describe("atomic occurrence field and payment saves", () => {
       const setup =
         seed +
         `UPDATE public.flows SET category_id='${category}',transfer_to_account_id=${direction === "transfer" ? `'${destination}'` : "NULL"} WHERE id='${flow}';`;
-      const result = occurrenceSaveResultSchema.parse(
-        await run(save({ ...request, change: null }), undefined, 1, setup),
-      );
+      const result = await matched({ ...request, change: null }, setup);
       const accounts = result.entities
         .filter((row) => row.kind === "account")
         .map((row) => ({
@@ -427,9 +453,7 @@ describe("atomic occurrence field and payment saves", () => {
         },
       },
     };
-    const result = occurrenceSaveResultSchema.parse(
-      await run(save(value), undefined, 1, setup),
-    );
+    const result = await matched(value, setup);
     expect(
       result.entities
         .filter((row) => row.kind === "account")

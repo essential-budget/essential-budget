@@ -589,3 +589,20 @@ writes retired by sign-out. Original unchanged fields and exact net account
 membership remain responsibilities of the next durable combined intent. Neither
 matcher manufactures balances or persisted rows. See
 [receipt evidence](../plans/migration/evidence/06.4-occurrence-save-receipts.md).
+
+### Durable combined Save intent
+
+`occurrenceSaveIntentSchema` retains the full original flow, nullable customization,
+selected actual payments and original account/category references. It binds exact
+original target/version context and direct-edit eligibility. Protected rows remain
+available for inspection but refuse posting-context movement. Original context must
+come from a complete pinned read; validation cannot establish database completeness
+or current authority. `occurrenceSaveIntentCommand` strips this context before RPC.
+
+`matchesOccurrenceSaveIntent` verifies original unchanged parent/customization and
+payment values, exact reset identity and nonzero final account membership. It reuses
+`matchesTransactionOriginal` and occurrence override checks. Exact BigInt sums permit
+net-zero effects and repair from oversized original aggregates without intermediate
+precision loss. Account balances and versions remain actual SQL values. Explicit
+inheritance/null clearing and untouched null/empty/whitespace values stay distinct.
+See [original-intent evidence](../plans/migration/evidence/06.4-occurrence-save-intent.md).

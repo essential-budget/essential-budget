@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D1374: Final formatting was dispatched as an undeclared workspace task
+
+The combined-intent finalization invokes `node scripts/run-local.mjs format:check`,
+but formatting is a root package script rather than a declared task in the workspace
+graph. The dispatcher exits before formatting with a missing-task error. All nine
+preceding root checks pass; the dependent audit is correctly not executed. Preserve
+`.local/occurrence-save-intent/format-final.txt` as the original failure. Run the
+actual root formatting script, then audit only after terminal success. No formatting
+result or final audit is established by the failed invocation.
+
+Resolution: The correct root script, `bun run format:check`, passes. All nine
+root checks already passed, and the failed invocation did not execute the dependent
+audit. No product code, assertions, formatting configuration or thresholds changed.
+The original failure remains preserved; final audit follows only after successful
+formatting. See [combined-intent evidence](../plans/migration/evidence/06.4-occurrence-save-intent.md).
+
 ## D1373: New combined Save is absent from the deferred native hosted allowlist
 
 Review confirms the native hosted HTTP boundary still accepts the original

@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Combined original intent verified; continue shared ownership (2026-11-08)
+
+This dependency is based on **db528a8** on **feature/schedule-timing**. All **1,956
+units/211 files**, **228 pure files at per-file four-metric 100%**, **1,262 platform
+cases/114 files**, **36 SQL cases**, twenty smoke cases and seventeen static/build
+tasks pass. D1374 preserves the corrected final formatting invocation; next unused
+ID is **D1375**. Inventory is **1,528 handwritten files**. Frontend/migrations remain **0.0.117 / 0149 / 0149**.
+Phase 06 remains In progress; no whole acceptance row advances. Shared combined
+ownership and retained UI are still next.
+
+Private evidence, eight implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/occurrence-save-intent/`. Its
+one-shot document finalizer has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 2,015
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies sixteen changed files, 1,549 portable links, eight implementation hashes,
+all 228 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. D1374 preserves the corrected formatting
+invocation; next unused defect is D1375.
+
+**Exact next action:** commit this verified dependency locally, then immediately add combined intent/result to the existing occurrence
+owner and journal. Preserve original context through newer reads, old journal keys,
+parent overlap, durable-before-dispatch behavior, authority invalidation and cleanup.
+Canonicalize multiple deletion tombstones and creation mappings for replay. Match
+pending original context without manufacturing financial rows; actual committed
+presentation remains separate from complete reads. Follow private `design.md` and
+`current.md`, then the owner continuation design.
+
+Continue retained staged inline/header Save with valid open work included once,
+invalid blocking, blank omission and untouched-prefill cleanliness. Preserve
+original unedited values, keyboard cleanup, dirty drafts/conflict review, complete
+English/Spanish copy, retained visual comparisons and frontend version advance.
+Then resolution/history/manual and bulk controls and encrypted reports. GCP and
+desktop remain outside the website/PWA critical path. No remote action; original
+local ancestry remains unpublished.
+
 ## Combined receipt/adapter verified; continue durable intent (2026-11-08)
 
 This dependency is based on **978c7d9** on **feature/schedule-timing**. All **1,896

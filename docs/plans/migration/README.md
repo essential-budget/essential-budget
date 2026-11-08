@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [06.4 durable combined Save intent](evidence/06.4-occurrence-save-intent.md)
+retains the original parent, customization, selected payments and posting references.
+It verifies unchanged values and exact nonzero net account membership with safe
+integer arithmetic; actual balances and versions remain authoritative SQL values.
+All **1,956 units**, **228 pure files at per-file four-metric 100%**, **1,262 platform
+cases**, **36 SQL cases**, twenty mutation smoke cases and seventeen static/build
+tasks pass. D1374 preserves the corrected final formatting invocation. Frontend/migrations remain
+**0.0.117 / 0149 / 0149**. Continue shared-owner/journal adoption, then retained
+staged transaction UI, resolution/history and encrypted reports. Phase 06 remains
+In progress; no whole acceptance row advances. GCP and packaged desktop remain
+outside the website/PWA critical path.
+
 The [06.4 combined Save receipt boundary](evidence/06.4-occurrence-save-receipts.md)
 now matches the exact occurrence target, operation mappings, requested fields,
 safe next versions and deletion identities before accepting an adapter reply.

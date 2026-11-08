@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1525 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1528 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Durable combined Save intent in 06.4
+
+One pure module, sixty new units and a shared fixture retain original parent,
+customization, payments and posting references. Individual and combined payment
+matching share original unchanged-field checks. Six actual SQL first/replay scenarios
+and the complete-read adapter scenario verify receipt compatibility independently
+of unit fixtures. Inventory is 1,528 handwritten files and 228 pure TypeScript files.
+All four pure metrics are per-file 100%; 1,956 units, 1,262 platform cases, 36 SQL
+cases, twenty smoke cases and seventeen static/build tasks pass. D1374 records the
+corrected final formatting invocation. Frontend/migrations remain 0.0.117/0149/0149. Shared ownership and retained
+UI follow. See [intent evidence](../plans/migration/evidence/06.4-occurrence-save-intent.md).
 
 ## Combined Save receipt boundary in 06.4
 

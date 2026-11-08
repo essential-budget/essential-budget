@@ -6,6 +6,7 @@ import {
   transactionEntitySchema,
   transactionMutationResultSchema,
   type TransactionCommand,
+  type TransactionEntity,
 } from "./transactions.js";
 
 const postingSchema = z
@@ -88,15 +89,7 @@ export function matchesTransactionIntent(
       (entry) => entry.kind === "transaction",
     )!.entity;
     // Identity, next version, protected links and applied state already match both contracts.
-    if (
-      payment.createdAt !== previous.createdAt ||
-      payment.date !== (intent.patch.date ?? previous.date) ||
-      payment.amount !== (intent.patch.amount ?? previous.amount) ||
-      payment.description !==
-        (intent.patch.description === undefined
-          ? previous.description
-          : intent.patch.description)
-    )
+    if (!matchesTransactionOriginal(previous, intent.patch, payment))
       return false;
   }
   const changed =
@@ -115,5 +108,25 @@ export function matchesTransactionIntent(
       ({ entity }) =>
         entity.id === accountId || entity.id === transferToAccountId,
     )
+  );
+}
+
+/** Original unchanged values are shared by individual and combined payment updates. */
+export function matchesTransactionOriginal(
+  previous: TransactionEntity,
+  patch: Extract<
+    TransactionCommand,
+    { command: "transaction.update" }
+  >["patch"],
+  payment: TransactionEntity,
+): boolean {
+  return (
+    payment.createdAt === previous.createdAt &&
+    payment.date === (patch.date ?? previous.date) &&
+    payment.amount === (patch.amount ?? previous.amount) &&
+    payment.description ===
+      (patch.description === undefined
+        ? previous.description
+        : patch.description)
   );
 }

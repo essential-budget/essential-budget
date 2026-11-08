@@ -6098,5 +6098,17 @@
   "packages/platform/tests/occurrence-save-adapter.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/core/src/occurrence-save-intent.ts": {
+    "kind": "pure",
+    "reason": "Strict durable original combined Save context and exact receipt/net account membership verification"
+  },
+  "packages/core/tests/occurrence-save-intent-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic original payment and posting references for durable combined intent verification"
+  },
+  "packages/core/tests/occurrence-save-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
   }
 }
