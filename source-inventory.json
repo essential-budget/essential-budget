@@ -5922,5 +5922,21 @@
   "packages/platform/tests/occurrence-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Occurrence durable storage isolation, exact original replay, malformed records and storage failure recovery controls"
+  },
+  "packages/core/src/occurrence-state.ts": {
+    "kind": "pure",
+    "reason": "Complete occurrence read, committed receipt and pending intent reconciliation with immutable scoped presentation inputs."
+  },
+  "packages/core/tests/occurrence-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit controls for complete-read revisions, immutable receipt retention, pending presentation, replay and revocation."
+  },
+  "packages/platform/src/occurrence-collection.ts": {
+    "kind": "wiring",
+    "reason": "Binds validated occurrence intents, complete-read state and receipt correlation into the existing shared financial mutation owner."
+  },
+  "packages/platform/tests/occurrence-collection.integration.test.ts": {
+    "kind": "test",
+    "reason": "Shared occurrence owner controls cover durable recovery, conflicts, stale replies, storage errors and retired lifetime cleanup."
   }
 }

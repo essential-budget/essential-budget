@@ -1,5 +1,20 @@
 # Migration execution guide
 
+The [06.3 occurrence mutation owner](evidence/06.3-occurrence-ownership.md)
+retains complete reads separately from committed receipts and pending intent.
+It reuses the shared financial pipeline for exact durable retry, correlation,
+conflicts, storage recovery, denial and retired-scope cleanup. All **1,599 units**,
+**1,190 platform cases**, **53 SQL cases**, twenty smoke cases and seventeen
+static/build tasks pass. All **216 pure files** meet per-file four-metric 100%.
+D1334 preserves the corrected lint finding. Frontend/migrations stay
+**0.0.115 / 0147 / 0146**.
+
+Continue explicit presentation projection and active browser-session adoption,
+then real editor/resolution, history and encrypted reports. Phase 06.2, 06.3 and
+Phase 06 remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md). Continue through local commits; no new remote
+update is included. Earlier evidence retains its original scope.
+
 The [durable occurrence intent](evidence/06.3-occurrence-intent.md#resumed-verification)
 now has a passing unchanged mutation/recovery smoke repeat: **20/20** cases,
 four uncached tasks in **1m34.173s**. Docker readiness and capacity are restored;

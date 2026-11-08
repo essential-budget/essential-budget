@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1481 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1485 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Occurrence mutation ownership in 06.3
+
+`packages/core/src/occurrence-state.ts` is pure and measured per file. It owns
+immutable complete-read revisions, separate committed receipt retention and
+explicit pending presentation contexts. `occurrence-collection.ts` in the platform
+package is wiring into the existing financial mutation owner; its read/write
+callbacks bind effectful adapters without duplicating mutation lifecycle policy.
+Two focused unit/integration files are nonproduction tests. Inventory is 1,485
+handwritten files and 216 pure TypeScript files. No dependency, RPC, database
+migration or UI version changes. The existing read-only Planner collection and
+its controls remain intact. See
+[ownership evidence](../plans/migration/evidence/06.3-occurrence-ownership.md).
 
 ## Durable occurrence intent and storage in 06.3
 

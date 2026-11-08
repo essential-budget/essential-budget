@@ -566,6 +566,10 @@ export {
   type BudgetOccurrenceCollection,
 } from "./budget-occurrence-collection.js";
 export {
+  createOccurrenceCollection,
+  type OccurrenceCollection,
+} from "./occurrence-collection.js";
+export {
   createBudgetOccurrenceSession,
   type BudgetOccurrenceSession,
 } from "./budget-occurrence-session.js";

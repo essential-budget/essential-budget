@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D1334: Occurrence state initializer leaves an unused destructured field
+
+The first static graph stops at the core lint task: the occurrence state
+initializer destructures an unused `data` binding while selecting seed metadata.
+Four of ten scheduled tasks succeed before the graph stops in 4.36 seconds.
+The earlier unit coverage graph passed; it does not establish lint compliance.
+Preserve `.local/occurrence-mutation/static-final.log`. Select the required seed
+fields explicitly and rerun the applicable static and pure coverage gates.
+
+Resolution: the initializer selects the three required seed fields explicitly.
+The corrected seventeen-task static/build graph passes in 23.883 seconds (one
+cached), and the final pure graph passes 1,599 units across 199 files in 12.454
+seconds (two cached builds). All 216 pure files meet per-file 100% statements,
+branches, functions and lines. The original lint failure remains preserved;
+no rule or coverage threshold changed.
+
 ## D1333: Publication audit confuses canonical product identifiers with account attribution
 
 The private base-tree scanner adds the authenticated account login as an

@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## Occurrence mutation owner verified; continue presentation and browser adoption (2026-11-08)
+
+The ownership dependency is based on **9dac773** on **feature/schedule-timing**.
+All **1,599 units/199 files**, **1,190 platform cases/110 files**, **53 occurrence
+SQL cases**, twenty smoke cases and seventeen static/build tasks pass. All **216
+pure files** meet per-file four-metric 100%. Final implementation/coverage bindings,
+original lint failure and passing graphs are under `.local/occurrence-mutation/`.
+D1334 preserves the unused-field finding and verified correction. Next unused defect
+**D1335**. Frontend/migrations stay **0.0.115 / 0147 / 0146**. Phase 06 stays
+In progress; no whole acceptance row advances.
+
+Final formatting and all nine root tasks pass (10.065s, four cached). The audit
+verifies fifteen changed files, 1,474 portable links, seven implementation hashes,
+all 216 pure source/report bindings, privacy and zero owned disposable databases.
+
+**Exact next action:** commit this verified ownership dependency locally, then
+immediately implement explicit occurrence presentation projection. Follow private `next.md` in the evidence directory. Reuse existing
+calculation inputs and projectors; do not invent persisted change identity/version
+or committed account effects. The new view retains complete data, actual receipts
+and eligible pending intent separately. Preserve transactions on reset and keep
+complete-read data as the only new form baseline.
+
+Then adopt the owner in browser/session lifetime and convergence, preserving the
+existing read-only collection controls. Wire the retained bilingual editor with
+conflicts and exact durable recovery before exposing its actions. Resolution,
+history and encrypted reports follow. Continue through local commits/checkpoints;
+GCP and deferred desktop are not website/PWA blockers. The prior requested private
+draft PR is open with neutral ancestry. No new remote update is implied, and the
+original local ancestry must remain unpublished.
+
 ## Occurrence intent gate restored; continue mutation ownership (2026-11-08)
 
 Implementation is committed as **b483551** on **feature/schedule-timing**. The

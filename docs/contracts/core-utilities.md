@@ -5,6 +5,31 @@ The unit suites in `packages/core/tests/` exercise the pure boundary. These
 schemas describe calculation inputs and primitives, not complete entity RPCs
 or evidence that database permissions and persistence work.
 
+## Occurrence mutation state
+
+`initialOccurrenceRecords`, `applyOccurrenceRead`, `applyOccurrenceReceipt` and
+`revokeOccurrenceRecords` preserve a singleton complete financial read separately
+from validated committed receipts. The complete-read cursor advances only when a
+whole snapshot reaches the latest known write revision. Old replay receipts never
+regress a newer read, and duplicate request replies must agree. Actual flow,
+change and account replies are copied and deeply frozen. A reset retains its exact
+deleted identity without modifying the old complete baseline.
+
+`optimisticOccurrenceRows` exposes explicit immutable pending intents alongside
+the complete data and committed-unread receipts. It does not create persisted
+change IDs, versions or financial balances. Only matching, open original targets
+with edit/owner authority get pending presentation; stale parent versions, changed
+baselines, closed schedules and newer parent receipts suppress the overlay.
+Transactions and historical identities remain in the untouched complete read.
+
+`createOccurrenceCollection` in the platform package binds these contracts to the
+existing financial mutation owner and scoped journal. Recovery retains the exact
+original intent; only `occurrenceIntentCommand` reaches the RPC. Receipt matching,
+parent-flow overlap, unknown-outcome retry, journal recovery and scope disposal use
+the shared pipeline. The read-only Planner collection remains intact. Projection
+of the explicit pending/committed view, active browser-session adoption and actual
+editor controls are subsequent dependencies.
+
 ## Money and validation
 
 `minorUnitsSchema` accepts only safe integer JSON numbers, inclusive of
@@ -173,8 +198,8 @@ These helpers do not grant write authority or replace transactional SQL invarian
 Flow and occurrence journals share per-request storage isolated by instance,
 person, budget and family. Flow keys/serialization remain unchanged. Conflicting
 request reuse, foreign/malformed or oversized records and storage failures surface
-without discarding the original record. Mutation ownership and browser integration
-remain required consumers.
+without discarding the original record. The shared mutation owner consumes this
+contract; active browser-session and editor integration remain required.
 
 ### Pinned occurrence editor forms
 
@@ -204,8 +229,8 @@ one half-step. Current identity, other dates and closed events are excluded. Emp
 dates inherit the base rank. Returning to the original due date removes a differing
 rank override while retaining an already matching rank. `precedingSortRank` uses
 shared exact decimal arithmetic and rejects unrepresentable values. The form does
-not authorize writes or calculate committed balances. Durable intent, mutation
-ownership and actual browser lifecycle remain separate required dependencies.
+not authorize writes or calculate committed balances. Durable intent and mutation
+ownership supply separate contracts; actual browser editor lifecycle remains required.
 
 ### Occurrence receipt correlation
 
@@ -225,8 +250,8 @@ next version. Ordering of returned entities is irrelevant; inputs remain unchang
 The baseline describes the original mutation intent. It must survive durable
 unknown-outcome recovery, because a later complete read may already omit a reset
 change or contain its newer version. A later snapshot cannot replace that baseline.
-Mutation ownership, the internal durable intent and editor composition remain
-subsequent dependencies; this helper alone does not expose an editable browser action.
+The internal durable intent and shared owner preserve this baseline during replay.
+Editor composition remains required before exposing an editable browser action.
 
 ### Open occurrences and frozen history
 
