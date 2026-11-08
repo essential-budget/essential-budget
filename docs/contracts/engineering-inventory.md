@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1419 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1422 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained amount editing and scoped refresh in 06.3
+
+One new pure module assembles exact changed persisted amount reviews. The form
+command accepts one schema-derived review object; the retained editor preserves
+accepted removal revisions and pinned uncertain commands. Migration 0144 changes
+only the ordinary reviewed-flow budget refresh hint, preserving active drafts
+without weakening restore, explicit invalidation or cursor resync. Both catalogs
+reproduce unchanged. Frontend is 0.0.111 and the inventory covers 1,422 sources.
+All 1,427 units pass; all 204 pure files meet per-file four-metric 100%. All 220 SQL
+cases, 1,097 platform integrations, seventeen static tasks, 38 retained browser
+regressions and twenty mutation/recovery smoke cases pass. The 32 new browser cases
+retain their split run scope and corrected touch evidence.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
 
 ## Reviewed schedule amount operations in 06.3
 

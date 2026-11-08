@@ -774,3 +774,32 @@ The complete save and its flow/budget refresh commit in one revision/delivery/
 receipt. Mixed timing cleanup archives pre-edit amounts and context. Later failure
 rolls back all changes, including repaired historical guards. Exact receipt and
 journal recovery bind the original reviews, child advances and scope revision.
+
+## Retained amount editing
+
+Migration `0144` corrects reviewed flow saves to emit ordinary budget `upsert`
+refresh hints. A `budget/invalidate` requests complete entry replacement and
+would discard a concurrent editor before its explicit conflict retry. Restore,
+explicit invalidation and cursor resync keep their complete-entry behavior.
+
+The existing flow editor includes an exact amount review for every persisted
+schedule whose normalized amount differs from the selected complete baseline.
+Anonymous additions and unchanged amounts need no amount review. The pure
+assembler binds current child versions and rejects missing retained identities,
+unsafe values and malformed review boundaries. Form command assembly accepts one
+coherent review object for removals, timing and amounts; new flows cannot carry
+persisted-child reviews.
+
+An amount-only save uses the collection's latest confirmed scope revision. A
+mixed removal save retains the explicitly reviewed removal revision, so a stale
+destructive review cannot silently become current. Conflicts preserve the draft
+and require the existing explicit fresh aggregate review. Only a newly assembled
+save receives refreshed versions and a new request ID; an uncertain submitted
+command retains its exact original reviews and request through retry or reload.
+
+Amount entry retains its current fields, currency formatting, keyboard behavior
+and English/Spanish labels. No additional confirmation is needed because the
+operation preserves recorded values. Canceling the draft sends no mutation.
+Viewer presentation and live permission loss remain under the existing editor
+lifetime. Inline timing review and history-aware occurrence consumers remain
+separate required work.

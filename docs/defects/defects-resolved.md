@@ -1,5 +1,111 @@
 # Resolved defects
 
+## D1239: Touch fixture resolves a transient input clone during scroll assistance
+
+The expanded amount browser graph reaches the Chromium touch case and fails
+before submission: immediately after tapping Amount, Ionic's scroll assistance
+temporarily exposes the original input and a `cloned-input` with `tabindex=-1`.
+The next strict textbox fill therefore finds two elements. Preserve
+`.local/schedule-amount-ui/browser-final.log` and its touch trace. Wait for the
+single real control after that lifecycle transition, retaining exact value,
+touch, committed-command and financial-preservation assertions and the existing
+deadline. Remaining run scope and corrected verification are pending.
+
+Resolution: The expanded graph passes 30/32 and fails both touch cases. Waiting for one input after scroll assistance, then asserting focus and exact entered value, passes the two corrected touch journeys in Chromium and WebKit in 19.4 seconds. Financial, exact-command and deadline assertions remain intact; the other thirty cases are unchanged.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1238: Final SQL selection misspells the privilege suite filename
+
+The selected final SQL graph passes 204 cases across seven files, but the requested
+`policy.database.test.ts` filter matches no file; the actual suite is
+`policies.database.test.ts`. The other requested cases run normally. Preserve
+`.local/schedule-amount-ui/sql-final.log` and the recorded command. Do not count
+privilege coverage from that run. Execute the sixteen policy cases separately
+after the running sequential graph finishes. Final correction remains pending.
+
+Resolution: The correctly selected policies.database.test.ts passes all sixteen cases separately. The earlier 204-case graph retains its seven-file scope.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1237: New cursor fixture mutates shared synthetic timing
+
+Pre-run review finds that the new timing cursor case assigns into a timing object
+shared with the base schedule definitions. Replace that assignment with a detached
+object so later cases retain their original synthetic dates. No SQL suite has run
+with this draft mutation. Final sequential verification remains pending.
+
+Resolution: All 47 amount SQL cases pass with detached timing proposals, including all three ordinary-refresh cursor cases. Base synthetic definitions remain unchanged.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1236: Concurrent amount conflict loses its visible review before retry
+
+The initial Chromium stale-amount browser case reaches an enabled explicit
+conflict retry control, then its locator disappears before the click and the
+45-second test deadline expires. The failure screenshot is blank. Stale root and
+scope cases and in-editor/reload amount recovery pass in the same run. Preserve
+`.local/schedule-amount-ui/browser-initial.log` and the stale-amount trace. The trace
+shows the expected mutation refusal and successful follow-up reads; it does not
+yet establish why the page disappeared. Reproduce with the existing deadline,
+assertions and lifecycle intact before claiming a fix.
+
+The WebKit case reproduces the disappearing review. The public reviewed flow
+writer emits a `budget/invalidate` hint, whose documented meaning is to retire
+all financial collections and reopen the complete budget entry. Conflict
+settlement starts cursor reconciliation and receives that hint, so the mounted
+editor and its draft are discarded. Ordinary amount, timing and removal saves
+need collection refetch, not restore-style entry replacement. Correct the
+producer's refresh hint while retaining complete-entry invalidation for restore,
+explicit invalidation and cursor resync. Verify real SQL cursor output plus
+the same concurrent-edit browser journeys before resolving this finding.
+
+Resolution: Migration 0144 changes only the reviewed complete-flow budget refresh hint to upsert. The same concurrent-amount cases pass in both engines; exact amount/timing/removal cursor cases, all 1,097 platform cases and 38 retained editor/removal regressions pass. Restore, explicit budget invalidation and cursor resync still replace the complete entry.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1235: Amount viewer fixture expects a disabled textbox instead of retained text
+
+Review of the new browser fixture finds that its view-only assertion expects a
+disabled textbox. `ScheduleFields` deliberately renders a readable currency value
+for viewers and no amount input. Correct the assertion to require the exact
+readable value and the absence of the editable textbox; no product presentation
+change is needed. Initial run scope and final verification remain pending.
+
+Resolution: Both view-only journeys require the exact readable currency value and zero editable amount textboxes, and pass.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1234: Reopened amount browser assertion omits currency formatting
+
+The first new Chromium amount journey commits successfully and passes exact
+command, all financial-row preservation and single-receipt assertions, then fails
+when reopening the field: it expects `0`, while the retained JPY field correctly
+displays `¥0`. Preserve `.local/schedule-amount-ui/browser-initial.log` and its
+failed trace. Correct the new fixture's localized display expectation, retaining
+exact value assertions and existing deadlines. Remaining run scope and corrected
+verification are pending.
+
+Resolution: All eight localized reopened-field cases pass with exact retained currency formatting; no product formatting changes.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1233: Amount browser receipt query uses a nonexistent entity column
+
+Pre-run review finds that the new browser result query filters mutation receipts
+by `entity_id`, but receipts are keyed by actor, request and scope. No browser run
+has used this draft query. Bind the count to the synthetic budget's `scope_id`;
+retain the exact single-receipt assertion. Final verification remains pending.
+
+Resolution: The scope-bound receipt query passes the financial-preservation and exact recovery browser cases with the single-receipt assertion intact.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## D1232: Amount editor source gate runs before the browser source is written
+
+The initial static graph stops before completing any task because its source
+inventory already lists `scripts/browser/schedule-amount.spec.ts` while that
+new test file has not yet been written. Preserve
+`.local/schedule-amount-ui/static-initial.log`. Complete the planned source before
+rerunning the unchanged gate; no inventory exclusion or check relaxation is
+needed. Final verification remains pending.
+
+Resolution: The completed source passes all seventeen final static tasks, including source classification, with no inventory exclusion.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
 ## D1231: Amount SQL verification overlaps replacement of compiled imports
 
 The final amount SQL run fails during module loading and executes zero tests.

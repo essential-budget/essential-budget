@@ -14,6 +14,8 @@ import {
   flowMutationResultSchema,
 } from "../../packages/core/src/flows.js";
 import { matchesFlowReceipt } from "../../packages/core/src/flow-receipt.js";
+import { budgetEntryNeedsReload } from "../../packages/core/src/budget-entry.js";
+import { changeReadResultSchema } from "../../packages/core/src/change-cursor.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
@@ -167,6 +169,73 @@ describe("atomic reviewed schedule amount", () => {
           actor,
         ),
       ).toBe(true);
+    },
+  );
+  it.each(["amount", "timing", "removal"] as const)(
+    "%s review emits ordinary refresh hints without retiring the active budget entry",
+    async (kind) => {
+      const value = command();
+      if (kind === "timing") {
+        value.patch.schedules[0]!.timing = {
+          ...value.patch.schedules[0]!.timing,
+          oneTimeDate: "2026-11-01",
+        };
+      }
+      const { scheduleAmounts, ...rest } = value;
+      const proposed =
+        kind === "removal"
+          ? {
+              ...rest,
+              patch: {
+                ...rest.patch,
+                schedules: definitions.filter((row) => row.id !== id(68)),
+              },
+              scheduleRemovals: {
+                expectedScopeRevision: 0,
+                schedules: [{ scheduleId: id(68), expectedVersion: 1 }],
+              },
+            }
+          : {
+              ...value,
+              scheduleAmounts,
+              ...(kind === "timing"
+                ? {
+                    scheduleTimings: {
+                      expectedScopeRevision: 0,
+                      schedules: [
+                        {
+                          scheduleId: id(60),
+                          expectedVersion: 1,
+                          timing: value.patch.schedules[0]!.timing,
+                        },
+                      ],
+                    },
+                  }
+                : {}),
+            };
+      const cursor = changeReadResultSchema.parse(
+        await run(
+          save(proposed),
+          `public.fn_changes_read(${json({ scope: { kind: "budget", id: budget }, afterRevision: 0 })})`,
+        ),
+      );
+      expect(cursor.state).toBe("changes");
+      expect(cursor.scopeRevision).toBe(1);
+      if (cursor.state !== "changes")
+        throw new Error("Expected committed review hints");
+      expect(
+        cursor.changes.filter((hint) => hint.entityKind === "budget"),
+      ).toEqual([
+        {
+          entityKind: "budget",
+          entityId: budget,
+          entityVersion: 1,
+          operation: "upsert",
+          scopeRevision: 1,
+          requestId: value.requestId,
+        },
+      ]);
+      expect(budgetEntryNeedsReload(cursor)).toBe(false);
     },
   );
   it.each([[60], [66], [67], [68], [60, 66, 67, 68]])(

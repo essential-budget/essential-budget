@@ -22,6 +22,7 @@ import {
   flowFormDirty,
   flowFormInput,
   flowFormRemovalReview,
+  flowFormAmountReview,
   readFlowRemovalImpacts,
   initialFlowForm,
   initialScheduleForm,
@@ -318,12 +319,23 @@ export function FlowFormDialog({
         beginConflict();
         throw platformError("version_conflict");
       }
+      const amounts = target
+        ? flowFormAmountReview(
+            target,
+            input,
+            review.review?.expectedScopeRevision ??
+              store.getSnapshot().latestRevision,
+          )
+        : null;
       command.current = flowFormCommand(
         crypto.randomUUID(),
         state.budgetId,
         target,
         input,
-        review.review ?? undefined,
+        {
+          ...(review.review ? { scheduleRemovals: review.review } : {}),
+          ...(amounts ? { scheduleAmounts: amounts } : {}),
+        },
       );
       setPinned(true);
     }

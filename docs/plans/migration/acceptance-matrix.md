@@ -1,5 +1,25 @@
 # Acceptance and evidence matrix
 
+The [06.3 retained amount editor](evidence/06.3-schedule-amount-ui.md)
+now builds exact changed-amount reviews while preserving current conflict review
+and uncertain retry. Migration 0144 corrects ordinary reviewed saves to refresh
+collections without discarding an open editor. Frontend advances to 0.0.111.
+All 1,427 units, 1,097 platform cases, 220 SQL cases, 38 retained browser regressions,
+twenty mutation/recovery smoke cases and seventeen static tasks pass. All 204 pure
+files meet per-file four-metric 100%. The 32 new browser cases are verified across
+the 30-case expanded passing subset and two corrected touch cases; the original
+failed graphs retain their scope. Both catalogs reproduce. D1232–D1239 are resolved
+with original findings and failed-run evidence preserved.
+
+Continue immediately with the reader-authorized overview needed for unchanged
+schedule customization counts, then inline bilingual timing review, history-aware
+occurrence consumers, Planner and first-empty Open Budget. Keep informational
+counts separate from writer-only review authority. Phase 06.2, 06.3 and Phase 06
+remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md). GCP and deferred desktop are not prerequisites.
+No complete feature-browser/pre-push, hosted, packaged desktop, push or launch is
+claimed. Earlier entries retain their historical scope.
+
 The [06.3 reviewed amount operation](evidence/06.3-schedule-amount-operations.md)
 adds exact amount reviews to complete flow saves. Planned amounts can change
 without rewriting history, payments or balances, and safe undo uses frozen

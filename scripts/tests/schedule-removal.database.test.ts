@@ -314,7 +314,7 @@ describe("atomic reviewed schedule removal in complete flow updates", () => {
           entityKind: "budget",
           entityId: budget,
           entityVersion: 1,
-          operation: "invalidate",
+          operation: "upsert",
         },
       ].map((hint) => ({
         ...hint,

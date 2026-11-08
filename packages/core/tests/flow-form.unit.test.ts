@@ -14,6 +14,7 @@ import {
   flowFormRemovedSchedules,
   flowFormRemovalReview,
 } from "../src/flow-removal-review.js";
+import { flowFormAmountReview } from "../src/flow-amount-review.js";
 import type { ScheduleDeletionImpact } from "../src/schedule-deletion.js";
 const id = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -419,6 +420,132 @@ const impact = (scheduleId: string): ScheduleDeletionImpact => ({
     receiptPostings: 1,
   },
 });
+it("binds only changed retained amounts to the selected child versions without changing caller data", () => {
+  const fields = input()!;
+  expect(flowFormAmountReview(flow, fields, 7)).toBeNull();
+  expect(
+    flowFormAmountReview(flow, { ...fields, schedules: [] }, 7),
+  ).toBeNull();
+  const proposed = {
+    ...fields,
+    schedules: [
+      { ...fields.schedules[0]!, id: id(8), amount: 0 },
+      { ...fields.schedules[0]!, amount: Number.MAX_SAFE_INTEGER },
+      { amount: 12, timing: fields.schedules[0]!.timing },
+    ],
+  };
+  const selected = {
+    ...pair,
+    schedules: [pair.schedules[0]!, { ...pair.schedules[1]!, version: 3 }],
+  };
+  const before = structuredClone({ selected, proposed });
+  expect(flowFormAmountReview(selected, proposed, 7)).toEqual({
+    expectedScopeRevision: 7,
+    schedules: [
+      { scheduleId: id(8), expectedVersion: 3, amount: 0 },
+      {
+        scheduleId: id(7),
+        expectedVersion: 2,
+        amount: Number.MAX_SAFE_INTEGER,
+      },
+    ],
+  });
+  expect({ selected, proposed }).toEqual(before);
+  expect(
+    flowFormAmountReview(
+      { ...flow, schedules: [] },
+      {
+        ...fields,
+        schedules: [{ amount: 12, timing: fields.schedules[0]!.timing }],
+      },
+      7,
+    ),
+  ).toBeNull();
+});
+it("refuses missing retained children and malformed amount review boundaries", () => {
+  const fields = input()!;
+  const changed = {
+    ...fields,
+    schedules: [{ ...fields.schedules[0]!, amount: 0 }],
+  };
+  expect(() =>
+    flowFormAmountReview({ ...flow, schedules: [] }, changed, 7),
+  ).toThrow("version_conflict");
+  for (const revision of [-1, 0.5, Number.MAX_SAFE_INTEGER + 1])
+    expect(() => flowFormAmountReview(flow, changed, revision)).toThrow();
+  expect(() =>
+    flowFormAmountReview(
+      { ...flow, schedules: [{ ...flow.schedules[0]!, version: 0 }] },
+      changed,
+      7,
+    ),
+  ).toThrow();
+  for (const amount of [-1, 0.5, Number.MAX_SAFE_INTEGER + 1])
+    expect(() =>
+      flowFormAmountReview(
+        flow,
+        { ...fields, schedules: [{ ...fields.schedules[0]!, amount }] },
+        7,
+      ),
+    ).toThrow();
+  expect(() =>
+    flowFormAmountReview(
+      flow,
+      { ...changed, schedules: [...changed.schedules, ...changed.schedules] },
+      7,
+    ),
+  ).toThrow();
+});
+it("assembles coherent mixed reviews and refuses persisted reviews on new flows", () => {
+  const fields = input()!;
+  const timing = { ...fields.schedules[0]!.timing, endDate: "2026-12-31" };
+  const proposed = {
+    ...fields,
+    schedules: [{ ...fields.schedules[0]!, amount: 0, timing }],
+  };
+  const reviews = {
+    scheduleRemovals: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(8), expectedVersion: 2 }],
+    },
+    scheduleTimings: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(7), expectedVersion: 2, timing }],
+    },
+    scheduleAmounts: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(7), expectedVersion: 2, amount: 0 }],
+    },
+  };
+  expect(
+    flowFormCommand(id(10), flow.budgetId, pair, proposed, reviews),
+  ).toMatchObject({
+    ...reviews,
+    patch: proposed,
+  });
+  for (const review of [
+    { scheduleTimings: reviews.scheduleTimings },
+    { scheduleAmounts: reviews.scheduleAmounts },
+  ])
+    expect(() =>
+      flowFormCommand(
+        id(10),
+        flow.budgetId,
+        null,
+        { ...fields, schedules: [] },
+        review,
+      ),
+    ).toThrow("invalid_input");
+  expect(() =>
+    flowFormCommand(id(10), flow.budgetId, pair, proposed, {
+      ...reviews,
+      scheduleAmounts: { ...reviews.scheduleAmounts, expectedScopeRevision: 8 },
+    }),
+  ).toThrow();
+  expect(() =>
+    flowFormCommand(id(10), flow.budgetId, pair, fields, reviews),
+  ).toThrow();
+});
 it("reviews precisely the persisted omissions, ignoring new draft schedules and retaining child order", () => {
   const fields = input()!;
   const proposed = {
@@ -442,7 +569,9 @@ it("reviews precisely the persisted omissions, ignoring new draft schedules and 
     },
   });
   expect(
-    flowFormCommand(id(10), flow.budgetId, pair, proposed, reviewed.review!),
+    flowFormCommand(id(10), flow.budgetId, pair, proposed, {
+      scheduleRemovals: reviewed.review!,
+    }),
   ).toMatchObject({ scheduleRemovals: reviewed.review });
   expect({ pair, proposed, reviews }).toEqual(before);
   expect(
@@ -481,8 +610,10 @@ it("needs no removal review when all persisted children remain or the current fl
       null,
       { ...fields, schedules: [] },
       {
-        expectedScopeRevision: 7,
-        schedules: [{ scheduleId: id(7), expectedVersion: 2 }],
+        scheduleRemovals: {
+          expectedScopeRevision: 7,
+          schedules: [{ scheduleId: id(7), expectedVersion: 2 }],
+        },
       },
     ),
   ).toThrow("invalid_input");

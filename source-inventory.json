@@ -5615,6 +5615,14 @@
     "kind": "pure",
     "reason": "Deterministic persisted omission and coherent review correlation for complete flow saves."
   },
+  "packages/core/src/flow-amount-review.ts": {
+    "kind": "pure",
+    "reason": "Exact changed persisted amount reviews bound to the selected child versions and coherent scope."
+  },
+  "scripts/browser/schedule-amount.spec.ts": {
+    "kind": "test",
+    "reason": "Real SQL-backed retained amount editor preservation, mixed saves, conflict, permission and exact recovery journeys."
+  },
   "packages/platform/src/flow-removal-impacts.ts": {
     "kind": "effect",
     "reason": "Bounded scoped schedule-impact reads and shared retry/cancellation orchestration."
@@ -5674,5 +5682,9 @@
   "scripts/tests/schedule-amount-operations.database.test.ts": {
     "kind": "test",
     "reason": "Amount review, immutable financial history, mixed timing and atomic refusal boundaries"
+  },
+  "supabase/migrations/0144_flow_review_refresh.sql": {
+    "kind": "effect",
+    "reason": "Reviewed flow collection refresh hints preserve active drafts without changing restore or explicit invalidation semantics."
   }
 }

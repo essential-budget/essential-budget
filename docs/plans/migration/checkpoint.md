@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## Retained amounts verified; implement informational schedule overview (2026-11-07)
+
+This checkpoint is committed on **feature/schedule-timing**, based on **279e517**.
+Frontend is **0.0.111** and shared migration **0144** corrects the ordinary reviewed
+flow refresh hint. Exact changed amount reviews now use selected child versions,
+a coherent accepted removal revision or the known latest scope, and pinned
+uncertain commands. D1236's concurrent conflict reset is corrected at the producer;
+restore, explicit invalidation and cursor resync keep their full-entry lifecycle.
+
+All **1,427** units, **1,097** platform cases, **220** SQL cases, **38** retained
+browser regressions, **20** mutation/recovery smoke cases and seventeen static
+tasks pass. All **204** pure files meet per-file four-metric 100%. New browser
+coverage is **32 distinct cases**: thirty unchanged cases from the expanded run
+and two corrected touch cases. That expanded graph failed the original two touch
+cases; preserve its scope. Both catalogs reproduce. D1232–D1239 are resolved with
+original findings retained. Next unused defect **D1240**.
+See [amount editor evidence](evidence/06.3-schedule-amount-ui.md).
+
+Private evidence and bindings are under `.local/schedule-amount-ui/`. Use its
+current `implementation-binding.json` and `coverage-binding.json`; older bindings
+describe earlier sources. `verification-results.json` preserves the failed
+expanded browser graph and omitted policy selector; `verification-completion.json`
+and `touch-correction.log` record the corrected scope. Do not rerun preparation or
+finalization scripts over finalized files. Serialize build owners with compiled
+consumers, audit untracked whitespace and commit through one checked process.
+
+**Exact next action:** implement a reader-authorized current flow schedule
+overview for unchanged customization counts, using the design in
+`.local/schedule-amount-ui/timing-next.md`. Existing deletion/timing impact reads
+require writer authority; do not broaden them or fabricate viewer counts. Return
+an exact schedule/count set with the current complete aggregate, permission and
+scope from one stable authorized snapshot. Preserve explicit native capability
+refusal where the current financial adapter is deferred. Verify request/result
+correlation, scope/authorization, catalog/grant inventories and current counts.
+
+Then wire the retained inline bilingual timing warning, without a separate modal.
+Bind exact canonical proposals, root/child versions and one shared scope; block
+stale/pending/error review, cancel obsolete reads, retain fresh explicit conflict
+review and exact uncertain recovery. Preserve unchanged counters and the reference
+presentation, and explain preserved history/payments/closed guards correctly.
+Advance the frontend for that UI behavior and verify real browser/visual evidence.
+Continue history-aware occurrence consumers, Planner and first-empty Open Budget.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop are not
+prerequisites. Continuous website/PWA authorization persists through commits and
+compaction. No push or publication is authorized.
+
 ## Amount operations verified; wire retained editors (2026-11-07)
 
 Shared migration **0143** is committed with this checkpoint on

@@ -5,7 +5,6 @@ import {
   type FlowCommand,
   type FlowEditorInput,
   type FlowEntity,
-  type FlowScheduleRemovalReview,
 } from "./flows.js";
 import { freezeFlowEntity } from "./flow-state.js";
 import type { AccountEntity } from "./accounts.js";
@@ -150,17 +149,27 @@ export function flowFormDirty(
   return comparable(initial) !== comparable(current);
 }
 /** Assemble one complete save, keeping persisted child IDs inside the pinned aggregate. */
+export type FlowFormReviews = Pick<
+  Extract<FlowCommand, { command: "flow.update" }>,
+  "scheduleRemovals" | "scheduleTimings" | "scheduleAmounts"
+>;
 export function flowFormCommand(
   requestId: string,
   budgetId: string,
   baseline: Readonly<FlowEntity> | null,
   input: FlowEditorInput,
-  scheduleRemovals?: FlowScheduleRemovalReview,
+  reviews: FlowFormReviews = {},
 ): FlowCommand {
+  const { scheduleRemovals, scheduleTimings, scheduleAmounts } = reviews;
   const fields = flowEditorInputSchema.parse(input);
   if (baseline && baseline.budgetId !== budgetId)
     throw new DomainError("invalid_input");
-  if (!baseline && scheduleRemovals !== undefined)
+  if (
+    !baseline &&
+    (scheduleRemovals !== undefined ||
+      scheduleTimings !== undefined ||
+      scheduleAmounts !== undefined)
+  )
     throw new DomainError("invalid_input");
   const retained = new Set(baseline?.schedules.map((schedule) => schedule.id));
   if (
@@ -179,6 +188,8 @@ export function flowFormCommand(
           expectedVersion: baseline.version,
           patch: fields,
           ...(scheduleRemovals === undefined ? {} : { scheduleRemovals }),
+          ...(scheduleTimings === undefined ? {} : { scheduleTimings }),
+          ...(scheduleAmounts === undefined ? {} : { scheduleAmounts }),
         }
       : { command: "flow.create", requestId, budgetId, input: fields },
   );
