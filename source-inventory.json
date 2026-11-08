@@ -5886,5 +5886,13 @@
   "packages/core/tests/planner-navigation.unit.test.ts": {
     "kind": "test",
     "reason": "Planner route/query refusal, late/repeated target and mode-focus lifecycle controls"
+  },
+  "packages/core/src/occurrence-receipt.ts": {
+    "kind": "pure",
+    "reason": "Exact occurrence update/reset receipt correlation against the pinned target and override baseline; per-file unit coverage"
+  },
+  "packages/core/tests/occurrence-receipt.unit.test.ts": {
+    "kind": "test",
+    "reason": "Committed occurrence identity/version, normalized set/inherit, unchanged override and invalid-response correlation controls"
   }
 }

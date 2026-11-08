@@ -1,6 +1,23 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1472 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1474 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Occurrence receipt correlation in 06.3
+
+The new pure `occurrence-receipt.ts` composes existing schemas and validates exact
+committed replies against the original pinned change. One new unit file and eight
+additional real SQL cases cover normalization, inheritance, untouched fields,
+versions, reset identity, applied-payment reassignment and idempotent replay.
+No RPC, schema, migration or UI behavior changes. Durable intent and editor
+composition remain subsequent dependencies.
+
+Inventory is 1,474 handwritten files and 213 pure TypeScript files. All 1,531 units,
+53 occurrence SQL cases and seventeen static/build tasks pass. Every pure file
+meets all four per-file 100% metrics. Nine root checks, twenty mutation/recovery
+smoke cases, final formatting and the privacy/resource audit pass. Hygiene covers
+1,943 source files, 62 built artifacts and seven documented exceptions; the
+license inventory remains 1,287.
+See [receipt evidence](../plans/migration/evidence/06.3-occurrence-receipts.md).
 
 ## Planner navigation in 06.3
 

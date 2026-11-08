@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { occurrenceMutationResultSchema } from "../../packages/core/src/occurrence-changes.js";
+import { z } from "zod";
+import {
+  occurrenceChangeEntitySchema,
+  occurrenceMutationResultSchema,
+} from "../../packages/core/src/occurrence-changes.js";
+import { matchesOccurrenceReceipt } from "../../packages/core/src/occurrence-receipt.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
@@ -81,6 +86,87 @@ describe("authorized occurrence overrides and coherent manual reposting", () => 
         `BEGIN; ${fixture} ${setup} ${claims(actor)} ${body} RESET ROLE; SELECT to_jsonb(${query}); ROLLBACK;`,
       ),
     );
+  it.each([
+    "create",
+    "update",
+    "inherit",
+    "clear",
+    "reset",
+    "create-replay",
+    "update-replay",
+    "reset-replay",
+  ] as const)(
+    "correlates the actual %s receipt with the original pinned change",
+    async (kind) => {
+      const creating = kind === "create" || kind === "create-replay";
+      const resetting = kind === "reset" || kind === "reset-replay";
+      const request = resetting
+        ? reset
+        : kind === "inherit"
+          ? {
+              ...update,
+              expectedVersion: 1,
+              patch: {
+                amount: inherit,
+                description: set(null),
+                paidDate: set(null),
+                sortOrder: set("0"),
+              },
+            }
+          : kind === "clear"
+            ? {
+                ...update,
+                expectedVersion: 1,
+                patch: {
+                  amount: inherit,
+                  description: inherit,
+                  status: inherit,
+                },
+              }
+            : { ...update, expectedVersion: creating ? null : 1 };
+      const setup =
+        seed +
+        (creating ? "" : existing) +
+        (resetting
+          ? `UPDATE public.occurrence_changes SET patch=patch || ${json({ accountId: third, categoryId: income })}; ${payment}`
+          : "") +
+        `SELECT set_config('synthetic.baseline',COALESCE(eb_private.fn_occurrence_change_json('${budget}','${change}'),'null'::jsonb)::text,true);`;
+      const response = z
+        .strictObject({
+          baseline: occurrenceChangeEntitySchema.nullable(),
+          result: occurrenceMutationResultSchema,
+        })
+        .parse(
+          await run(
+            save(request) + (kind.endsWith("-replay") ? save(request) : ""),
+            "jsonb_build_object('baseline',current_setting('synthetic.baseline')::jsonb,'result',current_setting('synthetic.result')::jsonb)",
+            1,
+            setup,
+          ),
+        );
+      expect(
+        matchesOccurrenceReceipt(request, response.result, response.baseline),
+      ).toBe(true);
+      expect(response.result.scopeRevision).toBe(1);
+      expect(
+        response.result.entities.find((entry) => entry.kind === "flow")!.entity
+          .version,
+      ).toBe(2);
+      if (resetting) {
+        expect(response.result.deleted).toEqual([
+          { kind: "occurrence-change", id: change, version: 2 },
+        ]);
+        expect(
+          response.result.entities
+            .filter((entry) => entry.kind === "account")
+            .map(({ entity }) => [entity.id, entity.balance]),
+        ).toEqual([
+          [account, 70],
+          [third, 270],
+        ]);
+      }
+    },
+  );
   it.each([1, 2, 4])(
     "allows writer %s to create complete overrides without a financial effect",
     async (actor) => {

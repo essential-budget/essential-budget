@@ -155,6 +155,27 @@ These are read projections. They do not authorize writes, validate budget
 membership or replace transactional PostgreSQL enforcement in phases 02/04.
 The input schemas intentionally omit complete persisted entity metadata.
 
+### Occurrence receipt correlation
+
+`matchesOccurrenceReceipt` validates the ordinary update/reset command, committed
+result and pinned existing change (or null). It binds request, budget, flow,
+schedule, position and exact next flow/change versions without safe-integer
+wrapping. The result schema validates related account identities and budgets;
+the matcher does not recompute or authorize financial effects.
+
+Set actions must return their normalized values. Inherit actions must remove the
+property, including explicit-undefined properties. Unmentioned overrides retain
+both presence and value from the pinned baseline, preserving nulls, zeros, empty
+strings and exact sort ranks. New customizations require version one and cannot
+introduce unrequested overrides. Reset requires the pinned deleted identity and
+next version. Ordering of returned entities is irrelevant; inputs remain unchanged.
+
+The baseline describes the original mutation intent. It must survive durable
+unknown-outcome recovery, because a later complete read may already omit a reset
+change or contain its newer version. A later snapshot cannot replace that baseline.
+Mutation ownership, the internal durable intent and editor composition remain
+subsequent dependencies; this helper alone does not expose an editable browser action.
+
 ### Open occurrences and frozen history
 
 `projectFlowOccurrences` accepts a budget identity, one authorized current

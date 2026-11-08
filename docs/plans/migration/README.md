@@ -1,5 +1,20 @@
 # Migration execution guide
 
+The [06.3 occurrence receipt contract](evidence/06.3-occurrence-receipts.md)
+now correlates actual update/reset replies with the original pinned change,
+normalized fields and exact next versions. Unrelated overrides, explicit null/zero
+values and reset identity are preserved. All **1,531 units** and **53 occurrence
+SQL cases** pass; all **213 pure files** meet per-file four-metric 100%. Seventeen
+static/build tasks, nine root checks and twenty mutation/recovery smoke cases pass.
+Final formatting and privacy/resource audit pass. Frontend/migrations remain **0.0.115 / 0147 / 0146**.
+
+The helper is not yet wired into a mutation owner or browser editor. Continue
+pinned editor form/baseline contracts and the durable original intent, then shared
+mutation ownership, real occurrence editing/resolution, history and encrypted
+reports. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row
+advances. Follow the [current checkpoint](checkpoint.md). Continue through local
+commits; no push or publication is authorized. Earlier entries retain their scope.
+
 The [06.3 Planner route/focus dependency](evidence/06.3-planner-navigation.md)
 is locally verified. Explicit/fallback views, coherent late/repeated event links,
 selected-event focus after retried saves and virtualized grid reveal are retained.

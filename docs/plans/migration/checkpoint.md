@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Occurrence receipt correlation in progress (2026-11-08)
+
+Planner routes and selection focus are committed locally as **7c29135** on
+**feature/schedule-timing**. The final 52-case Planner graph, seventeen static/build
+tasks, nine root checks and privacy/resource audit pass. All preceding scoped
+evidence is in [route evidence](evidence/06.3-planner-navigation.md). Do not rerun
+its one-shot finalizer or audit commit command. Frontend remains **0.0.115**;
+hosted/shared migrations remain **0147/0146**. Phase 06 remains In progress.
+
+**Exact next action:** commit the verified receipt contract locally, then
+immediately continue pinned editor form/baseline contracts and durable mutation
+intent. All 23 focused units pass. The full graph passes **1,531 units/196 files**
+in 18.063s with all **213 pure files** at per-file four-metric 100%; all seventeen
+static/build tasks pass in 24.683s, two cached. All **53 occurrence SQL cases** pass
+in 36.012s, including eight new actual reply/replay controls. Final formatting,
+nine uncached root checks (18.301s) and twenty mutation/recovery smoke cases
+(1m22.055s) pass. Inventory is 1,474 handwritten files. The audit passes twelve
+changed files, 1,080 portable links, exact bindings, privacy, unchanged catalogs/
+manifests and zero owned disposable resources. Private evidence/bindings are
+under `.local/occurrence-receipts/`; next unused defect **D1324**. No failed gate
+or new defect candidate has arisen in this scope.
+
+The matcher binds update/reset replies to request, budget, flow, schedule, position,
+exact next versions and a pinned existing change. Set/inherit actions retain
+unrelated overrides and explicit null/zero values. Reset deletion identity requires
+the pinned baseline, which must survive unknown-outcome recovery in a validated
+internal mutation intent. Review that integration before wiring the existing shared
+mutation owner; do not infer baseline identity from a later snapshot where the
+change may already be absent. The existing authorized RPC and SQL invariants remain.
+
+After receipt correlation, continue pinned editor form/baseline contracts, scoped
+mutation ownership, real occurrence editing/resolution, history and encrypted
+reports. Preserve committed-response confirmation, optimistic behavior, durable
+recovery, conflicts and scope cleanup. Do not expose actions without their real
+behavior. Continue through checkpoints/commits; GCP and desktop validation are not
+website/PWA blockers. No push or publication is authorized.
+
 ## Planner routes verified; finalize local commit, continue occurrence editing (2026-11-08)
 
 Current branch is **feature/schedule-timing**, based on **9b5cf92**. Frontend is
