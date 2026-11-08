@@ -1,130 +1,74 @@
 import {
-  initialBudgetOccurrenceRecords,
-  applyBudgetOccurrenceRead,
-  revokeBudgetOccurrenceRecords,
+  occurrenceCollectionStatus,
+  retainOccurrenceView,
+  type OccurrenceView,
   type SessionContext,
 } from "@essential-budget/core";
-import {
-  platformError,
-  platformErrorSchema,
-  type PlatformError,
-} from "@essential-budget/core/errors";
-import { interruptible } from "./async-request.js";
+import { platformError } from "@essential-budget/core/errors";
 import type { DataAdapter } from "./data-adapter.js";
+import { createOccurrenceCollection } from "./occurrence-collection.js";
+import type { OccurrenceMutationJournal } from "./occurrence-journal.js";
 
-/** Retain only complete reads for one authorized budget lifetime. */
+/** Keep complete Planner baselines and stable snapshots over the shared mutation owner. */
 export function createBudgetOccurrenceCollection(input: {
   context: SessionContext;
   lifetime: AbortSignal;
   initial: unknown;
-  data: Pick<DataAdapter, "readBudgetOccurrences">;
+  data: Pick<DataAdapter, "readBudgetOccurrences"> &
+    Partial<Pick<DataAdapter, "mutateOccurrence">>;
+  journal?: OccurrenceMutationJournal;
 }) {
-  let confirmed = initialBudgetOccurrenceRecords(input.initial);
-  const controller = new AbortController();
-  const events = new EventTarget();
-  const listeners = new Set<() => void>();
-  const pending = Object.freeze([]);
-  let reading: Promise<void> | undefined;
-  let error: PlatformError | null = null;
-  let closed = false;
+  const owner = createOccurrenceCollection({
+    ...input,
+    data: {
+      readBudgetOccurrences: (context, request, options) =>
+        input.data.readBudgetOccurrences(context, request, options),
+      mutateOccurrence: (context, command, options) => {
+        if (!input.data.mutateOccurrence)
+          return Promise.reject(platformError("capability_unavailable"));
+        return input.data.mutateOccurrence(context, command, options);
+      },
+    },
+    journal: input.journal ?? {
+      read() {
+        throw platformError("capability_unavailable");
+      },
+      put() {
+        throw platformError("capability_unavailable");
+      },
+      remove() {
+        throw platformError("capability_unavailable");
+      },
+    },
+  });
+  let presentation: OccurrenceView | null = null;
   function snapshot() {
+    const current = owner.getSnapshot();
+    const data = current.confirmed[0] ?? null;
+    presentation = retainOccurrenceView(presentation, current.rows[0] ?? null);
     return Object.freeze({
-      ...confirmed,
-      status: closed
-        ? ("closed" as const)
-        : confirmed.permission === null
-          ? ("denied" as const)
-          : error
-            ? ("error" as const)
-            : confirmed.data
-              ? ("ready" as const)
-              : ("loading" as const),
-      refreshing: !closed && reading !== undefined,
-      pending,
-      error,
-      closed,
+      ...current,
+      data,
+      presentation,
+      status: occurrenceCollectionStatus({ ...current, data }),
     });
   }
   let state = snapshot();
-  function publish() {
+  const stop = owner.subscribe(() => {
     state = snapshot();
-    events.dispatchEvent(new Event("change"));
-  }
-  function active() {
-    if (closed) throw platformError("cancelled");
-    if (confirmed.permission === null) throw error ?? platformError("denied");
-  }
-  function refresh(): Promise<void> {
-    try {
-      active();
-    } catch (failure) {
-      return Promise.reject(failure);
-    }
-    if (reading) return reading;
-    const operation = Promise.resolve()
-      .then(async () => {
-        active();
-        const result = await interruptible(
-          input.data.readBudgetOccurrences(
-            input.context,
-            { budgetId: confirmed.budgetId },
-            { signal: controller.signal },
-          ),
-          controller.signal,
-        );
-        active();
-        confirmed = applyBudgetOccurrenceRead(confirmed, result);
-        error = null;
-      })
-      .catch((failure: unknown) => {
-        if (closed) throw platformError("cancelled");
-        const parsed = platformErrorSchema.safeParse(failure);
-        error = parsed.success ? parsed.data : platformError("retry_later");
-        if (
-          ["denied", "unauthenticated", "membership_required"].includes(
-            error.code,
-          )
-        )
-          confirmed = revokeBudgetOccurrenceRecords(confirmed);
-        throw error;
-      })
-      .finally(() => {
-        if (reading === operation) reading = undefined;
-        if (!closed) publish();
-      });
-    reading = operation;
-    error = null;
-    publish();
-    return operation;
-  }
-  function dispose() {
-    if (closed) return;
-    closed = true;
-    controller.abort();
-    input.lifetime.removeEventListener("abort", dispose);
-    confirmed = revokeBudgetOccurrenceRecords(confirmed);
-    error = null;
-    publish();
-    for (const listener of listeners)
-      events.removeEventListener("change", listener);
-    listeners.clear();
-  }
-  input.lifetime.addEventListener("abort", dispose, { once: true });
-  if (input.lifetime.aborted) dispose();
+  });
   return {
+    ...owner,
     getSnapshot: () => state,
-    refresh,
-    settled: () => Promise.allSettled(reading ? [reading] : []).then(() => {}),
-    subscribe(listener: () => void) {
-      if (closed) return () => {};
-      listeners.add(listener);
-      events.addEventListener("change", listener);
-      return () => {
-        listeners.delete(listener);
-        events.removeEventListener("change", listener);
-      };
+    refresh() {
+      if (!state.closed && state.permission === null)
+        return Promise.reject(state.error ?? platformError("denied"));
+      return owner.refresh();
     },
-    dispose,
+    dispose() {
+      owner.dispose();
+      stop();
+    },
   };
 }
 export type BudgetOccurrenceCollection = ReturnType<

@@ -13,6 +13,7 @@ import {
   type OccurrenceMutationIntent,
 } from "./occurrence-intent.js";
 import { DomainError } from "./primitives.js";
+import type { PlatformError } from "./errors.js";
 
 export interface OccurrenceRecords {
   readonly budgetId: string;
@@ -32,6 +33,36 @@ export type OccurrenceView = Readonly<{
   committed: OccurrenceRecords["committed"];
   pending: readonly OccurrencePending[];
 }>;
+
+export function occurrenceCollectionStatus(input: {
+  closed: boolean;
+  permission: OccurrenceRecords["permission"];
+  data: Readonly<BudgetOccurrences> | null;
+  error: PlatformError | null;
+}) {
+  return input.closed
+    ? "closed"
+    : input.permission === null
+      ? "denied"
+      : input.error
+        ? "error"
+        : input.data
+          ? "ready"
+          : "loading";
+}
+
+/** Lifecycle notifications alone must not replace the Planner's calculation inputs. */
+export function retainOccurrenceView(
+  previous: OccurrenceView | null,
+  next: OccurrenceView | null,
+): OccurrenceView | null {
+  if (previous === null || next === null) return next;
+  return previous.data === next.data &&
+    previous.committed === next.committed &&
+    JSON.stringify(previous.pending) === JSON.stringify(next.pending)
+    ? previous
+    : next;
+}
 
 export function initialOccurrenceRecords(input: unknown): OccurrenceRecords {
   const scope = initialBudgetOccurrenceRecords(input);

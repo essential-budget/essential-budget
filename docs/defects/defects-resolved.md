@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D1339: Session cursor assertion accesses an unvalidated adapter input
+
+The first adoption static graph stops with 13/17 tasks successful in 15.989 seconds.
+The new session recovery control accesses `afterRevision` directly on an adapter
+argument whose public type is intentionally `unknown`. Preserve
+`.local/occurrence-adoption/static-first.log`. Parse the captured request with the
+existing subscription schema before asserting its revision; do not cast or weaken
+the adapter boundary. Frontend version 0.0.116 remains advanced.
+
+Correction verified: The control now parses the captured request with the existing subscription schema before inspecting its cursor. No boundary cast or type relaxation is introduced. All seventeen static/build tasks and 1,204 platform cases pass on frontend 0.0.116.
+
+## D1338: Financial write revocation loses the original authority error
+
+The first occurrence browser-adoption platform graph passes 25/27 cases. New
+session controls show that `unauthenticated` and `membership_required` write
+responses clear the collection but publish no cause. The financial session falls
+back to ordinary budget denial and misses its instance/session invalidation path.
+A stale in-flight read denial can similarly lose its cause after a mutation changes
+the read epoch. Preserve `.local/occurrence-adoption/platform-first.log`. Retain the
+original authority error whenever revoking financial data, without turning ordinary
+conflicts into session failures, and test session-wide invalidation and late-reply
+cleanup through the shared owner.
+
+Correction verified: The shared financial owner now sets the original authority error before revocation on reads and writes. Focused session controls cover all three causes, stale read revocation after a write epoch, cancellation and journal retention. Browser-session controls exercise actual hosted transport serialization and invalidation with synthetic responses. The final platform graph passes 1,204 cases; all 52 Planner and twenty smoke cases pass. No real hosted-service claim is made.
+
+## D1337: Planner presentation control expects a label on the wrapper row
+
+The first adoption unit graph passes 24/25 cases. Its new pending-display assertion
+expects `name` on a Planner wrapper row, while the established contract retains it
+under `occurrence.name`. The projected amount and stable occurrence identity match.
+Preserve `.local/occurrence-adoption/unit-first.log`. Correct the field location
+while preserving exact label, balances, totals, baseline and payment assertions.
+
+Correction verified: The assertion now reads the established nested label. Exact pending/committed amounts, balances, untouched baseline and payment identities remain asserted. The final 1,616-unit graph passes with all 217 pure files at four-metric 100%.
+
 ## D1336: Occurrence replay equality treats entity order as a financial difference
 
 Review identifies a raw JSON comparison for duplicate occurrence request receipts.

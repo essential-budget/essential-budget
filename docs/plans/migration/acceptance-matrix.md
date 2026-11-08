@@ -1,5 +1,18 @@
 # Acceptance and evidence matrix
 
+The [06.3 browser occurrence ownership](evidence/06.3-occurrence-adoption.md)
+now connects the shared mutation owner and scoped durable journal to active browser
+sessions. Planner uses explicit pending/committed presentation while complete reads
+remain separate editor baselines. Authority errors revoke the correct session;
+exact reset recovery survives sign-out and a newer read. All **1,616 units**, **1,204
+platform cases**, seventeen static/build tasks, **52 Planner cases** and twenty
+smoke cases pass. All **217 pure files** meet per-file four-metric 100%. D1337–D1339
+retain their original failures and verified corrections. Frontend/migrations are
+**0.0.116 / 0147 / 0146**. Continue immediately with the retained bilingual editor,
+conflict review and durable recovery, then resolution, history and encrypted reports.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+GCP and desktop remain outside the website/PWA critical path.
+
 The [06.3 explicit occurrence presentation](evidence/06.3-occurrence-presentation.md)
 shares existing calculations while separating actual receipt values from pending
 overrides and complete editor baselines. Reset preserves payment identities, and

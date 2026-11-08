@@ -5,7 +5,10 @@ import {
   applyOccurrenceReceipt,
   revokeOccurrenceRecords,
   optimisticOccurrenceRows,
+  occurrenceCollectionStatus,
+  retainOccurrenceView,
 } from "../src/occurrence-state.js";
+import { platformError } from "../src/errors.js";
 import {
   occurrenceMutationIntent,
   occurrenceIntentCommand,
@@ -94,6 +97,63 @@ function assertFrozen(value: unknown) {
 }
 
 describe("occurrence mutation state", () => {
+  it("distinguishes loading, ready, stale error, denial and retired scope in precedence order", () => {
+    const initial = {
+      closed: false,
+      permission: "owner" as const,
+      data: null,
+      error: null,
+    };
+    expect(occurrenceCollectionStatus(initial)).toBe("loading");
+    expect(occurrenceCollectionStatus({ ...initial, data: snapshot() })).toBe(
+      "ready",
+    );
+    const failed = {
+      ...initial,
+      data: snapshot(),
+      error: platformError("retry_later"),
+    };
+    expect(occurrenceCollectionStatus(failed)).toBe("error");
+    expect(occurrenceCollectionStatus({ ...failed, permission: null })).toBe(
+      "denied",
+    );
+    expect(
+      occurrenceCollectionStatus({ ...failed, permission: null, closed: true }),
+    ).toBe("closed");
+  });
+  it("retains display identity for lifecycle-only notifications and replaces changed financial context", () => {
+    const original = optimisticOccurrenceRows(records(), [])[0]!;
+    expect(retainOccurrenceView(null, null)).toBeNull();
+    expect(retainOccurrenceView(null, original)).toBe(original);
+    expect(retainOccurrenceView(original, null)).toBeNull();
+    expect(retainOccurrenceView(original, { ...original, pending: [] })).toBe(
+      original,
+    );
+    const pending = optimisticOccurrenceRows(records(), [
+      { command: intent(), status: "saving" },
+    ])[0]!;
+    const equivalent = {
+      ...pending,
+      pending: structuredClone(pending.pending),
+    };
+    expect(retainOccurrenceView(pending, equivalent)).toBe(pending);
+    for (const changed of [
+      { ...original, data: snapshot() },
+      { ...original, committed: [] },
+      { ...original, pending: pending.pending },
+      {
+        ...pending,
+        pending: [{ command: intent(), status: "uncertain" as const }],
+      },
+    ])
+      expect(retainOccurrenceView(original, changed)).toBe(changed);
+    expect(
+      retainOccurrenceView(pending, {
+        ...pending,
+        pending: [{ command: intent(), status: "uncertain" }],
+      }),
+    ).not.toBe(pending);
+  });
   it("retains a singleton complete snapshot and keeps loading distinct from empty", () => {
     const initial = initialOccurrenceRecords(freeze(seed));
     expect(initial).toEqual({

@@ -201,8 +201,10 @@ export function createFinancialCollection<
           safe.code === "denied" ||
           safe.code === "unauthenticated" ||
           safe.code === "membership_required"
-        )
+        ) {
+          error = safe;
           revoke();
+        }
         if (captured === epoch) error = safe;
         throw safe;
       })
@@ -266,8 +268,10 @@ export function createFinancialCollection<
             safe.code === "denied" ||
             safe.code === "unauthenticated" ||
             safe.code === "membership_required"
-          )
+          ) {
+            error = safe;
             revoke();
+          }
         }
         throw safe;
       })

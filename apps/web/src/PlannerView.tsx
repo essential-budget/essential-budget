@@ -195,9 +195,9 @@ export function PlannerView({
   const projection = useMemo(() => {
     try {
       return {
-        view: state.data
+        view: state.presentation
           ? createPlannerView(
-              state.data,
+              state.presentation,
               {
                 from: null,
                 until: plannerForecastEnd(today, years),
@@ -211,7 +211,7 @@ export function PlannerView({
     } catch (error) {
       return { view: null, error };
     }
-  }, [state.data, today, years, preferences.formatLocale, grouping]);
+  }, [state.presentation, today, years, preferences.formatLocale, grouping]);
   const rows = useMemo(
     () =>
       filterPlannerRows(

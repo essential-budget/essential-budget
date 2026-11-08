@@ -14,8 +14,92 @@ import {
   history,
 } from "./budget-occurrences-fixture.js";
 import { freeze, id } from "./fixtures.js";
+import { occurrenceMutationIntent } from "../src/occurrence-intent.js";
+import { occurrenceMutationResultSchema } from "../src/occurrence-changes.js";
 
 describe("coherent Planner presentation", () => {
+  it("uses explicit pending and committed contexts without changing complete editor data", () => {
+    const data = {
+      ...snapshot(),
+      permission: "owner" as const,
+      openTransactions: [payment()],
+    };
+    const command = occurrenceMutationIntent(
+      {
+        command: "occurrence.update",
+        requestId: id(90),
+        budgetId: data.budgetId,
+        flowId: id(1),
+        scheduleId: id(2),
+        position: 1,
+        expectedFlowVersion: 1,
+        expectedVersion: null,
+        patch: {
+          amount: { operation: "set", value: 200 },
+          name: { operation: "set", value: "Changed" },
+        },
+      },
+      null,
+    );
+    const pending = createPlannerView(
+      freeze({
+        data,
+        committed: [],
+        pending: [{ command, status: "saving" as const }],
+      }),
+      window,
+      "month",
+    );
+    expect(pending.occurrences[0]).toMatchObject({
+      occurrence: { name: "Changed" },
+      id: `${id(2)}:1`,
+      calendarAmount: 175,
+    });
+    expect(pending.occurrences.map((row) => row.balances[0]!.balance)).toEqual([
+      825, 725,
+    ]);
+    expect(pending.rows[0]).toMatchObject({ expense: -300 });
+    const receipt = occurrenceMutationResultSchema.parse({
+      requestId: command.requestId,
+      scopeRevision: 8,
+      deleted: [],
+      entities: [
+        { kind: "flow", entity: { ...data.flows[0]!, version: 2 } },
+        {
+          kind: "occurrence-change",
+          entity: {
+            ...metadata,
+            id: id(70),
+            flowId: id(1),
+            scheduleId: id(2),
+            position: 1,
+            amount: 200,
+            name: "Changed",
+          },
+        },
+        {
+          kind: "account",
+          entity: { ...data.accounts[0]!, balance: 900, version: 2 },
+        },
+      ],
+    });
+    const committed = createPlannerView(
+      { data, committed: [receipt], pending: [] },
+      window,
+      "month",
+    );
+    expect(
+      committed.occurrences.map((row) => row.balances[0]!.balance),
+    ).toEqual([725, 625]);
+    expect(committed.accounts[0]!.balance).toBe(900);
+    expect(data.accounts[0]!.balance).toBe(1000);
+    expect(data.changes).toEqual([]);
+    expect(data.openTransactions[0]!.id).toBe(id(80));
+    expect(
+      createPlannerView(data, window, "month").occurrences[0]!.balances[0]!
+        .balance,
+    ).toBe(925);
+  });
   it("labels exact weeks and approximate calendar periods without altering their dates", () => {
     for (const [days, unit, count] of [
       [1, "day", 1],

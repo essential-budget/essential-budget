@@ -4,6 +4,10 @@ import {
   budgetContentsRequestSchema,
   subscriptionRequestSchema,
   type BudgetOccurrences,
+  type OccurrenceMutationResult,
+  occurrenceMutationIntent,
+  occurrenceMutationResultSchema,
+  occurrenceIntentCommand,
 } from "@essential-budget/core";
 import { changeReadResultSchema } from "@essential-budget/core/change-cursor";
 import { platformError } from "@essential-budget/core/errors";
@@ -12,11 +16,14 @@ import { createBudgetOccurrenceSession } from "../src/budget-occurrence-session.
 import type { DataAdapter } from "../src/data-adapter.js";
 import type { SubscriptionCapability } from "../src/capability-contracts.js";
 import { deferredAuth } from "./browser-auth-fixture.js";
+import { createBrowserOccurrenceJournal } from "../src/occurrence-journal.js";
+import { memoryStorage } from "./restore-setup-fixture.js";
 import {
   budgetId,
   otherBudgetId,
   context,
   occurrenceSnapshot,
+  populatedOccurrenceSnapshot,
 } from "./budget-occurrence-fixture.js";
 
 const cleanups: (() => void)[] = [];
@@ -24,7 +31,11 @@ afterEach(() => {
   for (const stop of cleanups.splice(0)) stop();
   vi.useRealTimers();
 });
-function fixture(available = true, readBatches?: ReadBatches) {
+function fixture(
+  available = true,
+  readBatches?: ReadBatches,
+  storage?: Storage,
+) {
   vi.useFakeTimers();
   const lifetime = new AbortController();
   const records = new Map([
@@ -42,6 +53,9 @@ function fixture(available = true, readBatches?: ReadBatches) {
     return { budgetId, permission, scopeRevision, items: [] };
   }
   const data = {
+    mutateOccurrence: vi.fn<DataAdapter["mutateOccurrence"]>(async () => {
+      throw platformError("capability_unavailable");
+    }),
     listAccounts: vi.fn<DataAdapter["listAccounts"]>(
       async (_context, request) => contents(request),
     ),
@@ -94,6 +108,16 @@ function fixture(available = true, readBatches?: ReadBatches) {
   const foreground = new Set<() => void>();
   const invalidated = vi.fn();
   const session = createBudgetOccurrenceSession({
+    ...(storage
+      ? {
+          journal: (target: string) =>
+            createBrowserOccurrenceJournal(
+              storage,
+              { instance: context.instanceId, user: context.userId },
+              target,
+            ),
+        }
+      : {}),
     ...(readBatches ? { readBatches } : {}),
     context,
     lifetime: lifetime.signal,
@@ -127,6 +151,201 @@ function fixture(available = true, readBatches?: ReadBatches) {
   };
 }
 describe("active occurrence snapshot lifetime", () => {
+  function resetFixture() {
+    const source = populatedOccurrenceSnapshot();
+    const command = occurrenceMutationIntent(
+      {
+        command: "occurrence.reset",
+        requestId: context.connectionId,
+        budgetId,
+        flowId: source.flows[0]!.id,
+        scheduleId: source.changes[0]!.scheduleId,
+        position: 1,
+        expectedFlowVersion: 1,
+        expectedVersion: 1,
+      },
+      source.changes[0],
+    );
+    const receipt = occurrenceMutationResultSchema.parse({
+      requestId: command.requestId,
+      scopeRevision: 5,
+      entities: [{ kind: "flow", entity: { ...source.flows[0]!, version: 2 } }],
+      deleted: [
+        { kind: "occurrence-change", id: source.changes[0]!.id, version: 2 },
+      ],
+    });
+    const committed = {
+      ...source,
+      scopeRevision: 5,
+      changes: [],
+      flows: [{ ...source.flows[0]!, version: 2 }],
+    };
+    return { source, command, receipt, committed };
+  }
+  it("recovers the original reset after session replacement and reads beyond its receipt before exact replay", async () => {
+    const storage = memoryStorage();
+    const { source, command, receipt, committed } = resetFixture();
+    const first = fixture(true, undefined, storage);
+    first.records.set(budgetId, source);
+    await first.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const old = first.session.getSnapshot().collection!;
+    first.data.mutateOccurrence.mockImplementationOnce(async () => {
+      first.records.set(budgetId, committed);
+      throw platformError("transport_outcome_unknown");
+    });
+    await expect(old.mutate(command)).rejects.toEqual(
+      platformError("transport_outcome_unknown"),
+    );
+    await vi.advanceTimersByTimeAsync(100);
+    expect(old.getSnapshot()).toMatchObject({
+      scopeRevision: 5,
+      latestRevision: 5,
+      pending: [{ status: "uncertain" }],
+    });
+    expect(old.getSnapshot().data!.changes).toEqual([]);
+    expect(old.getSnapshot().presentation!.pending).toEqual([]);
+    first.lifetime.abort();
+    await first.session.settled();
+    const second = fixture(true, undefined, storage);
+    second.records.set(budgetId, { ...committed, scopeRevision: 6 });
+    await second.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const current = second.session.getSnapshot().collection!;
+    expect(current.getSnapshot().pending[0]!.status).toBe("uncertain");
+    second.data.mutateOccurrence.mockResolvedValueOnce(receipt);
+    await expect(current.retry(command.requestId)).resolves.toEqual(receipt);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(second.data.mutateOccurrence.mock.calls[0]![1]).toEqual(
+      occurrenceIntentCommand(command),
+    );
+    expect(current.getSnapshot()).toMatchObject({
+      scopeRevision: 6,
+      latestRevision: 6,
+      pending: [],
+    });
+    expect(current.getSnapshot().data!.changes).toEqual([]);
+    expect(current.getSnapshot().presentation!.committed).toEqual([]);
+    expect(
+      subscriptionRequestSchema.parse(
+        second.data.readChanges.mock.calls.at(-1)![1],
+      ).afterRevision,
+    ).toBe(6);
+    expect(first.data.mutateOccurrence).toHaveBeenCalledOnce();
+    expect(second.data.mutateOccurrence).toHaveBeenCalledOnce();
+    expect(storage.length).toBe(0);
+  });
+  it("retires a held occurrence write on budget switch while retaining its original scoped recovery record", async () => {
+    const storage = memoryStorage();
+    const { source, command, receipt } = resetFixture();
+    const state = fixture(true, undefined, storage);
+    state.records.set(budgetId, source);
+    await state.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const previous = state.session.getSnapshot().collection!;
+    const write = deferredAuth<OccurrenceMutationResult>();
+    state.data.mutateOccurrence.mockImplementationOnce(() => write.promise);
+    const saving = previous.mutate(command);
+    const cancelled = expect(saving).rejects.toEqual(
+      platformError("cancelled"),
+    );
+    await vi.advanceTimersByTimeAsync(0);
+    await state.entry.open(otherBudgetId);
+    await cancelled;
+    await state.session.settled();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(state.data.mutateOccurrence.mock.calls[0]![2]?.signal?.aborted).toBe(
+      true,
+    );
+    const current = state.session.getSnapshot().collection!;
+    expect(previous.getSnapshot()).toMatchObject({
+      closed: true,
+      data: null,
+      presentation: null,
+    });
+    expect(current.getSnapshot()).toMatchObject({
+      budgetId: otherBudgetId,
+      pending: [],
+    });
+    write.resolve(receipt);
+    await previous.settled();
+    expect(current.getSnapshot().data!.budgetId).toBe(otherBudgetId);
+    expect(previous.getSnapshot().data).toBeNull();
+    const journal = createBrowserOccurrenceJournal(
+      storage,
+      { instance: context.instanceId, user: context.userId },
+      budgetId,
+    );
+    expect(journal.read()).toEqual([command]);
+  });
+  it("retains a late read's session authority error after a write changes the read epoch", async () => {
+    const { source, command, receipt } = resetFixture();
+    const state = fixture(true, undefined, memoryStorage());
+    state.records.set(budgetId, source);
+    await state.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const collection = state.session.getSnapshot().collection!;
+    const read = deferredAuth<BudgetOccurrences>();
+    const write = deferredAuth<OccurrenceMutationResult>();
+    state.data.readBudgetOccurrences.mockImplementationOnce(() => read.promise);
+    state.data.mutateOccurrence.mockImplementationOnce(() => write.promise);
+    const refreshing = collection.refresh();
+    const revoked = expect(refreshing).rejects.toEqual(
+      platformError("unauthenticated"),
+    );
+    await vi.advanceTimersByTimeAsync(0);
+    const saving = collection.mutate(command);
+    const cancelled = expect(saving).rejects.toEqual(
+      platformError("cancelled"),
+    );
+    await vi.advanceTimersByTimeAsync(0);
+    read.reject(platformError("unauthenticated"));
+    await revoked;
+    await cancelled;
+    expect(state.entry.getSnapshot()).toMatchObject({
+      status: "denied",
+      error: platformError("unauthenticated"),
+    });
+    expect(state.invalidated).toHaveBeenCalledExactlyOnceWith(
+      platformError("unauthenticated"),
+    );
+    write.resolve(receipt);
+    await collection.settled();
+    expect(collection.getSnapshot()).toMatchObject({
+      closed: true,
+      data: null,
+      presentation: null,
+    });
+  });
+  it.each(["denied", "unauthenticated", "membership_required"] as const)(
+    "preserves the authority error when a write returns %s",
+    async (code) => {
+      const { source, command } = resetFixture();
+      const state = fixture(true, undefined, memoryStorage());
+      state.records.set(budgetId, source);
+      await state.entry.open(budgetId);
+      await vi.advanceTimersByTimeAsync(100);
+      const collection = state.session.getSnapshot().collection!;
+      state.data.mutateOccurrence.mockRejectedValueOnce(platformError(code));
+      await expect(collection.mutate(command)).rejects.toEqual(
+        platformError(code),
+      );
+      expect(state.entry.getSnapshot()).toMatchObject({
+        status: "denied",
+        error: platformError(code),
+        entry: null,
+      });
+      expect(state.session.getSnapshot().collection).toBeNull();
+      expect(collection.getSnapshot()).toMatchObject({
+        closed: true,
+        data: null,
+        presentation: null,
+      });
+      expect(state.invalidated).toHaveBeenCalledTimes(
+        code === "denied" ? 0 : 1,
+      );
+    },
+  );
   it("coalesces manual refreshes behind another owned read batch", async () => {
     const batches = createReadBatches();
     const state = fixture(true, batches);

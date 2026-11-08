@@ -5789,7 +5789,7 @@
   },
   "packages/platform/src/budget-occurrence-collection.ts": {
     "kind": "effect",
-    "reason": "Complete read lifecycle, coalesced refresh, cancellation, safe errors and scoped cleanup."
+    "reason": "Scoped facade retains stable complete-read and presentation snapshots over the shared financial mutation owner; pure status and view retention policy live in core."
   },
   "packages/platform/src/budget-occurrence-session.ts": {
     "kind": "effect",

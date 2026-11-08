@@ -8,6 +8,7 @@ import {
   type BudgetFlowSession,
 } from "./budget-flow-session.js";
 import { createBrowserFlowJournal } from "./flow-journal.js";
+import { createBrowserOccurrenceJournal } from "./occurrence-journal.js";
 import {
   createBudgetCategorySession,
   type BudgetCategorySession,
@@ -789,6 +790,19 @@ export function createBrowserSession(
             lifetime: scope.captureSession(snapshot.context).signal,
             entry: budgetEntry,
             data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: (budgetId: string) =>
+                    createBrowserOccurrenceJournal(
+                      effects.mutationStorage!,
+                      hostedPreferenceScope(
+                        connection.projectReference,
+                        snapshot.context,
+                      ),
+                      budgetId,
+                    ),
+                }
+              : {}),
             ...(subscriptions ? { subscriptions } : {}),
             ...(effects.realtime?.foreground
               ? { foreground: effects.realtime.foreground }

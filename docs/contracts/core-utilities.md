@@ -26,8 +26,20 @@ Transactions and historical identities remain in the untouched complete read.
 existing financial mutation owner and scoped journal. Recovery retains the exact
 original intent; only `occurrenceIntentCommand` reaches the RPC. Receipt matching,
 parent-flow overlap, unknown-outcome retry, journal recovery and scope disposal use
-the shared pipeline. The read-only Planner collection remains intact. Explicit pending/committed projection now supplies display inputs. Active browser
-session adoption and actual editor controls remain subsequent dependencies.
+the shared pipeline. `createBudgetOccurrenceCollection` now preserves the existing
+complete-data/status contract as a facade over that owner. Pure
+`occurrenceCollectionStatus` and `retainOccurrenceView` keep status precedence and
+stable calculation inputs across lifecycle-only notifications. The original
+read-only controls remain intact. Browser sessions supply an instance/person/group/
+budget-scoped durable journal; absent storage explicitly refuses writes while
+allowing reads. Planner consumes the explicit presentation; complete data alone
+remains available for new editor baselines. Actual editor controls follow.
+
+The shared financial owner retains the actual authority error when read/write
+responses revoke access, including a late read after the mutation epoch changes.
+Budget denial, missing membership and authentication loss therefore reach their
+existing distinct session invalidation paths. Ordinary conflicts remain local
+mutation outcomes.
 
 ## Explicit occurrence display projection
 

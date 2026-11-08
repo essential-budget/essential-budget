@@ -2,6 +2,18 @@
 
 Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1487 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
+## Browser occurrence ownership in 06.3
+
+Existing modules now connect occurrence ownership, scoped journals and explicit
+presentation to browser sessions and Planner. The facade keeps complete data and
+stable status snapshots; pure status/identity helpers stay in the measured core
+module. The shared financial owner preserves revocation causes. No module, RPC,
+migration or dependency is added. Inventory remains 1,487 handwritten files and
+217 pure TypeScript files; all four per-file metrics remain 100%. The final graph
+passes 1,616 units, 1,204 platform cases, seventeen static/build tasks, 52 Planner
+cases and twenty smoke cases. Frontend advances to 0.0.116. See
+[adoption evidence](../plans/migration/evidence/06.3-occurrence-adoption.md).
+
 ## Occurrence presentation in 06.3
 
 One pure presentation module and one unit file extend the inventory to 1,487

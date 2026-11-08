@@ -1,8 +1,6 @@
-import {
-  budgetOccurrencesSchema,
-  projectBudgetOccurrences,
-  type BudgetOccurrences,
-} from "./budget-occurrences.js";
+import type { BudgetOccurrences } from "./budget-occurrences.js";
+import { presentBudgetOccurrences } from "./occurrence-presentation.js";
+import type { OccurrenceView } from "./occurrence-state.js";
 import { z } from "zod";
 import {
   addTime,
@@ -48,12 +46,15 @@ export function plannerOccurrenceId(
 
 /** Balances and headers are calculated from the complete forecast before search. */
 export function createPlannerView(
-  input: BudgetOccurrences,
+  input: BudgetOccurrences | OccurrenceView,
   window: Pick<FlowCalculation, "from" | "until" | "locale">,
   grouping: PlannerGrouping,
 ) {
-  const data = budgetOccurrencesSchema.parse(input);
-  const { openOccurrences } = projectBudgetOccurrences(data, window);
+  const data = presentBudgetOccurrences(
+    "data" in input ? input : { data: input, committed: [], pending: [] },
+    window,
+  );
+  const { openOccurrences } = data;
   const accounts = data.accounts.map(({ id, name, balance }) => ({
     id,
     name,

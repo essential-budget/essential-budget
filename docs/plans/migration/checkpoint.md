@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## Browser occurrence ownership verified; implement retained editor (2026-11-08)
+
+This dependency is based on **21904e2** on **feature/schedule-timing**. All **1,616
+units/200 files**, **1,204 platform cases/110 files**, seventeen static/build tasks,
+**52 Planner browser cases** and twenty smoke cases pass. All **217 pure files**
+meet per-file four-metric 100%. Original D1337–D1339 failures and verified corrections
+remain recorded. Frontend/migrations are **0.0.116 / 0147 / 0146**. Phase 06 stays
+In progress; next unused defect **D1340**. Private evidence and bindings are under
+`.local/occurrence-adoption/`.
+
+Final formatting, nine root checks (10.736s, four cached) and privacy/resource
+audit pass: 22 changed files, 1,487 portable links, fourteen implementation hashes,
+all 217 pure source/report bindings, unchanged catalogs and zero owned disposable
+databases. Hygiene covers 1,961 sources and 62 artifacts. Follow `editor-next.md`
+in the private evidence directory; do not rerun the one-shot document finalizer.
+
+**Exact next action:** commit this verified browser/session dependency locally,
+then immediately implement the retained bilingual occurrence editor. Use the
+complete `state.data` only for new pinned form baselines and `state.presentation`
+for display. The facade now exposes durable mutation/retry/recovery, stable state,
+scoped session invalidation and complete-read convergence cursors. Keep the original
+read-only controls and original intent after uncertain reset/reload.
+
+Follow the approved editor's field order and locked category, preserve dirty drafts
+across refresh, and use the existing form/intent helpers, shared modal and conflict
+review. Do not expose transaction/resolution controls before their behavior exists.
+Continue resolution, history and encrypted reports after the editor. GCP and deferred
+desktop remain outside the website/PWA critical path. Checkpoints/local commits
+are continuation points. No new remote update is implied; original local ancestry
+must remain unpublished.
+
 ## Explicit occurrence presentation verified; adopt browser ownership (2026-11-08)
 
 The dependency is based on **3c53083** on **feature/schedule-timing**. All **1,613

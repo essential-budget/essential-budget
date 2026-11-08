@@ -1,14 +1,22 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { BudgetOccurrences } from "@essential-budget/core";
+import {
+  occurrenceMutationIntent,
+  occurrenceMutationResultSchema,
+  type BudgetOccurrences,
+  type OccurrenceMutationResult,
+} from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
 import { createBudgetOccurrenceCollection } from "../src/budget-occurrence-collection.js";
 import type { DataAdapter } from "../src/data-adapter.js";
 import { deferredAuth } from "./browser-auth-fixture.js";
+import { createBrowserOccurrenceJournal } from "../src/occurrence-journal.js";
+import { memoryStorage } from "./restore-setup-fixture.js";
 import {
   budgetId,
   otherBudgetId,
   context,
   occurrenceSnapshot,
+  populatedOccurrenceSnapshot,
 } from "./budget-occurrence-fixture.js";
 
 const cleanups: (() => void)[] = [];
@@ -31,6 +39,146 @@ function fixture(alreadyAborted = false) {
   return { collection, lifetime, read: readBudgetOccurrences };
 }
 describe("scoped complete occurrence collection", () => {
+  it("keeps lifecycle-only display inputs stable while publishing actual pending and committed context", async () => {
+    const data = populatedOccurrenceSnapshot();
+    const lifetime = new AbortController();
+    const journal = createBrowserOccurrenceJournal(
+      memoryStorage(),
+      { instance: context.instanceId, user: context.userId },
+      budgetId,
+    );
+    const read = vi.fn<DataAdapter["readBudgetOccurrences"]>(async () => data);
+    const write = deferredAuth<OccurrenceMutationResult>();
+    const mutateOccurrence = vi.fn<DataAdapter["mutateOccurrence"]>(
+      () => write.promise,
+    );
+    const store = createBudgetOccurrenceCollection({
+      context,
+      lifetime: lifetime.signal,
+      initial: { budgetId, permission: "owner", scopeRevision: 4 },
+      journal,
+      data: { readBudgetOccurrences: read, mutateOccurrence },
+    });
+    cleanups.push(store.dispose);
+    await store.refresh();
+    const before = store.getSnapshot();
+    const reading = deferredAuth<BudgetOccurrences>();
+    read.mockImplementationOnce(() => reading.promise);
+    const refreshed = store.refresh();
+    expect(store.getSnapshot()).toMatchObject({
+      status: "ready",
+      refreshing: true,
+    });
+    expect(store.getSnapshot().presentation).toBe(before.presentation);
+    reading.reject(platformError("retry_later"));
+    await expect(refreshed).rejects.toEqual(platformError("retry_later"));
+    expect(store.getSnapshot().presentation).toBe(before.presentation);
+    await store.refresh();
+    const loaded = store.getSnapshot();
+    const command = occurrenceMutationIntent(
+      {
+        command: "occurrence.reset",
+        requestId: context.connectionId,
+        budgetId,
+        flowId: data.flows[0]!.id,
+        scheduleId: data.changes[0]!.scheduleId,
+        position: 1,
+        expectedFlowVersion: 1,
+        expectedVersion: 1,
+      },
+      data.changes[0],
+    );
+    const notifications: ReturnType<typeof store.getSnapshot>[] = [];
+    store.subscribe(() => notifications.push(store.getSnapshot()));
+    const saving = store.mutate(command);
+    expect(store.getSnapshot().data).toBe(loaded.data);
+    expect(store.getSnapshot().presentation!.pending).toEqual([
+      { command, status: "saving" },
+    ]);
+    expect(notifications.at(-1)).toBe(store.getSnapshot());
+    const receipt = occurrenceMutationResultSchema.parse({
+      requestId: command.requestId,
+      scopeRevision: 5,
+      entities: [{ kind: "flow", entity: { ...data.flows[0]!, version: 2 } }],
+      deleted: [
+        { kind: "occurrence-change", id: data.changes[0]!.id, version: 2 },
+      ],
+    });
+    write.resolve(receipt);
+    await saving;
+    expect(store.getSnapshot()).toMatchObject({
+      status: "ready",
+      scopeRevision: 4,
+      latestRevision: 5,
+      pending: [],
+    });
+    expect(store.getSnapshot().data).toBe(loaded.data);
+    expect(store.getSnapshot().presentation!.committed).toEqual([receipt]);
+    expect(notifications.at(-1)).toBe(store.getSnapshot());
+    const committed = store.getSnapshot().presentation;
+    store.recover();
+    expect(store.getSnapshot().presentation).toBe(committed);
+    lifetime.abort();
+    expect(store.getSnapshot()).toMatchObject({
+      status: "closed",
+      data: null,
+      presentation: null,
+    });
+  });
+  it("keeps reads available when durability is unavailable and refuses writes before transport", async () => {
+    const { collection, read } = fixture();
+    await collection.refresh();
+    expect(collection.getSnapshot()).toMatchObject({
+      status: "ready",
+      recoveryError: true,
+      data: occurrenceSnapshot(),
+    });
+    await expect(collection.mutate({})).rejects.toEqual(
+      platformError("retry_later"),
+    );
+    collection.recover();
+    expect(collection.getSnapshot().recoveryError).toBe(true);
+    expect(read).toHaveBeenCalledOnce();
+  });
+  it("reports a missing write capability without retaining an uncertain command", async () => {
+    const data = populatedOccurrenceSnapshot();
+    const journal = createBrowserOccurrenceJournal(
+      memoryStorage(),
+      { instance: context.instanceId, user: context.userId },
+      budgetId,
+    );
+    const store = createBudgetOccurrenceCollection({
+      context,
+      lifetime: new AbortController().signal,
+      initial: { budgetId, permission: "owner", scopeRevision: 4 },
+      journal,
+      data: { readBudgetOccurrences: async () => data },
+    });
+    cleanups.push(store.dispose);
+    await store.refresh();
+    const command = occurrenceMutationIntent(
+      {
+        command: "occurrence.reset",
+        requestId: context.connectionId,
+        budgetId,
+        flowId: data.flows[0]!.id,
+        scheduleId: data.changes[0]!.scheduleId,
+        position: 1,
+        expectedFlowVersion: 1,
+        expectedVersion: 1,
+      },
+      data.changes[0],
+    );
+    await expect(store.mutate(command)).rejects.toEqual(
+      platformError("capability_unavailable"),
+    );
+    expect(journal.read()).toEqual([]);
+    expect(store.getSnapshot()).toMatchObject({
+      status: "ready",
+      pending: [],
+      recoveryError: false,
+    });
+  });
   it("coalesces refreshes and distinguishes loading from an authorized empty result", async () => {
     const { collection, read } = fixture();
     const loading = collection.getSnapshot();

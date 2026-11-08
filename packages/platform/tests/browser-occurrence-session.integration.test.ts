@@ -4,7 +4,18 @@ import {
   budgetOccurrencePageRequestSchema,
   budgetOccurrencePageSchema,
   subscriptionRequestSchema,
+  occurrenceCommandSchema,
+  occurrenceMutationIntent,
+  occurrenceIntentCommand,
+  hostedPreferenceScope,
+  type OccurrenceCommand,
 } from "@essential-budget/core";
+import {
+  populatedOccurrenceSnapshot,
+  occurrenceSnapshot,
+} from "./budget-occurrence-fixture.js";
+import { createBrowserOccurrenceJournal } from "../src/occurrence-journal.js";
+import { memoryStorage } from "./restore-setup-fixture.js";
 import { createBrowserSession } from "../src/browser-session.js";
 import {
   readyBootstrap,
@@ -29,10 +40,43 @@ afterEach(() => {
   for (const stop of cleanups.splice(0)) stop();
 });
 
-function fixture(delay = 0) {
+function fixture(delay = 0, populated = false) {
   let userId = sessionUser;
   let blockedBudget: string | null = null;
   let refusal: string | null = null;
+  let mutationRefusal: string | null = null;
+  let loseReply = false;
+  let committed = false;
+  const requests: OccurrenceCommand[] = [];
+  const mutationStorage = memoryStorage();
+  const raw = populatedOccurrenceSnapshot();
+  const inBudget = <Row extends { budgetId: string }>(row: Row) => ({
+    ...row,
+    budgetId: sessionBudget,
+  });
+  const source = {
+    ...raw,
+    budgetId: sessionBudget,
+    accounts: raw.accounts.map(inBudget),
+    categories: raw.categories.map(inBudget),
+    flows: raw.flows.map((row) => ({
+      ...inBudget(row),
+      schedules: row.schedules.map(inBudget),
+    })),
+    changes: raw.changes.map(inBudget),
+  };
+  function complete(budgetId: string) {
+    if (!populated || budgetId !== sessionBudget)
+      return occurrenceSnapshot(4, budgetId);
+    return committed
+      ? {
+          ...source,
+          scopeRevision: 5,
+          changes: [],
+          flows: source.flows.map((row) => ({ ...row, version: 2 })),
+        }
+      : source;
+  }
   const blocked: {
     signal: AbortSignal | null | undefined;
     gate: ReturnType<typeof deferredAuth<void>>;
@@ -66,27 +110,76 @@ function fixture(delay = 0) {
       envelope && typeof envelope === "object" && "request" in envelope
         ? envelope.request
         : undefined;
+    if (url.endsWith("fn_occurrence_mutate")) {
+      expect(new Headers(init.headers).get("authorization")).toBe(
+        `Bearer ${authSession(reference, userId).access_token}`,
+      );
+      const command = occurrenceCommandSchema.parse(body);
+      requests.push(command);
+      if (mutationRefusal)
+        return authResponse(
+          url,
+          { code: "42501", message: mutationRefusal },
+          403,
+        );
+      committed = true;
+      if (loseReply) {
+        loseReply = false;
+        throw new Error("Synthetic committed reply loss");
+      }
+      return authResponse(url, {
+        requestId: command.requestId,
+        scopeRevision: 5,
+        entities: [
+          { kind: "flow", entity: { ...source.flows[0]!, version: 2 } },
+        ],
+        deleted: [
+          { kind: "occurrence-change", id: source.changes[0]!.id, version: 2 },
+        ],
+      });
+    }
     if (
       ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].some((name) =>
         url.endsWith(name),
       )
     ) {
       const { budgetId } = budgetContentsRequestSchema.parse(body);
+      const current = complete(budgetId);
+      const family = url.endsWith("fn_accounts_read")
+        ? "accounts"
+        : url.endsWith("fn_categories_read")
+          ? "categories"
+          : "flows";
       return authResponse(url, {
         budgetId,
-        permission: "view",
-        scopeRevision: 4,
-        items: [],
+        permission: current.permission,
+        scopeRevision: current.scopeRevision,
+        items: current[family],
       });
     }
     if (url.endsWith("fn_changes_read")) {
       const request = subscriptionRequestSchema.parse(body);
+      const current = complete(request.scope.id);
       return authResponse(url, {
         ...request,
         state: "changes",
-        scopeRevision: 4,
+        scopeRevision: current.scopeRevision,
         minimumRetainedRevision: 0,
-        changes: [],
+        changes:
+          committed &&
+          request.scope.kind === "budget" &&
+          current.scopeRevision > request.afterRevision
+            ? [
+                {
+                  entityKind: "occurrence-change",
+                  entityId: source.changes[0]!.id,
+                  entityVersion: 2,
+                  scopeRevision: 5,
+                  operation: "delete",
+                  requestId: requests[0]!.requestId,
+                },
+              ]
+            : [],
       });
     }
     if (url.endsWith("fn_budget_occurrences_read")) {
@@ -99,17 +192,18 @@ function fixture(delay = 0) {
       }
       if (refusal)
         return authResponse(url, { code: "42501", message: refusal }, 403);
+      const current = complete(request.budgetId);
       return authResponse(
         url,
         budgetOccurrencePageSchema.parse({
           budgetId: request.budgetId,
-          permission: "view",
-          scopeRevision: 4,
+          permission: current.permission,
+          scopeRevision: current.scopeRevision,
           family: request.family,
           afterId: request.afterId,
           nextAfterId: null,
-          totalCount: 0,
-          items: [],
+          totalCount: current[request.family].length,
+          items: current[request.family],
         }),
       );
     }
@@ -118,6 +212,7 @@ function fixture(delay = 0) {
   const controller = createBrowserSession({
     storage: memoryBrowserStorage(),
     fetch,
+    mutationStorage,
   });
   cleanups.push(() => {
     controller.dispose();
@@ -138,6 +233,9 @@ function fixture(delay = 0) {
     fetch,
     pages,
     blocked,
+    source,
+    requests,
+    mutationStorage,
     initialize,
     signIn,
     subject(value: string) {
@@ -149,9 +247,173 @@ function fixture(delay = 0) {
     refuse(value: string | null) {
       refusal = value;
     },
+    refuseMutation(value: string) {
+      mutationRefusal = value;
+    },
+    loseMutationReply() {
+      loseReply = true;
+    },
   };
 }
 describe("browser-owned complete occurrence snapshots", () => {
+  function resetCommand(
+    source: ReturnType<typeof populatedOccurrenceSnapshot>,
+  ) {
+    return occurrenceMutationIntent(
+      {
+        command: "occurrence.reset",
+        requestId: other,
+        budgetId: sessionBudget,
+        flowId: source.flows[0]!.id,
+        scheduleId: source.changes[0]!.scheduleId,
+        position: 1,
+        expectedFlowVersion: 1,
+        expectedVersion: 1,
+      },
+      source.changes[0],
+    );
+  }
+  it("recovers a reset through hosted transport across sign-out with its original scoped intent", async () => {
+    const state = fixture(0, true);
+    const ready = await state.initialize();
+    await ready.budgetEntry.open(sessionBudget);
+    const collection = ready.budgetOccurrences.getSnapshot().collection!;
+    await expect.poll(() => collection.getSnapshot().status).toBe("ready");
+    const command = resetCommand(state.source);
+    state.loseMutationReply();
+    await expect(collection.mutate(command)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    const scope = hostedPreferenceScope(
+      browserConnection.projectReference,
+      ready.context,
+    );
+    const journal = createBrowserOccurrenceJournal(
+      state.mutationStorage,
+      scope,
+      sessionBudget,
+    );
+    expect(journal.read()).toEqual([command]);
+    expect(
+      createBrowserOccurrenceJournal(
+        state.mutationStorage,
+        { ...scope, user: other },
+        sessionBudget,
+      ).read(),
+    ).toEqual([]);
+    expect(
+      createBrowserOccurrenceJournal(
+        state.mutationStorage,
+        { ...scope, instance: other },
+        sessionBudget,
+      ).read(),
+    ).toEqual([]);
+    await state.controller.signOut();
+    expect(collection.getSnapshot()).toMatchObject({
+      closed: true,
+      data: null,
+      presentation: null,
+    });
+    const current = await state.signIn();
+    await current.budgetEntry.open(sessionBudget);
+    const recovered = current.budgetOccurrences.getSnapshot().collection!;
+    await expect.poll(() => recovered.getSnapshot().status).toBe("ready");
+    expect(recovered.getSnapshot()).toMatchObject({
+      scopeRevision: 5,
+      pending: [{ requestId: other, status: "uncertain" }],
+    });
+    expect(recovered.getSnapshot().data!.changes).toEqual([]);
+    expect(recovered.getSnapshot().presentation!.pending).toEqual([]);
+    await recovered.retry(other);
+    expect(state.requests).toEqual([
+      occurrenceIntentCommand(command),
+      occurrenceIntentCommand(command),
+    ]);
+    expect(journal.read()).toEqual([]);
+    expect(recovered.getSnapshot().data!.changes).toEqual([]);
+    expect(recovered.getSnapshot().presentation!.committed).toEqual([]);
+  });
+  it("keeps an uncertain occurrence journal out of another person's or group's browser owner", async () => {
+    const state = fixture(0, true);
+    const ready = await state.initialize();
+    await ready.budgetEntry.open(sessionBudget);
+    const original = ready.budgetOccurrences.getSnapshot().collection!;
+    await expect.poll(() => original.getSnapshot().status).toBe("ready");
+    const command = resetCommand(state.source);
+    state.loseMutationReply();
+    await expect(original.mutate(command)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    const journal = createBrowserOccurrenceJournal(
+      state.mutationStorage,
+      hostedPreferenceScope(browserConnection.projectReference, ready.context),
+      sessionBudget,
+    );
+    await state.controller.signOut();
+    state.subject(other);
+    const person = await state.signIn();
+    await person.budgetEntry.open(sessionBudget);
+    const personal = person.budgetOccurrences.getSnapshot().collection!;
+    await expect.poll(() => personal.getSnapshot().status).toBe("ready");
+    expect(personal.getSnapshot().pending).toEqual([]);
+    state.controller.select({
+      ...browserConnection,
+      id: other,
+      projectReference: "b".repeat(20),
+    });
+    await expect
+      .poll(() => state.controller.getSnapshot().status)
+      .toBe("signed-out");
+    const group = await state.signIn();
+    await group.budgetEntry.open(sessionBudget);
+    const grouped = group.budgetOccurrences.getSnapshot().collection!;
+    await expect.poll(() => grouped.getSnapshot().status).toBe("ready");
+    expect(grouped.getSnapshot().pending).toEqual([]);
+    expect(journal.read()).toEqual([command]);
+    expect(state.requests).toEqual([occurrenceIntentCommand(command)]);
+  });
+  it.each([
+    "EB_DENIED",
+    "EB_UNAUTHENTICATED",
+    "EB_MEMBERSHIP_REQUIRED",
+  ] as const)(
+    "routes occurrence write authority loss %s through the browser session",
+    async (message) => {
+      const state = fixture(0, true);
+      const ready = await state.initialize();
+      await ready.budgetEntry.open(sessionBudget);
+      const collection = ready.budgetOccurrences.getSnapshot().collection!;
+      await expect.poll(() => collection.getSnapshot().status).toBe("ready");
+      state.refuseMutation(message);
+      const code =
+        message === "EB_DENIED"
+          ? "denied"
+          : message === "EB_UNAUTHENTICATED"
+            ? "unauthenticated"
+            : "membership_required";
+      await expect(
+        collection.mutate(resetCommand(state.source)),
+      ).rejects.toMatchObject({ code });
+      expect(collection.getSnapshot()).toMatchObject({
+        closed: true,
+        data: null,
+        presentation: null,
+      });
+      if (message === "EB_DENIED") {
+        expect(state.controller.getSnapshot().status).toBe("ready");
+        expect(ready.budgetEntry.getSnapshot().status).toBe("denied");
+      } else {
+        expect(state.controller.getSnapshot()).toMatchObject({
+          status: "auth-error",
+          error: { code },
+        });
+        expect(ready.budgetAccounts.getSnapshot().collection).toBeNull();
+        expect(ready.budgetCategories.getSnapshot().collection).toBeNull();
+        expect(ready.budgetFlows.getSnapshot().collection).toBeNull();
+        expect(() => state.controller.ready()).toThrow();
+      }
+    },
+  );
   it("exposes one current owner and reaches complete data through all six hosted pages", async () => {
     const state = fixture(40);
     const ready = await state.initialize();
