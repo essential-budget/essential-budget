@@ -1,4 +1,8 @@
-import { budgetOccurrenceProjectionInput } from "./budget-occurrences.js";
+import {
+  budgetOccurrenceProjectionInput,
+  type BudgetOccurrences,
+} from "./budget-occurrences.js";
+import type { TransactionEntity } from "./transactions.js";
 import {
   initialOccurrenceRecords,
   applyOccurrenceRead,
@@ -43,21 +47,33 @@ export function presentBudgetOccurrences(
   const accounts = new Map(data.accounts.map((row) => [row.id, row]));
   const flows = new Map(data.flows.map((row) => [row.id, row]));
   const changes = new Map(data.changes.map((row) => [row.id, row]));
+  const history = new Map(data.history.map((row) => [row.id, row]));
+  const transactions = new Map<string, TransactionEntity>(
+    data.openTransactions.map((row) => [row.id, row]),
+  );
   const deleted = new Map<string, number>();
   for (const receipt of visible.committed) {
     for (const row of receipt.entities) {
       if (row.kind === "account") replaceNewer(accounts, row.entity);
       else if (row.kind === "flow") replaceNewer(flows, row.entity);
-      else if (row.entity.version > (deleted.get(row.entity.id) ?? 0))
-        replaceNewer(changes, row.entity);
+      else if (row.kind === "transaction")
+        replaceNewer(transactions, row.entity);
+      else if (
+        row.entity.version > (deleted.get(`${row.kind}:${row.entity.id}`) ?? 0)
+      ) {
+        if (row.kind === "history") replaceNewer(history, row.entity);
+        else replaceNewer(changes, row.entity);
+      }
     }
     for (const row of receipt.deleted) {
+      const rows = row.kind === "history" ? history : changes;
+      const key = `${row.kind}:${row.id}`;
       if (
         row.version >
-        Math.max(changes.get(row.id)?.version ?? 0, deleted.get(row.id) ?? 0)
+        Math.max(rows.get(row.id)?.version ?? 0, deleted.get(key) ?? 0)
       ) {
-        changes.delete(row.id);
-        deleted.set(row.id, row.version);
+        rows.delete(row.id);
+        deleted.set(key, row.version);
       }
     }
   }
@@ -69,6 +85,11 @@ export function presentBudgetOccurrences(
       accounts: [...presentationAccounts],
       flows: [...presentationFlows],
       changes: [...changes.values()],
+      history: [...history.values()],
+      openTransactions: [...transactions.values()].filter(
+        (row): row is BudgetOccurrences["openTransactions"][number] =>
+          row.historyId === null && row.flowId !== null,
+      ),
     },
     window,
   );
@@ -76,6 +97,11 @@ export function presentBudgetOccurrences(
     calculation.current.changes.map((row) => [key(row), row]),
   );
   for (const { command } of visible.pending) {
+    if (
+      command.command !== "occurrence.update" &&
+      command.command !== "occurrence.reset"
+    )
+      continue;
     const previous = drafts.get(key(command));
     const paymentContext: OccurrenceChange = {
       flowId: command.flowId,

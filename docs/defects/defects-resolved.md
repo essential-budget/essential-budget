@@ -1,5 +1,72 @@
 # Resolved defects
 
+## D1358: Editor reopening control double-clicks before the complete read is ready
+
+The first owner editor graph passes 33 cases and fails one WebKit Spanish case in
+4m34.462s (three of four tasks). Its second open follows the committed display row,
+but the complete-read baseline has not yet caught up. The default five-second
+modal assertion fails. Decoded trace snapshots show both Edit Event controls
+remain disabled immediately before, during and after that double-click. The
+existing `occurrenceBlocked` guard therefore correctly refuses opening.
+
+Preserve `.local/resolution-owner/before-readiness/`, the original
+`editor-final-results/` trace/screenshots and `decoded-edit-readiness.json`.
+Before that second open, require the actual Edit Event control to become enabled.
+Keep its existing wait bound, the real double-click, modal/focus checks, committed
+SQL/payment assertions and the separate mounted-cell regression. Do not alter
+production readiness rules, add a delay or extend the modal timeout.
+
+Correction verified: The second open now waits for the existing Edit Event control to be enabled, then performs the original double-click. All 34 editor cases pass in both engines, including unchanged SQL/payment, modal/focus and mounted-cell assertions. The complete Planner suite and smoke gates also pass. Original timeouts and production readiness rules remain unchanged.
+
+## D1357: Two-stage owner control retains the first resolution's held transport mock
+
+The first complete platform graph passes 1,218 cases and fails one in 42s (one
+of two tasks). After verifying resolve and a complete reread, the same control
+submits undo while its transport still asserts the first command and returns
+that first receipt. The owner correctly retains an unknown outcome. Preserve
+`.local/resolution-owner/before-undo-mock/`, including original sources, bindings
+and the complete failed graph. Set the second stage's actual undo receipt before
+its dispatch and retain the exact public command, journal and read-cursor checks.
+No production matcher or assertion should be relaxed.
+
+Correction verified: The second stage receives the actual undo receipt before its dispatch. The exact public command, original journal context, complete-read separation and committed outcome checks remain enforced. All 1,219 platform cases pass; the original 1,218-pass/one-failure graph remains preserved.
+
+## D1356: New journal control assumes sorted request recovery
+
+Review of the new shared-owner control finds its expected undo/edit order is
+reversed from insertion. The existing journal preserves Storage enumeration;
+the synthetic Storage fixture uses insertion order. No sorting contract exists.
+Preserve the original control in `.local/resolution-owner/before-fixture-types/`.
+Assert both complete original entries in the fixture's actual insertion order;
+do not add production sorting or change journal keys to satisfy the assertion.
+
+Correction verified: The control requires both complete original entries in the synthetic Storage insertion order. Production enumeration, keys and recovery behavior remain unchanged. All twelve new owner controls and the complete platform suite pass.
+
+## D1355: Undo fixture loses its discriminant before invalid-context journal testing
+
+The first owner static graph passes thirteen of seventeen tasks in 16.577s, then
+rejects a typed journal call that spreads the unnarrowed resolution union with a
+replacement baseline. The fixture's undo command is known at runtime but its
+constructor returns all resolution variants. Preserve
+`.local/resolution-owner/static-first.log` and `before-fixture-types/`.
+Narrow the fixture's actual command explicitly before returning it; retain the
+strict journal type and the invalid-context runtime assertion without casts.
+
+Correction verified: The fixture checks and narrows its actual resolve/undo discriminants before returning them. The typed invalid-context journal control remains intact. All seventeen static/build tasks and 1,219 platform cases pass without casts or weaker types.
+
+## D1354: Resolution projection controls omit the fixture's second scheduled date
+
+The first focused owner graph passes 33 cases and fails three in 7.002s (two of
+three tasks). New assertions expect only the January 1 event, but the retained
+monthly fixture also emits January 15 within the unchanged window. Resolve/skip
+and pending undo correctly preserve that unrelated position. Preserve
+`.local/resolution-owner/unit-first.log` and `before-position/`.
+Require positions `[1, 2]` before archival and `[2]` afterward; retain the same
+window and independently assert the untouched event. Do not change calculations
+or suppress the second occurrence to fit the mistaken expectation.
+
+Correction verified: The unchanged date window now explicitly requires positions one and two before archival, and the unrelated second position after archival/pending undo. The corrected focused graph passes all 36 cases; the complete final graph passes 1,679 units. No calculation is changed to fit the fixture.
+
 ## D1353: Focused resolution intent run selects an unowned root task
 
 The first focused invocation requests `test:unit` in the root workspace, where

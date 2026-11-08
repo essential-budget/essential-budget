@@ -1,17 +1,15 @@
 import {
   applyBudgetOccurrenceRead,
   initialBudgetOccurrenceRecords,
+  parseFrozenOccurrenceValue,
 } from "./budget-occurrence-state.js";
 import type { BudgetOccurrences } from "./budget-occurrences.js";
-import { freezeFlowEntity } from "./flow-state.js";
 import {
-  occurrenceMutationResultSchema,
-  type OccurrenceMutationResult,
-} from "./occurrence-changes.js";
-import {
-  occurrenceMutationIntentSchema,
-  type OccurrenceMutationIntent,
-} from "./occurrence-intent.js";
+  occurrenceWriteIntentSchema,
+  occurrenceWriteResultSchema,
+  type OccurrenceWriteIntent,
+  type OccurrenceWriteResult,
+} from "./occurrence-write.js";
 import { DomainError } from "./primitives.js";
 import type { PlatformError } from "./errors.js";
 
@@ -22,10 +20,10 @@ export interface OccurrenceRecords {
   readonly readRevision: number;
   // A singleton complete read fits the shared financial collection boundary.
   readonly rows: readonly Readonly<BudgetOccurrences>[];
-  readonly committed: readonly Readonly<OccurrenceMutationResult>[];
+  readonly committed: readonly Readonly<OccurrenceWriteResult>[];
 }
 export type OccurrencePending = Readonly<{
-  command: OccurrenceMutationIntent;
+  command: OccurrenceWriteIntent;
   status: "saving" | "uncertain";
 }>;
 export type OccurrenceView = Readonly<{
@@ -95,27 +93,26 @@ export function applyOccurrenceRead(
   });
 }
 
-function freezeReceipt(input: unknown): Readonly<OccurrenceMutationResult> {
-  const receipt = occurrenceMutationResultSchema.parse(input);
-  for (const entry of receipt.entities) {
-    if (entry.kind === "flow") entry.entity = freezeFlowEntity(entry.entity);
-    else Object.freeze(entry.entity);
-    Object.freeze(entry);
-  }
-  for (const entry of receipt.deleted) Object.freeze(entry);
-  Object.freeze(receipt.entities);
-  Object.freeze(receipt.deleted);
-  return Object.freeze(receipt);
-}
-
-function receiptContent(receipt: Readonly<OccurrenceMutationResult>): string {
+function receiptContent(receipt: Readonly<OccurrenceWriteResult>): string {
   return JSON.stringify({
     ...receipt,
-    entities: receipt.entities.toSorted(
-      (first, second) =>
-        first.kind.localeCompare(second.kind, "en") ||
-        first.entity.id.localeCompare(second.entity.id, "en"),
-    ),
+    entities: receipt.entities
+      .map((row) =>
+        row.kind === "history"
+          ? {
+              ...row,
+              entity: {
+                ...row.entity,
+                transactionIds: row.entity.transactionIds.toSorted(),
+              },
+            }
+          : row,
+      )
+      .toSorted(
+        (first, second) =>
+          first.kind.localeCompare(second.kind, "en") ||
+          first.entity.id.localeCompare(second.entity.id, "en"),
+      ),
   });
 }
 
@@ -124,7 +121,10 @@ export function applyOccurrenceReceipt(
   state: OccurrenceRecords,
   input: unknown,
 ): OccurrenceRecords {
-  const receipt = freezeReceipt(input);
+  const receipt = parseFrozenOccurrenceValue(
+    occurrenceWriteResultSchema,
+    input,
+  );
   if (receipt.entities.some(({ entity }) => entity.budgetId !== state.budgetId))
     throw new DomainError("invalid_input");
   if (state.permission === null || receipt.scopeRevision <= state.readRevision)
@@ -169,7 +169,10 @@ export function optimisticOccurrenceRows(
   const visible: OccurrencePending[] = [];
   if (state.permission === "owner" || state.permission === "edit") {
     for (const entry of pending) {
-      const command = occurrenceMutationIntentSchema.parse(entry.command);
+      const command = parseFrozenOccurrenceValue(
+        occurrenceWriteIntentSchema,
+        entry.command,
+      );
       if (command.budgetId !== state.budgetId) continue;
       // A later read/commit must not be overlaid with an older pinned draft.
       const flow = data.flows.find((row) => row.id === command.flowId);
@@ -185,34 +188,44 @@ export function optimisticOccurrenceRows(
       const schedule = flow.schedules.find(
         (row) => row.id === command.scheduleId,
       );
-      if (
-        !schedule ||
-        schedule.resolvedPositions.includes(command.position) ||
-        schedule.deletedPositions.includes(command.position) ||
-        data.history.some(
-          (row) =>
-            row.scheduleId === command.scheduleId &&
-            row.position === command.position,
+      if (!schedule) continue;
+      const sameTarget = (row: { scheduleId: string; position: number }) =>
+        row.scheduleId === command.scheduleId &&
+        row.position === command.position;
+      const archived = data.history.find(sameTarget);
+      if (command.command === "occurrence.unresolve") {
+        if (
+          JSON.stringify(archived) !== JSON.stringify(command.baseline.history)
         )
-      )
-        continue;
-      const previous =
-        data.changes.find(
-          (row) =>
-            row.scheduleId === command.scheduleId &&
-            row.position === command.position,
-        ) ?? null;
-      if (JSON.stringify(previous) !== JSON.stringify(command.baseline))
-        continue;
-      if (command.baseline !== null) Object.freeze(command.baseline);
-      if (command.command === "occurrence.update") {
-        for (const action of Object.values(command.patch))
-          Object.freeze(action);
-        Object.freeze(command.patch);
+          continue;
+      } else {
+        if (
+          schedule.resolvedPositions.includes(command.position) ||
+          schedule.deletedPositions.includes(command.position) ||
+          archived !== undefined
+        )
+          continue;
+        if (
+          command.command === "occurrence.update" ||
+          command.command === "occurrence.reset"
+        ) {
+          const previous = data.changes.find(sameTarget) ?? null;
+          if (JSON.stringify(previous) !== JSON.stringify(command.baseline))
+            continue;
+        } else {
+          const ordered = (rows: readonly { id: string }[]) =>
+            rows.toSorted((a, b) => a.id.localeCompare(b.id, "en"));
+          if (
+            JSON.stringify(
+              ordered(data.openTransactions.filter(sameTarget)),
+            ) !== JSON.stringify(ordered(command.baseline.transactions))
+          )
+            continue;
+        }
       }
       visible.push(
         Object.freeze({
-          command: Object.freeze(command),
+          command,
           status: entry.status,
         }),
       );

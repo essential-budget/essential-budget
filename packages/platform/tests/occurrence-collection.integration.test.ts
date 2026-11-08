@@ -84,7 +84,13 @@ function fixture(storage = memoryStorage(), aborted = false) {
     context,
     lifetime: lifetime.signal,
     initial: { budgetId, permission: "owner", scopeRevision: 4 },
-    data: { readBudgetOccurrences: read, mutateOccurrence: write },
+    data: {
+      readBudgetOccurrences: read,
+      mutateOccurrence: write,
+      mutateResolution: vi.fn(async () => {
+        throw platformError("capability_unavailable");
+      }),
+    },
     journal,
   });
   cleanups.push(store.dispose);

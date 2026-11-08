@@ -319,8 +319,30 @@ from stale context. These functions neither read storage nor authorize writes.
 
 Current complete occurrence reads contain open payment entities, but archived
 history contains only their IDs. Undo needs an authorized complete archived-payment
-read before submission. Supplying only IDs fails the context contract. Shared
-journal/owner and presentation adoption remain separate implementation work.
+read before submission. Supplying only IDs fails the context contract. The shared
+occurrence owner and journal preserve this context through exact retry and scoped
+retirement; committed presentation consumes only actual receipt entities.
+
+### Shared occurrence and resolution state
+
+`occurrenceWriteIntentSchema` and `occurrenceWriteResultSchema` compose the existing
+strict editor and resolution contracts. `matchesOccurrenceWrite` selects the
+family-specific correlation; original named editor contracts remain compatible.
+The existing parent-flow resource/overlap helpers accept either family.
+
+`applyOccurrenceReceipt` retains detached, deeply frozen actual replies separately
+from complete reads. Equivalent replay normalizes entity and historical payment
+ID order. `optimisticOccurrenceRows` requires current pinned open payments or undo
+history before exposing pending resolution status. It does not manufacture a
+history row, restored payment or account balance. `parseFrozenOccurrenceValue`
+parses and freezes owned schema output without a second complete-data clone.
+
+`presentBudgetOccurrences` applies actual history/payment entities with independent
+history/customization tombstones. Archival removes linked payments from open
+calculation inputs; undo restores their actual identities and values. Unrelated
+records, account versions and complete-read cursors retain their existing rules.
+Existing update/reset overlays remain calculation-only drafts. These functions
+perform no storage, network, authorization or UI effects.
 
 ### Open occurrences and frozen history
 

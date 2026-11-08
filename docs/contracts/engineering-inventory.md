@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1495 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1499 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Shared resolution ownership in 06.4
+
+One new pure union module and one unit file compose existing editor/resolution
+contracts. The existing state, presentation, journal, owner and session wrappers
+retain their shared lifecycle. A local synthetic graph fixture and twelve new
+platform cases exercise resolution ownership; existing editor/Planner regressions
+remain the browser gate. Inventory is 1,499 handwritten files and 220 pure
+TypeScript files. All four per-file pure metrics are 100%; 1,679 units, 1,219
+platform cases, 84 SQL cases, 34 editor cases, 52 Planner cases, twenty smoke cases
+and seventeen static/build tasks pass. No dependency, public RPC, migration or
+frontend component/style change; frontend stays 0.0.117.
+See [ownership evidence](../plans/migration/evidence/06.4-resolution-ownership.md).
 
 ## Durable resolution intent in 06.4
 

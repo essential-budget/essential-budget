@@ -1,13 +1,13 @@
 import {
-  occurrenceMutationIntentSchema,
-  type OccurrenceMutationIntent,
+  occurrenceWriteIntentSchema,
+  type OccurrenceWriteIntent,
   type preferenceKey,
 } from "@essential-budget/core";
 import { createBrowserFinancialJournal } from "./financial-journal.js";
 
 export interface OccurrenceMutationJournal {
-  read(): OccurrenceMutationIntent[];
-  put(intent: OccurrenceMutationIntent): void;
+  read(): OccurrenceWriteIntent[];
+  put(intent: OccurrenceWriteIntent): void;
   remove(requestId: string): void;
 }
 
@@ -21,6 +21,6 @@ export function createBrowserOccurrenceJournal(
     scope,
     budgetId,
     kind: "occurrence",
-    schema: occurrenceMutationIntentSchema,
+    schema: occurrenceWriteIntentSchema,
   });
 }

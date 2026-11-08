@@ -71,13 +71,13 @@ export function matchesOccurrenceIntent(
 
 /** Every occurrence write versions its parent flow, including another schedule. */
 export function occurrenceMutationResource(
-  intent: OccurrenceMutationIntent,
+  intent: Pick<OccurrenceMutationIntent, "flowId">,
 ): string {
   return intent.flowId;
 }
 export function occurrenceMutationsOverlap(
-  first: OccurrenceMutationIntent,
-  second: OccurrenceMutationIntent,
+  first: Pick<OccurrenceMutationIntent, "budgetId" | "flowId">,
+  second: Pick<OccurrenceMutationIntent, "budgetId" | "flowId">,
 ): boolean {
   return first.budgetId === second.budgetId && first.flowId === second.flowId;
 }

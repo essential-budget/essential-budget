@@ -263,6 +263,16 @@ for (const language of ["en", "es"] as const) {
       },
     });
     expect(await balanceAndPayments()).toEqual(original);
+    // A committed display row precedes the complete read required by a new editor.
+    await expect(
+      page
+        .getByRole("button", {
+          name: labels.editOccurrenceAction,
+          exact: true,
+          includeHidden: true,
+        })
+        .first(),
+    ).toBeEnabled();
     await open(page, language);
     await form(page)
       .getByRole("textbox", { name: labels.occurrenceName, exact: true })

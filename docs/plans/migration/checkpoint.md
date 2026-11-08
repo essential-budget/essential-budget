@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Shared resolution ownership verified; continue archived payments (2026-11-08)
+
+This dependency is based on **0ac5867** on **feature/schedule-timing**. All **1,679
+units/203 files**, **1,219 platform cases/111 files**, **84 resolution SQL cases**,
+**34 editor cases**, **52 Planner cases**, twenty smoke cases and seventeen static/
+build tasks pass. All **220 pure files** meet per-file four-metric 100%. D1354–D1358
+preserve original findings and verified corrections. Frontend/migrations stay
+**0.0.117 / 0147 / 0146**. Phase 06 remains In progress; next unused defect **D1359**.
+Evidence, sixteen implementation hashes, complete pure/report bindings and 57 exact
+browser artifact hashes are under `.local/resolution-owner/`. Its one-shot document
+finalizer has run; do not rerun it or append the already included additional unit.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,978
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies 24 changed files, 1,512 portable links, sixteen implementation hashes,
+all 220 pure source/report bindings, 57 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Original failed graphs and decoded
+readiness evidence remain preserved. Next unused defect is D1359.
+
+**Exact next action:** commit this verified owner locally. Continue immediately with the authorized bounded archived-payment read;
+follow private `next.md` and `archived-read-design.md`. Current complete occurrence
+reads expose archived payment IDs only. Pin history ID/version and scope revision,
+assemble only complete authorized traversal and supply actual original entities
+to durable undo intent. Never reconstruct missing payment values from IDs.
+
+The owner already shares old journal keys, parent-flow overlap, exact recovery and
+complete-read separation. Pending resolution invents no financial entities; actual
+receipts alone archive/restore payments and update history/account display. No new
+resolution UI action is exposed. Then add recorded transaction editors, retained
+resolve/delete/history/undo controls and encrypted reports. GCP and desktop remain
+outside the website/PWA critical path. No whole acceptance row advances. No remote
+update is included; original local ancestry remains unpublished.
+
 ## Resolution intent verified; continue shared ownership (2026-11-08)
 
 This dependency is based on **98093f1** on **feature/schedule-timing**. All **1,671

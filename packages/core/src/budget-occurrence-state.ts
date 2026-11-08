@@ -26,6 +26,16 @@ function freezeTree(value: unknown): void {
   Object.freeze(value);
 }
 
+/** Parse a detached occurrence value, then freeze its nested JSON without cloning twice. */
+export function parseFrozenOccurrenceValue<T>(
+  schema: z.ZodType<T>,
+  input: unknown,
+): Readonly<T> {
+  const value = schema.parse(input);
+  freezeTree(value);
+  return Object.freeze(value);
+}
+
 export function initialBudgetOccurrenceRecords(
   input: unknown,
 ): BudgetOccurrenceRecords {
@@ -37,12 +47,11 @@ export function applyBudgetOccurrenceRead(
   state: BudgetOccurrenceRecords,
   input: unknown,
 ): BudgetOccurrenceRecords {
-  const data = budgetOccurrencesSchema.parse(input);
+  const data = parseFrozenOccurrenceValue(budgetOccurrencesSchema, input);
   if (data.budgetId !== state.budgetId) throw new DomainError("invalid_input");
   if (state.permission === null) throw new DomainError("denied");
   if (data.scopeRevision < state.scopeRevision)
     throw new DomainError("version_conflict");
-  freezeTree(data);
   return Object.freeze({
     budgetId: state.budgetId,
     permission: data.permission,

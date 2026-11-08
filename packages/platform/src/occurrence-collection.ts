@@ -6,13 +6,14 @@ import {
   optimisticOccurrenceRows,
   occurrenceMutationResource,
   occurrenceMutationsOverlap,
-  occurrenceMutationIntentSchema,
+  occurrenceWriteIntentSchema,
   occurrenceIntentCommand,
-  matchesOccurrenceIntent,
+  resolutionIntentCommand,
+  matchesOccurrenceWrite,
   type BudgetOccurrences,
   type OccurrenceRecords,
-  type OccurrenceMutationIntent,
-  type OccurrenceMutationResult,
+  type OccurrenceWriteIntent,
+  type OccurrenceWriteResult,
   type OccurrenceView,
   type SessionContext,
 } from "@essential-budget/core";
@@ -24,15 +25,18 @@ import { createFinancialCollection } from "./financial-collection.js";
 export function createOccurrenceCollection(input: {
   context: SessionContext;
   lifetime: AbortSignal;
-  data: Pick<DataAdapter, "readBudgetOccurrences" | "mutateOccurrence">;
+  data: Pick<
+    DataAdapter,
+    "readBudgetOccurrences" | "mutateOccurrence" | "mutateResolution"
+  >;
   initial: unknown;
   journal: OccurrenceMutationJournal;
 }) {
   return createFinancialCollection<
     Readonly<BudgetOccurrences>,
     OccurrenceRecords,
-    OccurrenceMutationIntent,
-    OccurrenceMutationResult,
+    OccurrenceWriteIntent,
+    OccurrenceWriteResult,
     OccurrenceView
   >({
     kind: "occurrence",
@@ -42,13 +46,20 @@ export function createOccurrenceCollection(input: {
     read: (budgetId, signal) =>
       input.data.readBudgetOccurrences(input.context, { budgetId }, { signal }),
     write: (intent, signal) =>
-      input.data.mutateOccurrence(
-        input.context,
-        occurrenceIntentCommand(intent),
-        { signal },
-      ),
+      intent.command === "occurrence.update" ||
+      intent.command === "occurrence.reset"
+        ? input.data.mutateOccurrence(
+            input.context,
+            occurrenceIntentCommand(intent),
+            { signal },
+          )
+        : input.data.mutateResolution(
+            input.context,
+            resolutionIntentCommand(intent),
+            { signal },
+          ),
     domain: {
-      command: occurrenceMutationIntentSchema,
+      command: occurrenceWriteIntentSchema,
       initial: initialOccurrenceRecords,
       read: applyOccurrenceRead,
       receipt: applyOccurrenceReceipt,
@@ -56,7 +67,7 @@ export function createOccurrenceCollection(input: {
       optimistic: optimisticOccurrenceRows,
       resource: occurrenceMutationResource,
       overlaps: occurrenceMutationsOverlap,
-      matches: matchesOccurrenceIntent,
+      matches: matchesOccurrenceWrite,
     },
   });
 }

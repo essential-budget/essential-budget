@@ -1,5 +1,18 @@
 # Acceptance and evidence matrix
 
+The [06.4 shared resolution owner](evidence/06.4-resolution-ownership.md)
+uses the existing occurrence journal and financial lifecycle for resolve, skip
+and undo. Original context survives exact recovery; committed history/payment
+presentation remains separate from complete reads and pending status. All
+**1,679 units**, **1,219 platform cases**, **84 SQL cases**, **34 editor cases**,
+**52 Planner cases**, twenty smoke cases and seventeen static/build tasks pass.
+All **220 pure files** meet per-file four-metric 100%; final browser bytes match
+the tested artifacts. D1354–D1358 preserve original findings and corrections.
+Frontend/migrations remain **0.0.117 / 0147 / 0146**. Continue the authorized bounded
+archived-payment read, recorded transactions, retained resolution/history UI and
+encrypted reports. Phase 06 remains In progress; no whole acceptance row advances.
+GCP and desktop remain outside the website/PWA critical path.
+
 The [06.4 durable resolution intent](evidence/06.4-resolution-intent.md)
 retains complete original payment entities and undo history, strips internal
 context from public commands and verifies stable payment values and exact reversal

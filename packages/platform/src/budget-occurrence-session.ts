@@ -10,7 +10,7 @@ import type { OccurrenceMutationJournal } from "./occurrence-journal.js";
 export function createBudgetOccurrenceSession(
   input: BudgetCollectionSessionOptions & {
     data: Pick<DataAdapter, "readBudgetOccurrences" | "readChanges"> &
-      Partial<Pick<DataAdapter, "mutateOccurrence">>;
+      Partial<Pick<DataAdapter, "mutateOccurrence" | "mutateResolution">>;
     journal?(budgetId: string): OccurrenceMutationJournal;
   },
 ) {
