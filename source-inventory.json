@@ -5894,5 +5894,13 @@
   "packages/core/tests/occurrence-receipt.unit.test.ts": {
     "kind": "test",
     "reason": "Committed occurrence identity/version, normalized set/inherit, unchanged override and invalid-response correlation controls"
+  },
+  "packages/core/src/occurrence-form.ts": {
+    "kind": "pure",
+    "reason": "Pinned occurrence editor baselines, localized drafts, retained override commands and date placement; per-file unit coverage"
+  },
+  "packages/core/tests/occurrence-form.unit.test.ts": {
+    "kind": "test",
+    "reason": "Occurrence form identity, immutable baselines, current references, exact money/ranks and retained command behavior"
   }
 }

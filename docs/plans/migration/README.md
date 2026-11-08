@@ -1,5 +1,19 @@
 # Migration execution guide
 
+The [06.3 occurrence editor form contract](evidence/06.3-occurrence-form.md)
+pins a validated open occurrence from one complete read, preserves dirty drafts
+and builds minimal override commands with exact money/date/rank handling. Category
+stays read-only. All **1,572 units** pass; all **214 pure files** meet per-file
+four-metric 100%. Seventeen static/build tasks, 53 SQL cases, twenty mutation/
+recovery smoke cases and nine root checks pass. Formatting and the final privacy/
+resource audit pass. Frontend/migrations remain **0.0.115 / 0147 / 0146**.
+
+Durable original intent, scoped mutation ownership and browser editor composition
+remain subsequent dependencies. Then continue actual resolution, history and
+encrypted reports. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md) and
+continue through local commits. Earlier evidence retains its original scope.
+
 The [06.3 occurrence receipt contract](evidence/06.3-occurrence-receipts.md)
 now correlates actual update/reset replies with the original pinned change,
 normalized fields and exact next versions. Unrelated overrides, explicit null/zero

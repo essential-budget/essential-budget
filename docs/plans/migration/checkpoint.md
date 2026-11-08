@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## Pinned occurrence editor form verification (2026-11-08)
+
+Occurrence receipt correlation is committed locally as **6338425** on
+**feature/schedule-timing**. The pure editor dependency is implemented; frontend
+remains **0.0.115**, hosted/shared migrations **0147/0146**. Phase 06 remains
+In progress. Do not rerun the preceding receipt audit commit command.
+
+**Exact next action:** commit this verified form dependency locally, then
+immediately continue the validated durable mutation intent and scoped mutation
+owner, using the existing shared pipeline. Full coverage passes **1,572 units in
+197 files**, with all **214 pure files** at four-metric 100% (17.509s, uncached).
+Seventeen static/build tasks pass in 21.101s, three cached. All 53 SQL cases
+(35.802s), twenty smoke cases (1m23.166s), nine root tasks (9.366s) and formatting
+pass. The audit verifies thirteen changed files, 1,454 portable links, exact
+source/report bindings, privacy, unchanged catalogs/manifests and zero owned
+disposable resources. The initial unit/static failures remain preserved under
+`.local/occurrence-form/`; D1324–D1328 retain original findings and verified
+resolutions. Next unused defect **D1329**.
+
+Follow private `next.md` in that evidence directory. A complete read may already
+omit a reset change after an unknown outcome, so recovery must retain its original
+validated baseline. Strip internal intent fields before the strict public RPC.
+Keep complete-read revisions distinct from committed write revisions and explicit
+optimistic views. Preserve transaction identities, account results, denial,
+conflicts and retired-scope cleanup. Then wire real editor/resolution behavior,
+history and encrypted reports. Category stays read-only; dirty forms remain pinned.
+Continue through checkpoints/commits; GCP and deferred desktop are not website/PWA
+blockers. No push or publication is authorized.
+
 ## Occurrence receipt correlation in progress (2026-11-08)
 
 Planner routes and selection focus are committed locally as **7c29135** on

@@ -1,5 +1,62 @@
 # Resolved defects
 
+## D1328: Baseline immutability control mutates a sibling fixture instead of its source
+
+Review finds that the new baseline test passes a frozen clone into the constructor
+but later mutates its unfrozen sibling. That does not directly prove detachment
+from the actual constructor input. Build the checked baseline from the mutable
+source, assert distinct nested identities, mutate that same source and separately
+compare construction from deeply frozen input. Keep the original immutable-state
+expectations and full pure coverage gate.
+
+Resolved (2026-11-08): The checked baseline now receives the same mutable source that is later changed. Distinct nested identities, unchanged pinned values and separate frozen-input construction pass in the complete unit graph.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1327: Form test helper infers only open statuses for ordering controls
+
+The first static graph passes eleven of seventeen tasks in 13.311s, with two
+cached tasks, before core typing rejects the closed-event exclusion fixture.
+Its convenience helper inferred peers from the open projection, narrowing statuses
+to scheduled/pending although the production command accepts the full occurrence
+contract and explicitly excludes closed rows. Type that helper parameter from the
+actual command signature and retain both closed-status assertions. Preserve
+`.local/occurrence-form/static-first.log`; production types remain unchanged.
+
+Resolved (2026-11-08): The helper parameter now uses the production command signature. Both closed-status controls remain; all seventeen final static/build tasks pass in 21.101s with three cached tasks.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1326: Date-placement fixture assumes the second monthly occurrence is next month
+
+The same first focused run fails the exact-rank case because its selected peer
+is January 15: the shared schedule generates both the first and fifteenth of
+each month. The form correctly finds no peer on the requested February 1 date.
+Select the peer by its explicit payment date, assert that fixture identity, and
+retain the exact large decimal rank expectation and exclusion controls.
+
+Resolved (2026-11-08): The fixture selects February 1 explicitly and independently asserts occurrence position three. Exact rank and closed/current/other-date exclusions pass without production changes.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1325: Locked-category fixture projects before installing its referenced category
+
+The same first focused run fails the new transfer-category case during fixture
+projection, before the form validator runs. Its override names a category added
+only after setup returns. Construct the complete current-reference fixture before
+projection and baseline creation, then exercise valid, missing and same-account
+transfer destinations. Preserve the original failed run.
+
+Resolved (2026-11-08): The locked-category fixture installs its referenced category before constructing the baseline. Valid, missing, null and same-account transfer destinations pass in the complete unit graph.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## D1324: New occurrence form tests import a nonexistent freeze helper
+
+The first focused form/money run passes 60 of 64 cases in 5.15s. Two new
+immutability cases call `deepFreeze`, while the existing shared fixture exports
+`freeze`. Preserve `.local/occurrence-form/units-first.log`. Use the existing
+helper and retain deep immutability assertions; no production change is needed.
+
+Resolved (2026-11-08): The existing recursive freeze helper is used. The corrected focused run passes all 64 form/money cases; the final complete graph passes 1,572 units, including the later added explicit-null case.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
 ## D1323: Prepared route documentation finalizer contains an unescaped line break
 
 A syntax-only check rejects the prepared private finalizer after the D1322 finding

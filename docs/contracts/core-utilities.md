@@ -155,6 +155,37 @@ These are read projections. They do not authorize writes, validate budget
 membership or replace transactional PostgreSQL enforcement in phases 02/04.
 The input schemas intentionally omit complete persisted entity metadata.
 
+### Pinned occurrence editor forms
+
+`occurrenceFormBaseline` validates a complete budget snapshot and the original
+budget/flow/schedule/position/due-date identity. It rejects closed or stale targets
+and pins detached, deeply immutable flow/schedule data plus the original change
+and read revision. Shared bounded date-position counting handles the first
+calendar date and multiple clipped month-end selections without regenerating the
+full forecast. Call this once when opening; later reads must not replace a dirty
+draft's baseline.
+
+Drafts initialize from planned schedule/override amounts rather than payment
+summaries. Shared currency utilities parse localized input, enforce integer minor
+units and preserve zero. Name/description normalization, current same-budget
+accounts and the locked effective category are checked before save. Explicit null
+descriptions/destinations retain their meaning; transfer destinations must be
+present and distinct from the source.
+
+Commands keep original versions, inherit reverted overrides and preserve untouched
+fields. Description clearing remains an explicit empty-string override. Returning
+to scheduled removes the paid-date override. Category and transaction IDs are
+never rewritten by this form. A clean effective form produces no write; existing
+redundant overrides can be removed by a save. Reset exists only for a pinned change.
+
+A changed payment date uses the earliest eligible peer's exact decimal rank minus
+one half-step. Current identity, other dates and closed events are excluded. Empty
+dates inherit the base rank. Returning to the original due date removes a differing
+rank override while retaining an already matching rank. `precedingSortRank` uses
+shared exact decimal arithmetic and rejects unrepresentable values. The form does
+not authorize writes or calculate committed balances. Durable intent, mutation
+ownership and actual browser lifecycle remain separate required dependencies.
+
 ### Occurrence receipt correlation
 
 `matchesOccurrenceReceipt` validates the ordinary update/reset command, committed
