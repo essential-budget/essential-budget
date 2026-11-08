@@ -1,5 +1,63 @@
 # Resolved defects
 
+## D1369: Final audit reads a formatting log before the check completes
+
+The final atomic-Save audit is invoked while the formatting process is still
+running. Its completion-token assertion refuses the incomplete log. Preserve
+`.local/occurrence-save/audit-early.txt`; no implementation or formatting failure
+is established by that premature audit.
+
+Resolution: The formatting process subsequently exits zero, and the unchanged
+audit passes after terminal completion. Final orchestration now runs formatting,
+root checks and audit sequentially, requiring each process to finish successfully
+before the dependent check. Source/coverage/artifact bindings remain unchanged.
+See [atomic Save evidence](../plans/migration/evidence/06.4-occurrence-save.md).
+
+## D1368: New atomic save does not yet bound its expanded committed receipt
+
+Review finds that the new combined RPC limits request bytes but not its expanded
+result, while the shared hosted transport limits replies to 8 MiB. A small edit
+can return a large parent schedule set or many full payment rows, leaving a
+committed operation whose exact receipt cannot pass the transport boundary. Add
+a real disposable control with a small valid request and an oversized actual
+parent result, then reject the oversized reply inside the same SQL transaction
+and independently verify complete rollback. Keep existing single-RPC behavior
+and all request-size/financial assertions intact.
+
+The first focused control fails in 5.652 seconds with a sanitized execution
+error. Separate owned-database diagnosis confirms a 14,161,446-byte parent,
+a successful mutation, parent version two and one stored receipt. Preserve
+`sql-response-first.txt` and `response-diagnosis.txt` under the same private
+evidence directory. The new wrapper now rejects an oversized actual result
+before storing its receipt; rollback and regression gates remain required.
+
+Resolution: The new public wrapper rejects actual result text larger than 8 MiB before storing a receipt, inside the same SQL transaction. The corrected focused test passes in 5.443 seconds and all 35 combined cases pass. Independent state checks verify balances, parent version, payment/receipt/change counts and revision fully roll back. The first failed test and diagnosis proving a successful oversized commit remain preserved; existing single-RPC behavior is unchanged. See [atomic Save evidence](../plans/migration/evidence/06.4-occurrence-save.md).
+
+## D1367: Hosted permission fixture queries an absent local application role
+
+The expanded atomic-save SQL run passes 27 cases and fails its catalog check
+with a sanitized Docker execution error (7.322-second graph). A separate owned
+disposable diagnosis confirms SQLSTATE 42704: the hosted fixture has no
+`eb_local_app` role. Preserve `.local/occurrence-save/sql-combined-expanded.txt`
+and `role-diagnosis.txt`. Declare that synthetic role before hosted migrations
+so the existing revoke loop and negative execution assertions are actually
+exercised. Preserve all financial and privilege assertions, then rerun the suite.
+
+Resolution: The hosted fixture now declares a synthetic unprivileged local-role name before migrations, exercising the existing explicit revoke loop. The corrected 28-case and 33-case runs pass; the final 35-case suite also verifies local execution remains recovery-gated and private helpers remain inaccessible. The original failed run and independent SQLSTATE 42704 diagnosis remain preserved. See [atomic Save evidence](../plans/migration/evidence/06.4-occurrence-save.md).
+
+## D1366: Atomic save receipt permits an unmapped created payment
+
+The first atomic-save contract run passes 39 cases and fails the control for a
+missing creation mapping. The new result schema verifies supplied mappings but
+does not yet require one for every version-one payment. An intended refinement
+edit failed its source-pattern assertion before changing the file. Preserve
+`.local/occurrence-save/unit-focused.txt` (7.486-second graph). Require the mapping
+count to match newly created payment rows, retain unique operation/payment IDs and
+exact row membership, and repeat focused coverage and broader dependency gates.
+No RPC, SQL routine or UI consumer is connected to this new contract yet.
+
+Resolution: The result schema now requires one unique creation mapping per version-one payment and exact mapped-row membership. All forty focused cases, 1,863 final units and all 226 pure files at per-file four-metric 100% pass. The original 39-pass/one-failure run remains preserved. See [atomic Save evidence](../plans/migration/evidence/06.4-occurrence-save.md).
+
 ## D1364: Shared transaction journal test assumes sorted recovery order
 
 The first focused owner graph passes 52 cases and fails the new journal

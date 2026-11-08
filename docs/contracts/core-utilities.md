@@ -557,3 +557,20 @@ update builders must preserve original fields the user did not edit.
 `transactionFormDirty` keeps untouched prefill clean. Persistence and exactly-once
 header Save remain responsibilities of the next atomic command and retained UI.
 See [form evidence](../plans/migration/evidence/06.4-transaction-form.md).
+
+### Atomic occurrence Save contracts
+
+`occurrenceSaveCommandSchema` declares one original occurrence/flow version,
+a nullable field update/reset and explicit create/update/delete payment
+operations. Stable operation IDs correlate actual creations without fabricating
+persisted IDs. Strict existing field schemas are reused; empty/repeated work is
+refused without imposing a commercial item quota.
+
+`occurrenceSaveResultSchema` retains actual changed entities, per-kind deletion
+versions and unique creation mappings. It bounds posting membership to four
+possible old/new accounts, requires one parent and at most one change transition,
+and rejects protected or detached payment upserts. Every version-one payment
+requires a creation mapping. Command correlation and durable original context
+follow; this schema alone does not verify those relationships. Shared migration
+0149 applies final net account effects and the whole Save atomically. See
+[protocol and SQL evidence](../plans/migration/evidence/06.4-occurrence-save.md).

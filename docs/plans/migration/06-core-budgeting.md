@@ -1,5 +1,18 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 atomic occurrence Save protocol and SQL](evidence/06.4-occurrence-save.md)
+commit field edits and explicit payment creates, updates and deletions together.
+Final account effects apply once; one parent version, grouped revision and durable
+receipt cover the whole Save. Actual generated payment IDs map to stable operation
+IDs. All **1,863 units**, **226 pure files at per-file four-metric 100%**, **1,255
+platform cases**, **184 distinct SQL cases**, **34 editor cases**, **52 Planner
+cases**, twenty smoke cases and seventeen static/build tasks pass. D1366–D1369
+preserve failures and verified corrections. Frontend/migrations are
+**0.0.117 / 0149 / 0149**. Command correlation, durable combined intent, adapter/
+owner dispatch and retained transaction UI remain next. Phase 06 remains In
+progress; no whole acceptance row advances. Continue website/PWA work; GCP and
+packaged desktop remain outside its critical path.
+
 The [06.4 pinned transaction form helpers](evidence/06.4-transaction-form.md)
 retain actual open payments and effective posting context, including protected
 inspection rows and explicit destination clearing. Strict localized draft parsing

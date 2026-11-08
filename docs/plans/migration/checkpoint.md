@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Atomic Save protocol/SQL verified; continue receipt ownership (2026-11-08)
+
+This dependency is based on **0185dee** on **feature/schedule-timing**. All **1,863
+units/209 files**, **226 pure files at per-file four-metric 100%**, **1,255 platform
+cases**, **184 distinct SQL cases**, **34 editor cases**, **52 Planner cases**,
+twenty mutation smoke cases and seventeen static/build tasks pass. SQL evidence
+separates the original 183-case graph from the later 35-case combined suite with
+one new local recovery control. D1366–D1369 retain failures and verified fixes;
+next unused defect is **D1370**. Inventory is **1,520 handwritten files**.
+Frontend/migrations are **0.0.117 / 0149 / 0149**. Phase 06 remains In progress;
+no whole acceptance row advances. No new combined adapter or UI is connected yet.
+
+Private logs, nine implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/occurrence-save/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 2,005
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies seventeen changed files, 1,534 portable links, nine implementation hashes,
+all 226 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect remains D1370.
+
+**Exact next action:** commit this verified protocol/SQL dependency locally, then
+immediately implement command
+receipt correlation, durable original combined intent and shared adapter/owner
+dispatch. Follow private `receipt-design.md`. Match exact target, operations,
+created-ID mappings, original unedited fields and final nonzero account membership;
+individual-write account checks are insufficient for a combined net-zero Save.
+Preserve original uncertainty context, existing journal keys, parent overlap and
+complete-read separation. Canonicalize multiple deletion tombstones for replay.
+
+Then connect retained staged inline/header Save, valid open-work inclusion once,
+invalid blocking, blank omission and untouched-prefill cleanliness. Preserve
+original unedited null/empty/whitespace fields, keyboard cleanup, dirty drafts and
+conflict review. Include English/Spanish copy, actual retained visual comparisons
+and frontend version advance. Continue resolution/history/manual and bulk controls
+and encrypted reports. GCP and desktop remain outside the website/PWA critical
+path. No remote update; original local ancestry remains unpublished.
+
 ## Pinned transaction forms verified; continue atomic Save (2026-11-08)
 
 This dependency is based on **8aad4ee** on **feature/schedule-timing**. All **1,823

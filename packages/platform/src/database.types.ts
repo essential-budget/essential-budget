@@ -100,6 +100,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_apply_occurrence_save: {
+        Args: {
+          request: DatabaseJson | null;
+          actor: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_archive_removed_payments: {
         Args: {
           target_budget: string | null;
@@ -426,6 +433,12 @@ export type Database = {
       fn_occurrence_overrides: {
         Args: {
           input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_save_input: {
+        Args: {
+          request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -1831,6 +1844,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_occurrence_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_save: {
         Args: {
           request: DatabaseJson | null;
         };

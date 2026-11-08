@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1516 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1520 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic field and payment Save in 06.4
+
+One pure protocol module, forty unit cases, one shared SQL migration and thirty-five
+real database cases establish combined occurrence Save. The existing single-write
+wrappers share its authoritative apply routine while preserving their contracts.
+Both generated database types come from actual catalogs. Inventory is 1,520
+handwritten files and 226 pure TypeScript files. All 1,863 units, 1,255 platform
+cases, 184 distinct SQL cases, 34 editor cases, 52 Planner cases, twenty smoke
+cases and seventeen static/build tasks pass. Pure coverage is per-file 100%
+across all four metrics. D1366–D1369 preserve original failures and corrections.
+Frontend/migrations are 0.0.117/0149/0149. Receipt correlation, original combined
+intent, adapter/owner dispatch and retained UI follow. See
+[protocol and SQL evidence](../plans/migration/evidence/06.4-occurrence-save.md).
 
 ## Pinned manual payment forms in 06.4
 
