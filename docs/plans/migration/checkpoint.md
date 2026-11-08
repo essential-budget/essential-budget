@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## Explicit occurrence presentation verified; adopt browser ownership (2026-11-08)
+
+The dependency is based on **3c53083** on **feature/schedule-timing**. All **1,613
+units/200 files**, **1,190 platform cases/110 files**, seventeen static/build
+tasks, **52 Planner browser cases** and twenty smoke cases pass. All **217 pure
+files** meet per-file four-metric 100%. All 57 final browser artifact bytes match
+the complete Planner run. D1335 and D1336 preserve the original fixture/replay-order
+failures and verified corrections. Next unused defect **D1337**. Frontend/migrations
+remain **0.0.115 / 0147 / 0146**. Phase 06 stays In progress.
+
+Final formatting, nine root checks (9.854s, four cached) and audit pass. Fifteen
+changed files, 1,483 portable links, seven implementation hashes, all 217 pure
+source/report bindings, unchanged catalogs and zero owned disposable databases
+are verified.
+
+**Exact next action:** commit this verified presentation dependency locally, then
+immediately adopt the shared owner in active browser sessions. Private evidence, bindings and `browser-next.md` are
+under `.local/occurrence-presentation/`. Do not rerun the one-shot document finalizer.
+Keep complete data as the only new editor baseline; use the explicit presentation
+for display. Preserve stable snapshots/status, the original read-only controls,
+scoped journals, convergence read cursors and retired lifetime cleanup. The next
+note records the facade/session wiring design and missing lifecycle controls.
+
+Then implement the retained bilingual occurrence editor using existing pure form
+contracts, shared modal/mutation APIs, dirty baseline pinning, conflicts and durable
+exact retry. Do not expose actions before their real behavior exists. Resolution,
+history and encrypted reports follow. Continue through checkpoints/local commits;
+GCP and deferred desktop are not website/PWA blockers. No new remote update is
+implied, and original local ancestry must remain unpublished.
+
 ## Occurrence mutation owner verified; continue presentation and browser adoption (2026-11-08)
 
 The ownership dependency is based on **9dac773** on **feature/schedule-timing**.

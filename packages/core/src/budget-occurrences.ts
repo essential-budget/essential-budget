@@ -6,7 +6,10 @@ import { categoryEntitySchema } from "./categories.js";
 import { flowEntitySchema, scheduleEntityToProjection } from "./flows.js";
 import { historyEntitySchema } from "./history.js";
 import { occurrenceChangeEntitySchema } from "./occurrence-changes.js";
-import { projectFlowOccurrences } from "./occurrence-projection.js";
+import {
+  projectFlowOccurrences,
+  type OccurrenceProjectionInput,
+} from "./occurrence-projection.js";
 import {
   occurrenceChangeSchema,
   type FlowCalculation,
@@ -128,10 +131,11 @@ const calculationChangeSchema = occurrenceChangeSchema
   .omit({ transactions: true, actualAmount: true })
   .strip();
 
-export function projectBudgetOccurrences(
+/** Shared calculation inputs preserve payment-only occurrences and archived guards. */
+export function budgetOccurrenceProjectionInput(
   input: BudgetOccurrences,
   window: Pick<FlowCalculation, "from" | "until" | "locale">,
-) {
+): OccurrenceProjectionInput {
   const data = budgetOccurrencesSchema.parse(input);
   const changes = new Map<string, OccurrenceChange>(
     data.changes.map((row) => [
@@ -159,7 +163,7 @@ export function projectBudgetOccurrences(
     });
     changes.set(key(payment), occurrence);
   }
-  return projectFlowOccurrences({
+  return {
     budgetId: data.budgetId,
     history: data.history,
     current: {
@@ -187,5 +191,12 @@ export function projectBudgetOccurrences(
       })),
       changes: [...changes.values()],
     },
-  });
+  };
+}
+
+export function projectBudgetOccurrences(
+  input: BudgetOccurrences,
+  window: Pick<FlowCalculation, "from" | "until" | "locale">,
+) {
+  return projectFlowOccurrences(budgetOccurrenceProjectionInput(input, window));
 }

@@ -26,9 +26,21 @@ Transactions and historical identities remain in the untouched complete read.
 existing financial mutation owner and scoped journal. Recovery retains the exact
 original intent; only `occurrenceIntentCommand` reaches the RPC. Receipt matching,
 parent-flow overlap, unknown-outcome retry, journal recovery and scope disposal use
-the shared pipeline. The read-only Planner collection remains intact. Projection
-of the explicit pending/committed view, active browser-session adoption and actual
-editor controls are subsequent dependencies.
+the shared pipeline. The read-only Planner collection remains intact. Explicit pending/committed projection now supplies display inputs. Active browser
+session adoption and actual editor controls remain subsequent dependencies.
+
+## Explicit occurrence display projection
+
+`budgetOccurrenceProjectionInput` supplies the shared complete-read calculation
+input. `presentBudgetOccurrences` combines that input with validated actual receipt
+entities and eligible calculation-only pending changes. It returns projected events,
+history and presentation account/category/flow metadata, with separate complete-read
+and latest revisions. It never returns a new complete snapshot or editor baseline.
+Pending set/inherit/reset preserves payment identities and does not invent change
+IDs, versions or account effects. Only receipt account entities replace committed
+balances. Versions and tombstones prevent stale resurrection; invalid references
+fail. Source data and receipt order remain unchanged. Duplicate receipt equality
+ignores entity array order while requiring identical financial values.
 
 ## Money and validation
 

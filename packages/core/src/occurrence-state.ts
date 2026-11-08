@@ -77,6 +77,17 @@ function freezeReceipt(input: unknown): Readonly<OccurrenceMutationResult> {
   return Object.freeze(receipt);
 }
 
+function receiptContent(receipt: Readonly<OccurrenceMutationResult>): string {
+  return JSON.stringify({
+    ...receipt,
+    entities: receipt.entities.toSorted(
+      (first, second) =>
+        first.kind.localeCompare(second.kind, "en") ||
+        first.entity.id.localeCompare(second.entity.id, "en"),
+    ),
+  });
+}
+
 /** Retain actual replies separately; never manufacture a coherent financial read. */
 export function applyOccurrenceReceipt(
   state: OccurrenceRecords,
@@ -91,7 +102,7 @@ export function applyOccurrenceReceipt(
     (entry) => entry.requestId === receipt.requestId,
   );
   if (known) {
-    if (JSON.stringify(known) !== JSON.stringify(receipt))
+    if (receiptContent(known) !== receiptContent(receipt))
       throw new DomainError("invalid_input");
     return state;
   }

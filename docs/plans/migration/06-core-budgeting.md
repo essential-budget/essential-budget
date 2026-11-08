@@ -1,5 +1,19 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 explicit occurrence presentation](evidence/06.3-occurrence-presentation.md)
+shares existing calculations while separating actual receipt values from pending
+overrides and complete editor baselines. Reset preserves payment identities, and
+reordered equivalent receipts remain valid replay. All **1,613 units**, **1,190
+platform cases**, seventeen static/build tasks, **52 Planner cases** and twenty
+smoke cases pass. All **217 pure files** meet per-file four-metric 100%; final
+browser bytes match the tested output. D1335–D1336 preserve original findings and
+verified corrections. Frontend/migrations remain **0.0.115 / 0147 / 0146**.
+
+Continue active browser/session adoption, then actual occurrence editor/resolution,
+history and encrypted reports. Phase 06.2, 06.3 and Phase 06 remain In progress;
+no whole acceptance row advances. Follow the [current checkpoint](checkpoint.md).
+Continue through local commits; no new remote update is included.
+
 The [06.3 occurrence mutation owner](evidence/06.3-occurrence-ownership.md)
 retains complete reads separately from committed receipts and pending intent.
 It reuses the shared financial pipeline for exact durable retry, correlation,

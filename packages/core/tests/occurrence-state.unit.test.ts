@@ -148,6 +148,31 @@ describe("occurrence mutation state", () => {
     ).toThrow("invalid_input");
     expect(original.committed).toHaveLength(1);
   });
+  it("recognizes reordered receipt entities as the same replay while rejecting changed financial values", () => {
+    const saved = receipt();
+    saved.entities.push({
+      kind: "account",
+      entity: {
+        ...snapshot().accounts[0]!,
+        id: id(5),
+        balance: 700,
+        version: 2,
+      },
+    });
+    const original = applyOccurrenceReceipt(records(), saved);
+    const reordered = { ...saved, entities: saved.entities.toReversed() };
+    expect(applyOccurrenceReceipt(original, reordered)).toBe(original);
+    const changed = structuredClone(reordered);
+    const account = changed.entities.find(
+      (row) => row.kind === "account" && row.entity.id === id(5),
+    )!;
+    if (!("balance" in account.entity))
+      throw new Error("Expected synthetic account");
+    account.entity.balance = 701;
+    expect(() => applyOccurrenceReceipt(original, changed)).toThrow(
+      "invalid_input",
+    );
+  });
   it("accepts only a complete read at or beyond the latest commit and retires covered receipts", () => {
     const committed = applyOccurrenceReceipt(records(), receipt());
     expect(() => applyOccurrenceRead(committed, read())).toThrow(

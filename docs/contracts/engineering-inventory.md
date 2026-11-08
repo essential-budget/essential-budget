@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1485 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1487 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Occurrence presentation in 06.3
+
+One pure presentation module and one unit file extend the inventory to 1,487
+handwritten files and 217 pure TypeScript files. The existing budget-occurrence
+module extracts shared calculation input construction; occurrence state compares
+duplicate receipts in canonical entity identity order. No IO, dependency, RPC,
+migration or UI change is added. All 1,613 units, 1,190 platform cases, seventeen
+static/build tasks, 52 Planner cases and twenty smoke cases pass; all pure files
+meet every per-file 100% metric. Exact final browser bytes match the tested output.
+See [presentation evidence](../plans/migration/evidence/06.3-occurrence-presentation.md).
 
 ## Occurrence mutation ownership in 06.3
 

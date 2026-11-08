@@ -5938,5 +5938,13 @@
   "packages/platform/tests/occurrence-collection.integration.test.ts": {
     "kind": "test",
     "reason": "Shared occurrence owner controls cover durable recovery, conflicts, stale replies, storage errors and retired lifetime cleanup."
+  },
+  "packages/core/src/occurrence-presentation.ts": {
+    "kind": "pure",
+    "reason": "Explicit occurrence display projection combines actual receipts with calculation-only pending overrides while preserving complete read data and payment identities."
+  },
+  "packages/core/tests/occurrence-presentation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit controls for pending and committed occurrence displays, receipt ordering, transaction preservation, null/inherit/reset, authority and immutable inputs."
   }
 }

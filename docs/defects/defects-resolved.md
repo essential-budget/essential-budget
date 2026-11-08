@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D1336: Occurrence replay equality treats entity order as a financial difference
+
+Review identifies a raw JSON comparison for duplicate occurrence request receipts.
+The receipt contract treats entity ordering as irrelevant, but a reordered equivalent
+reply throws `invalid_input`. A new independent control reproduces the finding:
+13/14 occurrence state units pass, with the reordered-reply case failing in 870ms.
+Preserve `.local/occurrence-presentation/replay-order-red.log`. Compare canonical
+entity identity order without modifying retained receipt order; continue refusing
+changed financial values. Verify multiple same-kind account entities as well as
+mixed entity kinds, input immutability and per-file coverage.
+
+Resolution: the scoped correction is covered by the final 1,613-unit graph, all
+217 pure files at per-file four-metric 100%, seventeen static/build tasks, 1,190
+platform cases, 52 Planner cases bound to identical browser artifacts and twenty
+mutation/recovery smoke cases. Original failing logs remain under
+`.local/occurrence-presentation/`; see the
+[presentation evidence](../plans/migration/evidence/06.3-occurrence-presentation.md).
+
+## D1335: Closed-occurrence presentation fixture overlooks a second scheduled date
+
+The initial focused presentation graph passes 24/25 cases. The closed-history
+case expects no open events after closing position one, but its shared monthly
+fixture schedules both the first and fifteenth. Position two correctly remains
+open on January 15. Preserve `.local/occurrence-presentation/unit-first.log`.
+Correct the independent expectation to require exactly the untouched second event,
+while retaining the exact archived history/payment identities. Do not alter the
+schedule or production closed-occurrence filtering to satisfy the mistaken assertion.
+
+Resolution: the scoped correction is covered by the final 1,613-unit graph, all
+217 pure files at per-file four-metric 100%, seventeen static/build tasks, 1,190
+platform cases, 52 Planner cases bound to identical browser artifacts and twenty
+mutation/recovery smoke cases. Original failing logs remain under
+`.local/occurrence-presentation/`; see the
+[presentation evidence](../plans/migration/evidence/06.3-occurrence-presentation.md).
+
 ## D1334: Occurrence state initializer leaves an unused destructured field
 
 The first static graph stops at the core lint task: the occurrence state
