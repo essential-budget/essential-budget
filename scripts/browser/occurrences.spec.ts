@@ -10,6 +10,7 @@ import {
   preferenceKey,
 } from "../../packages/core/src/index.js";
 import { occurrenceCommandSchema } from "../../packages/core/src/occurrence-changes.js";
+import { occurrenceSaveCommandSchema } from "../../packages/core/src/occurrence-save.js";
 import { browserConnection } from "../../packages/platform/tests/browser-auth-fixture.js";
 import { budget, claims, id, json } from "../tests/mutation-fixture.js";
 
@@ -49,9 +50,50 @@ const commands = () =>
   state!.requests
     .filter((request) => request.name === "fn_occurrence_mutate")
     .map((request) => occurrenceCommandSchema.parse(request.request));
-async function setup(page: Page, origin: string, language: "en" | "es" = "en") {
+const saves = () =>
+  state!.requests
+    .filter((request) => request.name === "fn_occurrence_save")
+    .map((request) => occurrenceSaveCommandSchema.parse(request.request));
+const transactionRow = (page: Page, number = 300) =>
+  form(page).locator(`[data-transaction-id="${id(number)}"]`);
+async function transactionDate(page: Page, language: "en" | "es" = "en") {
+  const labels = language === "en" ? commonEn : commonEs;
+  await form(page)
+    .getByRole("button", { name: labels.transactionDate, exact: true })
+    .click();
+  await calendar(page)
+    .locator(
+      '.calendar-month:not([aria-hidden="true"]) .calendar-day:not(.calendar-day-padding)',
+    )
+    .filter({ hasText: /^9$/ })
+    .click();
+  await expect(calendar(page)).toHaveCount(0);
+}
+async function newTransaction(
+  page: Page,
+  amount = "2.50",
+  language: "en" | "es" = "en",
+) {
+  const labels = language === "en" ? commonEn : commonEs;
+  await form(page)
+    .getByRole("button", { name: labels.addTransaction, exact: true })
+    .click();
+  await form(page)
+    .getByRole("textbox", { name: labels.transactionAmount, exact: true })
+    .fill(amount);
+  await form(page)
+    .getByRole("textbox", { name: labels.transactionDescription, exact: true })
+    .fill("Synthetic purchase");
+  await transactionDate(page, language);
+}
+async function setup(
+  page: Page,
+  origin: string,
+  language: "en" | "es" = "en",
+  currency: "USD" | "JPY" | "BHD" = "USD",
+) {
   state = await createOnboardingFixture(language, true);
-  await state.query(`UPDATE public.budgets SET currency='USD' WHERE id='${budget}';
+  await state.query(`UPDATE public.budgets SET currency='${currency}' WHERE id='${budget}';
     INSERT INTO public.accounts(id,budget_id,name,type,balance,sort_order) VALUES
     ('${id(30)}','${budget}','Checking','checking',10000,1),('${id(31)}','${budget}','Savings','savings',5000,2);
     INSERT INTO public.categories(id,budget_id,name,type,sort_order) VALUES
@@ -773,4 +815,559 @@ test("selecting an event retains its mounted name cell for the following double-
     }),
   ).toHaveValue("Groceries");
   expect(commands()).toHaveLength(0);
+});
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} staged transactions combine original edits, a new payment and fields in one committed Save`, async ({
+    page,
+    context,
+  }) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    await page.setViewportSize({ width: 393, height: 900 });
+    await setup(page, origins.get(context)!, language);
+    await open(page, language);
+    await transactionRow(page)
+      .getByRole("button", { name: labels.editTransaction, exact: true })
+      .click();
+    await form(page)
+      .getByRole("textbox", { name: labels.transactionAmount, exact: true })
+      .fill(language === "en" ? "6.50" : "6,50");
+    await form(page)
+      .getByRole("button", { name: labels.saveTransaction, exact: true })
+      .click();
+    await newTransaction(page, language === "en" ? "2.50" : "2,50", language);
+    await form(page)
+      .getByRole("button", { name: labels.saveTransaction, exact: true })
+      .click();
+    await expect(form(page).locator(".transaction-row")).toHaveCount(2);
+    expect(saves()).toHaveLength(0);
+    expect((await balanceAndPayments()).balances).toEqual([10000, 5000]);
+    await form(page)
+      .getByRole("textbox", { name: labels.occurrenceName, exact: true })
+      .fill("Mixed purchase");
+    state!.holdNext("fn_occurrence_save");
+    await save(page, language);
+    await expect.poll(state!.waiting).toBe(true);
+    await expect(
+      form(page).getByRole("button", { name: labels.saving, exact: true }),
+    ).toBeDisabled();
+    await expect(row(page)).toContainText("Groceries");
+    state!.release();
+    await expect(form(page)).toHaveCount(0);
+    await expect(row(page)).toContainText("Mixed purchase");
+    expect(commands()).toHaveLength(0);
+    expect(saves()).toHaveLength(1);
+    expect(saves()[0]).toMatchObject({
+      expectedFlowVersion: 1,
+      change: {
+        operation: "update",
+        expectedVersion: null,
+        patch: { name: { operation: "set", value: "Mixed purchase" } },
+      },
+      transactions: [
+        {
+          operation: "update",
+          transactionId: id(300),
+          expectedVersion: 1,
+          patch: { amount: 650 },
+        },
+        {
+          operation: "create",
+          input: {
+            date: "2026-11-09",
+            amount: 250,
+            description: "Synthetic purchase",
+          },
+        },
+      ],
+    });
+    expect((await balanceAndPayments()).balances).toEqual([9600, 5000]);
+    expect(
+      await state!.query(
+        `SELECT jsonb_build_object('version',(SELECT version FROM public.flows WHERE id='${id(51)}'),'payments',(SELECT count(*) FROM public.transactions),'originalDescription',(SELECT description FROM public.transactions WHERE id='${id(300)}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='occurrence.save'));`,
+      ),
+    ).toEqual({
+      version: 2,
+      payments: 2,
+      originalDescription: null,
+      receipts: 1,
+    });
+  });
+}
+
+test("staged transactions remove unsaved new work and refund only the explicitly deleted original", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  await open(page);
+  await newTransaction(page);
+  await page.keyboard.press("Enter");
+  await expect(form(page).locator(".transaction-row")).toHaveCount(2);
+  const addedId = await form(page)
+    .locator("[data-transaction-id]")
+    .filter({ hasText: "Synthetic purchase" })
+    .getAttribute("data-transaction-id");
+  expect(addedId).not.toBeNull();
+  const added = form(page).locator(`[data-transaction-id="${addedId}"]`);
+  await added
+    .getByRole("button", { name: commonEn.editTransaction, exact: true })
+    .click();
+  await form(page)
+    .getByRole("textbox", { name: commonEn.transactionAmount, exact: true })
+    .fill("4.00");
+  await page.keyboard.press("Enter");
+  await expect(added).toContainText("$4.00");
+  await added
+    .getByRole("button", { name: commonEn.deleteTransaction, exact: true })
+    .click();
+  await added
+    .getByRole("button", {
+      name: commonEn.transactionDeleteAction,
+      exact: true,
+    })
+    .click();
+  await expect(form(page).locator(".transaction-row")).toHaveCount(1);
+  await transactionRow(page)
+    .getByRole("button", { name: commonEn.deleteTransaction, exact: true })
+    .click();
+  await transactionRow(page)
+    .getByRole("button", { name: commonEn.cancel, exact: true })
+    .click();
+  await expect(transactionRow(page).locator(".transaction-row")).toBeVisible();
+  await transactionRow(page)
+    .getByRole("button", { name: commonEn.deleteTransaction, exact: true })
+    .click();
+  await transactionRow(page)
+    .getByRole("button", {
+      name: commonEn.transactionDeleteAction,
+      exact: true,
+    })
+    .click();
+  expect(saves()).toHaveLength(0);
+  await save(page);
+  await expect(form(page)).toHaveCount(0);
+  expect(saves()).toHaveLength(1);
+  expect(saves()[0]).toMatchObject({
+    change: null,
+    transactions: [
+      {
+        operation: "delete",
+        operationId: id(300),
+        transactionId: id(300),
+        expectedVersion: 1,
+      },
+    ],
+  });
+  expect(
+    await state!.query(
+      `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}'),'payments',(SELECT count(*) FROM public.transactions));`,
+    ),
+  ).toEqual({ balance: 10500, payments: 0 });
+});
+
+test("open transaction drafts ignore blank work, block invalid work and join header Save exactly once", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  await open(page);
+  await form(page)
+    .getByRole("button", { name: commonEn.addTransaction, exact: true })
+    .click();
+  await save(page);
+  await expect(form(page)).toHaveCount(0);
+  expect(saves()).toHaveLength(0);
+  expect(commands()).toHaveLength(0);
+  await open(page);
+  await form(page)
+    .getByRole("button", { name: commonEn.addTransaction, exact: true })
+    .click();
+  await form(page)
+    .getByRole("textbox", { name: commonEn.transactionAmount, exact: true })
+    .fill("2.50");
+  await form(page)
+    .getByRole("button", {
+      name: commonEn.clearDate.replace("{{field}}", commonEn.transactionDate),
+      exact: true,
+    })
+    .click();
+  await save(page);
+  await expect(
+    form(page)
+      .getByRole("alert")
+      .filter({ hasText: commonEn.transactionDateRequired }),
+  ).toBeVisible();
+  expect(saves()).toHaveLength(0);
+  await transactionDate(page);
+  await save(page);
+  await expect(form(page)).toHaveCount(0);
+  expect(saves()).toHaveLength(1);
+  expect(saves()[0]).toMatchObject({
+    change: null,
+    transactions: [
+      {
+        operation: "create",
+        input: { date: "2026-11-09", amount: 250, description: null },
+      },
+    ],
+  });
+  expect((await balanceAndPayments()).balances).toEqual([9750, 5000]);
+});
+
+test("transaction keyboard capture respects nested calendars, discard confirmation and unmount cleanup", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  await open(page);
+  await form(page)
+    .getByRole("button", { name: commonEn.addTransaction, exact: true })
+    .click();
+  await form(page)
+    .getByRole("button", { name: commonEn.transactionDate, exact: true })
+    .click();
+  const calendarClose = calendar(page).getByRole("button", {
+    name: commonEn.close,
+    exact: true,
+  });
+  await expect(calendarClose).toBeVisible();
+  await calendarClose.focus();
+  await expect(calendarClose).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(calendar(page)).toHaveCount(0);
+  await expect(form(page).locator(".inline-transaction-form")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(form(page).locator(".inline-transaction-form")).toHaveCount(0);
+  await newTransaction(page);
+  const retainedAmount = form(page).getByRole("textbox", {
+    name: commonEn.transactionAmount,
+    exact: true,
+  });
+  await retainedAmount.focus();
+  await retainedAmount.blur();
+  await expect(retainedAmount).toHaveValue("$2.50");
+  await form(page)
+    .getByRole("button", { name: commonEn.close, exact: true })
+    .click();
+  await expect(
+    form(page).getByRole("alertdialog", {
+      name: commonEn.unsaved,
+      exact: true,
+    }),
+  ).toBeVisible();
+  await form(page)
+    .getByRole("button", { name: commonEn.keepEditing, exact: true })
+    .click();
+  await expect(
+    form(page).getByRole("textbox", {
+      name: commonEn.transactionAmount,
+      exact: true,
+    }),
+  ).toHaveValue("$2.50");
+  await form(page)
+    .getByRole("button", { name: commonEn.close, exact: true })
+    .click();
+  await form(page)
+    .getByRole("button", { name: commonEn.discard, exact: true })
+    .click();
+  await expect(form(page)).toHaveCount(0);
+  expect(
+    await page.locator("body").evaluate((body) =>
+      ["Enter", "Escape"].map((key) =>
+        body.ownerDocument.dispatchEvent(
+          new body.ownerDocument.defaultView!.KeyboardEvent("keydown", {
+            key,
+            bubbles: true,
+            cancelable: true,
+          }),
+        ),
+      ),
+    ),
+  ).toEqual([true, true]);
+  expect(saves()).toHaveLength(0);
+});
+
+for (const reload of [false, true]) {
+  test(`lost combined transaction response retries exact original work ${reload ? "after reload" : "inside the editor"}`, async ({
+    page,
+    context,
+  }) => {
+    await setup(page, origins.get(context)!);
+    await open(page);
+    await newTransaction(page);
+    state!.loseNext("fn_occurrence_save");
+    await save(page);
+    await expect(
+      form(page)
+        .getByRole("status")
+        .filter({ hasText: commonEn.occurrenceUnconfirmed }),
+    ).toBeVisible();
+    const original = saves()[0];
+    expect(saves()).toHaveLength(1);
+    if (reload) {
+      await page.reload();
+      const notice = page
+        .getByRole("status")
+        .filter({ hasText: commonEn.occurrenceUnconfirmed });
+      await expect(notice).toBeVisible();
+      await notice
+        .getByRole("button", { name: commonEn.retry, exact: true })
+        .click();
+      await expect(notice).toHaveCount(0);
+    } else await save(page);
+    await expect(form(page)).toHaveCount(0);
+    expect(saves()).toEqual([original, original]);
+    expect(
+      await state!.query(
+        `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}'),'payments',(SELECT count(*) FROM public.transactions),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='occurrence.save'),'version',(SELECT version FROM public.flows WHERE id='${id(51)}'));`,
+      ),
+    ).toEqual({ balance: 9750, payments: 2, receipts: 1, version: 2 });
+  });
+}
+
+test("transaction conflict review preserves current unedited fields and retries only the explicit amount", async ({
+  page,
+  context,
+}) => {
+  const realtime = await setup(page, origins.get(context)!);
+  await open(page);
+  await transactionRow(page)
+    .getByRole("button", { name: commonEn.editTransaction, exact: true })
+    .click();
+  await form(page)
+    .getByRole("textbox", { name: commonEn.transactionAmount, exact: true })
+    .fill("6.50");
+  await form(page)
+    .getByRole("button", { name: commonEn.saveTransaction, exact: true })
+    .click();
+  await state!.query(
+    `BEGIN;${claims()}SELECT public.fn_occurrence_save(${json({ command: "occurrence.save", requestId: id(800), budgetId: budget, flowId: id(51), scheduleId: id(61), position: 1, expectedFlowVersion: 1, change: null, transactions: [{ operation: "update", operationId: id(300), transactionId: id(300), expectedVersion: 1, patch: { amount: 750, description: "Current payment text" } }] })});COMMIT;`,
+  );
+  realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+    protocolVersion: 1,
+    scope: { kind: "budget", id: budget },
+    reason: "queue-overflow",
+  });
+  await expect(row(page)).toContainText("$5.00");
+  await expect(transactionRow(page)).toContainText("$6.50");
+  await save(page);
+  await expect(conflict(page)).toContainText("Current payment text");
+  await expect(conflict(page)).toContainText("$7.50");
+  await conflict(page)
+    .getByRole("button", { name: commonEn.conflictRetryChanges, exact: true })
+    .click();
+  await expect(form(page)).toHaveCount(0);
+  expect(saves().map((value) => value.expectedFlowVersion)).toEqual([1, 2]);
+  expect(saves()[1]).toMatchObject({
+    change: null,
+    transactions: [
+      {
+        operation: "update",
+        transactionId: id(300),
+        expectedVersion: 2,
+        patch: { amount: 650 },
+      },
+    ],
+  });
+  expect(
+    await state!.query(
+      `SELECT jsonb_build_object('amount',amount,'description',description,'version',version,'balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}')) FROM public.transactions WHERE id='${id(300)}';`,
+    ),
+  ).toEqual({
+    amount: 650,
+    description: "Current payment text",
+    version: 3,
+    balance: 9850,
+  });
+});
+
+test("protected transactions remain inspectable while another manual payment saves", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  await state!.query(
+    `UPDATE public.transactions SET source='bank-reconciled' WHERE id='${id(300)}'; SELECT to_jsonb(true);`,
+  );
+  await page.reload();
+  await expect(row(page)).toContainText("Groceries");
+  await open(page);
+  await expect(transactionRow(page)).toContainText(
+    commonEn.transactionProtected,
+  );
+  await expect(
+    transactionRow(page).getByRole("button", {
+      name: commonEn.editTransaction,
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await expect(
+    transactionRow(page).getByRole("button", {
+      name: commonEn.deleteTransaction,
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await newTransaction(page);
+  await save(page);
+  await expect(form(page)).toHaveCount(0);
+  expect(saves()).toHaveLength(1);
+  expect(saves()[0]!.transactions).toHaveLength(1);
+  expect(
+    await state!.query(
+      `SELECT jsonb_build_object('amount',amount,'source',source,'balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}')) FROM public.transactions WHERE id='${id(300)}';`,
+    ),
+  ).toEqual({ amount: 500, source: "bank-reconciled", balance: 9750 });
+});
+
+for (const current of ["missing", "protected"] as const) {
+  test(`transaction conflict refuses to drop an edit whose original is now ${current}`, async ({
+    page,
+    context,
+  }) => {
+    await setup(page, origins.get(context)!);
+    await open(page);
+    await transactionRow(page)
+      .getByRole("button", { name: commonEn.editTransaction, exact: true })
+      .click();
+    await form(page)
+      .getByRole("textbox", { name: commonEn.transactionAmount, exact: true })
+      .fill("6.50");
+    await form(page)
+      .getByRole("button", { name: commonEn.saveTransaction, exact: true })
+      .click();
+    if (current === "missing")
+      await state!.query(
+        `BEGIN;${claims()}SELECT public.fn_occurrence_save(${json({ command: "occurrence.save", requestId: id(800), budgetId: budget, flowId: id(51), scheduleId: id(61), position: 1, expectedFlowVersion: 1, change: null, transactions: [{ operation: "delete", operationId: id(300), transactionId: id(300), expectedVersion: 1 }] })});COMMIT;`,
+      );
+    else
+      await state!.query(
+        `UPDATE public.transactions SET source='bank-reconciled',version=2 WHERE id='${id(300)}';UPDATE public.flows SET version=2 WHERE id='${id(51)}';SELECT to_jsonb(true);`,
+      );
+    await save(page);
+    await expect(conflict(page)).toContainText(
+      current === "missing"
+        ? commonEn.transactionNone
+        : commonEn.transactionProtected,
+    );
+    await conflict(page)
+      .getByRole("button", { name: commonEn.conflictRetryChanges, exact: true })
+      .click();
+    await expect(conflict(page).getByRole("alert")).toBeVisible();
+    expect(saves()).toHaveLength(1);
+    await expect(transactionRow(page)).toContainText("$6.50");
+    await conflict(page)
+      .getByRole("button", { name: commonEn.conflictUseServer, exact: true })
+      .click();
+    await expect(form(page)).toHaveCount(0);
+    expect(
+      await state!.query(
+        `SELECT jsonb_build_object('payments',(SELECT count(*) FROM public.transactions),'balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}'));`,
+      ),
+    ).toEqual({
+      payments: current === "missing" ? 0 : 1,
+      balance: current === "missing" ? 10500 : 10000,
+    });
+  });
+}
+
+test("transaction drafts retire on a permission downgrade and view mode exposes no staging controls", async ({
+  page,
+  context,
+}) => {
+  const realtime = await setup(page, origins.get(context)!);
+  await open(page);
+  await newTransaction(page);
+  await state!.query(
+    `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}';SELECT to_jsonb(true);`,
+  );
+  realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+    protocolVersion: 1,
+    scope: { kind: "budget", id: budget },
+    reason: "queue-overflow",
+  });
+  await expect(form(page)).toHaveCount(0);
+  await row(page).locator('[col-id="name"]').dblclick();
+  await expect(
+    form(page).getByRole("heading", {
+      name: commonEn.viewOccurrence,
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(transactionRow(page)).toContainText("$5.00");
+  for (const name of [
+    commonEn.addTransaction,
+    commonEn.editTransaction,
+    commonEn.deleteTransaction,
+    commonEn.save,
+  ])
+    await expect(
+      form(page).getByRole("button", { name, exact: true }),
+    ).toHaveCount(0);
+  expect(saves()).toHaveLength(0);
+});
+
+for (const [currency, invalid, valid, amount] of [
+  ["JPY", "1.1", "2", 2],
+  ["BHD", "0.0001", "0.125", 125],
+] as const) {
+  test(`${currency} transaction entry respects its minor-unit precision`, async ({
+    page,
+    context,
+  }) => {
+    await setup(page, origins.get(context)!, "en", currency);
+    await open(page);
+    await newTransaction(page, invalid);
+    await save(page);
+    await expect(
+      form(page).locator(".inline-transaction-form").getByRole("alert"),
+    ).toBeVisible();
+    expect(saves()).toHaveLength(0);
+    await form(page)
+      .getByRole("textbox", { name: commonEn.transactionAmount, exact: true })
+      .fill(valid);
+    await save(page);
+    await expect(form(page)).toHaveCount(0);
+    expect(saves()).toHaveLength(1);
+    expect(saves()[0]).toMatchObject({
+      transactions: [{ operation: "create", input: { amount } }],
+    });
+    expect((await balanceAndPayments()).balances).toEqual([
+      10000 - amount,
+      5000,
+    ]);
+  });
+}
+
+test("similar transaction warnings allow legitimate duplicate payments and row double-click opens editing", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  await open(page);
+  await transactionRow(page).locator(".transaction-row-values").dblclick();
+  await expect(
+    form(page).getByRole("textbox", {
+      name: commonEn.transactionAmount,
+      exact: true,
+    }),
+  ).toHaveValue("$5.00");
+  await form(page)
+    .getByRole("button", { name: commonEn.cancelTransaction, exact: true })
+    .click();
+  await newTransaction(page, "5.00");
+  await expect(
+    form(page)
+      .getByRole("status")
+      .filter({ hasText: commonEn.transactionDuplicate_one }),
+  ).toBeVisible();
+  await save(page);
+  await expect(form(page)).toHaveCount(0);
+  expect(saves()).toHaveLength(1);
+  expect(saves()[0]!.transactions).toHaveLength(1);
+  expect(
+    await state!.query(
+      `SELECT jsonb_build_object('payments',(SELECT count(*) FROM public.transactions),'balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}'));`,
+    ),
+  ).toEqual({ payments: 2, balance: 9500 });
 });

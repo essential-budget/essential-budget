@@ -42,7 +42,10 @@ export function DatePicker({
   const button = useRef<HTMLIonDatetimeButtonElement>(null);
   const restoreFocus = useRef(false);
   const [generation, setGeneration] = useState(0);
-  const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<"closed" | "presenting" | "presented">(
+    "closed",
+  );
+  const open = phase === "presented";
   const [today] = useState(() =>
     DateUtils.toDateOnlyString(new Date(), session.timeZone),
   );
@@ -121,10 +124,10 @@ export function DatePicker({
     return () => observer.disconnect();
   }, [open, generation, t]);
   useEffect(() => {
-    if (disabled) setOpen(false);
+    if (disabled) setPhase("closed");
   }, [disabled]);
   const dismissed = () => {
-    setOpen(false);
+    setPhase("closed");
     // Recreate both linked elements after dismissal so hidden scroll animations
     // cannot change the next visible month. The form remains the date authority.
     restoreFocus.current = !disabled;
@@ -159,10 +162,13 @@ export function DatePicker({
         </button>
       )}
       <StandardModalLayout
-        isOpen={open}
+        isOpen={phase !== "closed"}
         onClose={dismissed}
+        // Synchronize imperative opening before a dismissal can queue behind it.
+        // Date changes still require the completed presentation below.
+        onPresenting={() => setPhase("presenting")}
         onPresented={() => {
-          setOpen(true);
+          setPhase("presented");
         }}
         title={label}
         className="date-picker-calendar"
@@ -188,7 +194,7 @@ export function DatePicker({
             );
             if (day === null) return;
             onChange(day);
-            setOpen(false);
+            setPhase("closed");
           }}
         />
       </StandardModalLayout>

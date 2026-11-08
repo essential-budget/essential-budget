@@ -6122,5 +6122,45 @@
   "packages/platform/tests/occurrence-save-owner.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/core/src/transaction-editor.ts": {
+    "kind": "pure",
+    "reason": "Typed staged transaction rows, explicit operation derivation, original value preservation and reviewed rebasing"
+  },
+  "packages/core/tests/transaction-editor.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/core/src/occurrence-editor.ts": {
+    "kind": "pure",
+    "reason": "Pinned original occurrence and explicit staged payment operations form one validated Save intent with minimal actual posting references"
+  },
+  "packages/core/tests/occurrence-editor.unit.test.ts": {
+    "kind": "test",
+    "reason": "Independent field-only, combined Save, original-context and reference-boundary controls"
+  },
+  "packages/core/src/transaction-progress.ts": {
+    "kind": "pure",
+    "reason": "Shared retained transaction progress percentages and income/expense colors"
+  },
+  "packages/core/tests/transaction-progress.unit.test.ts": {
+    "kind": "test",
+    "reason": "Progress threshold, sign and safe amount boundary controls"
+  },
+  "apps/web/src/useTransactionEditor.ts": {
+    "kind": "effect",
+    "reason": "Mounted original transaction drafts, explicit staging and validation feedback"
+  },
+  "apps/web/src/InlineTransactionForm.tsx": {
+    "kind": "component",
+    "reason": "Retained controlled transaction fields and accessible validation feedback"
+  },
+  "apps/web/src/OccurrenceTransactions.tsx": {
+    "kind": "component",
+    "reason": "Retained transaction rows, progress, staging controls and scoped keyboard lifecycle"
+  },
+  "apps/web/tests/transaction-editor.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted draft staging, repeated capture, validation, dirty state and overflow interaction controls"
   }
 }

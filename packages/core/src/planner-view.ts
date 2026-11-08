@@ -1,3 +1,4 @@
+import { transactionProgress } from "./transaction-progress.js";
 import type { BudgetOccurrences } from "./budget-occurrences.js";
 import { presentBudgetOccurrences } from "./occurrence-presentation.js";
 import type { OccurrenceView } from "./occurrence-state.js";
@@ -71,33 +72,12 @@ export function createPlannerView(
       const account = accountMap.get(occurrence.accountId)!;
       const covered =
         occurrence.transactionTotal > 0 && occurrence.remainingAmount === 0;
-      const progress =
-        occurrence.plannedAmount === 0
-          ? 0
-          : (occurrence.transactionTotal / Math.abs(occurrence.plannedAmount)) *
-            100;
-      const progressTone =
-        occurrence.direction === "income"
-          ? progress >= 100
-            ? "success"
-            : progress >= 1
-              ? "warning"
-              : "medium"
-          : progress > 100
-            ? "danger"
-            : progress === 100
-              ? "warning"
-              : progress >= 1
-                ? "success"
-                : "medium";
-      const progressTextTone =
-        occurrence.direction === "income"
-          ? progress >= 100
-            ? "success"
-            : "medium"
-          : progress > 100
-            ? "danger"
-            : "medium";
+      const { progress, progressTone, progressTextTone, progressWidth } =
+        transactionProgress(
+          occurrence.transactionTotal,
+          occurrence.plannedAmount,
+          occurrence.direction,
+        );
       const periodDays = occurrence.period
         ? getDaysDifference(occurrence.period.end, occurrence.period.start) + 1
         : null;
@@ -133,7 +113,7 @@ export function createPlannerView(
         progress,
         progressTone,
         progressTextTone,
-        progressWidth: Math.min(100, progress),
+        progressWidth,
         amount:
           occurrence.transactionTotal > 0
             ? occurrence.remainingAmount

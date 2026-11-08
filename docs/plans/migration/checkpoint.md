@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## Staged transaction editor verified; continue resolution UI (2026-11-08)
+
+Based on **dccb91b** on **feature/schedule-timing**. All **2,037 units/215 files**,
+**231 pure files at per-file four-metric 100%**, **1,280 platform cases/115 files**,
+**36 SQL cases**, **64 editor cases**, **52 Planner cases**, six shared-modal cases,
+twenty smoke cases and seventeen static/build tasks pass. Inventory is **1,541
+handwritten files**. Frontend/migrations are **0.0.118 / 0149 / 0149**. Phase 06
+remains In progress; no whole acceptance row advances.
+
+The [editor evidence](evidence/06.4-transaction-editor.md) records staged manual
+payments and one atomic header Save through the existing owner. It preserves
+original context, exact retries, minimal reviewed payment patches, protected
+inspection, dirty drafts and keyboard cleanup. The calendar's early-dismissal
+reopening is corrected. Full visual comparison covers 72 English reference/current
+pairs and 72 Spanish captures. Sixty-two pairs match all selected measurements;
+ten phone pairs have 130 exact reviewed geometry corrections for containment and
+readable confirmation. Fonts/colors and all other measurements match. No pixel
+identity claim is made. D1375–D1395 retain findings and verified corrections; next
+unused defect is **D1396**.
+
+Private logs, twenty-four implementation hashes, all pure source/report bindings
+and 57 browser artifact hashes are under `.local/transaction-editor/`. Unit/platform/
+SQL evidence remains bound to unchanged relevant source; final static/components
+and browser gates verify the later calendar/style corrections. Heavy gates are
+serialized. The document finalizer is one-shot; do not rerun it.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.578s**. Hygiene covers **2,031 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions; the license inventory remains 1,287. Final audit
+verifies **32 changed files**, **1,559 portable links**, **24 implementation hashes**,
+all **231 pure source/report bindings**, **57 exact browser artifacts** and **zero
+owned disposable databases**. Privacy checks pass. D1395 preserves the correction
+from combined artifact counts to browser-only bindings; next unused defect is D1396.
+
+**Exact next action:** record this verified dependency locally if still uncommitted,
+then immediately implement retained Resolve Event/Delete Event controls and pinned
+confirmations. Follow private `.local/resolution-ui/next.md`. Add Transaction from
+the no-payment prompt must open the real editor with a clean prefill; it must not
+save or resolve automatically. Keep actual balance semantics, exact uncertainty,
+explicit conflict review, authority retirement, bilingual copy and visual evidence.
+Receipt correlation, durable resolution intent, shared ownership and pinned archived
+payment reads are already implemented; do not repeat those dependencies. Continue
+history undo, manual/bulk work and encrypted reports. GCP and desktop are deferred.
+No remote action; original ancestry remains unpublished.
+
 ## Shared combined Save owner verified; continue retained UI (2026-11-08)
 
 This dependency is based on **2bc08ce** on **feature/schedule-timing**. All **1,971

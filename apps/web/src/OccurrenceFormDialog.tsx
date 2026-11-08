@@ -9,7 +9,11 @@ import {
   occurrenceFormCommand,
   occurrenceFormDirty,
   occurrenceFormInput,
-  occurrenceMutationIntent,
+  occurrenceEditorIntent,
+  transactionFormBaseline,
+  transactionFormEditable,
+  rebaseTransactionEditor,
+  NumberUtils,
   platformError,
   platformErrorSchema,
   projectBudgetOccurrences,
@@ -17,7 +21,8 @@ import {
   type BudgetOccurrences,
   type OccurrenceFormBaseline,
   type OccurrenceFormDraft,
-  type OccurrenceMutationIntent,
+  type OccurrenceWriteIntent,
+  type TransactionFormBaseline,
   type PlannerOccurrenceRow,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "./LocaleProvider.js";
@@ -25,12 +30,16 @@ import { useApiRequest } from "./useApiRequest.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { VersionConflictModal } from "./VersionConflictModal.js";
 import { OccurrenceFields } from "./OccurrenceFields.js";
+import { useTransactionEditor } from "./useTransactionEditor.js";
+import { OccurrenceTransactions } from "./OccurrenceTransactions.js";
 import "./OccurrenceFormDialog.scss";
 
 /** One mounted dialog keeps one original target, draft and uncertain intent. */
 export function OccurrenceFormDialog({
   store,
   baseline,
+  original,
+  transactionBaseline,
   period,
   currency,
   onClose,
@@ -38,13 +47,15 @@ export function OccurrenceFormDialog({
 }: {
   store: BudgetOccurrenceCollection;
   baseline: OccurrenceFormBaseline;
+  original: BudgetOccurrences;
+  transactionBaseline: TransactionFormBaseline;
   period: PlannerOccurrenceRow["badgePeriod"];
   currency: string;
   onClose(): void;
   onParent(): void;
 }) {
   const { t } = useTranslation();
-  const { preferences } = useLocaleSession();
+  const { preferences, session } = useLocaleSession();
   const { request, requestOrThrow } = useApiRequest();
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const [format] = useState(() => ({
@@ -55,6 +66,12 @@ export function OccurrenceFormDialog({
     initialOccurrenceForm(baseline, format.currency, format.locale),
   );
   const [draft, setDraft] = useState(initial);
+  const transactions = useTransactionEditor(
+    transactionBaseline,
+    format.currency,
+    format.locale,
+    () => DateUtils.toDateOnlyString(new Date(), session.timeZone),
+  );
   const [openingWritable] = useState(
     () => state.permission === "owner" || state.permission === "edit",
   );
@@ -68,9 +85,10 @@ export function OccurrenceFormDialog({
     baseline: OccurrenceFormBaseline;
     fields: OccurrenceFormDraft;
     data: BudgetOccurrences;
+    transactions: TransactionFormBaseline;
   } | null>(null);
   const [conflictError, setConflictError] = useState<unknown>(null);
-  const command = useRef<OccurrenceMutationIntent | null>(null);
+  const command = useRef<OccurrenceWriteIntent | null>(null);
   const retryOperation = useRef<AbortController | null>(null);
   const mounted = useRef(true);
   const nameInput = useRef<HTMLIonInputElement | null>(null);
@@ -173,6 +191,13 @@ export function OccurrenceFormDialog({
           baseline: target,
           data: current.data,
           fields: initialOccurrenceForm(target, format.currency, format.locale),
+          transactions: transactionFormBaseline(current.data, {
+            budgetId: target.budgetId,
+            flowId: target.flowId,
+            scheduleId: target.scheduleId,
+            position: target.position,
+            dueDate: target.dueDate,
+          }),
         });
       })
       .catch((error: unknown) => {
@@ -183,7 +208,8 @@ export function OccurrenceFormDialog({
       });
     return () => owner.abort();
   }, [conflictEpoch, baseline, store, format, requestOrThrow, t]);
-  const save = async (signal: AbortSignal, target = baseline) => {
+  const save = async (signal: AbortSignal, review: typeof reviewed = null) => {
+    const target = review?.baseline ?? baseline;
     const current = store.getSnapshot();
     if (
       current.closed ||
@@ -216,12 +242,37 @@ export function OccurrenceFormDialog({
         until: fields.payOnDate,
         locale: format.locale,
       });
-      const value = occurrenceFormCommand(crypto.randomUUID(), target, fields, {
-        budgetId: current.budgetId,
-        occurrences: peers.openOccurrences,
-      });
+      const requestId = crypto.randomUUID();
+      const change = occurrenceFormDirty(initial, draft)
+        ? occurrenceFormCommand(requestId, target, fields, {
+            budgetId: current.budgetId,
+            occurrences: peers.openOccurrences,
+          })
+        : null;
+      const captured = transactions.capture();
+      const rows = review
+        ? rebaseTransactionEditor(
+            transactionBaseline.transactions,
+            captured,
+            review.transactions.transactions,
+          )
+        : captured;
+      const value = occurrenceEditorIntent(
+        requestId,
+        review?.data ?? original,
+        {
+          budgetId: target.budgetId,
+          flowId: target.flowId,
+          scheduleId: target.scheduleId,
+          position: target.position,
+          dueDate: target.dueDate,
+        },
+        change,
+        rows,
+        current.data,
+      );
       if (!value) return;
-      command.current = occurrenceMutationIntent(value, target.change);
+      command.current = value;
       setPinned(true);
     }
     const value = command.current;
@@ -270,7 +321,7 @@ export function OccurrenceFormDialog({
     setRetrying(true);
     setConflictError(null);
     try {
-      await save(owner.signal, reviewed.baseline);
+      await save(owner.signal, reviewed);
       if (!owner.signal.aborted) onClose();
     } catch (error) {
       if (!owner.signal.aborted) setConflictError(error);
@@ -290,7 +341,10 @@ export function OccurrenceFormDialog({
           if (!readOnly) void nameInput.current?.setFocus();
         }}
         busy={showConflict || retrying}
-        dirty={!readOnly && occurrenceFormDirty(initial, draft)}
+        dirty={
+          !readOnly &&
+          (occurrenceFormDirty(initial, draft) || transactions.dirty)
+        }
         {...(writable ? { onSave: (signal: AbortSignal) => save(signal) } : {})}
         saveDisabled={
           conflict ||
@@ -373,6 +427,21 @@ export function OccurrenceFormDialog({
             locale={format.locale}
             nameInput={nameInput}
           />
+          {transactionBaseline.category.type !== "transfer" && (
+            <OccurrenceTransactions
+              editor={transactions}
+              baseline={transactionBaseline}
+              planned={
+                input?.amount ??
+                baseline.change?.amount ??
+                baseline.schedule.amount
+              }
+              currency={format.currency}
+              locale={format.locale}
+              disabled={Boolean(disabled)}
+              readOnly={readOnly}
+            />
+          )}
         </IonList>
       </StandardModalLayout>
       {showConflict && (
@@ -445,6 +514,40 @@ export function OccurrenceFormDialog({
                 </dd>
                 <dt>{t("flowNotes")}</dt>
                 <dd>{reviewed.fields.description || "\u00a0"}</dd>
+                <dt>{t("transactions")}</dt>
+                <dd>
+                  <p>{t("transactionConflictHelp")}</p>
+                  {reviewed.transactions.transactions.length === 0 ? (
+                    t("transactionNone")
+                  ) : (
+                    <ul>
+                      {reviewed.transactions.transactions.map((row) => (
+                        <li key={row.id}>
+                          {t(
+                            row.description
+                              ? "transactionSummaryDescription"
+                              : "transactionSummary",
+                            {
+                              date: DateUtils.formatDate(
+                                row.date,
+                                format.locale,
+                              ),
+                              amount: NumberUtils.formatCurrency(
+                                row.amount,
+                                format.currency,
+                                format.locale,
+                              ),
+                              description: row.description ?? "",
+                            },
+                          )}
+                          {!transactionFormEditable(row) && (
+                            <p>{t("transactionProtected")}</p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
               </dl>
             ) : undefined
           }

@@ -5,6 +5,31 @@ The unit suites in `packages/core/tests/` exercise the pure boundary. These
 schemas describe calculation inputs and primitives, not complete entity RPCs
 or evidence that database permissions and persistence work.
 
+## Staged occurrence transactions
+
+`initialTransactionEditor`, `applyTransactionEditorDraft`,
+`removeTransactionEditorRow` and `transactionEditorOperations` retain actual
+original payments separately from new local operation identities. Repeated capture
+replaces the same new row; existing edits preserve untouched null, empty and
+whitespace descriptions. Minimal versioned patches and explicit deletions retain
+protected-row checks. `transactionEditorTotal` uses safe minor-unit arithmetic;
+`transactionEditorDuplicateCount` supplies an advisory warning without prohibiting
+legitimate equal payments.
+
+`rebaseTransactionEditor` applies only explicitly reviewed edits to a current
+complete baseline. Missing or newly protected edited originals remain conflicts;
+current unedited fields and newly arrived payments survive. `occurrenceEditorIntent`
+builds one combined header Save from the original complete occurrence read and
+staged rows, retaining the older field-only family when payments are unchanged.
+It keeps original posting references while allowing actual newly selected targets
+from the current read. Client helpers never manufacture persisted payment IDs,
+account balances or committed versions.
+
+`transactionProgress` shares safe progress and color calculations between Planner
+and the editor. It distinguishes the retained editor's exact-goal text tone from
+Planner's existing text tone, clamps the bar width and preserves the displayed
+percentage above one hundred.
+
 ## Occurrence mutation state
 
 `initialOccurrenceRecords`, `applyOccurrenceRead`, `applyOccurrenceReceipt` and

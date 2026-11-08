@@ -34,7 +34,10 @@ import {
   resolvePlannerViewMode,
   plannerViewPath,
   advancePlannerNavigation,
-  occurrenceFormBaseline,
+  budgetOccurrencesSchema,
+  transactionFormBaseline,
+  type TransactionFormBaseline,
+  type BudgetOccurrences,
   type OccurrenceFormBaseline,
   type PlannerOccurrenceRow,
   type PlannerNavigationMemory,
@@ -186,6 +189,8 @@ export function PlannerView({
   const [editorClosed, setEditorClosed] = useState(0);
   const [occurrenceDialog, setOccurrenceDialog] = useState<{
     baseline: OccurrenceFormBaseline;
+    original: BudgetOccurrences;
+    transactions: TransactionFormBaseline;
     period: PlannerOccurrenceRow["badgePeriod"];
   } | null>(null);
   useEffect(() => {
@@ -294,14 +299,20 @@ export function PlannerView({
       async () => {
         const current = store.getSnapshot();
         const occurrence = row.occurrence;
-        const baseline = occurrenceFormBaseline(current.data, {
+        const original = budgetOccurrencesSchema.parse(current.data);
+        const transactions = transactionFormBaseline(original, {
           budgetId: current.budgetId,
           flowId: occurrence.flowId,
           scheduleId: occurrence.scheduleId,
           position: occurrence.position,
           dueDate: occurrence.dueDate,
         });
-        setOccurrenceDialog({ baseline, period: row.badgePeriod });
+        setOccurrenceDialog({
+          baseline: transactions.occurrence,
+          original,
+          transactions,
+          period: row.badgePeriod,
+        });
       },
       { context: t(occurrenceWritable ? "editOccurrence" : "viewOccurrence") },
     );
@@ -675,6 +686,8 @@ export function PlannerView({
         <OccurrenceFormDialog
           store={store}
           baseline={occurrenceDialog.baseline}
+          original={occurrenceDialog.original}
+          transactionBaseline={occurrenceDialog.transactions}
           period={occurrenceDialog.period}
           currency={currency}
           onClose={() => {

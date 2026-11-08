@@ -11,12 +11,12 @@ const valueSchema = transactionEntitySchema.pick({
   description: true,
 });
 const prefillSchema = z.union([valueSchema, transactionEntitySchema]);
-const draftSchema = z.strictObject({
+export const transactionFormDraftSchema = z.strictObject({
   date: z.string(),
   amountText: z.string(),
   description: z.string(),
 });
-export type TransactionFormDraft = z.infer<typeof draftSchema>;
+export type TransactionFormDraft = z.infer<typeof transactionFormDraftSchema>;
 export type TransactionFormInput = z.infer<typeof valueSchema>;
 
 /** Actual payment rows and effective posting context belong to one original complete read. */
@@ -105,7 +105,7 @@ export function transactionFormInput(
   currency: string,
   locale: string,
 ): TransactionFormInput | null {
-  const parsed = draftSchema.safeParse(input);
+  const parsed = transactionFormDraftSchema.safeParse(input);
   if (!parsed.success) return null;
   let amount: number;
   try {
@@ -126,8 +126,8 @@ export function transactionFormDirty(
   current: TransactionFormDraft,
 ): boolean {
   return (
-    JSON.stringify(draftSchema.parse(initial)) !==
-    JSON.stringify(draftSchema.parse(current))
+    JSON.stringify(transactionFormDraftSchema.parse(initial)) !==
+    JSON.stringify(transactionFormDraftSchema.parse(current))
   );
 }
 
@@ -141,7 +141,7 @@ export function pendingTransactionForm(
   | { status: "blank" }
   | { status: "invalid" }
   | { status: "valid"; value: TransactionFormInput } {
-  const draft = draftSchema.safeParse(input);
+  const draft = transactionFormDraftSchema.safeParse(input);
   if (!draft.success) return { status: "invalid" };
   if (
     creating &&

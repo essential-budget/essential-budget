@@ -2,6 +2,40 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  transactionDuplicate_one:
+    "A transaction with this date and amount is already listed. Save only if this is another payment.",
+  transactionDuplicate_other:
+    "{{count}} transactions with this date and amount are already listed. Save only if this is another payment.",
+  transactionHelp:
+    "Add transactions manually to track actual amounts against this budgeted flow.\n\nChanges stay in this editor until you save the event.",
+  transactionSummary: "{{date}}: {{amount}}",
+  transactionSummaryDescription: "{{date}}: {{amount}} · {{description}}",
+  transactions: "Transactions",
+  addTransaction: "Add transaction",
+  editTransaction: "Edit transaction",
+  deleteTransaction: "Delete transaction",
+  saveTransaction: "Save transaction",
+  cancelTransaction: "Cancel transaction",
+  transactionDeleteAction: "Delete",
+  transactionDate: "Date",
+  transactionDateRequired: "Choose a valid transaction date.",
+  transactionAmount: "Transaction amount",
+  transactionAmountPositive: "Enter an amount greater than zero.",
+  transactionDescription: "Description (optional)",
+  transactionDescriptionPlaceholder: "e.g., Grocery purchase",
+  transactionDescriptionInvalid:
+    "Enter a valid description of up to 1,000 characters.",
+  transactionProgress: "Transaction progress",
+  transactionProgressAmounts: "{{total}} of {{planned}}",
+  transactionOver: "({{amount}} over)",
+  transactionUnder: "({{amount}} under)",
+  transactionDeletePrompt: "Delete {{amount}} transaction?",
+  transactionProtected: "This transaction cannot be edited here.",
+  transactionTotalUnavailable:
+    "The transaction total is outside the supported amount range.",
+  transactionNone: "No transactions.",
+  transactionConflictHelp:
+    "Current transactions are shown below. Retry applies only your staged changes. A changed or removed payment may require reopening the event.",
   editOccurrenceAction: "Edit Event",
   viewOccurrenceAction: "View Event",
   editOccurrence: "Edit Flow Event",
@@ -1003,6 +1037,40 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  transactionDuplicate_one:
+    "Ya hay una transacción con esta fecha e importe. Guarda solo si se trata de otro pago.",
+  transactionDuplicate_other:
+    "Ya hay {{count}} transacciones con esta fecha e importe. Guarda solo si se trata de otro pago.",
+  transactionHelp:
+    "Agrega transacciones manualmente para registrar los importes reales de este flujo presupuestado.\n\nLos cambios permanecen en este editor hasta que guardes el evento.",
+  transactionSummary: "{{date}}: {{amount}}",
+  transactionSummaryDescription: "{{date}}: {{amount}} · {{description}}",
+  transactions: "Transacciones",
+  addTransaction: "Agregar transacción",
+  editTransaction: "Editar transacción",
+  deleteTransaction: "Eliminar transacción",
+  saveTransaction: "Guardar transacción",
+  cancelTransaction: "Cancelar transacción",
+  transactionDeleteAction: "Eliminar",
+  transactionDate: "Fecha",
+  transactionDateRequired: "Elige una fecha válida para la transacción.",
+  transactionAmount: "Importe de la transacción",
+  transactionAmountPositive: "Ingresa un importe mayor que cero.",
+  transactionDescription: "Descripción (opcional)",
+  transactionDescriptionPlaceholder: "p. ej., Compra de alimentos",
+  transactionDescriptionInvalid:
+    "Ingresa una descripción válida de hasta 1.000 caracteres.",
+  transactionProgress: "Progreso de las transacciones",
+  transactionProgressAmounts: "{{total}} de {{planned}}",
+  transactionOver: "({{amount}} de más)",
+  transactionUnder: "({{amount}} de menos)",
+  transactionDeletePrompt: "¿Eliminar la transacción de {{amount}}?",
+  transactionProtected: "Esta transacción no se puede editar aquí.",
+  transactionTotalUnavailable:
+    "El total de las transacciones está fuera del rango de importes admitido.",
+  transactionNone: "No hay transacciones.",
+  transactionConflictHelp:
+    "Las transacciones actuales se muestran a continuación. Reintentar aplica solo tus cambios pendientes. Si un pago cambió o se eliminó, puede que debas volver a abrir el evento.",
   editOccurrenceAction: "Editar evento",
   viewOccurrenceAction: "Ver evento",
   editOccurrence: "Editar evento de flujo",

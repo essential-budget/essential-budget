@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1531 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1541 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Staged transaction editor in 06.4
+
+Three new pure modules and their unit suites model staged rows, pinned header
+intent and shared progress. Four mounted UI/style modules and a component suite
+connect them to the existing dialog and owner. Inventory is 1,541 handwritten files
+and 231 pure TypeScript files. All four pure metrics remain per-file 100% across
+2,037 units. All 1,280 platform cases, 36 SQL cases, 64 editor cases, 52 Planner
+cases, six shared-modal cases, twenty smoke cases and seventeen static/build tasks
+pass, including thirty-five component cases. Visual comparison covers 72 pairs and
+72 Spanish captures with only the exact reviewed responsive geometry differences.
+Frontend/migrations are 0.0.118/0149/0149. See
+[editor evidence](../plans/migration/evidence/06.4-transaction-editor.md).
 
 ## Shared combined Save ownership in 06.4
 

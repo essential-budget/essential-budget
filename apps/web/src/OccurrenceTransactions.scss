@@ -1,0 +1,238 @@
+.eb-form ion-item.occurrence-transactions-item {
+  overflow: hidden;
+}
+
+.occurrence-transactions {
+  width: 100%;
+  min-width: 0;
+
+  .transaction-section-header > .eb-icon-button,
+  .transaction-edit-button {
+    color: var(--ion-color-primary);
+  }
+
+  .transaction-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .transaction-progress {
+    flex: 1;
+    min-width: 0;
+    margin: 0 12px;
+    padding-top: 8px;
+  }
+
+  .transaction-progress-track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #ccc;
+
+    > div {
+      height: 100%;
+    }
+  }
+
+  .transaction-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+
+    > small {
+      color: var(--ion-color-medium);
+    }
+
+    > ion-text {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+
+  .transaction-over {
+    color: var(--ion-color-danger);
+
+    &[data-direction="income"] {
+      color: var(--ion-color-success);
+    }
+  }
+
+  .transaction-under {
+    color: var(--ion-color-success);
+
+    &[data-direction="income"] {
+      color: var(--ion-color-warning);
+    }
+  }
+
+  .transaction-duplicate-warning {
+    margin: 8px 0;
+  }
+
+  .transaction-row {
+    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: var(--ion-color-light);
+  }
+
+  .transaction-row-values {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .transaction-row-description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .transaction-row-amount {
+    flex-shrink: 0;
+  }
+
+  .new-transaction-form {
+    margin-top: 12px;
+    margin-bottom: 8px;
+  }
+
+  .transaction-protected {
+    color: var(--ion-color-medium);
+  }
+
+  .transaction-row-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 4px;
+
+    > button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+
+    .transaction-delete-button .eb-icon {
+      color: var(--ion-color-danger);
+    }
+  }
+
+  .transaction-delete-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border: 1px solid rgb(var(--ion-color-danger-rgb), 0.4);
+    border-radius: 8px;
+    background: rgb(var(--ion-color-danger-rgb), 0.1);
+
+    > ion-text {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .transaction-delete-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+}
+
+.inline-transaction-form {
+  position: relative;
+  padding: 8px;
+  border: 2px solid var(--ion-color-primary);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: var(--ion-background-color);
+
+  .inline-transaction-actions {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 1;
+    display: flex;
+    gap: 4px;
+
+    .eb-icon-button {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      color: var(--ion-color-primary);
+    }
+  }
+
+  .inline-transaction-fields {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding-right: 88px;
+
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .transaction-description-input {
+    --background: var(--ion-color-light);
+    --padding-start: 8px;
+    --padding-end: 8px;
+
+    border-radius: 4px;
+  }
+}
+
+@media (width <= 600px) {
+  .occurrence-transactions {
+    .transaction-delete-confirmation {
+      flex-wrap: wrap;
+
+      > ion-text {
+        flex-basis: 100%;
+      }
+    }
+
+    .transaction-delete-actions {
+      margin-inline-start: auto;
+    }
+
+    .transaction-progress {
+      flex: 1 1 100%;
+      margin: 0;
+      padding-top: 0;
+      padding-bottom: 12px;
+      order: 1;
+    }
+  }
+
+  .inline-transaction-fields {
+    flex-direction: column;
+  }
+}

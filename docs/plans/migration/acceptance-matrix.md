@@ -1,5 +1,18 @@
 # Acceptance and evidence matrix
 
+The [06.4 staged transaction editor](evidence/06.4-transaction-editor.md) combines
+inline payment work and occurrence fields in one atomic header Save. Pinned
+originals, exact recovery and reviewed minimal conflict patches remain intact.
+All **2,037 units**, **231 pure files at per-file four-metric 100%**, **1,280 platform
+cases**, **36 SQL cases**, **64 editor cases**, **52 Planner cases**, six shared-modal
+cases, twenty smoke cases and seventeen static/build tasks pass. Visual evidence
+covers 72 reference/current pairs and 72 Spanish captures, with 130 explicitly
+reviewed responsive geometry differences and zero unexpected differences.
+D1375–D1395 preserve findings and verified corrections. Frontend/migrations are
+**0.0.118 / 0149 / 0149**. Continue retained resolve/delete controls, then history,
+manual/bulk work and encrypted reports. Phase 06 remains In progress; no whole
+acceptance row advances. GCP and desktop remain outside the website/PWA critical path.
+
 The [06.4 shared combined Save owner](evidence/06.4-occurrence-save-ownership.md)
 persists one original command, strips its internal context for dispatch and recovers
 it unchanged after newer reads remove original rows. Multiple deletion/creation

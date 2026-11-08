@@ -14,6 +14,7 @@ import "./StandardModalLayout.scss";
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onPresenting?: () => void;
   onPresented?: () => void;
   title: string;
   children: ReactNode;
@@ -50,6 +51,7 @@ function releasePageAfterModalRemoval() {
 export function StandardModalLayout({
   isOpen,
   onClose,
+  onPresenting,
   onPresented,
   title,
   children,
@@ -194,6 +196,7 @@ export function StandardModalLayout({
         if (!busy && !pending && !confirming)
           void modal.current?.dismiss(undefined, "backdrop");
       }}
+      onWillPresent={() => onPresenting?.()}
       onDidPresent={() => {
         synchronizeLabel();
         onPresented?.();

@@ -1,3 +1,26 @@
+export {
+  budgetOccurrencesSchema,
+  dateOnlySchema,
+  transactionFormBaseline,
+  initialTransactionForm,
+  pendingTransactionForm,
+  transactionFormEditable,
+  transactionFormDirty,
+  initialTransactionEditor,
+  applyTransactionEditorDraft,
+  removeTransactionEditorRow,
+  transactionEditorOperations,
+  transactionEditorTotal,
+  transactionEditorDuplicateCount,
+  rebaseTransactionEditor,
+  occurrenceEditorIntent,
+  transactionProgress,
+  type TransactionFormBaseline,
+  type TransactionFormDraft,
+  type TransactionEditorRow,
+  type TransactionEditorTarget,
+  type OccurrenceWriteIntent,
+} from "@essential-budget/core";
 export { refreshFinancialCollections } from "./financial-refresh.js";
 export {
   resolvePlannerGridPreferences,

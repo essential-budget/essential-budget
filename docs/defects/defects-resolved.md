@@ -1,5 +1,362 @@
 # Resolved defects
 
+## D1395: Final audit confuses combined artifacts with browser-only bindings
+
+The final transaction-editor audit stops at its assumed count of 62 browser
+artifacts. Both recorded browser manifests and the unchanged current output contain
+57 web files; the hygiene gate's 62 includes five separate Edge artifacts. Preserve
+the original manifests and all successful gate evidence. Correct this distinction
+in the audit and current documentation, verify every recorded hash and the exact
+web file set, and rerun the audit without changing the build or browser results.
+
+Resolution: the audit now requires all 57 exact web files and their recorded hashes.
+The five Edge files remain in the separate 62-artifact hygiene scope. Current
+documentation distinguishes these counts; no source, artifact or passing test result
+is changed. Final audit completion is recorded in the editor evidence.
+
+## D1383: Initial transaction presentation differs from the retained reference
+
+Read-only reference review finds that the first transaction UI uses a detached
+section instead of the list's padded item, changes the small date/ellipsis text
+and separate amount layout, omits the section help control, uses larger row action
+buttons and different progress spacing, and opens a blank date rather than today's
+local date. The reference's operational quota remains intentionally excluded by
+the product contract. Correct these presentation/default differences while keeping
+the new atomic save and original-context behavior. Capture matched actual reference
+and current states, including narrow/enlarged layouts, before claiming visual parity.
+
+D1383 follow-up: the corrected adapters complete all six narrow English pairs and
+six Spanish captures in 12.525 seconds. List, new form, edited row, view and
+transfer measurements match. Ten deletion-mode differences trace to the added
+phone-only confirmation wrapping and missing grouped action container. Preserve
+`.local/transaction-editor/visual-quick-third`; restore the retained action group
+and wrapping before the complete viewport/theme/text-size comparison.
+
+Resolution: restore the retained padded item, help, progress, row typography,
+amount/action layout, inline controls and scoped current-date default. The final
+comparison captures 72 English reference/current pairs and 72 Spanish states in
+127.374 seconds, with zero unexpected measured differences. Ten phone pairs retain
+130 explicitly reviewed geometry differences for D1390/D1394 accessibility fixes;
+the other sixty-two pairs match all measured properties. This is selected geometry,
+font and color evidence, not pixel identity. Source/clock/component and visual
+bindings remain under `.local/transaction-editor/`.
+
+## D1389: Transaction action colors are missing from the visual comparison
+
+Manual inspection of the complete transaction captures finds black Add and Edit
+icons on the dark background. Their new containers do not apply the retained
+primary color, and the private comparison measures container geometry but not
+individual icon colors. Preserve the first complete 72-pair/72-Spanish captures
+under `.local/transaction-editor/final-first-visual`; its zero measured differences
+do not establish full visual parity. Apply the retained action colors, extend the
+comparison to the actual icons, and inspect the corrected narrow dark states.
+
+Resolution: Add and Edit use the retained primary color; native row buttons inherit
+the text styling while keeping fixed icon bounds. The full comparison includes
+actual add/edit/delete SVGs and progress fill, and all measured colors and typography
+match. Manual review confirms visible dark-mode actions. The final graph passes
+72 pairs and 72 Spanish captures in 127.374 seconds; only the separately reviewed
+responsive geometry differs. Evidence: `.local/transaction-editor/verified-visual/`.
+
+## D1390: Enlarged transaction content is clipped inside its padded list item
+
+Manual review of the 393-pixel, 150% text new-form capture finds that the section
+extends ten pixels past the list item's right edge. The retained reference shares
+this clipping. The initial check only compares the modal scroll width, which cannot
+detect descendants clipped by the item's overflow. Preserve the complete initial
+captures and measurements. Allow the transaction section to shrink within its
+padded item, assert visible descendant bounds in both languages, and record any
+intentional geometry difference from the clipped reference explicitly.
+
+Follow-up: section min-width alone is insufficient. The 9.826-second focused
+comparison stops on the same enlarged new form, and a separate DOM diagnostic
+shows automatic minimum widths in the item's shadow flex containers inheriting
+visible overflow. Apply the existing item containment pattern to this section,
+then keep the descendant-bound assertions. Original captures and both diagnostics
+remain under `.local/transaction-editor/`.
+
+Resolution: use the scoped item overflow containment pattern plus a shrinkable
+section. All current captured section and control bounds fit, including 393-pixel
+150% text in both languages. Explicit reference/current measurements preserve the
+intentional width and dependent-position corrections instead of calling the clipped
+reference correct. Full visual verification passes 72 pairs and 72 Spanish captures
+with zero unexpected differences; 130 reviewed geometry differences across ten
+phone pairs include D1394. Evidence: `.local/transaction-editor/verified-visual/`.
+
+## D1393: Expanded visual comparison does not select the reference row icons
+
+The corrected keyboard case passes both engines, then the expanded visual harness
+stops because the reference returns twelve measured nodes and the current section
+fourteen. Reference row actions contain plain SVG icons, while the new selectors
+require the shared icon class. Preserve the 2.634-second diagnostic under
+`.local/transaction-editor/fix-fourth-visual`. Select the actual SVG in both row
+actions and retain equal-node and icon-color comparisons.
+
+Resolution: select the actual SVG inside each reference/current row action. Equal
+node counts, dimensions, colors and typography remain required. The expanded full
+comparison passes 72 English pairs and 72 Spanish captures with zero unexpected
+differences. The only accepted differences are the exact separately reviewed
+responsive geometry entries. Evidence: `.local/transaction-editor/verified-visual/`.
+
+## D1394: Narrow Spanish confirmation fragments words after containment
+
+The contained 393-pixel, 150% Spanish capture fits its controls but leaves only a
+thin text column beside Cancel/Delete, splitting the confirmation into word
+fragments. The percentage also splits its number and symbol. Preserve
+`.local/transaction-editor/fix-sixth-visual/393-light-1.5-delete-spanish.png`.
+Let the confirmation text occupy its own row on phones, retain the grouped actions
+below it, and keep the percentage together. Record these responsive corrections
+as intentional reference differences and inspect the resulting bilingual captures.
+
+Resolution: phone confirmation text takes its own row above the grouped actions,
+and progress percentages cannot split their number and symbol. Manual review of
+the corrected enlarged Spanish capture confirms readable text and reachable actions.
+The complete comparison passes 72 pairs and 72 Spanish captures with bounded controls
+and zero unexpected differences. The exact responsive geometry differences are
+preserved in the reviewed comparison record, together with D1390. Evidence:
+`.local/transaction-editor/fix-seventh-visual/` and `verified-visual/`.
+
+## D1391: Optional presentation callback violates exact optional event typing
+
+The first calendar correction graph passes fourteen of seventeen static tasks,
+then rejects forwarding a possibly undefined callback to Ionic's exact optional
+event property. Preserve `.local/transaction-editor/fix-static.txt` (12.254 seconds
+controller time). Always supply a handler that conditionally invokes the optional
+callback; retain strict typing and rerun the static graph before browser checks.
+
+Resolution: an always-present handler conditionally invokes the optional callback. All seventeen static/build tasks and thirty-five component cases pass in the corrected graph (17.042 seconds controller time); strict optional typing remains enabled. Evidence: `.local/transaction-editor/fix-second-static.txt`.
+
+## D1385: Nested calendar Escape control lacks a presentation/focus boundary
+
+The first transaction browser run fails its nested-calendar Escape assertion in
+Chromium: the calendar remains mounted after the key is sent immediately after
+its trigger click. The retained trace shows no preceding calendar presentation or
+focus assertion. Preserve the keyboard case's trace and screenshots under
+`.local/transaction-editor/browser-first-results`. Establish the actual focused
+calendar boundary before the key, keep both nested and inline dismissal assertions,
+and investigate further if it still fails. Do not infer a production root cause
+or weaken the existing deadline from this initial timing evidence.
+
+D1385 follow-up: the complete browser run still fails the same calendar-dismissal
+assertion after the Close control is explicitly visible and focused. The initial
+focus-only hypothesis is insufficient. Preserve the complete run's trace and
+inspect actual overlay ordering and keyboard handling before changing behavior.
+
+Trace review shows the focused calendar has no controlled open attribute when
+Escape is dispatched, then reappears with a higher overlay index and the open
+attribute. Its late presented callback changes the controlled state and queues
+another presentation behind the already-requested dismissal. Synchronize opening
+at the beginning of presentation, keep date commits disabled until presentation
+finishes, and preserve the original early-Escape assertion and deadline. The first
+complete graph passes 62 cases and fails this case in both engines (8m38.709s).
+
+Resolution: the shared modal exposes the beginning of presentation, and the calendar synchronizes controlled opening there while keeping date commits gated on completed presentation. Both full keyboard cases now pass, including the original early nested Escape, separate inline Escape, discard/keep behavior, retained amount, listener cleanup and zero writes. No assertion or deadline is relaxed. Evidence: `.local/transaction-editor/fix-fourth-keyboard.txt`, two cases and four tasks in 27.904s. The full editor regression graph remains required.
+
+## D1392: Draft-retention test lacks a settled currency blur boundary
+
+After the calendar lifecycle correction, both focused keyboard cases pass nested
+and inline Escape and reach discard cancellation, then fail because the assertion
+expects `$2.50` although the helper entered `2.50`. The initial hypothesis is that raw draft text should remain. Preserve the
+dismissal, cleanup and zero-write checks while checking the actual input contract. Preserve
+`.local/transaction-editor/fix-second-keyboard.txt` and traces (38.511s).
+
+Follow-up: the next run returns the opposite formatted value and fails the raw
+expectation (33.365 seconds controller time). Inspection confirms that the shared
+input deliberately formats valid text on blur. Establish an explicit focused blur
+and verify its formatted value before opening discard confirmation; then assert
+that exact value after Keep Editing. Neither expected spelling alone establishes
+that lifecycle boundary. Both runs already pass nested and inline Escape.
+
+Resolution: explicitly focus and blur the amount and assert the shared formatter’s `$2.50` before opening discard confirmation; Keep Editing must preserve that exact value. Both complete keyboard cases pass in 27.904s with all dismissal, cleanup and zero-write assertions intact. Evidence: `.local/transaction-editor/fix-fourth-keyboard.txt`.
+
+## D1384: New-row deletion test loses its locator when confirmation replaces text
+
+The first transaction browser run reaches deletion confirmation but times out
+at 45 seconds because the synthetic purchase description used to locate the row
+is intentionally replaced by the confirmation prompt. Preserve the staged-delete
+trace under `.local/transaction-editor/browser-first-results`. Bind the row by its
+actual stable operation identity before opening confirmation, retain all deletion
+and balance assertions, and rerun both engines.
+
+Resolution: bind the staged row by its actual operation identity before its
+confirmation replaces the description. Both Chromium and WebKit deletion cases
+pass in the complete first graph, retaining cancellation, re-edit, original
+refund, exact command and balance assertions. That graph reports 62 passed and
+two calendar failures in 8m38.709s; D1385 separately tracks those failures.
+Evidence: `.local/transaction-editor/final-first-editor.txt`.
+
+## D1388: Blank reference form omits its optional warning component adapter
+
+The next visual run establishes one narrow list pair with no measured differences,
+then stops while rendering the reference new form because its optional warning
+component is not bound (8.020 seconds). Preserve
+`.local/transaction-editor/visual-quick-second.txt` and captured pair. Complete the
+private adapter for the blank-warning state and its legacy empty-money display
+semantics; do not suppress runtime errors or remove the new-form visual case.
+
+Resolution: the native-clock diagnostic reports the valid recurring target at
+position one, where the injected clock had reported zero. The private harness
+uses the native clock and an explicit current date for new-row reference display.
+Reference currency calls now supply their locale, and the blank warning-state
+adapter is bound. Six narrow pairs and six Spanish states render without runtime
+errors in 12.525 seconds; D1383 separately tracks measured deletion layout drift.
+Evidence: `.local/transaction-editor/visual-quick-third.txt` and result record.
+
+## D1387: Reference display adapter omits an explicit currency locale
+
+The native-clock visual diagnostic reaches rendering but the reference adapter
+calls the new shared currency formatter without its required locale (6.940
+seconds). Preserve `.local/transaction-editor/visual-clock-native.txt` and its
+server/result records. Supply an explicit English locale in the private reference
+adapter, keeping the captured reference JSX and product formatter unchanged.
+
+Resolution: the native-clock diagnostic reports the valid recurring target at
+position one, where the injected clock had reported zero. The private harness
+uses the native clock and an explicit current date for new-row reference display.
+Reference currency calls now supply their locale, and the blank warning-state
+adapter is bound. Six narrow pairs and six Spanish states render without runtime
+errors in 12.525 seconds; D1383 separately tracks measured deletion layout drift.
+Evidence: `.local/transaction-editor/visual-quick-third.txt` and result record.
+
+## D1386: Visual fixture rejects its original recurring target before rendering
+
+The first narrow visual comparison exits before rendering either side because
+its synthetic January recurring target is rejected as invalid input (7.181
+seconds). The owned server stops and the copied fixture is removed. Preserve
+`.local/transaction-editor/visual-quick-first.txt` and its result record. Diagnose
+the private fixture and clock boundary without weakening production target
+validation or claiming any visual comparison passed.
+
+Resolution: the native-clock diagnostic reports the valid recurring target at
+position one, where the injected clock had reported zero. The private harness
+uses the native clock and an explicit current date for new-row reference display.
+Reference currency calls now supply their locale, and the blank warning-state
+adapter is bound. Six narrow pairs and six Spanish states render without runtime
+errors in 12.525 seconds; D1383 separately tracks measured deletion layout drift.
+Evidence: `.local/transaction-editor/visual-quick-third.txt` and result record.
+
+## D1382: Component fixture imports private files across workspace boundaries
+
+The next graph passes one of six started tasks before source-boundary validation
+rejects two private core-test imports in the new mounted editor test (1.421
+seconds). Preserve `.local/transaction-editor/ui-review-corrected.txt`. A failed
+text replacement leaves those imports unchanged, so the subsequent graph repeats
+the finding (one of six tasks, 1.678 seconds, `ui-review-boundary.txt` in the same
+evidence directory). Keep the component fixture local and construct it through
+the public platform contract; do not widen the boundary or remove the controls.
+
+Resolution: browser event constructors now come from the locator document, and
+the mounted test uses a local synthetic fixture through the public platform API.
+All 15 tasks pass in 18.995 seconds, including 34 components across seven files
+and classification of 1,541 source files. Evidence:
+`.local/transaction-editor/ui-review-local.txt`.
+
+## D1381: Browser keyboard cleanup assertion uses unavailable script globals
+
+The broader UI review graph passes 13 of 15 tasks, including all 30 existing
+component tests, but root type checking rejects bare document and KeyboardEvent
+globals in the new browser-evaluated cleanup assertion (18.65 seconds). Preserve
+`.local/transaction-editor/ui-review-static.txt`. Obtain both from the locator
+element's browser document/window and rerun the graph; do not add DOM globals to
+the repository script environment or remove the cleanup assertion.
+
+Resolution: browser event constructors now come from the locator document, and
+the mounted test uses a local synthetic fixture through the public platform API.
+All 15 tasks pass in 18.995 seconds, including 34 components across seven files
+and classification of 1,541 source files. Evidence:
+`.local/transaction-editor/ui-review-local.txt`.
+
+## D1380: Conflict payment preview bypasses translated sentence formatting
+
+The first root/component graph stops at localization before any of three started
+tasks completes (1.241 seconds). The new current-payment preview embeds a colon
+and description separator in JSX instead of using catalog interpolation. Preserve
+`.local/transaction-editor/root-component-first.txt`; move the complete sentence
+formats into both typed catalogs and rerun the graph. Keep all preview data and
+localization enforcement.
+
+Resolution: complete payment preview sentences now use typed English and Spanish
+catalog interpolation. The source/localization gate passes in the next graph;
+that graph separately finds D1381 in the browser cleanup test. Evidence:
+`.local/transaction-editor/ui-review-static.txt`.
+
+## D1379: Transaction UI helpers are absent from the feature-facing export boundary
+
+The second UI graph passes seven of ten tasks but the web bundle refuses missing
+exports for the new editor helpers and the existing complete-read and pinned
+transaction form helpers (10.952 seconds). Core exports alone do not expose these
+to features through the explicit platform boundary. Preserve
+`.local/transaction-editor/ui-static-second.txt`; add the narrow required platform
+re-exports, retain the boundary, and rerun the complete graph.
+
+Resolution: the accepted color spelling and narrow feature-facing re-exports
+are in place. The complete UI graph passes all ten build, lint, stylesheet and
+type tasks in 13.774 seconds. Evidence:
+`.local/transaction-editor/ui-static-third.txt`. No checks or rules were removed.
+
+## D1378: Retained deletion confirmation uses a disallowed color alias
+
+The first UI static graph stops at the stylesheet gate before any of its four
+started tasks finish (1.318 seconds). Two deletion-confirmation colors use the
+disallowed rgba alias. Preserve `.local/transaction-editor/ui-static-first.txt`.
+Use the accepted rgb spelling with the same color values, then rerun the graph
+without changing the rule or skipping other checks.
+
+Resolution: the accepted color spelling and narrow feature-facing re-exports
+are in place. The complete UI graph passes all ten build, lint, stylesheet and
+type tasks in 13.774 seconds. Evidence:
+`.local/transaction-editor/ui-static-third.txt`. No checks or rules were removed.
+
+## D1377: Header builder fixture retains an unused destructuring binding
+
+All 87 focused editor checks pass, but the first builder static graph stops at
+lint because the reset fixture binds an unused patch while removing it (zero of
+two graph tasks complete, 2.83 seconds). Preserve
+`.local/transaction-editor/builder-static-first.txt`. Construct the exact reset
+command explicitly and rerun static checks; do not suppress the rule or weaken
+the field-only reset assertion.
+
+Resolution: the fixture now constructs the exact reset command explicitly. Both
+core static tasks pass in 5.811 seconds; the field-only reset assertion and lint
+rule remain intact. Evidence: `.local/transaction-editor/builder-static-corrected.txt`.
+
+## D1376: Staged editor coverage misses one row-selection branch
+
+The first complete staged-editor coverage graph passes all 2,001 units in 213
+files but refuses the new pure module at 98.38% branches (21.703-second graph).
+Statements, functions and lines pass. Preserve
+`.local/transaction-editor/coverage-first.txt`; identify the unexercised behavior
+from the report and add a meaningful boundary control without weakening the
+per-file 100% gate. No completed coverage result is established by passing tests
+alone. Retained UI integration remains pending.
+
+Resolution: detailed branch evidence identifies the unchanged neighboring-row
+selection during an existing payment edit. An independent control now edits one
+original alongside a protected original and a staged new row, asserting that both
+neighbors and the input remain unchanged and only the intended update is emitted.
+The corrected complete graph passes 2,002 units across 213 files and all 229 pure
+TypeScript modules at 100% for all four metrics (21.594 seconds). The production
+behavior and coverage thresholds are unchanged. Evidence:
+`.local/transaction-editor/coverage-corrected.txt`.
+
+## D1375: Rebase fixture table spreads current-row arrays into test arguments
+
+The first staged-editor run passes 69 cases and fails all three reviewed-conflict
+controls (9.579-second graph). The parameter table contains bare arrays, so its
+runner supplies no argument for the empty array and a single payment object for
+one-row arrays. The rebase helper correctly rejects those non-array inputs before
+reaching the intended missing/protected-original conflict. Core static checks also
+reject the mismatched callback signature (one of two tasks passes, 8.35 seconds).
+Preserve `.local/transaction-editor/unit-first.txt` and `static-first.txt`. Wrap
+current-row arrays in named case objects, retaining all three conflict expectations,
+and rerun the affected tests and typing. No production behavior change is indicated.
+
+Resolution: Named case objects now pass the intended current-row arrays. All
+72 focused cases pass in 7.193 seconds and both core static tasks pass in 6.083
+seconds. The original missing/protected/nonincrementable conflict assertions remain
+unchanged; production behavior and test thresholds are unchanged. Full coverage
+and retained editor integration remain subsequent work.
+
 ## D1374: Final formatting was dispatched as an undeclared workspace task
 
 The combined-intent finalization invokes `node scripts/run-local.mjs format:check`,
