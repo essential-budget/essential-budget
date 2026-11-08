@@ -847,6 +847,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0141_flow_archive_order.sql",
       "sha256": "61eb1eaa45da8e6ec55224f418c6ea9529b3a8b699c9a6c9065c4dae551092ef"
+    },
+    {
+      "id": "0142_schedule_timing_operations",
+      "scope": "shared",
+      "file": "supabase/migrations/0142_schedule_timing_operations.sql",
+      "sha256": "ce37c592cb0cbde998aa89f9217b10481b4ae4b9d28dd21bf49d12415041e3c7"
     }
   ]
 }

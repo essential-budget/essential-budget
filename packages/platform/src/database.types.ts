@@ -249,6 +249,16 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_schedule_timing: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          review: DatabaseJson | null;
+          definitions: DatabaseJson | null;
+          written_at: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_grid_layouts_valid: {
         Args: {
           value: DatabaseJson | null;

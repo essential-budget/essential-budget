@@ -1,5 +1,68 @@
 # Resolved defects
 
+## D1228: Restore date expectation includes the wrong historical statuses
+
+The expanded timing graph passes 43/44 cases. Its restore assertion expects dates
+from the wrong seeded rows: the query selects resolved history, whose original
+dates are October 1, October 1 and October 2. The October 3 entry is deleted.
+Correct the independently checked fixture expectation without changing restore
+or filtering away a returned row. Preserve `.local/schedule-timing/write-recovery-sql.log`
+and verify the expanded suite before resolving this finding.
+
+Resolution: corrected in the verified 0142 timing operation. All 48 final timing
+cases, 369 selected SQL regressions, 1,422 units with per-file four-metric
+100%, 1,097 platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. The original finding and failed run above retain their scope.
+See [operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## D1227: New undo fixtures select the leading flow entity as history
+
+All four newly added undo/re-extension cases pass the wrong history identifier:
+they select entity zero from the resolution receipt, whose leading entity is the
+updated flow. The correct `EB_HISTORY_NOT_FOUND` refusal prevents reaching the
+undo behavior under test. Select the entity with kind `history`, preserving the
+public receipt and runtime identity checks. The 34-case timing portion finishes
+30/34 in `.local/schedule-timing/write-undo-sql.log`; the existing resolution
+suite retains its separate result in that graph. Final verification is pending.
+
+Resolution: corrected in the verified 0142 timing operation. All 48 final timing
+cases, 369 selected SQL regressions, 1,422 units with per-file four-metric
+100%, 1,097 platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. The original finding and failed run above retain their scope.
+See [operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## D1226: Timing overflow fixtures retain stale expected versions
+
+After qualifying the normalizer alias, the next SQL run finishes 28/30. The two
+remaining failures set the stored root/child version to the safe maximum while
+still requesting version 1, so the correct stale-version check runs first. Supply
+the matching maximum expected version to reach the intended overflow boundary.
+Keep production check order and the independent stale-version cases unchanged.
+Preserve `.local/schedule-timing/write-sql-corrected.log`. Final verification
+remains pending.
+
+Resolution: corrected in the verified 0142 timing operation. All 48 final timing
+cases, 369 selected SQL regressions, 1,422 units with per-file four-metric
+100%, 1,097 platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. The original finding and failed run above retain their scope.
+See [operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## D1225: Initial timing normalizer leaves a JSON alias ambiguous
+
+The first 0142 SQL graph finishes 2/30: the proposal membership subquery refers
+to `item`, which is both a PL/pgSQL local and its JSON row alias. PostgreSQL
+rejects the operation before authorization assertions can reach their intended
+boundaries. A focused diagnostic confirms the exact ambiguity. Qualify both
+proposal column references; preserve the original 28 failures and their scope
+at `.local/schedule-timing/write-sql-initial.log` and the focused diagnostic.
+The migration is unpublished and its correction remains under verification.
+
+Resolution: corrected in the verified 0142 timing operation. All 48 final timing
+cases, 369 selected SQL regressions, 1,422 units with per-file four-metric
+100%, 1,097 platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. The original finding and failed run above retain their scope.
+See [operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
 ## D1224: Mixed flow edits may archive replacement labels for removed payments
 
 The complete flow-save dispatcher updates root metadata before invoking reviewed

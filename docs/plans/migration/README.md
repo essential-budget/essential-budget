@@ -1,5 +1,21 @@
 # Migration execution guide
 
+The [06.3 reviewed timing operation](evidence/06.3-schedule-timing-operations.md)
+adds exact timing reviews inside complete flow saves, preserving frozen history,
+closed positions, financial values and safe undo for unaffected positions.
+Shared migration is 0142; frontend remains 0.0.110. All 48 operation cases and
+369 selected SQL regressions pass. All 1,422 units, 1,097 platform integrations,
+seventeen static tasks and twenty mutation/recovery smoke cases pass. All 203 pure
+files meet per-file four-metric 100%; both catalogs reproduce. D1225–D1228 retain
+original findings and failed-run scope in resolved evidence.
+
+Continue immediately with dependent amount editing, retained bilingual timing
+review, history-aware occurrence consumers, Planner and first-empty Open Budget.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Follow the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+prerequisites. No complete feature-browser/pre-push, hosted, packaged desktop,
+push or launch is claimed. Historical entries retain their original scope.
+
 The [06.3 archival-order correction](evidence/06.3-flow-archive-order.md) fixes
 D1224: a complete flow save now archives removed payments before changing inherited
 root labels. Original effective labels and financial values survive while the

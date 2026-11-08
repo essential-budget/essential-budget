@@ -530,3 +530,98 @@ it("binds a reviewed schedule removal to its complete committed aggregate and ne
   expect(after.rows[0]?.schedules).toEqual([]);
   expect(applyFlowRead(after, read([flow], 7))).toEqual(after);
 });
+
+it("accepts timing receipts only for the reviewed revision and exact child version advance", () => {
+  const proposed = { ...timing, oneTimeDate: "2024-03-01" };
+  const review = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(4), expectedVersion: 1, timing: proposed }],
+  };
+  const command = {
+    ...update,
+    patch: { schedules: [{ id: id(4), amount: 123, timing: proposed }] },
+    scheduleTimings: review,
+  };
+  const saved = {
+    ...flow,
+    version: 2,
+    schedules: [
+      {
+        ...schedule,
+        oneTimeDate: proposed.oneTimeDate,
+        version: 2,
+        resolvedPositions: [1],
+        deletedPositions: [2],
+      },
+    ],
+  };
+  const committed = receipt(saved, 8);
+  expect(matchesFlowReceipt(command, committed)).toBe(true);
+  const next = applyFlowReceipt(initialFlowRecords(read([flow], 7)), committed);
+  expect(next.rows[0]?.schedules[0]).toMatchObject({
+    resolvedPositions: [1],
+    deletedPositions: [2],
+  });
+  expect(
+    matchesFlowReceipt(
+      {
+        ...command,
+        scheduleRemovals: {
+          expectedScopeRevision: 7,
+          schedules: [{ scheduleId: id(8), expectedVersion: 1 }],
+        },
+      },
+      committed,
+    ),
+  ).toBe(true);
+  for (const value of [
+    receipt(saved, 7),
+    receipt(saved, 9),
+    receipt({ ...saved, schedules: [] }, 8),
+    receipt(
+      { ...saved, schedules: [{ ...saved.schedules[0], version: 1 }] },
+      8,
+    ),
+    receipt(
+      { ...saved, schedules: [{ ...saved.schedules[0], version: 3 }] },
+      8,
+    ),
+    receipt(
+      {
+        ...saved,
+        schedules: [{ ...saved.schedules[0], oneTimeDate: timing.oneTimeDate }],
+      },
+      8,
+    ),
+  ])
+    expect(matchesFlowReceipt(command, value)).toBe(false);
+  expect(
+    matchesFlowReceipt(
+      {
+        ...command,
+        scheduleTimings: {
+          ...review,
+          expectedScopeRevision: Number.MAX_SAFE_INTEGER,
+        },
+      },
+      committed,
+    ),
+  ).toBe(false);
+  expect(
+    matchesFlowReceipt(
+      {
+        ...command,
+        scheduleTimings: {
+          ...review,
+          schedules: [
+            {
+              ...review.schedules[0],
+              expectedVersion: Number.MAX_SAFE_INTEGER,
+            },
+          ],
+        },
+      },
+      committed,
+    ),
+  ).toBe(false);
+});

@@ -177,6 +177,26 @@ export const flowScheduleRemovalReviewSchema = z.strictObject({
 export type FlowScheduleRemovalReview = z.infer<
   typeof flowScheduleRemovalReviewSchema
 >;
+export const flowScheduleTimingReviewSchema = z.strictObject({
+  expectedScopeRevision: countSchema,
+  schedules: z
+    .array(
+      z.strictObject({
+        scheduleId: uuidSchema,
+        expectedVersion: versionSchema,
+        timing: scheduleTimingSchema,
+      }),
+    )
+    .min(1)
+    .refine(
+      (entries) =>
+        new Set(entries.map((entry) => entry.scheduleId)).size ===
+        entries.length,
+    ),
+});
+export type FlowScheduleTimingReview = z.infer<
+  typeof flowScheduleTimingReviewSchema
+>;
 export const flowCommandSchema = z.discriminatedUnion("command", [
   z
     .strictObject({
@@ -226,6 +246,7 @@ export const flowCommandSchema = z.discriminatedUnion("command", [
       flowId: uuidSchema,
       expectedVersion: versionSchema,
       scheduleRemovals: flowScheduleRemovalReviewSchema.optional(),
+      scheduleTimings: flowScheduleTimingReviewSchema.optional(),
       patch: z
         .strictObject({ ...writable, schedules: updatedSchedulesSchema })
         .partial()
@@ -248,7 +269,27 @@ export const flowCommandSchema = z.discriminatedUnion("command", [
                 (retained) => retained.id === removed.scheduleId,
               ),
           )),
-    ),
+    )
+    .refine((value) => {
+      const review = value.scheduleTimings;
+      if (review === undefined) return true;
+      if (
+        value.patch.schedules === undefined ||
+        (value.scheduleRemovals !== undefined &&
+          value.scheduleRemovals.expectedScopeRevision !==
+            review.expectedScopeRevision)
+      )
+        return false;
+      return review.schedules.every((entry) => {
+        const proposed = value.patch.schedules!.find(
+          (schedule) => schedule.id === entry.scheduleId,
+        );
+        return (
+          proposed !== undefined &&
+          JSON.stringify(proposed.timing) === JSON.stringify(entry.timing)
+        );
+      });
+    }),
 ]);
 export const flowMutationResultSchema = z
   .strictObject({

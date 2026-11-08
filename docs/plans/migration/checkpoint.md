@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Timing operations verified; implement dependent amount editing (2026-11-07)
+
+Shared migration **0142** is committed with this checkpoint on
+**feature/schedule-timing**, based on **ece73a4**. All **48** operation SQL cases
+and **369** selected SQL regressions pass, including actual adapter/journal
+recovery, portable restoration, concurrent financial writers and permission
+revocation under both isolation levels. All **1,422** units, **1,097** platform
+integrations, seventeen static tasks and twenty mutation/recovery smoke cases
+pass. All **203** pure files meet per-file four-metric 100%. Both catalogs
+reproduce; frontend remains **0.0.110**. D1225–D1228 are resolved with original
+findings and failed-run scope preserved. Next unused defect **D1229**.
+See [operation evidence](evidence/06.3-schedule-timing-operations.md).
+
+Private final logs and source/report bindings use `.local/schedule-timing/write-`
+prefixes. Do not rerun `create-write-migration.py`: it predates the qualified alias
+correction and would append duplicate manifest/inventory entries. Current committed
+SQL is authoritative. Earlier read coverage bindings no longer match the new core
+source; use `write-coverage-binding.json` for this checkpoint.
+
+**Next action:** implement explicit dependent schedule amount editing, beginning
+with `.local/schedule-timing/amount-operation-design.md`. Read-only reference
+behavior preserves closed positions when changing only amount; its undo hash
+excludes amount. Verify actual undo using the frozen contribution and reopen with
+the current plan, retaining financial/receipt protection. Define exact complete-save
+review and mixed amount/timing semantics before changing the existing refusal.
+Preserve overrides, immutable history, source/receipt links and all balances.
+Prove authorization, rollback, replay/recovery, restore and concurrent writers.
+Then wire retained amount behavior and bilingual timing review, advancing the
+frontend when UI behavior ships. Keep exact uncertain commands and fresh coherent
+conflict review for mixed edits.
+
+Continue history-aware occurrence consumers, Planner and first-empty Open Budget.
+Raw current projections alone must not relabel historical events or reopen their
+keys. Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop
+validation are not prerequisites. Continuous website/PWA authorization persists
+through commits and compaction. No push or publication is authorized.
+
 ## Archival order verified; implement timing writes (2026-11-07)
 
 Shared migration **0141** is committed with this checkpoint on

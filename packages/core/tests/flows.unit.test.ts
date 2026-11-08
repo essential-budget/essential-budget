@@ -331,3 +331,112 @@ it("requires an explicit unique review disjoint from the complete retained sched
   ])
     expect(flowCommandSchema.safeParse(invalid).success).toBe(false);
 });
+
+it("binds unique timing reviews to exact retained proposals and one mixed-save revision", () => {
+  const review = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(4), expectedVersion: 1, timing }],
+  };
+  const command = {
+    ...update,
+    patch: { schedules: [{ id: id(4), amount: 123, timing }] },
+    scheduleTimings: review,
+  };
+  expect(flowCommandSchema.parse(command)).toEqual(command);
+  const removal = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(8), expectedVersion: 2 }],
+  };
+  expect(
+    flowCommandSchema.parse({ ...command, scheduleRemovals: removal }),
+  ).toMatchObject({ scheduleTimings: review, scheduleRemovals: removal });
+  const monthly = {
+    kind: "monthly",
+    startDate: "2026-01-01",
+    endDate: null,
+    startingPosition: 1,
+    intervalEvery: 1,
+    monthDays: [32, 1],
+  };
+  expect(
+    flowCommandSchema.parse({
+      ...command,
+      patch: { schedules: [{ id: id(4), amount: 123, timing: monthly }] },
+      scheduleTimings: {
+        ...review,
+        schedules: [
+          {
+            ...review.schedules[0],
+            timing: { ...monthly, monthDays: [1, 32] },
+          },
+        ],
+      },
+    }),
+  ).toMatchObject({
+    scheduleTimings: { schedules: [{ timing: { monthDays: [1, 32] } }] },
+  });
+  for (const invalid of [
+    { ...command, patch: { name: "Synthetic metadata" } },
+    { ...command, patch: { schedules: [] } },
+    { ...command, patch: { schedules: [{ id: id(8), amount: 123, timing }] } },
+    {
+      ...command,
+      patch: {
+        schedules: [
+          {
+            id: id(4),
+            amount: 123,
+            timing: { ...timing, startingPosition: 2 },
+          },
+        ],
+      },
+    },
+    { ...command, scheduleRemovals: { ...removal, expectedScopeRevision: 8 } },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...removal,
+        schedules: [{ scheduleId: id(4), expectedVersion: 1 }],
+      },
+    },
+    { ...command, scheduleTimings: null },
+    { ...command, scheduleTimings: { ...review, schedules: [] } },
+    {
+      ...command,
+      scheduleTimings: {
+        ...review,
+        schedules: [...review.schedules, ...review.schedules],
+      },
+    },
+    { ...command, scheduleTimings: { ...review, expectedScopeRevision: -1 } },
+    {
+      ...command,
+      scheduleTimings: {
+        ...review,
+        schedules: [{ ...review.schedules[0], expectedVersion: 0 }],
+      },
+    },
+    {
+      ...command,
+      scheduleTimings: {
+        ...review,
+        schedules: [{ ...review.schedules[0], change: { kind: "reset" } }],
+      },
+    },
+    {
+      ...command,
+      scheduleTimings: {
+        ...review,
+        schedules: [
+          {
+            ...review.schedules[0],
+            timing: { ...timing, oneTimeDate: "invalid" },
+          },
+        ],
+      },
+    },
+    { ...command, scheduleTimings: { ...review, actorId: id(9) } },
+    { ...create, scheduleTimings: review },
+  ])
+    expect(flowCommandSchema.safeParse(invalid).success).toBe(false);
+});

@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1415 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1417 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Reviewed schedule timing operations in 06.3
+
+Shared migration `0142` adds private position-aware cleanup and exact complete-save
+reviews. Core validates reviewed proposals and receipt revision/child advances;
+the existing platform flow pipeline owns scoped replay and journal recovery.
+The inventory covers 1,417 handwritten files. All 203 pure files meet four-metric
+100% across 1,422 units. All 48 timing SQL cases, 369 selected SQL regressions,
+1,097 platform integrations, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. Both raw catalogs reproduce. No UI change; frontend remains
+0.0.110. See [timing operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
 
 ## Pre-edit archival ordering in 06.3
 

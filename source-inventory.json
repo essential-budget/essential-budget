@@ -5658,5 +5658,13 @@
   "supabase/migrations/0141_flow_archive_order.sql": {
     "kind": "effect",
     "reason": "Archive removed payment context before complete flow saves update inherited labels"
+  },
+  "supabase/migrations/0142_schedule_timing_operations.sql": {
+    "kind": "effect",
+    "reason": "Reviewed atomic timing updates preserve historical identities and safe unaffected undo"
+  },
+  "scripts/tests/schedule-timing-operations.database.test.ts": {
+    "kind": "test",
+    "reason": "Transactional timing review, historical identity, cleanup, refusal and replay boundary evidence"
   }
 }

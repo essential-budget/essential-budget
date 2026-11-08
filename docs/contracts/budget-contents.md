@@ -197,7 +197,8 @@ analysis therefore includes all target positions for that change, while excludin
 other schedules. Existing cadence, inclusive truncation and unchanged-extension
 semantics remain. This is analysis only: it does not authorize dependent edits or
 replace persisted historical guards with the analysis's filtered marker arrays.
-Explicit reviewed timing operations and a history-aware projection remain required.
+The reviewed operation below preserves those guards. A history-aware projection
+remains required.
 
 ## Atomic reviewed schedule removal
 
@@ -224,8 +225,8 @@ Sibling schedules and flow-wide product mappings and matching rules survive.
 Cleanup and the complete remaining save commit together. A later invalid child,
 unreviewed dependent omission, stale review, permission refusal or overflow rolls
 back every prepared change, including revision, delivery and receipt rows. Timing
-changes to retained dependent schedules still refuse; this operation does not
-implement reviewed timing resets or truncation.
+changes to retained dependent schedules require the separate explicit timing
+review below; removal review alone does not authorize them.
 
 One revision carries supported occurrence-change, history and transaction hints,
 the complete flow aggregate and budget invalidation for receipt consumers. The
@@ -688,3 +689,50 @@ name/description from the reviewed definition, while the surviving flow receives
 its edited labels. The original authority, reference, version and revision checks
 still apply. A later root constraint failure rolls back archival and all dependent
 cleanup. Financial values, existing frozen history and exact replay are unchanged.
+
+## Atomic reviewed schedule timing
+
+Shared migration `0142` extends `flow.update` with optional `scheduleTimings`:
+one expected scope revision and a nonempty unique list of `scheduleId`,
+`expectedVersion` and exact canonical proposed `timing`. Each target remains in
+the complete `patch.schedules` array with that proposal. Timing and removal reviews
+must use the same revision and disjoint targets. Additions and root metadata can
+share the save. A timing review does not authorize a dependent amount change or
+financial root-context change.
+
+Current authority, budget lock, root/child versions, same-flow membership and
+revision are checked in the write transaction. The private helper recomputes
+reset/truncation from the stored definition. Reset affects all target positions;
+truncation affects only positions beyond the inclusive cutoff. Extension or
+clearing an end bound leaves existing occurrence context intact. An identical
+proposal is not accepted as a timing operation.
+
+Before changing definitions or inherited labels, affected open payments receive
+frozen historical context. Affected history, payment, receipt and posting rows
+lose obsolete live links; affected customizations are removed. Changed surviving
+rows advance once. Existing snapshots, financial values, account contributions,
+source/import identities and receipt associations survive. Existing closed
+position guards remain; any historical key missing a guard gets one, including
+newly archived partial payments. Schedule IDs and positions are never recycled to
+make an old historical key actionable. Fully detached history stays detached even
+when a later edit restores its original timing. Legacy detached payments lacking
+a trustworthy archive retain the dependency refusal; no context is invented.
+
+Unaffected history retains undo only when the stored and current non-timing
+schedule fields agree and the historical position remains compatible. Cadence or
+starting-position resets, affected truncation positions and detached history do
+not regain undo. All existing live identity, historical guard, permission,
+version, financial-reference and protected-payment checks still apply. A safe
+end-bound edit does not bypass linked receipt protection.
+
+Cleanup, the complete save, supported history/transaction/customization hints,
+flow aggregate and budget invalidation share one revision, delivery and receipt.
+Any later error rolls back the entire operation. Receipt validation checks exact
+proposals, next reviewed child versions and the next reviewed revision. Lost
+committed replies recover through the existing scoped adapter, collection and
+durable journal by retrying the identical command. Restored portable data retains
+frozen history, guards and financial associations beside the changed live timing.
+
+This operation changes no stored field, archive format, dependency or UI. Retained
+bilingual timing review, explicit dependent amount editing and history-aware
+occurrence consumers remain required before feature acceptance.
