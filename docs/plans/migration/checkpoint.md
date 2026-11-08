@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Pinned transaction forms verified; continue atomic Save (2026-11-08)
+
+This dependency is based on **8aad4ee** on **feature/schedule-timing**. All **1,823
+units/208 files**, **225 pure files at per-file four-metric 100%**, seventeen static/
+build tasks and twenty mutation smoke cases pass. No new defect is recorded; next
+unused defect remains **D1366**. Inventory is **1,516 handwritten files**.
+Frontend/migrations remain **0.0.117 / 0148 / 0148**. Phase 06 remains In progress;
+no whole acceptance row advances. Prior platform/SQL/editor/Planner results belong
+to the preceding shared-owner dependency, not a new run for these pure helpers.
+
+Private logs, four implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/transaction-form/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 2,000
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies eleven changed files, 1,156 portable links, four implementation hashes,
+all 225 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect remains D1366.
+
+**Exact next action:** commit this verified dependency locally, then implement
+the atomic combined
+occurrence-field/payment save described in private `atomic-save-design.md`.
+Retained inline forms stage work for header Save. Aggregate final account effects
+once and check final payment totals; sequential writes could partially save a draft
+or reject valid final balances because of an intermediate state. Preserve actual
+original/protected rows, safe versions, exact whole-request replay and rollback.
+Reuse current authoritative SQL helpers and scoped ownership; verify with real SQL.
+
+When deriving patches, compare original/current draft fields before applying text
+normalization, preserving untouched empty/null/whitespace values. These helpers
+neither dispatch writes nor prove once-only header Save. Continue the retained
+bilingual UI, keyboard cleanup, dirty-draft preservation, conflict review, valid
+open-work inclusion once and blank omission, with visual comparisons and frontend
+version advance. Then resolution/history/manual and bulk controls and encrypted
+reports. GCP and desktop remain outside the website/PWA critical path. No remote
+update; original local ancestry remains unpublished.
+
 ## Shared transaction owner verified; continue retained forms (2026-11-08)
 
 This dependency is based on **4e46f16** on **feature/schedule-timing**. All **1,781

@@ -6054,5 +6054,13 @@
   "packages/platform/tests/transaction-owner.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/core/src/transaction-form.ts": {
+    "kind": "pure",
+    "reason": "Pinned open-payment context, protected-row eligibility and localized transaction draft validation"
+  },
+  "packages/core/tests/transaction-form.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
   }
 }

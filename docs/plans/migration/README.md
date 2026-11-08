@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [06.4 pinned transaction form helpers](evidence/06.4-transaction-form.md)
+retain actual open payments and effective posting context, including protected
+inspection rows and explicit destination clearing. Strict localized draft parsing
+preserves safe minor units, handles blank new drafts and keeps untouched prefilled
+drafts clean. All **1,823 units**, **225 pure files at per-file four-metric 100%**,
+seventeen static/build tasks and twenty mutation smoke cases pass. No new defect
+is recorded. Frontend/migrations remain **0.0.117 / 0148 / 0148**. Continue the atomic
+combined field/payment save and retained transaction UI, then resolution/history
+and encrypted reports. These helpers do not yet implement the UI or whole-request
+save. Phase 06 remains In progress; GCP and desktop remain outside the website/PWA
+critical path.
+
 The [06.4 shared transaction owner](evidence/06.4-transaction-ownership.md) now
 uses the existing durable occurrence journal for payment create/update/delete.
 Exact original context survives recovery; committed payments and per-kind deletion

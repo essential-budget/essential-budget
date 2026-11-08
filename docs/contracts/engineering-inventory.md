@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1514 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1516 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Pinned manual payment forms in 06.4
+
+One pure module and one unit file retain original open-payment context and validate
+localized drafts without dispatching writes. Forty-two new cases cover frozen
+context, protected rows, posting inheritance/clearing, positive safe amounts,
+strict date/text input and dirty/blank behavior. Inventory is 1,516 handwritten
+files and 225 pure TypeScript files. All 1,823 units, seventeen static/build tasks
+and twenty mutation smoke cases pass; all four pure metrics are per-file 100%.
+No new defect is recorded. Frontend/migrations remain 0.0.117/0148/0148. Atomic
+combined saves and retained UI follow. See
+[form evidence](../plans/migration/evidence/06.4-transaction-form.md).
 
 ## Shared manual payment ownership in 06.4
 

@@ -540,3 +540,20 @@ rows or balances. Actual committed transactions use versioned upserts and per-ki
 tombstones, preserving unrelated entity kinds sharing an ID. Newer complete reads
 acknowledge receipts without replacing original uncertain commands. See
 [ownership evidence](../plans/migration/evidence/06.4-transaction-ownership.md).
+
+### Pinned transaction form helpers
+
+`transactionFormBaseline` retains the validated original occurrence, selected
+actual open payments, category and effective posting accounts. It detaches/freezes
+these values and refuses missing or invalid posting references. Protected payments
+remain inspectable. `transactionFormEditable` requires an open applied manual row,
+no protected links and an incrementable version; it does not authorize a write.
+
+`initialTransactionForm` accepts explicit prefill or a complete payment and uses
+shared currency formatting. `transactionFormInput` requires a date-only value,
+positive safe minor-unit amount and valid description. Entered text is normalized;
+update builders must preserve original fields the user did not edit.
+`pendingTransactionForm` distinguishes blank new, invalid and valid open work;
+`transactionFormDirty` keeps untouched prefill clean. Persistence and exactly-once
+header Save remain responsibilities of the next atomic command and retained UI.
+See [form evidence](../plans/migration/evidence/06.4-transaction-form.md).
