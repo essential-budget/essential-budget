@@ -211,6 +211,27 @@ describe("real Realtime SDK behind a scoped private subscription boundary", () =
     socket.receive(broadcast());
     expect(events.change).not.toHaveBeenCalled();
   });
+  it("keeps a replacement connection active when retired credentials fail late", async () => {
+    vi.useFakeTimers();
+    const { capability, context, source } = fixture();
+    const first = await capability.subscribe(context, request, observer());
+    const pending = deferredAuth<unknown>();
+    source.mockImplementationOnce(() => pending.promise);
+    await vi.advanceTimersByTimeAsync(25000);
+    const released = first.dispose();
+    await vi.advanceTimersByTimeAsync(200);
+    await released;
+    const current = observer();
+    await capability.subscribe(context, request, current);
+    expect(SyntheticSocket.sockets).toHaveLength(2);
+    pending.reject(new Error("Retired synthetic credentials"));
+    await vi.advanceTimersByTimeAsync(200);
+    const socket = SyntheticSocket.sockets[1]!;
+    expect(socket.readyState).toBe(1);
+    expect(current.error).not.toHaveBeenCalled();
+    socket.receive(broadcast());
+    expect(current.change).toHaveBeenCalledOnce();
+  });
   it("fails a bounded initial join instead of retrying forever", async () => {
     vi.useFakeTimers();
     SyntheticSocket.respond = false;

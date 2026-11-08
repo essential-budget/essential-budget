@@ -166,6 +166,7 @@ export default function BudgetsGrid({
   selected,
   onSelect,
   onReorder,
+  onOpen,
   disabled,
   settingsOpen,
   onSettingsClose,
@@ -176,6 +177,7 @@ export default function BudgetsGrid({
   selected: string | null;
   onSelect(id: string): void;
   onReorder(id: string, index: number): void;
+  onOpen?(id: string): void;
   disabled: boolean;
   settingsOpen: boolean;
   onSettingsClose(): void;
@@ -343,6 +345,10 @@ export default function BudgetsGrid({
               return;
             if (event.data && !event.data.header && !event.data.row.pending)
               onSelect(event.data.id);
+          }}
+          onRowDoubleClicked={(event) => {
+            if (event.data && !event.data.header && !event.data.row.pending)
+              onOpen?.(event.data.id);
           }}
           onCellKeyDown={(event) => {
             if (

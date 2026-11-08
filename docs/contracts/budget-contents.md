@@ -62,8 +62,50 @@ convergence owner. Entry replacement, budget switch or session shutdown retires 
 old collection and subscription. Cursor gaps reestablish the entry baseline before
 a new complete read. Existing bounded subscription/read retries, foreground refresh
 and periodic reconciliation repair silent event loss. Read-only occurrence state
-owns no mutations or journal entries. Browser-session composition and retained
-Planner UI remain separate implementation dependencies.
+owns no mutations or journal entries. Browser-session composition installs this
+owner beside accounts, categories and flows, retires it during session teardown,
+and waits for old owned work before admitting a replacement budget entry.
+
+Session reconciliation uses one active read batch and at most six waiting batches.
+Independent reads inside a batch still start concurrently; transport admission and
+retry bounds are unchanged. Entry prerequisites, personal refresh, financial
+cursor reads and public collection refreshes share this owner. Manual and
+convergence refreshes coalesce. A cursor batch releases its admission before
+joining the collection refresh, avoiding nested queue waits. Aborted queued work
+is removed immediately. Generic active effects reject immediately but retain
+admission until settlement; self-interrupting collections preserve the terminal
+authority failure that caused their synchronous teardown. Changed personal
+settings refresh bootstrap before dependent personal reads.
+
+Document departure cancels owned work on both before-unload and page-hide events.
+Persisted page restoration reselects the remembered connection without clearing
+credential storage. Retired realtime clients receive an inert closed transport;
+credential, decode and failure callbacks are fenced to their exact client.
+The vendor's retained window listeners are a separate unresolved dependency
+cleanup candidate, D1289, not evidence of complete vendor listener removal.
+
+## Browser Planner and first-empty navigation
+
+Open Budget uses the coherent entry destination: Accounts, Categories, Flows,
+then Planner. A retryable entry failure is not an empty setup destination.
+Financial tabs remain scrollable when translated enlarged labels exceed the
+available width. Mounted resize observation keeps the active tab within that
+scroll viewport and removes its observer/frame on disposal. Planner observes the session-owned occurrence collection and
+projects only complete snapshots. Loading, empty, refreshing, marked stale error
+and denied states remain distinct. Revocation removes financial rows.
+
+The initial grid and calendar share selected occurrence identity and search.
+Running balances and group totals use the complete projection before filtering.
+Retained amount, moved-date, progress, category and balance cells use shared pure
+utilities. Account headings and flow actions reuse existing committed editors.
+Refresh after dismissal waits for the React/Ionic removal lifecycle. Calendar
+viewed date and session-time-zone today remain separate; nested date browsing
+commits only a chosen day. More-events and settings dialogs use the shared modal
+layout. English and Spanish catalogs cover these controls.
+
+Saved Planner preferences/layout, complete toolbar and deep links, occurrence
+editing, resolution and historical screens remain subsequent dependencies. The
+initial view choices are component-local; this does not complete Planner parity.
 
 ## Independent financial collections
 

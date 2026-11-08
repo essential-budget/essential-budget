@@ -5806,5 +5806,57 @@
   "packages/platform/tests/budget-occurrence-session.integration.test.ts": {
     "kind": "test",
     "reason": "Existing financial lifetime integration, scope switches, stale reads, revocation, cursor-gap reload and silent-loss reconciliation with cleanup."
+  },
+  "packages/platform/tests/browser-occurrence-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real Auth client and paged hosted transport through browser ownership, budget/person/instance switches, cancellation and authority loss."
+  },
+  "packages/core/src/planner-view.ts": {
+    "kind": "pure",
+    "reason": "Coherent occurrence presentation, pre-search running balances and grouped filtering; explicit inputs only"
+  },
+  "packages/core/tests/planner-view.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "apps/web/src/PlannerPage.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic/React Planner render lifecycle; calculations remain in shared measured pure modules"
+  },
+  "apps/web/src/PlannerView.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic/React Planner render lifecycle; calculations remain in shared measured pure modules"
+  },
+  "apps/web/src/grid/PlannerGrid.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic/React Planner render lifecycle; calculations remain in shared measured pure modules"
+  },
+  "apps/web/src/planner/PlannerCalendar.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic/React Planner render lifecycle; calculations remain in shared measured pure modules"
+  },
+  "scripts/browser/planner.spec.ts": {
+    "kind": "test",
+    "reason": "Actual SQL-backed Planner browser balance, bilingual selection and calendar overflow scenarios"
+  },
+  "apps/web/src/BudgetOpenPage.tsx": {
+    "kind": "component",
+    "reason": "Ionic route for coherent first-empty budget entry through shared financial lifetime ownership"
+  },
+  "packages/platform/src/read-batches.ts": {
+    "kind": "effect",
+    "reason": "Bounded cancellable FIFO for browser reconciliation and entry batches; transport admission remains unchanged"
+  },
+  "packages/platform/tests/read-batches.integration.test.ts": {
+    "kind": "test",
+    "reason": "Admission bound, concurrent reads within a batch, FIFO, rejection, cancellation and retained active ownership"
+  },
+  "apps/web/src/planner/PlannerPositionBadge.tsx": {
+    "kind": "component",
+    "reason": "Retained ordinal and period badge with typed bilingual labels; period units calculated in the shared pure projection"
+  },
+  "packages/platform/tests/hosted-subscription-restoration.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real SDK page-restoration callbacks cannot reopen a disposed authenticated session"
   }
 }

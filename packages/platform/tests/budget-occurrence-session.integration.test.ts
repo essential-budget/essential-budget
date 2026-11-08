@@ -1,3 +1,4 @@
+import { createReadBatches, type ReadBatches } from "../src/read-batches.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   budgetContentsRequestSchema,
@@ -23,7 +24,7 @@ afterEach(() => {
   for (const stop of cleanups.splice(0)) stop();
   vi.useRealTimers();
 });
-function fixture(available = true) {
+function fixture(available = true, readBatches?: ReadBatches) {
   vi.useFakeTimers();
   const lifetime = new AbortController();
   const records = new Map([
@@ -93,6 +94,7 @@ function fixture(available = true) {
   const foreground = new Set<() => void>();
   const invalidated = vi.fn();
   const session = createBudgetOccurrenceSession({
+    ...(readBatches ? { readBatches } : {}),
     context,
     lifetime: lifetime.signal,
     entry,
@@ -125,6 +127,53 @@ function fixture(available = true) {
   };
 }
 describe("active occurrence snapshot lifetime", () => {
+  it("coalesces manual refreshes behind another owned read batch", async () => {
+    const batches = createReadBatches();
+    const state = fixture(true, batches);
+    await state.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const collection = state.session.getSnapshot().collection!;
+    const calls = state.data.readBudgetOccurrences.mock.calls.length;
+    const gate = deferredAuth<void>();
+    const held = batches.run(() => gate.promise, state.lifetime.signal);
+    void held.catch(() => {});
+    cleanups.push(() => gate.resolve());
+    const refresh = collection.refresh();
+    expect(collection.refresh()).toBe(refresh);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(state.data.readBudgetOccurrences).toHaveBeenCalledTimes(calls);
+    gate.resolve();
+    await held;
+    await refresh;
+    expect(state.data.readBudgetOccurrences).toHaveBeenCalledTimes(calls + 1);
+    expect(collection.getSnapshot().status).toBe("ready");
+  });
+  it("cancels a queued manual refresh when its budget owner closes", async () => {
+    const batches = createReadBatches();
+    const state = fixture(true, batches);
+    await state.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const collection = state.session.getSnapshot().collection!;
+    const calls = state.data.readBudgetOccurrences.mock.calls.length;
+    const gate = deferredAuth<void>();
+    const held = batches.run(() => gate.promise, state.lifetime.signal);
+    void held.catch(() => {});
+    cleanups.push(() => gate.resolve());
+    const refresh = collection.refresh();
+    const cancelled = expect(refresh).rejects.toMatchObject({
+      code: "cancelled",
+    });
+    state.entry.close();
+    await cancelled;
+    await state.session.settled();
+    gate.resolve();
+    await held;
+    expect(state.data.readBudgetOccurrences).toHaveBeenCalledTimes(calls);
+    expect(collection.getSnapshot()).toMatchObject({
+      closed: true,
+      data: null,
+    });
+  });
   it("starts only for an authorized entry and loads through the existing convergence owner", async () => {
     const state = fixture();
     expect(state.session.getSnapshot()).toMatchObject({

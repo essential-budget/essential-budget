@@ -216,6 +216,24 @@ and replaces current permission and all financial families atomically.
 to revoked records is refused. These pure operations own no requests, subscriptions,
 financial mutations or new calculation policy.
 
+### Planner display projection
+
+`createPlannerView` validates a complete occurrence snapshot, reuses history-aware
+projection and calculates running balances before search. Group headers retain
+whole-forecast totals. `filterPlannerRows` matches localized names, descriptions,
+accounts, categories and due/payment dates, removing headers without matching
+children without recalculating financial values. Account balance lookup uses
+stable account identity, including transfer destinations.
+
+Display facts preserve planned versus remaining amounts, payment progress,
+original versus moved dates and exact inclusive date ranges. Progress width is
+capped at 100%; income reaching its goal is successful, while expense overages
+are dangerous. `plannerPeriodUnits` supplies approximate badge units only; it
+does not change financial date arithmetic. `plannerForecastEnd` accepts one
+through five years and ends on December 31 of the corresponding future year.
+`categoryTileTextColor` validates opaque six-digit hexadecimal colors before
+choosing contrast text. These utilities own no preference persistence or writes.
+
 ## Canonical identity
 
 `uuidSchema`, `isValidUuid` and `areValidUuids` validate canonical lowercase

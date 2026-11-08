@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## Initial Planner browser verified; complete saved layouts (2026-11-08)
+
+This checkpoint is on **feature/schedule-timing**, based on **142fff5**. Frontend
+is **0.0.113**; shared migration remains **0146**. Scoped browser occurrence
+ownership, bounded manual/convergence batches, retained initial grid/calendar and
+first-empty navigation are implemented. See [Planner evidence](evidence/06.3-planner-browser.md).
+
+All **1,485 units**, **1,166 platform cases**, **32 selected SQL cases**, **twenty
+mutation/recovery smoke cases** and seventeen static/build tasks pass. All **211
+pure TypeScript files** meet per-file four-metric 100%. All thirty Planner
+browser cases pass in the final complete run, including active-tab resize. The
+earlier keyboard correction also passes six repetitions. Thirty-six retained cell pairs, thirty-six Spanish layouts
+and 48 final whole-screen captures pass their scoped checks. Original failures
+remain preserved. D1260–D1283, D1285–D1288 and D1290–D1292 are resolved; D1248, D1284 and
+D1289 stay open. Next unused defect **D1293**.
+
+Private evidence and exact bindings are under `.local/occurrence-browser/`.
+Do not rerun one-shot finalization after this checkpoint. Build owners and compiled
+consumers run sequentially; platform integrations run alone. The earlier complete
+browser graph remains 29/30; the trace-backed fixture correction passes three
+repetitions in each engine, followed by the complete final 30-case pass after
+the active-tab viewport correction.
+The standard complete smoke command passes after repeated diagnostic-wrapper
+OCI process-start failures; isolated and instrumented controls also pass. The
+underlying cause remains open. Final cleanup checks require no owned disposable databases.
+
+**Exact next action:** follow `.local/occurrence-browser/preferences-next.md` and
+implement pure active Planner layout resolution/capture against the existing
+`savedPlannerPreferencesSchema`. Preserve explicit budget/account identity,
+other-budget saved columns and permanently inactive historical references even
+when a later live ID matches. Verify retained missing-column and sizing behavior
+from the approved read-only reference before binding controls.
+
+Then wire scoped persistence, storage-failure recovery, export and explicit device
+preference adoption through existing boundaries. Complete the retained toolbar and
+route view-mode/deep links before occurrence editing/resolution, history and reports.
+Current mode/grouping/layout choices remain component-local. Phase 06.2, 06.3 and
+Phase 06 remain In progress; no whole acceptance row advances. Continuous
+website/PWA authorization persists through commits and compaction. GCP and deferred
+desktop are not prerequisites. No push or publication is authorized.
+
 ## Retained occurrence state verified; wire browser Planner lifetime (2026-11-07)
 
 This checkpoint is on **feature/schedule-timing**, based on **6efdc60**. Frontend

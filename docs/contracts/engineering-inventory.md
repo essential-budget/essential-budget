@@ -1,6 +1,28 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1452 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1465 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Initial browser Planner in 06.3
+
+The new pure `planner-view.ts` composes complete occurrence projection, running
+balances, whole-forecast groups, search and retained financial display facts.
+Existing category color utilities add validated tile contrast. Platform effects
+install occurrence ownership in browser sessions and coordinate bounded read
+batches without increasing transport limits. Manual refresh and convergence share
+admission; exact-client realtime guards isolate retired connections. Browser
+pages, grid/calendar rendering, date/overlay lifecycles and first-empty navigation
+remain effect/UI responsibilities.
+
+The inventory covers 1,465 handwritten files. All 211 pure TypeScript files meet
+per-file four-metric 100% across 1,485 units. All 1,166 platform integrations,
+32 selected SQL cases, seventeen static/build tasks, 28 component cases and twenty
+mutation/recovery smoke cases pass. Frontend advances to 0.0.113; migration remains 0146. The first smoke attempt's OCI process-start failure remains open as D1248.
+FullCalendar core/React/day-grid/interaction 6.1.22 and Preact 10.12.1 use MIT
+licenses, are pinned in the 1,287-version inventory and ship full notices in the
+existing offline asset. The dated compatibility/advisory review and lazy-chunk/
+precache measurements are in [Planner evidence](../plans/migration/evidence/06.3-planner-browser.md).
+Saved preferences/layout, complete toolbar/deep links and occurrence actions remain
+required; initial retained cells do not establish full screen/action parity.
 
 ## Retained occurrence state in 06.3
 

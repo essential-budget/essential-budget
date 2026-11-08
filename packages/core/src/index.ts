@@ -19,6 +19,7 @@ export * from "./budget-occurrences.js";
 export * from "./budget-occurrence-pages.js";
 export * from "./budget-occurrence-state.js";
 export * from "./planner.js";
+export * from "./planner-view.js";
 export * from "./identity.js";
 export * from "./localization.js";
 export * from "./catalogs.js";

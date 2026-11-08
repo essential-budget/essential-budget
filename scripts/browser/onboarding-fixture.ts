@@ -26,6 +26,7 @@ const names = z.enum([
   "fn_schedule_deletion_read",
   "fn_schedule_timing_read",
   "fn_flow_schedule_overview_read",
+  "fn_budget_occurrences_read",
   "fn_categories_read",
   "fn_flows_read",
   "fn_flow_mutate",

@@ -1,5 +1,414 @@
 # Resolved defects
 
+## D1292: Whole-repository formatting catches an unformatted session fixture
+
+The final format check flags `browser-session.integration.test.ts`, after the
+complete runtime gates pass. The checked chain stops before final root analysis;
+the audit correctly refuses the missing formatting pass. Preserve
+`.local/occurrence-browser/format-final-first.log` and the original fixture bytes.
+Apply the formatter, verify that the parsed TypeScript structure is unchanged,
+then repeat formatting and final root checks. No test or assertion may be removed.
+**Resolution (2026-11-08):** Applied the formatter only. The complete parsed
+TypeScript node/token structure matches the preserved fixture exactly, including
+all assertions. Whole-repository formatting passes; final root types, lint,
+source, licenses and artifact checks pass in an eight-task graph (one cached,
+15.501s). Hygiene covers 1,931 source files and 64 build artifacts. The private
+syntax/source binding preserves this relationship to the 1,166-case platform pass.
+
+## D1291: Resizing financial navigation can leave the active tab outside its viewport
+
+Review of the final 393-pixel enlarged Spanish captures finds the selected
+Planner tab partly outside the horizontal segment viewport. Its text fits its
+own button and the segment can scroll, so the existing label-width checks pass.
+The installed segment scrolls on initial load/value change but does not observe
+subsequent width changes. Add active-tab viewport checks across narrow/wide/narrow
+resize, then coordinate scrolling with mounted button/container measurements.
+Preserve deliberate user scrolling, keyboard focus and cleanup of observers and
+scheduled frames. The previous 48 captures retain their limited assertion scope.
+
+The new narrow/wide/narrow browser assertion fails before the correction in a
+23.154s graph, confirming the viewport regression independently of screenshots.
+The correction observes mounted segment/buttons, schedules bounded frame work
+and scrolls only when the active button falls outside the measured container.
+Resize does not mutate financial state; disposal removes the observer and frame.
+Final verification remains required.
+
+Resolution: Mounted segment/button size observation now reveals the active tab after viewport or font changes and cancels its scheduled frame on disposal. The new narrow/wide/narrow assertion fails before the correction, then passes in the complete 30-case browser run and all eight final layout profiles. Deliberate user scrolling remains available.
+
+## D1290: Enlarged-navigation replay loses its return-to-Planner keyboard action
+
+The complete 30-case browser replay passes its first fourteen Chromium cases,
+then the enlarged Spanish navigation case reaches Categories but remains there
+after the next Enter press. All four label-width assertions pass. Preserve
+`verified-browser.log` and the navigation trace under `.local/occurrence-browser/`.
+Inspect the actual Ionic transition, focused element and page readiness before
+assigning a product or fixture cause. Keep keyboard activation, both URL checks,
+complete-label bounds and the final financial-content assertion intact.
+
+Trace follow-up: the second focus resolves to the Planner tab with
+`aria-selected="true"` from the outgoing page, only milliseconds after the URL
+changes. The Categories header mounts afterward. This establishes that URL
+readiness alone lets the fixture target the outgoing tab. Wait for the incoming
+Categories content and selected tab before focusing its unselected Planner tab;
+retain the same Enter action and final route/content assertions.
+
+Resolution: The incoming Categories tree and selected tab must be ready before focusing its unselected Planner tab. The same Enter, URL, full-label and final financial-content assertions pass three repetitions in each engine. No product behavior or deadline changes.
+
+## D1288: Batch cancellation masked the authorization failure that caused teardown
+
+Routing manual refresh through the shared queue fixes the held-batch regression,
+but five existing authority cases receive cancellation instead of denied,
+membership-required or unauthenticated; 64 cases pass. A collection publishes its
+terminal failure before rejecting, and that publication synchronously retires
+the owner. Let these self-interrupting collection reads settle their own running
+operation while queued work still cancels immediately. Generic effects retain
+immediate active cancellation. Preserve the original authority assertions.
+
+Resolution: Queued work still cancels immediately; self-interrupting collections retain their own terminal authorization result. Generic active effects preserve immediate cancellation. All original authority assertions and the new denied-after-abort case pass in the 1,166-case suite.
+
+## D1287: Expected held-batch regression failure left a test promise unobserved
+
+The first manual-batch regression correctly fails because a manual read starts
+while another batch is held; nine other cases pass. Its early assertion failure
+also leaves the held promise unobserved when fixture cleanup aborts the session.
+Attach a rejection observer immediately and release the held gate during cleanup,
+while retaining the awaited assertions on the successful path. Preserve the
+original failed graph and its separate unhandled cancellation diagnostic.
+
+Resolution: The fixture observes the held promise immediately and releases its gate during cleanup. Its regression still proves manual reads wait for admission, and the corrected complete platform graph has no unhandled cancellation.
+
+## D1286: Manual Planner refresh bypasses session read batching
+
+The complete 28-case browser run passes 27 cases but Chromium retains a stale
+alert after manual retry. The trace contains only the initial six successful
+occurrence requests; neither refresh reaches a new occurrence endpoint. Manual
+collection refresh bypasses the session batches used by convergence and can
+contend with other admitted work. Establish a deterministic held-batch regression
+and route public refresh through the same bounded owner without nested waits.
+The initial alternative hypothesis about two synthetic lost responses remains
+unestablished; do not treat it as a production diagnosis or weaken retry checks.
+
+Resolution: Public manual refresh and convergence now share the coalesced bounded read owner, and cursor admission releases before joining refresh. The deterministic held-batch tests, all 1,166 platform cases and both-engine stale retry cases pass. The earlier fixture-response hypothesis remains unestablished.
+
+## D1285: Four financial tabs clip labels at enlarged Spanish text
+
+The eight whole-screen cases produce 48 captures without page overflow, but
+manual review at 393 pixels and 150% Spanish text finds clipped category and
+Planner tab labels. The new fourth tab exposes insufficient navigation width.
+Preserve filled wide-screen tabs while allowing narrow navigation to scroll,
+and check complete labels and keyboard navigation before committing. The original
+layout assertions establish container bounds, not unclipped tab contents.
+
+Resolution: Narrow financial navigation scrolls at natural label width while wide tabs still fill their row. Complete-label checks and keyboard navigation pass three repetitions in each engine; all 48 refreshed screen captures pass and the enlarged narrow layouts are reviewed.
+
+## D1283: Planner lifecycle tests omitted their browser-global type declarations
+
+The final static graph passes fourteen tasks, including all 28 component cases,
+but the Node-library script type check rejects `window` and `PageTransitionEvent`
+inside the new browser evaluation callbacks. Add narrow local declarations as
+used by the existing browser runner; keep the actual page events and assertions.
+The preceding 1,485-unit, 211-file coverage graph passed and retains its scope.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1282: Retired realtime clients can still request credentials within an active session
+
+The expanded real-SDK restoration test passes socket retirement but observes a
+fourth credential request after the last subscriber closes, where only the three
+admitted calls are expected. Session activity alone does not establish connection
+ownership. Review also finds that an old credential failure or malformed frame
+can notify entries belonging to a replacement connection. Fence transport and
+credential callbacks by their exact client, scope failure notification to that
+client, and retain immediate/delayed restoration plus fresh admission assertions.
+
+Resolution: Credential admission, decoding and failure fan-out now require the exact current client. Real-SDK replacement/restoration and late-credential regression tests pass within the complete 1,166-case platform suite.
+
+## D1281: Planner headings lost retained wording, net-flow color and small cell geometry
+
+The first mounted retained-cell comparison exposes missing positive/negative
+net-flow color, a three-pixel mobile statistics height difference, a missing
+four-pixel gap and the unneeded line-height wrapper on amounts without payments.
+Review of the original title formatter also shows that both the current month
+label and the initial private fixture title differ from its start-of-period
+wording. Restore translated retained titles, semantic amount coloring and the
+measured spacing; correct the isolated fixture from the actual formatter.
+Recheck all states, widths, themes and enlarged text before claiming parity.
+
+Resolution: Retained start-of-period labels, semantic net-flow colors and measured mobile/amount spacing are restored. All 36 paired cell comparisons pass text, font/color, word geometry and progress width/color; Spanish layouts and final screen captures also pass their scoped checks.
+
+## D1280: Isolated Planner visual fixture imported a type as a runtime value
+
+The first retained-cell comparison cannot mount because its private source
+adaptation preserved a non-type AG Grid interface import under the current Vite
+transform. No comparison passed in that attempt. Mark the isolated interface
+imports as type-only, retain the original failure and rerun the actual renderers.
+The product imports already distinguish the interface correctly.
+
+The second isolated attempt reaches rendering but fails because the shared
+currency formatter requires an explicit locale while the retained renderer
+previously supplied two arguments. Adapt that private binding to the English
+comparison locale; the current renderer keeps its actual localized formatter.
+Neither failed attempt supplies visual evidence.
+
+The next measured comparison passes twelve narrow pairs, then its raw DOM-text
+node count differs on desktop: the retained labels and interpolated labels have
+different text-node boundaries. Compare rendered word ranges, styling and
+geometry instead of framework node partitioning; preserve the failed assertion.
+
+Resolution: The private renderer adaptation uses type-only imports, explicit English currency locale and rendered-word geometry instead of framework text-node boundaries. All 36 retained cell pairs and 36 Spanish layouts pass; original fixture failures remain preserved.
+
+## D1279: A disposed realtime session can be reopened by a retained page-show callback
+
+The persisted-page journey restores the grid correctly but both browser engines
+report an uncaught cancellation object. The actual realtime SDK retains a
+page-show callback after disconnect and attempts to construct the old scoped
+transport. Its authorization guard throws outside subscription admission.
+Retired sessions must remain unable to open sockets or dispatch credentials
+without throwing from that retained callback. Verify the real SDK lifecycle,
+new subscription rejection and both browser restoration journeys.
+
+Resolution: Retired clients receive an inert closed transport and cannot admit new subscription work. Real-SDK immediate/delayed restoration integrations and both-engine persisted-page journeys pass. Vendor listener retention remains separately open as D1289.
+
+## D1278: Intended calendar correction did not match the actual callback source
+
+The first lifecycle replay still fails the day-selection assertion because the
+edit searched for an ISO-string expression while the actual callback uses the
+shared date-only formatter. No production date correction was applied in that
+replay. Preserve its failures, replace the exact inspected expression with an
+asserted single match, and verify the resulting diff before repeating the picker
+journeys. Other lifecycle results retain their own executed scope.
+
+Resolution: The inspected current-date expression is replaced directly and verified in the diff. Both-language, both-engine picker cases pass the original selected-day assertion; the ineffective first attempt remains failed evidence.
+
+## D1277: Revocation test assumes a refresh button survives background denial
+
+The WebKit stale-read case passes failed-read retention and retry, then waits on
+a disabled/detached refresh button after authority is removed. Background reads
+can revoke the owner first. Trigger the real foreground reconciliation event after
+removing authority and assert the denied view with no financial rows; keep the
+manual failed-read/retry assertions. The complete original graph passes fourteen
+and fails twelve cases, completing three of four tasks in 5m36.183s. Original
+artifacts remain under `.local/occurrence-browser/`; no failed case is counted as
+a pass. The focused overlay diagnostic also fails, as expected.
+
+Resolution: The revocation fixture now triggers actual foreground reconciliation and asserts authority removal without depending on a button that may already disappear. Both engines pass manual failed-read retention/retry and revocation.
+
+## D1276: Page reload leaves reconciliation work active during document unload
+
+Three WebKit Open Budget cases reach the correct destination and reload, then
+record fetch access-control page errors. Traces show old-document change reads
+starting during reload. React unmount cleanup does not run for document navigation.
+Retire the browser session on page hide and reestablish the remembered session on
+persisted page show. Preserve credential storage and verify reload and restoration
+without filtering browser errors.
+
+The instrumented replay confirms WebKit cancels fetches after `beforeunload`
+but before `pagehide`; those caught failures can start further reconciliation
+reads while the document is departing. No `unhandledrejection` event accompanies
+these native access-control diagnostics. Cancel owned work at `beforeunload` as
+well as `pagehide`, retaining the real reload and error assertions.
+
+Resolution: Owned work is canceled at before-unload and page-hide, and persisted page-show reestablishes the remembered connection. Both engines pass all first-empty reload and persisted-restoration journeys with the original page-error assertions.
+
+## D1275: Calendar date callback overwrites a chosen day with the range start
+
+All four real Planner picker cases browse, cancel and reopen correctly, but
+selecting November 19 leaves the displayed date at November 1. The calendar
+callback publishes `view.currentStart`, which is the month boundary, immediately
+after `gotoDate` receives the selected day. Publish the calendar current date,
+keeping the explicit today value separate, then repeat the actual picker journeys.
+
+Resolution: The date callback publishes the calendar current date rather than the visible range start. Both-language, both-engine picker journeys preserve browsing/cancel behavior and commit the selected day only.
+
+## D1274: Synchronous Planner refresh races dismissed overlay removal
+
+Four account-header save cases in the 26-case browser graph fail with React DOM
+removal errors after committed account edits. A focused diagnostic preserves the
+error and identifies an already detached account `ion-modal` that React attempts
+to remove from its portal parent. Planner closes the editor and synchronously
+publishes a refresh from the dismissal callback. Reconcile from the committed
+React lifecycle after overlay removal, for both reused financial editors, and
+verify the same saves without hiding page errors.
+
+Resolution: Editor dismissal updates React state before scheduling reconciliation after overlay removal. Both languages in both engines pass account-header saves and refreshed committed balances with no page errors.
+
+## D1273: Outlined badge styles need canonical keyword casing and declaration spacing
+
+The third presentation static graph finds three mechanical SASS violations in
+the new outlined badge rule: two `currentColor` keyword cases and one missing
+blank line after custom properties. It stops after seven cached tasks of sixteen
+in 1.859s. Apply the style fixer without changing the inherited text color or
+border. Canceled concurrent tasks are not passing evidence.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1272: Planner port passes optional props and icon styles outside current contracts
+
+The second presentation static graph completes fifteen of seventeen tasks in
+17.142s and fails web type checking. Optional search/style props explicitly pass
+undefined, an icon uses an obsolete color prop, a known category lookup remains
+optional to TypeScript, and badge CSS variables are outside the plain React style
+type. Omit absent search props, use the current icon style contract, express badge
+variants in SASS and retain the snapshot-established category lookup invariant.
+Do not weaken exact optional checking or add unsafe casts.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1271: Read-batch inventory uses an unsupported classification spelling
+
+The first presentation static graph stops at source classification: the new
+read-batch coordinator was labeled `effectful`, while the inventory enum uses
+`effect`. Correct the classification name without changing coverage scope. The
+failed graph completes two cached tasks of sixteen in 433ms. The preceding
+independent coverage graph passes; that does not make this static graph passing.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1270: Planner range assertion expects ordinary spaces instead of ICU thin spaces
+
+The presentation coverage run passes 1,484 cases and fails one moved-range
+assertion. The shared formatter correctly returns localized thin spaces around
+the range dash; the independently specified January date endpoints match. Use
+explicit Unicode thin spaces in the expected English range, retaining exact
+endpoints and the shared formatter. The failed graph completes two of three tasks
+in 19.815s; no coverage pass is inferred from that run.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1269: Initial Planner cells omit retained financial presentation
+
+Reference review finds planned-only amount cells, unadjusted due dates, plain
+status labels and generic badges/progress in the initial grid. Group headings
+also use a different arrangement. Port the retained amount/date/progress/header
+components with typed bilingual labels and scoped visual evidence before claiming
+Planner presentation parity. Income progress must become successful when its goal
+is met; the inspected threshold ordering selects warning first at that boundary.
+
+Resolution: Retained financial display facts and cells now show original/remaining amounts, moved dates/ranges, progress and group statistics. Income at its goal is successful. All 211 pure files reach per-file four-metric 100%; both-engine financial cases and 36 measured retained cell pairs pass.
+
+## D1268: Financial reconciliation batches compete for bounded transport slots
+
+The expanded sixteen-case Planner/Open Budget browser graph passes fifteen cases
+and fails the last WebKit case before the grid loads. It finishes three of four
+tasks in 2m36.997s. The trace shows four budget cursor reads starting together,
+then separate account/category/flow refreshes. The three-worker occurrence read
+competes with those batches and personal reconciliation for the four shared data
+slots. Its bounded automatic retry begins near the browser assertion deadline.
+Preserve the original trace and failure. Coordinate these session-owned read
+batches, retain concurrent reads within each batch, keep transport admission and
+retry bounds, and verify cancellation, overload and actual browser startup.
+
+Resolution: One active bounded session batch coordinates personal, entry, cursor and collection reads while retaining concurrent independent reads inside each batch. All 1,166 platform cases and both-engine startup journeys pass; transport and retry bounds are unchanged.
+
+## D1267: Calendar remount conflates its viewed date with today's date
+
+Review finds the initial calendar passes its selected/viewed date as `now` and
+always mounts the month view, even after a different view was selected. This can
+highlight a selected future day as today and reset week/day mode after switching
+through the grid. Keep the explicit session-local current date separate from the
+viewed date, pass the chosen view on mount, and synchronize the visible range
+through the calendar lifecycle. Verify both behaviors in browser tests.
+
+Resolution: Explicit session-local today, selected view and viewed date are separate. Both engines pass grid/calendar remount, day-view and Today assertions.
+
+## D1266: Planner remount loses grid selection and calendar overflow ignores Enter
+
+Three initial browser cases reach the grid and calendar with the expected
+financial values, then lose selected-row state after returning to the grid.
+Selection synchronization runs before the new grid API is ready and has no
+readiness dependency. Both overflow cases reach the more-events link, but Enter
+invokes the library's key handler without the outer click-capture path, so the
+shared modal does not open. Preserve the original six-case graph and diagnostic
+traces under `.local/occurrence-browser/`. Synchronize selection on grid readiness
+and route keyboard activation through the same validated overflow handler.
+
+Resolution: Grid readiness now synchronizes retained selection, and overflow Enter/Space uses the same validated handler as click. Both engines pass selection round trips and shared overflow modal assertions.
+
+## D1265: Initial Planner browser journeys enter a session retry state
+
+All six initial Planner browser cases fail before the grid becomes available;
+the graph completes three of four tasks in 1m33.137s. Both engines return the
+bootstrap, financial prerequisites and all six occurrence pages successfully,
+but render the session-level retry state. Preserve
+`.local/occurrence-browser/browser-initial.log` and `browser-initial-results/`.
+Trace the actual state transition and caught exception before assigning cause;
+do not weaken readiness, balance, page-error or cleanup assertions.
+
+Triage correction: the initial statement that all cases stop before the grid is
+incorrect. Examination of every case establishes one initial Chromium session
+failure, three return-to-grid selection failures and two keyboard overflow
+failures. The original claim is retained here with this correction. The initial
+English Chromium trace contains no occurrence-page request; the earlier aggregate
+request inspection used a different case. Its personal settings invalidation
+arrives while all three financial prerequisite reads hold adapter slots. Personal
+convergence starts budget/navigation and bootstrap refresh together, exceeding
+the unchanged four-call admission bound. A local admission failure during
+bootstrap refresh retires the session. Sequence the changed session prerequisites
+before the dependent personal reads, keeping those independent reads concurrent.
+Private diagnostic runs reach the grid without establishing a fix: the first
+launcher found no tests, and the two real diagnostic attempts fail on selection.
+Their logs and traces remain in the same private evidence directory.
+
+Resolution: Changed session prerequisites settle before dependent personal reads; bounded session batches prevent reconciliation fan-out contention. The actual delayed browser-composition integrations and both engines pass without increasing transport admission.
+
+## D1264: Calendar badge localization edit omits a closing JSX delimiter
+
+The third Planner static graph passes nine of sixteen tasks, then lint rejects
+the calendar badge expression at its closing element (9.868s). The earlier
+formatting attempts also recorded this syntax failure; their shell orchestration
+incorrectly continued into the next command. Preserve
+`.local/occurrence-browser/localization-format.log`, `style-format.log` and
+`static-third.log`. Restore the missing delimiter and use checked sequential
+subprocesses so formatting failures stop the verification chain. No runtime
+acceptance is inferred from any interrupted graph.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1263: Retained calendar SASS needs the current style conventions
+
+The second Planner static graph stops at forty style findings before any task
+completes (1.233s). Preserve `.local/occurrence-browser/static-second.log`.
+Thirty-seven findings are mechanical syntax/spacing conventions; three selectors
+refer to the calendar library's camel-case view classes. Apply the current SASS
+format and use equivalent class-token attribute selectors for those vendor-owned
+names. Preserve colors, dimensions, specificity and the unchanged style gate.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1262: Calendar overflow callback names an unsupported navigation view
+
+Review of the pinned calendar implementation shows that returning `none` from
+`moreLinkClick` requests a view named `none`; it does not suppress the built-in
+popover. The initial Planner draft would attempt unsupported navigation while
+opening its shared modal. Handle the actual overflow-link click before the
+calendar's handler, retain native keyboard activation and use the mounted day's
+validated date. Verify overflow selection and dismissal in both browser engines.
+
+Resolution: Overflow now intercepts validated click and keyboard activation before the vendor handler, then opens the standard modal. Both browser-engine overflow cases pass without an unsupported view name.
+
+## D1261: Planner badge and progress punctuation bypass typed catalogs
+
+The first Planner static graph stops at the localization gate with five literal
+findings in grid badges/progress and calendar amounts/badges. Four of sixteen
+tasks pass (two cached), in 3.89s; the graph does not establish build or component
+success. Preserve `.local/occurrence-browser/static-initial.log`. Put complete
+badge, progress and signed display patterns in the English/Spanish catalogs and
+format their numeric parameters with the explicit formatting locale. Keep the
+localization gate unchanged.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
+## D1260: Planner header imports a nonexistent grid renderer parameter type
+
+The first Planner UI type graph passes both shared library builds, then rejects
+`IFullWidthCellRendererParams`, which the pinned grid package does not export.
+Preserve `.local/occurrence-browser/ui-types-initial.log` (two of three tasks pass,
+10.416s). Use the supported typed cell-renderer parameters for full-width rows;
+keep the discriminated row checks and rerun the static gate. No runtime or visual
+result is inferred from the partial graph.
+
+Resolution: The final seventeen-task static/build graph and 1,485-unit coverage graph pass with the corrected declarations, typed localization and unchanged lint/style/schema rules. Original failed attempts remain preserved.
+
 ## D1259: Cursor-gap fixture uses the changes shape for a resync result
 
 The second occurrence-state static graph passes fifteen of seventeen tasks, then

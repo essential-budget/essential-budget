@@ -2,6 +2,7 @@ import {
   RealtimeClient,
   type RealtimeChannel,
   type WebSocketLikeConstructor,
+  type WebSocketLike,
 } from "@supabase/realtime-js";
 import {
   privateChangeTopic,
@@ -45,6 +46,27 @@ type Entry = {
   timer: ReturnType<typeof setTimeout>;
   cleanup?: Promise<void>;
 };
+
+/** The SDK can retain page-restoration callbacks after disconnect. A retired
+ * session supplies a closed transport, so those callbacks cannot open a native
+ * socket, dispatch credentials or throw outside subscription admission. */
+class RetiredSocket extends EventTarget implements WebSocketLike {
+  readonly CONNECTING = 0;
+  readonly OPEN = 1;
+  readonly CLOSING = 2;
+  readonly CLOSED = 3;
+  readonly readyState = 3;
+  readonly protocol = "";
+  onopen = null;
+  onmessage = null;
+  onclose = null;
+  onerror = null;
+  constructor(readonly url: string) {
+    super();
+  }
+  close() {}
+  send() {}
+}
 
 /** A session owns one SDK connection and shared private channels. No publish API escapes. */
 export function createHostedSubscriptions(input: {
@@ -111,8 +133,9 @@ export function createHostedSubscriptions(input: {
     }
     return entry.cleanup;
   }
-  function closeAll(failure: PlatformError) {
+  function closeAll(owner: RealtimeClient, failure: PlatformError) {
     for (const [key, entry] of [...entries]) {
+      if (entry.client !== owner) continue;
       notify(entry, (observer) => observer.error(failure));
       void closeEntry(key, entry, failure);
     }
@@ -123,12 +146,14 @@ export function createHostedSubscriptions(input: {
     const NativeSocket = input.effects.transport;
     class ScopedSocket extends NativeSocket {
       constructor(address: string | URL, protocols?: string | string[]) {
-        active();
         const url = validateRealtimeSocketUrl(String(address), config);
+        if (closed || lifetime.aborted || client !== created)
+          return new RetiredSocket(url);
+        active();
         super(url, protocols);
       }
     }
-    client = new RealtimeClient(realtimeEndpoint(config), {
+    const created = new RealtimeClient(realtimeEndpoint(config), {
       params: { apikey: config.publishableKey },
       vsn: "1.0.0",
       transport: ScopedSocket,
@@ -144,7 +169,7 @@ export function createHostedSubscriptions(input: {
         if (frame) callback({ ...frame, join_ref: frame.join_ref ?? null });
         else
           for (const entry of entries.values())
-            if (!entry.closed)
+            if (!entry.closed && entry.client === created)
               notify(entry, (observer) =>
                 observer.reconcile("unknown-protocol"),
               );
@@ -156,11 +181,13 @@ export function createHostedSubscriptions(input: {
         const timer = setTimeout(abort, 10000);
         try {
           active();
+          if (client !== created) throw platformError("cancelled");
           const raw = await interruptible(
             input.effects.credentials(controller.signal),
             controller.signal,
           );
           active();
+          if (client !== created) throw platformError("cancelled");
           return hostedUserCredential(
             raw,
             config.userId,
@@ -171,7 +198,7 @@ export function createHostedSubscriptions(input: {
           const failure = parsed.success
             ? parsed.data
             : platformError("unauthenticated");
-          closeAll(failure);
+          closeAll(created, failure);
           throw failure;
         } finally {
           clearTimeout(timer);
@@ -180,7 +207,8 @@ export function createHostedSubscriptions(input: {
         }
       },
     });
-    return client;
+    client = created;
+    return created;
   }
   function dispose() {
     if (closed) return;

@@ -1,0 +1,72 @@
+# Planner
+
+On **Budgets**, select a budget and choose **Open Budget**, or open its name with
+a double click. A budget without accounts opens **Accounts**. After accounts,
+missing categories open **Categories**; missing flows open **Flows**. Once those
+are present, the budget opens **Planner**. Actions may be under **More Options**
+on a narrow screen.
+
+Planner shows events from your flow schedules. The grid includes
+planned or remaining amounts, due dates and projected account balances. Search
+filters visible events without recalculating their balances from only the matches.
+Group totals describe the complete forecast. Choose **Group Events** to change
+the grouping and **Forecast Period** to choose one through five years, ending at
+the end of the selected future calendar year.
+
+When an event has recorded transactions, the original planned amount is crossed
+out above its remaining projection. Progress shows the recorded amount and its
+percentage of the plan. A moved event shows the original due date crossed out
+above the new date. Account headings show current balances; selecting a heading's
+balance opens that account for editing or inspection according to your access.
+
+Choose **Switch to Calendar View** to see the same events by date. Select an event
+to keep its selection when switching views. **Calendar Options** offers month,
+week and day views, **Go to Date**, and the number of events shown per day. Choosing
+**+N more** opens that day's events. Browsing the date picker's month and year wheels
+does not commit a date. Select a day to commit, or cancel to keep the original date.
+
+Use **Create Flow** or select an event and choose **Edit Flow** to work with its
+underlying flow and schedules. View access permits inspection only. If Planner
+says the forecast may be out of date, choose **Try again**. Losing budget access
+removes its financial data from the screen.
+
+View and grouping choices currently reset when you leave Planner. Saved layouts,
+individual event editing, resolving events and history screens are still being
+implemented.
+
+## Planificador
+
+En **Presupuestos**, selecciona uno y elige **Abrir presupuesto**, o abre su nombre
+con un doble clic. Si no tiene cuentas, se abre **Cuentas**. Después, si faltan
+categorías se abre **Categorías**, y si faltan flujos se abre **Flujos**. Cuando
+están presentes, se abre **Planificador**. En pantallas estrechas, algunas acciones
+están en **Más opciones**.
+
+El planificador muestra los eventos generados por las programaciones de los
+flujos. La tabla incluye importes previstos o restantes, vencimientos y saldos
+proyectados. La búsqueda filtra los eventos visibles y conserva los saldos
+calculados con la previsión completa. Los totales de cada grupo corresponden a
+la previsión completa. **Agrupar eventos** cambia la agrupación; **Período de
+previsión** permite elegir de uno a cinco años hasta el final del año futuro.
+
+Si un evento tiene transacciones registradas, el importe previsto aparece tachado
+sobre la proyección restante. El progreso muestra el importe registrado y su
+porcentaje. Los eventos movidos muestran la fecha original tachada sobre la nueva.
+Seleccionar el saldo de una cuenta en su encabezado abre la cuenta para editarla
+o consultarla según tus permisos.
+
+**Cambiar a vista de calendario** presenta los mismos eventos por fecha. La
+selección se conserva al cambiar de vista. **Opciones del calendario** ofrece
+vistas de mes, semana y día, **Ir a la fecha** y el número de eventos por día.
+**+N más** abre los eventos de ese día. Recorrer los selectores de mes y año no
+guarda una fecha. Selecciona un día para confirmar o cancela para conservar la
+fecha original.
+
+**Crear flujo** y **Editar flujo** permiten trabajar con el flujo y sus
+programaciones. El acceso de lectura permite consultarlos. Si la previsión puede
+estar desactualizada, elige **Reintentar**. Al perder acceso al presupuesto, sus
+datos financieros desaparecen de la pantalla.
+
+Las opciones de vista y agrupación se restablecen al salir del planificador.
+Los diseños guardados, la edición de eventos individuales, su resolución y las
+pantallas de historial siguen en desarrollo.

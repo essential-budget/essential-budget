@@ -1,0 +1,512 @@
+import "./registerGridModules.js";
+import { AgGridReact } from "ag-grid-react";
+import type { ColDef, ICellRendererParams } from "ag-grid-community";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
+import {
+  syncOutline,
+  checkmarkOutline,
+  arrowUpOutline,
+  arrowDownOutline,
+  chevronDownOutline,
+} from "ionicons/icons";
+import {
+  NumberUtils,
+  plannerAccountBalance,
+  createDefaultCategoryColor,
+  type CategoryEntity,
+  type PlannerView,
+  type PlannerViewRow,
+} from "@essential-budget/platform";
+import { useLocaleSession } from "../LocaleProvider.js";
+import { plannerHeaderLabel } from "../domain-labels.js";
+import { BudgetIcon } from "../components/BudgetIcon.js";
+import { Icon } from "../components/Icon.js";
+import { PlannerPositionBadge } from "../planner/PlannerPositionBadge.js";
+import { StandardModalLayout } from "../StandardModalLayout.js";
+import "ag-grid-community/styles/ag-grid.min.css";
+import "./DataGrid.scss";
+import "../planner/PlannerPage.scss";
+
+function NameCell({
+  data,
+  currency,
+}: ICellRendererParams<PlannerViewRow> & { currency: string }) {
+  const { preferences } = useLocaleSession();
+  const { t } = useTranslation();
+  if (data?.kind !== "occurrence") return null;
+  return (
+    <div
+      className={`planner-name-cell${data.showProgress ? " planner-name-progress" : ""}`}
+    >
+      <div className="planner-name-line">
+        <span>{data.occurrence.name}</span>
+        <PlannerPositionBadge row={data} />
+      </div>
+      {data.showProgress && (
+        <div className="planner-progress">
+          <div
+            className="planner-progress-track"
+            role="progressbar"
+            aria-label={t("plannerProgress")}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={data.progressWidth}
+            aria-valuetext={new Intl.NumberFormat(preferences.formatLocale, {
+              style: "percent",
+              maximumFractionDigits: 0,
+            }).format(data.progress / 100)}
+          >
+            <div
+              style={{
+                width: `${data.progressWidth}%`,
+                backgroundColor: `var(--ion-color-${data.progressTone})`,
+              }}
+            />
+          </div>
+          <span style={{ color: `var(--ion-color-${data.progressTextTone})` }}>
+            {data.occurrence.transactionTotal === 0
+              ? new Intl.NumberFormat(preferences.formatLocale, {
+                  style: "percent",
+                  maximumFractionDigits: 0,
+                }).format(data.progress / 100)
+              : t("plannerProgressLabel", {
+                  amount: NumberUtils.formatCurrency(
+                    data.occurrence.transactionTotal,
+                    currency,
+                    preferences.formatLocale,
+                  ),
+                  percent: new Intl.NumberFormat(preferences.formatLocale, {
+                    style: "percent",
+                    maximumFractionDigits: 0,
+                  }).format(data.progress / 100),
+                })}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function GroupHeader({
+  data,
+  currency,
+}: ICellRendererParams<PlannerViewRow> & { currency: string }) {
+  const { t } = useTranslation();
+  const { preferences } = useLocaleSession();
+  const [expanded, setExpanded] = useState(false);
+  if (data?.kind !== "header") return null;
+  const statistics = (
+    <div className="group-stats">
+      <div>
+        {t("plannerIncomeTotal", {
+          amount: NumberUtils.formatCurrency(
+            data.income,
+            currency,
+            preferences.formatLocale,
+          ),
+        })}
+      </div>
+      <div>
+        {t("plannerExpenseTotal", {
+          amount: NumberUtils.formatCurrency(
+            data.expense,
+            currency,
+            preferences.formatLocale,
+          ),
+        })}
+      </div>
+      <div>
+        <Trans
+          i18nKey="plannerNetTotal"
+          values={{
+            amount: NumberUtils.formatCurrency(
+              data.difference,
+              currency,
+              preferences.formatLocale,
+            ),
+          }}
+          components={{
+            amount: (
+              <span
+                style={{
+                  color:
+                    data.difference < 0
+                      ? "var(--ion-color-danger)"
+                      : data.difference > 0
+                        ? "var(--ion-color-success)"
+                        : undefined,
+                }}
+              />
+            ),
+          }}
+        />
+      </div>
+    </div>
+  );
+  return (
+    <>
+      <div className="planner-group-header group-header">
+        <div className="group-title">
+          {plannerHeaderLabel(
+            data.grouping,
+            data.start,
+            t,
+            preferences.formatLocale,
+          )}
+        </div>
+        <div className="planner-desktop-stats">{statistics}</div>
+        <button
+          type="button"
+          className="mobile-stats-trigger"
+          onClick={() => setExpanded(true)}
+        >
+          <Icon
+            ionIcon={data.difference >= 0 ? arrowUpOutline : arrowDownOutline}
+            style={{
+              color:
+                data.difference >= 0
+                  ? "var(--ion-color-success)"
+                  : "var(--ion-color-danger)",
+            }}
+            size="16px"
+          />
+          <span>{t("plannerNetFlow")}</span>
+          <Icon
+            ionIcon={chevronDownOutline}
+            size="16px"
+            style={{ opacity: 0.7 }}
+          />
+        </button>
+      </div>
+      {expanded && (
+        <StandardModalLayout
+          isOpen
+          title={t("plannerNetFlow")}
+          onClose={() => setExpanded(false)}
+        >
+          {statistics}
+        </StandardModalLayout>
+      )}
+    </>
+  );
+}
+
+function AmountCell({
+  data,
+  currency,
+}: ICellRendererParams<PlannerViewRow> & { currency: string }) {
+  const { preferences } = useLocaleSession();
+  const { t } = useTranslation();
+  if (data?.kind !== "occurrence") return null;
+  const amount = (
+    <span className={data.amount < 0 ? "negative-value" : ""}>
+      {NumberUtils.formatCurrency(
+        data.amount,
+        currency,
+        preferences.formatLocale,
+      )}
+    </span>
+  );
+  if (!data.strikePlannedAmount) return amount;
+  return (
+    <div className="planner-amount" title={t("plannerAmountHelp")}>
+      <span className="planner-original-amount">
+        {NumberUtils.formatCurrency(
+          data.occurrence.plannedAmount,
+          currency,
+          preferences.formatLocale,
+        )}
+      </span>
+      {amount}
+    </div>
+  );
+}
+function DueCell({ data }: ICellRendererParams<PlannerViewRow>) {
+  if (data?.kind !== "occurrence") return null;
+  return (
+    <div className="planner-due">
+      {data.moved ? (
+        <>
+          <div className="planner-original-date">{data.displayDue}</div>
+          <div>{data.displayPayOn}</div>
+        </>
+      ) : (
+        data.displayDue
+      )}
+    </div>
+  );
+}
+
+function AccountBalanceHeader({
+  account,
+  currency,
+  disabled,
+  onOpen,
+}: {
+  account: PlannerView["accounts"][number];
+  currency: string;
+  disabled: boolean;
+  onOpen(id: string): void;
+}) {
+  const { preferences } = useLocaleSession();
+  const { t } = useTranslation();
+  return (
+    <div className="account-balance-header-content">
+      <div className="account-name">{account.name}</div>
+      <button
+        type="button"
+        className="account-balance"
+        disabled={disabled}
+        aria-label={t("plannerOpenAccount", { name: account.name })}
+        onClick={() => onOpen(account.id)}
+      >
+        {NumberUtils.formatCurrency(
+          account.balance,
+          currency,
+          preferences.formatLocale,
+        )}
+      </button>
+    </div>
+  );
+}
+
+export default function PlannerGrid({
+  rows,
+  accounts,
+  categories,
+  dark,
+  currency,
+  selected,
+  onSelect,
+  onOpenFlow,
+  onOpenAccount,
+  accountsDisabled,
+}: {
+  rows: readonly PlannerViewRow[];
+  accounts: PlannerView["accounts"];
+  categories: readonly CategoryEntity[];
+  dark: boolean;
+  currency: string;
+  selected: string | null;
+  onSelect(id: string | null): void;
+  onOpenFlow(id: string): void;
+  onOpenAccount(id: string): void;
+  accountsDisabled: boolean;
+}) {
+  const { t } = useTranslation();
+  const { preferences } = useLocaleSession();
+  const grid = useRef<AgGridReact<PlannerViewRow>>(null);
+  const [ready, setReady] = useState(false);
+  const scale = preferences.fontScale ?? 1;
+  const colors = useMemo(() => {
+    const values = categories.map((category) => ({
+      ...category,
+      pending: null,
+    }));
+    const color = createDefaultCategoryColor(values, dark);
+    return new Map(values.map((category) => [category.id, color(category)]));
+  }, [categories, dark]);
+  const columns = useMemo<ColDef<PlannerViewRow>[]>(
+    () => [
+      {
+        colId: "icon",
+        headerName: "",
+        width: 72 * scale,
+        minWidth: 72 * scale,
+        maxWidth: 72 * scale,
+        suppressMovable: true,
+        lockPosition: true,
+        lockVisible: true,
+        resizable: false,
+        cellClass: "icon-cell",
+        cellRenderer: ({ data }: ICellRendererParams<PlannerViewRow>) =>
+          data?.kind === "occurrence" ? (
+            <div className="item-cell">
+              <BudgetIcon
+                name={data.iconName ?? "FolderKanban"}
+                color={colors.get(data.occurrence.categoryId)!}
+              />
+            </div>
+          ) : null,
+      },
+      {
+        colId: "type",
+        headerName: t("categoryTypeField"),
+        flex: 1.5,
+        valueGetter: ({ data }) =>
+          data?.kind === "occurrence"
+            ? t(
+                data.occurrence.direction === "income"
+                  ? "categoryIncome"
+                  : data.occurrence.direction === "transfer"
+                    ? "categoryTransfer"
+                    : "categoryExpense",
+              )
+            : "",
+      },
+      {
+        colId: "category",
+        headerName: t("gridCategory"),
+        flex: 2,
+        valueGetter: ({ data }) =>
+          data?.kind === "occurrence" ? data.categoryName : "",
+      },
+      {
+        colId: "name",
+        headerName: t("flowName"),
+        flex: 3,
+        minWidth: 200,
+        cellRenderer: NameCell,
+        cellRendererParams: { currency },
+      },
+      {
+        colId: "account",
+        headerName: t("gridAccount"),
+        flex: 2,
+        valueGetter: ({ data }) =>
+          data?.kind === "occurrence" ? data.accountName : "",
+      },
+      {
+        colId: "amount",
+        headerName: t("scheduleAmount"),
+        flex: 1.5,
+        cellClass: "planner-money-cell",
+        cellRenderer: AmountCell,
+        cellRendererParams: { currency },
+      },
+      {
+        colId: "due",
+        headerName: t("plannerDue"),
+        flex: 2.5,
+        minWidth: 150,
+        cellRenderer: DueCell,
+      },
+      {
+        colId: "status",
+        headerName: t("plannerPaid"),
+        flex: 1,
+        cellRenderer: ({ data }: ICellRendererParams<PlannerViewRow>) =>
+          data?.kind === "occurrence" &&
+          data.occurrence.status === "pending" ? (
+            <div className="planner-centered">
+              <Icon
+                ionIcon={checkmarkOutline}
+                size="24px"
+                aria-label={t("plannerPaid")}
+              />
+            </div>
+          ) : null,
+      },
+      {
+        colId: "automatic",
+        headerName: t("flowAutoPay"),
+        flex: 1,
+        cellRenderer: ({ data }: ICellRendererParams<PlannerViewRow>) =>
+          data?.kind === "occurrence" && data.autoPay ? (
+            <Icon ionIcon={syncOutline} aria-label={t("flowAutoPay")} />
+          ) : null,
+      },
+      ...accounts.map((account): ColDef<PlannerViewRow> => ({
+        colId: `account:${account.id}`,
+        headerName: `${account.name}\n${NumberUtils.formatCurrency(account.balance, currency, preferences.formatLocale)}`,
+        headerClass: "account-balance-header",
+        headerComponent: AccountBalanceHeader,
+        headerComponentParams: {
+          account,
+          currency,
+          disabled: accountsDisabled,
+          onOpen: onOpenAccount,
+        },
+        flex: 2,
+        minWidth: 150,
+        valueGetter: ({ data }) =>
+          data ? plannerAccountBalance(data, account.id) : null,
+        valueFormatter: ({ value }: { value: number | null }) =>
+          value === null
+            ? ""
+            : NumberUtils.formatCurrency(
+                value,
+                currency,
+                preferences.formatLocale,
+              ),
+        cellClass: ({ value }: { value: number | null }) =>
+          value !== null && value < 0
+            ? "planner-money-cell negative-value"
+            : "planner-money-cell",
+      })),
+    ],
+    [
+      accounts,
+      accountsDisabled,
+      onOpenAccount,
+      colors,
+      currency,
+      preferences.formatLocale,
+      scale,
+      t,
+    ],
+  );
+  useEffect(() => {
+    const api = grid.current?.api;
+    if (!api || api.isDestroyed()) return;
+    api.forEachNode((node) => node.setSelected(node.id === selected));
+  }, [selected, rows, ready]);
+  return (
+    <div className="custom-grid-theme planner-grid" aria-label={t("planner")}>
+      <AgGridReact<PlannerViewRow>
+        onGridReady={({ api }) => {
+          api.setGridAriaProperty("label", t("planner"));
+          setReady(true);
+        }}
+        ref={grid}
+        theme="legacy"
+        rowData={[...rows]}
+        columnDefs={columns}
+        defaultColDef={{
+          minWidth: 100,
+          wrapHeaderText: true,
+          autoHeaderHeight: true,
+          sortable: false,
+          resizable: true,
+          suppressHeaderMenuButton: true,
+        }}
+        getRowId={({ data }) => data.id}
+        rowHeight={48 * scale}
+        headerHeight={48 * scale}
+        getRowHeight={({ data }) => (data?.kind === "header" ? 60 : 48) * scale}
+        isFullWidthRow={({ rowNode }) => rowNode.data?.kind === "header"}
+        fullWidthCellRenderer={GroupHeader}
+        fullWidthCellRendererParams={{ currency }}
+        getRowClass={({ data }) =>
+          data?.kind === "header" ? "header-row" : ""
+        }
+        rowSelection={{
+          mode: "singleRow",
+          checkboxes: false,
+          enableClickSelection: false,
+          isRowSelectable: ({ data }) => data?.kind === "occurrence",
+        }}
+        suppressColumnVirtualisation
+        animateRows
+        suppressCellFocus={false}
+        onRowClicked={({ data }) => {
+          if (data?.kind === "occurrence") onSelect(data.id);
+        }}
+        onRowDoubleClicked={({ data }) => {
+          if (data?.kind === "occurrence") onOpenFlow(data.occurrence.flowId);
+        }}
+        onCellKeyDown={({ event, data }) => {
+          if (
+            event instanceof KeyboardEvent &&
+            (event.key === "Enter" || event.key === " ") &&
+            data?.kind === "occurrence"
+          ) {
+            event.preventDefault();
+            onSelect(data.id);
+          }
+        }}
+      />
+    </div>
+  );
+}

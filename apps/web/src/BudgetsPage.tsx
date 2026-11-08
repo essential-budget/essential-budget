@@ -9,6 +9,7 @@ import {
 import { IonButton, IonContent, IonPage } from "@ionic/react";
 import {
   addOutline,
+  openOutline,
   downloadOutline,
   pencilOutline,
   keyOutline,
@@ -182,7 +183,33 @@ function BudgetList({
       },
     },
   ];
+  const openBudget = (id: string) => {
+    const current = state.rows.find((value) => value.id === id);
+    if (
+      !current ||
+      current.pending ||
+      blocked ||
+      nav.recoveryError ||
+      nav.pending.length
+    )
+      return;
+    navigate(`/budgets/${id}/open`);
+  };
   const rightItems: ToolbarItem[] = [
+    {
+      id: "open",
+      ionIcon: openOutline,
+      label: t("openBudget"),
+      disabled:
+        !row ||
+        Boolean(row.pending) ||
+        Boolean(blocked) ||
+        nav.recoveryError ||
+        nav.pending.length > 0,
+      onClick: () => {
+        if (row) openBudget(row.id);
+      },
+    },
     {
       id: "accounts",
       ionIcon: walletOutline,
@@ -324,6 +351,7 @@ function BudgetList({
               onSelect={(id) =>
                 setSelected((value) => (value === id ? null : id))
               }
+              onOpen={openBudget}
               disabled={Boolean(reorderBlocked)}
               settingsOpen={settingsOpen}
               onSettingsClose={() => setSettingsOpen(false)}

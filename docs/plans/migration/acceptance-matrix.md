@@ -1,5 +1,26 @@
 # Acceptance and evidence matrix
 
+The [06.3 browser Planner](evidence/06.3-planner-browser.md) now composes scoped
+occurrence data with an initial retained grid/calendar and first-empty Open Budget.
+Financial cells, selection, search, date picking, existing account/flow editors,
+stale retry and revocation are verified locally. Frontend is 0.0.113; shared
+migration remains 0146.
+
+All 1,485 units, 1,166 platform cases, 32 selected SQL cases, twenty mutation/
+recovery smoke cases and seventeen static/build tasks pass. All 211 pure TypeScript
+files meet per-file four-metric 100%. All thirty Planner browser cases pass in the final complete run, including the
+active-tab resize regression. The earlier navigation correction also passes six
+repetitions. Thirty-six retained cell pairs, thirty-six Spanish layouts
+and 48 final whole-screen captures pass their scoped checks. Original failed runs
+remain preserved; D1248, D1284 and D1289 remain open.
+
+Continue immediately with saved Planner preferences/layout, complete toolbar and
+deep links, then occurrence editing/resolution, history and reports. Phase 06.2,
+06.3 and Phase 06 remain In progress; no whole acceptance row advances. Follow
+the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+prerequisites. No complete UI/action parity, live hosted, packaged desktop, full
+pre-push, push or publication result is claimed. Earlier entries retain their scope.
+
 The [06.3 retained occurrence state](evidence/06.3-occurrence-state.md) is locally
 verified. Complete financial reads are copied and deeply frozen, revisions cannot
 move backward, and revoked or obsolete lifetimes clear their data. A read-only

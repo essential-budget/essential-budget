@@ -1,5 +1,23 @@
 # Open defects
 
+## D1289: Realtime dependency retains anonymous window lifecycle listeners
+
+Read-only inspection of the installed socket dependency finds three anonymous
+window lifecycle listeners registered by each constructor, with no corresponding
+removal in disconnect. The application now prevents retired callbacks from
+opening a native transport or requesting credentials, but does not remove those
+vendor listeners. Cumulative memory retention across repeated sessions remains
+unmeasured. Keep this existing dependency cleanup candidate separate from the
+verified application-owner cleanup; review it before claiming complete SDK
+listener disposal. No unrelated dependency patch is included in this slice.
+
+## D1284: Retained month calendar headings show unrelated day-of-month numbers
+
+The full-screen narrow Spanish review shows day numbers in weekday headings for
+the month view. Read-only reference inspection confirms the same global numeric
+day-header format. Record this existing presentation candidate separately; no
+unrelated behavior correction is included in the retained Planner port.
+
 ## D1248: Restore-after-pruning smoke reports a disposable database execution failure
 
 The final timing-editor smoke graph passes nineteen of twenty cases and fails
@@ -19,6 +37,49 @@ Preserve `smoke-repeat.log`, `docker-diagnostic.jsonl` and
 `verification-completion.json` in the same private evidence directory. The initial
 cause remains unestablished; keep this finding open rather than calling the
 passing repeat a fix.
+
+Planner continuation, 2026-11-08: the complete smoke graph again passes nineteen
+cases and fails restore after pruning in 1m40.291s. Private Docker diagnostics
+identify exit 128 with an OCI process-start failure while writing initialization
+configuration to a pipe. This occurs before the SQL process starts and narrows
+this repeat's failure boundary; it does not establish why the container runtime
+failed or explain the original run. Preserve `verified-smoke.log`, its copied
+results and `docker-diagnostic.jsonl` under `.local/occurrence-browser/`. Keep
+D1248 open and repeat the unchanged gate without weakening assertions or deadlines.
+
+The unchanged Planner continuation repeat passes all twenty smoke cases in
+1m40.294s. Original assertions, deadlines and smoke test sources remain intact.
+This is current verification, not a correction of the intermittent OCI failure;
+D1248 remains open.
+
+After the active-tab resize correction, the final smoke run again passes nineteen
+cases and fails the same restore-after-pruning case in 1m41.501s. Diagnostics
+again identify exit 128 and an OCI initialization-pipe failure before SQL starts.
+Preserve `active-tab-smoke.log` and `active-tab-smoke-failure-results/` under the
+same private evidence directory. The unchanged complete repeat is required;
+no failure is erased and no root-cause fix is inferred.
+
+The next unchanged complete repeat again finishes 19/20 in 1m39.864s, with the
+same OCI exit 128 boundary. Preserve `active-tab-smoke-second.log` and its copied
+results. Three isolated diagnostic executions then pass in 23.4s: all 57 SQL calls
+complete. The private diagnostic adds only operation hashes, function names,
+byte counts and timings; it does not change SQL, assertions or deadlines. This
+narrows the failure to an intermittent or sequence-dependent execution condition
+without establishing which. Check the original isolated case and the full
+instrumented mutation sequence before deciding the remaining evidence scope.
+
+The unchanged original isolated case passes all three repetitions in a 31.229s
+four-task graph. The full instrumented eleven-case mutation sequence also passes
+in 1.1m without any failed SQL call. These results do not reproduce a specific
+sequence-dependent SQL failure or establish an application regression. The next
+check uses the ordinary local smoke command without the optional Docker logging
+wrapper; assertions, deadlines and application bytes remain unchanged.
+
+The standard complete local smoke command passes all twenty cases in 1m24.154s
+(three cached build tasks), without the optional Docker logging wrapper. The
+same application, tests, assertions and deadlines are retained. This closes the
+current verification scope, while D1248 stays open: a passing ordinary run and
+passing diagnostic controls do not establish the earlier OCI failure cause.
 
 ## D1209: Reloaded Preferences can accept input before its scoped session settles
 
