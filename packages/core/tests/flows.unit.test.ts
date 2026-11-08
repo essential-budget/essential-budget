@@ -440,3 +440,119 @@ it("binds unique timing reviews to exact retained proposals and one mixed-save r
   ])
     expect(flowCommandSchema.safeParse(invalid).success).toBe(false);
 });
+
+it("binds amount reviews to exact retained amounts and coherent mixed review versions", () => {
+  const review = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(4), expectedVersion: 1, amount: 456 }],
+  };
+  const command = {
+    ...update,
+    patch: { schedules: [{ id: id(4), amount: 456, timing }] },
+    scheduleAmounts: review,
+  };
+  expect(flowCommandSchema.parse(command)).toEqual(command);
+  const mixed = {
+    ...command,
+    scheduleRemovals: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(8), expectedVersion: 2 }],
+    },
+    scheduleTimings: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(4), expectedVersion: 1, timing }],
+    },
+  };
+  expect(flowCommandSchema.parse(mixed)).toEqual(mixed);
+  expect(
+    flowCommandSchema.parse({
+      ...command,
+      patch: {
+        schedules: [
+          ...command.patch.schedules,
+          { id: id(9), amount: 123, timing },
+        ],
+      },
+      scheduleTimings: {
+        expectedScopeRevision: 7,
+        schedules: [{ scheduleId: id(9), expectedVersion: 2, timing }],
+      },
+    }).command,
+  ).toBe("flow.update");
+  for (const amount of [0, Number.MAX_SAFE_INTEGER]) {
+    expect(
+      flowCommandSchema.parse({
+        ...command,
+        patch: { schedules: [{ id: id(4), amount, timing }] },
+        scheduleAmounts: {
+          ...review,
+          schedules: [{ ...review.schedules[0], amount }],
+        },
+      }),
+    ).toMatchObject({ scheduleAmounts: { schedules: [{ amount }] } });
+  }
+  for (const invalid of [
+    { ...command, patch: { name: "Synthetic metadata" } },
+    { ...command, patch: { schedules: [] } },
+    { ...command, patch: { schedules: [{ id: id(8), amount: 456, timing }] } },
+    { ...command, patch: { schedules: [{ id: id(4), amount: 457, timing }] } },
+    {
+      ...mixed,
+      scheduleRemovals: { ...mixed.scheduleRemovals, expectedScopeRevision: 8 },
+    },
+    {
+      ...mixed,
+      scheduleTimings: { ...mixed.scheduleTimings, expectedScopeRevision: 8 },
+    },
+    {
+      ...mixed,
+      scheduleTimings: {
+        ...mixed.scheduleTimings,
+        schedules: [
+          { ...mixed.scheduleTimings.schedules[0], expectedVersion: 2 },
+        ],
+      },
+    },
+    {
+      ...mixed,
+      scheduleRemovals: {
+        ...mixed.scheduleRemovals,
+        schedules: [{ scheduleId: id(4), expectedVersion: 1 }],
+      },
+    },
+    { ...command, scheduleAmounts: null },
+    { ...command, scheduleAmounts: { ...review, schedules: [] } },
+    {
+      ...command,
+      scheduleAmounts: {
+        ...review,
+        schedules: [...review.schedules, ...review.schedules],
+      },
+    },
+    { ...command, scheduleAmounts: { ...review, expectedScopeRevision: -1 } },
+    {
+      ...command,
+      scheduleAmounts: {
+        ...review,
+        schedules: [{ ...review.schedules[0], expectedVersion: 0 }],
+      },
+    },
+    ...[-1, 0.5, Number.MAX_SAFE_INTEGER + 1].map((amount) => ({
+      ...command,
+      scheduleAmounts: {
+        ...review,
+        schedules: [{ ...review.schedules[0], amount }],
+      },
+    })),
+    { ...command, scheduleAmounts: { ...review, actorId: id(9) } },
+    {
+      ...command,
+      scheduleAmounts: {
+        ...review,
+        schedules: [{ ...review.schedules[0], preserveHistory: false }],
+      },
+    },
+    { ...create, scheduleAmounts: review },
+  ])
+    expect(flowCommandSchema.safeParse(invalid).success).toBe(false);
+});

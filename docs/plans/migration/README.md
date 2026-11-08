@@ -1,5 +1,22 @@
 # Migration execution guide
 
+The [06.3 reviewed amount operation](evidence/06.3-schedule-amount-operations.md)
+adds exact amount reviews to complete flow saves. Planned amounts can change
+without rewriting history, payments or balances, and safe undo uses frozen
+contributions before reopening with the current plan. Shared migration is 0143;
+frontend remains 0.0.110. All 44 amount cases, 48 timing cases, 51 resolution cases
+and 318 remaining SQL regressions pass. All 1,424 units, 1,097 platform cases,
+seventeen static tasks and twenty mutation/recovery smoke cases pass; all 203 pure
+files meet per-file four-metric 100%. Both catalogs reproduce. D1230/D1231 retain
+original findings and failed-run scope in resolved evidence.
+
+Continue immediately with retained amount-editor wiring and inline bilingual
+current timing review, history-aware occurrence consumers, Planner and first-empty
+Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance
+row advances. Follow the [current checkpoint](checkpoint.md). GCP and deferred
+desktop are not prerequisites. No complete feature-browser/pre-push, hosted,
+packaged desktop, push or launch is claimed. Earlier entries retain their scope.
+
 The [06.3 reviewed timing operation](evidence/06.3-schedule-timing-operations.md)
 adds exact timing reviews inside complete flow saves, preserving frozen history,
 closed positions, financial values and safe undo for unaffected positions.

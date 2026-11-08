@@ -2753,6 +2753,11 @@
       "name": "eb_private.fn_flow_schedule_timing",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_amount",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

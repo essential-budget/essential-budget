@@ -678,8 +678,9 @@ The adapter retains session cancellation, deadlines and admission cleanup.
 
 This read is preparation for an explicit operation. It does not clear historical
 guards, rewrite payment context, authorize a write or permit existing dependent
-amount/timing edits. Atomic operations and their retained editor review remain
-required. No stored field, event, archive format or UI changes in this read slice.
+amount/timing edits. The explicit operations below own those writes; retained
+editor review remains required. No stored field, event, archive format or UI
+changes in this read slice.
 
 ## Mixed flow edits preserve pre-edit archive labels
 
@@ -697,8 +698,9 @@ one expected scope revision and a nonempty unique list of `scheduleId`,
 `expectedVersion` and exact canonical proposed `timing`. Each target remains in
 the complete `patch.schedules` array with that proposal. Timing and removal reviews
 must use the same revision and disjoint targets. Additions and root metadata can
-share the save. A timing review does not authorize a dependent amount change or
-financial root-context change.
+share the save. A timing review alone does not authorize a dependent amount change. The amount
+operation below provides its separate review; financial root-context changes
+remain independently refused.
 
 Current authority, budget lock, root/child versions, same-flow membership and
 revision are checked in the write transaction. The private helper recomputes
@@ -734,5 +736,41 @@ durable journal by retrying the identical command. Restored portable data retain
 frozen history, guards and financial associations beside the changed live timing.
 
 This operation changes no stored field, archive format, dependency or UI. Retained
-bilingual timing review, explicit dependent amount editing and history-aware
+bilingual timing review, retained amount-editor wiring and history-aware
 occurrence consumers remain required before feature acceptance.
+
+## Atomic reviewed schedule amounts
+
+Shared migration `0143` adds `scheduleAmounts` to a complete `flow.update` save.
+A nonempty unique list binds each retained schedule ID, current child version and
+exact safe nonnegative proposed amount to one reviewed scope revision. The amount
+must match the retained child in `patch.schedules`. All removal/timing/amount
+reviews share a revision. A target reviewed for both timing and amount uses the
+same current child version and advances only once; removal targets remain disjoint.
+
+The existing actor, budget lock, root-version and financial root-context checks
+remain. Before cleanup, the writer checks amount and timing eligibility separately
+against the original dependencies. Reviewing one dimension cannot authorize the
+other or erase the evidence needed to refuse it. A private helper checks amount
+review versions, scope and membership, rejects a redundant unchanged amount and
+repairs any missing guard for a historical key. Legacy detached payments lacking
+trustworthy historical context retain refusal.
+
+An amount-only edit changes the planned amount. Existing history and budgeted
+snapshots, customizations, payments, balances, source/import identities and receipt
+associations remain unchanged, including their versions and live links. Explicit
+occurrence amount overrides keep their values; open occurrences without an override
+use the new plan. Resolved and deleted positions remain closed.
+
+Undo reverses the frozen historical contribution when requested. It does not use
+the newly planned amount to compute reversal. Existing paid transactions remain
+applied and reopen with their unchanged payment values. The reopened occurrence
+then uses the current planned or overridden amount. Historical identity, live links,
+closed guards, compatible timing, current authority/versions, original financial
+references and protected receipts/payments continue to govern whether undo is safe.
+A timing reset never gains undo merely because an amount review accompanies it.
+
+The complete save and its flow/budget refresh commit in one revision/delivery/
+receipt. Mixed timing cleanup archives pre-edit amounts and context. Later failure
+rolls back all changes, including repaired historical guards. Exact receipt and
+journal recovery bind the original reviews, child advances and scope revision.

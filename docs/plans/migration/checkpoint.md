@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## Amount operations verified; wire retained editors (2026-11-07)
+
+Shared migration **0143** is committed with this checkpoint on
+**feature/schedule-timing**, based on **4821544**. All **44** final amount cases,
+**48** timing cases, **51** resolution cases and **318** remaining SQL cases
+pass. Actual recovery, portable restore, concurrent writers, revocation and
+frozen-contribution undo are covered. All **1,424** units across 186 files,
+**1,097** platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. All **203** pure files meet per-file four-metric 100%. Both
+catalogs reproduce; frontend remains **0.0.110**. D1230/D1231 are resolved with
+original findings and failed-run scope preserved. Next unused defect **D1232**.
+See [amount operation evidence](evidence/06.3-schedule-amount-operations.md).
+
+Private logs, preparation and source/report bindings are under
+`.local/schedule-amount/`. Use its `coverage-binding.json` and
+`implementation-binding.json`; earlier timing bindings describe earlier source.
+Do not rerun initial preparation scripts over final files. Keep every build owner
+strictly sequential with compiled-output consumers, including SQL tests using the
+actual adapter. Audit untracked whitespace before staging and gate commits in one
+checked process that stops after any failed check.
+
+**Next action:** wire retained amount editing and inline bilingual timing review,
+starting with `.local/schedule-amount/ui-next.md`. Build amount reviews only for
+changed persisted amounts and bind them to the selected baseline/child versions.
+Use the coherent already accepted removal/timing scope, or the known latest
+revision for amount-only changes. Keep uncertain commands pinned; stale-state
+review creates a fresh coherent request only after explicit review.
+
+Read-only reference inspection locates timing warnings inline in ScheduleForm,
+not in a separate timing modal. Preserve that presentation and existing fields.
+The final flow Save accepts displayed current consequences; block it while required
+impact reads are pending, failed or stale. Use the existing conflict-review modal
+for refreshed consequences. Preserve informational customization/closed counts
+through current owned data; do not fabricate them from projections. A changed
+bound classified as unchanged still requires its exact timing review. Translate
+copy and advance the frontend when UI behavior ships. Verify real browser journeys
+for history/payments/receipts, mixed saves, cancellation, conflicts, revocation,
+exact uncertain recovery, locales and keyboard/touch.
+
+Then implement history-aware occurrence consumers, Planner and first-empty Open
+Budget. Current projections alone must not relabel history or reopen closed keys.
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop are not
+prerequisites. Continuous website/PWA authorization persists through commits and
+compaction. No push or publication is authorized.
+
 ## Timing operations verified; implement dependent amount editing (2026-11-07)
 
 Shared migration **0142** is committed with this checkpoint on

@@ -815,6 +815,14 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_schedule_amount: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          review: DatabaseJson | null;
+        };
+        Returns: undefined | null;
+      };
       fn_flow_schedule_input: {
         Args: {
           input: DatabaseJson | null;

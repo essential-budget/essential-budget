@@ -1896,6 +1896,11 @@
       "name": "eb_private.fn_flow_schedule_timing",
       "test": "scripts/tests/schedule-timing-operations.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_amount",
+      "test": "scripts/tests/schedule-amount-operations.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

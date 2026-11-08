@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1417 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1419 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Reviewed schedule amount operations in 06.3
+
+Shared migration `0143` adds private current amount review and missing historical
+marker repair. Public preflight checks amount and timing eligibility independently
+before cleanup. Core validates coherent reviews and one child version advance;
+existing platform collections and journals preserve exact replay. The inventory
+covers 1,419 handwritten files. All 203 pure files meet per-file four-metric 100%
+across 1,424 units. The final 44 amount cases, 48 timing/51 resolution regressions,
+318 remaining SQL cases, 1,097 platform integrations, seventeen static tasks
+and twenty mutation/recovery smoke cases pass. Both catalogs reproduce. No UI
+change; frontend remains 0.0.110.
+See [amount operation evidence](../plans/migration/evidence/06.3-schedule-amount-operations.md).
 
 ## Reviewed schedule timing operations in 06.3
 

@@ -85,23 +85,26 @@ export function matchesFlowReceipt(
         requested.scheduleRemovals.expectedScopeRevision + 1)
   )
     return false;
-  if (
-    requested.command === "flow.update" &&
-    requested.scheduleTimings !== undefined
-  ) {
-    const review = requested.scheduleTimings;
-    if (
-      review.expectedScopeRevision === Number.MAX_SAFE_INTEGER ||
-      result.data.scopeRevision !== review.expectedScopeRevision + 1 ||
-      !review.schedules.every(
-        (entry) =>
-          entry.expectedVersion < Number.MAX_SAFE_INTEGER &&
-          entity.schedules.find((schedule) => schedule.id === entry.scheduleId)
-            ?.version ===
-            entry.expectedVersion + 1,
+  if (requested.command === "flow.update") {
+    for (const review of [
+      requested.scheduleTimings,
+      requested.scheduleAmounts,
+    ]) {
+      if (
+        review !== undefined &&
+        (review.expectedScopeRevision === Number.MAX_SAFE_INTEGER ||
+          result.data.scopeRevision !== review.expectedScopeRevision + 1 ||
+          !review.schedules.every(
+            (entry) =>
+              entry.expectedVersion < Number.MAX_SAFE_INTEGER &&
+              entity.schedules.find(
+                (schedule) => schedule.id === entry.scheduleId,
+              )?.version ===
+                entry.expectedVersion + 1,
+          ))
       )
-    )
-      return false;
+        return false;
+    }
   }
   const fields =
     requested.command === "flow.create" ? requested.input : requested.patch;

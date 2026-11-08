@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D1231: Amount SQL verification overlaps replacement of compiled imports
+
+The final amount SQL run fails during module loading and executes zero tests.
+Its real adapter imports compiled core modules while the concurrent static graph
+runs the core build, which clears and replaces that output directory. The failure
+reports a missing `packages/core/dist/account-grid.js` import. Preserve
+`.local/schedule-amount/final-operation-sql.log` and `static-initial.log`. The
+seventeen static tasks pass. Rerun the unchanged SQL suite after the build graph
+finishes; serialize every build-owning graph with consumers of compiled output,
+including SQL suites using the real adapter. No runtime change or relaxed check
+is proposed. Final sequential verification remains pending.
+
+Resolution: the corrected verification sequence passes all 44 final amount cases,
+48 timing cases, 51 resolution cases and 318 remaining SQL regressions.
+All 1,424 units meet per-file four-metric 100%; 1,097 platform cases, seventeen
+static tasks and twenty mutation/recovery smoke cases pass. No runtime authority,
+deadline or assertion is relaxed. Original failed evidence retains its scope.
+See [amount operation evidence](../plans/migration/evidence/06.3-schedule-amount-operations.md).
+
+## D1230: Amount authorization fixture expects budget denial for missing membership
+
+The first amount-operation SQL graph passes 16/17. Actor 3 has no approved
+instance membership, so the existing actor boundary correctly returns
+`EB_MEMBERSHIP_REQUIRED` before budget permission checks. The new fixture expects
+`EB_DENIED`. Correct only that expected boundary, preserving the exact denial and
+full rollback assertions for actors 5 and 6. Keep
+`.local/schedule-amount/initial-sql.log`; expanded verification remains pending.
+
+Resolution: the corrected verification sequence passes all 44 final amount cases,
+48 timing cases, 51 resolution cases and 318 remaining SQL regressions.
+All 1,424 units meet per-file four-metric 100%; 1,097 platform cases, seventeen
+static tasks and twenty mutation/recovery smoke cases pass. No runtime authority,
+deadline or assertion is relaxed. Original failed evidence retains its scope.
+See [amount operation evidence](../plans/migration/evidence/06.3-schedule-amount-operations.md).
+
 ## D1229: Final timing staging check finds an extra migration EOF blank line
 
 The untracked migration was absent from the earlier ordinary diff whitespace

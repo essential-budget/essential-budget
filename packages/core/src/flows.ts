@@ -197,6 +197,26 @@ export const flowScheduleTimingReviewSchema = z.strictObject({
 export type FlowScheduleTimingReview = z.infer<
   typeof flowScheduleTimingReviewSchema
 >;
+export const flowScheduleAmountReviewSchema = z.strictObject({
+  expectedScopeRevision: countSchema,
+  schedules: z
+    .array(
+      z.strictObject({
+        scheduleId: uuidSchema,
+        expectedVersion: versionSchema,
+        amount: nonnegativeMinorUnitsSchema,
+      }),
+    )
+    .min(1)
+    .refine(
+      (entries) =>
+        new Set(entries.map((entry) => entry.scheduleId)).size ===
+        entries.length,
+    ),
+});
+export type FlowScheduleAmountReview = z.infer<
+  typeof flowScheduleAmountReviewSchema
+>;
 export const flowCommandSchema = z.discriminatedUnion("command", [
   z
     .strictObject({
@@ -247,6 +267,7 @@ export const flowCommandSchema = z.discriminatedUnion("command", [
       expectedVersion: versionSchema,
       scheduleRemovals: flowScheduleRemovalReviewSchema.optional(),
       scheduleTimings: flowScheduleTimingReviewSchema.optional(),
+      scheduleAmounts: flowScheduleAmountReviewSchema.optional(),
       patch: z
         .strictObject({ ...writable, schedules: updatedSchedulesSchema })
         .partial()
@@ -287,6 +308,33 @@ export const flowCommandSchema = z.discriminatedUnion("command", [
         return (
           proposed !== undefined &&
           JSON.stringify(proposed.timing) === JSON.stringify(entry.timing)
+        );
+      });
+    })
+    .refine((value) => {
+      const review = value.scheduleAmounts;
+      if (review === undefined) return true;
+      if (
+        value.patch.schedules === undefined ||
+        ![value.scheduleRemovals, value.scheduleTimings].every(
+          (other) =>
+            other === undefined ||
+            other.expectedScopeRevision === review.expectedScopeRevision,
+        )
+      )
+        return false;
+      return review.schedules.every((entry) => {
+        const proposed = value.patch.schedules!.find(
+          (schedule) => schedule.id === entry.scheduleId,
+        );
+        const timing = value.scheduleTimings?.schedules.find(
+          (schedule) => schedule.scheduleId === entry.scheduleId,
+        );
+        return (
+          proposed !== undefined &&
+          proposed.amount === entry.amount &&
+          (timing === undefined ||
+            timing.expectedVersion === entry.expectedVersion)
         );
       });
     }),

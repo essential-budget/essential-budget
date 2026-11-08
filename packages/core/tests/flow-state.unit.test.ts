@@ -625,3 +625,83 @@ it("accepts timing receipts only for the reviewed revision and exact child versi
     ),
   ).toBe(false);
 });
+
+it("correlates amount receipts without treating simultaneous reviews as two child advances", () => {
+  const command = {
+    ...update,
+    patch: { schedules: [{ id: id(4), amount: 456, timing }] },
+    scheduleAmounts: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(4), expectedVersion: 1, amount: 456 }],
+    },
+  };
+  const saved = {
+    ...flow,
+    version: 2,
+    schedules: [
+      {
+        ...schedule,
+        amount: 456,
+        version: 2,
+        resolvedPositions: [1],
+        deletedPositions: [2],
+      },
+    ],
+  };
+  expect(matchesFlowReceipt(command, receipt(saved, 8))).toBe(true);
+  const proposed = { ...timing, oneTimeDate: "2024-03-01" };
+  const mixed = {
+    ...command,
+    patch: { schedules: [{ id: id(4), amount: 456, timing: proposed }] },
+    scheduleTimings: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(4), expectedVersion: 1, timing: proposed }],
+    },
+  };
+  const changed = {
+    ...saved,
+    schedules: [{ ...saved.schedules[0], oneTimeDate: proposed.oneTimeDate }],
+  };
+  expect(matchesFlowReceipt(mixed, receipt(changed, 8))).toBe(true);
+  for (const result of [
+    receipt(changed, 9),
+    receipt(
+      { ...changed, schedules: [{ ...changed.schedules[0], version: 3 }] },
+      8,
+    ),
+    receipt(
+      { ...saved, schedules: [{ ...saved.schedules[0], amount: 123 }] },
+      8,
+    ),
+  ])
+    expect(matchesFlowReceipt(command, result)).toBe(false);
+  expect(
+    matchesFlowReceipt(
+      {
+        ...command,
+        scheduleAmounts: {
+          ...command.scheduleAmounts,
+          expectedScopeRevision: Number.MAX_SAFE_INTEGER,
+        },
+      },
+      receipt(saved, 8),
+    ),
+  ).toBe(false);
+  expect(
+    matchesFlowReceipt(
+      {
+        ...command,
+        scheduleAmounts: {
+          ...command.scheduleAmounts,
+          schedules: [
+            {
+              ...command.scheduleAmounts.schedules[0],
+              expectedVersion: Number.MAX_SAFE_INTEGER,
+            },
+          ],
+        },
+      },
+      receipt(saved, 8),
+    ),
+  ).toBe(false);
+});

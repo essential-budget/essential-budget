@@ -5666,5 +5666,13 @@
   "scripts/tests/schedule-timing-operations.database.test.ts": {
     "kind": "test",
     "reason": "Transactional timing review, historical identity, cleanup, refusal and replay boundary evidence"
+  },
+  "supabase/migrations/0143_schedule_amount_operations.sql": {
+    "kind": "effect",
+    "reason": "Reviewed amount edits preserve frozen values, stable history guards and safe undo"
+  },
+  "scripts/tests/schedule-amount-operations.database.test.ts": {
+    "kind": "test",
+    "reason": "Amount review, immutable financial history, mixed timing and atomic refusal boundaries"
   }
 }

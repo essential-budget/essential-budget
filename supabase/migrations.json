@@ -853,6 +853,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0142_schedule_timing_operations.sql",
       "sha256": "13070c145b62922f5c72529d9232b443ac462af1df095e35022281dfa48dad78"
+    },
+    {
+      "id": "0143_schedule_amount_operations",
+      "scope": "shared",
+      "file": "supabase/migrations/0143_schedule_amount_operations.sql",
+      "sha256": "a77b54eb0d25b0f5dac00a67482c8b95b588ad54e5b34a09de06e7e186df1f0e"
     }
   ]
 }
