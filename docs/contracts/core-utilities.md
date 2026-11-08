@@ -496,3 +496,16 @@ request field. `advanceHistoryTransactionPage` and
 implicit rebase or partial result. Protected/detached rows remain inspectable.
 `advanceReadPageProgress` shares exact count/overflow/completion checks with the
 existing budget-occurrence reader. Pure contracts authorize no database access.
+
+### Manual payment receipt correlation
+
+`matchesTransactionReceipt` binds existing create/update/delete contracts to exact
+request/budget/flow/open schedule/position and safe next versions. Create/update
+requires applied manual/open payments with null protected links. Creation retains
+normalized fields and version one; update retains exact identity and supplied
+fields; deletion requires the exact next-version tombstone. Zero creation and
+metadata-only edits return no account entities. Positive creation requires one or
+two accounts. Override account membership and unchanged update fields need original
+durable context; the command-only matcher does not infer them from the parent flow.
+Current balances and account versions remain authoritative server values. The data
+adapter treats a mismatched reply as uncertain for exact retry.

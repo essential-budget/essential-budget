@@ -1,6 +1,9 @@
 import { populatedOccurrenceSnapshot } from "./budget-occurrence-fixture.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  transactionCommandSchema,
+  transactionEntitySchema,
+  transactionMutationResultSchema,
   budgetCommandSchema,
   budgetOccurrencesSchema,
   budgetOccurrencePageRequestSchema,
@@ -2478,4 +2481,171 @@ describe("resolution transition receipt correlation", () => {
       state.scope.clear();
     },
   );
+});
+
+describe("correlated manual transaction replies", () => {
+  const initial = populatedOccurrenceSnapshot();
+  const flow = initial.flows[0]!;
+  const schedule = flow.schedules[0]!;
+  const account = initial.accounts[0]!;
+  const payment = transactionEntitySchema.parse({
+    id: "00000000-0000-4000-8000-000000000080",
+    budgetId: initial.budgetId,
+    flowId: flow.id,
+    scheduleId: schedule.id,
+    position: 1,
+    date: "2026-01-01",
+    amount: 25,
+    description: null,
+    source: "manual",
+    sourceIdentity: null,
+    receiptId: null,
+    historyId: null,
+    balanceState: "applied",
+    createdAt: flow.createdAt,
+    updatedAt: flow.updatedAt,
+    version: 1,
+  });
+  const target = {
+    requestId: id,
+    budgetId: initial.budgetId,
+    flowId: flow.id,
+    scheduleId: schedule.id,
+    position: 1,
+    expectedFlowVersion: 1,
+  };
+  const command = transactionCommandSchema.parse({
+    ...target,
+    command: "transaction.create",
+    input: { date: payment.date, amount: payment.amount },
+  });
+  if (command.command !== "transaction.create")
+    throw new Error("Synthetic transaction create fixture");
+  function receipt() {
+    return transactionMutationResultSchema.parse({
+      requestId: id,
+      scopeRevision: 5,
+      deleted: [],
+      entities: [
+        { kind: "flow", entity: { ...flow, version: 2 } },
+        { kind: "transaction", entity: payment },
+        { kind: "account", entity: { ...account, balance: 975, version: 2 } },
+      ],
+    });
+  }
+  it("dispatches strict input and accepts actual create, update and delete transitions", async () => {
+    let response: unknown = receipt();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.mutateTransaction(state.session, command),
+    ).resolves.toEqual(response);
+    expect(state.transport.execute.mock.calls[0]![0]).toMatchObject({
+      operation: "transaction.mutate",
+      request: { ...command, input: { ...command.input, description: null } },
+    });
+    const update = transactionCommandSchema.parse({
+      ...target,
+      command: "transaction.update",
+      transactionId: payment.id,
+      expectedVersion: 1,
+      patch: { description: "" },
+    });
+    response = {
+      ...receipt(),
+      entities: receipt()
+        .entities.filter((entry) => entry.kind !== "account")
+        .map((entry) =>
+          entry.kind === "transaction"
+            ? {
+                ...entry,
+                entity: { ...entry.entity, version: 2, description: "" },
+              }
+            : entry,
+        ),
+    };
+    await expect(
+      state.adapter.mutateTransaction(state.session, update),
+    ).resolves.toEqual(response);
+    response = {
+      ...receipt(),
+      entities: receipt().entities.filter(
+        (entry) => entry.kind !== "transaction",
+      ),
+      deleted: [{ kind: "transaction", id: payment.id, version: 2 }],
+    };
+    await expect(
+      state.adapter.mutateTransaction(state.session, {
+        ...target,
+        command: "transaction.delete",
+        transactionId: payment.id,
+        expectedVersion: 1,
+      }),
+    ).resolves.toEqual(response);
+    state.scope.clear();
+  });
+  it("keeps mismatched committed replies uncertain and releases every request slot for exact retry", async () => {
+    let response: unknown = receipt();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    const original = receipt();
+    for (const patch of [
+      { amount: 26 },
+      { date: "2026-01-02" },
+      { description: "Synthetic foreign" },
+      { version: 2 },
+      { position: 2 },
+      { source: "receipt" },
+      { receiptId: other },
+      { sourceIdentity: other },
+      { historyId: other },
+      { balanceState: "deferred" },
+    ]) {
+      response = {
+        ...original,
+        entities: original.entities.map((entry) =>
+          entry.kind === "transaction"
+            ? { ...entry, entity: { ...entry.entity, ...patch } }
+            : entry,
+        ),
+      };
+      await expect(
+        state.adapter.mutateTransaction(state.session, command),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    response = {
+      ...original,
+      entities: original.entities.filter((entry) => entry.kind !== "account"),
+    };
+    await expect(
+      state.adapter.mutateTransaction(state.session, command),
+    ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
+    response = original;
+    await expect(
+      state.adapter.mutateTransaction(state.session, command),
+    ).resolves.toEqual(original);
+    expect(
+      state.transport.execute.mock.calls.every(([call]) => call.signal.aborted),
+    ).toBe(true);
+    state.scope.clear();
+  });
+  it("refuses forged commands before dispatch", async () => {
+    const state = setup(async () => receipt());
+    const forged = {
+      ...command,
+      input: { ...command.input, source: "manual" },
+    };
+    await expect(
+      state.adapter.mutateTransaction(state.session, forged),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    state.scope.clear();
+  });
 });

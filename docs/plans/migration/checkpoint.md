@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## Payment receipts verified; continue durable original intent (2026-11-08)
+
+This dependency is based on **19fae97** on **feature/schedule-timing**. All **1,723
+units/205 files**, **1,240 platform cases/112 files**, **75 SQL cases**, twenty smoke
+cases and seventeen static/build tasks pass. All **223 pure files** meet per-file
+four-metric 100%. D1362–D1363 preserve original fixture failures and verified
+corrections. Frontend/migrations remain **0.0.117 / 0148 / 0148**. Phase 06 remains
+In progress; no whole acceptance row advances. Next unused defect **D1364**.
+
+Private evidence, seven implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/transaction-receipt/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,989
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies fifteen changed files, 1,520 portable links, seven implementation hashes,
+all 223 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect is D1364.
+
+**Exact next action:** commit this verified dependency locally. Continue immediately with
+durable transaction intent; follow private `durable-intent-design.md`. Retain the
+original payment (null for create) and effective source/destination account IDs
+from the pinned complete occurrence. Require exact original identity/version and
+manual/applied/open/unprotected state. Strip baseline context from public commands.
+
+Match original unchanged fields and exact account membership without recomputing
+balances. Equal/zero amount changes return no account updates. A later complete
+read cannot replace the original baseline during uncertain recovery, especially
+when deletion already removed the payment. Then extend shared occurrence ownership,
+journal and committed presentation to transactions while preserving old keys and
+parent-flow overlap. Continue retained inline forms, header-Save draft semantics,
+resolution/history controls and encrypted reports with the required visual,
+bilingual and frontend-version gates. GCP and desktop remain outside the website/PWA
+critical path. No remote update is included; original ancestry remains unpublished.
+
 ## Archived payments verified; continue recorded transactions (2026-11-08)
 
 This dependency is based on **d70dbc3** on **feature/schedule-timing**. All **1,688

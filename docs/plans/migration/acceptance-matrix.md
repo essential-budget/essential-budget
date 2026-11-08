@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.4 manual-payment receipt contract](evidence/06.4-transaction-receipts.md)
+now correlates create/update/delete replies with their exact command, open target,
+requested fields and safe next versions. Mismatched replies remain uncertain for
+exact retry. All **1,723 units**, **1,240 platform cases**, **75 SQL cases**, twenty
+smoke cases and seventeen static/build tasks pass. All **223 pure files** meet
+per-file four-metric 100%. D1362–D1363 preserve original fixture failures and
+verified corrections. Frontend/migrations remain **0.0.117 / 0148 / 0148**.
+Continue original payment/posting context in durable intent and shared ownership,
+then retained transaction/resolution/history UI and encrypted reports. Phase 06
+remains In progress; no whole acceptance row advances. GCP and desktop remain
+outside the website/PWA critical path.
+
 The [06.4 archived-payment read](evidence/06.4-history-transactions.md) supplies
 complete actual payment entities for one selected history record, pinned to its
 original version and complete-read revision. Pages retain current authority and

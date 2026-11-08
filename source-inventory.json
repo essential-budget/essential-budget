@@ -6022,5 +6022,13 @@
   "supabase/migrations/0148_history_transactions.sql": {
     "kind": "effect",
     "reason": "Authorized revision-pinned bounded archived payment reader."
+  },
+  "packages/core/src/transaction-receipt.ts": {
+    "kind": "pure",
+    "reason": "Exact manual payment command and committed receipt correlation."
+  },
+  "packages/core/tests/transaction-receipt.unit.test.ts": {
+    "kind": "test",
+    "reason": "Manual payment receipt identity, version and protected-field boundaries."
   }
 }

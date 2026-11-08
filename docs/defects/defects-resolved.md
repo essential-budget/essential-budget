@@ -1,5 +1,28 @@
 # Resolved defects
 
+## D1363: Transaction adapter control bypasses the existing typed command schema
+
+The second receipt static graph passes thirteen of seventeen tasks in 17.285
+seconds, then platform typing rejects unparsed fixture commands: create lacks the
+normalized nullable description, update widens its command discriminant, and an
+inline malicious literal triggers an excess-property check before the runtime
+assertion. Preserve `.local/transaction-receipt/static-types.txt`. Parse valid
+fixtures with the existing command schema and pass the malicious structural value
+through a named variable. Preserve strict production types and every assertion.
+
+Resolution: Valid fixtures use the existing command schema and shared target; malformed input still exercises runtime rejection. All seventeen static/build tasks pass in 20.553s, followed by complete unit, platform, SQL and smoke gates. Production types, assertions and lint rules remain unchanged.
+
+## D1362: New transaction adapter fixture discards an input through an unused binding
+
+The first transaction-receipt static graph passes five of ten reported tasks before
+platform lint rejects the unused `_input` destructuring binding in the new adapter
+fixture. The graph takes 9.258 seconds; preserve
+`.local/transaction-receipt/static.txt`. Define the shared command target once and
+compose create/update/delete inputs from it. Keep every receipt assertion and the
+existing lint rule, then complete the affected static and runtime gates.
+
+Resolution: Valid fixtures use the existing command schema and shared target; malformed input still exercises runtime rejection. All seventeen static/build tasks pass in 20.553s, followed by complete unit, platform, SQL and smoke gates. Production types, assertions and lint rules remain unchanged.
+
 ## D1361: Smoke invocation forwards the task cache option to Playwright
 
 The archived-payment verification runner passes an output-directory argument

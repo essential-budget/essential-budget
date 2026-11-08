@@ -34,6 +34,7 @@ export * from "./flows.js";
 export * from "./flow-receipt.js";
 export * from "./flow-state.js";
 export * from "./transactions.js";
+export * from "./transaction-receipt.js";
 export * from "./occurrence-changes.js";
 export * from "./resolutions.js";
 export * from "./images.js";

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
+import { matchesTransactionReceipt } from "../../packages/core/src/transaction-receipt.js";
 import { transactionMutationResultSchema } from "../../packages/core/src/transactions.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
@@ -95,6 +96,65 @@ describe("authorized manual transactions and atomic balance effects", () => {
         `BEGIN; ${fixture} ${setup} ${claims(actor)} ${body} RESET ROLE; SELECT to_jsonb(${query}); ROLLBACK;`,
       ),
     );
+  it.each(
+    ["expense", "income", "transfer"].flatMap((direction) =>
+      [
+        "create-zero",
+        "create",
+        "update-zero",
+        "update-same",
+        "update",
+        "metadata",
+        "delete",
+      ].map((operation) => ({ direction, operation })),
+    ),
+  )(
+    "correlates first and replayed $direction/$operation receipts",
+    async ({ direction, operation }) => {
+      const command = operation.startsWith("create")
+        ? {
+            ...create,
+            input: {
+              ...create.input,
+              amount: operation === "create-zero" ? 0 : 25,
+            },
+          }
+        : operation === "delete"
+          ? remove
+          : {
+              ...update,
+              patch:
+                operation === "metadata"
+                  ? { description: "" }
+                  : {
+                      amount:
+                        operation === "update-zero"
+                          ? 0
+                          : operation === "update-same"
+                            ? 30
+                            : 70,
+                    },
+            };
+      const setup =
+        seed +
+        (operation.startsWith("create") ? "" : transactionSeed) +
+        `UPDATE public.flows SET category_id='${direction === "income" ? income : direction === "transfer" ? transfer : expense}',transfer_to_account_id=${direction === "transfer" ? `'${destination}'` : "NULL"} WHERE id='${flow}';`;
+      const results = z
+        .array(transactionMutationResultSchema)
+        .length(2)
+        .parse(
+          await run(
+            `${save(command)} SELECT set_config('synthetic.first',current_setting('synthetic.result'),true); ${save(command)}`,
+            `jsonb_build_array(current_setting('synthetic.first')::jsonb,current_setting('synthetic.result')::jsonb)`,
+            1,
+            setup,
+          ),
+        );
+      expect(results[1]).toEqual(results[0]);
+      for (const result of results)
+        expect(matchesTransactionReceipt(command, result)).toBe(true);
+    },
+  );
   it.each([1, 2, 4])(
     "allows current budget writer %s to post an authoritative complete result",
     async (actor) => {

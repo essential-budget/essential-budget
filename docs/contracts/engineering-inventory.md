@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1506 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1508 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Manual payment receipts in 06.4
+
+One new pure module and one unit file add exact manual-payment command/receipt
+correlation; the existing adapter applies it before accepting a committed reply.
+Thirty-five new unit cases, three adapter scenarios and 21 actual SQL first/replay
+profiles cover the added boundary. Inventory is 1,508 handwritten files and 223
+pure TypeScript files. All four pure metrics are per-file 100%; 1,723 units, 1,240
+platform cases, 75 SQL cases, twenty smoke cases and seventeen static/build tasks
+pass. Frontend/migrations remain 0.0.117/0148/0148. Original context and UI ownership
+remain subsequent dependencies. See
+[receipt evidence](../plans/migration/evidence/06.4-transaction-receipts.md).
 
 ## Archived payment reads in 06.4
 
