@@ -509,3 +509,19 @@ two accounts. Override account membership and unchanged update fields need origi
 durable context; the command-only matcher does not infer them from the parent flow.
 Current balances and account versions remain authoritative server values. The data
 adapter treats a mismatched reply as uncertain for exact retry.
+
+### Durable manual payment intent
+
+`transactionMutationIntentSchema` retains original effective source/destination
+account IDs and the complete original payment for update/delete (null for create).
+It requires exact original identity/version/target, incrementable versions,
+manual/applied/open state and no protected links. The caller supplies actual pinned
+occurrence context; the constructor validates and detaches it without authorizing
+writes. `transactionIntentCommand` strips the baseline before the strict public RPC.
+
+`matchesTransactionIntent` verifies original creation time and all unedited values
+in addition to command receipt facts. Explicit zero, empty description and null are
+preserved. Changed amounts require exactly the retained posting accounts; equal or
+zero changes require none. No balance/version reconstruction is permitted. Original
+context must survive a newer read or deletion during exact recovery; shared owner
+and journal adoption remain the next dependency.

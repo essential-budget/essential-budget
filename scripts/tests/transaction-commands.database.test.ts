@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
+import {
+  transactionMutationIntent,
+  matchesTransactionIntent,
+} from "../../packages/core/src/transaction-intent.js";
 import { matchesTransactionReceipt } from "../../packages/core/src/transaction-receipt.js";
 import { transactionMutationResultSchema } from "../../packages/core/src/transactions.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
@@ -106,11 +110,17 @@ describe("authorized manual transactions and atomic balance effects", () => {
         "update",
         "metadata",
         "delete",
-      ].map((operation) => ({ direction, operation })),
+      ].flatMap((operation) =>
+        ["parent", "override"].map((context) => ({
+          direction,
+          operation,
+          context,
+        })),
+      ),
     ),
   )(
-    "correlates first and replayed $direction/$operation receipts",
-    async ({ direction, operation }) => {
+    "correlates original $context context and replayed $direction/$operation receipts",
+    async ({ direction, operation, context }) => {
       const command = operation.startsWith("create")
         ? {
             ...create,
@@ -135,24 +145,45 @@ describe("authorized manual transactions and atomic balance effects", () => {
                             : 70,
                     },
             };
+      const category =
+        direction === "income"
+          ? income
+          : direction === "transfer"
+            ? transfer
+            : expense;
+      const contextSetup =
+        context === "parent"
+          ? `UPDATE public.flows SET category_id='${category}',transfer_to_account_id=${direction === "transfer" ? `'${destination}'` : "NULL"} WHERE id='${flow}';`
+          : `INSERT INTO public.occurrence_changes(id,budget_id,flow_id,schedule_id,position,patch) VALUES ('${id(85)}','${budget}','${flow}','${schedule}',1,${json({ accountId: destination, categoryId: category, transferToAccountId: direction === "transfer" ? account : null })});`;
       const setup =
         seed +
         (operation.startsWith("create") ? "" : transactionSeed) +
-        `UPDATE public.flows SET category_id='${direction === "income" ? income : direction === "transfer" ? transfer : expense}',transfer_to_account_id=${direction === "transfer" ? `'${destination}'` : "NULL"} WHERE id='${flow}';`;
-      const results = z
-        .array(transactionMutationResultSchema)
-        .length(2)
+        contextSetup +
+        `SELECT set_config('synthetic.baseline',jsonb_build_object('transaction',eb_private.fn_transaction_json('${budget}','${transaction}'),
+          'posting',jsonb_build_object('accountId',value->'accountId','transferToAccountId',value->'transferToAccountId'))::text,true)
+          FROM (SELECT eb_private.fn_open_occurrence_context('${budget}','${flow}','${schedule}',1) value) context;`;
+      const execution = z
+        .strictObject({
+          baseline: z.unknown(),
+          results: z.array(transactionMutationResultSchema).length(2),
+        })
         .parse(
           await run(
             `${save(command)} SELECT set_config('synthetic.first',current_setting('synthetic.result'),true); ${save(command)}`,
-            `jsonb_build_array(current_setting('synthetic.first')::jsonb,current_setting('synthetic.result')::jsonb)`,
+            `jsonb_build_object('baseline',current_setting('synthetic.baseline')::jsonb,'results',jsonb_build_array(current_setting('synthetic.first')::jsonb,current_setting('synthetic.result')::jsonb))`,
             1,
             setup,
           ),
         );
-      expect(results[1]).toEqual(results[0]);
-      for (const result of results)
+      const intent = transactionMutationIntent(command, execution.baseline);
+      expect(intent.baseline.posting.accountId).toBe(
+        context === "parent" ? account : destination,
+      );
+      expect(execution.results[1]).toEqual(execution.results[0]);
+      for (const result of execution.results) {
         expect(matchesTransactionReceipt(command, result)).toBe(true);
+        expect(matchesTransactionIntent(intent, result)).toBe(true);
+      }
     },
   );
   it.each([1, 2, 4])(

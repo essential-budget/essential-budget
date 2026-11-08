@@ -6030,5 +6030,17 @@
   "packages/core/tests/transaction-receipt.unit.test.ts": {
     "kind": "test",
     "reason": "Manual payment receipt identity, version and protected-field boundaries."
+  },
+  "packages/core/src/transaction-intent.ts": {
+    "kind": "pure",
+    "reason": "Durable original payment and posting context with exact reply matching."
+  },
+  "packages/core/tests/transaction-receipt-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic manual payment command and reply fixtures shared by pure tests."
+  },
+  "packages/core/tests/transaction-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Durable original payment context and exact account membership boundaries."
   }
 }

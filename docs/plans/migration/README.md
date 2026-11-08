@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [06.4 durable payment intent](evidence/06.4-transaction-intent.md) retains the
+original payment and effective occurrence posting accounts for exact recovery.
+Public commands exclude that context; matching verifies unchanged original fields
+and exact account membership without reconstructing balances. All **1,770 units**,
+**1,240 platform cases**, **96 SQL cases**, twenty smoke cases and seventeen static/
+build tasks pass. All **224 pure files** meet per-file four-metric 100%. No new
+defect is recorded. Frontend/migrations remain **0.0.117 / 0148 / 0148**. Continue
+transaction adoption in the shared occurrence owner/journal and presentation, then
+retained transaction/resolution/history UI and encrypted reports. Phase 06 remains
+In progress; no whole acceptance row advances. GCP and desktop remain outside the
+website/PWA critical path.
+
 The [06.4 manual-payment receipt contract](evidence/06.4-transaction-receipts.md)
 now correlates create/update/delete replies with their exact command, open target,
 requested fields and safe next versions. Mismatched replies remain uncertain for

@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## Durable payment intent verified; continue shared ownership (2026-11-08)
+
+This dependency is based on **f6e2bd4** on **feature/schedule-timing**. All **1,770
+units/206 files**, **1,240 platform cases/112 files**, **96 SQL cases**, twenty smoke
+cases and seventeen static/build tasks pass. All **224 pure files** meet per-file
+four-metric 100%. No new defect is recorded; next unused defect is **D1364**.
+Frontend/migrations remain **0.0.117 / 0148 / 0148**. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+Private evidence, seven implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/transaction-intent/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,993
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies fourteen changed files, 1,145 portable links, seven implementation hashes,
+all 224 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect remains D1364.
+
+**Exact next action:** commit this verified dependency locally. Continue immediately with
+transaction adoption in the existing occurrence owner and journal; follow private
+`ownership-design.md`. Preserve old keys, parent-flow overlap, exact durable retry,
+authority invalidation and complete-read separation. Strip original context before
+mutateTransaction and retain it through recovery after a newer read removes rows.
+
+Extend actual committed presentation with transaction tombstones and guarded
+upserts. Preserve unrelated entities sharing the same ID in another kind and do
+not resurrect older payments. Pending context must not manufacture payment IDs,
+versions or account balances. Then implement pinned transaction forms and retained
+inline/header-Save behavior, resolution/history controls and encrypted reports,
+including complete English/Spanish text, visual comparisons and UI version advance.
+GCP and desktop remain outside the website/PWA critical path. No remote update is
+included; original local ancestry remains unpublished.
+
 ## Payment receipts verified; continue durable original intent (2026-11-08)
 
 This dependency is based on **19fae97** on **feature/schedule-timing**. All **1,723
