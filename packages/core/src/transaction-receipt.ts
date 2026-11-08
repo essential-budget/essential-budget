@@ -1,6 +1,8 @@
 import {
   transactionCommandSchema,
   transactionMutationResultSchema,
+  type TransactionCommand,
+  type TransactionEntity,
 } from "./transactions.js";
 
 /** Correlate a manual payment reply without reconstructing authoritative account balances. */
@@ -41,6 +43,20 @@ export function matchesTransactionReceipt(
   const payment = saved.entities.find(
     (entry) => entry.kind === "transaction",
   )?.entity;
+  if (!matchesTransactionPayment(requested, payment)) return false;
+  const accounts = saved.entities.filter((entry) => entry.kind === "account");
+  return requested.command === "transaction.create"
+    ? requested.input.amount === 0
+      ? accounts.length === 0
+      : accounts.length > 0
+    : requested.patch.amount !== undefined || accounts.length === 0;
+}
+
+/** Match a parsed actual payment independently of combined account effects. */
+export function matchesTransactionPayment(
+  requested: Exclude<TransactionCommand, { command: "transaction.delete" }>,
+  payment: TransactionEntity | undefined,
+): boolean {
   if (
     payment === undefined ||
     payment.scheduleId !== requested.scheduleId ||
@@ -52,17 +68,13 @@ export function matchesTransactionReceipt(
     payment.balanceState !== "applied"
   )
     return false;
-  const accounts = saved.entities.filter((entry) => entry.kind === "account");
   if (requested.command === "transaction.create") {
     return (
       payment.version === 1 &&
       payment.createdAt === payment.updatedAt &&
       payment.date === requested.input.date &&
       payment.amount === requested.input.amount &&
-      payment.description === requested.input.description &&
-      (requested.input.amount === 0
-        ? accounts.length === 0
-        : accounts.length > 0)
+      payment.description === requested.input.description
     );
   }
   return (
@@ -73,7 +85,6 @@ export function matchesTransactionReceipt(
     (requested.patch.amount === undefined ||
       payment.amount === requested.patch.amount) &&
     (requested.patch.description === undefined ||
-      payment.description === requested.patch.description) &&
-    (requested.patch.amount !== undefined || accounts.length === 0)
+      payment.description === requested.patch.description)
   );
 }

@@ -1,5 +1,18 @@
 # Acceptance and evidence matrix
 
+The [06.4 combined Save receipt boundary](evidence/06.4-occurrence-save-receipts.md)
+now matches the exact occurrence target, operation mappings, requested fields,
+safe next versions and deletion identities before accepting an adapter reply.
+Mismatches remain uncertain for unchanged retry. Browser hosted dispatch uses one
+RPC; both deferred native transports refuse this capability before IPC. All
+**1,896 units**, **227 pure files at per-file four-metric 100%**, **1,262 platform
+cases**, **36 SQL cases**, twenty smoke cases and seventeen static/build tasks
+pass. D1370–D1373 retain original findings and verified corrections. Frontend/
+migrations remain **0.0.117 / 0149 / 0149**. Continue durable original combined
+intent and shared ownership, then retained staged transaction UI, resolution/
+history and encrypted reports. Phase 06 remains In progress; no whole acceptance
+row advances. GCP and packaged desktop remain outside the website/PWA critical path.
+
 The [06.4 atomic occurrence Save protocol and SQL](evidence/06.4-occurrence-save.md)
 commit field edits and explicit payment creates, updates and deletions together.
 Final account effects apply once; one parent version, grouped revision and durable

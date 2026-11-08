@@ -1,3 +1,4 @@
+import { occurrenceSaveCommandSchema } from "../../packages/core/src/occurrence-save.js";
 import {
   initialFlowForm,
   flowFormBaseline,
@@ -99,6 +100,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "flow.mutate": "fn_flow_mutate",
           "transaction.mutate": "fn_transaction_mutate",
           "occurrence.mutate": "fn_occurrence_mutate",
+          "occurrence-save.mutate": "fn_occurrence_save",
           "resolution.mutate": "fn_resolution_mutate",
           "job.read": "fn_job_read",
           "job.mutate": "fn_job_cancel",
@@ -1393,6 +1395,106 @@ it("runs every shared data method against actual committed SQL and independent f
   ).resolves.toEqual(selected);
   await expect(adapter.bootstrap(connection)).resolves.toMatchObject({
     selectedBudgetId: selection.budgetId,
+  });
+  // Independent atomic-Save state does not alter earlier family assertions.
+  const saveBudget = id(9970),
+    saveAccount = id(9971),
+    saveCategory = id(9972),
+    saveFlow = id(9973),
+    saveSchedule = id(9974),
+    oldPayment = id(9975);
+  await database.sql(`INSERT INTO public.budgets(id,name,currency) VALUES('${saveBudget}','Synthetic combined Save','USD');
+    INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${saveBudget}','${id(1)}','owner');
+    INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${saveBudget}');
+    INSERT INTO public.accounts(id,budget_id,name,type,balance) VALUES('${saveAccount}','${saveBudget}','Synthetic account','checking',1000);
+    INSERT INTO public.categories(id,budget_id,name,type) VALUES('${saveCategory}','${saveBudget}','Synthetic category','expense');
+    INSERT INTO public.flows(id,budget_id,account_id,category_id,name) VALUES('${saveFlow}','${saveBudget}','${saveAccount}','${saveCategory}','Synthetic flow');
+    INSERT INTO public.schedules(id,budget_id,flow_id,amount,kind,one_time_date) VALUES('${saveSchedule}','${saveBudget}','${saveFlow}',100,'one-time','2026-01-01');
+    INSERT INTO public.transactions(id,budget_id,flow_id,schedule_id,live_schedule_id,position,date,amount,description,source,balance_state) VALUES('${oldPayment}','${saveBudget}','${saveFlow}','${saveSchedule}','${saveSchedule}',1,'2026-01-01',25,'Original','manual','applied');`);
+  const saveCommand = occurrenceSaveCommandSchema.parse({
+    command: "occurrence.save",
+    requestId: id(9976),
+    budgetId: saveBudget,
+    flowId: saveFlow,
+    scheduleId: saveSchedule,
+    position: 1,
+    expectedFlowVersion: 1,
+    change: {
+      operation: "update",
+      expectedVersion: null,
+      patch: { name: { operation: "set", value: "Synthetic saved" } },
+    },
+    transactions: [
+      {
+        operation: "create",
+        operationId: id(9977),
+        input: { date: "2026-01-03", amount: 40, description: null },
+      },
+      {
+        operation: "update",
+        operationId: id(9978),
+        transactionId: oldPayment,
+        expectedVersion: 1,
+        patch: { amount: 30 },
+      },
+    ],
+  });
+  const saved = await adapter.mutateOccurrenceSave(session, saveCommand);
+  await expect(
+    adapter.mutateOccurrenceSave(session, saveCommand),
+  ).resolves.toEqual(saved);
+  expect(saved.created).toHaveLength(1);
+  expect(saved.created[0]!.operationId).toBe(id(9977));
+  expect(
+    saved.entities
+      .filter((row) => row.kind === "transaction")
+      .map((row) => ({
+        id: row.entity.id,
+        amount: row.entity.amount,
+        version: row.entity.version,
+      }))
+      .toSorted((a, b) => a.amount - b.amount),
+  ).toEqual([
+    { id: oldPayment, amount: 30, version: 2 },
+    { id: saved.created[0]!.transactionId, amount: 40, version: 1 },
+  ]);
+  const cancelCreated = occurrenceSaveCommandSchema.parse({
+    ...saveCommand,
+    requestId: id(9979),
+    expectedFlowVersion: 2,
+    change: { operation: "reset", expectedVersion: 1 },
+    transactions: [
+      {
+        operation: "delete",
+        operationId: id(9980),
+        transactionId: saved.created[0]!.transactionId,
+        expectedVersion: 1,
+      },
+    ],
+  });
+  const deletedCreated = await adapter.mutateOccurrenceSave(
+    session,
+    cancelCreated,
+  );
+  expect(deletedCreated.deleted.map((row) => row.kind).toSorted()).toEqual([
+    "occurrence-change",
+    "transaction",
+  ]);
+  await expect(
+    adapter.mutateOccurrenceSave(session, saveCommand),
+  ).resolves.toEqual(saved);
+  expect(
+    JSON.parse(
+      await database.sql(
+        `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${saveAccount}'),'version',(SELECT version FROM public.flows WHERE id='${saveFlow}'),'payments',(SELECT jsonb_agg(jsonb_build_array(id,amount,description,version)) FROM public.transactions WHERE budget_id='${saveBudget}'),'changes',(SELECT count(*) FROM public.occurrence_changes WHERE budget_id='${saveBudget}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE scope_id='${saveBudget}'))`,
+      ),
+    ),
+  ).toEqual({
+    balance: 995,
+    version: 3,
+    payments: [[oldPayment, 30, "Original", 2]],
+    changes: 0,
+    receipts: 2,
   });
   scope.clear();
 });

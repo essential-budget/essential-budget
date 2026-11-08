@@ -26,6 +26,7 @@ describe("selected connection and established session contexts", () => {
       "flow.mutate",
       "transaction.mutate",
       "occurrence.mutate",
+      "occurrence-save.mutate",
       "resolution.mutate",
     ])
       expect(dataOperationSchema.parse(name)).toBe(name);

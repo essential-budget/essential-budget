@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Combined receipt/adapter verified; continue durable intent (2026-11-08)
+
+This dependency is based on **978c7d9** on **feature/schedule-timing**. All **1,896
+units/210 files**, **227 pure files at per-file four-metric 100%**, **1,262 platform
+cases/114 files**, **36 SQL cases**, twenty mutation smoke cases and seventeen
+static/build tasks pass. D1370–D1373 retain failures/review and verified corrections;
+next unused defect is **D1374**. Inventory is **1,525 handwritten files**.
+Frontend/migrations remain **0.0.117 / 0149 / 0149**. Phase 06 remains In progress;
+no whole acceptance row advances. The combined method has no retained UI consumer.
+Both deferred native transports explicitly refuse it before IPC.
+
+Private logs, nineteen implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/occurrence-save-receipt/`. Its
+document finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 2,011
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies twenty-seven changed files, 1,544 portable links, nineteen
+implementation hashes, all 227 pure source/report bindings, 62 exact browser
+artifacts and zero owned disposable databases. Privacy checks pass. Next unused
+defect remains D1374.
+
+**Exact next action:** commit this verified dependency locally, then immediately
+implement durable original
+combined intent and shared-owner adoption. Follow private `receipt-design.md` in
+the preceding protocol evidence directory. Retain the original customization,
+complete selected payments and posting/category context; verify unchanged fields
+and exact nonzero net account membership without reconstructing balances/versions.
+Keep journal keys, parent overlap, durable-before-dispatch behavior, authority
+invalidation and complete-read separation. Canonicalize both multiple deletion
+tombstones and creation mappings for replay comparison.
+
+Continue retained staged inline/header Save with valid open work once, invalid
+blocking, blank omission, untouched-prefill cleanliness and original unedited
+null/empty/whitespace preservation. Include keyboard cleanup, dirty-draft/conflict
+review, bilingual copy, retained visual comparisons and UI version advance. Then
+resolution/history/manual and bulk controls and encrypted reports. GCP and desktop
+remain outside the website/PWA critical path. No remote update; original local
+ancestry remains unpublished.
+
 ## Atomic Save protocol/SQL verified; continue receipt ownership (2026-11-08)
 
 This dependency is based on **0185dee** on **feature/schedule-timing**. All **1,863

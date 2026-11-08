@@ -1,3 +1,4 @@
+import { occurrenceSaveFixture } from "./occurrence-save-fixture.js";
 import { z } from "zod";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -842,4 +843,31 @@ describe("same-session prerequisite refresh", () => {
     });
     expect(state.fetch).toHaveBeenCalledTimes(2);
   });
+});
+
+it("routes one atomic occurrence Save through the authenticated hosted RPC envelope", async () => {
+  const { command, receipt } = occurrenceSaveFixture();
+  const state = harness(json(ready), json(receipt));
+  try {
+    const session = await state.initialize();
+    await expect(
+      state.adapter.mutateOccurrenceSave(session, command),
+    ).resolves.toEqual(receipt);
+    expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+      origin + "/rest/v1/rpc/fn_session_bootstrap",
+      origin + "/rest/v1/rpc/fn_occurrence_save",
+    ]);
+    expect(state.fetch.mock.calls[1]![1].body).toBe(
+      JSON.stringify({ request: command }),
+    );
+    expect(state.fetch.mock.calls[1]![1]).toMatchObject({
+      method: "POST",
+      redirect: "error",
+      credentials: "omit",
+      cache: "no-store",
+    });
+    expect(state.fetch.mock.calls[1]![1].signal?.aborted).toBe(true);
+  } finally {
+    state.scope.clear();
+  }
 });

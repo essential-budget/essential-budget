@@ -574,3 +574,18 @@ requires a creation mapping. Command correlation and durable original context
 follow; this schema alone does not verify those relationships. Shared migration
 0149 applies final net account effects and the whole Save atomically. See
 [protocol and SQL evidence](../plans/migration/evidence/06.4-occurrence-save.md).
+
+### Combined Save receipt correlation
+
+`matchesOccurrenceSaveReceipt` binds the strict combined receipt to its exact
+request, open target, operation mappings, requested fields and next versions.
+Actual create IDs cannot reuse explicitly edited/deleted original IDs. Multiple
+creation/deletion order is irrelevant; missing, extra or mismatched transitions
+are refused. `matchesTransactionPayment` shares parsed payment field checks while
+single-transaction receipt matching retains its separate account rules.
+
+The adapter preserves uncertainty for malformed/mismatched replies and dispatched
+writes retired by sign-out. Original unchanged fields and exact net account
+membership remain responsibilities of the next durable combined intent. Neither
+matcher manufactures balances or persisted rows. See
+[receipt evidence](../plans/migration/evidence/06.4-occurrence-save-receipts.md).

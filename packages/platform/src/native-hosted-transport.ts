@@ -1,3 +1,4 @@
+import { platformError } from "@essential-budget/core/errors";
 import type { DataTransport } from "./data-adapter.js";
 import { createHostedDataTransport } from "./hosted-data-transport.js";
 import { hostedDataConfiguration } from "./hosted-data-policy.js";
@@ -19,7 +20,7 @@ export function createNativeHostedDataTransport(
   },
 ): DataTransport {
   const configuration = hostedDataConfiguration(input);
-  return createHostedDataTransport(configuration, {
+  const transport = createHostedDataTransport(configuration, {
     credentials: effects.credentials,
     async fetch(url, init) {
       const callId = effects.callId();
@@ -48,4 +49,11 @@ export function createNativeHostedDataTransport(
       return response;
     },
   });
+  return {
+    async execute(call) {
+      if (call.operation === "occurrence-save.mutate")
+        throw platformError("capability_unavailable");
+      return transport.execute(call);
+    },
+  };
 }

@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1520 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1525 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Combined Save receipt boundary in 06.4
+
+One pure matcher reuses actual payment checks and occurrence override fields.
+Thirty-three new units, six adapter integrations and one hosted-envelope control
+verify exact command correlation, uncertainty/retry, cleanup and explicit deferred
+native capability refusal. The actual SQL adapter scenario independently verifies
+combined Save, reset/deletion and replay after a later write. Inventory is 1,525
+handwritten files and 227 pure TypeScript files. All 1,896 units, 1,262 platform
+cases, 36 SQL cases, twenty smoke cases and seventeen static/build tasks pass;
+all four pure metrics are per-file 100%. D1370–D1373 preserve original findings
+and corrections. Frontend/migrations remain 0.0.117/0149/0149. Original combined
+intent, shared ownership and retained UI follow. See
+[receipt evidence](../plans/migration/evidence/06.4-occurrence-save-receipts.md).
 
 ## Atomic field and payment Save in 06.4
 

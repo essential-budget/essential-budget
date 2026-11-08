@@ -66,6 +66,7 @@ describe("hosted data destination, identity and failure policies", () => {
       ["flow.mutate", "fn_flow_mutate"],
       ["transaction.mutate", "fn_transaction_mutate"],
       ["occurrence.mutate", "fn_occurrence_mutate"],
+      ["occurrence-save.mutate", "fn_occurrence_save"],
       ["resolution.mutate", "fn_resolution_mutate"],
       ["job.read", "fn_job_read"],
       ["job.mutate", "fn_job_cancel"],

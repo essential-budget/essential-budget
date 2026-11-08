@@ -28,6 +28,7 @@ export function createNativeDataTransport(effects: {
           "flow-schedule-overview.read",
           "budget-occurrences.read",
           "history-transactions.read",
+          "occurrence-save.mutate",
           "category.list",
           "flow.list",
           "job.read",

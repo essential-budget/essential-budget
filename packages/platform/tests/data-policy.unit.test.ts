@@ -43,6 +43,7 @@ describe("shared data request policies", () => {
         "flow.mutate",
         "transaction.mutate",
         "occurrence.mutate",
+        "occurrence-save.mutate",
         "resolution.mutate",
       ] as const)
         expect(dataRequestTimeout(mode, operation, 30000)).toBe(30000);

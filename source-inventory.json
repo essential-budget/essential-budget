@@ -6078,5 +6078,25 @@
   "scripts/tests/occurrence-save.database.test.ts": {
     "kind": "test",
     "reason": "Real disposable SQL atomic-save, rollback, replay and authoritative financial boundary verification"
+  },
+  "packages/core/src/occurrence-save-receipt.ts": {
+    "kind": "pure",
+    "reason": "Strict combined Save receipt correlation against the original declared operations and target"
+  },
+  "packages/core/tests/occurrence-save-receipt-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic actual-entity fixture for combined Save receipt correlation"
+  },
+  "packages/core/tests/occurrence-save-receipt.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/platform/tests/occurrence-save-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic original and committed atomic occurrence Save rows for adapter and ownership verification"
+  },
+  "packages/platform/tests/occurrence-save-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
   }
 }

@@ -4,7 +4,7 @@ import {
   occurrenceMutationResultSchema,
 } from "./occurrence-changes.js";
 
-const overrideFields = [
+export const occurrenceOverrideFields = [
   "name",
   "description",
   "accountId",
@@ -71,7 +71,7 @@ export function matchesOccurrenceReceipt(
     (previous !== null && saved.id !== previous.id)
   )
     return false;
-  return overrideFields.every((field) => {
+  return occurrenceOverrideFields.every((field) => {
     const action = requested.patch[field];
     if (action?.operation === "set") return saved[field] === action.value;
     if (action?.operation === "inherit") return !Object.hasOwn(saved, field);

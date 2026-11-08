@@ -1,5 +1,51 @@
 # Resolved defects
 
+## D1373: New combined Save is absent from the deferred native hosted allowlist
+
+Review confirms the native hosted HTTP boundary still accepts the original
+mutation RPCs and excludes `fn_occurrence_save`. Forwarding the new operation
+there would produce `invalid_input` after preparing IPC. Preserve the native
+protocol's deferred status and make this new capability explicitly unavailable
+at its transport before credentials, dispatch or IPC. Verify that refusal while
+retaining browser hosted support; do not claim native execution evidence.
+
+Resolution: The native hosted transport now returns capability_unavailable for this new operation before credentials, call-ID generation or IPC. Both local/native-hosted refusal controls and all existing native transport regressions pass within the 1,262-case platform run. Browser hosted routing and actual SQL adapter execution pass; no native protocol or packaged execution is claimed. See [combined receipt evidence](../plans/migration/evidence/06.4-occurrence-save-receipts.md).
+
+## D1372: SQL adapter extension reuses an earlier job-result variable name
+
+The first combined-receipt static graph completes twelve of seventeen tasks,
+then root typing refuses two block-scoped `cancelled` declarations in the long
+SQL adapter scenario (14.722 seconds). The new payment deletion result collides
+with an earlier job-cancellation result, producing follow-on property/inference
+errors. Preserve `.local/occurrence-save-receipt/static-first.txt`. Give the new
+result a distinct descriptive name, preserve all financial assertions and rerun
+the static graph before claiming the actual SQL scenario passes.
+
+Resolution: The new result is named deletedCreated, distinct from the earlier job result. All seventeen static/build tasks and the actual 36-case SQL graph pass with every financial and replay assertion intact. See [combined receipt evidence](../plans/migration/evidence/06.4-occurrence-save-receipts.md).
+
+## D1371: Combined adapter fixture expects a definitive result after dispatched sign-out
+
+The first focused combined-adapter run passes four cases and fails the held-write
+sign-out assertion (3.76-second graph). The fixture expects `context_changed`,
+but the existing adapter correctly classifies a dispatched write whose session
+retires as `transport_outcome_unknown`. Preserve
+`.local/occurrence-save-receipt/platform-focused.txt`. Assert that established
+uncertainty contract, the original request ID and signal cleanup; do not change
+production cancellation behavior or assume the write failed to commit.
+
+Resolution: The fixture now asserts transport_outcome_unknown with the original request ID and aborted signal, preserving the existing dispatched-write contract. The corrected 93-case graph and all 1,262 final platform cases pass. No production cancellation policy changes. See [combined receipt evidence](../plans/migration/evidence/06.4-occurrence-save-receipts.md).
+
+## D1370: Combined receipt fixture loses the selected payment type
+
+All 131 focused receipt/protocol cases pass, then the core type check rejects a
+multiple-creation fixture. A combined kind-and-ID `find` predicate does not narrow
+the entity union to a payment before the fixture constructs another transaction.
+Preserve `.local/occurrence-save-receipt/core-static.txt` (one successful task of
+two, 5.578 seconds). Narrow by entity kind before selecting its ID; retain strict
+production types and every receipt assertion, then repeat typing and unit gates.
+
+Resolution: The fixture filters by transaction kind before selecting the payment ID. Both core static tasks pass in 5.499 seconds, followed by all 1,896 units, complete pure coverage and final seventeen-task static graph. Production types and assertions remain unchanged. See [combined receipt evidence](../plans/migration/evidence/06.4-occurrence-save-receipts.md).
+
 ## D1369: Final audit reads a formatting log before the check completes
 
 The final atomic-Save audit is invoked while the formatting process is still
