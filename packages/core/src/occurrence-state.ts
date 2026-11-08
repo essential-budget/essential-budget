@@ -96,6 +96,18 @@ export function applyOccurrenceRead(
 function receiptContent(receipt: Readonly<OccurrenceWriteResult>): string {
   return JSON.stringify({
     ...receipt,
+    deleted: receipt.deleted.toSorted(
+      (first, second) =>
+        first.kind.localeCompare(second.kind, "en") ||
+        first.id.localeCompare(second.id, "en"),
+    ),
+    ...("created" in receipt
+      ? {
+          created: receipt.created.toSorted((first, second) =>
+            first.operationId.localeCompare(second.operationId, "en"),
+          ),
+        }
+      : {}),
     entities: receipt.entities
       .map((row) =>
         row.kind === "history"
@@ -238,6 +250,22 @@ export function optimisticOccurrenceRows(
           )
             continue;
         } else {
+          if (command.command === "occurrence.save") {
+            if (
+              JSON.stringify(flow) !== JSON.stringify(command.baseline.flow) ||
+              JSON.stringify(data.changes.find(sameTarget) ?? null) !==
+                JSON.stringify(command.baseline.change) ||
+              !command.baseline.accounts.every((original) =>
+                data.accounts.some((row) => row.id === original.id),
+              ) ||
+              !command.baseline.categories.every((original) =>
+                data.categories.some(
+                  (row) => row.id === original.id && row.type === original.type,
+                ),
+              )
+            )
+              continue;
+          }
           const ordered = (rows: readonly { id: string }[]) =>
             rows.toSorted((a, b) => a.id.localeCompare(b.id, "en"));
           if (

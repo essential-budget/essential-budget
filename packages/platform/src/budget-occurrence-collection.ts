@@ -18,7 +18,10 @@ export function createBudgetOccurrenceCollection(input: {
     Partial<
       Pick<
         DataAdapter,
-        "mutateOccurrence" | "mutateResolution" | "mutateTransaction"
+        | "mutateOccurrence"
+        | "mutateResolution"
+        | "mutateTransaction"
+        | "mutateOccurrenceSave"
       >
     >;
   journal?: OccurrenceMutationJournal;
@@ -28,6 +31,11 @@ export function createBudgetOccurrenceCollection(input: {
     data: {
       readBudgetOccurrences: (context, request, options) =>
         input.data.readBudgetOccurrences(context, request, options),
+      mutateOccurrenceSave: (context, command, options) => {
+        if (!input.data.mutateOccurrenceSave)
+          return Promise.reject(platformError("capability_unavailable"));
+        return input.data.mutateOccurrenceSave(context, command, options);
+      },
       mutateTransaction: (context, command, options) => {
         if (!input.data.mutateTransaction)
           return Promise.reject(platformError("capability_unavailable"));

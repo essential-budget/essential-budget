@@ -606,3 +606,18 @@ net-zero effects and repair from oversized original aggregates without intermedi
 precision loss. Account balances and versions remain actual SQL values. Explicit
 inheritance/null clearing and untouched null/empty/whitespace values stay distinct.
 See [original-intent evidence](../plans/migration/evidence/06.4-occurrence-save-intent.md).
+
+### Shared combined Save ownership
+
+The occurrence write union accepts combined intent/results through the original
+matcher. The existing financial owner and v1 journal preserve exact original
+context, strip it for public dispatch and serialize overlap with all older command
+families on the parent flow. Optional budget/session forwarding refuses unavailable
+capability explicitly.
+
+Pending combined status binds original parent/customization, all selected payments
+independent of order, account identities and category identities/types. It does not
+predict balances or fabricate rows. Canonical receipt comparison includes multiple
+per-kind tombstones and creation mappings. Existing presentation applies actual
+versioned upserts/deletions; only complete reads replace editor baselines. See
+[shared-owner evidence](../plans/migration/evidence/06.4-occurrence-save-ownership.md).

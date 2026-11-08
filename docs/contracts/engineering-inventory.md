@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1528 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1531 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Shared combined Save ownership in 06.4
+
+The existing write union, state and collection/session boundaries now accept
+combined Save without a new journal or lifecycle. Fifteen new pure-state cases,
+fifteen owner integrations and three active-session cases verify exact recovery,
+canonical multi-row replay, original context and committed presentation. The actual
+SQL adapter scenario exercises owner dispatch and lost reset/delete recovery after
+newer reads remove original rows. Inventory is 1,531 handwritten files and 228 pure
+TypeScript files. All four pure metrics are per-file 100%; 1,971 units, 1,280 platform
+cases, 36 SQL cases, 34 editor cases, 52 Planner cases, twenty smoke cases and seventeen
+static/build tasks pass. Frontend/migrations remain 0.0.117/0149/0149. Retained staged
+transaction UI follows. See [owner evidence](../plans/migration/evidence/06.4-occurrence-save-ownership.md).
 
 ## Durable combined Save intent in 06.4
 

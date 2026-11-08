@@ -13,7 +13,10 @@ export function createBudgetOccurrenceSession(
       Partial<
         Pick<
           DataAdapter,
-          "mutateOccurrence" | "mutateResolution" | "mutateTransaction"
+          | "mutateOccurrence"
+          | "mutateResolution"
+          | "mutateTransaction"
+          | "mutateOccurrenceSave"
         >
       >;
     journal?(budgetId: string): OccurrenceMutationJournal;

@@ -1,4 +1,9 @@
-import { occurrenceSaveCommandSchema } from "../../packages/core/src/occurrence-save.js";
+import {
+  occurrenceSaveCommandSchema,
+  occurrenceSaveResultSchema,
+} from "../../packages/core/src/occurrence-save.js";
+import { createBudgetOccurrenceCollection } from "../../packages/platform/src/budget-occurrence-collection.js";
+import { createBrowserOccurrenceJournal } from "../../packages/platform/src/occurrence-journal.js";
 import {
   occurrenceSaveIntent,
   matchesOccurrenceSaveIntent,
@@ -1453,80 +1458,167 @@ it("runs every shared data method against actual committed SQL and independent f
     accounts: originalSaveRead.accounts,
     categories: originalSaveRead.categories,
   });
-  const saved = await adapter.mutateOccurrenceSave(session, saveCommand);
-  expect(matchesOccurrenceSaveIntent(saveIntent, saved)).toBe(true);
-  await expect(
-    adapter.mutateOccurrenceSave(session, saveCommand),
-  ).resolves.toEqual(saved);
-  expect(saved.created).toHaveLength(1);
-  expect(saved.created[0]!.operationId).toBe(id(9977));
-  expect(
-    saved.entities
-      .filter((row) => row.kind === "transaction")
-      .map((row) => ({
-        id: row.entity.id,
-        amount: row.entity.amount,
-        version: row.entity.version,
-      }))
-      .toSorted((a, b) => a.amount - b.amount),
-  ).toEqual([
-    { id: oldPayment, amount: 30, version: 2 },
-    { id: saved.created[0]!.transactionId, amount: 40, version: 1 },
-  ]);
-  const cancelCreated = occurrenceSaveCommandSchema.parse({
-    ...saveCommand,
-    requestId: id(9979),
-    expectedFlowVersion: 2,
-    change: { operation: "reset", expectedVersion: 1 },
-    transactions: [
-      {
-        operation: "delete",
-        operationId: id(9980),
-        transactionId: saved.created[0]!.transactionId,
-        expectedVersion: 1,
-      },
-    ],
-  });
-  const savedRead = await adapter.readBudgetOccurrences(session, {
-    budgetId: saveBudget,
-  });
-  const cancelIntent = occurrenceSaveIntent(cancelCreated, {
-    flow: savedRead.flows[0],
-    change: savedRead.changes[0],
-    transactions: savedRead.openTransactions,
-    accounts: savedRead.accounts,
-    categories: savedRead.categories,
-  });
-  const deletedCreated = await adapter.mutateOccurrenceSave(
-    session,
-    cancelCreated,
+  const saveLifetime = new AbortController();
+  const saveJournal = createBrowserOccurrenceJournal(
+    memoryStorage(),
+    {
+      instance: session.instanceId,
+      user: session.userId,
+    },
+    saveBudget,
   );
-  expect(matchesOccurrenceSaveIntent(cancelIntent, deletedCreated)).toBe(true);
-  expect(deletedCreated.deleted.map((row) => row.kind).toSorted()).toEqual([
-    "occurrence-change",
-    "transaction",
-  ]);
-  await expect(
-    adapter.mutateOccurrenceSave(session, saveCommand),
-  ).resolves.toEqual(saved);
-  expect(
-    matchesOccurrenceSaveIntent(
-      saveIntent,
-      await adapter.mutateOccurrenceSave(session, saveCommand),
-    ),
-  ).toBe(true);
-  expect(
-    JSON.parse(
-      await database.sql(
-        `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${saveAccount}'),'version',(SELECT version FROM public.flows WHERE id='${saveFlow}'),'payments',(SELECT jsonb_agg(jsonb_build_array(id,amount,description,version)) FROM public.transactions WHERE budget_id='${saveBudget}'),'changes',(SELECT count(*) FROM public.occurrence_changes WHERE budget_id='${saveBudget}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE scope_id='${saveBudget}'))`,
-      ),
-    ),
-  ).toEqual({
-    balance: 995,
-    version: 3,
-    payments: [[oldPayment, 30, "Original", 2]],
-    changes: 0,
-    receipts: 2,
+  let loseSaveReply = false;
+  const saveOwner = createBudgetOccurrenceCollection({
+    context: session,
+    lifetime: saveLifetime.signal,
+    journal: saveJournal,
+    initial: {
+      budgetId: saveBudget,
+      permission: "owner",
+      scopeRevision: originalSaveRead.scopeRevision,
+    },
+    data: {
+      ...adapter,
+      async mutateOccurrenceSave(context, command, options) {
+        expect(command).not.toHaveProperty("baseline");
+        expect(saveJournal.read()).toHaveLength(1);
+        const actual = await adapter.mutateOccurrenceSave(
+          context,
+          command,
+          options,
+        );
+        if (loseSaveReply) throw platformError("transport_outcome_unknown");
+        return actual;
+      },
+    },
   });
+  let recoveredSave:
+    ReturnType<typeof createBudgetOccurrenceCollection> | undefined;
+  try {
+    await saveOwner.refresh();
+    const saved = occurrenceSaveResultSchema.parse(
+      await saveOwner.mutate(saveIntent),
+    );
+    expect(matchesOccurrenceSaveIntent(saveIntent, saved)).toBe(true);
+    expect(saveOwner.getSnapshot().data).toEqual(originalSaveRead);
+    expect(saveOwner.getSnapshot().presentation?.committed).toEqual([saved]);
+    expect(saveJournal.read()).toEqual([]);
+    await expect(
+      adapter.mutateOccurrenceSave(session, saveCommand),
+    ).resolves.toEqual(saved);
+    expect(saved.created).toHaveLength(1);
+    expect(saved.created[0]!.operationId).toBe(id(9977));
+    expect(
+      saved.entities
+        .filter((row) => row.kind === "transaction")
+        .map((row) => ({
+          id: row.entity.id,
+          amount: row.entity.amount,
+          version: row.entity.version,
+        }))
+        .toSorted((a, b) => a.amount - b.amount),
+    ).toEqual([
+      { id: oldPayment, amount: 30, version: 2 },
+      { id: saved.created[0]!.transactionId, amount: 40, version: 1 },
+    ]);
+    const cancelCreated = occurrenceSaveCommandSchema.parse({
+      ...saveCommand,
+      requestId: id(9979),
+      expectedFlowVersion: 2,
+      change: { operation: "reset", expectedVersion: 1 },
+      transactions: [
+        {
+          operation: "delete",
+          operationId: id(9980),
+          transactionId: saved.created[0]!.transactionId,
+          expectedVersion: 1,
+        },
+      ],
+    });
+    const savedRead = await adapter.readBudgetOccurrences(session, {
+      budgetId: saveBudget,
+    });
+    const cancelIntent = occurrenceSaveIntent(cancelCreated, {
+      flow: savedRead.flows[0],
+      change: savedRead.changes[0],
+      transactions: savedRead.openTransactions,
+      accounts: savedRead.accounts,
+      categories: savedRead.categories,
+    });
+    await saveOwner.refresh();
+    expect(saveOwner.getSnapshot().data).toEqual(savedRead);
+    loseSaveReply = true;
+    await expect(saveOwner.mutate(cancelIntent)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(saveJournal.read()).toEqual([cancelIntent]);
+    saveOwner.dispose();
+    const deletedCreated = await adapter.mutateOccurrenceSave(
+      session,
+      cancelCreated,
+    );
+    expect(matchesOccurrenceSaveIntent(cancelIntent, deletedCreated)).toBe(
+      true,
+    );
+    expect(deletedCreated.deleted.map((row) => row.kind).toSorted()).toEqual([
+      "occurrence-change",
+      "transaction",
+    ]);
+    const newerSaveRead = await adapter.readBudgetOccurrences(session, {
+      budgetId: saveBudget,
+    });
+    expect(newerSaveRead.changes).toEqual([]);
+    expect(newerSaveRead.openTransactions.map((row) => row.id)).toEqual([
+      oldPayment,
+    ]);
+    recoveredSave = createBudgetOccurrenceCollection({
+      context: session,
+      lifetime: saveLifetime.signal,
+      journal: saveJournal,
+      data: adapter,
+      initial: {
+        budgetId: saveBudget,
+        permission: "owner",
+        scopeRevision: newerSaveRead.scopeRevision,
+      },
+    });
+    await recoveredSave.refresh();
+    expect(recoveredSave.getSnapshot().pending).toMatchObject([
+      { requestId: cancelIntent.requestId, status: "uncertain" },
+    ]);
+    expect(recoveredSave.getSnapshot().presentation?.pending).toEqual([]);
+    await expect(recoveredSave.retry(cancelIntent.requestId)).resolves.toEqual(
+      deletedCreated,
+    );
+    expect(recoveredSave.getSnapshot().data).toEqual(newerSaveRead);
+    expect(recoveredSave.getSnapshot().presentation?.committed).toEqual([]);
+    expect(saveJournal.read()).toEqual([]);
+    await expect(
+      adapter.mutateOccurrenceSave(session, saveCommand),
+    ).resolves.toEqual(saved);
+    expect(
+      matchesOccurrenceSaveIntent(
+        saveIntent,
+        await adapter.mutateOccurrenceSave(session, saveCommand),
+      ),
+    ).toBe(true);
+    expect(
+      JSON.parse(
+        await database.sql(
+          `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${saveAccount}'),'version',(SELECT version FROM public.flows WHERE id='${saveFlow}'),'payments',(SELECT jsonb_agg(jsonb_build_array(id,amount,description,version)) FROM public.transactions WHERE budget_id='${saveBudget}'),'changes',(SELECT count(*) FROM public.occurrence_changes WHERE budget_id='${saveBudget}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE scope_id='${saveBudget}'))`,
+        ),
+      ),
+    ).toEqual({
+      balance: 995,
+      version: 3,
+      payments: [[oldPayment, 30, "Original", 2]],
+      changes: 0,
+      receipts: 2,
+    });
+  } finally {
+    saveLifetime.abort();
+    saveOwner.dispose();
+    recoveredSave?.dispose();
+  }
   scope.clear();
 });

@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## Shared combined Save owner verified; continue retained UI (2026-11-08)
+
+This dependency is based on **2bc08ce** on **feature/schedule-timing**. All **1,971
+units/212 files**, **228 pure files at per-file four-metric 100%**, **1,280 platform
+cases/115 files**, **36 SQL cases**, **34 editor cases**, **52 Planner cases**, twenty
+smoke cases and seventeen static/build tasks pass. No new defect is recorded; next
+unused ID is **D1375**. Inventory is **1,531 handwritten files**. Frontend/migrations
+remain **0.0.117 / 0149 / 0149**. Phase 06 remains In progress; no whole acceptance
+row advances. Combined Save has shared ownership but no retained transaction UI yet.
+
+Private evidence, twelve implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/occurrence-save-owner/`. Its one-shot
+document finalizer has run; do not rerun it.
+
+Repository formatting, final changed-document formatting and all nine root checks
+pass. Hygiene covers 2,019 source files and 62 artifacts; the license inventory
+remains 1,287. Final audit verifies nineteen changed files, 1,175 portable links,
+twelve implementation hashes, all 228 pure source/report bindings, 62 exact browser
+artifacts and zero owned disposable databases. Privacy checks pass. No new defect
+is recorded; next unused ID remains D1375.
+
+**Exact next action:** commit this verified dependency locally, then
+immediately implement retained staged transaction editing. Follow private
+`ui-next.md`. Pin payment/reference context from the same original complete read as
+occurrence fields. Explicit local operation identities must not masquerade as
+persisted payment IDs. Preserve unchanged original null/empty/whitespace fields,
+valid open-work inclusion once, invalid blocking, blank omission, untouched-prefill
+cleanliness and one atomic header Save through the existing owner.
+
+Keep dirty drafts through refresh, reviewed conflicts, protected inspection,
+keyboard cleanup, bilingual typed copy, retained visual comparisons and frontend
+version advance. Then resolution/history/manual and bulk controls and encrypted
+reports. GCP and desktop remain outside the website/PWA critical path. No remote
+action; original local ancestry remains unpublished.
+
 ## Combined original intent verified; continue shared ownership (2026-11-08)
 
 This dependency is based on **db528a8** on **feature/schedule-timing**. All **1,956

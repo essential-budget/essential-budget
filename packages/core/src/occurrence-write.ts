@@ -14,17 +14,24 @@ import {
   matchesTransactionIntent,
 } from "./transaction-intent.js";
 import { transactionMutationResultSchema } from "./transactions.js";
+import {
+  occurrenceSaveIntentSchema,
+  matchesOccurrenceSaveIntent,
+} from "./occurrence-save-intent.js";
+import { occurrenceSaveResultSchema } from "./occurrence-save.js";
 
 /** One scoped financial owner accepts supported command families without changing old journals. */
 export const occurrenceWriteIntentSchema = z.union([
   occurrenceMutationIntentSchema,
   resolutionMutationIntentSchema,
   transactionMutationIntentSchema,
+  occurrenceSaveIntentSchema,
 ]);
 export const occurrenceWriteResultSchema = z.union([
   occurrenceMutationResultSchema,
   resolutionMutationResultSchema,
   transactionMutationResultSchema,
+  occurrenceSaveResultSchema,
 ]);
 export type OccurrenceWriteIntent = z.infer<typeof occurrenceWriteIntentSchema>;
 export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
@@ -32,6 +39,8 @@ export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
 export function matchesOccurrenceWrite(intentInput: unknown, result: unknown) {
   const intent = occurrenceWriteIntentSchema.safeParse(intentInput);
   if (!intent.success) return false;
+  if (intent.data.command === "occurrence.save")
+    return matchesOccurrenceSaveIntent(intent.data, result);
   if (
     intent.data.command === "transaction.create" ||
     intent.data.command === "transaction.update" ||

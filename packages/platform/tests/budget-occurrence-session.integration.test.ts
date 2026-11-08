@@ -8,6 +8,8 @@ import {
   occurrenceMutationIntent,
   occurrenceMutationResultSchema,
   occurrenceIntentCommand,
+  occurrenceSaveIntentCommand,
+  type OccurrenceSaveResult,
 } from "@essential-budget/core";
 import { changeReadResultSchema } from "@essential-budget/core/change-cursor";
 import { platformError } from "@essential-budget/core/errors";
@@ -18,6 +20,7 @@ import type { SubscriptionCapability } from "../src/capability-contracts.js";
 import { deferredAuth } from "./browser-auth-fixture.js";
 import { createBrowserOccurrenceJournal } from "../src/occurrence-journal.js";
 import { memoryStorage } from "./restore-setup-fixture.js";
+import { occurrenceSaveOwnerFixture } from "./occurrence-save-owner-fixture.js";
 import {
   budgetId,
   otherBudgetId,
@@ -53,6 +56,11 @@ function fixture(
     return { budgetId, permission, scopeRevision, items: [] };
   }
   const data = {
+    mutateOccurrenceSave: vi.fn<DataAdapter["mutateOccurrenceSave"]>(
+      async () => {
+        throw platformError("capability_unavailable");
+      },
+    ),
     mutateOccurrence: vi.fn<DataAdapter["mutateOccurrence"]>(async () => {
       throw platformError("capability_unavailable");
     }),
@@ -151,6 +159,104 @@ function fixture(
   };
 }
 describe("active occurrence snapshot lifetime", () => {
+  it.each([false, true])(
+    "forwards combined Save and exact recovery across active sessions, reset=%s",
+    async (reset) => {
+      const storage = memoryStorage();
+      const f = occurrenceSaveOwnerFixture(reset);
+      const first = fixture(true, undefined, storage);
+      first.records.set(budgetId, f.initial);
+      await first.entry.open(budgetId);
+      await vi.advanceTimersByTimeAsync(100);
+      const old = first.session.getSnapshot().collection!;
+      first.data.mutateOccurrenceSave.mockImplementationOnce(async () => {
+        first.records.set(budgetId, f.committed);
+        throw platformError("transport_outcome_unknown");
+      });
+      await expect(old.mutate(f.intent)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      await vi.advanceTimersByTimeAsync(100);
+      expect(old.getSnapshot().data).toEqual(f.committed);
+      expect(old.getSnapshot().presentation!.pending).toEqual([]);
+      first.lifetime.abort();
+      await first.session.settled();
+      const second = fixture(true, undefined, storage);
+      second.records.set(budgetId, { ...f.committed, scopeRevision: 6 });
+      await second.entry.open(budgetId);
+      await vi.advanceTimersByTimeAsync(100);
+      const current = second.session.getSnapshot().collection!;
+      expect(current.getSnapshot().pending).toMatchObject([
+        { requestId: f.intent.requestId, status: "uncertain" },
+      ]);
+      second.data.mutateOccurrenceSave.mockResolvedValueOnce(f.receipt);
+      await expect(current.retry(f.intent.requestId)).resolves.toEqual(
+        f.receipt,
+      );
+      await vi.advanceTimersByTimeAsync(100);
+      expect(second.data.mutateOccurrenceSave.mock.calls[0]![1]).toEqual(
+        occurrenceSaveIntentCommand(f.intent),
+      );
+      expect(current.getSnapshot()).toMatchObject({
+        scopeRevision: 6,
+        latestRevision: 6,
+        pending: [],
+      });
+      expect(current.getSnapshot().presentation!.committed).toEqual([]);
+      expect(
+        subscriptionRequestSchema.parse(
+          second.data.readChanges.mock.calls.at(-1)![1],
+        ).afterRevision,
+      ).toBe(6);
+      expect(first.data.mutateOccurrenceSave).toHaveBeenCalledOnce();
+      expect(second.data.mutateOccurrenceSave).toHaveBeenCalledOnce();
+      expect(storage.length).toBe(0);
+    },
+  );
+  it("retires a held combined Save on budget switch while preserving its original scoped intent", async () => {
+    const storage = memoryStorage();
+    const f = occurrenceSaveOwnerFixture();
+    const state = fixture(true, undefined, storage);
+    state.records.set(budgetId, f.initial);
+    await state.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const previous = state.session.getSnapshot().collection!;
+    const write = deferredAuth<OccurrenceSaveResult>();
+    state.data.mutateOccurrenceSave.mockReturnValueOnce(write.promise);
+    const saving = previous.mutate(f.intent);
+    const cancelled = expect(saving).rejects.toEqual(
+      platformError("cancelled"),
+    );
+    await vi.advanceTimersByTimeAsync(0);
+    await state.entry.open(otherBudgetId);
+    await cancelled;
+    await state.session.settled();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(
+      state.data.mutateOccurrenceSave.mock.calls[0]![2]?.signal?.aborted,
+    ).toBe(true);
+    const current = state.session.getSnapshot().collection!;
+    expect(previous.getSnapshot()).toMatchObject({
+      closed: true,
+      data: null,
+      presentation: null,
+    });
+    expect(current.getSnapshot()).toMatchObject({
+      budgetId: otherBudgetId,
+      pending: [],
+    });
+    write.resolve(f.receipt);
+    await previous.settled();
+    expect(current.getSnapshot().data!.budgetId).toBe(otherBudgetId);
+    expect(previous.getSnapshot().data).toBeNull();
+    expect(
+      createBrowserOccurrenceJournal(
+        storage,
+        { instance: context.instanceId, user: context.userId },
+        budgetId,
+      ).read(),
+    ).toEqual([f.intent]);
+  });
   function resetFixture() {
     const source = populatedOccurrenceSnapshot();
     const command = occurrenceMutationIntent(

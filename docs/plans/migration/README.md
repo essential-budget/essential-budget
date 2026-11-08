@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [06.4 shared combined Save owner](evidence/06.4-occurrence-save-ownership.md)
+persists one original command, strips its internal context for dispatch and recovers
+it unchanged after newer reads remove original rows. Multiple deletion/creation
+replay is order independent; committed values remain separate from complete reads.
+All **1,971 units**, **228 pure files at per-file four-metric 100%**, **1,280 platform
+cases**, **36 SQL cases**, **34 editor cases**, **52 Planner cases**, twenty smoke
+cases and seventeen static/build tasks pass. No new defect is recorded. Frontend/
+migrations remain **0.0.117 / 0149 / 0149**. Continue retained staged transaction
+UI, then resolution/history and encrypted reports. Phase 06 remains In progress;
+no whole acceptance row advances. GCP and packaged desktop remain outside the
+website/PWA critical path.
+
 The [06.4 durable combined Save intent](evidence/06.4-occurrence-save-intent.md)
 retains the original parent, customization, selected payments and posting references.
 It verifies unchanged values and exact nonzero net account membership with safe

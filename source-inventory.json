@@ -6110,5 +6110,17 @@
   "packages/core/tests/occurrence-save-intent.unit.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/core/tests/occurrence-save-write.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/platform/tests/occurrence-save-owner-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic actual combined Save state for journal and shared owner verification"
+  },
+  "packages/platform/tests/occurrence-save-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
   }
 }
