@@ -17,6 +17,8 @@ export * from "./occurrences.js";
 export * from "./occurrence-projection.js";
 export * from "./budget-occurrences.js";
 export * from "./budget-occurrence-pages.js";
+export * from "./read-page-progress.js";
+export * from "./history-transactions.js";
 export * from "./budget-occurrence-state.js";
 export * from "./planner.js";
 export * from "./planner-view.js";

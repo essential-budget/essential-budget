@@ -309,6 +309,7 @@ it.each([
   "schedule-timing.read",
   "flow-schedule-overview.read",
   "budget-occurrences.read",
+  "history-transactions.read",
 ] as const)(
   "refuses %s at the native transport before preparing an IPC request",
   async (operation) => {

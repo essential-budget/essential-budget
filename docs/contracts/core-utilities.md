@@ -318,8 +318,10 @@ account balances and versions are authoritative reply values, never reconstructe
 from stale context. These functions neither read storage nor authorize writes.
 
 Current complete occurrence reads contain open payment entities, but archived
-history contains only their IDs. Undo needs an authorized complete archived-payment
-read before submission. Supplying only IDs fails the context contract. The shared
+history contains only their IDs. The selected-history archived-payment reader now
+supplies complete actual entities pinned to the original history version and
+complete-read scope revision. Supplying only IDs still fails the context contract;
+undo UI composition must pass the original history and actual complete result. The shared
 occurrence owner and journal preserve this context through exact retry and scoped
 retirement; committed presentation consumes only actual receipt entities.
 
@@ -482,3 +484,15 @@ prevent unbounded recursive input. This replaces permissive empty-field
 removal and nested-parent exclusion; no old hash compatibility is promised
 under the fresh-data contract. Bank identity still needs source scope,
 multiplicity and canonical-content collision checks in phase 09.
+
+### Archived payment page contracts
+
+`historyTransactionsRequestSchema` pins budget/history IDs and exact history/scope
+versions. `historyTransactionPageSchema` validates actual archived entities against
+minimal history target metadata, current permission, canonical ascending cursors,
+counts and the 100-row bound. `matchesHistoryTransactionPage` correlates every
+request field. `advanceHistoryTransactionPage` and
+`assembleHistoryTransactionPages` require complete stable traversal; there is no
+implicit rebase or partial result. Protected/detached rows remain inspectable.
+`advanceReadPageProgress` shares exact count/overflow/completion checks with the
+existing budget-occurrence reader. Pure contracts authorize no database access.

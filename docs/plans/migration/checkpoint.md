@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Archived payments verified; continue recorded transactions (2026-11-08)
+
+This dependency is based on **d70dbc3** on **feature/schedule-timing**. All **1,688
+units/204 files**, **1,237 platform cases/112 files**, **56 SQL cases**, **52 Planner
+cases**, twenty smoke cases and seventeen static/build tasks pass. All **222 pure
+files** meet per-file four-metric 100%. D1359–D1361 preserve original failures and
+verified corrections. Frontend/migrations are **0.0.117 / 0148 / 0148**. Phase 06
+remains In progress; no whole acceptance row advances. Next unused defect **D1362**.
+
+Evidence, twenty implementation hashes, complete pure/report bindings and 62 browser
+artifact hashes are under `.local/history-transactions/`. Its document finalizer is
+one-shot and has run; do not rerun it. Original failed SQL graphs, fixture sources,
+diagnostic and smoke invocation remain preserved.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,986
+source files and 62 build artifacts; the license inventory remains 1,287. The final
+audit verifies 29 changed files, 1,518 portable links, twenty implementation hashes,
+all 222 pure source/report bindings, 62 exact browser artifact hashes and zero owned
+disposable databases. Privacy checks pass. Next unused defect is D1362.
+
+**Exact next action:** commit this verified dependency locally. Continue immediately with
+recorded-payment receipt correlation; follow private `next.md`. The existing
+transaction adapter currently verifies generic request correlation only. Bind
+actual create/update/delete replies to exact target, fields and next versions;
+then retain original payment/effective occurrence context for durable intent and
+shared ownership. Never infer override accounts from parent flow fields or compute
+current account balances from stale context.
+
+The archived reader now supplies complete actual payments pinned to the original
+history and scope versions. Undo still needs its original complete-read history
+and explicit reverse-balance choice. Continue retained inline transaction forms,
+Resolve/Delete confirmations, history and encrypted reports. Header Save includes
+a valid open payment draft exactly once; untouched prefill makes no request.
+Preserve retained visual behavior, bilingual copy and the frontend version gate
+when shipping UI. GCP and desktop remain outside the website/PWA critical path.
+No remote update is included; original local ancestry remains unpublished.
+
 ## Shared resolution ownership verified; continue archived payments (2026-11-08)
 
 This dependency is based on **0ac5867** on **feature/schedule-timing**. All **1,679

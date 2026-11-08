@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 archived-payment read](evidence/06.4-history-transactions.md) supplies
+complete actual payment entities for one selected history record, pinned to its
+original version and complete-read revision. Pages retain current authority and
+never silently rebase or expose a partial undo baseline. All **1,688 units**,
+**1,237 platform cases**, **56 SQL cases**, **52 Planner cases**, twenty smoke cases
+and seventeen static/build tasks pass. All **222 pure files** meet per-file
+four-metric 100%. D1359–D1361 preserve fixture and invocation failures with their
+verified corrections. Frontend/migrations are **0.0.117 / 0148 / 0148**. Continue
+recorded-payment receipt/intent ownership, retained transaction/resolution/history
+UI and encrypted reports. Phase 06 remains In progress; no whole acceptance row
+advances. GCP and desktop remain outside the website/PWA critical path.
+
 The [06.4 shared resolution owner](evidence/06.4-resolution-ownership.md)
 uses the existing occurrence journal and financial lifecycle for resolve, skip
 and undo. Original context survives exact recovery; committed history/payment

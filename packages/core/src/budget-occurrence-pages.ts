@@ -8,6 +8,10 @@ import { historyEntitySchema } from "./history.js";
 import { occurrenceChangeEntitySchema } from "./occurrence-changes.js";
 import { countSchema, DomainError, uuidSchema } from "./primitives.js";
 import { transactionEntitySchema } from "./transactions.js";
+import {
+  advanceReadPageProgress,
+  type ReadPageProgress,
+} from "./read-page-progress.js";
 
 export const budgetOccurrenceFamilySchema = z.enum([
   "accounts",
@@ -116,38 +120,17 @@ export function matchesBudgetOccurrencePage(
   );
 }
 
-const progressSchema = z.strictObject({
-  received: countSchema,
-  totalCount: countSchema.nullable(),
-});
-export type BudgetOccurrenceProgress = z.infer<typeof progressSchema>;
+export type BudgetOccurrenceProgress = ReadPageProgress;
 /** Exact counts and advancing cursors bound traversal without imposing a total resource quota. */
 export function advanceBudgetOccurrencePage(
   request: BudgetOccurrencePageRequest,
   page: BudgetOccurrencePage,
   input: BudgetOccurrenceProgress,
 ) {
-  const progress = progressSchema.parse(input);
   if (!matchesBudgetOccurrencePage(request, page))
     throw new DomainError("invalid_input");
-  if (
-    request.afterId === null
-      ? progress.received !== 0 || progress.totalCount !== null
-      : progress.received === 0 || progress.totalCount === null
-  )
-    throw new DomainError("invalid_input");
-  const received = progress.received + page.items.length;
-  if (
-    (progress.totalCount !== null && progress.totalCount !== page.totalCount) ||
-    !Number.isSafeInteger(received) ||
-    received > page.totalCount ||
-    (page.nextAfterId === null
-      ? received !== page.totalCount
-      : received >= page.totalCount)
-  )
-    throw new DomainError("invalid_input");
   return {
-    progress: { received, totalCount: page.totalCount },
+    progress: advanceReadPageProgress(page, input),
     next:
       page.nextAfterId === null
         ? null

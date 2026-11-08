@@ -1,4 +1,7 @@
 import {
+  historyTransactionsRequestSchema,
+  historyTransactionPageSchema,
+  matchesHistoryTransactionPage,
   budgetOccurrencesRequestSchema,
   budgetOccurrencePageSchema,
   matchesBudgetOccurrencePage,
@@ -143,6 +146,7 @@ import {
   platformErrorSchema,
 } from "@essential-budget/core/errors";
 import { interruptible } from "./async-request.js";
+import { readHistoryTransactions } from "./history-transaction-read.js";
 import { readBudgetOccurrenceSnapshot } from "./budget-occurrence-read.js";
 import { transportFailure } from "./database-errors.js";
 import {
@@ -236,6 +240,7 @@ export function createDataAdapter(input: {
           operation === "schedule-deletion.read" ||
           operation === "schedule-timing.read" ||
           operation === "flow-schedule-overview.read" ||
+          operation === "history-transactions.read" ||
           operation === "budget-occurrences.read" ||
           operation === "account.list" ||
           operation === "category.list" ||
@@ -282,6 +287,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "history-transactions.read" &&
+        !matchesHistoryTransactionPage(request, result.data)
+      )
+        throw platformError("retry_later");
       if (
         operation === "budget-occurrences.read" &&
         !matchesBudgetOccurrencePage(request, result.data)
@@ -780,6 +790,28 @@ export function createDataAdapter(input: {
         flowListResultSchema,
         options,
       );
+    },
+    async readHistoryTransactions(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = historyTransactionsRequestSchema.safeParse(request);
+      if (!parsed.success) throw platformError("invalid_input");
+      const result = await readHistoryTransactions(
+        parsed.data,
+        (request, signal) =>
+          run(
+            context,
+            "history-transactions.read",
+            request,
+            historyTransactionPageSchema,
+            { ...options, signal },
+          ),
+        options.signal,
+      );
+      scope.captureSession(sessionContextSchema.parse(context));
+      return result;
     },
     async readBudgetOccurrences(
       context: SessionContext,

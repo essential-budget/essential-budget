@@ -1,5 +1,33 @@
 # Budget financial collection reads
 
+## Selected-history archived payments
+
+`readHistoryTransactions(context, { budgetId, historyId, expectedVersion,
+expectedScopeRevision })` reads complete actual archived payment entities for one
+history record. The caller pins both versions from its complete occurrence read;
+the adapter never silently rebases them. Original history remains in that complete
+snapshot, and durable undo intent verifies exact payment membership and values.
+
+Shared migration `0148` adds hardened stable `fn_history_transactions_read`.
+Each page checks current session, instance membership and budget reader authority.
+Missing and foreign history return the same not-found response. Stale history or
+scope versions return a conflict. View/Edit/Owner can inspect protected payments;
+existing mutation authorization still refuses protected rows.
+
+The raw request adds nullable `afterId`. Responses include minimal history target
+metadata, current permission/revision, exact total, cursor/next cursor and at most
+100 actual transaction entities. Existing page-byte/envelope protections apply.
+A cursor must belong to this history; no total-count quota is imposed. Strict
+assembly requires ascending unique rows, stable target/versions/permission/counts
+and a complete traversal. It handles empty and detached history without inventing
+payment values. Shared pure count progression also serves complete occurrence reads.
+
+The platform owns sequential transport, cancellation, request cleanup and retired
+session fencing; publication occurs only after complete assembly and a final scope
+check. Errors remain distinct from successful empty results. Deferred native
+transport explicitly reports unavailable. See the
+[archived-payment evidence](../plans/migration/evidence/06.4-history-transactions.md).
+
 ## Coherent occurrence snapshot
 
 `readBudgetOccurrences(context, { budgetId })` returns current accounts,

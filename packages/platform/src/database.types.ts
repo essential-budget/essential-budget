@@ -1732,6 +1732,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_history_transactions_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_image_cleanup_claim: {
         Args: Record<string, never>;
         Returns: DatabaseJson | null;

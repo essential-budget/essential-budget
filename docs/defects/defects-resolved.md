@@ -1,5 +1,49 @@
 # Resolved defects
 
+## D1361: Smoke invocation forwards the task cache option to Playwright
+
+The archived-payment verification runner passes an output-directory argument
+through the generic local wrapper. That wrapper appends its task cache option
+after the application-argument separator, so Playwright rejects
+`--cache=local:rw` before executing any test. Three dependency builds pass, but
+the four-task graph fails in 9.297 seconds. Preserve
+`.local/history-transactions/smoke.txt` and the original runner progress. Use the
+existing local wrapper that positions the cache option before the separator,
+then execute the unchanged twenty smoke cases. The invalid invocation is not
+passing or failing product-test evidence.
+
+Resolution: The corrected smoke wrapper positions the cache option before application arguments. All twenty actual mutation/recovery smoke cases pass; the invalid invocation remains preserved and is not counted as an executed test.
+
+## D1360: Archived-payment privilege control parses a standalone query as a transaction
+
+The initial SQL graph passes 54 cases and fails two in 20.790 seconds. The new
+privilege control calls the helper that selects the JSON line before `ROLLBACK`,
+but its standalone catalog query has no trailing transaction status. Parsing
+therefore receives an empty string. Preserve `.local/history-transactions/sql-first.txt`
+and the original test source. Parse this standalone result directly and retain
+every execution-privilege, stability and definer-search-path assertion.
+
+Resolution: The corrected fixture retains every original assertion and production constraint. All 32 archived-payment SQL cases and 24 existing occurrence-read cases pass together in 20.659 seconds. Full units, platform, static, Planner and smoke gates also pass.
+
+## D1359: Foreign-history fixture attempts to rewrite immutable budget identity
+
+The initial archived-payment SQL graph fails the foreign-history setup before the
+read assertion because it updates an existing history record's `budget_id`. The
+existing `tr_history_00_identity` trigger forbids this identity change. Preserve
+the original graph and source under `.local/history-transactions/`. Insert a
+separate synthetic foreign-budget history record, then verify the original
+`EB_HISTORY_NOT_FOUND` refusal through the same reader. Do not change the trigger
+or weaken the foreign-budget assertion.
+
+The first fixture correction passes 55/56 cases in 20.642 seconds but reuses the
+original schedule/position. A disposable diagnostic confirms SQLSTATE 23505 on
+`idx_history_occurrence`. Give the foreign fixture a distinct retained schedule ID
+and matching snapshot; preserve `sql-corrected.txt`, `sql-second-source.ts` and
+`foreign-diagnostic.txt`. Both original failures remain fixture failures; no
+production constraint or read rule changes.
+
+Resolution: The corrected fixture retains every original assertion and production constraint. All 32 archived-payment SQL cases and 24 existing occurrence-read cases pass together in 20.659 seconds. Full units, platform, static, Planner and smoke gates also pass.
+
 ## D1358: Editor reopening control double-clicks before the complete read is ready
 
 The first owner editor graph passes 33 cases and fails one WebKit Spanish case in

@@ -5994,5 +5994,33 @@
   "packages/platform/tests/resolution-owner.integration.test.ts": {
     "kind": "test",
     "reason": "Resolution and undo through shared occurrence ownership, strict dispatch, durable recovery, overlap, storage, denial and retired lifetime controls."
+  },
+  "packages/core/src/read-page-progress.ts": {
+    "kind": "pure",
+    "reason": "Exact counted cursor progression shared by bounded reads."
+  },
+  "packages/core/src/history-transactions.ts": {
+    "kind": "pure",
+    "reason": "Strict archived payment paging and complete pinned assembly."
+  },
+  "packages/platform/src/history-transaction-read.ts": {
+    "kind": "effect",
+    "reason": "Cancellable sequential archived payment transport traversal."
+  },
+  "packages/core/tests/history-transactions.unit.test.ts": {
+    "kind": "test",
+    "reason": "Archived payment contract and complete paging boundary tests."
+  },
+  "packages/platform/tests/history-transaction-read.integration.test.ts": {
+    "kind": "test",
+    "reason": "Archived payment authority, cancellation and adapter lifetime tests."
+  },
+  "scripts/tests/history-transactions.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL authorization and archived payment paging tests."
+  },
+  "supabase/migrations/0148_history_transactions.sql": {
+    "kind": "effect",
+    "reason": "Authorized revision-pinned bounded archived payment reader."
   }
 }

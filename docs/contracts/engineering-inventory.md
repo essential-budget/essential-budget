@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1499 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1506 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Archived payment reads in 06.4
+
+Two pure modules provide pinned archived-payment schemas/assembly and shared
+counted-page progression. One effect module owns sequential cancellable transport.
+Shared migration 0148 adds the hardened authorized read; both database type files
+come from disposable catalogs. Nine new units, seventeen platform cases and
+thirty-two real SQL cases cover complete traversal and failure/security boundaries.
+Inventory is 1,506 handwritten files and 222 pure TypeScript files. All four pure
+metrics are per-file 100%; 1,688 units, 1,237 platform cases, 56 SQL cases, 52 Planner
+cases, twenty smoke cases and seventeen static/build tasks pass. Frontend remains
+0.0.117; hosted/shared migrations are 0148/0148. No new UI or dependency is added.
+See [archived-payment evidence](../plans/migration/evidence/06.4-history-transactions.md).
 
 ## Shared resolution ownership in 06.4
 
