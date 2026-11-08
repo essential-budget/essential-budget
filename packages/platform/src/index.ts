@@ -526,3 +526,4 @@ export {
   type FlowOrder,
 } from "@essential-budget/core";
 export type { ScheduleTimingImpact } from "@essential-budget/core";
+export type { FlowScheduleOverview } from "@essential-budget/core";

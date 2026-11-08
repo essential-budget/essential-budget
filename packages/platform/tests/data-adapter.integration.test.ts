@@ -930,6 +930,184 @@ describe("authorized schedule timing impact", () => {
   });
 });
 
+describe("current reader schedule overview", () => {
+  const scheduleId = "00000000-0000-4000-8000-000000000003";
+  const request = { budgetId: id, flowId: other };
+  const overview = {
+    budgetId: id,
+    permission: "view",
+    scopeRevision: 2,
+    flow: {
+      id: other,
+      budgetId: id,
+      version: 2,
+      name: "Synthetic flow",
+      description: null,
+      accountId: id,
+      categoryId: id,
+      transferToAccountId: null,
+      autoPay: false,
+      showProgress: false,
+      spansPeriod: false,
+      bankDescription: null,
+      sortOrder: "1",
+      schedules: [
+        {
+          id: scheduleId,
+          budgetId: id,
+          flowId: other,
+          amount: 125,
+          kind: "one-time",
+          oneTimeDate: "2026-10-18",
+          startDate: null,
+          intervalEvery: null,
+          endDate: null,
+          startingPosition: 1,
+          weekdays: [],
+          monthDays: [],
+          resolvedPositions: [],
+          deletedPositions: [],
+          createdAt: "2026-10-18T00:00:00.000Z",
+          updatedAt: "2026-10-18T00:00:00.000Z",
+          version: 1,
+        },
+      ],
+      createdAt: "2026-10-18T00:00:00.000Z",
+      updatedAt: "2026-10-18T00:00:00.000Z",
+    },
+    customizationCounts: [{ scheduleId, count: 3 }],
+  };
+  it("validates requests and only accepts a complete current overview for the requested reader target", async () => {
+    let response: unknown = overview;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.readFlowScheduleOverview(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).resolves.toEqual(overview);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "flow-schedule-overview.read",
+      request,
+    });
+    for (const target of [
+      { ...request, flowId: id },
+      { ...request, budgetId: other },
+    ])
+      await expect(
+        state.adapter.readFlowScheduleOverview(state.session, target),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    for (const invalid of [
+      { ...overview, customizationCounts: [] },
+      { ...overview, customizationCounts: [{ scheduleId: other, count: 3 }] },
+      { ...overview, customizationCounts: [{ scheduleId, count: -1 }] },
+      {
+        ...overview,
+        customizationCounts: [
+          { scheduleId, count: 3 },
+          { scheduleId, count: 3 },
+        ],
+      },
+      { ...overview, accepted: true },
+      { ...overview, scopeRevision: -1 },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readFlowScheduleOverview(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    response = { ...overview, customizationCounts: [{ scheduleId, count: 0 }] };
+    await expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).resolves.toEqual(response);
+    state.scope.clear();
+  });
+  it("fences a late overview read when the session closes", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const result = expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    state.scope.clear();
+    await result;
+    pending.resolve(overview);
+  });
+  it("bounds slow overview reads and releases its slot for retry", async () => {
+    vi.useFakeTimers();
+    const pending = deferred();
+    let slow = true;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return slow ? pending.promise : overview;
+    });
+    const outcome = expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    slow = false;
+    await expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).resolves.toEqual(overview);
+    pending.resolve(overview);
+    state.scope.clear();
+  });
+  it("cancels an admitted read without accepting a late snapshot", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const controller = new AbortController();
+    const outcome = expect(
+      state.adapter.readFlowScheduleOverview(state.session, request, {
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    controller.abort();
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    pending.resolve(overview);
+    state.scope.clear();
+  });
+  it("keeps deferred native overview reads explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readFlowScheduleOverview(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
 describe("personal budget navigation adapter", () => {
   const navigation = {
     selectedBudgetId: id,

@@ -304,7 +304,11 @@ it("refuses flow impact at the native transport before preparing an IPC request"
   scope.clear();
 });
 
-it.each(["schedule-deletion.read", "schedule-timing.read"] as const)(
+it.each([
+  "schedule-deletion.read",
+  "schedule-timing.read",
+  "flow-schedule-overview.read",
+] as const)(
   "refuses %s at the native transport before preparing an IPC request",
   async (operation) => {
     const scope = createAdapterScope();

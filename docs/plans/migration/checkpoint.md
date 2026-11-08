@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## Schedule overview verified; wire inline timing review (2026-11-07)
+
+This checkpoint is committed on **feature/schedule-timing**, based on **560643b**.
+Shared migration **0145** adds current reader-authorized flow schedule counts,
+including viewers and real zeros. Core binds the exact complete child/count set;
+platform owns cancellation, deadlines and target correlation. Existing timing and
+deletion impact reads keep writer-only authority. Frontend remains **0.0.111**.
+
+All **1,431** units, **1,103** platform cases, **156** SQL cases, seventeen static
+tasks and **20** mutation/recovery smoke cases pass. All **205** pure files meet
+per-file four-metric 100%; both raw catalogs reproduce. No new defect was found in
+these gates. Next unused defect **D1240**. See
+[overview evidence](evidence/06.3-schedule-overview.md).
+
+Private evidence, exact commands and current source/report bindings are under
+`.local/schedule-overview/`. Earlier bindings describe earlier source. Do not rerun
+preparation scripts over finalized files. Serialize build owners with compiled
+consumers, audit untracked whitespace and commit through one checked process.
+
+**Exact next action:** wire inline bilingual timing review, following
+`.local/schedule-overview/timing-next.md`. Use one overview read for truthful
+informational customization/closed counts, with failure distinct from zero. Keep
+timing consequences inline after the range note and before starting-position
+controls; final Save accepts the displayed current proposal. No separate timing
+confirmation modal.
+
+Extract pure exact-proposal/coherent-review helpers. Bind root/child versions and
+one scope shared with removals; amount review uses that accepted scope. Extensions
+or cleared end bounds still need review when canonical timing changes. Cancel
+obsolete reads, fence late results and block stale/pending/error reviews. A newer
+root discovered during review leads to the existing explicit fresh conflict flow.
+Pinned uncertain commands retain their original requests and reviews. Preserve
+history/payments/balances and closed guards in both behavior and explanatory copy.
+
+Advance the frontend for shipped UI behavior. Verify actual SQL-backed browser
+journeys and retained synthetic render comparisons, including locales, viewer/edit
+roles, stale proposals/root/scope, mixed edits, revocation, cancellation and exact
+uncertain recovery. Then continue history-aware occurrence consumers, Planner and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and
+deferred desktop are not prerequisites. Continuous website/PWA authorization
+persists through commits and compaction. No push or publication is authorized.
+
 ## Retained amounts verified; implement informational schedule overview (2026-11-07)
 
 This checkpoint is committed on **feature/schedule-timing**, based on **279e517**.

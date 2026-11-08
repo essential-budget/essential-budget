@@ -2903,6 +2903,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_schedule_overview_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flows_read: {
         Args: {
           request: DatabaseJson | null;

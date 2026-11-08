@@ -803,3 +803,27 @@ operation preserves recorded values. Canceling the draft sends no mutation.
 Viewer presentation and live permission loss remain under the existing editor
 lifetime. Inline timing review and history-aware occurrence consumers remain
 separate required work.
+
+## Informational schedule overview
+
+`readFlowScheduleOverview` accepts only `{ budgetId, flowId }`. Shared migration
+`0145` returns the current complete flow aggregate, budget permission, scope
+revision and one customization count for each schedule from one stable authorized
+snapshot. The exact unique schedule/count set includes zero counts. Each stored
+occurrence customization counts once, regardless of how many fields it overrides;
+resolved/deleted position counts remain available from the aggregate's existing
+closed arrays. No financial, reference, revision, delivery or receipt row changes.
+
+Current budget owners, editors and viewers may read this information. Instance
+administration alone grants no budget access; expired sessions, revoked membership
+or budget access, and mismatched budget/flow targets are refused. The response is
+strictly validated and correlated to the requested budget and flow. Admission,
+deadlines, caller/session cancellation and late-response fencing use the existing
+platform boundary. Native financial reads retain their explicit unavailable state
+until that adapter is implemented and verified.
+
+This overview supplies informational counts for the retained editor. It grants no
+write or review authority and cannot accept a proposed timing change. The existing
+timing and deletion impact endpoints remain writer-only; their current exact
+proposals and revisions still govern explicit operation review. Inline display
+and timing-editor wiring remain the next slice. Frontend remains `0.0.111`.

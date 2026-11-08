@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1422 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1426 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Reader-authorized schedule overview in 06.3
+
+One new pure module validates complete informational counts and request/result
+correlation. Platform owns the read lifecycle and explicit native refusal; shared
+migration 0145 owns the stable current reader authorization and SQL counts. Both
+raw catalogs and complete grant/resource inventories reproduce. The handwritten
+inventory covers 1,426 files, including 205 pure files with per-file four-metric
+100% across 1,431 units. All 1,103 platform cases, 156 SQL cases, seventeen static
+tasks and twenty mutation/recovery smoke cases pass. No UI behavior changes;
+frontend remains 0.0.111. See
+[overview evidence](../plans/migration/evidence/06.3-schedule-overview.md).
 
 ## Retained amount editing and scoped refresh in 06.3
 

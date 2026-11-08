@@ -865,6 +865,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0144_flow_review_refresh.sql",
       "sha256": "ba264f0a9bc860e19f613727203eaff5ac3dfe66f63d0f29a3addc83087bc344"
+    },
+    {
+      "id": "0145_flow_schedule_overview",
+      "scope": "shared",
+      "file": "supabase/migrations/0145_flow_schedule_overview.sql",
+      "sha256": "83a4684f0f6322cf56182b0b1152c76081a41f88fcabf836b960ee0d5fd868c5"
     }
   ]
 }

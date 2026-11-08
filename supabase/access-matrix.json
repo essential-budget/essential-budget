@@ -2758,6 +2758,19 @@
       "name": "eb_private.fn_flow_schedule_amount",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_flow_schedule_overview_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
     }
   ]
 }

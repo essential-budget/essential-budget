@@ -87,6 +87,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "flow-deletion.read": "fn_flow_deletion_read",
           "schedule-deletion.read": "fn_schedule_deletion_read",
           "schedule-timing.read": "fn_schedule_timing_read",
+          "flow-schedule-overview.read": "fn_flow_schedule_overview_read",
           "category.list": "fn_categories_read",
           "flow.list": "fn_flows_read",
           "budget-ownership.read": "fn_budget_ownership_read",
@@ -221,6 +222,21 @@ it("runs every shared data method against actual committed SQL and independent f
       receiptSyncRules: 0,
     },
     replacements: [],
+  });
+
+  expect(
+    await adapter.readFlowScheduleOverview(session, {
+      budgetId: result.budgetId,
+      flowId: result.flowId,
+    }),
+  ).toEqual({
+    budgetId: result.budgetId,
+    permission: "owner",
+    scopeRevision: flows.scopeRevision,
+    flow: flowImpact.flow,
+    customizationCounts: [
+      { scheduleId: flowImpact.flow.schedules[0]!.id, count: 1 },
+    ],
   });
 
   const scheduleImpact = await adapter.readScheduleDeletionImpact(session, {

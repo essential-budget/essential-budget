@@ -5686,5 +5686,21 @@
   "supabase/migrations/0144_flow_review_refresh.sql": {
     "kind": "effect",
     "reason": "Reviewed flow collection refresh hints preserve active drafts without changing restore or explicit invalidation semantics."
+  },
+  "packages/core/src/flow-schedule-overview.ts": {
+    "kind": "pure",
+    "reason": "Strict reader overview and exact complete flow schedule/count correlation."
+  },
+  "packages/core/tests/flow-schedule-overview.unit.test.ts": {
+    "kind": "test",
+    "reason": "Complete count-set, scope, safe integer and informational authority contract coverage."
+  },
+  "supabase/migrations/0145_flow_schedule_overview.sql": {
+    "kind": "effect",
+    "reason": "Current reader-authorized stable flow customization counts without mutation review authority."
+  },
+  "scripts/tests/flow-schedule-overview.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL viewer/owner scope, count isolation, unchanged rows and writer-review separation coverage."
   }
 }

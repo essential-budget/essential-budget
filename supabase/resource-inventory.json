@@ -1901,6 +1901,11 @@
       "name": "eb_private.fn_flow_schedule_amount",
       "test": "scripts/tests/schedule-amount-operations.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_flow_schedule_overview_read",
+      "test": "scripts/tests/flow-schedule-overview.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

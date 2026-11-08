@@ -1,5 +1,23 @@
 # Migration execution guide
 
+The [06.3 informational schedule overview](evidence/06.3-schedule-overview.md)
+is locally verified. Migration 0145 returns exact current customization counts,
+closed markers, permission and scope to budget readers, including viewers, without
+broadening writer-only timing/deletion review authority. Frontend remains 0.0.111.
+All 1,431 units, 1,103 platform cases, 156 SQL cases, seventeen static tasks and
+twenty mutation/recovery smoke cases pass. All 205 pure files meet per-file
+four-metric 100%; both raw catalogs reproduce. No new defect was found in these
+gates; next unused defect is D1240.
+
+Continue immediately with inline bilingual timing review, preserving current
+informational counts, exact coherent proposals and explicit conflict/uncertain
+recovery. Then continue history-aware occurrence consumers, Planner and first-empty
+Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance
+row advances. Follow the [current checkpoint](checkpoint.md). GCP and deferred
+desktop are not prerequisites. No new feature-browser/visual parity, real hosted,
+packaged desktop, full pre-push, push or launch result is claimed. Earlier entries
+retain their historical scope.
+
 The [06.3 retained amount editor](evidence/06.3-schedule-amount-ui.md)
 now builds exact changed-amount reviews while preserving current conflict review
 and uncertain retry. Migration 0144 corrects ordinary reviewed saves to refresh
