@@ -1,22 +1,5 @@
 # Open defects
 
-## D1312: Retried Planner view changes skip selected-event date focus
-
-Code review during saved-preference verification finds that `changeMode` updates
-the selected event's calendar date only after its first successful synchronous
-save. If storage refuses that save, the retry closure reruns only the preference
-write. A successful retry can therefore switch to calendar while retaining the
-previous viewed date instead of revealing the selected event's payment date.
-Selection identity remains stored; this finding concerns visible focus. The
-existing persistence retry case has no selected event and does not cover it.
-
-Complete the shared selection-focus lifecycle in the immediately following
-Planner view-route/deep-link dependency. Add an actual refused-save/retry case
-with a selected event outside the currently viewed month, retain storage-before-
-publication, and coordinate mounting and late query targets without timers.
-This is a code-review candidate, not a reproduced browser failure or a passing
-check. Keep it open until the focused regression and correction establish both.
-
 ## D1301: Reopened Spanish Planner date picker does not reach dependency readiness
 
 The first complete Planner graph finishes 36/38 in 5m7.938s. In addition to D1299,
@@ -28,6 +11,12 @@ The modal presentation event was observed. Preserve the full graph and trace in
 not established; keep the original date/cancellation assertions and deadlines.
 Do not infer a correction from an unchanged repeat or attribute it to saved
 Planner preferences without evidence.
+
+The next complete route graph repeats the same readiness symptom on the first
+Spanish WebKit opening: 49 of 50 cases pass, while the presented datetime stays
+hydrated without `datetime-ready` for the original five-second deadline
+(`.local/planner-routes/planner-final.log`, 6m52.105s). Preserve this trace and
+original failure; the route changes do not establish the cause or a correction.
 
 ## D1289: Realtime dependency retains anonymous window lifecycle listeners
 

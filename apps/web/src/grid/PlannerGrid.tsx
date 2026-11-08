@@ -1,7 +1,7 @@
 import "./registerGridModules.js";
 import { AgGridReact } from "ag-grid-react";
 import { IonButton } from "@ionic/react";
-import type { ColDef, ICellRendererParams } from "ag-grid-community";
+import type { ColDef, GridApi, ICellRendererParams } from "ag-grid-community";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import {
@@ -26,6 +26,7 @@ import {
   type CategoryEntity,
   type PlannerView,
   type PlannerViewRow,
+  type PlannerFocusRequest,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "../LocaleProvider.js";
 import { plannerHeaderLabel } from "../domain-labels.js";
@@ -290,6 +291,7 @@ export default function PlannerGrid({
   dark,
   currency,
   selected,
+  focus,
   onSelect,
   onOpenFlow,
   onOpenAccount,
@@ -305,6 +307,7 @@ export default function PlannerGrid({
   dark: boolean;
   currency: string;
   selected: string | null;
+  focus: PlannerFocusRequest | null;
   onSelect(id: string | null): void;
   onOpenFlow(id: string): void;
   onOpenAccount(id: string): void;
@@ -316,6 +319,19 @@ export default function PlannerGrid({
   const { t } = useTranslation();
   const { session, preferences } = useLocaleSession();
   const grid = useRef<AgGridReact<PlannerViewRow>>(null);
+  const focusedRevision = useRef<number | null>(null);
+  function revealSelection(api: GridApi<PlannerViewRow>) {
+    if (
+      !focus ||
+      api.isDestroyed() ||
+      focusedRevision.current === focus.revision
+    )
+      return;
+    const row = api.getRowNode(focus.id);
+    if (!row) return;
+    api.ensureNodeVisible(row, "middle");
+    focusedRevision.current = focus.revision;
+  }
   const [mobile, setMobile] = useState(() => window.innerWidth < 768);
   useEffect(() => {
     const media = matchMedia("(max-width: 767px)");
@@ -543,6 +559,10 @@ export default function PlannerGrid({
     if (!api || api.isDestroyed()) return;
     api.forEachNode((node) => node.setSelected(node.id === selected));
   }, [selected, rows, ready]);
+  useEffect(() => {
+    const api = grid.current?.api;
+    if (api) revealSelection(api);
+  }, [focus, rows, ready]);
   return (
     <>
       {failed && !settingsOpen && (
@@ -558,6 +578,8 @@ export default function PlannerGrid({
             initialize(api);
           }}
           onNewColumnsLoaded={({ api }) => applyCurrent(api)}
+          onFirstDataRendered={({ api }) => revealSelection(api)}
+          onRowDataUpdated={({ api }) => revealSelection(api)}
           ref={grid}
           theme="legacy"
           rowData={[...rows]}

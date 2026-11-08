@@ -1,5 +1,28 @@
 # Acceptance and evidence matrix
 
+The [06.3 Planner route/focus dependency](evidence/06.3-planner-navigation.md)
+is locally verified. Explicit/fallback views, coherent late/repeated event links,
+selected-event focus after retried saves and virtualized grid reveal are retained.
+Calendar daily limits include 20/30 and a selected marker. Narrow offline Planner
+navigation preserves API/archive exclusions and native encrypted recovery.
+Frontend is **0.0.115**; hosted/shared migrations remain **0147/0146**.
+
+All **1,508 units**, **1,167 platform integrations**, **52 Planner cases**, twelve
+affected shared-grid cases, eleven PWA runtime cases, four native recovery cases,
+twenty smoke cases and seventeen static/build tasks pass. The PWA installation
+case has its existing WebKit skip. All **212 pure files** meet per-file four-metric
+100%. Twelve retained daily-limit pairs have zero differences; eight final layout
+profiles/48 captures pass and are reviewed. D1312–D1323 are resolved with original
+findings preserved. D1301 remains open after the earlier 49/50 graph repeats its
+unexplained datetime readiness symptom; unchanged passing repeats do not resolve it.
+
+Continue immediately with pure occurrence receipt/editor contracts, mutation
+ownership and real occurrence editing/resolution, then history and reports.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Follow the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+website/PWA blockers. No push, publication or hosted/packaged result is claimed.
+Earlier entries below retain their historical scope.
+
 The [06.3 saved Planner preferences](evidence/06.3-planner-preferences.md) are
 locally verified. Scoped layouts, grid/calendar mode, forecast, row grouping and
 daily limits survive reload, explicit encrypted personal export and replacement

@@ -171,6 +171,10 @@
     "./browser/budget-export.worker": {
       "types": "./dist/browser/budget-export.worker.d.ts",
       "default": "./dist/browser/budget-export.worker.js"
+    },
+    "./planner-navigation": {
+      "types": "./dist/planner-navigation.d.ts",
+      "default": "./dist/planner-navigation.js"
     }
   },
   "scripts": {

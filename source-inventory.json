@@ -5874,5 +5874,17 @@
   "apps/web/src/components/useArchiveDownloadTarget.tsx": {
     "kind": "effect",
     "reason": "React-owned hidden attachment target preserves service-worker streaming without navigating the financial page; released with its dialog"
+  },
+  "packages/core/src/planner-navigation.ts": {
+    "kind": "pure",
+    "reason": "Strict Planner route/query parsing and deterministic selection/focus decisions; per-file unit coverage"
+  },
+  "packages/platform/src/planner-navigation.ts": {
+    "kind": "wiring",
+    "reason": "Narrow public service-worker route policy re-export"
+  },
+  "packages/core/tests/planner-navigation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Planner route/query refusal, late/repeated target and mode-focus lifecycle controls"
   }
 }

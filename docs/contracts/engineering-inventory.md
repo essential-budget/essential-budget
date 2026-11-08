@@ -1,6 +1,22 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1469 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1472 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Planner navigation in 06.3
+
+One new pure module owns strict route/query parsing, view precedence and immutable
+selection-focus decisions. The narrow platform export supplies the shared offline
+path policy. Browser history, calendar/grid mounting and scroll APIs remain
+explicit effects. A new unit fixture includes failure and deferred-data controls.
+Inventory is 1,472 handwritten files and 212 pure TypeScript files.
+
+All 1,508 units pass; every pure file meets all four per-file 100% metrics.
+All 1,167 platform cases, 52 Planner cases, twelve affected shared-grid cases,
+eleven PWA runtime cases, four native recovery cases, twenty smoke cases and
+seventeen static/build tasks pass. The installation case retains its WebKit skip.
+Twelve retained daily-limit pairs and 48 whole-calendar captures pass. D1301 remains
+open with its earlier/repeated cause unknown. See
+[route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
 
 ## Saved Planner preferences in 06.3
 

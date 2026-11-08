@@ -14,7 +14,12 @@ import { commonEn, commonEs } from "../../packages/core/src/catalogs.js";
 import { budget, claims, id } from "../tests/mutation-fixture.js";
 
 // Browser-only globals used inside page.evaluate; this runner compiles with Node libs.
-declare const window: Pick<EventTarget, "dispatchEvent">;
+declare const window: Pick<EventTarget, "dispatchEvent"> & {
+  history: { pushState(data: unknown, title: string, url: string): void };
+};
+declare const PopStateEvent: {
+  new (type: string, init: { state: unknown }): Event;
+};
 declare const PageTransitionEvent: {
   new (type: string, init: { persisted: boolean }): Event;
 };
@@ -68,6 +73,17 @@ async function action(
 ) {
   await (await toolbarControl(page, name, labels.moreOptions)).click();
 }
+// Exercise a new incoming link through native history while retaining the mounted page.
+async function openPlannerLink(page: Page, path: string, expected = path) {
+  const url = new URL(expected, page.url()).href;
+  await page.evaluate((path) => {
+    const state = { key: crypto.randomUUID() };
+    window.history.pushState(state, "", path);
+    window.dispatchEvent(new PopStateEvent("popstate", { state }));
+  }, path);
+  await expect(page).toHaveURL(url);
+}
+
 async function savedPreferences(page: Page) {
   const value = await page.evaluate(
     () =>
@@ -275,6 +291,274 @@ test("Planner saves recover from unavailable storage without applying failed cho
     maxEventsPerDay: 3,
     plannerPreferences: { viewMode: "calendar" },
   });
+});
+
+test("Planner mode retry reveals the selected event in its payment month", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await seed("en");
+  await state!.query(
+    `UPDATE public.schedules SET one_time_date='2026-12-09' WHERE id='${id(61)}'; SELECT to_jsonb(true);`,
+  );
+  await state!.connect(
+    page,
+    origins.get(context)!,
+    `/budgets/${budget}/planner`,
+  );
+  const selected = grid(page).locator(`[row-id="${id(61)}:1"]`);
+  await expect(selected).toBeVisible();
+  await selected.getByText("Groceries", { exact: true }).click();
+  await expect(selected).toHaveAttribute("aria-selected", "true");
+  const original = await page.evaluateHandle(() => Storage.prototype.setItem);
+  await page.evaluate(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith("preferences:v1:"))
+        throw new DOMException(
+          "Synthetic unavailable storage",
+          "QuotaExceededError",
+        );
+      write.call(this, key, value);
+    };
+  });
+  await action(page, commonEn.plannerCalendarView, commonEn);
+  await expect(page.getByRole("alert")).toContainText("saved");
+  await expect(selected).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".planner-calendar")).toHaveCount(0);
+  await page.evaluate((write) => {
+    Storage.prototype.setItem = write;
+  }, original);
+  await original.dispose();
+  await page
+    .getByRole("alert")
+    .getByRole("button", { name: commonEn.retry, exact: true })
+    .click();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(
+    page.locator('.fc-daygrid-day[data-date="2026-12-09"]'),
+  ).not.toHaveClass(/fc-day-other/);
+  await expect(
+    page
+      .locator('.fc-daygrid-day[data-date="2026-12-09"]')
+      .getByRole("button", { name: /Select Groceries/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} Planner route modes retain search and selection while explicit paths override saved choices`, async ({
+    page,
+    context,
+  }, testInfo) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await seed(language);
+    const base = `/budgets/${budget}/planner`;
+    await state!.connect(page, origins.get(context)!, base + "/calendar");
+    const calendar = page.locator(".planner-calendar");
+    await expect(calendar).toBeVisible();
+    const layout = page.locator(".planner-page-layout");
+    await layout.evaluate((element) =>
+      element.setAttribute("data-route-lifetime", "retained"),
+    );
+    await calendar.getByRole("button", { name: /Groceries/ }).click();
+    await action(page, labels.plannerGridView, labels);
+    await expect(page).toHaveURL(origins.get(context)! + base + "/grid");
+    const groceries = grid(page).locator(`[row-id="${id(61)}:1"]`);
+    await expect(groceries).toHaveAttribute("aria-selected", "true");
+    await page
+      .getByRole("button", { name: labels.search, exact: true })
+      .click();
+    const search = page.getByRole("searchbox", {
+      name: labels.searchBar,
+      exact: true,
+    });
+    await search.fill("Groceries");
+    await action(page, labels.plannerCalendarView, labels);
+    await expect(page).toHaveURL(origins.get(context)! + base + "/calendar");
+    await expect(search).toHaveValue("Groceries");
+    expect((await savedPreferences(page))?.plannerPreferences).toMatchObject({
+      viewMode: "calendar",
+    });
+    await openPlannerLink(page, base + "/grid");
+    await expect(groceries).toHaveAttribute("aria-selected", "true");
+    expect((await savedPreferences(page))?.plannerPreferences).toMatchObject({
+      viewMode: "calendar",
+    });
+    await openPlannerLink(page, base + "/unrecognized");
+    await expect(
+      calendar.getByRole("button", { name: /Groceries/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await page.goBack();
+    await expect(groceries).toHaveAttribute("aria-selected", "true");
+    await page.goForward();
+    await expect(calendar).toBeVisible();
+    await expect(layout).toHaveAttribute("data-route-lifetime", "retained");
+    await expect(search).toHaveValue("Groceries");
+    await search.fill("");
+    const options = page.locator("ion-modal.show-modal");
+    for (const value of [20, 30]) {
+      await page.locator(".planner-calendar-title").click();
+      await expect(options).toBeVisible();
+      await options
+        .getByText(
+          labels.plannerEventsPerDay_other.replace("{{count}}", String(value)),
+          { exact: true },
+        )
+        .click();
+      await expect(options).toHaveCount(0);
+      expect((await savedPreferences(page))?.maxEventsPerDay).toBe(value);
+    }
+    await page.locator(".planner-calendar-title").click();
+    await expect(options).toBeVisible();
+    const currentLimit = options
+      .locator('ion-item[aria-current="true"]')
+      .filter({
+        hasText: labels.plannerEventsPerDay_other.replace("{{count}}", "30"),
+      });
+    await currentLimit.scrollIntoViewIfNeeded();
+    await expect(currentLimit.locator(".eb-icon")).toHaveCount(1);
+    await page.screenshot({
+      path: testInfo.outputPath("route-calendar-options.png"),
+      fullPage: true,
+    });
+    await options
+      .getByRole("button", { name: labels.close, exact: true })
+      .click();
+    await page.reload();
+    await expect(calendar).toBeVisible();
+    expect((await savedPreferences(page))?.maxEventsPerDay).toBe(30);
+    await page.goto(origins.get(context)! + base + "/grid");
+    await expect(grid(page)).toContainText("Groceries");
+    expect((await savedPreferences(page))?.plannerPreferences).toMatchObject({
+      viewMode: "calendar",
+    });
+  });
+}
+
+test("Planner deep links wait for coherent data and reapply moved original-date targets after query changes", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await seed("en");
+  await state!.query(
+    `INSERT INTO public.occurrence_changes(budget_id,flow_id,schedule_id,position,patch) VALUES ('${budget}','${id(51)}','${id(61)}',1,'{"payOnDate":"2026-12-09"}'); SELECT to_jsonb(true);`,
+  );
+  const base = `/budgets/${budget}/planner/calendar`;
+  const target = `?itemId=${id(51)}&dueDate=2026-11-09`;
+  state!.holdNext("fn_budget_occurrences_read");
+  await state!.connect(page, origins.get(context)!, base + target);
+  await expect.poll(() => state!.waiting()).toBe(true);
+  await expect(page.locator(".planner-calendar")).toHaveCount(0);
+  state!.release();
+  const day = page.locator('.fc-daygrid-day[data-date="2026-12-09"]');
+  await expect(day).not.toHaveClass(/fc-day-other/);
+  await expect(
+    day.getByRole("button", { name: /Select Groceries/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await action(page, commonEn.plannerPrevious, commonEn);
+  await expect(day).toHaveClass(/fc-day-other/);
+  await page.getByRole("button", { name: /Select Payday/ }).click();
+  await expect(
+    page.getByRole("button", { name: /Select Payday/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await day.getByRole("button", { name: /Select Groceries/ }).click();
+  await expect(
+    day.getByRole("button", { name: /Select Groceries/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(day).toHaveClass(/fc-day-other/);
+  // A duplicate target is invalid, so it must not undo manual calendar browsing.
+  await openPlannerLink(page, base + target + `&itemId=${id(51)}`);
+  await expect(day).toHaveClass(/fc-day-other/);
+  await openPlannerLink(page, base + target);
+  await expect(day).not.toHaveClass(/fc-day-other/);
+  await action(page, commonEn.plannerPrevious, commonEn);
+  await openPlannerLink(page, base + `?itemId=${id(51)}&dueDate=2028-01-01`);
+  await expect(day).toHaveClass(/fc-day-other/);
+  await openPlannerLink(page, base + target);
+  await expect(day).not.toHaveClass(/fc-day-other/);
+  await openPlannerLink(page, base + `?itemId=${id(50)}&dueDate=2026-11-08`);
+  await expect(
+    page.getByRole("button", { name: /Select Payday/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(day).toHaveClass(/fc-day-other/);
+  await page.goBack();
+  await expect(day).not.toHaveClass(/fc-day-other/);
+  await page.goForward();
+  await expect(
+    page.getByRole("button", { name: /Select Payday/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Planner keeps an unmatched link pending until a later complete refresh supplies its occurrence", async ({
+  page,
+  context,
+}) => {
+  await seed("en");
+  const link = `/budgets/${budget}/planner/calendar?itemId=${id(51)}&dueDate=2027-02-09`;
+  await state!.connect(page, origins.get(context)!, link);
+  await expect(page.locator(".planner-calendar")).toBeVisible();
+  await expect(
+    page.locator('.planner-calendar [aria-pressed="true"]'),
+  ).toHaveCount(0);
+  await state!.query(
+    `UPDATE public.schedules SET one_time_date='2027-02-09' WHERE id='${id(61)}'; SELECT to_jsonb(true);`,
+  );
+  await action(page, commonEn.plannerRefresh, commonEn);
+  const day = page.locator('.fc-daygrid-day[data-date="2027-02-09"]');
+  await expect(day).not.toHaveClass(/fc-day-other/);
+  await expect(
+    day.getByRole("button", { name: /Select Groceries/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await action(page, commonEn.plannerGridView, commonEn);
+  const selected = grid(page).locator(`[row-id="${id(61)}:1"]`);
+  await expect(selected).toBeVisible();
+  await expect(selected).toHaveAttribute("aria-selected", "true");
+});
+
+test("Planner retires a held deep-link read when another budget opens and rejects malformed route tails", async ({
+  page,
+  context,
+}) => {
+  await seed("en");
+  const other = id(801);
+  await state!.query(
+    `INSERT INTO public.budgets(id,name,currency) VALUES ('${other}','Synthetic second','USD'); INSERT INTO public.budget_access(budget_id,user_id,role) VALUES ('${other}','${id(1)}','owner'); INSERT INTO public.scope_revisions(kind,id) VALUES ('budget','${other}'); SELECT to_jsonb(true);`,
+  );
+  await state!.connect(
+    page,
+    origins.get(context)!,
+    `/budgets/${budget}/planner/grid`,
+  );
+  await expect(grid(page)).toContainText("Groceries");
+  state!.holdNext("fn_budget_occurrences_read");
+  await action(page, commonEn.plannerRefresh, commonEn);
+  await expect.poll(() => state!.waiting()).toBe(true);
+  await openPlannerLink(
+    page,
+    `/budgets/${other}/planner/calendar?itemId=${id(51)}&dueDate=2026-11-09`,
+  );
+  state!.release();
+  await expect(page.locator(".planner-calendar")).toBeVisible();
+  await expect(page.locator(".planner-event-button")).toHaveCount(0);
+  await expect(
+    page.locator('.planner-calendar [aria-pressed="true"]'),
+  ).toHaveCount(0);
+  await expect(grid(page)).toHaveCount(0);
+  await expect(page.locator(".planner-page-layout")).not.toContainText(
+    "Groceries",
+  );
+  await openPlannerLink(
+    page,
+    `/budgets/${other}/planner/grid/extra`,
+    "/budgets",
+  );
+  await expect(page).toHaveURL(origins.get(context)! + "/budgets");
+  await expect(
+    page.getByRole("button", { name: "Synthetic second", exact: true }),
+  ).toBeVisible();
 });
 
 test("Planner retains foreign and historical column facts through edits and reset without reactivating a matching live account", async ({
@@ -967,4 +1251,57 @@ test("enlarged Spanish financial tabs keep complete labels and keyboard navigati
   await expect(
     settings.getByText(commonEs.plannerHeader_week, { exact: true }),
   ).toBeVisible();
+});
+
+test("Planner deep links reveal virtualized grid rows again after a later query", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await seed("en");
+  const flows = Array.from(
+    { length: 60 },
+    (_, index) =>
+      `('${id(1000 + index)}','${budget}','${id(30)}','${id(40)}','Synthetic route row ${String(index).padStart(2, "0")}',${index + 10})`,
+  ).join(",");
+  const schedules = Array.from(
+    { length: 60 },
+    (_, index) =>
+      `('${id(2000 + index)}','${budget}','${id(1000 + index)}',1,'one-time','2026-11-09')`,
+  ).join(",");
+  await state!.query(
+    `INSERT INTO public.flows(id,budget_id,account_id,category_id,name,sort_order) VALUES ${flows}; INSERT INTO public.schedules(id,budget_id,flow_id,amount,kind,one_time_date) VALUES ${schedules}; SELECT to_jsonb(true);`,
+  );
+  const base = `/budgets/${budget}/planner/grid`;
+  await state!.connect(page, origins.get(context)!, base);
+  await expect(grid(page)).toContainText("Groceries");
+  const target = grid(page).locator(`[row-id="${id(2059)}:1"]`);
+  await expect(target).toHaveCount(0);
+  const link = base + `?itemId=${id(1059)}&dueDate=2026-11-09`;
+  const viewport = grid(page).locator(".ag-grid-viewport");
+  const visibleTarget = async () => {
+    await expect(target).toHaveAttribute("aria-selected", "true");
+    await expect
+      .poll(async () => {
+        const row = await target.boundingBox(),
+          view = await viewport.boundingBox();
+        return Boolean(
+          row &&
+          view &&
+          row.y >= view.y &&
+          row.y + row.height <= view.y + view.height,
+        );
+      })
+      .toBe(true);
+  };
+  await openPlannerLink(page, link);
+  await visibleTarget();
+  await viewport.evaluate((element) => {
+    element.scrollTop = 0;
+  });
+  await expect(target).toHaveCount(0);
+  await openPlannerLink(page, base + `?itemId=${id(1059)}&dueDate=2099-01-01`);
+  await expect(target).toHaveCount(0);
+  await openPlannerLink(page, link);
+  await visibleTarget();
 });

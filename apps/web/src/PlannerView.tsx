@@ -22,12 +22,19 @@ import {
   checkmarkOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import {
   DateUtils,
   createPlannerView,
   filterPlannerRows,
   plannerForecastEnd,
   plannerHeaderGroups,
+  readPlannerRoute,
+  resolvePlannerViewMode,
+  plannerViewPath,
+  advancePlannerNavigation,
+  type PlannerNavigationMemory,
+  type PlannerFocusRequest,
   errorTranslationKey,
   type BudgetOccurrenceCollection,
   type AccountCollection,
@@ -40,6 +47,7 @@ import {
 } from "@essential-budget/platform";
 import { useLocaleSession } from "./LocaleProvider.js";
 import { useApiRequest } from "./useApiRequest.js";
+import { useNavigation } from "./useNavigation.js";
 import {
   OverflowToolbar,
   type ToolbarItem,
@@ -105,11 +113,16 @@ export function PlannerView({
   const { session, preferences } = useLocaleSession();
   const { t } = useTranslation();
   const { request } = useApiRequest();
+  const location = useLocation();
+  const { navigate } = useNavigation();
   const [today, setToday] = useState(() =>
     DateUtils.toDateOnlyString(new Date(), session.timeZone),
   );
   const saved = preferences.plannerPreferences ?? {};
-  const mode = "viewMode" in saved ? (saved.viewMode ?? "grid") : "grid";
+  const mode = resolvePlannerViewMode(
+    readPlannerRoute(location.pathname)?.viewMode,
+    saved,
+  );
   const years = "forecastYears" in saved ? (saved.forecastYears ?? 1) : 1;
   const grouping = plannerHeaderGroups[preferences.plannerHeaderType ?? 1]!;
   const [preferenceFailure, setPreferenceFailure] = useState<{
@@ -130,6 +143,13 @@ export function PlannerView({
     }
   }
   const [selected, setSelected] = useState<string | null>(null);
+  const [focus, setFocus] = useState<PlannerFocusRequest | null>(null);
+  const navigationMemory = useRef<PlannerNavigationMemory>({
+    search: null,
+    applied: false,
+    mode: null,
+    focusPending: false,
+  });
   const [settings, setSettings] = useState<
     "forecast" | "grid" | "calendar" | null
   >(null);
@@ -207,6 +227,21 @@ export function PlannerView({
   );
   const chosen = events.find((row) => row.id === selected);
   useEffect(() => {
+    const next = advancePlannerNavigation(navigationMemory.current, {
+      search: location.search,
+      mode,
+      ready: state.status === "ready" && projection.error === null,
+      selected,
+      rows:
+        projection.view?.rows.filter((row) => row.kind === "occurrence") ?? [],
+    });
+    navigationMemory.current = next.memory;
+    const target = next.focus;
+    if (!target) return;
+    setSelected(target.id);
+    setFocus((prior) => ({ ...target, revision: (prior?.revision ?? 0) + 1 }));
+  }, [location.search, mode, state.status, projection, selected]);
+  useEffect(() => {
     onFilteredCount(query.trim() ? events.length : 0);
   }, [query, events.length, onFilteredCount]);
   const blocked =
@@ -221,17 +256,15 @@ export function PlannerView({
     if (flow && !blocked) setDialog({ flow });
   };
   const changeMode = () => {
-    if (
-      !persistChoice(() =>
-        session.savePlannerPreferences({
-          ...session.getPreferences().plannerPreferences,
-          version: 1,
-          viewMode: mode === "grid" ? "calendar" : "grid",
-        }),
-      )
-    )
-      return;
-    if (mode === "grid" && chosen) setCalendarDate(chosen.occurrence.payOnDate);
+    const next = mode === "grid" ? "calendar" : "grid";
+    persistChoice(() => {
+      session.savePlannerPreferences({
+        ...session.getPreferences().plannerPreferences,
+        version: 1,
+        viewMode: next,
+      });
+      navigate(plannerViewPath(state.budgetId, next), true);
+    });
   };
   const left: ToolbarItem[] = [
     {
@@ -370,6 +403,7 @@ export function PlannerView({
                 dark={dark}
                 currency={currency}
                 selected={chosen?.id ?? null}
+                focus={focus?.id === chosen?.id ? focus : null}
                 onSelect={setSelected}
                 onOpenFlow={openFlow}
                 settingsOpen={settings === "grid"}
@@ -439,6 +473,7 @@ export function PlannerView({
                 currency={currency}
                 dark={dark}
                 selected={chosen?.id ?? null}
+                focus={focus?.id === chosen?.id ? focus : null}
                 initialDate={calendarDate}
                 today={today}
                 viewMode={calendarView}
@@ -518,7 +553,7 @@ export function PlannerView({
                     }}
                   />
                 </IonItem>
-                {[3, 5, 10, null].map((value) => (
+                {[3, 5, 10, 20, 30, null].map((value) => (
                   <IonItem
                     key={value ?? "all"}
                     button
@@ -535,6 +570,9 @@ export function PlannerView({
                         ? t("plannerAllEvents")
                         : t("plannerEventsPerDay", { count: value })}
                     </IonLabel>
+                    {value === maxEvents && (
+                      <Icon ionIcon={checkmarkOutline} slot="end" />
+                    )}
                   </IonItem>
                 ))}
               </>

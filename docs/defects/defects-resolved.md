@@ -1,5 +1,203 @@
 # Resolved defects
 
+## D1323: Prepared route documentation finalizer contains an unescaped line break
+
+A syntax-only check rejects the prepared private finalizer after the D1322 finding
+is added: an ordinary quoted replacement string contains literal line breaks.
+The finalizer has not run and has changed no documents. Escape those breaks and
+require compilation plus the existing passing-gate assertions before its one-shot
+execution. Preserve the original runtime evidence and keep final documentation,
+formatting and privacy audits pending until they actually execute.
+
+Resolved (2026-11-08): The prepared finalizer now compiles before execution. No documentation was finalized by the rejected preparation; final artifact checks and the one-shot guard remain required.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1322: Calendar may replay a consumed link focus after manual reselection
+
+Review of the new focus prop finds that Planner passes null whenever selection
+moves away from the last linked event, then passes the same prior focus object
+if that event is selected again. The calendar effect depends on that prop but,
+unlike the grid, does not remember the consumed revision. It can therefore call
+`gotoDate` again without a new query or mode change, potentially moving from the
+user's browsed month when selecting an adjacent-month event. This is a scoped
+review candidate, not a reproduced failure. Finish the running source-bound
+graph unchanged, then add an actual linked-event, browsed-month, alternate-
+selection and reselection regression before changing the lifecycle. Preserve
+new query and actual mode-change focus behavior.
+
+The private actual-browser probe reproduces the candidate before correction:
+after selecting Payday and reselecting the linked adjacent-month Groceries event,
+the calendar moves to December and loses `fc-day-other` at the original assertion
+(`consumed-focus-red.log`, one failed case). Add the same assertions to the
+permanent query lifecycle case. Remember the consumed revision in the mounted
+calendar, while allowing a new query revision or actual remount to focus normally.
+
+Resolved (2026-11-08): The actual-browser control reproduces an unintended jump after manual reselection. The calendar now consumes each revision once per mount. Both permanent engine cases and the complete final Planner graph pass while new-query and mode focus remain active.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1321: Private calendar layout fixture ambiguously selects the options action
+
+The first whole-calendar visual graph fails before capture because the new
+fixture uses the global toolbar helper for Calendar Options. Both the toolbar
+button and calendar-title button have that accessible name, so the helper's
+visibility check violates strict locator uniqueness. Preserve
+`calendar-layout-final.log` and its traces. Use the existing calendar-title
+control, as the permanent route tests do, and retain normal actionability,
+translations, settled-animation checks, all layout profiles and bounds assertions.
+No production control or shared helper change is required by this fixture finding.
+
+Resolved (2026-11-08): The fixture uses the existing calendar-title action with normal actionability. All eight profiles and 48 captures pass after the original eight failed preparations; no production or shared-helper change was made.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1320: New scroll bounds fixture targets an obsolete grid viewport class
+
+After registering the missing scrolling module, both browsers now find the
+selected target, but the new bounds predicate still times out (`scroll-fixed.log`,
+33.153s). Private instrumentation confirms the grid moves from scroll position 0
+to 2719 and renders selected row 62. The fixture awaits `.ag-body-viewport`, which
+does not exist in the installed grid; its mounted scroll viewport is
+`.ag-grid-viewport`. Preserve the failed predicates and private probe traces,
+correct only the fixture selector, and retain full row bounds and repeated-query
+assertions. No additional production lifecycle change is justified by this failure.
+
+Resolved (2026-11-08): The fixture now measures and scrolls the installed grid viewport. Both engines pass full selected-row bounds and returning-query assertions, then the complete Planner graph passes.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1319: Private scroll diagnostic retains a relative import from its original location
+
+The first temporary instrumentation build succeeds, but its copied browser fixture
+still resolves `../tests/mutation-fixture.js` from the private directory. The
+runner reports a missing module and no tests run (`scroll-probe.log`). Restore
+production source in the checked cleanup, correct the private fixture import,
+and reuse only the explicitly instrumented build for diagnostics. This attempt
+establishes no runtime result and cannot count as final verification.
+
+Resolved (2026-11-08): The corrected private import reaches the intended runtime probe. Diagnostic source is restored and all final gates use uninstrumented production code. The earlier no-test attempt remains preserved.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1318: Planner virtualized selection cannot scroll without the registered grid API module
+
+The new sixty-row deep-link regression fails in both engines at the original
+five-second selected-row assertion. The target remains outside the rendered
+viewport even though the toolbar reflects a selection (`scroll-final.log`,
+33.648s). Installed dependency inspection shows `ensureNodeVisible` belongs to
+`ScrollApiModule`, absent from the shared registration list. The production
+module API therefore cannot perform the requested reveal; small three-row
+cases cannot establish scrolling. Register the dependency module before grid
+creation, preserve both failed traces, and rerun the unchanged actual bounds/
+selection/repeated-query assertions plus affected shared-grid consumers.
+The first corrected run reaches the selected row in both engines, then exposes
+the separate D1320 fixture bounds selector. Instrumentation confirms native
+scrolling; remove all probes before final gates.
+
+Resolved (2026-11-08): Registering ScrollApiModule enables native row reveal. The sixty-row controls pass both engines with complete viewport bounds and repeated-query focus. The final complete Planner and affected shared-grid graphs pass.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1317: Calendar daily-limit choices omit the retained visible selected marker
+
+Review of the completed 20/30 daily-limit controls finds that the current rows
+expose `aria-current` but render only their labels. The read-only retained control
+renders a checkmark beside the selected limit. Without it, reopening Calendar
+Options gives sighted users no indication of the saved value. This belongs to the
+current daily-choice completion scope. Add a permanent selected-row marker
+assertion, reproduce before correction, restore the existing shared icon, and
+compare retained row geometry at matching widths, themes and text scales.
+Keep the mandated shared modal and translated labels.
+
+The permanent marker assertion fails before correction with zero icons in the
+selected row (`limit-marker-red.log`, 23.766s). The shared retained checkmark is
+now rendered for the saved daily limit; browser, static and layout verification
+remain pending for this final presentation change.
+
+Resolved (2026-11-08): The shared visible checkmark passes the permanent marker assertion. Twelve retained row pairs have zero differences, and all eight whole-calendar profiles/48 captures pass and are reviewed.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1316: New route fixture waits inside a calendar-options dialog after saving closes it
+
+Both language controls reach the native route/search/selection/back-forward and
+mounted-page assertions, then the first targeted run times out selecting 30 events
+per day. The trace shows that selecting 20 already closed Calendar Options, as
+implemented and retained; the fixture never reopened it. Preserve
+`routes-targeted.log` (two failed, one interrupted, ten not run, one passed;
+1m51.844s). The exact browser process was interrupted gracefully after both
+identical failures, and the checked chain stopped with exit 130.
+
+Reopen options for each saved choice, verify dismissal and persistence, and reopen
+for the selected-state capture. Keep production behavior, deadlines and all prior
+route assertions unchanged. The interrupted deep-link case is not passing
+or failing evidence for its behavior. Correct D1315's reviewed empty-calendar
+assertion before rerunning the entire targeted graph.
+
+Resolved (2026-11-08): The fixture reopens options after each saved limit and checks dismissal and persistence. Both languages and engines pass in the complete graph.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1315: New cross-budget route fixture expects the grid-only empty message in calendar mode
+
+Preparation review of the new held-read route case finds an incorrect empty-state
+assertion: it opens an explicit calendar route but waits for `planner-empty`, which
+is rendered only by grid mode. The intended replacement did not match the formatted
+fixture text before the checked graph started. Preserve the first targeted graph;
+do not edit consumed source while it runs. Correct the assertion to require the
+empty calendar and absence of selected/financial events, retaining the held-read,
+other-budget isolation, malformed-route and empty page-error checks. This fixture
+finding does not establish a production defect or passing browser evidence.
+
+Resolved (2026-11-08): The empty-calendar assertion retains held-read scope replacement and absence of selected financial events. Both engines pass in the final complete graph.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1314: Planner mode units omit an explicitly undefined optional property
+
+The first route coverage graph passes all 1,508 units but correctly fails the
+per-file gate: `planner-navigation.ts` has 97.36% branch coverage at its saved-mode
+fallback. The fixture covered an absent property, not an own optional property
+whose value is undefined. Preserve `.local/planner-routes/coverage-first.log`.
+Add the valid explicit-undefined case with the independent expected grid default;
+retain the schema, fallback and all four 100% thresholds. Static checks did not
+run because the checked chain stopped at coverage.
+
+Resolved (2026-11-08): The explicit undefined-property case passes in the complete 1,508-unit graph. All 212 pure files meet each unchanged 100% metric, bound to the final pure sources.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1313: Initial retry-focus probe accepts an adjacent-month calendar cell
+
+The first D1312 probe passes while asserting only the selected event's date-cell
+attribute. Its December 9 target also appears in November's six-week calendar
+under an adjacent-month cell, so that assertion does not establish month focus.
+Preserve `.local/planner-routes/retry-focus-red.log` as an insufficient initial
+control, not a reproduced failure or a correction. Strengthen the unchanged
+journey to require the target cell to belong to the active month, then run the
+control before modifying production behavior. Keep native calendar rendering and
+original deadlines.
+
+Resolved (2026-11-08): The permanent control requires the December cell to belong to the active month. The insufficient first probe remains recorded; the strengthened regression and correction pass without deadline changes.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## D1312: Retried Planner view changes skip selected-event date focus
+
+Code review during saved-preference verification finds that `changeMode` updates
+the selected event's calendar date only after its first successful synchronous
+save. If storage refuses that save, the retry closure reruns only the preference
+write. A successful retry can therefore switch to calendar while retaining the
+previous viewed date instead of revealing the selected event's payment date.
+Selection identity remains stored; this finding concerns visible focus. The
+existing persistence retry case has no selected event and does not cover it.
+
+Complete the shared selection-focus lifecycle in the immediately following
+Planner view-route/deep-link dependency. Add an actual refused-save/retry case
+with a selected event outside the currently viewed month, retain storage-before-
+publication, and coordinate mounting and late query targets without timers.
+This is a code-review candidate, not a reproduced browser failure or a passing
+check. Keep it open until the focused regression and correction establish both.
+
+The strengthened active-month control reproduces this candidate before any
+production change: `retry-focus-month-red.log` fails at the original five-second
+assertion with the target still marked `fc-day-other` (20.028s graph). The earlier
+passing probe is insufficient under D1313. Implement and verify shared mounted
+focus across actual mode changes, retries and deep links.
+
+Resolved (2026-11-08): The active-month control reproduces before correction and passes both engines after shared mounted focus. The complete final 52-case graph covers refused storage, successful retry and payment-date focus.
+See [route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
 ## D1311: Native download attribute does not use the registered streamed attachment
 
 The explicit-download attempt passes all eight first-empty reload cases but fails

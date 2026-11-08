@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -19,6 +20,7 @@ import {
   categoryTileTextColor,
   type CategoryEntity,
   type PlannerOccurrenceRow,
+  type PlannerFocusRequest,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "../LocaleProvider.js";
 import { StandardModalLayout } from "../StandardModalLayout.js";
@@ -41,6 +43,7 @@ const PlannerCalendar = forwardRef<
     currency: string;
     dark: boolean;
     selected: string | null;
+    focus: PlannerFocusRequest | null;
     initialDate: string;
     today: string;
     viewMode: "dayGridMonth" | "dayGridWeek" | "dayGridDay";
@@ -56,6 +59,7 @@ const PlannerCalendar = forwardRef<
     currency,
     dark,
     selected,
+    focus,
     initialDate,
     today,
     viewMode,
@@ -67,6 +71,13 @@ const PlannerCalendar = forwardRef<
   ref,
 ) {
   const calendar = useRef<FullCalendar>(null);
+  const focusedRevision = useRef<number | null>(null);
+  useEffect(() => {
+    const api = calendar.current?.getApi();
+    if (!focus || !api || focusedRevision.current === focus.revision) return;
+    api.gotoDate(focus.date);
+    focusedRevision.current = focus.revision;
+  }, [focus]);
   const { t } = useTranslation();
   const { preferences } = useLocaleSession();
   const [overflow, setOverflow] = useState<{

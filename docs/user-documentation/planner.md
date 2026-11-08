@@ -21,8 +21,10 @@ above the new date. Account headings show current balances; selecting a heading'
 balance opens that account for editing or inspection according to your access.
 
 Choose **Switch to Calendar View** to see the same events by date. Select an event
-to keep its selection when switching views. **Calendar Options** offers month,
-week and day views, **Go to Date**, and the number of events shown per day. Choosing
+to keep its selection and bring it into view when switching views. A Planner link
+can open a particular view and select an event; other links use your saved view.
+**Calendar Options** offers month, week and day views, **Go to Date**, and daily
+limits of 3, 5, 10, 20, 30 or all events. A checkmark identifies the saved limit. Choosing
 **+N more** opens that day's events. Browsing the date picker's month and year wheels
 does not commit a date. Select a day to commit, or cancel to keep the original date.
 
@@ -67,8 +69,11 @@ Seleccionar el saldo de una cuenta en su encabezado abre la cuenta para editarla
 o consultarla según tus permisos.
 
 **Cambiar a vista de calendario** presenta los mismos eventos por fecha. La
-selección se conserva al cambiar de vista. **Opciones del calendario** ofrece
-vistas de mes, semana y día, **Ir a la fecha** y el número de eventos por día.
+selección se conserva y el evento se muestra al cambiar de vista. Un enlace al
+planificador puede abrir una vista concreta y seleccionar un evento; los demás
+enlaces usan la vista guardada. **Opciones del calendario** ofrece vistas de mes,
+semana y día, **Ir a la fecha** y límites diarios de 3, 5, 10, 20, 30 o todos los
+eventos. Una marca identifica el límite guardado.
 **+N más** abre los eventos de ese día. Recorrer los selectores de mes y año no
 guarda una fecha. Selecciona un día para confirmar o cancela para conservar la
 fecha original.

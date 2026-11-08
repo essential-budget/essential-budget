@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Planner routes verified; finalize local commit, continue occurrence editing (2026-11-08)
+
+Current branch is **feature/schedule-timing**, based on **9b5cf92**. Frontend is
+**0.0.115**; hosted/shared migrations remain **0147/0146**. Scoped route/focus
+runtime verification is complete; [evidence](evidence/06.3-planner-navigation.md)
+retains every failed attempt. The initial full Planner run is 49/50; the final
+complete run is 52/52. D1301 remains open. D1312–D1323 are resolved. Next unused
+defect **D1324**.
+
+**Exact next action:** commit the verified slice locally, then immediately begin
+the occurrence receipt/editor dependency below. Final formatting passes; all nine
+root tasks pass in 10.319s, four cached. The audit verifies thirty changed files,
+1,445 portable links, bound sources/coverage/captures, privacy, unchanged catalogs
+and manifests, and zero owned disposable databases or browser profiles. The new
+route finalizer has run once; do not rerun it or the earlier saved-preferences
+finalizer. Bound implementation, pure coverage, reviewed captures and gate logs
+are under `.local/planner-routes/`. All 1,508 units, 1,167 platform cases, 52 Planner
+cases, twelve shared-grid cases, eleven PWA runtime cases, four native recovery
+cases, twenty smoke cases and seventeen static/build tasks pass. All 212 pure
+files meet per-file four-metric 100%. The PWA installation case retains its existing
+WebKit skip. Twelve retained daily-limit pairs and eight profiles/48 captures pass.
+
+After the local commit, immediately follow private `occurrence-next.md`: implement
+pure occurrence receipt correlation and pinned editor form/baseline behavior using
+the existing strict commands and authorized RPC. Then add scoped mutation
+ownership with the shared pipeline, durable recovery, optimistic state, conflicts
+and exact committed response confirmation. Preserve complete-read revisions and
+retired-scope cleanup. Wire actual occurrence editing/resolution before exposing
+its toolbar actions, then continue history and encrypted reports.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA implementation continues through checkpoints and commits.
+GCP and deferred desktop are not blockers. Serialize build owners and compiled
+consumers; platform integrations run alone. No push/publication or unrelated
+resource changes are authorized.
+
 ## Saved Planner preferences verified; continue toolbar and route behavior (2026-11-08)
 
 Branch is **feature/schedule-timing**, based on **c672225** before the new local

@@ -84,11 +84,7 @@ export function App({
               component={BudgetOpenPage}
             />
             <Route exact path="/budgets" component={BudgetsPage} />
-            <Route
-              exact
-              path="/budgets/:budgetId/planner"
-              component={PlannerPage}
-            />
+            <Route path="/budgets/:budgetId/planner" component={PlannerPage} />
             <Route exact path="/preferences" component={PreferencesPage} />
             <Route exact path="/user/settings" component={PreferencesPage} />
             <Redirect to="/" />

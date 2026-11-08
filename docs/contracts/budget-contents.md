@@ -117,6 +117,31 @@ storage completes before publication; failures retain the prior choice and expos
 retry. Calendar period view and selected date remain local to the current visit.
 Old records without Planner fields remain valid.
 
+Planner keeps one mounted page under `/budgets/:budgetId/planner` while optional
+`grid` and `calendar` segments select the view. An explicit supported mode takes
+precedence over saved preferences without rewriting them; absent or unknown modes
+use the saved mode, then grid. Invalid budget paths or extra segments are refused.
+Changing view saves the preference before replacing the route, including retry.
+Search and selection survive mode navigation and native back/forward changes.
+
+A link with exactly one canonical lowercase `itemId` and one real date-only
+`dueDate` targets the flow and original due date. Selection waits for coherent
+current-budget rows; focus uses the occurrence's current payment date. Unmatched
+links can become applicable after a later coherent read. Any changed query resets
+link tracking, including invalid/unmatched queries, while ordinary refreshes do
+not replay an applied link. New matching targets take precedence over a previous
+selection. Actual view changes reveal the current selection after the grid or
+calendar mounts; a retried preference save follows the same lifecycle. Grid
+scrolling uses its registered API module and a focus revision, including rows
+outside the rendered viewport. The mounted calendar also remembers consumed
+focus revisions, so manually selecting away and back cannot replay an old link
+or undo month browsing. Scope replacement cannot revive retired rows.
+
+Calendar daily limits are 3, 5, 10, 20, 30 or all events, with a visible checkmark
+on the saved choice. The offline navigation shell accepts only the existing
+allowlisted roots and scoped Planner paths; archive and API paths remain excluded.
+Native encrypted downloads keep their owned frame and attachment handling.
+
 The portable Planner schema preserves exact optional/null layout facts, fractional
 widths, source-budget/account identities and inactive historical columns. Active
 layout resolution includes only current account references; it never revives
@@ -135,8 +160,8 @@ selected projection, validates serialized JSON and numeric bounds, and uses the
 projected remapped live/historical account identities. Adoption remains explicit
 and scoped to the replacement device. No new archive format or public RPC is added.
 
-Complete toolbar and deep links, occurrence editing, resolution and historical
-screens remain subsequent dependencies; this does not complete Planner parity.
+Occurrence editing, resolution and historical screens, plus their dependent
+toolbar actions, remain subsequent dependencies; this does not complete Planner parity.
 
 ## Independent financial collections
 

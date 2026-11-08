@@ -8,11 +8,12 @@ import {
   IonSegmentButton,
   IonLabel,
 } from "@ionic/react";
-import { useLocation, useParams } from "react-router-dom";
+import { Redirect, useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   errorTranslationKey,
   platformError,
+  readPlannerRoute,
   type BrowserSession,
 } from "@essential-budget/platform";
 import {
@@ -421,7 +422,18 @@ export function FinancialPage({
   const browser = useBrowserSession();
   const { budgetId } = useParams<{ budgetId: string }>();
   const location = useLocation();
-  const active = location.pathname === `/budgets/${budgetId}/${kind}`;
+  const plannerRoute = readPlannerRoute(location.pathname);
+  const active =
+    kind === "planner"
+      ? plannerRoute?.budgetId === budgetId
+      : location.pathname === `/budgets/${budgetId}/${kind}`;
+  if (
+    kind === "planner" &&
+    (location.pathname === `/budgets/${budgetId}/planner` ||
+      location.pathname.startsWith(`/budgets/${budgetId}/planner/`)) &&
+    !plannerRoute
+  )
+    return <Redirect to="/budgets" />;
   return (
     <IonPage>
       {browser && (

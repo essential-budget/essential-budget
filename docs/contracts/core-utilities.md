@@ -234,6 +234,24 @@ through five years and ends on December 31 of the corresponding future year.
 `categoryTileTextColor` validates opaque six-digit hexadecimal colors before
 choosing contrast text. These utilities own no preference persistence or writes.
 
+### Planner navigation
+
+`readPlannerRoute` validates the scoped budget path and retains its optional raw
+view segment. `plannerViewPath` validates identity and mode before producing a
+canonical route. `resolvePlannerViewMode` validates saved preferences, gives a
+supported URL mode precedence, and otherwise uses the saved choice or grid.
+`plannerNavigationPattern` supplies the narrow offline-shell path allowlist; it
+never matches archive or API routes.
+
+`readPlannerTarget` requires exactly one lowercase UUID flow identifier and one
+valid original due date. Duplicate, missing and malformed target values are
+ignored. `advancePlannerNavigation` returns copied navigation memory and an
+optional selection/payment-date focus request. It waits for coherent rows, keeps
+unmatched links pending, tracks every changed query and avoids replaying applied
+links on ordinary reads. A new matching link wins over selection retained across
+a mode change. Deferred mode focus survives loading and uses current committed
+rows. These pure functions own no history, storage, calendar or grid effects.
+
 ### Saved Planner layout
 
 `savedPlannerPreferencesSchema` validates duplicate column identities and sort
