@@ -1,5 +1,26 @@
 # Acceptance and evidence matrix
 
+The [06.3 inline timing editor](evidence/06.3-schedule-timing-ui.md) is locally
+verified. Current reader counts and exact writer consequences appear inline;
+mixed reviews keep one accepted revision, uncertain retries keep the original
+command, and current-version recovery remains available when a draft cannot retry.
+Frontend is 0.0.112; shared migration remains 0145.
+
+All 1,436 units, 1,107 platform cases, 251 selected SQL cases,
+40 retained browser cases, twenty mutation/recovery smoke cases and seventeen
+static tasks pass. All 206 TypeScript pure files meet per-file four-metric 100%.
+The fifty new browser cases pass across the 46-case expanded run and four added
+failure-boundary cases. Thirty-six inline reference pairs and thirty-six Spanish
+layouts pass. D1240–D1247 and D1249 retain original failed-run evidence in resolved findings.
+The first smoke graph failed one disposable database operation; its unchanged
+full repeat passes, while D1248 remains open with the cause unestablished.
+
+Continue immediately with history-aware occurrence projection, Planner and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md). GCP and
+deferred desktop are not prerequisites. No real hosted, packaged desktop, complete
+pre-push, push or launch result is claimed. Earlier entries retain their scope.
+
 The [06.3 informational schedule overview](evidence/06.3-schedule-overview.md)
 is locally verified. Migration 0145 returns exact current customization counts,
 closed markers, permission and scope to budget readers, including viewers, without

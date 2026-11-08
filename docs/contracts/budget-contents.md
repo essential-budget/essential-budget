@@ -735,9 +735,9 @@ committed replies recover through the existing scoped adapter, collection and
 durable journal by retrying the identical command. Restored portable data retains
 frozen history, guards and financial associations beside the changed live timing.
 
-This operation changes no stored field, archive format, dependency or UI. Retained
-bilingual timing review, retained amount-editor wiring and history-aware
-occurrence consumers remain required before feature acceptance.
+This operation changes no stored field, archive format or dependency. Retained
+amount and inline timing editors are described below; history-aware occurrence
+consumers remain required before feature acceptance.
 
 ## Atomic reviewed schedule amounts
 
@@ -801,8 +801,8 @@ Amount entry retains its current fields, currency formatting, keyboard behavior
 and English/Spanish labels. No additional confirmation is needed because the
 operation preserves recorded values. Canceling the draft sends no mutation.
 Viewer presentation and live permission loss remain under the existing editor
-lifetime. Inline timing review and history-aware occurrence consumers remain
-separate required work.
+lifetime. Inline timing review follows below; history-aware occurrence consumers
+remain required.
 
 ## Informational schedule overview
 
@@ -825,5 +825,41 @@ until that adapter is implemented and verified.
 This overview supplies informational counts for the retained editor. It grants no
 write or review authority and cannot accept a proposed timing change. The existing
 timing and deletion impact endpoints remain writer-only; their current exact
-proposals and revisions still govern explicit operation review. Inline display
-and timing-editor wiring remain the next slice. Frontend remains `0.0.111`.
+proposals and revisions still govern explicit operation review. The retained
+inline editor below consumes this informational read.
+
+## Retained inline timing review
+
+The mounted flow editor reads one current informational overview and shows
+recurring customization/closed counts to all budget readers. Failed or pending
+reads remain distinct from zero. Only writers request exact timing consequences.
+A changed persisted proposal displays those consequences after the range note
+and before starting-position controls. Final Save accepts the displayed proposal;
+there is no separate timing-confirmation modal.
+
+Canonical timing changes, including extended or cleared end bounds, bind exact
+child identities, child/root versions and one current scope. The pure assembler
+rejects absent, duplicate, foreign, stale or incoherent reviews. A mixed save keeps
+timing and removal reviews at the same accepted revision; amount review uses that
+revision. It never upgrades a previously accepted removal merely because a newer
+scope was observed. Unchanged/new children require no timing review.
+
+Name and amount entry, including unfinished money input, do not restart unchanged
+timing reads. Obsolete proposals, scope changes, cancellation, permission loss and
+sign-out invalidate owned reads and fence late replies. Mixed removal/timing work
+shares a three-call admission bound and one transient retry. Save stays disabled
+while required timing review is pending or failed; informational failure alone
+does not authorize or veto an otherwise valid write.
+
+A newer aggregate or refused stale write enters explicit conflict review. Retry
+requires a complete fresh coherent review. Use Server Version remains available
+once the current aggregate is loaded even if the draft contains a removed child
+or a review fails. Missing retained identities are never recreated or silently
+dropped. Uncertain writes retain the identical command and review through editor
+retry and reload recovery.
+
+English and Spanish copy distinguishes customization removal, affected record
+counts and inclusive truncation. History, payments, balances, receipt associations
+and closed-position guards remain preserved; affected live links are retired while
+original context survives. Unchanged extensions/cleared bounds explain preservation.
+Frontend is `0.0.112`; no migration or archive-format change accompanies this UI.

@@ -16,6 +16,7 @@ export function VersionConflictModal({
   preview,
   serverName,
   busy,
+  retryDisabled = false,
   error,
   onClose,
   onRefresh,
@@ -27,6 +28,7 @@ export function VersionConflictModal({
   preview?: ReactNode;
   serverName: string | null;
   busy: boolean;
+  retryDisabled?: boolean;
   error: unknown;
   onClose(): void;
   onRefresh(): void;
@@ -78,7 +80,7 @@ export function VersionConflictModal({
           <p role="alert">{t(errorTranslationKey(error), { ns: "errors" })}</p>
         )}
         {busy && <p role="status">{t("conflictWorking")}</p>}
-        {serverName === null && !busy && (
+        {(serverName === null || retryDisabled) && !busy && (
           <IonButton onClick={onRefresh}>{t("retry")}</IonButton>
         )}
         <div className="version-conflict-modal__actions">
@@ -94,7 +96,7 @@ export function VersionConflictModal({
           <IonButton
             expand="block"
             color="primary"
-            disabled={busy || serverName === null}
+            disabled={busy || serverName === null || retryDisabled}
             onClick={onRetry}
           >
             <IonIcon slot="start" icon={refreshOutline} />

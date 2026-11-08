@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Inline timing review verified; continue history-aware projection (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **365b9f5**. Frontend
+is **0.0.112** and shared migration remains **0145**. Current reader counts and
+exact writer consequences are inline. Mixed reviews preserve one scope, uncertain
+commands retain their exact requests, and explicit current-version recovery remains
+available when a draft cannot retry. See [timing evidence](evidence/06.3-schedule-timing-ui.md).
+
+All **1,436** units, **1,107** platform cases, **251** SQL cases,
+**40** retained browser cases, **20** mutation/recovery smoke cases and
+seventeen static tasks pass. All **206** pure TypeScript files meet per-file
+four-metric 100%. Fifty new browser cases pass in the 46-case expanded run plus
+four added failure-boundary cases. Thirty-six reference note pairs and thirty-six
+Spanish layouts pass. Both catalogs reproduce. D1240–D1247 and D1249 preserve original
+findings and failed evidence in resolved records. D1248 remains open after a
+19/20 smoke failure and unchanged 20/20 diagnostic repeat; the original cause is
+unestablished. Next unused defect **D1250**.
+
+Private evidence is under `.local/schedule-timing-ui/`. Use current final bindings;
+earlier logs and bindings retain their original source scope. Do not rerun one-shot
+preparation/finalization scripts over finished files. Build owners and compiled
+consumers must remain sequential; platform integration runs alone. Audit new-file
+whitespace and use one checked staging/commit process.
+
+**Exact next action:** inspect the current occurrence/history projection boundary,
+following `.local/schedule-timing-ui/occurrence-next.md`, and implement a strict
+history-aware pure projection with authoritative regression fixtures. Current
+schedule dates and labels must not replace frozen historical context or regenerate
+closed positions after timing changes. Preserve detached payments, archived labels,
+stable identities, safe amounts, range semantics and deterministic ordering.
+
+Then expose scoped current/history data through the existing platform boundary,
+wire retained Planner consumers and complete first-empty Open Budget navigation.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA authorization persists across commits and compaction. GCP
+and deferred desktop are not prerequisites. No push or publication is authorized.
+
 ## Schedule overview verified; wire inline timing review (2026-11-07)
 
 This checkpoint is committed on **feature/schedule-timing**, based on **560643b**.

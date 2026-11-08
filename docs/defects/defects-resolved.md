@@ -1,5 +1,160 @@
 # Resolved defects
 
+## D1249: Final formatting finds an unformatted mixed-review integration fixture
+
+The first final `format:check` refuses one file,
+`packages/platform/tests/flow-schedule-impacts.integration.test.ts`, after all
+functional gates finish. Preserve `.local/schedule-timing-ui/format-initial.log`
+and the pre-format fixture. Apply the formatter, verify the exact TypeScript token
+sequence is unchanged, update the final implementation binding and rerun formatting.
+No runtime, assertion, deadline or pure-source change is intended.
+
+The first private lexical check scans a template literal without parser context
+and misclassifies the rest of the file as literal text. Preserve its failed
+`format-token-initial.log` and checker. Use the actual TypeScript parser to compare
+syntax-leaf kinds and exact token text, with zero parse diagnostics on both files.
+This verification correction must not bypass the full formatting gate.
+
+Resolution: The formatted fixture passes its formatting check. Both parsed files
+have zero diagnostics and identical sequences of all 1,821 syntax-leaf token kinds
+and exact token texts. Only this test file's final implementation hash changes;
+production and all pure-source/report bindings remain unchanged. The original
+format failure, initial scanner diagnostic and parser-based proof are preserved.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1247: Inline visual fixture misidentifies the amount control and its offset
+
+The initial comparison renders all 36 note pairs and 36 Spanish layouts without
+horizontal overflow or page errors, then reports 24 differences, all the vertical
+coordinate of the control labeled Amount. The selector actually captures the
+first-payment number, and its position follows the intentionally taller corrected
+warning copy. Preserve `.local/schedule-timing-ui/visual-initial/` and the initial
+log. Select the actual text amount input and require both following controls to
+move by exactly the measured note-height difference. Keep every other geometry,
+style, overflow and focus assertion; no product layout change is warranted.
+
+Resolution: The fixture selects the actual amount input and verifies following offsets against the exact measured note-height delta. All 36 corrected pairs have zero differences, and 36 Spanish layouts pass. No application layout changed.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1246: Missing retained child blocks both retry and current-version recovery
+
+A concurrent reviewed removal deletes a child still present in the open draft.
+The stale save is refused correctly, but current conflict preparation rejects
+the missing identity before retaining the refreshed aggregate, so Use Server
+Version stays disabled. Both focused browser cases fail the unchanged five-second
+enabled assertion. Preserve `.local/schedule-timing-ui/browser-missing-child.log`
+and its copied results. Keep the current aggregate available for explicit discard
+while independently withholding retry until all proposed identities and reviews
+are valid. Never recreate a missing child or silently remove it from the draft.
+
+Resolution: Current aggregate availability is independent of complete retry review. Both removed-child cases pass, and both failed-current-review cases retain Use Server Version while withholding retry until fresh consequences succeed. Missing identities remain forbidden.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1245: Calendar lifecycle fixture roots its relative filter outside the candidate
+
+The lifecycle diagnostic cannot install its presentation listener because the
+`has` filter includes the outer form and accordion selectors while resolving
+inside each date-picker container. The first two Chromium cases reach the original
+45-second deadline before any calendar click. The graph is interrupted after
+confirming the locator error; preserve `browser-lifecycle.log` and copied results
+under `.local/schedule-timing-ui/`. Use a relative accessible-button locator inside
+the candidate container; do not change application behavior or deadlines.
+
+Resolution: The relative accessible-button filter resolves inside each candidate. The corrected twelve-case graph passes; the original interrupted graph retains two failures, one pass, one interruption and eight cases not run.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1244: Timing browser journeys select an unexpected date or miss the WebKit calendar
+
+The first timing browser graph passes all six Chromium cases and three WebKit
+cases, then reports three WebKit failures. The English reset commits November 14
+for two children after a fixture action targeting October 10. The Spanish reset
+and mixed-save cases cannot find the calendar after clicking its date control.
+Preserve `.local/schedule-timing-ui/browser-initial.log` and
+`.local/schedule-timing-ui/browser-initial-results/`. The failed graph has nine
+passes out of twelve in 2m1.004s. Inspect lifecycle, hit targeting and trace
+evidence before assigning a cause; retain exact selected-date, immutable finance
+and empty-error assertions and the original deadlines.
+
+Trace inspection shows October changing to November between click retries while
+the retained virtualized day element changes identity. The installed calendar
+recenters its scroll position during renders, and the wrapper supplies a new
+format-options object on every parent render. A stable formatting object is being
+verified as a focused correction; this inference does not yet explain or resolve
+the two missing-calendar failures.
+
+The stable-format repeat still fails three WebKit cases (nine passes, 1m55.514s),
+so that candidate alone is insufficient and is removed. Preserve
+`.local/schedule-timing-ui/browser-stable-format.log` and its copied results.
+The timing fixture starts clicking before accordion expansion and calendar
+presentation have completed; its day locator also omits month and year. A focused
+fixture correction waits for the native expanded state, presentation event and
+calendar readiness, and identifies the exact year/month/day. It retains pointer
+interaction, exact results and existing deadlines. The corrected lifecycle graph
+passes all twelve original journeys across Chromium and WebKit in 2m7.797s with
+no application calendar change. Additional pending coverage exercises a late
+overview arriving while the calendar is already open.
+
+Resolution: The stable-format candidate was removed. Waiting for native expanded/presented/ready states and selecting the full year/month/day passes all twelve original cases and the expanded journeys, including late overview delivery during an open calendar in both engines. No production calendar change remains.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1243: Timing note explicitly supplies an undefined optional Ionic color
+
+The fourth timing-editor static graph passes fifteen of seventeen tasks, then
+the web type gate refuses `color={undefined}` on the warning note under exact
+optional property checking. Preserve
+`.local/schedule-timing-ui/static-fixture-corrected.log`. Omit the optional color
+prop on warnings and retain the normal text color from SASS; keep the existing
+Ionic type definitions and compiler checks.
+
+Resolution: Warnings omit the optional color prop and retain their SASS text color. Final web type checking and all static tasks pass.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1242: Timing review fixture uses a readonly day tuple at a mutable schema boundary
+
+The second timing-editor static graph stops after five successful tasks out of
+ten reported. The new core review fixture copies an `as const` monthly proposal,
+so its readonly day tuple cannot satisfy the inferred writable schedule input
+type. Runtime unit and coverage results do not establish type correctness. Keep
+`.local/schedule-timing-ui/static-corrected.log`; narrow only the discriminant
+and preserve a mutable fixture day array, without changing production schemas
+or weakening the type gate.
+
+Follow-up: narrowing the proposal fixes its readonly tuple errors, but the third
+static graph stops with six successful tasks out of sixteen reported because a
+monthly-only field was spread onto an unnarrowed schedule union in the bounded
+fixture. Preserve `.local/schedule-timing-ui/static-types-corrected.log`. Parse
+that synthetic aggregate through the existing entity schema to establish its
+valid discriminated shape; keep every production type and assertion intact.
+
+Resolution: The proposal narrows only its discriminant and the bounded aggregate is schema-parsed. Final type/static gates and all pure coverage pass with the original writable schemas.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1241: Inline customization separator bypasses the translation catalog
+
+The first timing-editor static graph stops at source localization with four
+successful tasks out of sixteen reported: the inline customization note emits
+its sentence separator as a JSX literal. Preserve
+`.local/schedule-timing-ui/static-initial.log`. Move the punctuation into both
+typed locale entries and rerun the unchanged localization/static gate; no new
+exception or relaxed text rule is allowed.
+
+Resolution: Both typed catalogs own sentence punctuation. Final localization, source and all seventeen static tasks pass without a new exception.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## D1240: Mixed schedule review cancellation leaks an internal interruption error
+
+The initial mixed-impact integration graph passes three of four cases and fails
+the cancellation case: aborting during an admitted read returns the internal
+`request_interrupted` error from the shared interruptible wait instead of the
+public `cancelled` platform error. Preserve
+`.local/schedule-timing-ui/impacts-initial.log`. Normalize aborted waits at the
+new mixed-review boundary while preserving other failures and existing retry
+bounds; keep the exact cancellation assertion. This is within the timing editor
+slice and must be verified before completion.
+
+Resolution: Aborted mixed waits now return the public cancellation code while preserving other failures. All four focused cases and all 1,107 final platform integrations pass.
+See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
 ## D1239: Touch fixture resolves a transient input clone during scroll assistance
 
 The expanded amount browser graph reaches the Chromium touch case and fails

@@ -174,6 +174,23 @@ export function scheduleFormInput(
   return scheduleFormValidation(input, currency, locale, spansPeriod).input;
 }
 
+/** Reuse form timing validation independently of unfinished amount entry. The neutral amount is never submitted. */
+export function scheduleFormTiming(
+  draft: ScheduleFormDraft,
+  currency: string,
+  locale: string,
+  spansPeriod: boolean,
+) {
+  return (
+    scheduleFormValidation(
+      { ...draft, amountText: "0" },
+      currency,
+      locale,
+      spansPeriod,
+    ).input?.timing ?? null
+  );
+}
+
 /** A new day selection starts on the next matching calendar date, including today. */
 export function scheduleFormSelection(
   draft: ScheduleFormDraft,

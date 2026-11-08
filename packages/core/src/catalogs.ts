@@ -243,6 +243,25 @@ export const commonEn = {
   scheduleDeleteReceipts_other:
     "{{count}} receipts remain in Receipts. Any live links to this schedule are removed.",
   scheduleDeleteReview: "Schedules to delete when you retry this save",
+  scheduleReviewLoading: "Checking current schedule records…",
+  scheduleCustomizations_one: "{{count}} customization.",
+  scheduleCustomizations_other: "{{count}} customizations.",
+  scheduleClosedCounts: "{{resolved}} resolved, {{deleted}} deleted",
+  scheduleTimingUnchanged:
+    "This timing change keeps existing customizations and recorded occurrences.",
+  scheduleTimingTruncate: "Only occurrences after {{date}} are affected.",
+  scheduleTimingRemove_one:
+    "Saving this timing change removes {{count}} event customization.",
+  scheduleTimingRemove_other:
+    "Saving this timing change removes {{count}} event customizations.",
+  scheduleTimingAffected:
+    "Affected records: History: {{history}}; payments: {{payments}}; receipts: {{receipts}}.",
+  scheduleTimingClosed:
+    "Affected closed occurrences stay closed: {{resolved}} resolved, {{deleted}} deleted.",
+  scheduleTimingPreserved:
+    "History, payments, balances, and receipt associations are preserved. Affected records keep their original context and lose obsolete links to this schedule.",
+  scheduleTimingReview: "Timing changes when you retry this save",
+
   selectionAddNew: "Add new",
   datePickerNone: "NONE",
   clearDate: "Clear {{field}}",
@@ -1143,6 +1162,27 @@ export const commonEs = {
     "{{count}} recibos permanecen en Recibos. Se eliminan los vínculos activos con esta programación.",
   scheduleDeleteReview:
     "Programaciones que se eliminarán al reintentar el guardado",
+  scheduleReviewLoading:
+    "Comprobando los registros actuales de la programación…",
+  scheduleCustomizations_one: "{{count}} personalización.",
+  scheduleCustomizations_other: "{{count}} personalizaciones.",
+  scheduleClosedCounts: "{{resolved}} resueltos, {{deleted}} eliminados",
+  scheduleTimingUnchanged:
+    "Este cambio conserva las personalizaciones y las ocurrencias registradas.",
+  scheduleTimingTruncate:
+    "Solo se ven afectadas las ocurrencias posteriores al {{date}}.",
+  scheduleTimingRemove_one:
+    "Guardar este cambio elimina {{count}} personalización de evento.",
+  scheduleTimingRemove_other:
+    "Guardar este cambio elimina {{count}} personalizaciones de eventos.",
+  scheduleTimingAffected:
+    "Registros afectados: Historial: {{history}}; pagos: {{payments}}; recibos: {{receipts}}.",
+  scheduleTimingClosed:
+    "Las ocurrencias cerradas afectadas siguen cerradas: {{resolved}} resueltas, {{deleted}} eliminadas.",
+  scheduleTimingPreserved:
+    "Se conservan el historial, los pagos, los saldos y las asociaciones con recibos. Los registros afectados mantienen su contexto original y pierden los vínculos obsoletos con esta programación.",
+  scheduleTimingReview: "Cambios de programación al reintentar el guardado",
+
   selectionAddNew: "Agregar nuevo",
   datePickerNone: "NINGUNA",
   clearDate: "Borrar {{field}}",

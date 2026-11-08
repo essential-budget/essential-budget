@@ -5702,5 +5702,33 @@
   "scripts/tests/flow-schedule-overview.database.test.ts": {
     "kind": "test",
     "reason": "Real SQL viewer/owner scope, count isolation, unchanged rows and writer-review separation coverage."
+  },
+  "packages/core/src/flow-timing-review.ts": {
+    "kind": "pure",
+    "reason": "Exact canonical timing targets and coherent complete-save removal/timing/amount review assembly."
+  },
+  "packages/core/tests/flow-timing-review.unit.test.ts": {
+    "kind": "test",
+    "reason": "Timing target identity, proposal and version correlation, stale sets, and shared revision review coverage."
+  },
+  "packages/platform/src/flow-schedule-impacts.ts": {
+    "kind": "effect",
+    "reason": "Owned bounded mixed schedule impact reads with cancellation and shared transient retry."
+  },
+  "packages/platform/tests/flow-schedule-impacts.integration.test.ts": {
+    "kind": "test",
+    "reason": "Mixed read admission, exact proposal dispatch, bounded retry and cancellation lifecycle coverage."
+  },
+  "apps/web/src/useFlowScheduleReview.ts": {
+    "kind": "effect",
+    "reason": "Mounted editor ownership, stable proposal keys, bounded reads, cancellation and stale-render fencing for current schedule information."
+  },
+  "apps/web/src/ScheduleReviewNote.tsx": {
+    "kind": "effect",
+    "reason": "Translated inline current counts, timing consequences and explicit read retry/conflict actions."
+  },
+  "scripts/browser/schedule-timing.spec.ts": {
+    "kind": "test",
+    "reason": "Actual SQL-backed inline timing review, immutable financial values, exact mixed saves, viewer counts and stale/cancel lifecycle journeys."
   }
 }

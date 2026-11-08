@@ -1,5 +1,25 @@
 # Open defects
 
+## D1248: Restore-after-pruning smoke reports a disposable database execution failure
+
+The final timing-editor smoke graph passes nineteen of twenty cases and fails
+the existing restore-after-cursor-pruning case with `Disposable database: docker
+exec failed`. The case stops after 2.6 seconds; the complete graph takes 1m40.722s.
+The sanitized failure does not identify its SQL statement or establish a cause.
+Preserve `.local/schedule-timing-ui/smoke.log`, copied initial results and private
+command-error evidence. Repeat the unchanged complete gate with private operation,
+exit and output-size diagnostics. Keep assertions, deadlines and source intact;
+a passing repeat would not establish a root-cause fix. No timing-related database
+change or financial-preservation failure has been established.
+
+Follow-up: the unchanged complete diagnostic repeat passes all twenty cases in
+1m40.983s. Its 510 disposable Docker operations all exit zero; the largest stdout
+is 8,480 bytes. Existing assertions, deadlines and test sources remain intact.
+Preserve `smoke-repeat.log`, `docker-diagnostic.jsonl` and
+`verification-completion.json` in the same private evidence directory. The initial
+cause remains unestablished; keep this finding open rather than calling the
+passing repeat a fix.
+
 ## D1209: Reloaded Preferences can accept input before its scoped session settles
 
 The D1207 repeated browser traces show an enabled settings range changing from

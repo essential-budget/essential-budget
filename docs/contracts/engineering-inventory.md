@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1426 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1433 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Retained inline schedule review in 06.3
+
+One new pure module binds exact canonical timing targets and combines current
+removal/timing/amount reviews at a coherent scope. Platform owns bounded mixed
+reads and cancellation; the mounted editor owns informational/proposal lifetimes.
+The inline notes use complete typed English/Spanish catalogs. Current aggregate
+recovery is independent of whether the draft can retry. Frontend is 0.0.112 and
+shared migration remains 0145. The inventory covers 1,433 sources; all 206
+pure TypeScript files meet per-file four-metric 100% across 1,436 units.
+All 1,107 platform cases, 251 SQL cases, 40 retained browser cases,
+twenty mutation/recovery smoke cases and seventeen static tasks pass. Fifty new
+browser cases and scoped inline presentation evidence retain their exact passing
+run scope. See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
 
 ## Reader-authorized schedule overview in 06.3
 

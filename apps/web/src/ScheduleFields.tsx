@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import {
   IonInput,
   IonItem,
@@ -93,6 +93,7 @@ export function ScheduleFields({
   spansPeriod,
   disabled,
   readOnly = false,
+  reviewNote,
   onChange,
 }: {
   draft: ScheduleFormDraft;
@@ -102,6 +103,7 @@ export function ScheduleFields({
   spansPeriod: boolean;
   disabled: boolean;
   readOnly?: boolean;
+  reviewNote?: ReactNode;
   onChange(draft: ScheduleFormDraft): void;
 }) {
   const { t } = useTranslation();
@@ -197,6 +199,7 @@ export function ScheduleFields({
           {t(recurring ? "scheduleRecurringRange" : "scheduleOneTimeRange")}
         </IonNote>
       )}
+      {reviewNote}
       {recurring && (
         <IonItem button={false} detail={false}>
           <div className="schedule-field-row">
