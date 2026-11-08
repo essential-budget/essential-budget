@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D1364: Shared transaction journal test assumes sorted recovery order
+
+The first focused owner graph passes 52 cases and fails the new journal
+compatibility assertion. The fixture inserts edit, resolution and transaction
+intents in that order, while the assertion incorrectly expects request-ID sorting.
+The existing journal preserves storage enumeration order. Preserve
+`.local/transaction-owner/platform-focused.txt` (4.609-second graph). Correct the
+fixture expectation to the existing contract, retain exact command equality and
+scope-isolation checks, and rerun the affected suites.
+
+Resolution: The corrected expectation matches the fixture’s storage enumeration order and retains exact command equality, key compatibility, invalid-replacement refusal and cross-user isolation. All 53 focused cases pass in 1.785 seconds, followed by all 1,255 platform cases in 42.822 seconds. No production journal behavior changes.
+
+## D1365: Transaction presentation fixture loses command/baseline type correlation
+
+The first static graph passes five of ten started tasks before core typing
+rejects the synthetic posting-override intent. Spreading a union baseline severs
+the create-null versus update/delete-payment relationship. Preserve
+`.local/transaction-owner/static-first.txt` (13.54-second graph). Parse the changed
+fixture with the existing strict intent schema before passing it to the typed
+presentation API; keep production types and all behavioral assertions unchanged.
+Repeat the affected unit and static gates.
+
+Resolution: The changed fixture now passes through the existing strict intent schema. All seventeen static/build tasks pass in 25.16 seconds (one cached task), including thirty component cases. All 1,781 units and the 224-file four-metric coverage gate pass in 14.612 seconds. Production types and assertions are unchanged.
+
 ## D1363: Transaction adapter control bypasses the existing typed command schema
 
 The second receipt static graph passes thirteen of seventeen tasks in 17.285

@@ -56,17 +56,21 @@ export function presentBudgetOccurrences(
     for (const row of receipt.entities) {
       if (row.kind === "account") replaceNewer(accounts, row.entity);
       else if (row.kind === "flow") replaceNewer(flows, row.entity);
-      else if (row.kind === "transaction")
-        replaceNewer(transactions, row.entity);
       else if (
         row.entity.version > (deleted.get(`${row.kind}:${row.entity.id}`) ?? 0)
       ) {
-        if (row.kind === "history") replaceNewer(history, row.entity);
+        if (row.kind === "transaction") replaceNewer(transactions, row.entity);
+        else if (row.kind === "history") replaceNewer(history, row.entity);
         else replaceNewer(changes, row.entity);
       }
     }
     for (const row of receipt.deleted) {
-      const rows = row.kind === "history" ? history : changes;
+      const rows =
+        row.kind === "transaction"
+          ? transactions
+          : row.kind === "history"
+            ? history
+            : changes;
       const key = `${row.kind}:${row.id}`;
       if (
         row.version >

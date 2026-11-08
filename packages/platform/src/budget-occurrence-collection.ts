@@ -15,7 +15,12 @@ export function createBudgetOccurrenceCollection(input: {
   lifetime: AbortSignal;
   initial: unknown;
   data: Pick<DataAdapter, "readBudgetOccurrences"> &
-    Partial<Pick<DataAdapter, "mutateOccurrence" | "mutateResolution">>;
+    Partial<
+      Pick<
+        DataAdapter,
+        "mutateOccurrence" | "mutateResolution" | "mutateTransaction"
+      >
+    >;
   journal?: OccurrenceMutationJournal;
 }) {
   const owner = createOccurrenceCollection({
@@ -23,6 +28,11 @@ export function createBudgetOccurrenceCollection(input: {
     data: {
       readBudgetOccurrences: (context, request, options) =>
         input.data.readBudgetOccurrences(context, request, options),
+      mutateTransaction: (context, command, options) => {
+        if (!input.data.mutateTransaction)
+          return Promise.reject(platformError("capability_unavailable"));
+        return input.data.mutateTransaction(context, command, options);
+      },
       mutateResolution: (context, command, options) => {
         if (!input.data.mutateResolution)
           return Promise.reject(platformError("capability_unavailable"));

@@ -9,15 +9,22 @@ import {
   matchesResolutionIntent,
 } from "./resolution-intent.js";
 import { resolutionMutationResultSchema } from "./resolutions.js";
+import {
+  transactionMutationIntentSchema,
+  matchesTransactionIntent,
+} from "./transaction-intent.js";
+import { transactionMutationResultSchema } from "./transactions.js";
 
-/** One scoped financial owner accepts both command families without changing old journals. */
+/** One scoped financial owner accepts supported command families without changing old journals. */
 export const occurrenceWriteIntentSchema = z.union([
   occurrenceMutationIntentSchema,
   resolutionMutationIntentSchema,
+  transactionMutationIntentSchema,
 ]);
 export const occurrenceWriteResultSchema = z.union([
   occurrenceMutationResultSchema,
   resolutionMutationResultSchema,
+  transactionMutationResultSchema,
 ]);
 export type OccurrenceWriteIntent = z.infer<typeof occurrenceWriteIntentSchema>;
 export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
@@ -25,6 +32,12 @@ export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
 export function matchesOccurrenceWrite(intentInput: unknown, result: unknown) {
   const intent = occurrenceWriteIntentSchema.safeParse(intentInput);
   if (!intent.success) return false;
+  if (
+    intent.data.command === "transaction.create" ||
+    intent.data.command === "transaction.update" ||
+    intent.data.command === "transaction.delete"
+  )
+    return matchesTransactionIntent(intent.data, result);
   return intent.data.command === "occurrence.update" ||
     intent.data.command === "occurrence.reset"
     ? matchesOccurrenceIntent(intent.data, result)

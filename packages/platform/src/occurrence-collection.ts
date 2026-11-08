@@ -9,6 +9,7 @@ import {
   occurrenceWriteIntentSchema,
   occurrenceIntentCommand,
   resolutionIntentCommand,
+  transactionIntentCommand,
   matchesOccurrenceWrite,
   type BudgetOccurrences,
   type OccurrenceRecords,
@@ -27,7 +28,10 @@ export function createOccurrenceCollection(input: {
   lifetime: AbortSignal;
   data: Pick<
     DataAdapter,
-    "readBudgetOccurrences" | "mutateOccurrence" | "mutateResolution"
+    | "readBudgetOccurrences"
+    | "mutateOccurrence"
+    | "mutateResolution"
+    | "mutateTransaction"
   >;
   initial: unknown;
   journal: OccurrenceMutationJournal;
@@ -46,18 +50,26 @@ export function createOccurrenceCollection(input: {
     read: (budgetId, signal) =>
       input.data.readBudgetOccurrences(input.context, { budgetId }, { signal }),
     write: (intent, signal) =>
-      intent.command === "occurrence.update" ||
-      intent.command === "occurrence.reset"
-        ? input.data.mutateOccurrence(
+      intent.command === "transaction.create" ||
+      intent.command === "transaction.update" ||
+      intent.command === "transaction.delete"
+        ? input.data.mutateTransaction(
             input.context,
-            occurrenceIntentCommand(intent),
+            transactionIntentCommand(intent),
             { signal },
           )
-        : input.data.mutateResolution(
-            input.context,
-            resolutionIntentCommand(intent),
-            { signal },
-          ),
+        : intent.command === "occurrence.update" ||
+            intent.command === "occurrence.reset"
+          ? input.data.mutateOccurrence(
+              input.context,
+              occurrenceIntentCommand(intent),
+              { signal },
+            )
+          : input.data.mutateResolution(
+              input.context,
+              resolutionIntentCommand(intent),
+              { signal },
+            ),
     domain: {
       command: occurrenceWriteIntentSchema,
       initial: initialOccurrenceRecords,

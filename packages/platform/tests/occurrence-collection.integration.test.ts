@@ -87,6 +87,9 @@ function fixture(storage = memoryStorage(), aborted = false) {
     data: {
       readBudgetOccurrences: read,
       mutateOccurrence: write,
+      mutateTransaction: vi.fn(async () => {
+        throw platformError("capability_unavailable");
+      }),
       mutateResolution: vi.fn(async () => {
         throw platformError("capability_unavailable");
       }),

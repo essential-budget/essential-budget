@@ -6042,5 +6042,17 @@
   "packages/core/tests/transaction-intent.unit.test.ts": {
     "kind": "test",
     "reason": "Durable original payment context and exact account membership boundaries."
+  },
+  "packages/core/tests/transaction-write.unit.test.ts": {
+    "kind": "test",
+    "reason": "Shared transaction pending context, committed presentation and per-kind tombstones."
+  },
+  "packages/platform/tests/transaction-owner-fixture.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/platform/tests/transaction-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
   }
 }

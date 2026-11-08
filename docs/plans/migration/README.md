@@ -1,5 +1,18 @@
 # Migration execution guide
 
+The [06.4 shared transaction owner](evidence/06.4-transaction-ownership.md) now
+uses the existing durable occurrence journal for payment create/update/delete.
+Exact original context survives recovery; committed payments and per-kind deletion
+tombstones remain separate from pending status and complete reads. All **1,781
+units**, **1,255 platform cases**, **96 SQL cases**, **34 editor cases**, **52 Planner
+cases**, twenty smoke cases and seventeen static/build tasks pass. All **224 pure
+files** meet per-file four-metric 100%. D1364–D1365 preserve fixture failures and
+verified corrections. Frontend/migrations remain **0.0.117 / 0148 / 0148**.
+Continue pinned transaction forms and an atomic combined header Save before wiring
+the retained transaction UI, then resolution/history and encrypted reports. Phase
+06 remains In progress; no whole acceptance row advances. GCP and desktop remain
+outside the website/PWA critical path.
+
 The [06.4 durable payment intent](evidence/06.4-transaction-intent.md) retains the
 original payment and effective occurrence posting accounts for exact recovery.
 Public commands exclude that context; matching verifies unchanged original fields

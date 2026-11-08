@@ -1,6 +1,19 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1511 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1514 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Shared manual payment ownership in 06.4
+
+Three behavioral test/fixture files extend verification of the existing occurrence
+owner, journal and presentation. All three command families share durable recovery,
+parent-flow overlap and complete-read separation. Transaction tombstones prevent
+stale resurrection and preserve unrelated entity kinds. Inventory is 1,514
+handwritten files and 224 pure TypeScript files. All 1,781 units, 1,255 platform
+cases, 96 SQL cases, 34 editor cases, 52 Planner cases, twenty smoke cases and
+seventeen static/build tasks pass. All four pure metrics remain per-file 100%.
+D1364–D1365 retain fixture failures and verified corrections. Frontend/migrations
+remain 0.0.117/0148/0148. See
+[ownership evidence](../plans/migration/evidence/06.4-transaction-ownership.md).
 
 ## Durable manual payment intent in 06.4
 

@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Shared transaction owner verified; continue retained forms (2026-11-08)
+
+This dependency is based on **4e46f16** on **feature/schedule-timing**. All **1,781
+units/207 files**, **1,255 platform cases/113 files**, **96 SQL cases**, **34 editor
+cases**, **52 Planner cases**, twenty smoke cases and seventeen static/build tasks
+pass. All **224 pure files** meet per-file four-metric 100%. D1364–D1365 preserve
+fixture failures and verified corrections. Next unused defect is **D1366**.
+Frontend/migrations remain **0.0.117 / 0148 / 0148**. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+Private logs, eleven implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/transaction-owner/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,997
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies nineteen changed files, 1,520 portable links, eleven implementation hashes,
+all 224 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect remains D1366.
+
+**Exact next action:** commit this verified dependency locally, then immediately
+adopt/test the pinned
+transaction form/context helpers prepared under `.local/transaction-form/`.
+Those candidates have not passed checks. Follow private `form-design.md` in the
+owner evidence directory. Preserve actual original payments, effective posting
+accounts, explicit null clearing, protected inspection and safe localized amounts.
+
+The retained inline form stages changes for header Save. Implement an atomic
+combined field/payment save contract through existing SQL helpers and shared
+ownership before connecting that UI; sequential writes could partially persist a
+single draft. Preserve exact whole-request recovery and original context. Header
+Save includes valid open work once, blocks invalid work, ignores a blank new draft,
+and does not treat untouched prefill as dirty. Retain keyboard cleanup and dirty
+drafts through refresh. Continue bilingual retained UI/visual checks and version
+advance, resolution/history and encrypted reports. GCP and desktop remain outside
+the website/PWA critical path. No remote update; local ancestry remains private.
+
 ## Durable payment intent verified; continue shared ownership (2026-11-08)
 
 This dependency is based on **f6e2bd4** on **feature/schedule-timing**. All **1,770

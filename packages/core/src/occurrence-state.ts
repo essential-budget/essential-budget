@@ -212,6 +212,31 @@ export function optimisticOccurrenceRows(
           const previous = data.changes.find(sameTarget) ?? null;
           if (JSON.stringify(previous) !== JSON.stringify(command.baseline))
             continue;
+        } else if (
+          command.command === "transaction.create" ||
+          command.command === "transaction.update" ||
+          command.command === "transaction.delete"
+        ) {
+          const change = data.changes.find(sameTarget);
+          const accountId = change?.accountId ?? flow.accountId;
+          const transferToAccountId =
+            change?.transferToAccountId === undefined
+              ? flow.transferToAccountId
+              : change.transferToAccountId;
+          if (
+            command.baseline.posting.accountId !== accountId ||
+            command.baseline.posting.transferToAccountId !== transferToAccountId
+          )
+            continue;
+          if (
+            command.command !== "transaction.create" &&
+            JSON.stringify(
+              data.openTransactions.find(
+                (row) => row.id === command.transactionId,
+              ) ?? null,
+            ) !== JSON.stringify(command.baseline.transaction)
+          )
+            continue;
         } else {
           const ordered = (rows: readonly { id: string }[]) =>
             rows.toSorted((a, b) => a.id.localeCompare(b.id, "en"));

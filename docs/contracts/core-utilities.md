@@ -525,3 +525,18 @@ preserved. Changed amounts require exactly the retained posting accounts; equal 
 zero changes require none. No balance/version reconstruction is permitted. Original
 context must survive a newer read or deletion during exact recovery; shared owner
 and journal adoption remain the next dependency.
+
+### Shared transaction ownership and committed presentation
+
+The occurrence write union accepts customization, resolution and manual-payment
+intents/results. Transaction commands use their original-context matcher and the
+same parent-flow overlap policy. The shared owner persists the original intent,
+strips its baseline for the public transaction capability and preserves exact
+recovery under the existing journal keys. Missing capability remains unavailable.
+
+Pending transaction status requires the original open target, effective posting
+accounts and exact original payment for update/delete. It does not create payment
+rows or balances. Actual committed transactions use versioned upserts and per-kind
+tombstones, preserving unrelated entity kinds sharing an ID. Newer complete reads
+acknowledge receipts without replacing original uncertain commands. See
+[ownership evidence](../plans/migration/evidence/06.4-transaction-ownership.md).
