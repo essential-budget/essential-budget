@@ -89,10 +89,18 @@ cleanup candidate, D1289, not evidence of complete vendor listener removal.
 Open Budget uses the coherent entry destination: Accounts, Categories, Flows,
 then Planner. A retryable entry failure is not an empty setup destination.
 Financial tabs remain scrollable when translated enlarged labels exceed the
-available width. Mounted resize observation keeps the active tab within that
-scroll viewport and removes its observer/frame on disposal. Planner observes the session-owned occurrence collection and
+available width. Mounted element-size observation and an owned viewport-resize
+listener keep the active tab within that scroll viewport, including rapid returns
+to the previous width. Disposal removes both signals and the scheduled frame.
+Planner observes the session-owned occurrence collection and
 projects only complete snapshots. Loading, empty, refreshing, marked stale error
 and denied states remain distinct. Revocation removes financial rows.
+Session retirement cancels reads at unload announcement and actual page hiding,
+with reconnection on persisted restoration. Archive Save links target an owned
+hidden frame for the validated same-origin attachment URL. The frame remains
+mounted throughout delivery and is removed with its dialog. This preserves native
+streaming without unloading the financial page or retiring its active session.
+Background maintenance retains its early signal.
 
 The initial grid and calendar share selected occurrence identity and search.
 Running balances and group totals use the complete projection before filtering.
@@ -103,9 +111,32 @@ viewed date and session-time-zone today remain separate; nested date browsing
 commits only a chosen day. More-events and settings dialogs use the shared modal
 layout. English and Spanish catalogs cover these controls.
 
-Saved Planner preferences/layout, complete toolbar and deep links, occurrence
-editing, resolution and historical screens remain subsequent dependencies. The
-initial view choices are component-local; this does not complete Planner parity.
+Planner mode, forecast years, row-header grouping, calendar daily limit and grid
+layout use the existing instance/person-scoped device preferences. Validated
+storage completes before publication; failures retain the prior choice and expose
+retry. Calendar period view and selected date remain local to the current visit.
+Old records without Planner fields remain valid.
+
+The portable Planner schema preserves exact optional/null layout facts, fractional
+widths, source-budget/account identities and inactive historical columns. Active
+layout resolution includes only current account references; it never revives
+historical references, even when an account ID matches a live row. Capturing a
+complete active layout preserves foreign and historical facts. Reset changes only
+the current active layout. Measured widths and column moves preserve unrelated
+pinning, sorting and flex metadata. Columns and Row Headers share the standard
+settings dialog and existing measured-layout hook.
+
+Hosted migration `0147` extends private device capture/adoption helpers. Explicit
+export opt-in captures these choices, including effective defaults for untouched
+Planner preferences, without modifying live user settings or scoped device storage. Old
+device payloads that omit Planner choices preserve server settings; an explicit
+empty Planner object resets them. Recovery offers preferences only after complete
+selected projection, validates serialized JSON and numeric bounds, and uses the
+projected remapped live/historical account identities. Adoption remains explicit
+and scoped to the replacement device. No new archive format or public RPC is added.
+
+Complete toolbar and deep links, occurrence editing, resolution and historical
+screens remain subsequent dependencies; this does not complete Planner parity.
 
 ## Independent financial collections
 

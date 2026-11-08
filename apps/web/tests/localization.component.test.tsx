@@ -267,3 +267,69 @@ it("saves grid layouts in the current locale scope, preserves other preferences 
   expect(() => session.saveAccountGrid(accounts)).toThrow("preferences_save");
   expect(() => session.saveFlowGrid(flows)).toThrow("preferences_save");
 });
+
+it("commits Planner preferences before publication, retains unrelated settings and recovers failed writes", async () => {
+  const input = options();
+  const session = await createLocaleSession(input);
+  const listener = vi.fn(() => {
+    expect(input.store.write).toHaveBeenLastCalledWith(
+      session.getPreferences(),
+    );
+  });
+  session.subscribe(listener);
+  const planner = {
+    version: 1 as const,
+    viewMode: "calendar" as const,
+    forecastYears: 5,
+  };
+  session.savePlannerPreferences(planner);
+  session.savePlannerHeaderType(3);
+  session.savePlannerMaxEvents(null);
+  expect(session.getPreferences()).toMatchObject({
+    language: "en",
+    plannerPreferences: planner,
+    plannerHeaderType: 3,
+    maxEventsPerDay: null,
+  });
+  expect(listener).toHaveBeenCalledTimes(3);
+  const before = session.getPreferences();
+  input.store.write.mockImplementation(() => {
+    throw new Error("unavailable");
+  });
+  expect(() => session.savePlannerMaxEvents(10)).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+  expect(listener).toHaveBeenCalledTimes(3);
+  input.store.write.mockImplementation(() => {});
+  session.savePlannerMaxEvents(10);
+  expect(session.getPreferences()).toEqual({ ...before, maxEventsPerDay: 10 });
+  expect(() => session.savePlannerHeaderType(6)).toThrow("invalid_input");
+  expect(() =>
+    session.savePlannerPreferences({ version: 1, forecastYears: 6 }),
+  ).toThrow("invalid_input");
+  session.dispose();
+  expect(() => session.savePlannerPreferences({})).toThrow("preferences_save");
+  expect(() => session.savePlannerHeaderType(0)).toThrow("preferences_save");
+  expect(() => session.savePlannerMaxEvents(5)).toThrow("preferences_save");
+});
+
+it("fences reentrant and retired preference writes and refuses a Planner update during language changes", async () => {
+  const input = options();
+  const session = await createLocaleSession(input);
+  input.store.write.mockImplementation(() => {
+    expect(() => session.savePlannerHeaderType(1)).toThrow("preferences_save");
+  });
+  session.savePlannerMaxEvents(3);
+  expect(session.getPreferences().plannerHeaderType).toBeUndefined();
+  const language = session.save(
+    { ...session.getPreferences(), language: "es" },
+    new AbortController().signal,
+  );
+  expect(() => session.savePlannerPreferences({})).toThrow("preferences_save");
+  await language;
+  const before = session.getPreferences();
+  input.store.write.mockImplementation(() => session.dispose());
+  expect(() =>
+    session.savePlannerPreferences({ version: 1, viewMode: "calendar" }),
+  ).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+});

@@ -1,5 +1,32 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 saved Planner preferences](evidence/06.3-planner-preferences.md) are
+locally verified. Scoped layouts, grid/calendar mode, forecast, row grouping and
+daily limits survive reload, explicit encrypted personal export and replacement
+profile recovery. Inactive account references remain inactive after remapping.
+Frontend is **0.0.114**; hosted migration **0147** extends private device helpers;
+shared migration remains 0146.
+
+All **1,502 units**, **1,167 platform cases**, **45 selected SQL cases**, eleven
+migration regressions, twenty mutation/recovery smoke cases and seventeen static/
+build tasks pass. All **211 pure files** meet per-file four-metric 100%. Complete
+browser graphs pass **38 Planner**, **twelve shared-grid** and **sixteen personal
+export/recovery** cases. Six rapid viewport repetitions and twelve resize
+repetitions pass. Twelve retained English header pairs have zero differences;
+48 final English/Spanish settings captures pass across widths, themes and text
+sizes. Four owner budget native-download/recovery cases also pass. Archive links use an owned frame for native streaming, keeping early session
+unload cancellation intact. The final mixed graph passes all sixteen personal
+recovery and eight first-empty reload cases together. Original failures remain preserved. D1301's earlier date-picker readiness
+failure is unexplained and stays open alongside earlier unrelated findings.
+D1312 records the reviewed retry-focus gap for the immediate route dependency.
+
+Continue immediately with Planner toolbar and route view-mode/deep links, then
+occurrence editing/resolution, history and reports. Phase 06.2, 06.3 and Phase 06
+remain In progress; no whole acceptance row advances. Follow the
+[current checkpoint](checkpoint.md). GCP and deferred desktop validation are not
+website/PWA blockers. No hosted-service, packaged desktop, full pre-push, push or
+publication result is claimed. Earlier entries retain their historical scope.
+
 The [06.3 browser Planner](evidence/06.3-planner-browser.md) now composes scoped
 occurrence data with an initial retained grid/calendar and first-empty Open Budget.
 Financial cells, selection, search, date picking, existing account/flow editors,

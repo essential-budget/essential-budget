@@ -19,6 +19,7 @@ import {
   chevronBackOutline,
   chevronForwardOutline,
   todayOutline,
+  checkmarkOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import {
@@ -26,8 +27,8 @@ import {
   createPlannerView,
   filterPlannerRows,
   plannerForecastEnd,
+  plannerHeaderGroups,
   errorTranslationKey,
-  type PlannerGrouping,
   type BudgetOccurrenceCollection,
   type AccountCollection,
   type AccountEntity,
@@ -45,6 +46,7 @@ import {
 } from "./components/OverflowToolbar.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
 import { DelayedSpinner } from "./components/DelayedSpinner.js";
+import { Icon } from "./components/Icon.js";
 import { DatePicker } from "./components/DatePicker.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { AccountFormDialog } from "./AccountFormDialog.js";
@@ -106,18 +108,37 @@ export function PlannerView({
   const [today, setToday] = useState(() =>
     DateUtils.toDateOnlyString(new Date(), session.timeZone),
   );
-  const [mode, setMode] = useState<"grid" | "calendar">("grid");
-  const [years, setYears] = useState(1);
-  const [grouping, setGrouping] = useState<PlannerGrouping>("month");
+  const saved = preferences.plannerPreferences ?? {};
+  const mode = "viewMode" in saved ? (saved.viewMode ?? "grid") : "grid";
+  const years = "forecastYears" in saved ? (saved.forecastYears ?? 1) : 1;
+  const grouping = plannerHeaderGroups[preferences.plannerHeaderType ?? 1]!;
+  const [preferenceFailure, setPreferenceFailure] = useState<{
+    retry(): void;
+  } | null>(null);
+  function persistChoice(action: () => void) {
+    try {
+      action();
+      setPreferenceFailure(null);
+      return true;
+    } catch {
+      setPreferenceFailure({
+        retry: () => {
+          persistChoice(action);
+        },
+      });
+      return false;
+    }
+  }
   const [selected, setSelected] = useState<string | null>(null);
   const [settings, setSettings] = useState<
-    "forecast" | "grouping" | "calendar" | null
+    "forecast" | "grid" | "calendar" | null
   >(null);
   const [title, setTitle] = useState("");
   const [calendarView, setCalendarView] = useState<
     "dayGridMonth" | "dayGridWeek" | "dayGridDay"
   >("dayGridMonth");
-  const [maxEvents, setMaxEvents] = useState<number | null>(5);
+  const maxEvents =
+    preferences.maxEventsPerDay === undefined ? 5 : preferences.maxEventsPerDay;
   const [calendarDate, setCalendarDate] = useState(today);
   const [dialog, setDialog] = useState<{
     flow: Readonly<FlowEntity> | null;
@@ -200,8 +221,17 @@ export function PlannerView({
     if (flow && !blocked) setDialog({ flow });
   };
   const changeMode = () => {
+    if (
+      !persistChoice(() =>
+        session.savePlannerPreferences({
+          ...session.getPreferences().plannerPreferences,
+          version: 1,
+          viewMode: mode === "grid" ? "calendar" : "grid",
+        }),
+      )
+    )
+      return;
     if (mode === "grid" && chosen) setCalendarDate(chosen.occurrence.payOnDate);
-    setMode(mode === "grid" ? "calendar" : "grid");
   };
   const left: ToolbarItem[] = [
     {
@@ -221,9 +251,9 @@ export function PlannerView({
     {
       id: "settings",
       ionIcon: optionsOutline,
-      label: t(mode === "grid" ? "plannerGrouping" : "plannerCalendarOptions"),
+      label: t(mode === "grid" ? "gridSettings" : "plannerCalendarOptions"),
       disabled: false,
-      onClick: () => setSettings(mode === "grid" ? "grouping" : "calendar"),
+      onClick: () => setSettings(mode === "grid" ? "grid" : "calendar"),
     },
     {
       id: "refresh",
@@ -260,6 +290,12 @@ export function PlannerView({
       },
     );
   const error = projection.error ?? state.error;
+  const preferenceNotice = preferenceFailure && (
+    <div role="alert" className="budget-notice">
+      <p>{t("preferences_save", { ns: "errors" })}</p>
+      <IonButton onClick={preferenceFailure.retry}>{t("retry")}</IonButton>
+    </div>
+  );
   return (
     <div className="page-layout planner-page-layout">
       <OverflowToolbar
@@ -294,6 +330,7 @@ export function PlannerView({
         </button>
       )}
       {convergence && <LiveStatus convergence={convergence} />}
+      {!settings && preferenceNotice}
       {error && (
         <div role="alert" className="budget-notice">
           <p>
@@ -313,7 +350,7 @@ export function PlannerView({
       )}
       {!projection.view ? (
         !error && <DelayedSpinner inline message={t("plannerOpening")} />
-      ) : mode === "grid" && !events.length ? (
+      ) : mode === "grid" && !events.length && settings !== "grid" ? (
         <EmptyListMessage
           title={t(query.trim() ? "plannerNoResults" : "plannerNoEvents")}
           description={t("plannerEventsDescription")}
@@ -326,6 +363,7 @@ export function PlannerView({
           >
             {mode === "grid" ? (
               <PlannerGrid
+                budgetId={state.data!.budgetId}
                 rows={rows}
                 accounts={projection.view.accounts}
                 categories={state.data!.categories}
@@ -334,6 +372,43 @@ export function PlannerView({
                 selected={chosen?.id ?? null}
                 onSelect={setSelected}
                 onOpenFlow={openFlow}
+                settingsOpen={settings === "grid"}
+                onSettingsClose={() => setSettings(null)}
+                headerSettings={
+                  <>
+                    {preferenceNotice}
+                    <IonList inset>
+                      {([0, 3, 2, 1, 4, 5] as const).map((index) => (
+                        <IonItem
+                          key={plannerHeaderGroups[index]}
+                          button
+                          detail={false}
+                          aria-current={
+                            plannerHeaderGroups[index] === grouping
+                              ? "true"
+                              : undefined
+                          }
+                          onClick={() => {
+                            persistChoice(() =>
+                              session.savePlannerHeaderType(index),
+                            );
+                          }}
+                        >
+                          <IonLabel>
+                            {t(`plannerHeader_${plannerHeaderGroups[index]}`)}
+                          </IonLabel>
+                          {plannerHeaderGroups[index] === grouping && (
+                            <Icon
+                              ionIcon={checkmarkOutline}
+                              slot="end"
+                              style={{ color: "var(--ion-color-primary)" }}
+                            />
+                          )}
+                        </IonItem>
+                      ))}
+                    </IonList>
+                  </>
+                }
                 accountsDisabled={
                   state.status !== "ready" ||
                   accounts.closed ||
@@ -376,18 +451,17 @@ export function PlannerView({
           </Suspense>
         </div>
       )}
-      {settings && (
+      {settings && settings !== "grid" && (
         <StandardModalLayout
           isOpen
           title={t(
             settings === "forecast"
               ? "plannerForecast"
-              : settings === "grouping"
-                ? "plannerGrouping"
-                : "plannerCalendarOptions",
+              : "plannerCalendarOptions",
           )}
           onClose={() => setSettings(null)}
         >
+          {preferenceNotice}
           <IonList inset>
             {settings === "forecast" &&
               [1, 2, 3, 4, 5].map((value) => (
@@ -395,37 +469,22 @@ export function PlannerView({
                   key={value}
                   button
                   onClick={() => {
-                    setYears(value);
-                    setSettings(null);
+                    if (
+                      persistChoice(() =>
+                        session.savePlannerPreferences({
+                          ...session.getPreferences().plannerPreferences,
+                          version: 1,
+                          forecastYears: value,
+                        }),
+                      )
+                    )
+                      setSettings(null);
                   }}
                   aria-current={value === years ? "true" : undefined}
                 >
                   <IonLabel>
                     {t("plannerForecastYears", { count: value })}
                   </IonLabel>
-                </IonItem>
-              ))}
-            {settings === "grouping" &&
-              (
-                [
-                  "none",
-                  "week",
-                  "month",
-                  "quarter",
-                  "year",
-                  "pay-period",
-                ] as const
-              ).map((value) => (
-                <IonItem
-                  key={value}
-                  button
-                  onClick={() => {
-                    setGrouping(value);
-                    setSettings(null);
-                  }}
-                  aria-current={value === grouping ? "true" : undefined}
-                >
-                  <IonLabel>{t(`plannerGroup_${value}`)}</IonLabel>
                 </IonItem>
               ))}
             {settings === "calendar" && (
@@ -464,8 +523,10 @@ export function PlannerView({
                     key={value ?? "all"}
                     button
                     onClick={() => {
-                      setMaxEvents(value);
-                      setSettings(null);
+                      if (
+                        persistChoice(() => session.savePlannerMaxEvents(value))
+                      )
+                        setSettings(null);
                     }}
                     aria-current={value === maxEvents ? "true" : undefined}
                   >

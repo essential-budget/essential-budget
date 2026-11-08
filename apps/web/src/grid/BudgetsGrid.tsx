@@ -201,6 +201,7 @@ export default function BudgetsGrid({
     applyCurrent,
   } = useGridLayout<BudgetGridRow, BudgetGridLayout>({
     layout,
+    columns: (value) => value.columns,
     persist: session.saveBudgetGrid,
     capture: captureBudgetGridLayout,
     flex: { name: 5, theme: 2, iconSet: 2, sharing: 1.5 },

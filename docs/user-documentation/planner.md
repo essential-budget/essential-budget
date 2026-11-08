@@ -9,8 +9,9 @@ on a narrow screen.
 Planner shows events from your flow schedules. The grid includes
 planned or remaining amounts, due dates and projected account balances. Search
 filters visible events without recalculating their balances from only the matches.
-Group totals describe the complete forecast. Choose **Group Events** to change
-the grouping and **Forecast Period** to choose one through five years, ending at
+Group totals describe the complete forecast. Open **Grid Settings**, then
+**Row Headers**, to change the grouping. **Forecast Period** offers one through
+five years, ending at
 the end of the selected future calendar year.
 
 When an event has recorded transactions, the original planned amount is crossed
@@ -30,9 +31,18 @@ underlying flow and schedules. View access permits inspection only. If Planner
 says the forecast may be out of date, choose **Try again**. Losing budget access
 removes its financial data from the screen.
 
-View and grouping choices currently reset when you leave Planner. Saved layouts,
-individual event editing, resolving events and history screens are still being
-implemented.
+**Grid Settings** also lets you show, hide and reorder columns, choose flexible
+or fixed widths, automatically size columns, and reset the current layout.
+Your layout, grid/calendar choice, forecast period, row grouping and daily event
+limit are saved in this browser for your account and connected instance. If saving fails,
+the previous choice stays active and **Try again** retries it. Calendar dates
+and month/week/day views apply to the current visit.
+
+Personal backups can include these device preferences when you select that
+option. After restoring, adopting the archived preferences is a separate choice.
+Account columns follow the restored accounts; columns for deleted accounts stay
+inactive. Individual event editing, resolving events and history screens are
+still being implemented.
 
 ## Planificador
 
@@ -46,8 +56,9 @@ El planificador muestra los eventos generados por las programaciones de los
 flujos. La tabla incluye importes previstos o restantes, vencimientos y saldos
 proyectados. La búsqueda filtra los eventos visibles y conserva los saldos
 calculados con la previsión completa. Los totales de cada grupo corresponden a
-la previsión completa. **Agrupar eventos** cambia la agrupación; **Período de
-previsión** permite elegir de uno a cinco años hasta el final del año futuro.
+la previsión completa. Abre **Ajustes de la tabla** y **Encabezados de filas** para
+cambiar la agrupación. **Período de previsión** permite elegir de uno a cinco años
+hasta el final del año futuro.
 
 Si un evento tiene transacciones registradas, el importe previsto aparece tachado
 sobre la proyección restante. El progreso muestra el importe registrado y su
@@ -67,6 +78,16 @@ programaciones. El acceso de lectura permite consultarlos. Si la previsión pued
 estar desactualizada, elige **Reintentar**. Al perder acceso al presupuesto, sus
 datos financieros desaparecen de la pantalla.
 
-Las opciones de vista y agrupación se restablecen al salir del planificador.
-Los diseños guardados, la edición de eventos individuales, su resolución y las
-pantallas de historial siguen en desarrollo.
+**Ajustes de la tabla** también permite mostrar, ocultar y ordenar columnas,
+elegir anchos flexibles o fijos, ajustar los anchos automáticamente y restablecer
+el diseño actual. El diseño, la vista de tabla o calendario, el período de
+previsión, la agrupación y el límite diario de eventos se guardan en este navegador
+para tu cuenta y la instancia conectada. Si no se pueden guardar, se conserva la opción
+anterior y **Reintentar** vuelve a intentarlo. La fecha y las vistas de mes,
+semana o día se aplican a la visita actual.
+
+Las copias personales pueden incluir estas preferencias del dispositivo si
+seleccionas esa opción. Después de restaurar, puedes elegir por separado si
+adoptas las preferencias archivadas. Las columnas de cuentas siguen a las cuentas
+restauradas; las de cuentas eliminadas permanecen inactivas. La edición de eventos
+individuales, su resolución y las pantallas de historial siguen en desarrollo.

@@ -126,8 +126,11 @@ function ActiveFinancial({
     const observer = new ResizeObserver(revealActive);
     observer.observe(segment);
     buttons.forEach((button) => observer.observe(button));
+    // A rapid viewport return can reset scrolling without changing observed sizes.
+    window.addEventListener("resize", revealActive);
     revealActive();
     return () => {
+      window.removeEventListener("resize", revealActive);
       observer.disconnect();
       cancelAnimationFrame(frame);
     };

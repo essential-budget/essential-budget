@@ -234,6 +234,31 @@ through five years and ends on December 31 of the corresponding future year.
 `categoryTileTextColor` validates opaque six-digit hexadecimal colors before
 choosing contrast text. These utilities own no preference persistence or writes.
 
+### Saved Planner layout
+
+`savedPlannerPreferencesSchema` validates duplicate column identities and sort
+priorities for every consumer, including scoped device preferences. Header
+numbers retain the existing none/month/week/pay-period/quarter/year mapping;
+calendar limits accept null or positive signed 32-bit integers.
+`captureDevicePreferences` validates and copies the explicit export choice, filling
+untouched Planner defaults while preserving explicit zero/null and saved layouts.
+It does not write device preferences or change legacy API omission semantics.
+
+`resolvePlannerGridPreferences` validates the saved record and current budget's
+unique account identities. Missing static fields become hidden when a saved grid
+exists; newly introduced accounts remain visible. Historical identities remain
+inactive even when they match a current account. Explicit sizing wins over the
+mobile default. Resolution copies source values without rewriting optional/null
+metadata or fractional sizes.
+
+`capturePlannerGridPreferences` requires a complete, unique set of active columns
+and preserves inactive columns near their saved neighbors. Stale, foreign,
+duplicate and reactivated historical captures fail validation. Library state is
+derived separately; column moves preserve widths, while fixed-size measurements
+change sizes without erasing flex, pinning or sorting facts. Reset affects only
+active columns and cannot reactivate history. These pure operations own no browser
+storage, grid instance or financial mutations.
+
 ## Canonical identity
 
 `uuidSchema`, `isValidUuid` and `areValidUuids` validate canonical lowercase

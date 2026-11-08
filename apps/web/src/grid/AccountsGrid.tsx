@@ -126,6 +126,7 @@ export default function AccountsGrid({
     applyCurrent,
   } = useGridLayout<Row, AccountGridLayout>({
     layout,
+    columns: (value) => value.columns,
     persist: session.saveAccountGrid,
     capture: captureAccountGridLayout,
     flex: { name: 2, type: 1.5, description: 4.5, balance: 1.5 },

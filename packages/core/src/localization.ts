@@ -1,6 +1,11 @@
 import { gridLayoutsSchema } from "./grid-preferences.js";
 import { z } from "zod";
 import { fontScaleSchema } from "./display-preferences.js";
+import {
+  savedPlannerPreferencesSchema,
+  plannerHeaderTypeSchema,
+  plannerMaxEventsSchema,
+} from "./planner-preferences.js";
 
 export const uiErrorCodeSchema = z.enum([
   "unexpected",
@@ -36,8 +41,26 @@ export const preferencesSchema = z.strictObject({
   theme: z.enum(["system", "light", "dark"]),
   fontScale: fontScaleSchema.optional(),
   gridLayouts: gridLayoutsSchema.optional(),
+  plannerPreferences: savedPlannerPreferencesSchema.optional(),
+  plannerHeaderType: plannerHeaderTypeSchema.optional(),
+  maxEventsPerDay: plannerMaxEventsSchema.optional(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
+
+/** Explicit device capture includes effective defaults without changing stored choices. */
+export function captureDevicePreferences(input: unknown) {
+  const preferences = preferencesSchema.parse(input);
+  return {
+    ...preferences,
+    plannerPreferences: preferences.plannerPreferences ?? {},
+    plannerHeaderType: preferences.plannerHeaderType ?? 1,
+    maxEventsPerDay:
+      preferences.maxEventsPerDay === undefined
+        ? 5
+        : preferences.maxEventsPerDay,
+  };
+}
+
 export const preferenceScopeSchema = z.strictObject({
   instance: z.string().min(1).max(2048),
   user: z.string().min(1).max(128),

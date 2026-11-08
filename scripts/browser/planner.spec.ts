@@ -2,7 +2,9 @@ import {
   bootstrapSchema,
   hostedPreferenceScope,
   preferenceKey,
+  preferencesSchema,
 } from "../../packages/core/src/index.js";
+import { plannerFieldSchema } from "../../packages/core/src/planner-preferences.js";
 import { browserConnection } from "../../packages/platform/tests/browser-auth-fixture.js";
 import { expect, type Page } from "@playwright/test";
 import { test, origins, gateways } from "./pwa-app-fixture.js";
@@ -66,6 +68,339 @@ async function action(
 ) {
   await (await toolbarControl(page, name, labels.moreOptions)).click();
 }
+async function savedPreferences(page: Page) {
+  const value = await page.evaluate(
+    () =>
+      Object.entries(localStorage).find(([key]) =>
+        key.startsWith("preferences:v1:"),
+      )?.[1],
+  );
+  return value ? preferencesSchema.parse(JSON.parse(value)) : undefined;
+}
+async function savedPlannerGrid(page: Page) {
+  const value = (await savedPreferences(page))?.plannerPreferences;
+  return value && "grid" in value ? value.grid : undefined;
+}
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} Planner saves layout, measured widths, grouping and calendar choices across reload`, async ({
+    page,
+    context,
+  }, testInfo) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await seed(language);
+    await state!.connect(
+      page,
+      origins.get(context)!,
+      `/budgets/${budget}/planner`,
+    );
+    await expect(grid(page)).toContainText("Groceries");
+    await action(page, labels.gridSettings, labels);
+    const modal = page.locator("ion-modal.grid-settings-dialog.show-modal");
+    await modal
+      .getByRole("checkbox", { name: labels.categoryTypeField, exact: true })
+      .click();
+    await modal
+      .getByRole("radio", { name: labels.gridFixedColumns, exact: true })
+      .click();
+    await expect
+      .poll(async () => (await savedPlannerGrid(page))?.autoSizedOnce)
+      .toBe(true);
+    await modal.locator('ion-segment-button[value="headers"]').click();
+    await expect(
+      modal.getByRole("tab", { name: labels.plannerRowHeaders, exact: true }),
+    ).toHaveAttribute("aria-selected", "true");
+    await modal.getByText(labels.plannerHeader_week, { exact: true }).click();
+    await expect
+      .poll(async () => (await savedPreferences(page))?.plannerHeaderType)
+      .toBe(2);
+    await page.screenshot({
+      path: testInfo.outputPath("saved-planner-header-settings.png"),
+      fullPage: true,
+    });
+    await modal
+      .getByRole("button", { name: labels.close, exact: true })
+      .click();
+    await expect(modal).toHaveCount(0);
+    const header = grid(page).locator('.ag-header-cell[col-id="name"]');
+    const resizeHandle = header.locator(".ag-header-cell-resize");
+    await resizeHandle.hover();
+    const before = await header.boundingBox();
+    const grip = await resizeHandle.boundingBox();
+    if (!before || !grip)
+      throw new Error("Visible Planner resize handle required");
+    await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(
+      grip.x + grip.width / 2 + 70,
+      grip.y + grip.height / 2,
+      { steps: 12 },
+    );
+    await page.mouse.up();
+    await expect
+      .poll(async () => Math.round((await header.boundingBox())!.width))
+      .toBe(Math.round(before.width + 70));
+    await expect
+      .poll(
+        async () =>
+          (await savedPlannerGrid(page))?.columns.find(
+            (column) => column.kind === "field" && column.field === "name",
+          )?.width,
+      )
+      .toBe(Math.round(before.width + 70));
+    await action(
+      page,
+      labels.plannerForecastYears_one.replace("{{count}}", "1"),
+      labels,
+    );
+    await page
+      .locator("ion-modal.show-modal")
+      .getByText(labels.plannerForecastYears_other.replace("{{count}}", "3"), {
+        exact: true,
+      })
+      .click();
+    await action(page, labels.plannerCalendarView, labels);
+    await expect(page.locator(".planner-calendar")).toBeVisible();
+    await page.locator(".planner-calendar-title").click();
+    await page
+      .locator("ion-modal.show-modal")
+      .getByText(labels.plannerAllEvents, { exact: true })
+      .click();
+    await page.reload();
+    await expect(page.locator(".planner-calendar")).toBeVisible();
+    expect(await savedPreferences(page)).toMatchObject({
+      plannerHeaderType: 2,
+      maxEventsPerDay: null,
+      plannerPreferences: {
+        version: 1,
+        viewMode: "calendar",
+        forecastYears: 3,
+      },
+    });
+    await action(page, labels.plannerGridView, labels);
+    await expect(header).toBeVisible();
+    await expect(
+      grid(page).locator('.ag-header-cell[col-id="type"]'),
+    ).toHaveCount(0);
+    await expect
+      .poll(async () => Math.round((await header.boundingBox())!.width))
+      .toBe(Math.round(before.width + 70));
+    await page.reload();
+    await expect(header).toBeVisible();
+    await expect
+      .poll(async () => Math.round((await header.boundingBox())!.width))
+      .toBe(Math.round(before.width + 70));
+    expect(
+      await state!.query(
+        `SELECT jsonb_agg(balance ORDER BY sort_order) FROM public.accounts WHERE budget_id='${budget}';`,
+      ),
+    ).toEqual([10000, 5000]);
+  });
+}
+
+test("Planner saves recover from unavailable storage without applying failed choices", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await seed("en");
+  await state!.connect(
+    page,
+    origins.get(context)!,
+    `/budgets/${budget}/planner`,
+  );
+  await expect(grid(page)).toContainText("Groceries");
+  const original = await page.evaluateHandle(() => Storage.prototype.setItem);
+  const fail = () =>
+    page.evaluate(() => {
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key.startsWith("preferences:v1:"))
+          throw new DOMException(
+            "Synthetic unavailable storage",
+            "QuotaExceededError",
+          );
+        write.call(this, key, value);
+      };
+    });
+  await fail();
+  await action(page, commonEn.gridSettings, commonEn);
+  const modal = page.locator("ion-modal.grid-settings-dialog.show-modal");
+  const checkbox = modal.getByRole("checkbox", {
+    name: commonEn.categoryTypeField,
+    exact: true,
+  });
+  await checkbox.click();
+  await expect(modal.getByRole("alert")).toBeVisible();
+  await expect(checkbox).toBeChecked();
+  await page.evaluate((write) => {
+    Storage.prototype.setItem = write;
+  }, original);
+  await modal
+    .getByRole("button", { name: commonEn.retry, exact: true })
+    .click();
+  await expect(checkbox).not.toBeChecked();
+  await expect(modal.getByRole("alert")).toHaveCount(0);
+  await modal
+    .getByRole("button", { name: commonEn.close, exact: true })
+    .click();
+  await action(page, commonEn.plannerCalendarView, commonEn);
+  await expect(page.locator(".planner-calendar")).toBeVisible();
+  await fail();
+  await page.locator(".planner-calendar-title").click();
+  const calendar = page.locator("ion-modal.show-modal");
+  const limit = calendar.getByText(
+    commonEn.plannerEventsPerDay_other.replace("{{count}}", "3"),
+    { exact: true },
+  );
+  await limit.click();
+  await expect(calendar.getByRole("alert")).toBeVisible();
+  expect((await savedPreferences(page))?.maxEventsPerDay).toBeUndefined();
+  await page.evaluate((write) => {
+    Storage.prototype.setItem = write;
+  }, original);
+  await original.dispose();
+  await calendar
+    .getByRole("button", { name: commonEn.retry, exact: true })
+    .click();
+  await expect(calendar.getByRole("alert")).toHaveCount(0);
+  expect((await savedPreferences(page))?.maxEventsPerDay).toBe(3);
+  await calendar
+    .getByRole("button", { name: commonEn.close, exact: true })
+    .click();
+  await page.reload();
+  await expect(page.locator(".planner-calendar")).toBeVisible();
+  expect(await savedPreferences(page)).toMatchObject({
+    maxEventsPerDay: 3,
+    plannerPreferences: { viewMode: "calendar" },
+  });
+});
+
+test("Planner retains foreign and historical column facts through edits and reset without reactivating a matching live account", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await seed("en");
+  const bootstrap = bootstrapSchema.parse(
+    await state!.query(
+      `BEGIN;${claims()}SELECT public.fn_session_bootstrap();COMMIT;`,
+    ),
+  );
+  if (bootstrap.state !== "ready")
+    throw new Error("Expected synthetic ready session");
+  const key = preferenceKey(
+    hostedPreferenceScope(browserConnection.projectReference, {
+      connectionId: browserConnection.id,
+      generation: 1,
+      mode: "hosted",
+      instanceId: bootstrap.instanceId,
+      userId: bootstrap.user.id,
+    }),
+  );
+  const foreign = {
+    kind: "account",
+    budgetId: id(9000),
+    accountId: id(30),
+    hidden: null,
+    width: 182.5,
+    flex: 2.25,
+    pinned: "right",
+    sort: "desc",
+    sortIndex: 7,
+  };
+  const historical = {
+    kind: "historical-account",
+    budgetId: budget,
+    accountId: id(31),
+    hidden: false,
+    width: 188.75,
+    flex: null,
+    pinned: null,
+    sort: null,
+    sortIndex: null,
+  };
+  const value = {
+    language: "en",
+    formatLocale: "en-US",
+    theme: "system",
+    plannerPreferences: {
+      version: 1,
+      viewMode: "grid",
+      forecastYears: 4,
+      grid: {
+        sizingMode: "flex",
+        autoSizedOnce: true,
+        columns: [
+          foreign,
+          ...plannerFieldSchema.options.map((field) => ({
+            kind: "field",
+            field,
+            hidden: false,
+          })),
+          {
+            kind: "account",
+            budgetId: budget,
+            accountId: id(30),
+            hidden: null,
+            width: 177.25,
+            flex: null,
+          },
+          historical,
+        ],
+      },
+    },
+  };
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (localStorage.getItem(key) === null)
+        localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key, value },
+  );
+  await state!.connect(
+    page,
+    origins.get(context)!,
+    `/budgets/${budget}/planner`,
+  );
+  await expect(grid(page)).toContainText("Groceries");
+  await expect(
+    grid(page).locator(`.ag-header-cell[col-id="account:${budget}:${id(31)}"]`),
+  ).toHaveCount(0);
+  await expect(
+    grid(page).locator(`.ag-header-cell[col-id="account:${budget}:${id(30)}"]`),
+  ).toHaveCount(1);
+  await action(page, commonEn.gridSettings, commonEn);
+  const modal = page.locator("ion-modal.grid-settings-dialog.show-modal");
+  await modal
+    .getByRole("checkbox", { name: commonEn.categoryTypeField, exact: true })
+    .click();
+  expect((await savedPlannerGrid(page))?.columns).toEqual(
+    expect.arrayContaining([foreign, historical]),
+  );
+  await modal.getByText(commonEn.gridReset, { exact: true }).click();
+  await expect(
+    modal.getByRole("checkbox", {
+      name: commonEn.categoryTypeField,
+      exact: true,
+    }),
+  ).toBeChecked();
+  expect((await savedPlannerGrid(page))?.columns).toEqual(
+    expect.arrayContaining([foreign, historical]),
+  );
+  await modal
+    .getByRole("button", { name: commonEn.close, exact: true })
+    .click();
+  await page.reload();
+  await expect(grid(page)).toContainText("Groceries");
+  await expect(
+    grid(page).locator(`.ag-header-cell[col-id="account:${budget}:${id(31)}"]`),
+  ).toHaveCount(0);
+  expect((await savedPlannerGrid(page))?.columns).toEqual(
+    expect.arrayContaining([foreign, historical]),
+  );
+});
 for (const language of ["en", "es"] as const) {
   test(`${language} Planner uses complete SQL data for search, balances and calendar selection`, async ({
     page,
@@ -82,14 +417,14 @@ for (const language of ["en", "es"] as const) {
     const groceries = grid(page).locator(`[row-id="${id(61)}:1"]`);
     await expect(groceries).toContainText("Groceries");
     await expect(
-      groceries.locator(`[col-id="account:${id(30)}"]`),
+      groceries.locator(`[col-id="account:${budget}:${id(30)}"]`),
     ).toContainText(language === "en" ? "$117.50" : "117,50");
     const transfer = grid(page).locator(`[row-id="${id(62)}:1"]`);
     await expect(
-      transfer.locator(`[col-id="account:${id(30)}"]`),
+      transfer.locator(`[col-id="account:${budget}:${id(30)}"]`),
     ).toContainText(language === "en" ? "$112.50" : "112,50");
     await expect(
-      transfer.locator(`[col-id="account:${id(31)}"]`),
+      transfer.locator(`[col-id="account:${budget}:${id(31)}"]`),
     ).toContainText(language === "en" ? "$55.00" : "55,00");
     expect(
       state!.requests.filter(
@@ -106,7 +441,7 @@ for (const language of ["en", "es"] as const) {
     await search.fill("Groceries");
     await expect(grid(page).locator(`[row-id="${id(60)}:1"]`)).toHaveCount(0);
     await expect(
-      groceries.locator(`[col-id="account:${id(30)}"]`),
+      groceries.locator(`[col-id="account:${budget}:${id(30)}"]`),
     ).toContainText(language === "en" ? "$117.50" : "117,50");
     await search.fill("No matching synthetic occurrence");
     await expect(page.getByTestId("planner-empty")).toContainText(
@@ -352,9 +687,9 @@ for (const language of ["en", "es"] as const) {
       .fill(language === "en" ? "$200.00" : "200,00");
     await modal.getByRole("button", { name: labels.save, exact: true }).click();
     await expect(modal).toHaveCount(0);
-    await expect(row.locator(`[col-id="account:${id(30)}"]`)).toContainText(
-      language === "en" ? "$217.50" : "217,50",
-    );
+    await expect(
+      row.locator(`[col-id="account:${budget}:${id(30)}"]`),
+    ).toContainText(language === "en" ? "$217.50" : "217,50");
     expect(
       await state!.query(
         `SELECT to_jsonb(balance) FROM public.accounts WHERE id='${id(30)}';`,
@@ -615,4 +950,21 @@ test("enlarged Spanish financial tabs keep complete labels and keyboard navigati
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`/budgets/${budget}/planner$`));
   await expect(grid(page)).toContainText("Groceries");
+  await action(page, commonEs.gridSettings, commonEs);
+  const settings = page.locator("ion-modal.grid-settings-dialog.show-modal");
+  const settingsLabels = settings.locator("ion-segment-button ion-label");
+  await expect(settingsLabels).toHaveText([
+    commonEs.gridColumnsTab,
+    commonEs.plannerRowHeaders,
+  ]);
+  for (const label of await settingsLabels.all())
+    await expect
+      .poll(() =>
+        label.evaluate((element) => element.scrollWidth <= element.clientWidth),
+      )
+      .toBe(true);
+  await settings.locator('ion-segment-button[value="headers"]').click();
+  await expect(
+    settings.getByText(commonEs.plannerHeader_week, { exact: true }),
+  ).toBeVisible();
 });

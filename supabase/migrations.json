@@ -877,6 +877,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0146_budget_occurrences.sql",
       "sha256": "497b0eac9b1017cd637d52111c6744dd701e3249b735841296368f969060ad21"
+    },
+    {
+      "id": "0147_planner_device_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0147_planner_device_preferences.sql",
+      "sha256": "3ab2d95b076c874a2ba3c9a2970e382d527226175471a72bd9bbecb2fc34e0b8"
     }
   ]
 }

@@ -1,5 +1,315 @@
 # Resolved defects
 
+## D1311: Native download attribute does not use the registered streamed attachment
+
+The explicit-download attempt passes all eight first-empty reload cases but fails
+both personal recovery cases at the original filename assertion. Each browser
+offers an opaque UUID with a `.js` suffix instead of `essential-budget-backup.zip`.
+Preserve `native-targeted.log` (8/10, 1m21.069s) and its traces. No encrypted archive
+or successful recovery is established by that attempt. Keep the fixed filename,
+native event and full archive assertions; do not add a fetch/Blob fallback.
+
+The first owned-frame attempt keeps the target mounted throughout the dialog but
+blocks scripts in its sandbox. Chromium recovery passes; WebKit's archive request
+bypasses the service worker and reaches the static server's 404. Preserve
+`frame-targeted.log` (1/2) and its trace. This is distinct from D1308's producer
+cancellation: the response has the static server headers, not the worker refusal.
+
+The current frame is unsandboxed and starts at about:blank; only the existing
+validated same-origin, one-use archive URL is targeted. The worker supplies an
+attachment ZIP with nosniff, or an empty refusal, never script or HTML. Both dialogs
+retain early page-unload cleanup and the original streaming/encryption boundaries.
+Both dialog-closure controls pass with a new assertion that the owned frame is
+removed. Actual native recovery in both engines remains under verification.
+
+**Resolution (2026-11-08):** The HTML download attribute and the script-sandboxed frame both bypassed streamed delivery in at least one engine. The final owned about:blank frame is unsandboxed and targets only the existing validated same-origin one-use archive URL. Worker responses remain encrypted ZIP attachments with nosniff or empty refusals; no arbitrary content is embedded. The frame persists through delivery and is removed with the dialog. The final mixed browser graph passes both engines, including frame disposal, native filename, no parent beforeunload, encrypted recovery and reload page-error assertions.
+
+## D1310: Pagehide-only correction restores the known WebKit unload-read race
+
+After the first D1308 correction, the full personal recovery graph passes 16/16,
+but Planner finishes 36/38. Two WebKit first-empty reload cases reach the correct
+content, then fail the unchanged empty page-error assertion on `fn_changes_read`.
+Preserve `planner-lifetime-final.log` and its traces. The error occurs 70–83 ms
+after reload starts. D1276's retained diagnostic already establishes that WebKit
+cancels fetches between beforeunload and pagehide, allowing reconciliation to
+restart unless the owner is retired early. Do not undo that read protection or
+filter the browser errors.
+
+The native download link currently lacks the HTML download attribute. Verify a
+native-click regression that records whether the actual attachment action emits
+beforeunload, then make both archive Save links explicit downloads and preserve
+the existing early session retirement. Replace the new synthetic unload-while-ready
+probe with this actual-action assertion; keep native download, encrypted recovery,
+reload and page-error assertions unchanged. Do not infer success before executing
+both paths. The preceding pagehide-only change is a failed intermediate approach.
+
+The native-action regression fails in `native-download-red.log` (25.849s): the
+attachment downloads under the intermediate lifecycle, but actual Save emits
+beforeunload. Both archive Save buttons now carry the native download attribute.
+The entire `main.tsx` file is restored byte-for-byte to the earlier passing
+38-case implementation, preserving early read cancellation and page restoration.
+Verify native downloads and all first-empty reload paths together before the
+remaining recovery and integration gates.
+
+**Resolution (2026-11-08):** The pagehide-only experiment is reverted: main.tsx exactly matches the earlier complete 38-case Planner pass. The final correction confines archive navigation to its owned frame and retains beforeunload read retirement. An actual native-action assertion replaces the new synthetic probe; the final 24-case mixed recovery/reload graph passes with original deadlines and page-error assertions.
+
+## D1309: Private offer diagnostic creates a different output directory
+
+The offer-lifetime diagnostic reproduces D1308 and retrieves worker records, then
+its afterEach JSON write fails because the prepared output directory still uses
+the first diagnostic name. Preserve `export-offer-diagnostic.log` and its trace.
+The trace retains the complete evaluate result: registration is followed by a
+producer cancellation and offer removal. Decode that result into private evidence;
+correct the diagnostic directory before any further use. This does not change
+production behavior or turn the failed recovery run into passing evidence.
+
+**Resolution (2026-11-08):** The diagnostic output directory is corrected. The original failed trace retains the complete worker evaluate result; decoding it recovers registration, producer cancellation and removal times. This preserves the evidence despite the secondary JSON-write failure, without claiming the diagnostic recovery journey passed.
+
+## D1308: Personal export Save does not produce a native download event
+
+The full personal-export graph reaches a ready encrypted export in its first two
+Chromium cases, but both time out at the existing native download-event wait
+after clicking Save. The isolated database source capture has already completed;
+archive recovery and the new preference-adoption assertions have not run yet.
+The graph is interrupted after these identical failures; preserve
+`.local/planner-preferences/personal-export.log` and its results. Inspect the actual
+click, anchor lifetime, navigation and service-worker delivery before assigning a
+cause. Do not extend deadlines or replace the native download assertion with a
+programmatic fetch. Platform and smoke steps have not run.
+
+The first isolated trace reproduces the timeout. The native request does occur;
+the service worker returns 404 with its no-store refusal headers, and the page
+then navigates to the browser error document. This excludes a missing click or
+missing native navigation as the immediate cause. Instrument offer registration,
+removal and worker lifetime before changing delivery behavior.
+
+The offer diagnostic records registration followed 424 milliseconds later by a
+producer `cancelled` message and removal. Source review traces the preceding
+Planner lifetime change: `beforeunload` now disconnects the browser session, even
+though attachment navigation can leave the current page active. Add a regression
+that dispatches this cancelable navigation signal while the offered link remains
+visible, then retain the original native click/download and recovery assertions.
+Keep actual `pagehide` retirement and persisted-page restoration coverage.
+
+The permanent canceled-navigation regression fails before the correction: the
+ready Save link disappears after `beforeunload` without leaving the page.
+Preserve `export-lifetime-red.log` (25.445s). Maintenance still cancels on unload
+announcement; browser-session retirement now belongs to actual `pagehide`, with
+the original persisted `pageshow` reconnection unchanged. Native-download and
+complete recovery verification remain pending.
+
+**Resolution (2026-11-08):** The archive attachment was announcing top-level beforeunload, which disconnected its producer before the download request. The final owned dialog frame contains attachment navigation while preserving the original early read cancellation. Both engines pass actual native download without a parent unload event; all sixteen personal recovery cases, eight first-empty reload cases and four owner budget recovery cases pass. The intermediate pagehide-only attempt remains failed evidence under D1310.
+
+## D1307: New Planner guide describes preference scope as a group
+
+Documentation review finds the new English and Spanish guide saying saved Planner
+choices belong to the account and group. The actual existing preference key uses
+the connected instance and person; hosted scope additionally distinguishes the
+project origin. Replace the group wording with connected instance in both
+languages. The current instance/person isolation regression remains unchanged;
+no preference scope or storage migration is required.
+
+**Resolution (2026-11-08):** Both guide languages now state the connected-instance and account scope. Review matches the existing preference key and hosted-origin binding; the unchanged person/instance isolation case passes in the complete platform suite. No runtime behavior or storage scope changes.
+
+## D1306: Rapid viewport return leaves the active financial tab outside view
+
+The complete Planner rerun fails its existing Chromium active-tab bounds assertion
+before the new settings assertions execute. The trace records viewport changes
+393 to 1024 to 393 within about sixteen milliseconds; the final narrow capture
+shows Planner clipped on the right. The current reveal handler observes element
+size only. A coalesced return to the same observed size may miss the intermediate
+scroll reset, but callback evidence is needed before declaring that the cause.
+Preserve `full-planner-fixed.log` and its trace. Instrument actual resize/observer
+delivery without changing assertions, then verify an owned viewport-resize signal
+if the evidence confirms that missing path. No fixed delay or relaxed bound.
+
+The native-callback diagnostic reproduces one failure in three runs. The failed
+run records the final viewport resize at width 393 with scrollLeft zero, and no
+corresponding element-size callback after the initial narrow measurements. An
+owned window resize listener now invokes the same animation-frame reveal handler
+and is removed with the observer on cleanup. Original assertions remain unchanged;
+repeated browser and full-suite verification are pending.
+
+**Resolution (2026-11-08):** The native-callback diagnostic reproduces a viewport resize with scrollLeft zero and no new element-size callback. An owned window resize listener invokes the existing frame-based reveal and is removed on cleanup. All six unchanged rapid-resize repetitions and all 38 Planner cases pass without delays or relaxed bounds.
+
+## D1305: Enlarged Spanish Planner settings tab text clips on narrow screens
+
+The first complete settings capture run passes six cases and fails both Spanish
+150% text cases. At width 393 the Row Headers label has scroll width 216 pixels
+inside a 165-pixel label box, and the screenshot clips the final words. Preserve
+`settings-layout.log`, `settings-layout-results/` and the partial captures in
+`.local/planner-preferences/`. Allow the retained segment labels to wrap, add the
+same bounds assertion to the permanent enlarged Spanish Planner journey, and
+repeat full layouts and English retained comparisons. No label is shortened.
+
+**Resolution (2026-11-08):** Settings tab labels wrap without shortening text. The permanent enlarged Spanish journey, six repetitions and all 48 final layout captures pass; twelve retained English header pairs remain equal.
+
+## D1304: New export assertion assumes every captured RPC uses a request envelope
+
+The first D1303 browser control reaches the encrypted download offer, then its
+request inspection fails before the intended default assertion. The trace log
+contains other RPC bodies without a `request` key. Match the existing fixture's
+optional-envelope parser before filtering for the strict personal-export begin
+operation. Preserve `device-defaults-red.log`; it does not reproduce the product
+candidate yet. Rerun the exact default assertion before changing production code.
+
+**Resolution (2026-11-08):** Request inspection permits unrelated RPC bodies without a request envelope before filtering the strict export operation. The corrected control first reproduces missing defaults, then passes in both engines and the complete recovery graph.
+
+## D1303: Explicit device export omits untouched Planner defaults
+
+Review finds that the current export UI forwards optional scoped preferences
+unchanged. Fresh Planner defaults are month grouping, five daily events and an
+unspecified default layout, while omitted export fields deliberately preserve
+older server choices. Explicitly including this device can therefore archive
+different effective Planner choices if the person has never changed them here.
+Add an actual UI capture regression before correcting the current export boundary;
+keep backward-compatible omission semantics for older API payloads.
+
+The corrected control reproduces the missing three fields in
+`device-defaults-red-second.log`. Current explicit export now captures validated
+effective defaults without modifying scoped stored preferences; explicit zero,
+null and saved layouts remain unchanged. Older direct API omission semantics
+remain covered by SQL controls. Final unit, browser and recovery checks are pending.
+
+**Resolution (2026-11-08):** Explicit current-device capture validates and copies effective Planner defaults before export, preserving explicit zero/null and saved layouts without writing local storage. The new refusal reproduces before correction; units, both-engine default-export controls, SQL omission compatibility and all sixteen encrypted recovery cases pass.
+
+## D1302: Retained settings comparison samples tab colors during transition
+
+The first twelve paired header comparisons match words, fonts and geometry but
+record 21 color differences on the two segment labels. The values are intermediate
+alpha/color blends after tab selection, sampled at different transition frames.
+Preserve `reference-layout.log`, `reference-controller.log` and `reference-layout/`
+under `.local/planner-preferences/`. Wait for the actual running CSS animations to
+finish before measurement; keep exact color and 0.1-pixel geometry comparisons.
+No production style change or passing visual comparison is established yet.
+
+The second comparison still records 25 transition-color differences; its wait
+checks light-DOM animations and misses native buttons inside segment shadow roots.
+Preserve the second log and capture directory. Observe those actual shadow button
+animations as well before measuring; do not disable animation or relax comparison.
+
+All twelve paired comparisons then pass, including the repeat after label wrapping.
+The whole-layout bounds run also passes eight cases, but manual screenshot review
+finds some captures during segment color/ripple transitions. Preserve those bounds
+results and captures; apply the same actual-animation readiness recursively through
+shadow roots before final whole-screen capture. No assertion or product behavior
+changes are needed for this remaining evidence correction.
+
+**Resolution (2026-11-08):** The capture fixtures wait for actual running animations through light and shadow DOM without disabling animation. All twelve exact retained pairs and 48 final whole-settings captures pass. Reviewed narrow enlarged English/Spanish and light/dark captures show settled tab colors and complete labels.
+
+## D1300: Private settings comparison preparation duplicates imports and exposes return ASI
+
+Pre-execution review of the new private settings fixtures finds three imports
+already supplied by the copied current test prefix. It also finds extracted
+multiline JSX following an unparenthesized return, which would trigger automatic
+semicolon insertion. Remove only the redundant imports and parenthesize the
+expression before running the comparison. No product source or assertion changes;
+no failed runtime or visual pass is claimed from this preparation review.
+
+**Resolution (2026-11-08):** Duplicate fixture imports were removed and the extracted multiline JSX return was parenthesized before execution. Twelve retained header pairs ultimately pass; no failed product runtime is attributed to these preparation errors.
+
+## D1299: Planner resize fixture samples coordinates while grid columns are moving
+
+The first complete Planner graph fails its English Chromium persistence case:
+the intended 70-pixel resize leaves the name column at 248 rather than 318 pixels.
+The trace shows `ag-column-moving` immediately before mouse-down and an account
+header drag during the gesture. The fixture reads raw coordinates immediately
+after modal dismissal without waiting for the resize target to become stable.
+Preserve `full-planner.log` and its trace under `.local/planner-preferences/`.
+Wait for actual target actionability before measuring and dragging, retain the
+exact 70-pixel/storage/reload assertions, and verify repeated browser runs.
+No product resize correction or complete graph pass is established yet.
+
+**Resolution (2026-11-08):** The fixture waits for resize-handle actionability before sampling coordinates. Exact 70-pixel, storage and reload assertions pass twelve repetitions and in the complete 38-case Planner graph.
+
+## D1298: New Planner migration fails local catalog regeneration
+
+The first current catalog regeneration exits after 1.746 seconds with the
+disposable boundary's sanitized `docker exec failed` error. Preserve
+`.local/planner-preferences/catalogs.log`; no catalog pass is claimed. Review
+finds migration 0147 marked shared despite replacing helpers introduced by hosted
+migration 0122 and referring to hosted roles. Confirm the failing SQL boundary
+with private diagnostics before correcting the migration scope; the hosted-only
+45-case SQL pass does not verify local migration selection.
+
+The diagnostic repeat confirms PostgreSQL exit 3: role `anon` does not exist
+in the local catalog. Mark 0147 hosted, matching the helpers and roles it extends,
+then regenerate both catalogs and run the existing migration regression suite.
+The original failures remain preserved; no local role or permission is added.
+
+**Resolution (2026-11-08):** Migration 0147 is hosted, matching the existing private helpers and role boundary. Both local and hosted catalogs regenerate unchanged; all eleven migration regressions pass. No local hosted role is introduced.
+
+## D1297: Device adoption accepts a projected Planner object instead of serialized JSON
+
+Review of the new adoption helper identifies that JSON text extraction also
+serializes objects. A synthetic projected `{ version: 1 }` object passes the
+schema after extraction even though the archive column requires a JSON string.
+The new refusal test fails while five cases pass; preserve
+`.local/planner-preferences/device-sql-string-type-red.log`. Require the projected
+field to be a string before parsing, retaining malformed text, null, array and
+schema refusal controls. This finding concerns the new Planner adoption field;
+it does not establish a defect in the unchanged display-preference handling.
+
+**Resolution (2026-11-08):** Adoption requires serialized Planner JSON before parsing and refuses objects, arrays, null and malformed text. All 45 selected SQL cases and sixteen personal export/recovery browser cases pass, including remapped live and inactive references.
+
+## D1296: Planner settings fixture clicks the covered shadow tab button
+
+The first eight-case persistence browser graph passes four cases and times out
+in the four English/Spanish reload cases. The trace shows the visible Ionic
+segment host intercepting pointer events intended for its shadow tab button;
+the page remains responsive. Preserve `layout-browser-first.log` and its trace
+results under `.local/planner-preferences/`. Click the actual segment host and
+verify its accessible tab selection, without forced clicks or longer deadlines.
+
+**Resolution (2026-11-08):** The fixture clicks the segment host and verifies accessible tab selection. All eight targeted persistence cases and all 38 final Planner cases pass without forced clicks or longer deadlines.
+
+## D1295: Retained header checkmark uses an unsupported icon property
+
+The third layout UI static graph completes fifteen of seventeen tasks and
+rejects the new header checkmark: the shared Icon accepts color through its
+style property, not a color prop. Preserve
+`.local/planner-preferences/layout-ui-static-third.log`; use the existing typed
+style API and rerun the gate without changing the intended color or layout.
+
+**Resolution (2026-11-08):** The checkmark uses the shared typed style property. Static/build checks, retained header comparisons and final settings layouts pass with the original color and position.
+
+## D1294: Grid presentation typing incorrectly narrows library measurement input
+
+The first layout UI static graph completes fourteen of seventeen tasks, then
+rejects the shared grid hook types. Stored schema widths can explicitly be
+undefined, while the library pinning type also allows boolean and undefined.
+The new measurement interface incorrectly requires the stricter presentation
+shape. Keep raw measurements limited to the fields consumed by capture; type
+applied pin/sort state separately against the library contract. Preserve
+`.local/planner-preferences/layout-ui-static-first.log` and rerun the static gate
+without casts or suppressed errors. The 1,501-case coverage pass is separate.
+
+The second static attempt stops in core fixture typing: inferred presentation
+values are narrower than the deliberately nullable/optional raw measurements
+under test. Annotate that fixture as `MeasuredGridColumn[]`; preserve
+`layout-ui-static-second.log`. Runtime validation and assertions stay unchanged.
+
+**Resolution (2026-11-08):** Raw measured widths accept the library optional shape, while applied pin/sort state remains separately typed. The nullable fixture uses the measurement type. All seventeen static/build tasks pass without casts or suppressed errors; coverage remains complete.
+
+## D1293: Initial Planner layout fixtures assume the wrong active column position
+
+The first layout coverage run passes 1,493 cases and fails two new fixtures.
+A newly introduced account follows its saved historical predecessor before that
+predecessor is filtered out, so it precedes the static columns in this fixture.
+The expected order incorrectly placed it last. A second fixture takes the last
+resolved column as the account and instead duplicates a static field. Preserve
+`.local/planner-preferences/layout-coverage-first.log`; compare retained insertion
+behavior, correct the independent expected order and select the fixture account
+by explicit identity. Historical non-reactivation and all metadata assertions
+remain required. No implementation correction is established by these failures.
+
+The later measurement fixtures repeat the positional assumption for a static name
+column after missing columns are inserted: 1,500 cases pass and one fails in
+`layout-ui-coverage-first.log`. Select that assertion's column by its stable field
+identity as well; retain the independent complete reversed-order assertion.
+
+**Resolution (2026-11-08):** The independent retained insertion expectation and identity-based fixture lookups are corrected. All 1,502 units pass; all 211 pure files meet 100% statements, branches, functions and lines, with original complete-order and non-reactivation assertions retained.
+
 ## D1292: Whole-repository formatting catches an unformatted session fixture
 
 The final format check flags `browser-session.integration.test.ts`, after the

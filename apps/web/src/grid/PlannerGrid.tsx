@@ -1,7 +1,8 @@
 import "./registerGridModules.js";
 import { AgGridReact } from "ag-grid-react";
+import { IonButton } from "@ionic/react";
 import type { ColDef, ICellRendererParams } from "ag-grid-community";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import {
   syncOutline,
@@ -14,6 +15,14 @@ import {
   NumberUtils,
   plannerAccountBalance,
   createDefaultCategoryColor,
+  resolvePlannerGridPreferences,
+  capturePlannerGridPreferences,
+  plannerGridColumnKey,
+  plannerGridColumns,
+  capturePlannerGridMeasurements,
+  reorderPlannerGridColumns,
+  resetPlannerGridLayout,
+  type ResolvedPlannerGrid,
   type CategoryEntity,
   type PlannerView,
   type PlannerViewRow,
@@ -24,6 +33,8 @@ import { BudgetIcon } from "../components/BudgetIcon.js";
 import { Icon } from "../components/Icon.js";
 import { PlannerPositionBadge } from "../planner/PlannerPositionBadge.js";
 import { StandardModalLayout } from "../StandardModalLayout.js";
+import { useGridLayout } from "./useGridLayout.js";
+import { GridSettingsDialog } from "./GridSettingsDialog.js";
 import "ag-grid-community/styles/ag-grid.min.css";
 import "./DataGrid.scss";
 import "../planner/PlannerPage.scss";
@@ -272,6 +283,7 @@ function AccountBalanceHeader({
 }
 
 export default function PlannerGrid({
+  budgetId,
   rows,
   accounts,
   categories,
@@ -282,7 +294,11 @@ export default function PlannerGrid({
   onOpenFlow,
   onOpenAccount,
   accountsDisabled,
+  settingsOpen,
+  onSettingsClose,
+  headerSettings,
 }: {
+  budgetId: string;
   rows: readonly PlannerViewRow[];
   accounts: PlannerView["accounts"];
   categories: readonly CategoryEntity[];
@@ -293,11 +309,68 @@ export default function PlannerGrid({
   onOpenFlow(id: string): void;
   onOpenAccount(id: string): void;
   accountsDisabled: boolean;
+  settingsOpen: boolean;
+  onSettingsClose(): void;
+  headerSettings: ReactNode;
 }) {
   const { t } = useTranslation();
-  const { preferences } = useLocaleSession();
+  const { session, preferences } = useLocaleSession();
   const grid = useRef<AgGridReact<PlannerViewRow>>(null);
-  const [ready, setReady] = useState(false);
+  const [mobile, setMobile] = useState(() => window.innerWidth < 768);
+  useEffect(() => {
+    const media = matchMedia("(max-width: 767px)");
+    const update = () => setMobile(media.matches);
+    media.addEventListener("change", update);
+    update();
+    return () => media.removeEventListener("change", update);
+  }, []);
+  const scope = useMemo(
+    () => ({ budgetId, accountIds: accounts.map((account) => account.id) }),
+    [budgetId, accounts],
+  );
+  const layout = useMemo(
+    () =>
+      resolvePlannerGridPreferences(
+        preferences.plannerPreferences ?? {},
+        scope,
+        mobile,
+      ),
+    [preferences.plannerPreferences, scope, mobile],
+  );
+  const {
+    ready,
+    failed,
+    change,
+    autoSize,
+    measured,
+    initialize,
+    applyCurrent,
+  } = useGridLayout<PlannerViewRow, ResolvedPlannerGrid>({
+    layout,
+    columns: plannerGridColumns,
+    capture: capturePlannerGridMeasurements,
+    persist: (next) =>
+      session.savePlannerPreferences(
+        capturePlannerGridPreferences(
+          session.getPreferences().plannerPreferences ?? {},
+          scope,
+          next,
+        ),
+      ),
+    flex: {
+      type: 1.5,
+      category: 2,
+      name: 3,
+      account: 2,
+      amount: 1.5,
+      due: 2.5,
+      status: 1,
+      automatic: 1,
+      ...Object.fromEntries(
+        accounts.map((account) => [`account:${budgetId}:${account.id}`, 2]),
+      ),
+    },
+  });
   const scale = preferences.fontScale ?? 1;
   const colors = useMemo(() => {
     const values = categories.map((category) => ({
@@ -407,37 +480,48 @@ export default function PlannerGrid({
             <Icon ionIcon={syncOutline} aria-label={t("flowAutoPay")} />
           ) : null,
       },
-      ...accounts.map((account): ColDef<PlannerViewRow> => ({
-        colId: `account:${account.id}`,
-        headerName: `${account.name}\n${NumberUtils.formatCurrency(account.balance, currency, preferences.formatLocale)}`,
-        headerClass: "account-balance-header",
-        headerComponent: AccountBalanceHeader,
-        headerComponentParams: {
-          account,
-          currency,
-          disabled: accountsDisabled,
-          onOpen: onOpenAccount,
-        },
-        flex: 2,
-        minWidth: 150,
-        valueGetter: ({ data }) =>
-          data ? plannerAccountBalance(data, account.id) : null,
-        valueFormatter: ({ value }: { value: number | null }) =>
-          value === null
-            ? ""
-            : NumberUtils.formatCurrency(
-                value,
-                currency,
-                preferences.formatLocale,
-              ),
-        cellClass: ({ value }: { value: number | null }) =>
-          value !== null && value < 0
-            ? "planner-money-cell negative-value"
-            : "planner-money-cell",
-      })),
+      ...accounts
+        .filter((account) =>
+          layout.columns.some(
+            (column) =>
+              column.kind === "account" &&
+              column.budgetId === budgetId &&
+              column.accountId === account.id,
+          ),
+        )
+        .map((account): ColDef<PlannerViewRow> => ({
+          colId: `account:${budgetId}:${account.id}`,
+          headerName: `${account.name}\n${NumberUtils.formatCurrency(account.balance, currency, preferences.formatLocale)}`,
+          headerClass: "account-balance-header",
+          headerComponent: AccountBalanceHeader,
+          headerComponentParams: {
+            account,
+            currency,
+            disabled: accountsDisabled,
+            onOpen: onOpenAccount,
+          },
+          flex: 2,
+          minWidth: 150,
+          valueGetter: ({ data }) =>
+            data ? plannerAccountBalance(data, account.id) : null,
+          valueFormatter: ({ value }: { value: number | null }) =>
+            value === null
+              ? ""
+              : NumberUtils.formatCurrency(
+                  value,
+                  currency,
+                  preferences.formatLocale,
+                ),
+          cellClass: ({ value }: { value: number | null }) =>
+            value !== null && value < 0
+              ? "planner-money-cell negative-value"
+              : "planner-money-cell",
+        })),
     ],
     [
       accounts,
+      budgetId,
+      layout,
       accountsDisabled,
       onOpenAccount,
       colors,
@@ -447,66 +531,149 @@ export default function PlannerGrid({
       t,
     ],
   );
+  const labels = useMemo(
+    () =>
+      Object.fromEntries(
+        columns.map((column) => [column.colId!, column.headerName ?? ""]),
+      ),
+    [columns],
+  );
   useEffect(() => {
     const api = grid.current?.api;
     if (!api || api.isDestroyed()) return;
     api.forEachNode((node) => node.setSelected(node.id === selected));
   }, [selected, rows, ready]);
   return (
-    <div className="custom-grid-theme planner-grid" aria-label={t("planner")}>
-      <AgGridReact<PlannerViewRow>
-        onGridReady={({ api }) => {
-          api.setGridAriaProperty("label", t("planner"));
-          setReady(true);
-        }}
-        ref={grid}
-        theme="legacy"
-        rowData={[...rows]}
-        columnDefs={columns}
-        defaultColDef={{
-          minWidth: 100,
-          wrapHeaderText: true,
-          autoHeaderHeight: true,
-          sortable: false,
-          resizable: true,
-          suppressHeaderMenuButton: true,
-        }}
-        getRowId={({ data }) => data.id}
-        rowHeight={48 * scale}
-        headerHeight={48 * scale}
-        getRowHeight={({ data }) => (data?.kind === "header" ? 60 : 48) * scale}
-        isFullWidthRow={({ rowNode }) => rowNode.data?.kind === "header"}
-        fullWidthCellRenderer={GroupHeader}
-        fullWidthCellRendererParams={{ currency }}
-        getRowClass={({ data }) =>
-          data?.kind === "header" ? "header-row" : ""
-        }
-        rowSelection={{
-          mode: "singleRow",
-          checkboxes: false,
-          enableClickSelection: false,
-          isRowSelectable: ({ data }) => data?.kind === "occurrence",
-        }}
-        suppressColumnVirtualisation
-        animateRows
-        suppressCellFocus={false}
-        onRowClicked={({ data }) => {
-          if (data?.kind === "occurrence") onSelect(data.id);
-        }}
-        onRowDoubleClicked={({ data }) => {
-          if (data?.kind === "occurrence") onOpenFlow(data.occurrence.flowId);
-        }}
-        onCellKeyDown={({ event, data }) => {
-          if (
-            event instanceof KeyboardEvent &&
-            (event.key === "Enter" || event.key === " ") &&
-            data?.kind === "occurrence"
-          ) {
-            event.preventDefault();
-            onSelect(data.id);
+    <>
+      {failed && !settingsOpen && (
+        <div role="alert" className="budget-notice">
+          <p>{t("preferences_save", { ns: "errors" })}</p>
+          <IonButton onClick={() => change(failed)}>{t("retry")}</IonButton>
+        </div>
+      )}
+      <div className="custom-grid-theme planner-grid" aria-label={t("planner")}>
+        <AgGridReact<PlannerViewRow>
+          onGridReady={({ api }) => {
+            api.setGridAriaProperty("label", t("planner"));
+            initialize(api);
+          }}
+          onNewColumnsLoaded={({ api }) => applyCurrent(api)}
+          ref={grid}
+          theme="legacy"
+          rowData={[...rows]}
+          columnDefs={columns}
+          defaultColDef={{
+            minWidth: 100,
+            wrapHeaderText: true,
+            autoHeaderHeight: true,
+            sortable: false,
+            resizable: true,
+            suppressHeaderMenuButton: true,
+          }}
+          getRowId={({ data }) => data.id}
+          rowHeight={48 * scale}
+          headerHeight={48 * scale}
+          getRowHeight={({ data }) =>
+            (data?.kind === "header" ? 60 : 48) * scale
           }
-        }}
-      />
-    </div>
+          isFullWidthRow={({ rowNode }) => rowNode.data?.kind === "header"}
+          fullWidthCellRenderer={GroupHeader}
+          fullWidthCellRendererParams={{ currency }}
+          getRowClass={({ data }) =>
+            data?.kind === "header" ? "header-row" : ""
+          }
+          rowSelection={{
+            mode: "singleRow",
+            checkboxes: false,
+            enableClickSelection: false,
+            isRowSelectable: ({ data }) => data?.kind === "occurrence",
+          }}
+          suppressColumnVirtualisation
+          animateRows
+          suppressCellFocus={false}
+          onRowClicked={({ data }) => {
+            if (data?.kind === "occurrence") onSelect(data.id);
+          }}
+          onRowDoubleClicked={({ data }) => {
+            if (data?.kind === "occurrence") onOpenFlow(data.occurrence.flowId);
+          }}
+          onCellKeyDown={({ event, data }) => {
+            if (
+              event instanceof KeyboardEvent &&
+              (event.key === "Enter" || event.key === " ") &&
+              data?.kind === "occurrence"
+            ) {
+              event.preventDefault();
+              onSelect(data.id);
+            }
+          }}
+          onColumnMoved={(event) => {
+            if (event.finished && event.source === "uiColumnMoved")
+              measured("order");
+          }}
+          onColumnResized={(event) => {
+            if (
+              event.finished &&
+              (event.source === "uiColumnResized" ||
+                event.source === "uiColumnDragged")
+            )
+              measured();
+          }}
+        />
+      </div>
+      {settingsOpen && (
+        <GridSettingsDialog
+          layout={{
+            sizingMode: layout.sizingMode,
+            columns: layout.columns.map((column) => ({
+              colId: plannerGridColumnKey(column),
+              hide: column.hidden ?? false,
+            })),
+          }}
+          labels={labels}
+          onSizingMode={(sizingMode) =>
+            change({ ...layout, sizingMode, autoSizedOnce: false })
+          }
+          onColumnOrder={(from, to) => {
+            change(reorderPlannerGridColumns(layout, from, to));
+          }}
+          onColumnVisibility={(colId, hidden) =>
+            change({
+              ...layout,
+              columns: layout.columns.map((column) =>
+                plannerGridColumnKey(column) === colId
+                  ? { ...column, hidden }
+                  : column,
+              ),
+            })
+          }
+          onAutoSize={autoSize}
+          onReset={() =>
+            change(
+              resetPlannerGridLayout(
+                preferences.plannerPreferences ?? {},
+                scope,
+                mobile,
+              ),
+            )
+          }
+          onClose={onSettingsClose}
+          additionalTabs={[
+            {
+              id: "headers",
+              label: t("plannerRowHeaders"),
+              content: headerSettings,
+            },
+          ]}
+          {...(failed
+            ? {
+                onRetry: () => {
+                  change(failed);
+                },
+              }
+            : {})}
+        />
+      )}
+    </>
   );
 }

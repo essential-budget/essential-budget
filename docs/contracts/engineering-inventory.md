@@ -1,6 +1,26 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1465 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1469 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Saved Planner preferences in 06.3
+
+The existing pure `planner-preferences.ts` owns scoped layout resolution, complete
+capture, measurement, reorder and reset. Device schemas compose its validation;
+no pure module is removed from coverage. The shared grid hook and locale session
+own grid/storage effects. New unit and database fixtures plus hosted migration
+0147 and the owned archive-target hook increase the inventory to 1,469 handwritten files; the pure TypeScript scope
+remains 211 files. The migration extends existing private export/adoption helpers
+without a new archive format, table or public function signature.
+
+All 1,502 units pass with all 211 pure files at per-file four-metric 100%.
+All 1,167 platform cases, 45 selected SQL cases, eleven migration regressions,
+38 Planner browser cases, twelve shared-grid cases, sixteen personal export/
+recovery cases, twenty smoke cases and seventeen static/build tasks pass.
+Twelve retained header pairs and 48 final settings captures pass their scoped
+checks. The static graphs include a complete seventeen-task uncached pass and a
+final rerun after the owned archive-target correction. D1301 remains open with its cause unknown.
+See [saved Planner evidence](../plans/migration/evidence/06.3-planner-preferences.md).
+The prior entries retain their historical scope.
 
 ## Initial browser Planner in 06.3
 

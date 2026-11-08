@@ -99,3 +99,77 @@ it("persists complete grid layouts across reload without crossing user or instan
     },
   });
 });
+
+it("round-trips exact Planner facts without crossing person or instance scopes", () => {
+  const values = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      values.set(key, value);
+    },
+  };
+  const scope = { instance: "planner-instance", user: "planner-person" };
+  const plannerPreferences = {
+    version: 1 as const,
+    forecastYears: 4,
+    viewMode: "calendar" as const,
+    grid: {
+      sizingMode: "autoSize" as const,
+      autoSizedOnce: true,
+      columns: [
+        {
+          kind: "field" as const,
+          field: "name" as const,
+          hidden: null,
+          width: 155.75,
+          flex: null,
+          pinned: "left" as const,
+        },
+        {
+          kind: "historical-account" as const,
+          budgetId: "00000000-0000-4000-8000-000000000020",
+          accountId: "00000000-0000-4000-8000-000000000021",
+          hidden: false,
+          width: 133.5,
+        },
+      ],
+    },
+  };
+  const input = {
+    language: "es" as const,
+    formatLocale: "es-MX",
+    theme: "dark" as const,
+    plannerPreferences,
+    plannerHeaderType: 5,
+    maxEventsPerDay: null,
+  };
+  const first = createPreferenceStore(storage, scope);
+  first.write(input);
+  expect(createPreferenceStore(storage, scope).read()).toEqual(input);
+  expect(
+    createPreferenceStore(storage, { ...scope, user: "other-person" }).read(),
+  ).toBeUndefined();
+  expect(
+    createPreferenceStore(storage, {
+      ...scope,
+      instance: "other-instance",
+    }).read(),
+  ).toBeUndefined();
+  expect(() =>
+    first.write({
+      ...input,
+      plannerPreferences: {
+        version: 1,
+        grid: {
+          columns: [
+            plannerPreferences.grid.columns[0]!,
+            plannerPreferences.grid.columns[0]!,
+          ],
+        },
+      },
+    }),
+  ).toThrow();
+  expect(first.read()).toEqual(input);
+  plannerPreferences.grid.columns[0]!.width = 170;
+  expect(first.read()).not.toEqual(input);
+});

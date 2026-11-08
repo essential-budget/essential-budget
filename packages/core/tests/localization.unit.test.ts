@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   catalogIssues,
+  captureDevicePreferences,
   initialPreferences,
   navigationTarget,
   preferenceKey,
@@ -15,6 +16,46 @@ import { settingsEn, settingsEs } from "../src/settings-catalog.js";
 import { domainErrorCodeSchema } from "../src/primitives.js";
 
 describe("localization contracts", () => {
+  it("captures effective Planner device defaults and preserves explicit choices without mutation", () => {
+    const base = { language: "en", formatLocale: "en-US", theme: "system" };
+    expect(captureDevicePreferences(base)).toEqual({
+      ...base,
+      plannerPreferences: {},
+      plannerHeaderType: 1,
+      maxEventsPerDay: 5,
+    });
+    expect(base).toEqual({
+      language: "en",
+      formatLocale: "en-US",
+      theme: "system",
+    });
+    const explicit = {
+      ...base,
+      plannerPreferences: {
+        version: 1,
+        viewMode: "calendar",
+        forecastYears: 4,
+      },
+      plannerHeaderType: 0,
+      maxEventsPerDay: null,
+    };
+    const captured = captureDevicePreferences(explicit);
+    expect(captured).toEqual(explicit);
+    expect(captured.plannerPreferences).not.toBe(explicit.plannerPreferences);
+    expect(
+      captureDevicePreferences({ ...explicit, maxEventsPerDay: 30 }),
+    ).toEqual({
+      ...explicit,
+      maxEventsPerDay: 30,
+    });
+    for (const input of [
+      null,
+      {},
+      { ...base, plannerHeaderType: 6 },
+      { ...base, extra: true },
+    ])
+      expect(() => captureDevicePreferences(input)).toThrow();
+  });
   it("has complete Spanish keys, plural forms and interpolation tokens", () => {
     for (const [reference, translated] of [
       [commonEn, commonEs],
@@ -109,6 +150,57 @@ describe("localization contracts", () => {
     expect(previewLocale("es", true)).toBeUndefined();
     expect(previewLocale("en-XA", false)).toBeUndefined();
     expect(previewLocale(null, true)).toBeUndefined();
+  });
+  it("retains optional Planner choices and validates identity and database scalar bounds", () => {
+    const base = { language: "en", formatLocale: "en-US", theme: "system" };
+    const column = {
+      kind: "field",
+      field: "name",
+      width: 121.25,
+      hidden: null,
+    };
+    const plannerPreferences = {
+      version: 1,
+      viewMode: "calendar",
+      forecastYears: 5,
+      grid: { columns: [column] },
+    };
+    for (const plannerHeaderType of [0, 1, 2, 3, 4, 5]) {
+      for (const maxEventsPerDay of [null, 1, 5, 2147483647]) {
+        const input = {
+          ...base,
+          plannerPreferences,
+          plannerHeaderType,
+          maxEventsPerDay,
+        };
+        expect(preferencesSchema.parse(input)).toEqual(input);
+        expect(initialPreferences(input, "es")).toEqual(input);
+      }
+    }
+    expect(
+      preferencesSchema.parse({ ...base, plannerPreferences: {} }),
+    ).toEqual({ ...base, plannerPreferences: {} });
+    for (const invalid of [
+      { plannerPreferences: null },
+      {
+        plannerPreferences: { version: 1, grid: { columns: [column, column] } },
+      },
+      {
+        plannerPreferences: {
+          version: 1,
+          grid: { columns: [{ ...column, sortIndex: 1 }] },
+        },
+      },
+      ...[-1, 6, 1.5, null, "1"].map((plannerHeaderType) => ({
+        plannerHeaderType,
+      })),
+      ...[0, -1, 1.5, 2147483648, "5"].map((maxEventsPerDay) => ({
+        maxEventsPerDay,
+      })),
+    ])
+      expect(preferencesSchema.safeParse({ ...base, ...invalid }).success).toBe(
+        false,
+      );
   });
   it("expands text and isolates RTL text without modifying placeholders", () => {
     const catalog = {

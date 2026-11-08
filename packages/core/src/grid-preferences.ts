@@ -176,7 +176,7 @@ export function resizeFlowGrid(
 export interface MeasuredGridColumn {
   colId: string;
   hide?: boolean | null;
-  width?: number | null;
+  width?: number | null | undefined;
 }
 /** Adapt grid measurements without retaining library internals or non-data columns. */
 function captureLayout(

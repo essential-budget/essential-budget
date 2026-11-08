@@ -1,6 +1,10 @@
 .grid-settings-dialog {
   .grid-settings-tabs {
     margin: 0 16px 8px;
+
+    ion-label {
+      white-space: normal;
+    }
   }
 
   ion-item {

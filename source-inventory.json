@@ -5858,5 +5858,21 @@
   "packages/platform/tests/hosted-subscription-restoration.integration.test.ts": {
     "kind": "test",
     "reason": "Real SDK page-restoration callbacks cannot reopen a disposed authenticated session"
+  },
+  "packages/core/tests/planner-layout.unit.test.ts": {
+    "kind": "test",
+    "reason": "Scoped Planner column identity, inactive history retention, exact layout facts and invalid capture boundaries"
+  },
+  "supabase/migrations/0147_planner_device_preferences.sql": {
+    "kind": "effect",
+    "reason": "Private SQL export overlay and validated explicit recovery adoption reuse projected Planner identities; verified against disposable PostgreSQL"
+  },
+  "scripts/tests/planner-device-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL device capture, exact bounds, omission/reset, remapped recovery adoption, corruption and helper privilege boundaries"
+  },
+  "apps/web/src/components/useArchiveDownloadTarget.tsx": {
+    "kind": "effect",
+    "reason": "React-owned hidden attachment target preserves service-worker streaming without navigating the financial page; released with its dialog"
   }
 }

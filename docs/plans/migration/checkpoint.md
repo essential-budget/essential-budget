@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## Saved Planner preferences verified; continue toolbar and route behavior (2026-11-08)
+
+Branch is **feature/schedule-timing**, based on **c672225** before the new local
+commit. Frontend is **0.0.114**, hosted migration **0147**, shared migration 0146.
+Saved Planner choices, exact scoped layouts and explicit encrypted device recovery
+are locally verified. See [complete evidence](evidence/06.3-planner-preferences.md).
+
+All 1,502 units, 1,167 platform cases, 45 selected SQL cases, eleven migration
+regressions, 38 Planner cases, twelve shared-grid cases, sixteen personal export/
+recovery cases, twenty smoke cases and seventeen static/build tasks pass.
+All 211 pure files meet per-file four-metric 100%. Twelve resize repetitions,
+six viewport repetitions, twelve retained header pairs and 48 final settings
+captures pass. D1293–D1300 and D1302–D1311 are resolved with original findings
+preserved. D1301 remains open: unchanged passing repeats do not explain its
+original datetime readiness failure. Earlier unrelated findings retain scope.
+Next unused defect is **D1313**. D1312 records the selected-event focus gap on
+a retried view-mode save and belongs to the immediate route/focus dependency.
+
+**Exact next action:** commit this verified slice locally, then immediately
+implement Planner route
+view-mode/deep links and the remaining toolbar choices. Retained route behavior
+is recorded in private `toolbar-next.md`: explicit grid/calendar path overrides
+saved mode; invalid or absent mode uses the saved/default mode. Valid item/date
+links select only after coherent events arrive, can reapply for later queries,
+and never revive another budget's state. View changes persist before route
+replacement and reveal selection using mounted grid/calendar lifecycle signals.
+Occurrence editing/resolution, history and reports follow their dependencies.
+
+Private exact source, pure coverage and unchanged catalog bindings are under
+`.local/planner-preferences/`. `final-verification-progress.json` preserves the first recovery failure;
+`lifetime-verification-progress.json` preserves the failed pagehide-only graph;
+`frame-verification-progress.json` records the final sequential pass. `finalize-docs.py` has run once; do not rerun it.
+The final `audit.py` checks source bindings, all logs, portable links, privacy,
+whitespace, defect dispositions and zero owned disposable resources before commit.
+Do not run obsolete slice finalizers. Serialize build owners/compiled consumers;
+platform integrations run alone. Do not restart Docker or touch unrelated resources.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA implementation continues through checkpoints, commits and
+compaction. No push or publication is authorized. GCP and deferred desktop
+validation are not blockers.
+
 ## Initial Planner browser verified; complete saved layouts (2026-11-08)
 
 This checkpoint is on **feature/schedule-timing**, based on **142fff5**. Frontend
