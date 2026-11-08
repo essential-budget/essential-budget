@@ -1,5 +1,35 @@
 # Resolved defects
 
+## D1251: New deferred and inert payment fixtures fail during database setup
+
+The first history-aware projection database graph passes four of six cases. The
+new deferred and inert variants fail with the sanitized disposable database
+execution error. Their setup changes a previously reconciled receipt payment to
+a manual payment. Preserve `.local/occurrence-projection/database-initial.log`
+and inspect private operation diagnostics before changing assertions or production
+code. The initial output does not establish which database invariant refused the
+fixture. The private diagnostic identifies `fk_source_identities_transaction`:
+the fixture changed one half of a mutual source link with immediate constraints.
+Defer the fixture's mutually dependent updates and enforce all constraints again
+before taking the snapshot. Production behavior and assertions remain intact.
+The first diagnostic wrapper was shadowed by the existing local runner; its
+existing private error capture supplies the exact constraint. Resolution: the corrected six-case database graph passes with all constraints
+enforced before the command and after its result. The four previously passing
+cases, all financial assertions and original failures remain preserved.
+
+## D1250: New projection fixture expected the wrong running-balance shape
+
+The initial occurrence-projection unit run passed twelve cases and failed the
+transfer case because its new assertion expected an ID-to-balance object. The
+existing running-total contract returns complete account snapshots in an array;
+both observed balances were correct. Correct the assertion to compare the complete
+unchanged input account snapshots, retaining the archived maximum-safe amount and
+zero future transfer controls. Original log:
+`.local/occurrence-projection/units-initial.log`.
+
+Resolution: the corrected focused run passes all thirteen tests. The complete
+unchanged account snapshots and maximum-safe archive remain asserted.
+
 ## D1249: Final formatting finds an unformatted mixed-review integration fixture
 
 The first final `format:check` refuses one file,

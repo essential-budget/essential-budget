@@ -197,8 +197,10 @@ analysis therefore includes all target positions for that change, while excludin
 other schedules. Existing cadence, inclusive truncation and unchanged-extension
 semantics remain. This is analysis only: it does not authorize dependent edits or
 replace persisted historical guards with the analysis's filtered marker arrays.
-The reviewed operation below preserves those guards. A history-aware projection
-remains required.
+The reviewed operation below preserves those guards. The
+[history-aware pure composition](core-utilities.md#open-occurrences-and-frozen-history)
+now excludes closed identities before current calculation and returns frozen
+history separately. Authorized coherent reads and Planner consumers remain required.
 
 ## Atomic reviewed schedule removal
 

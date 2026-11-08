@@ -1,5 +1,24 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.3 history-aware projection](evidence/06.3-occurrence-projection.md) is
+locally verified. Open occurrences reuse existing financial calculations while
+closed identities are excluded before calculation. Complete frozen history keeps
+its original dates, labels, amounts and payment links after timing, amount or
+removal operations. Frontend remains 0.0.112; shared migration remains 0145.
+
+All 1,450 units, 1,107 platform cases, 166 selected SQL cases, twenty mutation/
+recovery smoke cases and seventeen static tasks pass. All 207 TypeScript pure
+files meet per-file four-metric 100%. D1250/D1251 preserve corrected fixture
+failures; D1248 remains open with its original cause unestablished.
+
+Continue immediately with a reader-authorized coherent financial snapshot through
+the platform boundary, scoped Planner consumers and first-empty Open Budget.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Follow the [current checkpoint](checkpoint.md). GCP and deferred desktop are not
+prerequisites. No new feature-browser/visual, real hosted, packaged desktop,
+complete pre-push, push or publication result is claimed. Earlier entries retain
+their scope.
+
 The [06.3 inline timing editor](evidence/06.3-schedule-timing-ui.md) is locally
 verified. Current reader counts and exact writer consequences appear inline;
 mixed reviews keep one accepted revision, uncertain retries keep the original

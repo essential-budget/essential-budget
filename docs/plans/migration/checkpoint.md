@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## Frozen occurrence history verified; implement coherent reads (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **f167a61**. Frontend
+remains **0.0.112** and shared migration remains **0145**. The pure composition
+excludes closed identities before current calculation and returns complete frozen
+history separately. Current due-date bounds and historical dates remain distinct.
+See [projection evidence](evidence/06.3-occurrence-projection.md).
+
+All **1,450 units**, **1,107 platform cases**, **166 SQL cases**, **twenty mutation/
+recovery smoke cases** and seventeen static tasks pass. All **207 pure TypeScript
+files** meet per-file four-metric 100%. D1250/D1251 preserve corrected new fixture
+failures; D1248 remains open with its earlier cause unestablished. Next unused
+defect **D1252**. No new feature UI or localization change is included.
+
+Private evidence is under `.local/occurrence-projection/`. Use its final
+implementation and coverage bindings. Do not rerun one-shot finalization scripts.
+Serialize build owners and compiled consumers; platform integrations run alone.
+Audit tracked/new-file whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/occurrence-projection/read-next.md` and
+implement a reader-authorized coherent financial snapshot through the existing
+platform boundary. Current accounts/categories/flows, open changes/payments and
+history must share authority and revision. Preserve payments that have no
+customization row; distinguish live open payments from detached or inert records.
+Use existing entity mappers, safe financial utilities and strict result correlation.
+Verify reader/viewer authority, foreign scopes, revocation, malformed responses,
+coherence, cancellation and no financial mutation with actual SQL and adapters.
+
+Then wire scoped Planner state and retained UI, and complete first-empty Open
+Budget navigation. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Continuous website/PWA authorization persists through
+commits and compaction. GCP and deferred desktop are not prerequisites. No push
+or publication is authorized.
+
 ## Inline timing review verified; continue history-aware projection (2026-11-07)
 
 This checkpoint is on **feature/schedule-timing**, based on **365b9f5**. Frontend

@@ -5730,5 +5730,17 @@
   "scripts/browser/schedule-timing.spec.ts": {
     "kind": "test",
     "reason": "Actual SQL-backed inline timing review, immutable financial values, exact mixed saves, viewer counts and stale/cancel lifecycle journeys."
+  },
+  "packages/core/src/occurrence-projection.ts": {
+    "kind": "pure",
+    "reason": "Compose current open occurrences and immutable history without regenerating closed identities; per-file unit coverage."
+  },
+  "packages/core/tests/occurrence-projection.unit.test.ts": {
+    "kind": "test",
+    "reason": "Frozen history, closed identity, scope, ordering and financial projection boundaries."
+  },
+  "scripts/tests/occurrence-projection.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL timing, amount and removal results preserve frozen context and suppress closed occurrence projection."
   }
 }

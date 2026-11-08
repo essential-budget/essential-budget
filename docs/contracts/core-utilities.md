@@ -155,6 +155,41 @@ These are read projections. They do not authorize writes, validate budget
 membership or replace transactional PostgreSQL enforcement in phases 02/04.
 The input schemas intentionally omit complete persisted entity metadata.
 
+### Open occurrences and frozen history
+
+`projectFlowOccurrences` accepts a budget identity, one authorized current
+calculation snapshot and its supplied history records. It returns separate
+`openOccurrences` and `history` arrays. The existing calculator still owns open
+amounts, date generation, overrides and ordering. No historical amount becomes a
+future payment or a new balance contribution.
+
+Before calculation, the composition excludes every resolved/deleted marker,
+closed change and supplied historical `(scheduleId, position)` identity. Exclusion
+uses local calculation copies; persisted markers and caller-owned inputs remain
+unchanged. A timing reset can therefore remove a customization without requiring
+an invented actual amount or recreating the closed position from the new cadence.
+Matching positions on different schedules remain independent.
+
+History retains its complete original snapshots, dates, amounts, transaction IDs,
+nullable live references and metadata. Deleted-payment archives retain their
+recorded amounts without treating those values as open spending. Missing live
+accounts, categories, schedules or flows do not prevent historical display. The
+composition does not fabricate absent history for a closed marker.
+
+Current `from`/`until` retain the calculator's inclusive **due-date** bounds.
+All supplied history is returned, even when its original due/payment dates fall
+outside that current window. Consumers apply their own explicit historical
+date/filter semantics; the composition does not claim a payment-date range query.
+History sorts by frozen payment date, original flow identity, schedule identity
+and position, independently of mutable live labels and ranks.
+
+Strict parsing rejects foreign-budget history, duplicate historical IDs or keys,
+duplicate archived payment ownership, live schedule/archived parent disagreement,
+contradictory closed states and payment reassignment to another occurrence. The
+existing calculator still rejects malformed or duplicate current identities.
+This function cannot establish authorization, snapshot completeness or revision
+coherence; the platform read owner must supply those guarantees.
+
 ## Canonical identity
 
 `uuidSchema`, `isValidUuid` and `areValidUuids` validate canonical lowercase

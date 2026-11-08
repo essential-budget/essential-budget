@@ -2,6 +2,18 @@
 
 Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1433 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
+## History-aware occurrence composition in 06.3
+
+One new pure module composes existing open-event calculations with immutable
+history, excluding closed schedule/position keys before current context is used.
+It preserves detached archives without creating future spending. The inventory
+covers 1,436 handwritten files; all 207 pure TypeScript files meet per-file
+four-metric 100% across 1,450 units. All 166 selected SQL cases, 1,107 platform
+integrations, seventeen static tasks and twenty mutation/recovery smoke cases
+pass. Frontend remains 0.0.112 and shared migration remains 0145. Coherent
+feature reads and Planner consumers remain required. See
+[projection evidence](../plans/migration/evidence/06.3-occurrence-projection.md).
+
 ## Retained inline schedule review in 06.3
 
 One new pure module binds exact canonical timing targets and combines current
