@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## Resolution receipts verified; continue durable intent (2026-11-08)
+
+This dependency is based on **a12a72c** on **feature/schedule-timing**. All **1,633
+units/201 files**, **1,207 platform cases/110 files**, **60 resolution SQL cases**,
+twenty smoke cases and seventeen static/build tasks pass. All **218 pure files**
+meet per-file four-metric 100%. D1350/D1351 retain original fixture failures and
+verified corrections. Frontend/migrations remain **0.0.117 / 0147 / 0146**. Slice
+06.4 has started; Phase 06 remains In progress. Next unused defect is **D1353**.
+Evidence, eight implementation hashes and complete pure/report bindings are
+under `.local/resolution-receipt/`.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,970
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies sixteen changed files, 1,504 portable links, eight implementation hashes,
+all 218 pure source/report bindings and zero owned disposable databases. Privacy
+checks pass. D1352 preserves the premature audit invocation and its unchanged pass
+after formatting completed. Next unused defect is D1353.
+
+**Exact next action:** commit this verified receipt dependency locally. Continue
+immediately with durable resolution intent in the existing occurrence owner.
+Follow its private `next.md`: preserve old journal keys/parsing, retain original
+history and payment context for undo, and share parent-flow overlap, lifetime and
+complete-read cursors. Public commands must contain no internal context. Do not
+invent history IDs, receipt versions or account balances.
+
+Then add recorded transactions, retained Resolve/Delete Event and history undo
+with explicit balance reversal, followed by encrypted reports. GCP and desktop
+remain outside the website/PWA critical path. No whole acceptance row advances.
+No remote update is included; original ancestry must remain unpublished.
+
 ## Retained occurrence editor verified; continue resolution (2026-11-08)
 
 This dependency is based on **dd5e2e3** on **feature/schedule-timing**. All **1,616

@@ -1,5 +1,46 @@
 # Resolved defects
 
+## D1352: Binding audit starts before formatting completes
+
+The first receipt binding audit checks the formatting success marker while the
+formatting process is still running. It correctly refuses incomplete evidence:
+`AssertionError: ('format-final.log', 'All matched files use Prettier code style!')`.
+The portable diagnostic is retained in `.local/resolution-receipt/audit-premature.txt`.
+
+Correction verified: wait for the formatting process to exit successfully, then
+run the unchanged audit. All source, coverage, link, privacy, exact file-set and
+disposable-resource checks pass. No assertion or formatting requirement changes.
+
+## D1351: Archived-payment control uses an open-payment fixture's narrow input
+
+The second static graph passes five of ten reported tasks in 7.877 seconds, then
+rejects the unit control's non-null history ID passed to the existing open-payment
+fixture. That helper correctly accepts only open transactions with a null history
+link. Preserve `.local/resolution-receipt/static-second.log` and `before-type/`.
+Build the archived receipt entity from the open fixture's returned value and set
+its history link in the broader validated receipt context. Do not widen the open
+transaction contract or bypass type checking.
+
+Correction verified: the archived control constructs its history link after the
+open fixture returns, in the broader receipt context. The open fixture remains
+narrow. All 1,633 units and seventeen static/build tasks pass without casts,
+ignored errors or contract widening.
+
+## D1350: Resolution adapter controls import a private fixture across workspaces
+
+The first static graph stops at the source boundary with zero of six reported
+tasks complete in 1.209 seconds. The platform adapter tests import a private core
+test fixture directly, violating the existing workspace boundary. Preserve
+`.local/resolution-receipt/static-first.log` and the original fixture binding.
+Compose adapter controls from public schemas and the platform's existing local
+synthetic occurrence fixture. Keep private core fixtures private and retain the
+unchanged boundary rule.
+
+Correction verified: adapter controls compose the platform's existing synthetic
+occurrence fixture and public core schemas. No private fixture is exported or
+boundary rule relaxed. All 1,207 platform cases and seventeen static/build tasks
+pass; original sources, bindings and the failed graph remain preserved.
+
 ## D1349: Final change audit expects a net change to the open defect registry
 
 The preliminary editor audit rejects its exact changed-file set because it expects

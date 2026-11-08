@@ -5958,5 +5958,17 @@
   "scripts/browser/occurrences.spec.ts": {
     "kind": "test",
     "reason": "Actual disposable-SQL event editing, conflict, authority and durable recovery browser journeys."
+  },
+  "packages/core/src/resolution-receipt.ts": {
+    "kind": "pure",
+    "reason": "Strict explicit-command correlation of resolution, skip and undo receipts, including occurrence targets, versions and account/transaction membership."
+  },
+  "packages/core/tests/resolution-receipt-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic resolution receipt values for unit controls."
+  },
+  "packages/core/tests/resolution-receipt.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit-only receipt correlation boundaries, archival identity, version overflow, zero/payment posting and exact replay controls."
   }
 }

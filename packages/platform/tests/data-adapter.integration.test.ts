@@ -1,3 +1,4 @@
+import { populatedOccurrenceSnapshot } from "./budget-occurrence-fixture.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   budgetCommandSchema,
@@ -5,6 +6,10 @@ import {
   budgetOccurrencePageRequestSchema,
   categoryCommandSchema,
   flowCommandSchema,
+  resolutionCommandSchema,
+  resolutionMutationResultSchema,
+  scheduleEntityToProjection,
+  type ResolutionCommand,
 } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
 import { createAdapterScope } from "../src/adapter-scope.js";
@@ -2312,6 +2317,164 @@ describe("flow aggregate receipt correlation", () => {
       await expect(
         state.adapter.mutateFlow(state.session, command),
       ).resolves.toEqual(receipt);
+      state.scope.clear();
+    },
+  );
+});
+
+describe("resolution transition receipt correlation", () => {
+  function resolutionFixture(action: ResolutionCommand["command"]) {
+    const source = populatedOccurrenceSnapshot();
+    const flow = source.flows[0]!;
+    const schedule = flow.schedules[0]!;
+    const account = source.accounts[0]!;
+    const category = source.categories[0]!;
+    const target = {
+      requestId: id,
+      budgetId: source.budgetId,
+      flowId: flow.id,
+      scheduleId: schedule.id,
+      position: 1,
+      expectedFlowVersion: action === "occurrence.unresolve" ? 2 : 1,
+    };
+    const command = resolutionCommandSchema.parse({
+      ...target,
+      command: action,
+      ...(action === "occurrence.resolve" ? { paidDate: "2026-01-01" } : {}),
+      ...(action === "occurrence.unresolve"
+        ? { historyId: other, expectedVersion: 1, reverseBalance: true }
+        : {}),
+    });
+    const history = {
+      id: other,
+      budgetId: source.budgetId,
+      flowId: flow.id,
+      scheduleId: schedule.id,
+      position: 1,
+      status: action === "occurrence.skip" ? "deleted" : "resolved",
+      dueDate: "2026-01-01",
+      payOnDate: "2026-01-01",
+      paidDate: action === "occurrence.skip" ? null : "2026-01-01",
+      name: flow.name,
+      description: null,
+      amount: -100,
+      budgetedAmount: 100,
+      accountId: account.id,
+      categoryId: category.id,
+      transferToAccountId: null,
+      accountSnapshot: {
+        id: account.id,
+        name: account.name,
+        type: account.type,
+        iconName: account.iconName,
+      },
+      categorySnapshot: {
+        id: category.id,
+        name: category.name,
+        type: category.type,
+        iconName: category.iconName,
+        parent: null,
+        paletteIndex: null,
+      },
+      transferSnapshot: null,
+      scheduleSnapshot: {
+        id: schedule.id,
+        flowId: flow.id,
+        amount: schedule.amount,
+        timing: scheduleEntityToProjection(schedule).timing,
+      },
+      changeId: null,
+      trackActuals: false,
+      transactionIds: [],
+      createdAt: flow.createdAt,
+      updatedAt: flow.createdAt,
+      version: 1,
+    };
+    const result = resolutionMutationResultSchema.parse({
+      requestId: command.requestId,
+      scopeRevision: 8,
+      entities: [
+        {
+          kind: "flow",
+          entity: {
+            ...flow,
+            version: target.expectedFlowVersion + 1,
+            schedules: [
+              {
+                ...schedule,
+                version: target.expectedFlowVersion + 1,
+                resolvedPositions: action === "occurrence.resolve" ? [1] : [],
+                deletedPositions: action === "occurrence.skip" ? [1] : [],
+              },
+            ],
+          },
+        },
+        ...(action === "occurrence.unresolve"
+          ? []
+          : [{ kind: "history", entity: history }]),
+        ...(action === "occurrence.skip"
+          ? []
+          : [
+              {
+                kind: "account",
+                entity: {
+                  ...account,
+                  balance: action === "occurrence.unresolve" ? 1000 : 900,
+                  version: action === "occurrence.unresolve" ? 3 : 2,
+                },
+              },
+            ]),
+      ],
+      deleted:
+        action === "occurrence.unresolve"
+          ? [{ kind: "history", id: other, version: 2 }]
+          : [],
+    });
+    return { command, result };
+  }
+  it.each([
+    "occurrence.resolve",
+    "occurrence.skip",
+    "occurrence.unresolve",
+  ] as const)(
+    "keeps mismatched %s uncertain and accepts its exact replay",
+    async (action) => {
+      const data = resolutionFixture(action);
+      let response: unknown = data.result;
+      const state = setup(async (call) => {
+        call.dispatched();
+        expect(call.operation).toBe("resolution.mutate");
+        return response;
+      });
+      await expect(
+        state.adapter.mutateResolution(state.session, {
+          ...data.command,
+          position: 0,
+        }),
+      ).rejects.toMatchObject({ code: "invalid_input" });
+      expect(state.transport.execute).not.toHaveBeenCalled();
+      await expect(
+        state.adapter.mutateResolution(state.session, data.command),
+      ).resolves.toEqual(data.result);
+      const stale = structuredClone(data.result);
+      stale.entities.find((entry) => entry.kind === "flow")!.entity.version--;
+      for (const invalid of [
+        stale,
+        { ...data.result, requestId: other },
+        { ...data.result, entities: [] },
+      ]) {
+        response = invalid;
+        await expect(
+          state.adapter.mutateResolution(state.session, data.command),
+        ).rejects.toMatchObject({
+          code: "transport_outcome_unknown",
+          requestId: data.command.requestId,
+        });
+      }
+      response = data.result;
+      await expect(
+        state.adapter.mutateResolution(state.session, data.command),
+      ).resolves.toEqual(data.result);
       state.scope.clear();
     },
   );

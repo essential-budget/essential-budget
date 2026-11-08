@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
+import { z } from "zod";
+import { matchesResolutionReceipt } from "../../packages/core/src/resolution-receipt.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { resolutionMutationResultSchema } from "../../packages/core/src/resolutions.js";
+import {
+  resolutionCommandSchema,
+  resolutionMutationResultSchema,
+} from "../../packages/core/src/resolutions.js";
 import { historyEntitySchema } from "../../packages/core/src/history.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
@@ -109,6 +114,7 @@ describe("scoped resolution, archival and restoration", () => {
       const result = resolutionMutationResultSchema.parse(
         await run(save(resolve), undefined, seed, actor),
       );
+      expect(matchesResolutionReceipt(resolve, result)).toBe(true);
       const history = result.entities.find((e) => e.kind === "history")!.entity;
       expect(history).toMatchObject({
         budgetId: budget,
@@ -172,6 +178,7 @@ describe("scoped resolution, archival and restoration", () => {
       const result = resolutionMutationResultSchema.parse(
         await run(save(resolve), undefined, setup),
       );
+      expect(matchesResolutionReceipt(resolve, result)).toBe(true);
       expect(
         result.entities
           .filter((e) => e.kind === "account")
@@ -192,6 +199,9 @@ describe("scoped resolution, archival and restoration", () => {
     const result = resolutionMutationResultSchema.parse(
       await run(save({ ...resolve, paidDate: null }), undefined, setup),
     );
+    expect(
+      matchesResolutionReceipt({ ...resolve, paidDate: null }, result),
+    ).toBe(true);
     expect(
       result.entities.find((e) => e.kind === "history")!.entity,
     ).toMatchObject({
@@ -217,6 +227,7 @@ describe("scoped resolution, archival and restoration", () => {
     const result = resolutionMutationResultSchema.parse(
       await run(save(resolve), undefined, seed + payment),
     );
+    expect(matchesResolutionReceipt(resolve, result)).toBe(true);
     const history = result.entities.find((e) => e.kind === "history")!.entity;
     expect(history).toMatchObject({
       amount: -30,
@@ -319,6 +330,7 @@ describe("scoped resolution, archival and restoration", () => {
         const skipped = resolutionMutationResultSchema.parse(
           await run(save(skip), undefined, setup),
         );
+        expect(matchesResolutionReceipt(skip, skipped)).toBe(true);
         expect(
           skipped.entities.find((e) => e.kind === "history")!.entity,
         ).toMatchObject({ status: "deleted", paidDate: null });
@@ -855,5 +867,51 @@ describe("scoped resolution, archival and restoration", () => {
         await isolated.dispose();
       }
     });
+  }
+  it("correlates a zero-plan resolution without an account posting", async () => {
+    const setup =
+      seed + `UPDATE public.schedules SET amount=0 WHERE id='${schedule}';`;
+    const result = resolutionMutationResultSchema.parse(
+      await run(save(resolve), undefined, setup),
+    );
+    expect(matchesResolutionReceipt(resolve, result)).toBe(true);
+    expect(result.entities.filter((entry) => entry.kind === "account")).toEqual(
+      [],
+    );
+    expect(
+      result.entities.find((entry) => entry.kind === "history")!.entity.amount,
+    ).toBe(0);
+    expect(await run(save(resolve), balances, setup)).toEqual([100, 200]);
+  });
+  for (const action of [resolve, skip]) {
+    for (const withPayment of [false, true]) {
+      it.each([false, true])(
+        `correlates ${action.command} restoration with payments=${withPayment} and reverseBalance=%s`,
+        async (reverseBalance) => {
+          const exchange = z
+            .strictObject({
+              command: resolutionCommandSchema,
+              first: resolutionMutationResultSchema,
+              replay: resolutionMutationResultSchema,
+            })
+            .parse(
+              await run(
+                `${save(action)} SELECT set_config('synthetic.undo_input',(${undoInput({ reverseBalance })})::text,true);
+             SELECT set_config('synthetic.undone',public.fn_resolution_mutate(current_setting('synthetic.undo_input')::jsonb)::text,true);
+             SELECT set_config('synthetic.replay',public.fn_resolution_mutate(current_setting('synthetic.undo_input')::jsonb)::text,true);`,
+                `jsonb_build_object('command',current_setting('synthetic.undo_input')::jsonb,'first',current_setting('synthetic.undone')::jsonb,'replay',current_setting('synthetic.replay')::jsonb)`,
+                seed + (withPayment ? payment : ""),
+              ),
+            );
+          expect(exchange.replay).toEqual(exchange.first);
+          expect(
+            matchesResolutionReceipt(exchange.command, exchange.first),
+          ).toBe(true);
+          expect(
+            matchesResolutionReceipt(exchange.command, exchange.replay),
+          ).toBe(true);
+        },
+      );
+    }
   }
 });

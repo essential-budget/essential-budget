@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1490 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1493 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Resolution receipt correlation in 06.4
+
+One new pure matcher, one unit fixture and one unit file compose existing strict
+schemas. The platform adapter rejects mismatched replies as uncertain, while
+real SQL controls independently exercise archival, restoration and replay.
+Inventory is 1,493 handwritten files and 218 pure TypeScript files. All four
+per-file metrics are 100%; 1,633 units, 1,207 platform cases, sixty SQL cases,
+twenty smoke cases and seventeen static/build tasks pass. No UI, dependency,
+RPC or migration changes; frontend remains 0.0.117. See
+[receipt evidence](../plans/migration/evidence/06.4-resolution-receipts.md).
 
 ## Retained occurrence editor in 06.3
 

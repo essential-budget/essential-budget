@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.4 resolution receipt dependency](evidence/06.4-resolution-receipts.md)
+binds resolve, skip and undo replies to their exact command, archival transition
+and account-posting shape. Mismatched replies remain uncertain for exact retry.
+All **1,633 units**, **1,207 platform cases**, **60 resolution SQL cases**, twenty
+smoke cases and seventeen static/build tasks pass. All **218 pure files** meet
+per-file four-metric 100%. D1350 and D1351 preserve the original fixture failures
+and verified corrections. Frontend/migrations remain **0.0.117 / 0147 / 0146**.
+Continue durable resolution intent in the shared occurrence owner, then recorded
+transactions, retained resolution/history UI and encrypted reports. Slice 06.4
+has started; 06.2, 06.3 and Phase 06 remain In progress. No whole acceptance row
+advances. GCP and desktop remain outside the website/PWA critical path.
+
 The [06.3 retained occurrence editor](evidence/06.3-occurrence-editor.md) now
 supports bilingual event fields, pinned drafts, reviewed conflicts, exact durable
 retry and immutable inspection through the shared platform owner. Applied manual

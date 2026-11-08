@@ -128,6 +128,7 @@ import {
   transactionMutationResultSchema,
   occurrenceCommandSchema,
   occurrenceMutationResultSchema,
+  matchesResolutionReceipt,
   resolutionCommandSchema,
   resolutionMutationResultSchema,
   connectionContextSchema,
@@ -351,6 +352,11 @@ export function createDataAdapter(input: {
       if (
         operation === "flow.mutate" &&
         !matchesFlowReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "resolution.mutate" &&
+        !matchesResolutionReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
       if (

@@ -283,6 +283,24 @@ change or contain its newer version. A later snapshot cannot replace that baseli
 The internal durable intent and shared owner preserve this baseline during replay.
 Editor composition remains required before exposing an editable browser action.
 
+### Resolution receipt correlation
+
+`matchesResolutionReceipt` validates resolve, skip and undo replies against the
+strict original command. Request, budget, flow, schedule, position and next flow
+version must match safely. New history must match status, paid date, version one
+and source/destination snapshots. Undo must return the exact history tombstone,
+next version and reopened target. Returned payments retain their target and the
+existing result schema enforces archive/open links.
+
+Skip, zero amounts and archived payments cannot produce new account postings.
+Nonzero resolution without payments requires exactly the recorded source and
+optional destination. Undo without reversal, or with restored payments, cannot
+update accounts. The matcher neither authorizes writes nor recalculates balances.
+A tombstone cannot identify undo's original accounts or omitted original payments;
+durable intent must retain that history/payment context for further correlation.
+Unrelated account mutations can advance account versions and balances, so stale
+baseline arithmetic is not an authoritative receipt expectation.
+
 ### Open occurrences and frozen history
 
 `projectFlowOccurrences` accepts a budget identity, one authorized current
