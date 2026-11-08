@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   budgetCommandSchema,
+  budgetOccurrencesSchema,
+  budgetOccurrencePageRequestSchema,
   categoryCommandSchema,
   flowCommandSchema,
 } from "@essential-budget/core";
@@ -82,6 +84,157 @@ function setup(
   return { scope, connection, session, transport, adapter };
 }
 afterEach(() => vi.useRealTimers());
+
+describe("coherent budget occurrence read adapter", () => {
+  const request = { budgetId: id };
+  const snapshot = {
+    budgetId: id,
+    permission: "view",
+    scopeRevision: 7,
+    accounts: [],
+    categories: [],
+    flows: [],
+    changes: [],
+    openTransactions: [],
+    history: [],
+  };
+  function pageFor(value: unknown, input: unknown) {
+    const snapshot = budgetOccurrencesSchema.safeParse(value);
+    if (!snapshot.success) return value;
+    const target = budgetOccurrencePageRequestSchema.parse(input);
+    const items = snapshot.data[target.family];
+    return {
+      budgetId: snapshot.data.budgetId,
+      permission: snapshot.data.permission,
+      scopeRevision: snapshot.data.scopeRevision,
+      family: target.family,
+      afterId: target.afterId,
+      nextAfterId: null,
+      totalCount: items.length,
+      items,
+    };
+  }
+  it("validates the request and correlates a complete current snapshot", async () => {
+    let response: unknown = snapshot;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pageFor(response, call.request);
+    });
+    await expect(
+      state.adapter.readBudgetOccurrences(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readBudgetOccurrences(state.session, request),
+    ).resolves.toEqual(snapshot);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "budget-occurrences.read",
+      request,
+    });
+    for (const invalid of [
+      { ...snapshot, budgetId: other },
+      { ...snapshot, scopeRevision: -1 },
+      { ...snapshot, history: undefined },
+      { ...snapshot, extra: true },
+      { ...snapshot, permission: "administrator" },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readBudgetOccurrences(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    response = snapshot;
+    await expect(
+      state.adapter.readBudgetOccurrences(state.session, request),
+    ).resolves.toEqual(snapshot);
+    state.scope.clear();
+  });
+  it.each(["caller", "session", "connection"] as const)(
+    "fences a late snapshot after %s cancellation",
+    async (kind) => {
+      const pending = deferred();
+      const state = setup(async (call) => {
+        call.dispatched();
+        return pending.promise;
+      });
+      const controller = new AbortController();
+      const outcome = expect(
+        state.adapter.readBudgetOccurrences(state.session, request, {
+          signal: controller.signal,
+        }),
+      ).rejects.toMatchObject({ code: "cancelled" });
+      if (kind === "caller") controller.abort();
+      else if (kind === "session") state.scope.clear();
+      else state.scope.select({ connectionId: other, mode: "hosted" });
+      await outcome;
+      expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+        true,
+      );
+      pending.resolve(snapshot);
+      state.scope.clear();
+    },
+  );
+  it("bounds slow reads and releases admission for an explicit retry", async () => {
+    vi.useFakeTimers();
+    const pending = deferred();
+    let slow = true;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return slow ? pending.promise : pageFor(snapshot, call.request);
+    });
+    const outcome = expect(
+      state.adapter.readBudgetOccurrences(state.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    slow = false;
+    await expect(
+      state.adapter.readBudgetOccurrences(state.session, request),
+    ).resolves.toEqual(snapshot);
+    pending.resolve(snapshot);
+    state.scope.clear();
+  });
+  it.each(["denied", "unauthenticated", "membership_required"] as const)(
+    "keeps %s distinct from empty collections",
+    async (code) => {
+      const state = setup(async (call) => {
+        call.dispatched();
+        throw platformError(code);
+      });
+      await expect(
+        state.adapter.readBudgetOccurrences(state.session, request),
+      ).rejects.toMatchObject({ code });
+      state.scope.clear();
+    },
+  );
+  it("keeps deferred native dispatch explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readBudgetOccurrences(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
 
 describe("authorized budget ownership display", () => {
   const request = { budgetId: id };

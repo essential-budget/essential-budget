@@ -1,5 +1,76 @@
 # Resolved defects
 
+## D1256: Oversized-response control can fail on an absent sibling fixture
+
+Review finds that the retained oversized whole-snapshot control supplies one
+response after paging begins three concurrent families. An unexpected sibling
+request could produce the same `retry_later` result before the body limit is
+observed. The former whole-snapshot shape also fails the new raw-page contract
+independently of its size. Preserve earlier passing runs with that limited scope.
+Use six strictly valid family pages, with one oversized historical record and
+five empty families. Assert that the oversized page is reached and every request
+has a response. Keep the existing transport limit, the separate successful
+8,000-record traversal and exact request counts, then rerun the platform gate.
+
+Resolution: all 1,129 platform cases pass with the corrected control. Every raw family page is strictly valid and supplied, the oversized historical page is observed, and exactly seven HTTP calls occur including bootstrap. A relaxed body limit would allow this complete snapshot and fail the expected-refusal assertion. The independent 8,000-record positive traversal still passes. Final platform lint and type checking pass after this review correction.
+
+## D1252: Complete occurrence snapshots can exceed the existing transport bound
+
+The new reader returns all current financial inputs and frozen history in one
+response. A strict, valid synthetic snapshot with 8,000 detached historical
+records exceeds the existing 8 MiB hosted data-response limit. The actual shared
+transport refuses it with `retry_later`; all 1,118 platform integration cases
+pass, including this capacity-boundary reproduction. This is safe refusal, not
+usable large-budget delivery. Preserve `.local/budget-occurrences/platform-initial.log`
+and the synthetic regression in `hosted-data-transport.integration.test.ts`.
+
+Add bounded pages and complete same-revision assembly before Planner consumes
+this read. Preserve the transport limit, authoritative budget permissions,
+invalidation/cancellation, exact entity identities and complete-history guards.
+Do not truncate a successful snapshot, invent a resource quota or call current
+small-fixture SQL evidence proof of large-budget delivery. The current migration
+and read contract are uncommitted; their initial verification retains that scope.
+
+Resolution: bounded family pages and strict complete assembly now deliver all 8,000 synthetic historical records through the actual shared HTTP transport. Real disposable SQL verifies record and UTF-8 page bounds, individual-record refusal, current authority and stale committed revisions. All 100 selected SQL cases and 1,129 platform integrations pass. The existing 8 MiB transport limit remains; complete history and exact counts are required. Initial whole-response refusal is preserved as the original defect evidence.
+
+## D1255: SQL paging fixtures violate existing names and misidentify retained history
+
+The initial expanded paging database graph passes 22 of 24 cases. Its generated
+accounts share one name, violating the existing per-budget unique-name constraint
+before the read begins. The UTF-8 paging case delivers all seven rows but expects
+two historical IDs that differ from the shared fixture's actual 280/281 identities.
+Preserve `.local/budget-occurrences/paging-boundaries-initial.log` and its private
+Docker diagnostic. Give synthetic accounts unique names and assert the actual
+retained identities; keep all byte, count, ordering and completeness boundaries.
+
+Resolution: the corrected expanded database graph passes all 24 cases in
+20.262 seconds. Record and UTF-8 paging, exact identities, count/byte bounds,
+authority and committed-revision refusal remain enforced.
+
+## D1254: Large-page transport fixture supplies only its first page response
+
+The first paged adapter graph passes 107 of 108 cases. Its new 8,000-record
+delivery case fails with `retry_later` because the HTTP harness consumes response
+callbacks, while the fixture supplies only one page callback for 85 page requests.
+Preserve `.local/budget-occurrences/paging-adapter-initial.log`. Supply all expected
+responses and retain exact page-count, complete-data and byte-bound assertions;
+do not infer delivery success until the corrected case runs.
+
+Resolution: the corrected focused adapter graph passes all 108 cases in 2.166
+seconds, including complete 8,000-record delivery through 85 bounded pages.
+No production limit or completeness assertion changed.
+
+## D1253: Heterogeneous page assembly needs its inferred row union explicitly
+
+The initial paging type-check graph fails at the final family-array flattening:
+TypeScript infers account rows for a callback that can also return the other five
+strict row types. No runtime verification passes from this graph. Preserve
+`.local/budget-occurrences/paging-types-initial.log`. Supply the existing inferred
+page-item union to `flatMap`, retaining final strict complete-snapshot parsing and
+without introducing a cast or weakening any entity schema. Resolution: the corrected core/platform type-check graph passes all three tasks
+in 9.388 seconds. The explicit type is inferred from the page schema; final
+complete-snapshot validation remains intact. Runtime paging verification continues.
+
 ## D1251: New deferred and inert payment fixtures fail during database setup
 
 The first history-aware projection database graph passes four of six cases. The

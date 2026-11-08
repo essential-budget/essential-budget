@@ -190,6 +190,24 @@ existing calculator still rejects malformed or duplicate current identities.
 This function cannot establish authorization, snapshot completeness or revision
 coherence; the platform read owner must supply those guarantees.
 
+`budgetOccurrencesSchema` validates the complete persisted read composition:
+same-budget unique entity IDs, current schedule parents, unique closed keys and
+archived payment ownership, matching history for every current closed marker,
+and no archived payment in open inputs. `projectBudgetOccurrences` selects strict
+calculation fields and combines active payments with optional customizations.
+Payment-only occurrences are retained; inert contributions are excluded. Existing
+calculators and frozen-history composition retain all money and date semantics.
+
+`budgetOccurrencePageSchema` validates six distinct families with at most 100 rows,
+ascending canonical IDs, echoed/next cursors and exact safe counts.
+`advanceBudgetOccurrencePage` requires progress consistent with the cursor and
+unchanged total, refusing missing tails, overflow and nonadvancing traversal.
+`assembleBudgetOccurrencePages` requires complete chains for every family at one
+permission and revision, then applies the complete persisted schema. These pure
+contracts neither perform IO nor grant authority. The
+[platform read](budget-contents.md#coherent-occurrence-snapshot) owns authorized
+bounded paging and cancellation.
+
 ## Canonical identity
 
 `uuidSchema`, `isValidUuid` and `areValidUuids` validate canonical lowercase

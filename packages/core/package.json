@@ -351,6 +351,10 @@
     "./occurrence-projection": {
       "types": "./dist/occurrence-projection.d.ts",
       "default": "./dist/occurrence-projection.js"
+    },
+    "./budget-occurrences": {
+      "types": "./dist/budget-occurrences.d.ts",
+      "default": "./dist/budget-occurrences.js"
     }
   },
   "scripts": {

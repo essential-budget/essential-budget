@@ -139,6 +139,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_occurrence_ids: {
+        Args: {
+          target: string | null;
+          family: string | null;
+        };
+        Returns: (string | null)[];
+      };
       fn_category_command_input: {
         Args: {
           request: DatabaseJson | null;
@@ -1636,6 +1643,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_budget_navigation_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_budget_occurrences_read: {
         Args: {
           request: DatabaseJson | null;
         };

@@ -1,5 +1,49 @@
 # Budget financial collection reads
 
+## Coherent occurrence snapshot
+
+`readBudgetOccurrences(context, { budgetId })` returns current accounts,
+categories, complete flow/schedule aggregates, occurrence changes, open payments
+and frozen history with one budget permission and scope revision. It includes
+payments without customization rows. Archived payments and detached current
+payments are excluded from open inputs; inert payments retain their identity but
+do not contribute to projection. Historical transaction IDs and frozen context
+remain authoritative. Every current closed marker requires matching history.
+
+Shared migration `0146` adds the stable hardened `fn_budget_occurrences_read`
+endpoint. Each page rechecks the current authenticated session, instance membership
+and budget reader permission using the existing private context helper. View,
+Edit and Owner can read; unrelated administrators cannot. Private family selection
+and existing entity serializers run only behind that authority. No row, balance,
+revision, event, mutation receipt, table privilege or backup format changes.
+
+The raw request has `budgetId`, one of six explicit `family` values, nullable
+`afterId` and nullable `expectedScopeRevision`. Continuations require the expected
+revision and an existing cursor in that same budget and family. A committed writer
+makes stale continuations fail. Rows sort by canonical UUID. Each response echoes
+the cursor and includes an exact total and next cursor. Pages contain at most 100
+records and normally stay below 1 MiB, accounting for UTF-8 bytes and envelope
+space. A single larger record may use the existing 8 MiB transport envelope; an
+individual record that cannot fit is refused, never truncated. There is no total
+resource-count quota.
+
+The platform admits at most three concurrent family traversals. Pure contracts
+validate advancing cursors, stable counts, complete families, unique identities,
+parent relationships, closed history and one permission/revision before exposing
+the complete snapshot. Revision or assembly disagreement permits one full restart;
+persistent disagreement is a retryable error. Failure or cancellation aborts sibling
+requests, fences late replies and releases owned request slots, including when a
+transport ignores cancellation. Session and connection changes invalidate the
+work. Deferred native dispatch remains explicitly unavailable.
+
+`projectBudgetOccurrences` maps validated persisted rows into the shared
+history-aware projection. Existing integer-money, date and occurrence calculators
+own the financial behavior. Due-date bounds apply to open occurrences; all supplied
+history remains separate for explicit consumer filtering. This read and projection
+are prerequisites for scoped Planner state and retained UI.
+
+## Independent financial collections
+
 The platform exposes `listAccounts`, `listCategories` and `listFlows` for the
 current authenticated hosted session. Each accepts only `{ budgetId }` and returns
 that budget identifier, the current budget permission, its nonnegative scope

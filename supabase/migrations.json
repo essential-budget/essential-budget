@@ -871,6 +871,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0145_flow_schedule_overview.sql",
       "sha256": "83a4684f0f6322cf56182b0b1152c76081a41f88fcabf836b960ee0d5fd868c5"
+    },
+    {
+      "id": "0146_budget_occurrences",
+      "scope": "shared",
+      "file": "supabase/migrations/0146_budget_occurrences.sql",
+      "sha256": "497b0eac9b1017cd637d52111c6744dd701e3249b735841296368f969060ad21"
     }
   ]
 }

@@ -15,6 +15,8 @@ export * from "./schedules.js";
 export * from "./occurrence-amounts.js";
 export * from "./occurrences.js";
 export * from "./occurrence-projection.js";
+export * from "./budget-occurrences.js";
+export * from "./budget-occurrence-pages.js";
 export * from "./planner.js";
 export * from "./identity.js";
 export * from "./localization.js";

@@ -1,4 +1,7 @@
 import {
+  budgetOccurrencesRequestSchema,
+  budgetOccurrencePageSchema,
+  matchesBudgetOccurrencePage,
   flowScheduleOverviewRequestSchema,
   flowScheduleOverviewSchema,
   matchesFlowScheduleOverview,
@@ -139,6 +142,7 @@ import {
   platformErrorSchema,
 } from "@essential-budget/core/errors";
 import { interruptible } from "./async-request.js";
+import { readBudgetOccurrenceSnapshot } from "./budget-occurrence-read.js";
 import { transportFailure } from "./database-errors.js";
 import {
   dataRequestTimeout,
@@ -231,6 +235,7 @@ export function createDataAdapter(input: {
           operation === "schedule-deletion.read" ||
           operation === "schedule-timing.read" ||
           operation === "flow-schedule-overview.read" ||
+          operation === "budget-occurrences.read" ||
           operation === "account.list" ||
           operation === "category.list" ||
           operation === "flow.list" ||
@@ -276,6 +281,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "budget-occurrences.read" &&
+        !matchesBudgetOccurrencePage(request, result.data)
+      )
+        throw platformError("retry_later");
       if (
         operation === "flow-schedule-overview.read" &&
         !matchesFlowScheduleOverview(request, result.data)
@@ -764,6 +774,28 @@ export function createDataAdapter(input: {
         flowListResultSchema,
         options,
       );
+    },
+    async readBudgetOccurrences(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetOccurrencesRequestSchema.safeParse(request);
+      if (!parsed.success) throw platformError("invalid_input");
+      const result = await readBudgetOccurrenceSnapshot(
+        parsed.data.budgetId,
+        (request, signal) =>
+          run(
+            context,
+            "budget-occurrences.read",
+            request,
+            budgetOccurrencePageSchema,
+            { ...options, signal },
+          ),
+        options.signal,
+      );
+      scope.captureSession(sessionContextSchema.parse(context));
+      return result;
     },
     readFlowScheduleOverview(
       context: SessionContext,

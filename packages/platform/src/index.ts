@@ -531,4 +531,8 @@ export {
 } from "@essential-budget/core";
 export type { ScheduleTimingImpact } from "@essential-budget/core";
 export type { FlowScheduleOverview } from "@essential-budget/core";
+export {
+  projectBudgetOccurrences,
+  type BudgetOccurrences,
+} from "@essential-budget/core";
 export { readFlowScheduleImpacts } from "./flow-schedule-impacts.js";

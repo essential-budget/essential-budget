@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Coherent occurrence reads verified; implement scoped Planner state (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **1f30cea**. Frontend
+remains **0.0.112** and shared migration is **0146**. The platform assembles all six
+financial families from bounded reader-authorized pages before exposing one
+permission/revision snapshot. Frozen history, closed guards and payment-only
+occurrences remain complete. See [read evidence](evidence/06.3-budget-occurrences.md).
+
+All **1,471 units**, **1,129 platform cases**, **100 SQL cases**, **twenty mutation/
+recovery smoke cases** and seventeen static/build tasks pass. All **209 pure
+TypeScript files** meet per-file four-metric 100%; both catalogs reproduce.
+D1252–D1256 retain original findings and corrected evidence. D1248 remains open
+with its earlier cause unestablished. Next unused defect **D1257**. No UI or
+localization change is included.
+
+Private evidence is under `.local/budget-occurrences/`. Final paging coverage,
+implementation and catalog bindings describe the verified source; initial
+whole-response evidence retains its earlier scope. Do not rerun one-shot document
+finalization. Serialize build owners and compiled consumers; platform integrations
+run alone. Audit tracked/new-file whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/budget-occurrences/planner-next.md` and
+implement scoped occurrence/Planner state behind the platform boundary. Reuse
+budget-entry, financial-session and convergence lifetimes where appropriate.
+Expose loading, empty, denied and retryable failure distinctly; bind all work to
+instance/person/budget, replace complete reads monotonically and fence stale
+responses. Project only complete snapshots using the shared financial/date
+utilities. Current financial mutations retain their existing journals and receipts.
+
+Then wire retained Planner UI and complete first-empty Open Budget navigation.
+Preserve list/calendar behavior, filters, selection, financial actions and actual
+date-picker/layout lifecycles with complete English/Spanish copy and frontend
+version advancement for UI changes. Phase 06.2, 06.3 and Phase 06 remain In progress;
+no whole acceptance row advances. Continuous website/PWA authorization persists
+through commits and compaction. GCP and deferred desktop are not prerequisites.
+No push or publication is authorized.
+
 ## Frozen occurrence history verified; implement coherent reads (2026-11-07)
 
 This checkpoint is on **feature/schedule-timing**, based on **f167a61**. Frontend

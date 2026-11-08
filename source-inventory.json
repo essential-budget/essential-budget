@@ -5742,5 +5742,41 @@
   "scripts/tests/occurrence-projection.database.test.ts": {
     "kind": "test",
     "reason": "Real SQL timing, amount and removal results preserve frozen context and suppress closed occurrence projection."
+  },
+  "packages/core/src/budget-occurrences.ts": {
+    "kind": "pure",
+    "reason": "Strict coherent occurrence snapshot validation and shared projection of open payments and frozen history; per-file unit coverage."
+  },
+  "supabase/migrations/0146_budget_occurrences.sql": {
+    "kind": "effect",
+    "reason": "Reader-authorized coherent current and historical financial snapshot without writes."
+  },
+  "packages/core/tests/budget-occurrences.unit.test.ts": {
+    "kind": "test",
+    "reason": "Coherent snapshot scopes, complete closed history, payment-only projection, inert inputs and malformed identity boundaries."
+  },
+  "scripts/tests/budget-occurrences.database.test.ts": {
+    "kind": "test",
+    "reason": "Authorized coherent financial reads, open and detached payment semantics, SQL snapshot concurrency and no writes."
+  },
+  "packages/core/src/budget-occurrence-pages.ts": {
+    "kind": "pure",
+    "reason": "Strict bounded occurrence pages, exact cursor/count progress and complete coherent snapshot assembly; per-file unit coverage."
+  },
+  "packages/platform/src/budget-occurrence-read.ts": {
+    "kind": "effect",
+    "reason": "Bounded concurrent page IO, cancellation and coherent restart orchestration; pure contracts own cursor and assembly decisions."
+  },
+  "packages/core/tests/budget-occurrence-pages.unit.test.ts": {
+    "kind": "test",
+    "reason": "Bounded page identity/count/cursor correlation, safe progress and complete coherent family assembly."
+  },
+  "packages/core/tests/budget-occurrences-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic strict current and historical rows shared by occurrence snapshot and paging unit tests."
+  },
+  "packages/platform/tests/budget-occurrence-read.integration.test.ts": {
+    "kind": "test",
+    "reason": "Bounded family concurrency, complete-only publication, coherent retry limits, first failure preservation and noncooperative cancellation cleanup."
   }
 }

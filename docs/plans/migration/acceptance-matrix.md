@@ -1,5 +1,24 @@
 # Acceptance and evidence matrix
 
+The [06.3 coherent occurrence read](evidence/06.3-budget-occurrences.md) is
+locally verified. Reader-authorized bounded pages assemble current financial rows
+and frozen history at one permission/revision before publication. Payment-only
+occurrences remain included, while archived and inert contributions cannot become
+new spending. Shared migration is 0146; frontend remains 0.0.112.
+
+All 1,471 units, 1,129 platform cases, 100 selected SQL cases, twenty mutation/
+recovery smoke cases and seventeen static/build tasks pass. All 209 pure TypeScript
+files meet per-file four-metric 100%. Both raw catalogs reproduce. D1252–D1256
+preserve the original capacity finding, corrected fixture/type failures and review
+control correction. D1248 remains open with its earlier cause unestablished.
+
+Continue immediately with scoped occurrence/Planner state, retained Planner UI and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Follow the [current checkpoint](checkpoint.md). GCP and
+deferred desktop are not prerequisites. No new feature-browser/visual, real hosted,
+packaged desktop, complete pre-push, push or publication result is claimed. Earlier
+entries retain their original scope.
+
 The [06.3 history-aware projection](evidence/06.3-occurrence-projection.md) is
 locally verified. Open occurrences reuse existing financial calculations while
 closed identities are excluded before calculation. Complete frozen history keeps

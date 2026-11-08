@@ -1,6 +1,20 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1433 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1445 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Coherent occurrence reads in 06.3
+
+Two new pure modules validate complete persisted snapshots, project open payments
+through existing financial utilities, and enforce exact paged counts/cursors and
+complete same-revision assembly. Platform owns three concurrent family traversals,
+one coherent restart and cancellation cleanup. Shared migration 0146 provides
+current reader authority and bounded UUID-ordered pages through existing mappers.
+The inventory covers 1,445 handwritten files; all 209 pure TypeScript files meet
+per-file four-metric 100% across 1,471 units. All 100 selected SQL cases, 1,129
+platform integrations, seventeen static/build tasks and twenty mutation/recovery
+smoke cases pass. Both catalogs reproduce. Frontend remains 0.0.112; scoped Planner
+state and retained UI remain required. See
+[read evidence](../plans/migration/evidence/06.3-budget-occurrences.md).
 
 ## History-aware occurrence composition in 06.3
 

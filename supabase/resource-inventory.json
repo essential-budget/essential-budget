@@ -1906,6 +1906,16 @@
       "name": "public.fn_flow_schedule_overview_read",
       "test": "scripts/tests/flow-schedule-overview.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_occurrences_read",
+      "test": "scripts/tests/budget-occurrences.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_budget_occurrence_ids",
+      "test": "scripts/tests/budget-occurrences.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }
